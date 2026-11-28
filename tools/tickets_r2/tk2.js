@@ -562,12 +562,18 @@
   }
   var XVEN = { 'Woods': 'woods', 'Woods Stage': 'woods', 'Galaxy Barn': 'galaxy', 'Lucky Barn': 'lucky', 'Paddock': 'paddock', 'Paddock Stage': 'paddock', 'Grove': 'grove', 'Cherry Hill': 'cherryhill', 'Windmill': 'windmill', 'Treeline': 'cherryhill', 'Starlight': 'windmill', 'Starlight Stage': 'windmill', 'Mt. Hood': 'paddock', 'Mt. Hood Stage': 'paddock', 'Mountain View': 'paddock', 'Mountain': 'paddock' }, XB = null;   /* Zale Nov 28: Treeline stands in for Cherry Hill, Starlight for the Windmill, Mt Hood (and Mountain View, same spot) for the Paddock; the card keeps the year's own stage name */
   var XOLD = { 'Treeline': 1, 'Starlight': 1, 'Starlight Stage': 1, 'Mt. Hood': 1, 'Mt. Hood Stage': 1, 'Mountain View': 1, 'Mountain': 1 };
+  function xSong(x, nm) {   /* Zale Nov 28: songs only, never a full set; a song title must be there, and a title that is just the act and the stage ("Sturgill Simpson - Woods Stage - Live") is a set */
+    var t = String(x.s || '').trim(); if (!t || /full set/i.test(t)) return false;
+    if (t.toLowerCase().indexOf(nm) === 0) { t = t.slice(nm.length).replace(/^\s*[-–—:|]\s*/, ''); if (!t) return false; }
+    var first = t.split(/\s[-–—]\s|\s*[-–—]\s@/)[0].replace(/^[-–—\s]+/, '');
+    return !!first && !/^(live|stage|session|sessions|@)/i.test(first) && !/(^|\s)(woods|galaxy|lucky|paddock|grove|windmill|treeline|starlight|mt\.? hood|mountain view)\s*(stage|barn)?\s*[-–—@]?\s*(live)?\s*(@\s*pickathon.*)?$/i.test(first) && !/^live\b/i.test(first);
+  }
   function xBands() {   /* Zale Nov 28: any act with a stage video, highest magnitude first (all classes), one pass per place so the row shows performance SPACES, sudoku order, never the same place twice in a row; the Windmill and the Grove are always in (Starlight stands in for the Windmill) */
     if (XB && XB.length) return XB;
     var D = site().data || {}, V = D.videos || [], H = D.hoods || {}, pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
     var PV = D.preview || {}, by = {}, ORD = [];
     pool.filter(function (a) { return a.cat === 'music' && !a.dc && a.line && a.m != null; }).sort(function (a, b) { return (b.m || 0) - (a.m || 0); }).forEach(function (a) {
-      var nm = String(a.n).toLowerCase(), v = V.filter(function (x) { return String(x.y) === String(a.yr) && XVEN[x.vn] && !x.f && !/full set/i.test(x.s || '') && String(x.a || '').toLowerCase().indexOf(nm) === 0; })[0]; if (!v) return;
+      var nm = String(a.n).toLowerCase(), v = V.filter(function (x) { return String(x.y) === String(a.yr) && XVEN[x.vn] && !x.f && String(x.a || '').toLowerCase().indexOf(nm) === 0 && xSong(x, nm); })[0]; if (!v) return;
       var pv = PV[a.n], img = (pv && String(pv.y) === String(a.yr) && pv.i) || a.img || (pv && pv.i) || ''; if (!img) return;
       var hk = XVEN[v.vn], id = String(v.id); (by[hk] = by[hk] || []);
       if (by[hk].filter(function (o) { return o.n === a.n; }).length) return;
