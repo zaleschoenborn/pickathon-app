@@ -780,9 +780,9 @@
   function whatIs(h, has) { var t = ddOf(h) || (Array.isArray(h.d) ? h.d.join(' ') : (h.d || '')), hk = has ? '' : (hookOf(h) || ''); if (!t && !hk) return '';
     var body = !t ? '' : t.length < 260 ? '<p class="pkpl-wt">' + esc(t) + '</p>' : '<div class="pkpl-more"><p>' + esc(t) + '</p><button type="button" class="pkpl-rm" data-pk="rm" aria-expanded="false">Keep reading</button></div>';   /* a short description shows whole */
     return '<div class="pkpl-what"><p class="pkpl-sk">' + esc((M0W.aboutKicker || 'About {place}').replace('{place}', h.n)) + '</p>' + (hk ? '<p class="pkpl-ab1">' + esc(hk) + '</p>' : '') + body + '</div>'; }
-  var NB = [];   /* places hopped through Nearby, for the X */
+  var NB = [], STH = null;   /* places hopped through Nearby, for the X */
   function whatHap(k, h) {   /* Zale, Nov 28 11:37: before the 2027 lineup, no past lineups: the shape of a day here, read from the last posted schedule, naming no acts */
-    var D = data(), A0 = Array.isArray(D.sets) ? D.sets : Object.keys(D.sets || {}).map(function (q) { return D.sets[q]; }), S = A0.filter(function (x) { return x && x.st === k && x.s; });
+    var D = data(), A0 = Array.isArray(D.sets) ? D.sets : Object.keys(D.sets || {}).map(function (q) { return D.sets[q]; }), STH = STH || {}; var stOf = function (st) { if (STH[st] != null) return STH[st]; var sd = (D.stages || {})[st] || (Array.isArray(D.stages) ? D.stages.filter(function (z) { return z.id === st; })[0] : null), hk = sd && (sd.h || sd.hood); if (!hk) { var f = String(st).replace(/-/g, ''); hk = ids().filter(function (q) { return f === q || f.indexOf(q) === 0; })[0] || ''; } STH[st] = hk; return hk; }, S = A0.filter(function (x) { return x && x.s && (x.st === k || stOf(x.st) === k); });   /* stage ids (cherry-hill, lucky-barn, coyote-stage) belong to their neighborhood */
     if (!S.length) return '';
     var yr = S.reduce(function (m, x) { var y = x.s.slice(0, 4); return y > m ? y : m; }, '0'); S = S.filter(function (x) { return x.s.slice(0, 4) === yr; });
     var hr = function (s) { var t = s.slice(11, 16).split(':'), v = +t[0] + (+t[1]) / 60; return v < 5 ? v + 24 : v; };
