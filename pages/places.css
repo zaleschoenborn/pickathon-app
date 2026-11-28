@@ -1219,3 +1219,10 @@ html body.pkpl-wide.pkpl-v2p.pkpl-touch:not(.pkpl-hood) #root#root#root#root#roo
 html body.pkpl-hood.pkpl-wide.pkpl-panel.pkpl-touch #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{top:72px!important}
 /* Nov 28 13:35 (Zale): the neighborhood photo grows as you pull the card up, like the guide */
 html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero,html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-has .pkpl-hero{height:max(260px,calc(var(--pkpl-open,440px) - 150px + max(0px, -1 * var(--pkpl-y,0px))))!important}
+/* Nov 28 13:40 (Zale): the guide's line sits on its cover photo; the cover grows when the sheet is pulled up */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov{height:210px}
+html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map.pkpl-pstall .pkpl-gcov{height:min(380px,46vh)}
+html body.pkpl-v2p.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov{height:240px}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov:after{background:linear-gradient(to top,#12160F 2%,rgba(18,22,15,.72) 40%,rgba(18,22,15,0) 75%)!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gct{right:16px!important;bottom:14px!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcd{display:block;margin-top:8px;font:500 16px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#EFE6D2;max-width:34em}
