@@ -12132,8 +12132,8 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span{font:in
 #root#root#root#root #pkh2 .h2-s7 .h2-pqd{display:none!important}
 #root#root#root#root #pkh2 .h2-s7 .h2-pq{align-items:center}
 #root#root#root #pkh2 .h2-pq{display:grid;max-width:980px;margin:0 auto}
-#root#root#root #pkh2 .h2-pqi{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
-#root#root#root #pkh2 .h2-pqi.is-on{opacity:1;visibility:visible;transition:opacity .6s ease .6s,visibility 0s linear .6s}
+#root#root#root #pkh2 .h2-pqi{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease-in-out,visibility 0s linear 1.4s}
+#root#root#root #pkh2 .h2-pqi.is-on{opacity:1;visibility:visible;transition:opacity 1.4s ease-in-out,visibility 0s}
 #root#root#root #pkh2 .h2-pqi blockquote{margin:0;font:700 clamp(26px,7.2vw,46px)/1.16 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;color:var(--cream);text-wrap:balance}
 #root#root#root #pkh2 .h2-pqi figcaption{margin-top:18px;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D6B54A}
 #root#root#root #pkh2 .h2-pqd{display:flex;justify-content:center;gap:2px;margin-top:18px}
@@ -13056,7 +13056,9 @@ window.pkClimbRank = function (C, dd) {
   var hcI = 0;
   /* press quotes: one at a time, a slow crossfade every 7 s while on screen; a dot jumps to a quote and pauses the turn for one cycle */
   function pqShow(i, user) { var w = root && $('[data-h2="pq"]', root); if (!w) return; var F = w.children, n = F.length; if (!n) return; i = ((i % n) + n) % n; for (var k = 0; k < n; k++) { F[k].classList.toggle('is-on', k === i); if (k === i) F[k].removeAttribute('aria-hidden'); else F[k].setAttribute('aria-hidden', 'true'); } $$('.h2-pqb', root).forEach(function (b, k) { b.classList.toggle('on', k === i); }); w._i = i; if (user) w._hold = Date.now(); }
-  function pqTick() { var w = root && $('[data-h2="pq"]', root); if (!w || document.hidden) return; if (w._hold && Date.now() - w._hold < 12000) return; pqShow((w._i || 0) + 1); }   /* Zale Nov 19 14:33: always auto-plays */
+  /* Zale Nov 28: every quote stays up long enough to read (length-based), then a slow overlapping crossfade; one steady timer chain, never restarted by scrolling */
+  function pqDelay(w) { var f = w && w.children[w._i || 0], t = f ? (f.textContent || '') : ''; return Math.min(13000, Math.max(6500, 3500 + t.length * 65)); }
+  function pqTick() { var w = root && $('[data-h2="pq"]', root); if (!w) return; var wait = 0; if (document.hidden) wait = 1000; else if (w._hold && Date.now() - w._hold < 12000) wait = 1000; else { var r = w.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < 0 || r.top > vh) wait = 1000; } if (!wait) pqShow((w._i || 0) + 1); clearTimeout(root._pqT); root._pqT = setTimeout(pqTick, wait || pqDelay(w)); }
   function hcTick() {
     var box = root && $('[data-h2="hcards"]', root); if (!box || reduced() || document.hidden) return; var mc0 = box.querySelector('.is-mid'); if (mc0 && mc0.matches(':hover')) return;
     var r = box.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < vh * 0.3 || r.top > vh * 0.7) return;
@@ -13629,7 +13631,7 @@ window.pkClimbRank = function (C, dd) {
       root = el; built = D.year + '|' + hoodIds(D).length;
       el.classList.add('pkh2'); el.classList.toggle('h2-simple', SIMPLE); el.innerHTML = skeleton(D);
       try { var HY = window.__pkHomeY; window.__pkHomeY = null; if (HY && window.__pkBackAt && Date.now() - window.__pkBackAt < 2500) { var putY = function () { var m3 = homeSc(el); if (m3) m3.scrollTop = HY.y; }; putY(); setTimeout(putY, 80); setTimeout(putY, 350); } } catch (x) {} guard(el); el._cta = '';
-      if (SIMPLE) { var xp0 = window.__pkXPF || 'Music'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setInterval(pqTick, 5000); /* Zale Nov 21 23:29: people scroll fast, so the quotes restart when they come into view: first change 5 s after arriving, then every 5 s; quick, smooth handoff (Zale Nov 22 06:21) */ (function () { var w = $('[data-h2="pq"]', root); if (!w || !window.IntersectionObserver) return; new IntersectionObserver(function (es) { if (es[0].isIntersecting) { clearInterval(root._pqT); root._pqT = setInterval(pqTick, 5000); } }, { threshold: .5 }).observe(w); })(); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; drawBand(); if (WALL) drawWall();
+      if (SIMPLE) { var xp0 = window.__pkXPF || 'Music'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setTimeout(pqTick, 7000); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; drawBand(); if (WALL) drawWall();
       tucked = true; watchS1(); vars(); heroStart();
     }
     drawCTA();
