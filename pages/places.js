@@ -171,6 +171,7 @@
   function paint() {
     M.raf = 0;
     M.world.style.transform = 'translate3d(' + M.tx + 'px,' + M.ty + 'px,0) scale(' + M.s + ')';
+    var sv0 = M._sv || (M._sv = startView()[0]); M.el.classList.toggle('pkpl-near', M.s > sv0 * 1.9);   /* Zale, Nov 28: amenity icons show only zoomed in (or when searched or picked), like Apple's detail levels */
     if (M.moving) {
       var L = M.laid;
       if (L && Math.abs(L[0] - M.s) < 1e-6) { M.pins.style.transform = 'translate3d(' + (M.tx - L[1]) + 'px,' + (M.ty - L[2]) + 'px,0)'; M.el.classList.remove('pkpl-pinch'); }
@@ -265,7 +266,7 @@
     if (!w || !h) return;
     var rx = Math.round(r.left), ry = Math.round(r.top), dx = M.rx == null ? 0 : rx - M.rx, dy = M.ry == null ? 0 : ry - M.ry; M.rx = rx; M.ry = ry;
     if (w === M.vw && h === M.vh && M.s && !dx && !dy) return;
-    var had = !!M.s; M.vw = w; M.vh = h;
+    var had = !!M.s; M.vw = w; M.vh = h; M._sv = 0;
     if (!had) { home(true); return; }
     apply(M.s, M.tx - dx, M.ty - dy); if (M.raf) { cancelAnimationFrame(M.raf); paint(); }   /* paint in this frame, before the browser shows the new box */   /* Nov 20: the box moved or resized (a page change): keep the map where it sits on screen, so the next move starts from what you see, no jump */
     if (M.cur) frame(M.cur);   /* then glide to the place's framing for the new box */
@@ -360,6 +361,8 @@
     var k = M.cur, L = (!k && M.amen) ? Object.keys(amenHoods()) : (!k && M.xp) ? litSet() : [], d = k ? HH.shapes[k] : L.map(function (h) { return HH.shapes[h]; }).join(' ');
     var grp = curGroup(), dLit = null; if (grp) { d = grp.map(function (h) { return HH.shapes[h]; }).join(' '); dLit = HH.shapes[k]; }   /* Zale, Nov 22: on a neighborhood page the whole experience stays lit; the place you're on gets the stronger outline */
     if (!k && V2 && M.hot && HH.shapes[M.hot]) d = HH.shapes[M.hot];   /* MOCK: the place the pointer is on is lit, everything else dims */
+    var onSet = {}; (k ? [k].concat(grp || []) : L).forEach(function (h) { onSet[h] = 1; }); if (!k && V2 && M.hot) onSet[M.hot] = 1;
+    $$('.pkpl-sh', M.svg).forEach(function (p) { p.classList.toggle('pkpl-on', !!onSet[p.getAttribute('data-h')]); }); M.el.classList.toggle('pkpl-anylit', Object.keys(onSet).length > 0);   /* Zale, Nov 28: every neighborhood calmer at rest; lit ones go back to full color */
     $('.pkpl-veil', M.svg).setAttribute('d', d ? 'M-4000,-4000H' + (W + 4000) + 'V' + (H + 4000) + 'H-4000Z ' + d : '');
     $('.pkpl-lit', M.svg).setAttribute('d', dLit || d);   /* Zale, Nov 22: the place you're on gets the glow; the rest of its experience stays lit but softer */
     var wp = $('.pkpl-was', M.svg); wp.setAttribute('d', grp ? grp.filter(function (h) { return h !== k; }).map(function (h) { return HH.shapes[h]; }).join(' ') : ((!k && M.was && (M.xp || M.amen || (V2 && wide())) && HH.shapes[M.was]) || '')); wp.classList.toggle('pkpl-wcur', !!grp);
