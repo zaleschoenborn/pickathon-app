@@ -97,6 +97,16 @@ ab = os.path.join(R, 'copy_in', 'farm_about.csv')   # Copy Review's "<experience
 if os.path.exists(ab):
     out['_about'] = {}
     for r in csv.DictReader(open(ab, encoding='utf-8')): out['_about'].setdefault('Architecture' if r['experience'] == 'Wonders' else r['experience'], {})[r['place_key']] = r['text']
+# Zale, Nov 28 15:11: the play button sits in the center of the photo, so each music clip photo is framed with the face in the top quarter (checked by eye on phone and desktop frames)
+FACE_Y = {'nathaniel-rateliff-the-night-sweats-2019': 44, 'black-pumas-2018': 24, 'viagra-boys-2019': 18, 'courtney-barnett-2014': 12, 'sierra-hull-2018': 75, 'lido-pimienta-2019': 32, 'sons-of-kemet-2022': 38, 's-g-goodman-2022': 45, 'sampa-the-great-2022': 30, 'fruit-bats-2025': 24, '79rs-gang-2022': 6, 'michael-rault-2022': 8}
+for _e, _d in out.items():
+    if not isinstance(_d, dict): continue
+    for _k, _L in _d.items():
+        if not isinstance(_L, list): continue
+        for _z in _L:
+            if isinstance(_z, dict) and _z.get('v') and '/clip/' in str(_z.get('i', '')):
+                _n = _z['i'].split('/clip/clip-')[-1].rsplit('.', 1)[0]
+                if _n in FACE_Y: _z['p'] = '50%% %d%%' % FACE_Y[_n]
 json.dump(out, open(os.path.join(R, 'cards.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({x: sum(len(v) for v in p.values()) for x, p in out.items() if not x.startswith('_')}, 'missing words:', miss)
 print('no clip:', [(k, c['t']) for k, L in out.get('Music', {}).items() for c in L if not c['v']])
