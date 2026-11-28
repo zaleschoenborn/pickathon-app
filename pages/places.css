@@ -1249,3 +1249,4 @@ html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#roo
 /* Nov 28 14:56 (Zale): a wider desktop panel so the photos feel significant; the play button sits in the clear middle of the photo */
 html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero,html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-has .pkpl-hero{height:min(440px,calc(100vh - 320px))!important}
 html body.pkpl-wide.pkpl-panel #root#root #pkpl-top .pkpl-hero .pkpl-cplay{left:50%;right:auto;width:64px;height:64px;margin:0 0 0 -32px}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov{height:min(440px,calc(100vh - 320px))!important}   /* Nov 28 14:56 (Zale): a guide's cover is as big as a place's photo */
