@@ -1229,3 +1229,19 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 /* Nov 28 14:03: card words fade out and back in with the photo crossfade */
 html body #root #pkpl-top .pkpl-hero .pkpl-chw{transition:opacity .45s ease}
 html body #root #pkpl-top .pkpl-hero .pkpl-chw.pkpl-wfade{opacity:0}
+/* Nov 28 14:27 (Zale): desktop panel, Apple Maps on the web: one solid 420px panel, nothing cut off, grids instead of sideways rows, a taller place photo */
+html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2,html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ps{width:420px!important}
+html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ps{overflow-x:hidden!important;padding:0 20px 20px!important}
+html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2{padding:16px 20px 12px!important;box-sizing:border-box}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-amc{flex-wrap:wrap;overflow:visible;margin:0;padding:0 0 16px}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gds{display:grid!important;grid-template-columns:repeat(3,1fr)!important;overflow:visible;margin:0;padding:0 0 18px}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gd{width:auto!important;height:150px!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn{font-size:17px!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-plr{display:grid!important;grid-template-columns:repeat(5,1fr);gap:12px 6px;overflow:visible;margin:0;padding:0 0 16px}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-plc{width:auto!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov{margin:-16px -20px 0!important;height:230px}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc{height:170px!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc small{-webkit-line-clamp:3!important;font-size:13.5px!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc:hover,html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-plc:hover img{outline:2px solid #D6B54A;outline-offset:2px}
+html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{width:420px!important}
+html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero,html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-has .pkpl-hero{height:min(380px,calc(100vh - 340px))!important}

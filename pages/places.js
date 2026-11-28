@@ -272,6 +272,7 @@
     if (M.cur) frame(M.cur);   /* then glide to the place's framing for the new box */
   }
   function startView() {   /* desktop and sideways tablet: the festival core fills the width (the full farm is a narrow strip); phone: the whole farm */
+    if (PANEL && wide()) { var cP = clear(), bP = union(CORE), sP = Math.min(cP.w / ((bP[2] - bP[0]) * 1.1), cP.h / ((bP[3] - bP[1]) * 0.62)); return [sP, cP.x + cP.w / 2 - (bP[0] + bP[2]) / 2 * sP, cP.y + cP.h / 2 - (bP[1] + bP[3]) / 2 * sP]; }   /* Nov 28: desktop opens on the festival core, big beside the panel; Woods and the Courtyard sit at the edges */   /* Nov 28 (Zale): desktop opens on the whole festival, beside the panel */
     if (v2p()) { var cr0 = clear(), b0 = union(ids().filter(function (q) { return (data().hoods[q].k || 'around') !== 'camp'; })), s0 = M.vw / 1700;   /* round 2: open on the festival, not the campground */ return [s0, -280 * s0, cr0.y + cr0.h / 2 - (b0[1] + b0[3]) / 2 * s0]; }   /* tried starting at the top-most place (Nov 22): the forest camps sit at the top, so it showed more forest; centered stays */   /* Zale, Nov 22 06:35: phone and tablet fill the screen like desktop: the farm's width edge to edge, the core centered in the strip above the sheet */
     if (!wide()) return fitBox([0, 0, W, H], { x: 0, y: 0, w: M.vw, h: M.vh }, 8);
     var b = union(CORE), s = M.vw / 1700;   /* the farm's own width (map units 280-1980) fills the screen */
@@ -279,7 +280,7 @@
   }
   function home(now) { M.cur = ''; lit(); animTo(startView(), now ? 0 : 520); }
   /* the visible part of the map (phone: above the sheet) */
-  function lw() { return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
+  function lw() { if (PANEL) return 420; return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
   function sheetOpen() { var sc = scroller(); return openH(sc ? sc.clientHeight : 600); }   /* the card opens to the phone's scroll area less a map margin at the top (Nov 20, Zale) */
   function openH(vh) { if (V2 && !wide() && vh > 420) return Math.round(vh * 0.52);   /* Zale, Nov 28: a neighborhood opens as a card at half, Apple Maps style, the place lit on the map above; swipe up for the rest */   /* Zale, Nov 25: on a phone a neighborhood opens with the photo from the top (Zale, Nov 25 01:30: no map strip on arrival; pull down for the map); pulling down still shows the map */
     var h = Math.round(vh * 0.6) + (V2 && !wide() && vh > 500 ? 50 : 0); return V2 && !wide() && window.innerWidth < 600 ? Math.max(h, Math.min(272, Math.round(vh * 0.66))) : h; }   /* Zale, Nov 22 evening: short phones still open far enough for the whole photo plus a peek (the hero shrinks to fit, places.css) */   /* Zale, Nov 22: about 50px taller on phone and tablet so prev/next shows above the experience row */   /* open: the sheet covers 60%, the map shows above it (the yesterday default, Zale, Nov 20) */
@@ -307,6 +308,7 @@
   function xpHero(x) { var L0 = xpPlaces(x), pk = x === 'Architecture' ? 'cherryhill' : L0[0], hp = null;
     for (var i = 0; !hp && i < L0.length + 1; i++) { var cand = i === 0 ? pk : L0[i - 1]; if (cand) hp = (x === 'Architecture' ? xpPhotos('Architecture', cand) : (((XM.xp || {})[x] || {})[cand] || []).map(function (z) { return { i: z.f, p: z.p }; }).concat(xpPhotos(x, cand)))[0] || null; }
     return hp; }
+  function psHover() { if (!M || M._psh) return; M._psh = 1; M.el.addEventListener('mouseover', function (e) { if (!wide()) return; var r = e.target.closest && e.target.closest('.pkpl-ps [data-hp], .pkpl-ps [data-xp]'); var k = r && r.getAttribute('data-hp'); if ((k || null) === (M.hot || null)) return; M.hot = k || null; lit(); }); M.el.addEventListener('mouseleave', function () { if (M.hot) { M.hot = null; lit(); } }); }   /* Nov 28 (Zale): on desktop, pointing at a place in the panel lights it on the map */
   function psH() { if (!M || !v2p()) return 0; var st = M.ps == null ? 1 : M.ps, top2 = xbH() + hdH(); if (st === 0) return 0; if (st === 2) { var fbx = $('.pkpl-fb', M.el), full = Math.max(0, M.vh - top2 - (fbx && fbx.offsetParent ? fbx.offsetTop + fbx.offsetHeight + 12 : 0)),   /* Nov 28: tall stops below the round buttons, like Apple Maps */ ps2 = $('.pkpl-ps', M.el), inner = ps2 && ps2.firstElementChild; if (window.innerWidth >= 600 && ps2) { var need = 0; Array.prototype.forEach.call(ps2.children, function (c) { need = Math.max(need, c.offsetTop + c.offsetHeight); }); if (need > 0) return Math.min(full, need + 24); } return full; }   /* Zale, Nov 22: on tablet a short list stops where it ends, the map shows above */
     return Math.max(200, Math.round((M.vh - top2) * 0.5)); }   /* Zale, Nov 28: the half height shows half the screen, map above, like Apple Maps */   /* Zale, Nov 22 06:19: half-open shows the title and summary only; pull up for the neighborhoods */
   function psPlace() {   /* size the sheet and slide the experience row and the handle on top of it */
@@ -354,10 +356,10 @@
   }
   function frame(k, now) {   /* first pick zooms in; another pick while zoomed keeps the zoom and centres */
     var zoomed = M.s > minS() * 1.9 && M.cur && M.cur !== k;
-    var rg = region(); if (wide()) rg = { x: rg.x, y: rg.y + 84, w: rg.w, h: rg.h - 84 };
+    var rg = region(); if (wide() && PANEL) rg = clear(); else if (wide()) rg = { x: rg.x, y: rg.y + 84, w: rg.w, h: rg.h - 84 };   /* Nov 28: on desktop the place sits in the map beside the panel */
     M.free = true;   /* desktop: below the experience row */
     var v = fitBox(box(k), rg, wide() ? 40 : 22, zoomed ? M.s : 0);
-    if (!zoomed) v[0] = Math.min(v[0], wide() ? Math.min(1.5, startView()[0] * 2.2) : 1.7), v = fitBox(box(k), rg, 0, v[0]);   /* close enough to see the place, with its neighbors around it */
+    if (!zoomed) v[0] = Math.min(v[0], wide() ? Math.min(1.5, startView()[0] * (PANEL ? 2.6 : 2.2)) : 1.7), v = fitBox(box(k), rg, 0, v[0]);   /* close enough to see the place, with its neighbors around it */
     if (M.glow && M.cur !== k) glow(''); M.cur = k; lit(); animTo(v, now ? 0 : 560);
   }
   function lit() {
@@ -446,7 +448,7 @@
       var qq2 = $('.pkpl-psq', M.el); if (qq2) { qq2.classList.toggle('pkpl-psq0', !!M.xp); qq2.textContent = M.xp ? '' : (M0W.ask || 'What do you want to do?'); }   /* the question line is dropped: arrival's title asks it, and after a pick the pressed button answers it */
       var fb = $('.pkpl-fb', M.el); if (!fb) { fb = document.createElement('div'); fb.className = 'pkpl-fb'; fb.innerHTML = '<button type="button" class="pkpl-fbb" data-fb="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pkpl-fbr"><button type="button" class="pkpl-fbb" data-fb="listen" aria-label="Listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button></span>'; M.el.appendChild(fb);   /* Zale, Nov 28 09:44: on the phone map the header gives way to round buttons over the map, Apple Maps style: back at upper left, Listen at upper right (the star joins later); the sheet's search is the only search */
         fb.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-fb]'); if (!b) return; var hb = b.getAttribute('data-fb') === 'back' ? document.querySelector('header button[aria-label="Back"]') : document.querySelector('header .pk-lsn-b'); if (hb) hb.click(); else if (b.getAttribute('data-fb') === 'back') go('home'); }); }
-      psPlace(); var xr3 = $('.pkpl-xb', M.el); if (xr3 && !xr3._end) { xr3._end = 1; xr3.addEventListener('scroll', xbEnd, { passive: true }); } setTimeout(xbEnd, 400);
+      psHover(); psPlace(); var xr3 = $('.pkpl-xb', M.el); if (xr3 && !xr3._end) { xr3._end = 1; xr3.addEventListener('scroll', xbEnd, { passive: true }); } setTimeout(xbEnd, 400);
     } else { var ps0 = $('.pkpl-ps', M.el); if (ps0) ps0.style.height = ''; var xb0 = $('.pkpl-xb', M.el); if (xb0) xb0.style.bottom = ''; }
     var ab = $('.pkpl-ab', t);   /* Architecture: what it is and how to build with us (Zale, Nov 19: it's how sponsors find us) */
     if (ab) ab.innerHTML = M.xp === 'Architecture' ? '<p>Every summer we build a small city in the forest. Each neighborhood is designed and built new with architects, students, builders and makers, and when the festival ends the structures move on to permanent homes in the community. Two of our builds have won AIA awards.</p><button type="button" class="pk-cta sec pkpl-abb" data-go="build">Build with Pickathon</button>' : '';
