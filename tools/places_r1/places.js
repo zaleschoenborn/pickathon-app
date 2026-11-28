@@ -280,7 +280,7 @@
   }
   function home(now) { M.cur = ''; lit(); animTo(startView(), now ? 0 : 520); }
   /* the visible part of the map (phone: above the sheet) */
-  function lw() { if (PANEL) return 420; return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
+  function lw() { if (PANEL) return Math.round(Math.max(440, Math.min(560, window.innerWidth * 0.36))); return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
   function sheetOpen() { var sc = scroller(); return openH(sc ? sc.clientHeight : 600); }   /* the card opens to the phone's scroll area less a map margin at the top (Nov 20, Zale) */
   function openH(vh) { if (V2 && !wide() && vh > 420) return Math.round(vh * 0.52);   /* Zale, Nov 28: a neighborhood opens as a card at half, Apple Maps style, the place lit on the map above; swipe up for the rest */   /* Zale, Nov 25: on a phone a neighborhood opens with the photo from the top (Zale, Nov 25 01:30: no map strip on arrival; pull down for the map); pulling down still shows the map */
     var h = Math.round(vh * 0.6) + (V2 && !wide() && vh > 500 ? 50 : 0); return V2 && !wide() && window.innerWidth < 600 ? Math.max(h, Math.min(272, Math.round(vh * 0.66))) : h; }   /* Zale, Nov 22 evening: short phones still open far enough for the whole photo plus a peek (the hero shrinks to fit, places.css) */   /* Zale, Nov 22: about 50px taller on phone and tablet so prev/next shows above the experience row */   /* open: the sheet covers 60%, the map shows above it (the yesterday default, Zale, Nov 20) */
@@ -759,7 +759,7 @@
   function vidU(v) { return v.vm ? 'https://vimeo.com/' + v.vm + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + v.id; }
   function vids(k, XE) {   /* "Watch at <place>": five as a playlist, then a door to all of them */
     var P = vidPool(k, XE || 'Music'); if (!P.L.length) return '';
-    var key = k + '|' + P.x, L = VPK[key] || (VPK[key] = vidPick(P.L, 5)), h = data().hoods[k], nm = h.n;
+    var inCards = {}; cardSet(k, XE).forEach(function (z) { var v = z.c && z.c.v; if (v) inCards[(v.id || v.vm || v) + ''] = 1; }); var key = k + '|' + P.x, L = VPK[key] || (VPK[key] = vidPick(P.L.filter(function (v) { return !inCards[(v.id || v.vm) + '']; }), 5)),   /* Nov 28 (Zale): the videos below never repeat the ones already in the cards above */ h = data().hoods[k], nm = h.n;
     var lab = M0W.vidHead ? M0W.vidHead.replace('{place}', nm) : P.x === 'Music' ? 'Watch at ' + nm : 'Watch ' + P.x.toLowerCase() + ' at ' + nm;   /* Copy owns the heading (xpWords.map.vidHead) */
     return '<section class="pkpl-vids" aria-label="' + esc(lab) + '"><h2 class="pkpl-vh">' + esc(lab) + '</h2><div class="pkpl-vr">' + L.map(function (v, i) {
       var th = v.th || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg');
@@ -823,7 +823,7 @@
     return '<section class="pkpl-also" aria-label="Also at ' + esc(h.n) + '"><h2>Also at ' + esc(h.n) + '</h2><div class="pkpl-at">' + O.map(function (e) {
       return '<button type="button" class="pkpl-ax pkpl-axc" data-pk="xp" data-e="' + esc(e) + '">' + xpIcon(e) + '<b>' + XN(e) + '</b></button>'; }).join('') + '</div></section>';   /* Nov 22: a side note in small chips, same look as the row */
   }
-  function ringPlace(hero) { var pb = hero && $('.pkpl-cplay', hero), w = hero && $('.pkpl-chw', hero); if (!pb || !w || wide() || matchMedia('(orientation:landscape) and (max-height:500px)').matches) { if (pb) pb.style.top = ''; return; } var sp = w.getBoundingClientRect().top - hero.getBoundingClientRect().top; pb.style.marginTop = '0'; pb.style.top = Math.max(10, Math.round(sp / 2 - pb.offsetHeight / 2)) + 'px'; }   /* the play ring sits in the middle of the photo above the words, never on them */
+  function ringPlace(hero) { var pb = hero && $('.pkpl-cplay', hero), w = hero && $('.pkpl-chw', hero); if (!pb || !w || (wide() && !PANEL) || matchMedia('(orientation:landscape) and (max-height:500px)').matches) { if (pb) pb.style.top = ''; return; } var sp = w.getBoundingClientRect().top - hero.getBoundingClientRect().top; pb.style.marginTop = '0'; pb.style.top = Math.max(10, Math.round(sp / 2 - pb.offsetHeight / 2)) + 'px'; }   /* the play ring sits in the middle of the photo above the words, never on them */
   function cardHi(z) { var c = z.c, k = top().h, H = (data().hoods || {})[k]; return '<p class="pkpl-ck">' + (H ? '<span class="pkpl-cpl"><img src="' + esc(emb(k)) + '" alt="">' + esc(H.n) + '</span><span class="pkpl-cdot" aria-hidden="true">\u00b7</span>' : '') + '<span class="pkpl-cxp">' + xpIcon(z.e) + XN(z.e) + '</span></p><h2 class="pkpl-ct">' + esc(c.t) + (c.y ? '<span class="pkpl-cy">' + esc(c.y) + '</span>' : '') + '</h2>' + (c.b ? '<p class="pkpl-cb">' + esc(c.b) + '</p>' : ''); }
   function heroArm(el) {
     clearTimeout(TOP.timer); var hero = $('.pkpl-hero', el); if (!hero) return; hero._cs = el._cs || null; if (hero._cs) { TOP.i = el._c0 || 0; ringPlace(hero); setTimeout(function () { ringPlace(hero); }, 300); var f0 = $$('img', hero).filter(function (x) { return x.parentNode === hero; })[TOP.i]; if (f0) heroReady(f0).then(function (ok) { if (ok && f0.isConnected) { f0.classList.add('top'); requestAnimationFrame(function () { f0.classList.add('on'); }); } }); if (hero._cs.length < 2 || calm()) { cxRun(hero); return; } hero._loop = function step() { clearTimeout(TOP.timer); TOP.timer = setTimeout(function () { if (!hero.isConnected) return; if (document.hidden || hero._hold) { step(); return; } heroShow(hero, (TOP.i + 1) % hero._cs.length); step(); }, HERO_MS); }; hero._loop(); return; }   /* Zale, Nov 28 14:03: the cards turn by themselves (every 6.5 s, 1.5 s crossfade, words travel with the photo); one-card places rotate extra photos of that moment instead */   /* cards never turn by themselves (Zale, Nov 24: like Home's picker); swipe, dots or arrows */
@@ -895,7 +895,7 @@
     document.body.classList.toggle('pkpl-hood', !!isle && t.r === 'hood');
     if (isle && t.r === 'hood' && M) { var xr7 = $('.pkpl-xb', M.el); if (xr7) xr7.style.bottom = ''; }   /* the map sheet lifts the row; on a neighborhood page it goes back to just above the nav */
     document.body.classList.toggle('pkpl-wide', !!isle && wide());
-    document.body.classList.toggle('pkpl-panel', !!isle && wide() && PANEL);
+    document.body.classList.toggle('pkpl-panel', !!isle && wide() && PANEL); if (PANEL) document.documentElement.style.setProperty('--pkpl-pw', lw() + 'px');
     document.body.classList.toggle('pkpl-touch', !!isle && wide() && PANEL && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches));   /* Nov 28: a sideways tablet gets the phone's round buttons, no header or tabs */
     if (!isle) { lastHood = ''; return; }
     if (!data()) return;
