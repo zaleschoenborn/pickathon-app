@@ -1125,9 +1125,11 @@ for _f in sorted(_gl.glob(ROOT + 'stories/stories_[0-9]*_draft*.csv')):
 # first (returns, then b16_21, b22_25, b26_30); they carry intro and story only, so sets and line stay from the year file.
 def _rorder(f):  # r103: oldest batch first so a newer file always wins; single-act and voice-pass files come last
     b = os.path.basename(f)
+    _m = _re.match(r'stories_changes_journey(\d*)_', b)  # r112: journey files (copy_review-129/-130/-132) sit last, journey < journey2 < journey3 < journey4, so the newest wins
+    if _m: return (50, int(_m.group(1) or 1), b)
     for i, t in enumerate(('_gapfile', '_b16_21', '_b22_25', '_b26_30', '_b31_35_', '_b31_35a', 'late_gapfiles', 'otis_taylor', 'shakey_graves', 'heft_returns', 'voice_pass')):
-        if t in b: return (i + 1, b)
-    return (0, b)
+        if t in b: return (i + 1, 0, b)
+    return (0, 0, b)
 _NCHG = 0
 for _f in sorted([x for x in _gl.glob(ROOT + 'stories/stories_changes_*.csv') if '_v3_' not in x], key=_rorder):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
@@ -1324,7 +1326,8 @@ def art_page(slug, ap, pid=None):
         _kk, _st = _STORIES_ALT[(_salt(_slug(name)), yr)]; _STORY_USED.add((_kk, yr))
     # r88 (Zale, Nov 24 07:46): the photo carries who they were THAT year: the story's opening line, else the card line
     # r110 (Zale Nov 24 22:44; copy_review-119): the photo line is Copy Review's hero line, else its card line, else nothing; never the intro or a piece of the story
-    _line = _HERO.get((_slug(name), yr)) or _HERO.get((_salt(_slug(name)), yr)) or _rline(name, yr, k) or ''
+    # r112 (Zale Nov 28 15:17; copy_review-135): the photo carries the ARTIST LINE only (artist_reel_<year>_*.csv, loaded into _ARL); hero line and card line are retired. INTERIM copy: reloads from the files on every build.
+    _line = _ARL.get((_k0(name), yr)) or _ARL.get((_k0(_salt(_slug(name))), yr)) or ''
     _gt = gp_n(name, GSHORT.get(g, g)) if (gp_n(name) or g) else ''
     _sl = [{'i': img(f_[0], 780), 'pos': f_[1], 'n': name, 'k': KLAB.get(k, ''), 'g': _gt, 'l': _line, 'clip': _ysongs[0][0] if _ysongs else ''} for f_ in _fr]
     _segs = ''.join('<i data-slide="%d"%s><b></b></i>' % (n_, ' class="on"' if n_ == 0 else '') for n_ in range(len(_sl))) if len(_sl) > 1 else ''
