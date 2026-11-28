@@ -562,17 +562,23 @@
   }
   var XVEN = { 'Woods': 'woods', 'Woods Stage': 'woods', 'Galaxy Barn': 'galaxy', 'Lucky Barn': 'lucky', 'Paddock': 'paddock', 'Paddock Stage': 'paddock', 'Grove': 'grove', 'Cherry Hill': 'cherryhill', 'Windmill': 'windmill', 'Treeline': 'cherryhill', 'Starlight': 'windmill', 'Starlight Stage': 'windmill', 'Mt. Hood': 'paddock', 'Mt. Hood Stage': 'paddock', 'Mountain View': 'paddock', 'Mountain': 'paddock' }, XB = null;   /* Zale Nov 28: Treeline stands in for Cherry Hill, Starlight for the Windmill, Mt Hood (and Mountain View, same spot) for the Paddock; the card keeps the year's own stage name */
   var XOLD = { 'Treeline': 1, 'Starlight': 1, 'Starlight Stage': 1, 'Mt. Hood': 1, 'Mt. Hood Stage': 1, 'Mountain View': 1, 'Mountain': 1 };
-  function xBands() {   /* ranked Discoveries that have a video from a neighborhood stage that same year */
+  function xBands() {   /* Zale Nov 28: any act with a stage video, highest magnitude first (all classes), one pass per place so the row shows performance SPACES, sudoku order, never the same place twice in a row; the Windmill and the Grove are always in (Starlight stands in for the Windmill) */
     if (XB && XB.length) return XB;
-    var D = site().data || {}, V = D.videos || [], H = D.hoods || {}, out = [];
-    discoveries().forEach(function (a) {
-      if (out.length >= 12) return;
-      var nm = String(a.n).toLowerCase(), v = V.filter(function (x) { return String(x.y) === String(a.y) && XVEN[x.vn] && !x.f && !/full set/i.test(x.s || '') && String(x.a || '').toLowerCase().indexOf(nm) === 0; })[0];   /* single songs only, never a full set (rulebook) */
-      if (!v) return; var hk = XVEN[v.vn], id = String(v.id); if (out.filter(function (o) { return o.hk === hk; }).length >= 3) return;
-      out.push({ n: a.n, y: String(a.y), line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.y]) || a.line, img: a.img, hk: hk, place: XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
+    var D = site().data || {}, V = D.videos || [], H = D.hoods || {}, pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
+    var PV = D.preview || {}, by = {}, ORD = [];
+    pool.filter(function (a) { return a.cat === 'music' && !a.dc && a.line && a.m != null; }).sort(function (a, b) { return (b.m || 0) - (a.m || 0); }).forEach(function (a) {
+      var nm = String(a.n).toLowerCase(), v = V.filter(function (x) { return String(x.y) === String(a.yr) && XVEN[x.vn] && !x.f && !/full set/i.test(x.s || '') && String(x.a || '').toLowerCase().indexOf(nm) === 0; })[0]; if (!v) return;
+      var pv = PV[a.n], img = (pv && String(pv.y) === String(a.yr) && pv.i) || a.img || (pv && pv.i) || ''; if (!img) return;
+      var hk = XVEN[v.vn], id = String(v.id); (by[hk] = by[hk] || []);
+      if (by[hk].filter(function (o) { return o.n === a.n; }).length) return;
+      by[hk].push({ n: a.n, y: String(a.yr), m: a.m, line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.yr]) || shortLine(a.line), img: img, hk: hk, place: XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
     });
-    var ord = [], rest = out.slice(); while (rest.length) { var last = ord.length ? ord[ord.length - 1].hk : '', k = 0; for (var j = 0; j < rest.length; j++) { if (rest[j].hk !== last) { k = j; break; } } ord.push(rest.splice(k, 1)[0]); }
-    XB = ord; return ord;   /* rank order, max 3 per neighborhood, never the same neighborhood twice in a row (Zale, Nov 24) */
+    var hks = Object.keys(by).sort(function (a, b) { return by[b][0].m - by[a][0].m; }), pass = 0, out = [], last = '';
+    while (out.length < 12 && pass < 4) {   /* each pass takes the next-best act from every place; the Windmill and Grove ride along even when their best is lower */
+      var round = hks.filter(function (k) { return by[k][pass]; }).map(function (k) { return by[k][pass]; });
+      while (round.length && out.length < 12) { var k = 0; for (var j = 0; j < round.length; j++) { if (round[j].hk !== last) { k = j; break; } } last = round[k].hk; out.push(round.splice(k, 1)[0]); }
+      pass++; }
+    XB = out; return out;
   }
   function xWonder(k) {   /* that neighborhood's latest build: title, year, the story in a line or two */
     var h = ((site().data || {}).hoods || {})[k] || {}, pb = (h.pb || []).slice().sort(function (a, b) { return +b.y - +a.y; })[0], by = h.by || {}, yk = Object.keys(by).sort().pop();
