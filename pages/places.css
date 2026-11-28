@@ -1085,3 +1085,30 @@ html body.pkpl-wide #root #pkpl-top .pkpl-hero .pkpl-chi .pkpl-q[data-to="soon"]
 html body.pkpl-wide #root #pkpl-top .pkpl-dots i{width:6px;height:6px;opacity:.75}
 /* Nov 25 02:25 (Zale): portrait tablet gets the phone's look: the photo runs nearly to the bottom, name bar and experience row around it */
 @media (min-width:600px){html body.pkpl-v2p:not(.pkpl-wide) #root #pkpl-top .pkpl-hero,html body.pkpl-v2p:not(.pkpl-wide) #root #pkpl-top.pkpl-has .pkpl-hero,html body.pkpl-v2p:not(.pkpl-wide) #root #pkpl-top .pkpl-has .pkpl-hero{height:max(220px,calc(var(--pkpl-open,444px) - 58px - 14px))!important}}
+/* Nov 28 (Zale): the phone map works like Apple Maps. No bottom tabs on The Farm (the header's back arrow is the way out); the sheet rests small, half or tall and holds search, then Places, then Guides */
+html body.pkpl-on:not(.pkpl-wide) nav[aria-label="App"]{display:none!important}
+html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root #pkpl .pkpl-xb,html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root #pkpl .pkpl-psq,html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root #pkpl .pkpl-tools{display:none!important}
+html body.pkpl-v2p #root #pkpl .pkpl-psht{padding:0 16px 10px}
+html body.pkpl-v2p #root #pkpl .pkpl-srch{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:12px;background:#232A1F;border:1px solid #3A4331;color:#B9B3A3;font:500 17px/1.2 inherit;text-align:left;cursor:pointer}
+html body.pkpl-v2p #root #pkpl .pkpl-srch svg{width:20px;height:20px;flex:none;fill:none;stroke:#EFE6D2;stroke-width:2;stroke-linecap:round}
+html body.pkpl-v2p #root #pkpl .pkpl-gh2{display:flex;align-items:center;gap:12px;min-height:46px}
+html body.pkpl-v2p #root #pkpl .pkpl-gh2 .pkpl-ght{flex:1;display:flex;flex-direction:column;min-width:0}
+html body.pkpl-v2p #root #pkpl .pkpl-gh2 .pkpl-ght b{font-size:21px;line-height:1.15;color:#EFE6D2}
+html body.pkpl-v2p #root #pkpl .pkpl-gh2 .pkpl-ght small{font-size:14px;color:#D6B54A;letter-spacing:.04em}
+html body.pkpl-v2p #root #pkpl .pkpl-gx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2A3125;display:grid;place-items:center;cursor:pointer}
+html body.pkpl-v2p #root #pkpl .pkpl-gx svg{width:18px;height:18px;fill:none;stroke:#EFE6D2;stroke-width:2.4;stroke-linecap:round}
+html body.pkpl-v2p #root #pkpl .pkpl-ps{padding-bottom:env(safe-area-inset-bottom,0px)}
+html body.pkpl-v2p #root #pkpl .pkpl-ps>.pkpl-gh:first-child{margin-top:4px}
+html body.pkpl-v2p #root #pkpl .pkpl-plr{display:flex;gap:14px;overflow-x:auto;padding:2px 16px 8px;margin:0 -16px;scroll-padding-inline:16px;scrollbar-width:none;scroll-snap-type:x proximity}
+html body.pkpl-v2p #root #pkpl .pkpl-plr::-webkit-scrollbar{display:none}
+html body.pkpl-v2p #root #pkpl .pkpl-plc{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:#EFE6D2;cursor:pointer;scroll-snap-align:start}
+html body.pkpl-v2p #root #pkpl .pkpl-plc img{width:60px;height:60px;border-radius:50%;background:#EFE6D2;padding:8px;box-sizing:border-box;object-fit:contain}
+html body.pkpl-v2p #root #pkpl .pkpl-plc span{font-size:13px;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body.pkpl-v2p #root #pkpl .pkpl-gds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+html body.pkpl-v2p #root #pkpl .pkpl-gd{position:relative;height:108px;border-radius:14px;overflow:hidden;border:0;padding:0;background:#232A1F;cursor:pointer;text-align:left}
+html body.pkpl-v2p #root #pkpl .pkpl-gd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body.pkpl-v2p #root #pkpl .pkpl-gd::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,15,10,.85) 0%,rgba(12,15,10,.1) 60%)}
+html body.pkpl-v2p #root #pkpl .pkpl-gdn{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;color:#EFE6D2}
+html body.pkpl-v2p #root #pkpl .pkpl-gdn i{display:grid;place-items:center;width:22px;height:22px;font-style:normal}
+html body.pkpl-v2p #root #pkpl .pkpl-gdn i svg{width:20px;height:20px}
+@media (min-width:600px){html body.pkpl-v2p #root #pkpl .pkpl-gds{grid-template-columns:repeat(3,1fr)}html body.pkpl-v2p #root #pkpl .pkpl-gd{height:132px}}
