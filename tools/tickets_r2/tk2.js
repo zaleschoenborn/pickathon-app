@@ -562,6 +562,7 @@
   }
   var XVEN = { 'Woods': 'woods', 'Woods Stage': 'woods', 'Galaxy Barn': 'galaxy', 'Lucky Barn': 'lucky', 'Paddock': 'paddock', 'Paddock Stage': 'paddock', 'Grove': 'grove', 'Cherry Hill': 'cherryhill', 'Windmill': 'windmill', 'Treeline': 'cherryhill', 'Starlight': 'windmill', 'Starlight Stage': 'windmill', 'Mt. Hood': 'paddock', 'Mt. Hood Stage': 'paddock', 'Mountain View': 'paddock', 'Mountain': 'paddock' }, XB = null;   /* Zale Nov 28: Treeline stands in for Cherry Hill, Starlight for the Windmill, Mt Hood (and Mountain View, same spot) for the Paddock; the card keeps the year's own stage name */
   var XOLD = { 'Treeline': 1, 'Starlight': 1, 'Starlight Stage': 1, 'Mt. Hood': 1, 'Mt. Hood Stage': 1, 'Mountain View': 1, 'Mountain': 1 };
+  var XLEN = {'qoPfB2FH1YE': 288, 'biPHQZ4Jxzw': 247, '0w5Y-ivIp8c': 657, 'x-ySVWeCggg': 372, 'Uvq55CxtMIE': 151, 'jTjc9Z0SzDU': 347, 'tQmZaxper00': 238, 'LfQp8XIpL84': 393, 'FtybLbS8Qho': 176, 'SYz6NyGn9_U': 240, 'ShQFhKPfqqk': 264, 'JHY5jO3xBag': 381, 'jr_Tqq6uncQ': 372, 'uPOnE3kmALE': 298, 'vm114593547': 421};   /* clip lengths in seconds, read in Zale's browser Nov 28; a song is under 8 minutes (480 s), longer is a set or a jam. Clips not listed pass on the title rule. Video Catalog should supply a length for every clip */
   function xSong(x, nm) {   /* Zale Nov 28: songs only, never a full set; a song title must be there, and a title that is just the act and the stage ("Sturgill Simpson - Woods Stage - Live") is a set */
     var t = String(x.s || '').trim(); if (!t || /full set/i.test(t)) return false;
     if (t.toLowerCase().indexOf(nm) === 0) { t = t.slice(nm.length).replace(/^\s*[-–—:|]\s*/, ''); if (!t) return false; }
@@ -573,7 +574,7 @@
     var D = site().data || {}, V = D.videos || [], H = D.hoods || {}, pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
     var PV = D.preview || {}, by = {}, cands = [], best = {};
     pool.filter(function (a) { return a.cat === 'music' && !a.dc && a.line && a.m != null; }).sort(function (a, b) { return (b.m || 0) - (a.m || 0); }).forEach(function (a) {
-      var nm = String(a.n).toLowerCase(), yrs = [].concat(a.years || [], a.yr).map(String), v = V.filter(function (x) { return yrs.indexOf(String(x.y)) >= 0 && XVEN[x.vn] && !x.f && String(x.a || '').toLowerCase().indexOf(nm) === 0 && xSong(x, nm); }).sort(function (p, q) { return +p.y - +q.y; })[0]; if (!v) return;
+      var nm = String(a.n).toLowerCase(), yrs = [].concat(a.years || [], a.yr).map(String), v = V.filter(function (x) { return yrs.indexOf(String(x.y)) >= 0 && XVEN[x.vn] && !x.f && String(x.a || '').toLowerCase().indexOf(nm) === 0 && !(XLEN[x.id] > 480) && xSong(x, nm); }).sort(function (p, q) { return +p.y - +q.y; })[0]; if (!v) return;
       var pv = PV[a.n], img = (pv && String(pv.y) === String(a.yr) && pv.i) || a.img || (pv && pv.i) || ''; if (!img) return;
       var hk = XVEN[v.vn], id = String(v.id);
       cands.push({ n: a.n, y: String(v.y), m: a.m, line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.yr]) || shortLine(a.line), img: img, hk: hk, place: XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
