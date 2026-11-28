@@ -571,14 +571,15 @@
   function xBands() {   /* Zale Nov 28: any act with a stage video, highest magnitude first (all classes), one pass per place so the row shows performance SPACES, sudoku order, never the same place twice in a row; the Windmill and the Grove are always in (Starlight stands in for the Windmill) */
     if (XB && XB.length) return XB;
     var D = site().data || {}, V = D.videos || [], H = D.hoods || {}, pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
-    var PV = D.preview || {}, by = {}, ORD = [];
+    var PV = D.preview || {}, by = {}, cands = [], best = {};
     pool.filter(function (a) { return a.cat === 'music' && !a.dc && a.line && a.m != null; }).sort(function (a, b) { return (b.m || 0) - (a.m || 0); }).forEach(function (a) {
-      var nm = String(a.n).toLowerCase(), v = V.filter(function (x) { return String(x.y) === String(a.yr) && XVEN[x.vn] && !x.f && String(x.a || '').toLowerCase().indexOf(nm) === 0 && xSong(x, nm); })[0]; if (!v) return;
+      var nm = String(a.n).toLowerCase(), yrs = [].concat(a.years || [], a.yr).map(String), v = V.filter(function (x) { return yrs.indexOf(String(x.y)) >= 0 && XVEN[x.vn] && !x.f && String(x.a || '').toLowerCase().indexOf(nm) === 0 && xSong(x, nm); }).sort(function (p, q) { return +p.y - +q.y; })[0]; if (!v) return;
       var pv = PV[a.n], img = (pv && String(pv.y) === String(a.yr) && pv.i) || a.img || (pv && pv.i) || ''; if (!img) return;
-      var hk = XVEN[v.vn], id = String(v.id); (by[hk] = by[hk] || []);
-      if (by[hk].filter(function (o) { return o.n === a.n; }).length) return;
-      by[hk].push({ n: a.n, y: String(a.yr), m: a.m, line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.yr]) || shortLine(a.line), img: img, hk: hk, place: XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
+      var hk = XVEN[v.vn], id = String(v.id);
+      cands.push({ n: a.n, y: String(v.y), m: a.m, line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.yr]) || shortLine(a.line), img: img, hk: hk, place: XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
     });
+    cands.forEach(function (c) { var b = best[c.n]; if (!b) best[c.n] = { first: c, m: c.m }; else { if (c.m > b.m) b.m = c.m; if (+c.y < +b.first.y) b.first = c; } });   /* Zale Nov 28: an act ranks by its highest magnitude in any year, and its card plays its FIRST song video (War on Drugs 2014 is fine) */
+    Object.keys(best).map(function (n) { var c = best[n].first; c.m = best[n].m; return c; }).sort(function (a, b) { return b.m - a.m; }).forEach(function (c) { (by[c.hk] = by[c.hk] || []).push(c); });
     var hks = Object.keys(by).sort(function (a, b) { return by[b][0].m - by[a][0].m; }), pass = 0, out = [], last = '';
     while (out.length < 12 && pass < 4) {   /* each pass takes the next-best act from every place; the Windmill and Grove ride along even when their best is lower */
       var round = hks.filter(function (k) { return by[k][pass]; }).map(function (k) { return by[k][pass]; });
