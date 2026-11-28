@@ -560,30 +560,32 @@
         out.push({ k: k, n: h.n || (pl && pl.n) || k, img: src, pos: ph ? ph[1] : pos, title: c[0], blurb: c[1] }); }); });
     return out;
   }
-  var XVEN = { 'Woods': 'woods', 'Woods Stage': 'woods', 'Galaxy Barn': 'galaxy', 'Lucky Barn': 'lucky', 'Paddock': 'paddock', 'Paddock Stage': 'paddock', 'Grove': 'grove', 'Cherry Hill': 'cherryhill', 'Windmill': 'windmill', 'Treeline': 'cherryhill', 'Starlight': 'windmill', 'Starlight Stage': 'windmill', 'Mt. Hood': 'paddock', 'Mt. Hood Stage': 'paddock', 'Mountain View': 'paddock', 'Mountain': 'paddock' }, XB = null;   /* Zale Nov 28: Treeline stands in for Cherry Hill, Starlight for the Windmill, Mt Hood (and Mountain View, same spot) for the Paddock; the card keeps the year's own stage name */
+  var XVEN = { 'Woods': 'woods', 'Woods Stage': 'woods', 'Galaxy Barn': 'galaxy', 'Lucky Barn': 'lucky', 'Paddock': 'paddock', 'Paddock Stage': 'paddock', 'Grove': 'grove', 'Cherry Hill': 'cherryhill', 'Windmill': 'windmill', 'Treeline': 'cherryhill', 'Starlight': 'windmill', 'Starlight Stage': 'windmill', 'Mt. Hood': 'paddock', 'Mt. Hood Stage': 'paddock', 'Mountain View': 'paddock', 'Mountain': 'paddock' }, XB = null, XSES = {'Old Growth': 1, 'Old Growth Sessions': 1, 'Slab': 1, 'Slab Sessions': 1, 'Edge': 1, 'Edge Sessions': 1, 'Pumphouse': 1, 'Pumphouse Sessions': 1, 'On The Farm': 1, 'On The Farm Sessions': 1, 'Luna': 1, 'Logging Road': 1, 'Natural Beardy': 1};   /* Zale Nov 28: a session series counts as one more place (labelled with its own name) when an act has no stage video; a stage video always wins */
+  Object.keys(XSES).forEach(function (k) { XVEN[k] = 'sessions'; });   /* Zale Nov 28: Treeline stands in for Cherry Hill, Starlight for the Windmill, Mt Hood (and Mountain View, same spot) for the Paddock; the card keeps the year's own stage name */
   var XOLD = { 'Treeline': 1, 'Starlight': 1, 'Starlight Stage': 1, 'Mt. Hood': 1, 'Mt. Hood Stage': 1, 'Mountain View': 1, 'Mountain': 1 };
   var XLEN = {'qoPfB2FH1YE': 288, 'biPHQZ4Jxzw': 247, '0w5Y-ivIp8c': 657, 'x-ySVWeCggg': 372, 'Uvq55CxtMIE': 151, 'jTjc9Z0SzDU': 347, 'tQmZaxper00': 238, 'LfQp8XIpL84': 393, 'FtybLbS8Qho': 176, 'SYz6NyGn9_U': 240, 'ShQFhKPfqqk': 264, 'JHY5jO3xBag': 381, 'jr_Tqq6uncQ': 372, 'uPOnE3kmALE': 298, 'vm114593547': 421};   /* clip lengths in seconds, read in Zale's browser Nov 28; a song is under 8 minutes (480 s), longer is a set or a jam. Clips not listed pass on the title rule. Video Catalog should supply a length for every clip */
   function xSong(x, nm) {   /* Zale Nov 28: songs only, never a full set; a song title must be there, and a title that is just the act and the stage ("Sturgill Simpson - Woods Stage - Live") is a set */
     var t = String(x.s || '').trim(); if (!t || /full set/i.test(t)) return false;
-    if (t.toLowerCase().indexOf(nm) === 0) { t = t.slice(nm.length).replace(/^\s*[-–—:|]\s*/, ''); if (!t) return false; }
+    if (xFold(t).indexOf(nm) === 0) { t = t.slice(nm.length).replace(/^\s*[-–—:|]\s*/, ''); if (!t) return false; }
     var first = t.split(/\s[-–—]\s|\s*[-–—]\s@/)[0].replace(/^[-–—\s]+/, '');
     return !!first && !/^(live|stage|session|sessions|@)/i.test(first) && !/(^|\s)(woods|galaxy|lucky|paddock|grove|windmill|treeline|starlight|mt\.? hood|mountain view)\s*(stage|barn)?\s*[-–—@]?\s*(live)?\s*(@\s*pickathon.*)?$/i.test(first) && !/^live\b/i.test(first);
   }
+  function xFold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }   /* Marías = Marias */
   function xBands() {   /* Zale Nov 28: any act with a stage video, highest magnitude first (all classes), one pass per place so the row shows performance SPACES, sudoku order, never the same place twice in a row; the Windmill and the Grove are always in (Starlight stands in for the Windmill) */
     if (XB && XB.length) return XB;
     var D = site().data || {}, V = D.videos || [], H = D.hoods || {}, pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
     var PV = D.preview || {}, by = {}, cands = [], best = {};
     pool.filter(function (a) { return a.cat === 'music' && !a.dc && a.line && a.m != null; }).sort(function (a, b) { return (b.m || 0) - (a.m || 0); }).forEach(function (a) {
-      var nm = String(a.n).toLowerCase(), yrs = [].concat(a.years || [], a.yr).map(String), v = V.filter(function (x) { return yrs.indexOf(String(x.y)) >= 0 && XVEN[x.vn] && !x.f && String(x.a || '').toLowerCase().indexOf(nm) === 0 && !(XLEN[x.id] > 480) && xSong(x, nm); }).sort(function (p, q) { return +p.y - +q.y; })[0]; if (!v) return;
+      var nm = xFold(a.n), yrs = [].concat(a.years || [], a.yr).map(String), v = V.filter(function (x) { return yrs.indexOf(String(x.y)) >= 0 && XVEN[x.vn] && !x.f && xFold(x.a).indexOf(nm) === 0 && !(XLEN[x.id] > 480) && xSong(x, nm); }).sort(function (p, q) { return (XSES[p.vn] ? 1 : 0) - (XSES[q.vn] ? 1 : 0) || +p.y - +q.y; })[0]; if (!v) return;
       var pv = PV[a.n], img = (pv && String(pv.y) === String(a.yr) && pv.i) || a.img || (pv && pv.i) || ''; if (!img) return;
-      var hk = XVEN[v.vn], id = String(v.id);
-      cands.push({ n: a.n, y: String(v.y), m: a.m, line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.yr]) || shortLine(a.line), img: img, hk: hk, place: XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
+      var hk = XSES[v.vn] ? 's-' + v.vn.replace(/ Sessions$/, '') : XVEN[v.vn], id = String(v.id);
+      cands.push({ n: a.n, y: String(v.y), m: a.m, line: (typeof XML !== 'undefined' && XML[a.n + '|' + a.yr]) || shortLine(a.line), img: img, hk: hk, ik: XSES[v.vn] ? '' : hk, place: XSES[v.vn] ? v.vn.replace(/ Sessions$/, '') : XOLD[v.vn] ? v.vn.replace(/ Stage$/, '') : ((H[hk] && H[hk].n) || v.vn), vu: /^vm\d+$/.test(id) ? 'https://vimeo.com/' + id.slice(2) + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + id });
     });
     cands.forEach(function (c) { var b = best[c.n]; if (!b) best[c.n] = { first: c, m: c.m }; else { if (c.m > b.m) b.m = c.m; if (+c.y < +b.first.y) b.first = c; } });   /* Zale Nov 28: an act ranks by its highest magnitude in any year, and its card plays its FIRST song video (War on Drugs 2014 is fine) */
     Object.keys(best).map(function (n) { var c = best[n].first; c.m = best[n].m; return c; }).sort(function (a, b) { return b.m - a.m; }).forEach(function (c) { (by[c.hk] = by[c.hk] || []).push(c); });
     var hks = Object.keys(by).sort(function (a, b) { return by[b][0].m - by[a][0].m; }), pass = 0, out = [], last = '';
     while (out.length < 12 && pass < 4) {   /* each pass takes the next-best act from every place; the Windmill and Grove ride along even when their best is lower */
-      var round = hks.filter(function (k) { return by[k][pass]; }).map(function (k) { return by[k][pass]; });
+      var ses = 0, round = hks.filter(function (k) { if (!by[k][pass]) return false; if (k.indexOf('s-') !== 0) return true; return pass === 0 && ++ses <= 3; }).map(function (k) { return by[k][pass]; });   /* stages first; sessions add at most three cards, one pass */
       while (round.length && out.length < 12) { var k = 0; for (var j = 0; j < round.length; j++) { if (round[j].hk !== last) { k = j; break; } } last = round[k].hk; out.push(round.splice(k, 1)[0]); }
       pass++; }
     XB = out; return out;
@@ -631,7 +633,7 @@
         '<span class="tk-x-where">' + (hk ? '<img src="ic2/' + esc(hk) + '.png" alt="">' : '') + esc(place) + '</span>' + (play ? RING : '') +
         '<span class="tk-x-low">' + (title ? '<span class="tk-x-n tk-d">' + esc(title) + (yr ? '<span class="tk-x-y2">' + esc(yr) + '</span>' : '') + '</span>' : '') + (blurb ? '<span class="tk-x-l">' + esc(blurb) + '</span>' : '') + '</span></button>' + (sk ? '<button type="button" class="tk-x-star" data-act="x-star" data-i="' + i + '" aria-pressed="' + !!(window.__pkXS && window.__pkXS.has(sk)) + '" aria-label="Star ' + esc(title) + ' at ' + esc(place) + '">' + XSTAR + '</button>' : '') + '</li>';
     };
-    if (t === 'Music') { L = xBands(); cards = L.map(function (a, i) { return card('x-play', i, a.img, '', a.hk, a.place, a.y, a.n, a.line, true, 'Watch ' + a.n + ' at ' + a.place + ', Pickathon ' + a.y); }).join(''); }
+    if (t === 'Music') { L = xBands(); cards = L.map(function (a, i) { return card('x-play', i, a.img, '', a.ik, a.place, a.y, a.n, a.line, true, 'Watch ' + a.n + ' at ' + a.place + ', Pickathon ' + a.y); }).join(''); }
     else if (XCT[t]) { L = xCards(t); cards = L.map(function (c, i) { return card('x-tour', i, c.img, c.pos, c.k, c.n, '', c.title, c.blurb, false, c.title + ' at ' + c.n, xKey(XCUR, c)); }).join(''); }
       else { L = xPlaces(t); cards = L.map(function (p, i) { var cw = t === 'Architecture' && XWD[p.k], w = cw ? { t: cw[0], y: '', d: cw[1] } : (t === 'Architecture' ? xWonder(p.k) : null); if (w && !cw) w = { t: w.t, y: '', d: w.d }; var tt = null; return card('x-tour', i, p.img, p.pos, p.k, p.n, w ? w.y : '', w ? w.t : (tt ? tt[0] : ''), w ? (cw ? w.d : ((XPBH.Architecture || {})[p.k] || w.d)) : (tt ? tt[1] : p.line), false, 'Photo tour of ' + p.n); }).join(''); }
     var tk = xTicket(t), line = XSET[t] ? '' : (XD[t] || '');
