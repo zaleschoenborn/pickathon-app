@@ -1270,3 +1270,12 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Nov 28 (Zale: the Farm must work in a normal phone browser tab, like Apple Maps): while the Farm is up the page itself never moves. No pull-to-refresh, no rubber-band, no scroll chaining from the sheet or the map to the page (Chrome on Android, Safari 16+ on iPhone). The sheet and the map keep their own scrolling and touch-action. */
 html:has(body.pkpl-on),body.pkpl-on{overscroll-behavior:none}
 body.pkpl-on:not(.pkpl-wide) #root{overscroll-behavior:none;-webkit-touch-callout:none}
+/* Nov 28 (Zale 16:40): in a browser tab the upper left stays empty (the browser has Back); a round Pickathon logo shows there only when the Farm is where the visit started. The installed app keeps the round back arrow */
+html body #root #pkpl .pkpl-fbr{margin-left:auto}
+html body #root#root#root #pkpl .pkpl-fb .pkpl-fbh{display:none!important}
+html body #root#root#root #pkpl .pkpl-fb.pkpl-fb-tab [data-fb="back"]{display:none!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-tab.pkpl-fb-first button.pkpl-fbh{display:grid!important;width:auto!important;padding:0 14px!important;border-radius:22px!important}
+html body #root #pkpl .pkpl-fbh img{display:block;height:24px;width:auto}
+/* Nov 28: "Architecture" is back on the guide covers (design_home-71); a name longer than nine letters steps down so it fits the card whole, never cut */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn.pkpl-gdl{font-size:15px!important;letter-spacing:0!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn.pkpl-gdl{font-size:14px!important}
