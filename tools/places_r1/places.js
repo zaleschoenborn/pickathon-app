@@ -1025,9 +1025,9 @@
     var b = e.target.closest ? e.target.closest('[data-pk]') : null; if (!b || !b.closest('#pkpl-top')) return;
     var a = b.getAttribute('data-pk');
     if (a === 'step') { var ce0 = cardEl(); KEEPFOLD = !wide() && !!(ce0 && ce0.classList.contains('pkpl-folded')); FROM = null; if (TOP.xp && TOP.xp !== 'Architecture' && M) M.xp = TOP.xp; go('hood', { h: b.getAttribute('data-to') }, top().r === 'hood'); return; }   /* the arrows keep the experience: next Wellness place, and so on */
-    if (a === 'close') { var S1 = site().stack || [], pv = S1[S1.length - 2], to = NB.length ? NB[NB.length - 1] : '', ap = app();
-      if (pv && ap && ap.back && (to ? (pv.r === 'hood' && pv.h === to) : pv.r === 'hoods')) { if (to) NB.pop(); ap.back(); return; }   /* test r1 M1: the X is a step back, not a new step, so Back after it leaves instead of reopening the place */
-      if (NB.length) go('hood', { h: NB.pop() }, true); else { NB = []; go('hoods', null, true); } return; }   /* Zale, Nov 28: the X steps back one layer: the place you hopped from, else the guide or the main sheet */
+    if (a === 'close') { var S1 = site().stack || [], pv = S1[S1.length - 2], ap = app();   /* test r3: the X decides from the route stack: one step back when the entry under the place is another place or the Farm, else the Farm replaces the place (a place opened straight from Home or a shared link) */
+      if (pv && ap && ap.back && (pv.r === 'hood' || pv.r === 'hoods')) { if (NB.length) NB.pop(); ap.back(); return; }
+      NB = []; go('hoods', null, true); return; }
     if (a === 'near') { NB.push(top().h); go('hood', { h: b.getAttribute('data-to') }); return; }
     if (a === 'cplay') { var el9 = document.getElementById('pkpl-top'), z9 = el9 && el9._cs && el9._cs[TOP.i]; if (z9 && z9.c.v && window.__pkPlayVid) window.__pkPlayVid(z9.c.v, z9.c.t + ' \u00b7 Pickathon ' + z9.c.y); return; }
     if (a === 'tosched') { var sc9 = document.querySelector('#pkpl-top .pkpl-soon, #pkpl-top .pkpl-sc'); if (sc9) sc9.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return; }
