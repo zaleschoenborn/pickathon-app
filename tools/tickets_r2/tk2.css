@@ -1054,6 +1054,7 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 .tk-gscrim .tk-cart .tk-cart-undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:rgba(214,181,74,.14);font-size:15px;color:#F5EFE2}
 .tk-gscrim .tk-cart .tk-cart-undo .tk-tlink{min-height:44px;font-weight:800}
 .tk2.tk2-home .tk-e-wb{margin-left:0!important;margin-right:0!important}
+#tk2 .tk-e-wb .tk-e-vet-b{grid-template-columns:1fr}
 .tk2 .tk-g-edits .tk-tlink{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
 .tk2 .tk-t-stp button{width:44px;height:44px}
 .tk2 .tk-g-sub,.tk2 .tk-g-r p span,.tk2 .tk-g-stepn{color:rgba(245,239,226,.82)}
