@@ -1309,6 +1309,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Round 3: a guide's neighborhood cards grow to fit their whole line, never cut with "..." (photo fills the card, words sit at the bottom) */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc{height:auto!important;min-height:170px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc > img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc > span{position:relative!important;inset:auto!important;display:block!important;padding-top:70px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc > span{position:relative!important;inset:auto!important;display:block!important;padding:70px 10px 10px 12px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc small{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;overflow:visible!important}
+/* Round 4: the photo dots are a position indicator, not tap targets (too many to fit at 44px); the arrows and a swipe move the photos */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-dots{pointer-events:none!important}
 
