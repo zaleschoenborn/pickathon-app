@@ -950,6 +950,8 @@ html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}ht
 .tk-gscrim .tk-cart .tk-cart-n{font-weight:700;line-height:1.3}
 .tk-gscrim .tk-cart .tk-cart-rm{grid-column:1;justify-self:start;min-height:44px;margin:-8px 0 -10px -2px;padding:0 2px;background:none;border:0;color:#F2C94C;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tk-gscrim .tk-cart .tk-cart-x .tk-g-stp{grid-column:1 / -1;justify-self:start}
+.tk-gscrim .tk-cart .tk-cart-r>.tk-num{justify-self:end;text-align:right}
+.tk-gscrim .tk-cart .tk-cart-ppl{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:8px}.tk-gscrim .tk-cart .tk-cart-ppl b{font-size:15px;min-width:5.5em;text-align:center}.tk-gscrim .tk-cart .tk-cart-ppl button{min-width:44px;min-height:44px}
 .tk-gscrim .tk-cart .tk-cart-note{font-size:14px;color:rgba(245,239,226,.75)}
 .tk-gscrim .tk-g-edits span{color:rgba(245,239,226,.75);margin-right:auto}
 .tk-gscrim .tk-g-edits{align-items:center;flex-wrap:wrap}
@@ -1052,11 +1054,14 @@ html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}ht
 .tk-gscrim .tk-g-stepn,.tk-gscrim .tk-g-ftot span,.tk-gscrim small,.tk-gscrim .tk-g-k,.tk-gscrim .tk-g-edits button{font-size:14px!important}
 .tk-gscrim .tk-g-x span,.tk-gscrim [data-g="step"]~span,.tk-gscrim .tk-g-xs span{font-size:14px!important}
 .tk-gscrim .tk-g-edits button{min-height:44px;min-width:44px}
+.tk-gscrim .tk-g-where{margin:4px 0 14px}.tk-gscrim .tk-g-where a{display:inline-flex;align-items:center;min-height:44px;color:#F2CF62;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tk-gscrim .tk-g-pwr{margin:4px 0 0}.tk-gscrim .tk-g-pwr .tk-g-chip{min-height:44px;font-size:15px}
 .tk-gscrim .tk-cart .tk-cart-note .tk-tlink{min-height:44px;display:inline-flex;align-items:center}
 .tk2 .tk-g-thatw{margin:6px 0 0;font-size:16px;color:#F5EFE2}
 .tk-gscrim .tk-cart .tk-cart-undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:rgba(214,181,74,.14);font-size:15px;color:#F5EFE2}
 .tk-gscrim .tk-cart .tk-cart-undo .tk-tlink{min-height:44px;font-weight:800}
 .tk2.tk2-home .tk-e-wb{margin-left:0!important;margin-right:0!important}
+.tk2.tk2-home .tk-e3-in{display:block!important;grid-template-columns:none!important}   /* visitor panel: no hidden photo column squeezing the picker at 1025-1199px */
 #tk2 .tk-e-wb .tk-e-vet-b{grid-template-columns:1fr}
 #root .tk2.tk2-home .tk-e-vet{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}   /* review r2: the card's edges line up with the day picker */
 .tk2 .tk-g-edits .tk-tlink{min-height:44px;display:inline-flex;align-items:center;font-size:14px}

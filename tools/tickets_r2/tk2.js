@@ -268,13 +268,14 @@
   }
   /* Cart (Design: Home, Nov 28; Zale: "it's really hard to cancel out tickets in your order"): every line can come out.
      Pass groups get Remove; camping and parking/shuttle get Remove; extras get a count. Tent camping shows as a note, not a $0 line. */
+  var PRIOR = (function () { try { var o = JSON.parse(window.localStorage.getItem(LS) || 'null'); return !!(o && o.pass); } catch (e) { return false; } })();   /* an order that was already saved when the page opened says "Welcome back"; one started on this visit says "Your order" (visitor panel) */
   var UNDO = null, UNDO_T = 0;   /* the last Remove, for 8 seconds */
   function gAmt(s) { return Math.round(lines(s).reduce(function (a, l) { var u = l.q ? l.amt / l.q : l.amt; return a + (l.q || 1) * WF(u); }, 0) * 100) / 100; }
   function cartHTML(t) {
     var G = groups(S), h = '', rmb = function (g, v, i, what) { return '<button type="button" class="tk-cart-rm" data-g="' + g + '"' + (v ? ' data-v="' + v + '"' : '') + (i !== undefined ? ' data-i="' + i + '"' : '') + ' aria-label="Remove ' + esc(what) + '">Remove</button>'; };
     var row = function (label, amt, ctl) { return '<li class="tk-cart-r"><span class="tk-cart-n">' + label + '</span><span class="tk-num">' + amt + '</span>' + (ctl || '') + '</li>'; };
     var ord = G.map(function (g, i) { return i; }); if (ord.length > 1) ord.unshift(ord.pop());   /* the pass being built (the main one) first, then the ones added */
-    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g))); });
+    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g)) + (g.adult + (g.teen || 0) + (g.kid || 0) > 0 ? '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-i="' + i + '" data-d="-1" aria-label="One less ' + (g.pass === 'pat' ? 'person' : 'adult') + ', ' + esc(gshort(g)) + '"' + (g.adult <= 1 ? ' disabled' : '') + '>−</button><b aria-live="polite">' + g.adult + ' ' + (g.pass === 'pat' ? (g.adult === 1 ? 'person' : 'people') : (g.adult === 1 ? 'adult' : 'adults')) + '</b><button type="button" data-g="gadj" data-i="' + i + '" data-d="1" aria-label="One more ' + (g.pass === 'pat' ? 'person' : 'adult') + ', ' + esc(gshort(g)) + '">+</button></span>' : '')); });   /* visitor panel: drop one friend without removing the whole group */
     var wkOn = G.some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; });
     var gp = { pass: {}, camp: {}, go: {} }; G.forEach(function (g) { gp.pass[gkey(g)] = 1; });
     var campIds = {}, goIds = { shuttle: 1, bike: 1 }; Object.keys(SLEEPN).forEach(function (k) { campIds[k] = 1; }); Object.keys(PWR).forEach(function (k) { campIds[PWR[k]] = 1; }); parkIds(S).forEach(function (k) { if (k) goIds[k] = 1; });
@@ -690,7 +691,7 @@
   function vetHTML() {
     var t = totals(S);
     /* Welcome back (Design: Home, Nov 28; Zale: "when you come back and you have tickets remaining, remember that"): what is in the order, Finish, Start over */
-    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">Welcome back</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-g-btn" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';
+    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">' + (PRIOR ? 'Welcome back' : 'Your order') + '</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-g-btn" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';
   }
   /* Nov 15 late, Zale: experts see every option at once. A tap on a pass tile goes to "who's coming" with that pass chosen; a tap on an add-on goes to its step. */
   /* Nov 22 draft "Pick what you want": the expert route is one plain list, every item a row with − n +. Counts are read from the order
@@ -1370,9 +1371,11 @@
         if (vOpen && vMin.length) {
           var row = function (id, title, sub) { return radio('sleep', id, S.sleep === id, title, sub, off(id) ? 'Sold out' : money(PS(id)), '', off(id)); };
           var camp1 = function (label, rows) { var open = rows.filter(function (r) { return !off(r[0]); }), so = rows.filter(function (r) { return off(r[0]); }); return '<p class="tk-g-k tk-g-k2">' + label + '</p><div class="tk-g-rads">' + open.concat(so).map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</div>'; };
-          h += camp1('Willow Camp · Meadow and shade', [['wcar', 'Car', 'Covers your car. It stays parked all weekend, no coming and going'], ['wvan', 'Camper van', PWR.wvan && !off(PWR.wvan) ? '16–26 ft · power ' + money(PS(PWR.wvan)) : '16–26 ft'], ['wrv', 'RV', PWR.wrv && !off(PWR.wrv) ? '26–35 ft · power ' + money(PS(PWR.wrv)) : '26–35 ft']]) +
-            camp1('South Camp · Across from the gate', [['scar', 'Car', 'Power included'], ['svan', 'Camper van', 'Power included'], ['srv', 'RV', 'Power included']]);
-          if (PWR[S.sleep] && !off(PWR[S.sleep])) h += '<div class="tk-g-chips"><button type="button" class="tk-g-chip" data-g="pwr" aria-pressed="' + (S.pwr ? 'true' : 'false') + '">Add power · ' + money(PS(PWR[S.sleep])) + '</button></div>';
+          /* visitor panel: each camp says where it is, and Willow's power choice sits under Willow with a clear added state */
+          var where = function (k) { var hh = '#/hood/' + k; try { if (window.pkRoute && window.pkRoute.hashOf) { var x = window.pkRoute.hashOf({ r: 'hood', h: k }); if (x && x.length > 7) hh = x; } } catch (e) {} return '<p class="tk-g-links tk-g-where"><a href="' + hh + '" target="_blank" rel="noopener">Where it is on the farm →</a></p>'; };
+          var pwrRow = PWR[S.sleep] && !off(PWR[S.sleep]) ? '<div class="tk-g-chips tk-g-pwr"><button type="button" class="tk-g-chip" data-g="pwr" aria-pressed="' + (S.pwr ? 'true' : 'false') + '">' + (S.pwr ? '✓ Power added to your Willow site · ' + money(PS(PWR[S.sleep])) + ' · Remove' : 'Add power to your Willow site · ' + money(PS(PWR[S.sleep]))) + '</button></div>' : '';
+          h += camp1('Willow Camp · Meadow and shade', [['wcar', 'Car', 'Covers your car. It stays parked all weekend, no coming and going'], ['wvan', 'Camper van', PWR.wvan && !off(PWR.wvan) ? '16–26 ft · power is an add-on, ' + money(PS(PWR.wvan)) : '16–26 ft'], ['wrv', 'RV', PWR.wrv && !off(PWR.wrv) ? '26–35 ft · power is an add-on, ' + money(PS(PWR.wrv)) : '26–35 ft']]) + pwrRow + where('willowcamp') +
+            camp1('South Camp · Across from the gate', [['scar', 'Car', 'Power included'], ['svan', 'Camper van', 'Power included'], ['srv', 'RV', 'Power included']]) + where('southcamp');
           h += '<p class="tk-g-links"><button type="button" class="tk-tlink" data-g="sleep" data-v="tent">' + (none ? 'Never mind' : 'Back to a tent in the woods') + '</button></p>';
         }
       }
@@ -1419,6 +1422,7 @@
       if (a === 'another') { var cur = cleanG(S), ks = (S.more || []).slice(); if (gok(cur)) ks.push(cur); GS.keep = ks.slice(0, 5); GS.on = {}; GS.pat = false; GS.adult = 1; GS.teen = 0; GS.kid = 0; GS.step = 'days'; gDraw(true); return; }
       if (a === 'same') { if (GS.same === false) { GS.same = true; gApply(); } else { GS.same = false; gPeople(); gApplySplit(); } gDraw(); return; }
       if (a === 'pd') { var pp = gPeople()[+b.getAttribute('data-i')]; if (pp) { pp.on[d] = !pp.on[d]; gApplySplit(); } gDraw(); return; }
+      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), GM = (S.more || []).slice(); if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], { adult: Math.max(1, Math.min(12, (GM[gi].adult || 1) + gd)) }); S.more = GM; } else S.adult = Math.max(1, Math.min(12, (S.adult || 1) + gd)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); return; }
       if (a === 'undo' && UNDO) { S = clean(UNDO.s); UNDO = null; save(); update(); var su = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = su === 'days' ? 'order' : su; gDraw(true); live('Put back.'); return; }
       if (a === 'rmg' || a === 'rm') { UNDO = { s: JSON.parse(JSON.stringify(S)), what: b.getAttribute('aria-label').replace(/^Remove /, ''), t: Date.now() }; clearTimeout(UNDO_T); UNDO_T = setTimeout(function () { UNDO = null; if (GS && GS.step === 'order' && document.querySelector('.tk-cart-undo')) gDraw(); }, 8000); }
       if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
