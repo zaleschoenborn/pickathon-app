@@ -5085,6 +5085,13 @@ class Component extends DCLogic {
     // Why Pickathon is retired (home_flow.md "Off Home"; Zale, Nov 9): its route lands on Home at the bands
     if (r === 'why') { r = 'home'; extra = undefined; setTimeout(function () { try { var b = document.getElementById('pk-nh-bands'); if (b) b.scrollIntoView({ block: 'start' }); } catch (e) {} }, 450); }
     if (r !== 'why') { this.state.whyLu = false; }
+    /* Home + Tickets merge (Zale Nov 28): every Get tickets lands on Home step 3 (the day picker) for a visitor with no order in progress.
+       Stays on Tickets: a started order, Next on step 3 (window.__pkTixKeep), the expert deep links #/tickets/<x>, and a passed extra. */
+    if (r === 'tickets' && !extra && !window.__pkTixKeep && !/^#\/?tickets\//.test(window.location.hash || '') && (this.state.season || 'off') !== 'fest') {
+      var ord0 = ''; try { ord0 = window.localStorage.getItem('pk27order') || ''; } catch (e) {}
+      if (!/"at":\d/.test(ord0)) { r = 'home'; window.__pkWantStep3 = Date.now(); }
+    }
+
     if (r === 'why' || r === 'home' || r === 'map') this._seed = 0;
     if (r !== 'lineup') { this._pickLead = null; if (r !== 'home') this._featLead = null; }
     if (r === 'hoods') { try { sessionStorage.removeItem('pkmap.view'); sessionStorage.removeItem('pkmap.frame'); } catch (e) {} }
@@ -5118,7 +5125,8 @@ class Component extends DCLogic {
   announce() { var self = this; setTimeout(function () { try { var h = document.querySelector('#root h1, main h1'); var t = h ? (h.textContent || '').trim() : ''; document.title = (t ? t.slice(0, 60) + ' · ' : '') + 'Pickathon'; if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } catch (e) {} }, 80); }
   back(fromPop) { this._navT = Date.now(); try { if (!fromPop && history.state && history.state.pk > 1) { this._skipPop = 1; history.back(); } } catch (e) {} var s = this.state.stack.slice(0, -1); if (!s.length) { var e0 = this.state.stack[this.state.stack.length - 1] || {}, ey = String(e0.y || e0._tm || this.state.tmY || '').slice(0, 4);   /* Round 3.5: a page opened from a shared link has a header ‹ that goes up one level */
       s = [e0.r === 'act' ? (/^\d{4}$/.test(ey) && +ey < 2027 ? { r: 'past', y: ey, tm: ey } : { r: 'lineup' }) : e0.r === 'artist' || e0.r === 'past' ? { r: 'lineup' } : e0.r === 'hood' ? { r: 'hoods' } : e0.r === 'mine' && e0.y ? { r: 'mine' } : e0.r === 'story' ? { r: 'stories' } : { r: 'home' }]; } var y = s[s.length - 1].sy || 0; var pe = s[s.length - 1], tm = pe.tm || ''; this.state.tmY = tm; if (pe.r === 'past' && pe.y) this.state.pastY = pe.y; if (pe.r === 'lineup') { this.state.luArch = !!pe.arch; this.state.luYear = pe.arch || ''; }   /* C1: Back lands on the same year page and archive group */ if (pe.r === 'hood') this.state.hoodYear = ''; try { window.__pkTM = { y: tm, r: pe.r, ex: pe }; } catch (e) {} if (!fromPop && window.pkRoute && !this._skipPop) window.pkRoute.push(this, s, true); this.setState({ stack: s }); this.toTop(y); this.announce(); try { var wb = window.__pkWallBack; if (wb && s.length === wb.n && s[s.length - 1].r === wb.r) { window.__pkWallBack = null; window.__pkWallUse = true; setTimeout(function () { try { if (window.pkYearWall && !window.pkYearWall.isOpen()) window.pkYearWall.open(); } catch (e) {} }, 380); } } catch (e) {} }
-  reset(r) { try { window.__pkApp = this; if (r !== 'past') { this.state.tmY = ''; window.__pkTM = { y: '', r: r, ex: {} }; } } catch (e) {}   /* Nov 25 (Zale): a tab tap sets the page context too, or the header year picker never appeared after tapping Lineup */ if (r !== 'why') { this.state.whyLu = false; } if (r === 'why' || r === 'home' || r === 'map') this._seed = 0; try { sessionStorage.removeItem('pkmap.view'); sessionStorage.removeItem('pkmap.focus'); sessionStorage.removeItem('pkmap.frame'); } catch (e) {} if (r === 'past') { } else if (r === 'lineup') { this.state.luArch = false; this.state.luYear = ''; } var upd = { stack: [{ r: r }], menu: false }; if (r === 'lineup') upd.genre = ''; if (window.pkRoute) window.pkRoute.push(this, upd.stack, false);   /* C1: a tab is a page with its own address */ if (r === 'stories') { upd.q = ''; upd.sType = 'all'; upd.sYear = 'all'; } if (r === 'search') upd.gq = ''; this.setState(upd); this.toTop(0); this.announce(); }
+  reset(r) { if (r === 'tickets' && !window.__pkTixKeep && (this.state.season || 'off') !== 'fest') { var ord1 = ''; try { ord1 = window.localStorage.getItem('pk27order') || ''; } catch (e) {} if (!/"at":\d/.test(ord1)) { r = 'home'; window.__pkWantStep3 = Date.now(); } }   /* Home + Tickets merge (Nov 28): the Tickets tab lands on Home step 3 until an order is started */
+  try { window.__pkApp = this; if (r !== 'past') { this.state.tmY = ''; window.__pkTM = { y: '', r: r, ex: {} }; } } catch (e) {}   /* Nov 25 (Zale): a tab tap sets the page context too, or the header year picker never appeared after tapping Lineup */ if (r !== 'why') { this.state.whyLu = false; } if (r === 'why' || r === 'home' || r === 'map') this._seed = 0; try { sessionStorage.removeItem('pkmap.view'); sessionStorage.removeItem('pkmap.focus'); sessionStorage.removeItem('pkmap.frame'); } catch (e) {} if (r === 'past') { } else if (r === 'lineup') { this.state.luArch = false; this.state.luYear = ''; } var upd = { stack: [{ r: r }], menu: false }; if (r === 'lineup') upd.genre = ''; if (window.pkRoute) window.pkRoute.push(this, upd.stack, false);   /* C1: a tab is a page with its own address */ if (r === 'stories') { upd.q = ''; upd.sType = 'all'; upd.sYear = 'all'; } if (r === 'search') upd.gq = ''; this.setState(upd); this.toTop(0); this.announce(); }
   geoFix(lat, lon, acc, label) {
     var G = { x: [11611.81532332261, 462.9174741056556, 1401385.7107008402], y: [203.07351227143127, -12880.842630820463, 610258.8797750177] };
     var x = G.x[0] * lon + G.x[1] * lat + G.x[2], y = G.y[0] * lon + G.y[1] * lat + G.y[2];
@@ -12140,6 +12148,13 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span{font:in
 #root#root#root #pkh2 .h2-pqb{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;cursor:pointer}
 #root#root#root #pkh2 .h2-pqb i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(242,237,227,.35)}
 #root#root#root #pkh2 .h2-pqb.on i{background:#D6B54A}
+/* Home step 3 (Nov 28, Home + Tickets merge): the Tickets day picker lives in #tk2 inside Home; show only its first step */
+#root#root#root #pkh2 .tk2-home>*:not(#tk-entry){display:none!important}
+#root#root#root #pkh2 .tk2-home{display:block;padding:0;margin:0}
+#root#root#root #pkh2 .tk2-home .tk-e3-hook,#root#root#root #pkh2 .tk2-home .tk-e3-know,#root#root#root #pkh2 .tk2-home .tk-e3-more,#root#root#root #pkh2 .tk2-home .tk-e-days>h1{display:none!important}
+#root#root#root #pkh2 .tk2-home .tk-e3-in,#root#root#root #pkh2 .tk2-home .tk-e3-buy,#root#root#root #pkh2 .tk2-home #tk-entry{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none}
+#root#root#root #pkh2 .h2-s6{padding-top:0}
+#root#root#root #pkh2 .h2-s6l{margin:0 0 14px;color:var(--cream)}
 #root#root#root #pkh2 .h2-s4x{position:relative;display:block;padding:0!important;min-height:min(92svh,780px);overflow:hidden;background:#141210}
 #root#root#root #pkh2 .h2-s4x .h2-s4bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 72%;filter:brightness(.7)}
 #root#root#root #pkh2 .h2-s4x::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,11,.1) 0%,rgba(14,12,11,.3) 35%,rgba(14,12,11,.9) 100%);pointer-events:none}
@@ -12811,7 +12826,9 @@ window.pkClimbRank = function (C, dd) {
     }
     return null;
   }
-  function doTix(t) { if (!t) return; if (t.act === 'remind') remindSheet(); else go(t.go); }
+  function doTix(t) { if (!t) return; if (t.act === 'remind') remindSheet(); else if (!toStep3()) go(t.go); }
+  /* Zale Nov 28: Home and Tickets are one page; every Get tickets lands on step 3 (the day picker). */
+  function toStep3() { var e = document.getElementById('h2-h4'); if (!e || !document.getElementById('pkh2')) return false; try { e.closest('.h2-bt').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { e.scrollIntoView(); } return true; }
 
   /* ---------- Remind me: one field, in place, on every page (sheet from the Tickets kit) ---------- */
   function remind(v) {   // one sign-up path for the whole site: the app's own handler (email to the Mailchimp list), same as Tickets
@@ -12947,11 +12964,12 @@ window.pkClimbRank = function (C, dd) {
       '</div><div class="h2-pqd" role="group" aria-label="Press quotes">' + PQ.map(function (q, i) { return '<button type="button" class="h2-pqb' + (i ? '' : ' on') + '" data-h2="pqgo" data-i="' + i + '" aria-label="Quote ' + (i + 1) + ': ' + esc(q.o) + '"><i></i></button>'; }).join('') + '</div></section>' : '';
     /* 5 COME (Zale Nov 19 00:17): one full photo section, everything on the photo, phone too. What people want now: the 2027 lineup and tickets.
        The price card left Home (it lives on Tickets and the 2027 page); Plan your trip and the photo tour stay as two quiet links. */
-    h += '<section class="h2-s h2-s4 h2-s4x" aria-labelledby="h2-h4"><img class="h2-s4bg" src="' + ACT + '" alt="" width="1600" height="1067" loading="lazy" decoding="async"><div class="h2-s4o">' +
-      '<p class="h2-s4k">' + DATES.replace(/, \d{4}$/, '') + ' · Happy Valley, Oregon</p><h2 class="h2-d h2-sec pkp-head" id="h2-h4">In the woods. Come.</h2>' +
-      '<dl class="h2-s4l"><div><dt>The ' + YEAR + ' lineup</dt><dd>' + (preDrop() ? homeW('lineupSoon') : 'It’s out. Meet your new favorite band.') + '</dd></div><div><dt>Tickets</dt><dd data-h2="tixln"></dd></div></dl>' +
-      '<div class="h2-s4b"><span data-h2="cta4"></span></div>' +
-      '<p class="h2-s4q"><button type="button" data-h2="lu27">The ' + YEAR + ' lineup<span aria-hidden="true"> →</span></button><button type="button" data-h2="plan">Plan your trip<span aria-hidden="true"> →</span></button><button type="button" data-h2="xpbuild">Build with us<span aria-hidden="true"> →</span></button></p></div></section>';
+    /* 3 COME (Zale Nov 28, Home + Tickets merge): the closing photo block is gone. Step 3 is Tickets' first step (the day picker), drawn by pk-tk2 into #tk2
+       (a Home-hosted mount; CSS shows only #tk-entry). Every Get tickets on Home scrolls here; Next hands off to the Tickets page with the days filled in. */
+    h += '<div class="h2-bt h2-bt-s3 h2-bt-s6"><p class="h2-btn" aria-hidden="true">3</p><h2 class="h2-bth" id="h2-h4">Come this August</h2></div>' +
+      '<section class="h2-s h2-s6" aria-labelledby="h2-h4"><p class="h2-btl h2-s6l">' + DATES.replace(/, \d{4}$/, '') + ' \u00b7 Happy Valley, Oregon</p>' +
+      '<div id="tk2" class="tk2 tk2-home" data-pk-own="1"></div>' +
+      '<p class="h2-s4q h2-s6q"><button type="button" data-h2="lu27">The ' + YEAR + ' lineup<span aria-hidden="true"> \u2192</span></button><button type="button" data-h2="plan">Plan your trip<span aria-hidden="true"> \u2192</span></button><button type="button" data-h2="xpbuild">Build with us<span aria-hidden="true"> \u2192</span></button></p></section>';
     /* 2 CONCEPT (Round 3 E1/E2, Zale approved the blend Nov 11): one Discovery at a time, the fact first. The photo and the gold pill play
        the video; the words open the archive at that artist; Another discovery walks the ranking; See all opens the archive. */
     /* 2 CONCEPT (Zale Nov 12 ~08:20): a carousel again, as build 5174, in today's ranking (magnitude_dec). Card: the photo full-bleed with the
@@ -13668,10 +13686,12 @@ window.pkClimbRank = function (C, dd) {
       root = el; built = D.year + '|' + hoodIds(D).length;
       el.classList.add('pkh2'); el.classList.toggle('h2-simple', SIMPLE); el.innerHTML = skeleton(D);
       try { var HY = window.__pkHomeY; window.__pkHomeY = null; if (HY && window.__pkBackAt && Date.now() - window.__pkBackAt < 2500) { var putY = function () { var m3 = homeSc(el); if (m3) m3.scrollTop = HY.y; }; putY(); setTimeout(putY, 80); setTimeout(putY, 350); } } catch (x) {} guard(el); el._cta = '';
+      try { if (window.__pkTk2) window.__pkTk2.refresh(); window.sessionStorage.removeItem('pk27where'); } catch (x) {}   /* step 3 hosts the Tickets day picker (#tk2); Home is not 'where' for a reload */
       if (SIMPLE) { var xp0 = '__mix'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setTimeout(pqTick, 7000); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; drawBand(); if (WALL) drawWall();
       tucked = true; watchS1(); vars(); heroStart();
     }
     drawCTA();
+    if (window.__pkWantStep3 && Date.now() - window.__pkWantStep3 < 4000) { window.__pkWantStep3 = 0; setTimeout(toStep3, 250); setTimeout(toStep3, 900); }
   }
   /* Zale Nov 20: a tap on a Summer camp card or icon opens that neighborhood's page; closing it returns to Summer camp */
   function xpCount(A) { var n = A.filter(function (k) { return k !== 'trails'; }).length, t = A.indexOf('trails') >= 0; return n + (n === 1 ? ' neighborhood' : ' neighborhoods') + (t ? ' + the trails' : ''); }
@@ -13685,6 +13705,8 @@ window.pkClimbRank = function (C, dd) {
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('button,[data-h2]') : null; if (!b) return;
     if (b.hasAttribute('data-h2tix')) { e.preventDefault(); doTix(tix()); return; }
+    /* step 3 hand-off (Zale Nov 28): Next on Home's day picker saves the days (pk-tk2 does that on this same click) and opens the Tickets page at "who's coming" */
+    if (b.id === 'tk-e-next' && b.closest('.tk2-home')) { setTimeout(function () { window.__pkTixKeep = 1; go('tickets'); window.__pkTixKeep = 0; }, 30); return; }
     if (!root || !root.contains(b)) return;
     var cov = e.target.closest ? e.target.closest('article[data-h="__hero"]') : null;
     if (cov && root.contains(cov)) { var onIc = root.querySelector('[data-h2="xpto"].on'); if (onIc) { homeOpenHood(onIc.getAttribute('data-xh')); return; } }
