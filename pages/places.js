@@ -307,6 +307,7 @@
   }
   function home(now) { M.cur = ''; lit(); animTo(startView(), now ? 0 : 520); }
   /* the visible part of the map (phone: above the sheet) */
+  function setY(el, y) { el.style.setProperty('--pkpl-y', y + 'px'); document.documentElement.style.setProperty('--pkpl-y', y + 'px'); }   /* r10: shared by the sheet drag and settleSheet (it was only inside sheetDrag, so a Nearby tap with the sheet pulled tall threw) */
   var SAFE_EL = null;
   function safe() { if (!SAFE_EL) { SAFE_EL = document.createElement('div'); SAFE_EL.setAttribute('aria-hidden', 'true'); SAFE_EL.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.appendChild(SAFE_EL); } var c = getComputedStyle(SAFE_EL); return { l: parseFloat(c.paddingLeft) || 0, r: parseFloat(c.paddingRight) || 0 }; }   /* r8: the notch and home-bar insets on a sideways phone, so framing keeps places clear of them */
   function lw() { if (PANEL) return Math.round(Math.max(440, Math.min(560, window.innerWidth * 0.36))); return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
