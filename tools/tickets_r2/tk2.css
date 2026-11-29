@@ -879,6 +879,7 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 .tk-g-that{border:2px solid var(--gold,#F2CF62);border-radius:10px;padding:14px 16px 14px;margin:14px 0 10px;background:transparent;color:#F5EFE2}
 .tk-g-thatk{margin:0;font:800 12.5px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#F2CF62)}
 .tk-g-thatn{margin:6px 0 2px!important;font-size:26px!important;line-height:1.05;color:#F5EFE2}
+html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}html body #root .tk2 .tk-g-that p.tk-g-thatk.pk-krtk{font-size:14px!important;letter-spacing:.08em}   /* review r2: the pass name is the big line */
 .tk-g-thatm{margin:0;font-size:15px;color:rgba(245,239,226,.8)}
 .tk-g-thatp{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 0}
 .tk-g-thatp b{font-size:28px;font-weight:800;color:var(--gold,#F2CF62)}
@@ -1055,6 +1056,7 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 .tk-gscrim .tk-cart .tk-cart-undo .tk-tlink{min-height:44px;font-weight:800}
 .tk2.tk2-home .tk-e-wb{margin-left:0!important;margin-right:0!important}
 #tk2 .tk-e-wb .tk-e-vet-b{grid-template-columns:1fr}
+#root .tk2.tk2-home .tk-e-vet{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}   /* review r2: the card's edges line up with the day picker */
 .tk2 .tk-g-edits .tk-tlink{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
 .tk2 .tk-t-stp button{width:44px;height:44px}
 .tk2 .tk-g-sub,.tk2 .tk-g-r p span,.tk2 .tk-g-stepn{color:rgba(245,239,226,.82)}
