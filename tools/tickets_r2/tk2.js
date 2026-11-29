@@ -288,6 +288,7 @@
       h += '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' + esc(XN[id]) + '</span><span class="tk-num">' + money(Math.round(q * u * 100) / 100) + '</span><span class="tk-g-stp"><button type="button" data-g="step" data-k="x-' + id + '" data-d="-1" aria-label="One fewer, ' + esc(XN[id]) + '">−</button><b aria-live="polite">' + q + '</b><button type="button" data-g="step" data-k="x-' + id + '" data-d="1" aria-label="One more, ' + esc(XN[id]) + '">+</button></span></li>'; });
     h += giftsOk(S).map(function (g, i) { return '<li class="tk-gl"><span>' + giftLabel(g) + '</span><button type="button" class="tk-tlink" data-act="gift-edit" data-i="' + i + '">Edit</button></li>'; }).join('');
     if (!h) h = '<li class="tk-cart-note"><span>Your order is empty.</span> <button type="button" class="tk-tlink" data-g="go" data-to="days">Pick your days →</button></li>';
+    else if (!G.length && S.pass !== 'none') h += '<li class="tk-cart-note"><span>Add a pass to check out.</span> <button type="button" class="tk-tlink" data-g="go" data-to="days">Pick your days →</button></li>';   /* testing review r2: say why Checkout is off */
     if (UNDO && Date.now() - UNDO.t < 8000) h = '<li class="tk-cart-undo" role="status"><span>Removed ' + esc(UNDO.what) + '.</span><button type="button" class="tk-tlink" data-g="undo">Undo</button></li>' + h;
     return h + '<li class="fee tk-feeq"><span>Prices include the ' + (FEE * 100) + '% fee.</span><span></span></li>';
   }
