@@ -678,6 +678,8 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 #tk2 .tk-e-wbo{margin:0 0 12px;font-size:17px;line-height:1.35;color:#F5EFE2}
 #tk2 .tk-e-wbl{margin:6px 0 0}
 #tk2 .tk-e-wbl .tk-tlink{min-height:44px}
+#tk2 .tk-e-wbu{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px;padding:6px 6px 6px 16px;border-radius:10px;background:rgba(214,181,74,.14);font-size:16px;color:#F5EFE2}
+#tk2 .tk-e-wbu .tk-tlink{min-height:44px;font-weight:800}
 #tk2 .tk-e-vet-b .tk-pill{width:100%;min-height:50px;padding:6px 10px;white-space:normal;line-height:1.15;text-align:center}
 #tk2 .tk-e-vet-b .tk-pill-gold{grid-column:1/-1}
 #tk2 .tk-e-vet-b .tk-pill[aria-pressed="true"]{background:var(--gold);color:#1b1719;border-color:var(--gold)}
@@ -966,7 +968,7 @@ html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}ht
 .tk-gscrim .tk-g-adds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .tk-gscrim .tk-g-addc{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 10px 12px;min-height:118px;border:2px solid rgba(245,239,226,.25);border-radius:10px;background:transparent;color:#F5EFE2;cursor:pointer;font:inherit}
 .tk-gscrim .tk-g-addc.on{border-color:var(--gold,#F2CF62)}
-.tk-gscrim .tk-g-addc b{font-size:15px;line-height:1.15}.tk-gscrim .tk-g-addc span{font-size:12.5px;color:rgba(245,239,226,.7)}
+.tk-gscrim .tk-g-addc b{font-size:15px;line-height:1.15}.tk-gscrim .tk-g-addc span{font-size:14px;line-height:1.25;color:rgba(245,239,226,.86)}   /* Nov 29: add-on sublines up to the 14px floor */
 .tk-gscrim .tk-g-addc em{font-style:normal;font-weight:800;color:var(--gold,#F2CF62);font-size:14px;margin-top:auto}
 .tk-gscrim .tk-g-addc i{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border:2px solid #F5EFE2;border-radius:6px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
 .tk-gscrim .tk-g-addc.on i{background:var(--gold,#F2CF62);border-color:var(--gold,#F2CF62);color:#12160F}
@@ -1036,6 +1038,12 @@ html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}ht
 .tk2.tk-gscrim .tk-g-bar2 li{font-size:13px;font-weight:900;color:rgba(245,239,226,.75)}
 .tk2.tk-gscrim .tk-g-bar2 li.on{color:var(--gold,#F2CF62)}
 @media (min-width:1025px){.tk2.tk-gscrim .tk-g-bar2 li{font-size:15px}}
+/* Nov 29: every tap target in the sheet is at least 44px; the step bar and map links grow their tap area, not their layout */
+.tk-gscrim .tk-g-hdb{min-width:44px}
+.tk-gscrim .tk-g-bar2 button,.tk-gscrim .tk-g-rad a{position:relative}
+.tk-gscrim .tk-g-bar2 button::before{content:'';position:absolute;inset:-16px -3px -10px}
+.tk-gscrim .tk-g-rad a::before{content:'';position:absolute;inset:-13px -8px}
+.tk-gscrim .tk-g-rad>button{min-height:44px}
 
 /* Nov 24: "Pick what you want" is its own screen */
 .tk2 .tk-t-hd{display:none}
