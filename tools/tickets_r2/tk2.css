@@ -673,6 +673,11 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 #tk2 .tk-e2 .tk-e-next{margin-top:14px}
 #tk2 .tk-e-vet{padding:18px var(--gutter,16px) 8px;max-width:640px}
 #tk2 .tk-e-vet-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tk2 .tk-e-wb{margin:0 0 22px;padding:16px;border:2px solid rgba(214,181,74,.55);border-radius:10px}
+#tk2 .tk-e-wbk{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A}
+#tk2 .tk-e-wbo{margin:0 0 12px;font-size:17px;line-height:1.35;color:#F5EFE2}
+#tk2 .tk-e-wbl{margin:6px 0 0}
+#tk2 .tk-e-wbl .tk-tlink{min-height:44px}
 #tk2 .tk-e-vet-b .tk-pill{width:100%;min-height:50px;padding:6px 10px;white-space:normal;line-height:1.15;text-align:center}
 #tk2 .tk-e-vet-b .tk-pill-gold{grid-column:1/-1}
 #tk2 .tk-e-vet-b .tk-pill[aria-pressed="true"]{background:var(--gold);color:#1b1719;border-color:var(--gold)}
@@ -940,6 +945,13 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 .tk-gscrim .tk-g-q{margin-top:22px!important;font-size:18px!important;letter-spacing:.04em!important}
 .tk-gscrim .tk-g-olist{list-style:none;margin:12px 0 0;padding:0;border:2px solid rgba(245,239,226,.2);border-radius:10px 10px 0 0;overflow:hidden}
 .tk-gscrim .tk-g-olist li{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(245,239,226,.12);font-size:15px;color:#F5EFE2}
+.tk-gscrim .tk-cart .tk-cart-r{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:6px;padding:12px 14px}
+.tk-gscrim .tk-cart .tk-cart-n{font-weight:700;line-height:1.3}
+.tk-gscrim .tk-cart .tk-cart-rm{grid-column:1;justify-self:start;min-height:44px;margin:-8px 0 -10px -2px;padding:0 2px;background:none;border:0;color:#F2C94C;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tk-gscrim .tk-cart .tk-cart-x .tk-g-stp{grid-column:1 / -1;justify-self:start}
+.tk-gscrim .tk-cart .tk-cart-note{font-size:14px;color:rgba(245,239,226,.75)}
+.tk-gscrim .tk-g-edits span{color:rgba(245,239,226,.75);margin-right:auto}
+.tk-gscrim .tk-g-edits{align-items:center;flex-wrap:wrap}
 .tk-gscrim .tk-g-ototal{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;padding:12px 14px;background:rgba(242,207,98,.14);border:2px solid rgba(245,239,226,.2);border-top:0;border-radius:0 0 10px 10px}
 .tk-gscrim .tk-g-ototal span{display:flex;flex-direction:column}.tk-gscrim .tk-g-ototal small{font-size:13px;color:rgba(245,239,226,.7)}
 .tk-gscrim .tk-g-ototal b{font-size:18px;color:#F5EFE2}.tk-gscrim .tk-g-ototal>b{font-size:22px;color:var(--gold,#F2CF62)}

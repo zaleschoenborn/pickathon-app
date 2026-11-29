@@ -266,6 +266,28 @@
       giftsOk(S).map(function (g, i) { return '<li class="tk-gl"><span>' + giftLabel(g) + '</span><button type="button" class="tk-tlink" data-act="gift-edit" data-i="' + i + '">Edit</button></li>'; }).join('') +
       '<li class="fee tk-feeq"><span>Prices include the ' + (FEE * 100) + '% fee.</span><span></span></li>';
   }
+  /* Cart (Design: Home, Nov 28; Zale: "it's really hard to cancel out tickets in your order"): every line can come out.
+     Pass groups get Remove; camping and parking/shuttle get Remove; extras get a count. Tent camping shows as a note, not a $0 line. */
+  function gAmt(s) { return Math.round(lines(s).reduce(function (a, l) { var u = l.q ? l.amt / l.q : l.amt; return a + (l.q || 1) * WF(u); }, 0) * 100) / 100; }
+  function cartHTML(t) {
+    var G = groups(S), h = '', rmb = function (g, v, i, what) { return '<button type="button" class="tk-cart-rm" data-g="' + g + '"' + (v ? ' data-v="' + v + '"' : '') + (i !== undefined ? ' data-i="' + i + '"' : '') + ' aria-label="Remove ' + esc(what) + '">Remove</button>'; };
+    var row = function (label, amt, ctl) { return '<li class="tk-cart-r"><span class="tk-cart-n">' + label + '</span><span class="tk-num">' + amt + '</span>' + (ctl || '') + '</li>'; };
+    G.forEach(function (g, i) { var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g))); });
+    var wkOn = G.some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; });
+    var gp = { pass: {}, camp: {}, go: {} }; G.forEach(function (g) { gp.pass[gkey(g)] = 1; });
+    var campIds = {}, goIds = { shuttle: 1, bike: 1 }; Object.keys(SLEEPN).forEach(function (k) { campIds[k] = 1; }); Object.keys(PWR).forEach(function (k) { campIds[PWR[k]] = 1; }); parkIds(S).forEach(function (k) { if (k) goIds[k] = 1; });
+    var camp = t.lines.filter(function (l) { return campIds[l.id] && l.id !== 'tent'; }), trav = t.lines.filter(function (l) { return goIds[l.id] && l.amt > 0; });
+    var amtOf = function (L) { return money(Math.round(L.reduce(function (a, l) { var u = l.q ? l.amt / l.q : l.amt; return a + (l.q || 1) * WF(u); }, 0) * 100) / 100); };
+    if (camp.length) h += row(camp.map(lineLabel).join(' + '), amtOf(camp), rmb('rm', 'sleep', undefined, 'camping'));
+    else if (wkOn && S.sleep === 'tent') h += '<li class="tk-cart-note"><span>Tent camping in the woods is included.</span></li>';
+    if (trav.length) h += row(trav.map(lineLabel).join(' + '), amtOf(trav), rmb('rm', 'go', undefined, 'parking or shuttle'));
+    else if (t.unadded) h += '<li class="tk-cart-note"><button type="button" class="tk-tlink" data-g="go" data-to="sleep">Add parking or the shuttle →</button></li>';
+    XID.forEach(function (id) { var q = (S.x || {})[id] || 0; if (!q || !xok(id, S)) return; var u = WF(P(id));
+      h += '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' + esc(XN[id]) + '</span><span class="tk-num">' + money(Math.round(q * u * 100) / 100) + '</span><span class="tk-g-stp"><button type="button" data-g="step" data-k="x-' + id + '" data-d="-1" aria-label="One fewer, ' + esc(XN[id]) + '">−</button><b aria-live="polite">' + q + '</b><button type="button" data-g="step" data-k="x-' + id + '" data-d="1" aria-label="One more, ' + esc(XN[id]) + '">+</button></span></li>'; });
+    h += giftsOk(S).map(function (g, i) { return '<li class="tk-gl"><span>' + giftLabel(g) + '</span><button type="button" class="tk-tlink" data-act="gift-edit" data-i="' + i + '">Edit</button></li>'; }).join('');
+    if (!h) h = '<li class="tk-cart-note"><span>Your order is empty.</span></li>';
+    return h + '<li class="fee tk-feeq"><span>Prices include the ' + (FEE * 100) + '% fee.</span><span></span></li>';
+  }
   function hasPlan(t) { return !!(T.plans && t.sub > T.planMin && window.PK_PAY_LATER !== false); }
   /* what Checkout, and later the ticket system, receives */
   function order() {
@@ -663,7 +685,8 @@
   }
   function vetHTML() {
     var t = totals(S);
-    return t.ready ? '<div class="tk-e-vet-b"><button type="button" class="tk-pill tk-pill-gold" data-act="sheet" aria-haspopup="dialog">Finish my order · ' + money(t.total) + '</button></div>' : '';
+    /* Welcome back (Design: Home, Nov 28; Zale: "when you come back and you have tickets remaining, remember that"): what is in the order, Finish, Start over */
+    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">Welcome back</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-pill tk-pill-gold" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';
   }
   /* Nov 15 late, Zale: experts see every option at once. A tap on a pass tile goes to "who's coming" with that pass chosen; a tap on an add-on goes to its step. */
   /* Nov 22 draft "Pick what you want": the expert route is one plain list, every item a row with − n +. Counts are read from the order
@@ -1130,6 +1153,8 @@
     if (go) { nav(go); return; }
     if (act === 'go') { proceed(); return; }
     if (act === 'sheet') { orderSheet(); return; }
+    if (act === 'e-fin') { guide('order'); return; }   /* Welcome back opens the cart, where every line can come out */
+    if (act === 'e-over') { S = clean(null); save(); update(); lastKey = ''; sync(); live('Order cleared.'); return; }
     if (act === 'help') { guide('days'); return; }
     if (act === 'camps') { camps(); return; }
     if (act === 'why') { why(); return; }
@@ -1355,8 +1380,8 @@
     var xr = function (id) { return gStepper('x-' + id, esc(XN[id].replace('Curation · ', '')), money(PS(id)) + (MEAL[id] !== undefined ? ' a seat' : ''), X[id] || 0, 0); };
     var cnt = function (ids) { return ids.reduce(function (a, id) { return a + (X[id] || 0); }, 0); };
     var card = function (k, title, sub, ids) { if (!ids.length) return ''; var n = cnt(ids), op = GS.add === k; return '<button type="button" class="tk-g-addc' + (op || n ? ' on' : '') + (k === 'meal' && xpPick() === 'Food' ? ' tk-g-hl' : '') + '" data-g="addp" data-v="' + k + '" aria-expanded="' + (op ? 'true' : 'false') + '"><b>' + title + '</b><span>' + sub + '</span><em class="tk-num">' + money(Math.min.apply(null, ids.map(PS))) + (ids.length > 1 && k !== 'meal' ? '+' : '') + '</em><i>' + (n ? n : '+') + '</i></button>'; };
-    h += gTop(4) + '<div class="tk-g-pad tk-g-pad4"><div class="tk-g-o1"><h2 class="tk-d" tabindex="-1">Your order</h2><ul class="tk-g-olist">' + olines(t) + '</ul><p class="tk-g-ototal"><span><b>Total</b><small>fee included</small></span><b class="tk-num">' + money(t.total) + '</b></p>' +
-      '<p class="tk-g-edits">' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="go" data-to="days">Edit days</button><button type="button" class="tk-tlink" data-g="go" data-to="who">Edit who</button>' : '') + '<button type="button" class="tk-tlink" data-g="go" data-to="sleep">Edit travel</button></p></div><div class="tk-g-o2">';
+    h += gTop(4) + '<div class="tk-g-pad tk-g-pad4"><div class="tk-g-o1"><h2 class="tk-d" tabindex="-1">Your order</h2><ul class="tk-g-olist tk-cart">' + cartHTML(t) + '</ul><p class="tk-g-ototal"><span><b>Total</b><small>fee included</small></span><b class="tk-num">' + money(t.total) + '</b></p>' +
+      '<p class="tk-g-edits"><span>Change</span>' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="go" data-to="days">Days</button><button type="button" class="tk-tlink" data-g="go" data-to="who">Who</button>' : '') + '<button type="button" class="tk-tlink" data-g="go" data-to="sleep">Travel</button></p></div><div class="tk-g-o2">';
     if (meals.length || dish.length || give.length) {
       h += '<p class="tk-g-k tk-g-k2">Add to your weekend</p><div class="tk-g-adds">' + card('meal', 'Curation meal', meals.length + (meals.length === 1 ? ' seating' : ' seatings') + ' on your days', meals) + card('dish', 'Dishware', 'Cup, plate', dish) + card('give', 'Build the Wonders', 'Give to Creative Neighborhoods', give) + '</div>';
       if (GS.add === 'meal') h += '<p class="tk-g-addk">On your days, pick a seating</p><div class="tk-g-who tk-g-x">' + meals.map(xr).join('') + '</div>';
@@ -1390,6 +1415,13 @@
       if (a === 'another') { var cur = cleanG(S), ks = (S.more || []).slice(); if (gok(cur)) ks.push(cur); GS.keep = ks.slice(0, 5); GS.on = {}; GS.pat = false; GS.adult = 1; GS.teen = 0; GS.kid = 0; GS.step = 'days'; gDraw(true); return; }
       if (a === 'same') { if (GS.same === false) { GS.same = true; gApply(); } else { GS.same = false; gPeople(); gApplySplit(); } gDraw(); return; }
       if (a === 'pd') { var pp = gPeople()[+b.getAttribute('data-i')]; if (pp) { pp.on[d] = !pp.on[d]; gApplySplit(); } gDraw(); return; }
+      if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
+        var ri = +b.getAttribute('data-i'), M = (S.more || []).slice(), G0 = groups(S);
+        if (ri < M.length) M.splice(ri, 1); else if (M.length) { var last = M.pop(); S = Object.assign({}, S, last); } else { S = Object.assign({}, S, { pass: null, day: null, adult: 1, teen: 0, kid: 0, wed: false }); }
+        S.more = M; if (!groups(Object.assign({}, S, { more: M })).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) && VEH.test(S.sleep || '')) S.sleep = 'none';
+        S = clean(S); save(); update(); var st = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = groups(S).length || S.pass === 'none' ? st : 'days'; gDraw(true); live('Removed.'); return;
+      }
+      if (a === 'rm') { if (v === 'sleep') { S.sleep = groups(S).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) ? 'tent' : 'none'; S.pwr = false; S.sites = 1; } if (v === 'go') S.go = 'later'; S = clean(S); save(); update(); gDraw(); live('Removed.'); return; }
       if (a === 'review') { GS.rev = !GS.rev; gDraw(); return; }
       if (a === 'veh') { GS.veh = true; gDraw(); return; }
       if (a === 'big') { S.big = !S.big; S = clean(S); save(); update(); gDraw(); return; }
