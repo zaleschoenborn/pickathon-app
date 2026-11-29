@@ -13772,7 +13772,7 @@ window.pkClimbRank = function (C, dd) {
     }
     drawCTA();
     if (el.querySelector('.tk2-home')) setTimeout(function () { try { window.sessionStorage.removeItem('pk27where'); } catch (x) {} }, 0);   /* the ticket steps run over Home: a reload stays on Home */
-    if (window.__pkWantStep3 && Date.now() - window.__pkWantStep3 < 4000) { window.__pkWantStep3 = 0; setTimeout(toStep3, 250); setTimeout(toStep3, 900); }
+    if (window.__pkWantStep3 && Date.now() - window.__pkWantStep3 < 4000) { window.__pkWantStep3 = 0; setTimeout(toStep3, 250); }   /* toStep3 re-aims itself and stops when the visitor scrolls (testing review r3) */
   }
   /* Zale Nov 20: a tap on a Summer camp card or icon opens that neighborhood's page; closing it returns to Summer camp */
   function xpCount(A) { var n = A.filter(function (k) { return k !== 'trails'; }).length, t = A.indexOf('trails') >= 0; return n + (n === 1 ? ' neighborhood' : ' neighborhoods') + (t ? ' + the trails' : ''); }
