@@ -1114,7 +1114,7 @@ html body.pkpl-v2p #root #pkpl .pkpl-gdn i svg{width:20px;height:20px}
 @media (min-width:600px){html body.pkpl-v2p #root #pkpl .pkpl-gds{grid-template-columns:repeat(3,1fr)}html body.pkpl-v2p #root #pkpl .pkpl-gd{height:132px}}
 /* Nov 28 09:44 (Zale picked floating buttons): on the phone and upright-tablet map the header is replaced by round buttons over the map */
 html body.pkpl-on:not(.pkpl-hood):not(.pkpl-wide) header{display:none!important}
-html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root #pkpl .pkpl-fb{position:absolute;left:12px;right:12px;top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));z-index:40;display:flex;justify-content:space-between;pointer-events:none}
+html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root #pkpl .pkpl-fb{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));z-index:40;display:flex;justify-content:space-between;pointer-events:none}
 html body.pkpl-v2p #root #pkpl .pkpl-fbr{display:flex;gap:10px}
 html body.pkpl-v2p #root #pkpl .pkpl-fbb{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(239,230,210,.18);background:rgba(18,22,15,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 html body.pkpl-v2p #root #pkpl .pkpl-fbb svg{width:22px;height:22px;fill:none;stroke:#EFE6D2;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -1156,7 +1156,7 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-amtag{display:none!important}
 /* Nov 28 (Zale: build it): a neighborhood opens as a card at half; no header; round buttons; X; Schedule · Info · Save; what happens here; Nearby */
 html body.pkpl-on:not(.pkpl-wide) header{display:none!important}
-html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb{display:flex!important;position:absolute;left:12px;right:12px;top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));z-index:40;justify-content:space-between;pointer-events:none}
+html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb{display:flex!important;position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));z-index:40;justify-content:space-between;pointer-events:none}
 html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-xb,html body:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-qr{display:none!important}
 html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero,html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-has .pkpl-hero{height:max(260px,calc(var(--pkpl-open,440px) - 150px))!important}
 html body:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bx{flex:none;width:44px;height:44px;margin-left:6px;border-radius:50%;border:0;background:#2A3125;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -1267,3 +1267,15 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gpts li{align-items:center!important;margin:0 0 7px!important;font:600 15px/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:0!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gpts li:last-child{margin-bottom:0!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gpts li:before{width:12px!important;transform:none!important}
+/* Nov 28 (Zale: the Farm must work in a normal phone browser tab, like Apple Maps): while the Farm is up the page itself never moves. No pull-to-refresh, no rubber-band, no scroll chaining from the sheet or the map to the page (Chrome on Android, Safari 16+ on iPhone). The sheet and the map keep their own scrolling and touch-action. */
+html:has(body.pkpl-on),body.pkpl-on{overscroll-behavior:none}
+body.pkpl-on:not(.pkpl-wide) #root{overscroll-behavior:none;-webkit-touch-callout:none}
+/* Nov 28 (Zale 16:40): in a browser tab the upper left stays empty (the browser has Back); a round Pickathon logo shows there only when the Farm is where the visit started. The installed app keeps the round back arrow */
+html body #root #pkpl .pkpl-fbr{margin-left:auto}
+html body #root#root#root #pkpl .pkpl-fb .pkpl-fbh{display:none!important}
+html body #root#root#root #pkpl .pkpl-fb.pkpl-fb-tab [data-fb="back"]{display:none!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-tab.pkpl-fb-first button.pkpl-fbh{display:grid!important;width:auto!important;padding:0 14px!important;border-radius:22px!important}
+html body #root #pkpl .pkpl-fbh img{display:block;height:24px;width:auto}
+/* Nov 28: "Architecture" is back on the guide covers (design_home-71); a name longer than nine letters steps down so it fits the card whole, never cut */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn.pkpl-gdl{font-size:15px!important;letter-spacing:0!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn.pkpl-gdl{font-size:14px!important}
