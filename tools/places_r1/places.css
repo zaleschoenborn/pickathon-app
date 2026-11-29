@@ -1304,4 +1304,11 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Round 2: the small label above a card title reads on any photo */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero .pkpl-chi{text-shadow:0 1px 2px rgba(14,12,13,.9),0 0 12px rgba(14,12,13,.75)}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero .pkpl-shade{height:92%!important}
+/* Round 3: upright tablet place card floats with the sheet's side margins (lost in round 2) */
+@media (min-width:600px){html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{left:20px!important;right:20px!important;width:auto!important;border-radius:18px 18px 0 0!important}}
+/* Round 3: a guide's neighborhood cards grow to fit their whole line, never cut with "..." (photo fills the card, words sit at the bottom) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc{height:auto!important;min-height:170px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc > img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc > span{position:relative!important;inset:auto!important;display:block!important;padding-top:70px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc small{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;overflow:visible!important}
 
