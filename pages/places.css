@@ -1343,4 +1343,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find{z-index:50}
 /* Round 11: the map area already starts below the top safe area on upright layouts, so the round buttons sit 12px down from it, not a second inset lower */
 html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb{top:12px!important}
+/* Test r1 M3: on short panels (sideways phones, zoomed laptops) the guide cover is capped and scrolls inside itself, so the guide's places below it are always reachable */
+@media (max-height:560px){html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}}
 

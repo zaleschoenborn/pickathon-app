@@ -50,7 +50,7 @@
   function site() { var a = app(); return (a && a.state) || window.__pkSt || {}; }
   function data() { return site().data || null; }
   function top() { var s = site().stack || []; return s[s.length - 1] || {}; }
-  function go(r, x) { var a = app(); if (a && a.go) a.go(r, x || {}); }
+  function go(r, x, rep) { var a = app(); if (a && a.go) a.go(r, x || {}, rep); }
   function leaveFarm() {   /* the round back: back to the page before the Farm, past every place and guide opened on it. The Farm as the first page (a shared link, a reload, a new tab) goes Home (Nov 28) */
     var a = app(), S = (a && a.state && a.state.stack) || [], k = 0; while (k < S.length && (S[S.length - 1 - k].r === 'hoods' || S[S.length - 1 - k].r === 'hood')) k++;
     if (!a || !a.back || k >= S.length) { go('home'); return; }
@@ -65,6 +65,10 @@
   function layerPush() { if (LAYER || top().r !== 'hoods') return; try { history.pushState({ co: 1, pkplL: 1 }, '', location.href); LAYER = 1; } catch (e) {} }
   function layerBack() { if (LAYER && history.state && history.state.pkplL) { history.back(); return true; } LAYER = 0; return false; }
   function layerClose() { if (!M) return; if (M.amen && !M.xp) { M.amen = ''; amenDraw(); lit(); titleDraw(); home(); } else if (M.xp) xpPick(M.xp, 1); }
+  var FINDL = 0, FINDPOP = null;   /* test r1 M2: search is its own history step: Back closes it and stays on the Farm */
+  function findPush() { if (FINDL) return; var r = top().r; if (r !== 'hoods' && r !== 'hood') return; try { history.pushState({ co: 1, pkplF: 1 }, '', location.href); FINDL = 1; } catch (e) {} }
+  function findClose(then) { var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; if (FINDL && history.state && history.state.pkplF) { FINDL = 0; FINDPOP = then || function () {}; history.back(); } else { FINDL = 0; if (then) then(); } }
+  window.addEventListener('popstate', function () { if (FINDPOP) { var t = FINDPOP; FINDPOP = null; setTimeout(t, 0); return; } if (FINDL) { FINDL = 0; var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; } }, true);
   window.addEventListener('popstate', function (ev) { var S = ev.state || {}; if (!M) return;
     if (S.pkplL) { if (top().r === 'hood') { var a = app(); if (a && a.back) a.back(true); } return; }   /* Back from a place opened from a guide: the place closes and the guide is still open */
     if (LAYER) { LAYER = 0; if (top().r === 'hoods' && (M.xp || M.amen)) layerClose(); } });
@@ -481,7 +485,7 @@
         var grp = [['stage', M0W.kindStage || 'Stage neighborhoods'], ['around', M0W.kindHang || 'Hangout neighborhoods'], ['camp', M0W.kindCamp || 'Camping neighborhoods']];
         var amHTML = '<p class="pkpl-gh">' + esc(M0W.amenities || 'On the farm') + '</p>' + '<div class="pkpl-amc">' + AMC.map(function (a) { return '<button type="button" data-amen="' + a[0] + '">' + amGlyph(a[0]) + '<span>' + esc(a[1]) + '</span></button>'; }).join('') + '</div>';
         var gdHTML = '<p class="pkpl-gh">' + esc(M0W.guides || 'Guides') + '</p><div class="pkpl-gds">' + XO.map(function (x) { var hp = xpHero(x); return '<button type="button" class="pkpl-gd" data-xp="' + x + '">' + (hp ? '<img src="' + esc(hp.i) + '" alt=""' + (wide() ? '' : ' loading="lazy"') + ' decoding="async" style="object-position:' + esc(hp.p || '50% 50%') + '">' : '') + '<span class="pkpl-gdn' + (String(x).length > 9 ? ' pkpl-gdl' : '') + '">' + XN(x) + '</span></button>'; }).join('') + '</div>';
-        var plHTML = grp.map(function (g) { var ks = ids().filter(function (k) { return (D3[k].k || 'around') === g[0]; }); return ks.length ? '<p class="pkpl-gh">' + esc(g[1]) + '</p><div class="pkpl-plr" role="list">' + ks.map(function (k) { return '<button type="button" class="pkpl-plc" role="listitem" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span>' + esc(D3[k].n) + '</span></button>'; }).join('') + '</div>' : ''; }).join('');
+        var plHTML = grp.map(function (g) { var ks = ids().filter(function (k) { return (D3[k].k || 'around') === g[0]; }); return ks.length ? '<p class="pkpl-gh">' + esc(g[1]) + '</p><div class="pkpl-plr" role="group">' + ks.map(function (k) { return '<button type="button" class="pkpl-plc" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span>' + esc(D3[k].n) + '</span></button>'; }).join('') + '</div>' : ''; }).join('');
         var fest = (site().season || 'off') === 'fest';   /* Zale, Nov 28 15:04: before the festival people browse (Guides, Places, amenities lower); during it they need restrooms, water and food first, then Places, then Guides */
         ps.innerHTML = fest ? amHTML + plHTML + gdHTML : gdHTML + plHTML + amHTML;
       }
@@ -695,14 +699,14 @@
       M.el.appendChild(f);
       var inp = $('input', f); inp.addEventListener('input', function () { findDraw(inp.value); });
       f.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('button'); if (!b) return; var a = b.getAttribute('data-pl');
-        if (a === 'fclose') { f.hidden = true; return; }
+        if (a === 'fclose') { findClose(); return; }
         if (a === 'ftab') { FT = b.getAttribute('data-t'); $$('[data-pl="ftab"]', f).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); findDraw($('input', f).value); return; }
-        var t = b.getAttribute('data-ft'), v = b.getAttribute('data-fv'); f.hidden = true;
+        var t = b.getAttribute('data-ft'), v = b.getAttribute('data-fv'); findClose(function () {
         if (M.title) { M.title = false; M.el.classList.add('pkpl-notitle'); }
-        if (t === 'h') open(v); else if (t === 'a') { var o = actIndex().filter(function (x) { return x.n === v; })[0]; if (o) { FROM = o; open(o.h); } } else if (t === 'm') amenPick(v); });
-      f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { f.hidden = true; } });
+        if (t === 'h') open(v); else if (t === 'a') { var o = actIndex().filter(function (x) { return x.n === v; })[0]; if (o) { FROM = o; open(o.h); } } else if (t === 'm') amenPick(v); }); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { findClose(); } });
     }
-    f.hidden = false; var i = $('input', f); i.value = ''; findDraw(''); setTimeout(function () { try { i.focus({ preventScroll: true }); } catch (x) {} }, 30);
+    if (f.hidden !== false || !FINDL) findPush(); f.hidden = false; var i = $('input', f); i.value = ''; findDraw(''); setTimeout(function () { try { i.focus({ preventScroll: true }); } catch (x) {} }, 30);
   }
   function amenPick(v) { if (v) layerPush(); M.amen = v; M.xp = ''; M.cur = ''; titleDraw(); M.title = false; M.el.classList.add('pkpl-notitle'); if (top().r === 'hood') go('hoods'); amenDraw(); lit(); var HL = Object.keys(amenHoods()); if (HL.length) { animTo(fitBox(union(HL), clear(), wide() ? 40 : 16), 560); } var L = HL.length ? [] : amOf(v); if (L.length) {   /* frame the lit neighborhoods, the same way an experience does */
  var bx = [1e9, 1e9, -1e9, -1e9]; L.forEach(function (p) { var x = p[1], y = p[2]; bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }); animTo(fitBox([bx[0] - 60, bx[1] - 60, bx[2] + 60, bx[3] + 60], clear(), 30), 520); } }   /* Nov 28: the Find list and the sheet's amenity chips share this */
@@ -1018,7 +1022,9 @@
     var b = e.target.closest ? e.target.closest('[data-pk]') : null; if (!b || !b.closest('#pkpl-top')) return;
     var a = b.getAttribute('data-pk');
     if (a === 'step') { var ce0 = cardEl(); KEEPFOLD = !wide() && !!(ce0 && ce0.classList.contains('pkpl-folded')); FROM = null; if (TOP.xp && TOP.xp !== 'Architecture' && M) M.xp = TOP.xp; go('hood', { h: b.getAttribute('data-to') }); return; }   /* the arrows keep the experience: next Wellness place, and so on */
-    if (a === 'close') { if (NB.length) go('hood', { h: NB.pop() }); else { NB = []; go('hoods'); } return; }   /* Zale, Nov 28: the X steps back one layer: the place you hopped from, else the guide or the main sheet */
+    if (a === 'close') { var S1 = site().stack || [], pv = S1[S1.length - 2], to = NB.length ? NB[NB.length - 1] : '', ap = app();
+      if (pv && ap && ap.back && (to ? (pv.r === 'hood' && pv.h === to) : pv.r === 'hoods')) { if (to) NB.pop(); ap.back(); return; }   /* test r1 M1: the X is a step back, not a new step, so Back after it leaves instead of reopening the place */
+      if (NB.length) go('hood', { h: NB.pop() }, true); else { NB = []; go('hoods', null, true); } return; }   /* Zale, Nov 28: the X steps back one layer: the place you hopped from, else the guide or the main sheet */
     if (a === 'near') { NB.push(top().h); go('hood', { h: b.getAttribute('data-to') }); return; }
     if (a === 'cplay') { var el9 = document.getElementById('pkpl-top'), z9 = el9 && el9._cs && el9._cs[TOP.i]; if (z9 && z9.c.v && window.__pkPlayVid) window.__pkPlayVid(z9.c.v, z9.c.t + ' \u00b7 Pickathon ' + z9.c.y); return; }
     if (a === 'tosched') { var sc9 = document.querySelector('#pkpl-top .pkpl-soon, #pkpl-top .pkpl-sc'); if (sc9) sc9.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return; }
