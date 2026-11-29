@@ -459,7 +459,7 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 .tk2 .tk-g-hint,.tk2 .tk-g-note{font-size:15px;line-height:1.4;color:var(--cream-dim);margin:14px 0 0}
 .tk2 .tk-g-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:0 16px;border:0;border-radius:6px;background:#D6B54A;color:#2B2628;font-family:inherit;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .tk2 .tk-g-btn[disabled]{background:var(--raise);color:var(--mute);cursor:default}
-.tk2 .tk-g-foot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(43,38,40,0),var(--ground) 30%);position:sticky;margin-top:18px}
+.tk2 .tk-g-foot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));background:var(--ground,#2B2628);border-top:1px solid rgba(245,239,226,.16);position:sticky;margin-top:18px}   /* review r1: opaque, nothing shows through behind the total */
 .tk2.tk-gscrim .tk-sheet{display:flex;flex-direction:column;padding-bottom:0}
 .tk2.tk-gscrim .tk-sheet>.tk-g-pad{flex:1 0 auto}
 .tk2 .tk-g-back{flex:none;width:50px;min-height:50px;border-radius:6px;border:1.5px solid var(--line-strong);background:none;color:var(--cream);font-size:20px;cursor:pointer}
@@ -1044,6 +1044,16 @@ body:has(#tk2 #tk-bar:not([hidden])) #pk-toast,body:has(#pk-co) #pk-toast{displa
 /* Nov 24 panel fixes: bigger small print and targets, no page bar behind the steps, headings clear the menu, add-ons one per row beside the order */
 .tk2 .tk-g-ftot span{font-size:14px}
 .tk2 .tk-g-ftot i{font-size:14px}
+/* review r1 (Nov 28): one button style, text floors, no wrapping in the total, undo */
+.tk2 .tk-g-ftot{flex:none}.tk2 .tk-g-ftot span,.tk2 .tk-g-ftot i{white-space:nowrap}
+.tk2 .tk-g-patb{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px!important;padding:0 16px;border:2px solid #D6B54A!important;border-radius:6px!important;background:transparent!important;color:#F2CF62!important;font-family:inherit;font-weight:800!important;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.tk2 #tk-e-pick button span{font-size:14px!important}.tk2 #tk-e-pick button em{font-size:12px!important;line-height:1.1}
+.tk-gscrim .tk-g-stepn,.tk-gscrim .tk-g-ftot span,.tk-gscrim small,.tk-gscrim .tk-g-k,.tk-gscrim .tk-g-edits button{font-size:14px!important}
+.tk-gscrim .tk-g-x span,.tk-gscrim [data-g="step"]~span,.tk-gscrim .tk-g-xs span{font-size:14px!important}
+.tk-gscrim .tk-g-edits button{min-height:44px}
+.tk-gscrim .tk-cart .tk-cart-undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:rgba(214,181,74,.14);font-size:15px;color:#F5EFE2}
+.tk-gscrim .tk-cart .tk-cart-undo .tk-tlink{min-height:44px;font-weight:800}
+.tk2.tk2-home .tk-e-wb{margin-left:0!important;margin-right:0!important}
 .tk2 .tk-g-edits .tk-tlink{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
 .tk2 .tk-t-stp button{width:44px;height:44px}
 .tk2 .tk-g-sub,.tk2 .tk-g-r p span,.tk2 .tk-g-stepn{color:rgba(245,239,226,.82)}

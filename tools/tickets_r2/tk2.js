@@ -268,11 +268,13 @@
   }
   /* Cart (Design: Home, Nov 28; Zale: "it's really hard to cancel out tickets in your order"): every line can come out.
      Pass groups get Remove; camping and parking/shuttle get Remove; extras get a count. Tent camping shows as a note, not a $0 line. */
+  var UNDO = null, UNDO_T = 0;   /* the last Remove, for 8 seconds */
   function gAmt(s) { return Math.round(lines(s).reduce(function (a, l) { var u = l.q ? l.amt / l.q : l.amt; return a + (l.q || 1) * WF(u); }, 0) * 100) / 100; }
   function cartHTML(t) {
     var G = groups(S), h = '', rmb = function (g, v, i, what) { return '<button type="button" class="tk-cart-rm" data-g="' + g + '"' + (v ? ' data-v="' + v + '"' : '') + (i !== undefined ? ' data-i="' + i + '"' : '') + ' aria-label="Remove ' + esc(what) + '">Remove</button>'; };
     var row = function (label, amt, ctl) { return '<li class="tk-cart-r"><span class="tk-cart-n">' + label + '</span><span class="tk-num">' + amt + '</span>' + (ctl || '') + '</li>'; };
-    G.forEach(function (g, i) { var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g))); });
+    var ord = G.map(function (g, i) { return i; }); if (ord.length > 1) ord.unshift(ord.pop());   /* the pass being built (the main one) first, then the ones added */
+    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g))); });
     var wkOn = G.some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; });
     var gp = { pass: {}, camp: {}, go: {} }; G.forEach(function (g) { gp.pass[gkey(g)] = 1; });
     var campIds = {}, goIds = { shuttle: 1, bike: 1 }; Object.keys(SLEEPN).forEach(function (k) { campIds[k] = 1; }); Object.keys(PWR).forEach(function (k) { campIds[PWR[k]] = 1; }); parkIds(S).forEach(function (k) { if (k) goIds[k] = 1; });
@@ -286,6 +288,7 @@
       h += '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' + esc(XN[id]) + '</span><span class="tk-num">' + money(Math.round(q * u * 100) / 100) + '</span><span class="tk-g-stp"><button type="button" data-g="step" data-k="x-' + id + '" data-d="-1" aria-label="One fewer, ' + esc(XN[id]) + '">−</button><b aria-live="polite">' + q + '</b><button type="button" data-g="step" data-k="x-' + id + '" data-d="1" aria-label="One more, ' + esc(XN[id]) + '">+</button></span></li>'; });
     h += giftsOk(S).map(function (g, i) { return '<li class="tk-gl"><span>' + giftLabel(g) + '</span><button type="button" class="tk-tlink" data-act="gift-edit" data-i="' + i + '">Edit</button></li>'; }).join('');
     if (!h) h = '<li class="tk-cart-note"><span>Your order is empty.</span></li>';
+    if (UNDO && Date.now() - UNDO.t < 8000) h = '<li class="tk-cart-undo" role="status"><span>Removed ' + esc(UNDO.what) + '.</span><button type="button" class="tk-tlink" data-g="undo">Undo</button></li>' + h;
     return h + '<li class="fee tk-feeq"><span>Prices include the ' + (FEE * 100) + '% fee.</span><span></span></li>';
   }
   function hasPlan(t) { return !!(T.plans && t.sub > T.planMin && window.PK_PAY_LATER !== false); }
@@ -686,7 +689,7 @@
   function vetHTML() {
     var t = totals(S);
     /* Welcome back (Design: Home, Nov 28; Zale: "when you come back and you have tickets remaining, remember that"): what is in the order, Finish, Start over */
-    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">Welcome back</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-pill tk-pill-gold" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';
+    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">Welcome back</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-g-btn" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';
   }
   /* Nov 15 late, Zale: experts see every option at once. A tap on a pass tile goes to "who's coming" with that pass chosen; a tap on an add-on goes to its step. */
   /* Nov 22 draft "Pick what you want": the expert route is one plain list, every item a row with − n +. Counts are read from the order
@@ -1415,6 +1418,8 @@
       if (a === 'another') { var cur = cleanG(S), ks = (S.more || []).slice(); if (gok(cur)) ks.push(cur); GS.keep = ks.slice(0, 5); GS.on = {}; GS.pat = false; GS.adult = 1; GS.teen = 0; GS.kid = 0; GS.step = 'days'; gDraw(true); return; }
       if (a === 'same') { if (GS.same === false) { GS.same = true; gApply(); } else { GS.same = false; gPeople(); gApplySplit(); } gDraw(); return; }
       if (a === 'pd') { var pp = gPeople()[+b.getAttribute('data-i')]; if (pp) { pp.on[d] = !pp.on[d]; gApplySplit(); } gDraw(); return; }
+      if (a === 'undo' && UNDO) { S = clean(UNDO.s); UNDO = null; save(); update(); var su = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = su === 'days' ? 'order' : su; gDraw(true); live('Put back.'); return; }
+      if (a === 'rmg' || a === 'rm') { UNDO = { s: JSON.parse(JSON.stringify(S)), what: b.getAttribute('aria-label').replace(/^Remove /, ''), t: Date.now() }; clearTimeout(UNDO_T); UNDO_T = setTimeout(function () { UNDO = null; if (GS && GS.step === 'order' && document.querySelector('.tk-cart-undo')) gDraw(); }, 8000); }
       if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
         var ri = +b.getAttribute('data-i'), M = (S.more || []).slice(), G0 = groups(S);
         if (ri < M.length) M.splice(ri, 1); else if (M.length) { var last = M.pop(); S = Object.assign({}, S, last); } else { S = Object.assign({}, S, { pass: null, day: null, adult: 1, teen: 0, kid: 0, wed: false }); }
