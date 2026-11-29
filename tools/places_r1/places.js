@@ -62,8 +62,9 @@
     var tab = !inApp(); fb.classList.toggle('pkpl-fb-tab', tab); fb.classList.toggle('pkpl-fb-first', tab && farmFirst()); }
   /* Nov 28: the browser's Back (and Android's back gesture) steps back through the Farm the same way the X does: an open guide or amenity list is its own history step, so Back closes it instead of leaving the Farm. Entries carry co:1, which the app's router ignores */
   var LAYER = 0;
-  function layerPush() { if (LAYER || top().r !== 'hoods') return; try { history.pushState({ co: 1, pkplL: 1 }, '', location.href); LAYER = 1; } catch (e) {} }
-  function layerBack() { if (LAYER && history.state && history.state.pkplL) { history.back(); return true; } LAYER = 0; return false; }
+  function inGuideStep() { return !!(history.state && history.state.pkplL); }
+  function layerPush() { if (inGuideStep() || top().r !== 'hoods') return; try { history.pushState({ co: 1, pkplL: 1 }, '', location.href); LAYER = 1; } catch (e) {} }
+  function layerBack() { if (inGuideStep()) { history.back(); return true; } LAYER = 0; return false; }   /* test r4: decided from the history entry itself, not a flag a Nearby Back could clear */
   function layerClose() { if (!M) return; if (M.amen && !M.xp) { M.amen = ''; amenDraw(); lit(); titleDraw(); home(); } else if (M.xp) xpPick(M.xp, 1); }
   var FINDL = 0, FINDPOP = null;   /* test r1 M2: search is its own history step: Back closes it and stays on the Farm */
   function findPush() { if (FINDL) return; var r = top().r; if (r !== 'hoods' && r !== 'hood') return; try { history.pushState({ co: 1, pkplF: 1 }, '', location.href); FINDL = 1; } catch (e) {} }
@@ -72,8 +73,8 @@
   window.addEventListener('popstate', function (ev) { var S0 = ev.state || {}; NB = []; if (S0.pkplF && !FINDL && !FINDPOP) { try { history.back(); } catch (e) {} return; } }, true);   /* a search step whose search is gone is skipped; after any Back the Nearby trail starts fresh */
   window.addEventListener('popstate', function () { if (FINDPOP) { var t = FINDPOP; FINDPOP = null; setTimeout(t, 0); return; } if (FINDL) { FINDL = 0; var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; } }, true);
   window.addEventListener('popstate', function (ev) { var S = ev.state || {}; if (!M) return;
-    if (S.pkplL) { if (top().r === 'hood') { var a = app(); if (a && a.back) a.back(true); } return; }   /* Back from a place opened from a guide: the place closes and the guide is still open */
-    if (LAYER) { LAYER = 0; if (top().r === 'hoods' && (M.xp || M.amen)) layerClose(); } });
+    if (S.pkplL) { if (top().r === 'hood') { var a = app(); if (a && a.back) a.back(true); return; } if (top().r === 'hoods' && !M.xp && !M.amen && !S.pkplF) { try { history.back(); } catch (e) {} } return; }   /* Back from a place opened from a guide: the place closes and the guide stays; a guide step whose guide is already closed is skipped */
+    LAYER = 0; if (!S.pkplF && top().r === 'hoods' && (M.xp || M.amen)) layerClose(); });
   var V2Q = !/[?&]v1\b/.test(location.search), V2 = !/[?&]v1\b/.test(location.search), V2G = (location.search.match(/[?&]g=(\w+)/) || [])[1] || 'strong';   /* Zale Nov 22 00:39 'build it': the left-column layout is live on desktop; phone and tablet too since Nov 22 00:50; ?v1 shows the old layout */   /* MOCK Nov 21: left-column layout, gradient strength */
   var V2L = (location.search.match(/[?&]L=(\w+)/) || [])[1] || 'tiles';   /* MOCK: long-list style, tiles or cols */
   /* MOCK Nov 21 (Zale): a rough 2027 palette painted over today's map to judge it; provisional kit colors (near-black #2E292A, mauve #85506A, gold #BF9D27, pink #E5B6CC), official swatches pending from Artwork */
