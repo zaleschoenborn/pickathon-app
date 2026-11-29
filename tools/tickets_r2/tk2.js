@@ -1159,7 +1159,7 @@
     if (act === 'go') { proceed(); return; }
     if (act === 'sheet') { orderSheet(); return; }
     if (act === 'e-fin') { guide('order'); return; }   /* Welcome back opens the cart, where every line can come out */
-    if (act === 'e-over') { S = clean(null); save(); update(); lastKey = ''; sync(); live('Order cleared.'); return; }
+    if (act === 'e-over') { PRIOR = false; S = clean(null); save(); update(); lastKey = ''; sync(); live('Order cleared.'); return; }
     if (act === 'help') { guide('days'); return; }
     if (act === 'camps') { camps(); return; }
     if (act === 'why') { why(); return; }
