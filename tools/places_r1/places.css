@@ -472,7 +472,7 @@ body.pkpl-wide .pkpl-tight5 .pkpl-ab p{font-size:14.5px!important;line-height:1.
 body.pkpl-wide .pkpl-tight5 .pkpl-abb{min-height:40px!important;font-size:12px!important;padding:0 14px!important}
 body.pkpl-wide .pkpl-tight6 .pkpl-pr{min-height:34px!important;padding:3px 8px!important}
 body.pkpl-wide .pkpl-tight6 .pkpl-pr img{width:20px!important;height:20px!important}
-body.pkpl-wide .pkpl-tight6 .pkpl-ab p{font-size:13.5px!important;line-height:1.32!important}
+body.pkpl-wide .pkpl-tight6 .pkpl-ab p{font-size:14px!important;line-height:1.32!important}
 
 #root#root#root#root body.pkpl-wide #pkpl .pkpl-tight3 .pkpl-ab p,html body.pkpl-wide #root#root#root#root #pkpl .pkpl-title.pkpl-tight3 .pkpl-ab p{font-size:15px!important;line-height:1.4!important;margin-bottom:10px!important}
 html body.pkpl-wide #root#root#root#root #pkpl .pkpl-title.pkpl-tight5 .pkpl-ab p{font-size:14px!important;line-height:1.36!important;margin-bottom:8px!important}
@@ -601,7 +601,7 @@ html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cmp .pkpl-pr{min-height:54px;padding
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cmp .pkpl-pr img{width:32px;height:32px}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cmp .pkpl-pr span{min-width:0}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cmp .pkpl-pr b{font-size:16px}
-html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cmp .pkpl-pr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;font-size:13.5px}
+html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cmp .pkpl-pr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;font-size:14px}
 html body.pkpl-v2 #root #pkpl .pkpl-body{padding-top:20px}
 
 /* MOCK round 3: summary held to two lines; the place the pointer is on gets its line in one fixed slot; long lists (ten or more) show every place at once as tiles or two columns */
@@ -614,7 +614,7 @@ html body.pkpl-v2 #root #pkpl .pkpl-long .pkpl-pl{margin-top:6px}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles .pkpl-pr{flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:70px;padding:8px 4px;border:1px solid rgba(242,237,227,.16);border-radius:8px;background:rgba(21,17,15,.55);text-align:center}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles .pkpl-pr img{width:32px;height:32px}
-html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles .pkpl-pr b{font-size:13.5px;line-height:1.15}
+html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles .pkpl-pr b{font-size:14px;line-height:1.15}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles .pkpl-pr small,html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols .pkpl-pr small{display:none}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-tiles .pkpl-pr:hover,html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols .pkpl-pr:hover{border-color:#D6B54A;background:rgba(214,181,74,.12)}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols{display:grid!important;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:0}
@@ -632,7 +632,7 @@ html body.pkpl-v2 #root #pkpl .pkpl-long .pkpl-pd{min-height:22px;margin-top:10p
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3{grid-template-columns:repeat(3,1fr);column-gap:8px}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr{min-height:46px;gap:8px}
 html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr img{width:26px;height:26px}
-html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr b{font-size:13.5px}
+html body.pkpl-v2 #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr b{font-size:14px}
 
 /* MOCK round 4 (Zale, Nov 21 20:28): a narrative at all times: Choose your adventure, the buttons, the experience with its icon, how many neighborhoods, the pointer line, the places. Resting rows are quiet, the pointed one is solid */
 html body.pkpl-v2 #root #pkpl .pkpl-gk{flex:none;margin:0 0 12px;font:800 13px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#E9B93C;position:relative;z-index:2}
@@ -939,7 +939,7 @@ html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp b{font-size:15px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp span{min-width:0;overflow:visible}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-g2 .pkpl-xe{gap:5px;padding-left:4px;padding-right:4px}
-html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-g2 .pkpl-xe span{font-size:13.5px}
+html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-g2 .pkpl-xe span{font-size:14px}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pc{flex-wrap:nowrap}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-pc .pkpl-pcn{letter-spacing:.1em;white-space:nowrap}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -951,7 +951,7 @@ html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-g2 .pkpl-xe{flex-directio
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-pc b{font-size:21px}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-tv .pkpl-pc .pkpl-pcn{letter-spacing:.08em}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pc{flex-wrap:wrap;row-gap:6px}
-html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp b{font-size:13.5px}
+html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp b{font-size:14px}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp{gap:6px}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp .pkpl-tw{width:calc(var(--pkpl-rh,44px) - 10px);height:calc(var(--pkpl-rh,44px) - 10px)}
 html body.pkpl-v2.pkpl-wide #root #pkpl .pkpl-pl.pkpl-cols.pkpl-c3 .pkpl-pr.pkpl-prp{padding-left:0;padding-right:0;gap:5px}
@@ -1171,7 +1171,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-wh{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #2D2729}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-whk{flex:none;width:72px;font:700 12.5px/1.4 inherit;letter-spacing:.1em;text-transform:uppercase;color:#D6B54A;padding-top:2px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-wh p{margin:0;font-size:16px;line-height:1.38;color:#EFE6D2}
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-wh small{display:block;margin-top:3px;font-size:13.5px;color:#9A9586}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-wh small{display:block;margin-top:3px;font-size:14px;color:#9A9586}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-whn{margin:12px 0 0;font-size:14px;color:#9A9586}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-near{padding:16px 16px 28px;border-top:1px solid #2D2729}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-near>div{display:flex;gap:14px}
@@ -1241,7 +1241,7 @@ html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-plc{width:auto!important}
 html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov{margin:-16px -20px 0!important;height:230px}
 html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc{height:170px!important}
-html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc small{-webkit-line-clamp:3!important;font-size:13.5px!important}
+html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc small{-webkit-line-clamp:3!important;font-size:14px!important}
 html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc:hover,html body.pkpl-wide.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-plc:hover img{outline:2px solid #D6B54A;outline-offset:2px}
 html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{width:var(--pkpl-pw,440px)!important}
 html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero,html body.pkpl-hood.pkpl-wide.pkpl-panel #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-has .pkpl-hero{height:min(380px,calc(100vh - 340px))!important}
@@ -1321,4 +1321,12 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-dots button:not([aria-current]) i{opacity:.55}
 /* Round 7: the map's ground matches the map art's own dark edge (#0D130E, part of the art, which keeps its greens under spec 10), so no seam shows where the farm art ends */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map{background-color:#0D130E!important}
+/* Round 8: sideways phones keep the round buttons, the panels and the frame button clear of the notch and the home bar (env() is 0 on tablets and desktop, so they keep 16px) */
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-fb{left:max(16px,env(safe-area-inset-left,0px))!important;right:max(16px,env(safe-area-inset-right,0px))!important}
+html body.pkpl-hood.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{left:max(16px,env(safe-area-inset-left,0px))!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
+html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ps{left:max(16px,env(safe-area-inset-left,0px))!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-tools{right:max(16px,env(safe-area-inset-right,0px))!important;bottom:max(16px,env(safe-area-inset-bottom,0px))!important}
+/* Round 8: 14px floor on the place card: the subtitle under the name and the Schedule, Info, Save labels */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bar .pkpl-bn em,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bn em{font-size:14px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-acts2 button,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-acts2 button *{font-size:14px!important}
 
