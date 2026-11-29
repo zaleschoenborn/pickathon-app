@@ -51,6 +51,10 @@
   function data() { return site().data || null; }
   function top() { var s = site().stack || []; return s[s.length - 1] || {}; }
   function go(r, x) { var a = app(); if (a && a.go) a.go(r, x || {}); }
+  function leaveFarm() {   /* the round back: back to the page before the Farm, past every place and guide opened on it. The Farm as the first page (a shared link, a reload, a new tab) goes Home (Nov 28) */
+    var a = app(), S = (a && a.state && a.state.stack) || [], k = 0; while (k < S.length && (S[S.length - 1 - k].r === 'hoods' || S[S.length - 1 - k].r === 'hood')) k++;
+    if (!a || !a.back || k >= S.length) { go('home'); return; }
+    if (k > 1) a.state.stack = S.slice(0, S.length - k + 1); a.back(); }
   var V2Q = !/[?&]v1\b/.test(location.search), V2 = !/[?&]v1\b/.test(location.search), V2G = (location.search.match(/[?&]g=(\w+)/) || [])[1] || 'strong';   /* Zale Nov 22 00:39 'build it': the left-column layout is live on desktop; phone and tablet too since Nov 22 00:50; ?v1 shows the old layout */   /* MOCK Nov 21: left-column layout, gradient strength */
   var V2L = (location.search.match(/[?&]L=(\w+)/) || [])[1] || 'tiles';   /* MOCK: long-list style, tiles or cols */
   /* MOCK Nov 21 (Zale): a rough 2027 palette painted over today's map to judge it; provisional kit colors (near-black #2E292A, mauve #85506A, gold #BF9D27, pink #E5B6CC), official swatches pending from Artwork */
@@ -457,7 +461,7 @@
       var psKey = (M.xp || '') + '|' + (M.amen || ''); if (ps._xp !== psKey) { var px2 = ps._xp; ps._xp = psKey; ps.scrollTop = 0; M.ps = MINI ? 0 : (M.ps == null ? 1 : M.ps);   /* Zale, Nov 28: picking a guide keeps the sheet at the height you left it; first arrival opens at half */   /* Zale, Nov 22: a new experience always opens half, so the map shows it lit */ ps.classList.remove('pkpl-xf'); void ps.offsetWidth; if (px2 !== undefined && !calm()) ps.classList.add('pkpl-xf'); var xr = $('.pkpl-xb', M.el), xs = M.xp && xr && $('.pkpl-xe[data-xp="' + M.xp + '"]', xr); if (xs) { var cx = xs.offsetLeft + xs.offsetWidth / 2 - xr.clientWidth / 2; if (xs.offsetLeft < xr.scrollLeft + 8 || xs.offsetLeft + xs.offsetWidth > xr.scrollLeft + xr.clientWidth - 8) xr.scrollTo({ left: Math.max(0, cx), behavior: calm() ? 'auto' : 'smooth' }); } }   /* the picked button is never half off the edge (Site Build, Nov 22) */
       var qq2 = $('.pkpl-psq', M.el); if (qq2) { qq2.classList.toggle('pkpl-psq0', !!M.xp); qq2.textContent = M.xp ? '' : (M0W.ask || 'What do you want to do?'); }   /* the question line is dropped: arrival's title asks it, and after a pick the pressed button answers it */
       var fb = $('.pkpl-fb', M.el); if (!fb) { fb = document.createElement('div'); fb.className = 'pkpl-fb'; fb.innerHTML = '<button type="button" class="pkpl-fbb" data-fb="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pkpl-fbr"><button type="button" class="pkpl-fbb" data-fb="listen" aria-label="Listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button></span>'; M.el.appendChild(fb);   /* Zale, Nov 28 09:44: on the phone map the header gives way to round buttons over the map, Apple Maps style: back at upper left, Listen at upper right (the star joins later); the sheet's search is the only search */
-        fb.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-fb]'); if (!b) return; var hb = b.getAttribute('data-fb') === 'back' ? document.querySelector('header button[aria-label="Back"]') : document.querySelector('header .pk-lsn-b'); if (hb) hb.click(); else if (b.getAttribute('data-fb') === 'back') go('home'); }); }
+        fb.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-fb]'); if (!b) return; var hb = b.getAttribute('data-fb') === 'back' ? document.querySelector('header button[aria-label="Back"]') : document.querySelector('header .pk-lsn-b'); if (b.getAttribute('data-fb') !== 'back') { if (hb) hb.click(); return; } leaveFarm(); }); }   /* Nov 28 (spec: the X steps back one layer, the round back leaves the Farm) */
       psHover(); psPlace(); var xr3 = $('.pkpl-xb', M.el); if (xr3 && !xr3._end) { xr3._end = 1; xr3.addEventListener('scroll', xbEnd, { passive: true }); } setTimeout(xbEnd, 400);
     } else { var ps0 = $('.pkpl-ps', M.el); if (ps0) ps0.style.height = ''; var xb0 = $('.pkpl-xb', M.el); if (xb0) xb0.style.bottom = ''; }
     var ab = $('.pkpl-ab', t);   /* Architecture: what it is and how to build with us (Zale, Nov 19: it's how sponsors find us) */
@@ -578,6 +582,7 @@
     el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover(''); });
     el.addEventListener('click', function (e) {
       if (el._drag && Date.now() - el._drag < 140) { e.stopPropagation(); e.preventDefault(); return; }
+      if (e.target.closest('.pkpl-fb')) return;   /* Nov 28: a tap on the round back or Listen button is never a map tap. Before this, the near-miss search below found the place under the button and opened it, so Back opened a place and stepped back to where it was (it looked like Back did nothing) */
       var et = e.target.closest('.pkpl-edgetag'); if (et && et.classList.contains('pkpl-etall')) { M.free = true; var crA = clear(), vA = fitBox(union(litSet()), crA, 24); animTo(vA, 520); return; }
       if (et) { var cr5 = clear(), mx5 = +et.getAttribute('data-mx'), my5 = +et.getAttribute('data-my'); M.free = true; animTo([M.s, cr5.x + cr5.w / 2 - mx5 * M.s, cr5.y + cr5.h / 2 - my5 * M.s], 460); return; }   /* slide to the tagged place */
       if (e.target.closest('.pkpl-psh2,.pkpl-psq') || (e.target.closest('.pkpl-ps') && !e.target.closest('button'))) return;   /* the phone sheet's handle and its blank space are not the map */
@@ -1055,7 +1060,10 @@
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); sync(); return r; };
   document.addEventListener('click', onClick);
-  window.addEventListener('resize', function () { sheetVars(); if (M) { layout(); } sync(); requestAnimationFrame(fitCov); });
+  function onSize() { sheetVars(); if (M) { layout(); } sync(); requestAnimationFrame(fitCov); }
+  window.addEventListener('resize', onSize);
+  /* Nov 28, browser tab: Safari and Chrome change the visible screen as their address and tool bars slide away, and a phone does not always send a window resize for it. visualViewport resize is the second signal (the ResizeObserver on the scroller below is the third). Events only, no timers; sheetVars writes only when a height changed. */
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onSize);
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { sheetVars(); layout(); }); var watch = function () { var sc = scroller(); if (sc && sc !== watch._on) { if (watch._on) ro.unobserve(watch._on); ro.observe(sc); watch._on = sc; } if (M && !M._ro) { M._ro = 1; ro.observe(M.el); } }; var mount0 = mount; mount = function () { mount0(); watch(); }; }
   window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); } };
   sync();
