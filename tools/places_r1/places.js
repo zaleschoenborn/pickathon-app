@@ -167,8 +167,8 @@
       var vb = v2p() ? clear() : (!wide() && top().r === 'hood') ? region() : { y: 0, h: M.vh };   /* phone: the farm may slide until its bottom reaches the top of the sheet */
       ty = b0 - t0 >= vb.h ? Math.min(m - t0, Math.max(vb.y + vb.h - b0 - m, ty)) : vb.y + (vb.h - t0 - b0) / 2;
       var l0 = 280 * s, r0 = 1980 * s, lc = !wide() ? 0 : lw();   /* Nov 29 (design review r5): with a place open too, the farm may slide right up to the panel's edge, so a place on the west side lands beside the panel, not behind it */   /* left and right lock too: the farm (map units 280-1980) reaches under the column and to the right edge, no dark gap either side (Zale, Nov 21) */
-      if (r0 - l0 >= M.vw) tx = Math.min(lc - l0, Math.max(M.vw - r0, tx));   /* r6: the panel edge holds when the farm is wider than the screen too */
-      else if (r0 - l0 >= M.vw - lc) tx = Math.min(lc - l0, Math.max(M.vw - r0, tx));   /* Nov 21: narrower than the screen but wider than the space beside the column: it may slide anywhere from the column's edge to the right edge, so a place at the side (the Refuge) stays in view */
+      var rc = wide() ? 64 : 0; if (r0 - l0 >= M.vw) tx = Math.min(lc - l0, Math.max(M.vw - rc - r0, tx));   /* r7: and the right side may slide in past the round map buttons, so a place at the east edge (Welcome Lot) is never under them */   /* r6: the panel edge holds when the farm is wider than the screen too */
+      else if (r0 - l0 >= M.vw - lc) tx = Math.min(lc - l0, Math.max(M.vw - (wide() ? 64 : 0) - r0, tx));   /* Nov 21: narrower than the screen but wider than the space beside the column: it may slide anywhere from the column's edge to the right edge, so a place at the side (the Refuge) stays in view */
       else tx = lc + (M.vw - lc - (r0 - l0)) / 2 - l0;
     }
     if (M.free || (V2 && (v2p() || (!wide() && top().r === 'hood')))) return [s, tx, ty];   /* Zale, Nov 22: on phone the farm lock above is the only limit, so places behind the sheet can be dragged up into view */   /* a place was framed: its centre may sit past the map's edge (Zale, Nov 20) */
@@ -870,7 +870,7 @@
     var imgs = $$('img:not(.pkpl-nmrow img)', hero).filter(function (x) { return x.parentNode === hero; }); if (imgs.length > 1) heroReady(imgs[1]);
     if (imgs[0]) heroReady(imgs[0]).then(function (ok) { var f = imgs[0]; if (!ok || !f.isConnected || f.classList.contains('on') || TOP.i !== 0) return; requestAnimationFrame(function () { f.classList.add('top'); requestAnimationFrame(function () { f.classList.add('on'); }); }); });   /* the first photo fades in once it has decoded, never pops in over the dark frame (Zale, Nov 20) */
     if (imgs.length < 2 || calm()) return;
-    (function step() { TOP.timer = setTimeout(function () { if (!hero.isConnected) return; if (document.hidden || hero.matches(':hover') || hero.contains(document.activeElement)) { step(); return; } heroShow(hero, (TOP.i + 1) % imgs.length); step(); }, HERO_MS); })();   /* the photo rotation itself, not layout */
+    (hero._loop = function step() { clearTimeout(TOP.timer); TOP.timer = setTimeout(function () { if (!hero.isConnected) return; if (document.hidden || hero.matches(':hover') || hero.contains(document.activeElement)) { step(); return; } heroShow(hero, (TOP.i + 1) % imgs.length); step(); }, HERO_MS); })();   /* the photo rotation itself, not layout */
   }
   function cxStop(hero) { clearTimeout(hero._cxt); hero._cxk = 0; var w = $('.pkpl-cx', hero); if (w) w.innerHTML = ''; }
   function cxRun(hero) {   /* Zale, Nov 25 ("photos now, Copy's cards later"): while a card is on screen, a few more photos of the same experience at the same place fade in under its words. The words stay; swiping still moves to the next card. Never with reduced motion, never under a clip */
@@ -890,6 +890,8 @@
     var ld = (im.complete && im.naturalWidth) ? Promise.resolve(true) : new Promise(function (r) { var t = setTimeout(function () { r(false); }, 8000); im.addEventListener('load', function () { clearTimeout(t); r(true); }, { once: true }); im.addEventListener('error', function () { clearTimeout(t); r(false); }, { once: true }); });
     return ld.then(function (ok) { return ok && im.decode ? im.decode().then(function () { return true; }, function () { return true; }) : ok; });
   }
+  document.addEventListener('mouseout', function (e) { var h = e.target && e.target.closest && e.target.closest('#pkpl-top .pkpl-hero'); if (h && !h.contains(e.relatedTarget) && h._loop) h._loop(); }, true);   /* r7: leaving the photo starts a full 6.5 s before the next turn */
+  document.addEventListener('focusout', function (e) { var h = e.target && e.target.closest && e.target.closest('#pkpl-top .pkpl-hero'); if (h && !h.contains(e.relatedTarget) && h._loop) h._loop(); }, true);
   function heroShow(hero, i) {   /* Zale, Nov 19: a true crossfade. The new photo fades in on top; the one under it stays fully visible until the fade ends, then drops out unseen. No dark dip between photos */
     var imgs = $$('img', hero).filter(function (x) { return x.parentNode === hero; }); var nx = imgs[i]; if (!nx) return;
     var tok = (hero._tok = (hero._tok || 0) + 1); TOP.i = i; cxStop(hero);
