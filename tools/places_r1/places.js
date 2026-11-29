@@ -198,11 +198,15 @@
     settle();
   }
   function settle() { M.pins.style.transform = ''; M.el.classList.remove('pkpl-pinch'); placePins(); M.laid = [M.s, M.tx, M.ty]; tiles(); edgeTags(); }
-  function clampTags(host, cr) {   /* Nov 29 (design review): every tag stays whole on screen, below the round buttons and clear of the sheet's fade */
-    var fb = $('.pkpl-fb', M.el), fbB = fb && fb.offsetParent ? fb.getBoundingClientRect().bottom - M.el.getBoundingClientRect().top + 6 : 0, lo = cr.y + cr.h - 34;
-    $$('.pkpl-edgetag', host).forEach(function (t) { var w = t.offsetWidth, h = t.offsetHeight, l = t.offsetLeft, tp = t.offsetTop;
-      l = Math.max(cr.x + 8, Math.min(cr.x + cr.w - w - 8, l)); tp = Math.max(Math.max(cr.y + 8, fbB), Math.min(lo - h, tp));
-      t.style.left = Math.round(l) + 'px'; t.style.top = Math.round(tp) + 'px'; }); }
+  function clampTags(host, cr) {   /* Nov 29 (design review, rounds 1-2): every tag stays whole on screen, below the round buttons, clear of the sheet's fade, and never on another tag. Works from drawn boxes, so CSS transforms on edge tags are counted */
+    var o = M.el.getBoundingClientRect(), fb = $('.pkpl-fb', M.el), fbB = fb && fb.offsetParent ? fb.getBoundingClientRect().bottom - o.top + 6 : 0, lo = cr.y + cr.h - 34, x0 = cr.x + 8, x1 = cr.x + cr.w - 8, y0 = Math.max(cr.y + 8, fbB), placed = [];
+    $$('.pkpl-edgetag', host).sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; }).forEach(function (t) {
+      var b = t.getBoundingClientRect(), r = { l: b.left - o.left, t: b.top - o.top, w: b.width, h: b.height }, l0 = r.l, t0 = r.t;
+      r.l = Math.max(x0, Math.min(x1 - r.w, r.l)); r.t = Math.max(y0, Math.min(lo - r.h, r.t));
+      var hit = function () { return placed.some(function (p) { return r.l < p.l + p.w + 8 && p.l < r.l + r.w + 8 && r.t < p.t + p.h + 6 && p.t < r.t + r.h + 6; }); }, n = 0;
+      while (hit() && n < 16) { r.l += 40; if (r.l + r.w > x1) { r.l = x0; r.t += r.h + 8; } n++; }
+      if (hit() || r.t + r.h > lo || r.t < y0) { t.remove(); return; }
+      t.style.left = (parseFloat(t.style.left) || 0) + (r.l - l0) + 'px'; t.style.top = (parseFloat(t.style.top) || 0) + (r.t - t0) + 'px'; placed.push(r); }); }
   function edgeTags() {   /* review Nov 22 #4, Zale chose edge tags: a lit place outside the view gets a small tag at that edge; tap it to slide there */
     var host = $('.pkpl-edge', M.el); if (!host) { host = document.createElement('div'); host.className = 'pkpl-edge'; M.el.appendChild(host); }
     if (!M.xp || top().r === 'hood' || (v2p() && M.ps === 2)) { host.innerHTML = ''; return; }
@@ -1081,7 +1085,6 @@
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); sync(); return r; };
   document.addEventListener('click', onClick);
-  document.addEventListener('scroll', function (e) { var ps = e.target; if (!M || !ps || !ps.classList || !ps.classList.contains('pkpl-ps')) return; var on = !!M.xp && !wide() && ps.scrollTop > 24; if (M.el.classList.contains('pkpl-gscr') !== on) M.el.classList.toggle('pkpl-gscr', on); }, true);   /* Nov 29 (design review): an open guide's cover shrinks to a name bar once its grid scrolls, so the neighborhoods get the screen */
   var WAS_W = wide();
   function onSize() { var w = wide(); if (M && w !== WAS_W) { if (w) M.psKeep = M.ps; else { var k = M.psKeep != null ? M.psKeep : (M.ps == null ? 1 : M.ps); M.psKeep = null; setTimeout(function () { if (!wide() && M && v2p()) { M.ps = k; psPlace(); } }, 80); } } WAS_W = w;   /* Nov 29 (design review): turning a phone or tablet sideways and back returns the sheet to the height the visitor left it at */
     sheetVars(); if (M) { layout(); } sync(); requestAnimationFrame(fitCov); }
