@@ -1051,7 +1051,8 @@ html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}ht
 .tk2 #tk-e-pick button span{font-size:14px!important}.tk2 #tk-e-pick button em{font-size:12px!important;line-height:1.1}
 .tk-gscrim .tk-g-stepn,.tk-gscrim .tk-g-ftot span,.tk-gscrim small,.tk-gscrim .tk-g-k,.tk-gscrim .tk-g-edits button{font-size:14px!important}
 .tk-gscrim .tk-g-x span,.tk-gscrim [data-g="step"]~span,.tk-gscrim .tk-g-xs span{font-size:14px!important}
-.tk-gscrim .tk-g-edits button{min-height:44px}
+.tk-gscrim .tk-g-edits button{min-height:44px;min-width:44px}
+.tk2 .tk-g-thatw{margin:6px 0 0;font-size:16px;color:#F5EFE2}
 .tk-gscrim .tk-cart .tk-cart-undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:rgba(214,181,74,.14);font-size:15px;color:#F5EFE2}
 .tk-gscrim .tk-cart .tk-cart-undo .tk-tlink{min-height:44px;font-weight:800}
 .tk2.tk2-home .tk-e-wb{margin-left:0!important;margin-right:0!important}

@@ -287,7 +287,7 @@
     XID.forEach(function (id) { var q = (S.x || {})[id] || 0; if (!q || !xok(id, S)) return; var u = WF(P(id));
       h += '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' + esc(XN[id]) + '</span><span class="tk-num">' + money(Math.round(q * u * 100) / 100) + '</span><span class="tk-g-stp"><button type="button" data-g="step" data-k="x-' + id + '" data-d="-1" aria-label="One fewer, ' + esc(XN[id]) + '">−</button><b aria-live="polite">' + q + '</b><button type="button" data-g="step" data-k="x-' + id + '" data-d="1" aria-label="One more, ' + esc(XN[id]) + '">+</button></span></li>'; });
     h += giftsOk(S).map(function (g, i) { return '<li class="tk-gl"><span>' + giftLabel(g) + '</span><button type="button" class="tk-tlink" data-act="gift-edit" data-i="' + i + '">Edit</button></li>'; }).join('');
-    if (!h) h = '<li class="tk-cart-note"><span>Your order is empty.</span></li>';
+    if (!h) h = '<li class="tk-cart-note"><span>Your order is empty.</span> <button type="button" class="tk-tlink" data-g="go" data-to="days">Pick your days →</button></li>';
     if (UNDO && Date.now() - UNDO.t < 8000) h = '<li class="tk-cart-undo" role="status"><span>Removed ' + esc(UNDO.what) + '.</span><button type="button" class="tk-tlink" data-g="undo">Undo</button></li>' + h;
     return h + '<li class="fee tk-feeq"><span>Prices include the ' + (FEE * 100) + '% fee.</span><span></span></li>';
   }
@@ -1312,7 +1312,7 @@
     if (!p) h += '<p class="tk-g-hint">Not sure? Most people come Friday to Sunday.</p>';
     else if (!p.k) h += '<p class="tk-g-hint">Those days are sold out. Try other days.</p>';
     else {
-      h += '<div class="tk-g-that" aria-live="polite"><p class="tk-g-thatk">That’s the</p><p class="tk-d tk-g-thatn">' + esc(p.name) + '</p><p class="tk-g-thatm">' + esc(p.meta) + '</p><p class="tk-g-thatp"><b class="tk-num">' + money(p.each) + '</b><span>' + (p.k === 'pat' ? 'per person' : p.k === 'days' || p.k === 'd2' ? 'ages 13 and up' : 'per adult') + '</span></p></div>';
+      h += '<div class="tk-g-that" aria-live="polite"><p class="tk-g-thatk">That’s the</p><p class="tk-d tk-g-thatn">' + esc(p.name) + '</p><p class="tk-g-thatm">' + esc(p.meta) + '</p><p class="tk-g-thatp"><b class="tk-num">' + money(p.each) + '</b><span>' + (p.k === 'pat' ? 'per person' : p.k === 'days' || p.k === 'd2' ? 'ages 13 and up' : 'per adult') + '</span></p>' + (!q.pat && q.on.w && p.k === 'p4' && !off('early') ? '<p class="tk-g-thatw">+ ' + money(PS('early')) + ' each for Wednesday early arrival</p>' : '') + '</div>';
       if (p.k === 'p4' && !sold('patron')) h += '<div class="tk-g-pat"><p class="tk-g-path"><b class="tk-d">Or go Patron</b><b class="tk-num">' + money(PS('patron')) + ' <small>each</small></b></p><ul><li>Backstage at every stage</li><li>Meals in the artist village</li><li>Wednesday early entry</li></ul><button type="button" class="tk-g-patb" data-g="pat">Make it Patron</button></div>';   /* Nov 22 draft: at four days, Patron replaces the Wednesday nudge */
       if (p.k === 'p3' && !sold('p4')) h += '<button type="button" class="tk-g-nudge" data-g="add" data-d="dthu"><span>Add Thursday</span><b>+ ' + money(PS('p4') - PS('p3')) + ' · 4-Day Pass</b></button>';
       else if (p.k === 'd2' && !sold('p3')) h += '<button type="button" class="tk-g-nudge" data-g="add" data-d="dfri"><span>Add Friday and camping</span><b>+ ' + money(PS('p3') - PS('d2')) + ' · 3-Day Pass</b></button>';
@@ -1424,7 +1424,7 @@
         var ri = +b.getAttribute('data-i'), M = (S.more || []).slice(), G0 = groups(S);
         if (ri < M.length) M.splice(ri, 1); else if (M.length) { var last = M.pop(); S = Object.assign({}, S, last); } else { S = Object.assign({}, S, { pass: null, day: null, adult: 1, teen: 0, kid: 0, wed: false }); }
         S.more = M; if (!groups(Object.assign({}, S, { more: M })).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) && VEH.test(S.sleep || '')) S.sleep = 'none';
-        S = clean(S); save(); update(); var st = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = groups(S).length || S.pass === 'none' ? st : 'days'; gDraw(true); live('Removed.'); return;
+        S = clean(S); save(); update(); var st = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = st; gDraw(true); live('Removed.'); return;
       }
       if (a === 'rm') { if (v === 'sleep') { S.sleep = groups(S).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) ? 'tent' : 'none'; S.pwr = false; S.sites = 1; } if (v === 'go') S.go = 'later'; S = clean(S); save(); update(); gDraw(); live('Removed.'); return; }
       if (a === 'review') { GS.rev = !GS.rev; gDraw(); return; }
