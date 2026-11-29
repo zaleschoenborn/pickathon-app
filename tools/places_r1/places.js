@@ -54,7 +54,8 @@
   function leaveFarm() {   /* the round back: back to the page before the Farm, past every place and guide opened on it. The Farm as the first page (a shared link, a reload, a new tab) goes Home (Nov 28) */
     var a = app(), S = (a && a.state && a.state.stack) || [], k = 0; while (k < S.length && (S[S.length - 1 - k].r === 'hoods' || S[S.length - 1 - k].r === 'hood')) k++;
     if (!a || !a.back || k >= S.length) { go('home'); return; }
-    if (k > 1) a.state.stack = S.slice(0, S.length - k + 1); a.back(); }
+    if (k > 1) a.state.stack = S.slice(0, S.length - k + 1); a.back();
+    setTimeout(function () { try { var R = window.pkRoute, T = a.state.stack[a.state.stack.length - 1]; if (R && R.hashOf && T && T.r !== 'hoods' && T.r !== 'hood') { var h = R.hashOf(T); if (h && location.hash !== h && /neighborhoods|hood/.test(location.hash)) history.replaceState(history.state, '', h); } } catch (e) {} }, 0); }   /* Nov 29 (design review): the address follows the page you land on, so a reload or a share never reopens the Farm */
   function inApp() { if (window.navigator.standalone === true) return true; try { return !!(window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)); } catch (e) { return false; } }
   function farmFirst() { var S = site().stack || []; for (var i = 0; i < S.length; i++) if (S[i].r !== 'hoods' && S[i].r !== 'hood') return false; return true; }
   function fbState(fb) {   /* Zale, Nov 28 16:40: in a browser tab the browser's own Back does the stepping, so the upper left stays empty; only when the Farm is where the visit started (a shared link, a search result) does a round Pickathon logo sit there, the way to the rest of the site. The installed app has no browser Back and keeps the round back arrow */
@@ -76,7 +77,7 @@
   var P27 = { woods: '#D1A47D', cherryhill: '#D79D98', grove: '#8A7632', windmill: '#D79D98', paddock: '#D1A47D', galaxy: '#976D48', lucky: '#C2AD6A', farmhouse: '#D79D98', curation: '#9D6762',
     refuge: '#D19CB4', coyote: '#97667D', courtyard: '#D19CB4', market: '#97667D', orchard: '#97667D', quailtrail: '#B5ABAE',
     welcomelot: '#B5ABAE', willowcamp: '#7E7577' };
-  function wide() { return window.innerWidth >= 1200 || (window.innerWidth >= 900 && window.innerWidth > window.innerHeight); }   /* desktop and sideways tablet: panel on the left, map on the right */
+  function wide() { var w = window.innerWidth, h = window.innerHeight; return w >= 1200 || (w >= 900 && w > h) || (w >= 600 && w > h && h < 500); }   /* Nov 29 (Zale: a sideways phone uses the left panel, like a sideways iPad) */   /* desktop and sideways tablet: panel on the left, map on the right */
   function touch() { return !!(window.matchMedia && matchMedia('(hover: none)').matches); }
   function calm() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function ids() { var D = data(); return ORDER.filter(function (k) { return D && D.hoods[k] && HH.shapes[k]; }); }
@@ -197,6 +198,11 @@
     settle();
   }
   function settle() { M.pins.style.transform = ''; M.el.classList.remove('pkpl-pinch'); placePins(); M.laid = [M.s, M.tx, M.ty]; tiles(); edgeTags(); }
+  function clampTags(host, cr) {   /* Nov 29 (design review): every tag stays whole on screen, below the round buttons and clear of the sheet's fade */
+    var fb = $('.pkpl-fb', M.el), fbB = fb && fb.offsetParent ? fb.getBoundingClientRect().bottom - M.el.getBoundingClientRect().top + 6 : 0, lo = cr.y + cr.h - 34;
+    $$('.pkpl-edgetag', host).forEach(function (t) { var w = t.offsetWidth, h = t.offsetHeight, l = t.offsetLeft, tp = t.offsetTop;
+      l = Math.max(cr.x + 8, Math.min(cr.x + cr.w - w - 8, l)); tp = Math.max(Math.max(cr.y + 8, fbB), Math.min(lo - h, tp));
+      t.style.left = Math.round(l) + 'px'; t.style.top = Math.round(tp) + 'px'; }); }
   function edgeTags() {   /* review Nov 22 #4, Zale chose edge tags: a lit place outside the view gets a small tag at that edge; tap it to slide there */
     var host = $('.pkpl-edge', M.el); if (!host) { host = document.createElement('div'); host.className = 'pkpl-edge'; M.el.appendChild(host); }
     if (!M.xp || top().r === 'hood' || (v2p() && M.ps === 2)) { host.innerHTML = ''; return; }
@@ -210,6 +216,7 @@
     var extra = Object.keys(byEdge).reduce(function (a, d) { return a + Math.max(0, byEdge[d] - (wide() ? 5 : 2)); }, 0);
     if (extra) out.push('<button type="button" class="pkpl-edgetag pkpl-et-down pkpl-etall" style="left:' + Math.round(cr.x + 60) + 'px;top:' + Math.round(cr.y + cr.h - 52) + 'px">' + esc((M0W.moreTag || '\u2193 {n} more').replace('{n}', extra)) + '</button>');
     host.innerHTML = out.join('');   /* round 3: never a wall of tags */
+    requestAnimationFrame(function () { clampTags(host, cr); });
     ['up', 'down'].forEach(function (d) { var T = $$('.pkpl-et-' + d, host).sort(function (a, b) { return a.offsetLeft - b.offsetLeft; }), edge = -1e9;   /* tags on one edge never overlap (round 2) */
       T.forEach(function (t) { var w = t.offsetWidth, l = Math.max(t.offsetLeft - w / 2, edge + 8); t.style.left = Math.round(l + w / 2) + 'px'; edge = l + w; }); });
     var tl = $('.pkpl-tools', M.el), D = $$('.pkpl-et-down', host).sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });   /* Nov 23: the bottom row stays left of the map buttons; what can't fit joins the "more" tag */
@@ -340,6 +347,7 @@
     var ps = $('.pkpl-ps', M.el), xb = $('.pkpl-xb', M.el), pg = $('.pkpl-psg', M.el), h = psH(); if (!ps) return;
     var qq = $('.pkpl-psq', M.el), hd = $('.pkpl-psh2', M.el), qh = qq ? qq.offsetHeight : 0, xh = xbH();
     if (wide()) { var hdw = $('.pkpl-psh2', M.el), tp0 = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 72 : 16; ps.style.setProperty('top', (tp0 + (hdw ? hdw.offsetHeight : 0)) + 'px', 'important'); ps.style.setProperty('bottom', '16px', 'important'); ps.style.setProperty('height', 'auto', 'important'); if (hdw) { hdw.style.setProperty('top', tp0 + 'px', 'important'); hdw.style.setProperty('bottom', 'auto', 'important'); } if (xb) xb.style.bottom = ''; return; }   /* Nov 28: the floating panel on wide screens */
+    ['top', 'bottom', 'height'].forEach(function (p) { ps.style.removeProperty(p); if (hd) hd.style.removeProperty(p); });   /* Nov 29: the wide panel's inline top/bottom must go when a turned device comes back to the sheet (it stayed stuck tall) */
     ps.style.height = h + 'px'; ps.classList.toggle('pkpl-psfull', M.ps === 2); ps.classList.toggle('pkpl-ps0', !h); ps.style.bottom = (xh + qh) + 'px'; if (xb) xb.style.bottom = '0px'; if (qq) qq.style.bottom = xh + 'px'; if (pg) { pg.setAttribute('aria-label', M.ps === 2 ? 'Show the map' : 'Show more'); }
     if (hd) hd.style.bottom = (h + xh + qh) + 'px'; M.el.style.setProperty('--pkpl-psb', (h + xh + hdH() + 10) + 'px');
   }
@@ -465,7 +473,7 @@
         var AMC = [['restroom', 'Restrooms'], ['water', 'Water'], ['food', 'Food'], ['coffee', 'Coffee'], ['medical', 'First aid']];
         var grp = [['stage', M0W.kindStage || 'Stage neighborhoods'], ['around', M0W.kindHang || 'Hangout neighborhoods'], ['camp', M0W.kindCamp || 'Camping neighborhoods']];
         var amHTML = '<p class="pkpl-gh">' + esc(M0W.amenities || 'On the farm') + '</p>' + '<div class="pkpl-amc">' + AMC.map(function (a) { return '<button type="button" data-amen="' + a[0] + '">' + amGlyph(a[0]) + '<span>' + esc(a[1]) + '</span></button>'; }).join('') + '</div>';
-        var gdHTML = '<p class="pkpl-gh">' + esc(M0W.guides || 'Guides') + '</p><div class="pkpl-gds">' + XO.map(function (x) { var hp = xpHero(x); return '<button type="button" class="pkpl-gd" data-xp="' + x + '">' + (hp ? '<img src="' + esc(hp.i) + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(hp.p || '50% 50%') + '">' : '') + '<span class="pkpl-gdn' + (String(x).length > 9 ? ' pkpl-gdl' : '') + '">' + XN(x) + '</span></button>'; }).join('') + '</div>';
+        var gdHTML = '<p class="pkpl-gh">' + esc(M0W.guides || 'Guides') + '</p><div class="pkpl-gds">' + XO.map(function (x) { var hp = xpHero(x); return '<button type="button" class="pkpl-gd" data-xp="' + x + '">' + (hp ? '<img src="' + esc(hp.i) + '" alt=""' + (wide() ? '' : ' loading="lazy"') + ' decoding="async" style="object-position:' + esc(hp.p || '50% 50%') + '">' : '') + '<span class="pkpl-gdn' + (String(x).length > 9 ? ' pkpl-gdl' : '') + '">' + XN(x) + '</span></button>'; }).join('') + '</div>';
         var plHTML = grp.map(function (g) { var ks = ids().filter(function (k) { return (D3[k].k || 'around') === g[0]; }); return ks.length ? '<p class="pkpl-gh">' + esc(g[1]) + '</p><div class="pkpl-plr" role="list">' + ks.map(function (k) { return '<button type="button" class="pkpl-plc" role="listitem" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span>' + esc(D3[k].n) + '</span></button>'; }).join('') + '</div>' : ''; }).join('');
         var fest = (site().season || 'off') === 'fest';   /* Zale, Nov 28 15:04: before the festival people browse (Guides, Places, amenities lower); during it they need restrooms, water and food first, then Places, then Guides */
         ps.innerHTML = fest ? amHTML + plHTML + gdHTML : gdHTML + plHTML + amHTML;
@@ -1073,7 +1081,10 @@
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); sync(); return r; };
   document.addEventListener('click', onClick);
-  function onSize() { sheetVars(); if (M) { layout(); } sync(); requestAnimationFrame(fitCov); }
+  document.addEventListener('scroll', function (e) { var ps = e.target; if (!M || !ps || !ps.classList || !ps.classList.contains('pkpl-ps')) return; var on = !!M.xp && !wide() && ps.scrollTop > 24; if (M.el.classList.contains('pkpl-gscr') !== on) M.el.classList.toggle('pkpl-gscr', on); }, true);   /* Nov 29 (design review): an open guide's cover shrinks to a name bar once its grid scrolls, so the neighborhoods get the screen */
+  var WAS_W = wide();
+  function onSize() { var w = wide(); if (M && w !== WAS_W) { if (w) M.psKeep = M.ps; else { var k = M.psKeep != null ? M.psKeep : (M.ps == null ? 1 : M.ps); M.psKeep = null; setTimeout(function () { if (!wide() && M && v2p()) { M.ps = k; psPlace(); } }, 80); } } WAS_W = w;   /* Nov 29 (design review): turning a phone or tablet sideways and back returns the sheet to the height the visitor left it at */
+    sheetVars(); if (M) { layout(); } sync(); requestAnimationFrame(fitCov); }
   window.addEventListener('resize', onSize);
   /* Nov 28, browser tab: Safari and Chrome change the visible screen as their address and tool bars slide away, and a phone does not always send a window resize for it. visualViewport resize is the second signal (the ResizeObserver on the scroller below is the third). Events only, no timers; sheetVars writes only when a height changed. */
   if (window.visualViewport) window.visualViewport.addEventListener('resize', onSize);
