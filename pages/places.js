@@ -68,6 +68,8 @@
   var FINDL = 0, FINDPOP = null;   /* test r1 M2: search is its own history step: Back closes it and stays on the Farm */
   function findPush() { if (FINDL) return; var r = top().r; if (r !== 'hoods' && r !== 'hood') return; try { history.pushState({ co: 1, pkplF: 1 }, '', location.href); FINDL = 1; } catch (e) {} }
   function findClose(then) { var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; if (FINDL && history.state && history.state.pkplF) { FINDL = 0; FINDPOP = then || function () {}; history.back(); } else { FINDL = 0; if (then) then(); } }
+  document.addEventListener('click', function (e) { if (!FINDL || !M || (e.target.closest && e.target.closest('#pkpl,#pkpl-top'))) return; var f = $('.pkpl-find', M.el); if (f) f.hidden = true; FINDL = 0; }, true);   /* test r2: a click outside the Farm (the desktop header) closes search; its history step is left behind and skipped below */
+  window.addEventListener('popstate', function (ev) { var S0 = ev.state || {}; NB = []; if (S0.pkplF && !FINDL && !FINDPOP) { try { history.back(); } catch (e) {} return; } }, true);   /* a search step whose search is gone is skipped; after any Back the Nearby trail starts fresh */
   window.addEventListener('popstate', function () { if (FINDPOP) { var t = FINDPOP; FINDPOP = null; setTimeout(t, 0); return; } if (FINDL) { FINDL = 0; var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; } }, true);
   window.addEventListener('popstate', function (ev) { var S = ev.state || {}; if (!M) return;
     if (S.pkplL) { if (top().r === 'hood') { var a = app(); if (a && a.back) a.back(true); } return; }   /* Back from a place opened from a guide: the place closes and the guide is still open */
@@ -630,7 +632,8 @@
       if (!h) { if (!wide() && top().r === 'hood' && cardEl() && !cardEl().classList.contains('pkpl-folded')) setFold(true); return; }   /* Nov 20 (Zale): tap the map above an open sheet to fold it and reach the rest of the map */
       tap(h.getAttribute('data-h'), e.target.closest('.pkpl-em'));
     }, true);
-    el.addEventListener('wheel', function (e) { if (wide() && !e.target.closest('.pkpl-find') && e.clientX - el.getBoundingClientRect().left < lw() && (M.xp || M.amen || M.title || top().r === 'hood') && e.target.closest('.pkpl-title,.pkpl-pl,.pkpl-xls')) return;   /* Nov 20: scrolling over the left column never moves the map or brings the full map back */
+    el.addEventListener('wheel', function (e) { if (e.target.closest && e.target.closest('.pkpl-ps,.pkpl-psh2,.pkpl-psq,.pkpl-find,#pkpl-top,.pkpl-xb')) return;   /* test r2: over a panel the wheel and trackpad scroll the panel */
+      if (wide() && !e.target.closest('.pkpl-find') && e.clientX - el.getBoundingClientRect().left < lw() && (M.xp || M.amen || M.title || top().r === 'hood') && e.target.closest('.pkpl-title,.pkpl-pl,.pkpl-xls')) return;   /* Nov 20: scrolling over the left column never moves the map or brings the full map back */
       e.preventDefault(); var r = rel(e); if (!M.moving) moving(true); clearTimeout(M.wt); M.wt = setTimeout(function () { moving(false); lit(); }, 140);
       var pad = !e.ctrlKey && e.deltaMode === 0 && (e.deltaX !== 0 || Math.abs(e.deltaY) < 40 || e.deltaY % 1 !== 0);   /* trackpad: two fingers move the map, pinch (ctrl+wheel) zooms; a mouse wheel zooms */
       if (pad) { apply(M.s, M.tx - e.deltaX, M.ty - e.deltaY); return; }
@@ -661,7 +664,7 @@
     }
     RAISE = true; NB = []; open(k);
   }
-  function open(k) { if (top().r === 'hood' && top().h === k) { frame(k); return; } go('hood', { h: k }); }
+  function open(k) { if (top().r === 'hood' && top().h === k) { frame(k); return; } go('hood', { h: k }, top().r === 'hood'); }   /* test r2: moving from one place to another (map, guide, search) replaces the place, so the X and Back both step back to where the place was first opened */
   function tool(a) {
     if (a === 'full') { M.amen = ''; amenDraw(); M.xp = ''; M.was = ''; titleDraw(); if (top().r === 'hood') { go('hoods'); M.cur = ''; lit(); home(); return; } M.title = true; M.el.classList.remove('pkpl-notitle'); home(); return; }   /* Full map: the whole start view with the title back */
     if (a === 'allxp') { M.xp = ''; M.amen = ''; amenDraw(); M.was = ''; M.title = true; M.el.classList.remove('pkpl-notitle'); titleDraw(); lit(); home(); return; }
@@ -1021,7 +1024,7 @@
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('[data-pk]') : null; if (!b || !b.closest('#pkpl-top')) return;
     var a = b.getAttribute('data-pk');
-    if (a === 'step') { var ce0 = cardEl(); KEEPFOLD = !wide() && !!(ce0 && ce0.classList.contains('pkpl-folded')); FROM = null; if (TOP.xp && TOP.xp !== 'Architecture' && M) M.xp = TOP.xp; go('hood', { h: b.getAttribute('data-to') }); return; }   /* the arrows keep the experience: next Wellness place, and so on */
+    if (a === 'step') { var ce0 = cardEl(); KEEPFOLD = !wide() && !!(ce0 && ce0.classList.contains('pkpl-folded')); FROM = null; if (TOP.xp && TOP.xp !== 'Architecture' && M) M.xp = TOP.xp; go('hood', { h: b.getAttribute('data-to') }, top().r === 'hood'); return; }   /* the arrows keep the experience: next Wellness place, and so on */
     if (a === 'close') { var S1 = site().stack || [], pv = S1[S1.length - 2], to = NB.length ? NB[NB.length - 1] : '', ap = app();
       if (pv && ap && ap.back && (to ? (pv.r === 'hood' && pv.h === to) : pv.r === 'hoods')) { if (to) NB.pop(); ap.back(); return; }   /* test r1 M1: the X is a step back, not a new step, so Back after it leaves instead of reopening the place */
       if (NB.length) go('hood', { h: NB.pop() }, true); else { NB = []; go('hoods', null, true); } return; }   /* Zale, Nov 28: the X steps back one layer: the place you hopped from, else the guide or the main sheet */
