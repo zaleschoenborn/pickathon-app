@@ -1339,4 +1339,8 @@ html body.pkpl-wide.pkpl-touch #root#root#root#root#root#root#root#root#root#roo
 @media (max-width:999px){html body.pkpl-wide.pkpl-touch #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find{left:0!important;right:0!important;width:auto!important;z-index:40;border-left:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 /* Round 10: 14px floor in search: tile counts, the two tabs, result subtitles, group labels */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-f2 small,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fres small,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs button,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fg{font-size:14px!important}
+/* Round 11: on upright phones and tablets search covers the round buttons while it is open (its X is the way out), as sideways already does */
+html body:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-find{z-index:50}
+/* Round 11: the map area already starts below the top safe area on upright layouts, so the round buttons sit 12px down from it, not a second inset lower */
+html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb{top:12px!important}
 
