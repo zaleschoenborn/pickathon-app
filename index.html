@@ -13464,15 +13464,15 @@ window.pkClimbRank = function (C, dd) {
      the photo and title are one visceral moment, the line is a guide-style sweep of everything in that experience (draft words; Copy Review to finish).
      "Architecture" is the label here (Zale Nov 28, replacing "Wonders" in this row). Music is in the row but not first. Ends with The Farm. */
   /* Zale Nov 28 15:43: the EXPERIENCE is the card's title; the line says, viscerally, what it is and how many places have it; photo is the hero moment. Draft words, Copy Review to finish. */
-  var XMIX = [
-    ['Architecture', 'woods', 'Architecture', 'Over a dozen neighborhoods, each designed and built by architects and artists. Walk under woven branches and nets full of light.'],
-    ['Family', "Kids' Music All Weekend", 'Family', 'Kids get a neighborhood of their own at Coyote: a stage built for them, a survival school in the woods, crafts and a gaga pit.'],
-    ['Wellness', 'Sound Bath', 'Wellness', 'Five places to slow down: morning yoga in the barns, sound baths, massage, cedar showers and miles of forest trail.'],
-    ['Art', 'The Glowing Frog', 'Art', 'Art hides all over the farm: murals painted live, a giant glowing frog in the Grove, silver cloth hung high in the trees.'],
-    ['Music', '@i/xp-music-galaxy-5.jpg|40% 45%', 'Music', 'Nine stages, from the Woods to the barns, morning to late. The band you came for, and the one you leave talking about.'],
-    ['DJs', 'Dance Under the Lights', 'DJs', 'Five dance floors hidden around the farm, from strings of lights at the Windmill to the forest floor in the Woods.'],
-    ['Camping', 'Earn Your View', 'Camping', 'Four camps, from tents high on the hillside and under the ferns to vans by the gate. Wake up a short walk from the music.'],
-    ['Food', 'Dinner at a Hidden Table', 'Food', 'A chef and a band at one long table by the creek, Northwest kitchens and ice cream at the Market, trucks at the Paddock.']];
+  var XMIX = [   /* lines: Copy Review, home_step2_cards_nov28_draft1.csv (design_home-72) */
+    ['Architecture', 'woods', 'Architecture', 'Each summer, new neighborhoods rise from woven branches, stacked cable reels and old fishing nets. Then they’re gone.'],
+    ['Family', "Kids' Music All Weekend", 'Family', 'Kids get a festival of their own at Coyote: a stage, forts in the woods and a Sunday puppet parade.'],
+    ['Wellness', 'Sound Bath', 'Wellness', 'Morning yoga in the barns, sound baths and cedar showers under the trees. Slow down between loud nights.'],
+    ['Art', 'The Glowing Frog', 'Art', 'Artists paint a wall live over the weekend, and a big green frog glows in the Grove after dark.'],
+    ['Music', '@i/xp-music-galaxy-5.jpg|40% 45%', 'Music', 'Stages in the forest, in old barns and on a meadow facing Mt. Hood. Find the band you will talk about all year.'],
+    ['DJs', 'Dance Under the Lights', 'DJs', 'When the last band ends, the dancing moves under strings of lights at the Windmill and onto the forest floor.'],
+    ['Camping', 'Earn Your View', 'Camping', 'Wake up in a tent high on the hillside or under giant ferns, a short walk from the music.'],
+    ['Food', 'Dinner at a Hidden Table', 'Food', 'A chef and an artist cook dinner beside the creek as a band plays. Northwest kitchens fill the Market.']];
   function xcN(e) { var A = e === 'Architecture' ? xpArch() : xpList(e); return A.filter(function (k) { return k !== 'trails' && D.hoods[k]; }); }
   function xcMix() { var out = [], sv = XPF, arch; XPF = 'Architecture'; try { arch = xcCards(); } finally { XPF = sv; }
     XMIX.forEach(function (m) { var e = m[0], c = null, N = xcN(e);
