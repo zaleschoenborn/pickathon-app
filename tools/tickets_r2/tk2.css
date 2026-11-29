@@ -951,6 +951,9 @@ html body #root .tk2 .tk-g-that p.tk-g-thatn.pk-krtk{font-size:26px!important}ht
 .tk-gscrim .tk-cart .tk-cart-rm{grid-column:1;justify-self:start;min-height:44px;margin:-8px 0 -10px -2px;padding:0 2px;background:none;border:0;color:#F2C94C;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tk-gscrim .tk-cart .tk-cart-x .tk-g-stp{grid-column:1 / -1;justify-self:start}
 .tk-gscrim .tk-cart .tk-cart-r>.tk-num{justify-self:end;text-align:right}
+.tk-gscrim .tk-cart .tk-cart-r>.tk-cart-n{grid-column:1 / -1}.tk-gscrim .tk-cart .tk-cart-r>.tk-num{grid-row:2;grid-column:2}.tk-gscrim .tk-cart .tk-cart-r>.tk-cart-rm{grid-row:2;grid-column:1}.tk-gscrim .tk-cart .tk-cart-r>.tk-cart-ppl{grid-row:3;grid-column:1 / -1;justify-self:end}   /* final round: the group name gets the full row
+*/
+.tk2 .tk-g-thatx{margin:4px 0 0;font-size:16px;color:#F2CF62;font-weight:700}
 .tk-gscrim .tk-cart .tk-cart-ppl{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:8px}.tk-gscrim .tk-cart .tk-cart-ppl b{font-size:15px;min-width:5.5em;text-align:center}.tk-gscrim .tk-cart .tk-cart-ppl button{min-width:44px;min-height:44px}
 .tk-gscrim .tk-cart .tk-cart-note{font-size:14px;color:rgba(245,239,226,.75)}
 .tk-gscrim .tk-g-edits span{color:rgba(245,239,226,.75);margin-right:auto}
