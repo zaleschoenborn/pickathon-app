@@ -1361,3 +1361,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs button{border:0!important;border-radius:0!important;background:transparent!important;border-bottom:3px solid transparent!important;color:rgba(242,237,227,.72)!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs button[aria-selected="true"]{border-bottom-color:#D6B54A!important;color:#F2EDE3!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs[hidden]{display:none!important}
+/* Zale, Nov 29 21:20 (faces win): on phones a video card's caption is the act's name and year only, small enough that the centered play button clears it */
+@media (max-width:599px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero.pkpl-tight .pkpl-chi .pkpl-ck{display:none!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero.pkpl-tight .pkpl-chi .pkpl-ct{font-size:26px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero.pkpl-tight .pkpl-chi .pkpl-cy{font-size:17px!important;margin-top:3px!important}}
+
