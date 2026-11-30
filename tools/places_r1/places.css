@@ -1360,4 +1360,4 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs{gap:0!important;border-bottom:1px solid rgba(242,237,227,.18)}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs button{border:0!important;border-radius:0!important;background:transparent!important;border-bottom:3px solid transparent!important;color:rgba(242,237,227,.72)!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs button[aria-selected="true"]{border-bottom-color:#D6B54A!important;color:#F2EDE3!important}
-
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ftabs[hidden]{display:none!important}
