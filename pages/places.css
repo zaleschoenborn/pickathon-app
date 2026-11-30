@@ -1379,4 +1379,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body.pkpl-welc #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{visibility:hidden}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph{height:min(30vh,210px);margin:-20px -20px 16px;border-radius:20px 20px 0 0;background-size:cover;background-position:center 35%}
 html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph{height:220px}
+/* Zale, Nov 29 21:55: readable place names on the whole-farm view: 14px, cream on a dark pill, under each stamp; they step aside when they would crowd */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-nm{display:block!important;margin-top:0!important;padding:3px 8px!important;border-radius:6px!important;background:rgba(21,17,15,.86)!important;color:#F2EDE3!important;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif!important;font-stretch:80%!important;letter-spacing:.03em!important;text-transform:uppercase;pointer-events:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-nm[hidden]{display:none!important}
 
