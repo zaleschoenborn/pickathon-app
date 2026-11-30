@@ -101,7 +101,8 @@
     return (BOX[k] = [x0, y0, x1, y1]);
   }
   function union(L) { var b = [1e9, 1e9, -1e9, -1e9]; L.forEach(function (k) { var x = box(k); b = [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])]; }); return b; }
-  function emb(k) { if (PAL27) return 'i/y27em/' + k + '.png';   /* 2027 look: Artwork's one-ink stamps (artwork-48) everywhere the map shows an emblem */
+  var STV = {"curation":[547.5,3622.8],"wildcamp":[736.3,520.0],"lucky":[813.4,3296.5],"windmill":[875.9,2575.2],"southcamp":[861.7,3564.0],"paddock":[1005.1,2803.1],"courtyard":[1039.3,3212.8],"orchard":[1041.8,3315.3],"galaxy":[1063.0,3103.6],"lushcamp":[1110.5,1468.9],"coyote":[1323.0,2080.2],"farmhouse":[1345.5,3316.5],"grove":[1331.8,2508.5],"cherryhill":[1386.4,2284.8],"market":[1532.6,2417.7],"willowcamp":[1641.0,3589.9],"woods":[1756.4,1317.6],"refuge":[1784.7,1984.7],"welcomelot":[1897.7,3589.5]};   /* Zale, Nov 29 22:45: vector stamps (Artwork, artwork-56) laid exactly over the stamps painted in the map art, so they stay sharp at any zoom; centers measured from map5 */
+  function emb(k) { if (PAL27) return 'i/y27sv/' + k + '.svg';   /* 2027 look: Artwork's one-ink stamps (artwork-48) everywhere the map shows an emblem */
     var h = data().hoods[k] || {}; return h.icw || ('ic2/' + k + '.png'); }   /* the white emblems Home uses */
   function stageHood() { var D = data(), m = {}; (D.stages || []).forEach(function (s) { m[s.id] = s.h; }); return m; }
 
@@ -147,7 +148,7 @@
     var el = document.createElement('div'); el.className = 'pkpl-map'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Farm map');
     var shapes = ids().map(function (k) { return '<path class="pkpl-sh" data-h="' + k + '" d="' + HH.shapes[k] + '"/>'; }).join('');
     el.innerHTML =
-      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' +
+      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' + (PAL27 ? '<div class="pkpl-stv" aria-hidden="true">' + Object.keys(STV).map(function (k) { var c = STV[k]; return '<img src="i/y27sv/' + k + '.svg" alt="" draggable="false" decoding="async" style="left:' + (c[0] - 38) + 'px;top:' + (c[1] - 38) + 'px">'; }).join('') + '</div>' : '') +
       '<svg class="pkpl-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<defs><filter id="pkpl-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' + Object.keys(AMI || {}).map(function (k) { return '<symbol id="pkpl-i-' + k + '" viewBox="0 0 24 24"><rect class="pkpl-ip" x=".75" y=".75" width="22.5" height="22.5" rx="5"/><g class="pkpl-ig" transform="translate(2.4 2.4) scale(.8)">' + AMI[k] + '</g></symbol>'; }).join('') + '</defs>' +
       '<g class="pkpl-ics">' + (MI || []).map(amUse).join('') + '</g>' +

@@ -1383,3 +1383,7 @@ html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-nm{display:block!important;margin-top:0!important;padding:3px 8px!important;border-radius:6px!important;background:rgba(21,17,15,.86)!important;color:#F2EDE3!important;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif!important;font-stretch:80%!important;letter-spacing:.03em!important;text-transform:uppercase;pointer-events:none}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-nm[hidden]{display:none!important}
 
+
+/* Zale, Nov 29 22:45: vector stamps over the painted ones (map units; the world layer scales them) */
+#pkpl .pkpl-stv{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+#pkpl .pkpl-stv img{position:absolute;width:76px;height:76px;display:block}
