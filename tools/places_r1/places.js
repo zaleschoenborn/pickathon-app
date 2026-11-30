@@ -619,7 +619,7 @@
     el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover(''); });
     el.addEventListener('click', function (e) {
       if (el._drag && Date.now() - el._drag < 140) { e.stopPropagation(); e.preventDefault(); return; }
-      if (e.target.closest('.pkpl-fb')) return;   /* Nov 28: a tap on the round back or Listen button is never a map tap. Before this, the near-miss search below found the place under the button and opened it, so Back opened a place and stepped back to where it was (it looked like Back did nothing) */
+      if (e.target.closest('.pkpl-fb,.pkpl-welcome')) return;   /* Nov 28: a tap on the round back or Listen button is never a map tap. Before this, the near-miss search below found the place under the button and opened it, so Back opened a place and stepped back to where it was (it looked like Back did nothing) */
       var et = e.target.closest('.pkpl-edgetag'); if (et && et.classList.contains('pkpl-etall')) { M.free = true; var crA = clear(), vA = fitBox(union(litSet()), crA, 24); animTo(vA, 520); return; }
       if (et) { var cr5 = clear(), mx5 = +et.getAttribute('data-mx'), my5 = +et.getAttribute('data-my'); M.free = true; animTo([M.s, cr5.x + cr5.w / 2 - mx5 * M.s, cr5.y + cr5.h / 2 - my5 * M.s], 460); return; }   /* slide to the tagged place */
       if (e.target.closest('.pkpl-psh2,.pkpl-psq') || (e.target.closest('.pkpl-ps') && !e.target.closest('button'))) return;   /* the phone sheet's handle and its blank space are not the map */
@@ -965,6 +965,12 @@
     if (!isle) { lastHood = ''; return; }
     if (!data()) return;
     if (!M) makeMap();
+    if (landedOnFarm() && !M._wel) { M._wel = 1; var D0 = data() || {}, XW = (D0.xpWords && D0.xpWords.home) || {}, t0 = top(), hn0 = t0.r === 'hood' && D0.hoods && D0.hoods[t0.h] ? D0.hoods[t0.h].n : '';
+      var wl = document.createElement('section'); wl.className = 'pkpl-welcome'; wl.setAttribute('aria-label', 'Welcome to Pickathon');
+      wl.innerHTML = '<p class="pkpl-wk"><img src="logo27-gold.png" alt="">' + esc(M0W.welcomeKick || 'Pickathon · Aug 5–8, 2027 · Happy Valley, Oregon') + '</p><h2>' + esc(M0W.welcomeHead || 'Summer camp for your soul') + '</h2><p class="pkpl-wl">' + esc(M0W.welcome || XW.campIntro || 'Each year, Pickathon builds a city of neighborhoods. Then it\u2019s gone.') + '</p><div class="pkpl-wb"><button type="button" class="pk-cta pri" data-w="in">' + esc(hn0 ? 'Step inside ' + hn0 : 'Explore the farm') + '</button><button type="button" class="pk-cta sec" data-w="tix">Tickets</button></div>';
+      M.el.appendChild(wl); document.body.classList.add('pkpl-welc');
+      var gone = function () { if (!wl.isConnected) return; wl.classList.add('pkpl-gone'); document.body.classList.remove('pkpl-welc'); setTimeout(function () { wl.remove(); }, 350); };
+      wl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); gone(); if (b.getAttribute('data-w') === 'tix') go('tickets'); }); }   /* Zale, Nov 29 21:18: a shared link is a funnel for a new visitor: Home's "Summer camp for your soul" in one card (what Pickathon is, when, where), then step inside the place or go to tickets; words: Copy Review keys welcomeKick, welcomeHead, welcome */
     if (M.el.parentNode !== isle) { isle.appendChild(M.el); }
     sheetVars(); layout();
     if (M._tw !== wide()) { M._tw = wide(); titleDraw(); }   /* first paint and phone/desktop switch: the title's words and buttons */
