@@ -1345,4 +1345,9 @@ html body:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#roo
 html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb{top:12px!important}
 /* Test r1 M3: on short panels (sideways phones, zoomed laptops) the guide cover is capped and scrolls inside itself, so the guide's places below it are always reachable */
 @media (max-height:560px){html body.pkpl-wide.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}}
+/* Visitor r1 (low vision, browser zoom 150-200%): a narrow screen wraps the place name instead of cutting it, and the photo caption keeps clear of the centered play button */
+@media (max-width:339px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bn,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bar .pkpl-bn{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero .pkpl-chi .pkpl-ct{font-size:24px!important}
+html body.pkpl-hood #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bar{height:auto!important;min-height:0!important;align-items:flex-start}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-hero .pkpl-chi .pkpl-cb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 
