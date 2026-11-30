@@ -1176,6 +1176,18 @@ def _soc_label(u):
                      ('tiktok.com', 'TikTok'), ('twitter.com', 'X'), ('x.com', 'X'), ('soundcloud.com', 'SoundCloud'), ('spotify.com', 'Spotify')):
         if dom in u: return lab
     return 'Website'
+_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+_SOC_ICON = {
+ 'Website': _SVG % '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ 'Instagram': _SVG % '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+ 'Spotify': _SVG % '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.5c2-.5 4-.3 5.7.6"/>',
+ 'Bandcamp': _SVG % '<path d="M3 17L8.5 7H21l-5.5 10z"/>',
+ 'YouTube': _SVG % '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
+ 'Facebook': _SVG % '<path d="M14.5 21v-7.5h2.6l.4-3H14.5V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.2H9v3h2.6V21"/>',
+ 'TikTok': _SVG % '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.4 4.3 5 4.5"/>',
+ 'SoundCloud': _SVG % '<path d="M3 16v-3M6 16v-5M9 16V9M12 16V7.5c3.5-1 6.5 1.2 6.5 4.5h1a2 2 0 0 1 0 4z"/>',
+ 'X': _SVG % '<path d="M4 4l16 16M20 4L4 20"/>',
+}
 def _follow(name, yr, slug=''):
     """r88 (Zale, Nov 24 07:46): Follow and listen: the act's own links (WordPress artist record for now; Artist Classification to fill the
     rest) and a few facts. Shows only what exists."""
@@ -1193,10 +1205,9 @@ def _follow(name, yr, slug=''):
     if yrs: facts.append(('Pickathon', ', '.join(yrs)))
     # r89 (Zale, Nov 24 08:40): the panel shows on every artist page; until Artist Classification sends an act's links, grey placeholders hold the spots
     h = '<aside class="fol"><p class="kick">Follow and listen</p>'
+    # r113 (Zale, Nov 29 20:56): only the links we have, as icon buttons (buttons.md kind 4); no placeholders when there are none
     if links:
-        h += '<div class="fol-l">%s</div>' % ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (_h.escape(u, quote=True), E(l)) for u, l in links[:6])
-    else:
-        h += '<div class="fol-l">%s</div>' % ''.join('<span class="ph" aria-disabled="true">%s</span>' % l for l in ('Spotify', 'Instagram', 'Website'))
+        h += '<div class="fol-l">%s</div>' % ''.join('<a href="%s" target="_blank" rel="noopener" aria-label="%s" title="%s">%s</a>' % (_h.escape(u, quote=True), E(l), E(l), _SOC_ICON.get(l, _SOC_ICON['Website'])) for u, l in links[:6])
     facts = [f_ for f_ in facts if f_[0] != 'Pickathon']
     if facts:
         h += '<dl class="fol-f">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (E(k_), E(v_)) for k_, v_ in facts)
