@@ -10,7 +10,7 @@
   'use strict';
   var HH = /*@HOODS_HOME*/null;   /* tools/home_r2/hoods_home.json: shapes, pin points and the photo director's preview photos with crops */
   if (!HH) return;
-  var NB = /*@NAME_BOXES*/null, NP = /*@NAME_PATHS*/null;   /* NP: each neighborhood's lettering as drawn on the 2026 map (vector, from the PDF) */   /* where each neighborhood's own painted name sits on the art (from the 2026 PDF): labels go right on it */
+  var NB = /*@NAME_BOXES*/null, NP = /*@NAME_PATHS*/null; var NBOX = NB;   /* NP: each neighborhood's lettering as drawn on the 2026 map (vector, from the PDF) */   /* where each neighborhood's own painted name sits on the art (from the 2026 PDF): labels go right on it */
   var MI = /*@MAP_ICONS*/null, AMI = /*@AMEN_ICONS*/null, CARDS = /*@CARDS*/null;   /* CARDS: Home's cards for the Farm (Zale, Nov 24): {experience: {place: [{t, y, b, i, p, v}]}}, words from Copy Review's newest files, photos and clips as Home's (tools/places_r1/cards_build.py) */   /* the map's amenity icons, lifted from the 2026 layered map PDF: [kind, x, y, owner neighborhood] (tools/places_r1/map_icons.json) and their one-color glyphs (amen_icons.json) */
   var XH = /*@XP_HOME*/null, XM = /*@XP_MINE*/null;   /* experiences: Home's words, icons and photos (tools/places_r1/xp_home.json) and this chat's final Nov 19 picks (tools/places_r1/xp_manifest.json) */
   if (!XH || !XM) XH = XM = null;
@@ -147,7 +147,7 @@
     var el = document.createElement('div'); el.className = 'pkpl-map'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Farm map');
     var shapes = ids().map(function (k) { return '<path class="pkpl-sh" data-h="' + k + '" d="' + HH.shapes[k] + '"/>'; }).join('');
     el.innerHTML =
-      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map4.webp?v=4' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' +
+      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' +
       '<svg class="pkpl-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<defs><filter id="pkpl-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' + Object.keys(AMI || {}).map(function (k) { return '<symbol id="pkpl-i-' + k + '" viewBox="0 0 24 24"><rect class="pkpl-ip" x=".75" y=".75" width="22.5" height="22.5" rx="5"/><g class="pkpl-ig" transform="translate(2.4 2.4) scale(.8)">' + AMI[k] + '</g></symbol>'; }).join('') + '</defs>' +
       '<g class="pkpl-ics">' + (MI || []).map(amUse).join('') + '</g>' +
@@ -273,15 +273,15 @@
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.decoding = 'async';
       im.style.cssText = 'left:' + (c * TS) + 'px;top:' + (r * TS) + 'px;width:' + ((c === 4 ? 802 : 1024) / TF + 0.4) + 'px;height:' + ((r === 8 ? 952 : 1024) / TF + 0.4) + 'px';   /* a hair of overlap so no seam shows between tiles */
       im.onload = function () { this.classList.add('on'); M.done[this._k] = 1; tok(); }; im._k = k;
-      im.src = 'farmmap/' + (PAL27 ? 't4/' : 't2/') + k + (PAL27 ? '.webp?v=4' : '.webp?v=3'); M.tiles.appendChild(im);
+      im.src = 'farmmap/' + (PAL27 ? 't5/' : 't2/') + k + (PAL27 ? '.webp?v=5' : '.webp?v=3'); M.tiles.appendChild(im);
     }
     M.need = need; tok();
   }
   function tok() { M.el.classList.toggle('pkpl-tok', !!(M.need && M.need.length && M.need.every(function (k) { return M.done[k]; }))); }   /* full detail is in: the coarse base steps aside */
   /* emblems: the tap targets while zoomed out; the picked place shows its own ground (no emblem on it). Names show past the first zoom (phone, tablet) or on hover (desktop). */
   function placePins() {
-    if (V2) { var Nn = $$('.pkpl-nm', M.pins), litL = (typeof litSet === 'function' ? litSet() : []) || [], far = M.s < minS() * (wide() ? 2.6 : 1.6), rr = Math.max(8, 60 * M.s), boxes = ids().map(function (q) { var pq = pt(q), qx = M.tx + pq[0] * M.s, qy = M.ty + pq[1] * M.s; return [qx - rr, qy - rr, qx + rr, qy + rr, q]; }), ord = Nn.map(function (n) { return n.getAttribute('data-n'); }).sort(function (a, b) { var ka = data().hoods[a].k === 'stage' ? 0 : data().hoods[a].k === 'camp' ? 2 : 1, kb = data().hoods[b].k === 'stage' ? 0 : data().hoods[b].k === 'camp' ? 2 : 1; return ka - kb; });   /* Zale, Nov 29 21:55: readable place names on the whole-farm view (stages first when names crowd); lit places keep their own big lettering */
-      ord.forEach(function (k) { var n = $('.pkpl-nm[data-n="' + k + '"]', M.pins); if (!n) return; var p = pt(k), x = M.tx + p[0] * M.s, y = M.ty + p[1] * M.s + Math.max(8, 60 * M.s) + 3; var hide = !far || !!M.amen || k === M.cur || litL.indexOf(k) >= 0 || x < 40 || x > M.vw - 40 || y < 70 || y > M.vh - 24;
+    if (V2) { var Nn = $$('.pkpl-nm', M.pins), litL = (typeof litSet === 'function' ? litSet() : []) || [], far = M.s < minS() * (wide() ? 2.6 : 1.6), rr = Math.max(8, 60 * M.s), boxes = ids().map(function (q) { var pq = pt(q), qx = M.tx + pq[0] * M.s, qy = M.ty + pq[1] * M.s; var cr = rr * 0.6; return [qx - cr, qy - cr, qx + cr, qy + cr, q]; })   /* a tag may graze a neighbor's stamp rim, never its face */, ord = Nn.map(function (n) { return n.getAttribute('data-n'); }).sort(function (a, b) { var ka = data().hoods[a].k === 'stage' ? 0 : data().hoods[a].k === 'camp' ? 2 : 1, kb = data().hoods[b].k === 'stage' ? 0 : data().hoods[b].k === 'camp' ? 2 : 1; return ka - kb; });   /* Zale, Nov 29 22:40: one name per place -- the printed names were taken out of the map art (farmmap/map5, t5), so these tags are the names at every zoom; readable place names (stages first when names crowd); lit places keep their own big lettering */
+      ord.forEach(function (k) { var n = $('.pkpl-nm[data-n="' + k + '"]', M.pins); if (!n) return; var p = pt(k), nb0 = NBOX && NBOX[k], x = nb0 ? M.tx + (nb0[0] + nb0[2]) / 2 * M.s : M.tx + p[0] * M.s, y = nb0 ? M.ty + (nb0[1] + nb0[3]) / 2 * M.s - 11 : M.ty + p[1] * M.s + Math.max(8, 60 * M.s) + 3;   /* the tag sits where the printed name was */ var hide = k === M.cur || litL.indexOf(k) >= 0 || x < 40 || x > M.vw - 40 || y < 70 || y > M.vh - 24;
         if (!hide) { n.hidden = false; n.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; var w = n.offsetWidth || 60, hgt = n.offsetHeight || 22, b = [x - w / 2 - 4, y - 2, x + w / 2 + 4, y + hgt + 2]; if (b[0] < 4 || b[2] > M.vw - 4 || boxes.some(function (q) { return q[4] !== k && b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]; })) hide = true; else boxes.push(b.concat(['_' + k]));   /* never over another place's stamp or name, never cut at the edge */ }
         n.hidden = hide; });
       return; }
@@ -1042,7 +1042,7 @@
     var b = box(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, bw = Math.max(b[2] - b[0], b[3] - b[1]) * 2.6, bh = bw * 0.55;
     var vb = (cx - bw / 2) + ' ' + (cy - bh / 2) + ' ' + bw + ' ' + bh;
     var d = document.createElement('section'); d.id = 'pkpl-back'; d._key = key; d.className = 'pkpl-back';
-    d.innerHTML = '<button type="button" aria-label="Back to the map' + (xe ? ': ' + esc(xe) + ' at Pickathon' : '') + '"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="farmmap/' + (PAL27 ? 'map4.webp?v=4' : 'map2.webp?v=3') + '" x="0" y="0" width="' + W + '" height="' + H + '"/><path d="' + HH.shapes[k] + '" fill="rgba(255,236,170,.12)" stroke="#FFE7A3" stroke-width="' + (bw / 160) + '" stroke-linejoin="round"/></svg>' +
+    d.innerHTML = '<button type="button" aria-label="Back to the map' + (xe ? ': ' + esc(xe) + ' at Pickathon' : '') + '"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" x="0" y="0" width="' + W + '" height="' + H + '"/><path d="' + HH.shapes[k] + '" fill="rgba(255,236,170,.12)" stroke="#FFE7A3" stroke-width="' + (bw / 160) + '" stroke-linejoin="round"/></svg>' +
       '<span class="pkpl-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>' + (xe ? 'Back to ' + esc(xe) + ' at Pickathon' : 'Back to the map') + '</span></button>';
     d.querySelector('button').addEventListener('click', function () { if (M && xe) M.xp = xe; go('hoods'); });
     var lk = w.querySelector('.pk-hd-links'); if (lk) { var l2 = lk.cloneNode(true); l2.className = 'pk-hd-links pkpl-walk'; l2.querySelectorAll('button').forEach(function (x, i) { var src = lk.querySelectorAll('button')[i]; x.addEventListener('click', function () { src.click(); }); }); d.appendChild(l2); }
