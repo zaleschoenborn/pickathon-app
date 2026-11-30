@@ -1377,4 +1377,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wb .pri{flex:1.6}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wb .sec{flex:1}
 html body.pkpl-welc #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top{visibility:hidden}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph{height:min(30vh,210px);margin:-20px -20px 16px;border-radius:20px 20px 0 0;background-size:cover;background-position:center 35%}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph{height:220px}
 
