@@ -1488,6 +1488,7 @@
   function obSum() {
     var G = groups(S), g = G[G.length - 1]; if (!g) return short(S);
     var k = gkey(g), d = String(GSUB[k] || '').split(' · ')[0].split(',')[0], n = (g.adult || 0) + (g.teen || 0) + (g.kid || 0);
+    if (window.innerWidth < 400) d = '';   /* design panel r4: fits a small phone; the days are in the order itself */
     return [NS[k] || '', d, plural(n, g.pass === 'pat' ? 'person' : n === (g.adult || 0) ? 'adult' : 'person').replace('persons', 'people')].filter(Boolean).join(' · ') + (G.length > 1 ? ' + ' + (G.length - 1) + ' more' : '');
   }
   function obarTick() {

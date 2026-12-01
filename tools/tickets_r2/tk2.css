@@ -1128,6 +1128,11 @@ html body .tk2 .tk-ob-m i{background:none;color:#F2CF62;padding:0;letter-spacing
 .tk-hcart{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
 .tk-hcart i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#D6B54A;color:#2B2628;font:800 12px/18px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
 .tk-hcart:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
+/* Dec 1 (design panel r4): last four floors, with selectors that outrank the earlier blocks */
+@media (min-width:600px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-stepn,html body .tk2.tk2.tk2.tk-gscrim .tk-g-day em,html body .tk2.tk2.tk2.tk-gscrim .tk-g-who span,html body .tk2.tk2.tk2.tk-gscrim .tk-g-thatp span{font-size:15px!important}}
+@media (min-width:1200px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-stepn,html body .tk2.tk2.tk2.tk-gscrim .tk-g-day em,html body .tk2.tk2.tk2.tk-gscrim .tk-g-who span,html body .tk2.tk2.tk2.tk-gscrim .tk-g-thatp span{font-size:16px!important}
+ html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-btn{width:auto;min-width:240px}}
+html body .tk2.tk2 .tk-cart-ppls{flex-direction:column;align-items:flex-start}
 @media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}
 /* Dec 1 (design panel r3) */
 @media (max-width:399px){html.tk-has-order #root header .pk-mast>span:last-child,html.tk-has-order #root header button[aria-label="Pickathon home"] .pkp-mono:last-child{display:none!important}}   /* small phones with an order: the date stays, the place gives the ticket icon room */
