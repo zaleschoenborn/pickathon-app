@@ -128,7 +128,7 @@
   #arc .ar-grid .ov-l{display:-webkit-box}
   #arc .ar-grid .ov-l:empty{display:none}
 }
-@media (min-width:1300px){#arc .ar-grid{grid-template-columns:repeat(4,1fr)}#arc .ar-grid .ov-l{-webkit-line-clamp:2}}
+@media (min-width:1300px){#arc .ar-grid{grid-template-columns:repeat(4,1fr)}#arc .ar-grid .ov-l{-webkit-line-clamp:4}}
 #arc .ov.noa .ov-b{pointer-events:none}
 #arc .yc-a{background:transparent}
 #arc .yc.off .yc-a img{filter:none}

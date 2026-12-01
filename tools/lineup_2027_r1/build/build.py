@@ -39,7 +39,7 @@ _CAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '
 _CT = os.environ.get('PK_CLASS_TABLE', ROOT + 'class_table_nov24_v188.csv')  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v188, Dropbox server_modified 2026-11-24 04:30Z); refresh from the pointer every build
 _IDX = {(_n(r['act']), r['year']): r for r in csv.DictReader(open(_CT, encoding='utf-8-sig'))}
 _M = {'Discovery': 'disc', 'Legend': 'leg', 'Deep cut': 'deep'}
-_ALIAS = {'shainbrenden': 'shainbrendan',   # one act, ART-001062 in ART_NAME_LOOKUP_v1 (Nov 30); which spelling prints is Lineup's call (row -90)
+_ALIAS = {'shainbrendan': 'shainbrenden',   # one act, ART-001062; Lineup (re #90, Dec 1): Shain Brenden prints, Brendan is a WordPress typo
           '2mangentlemanband': 'twomangentlemenband', '79ersgang': '79rsgang', 'billystringsdonjulin': 'billystrings',
           'bonnieprincebillythecairogang': 'bonnieprincebilly', 'brownoutbrownsabbath': 'brownoutpresentsbrownsabbath',
           'brucemolskyband': 'brucemolsky', 'deryayildirim': 'deryayldrm', 'destroyersolo': 'destroyer',
@@ -1631,8 +1631,12 @@ for _gid, _glab, _cats in _ARC_GROUPS:
             _seen.add(_canon(_x['n']))
             _tag = _c.split(' · ', 1)[1] if ' · ' in _c else ''
             _s0 = _slug(_x['n'])
-            _items.append({'n': _x['n'], 'a': _s0 if (_s0 in ARTISTS or _ALIAS.get(_s0) in ARTISTS) else '', 'y': _yy, 'img': img(_ph, 520) if _ph else '', 'pos': fpos(_ph) if _ph else '50% 40%',
-                           'k': _top, 'kc': 'k-lu', 'g': [_tag] if _tag and _tag not in _CLASSW else [''], 'c': _cv, 'q': '', 'l': ''})
+            _nm0 = _x['n']
+            if _canon(_nm0) != _slug(_nm0):   # an alias spelling: print the canonical name when a bill row carries it (Lineup re #90)
+                _nm0 = next((x2['n'] for yy2 in d['yearBill'] for x2 in d['yearBill'][yy2] if _slug(x2['n']) == _canon(_x['n'])), _nm0)
+            _items.append({'n': _nm0, 'a': _s0 if (_s0 in ARTISTS or _ALIAS.get(_s0) in ARTISTS) else '', 'y': _yy, 'img': img(_ph, 520) if _ph else '', 'pos': fpos(_ph) if _ph else '50% 40%',
+                           'k': _top, 'kc': 'k-lu', 'g': [_tag] if _tag and _tag not in _CLASSW else [''], 'c': _cv, 'q': '',
+                           'l': _ALINES.get('%s|%s|%s' % (_top, ''.join(c for c in _ud.normalize('NFD', _x['n'].lower()) if c.isalnum() and ord(c) < 128), _yy), '')})   # Copy Review archive lines (re #92)
     if _items:
         _tags = sorted({t for it in _items for t in it['g'] if t})
         _ARC['other'].append({'id': _gid, 'label': _glab, 'items': _items, 'tags': _tags})
