@@ -37,7 +37,7 @@ function row(id, title, sub, items, opt) {
   var N = opt.n || 24;
   var head = '<div class="ar-rh"><div class="ar-rt"><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
     (opt.play && items.some(function (c) { return c.c; }) ? '<button type="button" class="ar-play" data-playrow="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button>' : '') +
-    (opt.all && items.length > 6 ? '<a class="ar-all" href="#" data-view="' + id + '">See all ' + items.length + '</a>' : '') +
+    (opt.all && items.length > 6 ? '<a class="ar-all" href="#" data-view="' + id + '">' + esc(opt.allLabel || ('See all ' + items.length)) + '</a>' : '') +
     '<span class="ar-arr"><button type="button" data-arr="-1" aria-label="Back along ' + esc(title) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-arr="1" aria-label="On along ' + esc(title) + '"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>';
   return '<section class="ar-row" data-row="' + id + '" aria-label="' + esc(title) + '">' + head + '<div class="ar-track"' + (opt.html ? ' role="list"' : '') + '>' + (opt.html || items.slice(0, N).map(card).join('')) + '</div></section>';
 }
@@ -52,7 +52,7 @@ function home() {
   var h = '', T = A.titles;
   if (!LU || LU === 'music') {
     CLS.forEach(function (c, i) { var L = list(c[0]); if (!L.length) return; h += row(c[0], T[c[0]] || c[1], '', L, { play: true, all: true });
-      if (i === 0) h += row('years', T.years, '', [], { html: years() }); });
+      if (i === 0) h += row('years', T.years, '', A.years, { html: years(), all: true, allLabel: 'See all ' + A.years.length + ' summers' }); });
   }
   if (!LU || LU === 'music') { if (!h) h += '<p class="ar-none">Nothing under ' + esc(TAG) + ' here yet.</p>'; }
   A.other.forEach(function (g) { if (LU && LU !== g.id) return; var L = olist(g); if (L.length) h += row(g.id, g.label, '', L, { play: true, all: true }); });
@@ -61,6 +61,7 @@ function home() {
 }
 var SHOWN = 0, CUR = [];
 function one(id) {
+  if (id === 'years') { $('.ar-one').innerHTML = '<a class="ar-back" href="#" data-view=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a><section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(A.titles.years) + ' <span class="ar-count">· ' + A.years.length + '</span></h2></div></div><div class="ar-ywall" role="list">' + years() + '</div></section>'; return; }   /* panel round 2: the year wall on phones too */
   var g = A.other.filter(function (x) { return x.id === id; })[0];
   CUR = g ? olist(g) : list(id); SHOWN = 0;
   var title = g ? g.label : (A.titles[id] || id);
@@ -73,7 +74,7 @@ function one(id) {
 function more() { var add = CUR.slice(SHOWN, SHOWN + 24); $('.ar-grid').insertAdjacentHTML('beforeend', add.map(card).join('')); SHOWN += add.length; $('.ar-more').hidden = SHOWN >= CUR.length; fit($('.ar-grid')); }
 function setView(v, push) {
   VIEW = v || ''; if (VIEW) { el.setAttribute('data-view', VIEW); one(VIEW); } else el.removeAttribute('data-view');
-  if (push) { try { go('lineup', { keepArch: true, arch: { disc: 'disc', leg: 'leg', deep: 'deep' }[VIEW] || 'all' }); } catch (e) {} }
+  if (push && VIEW !== 'years') { try { go('lineup', { keepArch: true, arch: { disc: 'disc', leg: 'leg', deep: 'deep' }[VIEW] || 'all' }); } catch (e) {} }
   try { var s = document.getElementById('pk-scroll-phone') || document.scrollingElement; if (s) s.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {}
 }
 function fromHash() { var m = /^#\/archive\/(discoveries|legends|deep-cuts)/.exec(location.hash); var v = m ? { discoveries: 'disc', legends: 'leg', 'deep-cuts': 'deep' }[m[1]] : ''; if (v !== VIEW) setView(v, false); }

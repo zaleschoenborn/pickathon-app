@@ -15,7 +15,7 @@
 #arc .ar-res[hidden]{display:none}
 #arc .ar-res a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-top:1px solid var(--line);font:600 16px var(--text);color:var(--cream)}
 #arc .ar-res a:first-child{border-top:0}
-#arc .ar-res a:hover,#arc .ar-res a:focus-visible,#arc .ar-res a.on{background:#463E40;outline:none}
+#arc .ar-res a:hover,#arc .ar-res a:focus-visible,#arc .ar-res a.on{background:#463E40;outline:none;box-shadow:inset 3px 0 0 #F2CF62}
 #arc .ar-res a i{flex:none;font:600 14px var(--text);font-style:normal;color:var(--dim);text-align:right}
 #arc .ar-res p{padding:14px;color:var(--dim);font:500 15px var(--text)}
 /* chips (buttons.md kind 3) */
@@ -62,7 +62,7 @@
 #arc .ov-g{font:600 14px var(--text);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #arc .k-disc{color:var(--disc)}#arc .k-leg{color:var(--leg)}#arc .k-deep{color:var(--deepc)}#arc .k-lu{color:var(--gold)}
 #arc .ov-n{font:400 22px/1.05 var(--display);text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-#arc .ov-l{display:-webkit-box;font:500 15px/1.35 var(--text);color:#EAE4D8;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#arc .ov-l{display:-webkit-box;font:500 15px/1.35 var(--text);color:#EAE4D8;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #arc .ov-l:empty{display:none}
 #arc .ov.nop{background:#5a4650}
 /* year covers: the house shelf; each cover is that year's own art */
@@ -114,7 +114,9 @@
   #arc .ov-n{font-size:26px}
   #arc .ov .ring{top:38%}
   #arc .yc{width:auto}
-  #arc .ar-row[data-row=years] .ar-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:22px 18px;overflow:visible}
+  #arc .ar-row[data-row=years] .ar-track{display:grid;grid-template-columns:repeat(9,1fr);gap:26px 18px;overflow:visible}
+  #arc .ar-row[data-row=years] .yc{text-align:center}
+  #arc .ar-row[data-row=years] .ar-all{display:none}
   #arc .ar-row[data-row=years] .ar-arr{display:none}
   #arc .yc b{font-size:22px}
   #arc .ar-grid{grid-template-columns:repeat(3,1fr);gap:20px}
@@ -132,3 +134,9 @@
 #arc .yc.off .yc-a img{filter:none}
 /* short screens (phone held sideways, installed app with tabs): the title steps down so a row shows on the first screen */
 @media (max-height:520px) and (orientation:landscape){#arc .ar-top{padding-top:12px}#arc .ar-h1{font-size:30px}#arc .ar-sch{margin-top:10px}#arc .ar-chips{padding-top:10px}#arc .ar-row{margin-top:26px}#arc .ar-rh{flex-wrap:nowrap;align-items:flex-end}#arc .ar-rt{flex:1 1 auto}}
+/* the year wall as a page (phone See all): three across, labels centered */
+#arc .ar-ywall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;padding:0 var(--pad)}
+#arc .ar-ywall .yc{width:auto;text-align:center}
+@media (min-width:600px){#arc .ar-ywall{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1000px){#arc .ar-ywall{grid-template-columns:repeat(9,1fr)}}
+@media (max-height:520px) and (orientation:landscape){#arc .ar-kick{display:none}#arc .ar-h1{font-size:26px}#arc .ov{width:200px;aspect-ratio:1/1}#arc .ov-l{display:none}#arc .ov-n{font-size:18px}#arc .ov .ring{width:44px;height:44px;top:38%}#arc .yc{width:120px}}
