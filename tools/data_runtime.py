@@ -10,10 +10,17 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DROP = ['actPages', 'yearRatings', 'climbSrc', 'billTN', 'lnt', 'yln', 'storyFacts', 'actYearLines', 'archLx', 'playlistStart', 'arcSpine',
         'pastSched', 'yearBill', 'yearStory', 'deepcuts', 'arc', 'actSets', 'yearPhotos', 'press', 'climb', 'yearReel']   # hoodProg kept: Places Find and the Info 'now at' card read it (design_neighborhoods-45)
+def strip_src(o):
+    # Zale ruling Nov 17 (Data Model -19): research source links never ship. Removes every 'src' key from the public copy only.
+    # data.json keeps them, so the research trail stays in the master.
+    if isinstance(o, dict): return {k: strip_src(v) for k, v in o.items() if k != 'src'}
+    if isinstance(o, list): return [strip_src(v) for v in o]
+    return o
 def main():
     d = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
     gone = [k for k in DROP if k in d]
     for k in gone: del d[k]
+    d = strip_src(d)
     out = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(ROOT, 'data.rt.json'), 'w', encoding='utf-8').write(out)
     print('data.rt.json', len(out), 'bytes; dropped', len(gone), 'of', len(DROP), 'listed keys', [k for k in DROP if k not in gone] or '')
