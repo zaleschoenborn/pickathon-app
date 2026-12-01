@@ -10,14 +10,14 @@
   var YRS = /^(199\d|20(0\d|1\d|2[2-6]))$/, IDXDEAD = 0;   /* the years that have a page (2020-21 had no festival); checked against the index once it arrives */
   fetch(BASE + 'index.json').then(function (r) { return r.json(); }).then(function (j) { IDX = j; rerender(); }).catch(function () { IDXDEAD = 1; rerender(); });
   fetchText(BASE + 'lx.css').then(function (c) { CSS = c; }).catch(function () {});
-  if (/^#\/(lineup|\d{4})\/?$/.test(location.hash)) fetchText(BASE + (/^#\/lineup/.test(location.hash) ? 's1' : 'y' + location.hash.slice(2, 6)) + '.html').then(function (h) { var k = /^#\/lineup/.test(location.hash) ? 's1' : 'y' + location.hash.slice(2, 6); FR[k] = FR[k] || h; }).catch(function () {});   // arriving on a Lineup page: start its fragment with the index, not after it
+  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's1' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* which screen the current route shows, or '' to leave the route to the older page */
   window.__lxKey = function (R, cur, st) {
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
-    if (R === 'lineup') return 's1';
+    if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); return s ? 'a/' + s : ''; }
     return '';
@@ -27,13 +27,21 @@
   function toTop() { try { var m = scroller(); if (m) m.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} }
 
   function go(r, x) { if (window.__pkGo) window.__pkGo(r, x || {}); }
-  function goScreen(id) { if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) go('past', { y: id.slice(1) }); }
+  function goScreen(id) { if (id === 'arc') go('lineup', { keepArch: true, arch: 'all' }); else if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) go('past', { y: id.slice(1) }); }
   function openAct(sl, an) {
     var k = IDX && (IDX.names[sl] ? sl : (IDX.names[String(sl).replace(/^the/, '')] ? String(sl).replace(/^the/, '') : '')); if (!k) return;
     go('act', { n: IDX.names[k], y: (IDX.yr && IDX.yr[k]) || '' });   // the year it was built for, so the header and the page agree
   }
   function back() {
-    var st = window.__pkSt; if (st && st.stack && st.stack.length > 1) history.back(); else go('lineup', {});
+    var st = window.__pkSt; if (st && st.stack && st.stack.length > 1) history.back(); else go('lineup', { keepArch: true, arch: 'all' });   /* Zale Nov 29: past years and artists live in the Archive */
+  }
+  /* phone and tablet: the header lost its year picker (row -80), so year and artist pages carry one back control to where the visitor came from, else the Archive */
+  function backBar(root, key) {
+    if (!/^(y\d{4}|a\/)/.test(key)) return;
+    var st = window.__pkSt, s = st && st.stack || [], prev = s.length > 1 ? s[s.length - 2] : null, lab = !prev || (prev.r === 'lineup' && prev.arch) ? 'Archive' : prev.r === 'past' ? String(prev.y || 'Back') : 'Back';
+    var ph = root.querySelector('.phone'); if (!ph || ph.querySelector('.lx-bk')) return;
+    ph.insertAdjacentHTML('afterbegin', '<div class="lx-bk"><button type="button" class="lx-bk-b" aria-label="Back to ' + lab + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + lab + '</button></div>');
+    ph.querySelector('.lx-bk-b').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); back(); });
   }
 
   function wire(root) {
@@ -98,6 +106,7 @@
   }
   /* r111 (Site Build, Nov 24): the 2027 page's own inline script (Wait, they played here? cards, music filter, year grid, Send/tickets scroll) never ran inside the shadow root, so the archive after the poster was empty. Run it here with the root as its document. */
   function runInline(root, html) {
+    if (html.indexOf('data-lxrun') >= 0) { var mm = html.match(/<script type="text\/plain" data-lxrun>([\s\S]*?)<\/script>/); if (mm) try { new Function('root', 'docOn', 'go', mm[1])(root, docOn, go); } catch (e) { if (window.console) console.error('lx arc', e); } return; }   /* the Archive's own script, written for the shadow root */
     if (html.indexOf('p27-grid') < 0) return;
     var m = html.match(/<script>([\s\S]*?)<\/script>/); if (!m) return;
     var code = m[1].replace(/document\.getElementById\(/g, 'root.getElementById(').replace(/document\.querySelector\(/g, 'root.querySelector(')
@@ -107,7 +116,9 @@
   }
   function paint(host, key, html, css) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
-    root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}</style><div class="phone">' + html + '</div>';
+    root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
+      + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
+      + '</style><div class="phone">' + html + '</div>';
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }
   }

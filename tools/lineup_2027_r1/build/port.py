@@ -62,6 +62,8 @@ for i, (st, sid) in enumerate(heads):
     seg = re.sub(r'<header class="hd">.*?</header>', '', seg, count=1, flags=re.S)       # the live shell has the header (and the year picker)
     if sid == 's1':
         fn = 's1.html'
+    elif sid == 'arc':
+        fn = 'arc.html'   # the Archive (Zale Nov 29)
     elif re.match(r'y\d{4}$', sid):
         years.append(sid[1:]); fn = sid + '.html'
     else:

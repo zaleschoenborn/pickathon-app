@@ -1596,6 +1596,74 @@ _ASCRIPT = ('<script>document.getElementById("asel").addEventListener("change",f
             'document.querySelectorAll(".screen").forEach(function(m){m.hidden=true;});var m=document.getElementById("a-"+v);'
             'if(m){m.hidden=false;window.scrollTo(0,0);}});</script>')
 
+
+# ---------- ARCHIVE (design_lineup_artist, Zale Nov 29-30; card draft 2, "Review and v3") ----------
+# One entry page: title, search (bands and years), lineup chips (site_label groups over the WordPress lineups; a chip shows only
+# when it has something to play), then rows that swipe sideways: Before they were big (Play all), Every summer (Artwork's covers,
+# 2020 marked cancelled), Legends, Deep cuts, and a row per other lineup. Class words only in Music, read from the live class table.
+# Recordings by series waits on Video Catalog series ids (row -51): no stand-in row is drawn.
+def _arc_item(k, x):
+    n, y, g, p, pos = x[:5]
+    _ga = [t for t in (gall_n(n, g) or '').split('|') if t]; _gp = gp_n(n, g)
+    if _gp in _ga: _ga.remove(_gp); _ga.insert(0, _gp)
+    _q = act_queue(n, y)
+    return {'n': n, 'a': _aslug(n), 'y': str(y), 'img': img(p, 520) if p else '', 'pos': pos or '50% 40%', 'k': KLAB[k], 'kc': 'k-' + k, 'g': _ga or [''],
+            'c': archive_clip(n, y) or '', 'q': _q if _q.count(';;') else '',
+            'l': _ALINES.get('%s|%s|%s' % (k, ''.join(c for c in _ud.normalize('NFD', n.lower()) if c.isalnum() and ord(c) < 128), y), '')}
+_ARC = {'rows': {k: [_arc_item(k, x) for x in L] for k, L in (('disc', disc), ('leg', leg), ('deep', deep))},
+        'titles': {'disc': 'Before they were big', 'leg': 'Legends', 'deep': 'Deep cuts', 'years': 'Every summer'}}   # interim names until Copy Review answers row -83
+_ARC_GROUPS = [('comedy', 'Comedy', ('Comedy',)), ('words', 'Stories and words', ('Literary', 'Podcasts')), ('food', 'Food and drink', ('Curation', 'Food', 'Beverages')),
+               ('life', 'Life at Pickathon', ('Family', 'Wellness', 'Craft', 'Art', 'Neighborhoods'))]
+_CLASSW = {'Deep cut', 'Legend', 'Discovery'}
+_ARC['other'] = []
+for _gid, _glab, _cats in _ARC_GROUPS:
+    _items, _seen = [], set()
+    for _yy in sorted(d['yearBill'], reverse=True):
+        for _x in d['yearBill'][_yy]:
+            _c = _x.get('c') or ''; _top = _c.split(' · ')[0]
+            if _top not in _cats: continue
+            _cv = archive_clip(_x['n'], _yy)
+            if not _cv or _canon(_x['n']) in _seen: continue   # one card per act, at its latest year
+            _ph = (d['yearPhotos'].get(_yy, {}).get(_x['n']) or {}).get('i') or ''
+            if _ph and (_ph.startswith('http') or not os.path.exists(_src(_ph))): _ph = ''
+            if not _ph: continue   # a row card needs a same-year photo; acts without one wait for Photo Catalog
+            _seen.add(_canon(_x['n']))
+            _tag = _c.split(' · ', 1)[1] if ' · ' in _c else ''
+            _s0 = _slug(_x['n'])
+            _items.append({'n': _x['n'], 'a': _s0 if (_s0 in ARTISTS or _ALIAS.get(_s0) in ARTISTS) else '', 'y': _yy, 'img': img(_ph, 520) if _ph else '', 'pos': fpos(_ph) if _ph else '50% 40%',
+                           'k': _top, 'kc': 'k-lu', 'g': [_tag] if _tag and _tag not in _CLASSW else [''], 'c': _cv, 'q': '', 'l': ''})
+    if _items:
+        _tags = sorted({t for it in _items for t in it['g'] if t})
+        _ARC['other'].append({'id': _gid, 'label': _glab, 'items': _items, 'tags': _tags})
+    print('archive %s: %d acts with a song and a photo' % (_glab, len(_items)))
+_mtags = [t for t in TAGS15 if any(t in it['g'] for L in _ARC['rows'].values() for it in L)]
+_ARC['groups'] = [{'id': 'music', 'label': 'Music', 'tags': _mtags}] + [{'id': g['id'], 'label': g['label'], 'tags': g['tags']} for g in _ARC['other']]
+_ARC['years'] = []
+for _yy in sorted(list(d['yearBill'].keys()) + ['2020'], reverse=True):
+    _cvf = 'ext/covers/y%s-cover.webp' % _yy[2:]
+    if not os.path.exists(ROOT + _cvf): print('archive: no cover for', _yy); continue
+    # covers are circles on a clear square: set them on the page ground so no box shows; 2020 (cancelled) is dimmed in the art itself
+    _cj = 'ext/covers/_j/y%s-cover.jpg' % _yy[2:]
+    if not os.path.exists(ROOT + _cj) or os.path.getmtime(ROOT + _cj) < os.path.getmtime(ROOT + _cvf):
+        os.makedirs(ROOT + 'ext/covers/_j', exist_ok=True)
+        _im = Image.open(ROOT + _cvf).convert('RGBA')
+        if _yy == '2020':
+            _g = _im.convert('LA').convert('RGBA'); _g = Image.blend(_im, _g, .85); _px = Image.new('RGBA', _im.size, (0, 0, 0, 255)); _g = Image.blend(_g, _px, .3); _g.putalpha(_im.getchannel('A')); _im = _g
+        _bg = Image.new('RGB', _im.size, (0x2B, 0x26, 0x28)); _bg.paste(_im, mask=_im.getchannel('A')); _bg.save(ROOT + _cj, 'JPEG', quality=90)
+    _ARC['years'].append({'y': _yy, 'img': img(_cj, 400), 'off': _yy == '2020', 'sub': ''})
+_ARC['names'] = []
+for _s in sorted(k for k in ARTISTS if k in _NAMES):
+    _nm = _NAMES[_s]; _m = _re.search(r'class="hyr-y">(\d{4})<', ARTISTS[_s])
+    _ys = sorted({y for y, _ in _KIN.get(_nm, [])} | ({int(_m.group(1))} if _m else set()) | {int(k[len(_s) + 1:]) for k in ARTISTS if k.startswith(_s + 'y') and k[len(_s) + 1:].isdigit()})   # every year that has a page for this act
+    _ARC['names'].append([_nm, _s, ('%d' % _ys[0]) + ('–%s' % str(_ys[-1])[2:] if len(_ys) > 1 else '') if _ys else ''])
+_arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
+             '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
+             '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off"><div class="ar-res" hidden></div></div>'
+             '<div class="ar-chips" role="group" aria-label="What do you love?"></div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read(),
+             open(ROOT + 'arc.js').read().replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
+print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
+page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")
 _PIDS0 = set(_re.findall(r'id="a-([a-z0-9]+)"', page))  # base ids; act-year pages are a-<slug>-y<year>
