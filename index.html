@@ -9208,6 +9208,26 @@ body:has(.tk-gscrim) #tk-bar{visibility:hidden}
 .tk2 .tk-x-star{position:absolute;right:4px;top:4px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .tk2 .tk-x-star path{fill:rgba(0,0,0,.25);stroke:#F5EFE2;stroke-width:1.6}
 .tk2 .tk-x-star[aria-pressed="true"] path{fill:#F2CF62;stroke:#F2CF62}
+/* Dec 1 (design panel r2): the bar is 56px on phones, one 48px line in landscape; View is plain text */
+html body .tk2.tk-obar{padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+html body .tk2.tk-obar>button{min-height:44px;padding:4px 12px}
+html body .tk2 .tk-ob-m i{background:none;color:#F2CF62;padding:0;letter-spacing:.04em}
+@media (max-height:500px){html body .tk2.tk-obar{padding-top:3px;padding-bottom:3px}html body .tk2 .tk-ob-t{display:flex;gap:10px;align-items:baseline}html body .tk2 .tk-ob-t b{display:inline}}
+/* header ticket icon with a count; on desktop it replaces the gold Get tickets */
+.tk-hcart{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.tk-hcart i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#D6B54A;color:#2B2628;font:800 12px/18px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
+.tk-hcart:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
+@media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}   /* small phones: the ticket icon needs the room; Lineup's year picker is going away (design_lineup_artist-80) */
+@media (min-width:1200px){html.tk-has-order #root header .pk-tb2w{display:none!important}
+ .tk-hcart{order:99;min-height:40px;padding:0 18px;margin-left:8px;border-radius:6px;background:#D6B54A;color:#2B2628;font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}}
+#root nav[aria-label="App"] button{position:relative}
+.tk-tabn{position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#D6B54A;color:#2B2628;font:800 11px/16px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
+/* tablet and desktop floors in the sheet: labels 15/16, sentences 17/18 */
+@media (min-width:600px){html body .tk2.tk2 .tk-cart-rm,html body .tk2.tk2 .tk-cart-chg,html body .tk2.tk2 .tk-tlink,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-k,html body .tk2.tk2 .tk-g-addc em,html body .tk2.tk2 .tk-g-addc span,html body .tk2.tk2 .tk-g-ototal small,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-nudge span,html body .tk2.tk2 .tk-g-nudge b,html body .tk2.tk2 .tk-g-day em,html body .tk2.tk2 .tk-cart-d{font-size:15px!important}
+ html body .tk2.tk2 .tk-cart-note span,html body .tk2.tk2 .tk-g-rad small,html body .tk2.tk2 .tk-g-sub{font-size:17px!important}}
+@media (min-width:1200px){html body .tk2.tk2 .tk-cart-rm,html body .tk2.tk2 .tk-cart-chg,html body .tk2.tk2 .tk-tlink,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-k,html body .tk2.tk2 .tk-g-addc em,html body .tk2.tk2 .tk-g-addc span,html body .tk2.tk2 .tk-g-ototal small,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-nudge span,html body .tk2.tk2 .tk-g-nudge b,html body .tk2.tk2 .tk-g-day em,html body .tk2.tk2 .tk-cart-d{font-size:16px!important}
+ html body .tk2.tk2 .tk-cart-note span,html body .tk2.tk2 .tk-g-rad small,html body .tk2.tk2 .tk-g-sub{font-size:18px!important}
+ .tk2.tk-gscrim .tk-g-foot{max-width:560px;margin-left:auto;margin-right:auto}}
 /* Dec 1, design panel r1: label and button floors 14/15/16 (placed last so older rules cannot shrink them) */
 html body .tk2.tk2 .tk-g-btn,html body .tk2.tk2 .tk-pill,html body .tk2.tk2 .tk-g-patb,html body .tk2.tk2 .tk-g-bar2 li,html body .tk2.tk2 .tk-g-bar2 li button,html body .tk2.tk2 .tk-g-day span,html body .tk2.tk2 .tk-g-day em,html body .tk2.tk2 .tk-g-thatk,html body .tk2.tk2 .tk-g-rad a,html body .tk2.tk2 .tk-g-stepn{font-size:14px!important}
 @media (min-width:600px){html body .tk2.tk2 .tk-g-btn,html body .tk2.tk2 .tk-pill,html body .tk2.tk2 .tk-g-patb,html body .tk2.tk2 .tk-g-bar2 li,html body .tk2.tk2 .tk-g-bar2 li button,html body .tk2.tk2 .tk-g-day span,html body .tk2.tk2 .tk-g-thatk,html body .tk2.tk2 .tk-g-rad a{font-size:15px!important}}
@@ -9223,8 +9243,7 @@ html body .tk2.tk2 .tk-cart-d{display:block;font-size:14px;font-weight:400;color
 .tk2 .tk-ob-t span{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tk2 .tk-ob-m{flex:none;display:flex;align-items:center;gap:12px}.tk2 .tk-ob-m b{font-size:18px}.tk2 .tk-ob-m i{font-style:normal;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:#D6B54A;color:#2B2628;border-radius:6px;padding:10px 14px}
 html.tk-obar-on #root main::after{content:'';display:block;height:84px}
-@media (min-width:1200px){.tk2.tk-obar{left:auto;right:24px;bottom:24px!important;width:380px;border:1px solid rgba(245,239,226,.18);border-radius:10px;padding:8px}
- html.tk-obar-on #root main::after{height:0}}
+
 @media (min-width:600px){.tk2 .tk-ob-t span{font-size:17px}.tk2 .tk-ob-t b,.tk2 .tk-ob-m i{font-size:15px}}
 /* Dec 1: editable order lines */
 .tk-gscrim .tk-cart-ppls{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
@@ -10725,25 +10744,48 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   /* Dec 1 (Zale: "the only place I see my order is the pop-up"): once an order exists it stays in view on every page,
      a slim bar on phones and tablets (above the app's tabs, or at the bottom of a browser tab) and a small card on desktop.
      It hides over sheets and checkout, on the Farm's full-screen map, and while step 3's order card is on screen. */
-  var OBAR = null, OBK = '';
+  var OBAR = null, OBK = '', HC = null;
+  /* Dec 1 (Zale picked: icon everywhere, bar on Tickets): a ticket icon with a count in the header on every page (on desktop it takes the
+     place of the gold Get tickets as "Your order · $X"; in the installed app the Tickets tab also gets a count); the full order bar only
+     on the Tickets page, on phones and tablets under 1024px. */
+  function obSum() {
+    var G = groups(S), g = G[G.length - 1]; if (!g) return short(S);
+    var k = gkey(g), d = String(GSUB[k] || '').split(' · ')[0].split(',')[0], n = (g.adult || 0) + (g.teen || 0) + (g.kid || 0);
+    return [NS[k] || '', d, plural(n, g.pass === 'pat' ? 'person' : n === (g.adult || 0) ? 'adult' : 'person').replace('persons', 'people')].filter(Boolean).join(' · ') + (G.length > 1 ? ' + ' + (G.length - 1) + ' more' : '');
+  }
   function obarTick() {
     try {
-      var t = totals(S), has = t.lines.some(function (l) { return l.id !== 'tent'; }) || groups(S).length;
+      var t = totals(S), G = groups(S), has = t.lines.some(function (l) { return l.id !== 'tent'; }) || G.length;
+      var nTk = G.reduce(function (a, g) { return a + (g.adult || 0) + (g.teen || 0) + (g.kid || 0); }, 0) || (has ? 1 : 0);
+      var onTix = !!document.querySelector('#root #pkh2'), wide = window.innerWidth >= 1024, deskH = window.innerWidth >= 1200;
       var s3 = document.querySelector('section[aria-labelledby="h2-h4"]'), s3on = false;
       if (s3) { var r = s3.getBoundingClientRect(), vh = window.innerHeight; s3on = r.top < vh * 0.8 && r.bottom > vh * 0.2; }
-      var hide = !has || !!scrim || !!document.getElementById('pk-co') || /\bpkpl-/.test(document.body.className) || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
+      var hide = !has || !onTix || wide || !!scrim || !!document.getElementById('pk-co') || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
       var nav = document.querySelector('#root nav[aria-label="App"]'), nb = nav && nav.offsetHeight && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
-      var key = [has, hide, short(S), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
+      /* header icon (every page) */
+      var hdr = document.querySelector('#root header'), star = hdr && hdr.querySelector('[aria-label="My Pickathon"]');
+      if (has && star) {
+        if (!HC || !document.contains(HC)) { HC = document.createElement('button'); HC.type = 'button'; HC.id = 'tk-hcart'; HC.className = 'tk-hcart'; HC.setAttribute('aria-haspopup', 'dialog'); HC.addEventListener('click', function () { guide('order'); }); }
+        if (HC.nextSibling !== star || HC.parentNode !== star.parentNode) star.parentNode.insertBefore(HC, star);
+        var lab = 'Your order, ' + plural(nTk, 'ticket') + ', ' + money(t.total);
+        var hk = [nTk, t.total, deskH].join('|');
+        if (HC.__k !== hk) { HC.__k = hk; HC.setAttribute('aria-label', lab); HC.innerHTML = deskH ? '<span>Your order · <b class="tk-num">' + money(t.total) + '</b></span>' : '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i>' + nTk + '</i>'; }
+        document.documentElement.classList.add('tk-has-order');
+      } else { if (HC && HC.parentNode) HC.parentNode.removeChild(HC); document.documentElement.classList.remove('tk-has-order'); }
+      /* app tabs: a count on the Tickets tab */
+      var tab = nav && nav.querySelector('button'); if (tab) { var dot = tab.querySelector('.tk-tabn'); if (has) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.appendChild(dot); } if (dot.textContent !== String(nTk)) dot.textContent = nTk; } else if (dot) dot.remove(); }
+      /* the bar (Tickets page, under 1024px) */
+      var key = [has, hide, obSum(), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
       if (key === OBK) return; OBK = key;
       if (!OBAR) {
         OBAR = document.createElement('div'); OBAR.id = 'tk-obar'; OBAR.className = 'tk2 tk-obar';
-        OBAR.addEventListener('click', function (e) { if (e.target.closest('button')) { if (!S.at) { try { S.at = Date.now(); } catch (x) {} } guide('order'); } });
+        OBAR.addEventListener('click', function (e) { if (e.target.closest('button')) guide('order'); });
         document.body.appendChild(OBAR);
       }
-      if (!has || hide) { OBAR.hidden = true; document.documentElement.classList.remove('tk-obar-on'); return; }
+      if (hide) { OBAR.hidden = true; document.documentElement.classList.remove('tk-obar-on'); return; }
       OBAR.hidden = false; document.documentElement.classList.add('tk-obar-on');
       OBAR.style.bottom = nb ? Math.max(0, Math.round(window.innerHeight - nb.top)) + 'px' : '';
-      OBAR.innerHTML = '<button type="button" aria-haspopup="dialog"><span class="tk-ob-t"><b>Your order</b><span>' + esc(short(S)) + '</span></span><span class="tk-ob-m"><b class="tk-num">' + money(t.total) + '</b><i>View</i></span></button>';
+      OBAR.innerHTML = '<button type="button" aria-haspopup="dialog" aria-label="Your order: ' + esc(obSum()) + ', ' + money(t.total) + '. View"><span class="tk-ob-t"><b>Your order</b><span>' + esc(obSum()) + '</span></span><span class="tk-ob-m"><b class="tk-num">' + money(t.total) + '</b><i>View →</i></span></button>';
     } catch (e) {}
   }
   setInterval(obarTick, 700); window.addEventListener('resize', function () { OBK = ''; obarTick(); });
@@ -11542,6 +11584,7 @@ if (!window.pkOrders) window.pkOrders = (function () {
 #root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *){font-size:16px!important}
 #root#root #pkh2 .h2-xcmb{display:inline-flex;align-items:center;min-height:44px}   /* Dec 1 (design_studio-111 item 3): 44px tap height */
 #root#root #pkh2 .h2-xwh{font-size:14px}   /* Dec 1: label floor */
+@media (min-width:1200px){#root#root#root #pkh2 .h2-xb2{font-size:20px!important;line-height:1.3}}   /* Dec 1 (design panel r2 ruling): step 2 card lines 16 phone, 20 desktop; 27 would need 5 lines */
 @media (min-width:600px){#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *){font-size:17px!important}}
 @media (min-width:1200px){#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *){font-size:18px!important}}
 #root#root#root#root #pkh2 .h2-sub.h2-sub{font-size:20px!important}

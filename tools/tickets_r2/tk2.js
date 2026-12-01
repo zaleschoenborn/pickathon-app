@@ -1480,25 +1480,48 @@
   /* Dec 1 (Zale: "the only place I see my order is the pop-up"): once an order exists it stays in view on every page,
      a slim bar on phones and tablets (above the app's tabs, or at the bottom of a browser tab) and a small card on desktop.
      It hides over sheets and checkout, on the Farm's full-screen map, and while step 3's order card is on screen. */
-  var OBAR = null, OBK = '';
+  var OBAR = null, OBK = '', HC = null;
+  /* Dec 1 (Zale picked: icon everywhere, bar on Tickets): a ticket icon with a count in the header on every page (on desktop it takes the
+     place of the gold Get tickets as "Your order · $X"; in the installed app the Tickets tab also gets a count); the full order bar only
+     on the Tickets page, on phones and tablets under 1024px. */
+  function obSum() {
+    var G = groups(S), g = G[G.length - 1]; if (!g) return short(S);
+    var k = gkey(g), d = String(GSUB[k] || '').split(' · ')[0].split(',')[0], n = (g.adult || 0) + (g.teen || 0) + (g.kid || 0);
+    return [NS[k] || '', d, plural(n, g.pass === 'pat' ? 'person' : n === (g.adult || 0) ? 'adult' : 'person').replace('persons', 'people')].filter(Boolean).join(' · ') + (G.length > 1 ? ' + ' + (G.length - 1) + ' more' : '');
+  }
   function obarTick() {
     try {
-      var t = totals(S), has = t.lines.some(function (l) { return l.id !== 'tent'; }) || groups(S).length;
+      var t = totals(S), G = groups(S), has = t.lines.some(function (l) { return l.id !== 'tent'; }) || G.length;
+      var nTk = G.reduce(function (a, g) { return a + (g.adult || 0) + (g.teen || 0) + (g.kid || 0); }, 0) || (has ? 1 : 0);
+      var onTix = !!document.querySelector('#root #pkh2'), wide = window.innerWidth >= 1024, deskH = window.innerWidth >= 1200;
       var s3 = document.querySelector('section[aria-labelledby="h2-h4"]'), s3on = false;
       if (s3) { var r = s3.getBoundingClientRect(), vh = window.innerHeight; s3on = r.top < vh * 0.8 && r.bottom > vh * 0.2; }
-      var hide = !has || !!scrim || !!document.getElementById('pk-co') || /\bpkpl-/.test(document.body.className) || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
+      var hide = !has || !onTix || wide || !!scrim || !!document.getElementById('pk-co') || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
       var nav = document.querySelector('#root nav[aria-label="App"]'), nb = nav && nav.offsetHeight && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
-      var key = [has, hide, short(S), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
+      /* header icon (every page) */
+      var hdr = document.querySelector('#root header'), star = hdr && hdr.querySelector('[aria-label="My Pickathon"]');
+      if (has && star) {
+        if (!HC || !document.contains(HC)) { HC = document.createElement('button'); HC.type = 'button'; HC.id = 'tk-hcart'; HC.className = 'tk-hcart'; HC.setAttribute('aria-haspopup', 'dialog'); HC.addEventListener('click', function () { guide('order'); }); }
+        if (HC.nextSibling !== star || HC.parentNode !== star.parentNode) star.parentNode.insertBefore(HC, star);
+        var lab = 'Your order, ' + plural(nTk, 'ticket') + ', ' + money(t.total);
+        var hk = [nTk, t.total, deskH].join('|');
+        if (HC.__k !== hk) { HC.__k = hk; HC.setAttribute('aria-label', lab); HC.innerHTML = deskH ? '<span>Your order · <b class="tk-num">' + money(t.total) + '</b></span>' : '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i>' + nTk + '</i>'; }
+        document.documentElement.classList.add('tk-has-order');
+      } else { if (HC && HC.parentNode) HC.parentNode.removeChild(HC); document.documentElement.classList.remove('tk-has-order'); }
+      /* app tabs: a count on the Tickets tab */
+      var tab = nav && nav.querySelector('button'); if (tab) { var dot = tab.querySelector('.tk-tabn'); if (has) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.appendChild(dot); } if (dot.textContent !== String(nTk)) dot.textContent = nTk; } else if (dot) dot.remove(); }
+      /* the bar (Tickets page, under 1024px) */
+      var key = [has, hide, obSum(), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
       if (key === OBK) return; OBK = key;
       if (!OBAR) {
         OBAR = document.createElement('div'); OBAR.id = 'tk-obar'; OBAR.className = 'tk2 tk-obar';
-        OBAR.addEventListener('click', function (e) { if (e.target.closest('button')) { if (!S.at) { try { S.at = Date.now(); } catch (x) {} } guide('order'); } });
+        OBAR.addEventListener('click', function (e) { if (e.target.closest('button')) guide('order'); });
         document.body.appendChild(OBAR);
       }
-      if (!has || hide) { OBAR.hidden = true; document.documentElement.classList.remove('tk-obar-on'); return; }
+      if (hide) { OBAR.hidden = true; document.documentElement.classList.remove('tk-obar-on'); return; }
       OBAR.hidden = false; document.documentElement.classList.add('tk-obar-on');
       OBAR.style.bottom = nb ? Math.max(0, Math.round(window.innerHeight - nb.top)) + 'px' : '';
-      OBAR.innerHTML = '<button type="button" aria-haspopup="dialog"><span class="tk-ob-t"><b>Your order</b><span>' + esc(short(S)) + '</span></span><span class="tk-ob-m"><b class="tk-num">' + money(t.total) + '</b><i>View</i></span></button>';
+      OBAR.innerHTML = '<button type="button" aria-haspopup="dialog" aria-label="Your order: ' + esc(obSum()) + ', ' + money(t.total) + '. View"><span class="tk-ob-t"><b>Your order</b><span>' + esc(obSum()) + '</span></span><span class="tk-ob-m"><b class="tk-num">' + money(t.total) + '</b><i>View →</i></span></button>';
     } catch (e) {}
   }
   setInterval(obarTick, 700); window.addEventListener('resize', function () { OBK = ''; obarTick(); });
