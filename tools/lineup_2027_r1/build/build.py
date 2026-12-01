@@ -1655,10 +1655,10 @@ _ARC['names'] = []
 for _s in sorted(k for k in ARTISTS if k in _NAMES):
     _nm = _NAMES[_s]; _m = _re.search(r'class="hyr-y">(\d{4})<', ARTISTS[_s])
     _ys = sorted({y for y, _ in _KIN.get(_nm, [])} | ({int(_m.group(1))} if _m else set()) | {int(k[len(_s) + 1:]) for k in ARTISTS if k.startswith(_s + 'y') and k[len(_s) + 1:].isdigit()})   # every year that has a page for this act
-    _ARC['names'].append([_nm, _s, ('%d' % _ys[0]) + ('–%s' % str(_ys[-1])[2:] if len(_ys) > 1 else '') if _ys else ''])
+    _ARC['names'].append([_nm, _s, [str(y) for y in _ys]])   # the real years (panel: '2013–26' read as every year)
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
-             '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off"><div class="ar-res" hidden></div></div>'
+             '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
              '<div class="ar-chips" role="group" aria-label="What do you love?"></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read(),
              open(ROOT + 'arc.js').read().replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))

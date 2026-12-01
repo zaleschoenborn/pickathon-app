@@ -101,7 +101,8 @@
   }
   function fitWatch(root) {
     fitPoster(root);
-    if (window.ResizeObserver && !root._fro) { root._fro = new ResizeObserver(function () { fitPoster(root); }); root.querySelectorAll('.po-names').forEach(function (n) { root._fro.observe(n); }); }
+    /* the shadow root outlives each page: watch this page's name boxes, so a view shown later (the 'today' poster) fits too; names were running off the frame */
+    if (window.ResizeObserver) { if (root._fro) root._fro.disconnect(); root._fro = new ResizeObserver(function () { fitPoster(root); }); root.querySelectorAll('.po-names').forEach(function (n) { root._fro.observe(n); }); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPoster(root); });
   }
   /* r111 (Site Build, Nov 24): the 2027 page's own inline script (Wait, they played here? cards, music filter, year grid, Send/tickets scroll) never ran inside the shadow root, so the archive after the poster was empty. Run it here with the root as its document. */

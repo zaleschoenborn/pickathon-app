@@ -1794,7 +1794,7 @@ html.pk-lnh.pk-tmbar body #root#root#root#root#root .pkp>header>div:first-child>
 html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child{flex-wrap:nowrap}
 html body header button.pk-lnh-b.pk-lnh-bk{border-bottom-color:transparent!important;padding-left:4px}
 html body header button.pk-lnh-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:8px;padding:0 8px 0 10px;border:0!important;border-bottom:2px solid #D6B54A!important;border-radius:4px 4px 0 0!important;background:transparent!important;color:#F2EDE3!important;cursor:pointer}
-html body header button.pk-lnh-b .pk-lnb-k{font:800 11px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html body header button.pk-lnh-b .pk-lnb-k{font:800 12px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 html body header button.pk-lnh-b .pk-lnb-y{font:400 22px/1 "Pickathon 2014",'Bricolage Grotesque',sans-serif!important;letter-spacing:.04em!important;padding-top:3px}
 html.pk-lnh .pk-hdw{display:none}
 html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child>span{display:none!important}
@@ -1813,7 +1813,8 @@ html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child>span{disp
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'pk-lnh-b pk-lnh-bk';
       b.addEventListener('click', function (e) { e.stopPropagation(); try { var A2 = window.__pkApp, s2 = A2 && A2.state.stack || []; if (s2.length > 1) history.back(); else if (window.__pkOpenArch) window.__pkOpenArch(); } catch (x) {} }); d.appendChild(b); }
     if (b.getAttribute('data-y') !== yr) { b.setAttribute('data-y', yr); b.setAttribute('aria-label', 'Pickathon ' + yr + '. Back to the Archive');
-      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pk-lnb-k">Archive</span><b class="pk-lnb-y pkp-head">' + yr + '</b>'; }
+      var hb = H && H.querySelector('button[aria-label="Back"]'), twoBk = !!(hb && hb.offsetParent);   /* the installed app has its own back arrow: show one, not two */
+      b.innerHTML = (twoBk ? '' : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') + '<span class="pk-lnb-k">Archive</span><b class="pk-lnb-y pkp-head">' + yr + '</b>'; }
   }
   function syncNav(on, yr) {
     var nb = document.querySelectorAll('header nav[aria-label="Main"] button[data-nav]'), i, b;
