@@ -11,7 +11,7 @@
   var HH = /*@HOODS_HOME*/null;   /* tools/home_r2/hoods_home.json: shapes, pin points and the photo director's preview photos with crops */
   if (!HH) return;
   var NB = /*@NAME_BOXES*/null, NP = /*@NAME_PATHS*/null; var NBOX = NB;   /* NP: each neighborhood's lettering as drawn on the 2026 map (vector, from the PDF) */   /* where each neighborhood's own painted name sits on the art (from the 2026 PDF): labels go right on it */
-  var MI = /*@MAP_ICONS*/null, AMI = /*@AMEN_ICONS*/null, CARDS = /*@CARDS*/null;   /* CARDS: Home's cards for the Farm (Zale, Nov 24): {experience: {place: [{t, y, b, i, p, v}]}}, words from Copy Review's newest files, photos and clips as Home's (tools/places_r1/cards_build.py) */   /* the map's amenity icons, lifted from the 2026 layered map PDF: [kind, x, y, owner neighborhood] (tools/places_r1/map_icons.json) and their one-color glyphs (amen_icons.json) */
+  var MI = /*@MAP_ICONS*/null, AMI = /*@AMEN_ICONS*/null, CARDS = /*@CARDS*/null, BC = /*@BUILD_CARDS*/null;   /* CARDS: Home's cards for the Farm (Zale, Nov 24): {experience: {place: [{t, y, b, i, p, v}]}}, words from Copy Review's newest files, photos and clips as Home's (tools/places_r1/cards_build.py) */   /* the map's amenity icons, lifted from the 2026 layered map PDF: [kind, x, y, owner neighborhood] (tools/places_r1/map_icons.json) and their one-color glyphs (amen_icons.json) */
   var XH = /*@XP_HOME*/null, XM = /*@XP_MINE*/null;   /* experiences: Home's words, icons and photos (tools/places_r1/xp_home.json) and this chat's final Nov 19 picks (tools/places_r1/xp_manifest.json) */
   if (!XH || !XM) XH = XM = null;
   var XW = /*@XP_WORDS*/null, XWdone = false, BYW = /*@BY_WORDS*/null;   /* BYW: Copy's build stories (hoods.<id>.by.<year>.d on copy-review-nov22) until Site Build merges */   /* Copy Review's words (Nov 22 draft 1, tools/places_r1/xp_words.json); data.json xpWords wins once Site Build merges it */
@@ -762,6 +762,33 @@
   function tm(s) { var m = String(s || '').match(/(\d\d):(\d\d)/); if (!m) return ''; var h = +m[1], ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m[2] !== '00' ? ':' + m[2] : '') + ' ' + ap; }
   var LBL = { music: 'Music', djs: 'DJ', family: 'Family', wellness: 'Wellness', comedy: 'Comedy', literary: 'Literary', curation: 'Curation', food: 'Food', craft: 'Craft' };
   var TOP = { k: '', xp: '', day: '', all: false, i: 0, timer: 0 }, CI = 0;
+
+  /* Zale, Dec 1 (three panels and a visitor test, draft 3): the phone card before the lineup. Picture first, then what this place is (new every summer, built by makers, given a second life), every experience here as a photo tile (a tap switches the card to that experience, same as arriving from its guide), then the build, where it went next, build with us, past years, and the visit last. */
+  function bcOf(k) { return (BC || {})[k] || {}; }
+  function nbTop(k, h, XE) {
+    var b = bcOf(k), by = h.by || {}, y = Object.keys(by).sort().pop();
+    var cred = b.cred || (h.bu && y ? 'Built ' + y + ' by ' + h.bu : '');
+    var X = (XH ? xpAt(k) : []).filter(function (e) { return e !== 'Architecture'; });
+    if (XE && X.indexOf(XE) > 0) X = [XE].concat(X.filter(function (e) { return e !== XE; }));
+    var tiles = X.map(function (e) { var c = cardsOf(e, k)[0] || xpPhotos(e, k)[0]; if (!c) return ''; return '<button type="button" class="pkpl-nbt' + (e === XE ? ' on' : '') + '" data-pk="xp" data-e="' + esc(e) + '" aria-pressed="' + (e === XE) + '"><img src="' + esc(c.i) + '" alt="" loading="lazy" style="object-position:' + esc(c.p || '50% 50%') + '"><b>' + XN(e) + '<span aria-hidden="true">›</span></b></button>'; }).join('');
+    return '<div class="pkpl-nb">' + ((BC && BC._line) ? '<p class="pkpl-nbl">' + esc(BC._line) + '</p>' : '') + (cred ? '<p class="pkpl-nbc">' + esc(cred) + '</p>' : '') +
+      (tiles ? '<div class="pkpl-nbh"><span>What you’ll find here</span><b>Tap a photo ›</b></div><div class="pkpl-nbr">' + tiles + '</div>' + (XE && XE !== 'Architecture' ? '<button type="button" class="pkpl-nbg" data-pk="xprow" data-e="' + esc(XE) + '">' + esc(XE) + ' everywhere on the farm ›</button>' : '') : '') +
+      ((BC && BC._lineup) ? '<p class="pkpl-nbu">' + esc(BC._lineup) + '</p>' : '') + '</div>';
+  }
+  function nbBot(k, h, XE) {
+    var b = bcOf(k), by = h.by || {}, y = Object.keys(by).sort().pop(), st = y && by[y], J = (BC && BC._join) || {};
+    var pq = b.pq || (st && st.t) || '', how = b.how || '';
+    var o = '<section class="pkpl-nbs" id="pkpl-nb-build"><p class="pkpl-nbk">The build' + (y ? ' · ' + y : '') + '</p>' + (b.spread ? '<div class="pkpl-nbp"><img src="' + esc(b.spread) + '" alt="" loading="lazy"><span>Photo from ' + esc(y || '') + '</span></div>' : '') +
+      (pq ? '<i class="pkpl-nbrule" aria-hidden="true"></i><h2 class="pkpl-nbq">' + esc(pq) + '</h2>' : '') + (how ? '<p class="pkpl-nbw">' + esc(how) + '</p>' : '') +
+      ((b.credits || []).length ? '<dl class="pkpl-nbcr">' + b.credits.slice(0, 2).map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</section>';
+    var nx = b.next || (h.nx ? { t: 'Next: ' + h.nx } : null);
+    if (nx) o += '<section class="pkpl-nbs"><p class="pkpl-nbk">Where it went next</p>' + (nx.i ? '<div class="pkpl-nbp pkpl-nbn"><img src="' + esc(nx.i) + '" alt="" loading="lazy"><b>' + esc(nx.t) + '</b></div>' : '<p class="pkpl-nbw"><b>' + esc(nx.t) + '</b></p>') + (nx.d ? '<p class="pkpl-nbw pkpl-nbsm">' + esc(nx.d) + '</p>' : '') + '</section>';
+    if (J.h) o += '<section class="pkpl-nbj" id="pkpl-nb-join">' + (b.join ? '<img src="' + esc(b.join) + '" alt="" loading="lazy">' : '') + '<h3>' + esc(J.h) + '</h3><p>' + esc(J.p || '') + '</p><button type="button" class="pkpl-nbja" data-pk="bwp">' + esc(J.a || 'Build with us') + ' →</button></section>';
+    if ((b.years || []).length) o += '<section class="pkpl-nbs" id="pkpl-nb-years"><p class="pkpl-nbk">Rebuilt every summer</p><div class="pkpl-nby">' + b.years.map(function (r) { return '<div class="pkpl-nbyc"><img src="' + esc(r[2]) + '" alt="" loading="lazy"><b>' + esc(r[0]) + '</b>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</div>'; }).join('') + '</div></section>';
+    var am = (h.amk || []).filter(function (a) { return AMEN[a] && (AMI || {})[a]; });
+    o += '<section class="pkpl-nbs pkpl-nbv" id="pkpl-nb-visit"><p class="pkpl-nbk">Visit</p>' + (am.length ? '<div class="pkpl-nbi">' + am.map(function (a) { return '<span>' + amGlyph(a) + esc(AMEN[a][0]) + '</span>'; }).join('') + '</div>' : '') + nearby(k) + '</section>';
+    return o;
+  }
   function drawTop() {
     var el = document.getElementById('pkpl-top'); if (!el) return;
     var t = top(), k = t.h, D = data(); if (!k || !D.hoods[k]) { el.innerHTML = ''; return; }
@@ -789,16 +816,17 @@
       '<button type="button" class="pkpl-arr r" data-pk="step" data-to="' + next + '" aria-label="Next ' + esc(XE && XE !== 'Architecture' ? XE + ' place' : 'place') + ': ' + esc(D.hoods[next].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
       (ph.length > 1 ? '<button type="button" class="pkpl-parr l" data-pk="photo" data-d="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pkpl-parr r" data-pk="photo" data-d="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + (ph.length > 1 ? '<div class="pkpl-dots" aria-hidden="true" role="group" aria-label="' + (CS.length ? 'Things to do' : 'Photos') + '">' + ph.map(function (p, i) { return '<button type="button" tabindex="-1" data-pk="dot" data-i="' + i + '" aria-label="' + (CS.length ? esc(CS[i].c.t) + ', ' + (i + 1) + ' of ' + ph.length : 'Photo ' + (i + 1) + ' of ' + ph.length) + '"' + (i === c0 ? ' aria-current="true"' : '') + '><i></i></button>'; }).join('') + '</div>' : '') +
       (CS.length ? '<div class="pkpl-hi pkpl-chi"><div class="pkpl-chw">' + cardHi(CS[c0]) + '</div><div class="pkpl-qr" role="group" aria-label="Jump to"><button type="button" class="pkpl-q" data-pk="q" data-to="soon" aria-label="Schedule at ' + esc(h.n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Schedule</span></button><button type="button" class="pkpl-q" data-pk="q" data-to="more"><span>More about ' + esc(h.n) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></div>' : '<div class="pkpl-hi">' + (XE && XE !== 'Architecture' ? '<p class="pkpl-kind pkpl-kx"><span class="pkpl-kci">' + xpIcon(XE) + '</span>' + esc(XE) + '</p>' : '<p class="pkpl-kind' + (XE ? ' pkpl-kx' : '') + '">' + (h.k === 'camp' ? esc(KIND[h.k] || '') : 'Architecture ' + (k === 'woods' ? 'in the Woods' : 'at ' + esc(h.n))) + '</p>') + '<div class="pkpl-nmrow"><img src="' + esc(emb(k)) + '" alt=""><h1>' + esc(h.n) + '</h1></div><p class="pkpl-tt">' + esc(XE ? xpLine(XE, k) : (h.t || '')) + '</p></div>') +
-      '</div>' +
+      '</div>' + (!wide() ? nbTop(k, h, XE) : '') +
       (XE && L.length > 1 && L.length < ids().length ? '<nav class="pkpl-stepl" aria-label="' + (XE === 'Architecture' ? 'Architecture' : esc(XE)) + ' places"><button type="button" data-pk="step" data-to="' + prev + '">\u2039 ' + esc(D.hoods[prev].n) + '</button><span>' + (j + 1) + ' of ' + L.length + '</span><button type="button" data-pk="step" data-to="' + next + '">' + esc(D.hoods[next].n) + ' \u203a</button></nav>' : '') +   /* Nov 22: walk this experience's places without the map */
       (FROM ? '<p class="pkpl-from">' + esc(FROM.n) + ' played ' + esc(h.n) + ' at Pickathon ' + FROM.y + '</p>' : '') +
       (has ? '<section class="pkpl-sc" aria-label="Schedule at ' + esc(h.n) + '"><div class="pkpl-days" role="group" aria-label="Day">' + days.map(function (d) { return '<button type="button" class="pk-cta sec pkpl-chip" data-pk="day" data-d="' + d + '"' + (d === TOP.day ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(dayN[d] || d.slice(5)) + '</button>'; }).join('') + '</div>' +
         '<ol class="pkpl-sets">' + rows.slice(0, showN).map(function (s) { var A = (D.artists || {})[s.a] || {}; return '<li><span class="pkpl-st">' + tm(s.s) + '</span><span class="pkpl-sa"><b>' + esc(A.n || s.a) + '</b><small>' + esc(LBL[s.l] || '') + '</small></span></li>'; }).join('') + '</ol>' +
         (rows.length > 3 ? '<button type="button" class="pk-cta sec pkpl-whole" data-pk="whole" aria-expanded="' + TOP.all + '">' + (TOP.all ? 'Show less' : 'Whole day at ' + esc(h.n)) + '</button>' : '') + '</section>' : '') +
-      (CS.length ? (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + xpAbout(k, XE, h) + whatIs(h, has) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>' + vids(k, XE)   /* Zale, Nov 24 10:24-10:40: your visit first (2027 schedule, what's here, what this experience is like here), then about the place, then the story one level down (this year's build, who built it, past years); the swipe already shows everything here, so no Also at */
-        : whatIs(h, has) + (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + vids(k, XE) + alsoAt(k, XE, h) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>') + (!wide() || PANEL ? nearby(k) : '') +   /* the last build is history, next to who built it */
+      (!wide() ? nbBot(k, h, XE) : (CS.length ? (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + xpAbout(k, XE, h) + whatIs(h, has) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>' + vids(k, XE)   /* Zale, Nov 24 10:24-10:40: your visit first (2027 schedule, what's here, what this experience is like here), then about the place, then the story one level down (this year's build, who built it, past years); the swipe already shows everything here, so no Also at */
+        : whatIs(h, has) + (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + vids(k, XE) + alsoAt(k, XE, h) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>') + (!wide() || PANEL ? nearby(k) : '')) +   /* the last build is history, next to who built it */
       '</div>';
     setTimeout(railArrows, 400);
+    if (!wide()) html += '<div class="pkpl-tixbar"><button type="button" data-pk="tix">Tickets</button></div>';   /* Zale, Dec 1: Tickets is the one button on the phone card before the lineup */
     el._cs = CS.length ? CS : null; el._c0 = c0; CI = 0; el.innerHTML = html; (function () { var tt = $('.pkpl-hi .pkpl-tt', el), a1 = $('.pkpl-what .pkpl-ab1', el) || $('.pkpl-yr .pkpl-ab1', el); if (tt && a1 && tt.textContent.trim() === a1.textContent.trim()) a1.remove(); })();   /* never the same line twice (Architecture shows the hook on the photo) */ var cr9 = $('.pkpl-cred', el), cw9 = $('.pkpl-credw', el); if (cr9 && cw9) cw9.appendChild(cr9);   /* Nov 22 review: who built it comes after what's here */
     TOP.i = c0; heroArm(el); document.body.classList.toggle('pkpl-xpup', !!$('.pkpl-up', el));   /* our link up replaces the app's Back to map */
   }
@@ -1080,6 +1108,8 @@
       window.scrollBy({ top: covered ? -(gb.bottom - st.top) : (st.top - gb.top), behavior: calm() ? 'auto' : 'smooth' }); return; }
     if (a === 'act') { go('act', { n: b.getAttribute('data-n'), y: b.getAttribute('data-y') || '' }); return; }   /* the video row's names lead to the artist page */
     if (a === 'xprow') { xpPick(b.getAttribute('data-e')); return; }   /* same rule as the phone row: to the map with that experience lit */
+    if (a === 'tix') { go('tickets'); return; }
+    if (a === 'bwp') { go('build'); return; }
     if (a === 'xp') { TOP.xp = b.getAttribute('data-e'); TOP.all = false; if (M) { M.xp = TOP.xp; lit(); } var sc = scroller(); drawTop(); xbDraw(); var sh = $('#pkpl-top .pkpl-sheet'); if (sh) sh.scrollTop = 0; if (wide()) { var msc = moreScroller(); if (msc) msc.scrollTop = 0; } shape(); return; }   /* round 3: the switch is seen (back to the photo), credits stay */   /* Zale, Nov 22: switching here also switches the row and the map */
   }
   /* sideways swipe on the sheet steps to the next place (phone, tablet; a mouse drag on desktop) */

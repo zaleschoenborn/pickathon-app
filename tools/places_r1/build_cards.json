@@ -1,0 +1,25 @@
+{
+  "_line": "New every summer. Built by architects and makers, then given a second life.",
+  "_lineup": "Who plays here comes with the 2027 lineup.",
+  "_join": {"h": "Every neighborhood is built by people who showed up", "p": "Architects, builders, students and partners, every year. You can be one.", "a": "Join the 2027 build crew"},
+  "windmill": {
+    "cred": "Built 2026 by Waechter Architecture + Sabin CDC",
+    "spread": "i/farm27/pho-0041428.webp",
+    "pq": "One kit of parts became the booths, the bar, the seats and the stage",
+    "how": "Sabin CDC brought the furniture kit; Waechter Architecture built the forest rooms and gateway around it.",
+    "credits": [["Architect", "Waechter Architecture"], ["Kit of parts", "Sabin CDC"]],
+    "next": {"t": "Next: Sabin CDC gardens, Portland", "i": "i/farm27/pho-0041429.webp", "d": "After the festival the pieces moved on to Sabin CDC's gardening and placemaking work across Portland."},
+    "join": "i/farm27/pho-0042445.webp",
+    "years": [["2026", "One Neighborhood, Many Hands", "i/farm27/pho-0041416.webp"], ["2025", "Afrofuturist portal, AfroVillage PDX", "i/farm27/pho-0032951.webp"], ["2024", "", "i/farm27/pho-0026146.webp"], ["2022", "", "i/farm27/pho-0017254.webp"]]
+  },
+  "refuge": {
+    "cred": "Built 2026 by Peter Mangano + Duke Stebbins",
+    "spread": "i/farm27/pho-0041360.webp",
+    "pq": "A walk through Oregon, from the valley to the coast",
+    "how": "Textiles drift through the trees like laundry lines and prayer flags: here for a few days, light on the land.",
+    "credits": [["Designed and built", "Peter Mangano and Duke Stebbins"], ["Decor", "Glyness Dean"]],
+    "next": {"t": "Next: Alliance Charter Academy", "i": "i/farm27/pho-0041363.webp", "d": "The wood was set to go to Alliance Charter Academy in Oregon City, for hands-on learning."},
+    "join": "i/farm27/pho-0042421.webp",
+    "years": [["2026", "Coming Home", "i/farm27/pho-0041354.webp"], ["2025", "", "i/farm27/pho-0036498.webp"], ["2023", "", "i/farm27/pho-0019080.webp"], ["2022", "", "i/farm27/pho-0014878.webp"]]
+  }
+}
