@@ -1144,3 +1144,9 @@
   window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); } };
   sync();
 })();
+/* Zale, Dec 1: the place header turns solid only at full height once content scrolls under it (Apple Maps); it softens again when you scroll back up or lower the sheet */
+(function () {
+  var chk = function () { var t = document.getElementById('pkpl-top'); if (!t || !document.body.classList.contains('pkpl-hood') || document.body.classList.contains('pkpl-wide')) { if (t) t.classList.remove('pkpl-hard'); return; } var sh = t.querySelector('.pkpl-sheet'); var full = t.getBoundingClientRect().top < 90; t.classList.toggle('pkpl-hard', !!sh && full && sh.scrollTop > 4); };
+  document.addEventListener('scroll', function (e) { if (e.target && e.target.classList && e.target.classList.contains('pkpl-sheet')) chk(); }, true);
+  ['touchend', 'pointerup', 'transitionend'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(chk, 30); }, true); });
+})();
