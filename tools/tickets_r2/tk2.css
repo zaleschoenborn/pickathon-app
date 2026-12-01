@@ -1128,7 +1128,16 @@ html body .tk2 .tk-ob-m i{background:none;color:#F2CF62;padding:0;letter-spacing
 .tk-hcart{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
 .tk-hcart i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#D6B54A;color:#2B2628;font:800 12px/18px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
 .tk-hcart:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
-@media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}   /* small phones: the ticket icon needs the room; Lineup's year picker is going away (design_lineup_artist-80) */
+@media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}
+/* Dec 1 (design panel r3) */
+@media (max-width:399px){html.tk-has-order #root header .pk-mast>span:last-child,html.tk-has-order #root header button[aria-label="Pickathon home"] .pkp-mono:last-child{display:none!important}}   /* small phones with an order: the date stays, the place gives the ticket icon room */
+html body .tk-hcart i{top:0;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;font-size:14px!important;line-height:20px}
+html body .tk-hcart svg{margin-right:2px}
+@media (max-width:399px){html body .tk2 .tk-ob-t b{display:none}}
+.tk-g-stp small{display:block;font-size:14px;font-weight:400;color:rgba(245,239,226,.75);text-align:center}
+@media (min-width:600px){html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-hdt span,html body .tk2.tk2 .tk-g-ftot i,html body .tk2.tk2 .tk-g-stp small{font-size:15px!important}}
+@media (min-width:1200px){html body .tk2.tk2 .tk-cart-n,html body .tk2.tk2 .tk-cart-r .tk-num,html body .tk2.tk2 .tk-g-stp b,html body .tk2.tk2 .tk-g-stp small,html body .tk2.tk2 .tk-g-addc b,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-who b,html body .tk2.tk2 .tk-g-olist li,html body .tk2.tk2 .tk-g-olist span,html body .tk2.tk2 .tk-g-thatm,html body .tk2.tk2 .tk-g-rad em,html body .tk2.tk2 .tk-g-rad b,html body .tk2.tk2 .tk-feeq span,html body .tk2.tk2 .tk-cart-d,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-hdt span,html body .tk2.tk2 .tk-g-ftot i{font-size:16px!important}
+ html body .tk-hcart{font-size:16px!important;min-height:44px!important}}   /* small phones: the ticket icon needs the room; Lineup's year picker is going away (design_lineup_artist-80) */
 @media (min-width:1200px){html.tk-has-order #root header .pk-tb2w{display:none!important}
  .tk-hcart{order:99;min-height:40px;padding:0 18px;margin-left:8px;border-radius:6px;background:#D6B54A;color:#2B2628;font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}}
 #root nav[aria-label="App"] button{position:relative}

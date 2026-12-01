@@ -9217,7 +9217,16 @@ html body .tk2 .tk-ob-m i{background:none;color:#F2CF62;padding:0;letter-spacing
 .tk-hcart{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
 .tk-hcart i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#D6B54A;color:#2B2628;font:800 12px/18px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
 .tk-hcart:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
-@media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}   /* small phones: the ticket icon needs the room; Lineup's year picker is going away (design_lineup_artist-80) */
+@media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}
+/* Dec 1 (design panel r3) */
+@media (max-width:399px){html.tk-has-order #root header .pk-mast>span:last-child,html.tk-has-order #root header button[aria-label="Pickathon home"] .pkp-mono:last-child{display:none!important}}   /* small phones with an order: the date stays, the place gives the ticket icon room */
+html body .tk-hcart i{top:0;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;font-size:14px!important;line-height:20px}
+html body .tk-hcart svg{margin-right:2px}
+@media (max-width:399px){html body .tk2 .tk-ob-t b{display:none}}
+.tk-g-stp small{display:block;font-size:14px;font-weight:400;color:rgba(245,239,226,.75);text-align:center}
+@media (min-width:600px){html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-hdt span,html body .tk2.tk2 .tk-g-ftot i,html body .tk2.tk2 .tk-g-stp small{font-size:15px!important}}
+@media (min-width:1200px){html body .tk2.tk2 .tk-cart-n,html body .tk2.tk2 .tk-cart-r .tk-num,html body .tk2.tk2 .tk-g-stp b,html body .tk2.tk2 .tk-g-stp small,html body .tk2.tk2 .tk-g-addc b,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-who b,html body .tk2.tk2 .tk-g-olist li,html body .tk2.tk2 .tk-g-olist span,html body .tk2.tk2 .tk-g-thatm,html body .tk2.tk2 .tk-g-rad em,html body .tk2.tk2 .tk-g-rad b,html body .tk2.tk2 .tk-feeq span,html body .tk2.tk2 .tk-cart-d,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-hdt span,html body .tk2.tk2 .tk-g-ftot i{font-size:16px!important}
+ html body .tk-hcart{font-size:16px!important;min-height:44px!important}}   /* small phones: the ticket icon needs the room; Lineup's year picker is going away (design_lineup_artist-80) */
 @media (min-width:1200px){html.tk-has-order #root header .pk-tb2w{display:none!important}
  .tk-hcart{order:99;min-height:40px;padding:0 18px;margin-left:8px;border-radius:6px;background:#D6B54A;color:#2B2628;font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}}
 #root nav[aria-label="App"] button{position:relative}
@@ -9541,7 +9550,8 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     var ord = G.map(function (g, i) { return i; }); if (ord.length > 1) ord.unshift(ord.pop());   /* the pass being built (the main one) first, then the ones added */
     ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + '<small class="tk-cart-d">' + esc(String(GSUB[gkey(g)] || '').split(' · ')[0].replace(/, \d{4}$/, '')) + (kind(g.pass) === 'wk' && g.teen && g.pass !== 'p4' ? ' · teens get all four days' : '') + '</small>', money(gAmt(one)), rmb('rmg', '', i, gshort(g)) + (function () {   /* Dec 1 (Zale: change the order as you go): each kind of person has its own −/+, and the main pass can change its days right here */
       var pat = g.pass === 'pat', wk = kind(g.pass) === 'wk', W = esc(gshort(g)), main = i === G.length - 1;
-      var st = function (t, n, one, many, min) { return '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="-1" aria-label="One less ' + one + ', ' + W + '"' + (n <= min ? ' disabled' : '') + '>−</button><b aria-live="polite">' + n + ' ' + (n === 1 ? one : many) + '</b><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="1" aria-label="One more ' + one + ', ' + W + '">+</button></span>'; };
+      var EA = { adult: money(PS(gkey(g))) + ' each', teen: money(PS('teen')) + ' each', kid: 'free' };
+      var st = function (t, n, one, many, min) { return '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="-1" aria-label="One less ' + one + ', ' + W + '"' + (n <= min ? ' disabled' : '') + '>−</button><b aria-live="polite">' + n + ' ' + (n === 1 ? one : many) + '</b><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="1" aria-label="One more ' + one + ', ' + W + '">+</button><small>' + EA[t] + '</small></span>'; };
       return '<span class="tk-cart-ppls">' + st('adult', g.adult, pat ? 'person' : 'adult', pat ? 'people' : 'adults', 1) + (wk ? st('teen', g.teen || 0, 'teen', 'teens', 0) : '') + (!pat ? st('kid', g.kid || 0, 'kid', 'kids', 0) : '') + '</span>' + (main && S.pass !== 'none' ? '<button type="button" class="tk-tlink tk-cart-chg" data-g="go" data-to="days">Change days</button>' : '');
     })()); });   /* visitor panel: drop one friend without removing the whole group */
     var wkOn = G.some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; });
@@ -10671,7 +10681,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     var cnt = function (ids) { return ids.reduce(function (a, id) { return a + (X[id] || 0); }, 0); };
     var card = function (k, title, sub, ids) { if (!ids.length) return ''; var n = cnt(ids), op = GS.add === k; return '<button type="button" class="tk-g-addc' + (op || n ? ' on' : '') + (k === 'meal' && xpPick() === 'Food' ? ' tk-g-hl' : '') + '" data-g="addp" data-v="' + k + '" aria-expanded="' + (op ? 'true' : 'false') + '"><b>' + title + '</b><span>' + sub + '</span><em class="tk-num">' + money(Math.min.apply(null, ids.map(PS))) + (ids.length > 1 && k !== 'meal' ? '+' : '') + '</em><i>' + (n ? n : '+') + '</i></button>'; };
     h += gTop(4) + '<div class="tk-g-pad tk-g-pad4"><div class="tk-g-o1"><h2 class="tk-d" tabindex="-1">Your order</h2><ul class="tk-g-olist tk-cart">' + cartHTML(t) + '</ul><p class="tk-g-ototal"><span><b>Total</b><small>fee included</small></span><b class="tk-num">' + money(t.total) + '</b></p>' +
-      '<p class="tk-g-edits"><span>Change</span>' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="go" data-to="days">Days</button><button type="button" class="tk-tlink" data-g="go" data-to="who">Who</button>' : '') + '<button type="button" class="tk-tlink" data-g="go" data-to="sleep">Travel</button>' + (gCamps() || gNone() ? '<button type="button" class="tk-tlink" data-g="go" data-to="camp">Camping</button>' : '') + '</p></div><div class="tk-g-o2">';
+      '<p class="tk-g-edits"' + (t.lines.some(function (l) { return l.id !== 'tent'; }) || groups(S).length ? '' : ' hidden') + '><span>Change</span>' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="go" data-to="days">Days</button><button type="button" class="tk-tlink" data-g="go" data-to="who">Who</button>' : '') + '<button type="button" class="tk-tlink" data-g="go" data-to="sleep">Travel</button>' + (gCamps() || gNone() ? '<button type="button" class="tk-tlink" data-g="go" data-to="camp">Camping</button>' : '') + '</p></div><div class="tk-g-o2">';
     if (meals.length || dish.length || give.length) {
       h += '<p class="tk-g-k tk-g-k2">Add to your weekend</p><div class="tk-g-adds">' + card('meal', 'Curation meal', meals.length + (meals.length === 1 ? ' seating' : ' seatings') + ' on your days', meals) + card('dish', 'Dishware', 'Cup, plate', dish) + card('give', 'Build the Wonders', 'Give to Creative Neighborhoods', give) + '</div>';
       if (GS.add === 'meal') h += '<p class="tk-g-addk">On your days, pick a seating</p><div class="tk-g-who tk-g-x">' + meals.map(xr).join('') + '</div>';
@@ -10760,7 +10770,8 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
       var onTix = !!document.querySelector('#root #pkh2'), wide = window.innerWidth >= 1024, deskH = window.innerWidth >= 1200;
       var s3 = document.querySelector('section[aria-labelledby="h2-h4"]'), s3on = false;
       if (s3) { var r = s3.getBoundingClientRect(), vh = window.innerHeight; s3on = r.top < vh * 0.8 && r.bottom > vh * 0.2; }
-      var hide = !has || !onTix || wide || !!scrim || !!document.getElementById('pk-co') || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
+      var mn = document.querySelector('#root main'), heroOn = onTix && mn && mn.scrollTop < window.innerHeight * 0.8;
+      var hide = !has || !onTix || wide || heroOn || !!scrim || !!document.getElementById('pk-co') || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
       var nav = document.querySelector('#root nav[aria-label="App"]'), nb = nav && nav.offsetHeight && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
       /* header icon (every page) */
       var hdr = document.querySelector('#root header'), star = hdr && hdr.querySelector('[aria-label="My Pickathon"]');
@@ -10773,7 +10784,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
         document.documentElement.classList.add('tk-has-order');
       } else { if (HC && HC.parentNode) HC.parentNode.removeChild(HC); document.documentElement.classList.remove('tk-has-order'); }
       /* app tabs: a count on the Tickets tab */
-      var tab = nav && nav.querySelector('button'); if (tab) { var dot = tab.querySelector('.tk-tabn'); if (has) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.appendChild(dot); } if (dot.textContent !== String(nTk)) dot.textContent = nTk; } else if (dot) dot.remove(); }
+      var tab = nav && nav.querySelector('button'), dot = tab && tab.querySelector('.tk-tabn'); if (dot) dot.remove();   /* design panel r3: the header icon and the bar are enough */
       /* the bar (Tickets page, under 1024px) */
       var key = [has, hide, obSum(), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
       if (key === OBK) return; OBK = key;
