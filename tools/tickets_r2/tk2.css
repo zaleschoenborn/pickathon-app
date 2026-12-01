@@ -259,6 +259,9 @@
  .tk-gscrim .tk-g-addc b{grid-column:1}.tk-gscrim .tk-g-addc span{grid-column:1}.tk-gscrim .tk-g-addc em{grid-column:2;grid-row:1 / span 2;margin:0}
  .tk-gscrim .tk-g-addc i{top:50%;bottom:auto;transform:translateY(-50%);right:12px;width:32px;height:32px}}
 /* Dec 1 (Zale): while a sheet is open the page behind it does not scroll; scrolling stays inside the sheet */
+@media (min-width:1025px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-ftot{display:flex!important}}   /* visitor r1: the total shows in the footer at every width */
+.tk2 .tk-g-edits .tk-g-clr{margin-left:auto;color:rgba(245,239,226,.82)}
+.tk2 .tk-e-vet{margin:14px 0 0;font-size:15px;color:rgba(245,239,226,.82)}.tk2 .tk-e-vet .tk-tlink{min-height:44px}
 html.tk-lock,html.tk-lock body{overflow:hidden!important;overscroll-behavior:none}
 html.tk-lock #root main,html.tk-lock #root .pkp main{overflow:hidden!important;touch-action:none}
 .tk2.tk-scrim,.tk2.tk-gscrim{overscroll-behavior:contain;touch-action:none}
