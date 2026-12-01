@@ -39,7 +39,8 @@ _CAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '
 _CT = os.environ.get('PK_CLASS_TABLE', ROOT + 'class_table_nov24_v188.csv')  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v188, Dropbox server_modified 2026-11-24 04:30Z); refresh from the pointer every build
 _IDX = {(_n(r['act']), r['year']): r for r in csv.DictReader(open(_CT, encoding='utf-8-sig'))}
 _M = {'Discovery': 'disc', 'Legend': 'leg', 'Deep cut': 'deep'}
-_ALIAS = {'2mangentlemanband': 'twomangentlemenband', '79ersgang': '79rsgang', 'billystringsdonjulin': 'billystrings',
+_ALIAS = {'shainbrendan': 'shainbrenden',   # one act, ART-001062; Lineup (re #90, Dec 1): Shain Brenden prints, Brendan is a WordPress typo
+          '2mangentlemanband': 'twomangentlemenband', '79ersgang': '79rsgang', 'billystringsdonjulin': 'billystrings',
           'bonnieprincebillythecairogang': 'bonnieprincebilly', 'brownoutbrownsabbath': 'brownoutpresentsbrownsabbath',
           'brucemolskyband': 'brucemolsky', 'deryayildirim': 'deryayldrm', 'destroyersolo': 'destroyer',
           'hungermtboys': 'hungermountainboys', 'johndoethesadies': 'sadies', 'kurtviletheviolators': 'kurtvile',
@@ -362,8 +363,8 @@ def card(n, yr, k, g, src, pos='50% 40%', vid=True, cls='', noplay=False):
     g_all, g = gall_n(n, g), gp_n(n, g)  # r42: filter on every tag, print the primary
     return ('<a class="card %s" data-g="%s" data-art="%s" data-an="%s" href="#"><img src="%s" alt="" style="object-position:%s">%s<span class="cyr">%s</span>%s'
             '<span class="cbody"><span class="krow"><span class="k k-%s">%s</span><span class="g">%s</span></span>'
-            '<span class="cname">%s</span>%s</span></a>') % (cls + (' pc' if isinstance(vid, str) and vid and not noplay else ''), E(g_all), _aslug(n), E(n), src, pos, ('' if noplay else ((photo_play(vid, n) if isinstance(vid, str) else play('sm')) if vid else '')), yr, star(n, yr), k, KLAB[k], E(g), E(n),
-            '<span class="cstory">Their story \u2192</span>' if isinstance(vid, str) and vid else '')
+            '<span class="cname">%s</span>%s</span></a>') % (cls, E(g_all), _aslug(n), E(n), src, pos, '', yr, star(n, yr), k, KLAB[k], E(g), E(n),
+            '<span class="cstory">Their story \u2192</span>')   # r111 (Zale Nov 25): a year-page photo opens the artist page; clips play only in the reel
 
 # ---------- shared chrome ----------
 ICON = {
@@ -1125,9 +1126,11 @@ for _f in sorted(_gl.glob(ROOT + 'stories/stories_[0-9]*_draft*.csv')):
 # first (returns, then b16_21, b22_25, b26_30); they carry intro and story only, so sets and line stay from the year file.
 def _rorder(f):  # r103: oldest batch first so a newer file always wins; single-act and voice-pass files come last
     b = os.path.basename(f)
+    _m = _re.match(r'stories_changes_journey(\d*)_', b)  # r112: journey files (copy_review-129/-130/-132) sit last, journey < journey2 < journey3 < journey4, so the newest wins
+    if _m: return (50, int(_m.group(1) or 1), b)
     for i, t in enumerate(('_gapfile', '_b16_21', '_b22_25', '_b26_30', '_b31_35_', '_b31_35a', 'late_gapfiles', 'otis_taylor', 'shakey_graves', 'heft_returns', 'voice_pass')):
-        if t in b: return (i + 1, b)
-    return (0, b)
+        if t in b: return (i + 1, 0, b)
+    return (0, 0, b)
 _NCHG = 0
 for _f in sorted([x for x in _gl.glob(ROOT + 'stories/stories_changes_*.csv') if '_v3_' not in x], key=_rorder):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
@@ -1174,6 +1177,18 @@ def _soc_label(u):
                      ('tiktok.com', 'TikTok'), ('twitter.com', 'X'), ('x.com', 'X'), ('soundcloud.com', 'SoundCloud'), ('spotify.com', 'Spotify')):
         if dom in u: return lab
     return 'Website'
+_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+_SOC_ICON = {
+ 'Website': _SVG % '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ 'Instagram': _SVG % '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+ 'Spotify': _SVG % '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.5c2-.5 4-.3 5.7.6"/>',
+ 'Bandcamp': _SVG % '<path d="M3 17L8.5 7H21l-5.5 10z"/>',
+ 'YouTube': _SVG % '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
+ 'Facebook': _SVG % '<path d="M14.5 21v-7.5h2.6l.4-3H14.5V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.2H9v3h2.6V21"/>',
+ 'TikTok': _SVG % '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.4 4.3 5 4.5"/>',
+ 'SoundCloud': _SVG % '<path d="M3 16v-3M6 16v-5M9 16V9M12 16V7.5c3.5-1 6.5 1.2 6.5 4.5h1a2 2 0 0 1 0 4z"/>',
+ 'X': _SVG % '<path d="M4 4l16 16M20 4L4 20"/>',
+}
 def _follow(name, yr, slug=''):
     """r88 (Zale, Nov 24 07:46): Follow and listen: the act's own links (WordPress artist record for now; Artist Classification to fill the
     rest) and a few facts. Shows only what exists."""
@@ -1191,10 +1206,9 @@ def _follow(name, yr, slug=''):
     if yrs: facts.append(('Pickathon', ', '.join(yrs)))
     # r89 (Zale, Nov 24 08:40): the panel shows on every artist page; until Artist Classification sends an act's links, grey placeholders hold the spots
     h = '<aside class="fol"><p class="kick">Follow and listen</p>'
+    # r113 (Zale, Nov 29 20:56): only the links we have, as icon buttons (buttons.md kind 4); no placeholders when there are none
     if links:
-        h += '<div class="fol-l">%s</div>' % ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (_h.escape(u, quote=True), E(l)) for u, l in links[:6])
-    else:
-        h += '<div class="fol-l">%s</div>' % ''.join('<span class="ph" aria-disabled="true">%s</span>' % l for l in ('Spotify', 'Instagram', 'Website'))
+        h += '<div class="fol-l">%s</div>' % ''.join('<a href="%s" target="_blank" rel="noopener" aria-label="%s" title="%s">%s</a>' % (_h.escape(u, quote=True), E(l), E(l), _SOC_ICON.get(l, _SOC_ICON['Website'])) for u, l in links[:6])
     facts = [f_ for f_ in facts if f_[0] != 'Pickathon']
     if facts:
         h += '<dl class="fol-f">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (E(k_), E(v_)) for k_, v_ in facts)
@@ -1324,7 +1338,8 @@ def art_page(slug, ap, pid=None):
         _kk, _st = _STORIES_ALT[(_salt(_slug(name)), yr)]; _STORY_USED.add((_kk, yr))
     # r88 (Zale, Nov 24 07:46): the photo carries who they were THAT year: the story's opening line, else the card line
     # r110 (Zale Nov 24 22:44; copy_review-119): the photo line is Copy Review's hero line, else its card line, else nothing; never the intro or a piece of the story
-    _line = _HERO.get((_slug(name), yr)) or _HERO.get((_salt(_slug(name)), yr)) or _rline(name, yr, k) or ''
+    # r112 (Zale Nov 28 15:17; copy_review-135): the photo carries the ARTIST LINE only (artist_reel_<year>_*.csv, loaded into _ARL); hero line and card line are retired. INTERIM copy: reloads from the files on every build.
+    _line = _ARL.get((_k0(name), yr)) or _ARL.get((_k0(_salt(_slug(name))), yr)) or ''
     _gt = gp_n(name, GSHORT.get(g, g)) if (gp_n(name) or g) else ''
     _sl = [{'i': img(f_[0], 780), 'pos': f_[1], 'n': name, 'k': KLAB.get(k, ''), 'g': _gt, 'l': _line, 'clip': _ysongs[0][0] if _ysongs else ''} for f_ in _fr]
     _segs = ''.join('<i data-slide="%d"%s><b></b></i>' % (n_, ' class="on"' if n_ == 0 else '') for n_ in range(len(_sl))) if len(_sl) > 1 else ''
@@ -1582,6 +1597,78 @@ _ASCRIPT = ('<script>document.getElementById("asel").addEventListener("change",f
             'document.querySelectorAll(".screen").forEach(function(m){m.hidden=true;});var m=document.getElementById("a-"+v);'
             'if(m){m.hidden=false;window.scrollTo(0,0);}});</script>')
 
+
+# ---------- ARCHIVE (design_lineup_artist, Zale Nov 29-30; card draft 2, "Review and v3") ----------
+# One entry page: title, search (bands and years), lineup chips (site_label groups over the WordPress lineups; a chip shows only
+# when it has something to play), then rows that swipe sideways: Before they were big (Play all), Every summer (Artwork's covers,
+# 2020 marked cancelled), Legends, Deep cuts, and a row per other lineup. Class words only in Music, read from the live class table.
+# Recordings by series waits on Video Catalog series ids (row -51): no stand-in row is drawn.
+def _arc_item(k, x):
+    n, y, g, p, pos = x[:5]
+    _ga = [t for t in (gall_n(n, g) or '').split('|') if t]; _gp = gp_n(n, g)
+    if _gp in _ga: _ga.remove(_gp); _ga.insert(0, _gp)
+    _q = act_queue(n, y)
+    return {'n': n, 'a': _aslug(n), 'y': str(y), 'img': img(p, 520) if p else '', 'pos': pos or '50% 40%', 'k': KLAB[k], 'kc': 'k-' + k, 'g': _ga or [''],
+            'c': archive_clip(n, y) or '', 'q': _q if _q.count(';;') else '',
+            'l': _ALINES.get('%s|%s|%s' % (k, ''.join(c for c in _ud.normalize('NFD', n.lower()) if c.isalnum() and ord(c) < 128), y), '')}
+_ARC = {'rows': {k: [_arc_item(k, x) for x in L] for k, L in (('disc', disc), ('leg', leg), ('deep', deep))},
+        'titles': {'disc': 'Before they were big', 'leg': 'Legends', 'deep': 'Deep cuts', 'years': 'Every summer'}}   # interim names until Copy Review answers row -83
+_ARC_GROUPS = [('comedy', 'Comedy', ('Comedy',)), ('words', 'Stories and words', ('Literary', 'Podcasts')), ('food', 'Food and drink', ('Curation', 'Food', 'Beverages')),
+               ('life', 'Life at Pickathon', ('Family', 'Wellness', 'Craft', 'Art', 'Neighborhoods'))]
+_CLASSW = {'Deep cut', 'Legend', 'Discovery'}
+_ARC['other'] = []
+for _gid, _glab, _cats in _ARC_GROUPS:
+    _items, _seen = [], set()
+    for _yy in sorted(d['yearBill'], reverse=True):
+        for _x in d['yearBill'][_yy]:
+            _c = _x.get('c') or ''; _top = _c.split(' · ')[0]
+            if _top not in _cats: continue
+            _cv = archive_clip(_x['n'], _yy)
+            if not _cv or _canon(_x['n']) in _seen: continue   # one card per act, at its latest year
+            _ph = (d['yearPhotos'].get(_yy, {}).get(_x['n']) or {}).get('i') or ''
+            if _ph and (_ph.startswith('http') or not os.path.exists(_src(_ph))): _ph = ''
+            if not _ph: continue   # a row card needs a same-year photo; acts without one wait for Photo Catalog
+            _seen.add(_canon(_x['n']))
+            _tag = _c.split(' · ', 1)[1] if ' · ' in _c else ''
+            _s0 = _slug(_x['n'])
+            _nm0 = _x['n']
+            if _canon(_nm0) != _slug(_nm0):   # an alias spelling: print the canonical name when a bill row carries it (Lineup re #90)
+                _nm0 = next((x2['n'] for yy2 in d['yearBill'] for x2 in d['yearBill'][yy2] if _slug(x2['n']) == _canon(_x['n'])), _nm0)
+            _items.append({'n': _nm0, 'a': _s0 if (_s0 in ARTISTS or _ALIAS.get(_s0) in ARTISTS) else '', 'y': _yy, 'img': img(_ph, 520) if _ph else '', 'pos': fpos(_ph) if _ph else '50% 40%',
+                           'k': _top, 'kc': 'k-lu', 'g': [_tag] if _tag and _tag not in _CLASSW else [''], 'c': _cv, 'q': '',
+                           'l': _ALINES.get('%s|%s|%s' % (_top, ''.join(c for c in _ud.normalize('NFD', _x['n'].lower()) if c.isalnum() and ord(c) < 128), _yy), '')})   # Copy Review archive lines (re #92)
+    if _items:
+        _tags = sorted({t for it in _items for t in it['g'] if t})
+        _ARC['other'].append({'id': _gid, 'label': _glab, 'items': _items, 'tags': _tags})
+    print('archive %s: %d acts with a song and a photo' % (_glab, len(_items)))
+_mtags = [t for t in TAGS15 if any(t in it['g'] for L in _ARC['rows'].values() for it in L)]
+_ARC['groups'] = [{'id': 'music', 'label': 'Music', 'tags': _mtags}] + [{'id': g['id'], 'label': g['label'], 'tags': g['tags']} for g in _ARC['other']]
+_ARC['years'] = []
+for _yy in sorted(list(d['yearBill'].keys()) + ['2020'], reverse=True):
+    _cvf = 'ext/covers/y%s-cover.webp' % _yy[2:]
+    if not os.path.exists(ROOT + _cvf): print('archive: no cover for', _yy); continue
+    # covers are circles on a clear square: set them on the page ground so no box shows; 2020 (cancelled) is dimmed in the art itself
+    _cj = 'ext/covers/_j/y%s-cover.jpg' % _yy[2:]
+    if not os.path.exists(ROOT + _cj) or os.path.getmtime(ROOT + _cj) < os.path.getmtime(ROOT + _cvf):
+        os.makedirs(ROOT + 'ext/covers/_j', exist_ok=True)
+        _im = Image.open(ROOT + _cvf).convert('RGBA')
+        if _yy == '2020':
+            _g = _im.convert('LA').convert('RGBA'); _g = Image.blend(_im, _g, .85); _px = Image.new('RGBA', _im.size, (0, 0, 0, 255)); _g = Image.blend(_g, _px, .3); _g.putalpha(_im.getchannel('A')); _im = _g
+        _bg = Image.new('RGB', _im.size, (0x2B, 0x26, 0x28)); _bg.paste(_im, mask=_im.getchannel('A')); _bg.save(ROOT + _cj, 'JPEG', quality=90)
+    _ARC['years'].append({'y': _yy, 'img': img(_cj, 400), 'off': _yy == '2020', 'sub': ''})
+_ARC['names'] = []
+for _s in sorted(k for k in ARTISTS if k in _NAMES):
+    _nm = _NAMES[_s]; _m = _re.search(r'class="hyr-y">(\d{4})<', ARTISTS[_s])
+    _ys = sorted({y for y, _ in _KIN.get(_nm, [])} | ({int(_m.group(1))} if _m else set()) | {int(k[len(_s) + 1:]) for k in ARTISTS if k.startswith(_s + 'y') and k[len(_s) + 1:].isdigit()})   # every year that has a page for this act
+    _ARC['names'].append([_nm, _s, [str(y) for y in _ys]])   # the real years (panel: '2013–26' read as every year)
+_arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
+             '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
+             '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
+             '<div class="ar-chips" role="group" aria-label="What do you love?"></div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read(),
+             open(ROOT + 'arc.js').read().replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
+print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
+page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")
 _PIDS0 = set(_re.findall(r'id="a-([a-z0-9]+)"', page))  # base ids; act-year pages are a-<slug>-y<year>
