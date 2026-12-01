@@ -445,7 +445,7 @@ h2{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.14;le
 
 /* morph layer + labels + desktop poster refinements */
 .po-names.morph{position:relative}
-.pm{position:absolute;white-space:nowrap;line-height:1.05;margin:0;will-change:left,top,font-size}
+.pm{position:absolute;white-space:normal;text-wrap:balance;text-align:center;line-height:1.02;margin:0;will-change:left,top,font-size}
 .po-b{min-width:0;padding:0 12px;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
 @media (min-width:1000px){
   .po-b{font-size:16px;letter-spacing:.08em;padding:0 16px;height:50px}

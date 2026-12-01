@@ -98,9 +98,10 @@
     var thenEl = p.querySelector('.po-names.then'), nowEl = p.querySelector('.po-names.now');
     var morph = document.createElement('div'); morph.className = 'po-names morph'; morph.hidden = true; nowEl.parentNode.insertBefore(morph, nowEl.nextSibling);
     var t = 0, items = [], h0 = 0, h1 = 0, raf = 0, busy = false;
-    function rel(el, box) { var r = el.getBoundingClientRect(), o = box.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, fs: parseFloat(getComputedStyle(el).fontSize), c: getComputedStyle(el).color }; }
+    function rel(el, box) { var r = el.getBoundingClientRect(), o = box.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, fs: parseFloat(getComputedStyle(el).fontSize), c: getComputedStyle(el).color }; }
     function measure() {
       var th = thenEl.hidden, nh = nowEl.hidden; thenEl.hidden = false; nowEl.hidden = false;
+      if (typeof fitPoster === 'function') fitPoster(root);   // r114: both lineups fitted (two lines, one shared scale) before the move is measured
       var A = {}, B = {};
       thenEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { A[s.textContent] = rel(s, thenEl); });
       nowEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { B[s.textContent] = rel(s, nowEl); });
@@ -117,7 +118,7 @@
     function render() {
       items.forEach(function (it) {
         var a = it.a || it.b, b = it.b || it.a, s = it.el.style;
-        s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px';
+        s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
         s.color = t < 0.5 ? a.c : b.c; s.opacity = it.a && it.b ? 1 : (it.a ? 1 - t : t);
       });
       morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t);
