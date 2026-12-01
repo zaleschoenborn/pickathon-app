@@ -139,28 +139,46 @@ def actcard(name, phase):
     if phase == 2:
         out += '<p class="where">Plays %s</p>' % E(', '.join(NAME.get(h, h) for h in hs))
     else:
-        for i, (dl, t, p, n) in enumerate(grouped(ts)):
-            sid = sets[i] if i < len(sets) and len(sets) == len(ts) else '?'
-            out += '<div class="slot"><span><b>%s %s</b> %s</span><button class="star" title="star keyed on %s">☆</button></div>' % (E(dl), E(t), E(p), E(sid))
+        for dl, t, stg, subj, sids, x0 in sgroup(SBY.get(r['art_id'], [])):
+            out += '<div class="slot"><span><b>%s %s</b> %s <i>%s</i></span><button class="star" title="star keyed on %s">☆</button></div>' % (E(dl), E(t), E(stg), E(', '.join(sids)), E(', '.join(sids)))
     return out + '<p class="note">One story for %s 2026, however many places it plays.</p></div>' % E(name)
 P2a = phone('The Refuge', 'Jul 30–Aug 2, 2026', mapsvg(lit, focus='refuge') + guide2('refuge'), '2  PLACED · neighborhood guide')
 P2b = phone('Shakey Graves', 'Jul 30–Aug 2, 2026', actcard('Shakey Graves', 2) + actcard('Mindful Recovery Support Group', 2), '2  PLACED · act-year card')
 
+
+# ---------- Dec 1: one row per SET (Lineup's sets_2026_draft1.csv, lineup-120): real SET ids, festival day, start AND end ----------
+SETS = [x for x in csv.DictReader(open('sets_2026_draft1.csv')) if x['timed'] == 'yes' and x['status'] != 'cancelled']
+SBY = collections.defaultdict(list)
+for x in SETS: SBY[x['art_id']].append(x)
+def tr(a, b):
+    fa, fb = tfmt(a), tfmt(b)
+    if fa[-2:] == fb[-2:]: fa = fa[:-2]
+    return '%s–%s' % (fa, fb)
+def sgroup(xs):
+    """each SET is its own time; the same time at the same place on several days shows once"""
+    g = collections.OrderedDict()
+    for x in sorted(xs, key=lambda x: (x['festival_date'], x['start'])):
+        g.setdefault((x['start'], x['end'], x['stage'], x['subject']), []).append(x)
+    out = []
+    for (st, en, stg, subj), L in g.items():
+        ds = [x['festival_day'] for x in L]; idx = [DAYS.index(d) for d in ds]
+        dl = ('%s–%s' % (ds[0], ds[-1])) if len(ds) >= 3 and idx == list(range(idx[0], idx[0] + len(ds))) else ', '.join(ds)
+        out.append((dl, tr(st, en), stg, subj, [x['set_id'] or 'SET requested' for x in L], L[0]))
+    return out
+
 # ---------- phase 3: schedule out: times, planning, stars on the SET ----------
 def guide3(h, maxn=9):
-    rs = hood_rows[h]; ent = []
-    for r in rs:
-        for dl, t, p, n in grouped(times(r)):
-            if NAME.get(h, '').lower() in p.lower() or h.replace('-', ' ') in p.lower() or (h == 'refuge' and 'refuge' in p.lower()):
-                ent.append((DAYS.index(dl.split('–')[0].split(',')[0]), t, dl, r['listing'], r['kind'], n))
-    ent.sort(key=lambda e: (e[0], e[1]))
+    xs = [x for x in SETS if x['ply_id'] in PLY and PLY[x['ply_id']][1] == h]
+    ent = sgroup(xs)
+    ent.sort(key=lambda e: (DAYS.index(e[0].split('–')[0].split(',')[0]), e[5]['start']))
     out = '<div class="card"><p class="cap">Schedule at</p><h2>%s</h2>' % E(NAME[h])
-    for _, t, dl, nm, k, n in ent[:maxn]:
-        out += '<div class="slot"><span><b>%s %s</b> %s <i>%s</i></span><button class="star">☆</button></div>' % (E(dl), E(t), E(nm), E(k))
-    return out + '<p class="note">%d times here. A time repeated on several days shows once.</p></div>' % len(ent)
+    for dl, t, stg, subj, sids, x0 in ent[:maxn]:
+        out += '<div class="slot"><span><b>%s %s</b> %s <i>%s</i></span><button class="star">☆</button></div>' % (E(dl), E(t), E(subj), E(x0['kind']))
+    return out + '<p class="note">%d times here (%d listings at a time). A time repeated on several days shows once.</p></div>' % (len(ent), len(xs))
 def mrow(name):
-    r = next(x for x in R if x['listing'] == name); dl, t, p, n = grouped(times(r))[-1]
-    return '<div class="slot"><span><b>%s %s</b> %s <i>%s</i></span><button class="star on">★</button></div>' % (E(dl), E(t), E(name), E(p))
+    r = next(x for x in R if x['listing'] == name); L = sgroup(SBY.get(r['art_id'], []))
+    dl, t, stg, subj, sids, x0 = L[-1]
+    return '<div class="slot"><span><b>%s %s</b> %s <i>%s · %s</i></span><button class="star on">★</button></div>' % (E(dl), E(t), E(name), E(stg), E(sids[0]))
 mine = ('<div class="card"><p class="cap">My Pickathon</p><h2>Starred <small>· 3</small></h2>' + mrow('Shakey Graves') + mrow('Rise & Shine Vinyasa Flow Yoga with Pamela Sery') + mrow('13th Moon Soundbath Collective')
         + '<p class="note">A star is that one time (its SET): a band with four sets can be starred four ways. A repeated class starred once covers every day it repeats.</p></div>')
 P3a = phone('The Refuge', 'Jul 30–Aug 2, 2026', guide3('refuge'), '3  SCHEDULE OUT · neighborhood guide')
