@@ -980,6 +980,10 @@ def year_page(y):
         badge = img(EARLY_ART[y], 460, fmt='PNG')  # r56: Artwork's approved 2000-2006 piece (artwork-46)
     else:
         badge = img(d['yearLogo'][y], 460, fmt='PNG')
+    # r117 (Zale, Dec 1): where Artwork's top strip carries the year's art, the poster's mark is the year's circle icon (Artwork's cover set),
+    # one consistent seal at the head of the bill; the faint art behind the names is gone
+    if os.path.exists(ROOT + 'ext/horizons/y%s-horizon.png' % y[2:]) and os.path.exists(ROOT + 'ext/covers/y%s-cover.webp' % y[2:]):
+        badge = img('ext/covers/y%s-cover.webp' % y[2:], 240, fmt='PNG')
     # r45 (Zale, Nov 22): the booking view is ordered and sized by AT-FESTIVAL magnitude (class table at_festival_magnitude_dec) from 2009 on; earlier years keep the printed poster order
     # r96 (Zale, Nov 24 10:55, the booking-number rule): rank by at_festival_magnitude_dec, high to low; Discovery ahead of Legend only on an
     # exact tie; blanks ("not measured") below the ranked acts in printed order; before 2009 the printed order stands
