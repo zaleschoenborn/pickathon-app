@@ -275,15 +275,20 @@
     var G = groups(S), h = '', rmb = function (g, v, i, what) { return '<button type="button" class="tk-cart-rm" data-g="' + g + '"' + (v ? ' data-v="' + v + '"' : '') + (i !== undefined ? ' data-i="' + i + '"' : '') + ' aria-label="Remove ' + esc(what) + '">Remove</button>'; };
     var row = function (label, amt, ctl) { return '<li class="tk-cart-r"><span class="tk-cart-n">' + label + '</span><span class="tk-num">' + amt + '</span>' + (ctl || '') + '</li>'; };
     var ord = G.map(function (g, i) { return i; }); if (ord.length > 1) ord.unshift(ord.pop());   /* the pass being built (the main one) first, then the ones added */
-    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g)) + (g.adult + (g.teen || 0) + (g.kid || 0) > 0 ? '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-i="' + i + '" data-d="-1" aria-label="One less ' + (g.pass === 'pat' ? 'person' : 'adult') + ', ' + esc(gshort(g)) + '"' + (g.adult <= 1 ? ' disabled' : '') + '>−</button><b aria-live="polite">' + g.adult + ' ' + (g.pass === 'pat' ? (g.adult === 1 ? 'person' : 'people') : (g.adult === 1 ? 'adult' : 'adults')) + '</b><button type="button" data-g="gadj" data-i="' + i + '" data-d="1" aria-label="One more ' + (g.pass === 'pat' ? 'person' : 'adult') + ', ' + esc(gshort(g)) + '">+</button></span>' : '')); });   /* visitor panel: drop one friend without removing the whole group */
+    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + '<small class="tk-cart-d">' + esc(String(GSUB[gkey(g)] || '').split(' · ')[0].replace(/, \d{4}$/, '')) + (kind(g.pass) === 'wk' && g.teen && g.pass !== 'p4' ? ' · teens get all four days' : '') + '</small>', money(gAmt(one)), rmb('rmg', '', i, gshort(g)) + (function () {   /* Dec 1 (Zale: change the order as you go): each kind of person has its own −/+, and the main pass can change its days right here */
+      var pat = g.pass === 'pat', wk = kind(g.pass) === 'wk', W = esc(gshort(g)), main = i === G.length - 1;
+      var st = function (t, n, one, many, min) { return '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="-1" aria-label="One less ' + one + ', ' + W + '"' + (n <= min ? ' disabled' : '') + '>−</button><b aria-live="polite">' + n + ' ' + (n === 1 ? one : many) + '</b><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="1" aria-label="One more ' + one + ', ' + W + '">+</button></span>'; };
+      return '<span class="tk-cart-ppls">' + st('adult', g.adult, pat ? 'person' : 'adult', pat ? 'people' : 'adults', 1) + (wk ? st('teen', g.teen || 0, 'teen', 'teens', 0) : '') + (!pat ? st('kid', g.kid || 0, 'kid', 'kids', 0) : '') + '</span>' + (main && S.pass !== 'none' ? '<button type="button" class="tk-tlink tk-cart-chg" data-g="go" data-to="days">Change days</button>' : '');
+    })()); });   /* visitor panel: drop one friend without removing the whole group */
     var wkOn = G.some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; });
     var gp = { pass: {}, camp: {}, go: {} }; G.forEach(function (g) { gp.pass[gkey(g)] = 1; });
     var campIds = {}, goIds = { shuttle: 1, bike: 1 }; Object.keys(SLEEPN).forEach(function (k) { campIds[k] = 1; }); Object.keys(PWR).forEach(function (k) { campIds[PWR[k]] = 1; }); parkIds(S).forEach(function (k) { if (k) goIds[k] = 1; });
     var camp = t.lines.filter(function (l) { return campIds[l.id] && l.id !== 'tent'; }), trav = t.lines.filter(function (l) { return goIds[l.id] && l.amt > 0; });
     var amtOf = function (L) { return money(Math.round(L.reduce(function (a, l) { var u = l.q ? l.amt / l.q : l.amt; return a + (l.q || 1) * WF(u); }, 0) * 100) / 100); };
-    if (camp.length) h += row(camp.map(lineLabel).join(' + '), amtOf(camp), rmb('rm', 'sleep', undefined, 'camping'));
-    else if (wkOn && S.sleep === 'tent') h += '<li class="tk-cart-note"><span>Tent camping in the woods is included.</span></li>';
-    if (trav.length) h += row(trav.map(lineLabel).join(' + '), amtOf(trav), rmb('rm', 'go', undefined, 'parking or shuttle'));
+    var chg = function (to, what) { return '<button type="button" class="tk-tlink tk-cart-chg" data-g="go" data-to="' + to + '" aria-label="Change ' + what + '">Change</button>'; };
+    if (camp.length) h += row(camp.map(lineLabel).join(' + '), amtOf(camp), rmb('rm', 'sleep', undefined, 'camping') + chg('camp', 'camping'));
+    else if (wkOn && S.sleep === 'tent') h += '<li class="tk-cart-note"><span>Tent camping in the woods is included.</span>' + chg('camp', 'camping') + '</li>';
+    if (trav.length) h += row(trav.map(lineLabel).join(' + '), amtOf(trav), rmb('rm', 'go', undefined, 'parking or shuttle') + chg('sleep', 'travel'));
     else if (t.unadded) h += '<li class="tk-cart-note"><button type="button" class="tk-tlink" data-g="go" data-to="sleep">Add parking or the shuttle →</button></li>';
     XID.forEach(function (id) { var q = (S.x || {})[id] || 0; if (!q || !xok(id, S)) return; var u = WF(P(id));
       h += '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' + esc(XN[id]) + '</span><span class="tk-num">' + money(Math.round(q * u * 100) / 100) + '</span><span class="tk-g-stp"><button type="button" data-g="step" data-k="x-' + id + '" data-d="-1" aria-label="One fewer, ' + esc(XN[id]) + '">−</button><b aria-live="polite">' + q + '</b><button type="button" data-g="step" data-k="x-' + id + '" data-d="1" aria-label="One more, ' + esc(XN[id]) + '">+</button></span></li>'; });
@@ -1317,7 +1322,7 @@
   }
   function gKeys() { return ['days', 'who', 'sleep'].concat(gCamps() || gNone() ? ['camp'] : []).concat(['order']);
   }
-  function gFoot(label, act, back, off) { var tt = GS && GS.step !== 'days' ? totals(S) : null, np = tt ? groups(S).reduce(function (a, g) { return a + g.adult + g.teen + g.kid; }, 0) : 0; return '<div class="tk-g-foot">' + (tt ? '<button type="button" class="tk-g-ftot" data-g="review" aria-label="Review order"><b class="tk-num">' + money(tt.total) + '</b>' + (GS.step !== 'order' ? '<i>Review order ' + (GS.rev ? '▾' : '▴') + '</i>' : '') + '</button>' : (back ? '<button type="button" class="tk-g-back" data-g="go" data-to="' + back + '" aria-label="Back">←</button>' : '')) + '<button type="button" class="tk-g-btn" data-g="next" data-to="' + act + '"' + (off ? ' disabled' : '') + '>' + label + '</button></div>'; }
+  function gFoot(label, act, back, off) { var tt = GS && GS.step !== 'days' ? totals(S) : null, np = tt ? groups(S).reduce(function (a, g) { return a + g.adult + g.teen + g.kid; }, 0) : 0; return '<div class="tk-g-foot">' + (tt ? '<button type="button" class="tk-g-ftot" data-g="review" aria-label="Review order"><b class="tk-num">' + money(tt.total) + '</b>' + (GS.step !== 'order' ? '<i>Your order →</i>' : '') + '</button>' : (back ? '<button type="button" class="tk-g-back" data-g="go" data-to="' + back + '" aria-label="Back">←</button>' : '')) + (GS && GS.ret === 'order' && GS.step !== 'order' && GS.step !== 'days' ? '' : '') + '<button type="button" class="tk-g-btn" data-g="next" data-to="' + (GS && GS.ret === 'order' && GS.step !== 'order' ? 'order' : act) + '"' + (off ? ' disabled' : '') + '>' + (GS && GS.ret === 'order' && GS.step !== 'order' ? 'Back to your order →' : label) + '</button></div>'; }   /* Dec 1 (design panel r1): a change made from the order comes straight back to it */
   function gDaysHTML(q, bare) {
     var p = gPlan(q), h = '<div class="tk-g-days" role="group" aria-label="Festival days">' +
       GD.map(function (d) { var so = d === 'w' ? off('early') || sold('p4') : sold(d) && sold('p4'); return '<button type="button" class="tk-g-day" data-g="day" data-d="' + d + '" aria-pressed="' + (!q.pat && q.on[d] ? 'true' : 'false') + '"' + (so ? ' disabled' : '') + '><b class="tk-d">' + DAY[d][2] + '</b><span>' + DAY[d][4] + '</span>' + (d === 'w' ? '<em>Early arrival</em>' : '') + '</button>'; }).join('') + '</div>';
@@ -1436,7 +1441,7 @@
       if (a === 'another') { var cur = cleanG(S), ks = (S.more || []).slice(); if (gok(cur)) ks.push(cur); GS.keep = ks.slice(0, 5); GS.on = {}; GS.pat = false; GS.adult = 1; GS.teen = 0; GS.kid = 0; GS.step = 'days'; gDraw(true); return; }
       if (a === 'same') { if (GS.same === false) { GS.same = true; gApply(); } else { GS.same = false; gPeople(); gApplySplit(); } gDraw(); return; }
       if (a === 'pd') { var pp = gPeople()[+b.getAttribute('data-i')]; if (pp) { pp.on[d] = !pp.on[d]; gApplySplit(); } gDraw(); return; }
-      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), GM = (S.more || []).slice(); if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], { adult: Math.max(1, Math.min(12, (GM[gi].adult || 1) + gd)) }); S.more = GM; } else S.adult = Math.max(1, Math.min(12, (S.adult || 1) + gd)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); return; }
+      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), gt = b.getAttribute('data-t') || 'adult', gmin = gt === 'adult' ? 1 : 0, GM = (S.more || []).slice(), nv = function (o) { var x = {}; x[gt] = Math.max(gmin, Math.min(12, (o[gt] || 0) + gd)); return x; }; if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], nv(GM[gi])); S.more = GM; } else Object.assign(S, nv(S)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); return; }
       if (a === 'undo' && UNDO) { S = clean(UNDO.s); UNDO = null; save(); update(); var su = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = su === 'days' ? 'order' : su; gDraw(true); live('Put back.'); return; }
       if (a === 'rmg' || a === 'rm') { UNDO = { s: JSON.parse(JSON.stringify(S)), what: b.getAttribute('aria-label').replace(/^Remove /, ''), t: Date.now() }; clearTimeout(UNDO_T); UNDO_T = setTimeout(function () { UNDO = null; if (GS && GS.step === 'order' && document.querySelector('.tk-cart-undo')) gDraw(); }, 8000); }
       if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
@@ -1446,20 +1451,20 @@
         S = clean(S); save(); update(); var st = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = st; gDraw(true); live('Removed.'); return;
       }
       if (a === 'rm') { if (v === 'sleep') { S.sleep = groups(S).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) ? 'tent' : 'none'; S.pwr = false; S.sites = 1; } if (v === 'go') S.go = 'later'; S = clean(S); save(); update(); gDraw(); live('Removed.'); return; }
-      if (a === 'review') { GS.rev = !GS.rev; gDraw(); return; }
+      if (a === 'review') { GS.rev = false; GS.back = GS.step; GS.step = 'order'; gDraw(true); return; }   /* Dec 1 (design panel r1): the editable order, not a read-only tray */
       if (a === 'veh') { GS.veh = true; gDraw(); return; }
       if (a === 'big') { S.big = !S.big; S = clean(S); save(); update(); gDraw(); return; }
       if (a === 'addp') { GS.add = GS.add === v ? '' : v; gDraw(); return; }
       if (a === 'cnt') { GS.cnt = true; gDraw(); return; }   /* Nov 24: with different days on, the counters fold to one line until you tap Change */
       if (a === 'pday') { S.pday = v; S = clean(S); save(); update(); gDraw(); return; }
-      if (a === 'go') { GS.rev = false; GS.step = b.getAttribute('data-to'); gDraw(true); return; }
+      if (a === 'go') { var gto = b.getAttribute('data-to'); if (GS.step === 'order' && gto !== 'order') GS.ret = 'order'; if (gto === 'order') GS.ret = ''; GS.rev = false; GS.step = gto; gDraw(true); return; }
       if (a === 'gift') { giftForm(+b.getAttribute('data-i'), function () { gDraw(); }); return; }
       if (gDayTap(GS, a, d)) { gDraw(); return; }
       if (a === 'next') {
         var to = b.getAttribute('data-to');
         if (to === 'pay') { var wn = when(); GS = null; closeSheet(true); lastKey = ''; sync(); proceed(); if (wn === 'pre') live('Order saved. Checkout opens ' + (T.show.isToday ? 'today' : T.show.dayS) + '.'); return; }
-        if (to === 'who' && !gApply()) return;
-        GS.rev = false; GS.step = to; gDraw(true); return;
+        if ((to === 'who' || (to === 'order' && GS.step === 'days')) && !gApply()) return;
+        if (to === 'order') GS.ret = ''; GS.rev = false; GS.step = to; gDraw(true); return;
       }
       if (a === 'step') {
         var n = +d;
@@ -1472,6 +1477,32 @@
       if (a === 'goway') { S.go = v; S = clean(S); save(); update(); gDraw(); return; }
     });
   }
+  /* Dec 1 (Zale: "the only place I see my order is the pop-up"): once an order exists it stays in view on every page,
+     a slim bar on phones and tablets (above the app's tabs, or at the bottom of a browser tab) and a small card on desktop.
+     It hides over sheets and checkout, on the Farm's full-screen map, and while step 3's order card is on screen. */
+  var OBAR = null, OBK = '';
+  function obarTick() {
+    try {
+      var t = totals(S), has = t.lines.some(function (l) { return l.id !== 'tent'; }) || groups(S).length;
+      var s3 = document.querySelector('section[aria-labelledby="h2-h4"]'), s3on = false;
+      if (s3) { var r = s3.getBoundingClientRect(), vh = window.innerHeight; s3on = r.top < vh * 0.8 && r.bottom > vh * 0.2; }
+      var hide = !has || !!scrim || !!document.getElementById('pk-co') || /\bpkpl-/.test(document.body.className) || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
+      var nav = document.querySelector('#root nav[aria-label="App"]'), nb = nav && nav.offsetHeight && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
+      var key = [has, hide, short(S), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
+      if (key === OBK) return; OBK = key;
+      if (!OBAR) {
+        OBAR = document.createElement('div'); OBAR.id = 'tk-obar'; OBAR.className = 'tk2 tk-obar';
+        OBAR.addEventListener('click', function (e) { if (e.target.closest('button')) { if (!S.at) { try { S.at = Date.now(); } catch (x) {} } guide('order'); } });
+        document.body.appendChild(OBAR);
+      }
+      if (!has || hide) { OBAR.hidden = true; document.documentElement.classList.remove('tk-obar-on'); return; }
+      OBAR.hidden = false; document.documentElement.classList.add('tk-obar-on');
+      OBAR.style.bottom = nb ? Math.max(0, Math.round(window.innerHeight - nb.top)) + 'px' : '';
+      OBAR.innerHTML = '<button type="button" aria-haspopup="dialog"><span class="tk-ob-t"><b>Your order</b><span>' + esc(short(S)) + '</span></span><span class="tk-ob-m"><b class="tk-num">' + money(t.total) + '</b><i>View</i></span></button>';
+    } catch (e) {}
+  }
+  setInterval(obarTick, 700); window.addEventListener('resize', function () { OBK = ''; obarTick(); });
+  document.addEventListener('scroll', function () { obarTick(); }, true);
   window.addEventListener('pk-sale-switch', function () { try { readTix(); lastKey = ''; sync(); } catch (e) {} });   /* the WordPress sale switch answered: redraw */
   window.__pkTk2 = {
     refresh: function () { lastKey = ''; sync(); },
