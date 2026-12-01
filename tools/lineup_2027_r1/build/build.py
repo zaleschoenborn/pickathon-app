@@ -39,7 +39,8 @@ _CAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '
 _CT = os.environ.get('PK_CLASS_TABLE', ROOT + 'class_table_nov24_v188.csv')  # r96: copy of the live table named by _catalogs/master/CLASS_TABLE_CURRENT.txt (v188, Dropbox server_modified 2026-11-24 04:30Z); refresh from the pointer every build
 _IDX = {(_n(r['act']), r['year']): r for r in csv.DictReader(open(_CT, encoding='utf-8-sig'))}
 _M = {'Discovery': 'disc', 'Legend': 'leg', 'Deep cut': 'deep'}
-_ALIAS = {'2mangentlemanband': 'twomangentlemenband', '79ersgang': '79rsgang', 'billystringsdonjulin': 'billystrings',
+_ALIAS = {'shainbrenden': 'shainbrendan',   # one act, ART-001062 in ART_NAME_LOOKUP_v1 (Nov 30); which spelling prints is Lineup's call (row -90)
+          '2mangentlemanband': 'twomangentlemenband', '79ersgang': '79rsgang', 'billystringsdonjulin': 'billystrings',
           'bonnieprincebillythecairogang': 'bonnieprincebilly', 'brownoutbrownsabbath': 'brownoutpresentsbrownsabbath',
           'brucemolskyband': 'brucemolsky', 'deryayildirim': 'deryayldrm', 'destroyersolo': 'destroyer',
           'hungermtboys': 'hungermountainboys', 'johndoethesadies': 'sadies', 'kurtviletheviolators': 'kurtvile',
