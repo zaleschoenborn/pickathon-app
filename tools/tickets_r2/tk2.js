@@ -331,7 +331,7 @@
     var f = $('[data-focus]', scrim) || $('.tk-sheet-top h2[tabindex]', scrim) || $('button,a,input', scrim);   /* Gate 1 loop 2 F: open on the heading, not the close button */ if (f) { try { f.focus(); } catch (e) {} }
     return scrim;
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim && !scrim.__modal) { e.stopPropagation(); closeSheet(); } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim && (!scrim.__modal || scrim.classList.contains('tk-gscrim'))) { e.stopPropagation(); closeSheet(); } }, true);
   window.addEventListener('popstate', function () { if (scrim && shPushed && !(history.state && history.state.tks)) closeSheet(false, true); });
   /* Gate 1 (user panel P3): "See the camps" opens the four camps right here, in a sheet, so the order and the page stay put
      (it used to leave for the Places map on Stages, with no way back). Each camp: its photo, what it is, and which choice below books it. */
@@ -1081,7 +1081,7 @@
   function jump(sec) {   /* Zale, Nov 15: the old order list is gone; every link opens the guided steps at the right step */
     if (!root || !when || when() !== 'sale') return;
     if (sec === 'addons') { addonsOnly(); return; }
-    guide(sec === 'camping' ? 'camp' : sec === 'parking' ? 'sleep' : sec === 'meals' || sec === 'extras' ? 'order' : 'days');
+    guide(sec === 'camping' ? (gCamps() || gNone() ? 'camp' : 'days') : sec === 'parking' ? 'sleep' : sec === 'meals' || sec === 'extras' ? 'order' : 'days');
   }
   var DLRX = /^#\/?tickets\/(camping|parking|meals|extras|addons|passes)\b/, hash0 = window.location.hash || '', deep0 = DLRX.test(hash0);   // the site's router rewrites the address to #/tickets, so the section is read as the page loads
   function deepLink(h) { var m = DLRX.exec(h || window.location.hash || ''), n = 0; if (!m) return;
@@ -1442,7 +1442,7 @@
       if (a === 'another') { var cur = cleanG(S), ks = (S.more || []).slice(); if (gok(cur)) ks.push(cur); GS.keep = ks.slice(0, 5); GS.on = {}; GS.pat = false; GS.adult = 1; GS.teen = 0; GS.kid = 0; GS.step = 'days'; gDraw(true); return; }
       if (a === 'same') { if (GS.same === false) { GS.same = true; gApply(); } else { GS.same = false; gPeople(); gApplySplit(); } gDraw(); return; }
       if (a === 'pd') { var pp = gPeople()[+b.getAttribute('data-i')]; if (pp) { pp.on[d] = !pp.on[d]; gApplySplit(); } gDraw(); return; }
-      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), gt = b.getAttribute('data-t') || 'adult', gmin = gt === 'adult' ? 1 : 0, GM = (S.more || []).slice(), nv = function (o) { var x = {}; x[gt] = Math.max(gmin, Math.min(12, (o[gt] || 0) + gd)); return x; }; if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], nv(GM[gi])); S.more = GM; } else Object.assign(S, nv(S)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); return; }
+      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), gt = b.getAttribute('data-t') || 'adult', gmin = gt === 'adult' ? 1 : 0, GM = (S.more || []).slice(), nv = function (o) { var x = {}; x[gt] = Math.max(gmin, Math.min(12, (o[gt] || 0) + gd)); return x; }; if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], nv(GM[gi])); S.more = GM; } else Object.assign(S, nv(S)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); var fb = document.querySelector('.tk-gscrim [data-g="gadj"][data-t="' + gt + '"][data-i="' + gi + '"][data-d="' + gd + '"]'); if (fb) { if (fb.disabled) fb = document.querySelector('.tk-gscrim [data-g="gadj"][data-t="' + gt + '"][data-i="' + gi + '"]:not([disabled])'); if (fb) fb.focus(); } return; }
       if (a === 'undo' && UNDO) { S = clean(UNDO.s); UNDO = null; save(); update(); var su = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = su === 'days' ? 'order' : su; gDraw(true); live('Put back.'); return; }
       if (a === 'rmg' || a === 'rm') { UNDO = { s: JSON.parse(JSON.stringify(S)), what: b.getAttribute('aria-label').replace(/^Remove /, ''), t: Date.now() }; clearTimeout(UNDO_T); UNDO_T = setTimeout(function () { UNDO = null; if (GS && GS.step === 'order' && document.querySelector('.tk-cart-undo')) gDraw(); }, 8000); }
       if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
@@ -1458,7 +1458,7 @@
       if (a === 'addp') { GS.add = GS.add === v ? '' : v; gDraw(); return; }
       if (a === 'cnt') { GS.cnt = true; gDraw(); return; }   /* Nov 24: with different days on, the counters fold to one line until you tap Change */
       if (a === 'pday') { S.pday = v; S = clean(S); save(); update(); gDraw(); return; }
-      if (a === 'go') { var gto = b.getAttribute('data-to'); if (GS.step === 'order' && gto !== 'order') GS.ret = 'order'; if (gto === 'order') GS.ret = ''; GS.rev = false; GS.step = gto; gDraw(true); return; }
+      if (a === 'go') { var gto = b.getAttribute('data-to'); if (GS.step === 'order' && gto !== 'order' && groups(S).length) GS.ret = 'order'; if (!groups(S).length) { UNDO = null; GS.ret = ''; } if (gto === 'order') GS.ret = ''; GS.rev = false; GS.step = gto; gDraw(true); return; }
       if (a === 'gift') { giftForm(+b.getAttribute('data-i'), function () { gDraw(); }); return; }
       if (gDayTap(GS, a, d)) { gDraw(); return; }
       if (a === 'next') {
