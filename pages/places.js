@@ -597,8 +597,8 @@
         if (!moved) moving(true); moved = true; vel = [0, 0]; last = null;
         var d0 = Math.hypot(start.p[0][0] - start.p[1][0], start.p[0][1] - start.p[1][1]) || 1, d1 = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]);
         var c0 = [(start.p[0][0] + start.p[1][0]) / 2, (start.p[0][1] + start.p[1][1]) / 2], c1 = [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2];
-        var s = start.s * d1 / d0, mx = (c0[0] - start.tx) / start.s, my = (c0[1] - start.ty) / start.s;
-        apply(s, c1[0] - mx * s, c1[1] - my * s);
+        var s = Math.max(minS() * 0.9, Math.min(maxS(), start.s * d1 / d0)), mx = (c0[0] - start.tx) / start.s, my = (c0[1] - start.ty) / start.s;
+        apply(s, c1[0] - mx * s, c1[1] - my * s);   /* Zale, Dec 1: the scale is held to the zoom limits BEFORE the anchor is worked out, so at the limit the spot under the fingers stays put (it drifted off screen) */
       }
     });
     function up(e) {
