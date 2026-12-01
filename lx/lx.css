@@ -1356,7 +1356,7 @@ a.hd-yr{text-decoration:none}
 .yrtop .poster .po-in::after{display:none!important}
 .yjoin{display:none!important}
 .yrtop .poster .po-cap{font-size:15px!important;line-height:1.4!important;letter-spacing:.14em!important}
-.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge{width:96px!important}
+.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:96px!important}
 @media (min-width:1000px){
   .yrtop.framed{border-width:16px!important}
   .yrtop.framed::after{inset:8px;border-width:2px}
@@ -1364,6 +1364,9 @@ a.hd-yr{text-decoration:none}
   .yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:120px!important}
   .yrtop .poster.joined .po-in,.yrtop .poster.solo .po-in{grid-template-columns:120px minmax(0,1fr)!important}
 }
+/* r115b: the year emblem keeps its own proportions at its new size (the 2003 horseshoe was squeezed on desktop) */
+.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{height:auto!important;max-height:none!important;object-fit:contain}
+.yrtop .poster[data-yr="2006"] .po-badge{width:auto!important;max-height:220px!important}
 
 main[id^="a-"] .hact{height:clamp(700px,calc(100vh - 100px),820px)}
 main[id^="a-"] .hact .hero-tx{padding-bottom:74px}
