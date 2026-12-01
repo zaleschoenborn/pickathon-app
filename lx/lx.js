@@ -280,19 +280,32 @@
       window.addEventListener('pkstar', function () { starPaint(root); }); window.addEventListener('storage', function () { starPaint(root); }); }
     starPaint(root); }
   var LASTK = '';
-  // r106: poster names fit their column (the page-level fit in app.js cannot see inside the shadow root): never wider than the column, never bigger than the name above
+  // r114 (Zale Dec 1): every name keeps the size its rank gives it; a long name may break onto two lines at that size;
+  // if any name still needs more than two lines or runs past the column, ALL names scale down by one shared factor from their full size.
+  function pnLines(e) {
+    var r = document.createRange(); r.selectNodeContents(e); var rs = r.getClientRects(), tops = [];
+    for (var i = 0; i < rs.length; i++) { var t = Math.round(rs[i].top); if (rs[i].width > 1 && tops.indexOf(t) < 0) tops.push(t); }
+    return tops.length || 1;
+  }
   function fitPoster(root) {
     root.querySelectorAll('.po-names').forEach(function (pn) {
       var W = pn.clientWidth; if (!W) return;
       pn.querySelectorAll('.pcloud:not(.rest)').forEach(function (pc) {
-        var prev = 1e9; pc._h0 = 0;
-        pc.querySelectorAll('.pn').forEach(function (e) {
+        var ns = pc.querySelectorAll('.pn'), base = [];
+        ns.forEach(function (e) {
           e.style.removeProperty('font-size');
-          var base = parseFloat(getComputedStyle(e).fontSize), w = e.scrollWidth;
-          var s = Math.min(base, w > W ? base * W / w * 0.97 : base, prev);
-          e.style.setProperty('font-size', s.toFixed(1) + 'px', 'important'); prev = s;
-          if (!pc._h0) pc._h0 = s;
+          e.style.setProperty('white-space', 'normal', 'important'); e.style.setProperty('max-width', '100%', 'important');
+          e.style.setProperty('overflow-wrap', 'normal', 'important'); e.style.setProperty('text-wrap-mode', 'wrap', 'important'); e.style.setProperty('text-wrap-style', 'balance', 'important');
+          base.push(parseFloat(getComputedStyle(e).fontSize));
         });
+        var f = 1, ok = false;
+        for (var k = 0; k < 30 && !ok; k++) {
+          ns.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * f).toFixed(1) + 'px', 'important'); });
+          ok = true;
+          for (var i = 0; i < ns.length; i++) { var e = ns[i]; if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width > W + 1 || pnLines(e) > 2) { ok = false; break; } }
+          if (!ok) f *= 0.95;
+        }
+        pc._h0 = base.length ? base[0] * f : 0;
       });
       var po = pn.closest('.poster'), H = pn.querySelector('.pcloud:not(.rest)'); if (po && H && H._h0) po.style.setProperty('--pH', H._h0.toFixed(1) + 'px');
     });
