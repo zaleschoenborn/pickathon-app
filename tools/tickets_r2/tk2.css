@@ -233,6 +233,36 @@
 .tk2 .tk-sheet-x{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer;color:var(--cream);padding:0}
 .tk2 .tk-sheet .tk-sheet-go{width:100%;min-height:3rem;font-size:1.0625rem;margin-top:14px}
 @media (min-width:600px){.tk2 .tk-sheet{--gutter:28px}}
+/* Dec 1 (design_studio-111): text floors in the picker and buttons (labels 14/15/16) */
+.tk2 .tk-g-day span{font-size:14px}.tk2 .tk-g-day em{font-size:12px;letter-spacing:.02em}
+.tk2 .tk-g-btn{font-size:14px}
+@media (min-width:600px){.tk2 .tk-g-day span,.tk2 .tk-g-btn{font-size:15px}}
+@media (min-width:1200px){.tk2 .tk-g-day span,.tk2 .tk-g-btn{font-size:16px}.tk2 .tk-g-day em{font-size:13px}}
+.tk2 .tk-g-day em{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:700!important}
+/* the merged page: the sale's name lives in the banner only */
+.tk2.tk2-home .tk-salen{display:none}.tk2.tk2-home .tk-e3-sale .tk-runout{margin-left:0}.tk2.tk2-home .tk-e3-sale .tk-runout:before{content:none}
+/* the welcome card is the order: the day picker steps aside while it shows */
+.tk2.tk2-home .tk-e3-buy:has(.tk-e-wb) .tk-e-days{display:none}
+.tk2 .tk-e-wbl{display:flex;flex-wrap:wrap;gap:4px 20px}
+/* desktop: Good to know beside the picker */
+.tk2 .tk-e3-inc{display:none}
+@media (min-width:1200px){.tk2.tk2-home .tk-e3-in{display:grid!important;grid-template-columns:664px minmax(0,1fr)!important;gap:0 56px;max-width:none!important;align-items:start}
+ .tk2.tk2-home .tk-e3-inc{display:block;grid-column:2;grid-row:1 / span 3;margin-top:4px;padding:22px 26px;border:1px solid rgba(245,239,226,.18);border-radius:10px;max-width:420px}
+ .tk2.tk2-home .tk-e3-buy{grid-column:1;display:contents}
+ .tk2.tk2-home .tk-e3-buy>*:not(.tk-e3-inc){grid-column:1}}
+.tk2 .tk-e3-inck{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#F2CF62)}
+.tk2 .tk-e3-inc ul{list-style:none;margin:0;padding:0}.tk2 .tk-e3-inc li{padding:12px 0;border-top:1px solid rgba(245,239,226,.12)}
+.tk2 .tk-e3-inc b{display:block;font-size:18px;color:#F5EFE2}.tk2 .tk-e3-inc span{display:block;font-size:16px;color:rgba(245,239,226,.82);margin-top:2px}
+/* add-ons on a phone: full-width rows so nothing runs into its price */
+@media (max-width:599px){.tk-gscrim .tk-g-adds{grid-template-columns:1fr!important}
+ .tk-gscrim .tk-g-addc{min-height:64px;padding:12px 56px 12px 14px;display:grid!important;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
+ .tk-gscrim .tk-g-addc b{grid-column:1}.tk-gscrim .tk-g-addc span{grid-column:1}.tk-gscrim .tk-g-addc em{grid-column:2;grid-row:1 / span 2;margin:0}
+ .tk-gscrim .tk-g-addc i{top:50%;bottom:auto;transform:translateY(-50%);right:12px;width:32px;height:32px}}
+/* Dec 1 (Zale): while a sheet is open the page behind it does not scroll; scrolling stays inside the sheet */
+html.tk-lock,html.tk-lock body{overflow:hidden!important;overscroll-behavior:none}
+html.tk-lock #root main,html.tk-lock #root .pkp main{overflow:hidden!important;touch-action:none}
+.tk2.tk-scrim,.tk2.tk-gscrim{overscroll-behavior:contain;touch-action:none}
+.tk2 .tk-sheet{overscroll-behavior:contain;touch-action:pan-y}
 @media (min-width:1200px){.tk2.tk-scrim{align-items:center}.tk2 .tk-sheet{border-radius:18px;padding:14px 28px 28px}}
 .tk2 .tk-help{display:grid;gap:6px}
 .tk2 .tk-help .tk-pass{cursor:default}
@@ -1089,3 +1119,13 @@ body:has(.tk-gscrim) #tk-bar{visibility:hidden}
 .tk2 .tk-x-star{position:absolute;right:4px;top:4px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .tk2 .tk-x-star path{fill:rgba(0,0,0,.25);stroke:#F5EFE2;stroke-width:1.6}
 .tk2 .tk-x-star[aria-pressed="true"] path{fill:#F2CF62;stroke:#F2CF62}
+/* Dec 1 (design_studio-111), placed last so it wins over Home's older rules */
+#root#root .tk2.tk2-home .tk-g-day em{font-size:14px;line-height:1.1}
+@media (min-width:1200px){#root#root .tk2.tk2-home .tk-e3-in{display:grid!important;grid-template-columns:664px minmax(260px,420px)!important;gap:0 56px!important;max-width:none!important;align-items:start}
+ #root#root .tk2.tk2-home .tk-e3-buy{display:contents!important}
+ #root#root .tk2.tk2-home .tk-e3-buy>*{grid-column:1}
+ #root#root .tk2.tk2-home .tk-e3-buy>.tk-e3-inc{display:block;grid-column:2;grid-row:1 / span 4;margin-top:6px}}
+@media (max-width:599px){.tk2.tk-gscrim.tk-gscrim .tk-g-addc{display:grid!important;grid-template-columns:1fr auto;column-gap:12px;align-items:center;min-height:64px;padding:12px 60px 12px 14px}
+ .tk2.tk-gscrim.tk-gscrim .tk-g-addc b,.tk2.tk-gscrim.tk-gscrim .tk-g-addc span{grid-column:1}
+ .tk2.tk-gscrim.tk-gscrim .tk-g-addc em{grid-column:2;grid-row:1 / span 2;margin:0!important;align-self:center}
+ .tk2.tk-gscrim.tk-gscrim .tk-g-addc i{top:50%!important;bottom:auto!important;transform:translateY(-50%);right:12px!important;width:32px;height:32px}}
