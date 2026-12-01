@@ -480,15 +480,20 @@ def rest_lines(acts):
         out.append(('l4', row))
     return out
 
-def now_html(acts, rest=False, then=False):
+def now_html(acts, rest=False, then=False, pos=False):
+    # r116 (Zale, Dec 1): sizes are measured against the top act (m / top), not stretched between biggest and smallest, so near-equals
+    # look near-equal and one big act does not shrink the rest; an act with no number sits small. pos=True (the printed bill: every
+    # booked view before 2009, and the still posters before 2006) steps down gently by printed position instead of numbers we do not have.
     mk = (lambda a: a.get('mb') or 0) if then else (lambda a: a.get('m') or 0)
-    ms = [mk(a) for a in acts] or [1]; mx, mn = max(ms), min(ms); out = ''
-    for a in acts:
-        v = (mk(a) - mn) / (mx - mn) if mx > mn else 1.0
+    ms = [mk(a) for a in acts] or [1]; mx = max(ms); out = ''
+    for i, a in enumerate(acts):
+        if pos: v = 0.45 if rest else max(0.3, 1 - 0.09 * i)
+        else: v = (mk(a) / mx) ** 2 if mx > 0 and mk(a) > 0 else 0.0   # squared: keeps a clear top without stretching the gaps
         out += '<span class="pn" style="--s:%.3f;--n:%d" data-c="%s" data-art="%s" data-an="%s">%s</span>' % (v, len(nm(a)), ctag(a.get('kb', 'none') if then else a['k']), _aslug(nm(a)), E(a['n']), E(nm(a)))
     return '<div class="pcloud%s">%s</div>' % (' rest' if rest else '', out)
 
 def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
+    _pos = int(yr) < 2009  # the booked view before 2009 is the printed bill
     for _a in then + now: _ORIG.setdefault(nm(_a), _a['n'])
     TG = {nm(a): ctag(a.get('kb', 'none')) for a in then}  # booking model tags (class_booking), printed order
     s = P['stripe']
@@ -504,7 +509,7 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
             '<button class="po-all" data-open="Show the top ten" data-shut="See the whole bill · %d bands">See the whole bill · %d bands</button>'
             '<p class="po-tap">Tap any name</p></div>%s</section>') % (
             P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), yr, cloud, badge, yr, dates, yr, yr, yr, yr, yr, yr, yr,
-            now_html(then[:10], then=True), now_html(then[10:], True, then=True), now_html(now[:10]), now_html(now[10:], True), total, total, stripe)
+            now_html(then[:10], then=True, pos=_pos), now_html(then[10:], True, then=True, pos=_pos), now_html(now[:10]), now_html(now[10:], True), total, total, stripe)
     html_ = html_.replace('poster JOIN', 'poster joined' if joined else 'poster solo')
     if not ranked:
         a = html_.index('<div class="po-ctl">'); b = html_.index('<div class="po-names then">')
@@ -981,9 +986,10 @@ def year_page(y):
     _ko = {'disc': 0, 'leg': 1}
     then_list = ([x for x in sorted([x for x in music if x.get('mb') is not None], key=lambda x: (-x['mb'], _ko.get(x.get('kb', ''), 2)))] +
                  [x for x in music if x.get('mb') is None]) if (ranked and int(y) >= 2009) else music
-    h += poster_block(P, badge, y, then_list, today_all, len(music), joined=bool(hero), ranked=ranked)
+    # r116 (Zale, Dec 1 11:38): the poster moves from 2006, the year Pickathon came to Pendarvis Farm; 1999-2005 are one still poster (printed bill)
+    h += poster_block(P, badge, y, then_list, today_all, len(music), joined=bool(hero), ranked=ranked and int(y) >= 2006)
     # r56 (Zale, Nov 22): paper frame. The year's own art runs along the top (desktop), and the poster paper wraps photo and poster like a printed poster with a photo window
-    _crown = '' if os.path.exists(ROOT + 'ext/horizons/y%s-horizon.png' % y[2:]) else '<div class="yrcrown" aria-hidden="true">%s</div>' % seam(y, P)  # r93b (Zale, Nov 24): one band, not two
+    _crown = ''  # r116 (Dec 1): Artwork's strip or nothing; no generated stand-in band (2006 has no strip yet)
     _st = (list(P.get('stripe', [])) + [P['ink']] * 3)[:3]
     _pale = _lum(P['paper']) > .82
     _tint = _mat(P)
@@ -1020,7 +1026,11 @@ def year_page(y):
             if all(_cr(x, _c) >= 4.5 for x in _txt): _pnl = _c; break
     _cand = [c for c in list(P.get('stripe', [])) + [P.get('light'), P.get('warm'), P['ink']] if c and len(c) == 7 and _dist(c, P['paper']) > 60]
     _band = max(_cand, key=lambda c: _dist(c, _tint)) if _cand else P['ink']  # r57: border band contrasts with the frame color
-    h = h[:_top] + '<div class="yrtop framed%s" style="--paper:%s;--ink:%s;--mat:%s;--s1:%s;--s2:%s;--s3:%s;--tint:%s;--pnl:%s;--post:url(%s)%s">%s' % ((' pale' if _pale else '') + (' dark' if _dark else '') + (' litp' if _litp else ''), P['paper'], P['ink'], _mat(P), _band, _st[1], _st[2], _tint, _pnl, _postimg(y), (';--dkp:%s;--dki:%s;--dki2:%s' % _dark) if _dark else '', _crown) + h[_top:] + '</div>'
+    # r116 (Dec 1): the one-card frame needs a colour that stands off both the poster panel and the dark page (2024's band blue vanished)
+    _pan = _dark[0] if _dark else _pnl
+    _frm = next((c for c in [_band] + list(P.get('stripe', [])) + [P.get('warm'), P.get('light'), P['paper']] if c and len(c) == 7 and _dist(c, _pan) > 70 and _dist(c, '#2B2628') > 70), _band)
+    _hz = os.path.exists(ROOT + 'ext/horizons/y%s-horizon.png' % y[2:])
+    h = h[:_top] + '<div class="yrtop framed%s%s" style="--paper:%s;--ink:%s;--mat:%s;--s1:%s;--s2:%s;--s3:%s;--tint:%s;--pnl:%s;--frm:%s;--post:url(%s)%s">%s' % ((' pale' if _pale else '') + (' dark' if _dark else '') + (' litp' if _litp else ''), ' has-hzn' if _hz else '', P['paper'], P['ink'], _mat(P), _band, _st[1], _st[2], _tint, _pnl, _frm, _postimg(y), (';--dkp:%s;--dki:%s;--dki2:%s' % _dark) if _dark else '', _crown) + h[_top:] + '</div>'
     # r93c (Zale, Nov 24 10:22, picked same join): the year's world ends on a thin accent line with the year icon on it, like the artist page
     _yic = 'ext/icons/y%s-icon.png' % y[2:]
     if os.path.exists(ROOT + _yic):

@@ -100,11 +100,12 @@
           e.style.setProperty('overflow-wrap', 'normal', 'important'); e.style.setProperty('text-wrap-mode', 'wrap', 'important'); e.style.setProperty('text-wrap-style', 'balance', 'important');
           base.push(parseFloat(getComputedStyle(e).fontSize));
         });
-        var f = 1, ok = false;
+        var f = 1, ok = false, MAXH = Math.max(300, Math.min(window.innerHeight * (window.innerWidth >= 1000 ? 0.46 : 0.62), 480));
         for (var k = 0; k < 30 && !ok; k++) {
           ns.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * f).toFixed(1) + 'px', 'important'); });
           ok = true;
           for (var i = 0; i < ns.length; i++) { var e = ns[i]; if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width > W + 1 || pnLines(e) > 2) { ok = false; break; } }
+          if (ok && pc.getBoundingClientRect().height > MAXH) ok = false;   // r116: the top ten stay within the view (Zale: scale all down to fit the view)
           if (!ok) f *= 0.95;
         }
         pc._h0 = base.length ? base[0] * f : 0;

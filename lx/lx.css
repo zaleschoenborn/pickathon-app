@@ -1347,7 +1347,7 @@ a.hd-yr{text-decoration:none}
 /* r115 ONE-CARD YEAR HERO (Zale, Dec 1: the photo and the poster read as two designs). One frame in the year's colour (--s1) wraps
    reel and poster; one thin paper rule runs inside it across both; the poster's own frame, the hero's border and the bottom badge go;
    the poster title is one quiet line; the year emblem is smaller (the top strip already carries the year's art). */
-.yrtop.framed{border:10px solid var(--s1)!important;position:relative;box-shadow:none!important}
+.yrtop.framed{border:10px solid var(--frm,var(--s1))!important;position:relative;box-shadow:none!important}
 .yrtop.framed::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--paper);pointer-events:none;z-index:6}
 .yrtop .poster.joined,.yrtop .poster.solo{box-shadow:none!important;outline:0!important}
 .yrtop.framed>.hero{border:0!important;border-radius:0!important}
@@ -1367,6 +1367,15 @@ a.hd-yr{text-decoration:none}
 /* r115b: the year emblem keeps its own proportions at its new size (the 2003 horseshoe was squeezed on desktop) */
 .yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{height:auto!important;max-height:none!important;object-fit:contain}
 .yrtop .poster[data-yr="2006"] .po-badge{width:auto!important;max-height:220px!important}
+/* r116 (Dec 1): where Artwork's top strip carries the year's art, the poster drops its emblem and is names only (no art said twice) */
+.yrtop.has-hzn .poster .po-art{display:none!important}
+.yrtop.has-hzn .poster.joined .po-in,.yrtop.has-hzn .poster.solo .po-in{grid-template-columns:minmax(0,1fr)!important}
+.yrtop.has-hzn .poster .po-cap,.yrtop.has-hzn .po-ctl,.yrtop.has-hzn .po-names,.yrtop.has-hzn .po-all,.yrtop.has-hzn .po-tap,.yrtop.has-hzn .po-listen{grid-column:1/-1!important}
+.yrtop.has-hzn .poster .po-cap{text-align:center!important;margin-top:14px!important}
+.yrtop.has-hzn .po-ctl{justify-content:center;margin-left:auto;margin-right:auto}
+.yrtop.has-hzn .poster .po-in{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center}
+.yrtop.has-hzn .poster .po-cap{order:1}.yrtop.has-hzn .po-ctl{order:2}.yrtop.has-hzn .po-names{order:3;width:100%}.yrtop.has-hzn .po-all{order:4}.yrtop.has-hzn .po-tap{order:5}.yrtop.has-hzn .po-listen{order:6}
+.yrtop.has-hzn .poster .po-cap{width:100%;text-align:center!important}
 
 main[id^="a-"] .hact{height:clamp(700px,calc(100vh - 100px),820px)}
 main[id^="a-"] .hact .hero-tx{padding-bottom:74px}
