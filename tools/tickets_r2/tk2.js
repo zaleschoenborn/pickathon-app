@@ -1448,7 +1448,7 @@
       if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
         var ri = +b.getAttribute('data-i'), M = (S.more || []).slice(), G0 = groups(S);
         if (ri < M.length) M.splice(ri, 1); else if (M.length) { var last = M.pop(); S = Object.assign({}, S, last); } else { S = Object.assign({}, S, { pass: null, day: null, adult: 1, teen: 0, kid: 0, wed: false }); }
-        S.more = M; if (!groups(Object.assign({}, S, { more: M })).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) && VEH.test(S.sleep || '')) S.sleep = 'none';
+        S.more = M; if (!groups(Object.assign({}, S, { more: M })).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) && VEH.test(S.sleep || '')) S.sleep = 'tent';
         S = clean(S); save(); update(); var st = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = st; gDraw(true); live('Removed.'); return;
       }
       if (a === 'rm') { if (v === 'sleep') { S.sleep = groups(S).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) ? 'tent' : 'none'; S.pwr = false; S.sites = 1; } if (v === 'go') S.go = 'later'; S = clean(S); save(); update(); gDraw(); live('Removed.'); return; }
