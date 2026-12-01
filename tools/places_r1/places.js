@@ -10,8 +10,8 @@
   'use strict';
   var HH = /*@HOODS_HOME*/null;   /* tools/home_r2/hoods_home.json: shapes, pin points and the photo director's preview photos with crops */
   if (!HH) return;
-  var NB = /*@NAME_BOXES*/null, NP = /*@NAME_PATHS*/null;   /* NP: each neighborhood's lettering as drawn on the 2026 map (vector, from the PDF) */   /* where each neighborhood's own painted name sits on the art (from the 2026 PDF): labels go right on it */
-  var MI = /*@MAP_ICONS*/null, AMI = /*@AMEN_ICONS*/null;   /* the map's amenity icons, lifted from the 2026 layered map PDF: [kind, x, y, owner neighborhood] (tools/places_r1/map_icons.json) and their one-color glyphs (amen_icons.json) */
+  var NB = /*@NAME_BOXES*/null, NP = /*@NAME_PATHS*/null; var NBOX = NB;   /* NP: each neighborhood's lettering as drawn on the 2026 map (vector, from the PDF) */   /* where each neighborhood's own painted name sits on the art (from the 2026 PDF): labels go right on it */
+  var MI = /*@MAP_ICONS*/null, AMI = /*@AMEN_ICONS*/null, CARDS = /*@CARDS*/null;   /* CARDS: Home's cards for the Farm (Zale, Nov 24): {experience: {place: [{t, y, b, i, p, v}]}}, words from Copy Review's newest files, photos and clips as Home's (tools/places_r1/cards_build.py) */   /* the map's amenity icons, lifted from the 2026 layered map PDF: [kind, x, y, owner neighborhood] (tools/places_r1/map_icons.json) and their one-color glyphs (amen_icons.json) */
   var XH = /*@XP_HOME*/null, XM = /*@XP_MINE*/null;   /* experiences: Home's words, icons and photos (tools/places_r1/xp_home.json) and this chat's final Nov 19 picks (tools/places_r1/xp_manifest.json) */
   if (!XH || !XM) XH = XM = null;
   var XW = /*@XP_WORDS*/null, XWdone = false, BYW = /*@BY_WORDS*/null;   /* BYW: Copy's build stories (hoods.<id>.by.<year>.d on copy-review-nov22) until Site Build merges */   /* Copy Review's words (Nov 22 draft 1, tools/places_r1/xp_words.json); data.json xpWords wins once Site Build merges it */
@@ -20,6 +20,7 @@
     var W = d.xpWords || XW; if (!W) return; M0W = W.map || {};
     Object.keys(W.XPD || {}).forEach(function (e) { XH.XPD[e] = W.XPD[e]; });
     Object.keys(W.XPB || {}).forEach(function (e) { XH.XPB[e] = XH.XPB[e] || {}; Object.keys(W.XPB[e]).forEach(function (k) { XH.XPB[e][k] = W.XPB[e][k]; }); });
+    if (CARDS && CARDS._w && CARDS._w.xp_line) XH.XPD.Architecture = CARDS._w.xp_line;   /* Copy Review's Wonders line for the Farm (farm_words_nov24, row design_neighborhoods-46) */
     HKW = W.hook || {}; DSW = W.desc || {}; WCN = W.cn || {};   /* read through hookOf/ddOf, so the shared data (and Home) are never changed */
   }
   var M0W = {}, HKW = {}, DSW = {}, WCN = {}, HKEY = null;
@@ -33,7 +34,7 @@
   var KIND = { stage: 'Stage neighborhood', around: 'Gathering neighborhood', camp: 'Camping neighborhood' };
   var ORDER = ['woods', 'paddock', 'cherryhill', 'grove', 'windmill', 'galaxy', 'lucky', 'farmhouse', 'curation', 'refuge', 'coyote', 'courtyard', 'market', 'orchard', 'welcomelot', 'lushcamp', 'quailtrail', 'southcamp', 'wildcamp', 'willowcamp'];
   var CORE = ['woods', 'refuge', 'coyote', 'cherryhill', 'market', 'grove', 'windmill', 'paddock', 'galaxy', 'courtyard'];   /* desktop start: Woods down to the Courtyard (addendum 3) */
-  var AMN = { stage: 'Stages', restroom: 'Restrooms', water: 'Water', food: 'Food', bar: 'Bars', coffee: 'Coffee', craft: 'Craft and makers', atm: 'ATMs', dishes: 'Dish return', dishwash: 'Dish wash', wash: 'Hand wash', medical: 'Medical', shower: 'Showers', charge: 'Charging', info: 'Info', ice: 'Ice', dj: 'DJ booths', smoke: 'Smoking', shuttle: 'Shuttle', bike: 'Bike parking', moto: 'Motorcycle parking', parking: 'Parking', rv: 'RV camping', carcamp: 'Car camping', access: 'Accessible camping', gear: 'Gear drops', tent: 'Camp sites' };
+  var AMN = { stage: 'Stages', restroom: 'Restrooms', water: 'Water', food: 'Food', bar: 'Bars', coffee: 'Coffee', craft: 'Craft and makers', atm: 'ATMs', dishes: 'Dish return', dishwash: 'Dish wash', wash: 'Hand wash', medical: 'Medical', shower: 'Showers', charge: 'Charging', info: 'Info', ice: 'Ice', dj: 'DJ booths', smoke: 'Smoking', shuttle: 'Shuttle', bike: 'Bike parking', moto: 'Motorcycle parking', parking: 'Parking', rv: 'RV camping', carcamp: 'Car camping', access: 'Accessible camping', gear: 'Gear drops', tent: 'Camp sites', ticket: 'Tickets', merch: 'Merch' };
   var ISZ = { gear: 40 }, IS0 = 30;   /* plate size in map pixels (the art's plates were about 41) */
   function amGlyph(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ((AMI || {})[k] || '') + '</svg>'; }
   function amOf(k) { return (MI || []).filter(function (z) { return z[0] === k; }); }
@@ -49,16 +50,43 @@
   function site() { var a = app(); return (a && a.state) || window.__pkSt || {}; }
   function data() { return site().data || null; }
   function top() { var s = site().stack || []; return s[s.length - 1] || {}; }
-  function go(r, x) { var a = app(); if (a && a.go) a.go(r, x || {}); }
+  function go(r, x, rep) { var a = app(); if (a && a.go) a.go(r, x || {}, rep); }
+  function leaveFarm() {   /* the round back: back to the page before the Farm, past every place and guide opened on it. The Farm as the first page (a shared link, a reload, a new tab) goes Home (Nov 28) */
+    var a = app(), S = (a && a.state && a.state.stack) || [], k = 0; while (k < S.length && (S[S.length - 1 - k].r === 'hoods' || S[S.length - 1 - k].r === 'hood')) k++;
+    if (!a || !a.back || k >= S.length) { go('home'); return; }
+    if (k > 1) a.state.stack = S.slice(0, S.length - k + 1); a.back();
+    setTimeout(function () { try { var R = window.pkRoute, T = a.state.stack[a.state.stack.length - 1]; if (R && R.hashOf && T && T.r !== 'hoods' && T.r !== 'hood') { var h = R.hashOf(T); if (h && location.hash !== h && /neighborhoods|hood/.test(location.hash)) history.replaceState(history.state, '', h); } } catch (e) {} }, 0); }   /* Nov 29 (design review): the address follows the page you land on, so a reload or a share never reopens the Farm */
+  function inApp() { if (window.navigator.standalone === true) return true; try { return !!(window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)); } catch (e) { return false; } }
+  var FIRSTURL = (function () { try { var n = performance.getEntriesByType('navigation')[0]; return (n && n.name) || ''; } catch (e) { return ''; } })();
+  function landedOnFarm() { var h = (FIRSTURL.split('#')[1] || ''); return /^\/(neighborhoods|hood\/)/.test(h); }   /* visitor r1: a bottom-tab tap resets the app's stack, so "first page" is read from the address the visitor arrived at */
+  function farmFirst() { if (!landedOnFarm()) return false; var S = site().stack || []; for (var i = 0; i < S.length; i++) if (S[i].r !== 'hoods' && S[i].r !== 'hood') return false; return true; }
+  function fbState(fb) {   /* Zale, Nov 28 16:40: in a browser tab the browser's own Back does the stepping, so the upper left stays empty; only when the Farm is where the visit started (a shared link, a search result) does a round Pickathon logo sit there, the way to the rest of the site. The installed app has no browser Back and keeps the round back arrow */
+    var tab = !inApp(); fb.classList.toggle('pkpl-fb-tab', tab); fb.classList.toggle('pkpl-fb-first', tab && farmFirst()); }
+  /* Nov 28: the browser's Back (and Android's back gesture) steps back through the Farm the same way the X does: an open guide or amenity list is its own history step, so Back closes it instead of leaving the Farm. Entries carry co:1, which the app's router ignores */
+  var LAYER = 0;
+  function inGuideStep() { return !!(history.state && history.state.pkplL); }
+  function layerPush() { if (inGuideStep() || top().r !== 'hoods') return; try { history.pushState({ co: 1, pkplL: 1 }, '', location.href); LAYER = 1; } catch (e) {} }
+  function layerBack() { if (inGuideStep()) { history.back(); return true; } LAYER = 0; return false; }   /* test r4: decided from the history entry itself, not a flag a Nearby Back could clear */
+  function layerClose() { if (!M) return; if (M.amen && !M.xp) { M.amen = ''; amenDraw(); lit(); titleDraw(); home(); } else if (M.xp) xpPick(M.xp, 1); }
+  var FINDL = 0, FINDPOP = null;   /* test r1 M2: search is its own history step: Back closes it and stays on the Farm */
+  function findPush() { if (FINDL) return; var r = top().r; if (r !== 'hoods' && r !== 'hood') return; try { history.pushState({ co: 1, pkplF: 1 }, '', location.href); FINDL = 1; } catch (e) {} }
+  function findClose(then) { var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; if (FINDL && history.state && history.state.pkplF) { FINDL = 0; FINDPOP = then || function () {}; history.back(); } else { FINDL = 0; if (then) then(); } }
+  document.addEventListener('click', function (e) { if (!FINDL || !M || (e.target.closest && e.target.closest('#pkpl,#pkpl-top'))) return; var f = $('.pkpl-find', M.el); if (f) f.hidden = true; FINDL = 0; }, true);   /* test r2: a click outside the Farm (the desktop header) closes search; its history step is left behind and skipped below */
+  window.addEventListener('popstate', function (ev) { var S0 = ev.state || {}; NB = []; if (S0.pkplF && !FINDL && !FINDPOP) { try { history.back(); } catch (e) {} return; } }, true);   /* a search step whose search is gone is skipped; after any Back the Nearby trail starts fresh */
+  window.addEventListener('popstate', function () { if (FINDPOP) { var t = FINDPOP; FINDPOP = null; setTimeout(t, 0); return; } if (FINDL) { FINDL = 0; var f = M && $('.pkpl-find', M.el); if (f) f.hidden = true; } }, true);
+  window.addEventListener('popstate', function (ev) { var S = ev.state || {}; if (!M) return;
+    if (S.pkplL) { if (top().r === 'hood') { var a = app(); if (a && a.back) a.back(true); return; } if (top().r === 'hoods' && !M.xp && !M.amen && !S.pkplF) { try { history.back(); } catch (e) {} } return; }   /* Back from a place opened from a guide: the place closes and the guide stays; a guide step whose guide is already closed is skipped */
+    LAYER = 0; if (!S.pkplF && top().r === 'hoods' && (M.xp || M.amen)) layerClose(); });
   var V2Q = !/[?&]v1\b/.test(location.search), V2 = !/[?&]v1\b/.test(location.search), V2G = (location.search.match(/[?&]g=(\w+)/) || [])[1] || 'strong';   /* Zale Nov 22 00:39 'build it': the left-column layout is live on desktop; phone and tablet too since Nov 22 00:50; ?v1 shows the old layout */   /* MOCK Nov 21: left-column layout, gradient strength */
   var V2L = (location.search.match(/[?&]L=(\w+)/) || [])[1] || 'tiles';   /* MOCK: long-list style, tiles or cols */
   /* MOCK Nov 21 (Zale): a rough 2027 palette painted over today's map to judge it; provisional kit colors (near-black #2E292A, mauve #85506A, gold #BF9D27, pink #E5B6CC), official swatches pending from Artwork */
+  /* Nov 28: the 2027 map files moved to ?v=4. The service worker keeps a ?v= file forever under the same URL, so phones that saw the map before the Nov 23 clean rebuild were still showing the old art (frog, old labels); a new version is the only way to replace it. Bump this again whenever map4 or t4 changes. */
   var PAL27 = !/[?&]pal=26/.test(location.search);   /* 2027 map look on every size (Zale Nov 22 'all form factors'); ?pal=26 shows the old colors */   /* 2027 map look on desktop (Zale Nov 22); phones keep the 2026 look until their check */
   /* Artwork's 2027 map fills (artwork-47, from Travis's binder inks): light tier and deep tier, alternating between neighbors */
   var P27 = { woods: '#D1A47D', cherryhill: '#D79D98', grove: '#8A7632', windmill: '#D79D98', paddock: '#D1A47D', galaxy: '#976D48', lucky: '#C2AD6A', farmhouse: '#D79D98', curation: '#9D6762',
     refuge: '#D19CB4', coyote: '#97667D', courtyard: '#D19CB4', market: '#97667D', orchard: '#97667D', quailtrail: '#B5ABAE',
     welcomelot: '#B5ABAE', willowcamp: '#7E7577' };
-  function wide() { return window.innerWidth >= 1200 || (window.innerWidth >= 900 && window.innerWidth > window.innerHeight); }   /* desktop and sideways tablet: panel on the left, map on the right */
+  function wide() { var w = window.innerWidth, h = window.innerHeight; return w >= 1200 || (w >= 900 && w > h) || (w >= 600 && w > h && h < 500); }   /* Nov 29 (Zale: a sideways phone uses the left panel, like a sideways iPad) */   /* desktop and sideways tablet: panel on the left, map on the right */
   function touch() { return !!(window.matchMedia && matchMedia('(hover: none)').matches); }
   function calm() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function ids() { var D = data(); return ORDER.filter(function (k) { return D && D.hoods[k] && HH.shapes[k]; }); }
@@ -73,7 +101,8 @@
     return (BOX[k] = [x0, y0, x1, y1]);
   }
   function union(L) { var b = [1e9, 1e9, -1e9, -1e9]; L.forEach(function (k) { var x = box(k); b = [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])]; }); return b; }
-  function emb(k) { if (PAL27) return 'i/y27em/' + k + '.png';   /* 2027 look: Artwork's one-ink stamps (artwork-48) everywhere the map shows an emblem */
+  var STV = {"curation":[547.5,3622.8],"wildcamp":[736.3,520.0],"lucky":[813.4,3296.5],"windmill":[875.9,2575.2],"southcamp":[861.7,3564.0],"paddock":[1005.1,2803.1],"courtyard":[1039.3,3212.8],"orchard":[1041.8,3315.3],"galaxy":[1063.0,3103.6],"lushcamp":[1110.5,1468.9],"coyote":[1323.0,2080.2],"farmhouse":[1345.5,3316.5],"grove":[1331.8,2508.5],"cherryhill":[1386.4,2284.8],"market":[1532.6,2417.7],"willowcamp":[1641.0,3589.9],"woods":[1756.4,1317.6],"refuge":[1784.7,1984.7],"welcomelot":[1897.7,3589.5]};   /* Zale, Nov 29 22:45: vector stamps (Artwork, artwork-56) laid exactly over the stamps painted in the map art, so they stay sharp at any zoom; centers measured from map5 */
+  function emb(k) { if (PAL27) return 'i/y27sv/' + k + '.svg';   /* 2027 look: Artwork's one-ink stamps (artwork-48) everywhere the map shows an emblem */
     var h = data().hoods[k] || {}; return h.icw || ('ic2/' + k + '.png'); }   /* the white emblems Home uses */
   function stageHood() { var D = data(), m = {}; (D.stages || []).forEach(function (s) { m[s.id] = s.h; }); return m; }
 
@@ -101,9 +130,14 @@
     if (out.length < 3 && e !== 'Architecture') (((XM.arch || {})[k]) || []).slice(0, 3 - out.length).forEach(function (z) { add({ i: z.f, p: z.p }); });
     return out.slice(0, e === 'Architecture' ? 8 : 5);
   }
-  function thumbOf(e, k) { var z = e && xpPhotos(e, k)[0]; return z ? 'i/th/' + z.i.split('?')[0].split('/').pop().replace(/\.\w+$/, '') + '.webp' : ''; }   /* Zale, Nov 22: menu first; small square photos made by tools/places_r1/thumbs.py */
+  function thumbOf(e, k) { var cz = cardsOf(e, k)[0]; var z = cz ? { i: cz.i } : e && xpPhotos(e, k)[0]; return z ? 'i/th/' + z.i.split('?')[0].split('/').pop().replace(/\.\w+$/, '') + '.webp' : ''; }   /* Zale, Nov 22: menu first; small square photos made by tools/places_r1/thumbs.py */
   function pic(e, k) { var t = thumbOf(e, k); return t ? '<span class="pkpl-tw"><img class="pkpl-tp" src="' + esc(t) + '" alt="" loading="lazy" decoding="async"><img class="pkpl-te" src="' + esc(emb(k)) + '" alt=""></span>' : '<img src="' + esc(emb(k)) + '" alt="">'; }
-  function xpLine(e, k) { var b = ((XH.XPB || {})[e] || {})[k]; return b || (e === 'Architecture' ? (hookOf(data().hoods[k]) || (data().hoods[k] || {}).t || '') : XH.XPD[e] || ''); }
+  function XN(e) { return esc(e); }   /* Nov 28 (Zale 15:37, design_home-71): the plain word "Architecture" is back where visitors read it; "Wonders" is retired on the Farm */
+  function cardsOf(e, k) { return ((CARDS || {})[e] || {})[k] || []; }
+  function cardSet(k, first) { var o = [], seen = {}; [first].concat(XO.filter(function (e) { return e !== 'Architecture'; }), ['Architecture']).forEach(function (e) { if (!e || seen[e]) return; seen[e] = 1; cardsOf(e, k).forEach(function (c) { o.push({ e: e, c: c }); }); }); return o; }   /* a place's cards, the experience you came from first, then the experience order */
+  function rowLine(e, k) { var r = (((CARDS || {})._row || {})[e] || {})[k]; if (r) return r; var L = cardsOf(e, k); if (e === 'Music' || e === 'Architecture' || !L.length) return ''; return L.length === 1 ? L[0].t : ''; }   /* Copy Review's row line when it lands (xpWords.ROW, row design_neighborhoods-46); else the card's title */
+  function rowNames(e, k) { var L = cardsOf(e, k); return e !== 'Music' && e !== 'Architecture' && L.length > 1 ? L.map(function (c, i) { return '<span class="pkpl-cn" data-ci="' + i + '">' + esc(c.s || c.t) + '</span>'; }).join('<i aria-hidden="true"> \u00b7 </i>') : ''; }   /* Zale, Nov 23 16:03: the experience reads "Wonders" (design_home-52); label only, the data key stays Architecture until Copy decides the rest */
+  function xpLine(e, k) { var rl = CARDS && rowLine(e, k); if (rl) return rl; if (CARDS && e !== 'Music' && e !== 'Architecture' && cardsOf(e, k).length > 1) return cardsOf(e, k).map(function (c) { return c.s || c.t; }).join(' \u00b7 '); var b = ((XH.XPB || {})[e] || {})[k]; return b || (e === 'Architecture' ? (hookOf(data().hoods[k]) || (data().hoods[k] || {}).t || '') : XH.XPD[e] || ''); }
   function xpIcon(e) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (XH.XPI[e] || '') + '</svg>'; }
   function litSet() { return M && M.xp ? xpPlaces(M.xp) : []; }
   function curGroup() { if (!M || !M.cur || !M.xp) return null; var g = litSet(); return g.length > 1 && g.indexOf(M.cur) >= 0 ? g : null; }
@@ -114,7 +148,7 @@
     var el = document.createElement('div'); el.className = 'pkpl-map'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Farm map');
     var shapes = ids().map(function (k) { return '<path class="pkpl-sh" data-h="' + k + '" d="' + HH.shapes[k] + '"/>'; }).join('');
     el.innerHTML =
-      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map4' : 'map2') + '.webp?v=3" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' +
+      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' + (PAL27 ? '<div class="pkpl-stv" aria-hidden="true">' + Object.keys(STV).map(function (k) { var c = STV[k]; return '<img src="i/y27sv/' + k + '.svg" alt="" draggable="false" decoding="async" style="left:' + (c[0] - 38) + 'px;top:' + (c[1] - 38) + 'px">'; }).join('') + '</div>' : '') +
       '<svg class="pkpl-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<defs><filter id="pkpl-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' + Object.keys(AMI || {}).map(function (k) { return '<symbol id="pkpl-i-' + k + '" viewBox="0 0 24 24"><rect class="pkpl-ip" x=".75" y=".75" width="22.5" height="22.5" rx="5"/><g class="pkpl-ig" transform="translate(2.4 2.4) scale(.8)">' + AMI[k] + '</g></symbol>'; }).join('') + '</defs>' +
       '<g class="pkpl-ics">' + (MI || []).map(amUse).join('') + '</g>' +
@@ -122,7 +156,7 @@
       '<div class="pkpl-pins"></div><div class="pkpl-am"></div>' +
       '<div class="pkpl-title" aria-hidden="false"><p class="pkpl-k"><img class="pkpl-logo" src="logo27-gold.png" alt="Pickathon 2027"><span>Pickathon</span></p><h1 class="pkpl-d">Summer camp for your soul</h1><p class="pkpl-l">Pick an experience below, then tap a place that lights up</p><div class="pkpl-ab"></div><div class="pkpl-pl"></div></div>' +
       '<div class="pkpl-xls"></div>' +
-      '<div class="pkpl-xb" role="toolbar" aria-label="Experiences">' + XO.map(function (e) { return '<button type="button" class="pkpl-xe" data-xp="' + e + '" aria-pressed="false">' + xpIcon(e) + '<span>' + e + '</span></button>'; }).join('') + '</div>' +
+      '<div class="pkpl-xb" role="toolbar" aria-label="Experiences">' + XO.map(function (e) { return '<button type="button" class="pkpl-xe" data-xp="' + e + '" aria-pressed="false">' + xpIcon(e) + '<span>' + XN(e) + '</span></button>'; }).join('') + '</div>' +
       '<div class="pkpl-tools"><button type="button" class="pk-cta sec pkpl-tb" data-pl="find" aria-label="Find a place, an act or water, food and more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Find</span></button>' +
       '<button type="button" class="pk-cta sec pkpl-tb pkpl-tbf" data-pl="full" aria-label="Full map" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span aria-hidden="true">Full map</span></button></div>' +
       '<div class="pkpl-amtag" hidden><span></span><button type="button" data-pl="amclear" aria-label="Clear">×</button></div>' +
@@ -142,9 +176,9 @@
       var cy = farmY(), t0 = cy[0] * s, b0 = cy[1] * s, m = Math.min(28, Math.max(0, (s / (minS() * 0.9) - 1) * 120));
       var vb = v2p() ? clear() : (!wide() && top().r === 'hood') ? region() : { y: 0, h: M.vh };   /* phone: the farm may slide until its bottom reaches the top of the sheet */
       ty = b0 - t0 >= vb.h ? Math.min(m - t0, Math.max(vb.y + vb.h - b0 - m, ty)) : vb.y + (vb.h - t0 - b0) / 2;
-      var l0 = 280 * s, r0 = 1980 * s, lc = !wide() ? 0 : top().r !== 'hood' ? lw() : 0;   /* left and right lock too: the farm (map units 280-1980) reaches under the column and to the right edge, no dark gap either side (Zale, Nov 21) */
-      if (r0 - l0 >= M.vw) tx = Math.min(-l0, Math.max(M.vw - r0, tx));
-      else if (r0 - l0 >= M.vw - lc) tx = Math.min(lc - l0, Math.max(M.vw - r0, tx));   /* Nov 21: narrower than the screen but wider than the space beside the column: it may slide anywhere from the column's edge to the right edge, so a place at the side (the Refuge) stays in view */
+      var l0 = 280 * s, r0 = 1980 * s, lc = !wide() ? 0 : lw();   /* Nov 29 (design review r5): with a place open too, the farm may slide right up to the panel's edge, so a place on the west side lands beside the panel, not behind it */   /* left and right lock too: the farm (map units 280-1980) reaches under the column and to the right edge, no dark gap either side (Zale, Nov 21) */
+      var SF = wide() ? safe() : { l: 0, r: 0 }; lc = lc ? lc + Math.max(0, SF.l - 16) : 0; var rc = wide() ? 72 + Math.max(0, SF.r - 16) : 0; if (r0 - l0 >= M.vw) tx = Math.min(lc - l0, Math.max(M.vw - rc - r0, tx));   /* r7: and the right side may slide in past the round map buttons, so a place at the east edge (Welcome Lot) is never under them */   /* r6: the panel edge holds when the farm is wider than the screen too */
+      else if (r0 - l0 >= M.vw - lc) tx = Math.min(lc - l0, Math.max(M.vw - rc - r0, tx));   /* Nov 21: narrower than the screen but wider than the space beside the column: it may slide anywhere from the column's edge to the right edge, so a place at the side (the Refuge) stays in view */
       else tx = lc + (M.vw - lc - (r0 - l0)) / 2 - l0;
     }
     if (M.free || (V2 && (v2p() || (!wide() && top().r === 'hood')))) return [s, tx, ty];   /* Zale, Nov 22: on phone the farm lock above is the only limit, so places behind the sheet can be dragged up into view */   /* a place was framed: its centre may sit past the map's edge (Zale, Nov 20) */
@@ -164,6 +198,7 @@
   function paint() {
     M.raf = 0;
     M.world.style.transform = 'translate3d(' + M.tx + 'px,' + M.ty + 'px,0) scale(' + M.s + ')';
+    var sv0 = M._sv || (M._sv = startView()[0]); M.el.classList.toggle('pkpl-near', M.s > sv0 * 1.9);   /* Zale, Nov 28: amenity icons show only zoomed in (or when searched or picked), like Apple's detail levels */
     if (M.moving) {
       var L = M.laid;
       if (L && Math.abs(L[0] - M.s) < 1e-6) { M.pins.style.transform = 'translate3d(' + (M.tx - L[1]) + 'px,' + (M.ty - L[2]) + 'px,0)'; M.el.classList.remove('pkpl-pinch'); }
@@ -172,7 +207,16 @@
     }
     settle();
   }
-  function settle() { M.pins.style.transform = ''; M.el.classList.remove('pkpl-pinch'); placePins(); M.laid = [M.s, M.tx, M.ty]; tiles(); edgeTags(); }
+  function settle() { M.pins.style.transform = ''; M.el.classList.remove('pkpl-pinch'); placePins(); M.laid = [M.s, M.tx, M.ty]; tiles(); edgeTags(); if (V2) placePins(); }
+  function clampTags(host, cr) {   /* Nov 29 (design review, rounds 1-2): every tag stays whole on screen, below the round buttons, clear of the sheet's fade, and never on another tag. Works from drawn boxes, so CSS transforms on edge tags are counted */
+    var o = M.el.getBoundingClientRect(), fb = $('.pkpl-fb', M.el), fbB = fb && fb.offsetParent ? fb.getBoundingClientRect().bottom - o.top + 6 : 0, lo = cr.y + cr.h - 34, x0 = cr.x + 8, x1 = cr.x + cr.w - 8, y0 = Math.max(cr.y + 8, fbB), placed = [];
+    $$('.pkpl-edgetag', host).sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; }).forEach(function (t) {
+      var b = t.getBoundingClientRect(), r = { l: b.left - o.left, t: b.top - o.top, w: b.width, h: b.height }, l0 = r.l, t0 = r.t;
+      r.l = Math.max(x0, Math.min(x1 - r.w, r.l)); r.t = Math.max(y0, Math.min(lo - r.h, r.t));
+      var hit = function () { return placed.some(function (p) { return r.l < p.l + p.w + 8 && p.l < r.l + r.w + 8 && r.t < p.t + p.h + 6 && p.t < r.t + r.h + 6; }); }, n = 0;
+      while (hit() && n < 16) { r.l += 40; if (r.l + r.w > x1) { r.l = x0; r.t += r.h + 8; } n++; }
+      if (hit() || r.t + r.h > lo || r.t < y0) { t.remove(); return; }
+      t.style.left = (parseFloat(t.style.left) || 0) + (r.l - l0) + 'px'; t.style.top = (parseFloat(t.style.top) || 0) + (r.t - t0) + 'px'; placed.push(r); }); }
   function edgeTags() {   /* review Nov 22 #4, Zale chose edge tags: a lit place outside the view gets a small tag at that edge; tap it to slide there */
     var host = $('.pkpl-edge', M.el); if (!host) { host = document.createElement('div'); host.className = 'pkpl-edge'; M.el.appendChild(host); }
     if (!M.xp || top().r === 'hood' || (v2p() && M.ps === 2)) { host.innerHTML = ''; return; }
@@ -186,6 +230,7 @@
     var extra = Object.keys(byEdge).reduce(function (a, d) { return a + Math.max(0, byEdge[d] - (wide() ? 5 : 2)); }, 0);
     if (extra) out.push('<button type="button" class="pkpl-edgetag pkpl-et-down pkpl-etall" style="left:' + Math.round(cr.x + 60) + 'px;top:' + Math.round(cr.y + cr.h - 52) + 'px">' + esc((M0W.moreTag || '\u2193 {n} more').replace('{n}', extra)) + '</button>');
     host.innerHTML = out.join('');   /* round 3: never a wall of tags */
+    requestAnimationFrame(function () { clampTags(host, cr); if (V2) placePins(); });
     ['up', 'down'].forEach(function (d) { var T = $$('.pkpl-et-' + d, host).sort(function (a, b) { return a.offsetLeft - b.offsetLeft; }), edge = -1e9;   /* tags on one edge never overlap (round 2) */
       T.forEach(function (t) { var w = t.offsetWidth, l = Math.max(t.offsetLeft - w / 2, edge + 8); t.style.left = Math.round(l + w / 2) + 'px'; edge = l + w; }); });
     var tl = $('.pkpl-tools', M.el), D = $$('.pkpl-et-down', host).sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });   /* Nov 23: the bottom row stays left of the map buttons; what can't fit joins the "more" tag */
@@ -221,7 +266,7 @@
       if (u < 1) M.anim = requestAnimationFrame(f); else { M.anim = 0; moving(false); } })(performance.now());
   }
   function tiles() {
-    var dpr = window.devicePixelRatio || 1, on = M.s * dpr > 1.0;
+    var dpr = window.devicePixelRatio || 1, was = M.el.classList.contains('pkpl-hi'), on = M.s * dpr > (was ? 0.8 : 1.0);   /* Nov 23 (Zale: Wild Camp flashes while zooming out): a gap between switching on and off, so the detail layer doesn't blink at the edge */
     M.el.classList.toggle('pkpl-hi', on); if (!on) return;
     var x0 = -M.tx / M.s, y0 = -M.ty / M.s, x1 = x0 + M.vw / M.s, y1 = y0 + M.vh / M.s, need = [];
     for (var c = Math.max(0, Math.floor(x0 / TS)); c <= Math.min(4, Math.floor(x1 / TS)); c++) for (var r = Math.max(0, Math.floor(y0 / TS)); r <= Math.min(8, Math.floor(y1 / TS)); r++) {
@@ -229,13 +274,18 @@
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.decoding = 'async';
       im.style.cssText = 'left:' + (c * TS) + 'px;top:' + (r * TS) + 'px;width:' + ((c === 4 ? 802 : 1024) / TF + 0.4) + 'px;height:' + ((r === 8 ? 952 : 1024) / TF + 0.4) + 'px';   /* a hair of overlap so no seam shows between tiles */
       im.onload = function () { this.classList.add('on'); M.done[this._k] = 1; tok(); }; im._k = k;
-      im.src = 'farmmap/' + (PAL27 ? 't4/' : 't2/') + k + '.webp?v=3'; M.tiles.appendChild(im);
+      im.src = 'farmmap/' + (PAL27 ? 't5/' : 't2/') + k + (PAL27 ? '.webp?v=5' : '.webp?v=3'); M.tiles.appendChild(im);
     }
     M.need = need; tok();
   }
   function tok() { M.el.classList.toggle('pkpl-tok', !!(M.need && M.need.length && M.need.every(function (k) { return M.done[k]; }))); }   /* full detail is in: the coarse base steps aside */
   /* emblems: the tap targets while zoomed out; the picked place shows its own ground (no emblem on it). Names show past the first zoom (phone, tablet) or on hover (desktop). */
   function placePins() {
+    if (V2) { var Nn = $$('.pkpl-nm', M.pins), litL = (typeof litSet === 'function' ? litSet() : []) || [], far = M.s < minS() * (wide() ? 2.6 : 1.6), rr = Math.max(8, 60 * M.s), boxes = ids().map(function (q) { var pq = pt(q), qx = M.tx + pq[0] * M.s, qy = M.ty + pq[1] * M.s; var cr = rr * 0.6; return [qx - cr, qy - cr, qx + cr, qy + cr, q]; }).concat((function () { var er = M.el.getBoundingClientRect(); return $$('.pkpl-edgetag', M.el).filter(function (t) { return !t.hidden && t.offsetWidth; }).map(function (t) { var b = t.getBoundingClientRect(); return [b.left - er.left - 4, b.top - er.top - 4, b.right - er.left + 4, b.bottom - er.top + 4, '_edge']; }); })())   /* round 4: never under an edge arrow tag */   /* a tag may graze a neighbor's stamp rim, never its face */, ord = Nn.map(function (n) { return n.getAttribute('data-n'); }).sort(function (a, b) { var ka = data().hoods[a].k === 'stage' ? 0 : data().hoods[a].k === 'camp' ? 2 : 1, kb = data().hoods[b].k === 'stage' ? 0 : data().hoods[b].k === 'camp' ? 2 : 1; return ka - kb; });   /* Zale, Nov 29 22:40: one name per place -- the printed names were taken out of the map art (farmmap/map5, t5), so these tags are the names at every zoom; readable place names (stages first when names crowd); lit places keep their own big lettering */
+      ord.forEach(function (k) { var n = $('.pkpl-nm[data-n="' + k + '"]', M.pins); if (!n) return; var p = pt(k), nb0 = NBOX && NBOX[k], x = nb0 ? M.tx + (nb0[0] + nb0[2]) / 2 * M.s : M.tx + p[0] * M.s, y = nb0 ? M.ty + (nb0[1] + nb0[3]) / 2 * M.s - 11 : M.ty + p[1] * M.s + Math.max(8, 60 * M.s) + 3;   /* the tag sits where the printed name was */ var hide = k === M.cur || x < 40 || x > M.vw - 40 || y < 70 || y > M.vh - 24;
+        if (!hide) { n.hidden = false; n.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; var w = n.offsetWidth || 60, hgt = n.offsetHeight || 22, b = [x - w / 2 - 4, y - 2, x + w / 2 + 4, y + hgt + 2]; if (b[0] < 4 || b[2] > M.vw - 4 || boxes.some(function (q) { return q[4] !== k && b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]; })) hide = true; else boxes.push(b.concat(['_' + k]));   /* never over another place's stamp or name, never cut at the edge */ }
+        n.hidden = hide; });
+      return; }
     var named = !wide() && M.s > minS() * 1.9, amen = !!M.amen;
     var L = $$('.pkpl-em', M.pins), N = $$('.pkpl-nm', M.pins);
     for (var i = 0; i < L.length; i++) {
@@ -258,12 +308,13 @@
     if (!w || !h) return;
     var rx = Math.round(r.left), ry = Math.round(r.top), dx = M.rx == null ? 0 : rx - M.rx, dy = M.ry == null ? 0 : ry - M.ry; M.rx = rx; M.ry = ry;
     if (w === M.vw && h === M.vh && M.s && !dx && !dy) return;
-    var had = !!M.s; M.vw = w; M.vh = h;
+    var had = !!M.s; M.vw = w; M.vh = h; M._sv = 0;
     if (!had) { home(true); return; }
     apply(M.s, M.tx - dx, M.ty - dy); if (M.raf) { cancelAnimationFrame(M.raf); paint(); }   /* paint in this frame, before the browser shows the new box */   /* Nov 20: the box moved or resized (a page change): keep the map where it sits on screen, so the next move starts from what you see, no jump */
     if (M.cur) frame(M.cur);   /* then glide to the place's framing for the new box */
   }
   function startView() {   /* desktop and sideways tablet: the festival core fills the width (the full farm is a narrow strip); phone: the whole farm */
+    if (PANEL && wide()) { var cP = clear(), bP = union(CORE), sP = Math.min(cP.w / ((bP[2] - bP[0]) * 1.1), cP.h / ((bP[3] - bP[1]) * 0.62)); return [sP, cP.x + cP.w / 2 - (bP[0] + bP[2]) / 2 * sP, cP.y + cP.h / 2 - (bP[1] + bP[3]) / 2 * sP]; }   /* Nov 28: desktop opens on the festival core, big beside the panel; Woods and the Courtyard sit at the edges */   /* Nov 28 (Zale): desktop opens on the whole festival, beside the panel */
     if (v2p()) { var cr0 = clear(), b0 = union(ids().filter(function (q) { return (data().hoods[q].k || 'around') !== 'camp'; })), s0 = M.vw / 1700;   /* round 2: open on the festival, not the campground */ return [s0, -280 * s0, cr0.y + cr0.h / 2 - (b0[1] + b0[3]) / 2 * s0]; }   /* tried starting at the top-most place (Nov 22): the forest camps sit at the top, so it showed more forest; centered stays */   /* Zale, Nov 22 06:35: phone and tablet fill the screen like desktop: the farm's width edge to edge, the core centered in the strip above the sheet */
     if (!wide()) return fitBox([0, 0, W, H], { x: 0, y: 0, w: M.vw, h: M.vh }, 8);
     var b = union(CORE), s = M.vw / 1700;   /* the farm's own width (map units 280-1980) fills the screen */
@@ -271,15 +322,20 @@
   }
   function home(now) { M.cur = ''; lit(); animTo(startView(), now ? 0 : 520); }
   /* the visible part of the map (phone: above the sheet) */
-  function lw() { return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
+  function setY(el, y) { el.style.setProperty('--pkpl-y', y + 'px'); document.documentElement.style.setProperty('--pkpl-y', y + 'px'); }   /* r10: shared by the sheet drag and settleSheet (it was only inside sheetDrag, so a Nearby tap with the sheet pulled tall threw) */
+  var SAFE_EL = null;
+  function safe() { if (!SAFE_EL) { SAFE_EL = document.createElement('div'); SAFE_EL.setAttribute('aria-hidden', 'true'); SAFE_EL.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)'; document.body.appendChild(SAFE_EL); } var c = getComputedStyle(SAFE_EL); return { l: parseFloat(c.paddingLeft) || 0, r: parseFloat(c.paddingRight) || 0 }; }   /* r8: the notch and home-bar insets on a sideways phone, so framing keeps places clear of them */
+  function lw() { if (PANEL) return Math.round(Math.max(440, Math.min(560, window.innerWidth * 0.36))); return Math.round(Math.max(400, Math.min(480, window.innerWidth * 0.32))); }   /* desktop left column: phone-card width, the map is the hero (Zale, Nov 19) */
   function sheetOpen() { var sc = scroller(); return openH(sc ? sc.clientHeight : 600); }   /* the card opens to the phone's scroll area less a map margin at the top (Nov 20, Zale) */
-  function openH(vh) { var h = Math.round(vh * 0.6) + (V2 && !wide() && vh > 500 ? 50 : 0); return V2 && !wide() && window.innerWidth < 600 ? Math.max(h, Math.min(272, Math.round(vh * 0.66))) : h; }   /* Zale, Nov 22 evening: short phones still open far enough for the whole photo plus a peek (the hero shrinks to fit, places.css) */   /* Zale, Nov 22: about 50px taller on phone and tablet so prev/next shows above the experience row */   /* open: the sheet covers 60%, the map shows above it (the yesterday default, Zale, Nov 20) */
+  function openH(vh) { if (V2 && !wide() && vh > 420) return Math.round(vh * 0.52);   /* Zale, Nov 28: a neighborhood opens as a card at half, Apple Maps style, the place lit on the map above; swipe up for the rest */   /* Zale, Nov 25: on a phone a neighborhood opens with the photo from the top (Zale, Nov 25 01:30: no map strip on arrival; pull down for the map); pulling down still shows the map */
+    var h = Math.round(vh * 0.6) + (V2 && !wide() && vh > 500 ? 50 : 0); return V2 && !wide() && window.innerWidth < 600 ? Math.max(h, Math.min(272, Math.round(vh * 0.66))) : h; }   /* Zale, Nov 22 evening: short phones still open far enough for the whole photo plus a peek (the hero shrinks to fit, places.css) */   /* Zale, Nov 22: about 50px taller on phone and tablet so prev/next shows above the experience row */   /* open: the sheet covers 60%, the map shows above it (the yesterday default, Zale, Nov 20) */
   function v2Fit(v, L, one) {   /* MOCK round 4: no empty margin on the right; the framed places sit against the right side and the map runs under the left column */
     var b = union(L), s1 = v[0], tx = v[1], east = b[2] * s1 + tx, lim = M.vw - (one ? 190 : 84);
     if (east < lim) tx += lim - east;
     return [s1, tx, v[2]];
   }
-  function v2p() { return V2 && !wide() && top().r !== 'hood'; }
+  var PANEL = true;   /* Zale, Nov 28: sideways tablet and desktop use the same sheet as a floating panel on the left, like Apple Maps on iPad and the web */
+  function v2p() { return V2 && (!wide() || PANEL) && top().r !== 'hood'; }
   function xbH() { var x = M && $('.pkpl-xb', M.el); return x ? x.offsetHeight : 56; }
   function hdH() { var x = M && $('.pkpl-psh2', M.el), q = M && $('.pkpl-psq', M.el); return x && v2p() ? x.offsetHeight + (q ? q.offsetHeight : 0) : 0; }   /* the cap (handle, title) plus the question line */
   function fitList(pl, t, n) {   /* Zale, Nov 22: the list grows to fill the room in the panel: bigger emblems and names, two columns, three only when two won't fit */
@@ -294,16 +350,31 @@
     var bdf = pl.closest('.pkpl-body'), ovf = bdf ? bdf.scrollHeight - bdf.clientHeight : 0; if (ovf > 0 && ovf < 60) { rh = Math.max(30, rh - Math.ceil(ovf / rows)); pl.style.setProperty('--pkpl-rh', rh + 'px'); }   /* a last few pixels over (a wrapped count line): trim the rows, never scroll */
     t.classList.remove('pkpl-tv2'); if (t.classList.contains('pkpl-tv') && (ab || pl).getBoundingClientRect().bottom > t.getBoundingClientRect().bottom - 6) t.classList.add('pkpl-tv2');   /* still over: the summary goes to one line */
   }
-  function psH() { if (!M || !v2p()) return 0; var st = M.ps == null ? 1 : M.ps, top2 = xbH() + hdH(); if (st === 0) return 0; if (st === 2) { var full = Math.max(0, M.vh - top2), ps2 = $('.pkpl-ps', M.el), inner = ps2 && ps2.firstElementChild; if (window.innerWidth >= 600 && ps2) { var need = 0; Array.prototype.forEach.call(ps2.children, function (c) { need = Math.max(need, c.offsetTop + c.offsetHeight); }); if (need > 0) return Math.min(full, need + 24); } return full; }   /* Zale, Nov 22: on tablet a short list stops where it ends, the map shows above */
-    var ps = $('.pkpl-ps', M.el), l1 = ps && $('.pkpl-psl', ps); return l1 ? l1.offsetTop + l1.offsetHeight + 14 : 96; }   /* Zale, Nov 22 06:19: half-open shows the title and summary only; pull up for the neighborhoods */
+  var COVI = { Wellness: 'i/xp2-wellness-lucky-2.jpg', DJs: 'i/xp2-djs-market-2-cover.jpg', Drinks: 'i/xp2-drinks-curation-1.jpg', Camping: 'i/r3-hood-lushcamp.jpg' };   /* Zale, Nov 28 15:52: a guide's cover shows people doing the thing, not an empty room */
+  function xpHero(x) { if (COVI[x]) return { i: COVI[x], p: '50% 35%' }; return xpHero0(x); }
+  function xpHero0(x) { var L0 = xpPlaces(x), pk = x === 'Architecture' ? 'cherryhill' : L0[0], hp = null;
+    for (var i = 0; !hp && i < L0.length + 1; i++) { var cand = i === 0 ? pk : L0[i - 1]; if (cand) hp = (x === 'Architecture' ? xpPhotos('Architecture', cand) : (((XM.xp || {})[x] || {})[cand] || []).map(function (z) { return { i: z.f, p: z.p }; }).concat(xpPhotos(x, cand)))[0] || null; }
+    return hp; }
+  function psHover() { if (!M || M._psh) return; M._psh = 1; M.el.addEventListener('mouseover', function (e) { if (!wide()) return; var r = e.target.closest && e.target.closest('.pkpl-ps [data-hp], .pkpl-ps [data-xp]'); var k = r && r.getAttribute('data-hp'); if ((k || null) === (M.hot || null)) return; M.hot = k || null; lit(); }); M.el.addEventListener('mouseleave', function () { if (M.hot) { M.hot = null; lit(); } }); }   /* Nov 28 (Zale): on desktop, pointing at a place in the panel lights it on the map */
+  var COVF = { Music: [27, 52], Architecture: [52, 35], DJs: [42, 70], Family: [40, 35], Comedy: [46, 40], Literary: [60, 30], Wellness: [50, 30], Food: [38, 42], Craft: [45, 45], Drinks: [33, 26], Art: [28, 45], Camping: [50, 46] };   /* Zale, Nov 28 15:44: the person or subject on a guide's cover sits above the words (x%, y% of the photo, set by eye) */
+  var COVZ = { DJs: 1.9 };   /* the DJs cover is a sharper 2700px copy, so it may zoom further to lift the crowd above the words */
+  function fitCov() { if (!M) return; var cv = $('.pkpl-gcov', M.el), im = cv && cv.querySelector('img'); if (!im) return; if (!im.naturalWidth) { im.onload = fitCov; return; } var f = COVF[M.xp] || [50, 40], fx = f[0] / 100, fy = f[1] / 100, W = cv.clientWidth, H = cv.clientHeight, t = cv.querySelector('.pkpl-gct'), th = t ? t.offsetHeight + 14 : 0, area = Math.max(H - th, H * 0.3), s = Math.max(W / im.naturalWidth, H / im.naturalHeight), ty = area * 0.5, need = (H - ty) / Math.max(0.05, 1 - fy) / (im.naturalHeight * s); s = s * Math.min(COVZ[M.xp] || 1.45, Math.max(1, need)); var iw = im.naturalWidth * s, ih = im.naturalHeight * s, ox = Math.min(Math.max(fx * iw - W / 2, 0), iw - W), oy = Math.min(Math.max(fy * ih - ty, 0), ih - H), S = function (k, v) { im.style.setProperty(k, v, 'important'); }; S('inset', 'auto'); S('left', -Math.round(ox) + 'px'); S('top', -Math.round(oy) + 'px'); S('width', Math.round(iw) + 'px'); S('height', Math.round(ih) + 'px'); S('max-width', 'none'); S('object-position', '50% 50%'); }   /* the photo zooms in (up to 1.45x) only when that is the only way to get the face above the words */
+  function guidePts(x, Lp) {   /* Zale, Nov 28 15:40: three short points on a guide's cover, shown only when the sheet is pulled up (half stays calm); Copy Review owns the words (M0W.guidePts) */
+    var P = (M0W.guidePts || {})[x]; if (!P) { var n = Lp.length, kind = { Music: 'stage neighborhoods' }[x] || (n === 1 ? 'neighborhood' : 'neighborhoods'); P = [n + ' ' + kind]; if (x === 'Music') P.push('Most bands play twice', 'A short walk between stages'); else { var D = data(), A0 = Array.isArray(D.sets) ? D.sets : Object.keys(D.sets || {}).map(function (q) { return D.sets[q]; }), lk = x.toLowerCase(), S = A0.filter(function (z) { return z && z.l === lk && z.s; }); if (S.length) { var yr = S.reduce(function (m, z) { return z.s.slice(0, 4) > m ? z.s.slice(0, 4) : m; }, '0'), Sy = S.filter(function (z) { return z.s.slice(0, 4) === yr; }); P.push(Sy.length + ' sessions in ' + yr); var t = Sy.map(function (z) { return z.s.slice(11, 16); }).filter(function (h) { return h >= '05:00'; }).sort()[0]; if (t) { var H = +t.slice(0, 2), mm = t.slice(3); P.push('First one at ' + (H % 12 || 12) + (mm !== '00' ? ':' + mm : '') + (H < 12 ? ' AM' : ' PM')); } } } }
+    return '<ul class="pkpl-gpts">' + P.slice(0, 3).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>'; }
+  function psH() { if (!M || !v2p()) return 0; var st = M.ps == null ? 1 : M.ps, top2 = xbH() + hdH(); if (st === 0) return 0; if (st === 2) { var fbx = $('.pkpl-fb', M.el), full = Math.max(0, M.vh - top2 - (fbx && fbx.offsetParent ? fbx.offsetTop + fbx.offsetHeight + 12 : 0)),   /* Nov 28: tall stops below the round buttons, like Apple Maps */ ps2 = $('.pkpl-ps', M.el), inner = ps2 && ps2.firstElementChild; if (window.innerWidth >= 600 && ps2) { var need = 0; Array.prototype.forEach.call(ps2.children, function (c) { need = Math.max(need, c.offsetTop + c.offsetHeight); }); if (need > 0) return Math.min(full, need + 24); } return full; }   /* Zale, Nov 22: on tablet a short list stops where it ends, the map shows above */
+    return Math.max(200, Math.round((M.vh - top2) * 0.5)); }   /* Zale, Nov 28: the half height shows half the screen, map above, like Apple Maps */   /* Zale, Nov 22 06:19: half-open shows the title and summary only; pull up for the neighborhoods */
   function psPlace() {   /* size the sheet and slide the experience row and the handle on top of it */
+    M.el.classList.toggle('pkpl-pstall', M.ps === 2); requestAnimationFrame(fitCov);   /* Nov 28 (Zale): a guide's cover grows when the sheet is pulled up, like a neighborhood's photo */
     var ps = $('.pkpl-ps', M.el), xb = $('.pkpl-xb', M.el), pg = $('.pkpl-psg', M.el), h = psH(); if (!ps) return;
     var qq = $('.pkpl-psq', M.el), hd = $('.pkpl-psh2', M.el), qh = qq ? qq.offsetHeight : 0, xh = xbH();
+    if (wide()) { var hdw = $('.pkpl-psh2', M.el), tp0 = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 72 : 16; ps.style.setProperty('top', (tp0 + (hdw ? hdw.offsetHeight : 0)) + 'px', 'important'); ps.style.setProperty('bottom', '16px', 'important'); ps.style.setProperty('height', 'auto', 'important'); if (hdw) { hdw.style.setProperty('top', tp0 + 'px', 'important'); hdw.style.setProperty('bottom', 'auto', 'important'); } if (xb) xb.style.bottom = ''; return; }   /* Nov 28: the floating panel on wide screens */
+    ['top', 'bottom', 'height'].forEach(function (p) { ps.style.removeProperty(p); if (hd) hd.style.removeProperty(p); });   /* Nov 29: the wide panel's inline top/bottom must go when a turned device comes back to the sheet (it stayed stuck tall) */
     ps.style.height = h + 'px'; ps.classList.toggle('pkpl-psfull', M.ps === 2); ps.classList.toggle('pkpl-ps0', !h); ps.style.bottom = (xh + qh) + 'px'; if (xb) xb.style.bottom = '0px'; if (qq) qq.style.bottom = xh + 'px'; if (pg) { pg.setAttribute('aria-label', M.ps === 2 ? 'Show the map' : 'Show more'); }
     if (hd) hd.style.bottom = (h + xh + qh) + 'px'; M.el.style.setProperty('--pkpl-psb', (h + xh + hdH() + 10) + 'px');
   }
   function psSet(st) {   /* change the sheet and frame the map in what still shows */
-    st = Math.max(0, Math.min(2, st)); if (st === M.ps) return; M.ps = st; psPlace(); var mo = $('.pkpl-psmore', M.el); if (mo) { var nL = M.xp ? litSet().length : 0; mo.textContent = st === 2 ? 'Map' : 'See ' + (nL === 1 ? 'it' : 'them'); }
+    st = Math.max(0, Math.min(2, st)); MINI = (st === 0);   /* Zale, Nov 28: three resting heights like Apple Maps (small bar, half, tall); the visitor's last height sticks */ if (st === M.ps) return; M.ps = st; psPlace(); var mo = $('.pkpl-psmore', M.el); if (mo) { var nL = M.xp ? litSet().length : 0; mo.textContent = st === 2 ? 'Map' : 'See ' + (nL === 1 ? 'it' : 'them'); }
     if (st < 2) setTimeout(function () { if (!M || top().r === 'hood') return; if (M.xp || M.amen) fitLit(); else home(); }, calm() ? 0 : 60);
   }
   function psTouch() {   /* swipe up on the words, the row or the handle: full; swipe down at the top: half, then folded (same feel as the neighborhood sheet) */
@@ -322,9 +393,9 @@
         if (Math.abs(t0.v || 0) > 6) { var cur = M.ps; best = t0.v < 0 ? Math.max(best, Math.min(2, cur + (h > hs[cur] ? 1 : 0))) : Math.min(best, Math.max(0, cur - (h < hs[cur] ? 1 : 0))); }   /* a quick flick goes one stop that way */
         if (best === M.ps) psPlace(); else psSet(best); }
       t0 = null; }, { passive: true });
-    M.el.addEventListener('click', function (e) { if (e.target.closest('.pkpl-psall')) { psSet(2); return; } if (e.target.closest('.pkpl-psh2')) psSet(M.ps === 2 ? 1 : M.ps + 1); });
+    M.el.addEventListener('click', function (e) { if (e.target.closest('.pkpl-psall')) { psSet(2); return; } if (e.target.closest('.pkpl-srch')) { if (M.ps === 0) psSet(1); findOpen(); return; } if (e.target.closest('.pkpl-gx')) { if ((M.amen || M.xp) && layerBack()) return; if (M.amen && !M.xp) { M.amen = ''; amenDraw(); lit(); titleDraw(); home(); return; } xpPick(M.xp); return; } var ac = e.target.closest('[data-amen]'); if (ac) { amenPick(ac.getAttribute('data-amen')); return; } if (e.target.closest('.pkpl-psh2')) psSet(M.ps === 2 ? 1 : M.ps + 1); });
   }
-  function clear() { var r = region(), t = wide() && top().r !== 'hood' ? lw() : 0, ti = $('.pkpl-title', M.el), up = wide() ? 78 : (M.title && ti ? Math.max(0, ti.offsetHeight - 14) : 0), dn = wide() ? 8 : (top().r === 'hood' ? sheetOpen() : 150); if (v2p()) { up = 8; dn = psH() + xbH() + hdH() + 8; } if (V2 && wide()) up = 16; return { x: r.x + t, y: r.y + up, w: r.w - t, h: Math.max(160, r.h - up - dn) }; }   /* the lit places fill what is left */   /* above the experience bar and the amenity tag */
+  function clear() { var r = region(), t = wide() && (top().r !== 'hood' || PANEL) ? lw() + (PANEL ? 32 : 0) : 0, ti = $('.pkpl-title', M.el), up = wide() ? 78 : (M.title && ti ? Math.max(0, ti.offsetHeight - 14) : 0), dn = wide() ? 8 : (top().r === 'hood' ? sheetOpen() : 150); if (v2p() && wide()) { up = 16; dn = 16; t = lw() + 32; } else if (v2p()) { up = 64; dn = psH() + xbH() + hdH() + 8; } else if (!wide() && top().r === 'hood') up = 64; if (V2 && wide()) up = 16;   /* Nov 28: on phone and upright tablet the round back and Listen buttons cover the top 64px */ return { x: r.x + t, y: r.y + up, w: r.w - t, h: Math.max(160, r.h - up - dn) }; }   /* the lit places fill what is left */   /* above the experience bar and the amenity tag */
   function region() {
     if (wide() || top().r !== 'hood') return { x: 0, y: 0, w: M.vw, h: M.vh };
     /* the strip the map shows above the sheet: from the map top to the sheet's real top edge (open ~40%, folded almost all) */
@@ -339,16 +410,18 @@
   }
   function frame(k, now) {   /* first pick zooms in; another pick while zoomed keeps the zoom and centres */
     var zoomed = M.s > minS() * 1.9 && M.cur && M.cur !== k;
-    var rg = region(); if (wide()) rg = { x: rg.x, y: rg.y + 84, w: rg.w, h: rg.h - 84 };
+    var rg = region(); if (wide() && PANEL) rg = clear(); else if (wide()) rg = { x: rg.x, y: rg.y + 84, w: rg.w, h: rg.h - 84 };   /* Nov 28: on desktop the place sits in the map beside the panel */
     M.free = true;   /* desktop: below the experience row */
     var v = fitBox(box(k), rg, wide() ? 40 : 22, zoomed ? M.s : 0);
-    if (!zoomed) v[0] = Math.min(v[0], wide() ? Math.min(1.5, startView()[0] * 2.2) : 1.7), v = fitBox(box(k), rg, 0, v[0]);   /* close enough to see the place, with its neighbors around it */
+    if (!zoomed) v[0] = Math.min(v[0], wide() ? Math.min(1.5, startView()[0] * (PANEL ? 2.6 : 2.2)) : 1.7), v = fitBox(box(k), rg, 0, v[0]);   /* close enough to see the place, with its neighbors around it */
     if (M.glow && M.cur !== k) glow(''); M.cur = k; lit(); animTo(v, now ? 0 : 560);
   }
   function lit() {
     var k = M.cur, L = (!k && M.amen) ? Object.keys(amenHoods()) : (!k && M.xp) ? litSet() : [], d = k ? HH.shapes[k] : L.map(function (h) { return HH.shapes[h]; }).join(' ');
     var grp = curGroup(), dLit = null; if (grp) { d = grp.map(function (h) { return HH.shapes[h]; }).join(' '); dLit = HH.shapes[k]; }   /* Zale, Nov 22: on a neighborhood page the whole experience stays lit; the place you're on gets the stronger outline */
     if (!k && V2 && M.hot && HH.shapes[M.hot]) d = HH.shapes[M.hot];   /* MOCK: the place the pointer is on is lit, everything else dims */
+    var onSet = {}; (k ? [k].concat(grp || []) : L).forEach(function (h) { onSet[h] = 1; }); if (!k && V2 && M.hot) onSet[M.hot] = 1;
+    $$('.pkpl-sh', M.svg).forEach(function (p) { p.classList.toggle('pkpl-on', !!onSet[p.getAttribute('data-h')]); }); M.el.classList.toggle('pkpl-anylit', Object.keys(onSet).length > 0);   /* Zale, Nov 28: every neighborhood calmer at rest; lit ones go back to full color */
     $('.pkpl-veil', M.svg).setAttribute('d', d ? 'M-4000,-4000H' + (W + 4000) + 'V' + (H + 4000) + 'H-4000Z ' + d : '');
     $('.pkpl-lit', M.svg).setAttribute('d', dLit || d);   /* Zale, Nov 22: the place you're on gets the glow; the rest of its experience stays lit but softer */
     var wp = $('.pkpl-was', M.svg); wp.setAttribute('d', grp ? grp.filter(function (h) { return h !== k; }).map(function (h) { return HH.shapes[h]; }).join(' ') : ((!k && M.was && (M.xp || M.amen || (V2 && wide())) && HH.shapes[M.was]) || '')); wp.classList.toggle('pkpl-wcur', !!grp);
@@ -371,7 +444,7 @@
     var bk = $('.pkpl-bk0', t); if (!bk) { bk = document.createElement('button'); bk.type = 'button'; bk.className = 'pkpl-bk0'; bk.setAttribute('data-pl', 'allxp'); bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>All experiences</span>'; t.insertBefore(bk, t.firstChild); }   /* Nov 20 (Zale): a way back above the experience's title, to the first screen with every experience */
     bk.hidden = !M.xp;
     var d = $('.pkpl-d', t);   /* desktop: the experience big, then "at" and the year's logo as the word Pickathon (Zale, Nov 19) */
-    if (M.xp) d.innerHTML = '<span class="pkpl-xi">' + xpIcon(M.xp) + '</span><span class="pkpl-xt">' + esc(M.xp) + ' at Pickathon</span>';   /* the experience's icon as a graphic, same plate as the picked button (Zale, Nov 19) */
+    if (M.xp) d.innerHTML = '<span class="pkpl-xi">' + xpIcon(M.xp) + '</span><span class="pkpl-xt">' + XN(M.xp) + ' at Pickathon</span>';   /* the experience's icon as a graphic, same plate as the picked button (Zale, Nov 19) */
     else d.textContent = 'Summer camp for your soul';
     t.classList.toggle('pkpl-tx', !!M.xp);
     var bg = $('.pkpl-tbg', t); if (!bg) { bg = document.createElement('div'); bg.className = 'pkpl-tbg'; bg.setAttribute('aria-hidden', 'true'); t.insertBefore(bg, t.firstChild); }   /* desktop: the experience's hero photo behind the column, under a dark wash (Zale, Nov 19) */
@@ -381,7 +454,7 @@
     var v2 = V2 && wide(); document.body.classList.toggle('pkpl-v2', v2); document.body.classList.toggle('pkpl-v2g', v2 && V2G === 'strong');
     if (v2) {   /* MOCK: experiences live in the left column, pinned; the words and places scroll under them */
       var g2 = $('.pkpl-g2', t), bd = $('.pkpl-body', t);
-      if (!g2) { g2 = document.createElement('div'); g2.className = 'pkpl-g2'; g2.setAttribute('role', 'toolbar'); g2.setAttribute('aria-label', 'Experiences'); g2.innerHTML = XO.map(function (e) { return '<button type="button" class="pkpl-xe" data-xp="' + e + '" aria-pressed="false">' + xpIcon(e) + '<span>' + e + '</span></button>'; }).join('');
+      if (!g2) { g2 = document.createElement('div'); g2.className = 'pkpl-g2'; g2.setAttribute('role', 'toolbar'); g2.setAttribute('aria-label', 'Experiences'); g2.innerHTML = XO.map(function (e) { return '<button type="button" class="pkpl-xe" data-xp="' + e + '" aria-pressed="false">' + xpIcon(e) + '<span>' + XN(e) + '</span></button>'; }).join('');
         bd = document.createElement('div'); bd.className = 'pkpl-body'; ['.pkpl-k', '.pkpl-d', '.pkpl-l', '.pkpl-ab', '.pkpl-pl'].forEach(function (q) { var n = $(q, t); if (n) bd.appendChild(n); }); t.appendChild(g2); t.appendChild(bd); }
       var plx = $('.pkpl-pl', bd), abx = $('.pkpl-ab', bd), pd = $('.pkpl-pd', bd);
       if (!pd) { pd = document.createElement('p'); pd.className = 'pkpl-pd'; bd.insertBefore(pd, plx); if (abx) bd.appendChild(abx);
@@ -391,7 +464,7 @@
       if (bd._xp !== M.xp) { bd._hk = null; pd.classList.remove('on'); pd.textContent = ''; if (!M.xp) M.s0 = null; }
       var pc = $('.pkpl-pc', bd); if (!pc) { pc = document.createElement('p'); pc.className = 'pkpl-pc'; bd.insertBefore(pc, pd); } var nL = M.xp ? litSet().length : 0; pc.textContent = M.xp ? 'In ' + nL + (nL === 1 ? ' neighborhood' : ' neighborhoods') : ''; pc.hidden = !M.xp;
       if (!$('.pkpl-gk', t)) { var gk = document.createElement('div'); gk.className = 'pkpl-gk'; gk.innerHTML = '<h2 class="pkpl-hook1">' + esc(M0W.arrival || 'Wander a city of neighborhoods in the forest, here for one weekend.') + '</h2><p class="pkpl-ask">' + esc(M0W.ask || 'What do you want to do?') + '</p>';   /* Zale, Nov 22 18:40 and 19:25: the hook leads on every size; the question is a small label right on the buttons; no counts */   /* Zale, Nov 21: the headline is about the experience; Copy polishes */ t.insertBefore(gk, g2); }
-      pc.innerHTML = M.xp ? '<span class="pkpl-pci">' + xpIcon(M.xp) + '</span><b>' + esc(M.xp) + '</b><span class="pkpl-pcn">' + nL + (nL === 1 ? ' neighborhood' : ' neighborhoods') + '</span>' : ''; pc.hidden = !M.xp;
+      pc.innerHTML = M.xp ? '<span class="pkpl-pci">' + xpIcon(M.xp) + '</span><b>' + XN(M.xp) + '</b><span class="pkpl-pcn">' + nL + (nL === 1 ? ' neighborhood' : ' neighborhoods') + '</span>' : ''; pc.hidden = !M.xp;
       bd._sum = M.xp ? (XH.XPD[M.xp] || '').split(/(?<=[.!?])\s/)[0] : '';   /* arrival: the hook above says it; pointing at a place still shows its line here */
       if (!bd._hk) pd.textContent = bd._sum; var abm = $('.pkpl-ab', bd), plm = $('.pkpl-pl', bd); if (abm && plm && plm.nextSibling !== abm) plm.after(abm);   /* Zale, Nov 22: Build with Pickathon closes the Architecture panel, after the places */
       if (!bd._lv) { bd._lv = 1; bd.addEventListener('mouseleave', function () { bd._hk = null; $$('.pkpl-pr', bd).forEach(function (x) { x.classList.remove('pkpl-hot'); }); pd.classList.remove('on'); pd.textContent = bd._sum; M.hot = null; lit(); }); }
@@ -401,21 +474,38 @@
       if (bd._xp !== M.xp) { var px = bd._xp; bd._xp = M.xp; bd.scrollTop = 0; M.hot = null; bd.classList.remove('pkpl-rise', 'pkpl-xf'); void bd.offsetWidth; if (px !== undefined && !calm()) bd.classList.add('pkpl-xf'); }   /* MOCK: the list reorders between experiences, so it fades instead of jumping */
       var more = function () { bd.classList.toggle('pkpl-more', bd.scrollHeight - bd.scrollTop > bd.clientHeight + 4); }; if (!bd._on) { bd._on = 1; bd.addEventListener('scroll', more); } setTimeout(more, 0);
     }
-    var v2p = V2 && !wide(); document.body.classList.toggle('pkpl-v2p', v2p);
+    var v2p = V2 && (!wide() || PANEL); document.body.classList.toggle('pkpl-v2p', v2p);
     if (v2p) {   /* phone and upright tablet (Zale, Nov 22 'work on all form factors'): map on top, the swipe row of experiences, then the same words and places as the desktop column, in a sheet that pulls up to full and folds to the row */
       var ps = $('.pkpl-ps', M.el); if (!ps) { ps = document.createElement('div'); ps.className = 'pkpl-ps'; M.el.appendChild(ps); var hd = document.createElement('div'); hd.className = 'pkpl-psh2'; hd.innerHTML = '<button type="button" class="pkpl-psg" aria-label="Show more"><i></i></button><div class="pkpl-psht"></div>'; M.el.appendChild(hd); var qq = document.createElement('div'); qq.className = 'pkpl-psq'; qq.textContent = 'What do you want to experience?'; M.el.appendChild(qq); psTouch(); }
-      var Lp = M.xp ? litSet() : [], D3 = data().hoods, tile = function (k, line) { return '<button type="button" class="pkpl-pr' + (line ? ' pkpl-prp' : '') + '" data-hp="' + k + '">' + (line ? pic(M.xp, k) : '<img src="' + esc(emb(k)) + '" alt="">') + '<span><b>' + esc(D3[k].n) + '</b>' + (line ? '<small>' + esc(line) + '</small>' : '') + '</span></button>'; };
+      var Lp = M.xp ? litSet() : [], D3 = data().hoods, tile = function (k, line) { return '<button type="button" class="pkpl-pr' + (line ? ' pkpl-prp' : '') + '" data-hp="' + k + '">' + (line ? pic(M.xp, k) : '<img src="' + esc(emb(k)) + '" alt="">') + '<span><b>' + esc(D3[k].n) + '</b>' + (line ? (rowNames(M.xp, k) ? '<small class="pkpl-cns">' + rowNames(M.xp, k) + '</small>' : '<small>' + esc(line) + '</small>') : '') + '</span></button>'; };
       var sum = M.xp === 'Architecture' ? (XH.XPD.Architecture || '').split('. ')[0].replace(/\.?$/, '.') : M.xp ? (XH.XPD[M.xp] || '').split(/(?<=[.!?])\s/)[0] : '';
-      $('.pkpl-psht', M.el).innerHTML = M.xp ? '<div class="pkpl-psln"><span class="pkpl-pci">' + xpIcon(M.xp) + '</span><span class="pkpl-psn">' + Lp.length + (Lp.length === 1 ? ' neighborhood' : ' neighborhoods') + '</span><span class="pkpl-psmore">' + (M.ps === 2 ? 'Map' : 'See ' + (Lp.length === 1 ? 'it' : 'them')) + '</span></div>'   /* Zale, Nov 22 06:46 trims: the pressed button already names the experience, so a small line that opens the list */
-        : '<h2 class="pkpl-psbig pkpl-hook1">' + esc(M0W.arrival || 'Wander a city of neighborhoods in the forest, here for one weekend.') + '</h2>';   /* Zale, Nov 22 18:40: the hook leads (his Summer camp line, copy_review-48); the question moves down onto the buttons */   /* Zale, Nov 22 06:19: arrival asks, nothing picked */
-      if (M.xp) ps.innerHTML = '<p class="pkpl-psl">' + esc(sum) + '</p>'
-        + '<div class="pkpl-psls' + (Lp.length > 4 ? ' pkpl-psl2' : '') + '">' + Lp.map(function (k) { return tile(k, xpLine(M.xp, k)); }).join('') + '</div>'
-        + (M.xp === 'Architecture' ? '<div class="pkpl-psab"><button type="button" class="pk-cta sec pkpl-abb" data-go="build">Build with Pickathon</button></div>' : '');   /* Zale, Nov 22: Build with Pickathon closes the list on every size */
-      else ps.innerHTML = '<p class="pkpl-psl pkpl-psl0"><button type="button" class="pkpl-psall">' + esc(M0W.seeAll || 'See every neighborhood') + '</button></p>'
-        + [['stage', 'Stages'], ['around', 'Hangouts'], ['camp', 'Camping']].map(function (g) { var ks = ids().filter(function (k) { return (D3[k].k || 'around') === g[0]; }); return ks.length ? '<p class="pkpl-gh">' + g[1] + '</p><div class="pkpl-psls pkpl-pst">' + ks.map(function (k) { return tile(k); }).join('') + '</div>' : ''; }).join('');
-      if (ps._xp !== M.xp) { var px2 = ps._xp; ps._xp = M.xp; ps.scrollTop = 0; M.ps = 1;   /* Zale, Nov 22: a new experience always opens half, so the map shows it lit */ ps.classList.remove('pkpl-xf'); void ps.offsetWidth; if (px2 !== undefined && !calm()) ps.classList.add('pkpl-xf'); var xr = $('.pkpl-xb', M.el), xs = M.xp && xr && $('.pkpl-xe[data-xp="' + M.xp + '"]', xr); if (xs) { var cx = xs.offsetLeft + xs.offsetWidth / 2 - xr.clientWidth / 2; if (xs.offsetLeft < xr.scrollLeft + 8 || xs.offsetLeft + xs.offsetWidth > xr.scrollLeft + xr.clientWidth - 8) xr.scrollTo({ left: Math.max(0, cx), behavior: calm() ? 'auto' : 'smooth' }); } }   /* the picked button is never half off the edge (Site Build, Nov 22) */
+      var XGX = '<button type="button" class="pkpl-gx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      var amC = (M.amen && !M.xp) ? amenHoods() : null, amL = amC ? Object.keys(amC) : [];
+      var bigPic = function (e, k) { var c = (cardsOf(e, k) || [])[0]; var z = c && c.i ? { i: c.i, p: c.p } : xpPhotos(e, k)[0]; return z || null; };
+      if (M.xp) {   /* Zale, Nov 28: an open guide, Apple Maps style: cover photo, name, X; then its places as a two-column photo grid */
+        var cov = xpHero(M.xp);
+        $('.pkpl-psht', M.el).innerHTML = '<div class="pkpl-gcov">' + (cov ? '<img src="' + esc(cov.i) + '" alt="" style="object-position:' + esc(cov.p || '50% 50%') + '">' : '') + '<span class="pkpl-gct"><small>Guide · ' + Lp.length + (Lp.length === 1 ? ' neighborhood' : ' neighborhoods') + '</small><b>' + XN(M.xp) + '</b><span class="pkpl-gcd">' + esc(sum) + '</span>' + guidePts(M.xp, Lp) + '</span>' + XGX + '</div>'; requestAnimationFrame(fitCov);
+        ps.innerHTML = '<div class="pkpl-ggr">' + Lp.map(function (k) { var z = bigPic(M.xp, k); return '<button type="button" class="pkpl-ggc" data-hp="' + k + '">' + (z ? '<img src="' + esc(z.i) + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(z.p || '50% 50%') + '">' : '') + '<span><b>' + esc(D3[k].n) + '</b><small>' + esc(xpLine(M.xp, k) || '') + '</small></span></button>'; }).join('') + '</div>'
+          + (M.xp === 'Architecture' ? '<div class="pkpl-psab"><button type="button" class="pk-cta sec pkpl-abb" data-go="build">Build with Pickathon</button></div>' : '');   /* Zale, Nov 22: Build with Pickathon closes the list on every size */
+      } else if (amC) {   /* an amenity picked from the chips or Find: where it is */
+        $('.pkpl-psht', M.el).innerHTML = '<div class="pkpl-gh2"><span class="pkpl-pci">' + amGlyph(M.amen) + '</span><span class="pkpl-ght"><b>' + esc((AMEN[M.amen] || [M.amen])[0]) + '</b><small>' + amL.length + (amL.length === 1 ? ' neighborhood' : ' neighborhoods') + '</small></span>' + XGX + '</div>';
+        ps.innerHTML = '<div class="pkpl-psls">' + amL.map(function (k) { return tile(k, amC[k] + (amC[k] === 1 ? ' here' : ' here')); }).join('') + '</div>';
+      } else {   /* Zale, Nov 28: search, amenity chips, Guides as cover cards, then Places by kind */
+        $('.pkpl-psht', M.el).innerHTML = '<button type="button" class="pkpl-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>' + esc(M0W.search || 'Search the farm') + '</span></button>';
+        var AMC = [['restroom', 'Restrooms'], ['water', 'Water'], ['food', 'Food'], ['coffee', 'Coffee'], ['medical', 'First aid']];
+        var grp = [['stage', M0W.kindStage || 'Stage neighborhoods'], ['around', M0W.kindHang || 'Hangout neighborhoods'], ['camp', M0W.kindCamp || 'Camping neighborhoods']];
+        var amHTML = '<p class="pkpl-gh">' + esc(M0W.amenities || 'On the farm') + '</p>' + '<div class="pkpl-amc">' + AMC.map(function (a) { return '<button type="button" data-amen="' + a[0] + '">' + amGlyph(a[0]) + '<span>' + esc(a[1]) + '</span></button>'; }).join('') + '</div>';
+        var gdHTML = '<p class="pkpl-gh">' + esc(M0W.guides || 'Guides') + '</p><div class="pkpl-gds">' + XO.map(function (x) { var hp = xpHero(x); return '<button type="button" class="pkpl-gd" data-xp="' + x + '">' + (hp ? '<img src="' + esc(hp.i) + '" alt=""' + (wide() ? '' : ' loading="lazy"') + ' decoding="async" style="object-position:' + esc(hp.p || '50% 50%') + '">' : '') + '<span class="pkpl-gdn' + (String(x).length > 9 ? ' pkpl-gdl' : '') + '">' + XN(x) + '</span></button>'; }).join('') + '</div>';
+        var plHTML = grp.map(function (g) { var ks = ids().filter(function (k) { return (D3[k].k || 'around') === g[0]; }); return ks.length ? '<p class="pkpl-gh">' + esc(g[1]) + '</p><div class="pkpl-plr" role="group">' + ks.map(function (k) { return '<button type="button" class="pkpl-plc" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span>' + esc(D3[k].n) + '</span></button>'; }).join('') + '</div>' : ''; }).join('');
+        var fest = (site().season || 'off') === 'fest';   /* Zale, Nov 28 15:04: before the festival people browse (Guides, Places, amenities lower); during it they need restrooms, water and food first, then Places, then Guides */
+        ps.innerHTML = fest ? amHTML + plHTML + gdHTML : gdHTML + plHTML + amHTML;
+      }
+      var psKey = (M.xp || '') + '|' + (M.amen || ''); if (ps._xp !== psKey) { var px2 = ps._xp; ps._xp = psKey; ps.scrollTop = 0; M.ps = MINI ? 0 : (M.ps == null ? 1 : M.ps);   /* Zale, Nov 28: picking a guide keeps the sheet at the height you left it; first arrival opens at half */   /* Zale, Nov 22: a new experience always opens half, so the map shows it lit */ ps.classList.remove('pkpl-xf'); void ps.offsetWidth; if (px2 !== undefined && !calm()) ps.classList.add('pkpl-xf'); var xr = $('.pkpl-xb', M.el), xs = M.xp && xr && $('.pkpl-xe[data-xp="' + M.xp + '"]', xr); if (xs) { var cx = xs.offsetLeft + xs.offsetWidth / 2 - xr.clientWidth / 2; if (xs.offsetLeft < xr.scrollLeft + 8 || xs.offsetLeft + xs.offsetWidth > xr.scrollLeft + xr.clientWidth - 8) xr.scrollTo({ left: Math.max(0, cx), behavior: calm() ? 'auto' : 'smooth' }); } }   /* the picked button is never half off the edge (Site Build, Nov 22) */
       var qq2 = $('.pkpl-psq', M.el); if (qq2) { qq2.classList.toggle('pkpl-psq0', !!M.xp); qq2.textContent = M.xp ? '' : (M0W.ask || 'What do you want to do?'); }   /* the question line is dropped: arrival's title asks it, and after a pick the pressed button answers it */
-      psPlace(); var xr3 = $('.pkpl-xb', M.el); if (xr3 && !xr3._end) { xr3._end = 1; xr3.addEventListener('scroll', xbEnd, { passive: true }); } setTimeout(xbEnd, 400);
+      var fb = $('.pkpl-fb', M.el); if (!fb) { fb = document.createElement('div'); fb.className = 'pkpl-fb'; fb.innerHTML = '<button type="button" class="pkpl-fbb pkpl-fbh" data-fb="home" aria-label="Pickathon home"><img src="logo27-gold.png" alt=""></button><button type="button" class="pkpl-fbb" data-fb="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pkpl-fbr"><button type="button" class="pkpl-fbb" data-fb="listen" aria-label="Listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button></span>'; M.el.appendChild(fb);   /* Zale, Nov 28 09:44: on the phone map the header gives way to round buttons over the map, Apple Maps style: back at upper left, Listen at upper right (the star joins later); the sheet's search is the only search */
+        fb.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('[data-fb]'); if (!b) return; var hb = b.getAttribute('data-fb') === 'back' ? document.querySelector('header button[aria-label="Back"]') : document.querySelector('header .pk-lsn-b'); var fk = b.getAttribute('data-fb'); if (fk === 'home') { go('home'); return; } if (fk !== 'back') { if (hb) hb.click(); return; } leaveFarm(); }); }   /* Nov 28 (spec: the X steps back one layer, the round back leaves the Farm) */
+      fbState(fb);
+      psHover(); psPlace(); var xr3 = $('.pkpl-xb', M.el); if (xr3 && !xr3._end) { xr3._end = 1; xr3.addEventListener('scroll', xbEnd, { passive: true }); } setTimeout(xbEnd, 400);
     } else { var ps0 = $('.pkpl-ps', M.el); if (ps0) ps0.style.height = ''; var xb0 = $('.pkpl-xb', M.el); if (xb0) xb0.style.bottom = ''; }
     var ab = $('.pkpl-ab', t);   /* Architecture: what it is and how to build with us (Zale, Nov 19: it's how sponsors find us) */
     if (ab) ab.innerHTML = M.xp === 'Architecture' ? '<p>Every summer we build a small city in the forest. Each neighborhood is designed and built new with architects, students, builders and makers, and when the festival ends the structures move on to permanent homes in the community. Two of our builds have won AIA awards.</p><button type="button" class="pk-cta sec pkpl-abb" data-go="build">Build with Pickathon</button>' : '';
@@ -426,8 +516,8 @@
       pl.innerHTML = G.map(function (g) { var ks = ids().filter(function (k) { return (D2[k].k || 'around') === g[0]; }); return ks.length ? '<p class="pkpl-gh">' + g[1] + '</p>' + ks.map(function (k) { return '<button type="button" class="pkpl-pr" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span><b>' + esc(D2[k].n) + '</b></span></button>'; }).join('') : ''; }).join('');
       return;
     }
-    if (pl && !M.xp && !M.amen) { pl.innerHTML = '<div class="pkpl-pg">' + XO.map(function (e) { return '<button type="button" class="pkpl-xe" data-xp="' + e + '">' + xpIcon(e) + '<span>' + e + '</span></button>'; }).join('') + '</div>'; return; }   /* arrival: choose your adventure right under the title */
-    if (pl) pl.innerHTML = L.length ? L.map(function (k) { var h = data().hoods[k]; return '<button type="button" class="pkpl-pr" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span><b>' + esc(h.n) + '</b><small>' + esc(xpLine(M.xp, k)) + '</small></span></button>'; }).join('') : '';
+    if (pl && !M.xp && !M.amen) { pl.innerHTML = '<div class="pkpl-pg">' + XO.map(function (e) { return '<button type="button" class="pkpl-xe" data-xp="' + e + '">' + xpIcon(e) + '<span>' + XN(e) + '</span></button>'; }).join('') + '</div>'; return; }   /* arrival: choose your adventure right under the title */
+    if (pl) pl.innerHTML = L.length ? L.map(function (k) { var h = data().hoods[k]; return '<button type="button" class="pkpl-pr" data-hp="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span><b>' + esc(h.n) + '</b>' + (rowNames(M.xp, k) ? '<small class="pkpl-cns">' + rowNames(M.xp, k) + '</small>' : '<small>' + esc(xpLine(M.xp, k)) + '</small>') + '</span></button>'; }).join('') : '';
     if (v2 && pl) { pl.classList.remove('pkpl-cmp'); pl.classList.add('pkpl-cols'); pl.classList.remove('pkpl-c1'); pl.classList.toggle('pkpl-c3', false); t.classList.add('pkpl-long'); fitList(pl, t, L.length); }
     if (v2) { if (pl) pl.classList.remove('pkpl-many'); t.classList.remove('pkpl-tight', 'pkpl-tight2', 'pkpl-tight3', 'pkpl-tight4', 'pkpl-tight5', 'pkpl-tight6'); return; }
     if (pl && wide()) { pl.classList.remove('pkpl-many'); t.classList.remove('pkpl-tight', 'pkpl-tight2', 'pkpl-tight3', 'pkpl-tight4', 'pkpl-tight5', 'pkpl-tight6'); var over = function () { return t.scrollHeight > t.clientHeight + 2; };   /* fit without scrolling: full rows, then a compact grid, then a tighter title (Zale, Nov 19) */
@@ -465,10 +555,10 @@
       animTo(vp, 560); return; }   /* phone: frame the lit places in the strip above the sheet; one place far above or below the rest (the Woods for Music) sits just off the edge, a drag brings it in */   /* phone: frame the lit places in the strip above the sheet */
     animTo(fitBox(union(L), clear(), wide() ? 18 : 16), 560);
   }
-  function xpPick(e) {
+  function xpPick(e, fromPop) {
     var t0 = top(); M.was = (t0.r === 'hood' && t0.h) ? t0.h : '';   /* Zale, Nov 19: an experience button always goes back to the map; the place you were in keeps a soft outline */
-    if (M.xp === e && !M.cur && top().r !== 'hood') { M.xp = ''; M.title = true; M.el.classList.remove('pkpl-notitle'); titleDraw(); lit(); home(); return; }   /* tap the picked experience again: back to the whole farm */
-    M.xp = e; M.amen = ''; amenDraw(); M.cur = ''; M.title = true; M.el.classList.remove('pkpl-notitle'); titleDraw();
+    if (M.xp === e && !M.cur && top().r !== 'hood') { if (!fromPop && layerBack()) return; M.xp = ''; M.title = true; M.el.classList.remove('pkpl-notitle'); titleDraw(); lit(); home(); return; }   /* tap the picked experience again: back to the whole farm */
+    if (!fromPop && e) layerPush(); M.xp = e; M.amen = ''; amenDraw(); M.cur = ''; M.title = true; M.el.classList.remove('pkpl-notitle'); titleDraw();
     if (top().r === 'hood') go('hoods');
     lit(); fitLit();
   }
@@ -496,7 +586,7 @@
       el.classList.add('pkpl-drag');
     });
     el.addEventListener('pointermove', function (e) {
-      if (!P[e.pointerId]) { if (e.pointerType === 'mouse' && !touch()) { var hp = e.target.closest && e.target.closest('[data-h]'); var r = rel(e); hover(hp ? hp.getAttribute('data-h') : '', r[0], r[1]); } return; }
+      if (!P[e.pointerId]) { if (e.pointerType === 'mouse' && !touch()) { var r = rel(e), ik = iconHit(r); if (ik) { hover('', r[0], r[1]); amHover(ik, r[0], r[1]); el.style.cursor = 'pointer'; return; } amHover(''); el.style.cursor = ''; var hp = e.target.closest && e.target.closest('[data-h]'); hover(hp ? hp.getAttribute('data-h') : '', r[0], r[1]); } return; }
       P[e.pointerId] = rel(e); var q = pts(); if (!start) return;
       if (q.length === 1 && start.p.length === 1) {
         var dx = q[0][0] - start.p[0][0], dy = q[0][1] - start.p[0][1];
@@ -535,22 +625,24 @@
     el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover(''); });
     el.addEventListener('click', function (e) {
       if (el._drag && Date.now() - el._drag < 140) { e.stopPropagation(); e.preventDefault(); return; }
+      if (e.target.closest('.pkpl-fb,.pkpl-welcome')) return; if (M.welGone) { e.stopPropagation(); e.preventDefault(); M.welGone(); return; }   /* final round 3: a tap on the map closes the welcome */   /* Nov 28: a tap on the round back or Listen button is never a map tap. Before this, the near-miss search below found the place under the button and opened it, so Back opened a place and stepped back to where it was (it looked like Back did nothing) */
       var et = e.target.closest('.pkpl-edgetag'); if (et && et.classList.contains('pkpl-etall')) { M.free = true; var crA = clear(), vA = fitBox(union(litSet()), crA, 24); animTo(vA, 520); return; }
       if (et) { var cr5 = clear(), mx5 = +et.getAttribute('data-mx'), my5 = +et.getAttribute('data-my'); M.free = true; animTo([M.s, cr5.x + cr5.w / 2 - mx5 * M.s, cr5.y + cr5.h / 2 - my5 * M.s], 460); return; }   /* slide to the tagged place */
       if (e.target.closest('.pkpl-psh2,.pkpl-psq') || (e.target.closest('.pkpl-ps') && !e.target.closest('button'))) return;   /* the phone sheet's handle and its blank space are not the map */
       var xb = e.target.closest('[data-xp]'); if (xb) { xpPick(xb.getAttribute('data-xp')); return; }
       var gb = e.target.closest('[data-go]'); if (gb) { go(gb.getAttribute('data-go')); return; }
-      var hp = e.target.closest('[data-hp]'); if (hp) { if (M.title) { M.title = false; } open(hp.getAttribute('data-hp')); return; }
+      var hp = e.target.closest('[data-hp]'); if (hp) { RAISE = true; NB = []; if (M.title) { M.title = false; } var cn = e.target.closest('[data-ci]'); CI = cn ? +cn.getAttribute('data-ci') : 0; open(hp.getAttribute('data-hp')); return; }   /* a card name in the row opens the place on that card */
       var b = e.target.closest('[data-pl]'); if (b) { tool(b.getAttribute('data-pl'), b); return; }
       var a = e.target.closest('.pkpl-amdot'); if (a) return;
-      if (M.cur && !M.amen && (!e.target.closest('[data-h]') || e.target.closest('[data-h]').getAttribute('data-h') === M.cur)) { var gk = iconAt(rel(e)); if (gk) { glow(gk === M.glow ? '' : gk); e.stopPropagation(); return; } }   /* a tap on ANOTHER neighborhood's shape always opens that neighborhood (Zale, Nov 20: it got stuck behind an icon glow) */   /* Nov 20 (Zale): inside a place, tap one of its icons and every icon of that kind glows on the real map; the view stays put */
+      if (!M.amen) { var r0 = rel(e), gk = iconHit(r0); if (gk) { amHover(''); if (gk === M.glow) { glow(''); } else { var fk = fitKind(gk); glow.s = fk ? fk[0] : 0; glow(gk); if (touch()) { var tg = $('.pkpl-amtag', M.el); if (!tg || tg.hidden || getComputedStyle(tg).display === 'none') { amHover(gk, M.vw / 2 - 40, 70); var ah = $('.pkpl-amhov', M.el); if (ah) ah.classList.add('pkpl-amtop'); clearTimeout(M._amt); M._amt = setTimeout(function () { amHover(''); }, 2600); } } }   /* Zale, Nov 29 21:55: on touch, tapping an icon also says what it is */ e.stopPropagation(); return; } }   /* Zale, Nov 23: an amenity is on top everywhere: click it and every one of that kind lights up across the farm, the map zooms out to show them all; the tag at the top clears it */   /* a tap on ANOTHER neighborhood's shape always opens that neighborhood (Zale, Nov 20: it got stuck behind an icon glow) */   /* Nov 20 (Zale): inside a place, tap one of its icons and every icon of that kind glows on the real map; the view stays put */
       var h = e.target.closest('[data-h]');
       if (!h && !wide() && e.clientX != null) { for (var ri = 0; ri < 16 && !h; ri++) { var ang = ri * Math.PI / 4, rr = ri < 8 ? 12 : 22, q = document.elementFromPoint(e.clientX + rr * Math.cos(ang), e.clientY + rr * Math.sin(ang)); h = q && q.closest && q.closest('#pkpl [data-h]'); } }   /* Nov 21: a finger that just misses a thin place (Quail Trail) still opens it */
       if (M.title) { M.title = false; M.el.classList.add('pkpl-notitle'); if (!h) return; }   /* the title screen holds until a click on the map or an icon */
       if (!h) { if (!wide() && top().r === 'hood' && cardEl() && !cardEl().classList.contains('pkpl-folded')) setFold(true); return; }   /* Nov 20 (Zale): tap the map above an open sheet to fold it and reach the rest of the map */
       tap(h.getAttribute('data-h'), e.target.closest('.pkpl-em'));
     }, true);
-    el.addEventListener('wheel', function (e) { if (wide() && !e.target.closest('.pkpl-find') && e.clientX - el.getBoundingClientRect().left < lw() && (M.xp || M.amen || M.title || top().r === 'hood') && e.target.closest('.pkpl-title,.pkpl-pl,.pkpl-xls')) return;   /* Nov 20: scrolling over the left column never moves the map or brings the full map back */
+    el.addEventListener('wheel', function (e) { if (e.target.closest && e.target.closest('.pkpl-ps,.pkpl-psh2,.pkpl-psq,.pkpl-find,#pkpl-top,.pkpl-xb')) return;   /* test r2: over a panel the wheel and trackpad scroll the panel */
+      if (wide() && !e.target.closest('.pkpl-find') && e.clientX - el.getBoundingClientRect().left < lw() && (M.xp || M.amen || M.title || top().r === 'hood') && e.target.closest('.pkpl-title,.pkpl-pl,.pkpl-xls')) return;   /* Nov 20: scrolling over the left column never moves the map or brings the full map back */
       e.preventDefault(); var r = rel(e); if (!M.moving) moving(true); clearTimeout(M.wt); M.wt = setTimeout(function () { moving(false); lit(); }, 140);
       var pad = !e.ctrlKey && e.deltaMode === 0 && (e.deltaX !== 0 || Math.abs(e.deltaY) < 40 || e.deltaY % 1 !== 0);   /* trackpad: two fingers move the map, pinch (ctrl+wheel) zooms; a mouse wheel zooms */
       if (pad) { apply(M.s, M.tx - e.deltaX, M.ty - e.deltaY); return; }
@@ -564,8 +656,11 @@
     (MI || []).forEach(function (z) { var d = Math.hypot(z[1] - mx, z[2] - my); if (d < r && d < bd) { bd = d; best = z[0]; } });
     return best;
   }
+  function iconHit(p) { var k = iconAt(p); return k && (ISZ[k] || IS0) * M.s >= 13 ? k : null; }   /* only icons big enough to see on screen take a click */
+  function amHover(k, x, y) { var t = $('.pkpl-amhov', M.el); if (!t) { t = document.createElement('div'); t.className = 'pkpl-amhov'; t.hidden = true; M.el.appendChild(t); } if (!k) { t.hidden = true; return; } t.textContent = (AMN[k] || k) + (k === M.glow ? '' : ' \u00b7 show all'); t.hidden = false; t.style.transform = 'translate(' + Math.round(Math.min(x + 14, M.vw - t.offsetWidth - 8)) + 'px,' + Math.round(Math.max(8, y - 40)) + 'px)'; }
+  function fitKind(k) { var P = amOf(k); if (!P.length) return; var b = [1e9, 1e9, -1e9, -1e9]; P.forEach(function (z) { b[0] = Math.min(b[0], z[1]); b[1] = Math.min(b[1], z[2]); b[2] = Math.max(b[2], z[1]); b[3] = Math.max(b[3], z[2]); }); var pd = 60, v = fitBox([b[0] - pd, b[1] - pd, b[2] + pd, b[3] + pd], clear(), 24); M.free = true; animTo(v, 520); return v; }
   function glow(kind) {   /* the kind's icons glow wherever they sit on the map; the camera does not move */
-    M.glow = kind || ''; $('.pkpl-icon', M.svg).innerHTML = kind ? amOf(kind).map(amUse).join('') : '';
+    M.glow = kind || ''; var gs = glow.s || M.s; $('.pkpl-icon', M.svg).innerHTML = kind ? amOf(kind).map(function (z) { var w = Math.max(ISZ[z[0]] || IS0, 26 / gs); return '<use href="#pkpl-i-' + z[0] + '" x="' + (z[1] - w / 2) + '" y="' + (z[2] - w / 2) + '" width="' + w + '" height="' + w + '"/>'; }).join('') : ''; glow.s = 0;   /* glowing icons never drop below about 26 px on screen, so a farm-wide view still shows them */
     M.el.classList.toggle('pkpl-glowon', !!kind);
     var tag = $('.pkpl-amtag', M.el); if (!M.amen) { tag.hidden = !kind; if (kind) $('span', tag).textContent = (AMN[kind] || kind) + ' · ' + amOf(kind).length + ' on the farm'; }
   }
@@ -576,9 +671,9 @@
       var p = pt(k), near = ids().filter(function (j) { if (j === M.cur) return false; var q = pt(j); return Math.hypot((q[0] - p[0]) * M.s, (q[1] - p[1]) * M.s) < 46; });
       if (near.length > 1) { var b = union(near), m = 30 / M.s; animTo(fitBox([b[0] - m, b[1] - m, b[2] + m, b[3] + m], region(), 40), 520); return; }
     }
-    open(k);
+    RAISE = true; NB = []; open(k);
   }
-  function open(k) { if (top().r === 'hood' && top().h === k) { frame(k); return; } go('hood', { h: k }); }
+  function open(k) { if (top().r === 'hood' && top().h === k) { frame(k); return; } go('hood', { h: k }, top().r === 'hood'); }   /* test r2: moving from one place to another (map, guide, search) replaces the place, so the X and Back both step back to where the place was first opened */
   function tool(a) {
     if (a === 'full') { M.amen = ''; amenDraw(); M.xp = ''; M.was = ''; titleDraw(); if (top().r === 'hood') { go('hoods'); M.cur = ''; lit(); home(); return; } M.title = true; M.el.classList.remove('pkpl-notitle'); home(); return; }   /* Full map: the whole start view with the title back */
     if (a === 'allxp') { M.xp = ''; M.amen = ''; amenDraw(); M.was = ''; M.title = true; M.el.classList.remove('pkpl-notitle'); titleDraw(); lit(); home(); return; }
@@ -616,29 +711,36 @@
       M.el.appendChild(f);
       var inp = $('input', f); inp.addEventListener('input', function () { findDraw(inp.value); });
       f.addEventListener('click', function (e) { e.stopPropagation(); var b = e.target.closest('button'); if (!b) return; var a = b.getAttribute('data-pl');
-        if (a === 'fclose') { f.hidden = true; return; }
+        if (a === 'fclose') { findClose(); return; }
         if (a === 'ftab') { FT = b.getAttribute('data-t'); $$('[data-pl="ftab"]', f).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); }); findDraw($('input', f).value); return; }
-        var t = b.getAttribute('data-ft'), v = b.getAttribute('data-fv'); f.hidden = true;
+        var t = b.getAttribute('data-ft'), v = b.getAttribute('data-fv'); findClose(function () {
         if (M.title) { M.title = false; M.el.classList.add('pkpl-notitle'); }
-        if (t === 'h') open(v); else if (t === 'a') { var o = actIndex().filter(function (x) { return x.n === v; })[0]; if (o) { FROM = o; open(o.h); } } else if (t === 'm') { M.amen = v; M.xp = ''; M.cur = ''; titleDraw(); M.title = false; M.el.classList.add('pkpl-notitle'); if (top().r === 'hood') go('hoods'); amenDraw(); lit(); var HL = Object.keys(amenHoods()); if (HL.length) { animTo(fitBox(union(HL), clear(), wide() ? 40 : 16), 560); } var L = HL.length ? [] : amOf(v); if (L.length) {   /* frame the lit neighborhoods, the same way an experience does */
- var bx = [1e9, 1e9, -1e9, -1e9]; L.forEach(function (p) { var x = p[1], y = p[2]; bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }); animTo(fitBox([bx[0] - 60, bx[1] - 60, bx[2] + 60, bx[3] + 60], clear(), 30), 520); } } });
-      f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { f.hidden = true; } });
+        if (t === 'h') open(v); else if (t === 'a') { var o = actIndex().filter(function (x) { return x.n === v; })[0]; if (o) { FROM = o; open(o.h); } } else if (t === 'm') amenPick(v); }); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Escape') { findClose(); } });
     }
-    f.hidden = false; var i = $('input', f); i.value = ''; findDraw(''); setTimeout(function () { try { i.focus({ preventScroll: true }); } catch (x) {} }, 30);
+    if (f.hidden !== false || !FINDL) findPush(); f.hidden = false; var i = $('input', f); i.value = ''; findDraw(''); setTimeout(function () { try { i.focus({ preventScroll: true }); } catch (x) {} }, 30);
   }
+  function amenPick(v) { if (v) layerPush(); M.amen = v; M.xp = ''; M.cur = ''; titleDraw(); M.title = false; M.el.classList.add('pkpl-notitle'); if (top().r === 'hood') go('hoods'); amenDraw(); lit(); var HL = Object.keys(amenHoods()); if (HL.length) { animTo(fitBox(union(HL), clear(), wide() ? 40 : 16), 560); } var L = HL.length ? [] : amOf(v); if (L.length) {   /* frame the lit neighborhoods, the same way an experience does */
+ var bx = [1e9, 1e9, -1e9, -1e9]; L.forEach(function (p) { var x = p[1], y = p[2]; bx = [Math.min(bx[0], x), Math.min(bx[1], y), Math.max(bx[2], x), Math.max(bx[3], y)]; }); animTo(fitBox([bx[0] - 60, bx[1] - 60, bx[2] + 60, bx[3] + 60], clear(), 30), 520); } }   /* Nov 28: the Find list and the sheet's amenity chips share this */
+  var OLDN = [{"n": "Cedarwood", "h": "coyote", "same": false, "y": "2022-2026"}, {"n": "Coyote Cove", "h": "coyote", "same": true, "y": "2024-2025"}, {"n": "Coyote Crafts", "h": "coyote", "same": false, "y": "2026"}, {"n": "Coyote Stage", "h": "coyote", "same": true, "y": "2010, 2014-2026"}, {"n": "Coyote Corner", "h": "coyote", "same": true, "y": "2022"}, {"n": "Coyote Workshop", "h": "coyote", "same": false, "y": "2022-2026"}, {"n": "Curation (Backyard Bowl)", "h": "curation", "same": true, "y": "2016"}, {"n": "Feeding Nest", "h": "coyote", "same": false, "y": "2022-2026"}, {"n": "Fir Meadows Stage", "h": "paddock", "same": false, "y": "2007, 2010-2014"}, {"n": "Meadow Stage", "h": "paddock", "same": false, "y": "2014-2015"}, {"n": "Galaxy Courtyard", "h": "courtyard", "same": true, "y": "2025-2026"}, {"n": "Circus Court", "h": "courtyard", "same": true, "y": "2012"}, {"n": "Galaxy ArtYard", "h": "courtyard", "same": true, "y": "2018-2019"}, {"n": "The Court", "h": "courtyard", "same": true, "y": "2009-2011"}, {"n": "Lucky Barn", "h": "lucky", "same": true, "y": "2014-2026"}, {"n": "Gallery Barn", "h": "lucky", "same": true, "y": "2007"}, {"n": "Workshop Barn", "h": "lucky", "same": true, "y": "2008-2013, 2016, 2018"}, {"n": "Crossroads", "h": "paddock", "same": false, "y": "2022"}, {"n": "Mountain View Stage", "h": "paddock", "same": false, "y": "2009-2014"}, {"n": "Mt Hood Stage", "h": "paddock", "same": false, "y": "2016-2019"}, {"n": "Mountain Stage", "h": "paddock", "same": false, "y": "2015"}, {"n": "Orchard West with Trackers Earth", "h": "orchard", "same": true, "y": "2012"}, {"n": "The Orchard East", "h": "orchard", "same": true, "y": "2011"}, {"n": "The Orchard West", "h": "orchard", "same": true, "y": "2011"}, {"n": "Shady Grove", "h": "refuge", "same": false, "y": "2016"}, {"n": "Starlight Stage", "h": "paddock", "same": false, "y": "2009-2019"}, {"n": "Heartsong Late-Night Cabaret", "h": "paddock", "same": false, "y": "2007"}, {"n": "The Heartsong Cabaret", "h": "paddock", "same": false, "y": "2008"}, {"n": "Treeline Stage", "h": "cherryhill", "same": false, "y": "2014-2019"}, {"n": "Windmill Hill", "h": "paddock", "same": false, "y": "2013-2019, 2022"}, {"n": "In the Woods Stage", "h": "woods", "same": true, "y": "2007"}];   /* built by old_names.py from stage_aliases.csv: past names that point to a place on today's farm */
   function findDraw(q) {
     var f = $('.pkpl-find', M.el), out = $('.pkpl-fres', f), D = data(), Q = fold(q).trim();
     var hs = ids().filter(function (k) { return !Q || fold(D.hoods[k].n).indexOf(Q) >= 0 || fold(D.hoods[k].t).indexOf(Q) >= 0; });
-    var am = Object.keys(AMN).filter(function (k) { return (k === 'stage' || amOf(k).length) && (!Q || fold(AMN[k]).indexOf(Q) >= 0 || fold(k).indexOf(Q) >= 0); });
-    var ac = Q.length >= 2 ? actIndex().filter(function (a) { return a.f.indexOf(Q) >= 0; }).sort(function (a, b) { return (a.f.indexOf(Q) - b.f.indexOf(Q)) || (b.y - a.y) || (a.n < b.n ? -1 : 1); }).slice(0, 8) : [];
+    var SYN = { restroom: 'bathroom bathrooms toilet toilets porta potty potties portapotty loo washroom wc lavatory', water: 'drinking water refill fountain hydrate bottle', food: 'eat eats meal lunch dinner breakfast snack hungry food carts', bar: 'drinks drink beer wine cocktail booze', coffee: 'espresso latte cafe tea', atm: 'cash money', medical: 'first aid medic nurse doctor injury hurt help', charge: 'phone charger charging battery power outlet', info: 'info booth information help desk lost and found lost found questions', shower: 'shower wash up', smoke: 'smoke cigarette', shuttle: 'bus ride', tent: 'camping campsite tent', ticket: 'tickets box office will call wristband', merch: 'shirt shirts poster store shop' };   /* visitor r1 (on-site): everyday words lead to the list they mean */
+    var synHit = function (k) { var w = SYN[k]; if (!w || Q.length < 3) return false; w = ' ' + w + ' '; return w.indexOf(' ' + Q) >= 0 || (' ' + Q + ' ').indexOf(' ' + w.trim().split(' ')[0] + ' ') >= 0 || w.split(' ').some(function (x) { return x.length >= 3 && (' ' + Q + ' ').indexOf(' ' + x + ' ') >= 0; }); };
+    var am = Object.keys(AMN).filter(function (k) { return (k === 'stage' || amOf(k).length) && (!Q || fold(AMN[k]).indexOf(Q) >= 0 || fold(k).indexOf(Q) >= 0 || synHit(k)); });
+    var ACTS_ON = false;   /* Zale, Nov 29 21:50: no act results until the 2027 schedule exists (a past act led to a place card that never names it); they return as this year's sets */
+    var ac = ACTS_ON && Q.length >= 2 ? actIndex().filter(function (a) { return a.f.indexOf(Q) === 0 || a.f.indexOf(' ' + Q) >= 0; })   /* acts match from the start of a word, so 'eat' isn't Meatbodies */.sort(function (a, b) { return (a.f.indexOf(Q) - b.f.indexOf(Q)) || (b.y - a.y) || (a.n < b.n ? -1 : 1); }).slice(0, 8) : [];
+    var yrs = function (y) { return String(y).replace(/(\d)-(\d)/g, '$1 to $2'); }, od = Q.length >= 3 ? OLDN.filter(function (o) { return fold(o.n).indexOf(Q) >= 0; }).slice(0, 4) : [];   /* visitor r1: past stage names (Treeline, Mt Hood, Starlight) lead to the place on today's farm */
     var showF = !!Q || FT === 'farm', showH = !!Q || FT === 'hoods'; if (!showF) am = []; if (!showH) hs = [];
     var tb = $('.pkpl-ftabs', f); if (tb) tb.hidden = !!Q;   /* typing searches both lists, so the tabs step aside */
     var g = function (h, L, c) { return L.length ? (Q ? '<p class="pkpl-fg">' + h + '</p>' : '') + (c ? '<div class="pkpl-f2">' + L.join('') + '</div>' : L.join('')) : ''; };   /* c: two columns, so the lists fit on one phone screen */
     out.innerHTML =
       g('On the farm', am.map(function (k) { return '<button type="button" data-ft="m" data-fv="' + k + '"><i class="pkpl-fi">' + amGlyph(k) + '</i><span><b>' + AMN[k] + '</b><small>' + (k === 'stage' ? Object.keys(stageCount()).length : amOf(k).length) + ' on the farm</small></span></button>'; }), 1) +
       g('Neighborhoods', hs.slice(0, Q ? 6 : 20).map(function (k) { var h = D.hoods[k]; return '<button type="button" data-ft="h" data-fv="' + k + '"><img src="' + esc(emb(k)) + '" alt=""><span><b>' + esc(h.n) + '</b></span></button>'; }), 1) +
+      g('Past names', od.map(function (o) { var hn = D.hoods[o.h].n; return '<button type="button" data-ft="h" data-fv="' + o.h + '"><img src="' + esc(emb(o.h)) + '" alt=""><span><b>' + esc(o.n) + '</b><small>' + esc(o.same ? 'Now ' + hn + ' · ' + yrs(o.y) : yrs(o.y) + ' · near today\u2019s ' + hn) + '</small></span></button>'; })) +
       g('Acts', ac.map(function (a) { return '<button type="button" data-ft="a" data-fv="' + esc(a.n) + '"><img src="' + esc(emb(a.h)) + '" alt=""><span><b>' + esc(a.n) + '</b><small>' + esc(D.hoods[a.h].n + ' · Pickathon ' + a.y) + '</small></span></button>'; }));
-    if (!out.innerHTML) out.innerHTML = '<p class="pkpl-fnone">Nothing by that name yet.</p>';
+    if (!out.innerHTML) out.innerHTML = '<p class="pkpl-fnone">Nothing on the farm by that name.</p>';
   }
   var FROM = null;   /* the act a Find pick came from (shown on the sheet) */
 
@@ -657,7 +759,7 @@
   }
   function tm(s) { var m = String(s || '').match(/(\d\d):(\d\d)/); if (!m) return ''; var h = +m[1], ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m[2] !== '00' ? ':' + m[2] : '') + ' ' + ap; }
   var LBL = { music: 'Music', djs: 'DJ', family: 'Family', wellness: 'Wellness', comedy: 'Comedy', literary: 'Literary', curation: 'Curation', food: 'Food', craft: 'Craft' };
-  var TOP = { k: '', xp: '', day: '', all: false, i: 0, timer: 0 };
+  var TOP = { k: '', xp: '', day: '', all: false, i: 0, timer: 0 }, CI = 0;
   function drawTop() {
     var el = document.getElementById('pkpl-top'); if (!el) return;
     var t = top(), k = t.h, D = data(); if (!k || !D.hoods[k]) { el.innerHTML = ''; return; }
@@ -668,34 +770,35 @@
     var days = Object.keys(S).sort(), has = days.length > 0;
     if (TOP.k !== k) { TOP.k = k; TOP.all = false; TOP.i = 0; TOP.day = days[0] || ''; if (FROM && FROM.h !== k) FROM = null; }
     if (days.indexOf(TOP.day) < 0) TOP.day = days[0] || '';
-    var ph = XE ? xpPhotos(XE, k) : photos(k); if (!ph.length) ph = photos(k); var L = (XE && xpPlaces(XE).length > 1 && xpPlaces(XE).indexOf(k) >= 0) ? xpPlaces(XE) : ids(), j = L.indexOf(k), prev = L[(j - 1 + L.length) % L.length], next = L[(j + 1) % L.length], stepOK = !!(XE && L.length > 1 && L.length < ids().length && j >= 0);
-    var key = k + '|' + XE + '|' + (M && M.xp) + '|' + has + '|' + TOP.day + '|' + TOP.all + '|' + (FROM ? FROM.n : '') + '|' + wide();
+    var CS = CARDS ? cardSet(k, XE) : [], c0 = 0;   /* Zale, Nov 24: the place's photo is a swipe of Home's cards, starting with the experience you came from */
+    if (CS.length) { for (var ci = 0, n0 = 0; ci < CS.length; ci++) if (CS[ci].e === XE) { if (n0 === CI) { c0 = ci; break; } n0++; } }
+    var ph = CS.length ? CS.map(function (z) { return { i: z.c.i, p: z.c.p }; }) : XE ? xpPhotos(XE, k) : photos(k); if (!ph.length) ph = photos(k); var L = (XE && xpPlaces(XE).length > 1 && xpPlaces(XE).indexOf(k) >= 0) ? xpPlaces(XE) : ids(), j = L.indexOf(k), prev = L[(j - 1 + L.length) % L.length], next = L[(j + 1) % L.length], stepOK = !!(M && M.xp && XE && L.length > 1 && L.length < ids().length && j >= 0);
+    var key = k + '|' + XE + '|' + (M && M.xp) + '|' + has + '|' + TOP.day + '|' + TOP.all + '|' + (FROM ? FROM.n : '') + '|' + wide() + '|' + CI;
     if (el._key === key) return; el._key = key;
     var dayN = {}; (D.days || []).forEach(function (d) { dayN[d.id] = d.n; });
     var rows = has ? S[TOP.day] : [], showN = TOP.all ? rows.length : 3;
-    var html = (XH && M && wide() ? '<button type="button" class="pkpl-up" data-pk="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>Map' + (M.xp ? ' \u00b7 ' + esc(M.xp) : '') + '</button>' : '') +
-      (XH && wide() ? '<div class="pkpl-hxr" role="toolbar" aria-label="Experiences">' + XO.map(function (e) { return '<button type="button" data-pk="xprow" data-e="' + esc(e) + '" aria-pressed="' + (e === XE) + '">' + xpIcon(e) + '<span>' + esc(e) + '</span></button>'; }).join('') + '</div>' : '')   /* Zale, Nov 22: the experience row is the main navigation on every size, desktop neighborhood pages too */ + '<div class="pkpl-bar" role="button" tabindex="0" aria-expanded="true" aria-label="Show or hide ' + esc(h.n) + '"><i aria-hidden="true"></i>' + (stepOK ? '<button type="button" class="pkpl-bst l" data-pk="step" data-to="' + prev + '" aria-label="Previous: ' + esc(D.hoods[prev].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' : '') + '<span class="pkpl-bmid"><img class="pkpl-bi" src="' + esc(emb(k)) + '" alt=""><span class="pkpl-bn">' + esc(h.n) + (XE || stepOK ? '<em>' + esc([XE, stepOK ? (j + 1) + ' of ' + L.length : ''].filter(Boolean).join(' \u00b7 ')) + '</em>' : '') + '</span></span>' + (stepOK ? '<button type="button" class="pkpl-bst r" data-pk="step" data-to="' + next + '" aria-label="Next: ' + esc(D.hoods[next].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + '</div>' + '<div class="pkpl-sheet' + (has ? ' pkpl-has' : '') + '">' +
+    var html = (XH && M && wide() && !PANEL ? '<button type="button" class="pkpl-up" data-pk="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>The Farm' + ((TOP.xp || M.xp) ? ' \u00b7 ' + XN(TOP.xp || M.xp) : '') + '</button>' : '') +
+      (XH && wide() && !PANEL ? '<div class="pkpl-hxr" role="toolbar" aria-label="Experiences">' + XO.map(function (e) { return '<button type="button" data-pk="xprow" data-e="' + esc(e) + '" aria-pressed="' + (e === XE) + '">' + xpIcon(e) + '<span>' + XN(e) + '</span></button>'; }).join('') + '</div>' : '')   /* Zale, Nov 22: the experience row is the main navigation on every size, desktop neighborhood pages too */ + '<div class="pkpl-bar" role="button" tabindex="0" aria-expanded="true" aria-label="Show or hide ' + esc(h.n) + '"><i aria-hidden="true"></i>' + (stepOK ? '<button type="button" class="pkpl-bst l" data-pk="step" data-to="' + prev + '" aria-label="Previous: ' + esc(D.hoods[prev].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' : '') + '<span class="pkpl-bmid"><img class="pkpl-bi" src="' + esc(emb(k)) + '" alt=""><span class="pkpl-bn">' + esc(h.n) + '<em>' + esc(stepOK ? XN(XE) + ' \u00b7 ' + (j + 1) + ' of ' + L.length : ({ stage: 'Stage neighborhood', around: 'Hangout neighborhood', camp: 'Camping neighborhood' })[h.k || 'around']) + '</em>' + '</span></span>' + (stepOK ? '<button type="button" class="pkpl-bst r" data-pk="step" data-to="' + next + '" aria-label="Next: ' + esc(D.hoods[next].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + (!wide() || PANEL ? '<button type="button" class="pkpl-bx" data-pk="close" aria-label="Close ' + esc(h.n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') + '</div>' + (!wide() || PANEL ? '<div class="pkpl-acts2" role="group" aria-label="' + esc(h.n) + '">' + (whatHap(k, h) || has ? '<button type="button" class="pri" data-pk="q" data-to="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Schedule</span></button>' : '') + '<button type="button" data-pk="q" data-to="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Info</span></button><button type="button" disabled aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Save</span></button></div>' : '') + '<div class="pkpl-sheet' + (has ? ' pkpl-has' : '') + '">' +
       (wide() ? '<button type="button" class="pkpl-grab pkpl-dgrab" data-pk="dgrab" aria-label="Show or hide the experiences"><i></i></button>' : '<div class="pkpl-grab" aria-hidden="true"><i></i></div>') +
       '<div class="pkpl-hero" aria-roledescription="carousel" aria-label="' + esc(h.n) + ' photos">' +
-      ph.map(function (p, i) { return '<img src="' + esc(p.i) + '" alt="" style="object-position:' + esc(p.p) + '"' + (i === 0 ? '' : ' loading="lazy"') + ' draggable="false">'; }).join('') +
+      ph.map(function (p, i) { return '<img src="' + esc(p.i) + '" alt="" style="object-position:' + esc(p.p) + '"' + (i === c0 ? '' : ' loading="lazy"') + ' draggable="false">'; }).join('') + (CS.length ? '<button type="button" class="pkpl-cplay" data-pk="cplay" aria-label="Play"' + (CS[c0].c.v ? '' : ' hidden') + '></button>' : '') +
       '<div class="pkpl-shade" aria-hidden="true"></div>' +
       '<button type="button" class="pkpl-arr l" data-pk="step" data-to="' + prev + '" aria-label="Previous ' + esc(XE && XE !== 'Architecture' ? XE + ' place' : 'place') + ': ' + esc(D.hoods[prev].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' +
       '<button type="button" class="pkpl-arr r" data-pk="step" data-to="' + next + '" aria-label="Next ' + esc(XE && XE !== 'Architecture' ? XE + ' place' : 'place') + ': ' + esc(D.hoods[next].n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
-      (ph.length > 1 ? '<div class="pkpl-dots" role="group" aria-label="Photos">' + ph.map(function (p, i) { return '<button type="button" data-pk="dot" data-i="' + i + '" aria-label="Photo ' + (i + 1) + ' of ' + ph.length + '"' + (i === 0 ? ' aria-current="true"' : '') + '><i></i></button>'; }).join('') + '</div>' : '') +
-      '<div class="pkpl-hi">' + (XE && XE !== 'Architecture' ? '<p class="pkpl-kind pkpl-kx"><span class="pkpl-kci">' + xpIcon(XE) + '</span>' + esc(XE) + '</p>' : '<p class="pkpl-kind' + (XE ? ' pkpl-kx' : '') + '">' + (h.k === 'camp' ? esc(KIND[h.k] || '') : 'Architecture ' + (k === 'woods' ? 'in the Woods' : 'at ' + esc(h.n))) + '</p>') + '<div class="pkpl-nmrow"><img src="' + esc(emb(k)) + '" alt=""><h1>' + esc(h.n) + '</h1></div><p class="pkpl-tt">' + esc(XE ? xpLine(XE, k) : (h.t || '')) + '</p></div>' +
+      (ph.length > 1 ? '<button type="button" class="pkpl-parr l" data-pk="photo" data-d="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pkpl-parr r" data-pk="photo" data-d="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + (ph.length > 1 ? '<div class="pkpl-dots" aria-hidden="true" role="group" aria-label="' + (CS.length ? 'Things to do' : 'Photos') + '">' + ph.map(function (p, i) { return '<button type="button" tabindex="-1" data-pk="dot" data-i="' + i + '" aria-label="' + (CS.length ? esc(CS[i].c.t) + ', ' + (i + 1) + ' of ' + ph.length : 'Photo ' + (i + 1) + ' of ' + ph.length) + '"' + (i === c0 ? ' aria-current="true"' : '') + '><i></i></button>'; }).join('') + '</div>' : '') +
+      (CS.length ? '<div class="pkpl-hi pkpl-chi"><div class="pkpl-chw">' + cardHi(CS[c0]) + '</div><div class="pkpl-qr" role="group" aria-label="Jump to"><button type="button" class="pkpl-q" data-pk="q" data-to="soon" aria-label="Schedule at ' + esc(h.n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Schedule</span></button><button type="button" class="pkpl-q" data-pk="q" data-to="more"><span>More about ' + esc(h.n) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></div>' : '<div class="pkpl-hi">' + (XE && XE !== 'Architecture' ? '<p class="pkpl-kind pkpl-kx"><span class="pkpl-kci">' + xpIcon(XE) + '</span>' + esc(XE) + '</p>' : '<p class="pkpl-kind' + (XE ? ' pkpl-kx' : '') + '">' + (h.k === 'camp' ? esc(KIND[h.k] || '') : 'Architecture ' + (k === 'woods' ? 'in the Woods' : 'at ' + esc(h.n))) + '</p>') + '<div class="pkpl-nmrow"><img src="' + esc(emb(k)) + '" alt=""><h1>' + esc(h.n) + '</h1></div><p class="pkpl-tt">' + esc(XE ? xpLine(XE, k) : (h.t || '')) + '</p></div>') +
       '</div>' +
-      (XE && L.length > 1 && L.length < ids().length ? '<nav class="pkpl-stepl" aria-label="' + esc(XE) + ' places"><button type="button" data-pk="step" data-to="' + prev + '">\u2039 ' + esc(D.hoods[prev].n) + '</button><span>' + (j + 1) + ' of ' + L.length + '</span><button type="button" data-pk="step" data-to="' + next + '">' + esc(D.hoods[next].n) + ' \u203a</button></nav>' : '') +   /* Nov 22: walk this experience's places without the map */
+      (XE && L.length > 1 && L.length < ids().length ? '<nav class="pkpl-stepl" aria-label="' + (XE === 'Architecture' ? 'Architecture' : esc(XE)) + ' places"><button type="button" data-pk="step" data-to="' + prev + '">\u2039 ' + esc(D.hoods[prev].n) + '</button><span>' + (j + 1) + ' of ' + L.length + '</span><button type="button" data-pk="step" data-to="' + next + '">' + esc(D.hoods[next].n) + ' \u203a</button></nav>' : '') +   /* Nov 22: walk this experience's places without the map */
       (FROM ? '<p class="pkpl-from">' + esc(FROM.n) + ' played ' + esc(h.n) + ' at Pickathon ' + FROM.y + '</p>' : '') +
       (has ? '<section class="pkpl-sc" aria-label="Schedule at ' + esc(h.n) + '"><div class="pkpl-days" role="group" aria-label="Day">' + days.map(function (d) { return '<button type="button" class="pk-cta sec pkpl-chip" data-pk="day" data-d="' + d + '"' + (d === TOP.day ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(dayN[d] || d.slice(5)) + '</button>'; }).join('') + '</div>' +
         '<ol class="pkpl-sets">' + rows.slice(0, showN).map(function (s) { var A = (D.artists || {})[s.a] || {}; return '<li><span class="pkpl-st">' + tm(s.s) + '</span><span class="pkpl-sa"><b>' + esc(A.n || s.a) + '</b><small>' + esc(LBL[s.l] || '') + '</small></span></li>'; }).join('') + '</ol>' +
         (rows.length > 3 ? '<button type="button" class="pk-cta sec pkpl-whole" data-pk="whole" aria-expanded="' + TOP.all + '">' + (TOP.all ? 'Show less' : 'Whole day at ' + esc(h.n)) + '</button>' : '') + '</section>' : '') +
-      whatIs(h, has) +   /* Zale, Nov 22 (mission review): lead with what the place is now */
-      soon(k, XE, h, has) + vids(k, XE) +
-      alsoAt(k, XE, h) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>' +   /* the last build is history, next to who built it */
+      (CS.length ? (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + xpAbout(k, XE, h) + whatIs(h, has) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>' + vids(k, XE)   /* Zale, Nov 24 10:24-10:40: your visit first (2027 schedule, what's here, what this experience is like here), then about the place, then the story one level down (this year's build, who built it, past years); the swipe already shows everything here, so no Also at */
+        : whatIs(h, has) + (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + vids(k, XE) + alsoAt(k, XE, h) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>') + (!wide() || PANEL ? nearby(k) : '') +   /* the last build is history, next to who built it */
       '</div>';
     setTimeout(railArrows, 400);
-    el.innerHTML = html; (function () { var tt = $('.pkpl-hi .pkpl-tt', el), a1 = $('.pkpl-what .pkpl-ab1', el) || $('.pkpl-yr .pkpl-ab1', el); if (tt && a1 && tt.textContent.trim() === a1.textContent.trim()) a1.remove(); })();   /* never the same line twice (Architecture shows the hook on the photo) */ var cr9 = $('.pkpl-cred', el), cw9 = $('.pkpl-credw', el); if (cr9 && cw9) cw9.appendChild(cr9);   /* Nov 22 review: who built it comes after what's here */
-    TOP.i = 0; heroArm(el); document.body.classList.toggle('pkpl-xpup', !!$('.pkpl-up', el));   /* our link up replaces the app's Back to map */
+    el._cs = CS.length ? CS : null; el._c0 = c0; CI = 0; el.innerHTML = html; (function () { var tt = $('.pkpl-hi .pkpl-tt', el), a1 = $('.pkpl-what .pkpl-ab1', el) || $('.pkpl-yr .pkpl-ab1', el); if (tt && a1 && tt.textContent.trim() === a1.textContent.trim()) a1.remove(); })();   /* never the same line twice (Architecture shows the hook on the photo) */ var cr9 = $('.pkpl-cred', el), cw9 = $('.pkpl-credw', el); if (cr9 && cw9) cw9.appendChild(cr9);   /* Nov 22 review: who built it comes after what's here */
+    TOP.i = c0; heroArm(el); document.body.classList.toggle('pkpl-xpup', !!$('.pkpl-up', el));   /* our link up replaces the app's Back to map */
   }
   var VN = { woods: ['Woods', 'Woods Stage'], cherryhill: ['Cherry Hill'], grove: ['Grove'], windmill: ['Windmill'], paddock: ['Paddock'], galaxy: ['Galaxy Barn'], lucky: ['Lucky Barn'], curation: ['Curation'], farmhouse: ['Farmhouse'] };
   var MAG = null;
@@ -721,7 +824,7 @@
   function vidU(v) { return v.vm ? 'https://vimeo.com/' + v.vm + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + v.id; }
   function vids(k, XE) {   /* "Watch at <place>": five as a playlist, then a door to all of them */
     var P = vidPool(k, XE || 'Music'); if (!P.L.length) return '';
-    var key = k + '|' + P.x, L = VPK[key] || (VPK[key] = vidPick(P.L, 5)), h = data().hoods[k], nm = h.n;
+    var inCards = {}; cardSet(k, XE).forEach(function (z) { var v = z.c && z.c.v; if (v) inCards[(v.id || v.vm || v) + ''] = 1; }); var key = k + '|' + P.x, L = VPK[key] || (VPK[key] = vidPick(P.L.filter(function (v) { return !inCards[(v.id || v.vm) + '']; }), 5)),   /* Nov 28 (Zale): the videos below never repeat the ones already in the cards above */ h = data().hoods[k], nm = h.n;
     var lab = M0W.vidHead ? M0W.vidHead.replace('{place}', nm) : P.x === 'Music' ? 'Watch at ' + nm : 'Watch ' + P.x.toLowerCase() + ' at ' + nm;   /* Copy owns the heading (xpWords.map.vidHead) */
     return '<section class="pkpl-vids" aria-label="' + esc(lab) + '"><h2 class="pkpl-vh">' + esc(lab) + '</h2><div class="pkpl-vr">' + L.map(function (v, i) {
       var th = v.th || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg');
@@ -738,20 +841,46 @@
   function yearIs(h) {   /* this year's story leads (Zale, Nov 19): kicker, headline, a few lines, Read more */
     var by = h.by || {}, y = Object.keys(by).sort().pop(), st = y && by[y]; if (!st || !st.t) return '';
     var bw = BYW && hkey(h) && BYW[hkey(h)] && BYW[hkey(h)][y], sd = (data().hoods[hkey(h)] || {}).by && bw ? bw : st.d; var tx = Array.isArray(sd) ? sd.join(' ') : (sd || '');
-    return '<section class="pkpl-yr"><p class="pkpl-sk">' + esc(kick(y)) + '</p><h2>' + esc(st.t) + '</h2>' + (tx ? '<div class="pkpl-more"><p>' + esc(tx) + '</p><button type="button" class="pkpl-rm" data-pk="rm" aria-expanded="false">Keep reading</button></div>' : '') + '</section>';
+    return '<section class="pkpl-yr"><p class="pkpl-sk">' + esc(kick(y)) + '</p><h2>' + esc(st.t) + '</h2>' + (tx ? '<div class="pkpl-more"><p>' + esc(tx) + '</p><button type="button" class="pkpl-rm" data-pk="rm" aria-expanded="false">Keep reading</button></div>' : '') + (CARDS && CARDS._w && CARDS._w.wonders_2027 ? '<p class="pkpl-w27">' + esc(CARDS._w.wonders_2027) + '</p>' : '') + '</section>';
   }
+  function xpAbout(k, XE, h) { var t = ((CARDS || {})._about || {})[XE]; t = t && (t[k] || t.all); if (!t) return ''; var L = XE === 'Architecture' ? 'Architecture' : XE;   /* Copy Review's block on what this experience is like here, from Pickathon's own stories (row design_neighborhoods-48) */
+    return '<section class="pkpl-xa"><p class="pkpl-sk">' + esc(L + ' at ' + h.n) + '</p>' + (t.length < 300 ? '<p class="pkpl-wt">' + esc(t) + '</p>' : '<div class="pkpl-more"><p>' + esc(t) + '</p><button type="button" class="pkpl-rm" data-pk="rm" aria-expanded="false">Keep reading</button></div>') + '</section>'; }
   function whatIs(h, has) { var t = ddOf(h) || (Array.isArray(h.d) ? h.d.join(' ') : (h.d || '')), hk = has ? '' : (hookOf(h) || ''); if (!t && !hk) return '';
     var body = !t ? '' : t.length < 260 ? '<p class="pkpl-wt">' + esc(t) + '</p>' : '<div class="pkpl-more"><p>' + esc(t) + '</p><button type="button" class="pkpl-rm" data-pk="rm" aria-expanded="false">Keep reading</button></div>';   /* a short description shows whole */
     return '<div class="pkpl-what"><p class="pkpl-sk">' + esc((M0W.aboutKicker || 'About {place}').replace('{place}', h.n)) + '</p>' + (hk ? '<p class="pkpl-ab1">' + esc(hk) + '</p>' : '') + body + '</div>'; }
+  var NB = [], STH = null;   /* places hopped through Nearby, for the X */
+  function whatHap(k, h) {   /* Zale, Nov 28 11:37: before the 2027 lineup, no past lineups: the shape of a day here, read from the last posted schedule, naming no acts */
+    var D = data(), A0 = Array.isArray(D.sets) ? D.sets : Object.keys(D.sets || {}).map(function (q) { return D.sets[q]; }), STH = STH || {}; var stOf = function (st) { if (STH[st] != null) return STH[st]; var sd = (D.stages || {})[st] || (Array.isArray(D.stages) ? D.stages.filter(function (z) { return z.id === st; })[0] : null), hk = sd && (sd.h || sd.hood); if (!hk) { var f = String(st).replace(/-/g, ''); hk = ids().filter(function (q) { return f === q || f.indexOf(q) === 0; })[0] || ''; } STH[st] = hk; return hk; }, S = A0.filter(function (x) { return x && x.s && (x.st === k || stOf(x.st) === k); });   /* stage ids (cherry-hill, lucky-barn, coyote-stage) belong to their neighborhood */
+    if (!S.length) return '';
+    var yr = S.reduce(function (m, x) { var y = x.s.slice(0, 4); return y > m ? y : m; }, '0'); S = S.filter(function (x) { return x.s.slice(0, 4) === yr; });
+    var hr = function (s) { var t = s.slice(11, 16).split(':'), v = +t[0] + (+t[1]) / 60; return v < 5 ? v + 24 : v; };
+    var W = M0W.whatWords || { music: 'bands', djs: 'DJ sets', wellness: 'runs, hikes and classes', literary: 'readings', comedy: 'comedy', family: 'kids’ programs', craft: 'workshops', food: 'food', art: 'art', curation: 'long-table dinners', drinks: 'drinks' };
+    var LB = { music: 'Music', djs: 'DJs', wellness: 'Wellness', literary: 'Literary', comedy: 'Comedy', family: 'Family', craft: 'Craft', food: 'Food', art: 'Art', curation: 'Curation', drinks: 'Drinks' };
+    var dayN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var dayTxt = function (L) { var ds = []; L.forEach(function (x) { var d = new Date(x.s.slice(0, 10) + 'T12:00:00').getDay(); if (x.s.slice(11, 13) < '05') d = (d + 6) % 7; if (ds.indexOf(d) < 0) ds.push(d); }); ds.sort(function (a, b) { return ((a + 3) % 7) - ((b + 3) % 7); }); return ds.length >= 3 ? dayN[ds[0]] + ' to ' + dayN[ds[ds.length - 1]] : ds.map(function (d) { return dayN[d]; }).join(' and '); };
+    var t12 = function (v) { v = v % 24; var H = Math.floor(v), m = Math.round((v - H) * 60), ap = H < 12 ? 'AM' : 'PM'; H = H % 12 || 12; return H + (m ? ':' + (m < 10 ? '0' : '') + m : '') + ' ' + ap; };
+    var kinds = []; S.forEach(function (x) { if (kinds.indexOf(x.l) < 0) kinds.push(x.l); });
+    var rowsH = [['Early', 0, 10], ['Midday', 10, 18], ['Night', 18, 30]].map(function (b) { var L = S.filter(function (x) { var v = hr(x.s); return v >= b[1] && v < b[2]; }); if (!L.length) return ''; var ks = []; L.forEach(function (x) { if (ks.indexOf(x.l) < 0) ks.push(x.l); }); var ws = ks.map(function (q) { return W[q] || q; }), line = ws.some(function (w) { return w.indexOf(',') >= 0; }) ? ws.join(' · ') : ws.length < 2 ? (ws[0] || '') : ws.slice(0, -1).join(', ') + ' and ' + ws[ws.length - 1];   /* visitor r1: kinds join as items, so 'runs, hikes and classes' stays whole */ line = line.charAt(0).toUpperCase() + line.slice(1); var lo = Math.min.apply(null, L.map(function (x) { return hr(x.s); })), hi = Math.max.apply(null, L.map(function (x) { return x.e ? hr(x.e) : hr(x.s) + 1; })); return { k: b[0], line: line, L: L }; }).filter(Boolean);
+    var MR = []; rowsH.forEach(function (r) { var p = MR[MR.length - 1]; if (p && p.line === r.line) { p.k2 = r.k; p.L = p.L.concat(r.L); } else MR.push({ k: r.k, line: r.line, L: r.L }); });   /* visitor r1: day parts that read the same become one row, so a line never repeats */
+    rowsH = MR.map(function (r) { var L = r.L, lo = Math.min.apply(null, L.map(function (x) { return hr(x.s); })), hi = Math.max.apply(null, L.map(function (x) { return x.e ? hr(x.e) : hr(x.s) + 1; })), lab = !r.k2 ? r.k : (r.k === 'Early' && r.k2 === 'Night' ? 'All day' : r.k + ' to ' + r.k2.toLowerCase()); return '<div class="pkpl-wh"><span class="pkpl-whk">' + lab + '</span><p>' + esc(r.line) + '<small>' + esc(dayTxt(L) + ', ' + t12(lo) + ' to ' + t12(hi)) + '</small></p></div>'; }).join('');
+    return '<section class="pkpl-soon pkpl-whs" aria-label="What happens at ' + esc(h.n) + '"><p class="pkpl-sk">What happens at ' + esc(h.n) + '</p><h2>' + esc(M0W.dates || 'Thursday to Sunday, August 5 to 8') + '</h2><div class="pkpl-whc">' + kinds.map(function (q) { return '<span>' + esc(LB[q] || q) + '</span>'; }).join('') + '</div>' + rowsH + '<p class="pkpl-whn">' + esc(M0W.whatNote || 'Acts and times come with the 2027 lineup.') + '</p></section>';
+  }
+  function nearby(k) {   /* Zale, Nov 28: the closest neighborhoods, one tap to hop over (the X brings you back) */
+    var b0 = box(k), cx = (b0[0] + b0[2]) / 2, cy = (b0[1] + b0[3]) / 2;
+    var L = ids().filter(function (q) { return q !== k; }).map(function (q) { var b = box(q); return [q, Math.hypot((b[0] + b[2]) / 2 - cx, (b[1] + b[3]) / 2 - cy)]; }).sort(function (a, b) { return a[1] - b[1]; }).slice(0, 4);
+    return '<section class="pkpl-near" aria-label="Nearby"><p class="pkpl-sk">Nearby</p><div>' + L.map(function (z) { return '<button type="button" data-pk="near" data-to="' + z[0] + '"><img src="' + esc(emb(z[0])) + '" alt=""><span>' + esc(data().hoods[z[0]].n) + '</span></button>'; }).join('') + '</div></section>';
+  }
   function soon(k, XE, h, has) {
     if (has) return '';   /* the real schedule is showing: it is the 2027 card */   /* the 2027 schedule, summarized until it posts (Zale, Nov 19: more useful than every past year) */
     var HP = (data().hoodProg || {})[k], kinds = HP ? (HP.kinds || []).map(function (g) { return g[0]; }).filter(function (n) { return !/^(more|showcases)/i.test(n); }) : [];
     var lc = function (x) { return x.charAt(0).toLowerCase() + x.slice(1); }, what;
+    var XW = { Music: 'music', DJs: 'DJ sets', Comedy: 'comedy', Literary: 'readings', Food: 'food', Drinks: 'drinks', Family: 'family fun', Wellness: 'wellness', Craft: 'craft', Art: 'art', Camping: 'camping' };
+    if (!kinds.length) kinds = xpAt(k).filter(function (e) { return XW[e]; }).map(function (e) { return XW[e]; });   /* hoodProg dropped from the data (row -45): name what this place has from the same lists the experience panels use */
     var musicy = /legends|discoveries/i.test(kinds.join(' '));
     if (XE === 'Music') what = 'music from legends, discoveries and deep cuts';
     else if (XE && XE !== 'Architecture' && (musicy || !kinds.length)) what = ({ DJs: 'DJ sets', Comedy: 'comedy', Literary: 'readings and storytelling', Food: 'food and drink', Drinks: 'drinks' })[XE] || lc(XE);
     else if (musicy) what = 'music from legends, discoveries and deep cuts';
-    else what = kinds.slice(0, 4).map(lc).join(', ').replace(/, ([^,]*)$/, ' and $1') || (XE ? lc(XE) : 'programming');
+    else what = kinds.slice(0, 4).map(function (x) { return /^[A-Z]{2}/.test(x) ? x : lc(x); }).join(', ').replace(/, ([^,]*)$/, ' and $1') || (XE && XE !== 'Architecture' ? lc(XE) : 'programming');   /* Nov 24 panel test: never print the data key 'Architecture' to visitors */
     var am = (MI || []).filter(function (z) { return z[3] === k; }).map(function (z) { return z[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i && x !== 'tent' && x !== 'gear'; });
     return '<section class="pkpl-soon" aria-label="2027 at ' + esc(h.n) + '"><p class="pkpl-sk">Schedule</p><h2>2027 at ' + esc(h.n) + '</h2><p>' + esc(M0W.soonLine ? M0W.soonLine.replace('{What}', what.charAt(0).toUpperCase() + what.slice(1)).replace('{place}', h.n) : 'Four days of ' + what + ' at ' + h.n + ', Thursday to Sunday, August 5 to 8. The full schedule posts with the 2027 lineup.') + '</p>' +
       (am.length ? '<div class="pkpl-sam">' + am.map(function (x) { return '<span><i class="pkpl-fi">' + amGlyph(x) + '</i>' + esc(AMN[x] || x) + '</span>'; }).join('') + '</div>' : '') + '</section>';
@@ -759,30 +888,51 @@
   function alsoAt(k, XE, h) {   /* one tile per other experience at this place */
     if (!XE) return ''; var O = xpAt(k).filter(function (e) { return e !== XE; }); if (!O.length) return '';
     return '<section class="pkpl-also" aria-label="Also at ' + esc(h.n) + '"><h2>Also at ' + esc(h.n) + '</h2><div class="pkpl-at">' + O.map(function (e) {
-      return '<button type="button" class="pkpl-ax pkpl-axc" data-pk="xp" data-e="' + esc(e) + '">' + xpIcon(e) + '<b>' + esc(e) + '</b></button>'; }).join('') + '</div></section>';   /* Nov 22: a side note in small chips, same look as the row */
+      return '<button type="button" class="pkpl-ax pkpl-axc" data-pk="xp" data-e="' + esc(e) + '">' + xpIcon(e) + '<b>' + XN(e) + '</b></button>'; }).join('') + '</div></section>';   /* Nov 22: a side note in small chips, same look as the row */
   }
+  function ringPlace(hero) { var pb = hero && $('.pkpl-cplay', hero), w = hero && ($('.pkpl-chi', hero) || $('.pkpl-chw', hero)); if (!pb) return; if (hero._tightFor !== TOP.i) { hero._tightFor = TOP.i; hero.classList.remove('pkpl-tight'); } pb.style.removeProperty('top'); pb.style.removeProperty('margin-top'); if (pb.hidden || !w) return; if (!wide() && !hero.classList.contains('pkpl-tight')) hero.classList.add('pkpl-tight');   /* Zale, Nov 29 21:20 (faces win): on phones a video card keeps the button centered and shows the act's name and year without the story line */   /* Zale, Nov 28 15:04: the play button sits in the true center of the photo; final round: never on the caption's words */
+    requestAnimationFrame(function () { var H = hero.getBoundingClientRect(), C = w.getBoundingClientRect(), P = pb.getBoundingClientRect(); if (!H.height || !P.height) return; var capTop = C.top - H.top, half = P.height / 2, ctr = P.top - H.top + half; if (ctr + half + 16 <= capTop) return; if (capTop - 16 < P.height + 8 && !hero.classList.contains('pkpl-tight')) { hero.classList.add('pkpl-tight'); ringPlace(hero); return; }   /* no room above the words: the story line steps aside for this card so the button never sits on a word */
+      pb.style.setProperty('margin-top', (-half) + 'px', 'important'); pb.style.setProperty('top', Math.max(half + 8, Math.round(capTop - 16 - half)) + 'px', 'important'); }); }
+  function cardHi(z) { var c = z.c, k = top().h, H = (data().hoods || {})[k]; return '<p class="pkpl-ck">' + (H ? '<span class="pkpl-cpl"><img src="' + esc(emb(k)) + '" alt="">' + esc(H.n) + '</span><span class="pkpl-cdot" aria-hidden="true">\u00b7</span>' : '') + '<span class="pkpl-cxp">' + xpIcon(z.e) + XN(z.e) + '</span></p><h2 class="pkpl-ct">' + esc(c.t) + (c.y ? '<span class="pkpl-cy">' + esc(c.y) + '</span>' : '') + '</h2>' + (c.b ? '<p class="pkpl-cb">' + esc(c.b) + '</p>' : ''); }
   function heroArm(el) {
-    clearTimeout(TOP.timer); var hero = $('.pkpl-hero', el); if (!hero) return;
+    clearTimeout(TOP.timer); var hero = $('.pkpl-hero', el); if (!hero) return; hero._cs = el._cs || null; if (hero._cs) { TOP.i = el._c0 || 0; ringPlace(hero); setTimeout(function () { ringPlace(hero); }, 300); var f0 = $$('img', hero).filter(function (x) { return x.parentNode === hero; })[TOP.i]; if (f0) heroReady(f0).then(function (ok) { if (ok && f0.isConnected) { f0.classList.add('top'); requestAnimationFrame(function () { f0.classList.add('on'); }); } }); if (hero._cs.length < 2 || calm()) { cxRun(hero); return; } hero._loop = function step() { clearTimeout(TOP.timer); TOP.timer = setTimeout(function () { if (!hero.isConnected) return; if (document.hidden || hero._hold || hero.matches(':hover') || hero.contains(document.activeElement)) { step(); return; } heroShow(hero, (TOP.i + 1) % hero._cs.length); step(); }, HERO_MS); }; hero._loop(); return; }   /* Zale, Nov 28 14:03: the cards turn by themselves (every 6.5 s, 1.5 s crossfade, words travel with the photo); one-card places rotate extra photos of that moment instead */   /* cards never turn by themselves (Zale, Nov 24: like Home's picker); swipe, dots or arrows */
     var imgs = $$('img:not(.pkpl-nmrow img)', hero).filter(function (x) { return x.parentNode === hero; }); if (imgs.length > 1) heroReady(imgs[1]);
     if (imgs[0]) heroReady(imgs[0]).then(function (ok) { var f = imgs[0]; if (!ok || !f.isConnected || f.classList.contains('on') || TOP.i !== 0) return; requestAnimationFrame(function () { f.classList.add('top'); requestAnimationFrame(function () { f.classList.add('on'); }); }); });   /* the first photo fades in once it has decoded, never pops in over the dark frame (Zale, Nov 20) */
     if (imgs.length < 2 || calm()) return;
-    (function step() { TOP.timer = setTimeout(function () { if (!hero.isConnected) return; if (document.hidden) { step(); return; } heroShow(hero, (TOP.i + 1) % imgs.length); step(); }, HERO_MS); })();   /* the photo rotation itself, not layout */
+    (hero._loop = function step() { clearTimeout(TOP.timer); TOP.timer = setTimeout(function () { if (!hero.isConnected) return; if (document.hidden || hero.matches(':hover') || hero.contains(document.activeElement)) { step(); return; } heroShow(hero, (TOP.i + 1) % imgs.length); step(); }, HERO_MS); })();   /* the photo rotation itself, not layout */
+  }
+  function cxStop(hero) { clearTimeout(hero._cxt); hero._cxk = 0; var w = $('.pkpl-cx', hero); if (w) w.innerHTML = ''; }
+  function cxRun(hero) {   /* Zale, Nov 25 ("photos now, Copy's cards later"): while a card is on screen, a few more photos of the same experience at the same place fade in under its words. The words stay; swiping still moves to the next card. Never with reduced motion, never under a clip */
+    cxStop(hero); var z = hero._cs && hero._cs[TOP.i]; if (!z || z.c.v || !z.c.x || !z.c.x.length || calm()) return;
+    var L = [[z.c.i, z.c.p]].concat(z.c.x), i0 = TOP.i, tk = hero._tok;
+    (function step() { hero._cxt = setTimeout(function () {
+      if (!hero.isConnected || TOP.i !== i0 || hero._tok !== tk) return; if (document.hidden || hero.matches(':hover') || hero.contains(document.activeElement)) { step(); return; }
+      hero._cxk = (hero._cxk + 1) % L.length; var w = $('.pkpl-cx', hero);
+      if (!w) { w = document.createElement('div'); w.className = 'pkpl-cx'; w.setAttribute('aria-hidden', 'true'); hero.insertBefore(w, $('.pkpl-shade', hero)); }
+      if (hero._cxk === 0) { $$('img', w).forEach(function (x) { x.classList.remove('on'); }); setTimeout(function () { if (hero._cxk === 0) w.innerHTML = ''; }, HERO_FADE + 60); step(); return; }
+      var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.src = L[hero._cxk][0]; im.style.objectPosition = L[hero._cxk][1]; w.appendChild(im);
+      heroReady(im).then(function (ok) { if (!im.isConnected) return; if (!ok) { im.remove(); step(); return; } requestAnimationFrame(function () { im.classList.add('on'); setTimeout(function () { $$('img', w).forEach(function (x) { if (x !== im) x.remove(); }); }, HERO_FADE + 60); step(); }); });
+    }, HERO_MS); })();
   }
   function heroReady(im) {   /* the next photo is loaded and decoded before it fades in, so a fade never shows a blank */
     try { im.loading = 'eager'; } catch (x) {}
     var ld = (im.complete && im.naturalWidth) ? Promise.resolve(true) : new Promise(function (r) { var t = setTimeout(function () { r(false); }, 8000); im.addEventListener('load', function () { clearTimeout(t); r(true); }, { once: true }); im.addEventListener('error', function () { clearTimeout(t); r(false); }, { once: true }); });
     return ld.then(function (ok) { return ok && im.decode ? im.decode().then(function () { return true; }, function () { return true; }) : ok; });
   }
+  document.addEventListener('pointerdown', function (e) { var h = e.target && e.target.closest && e.target.closest('#pkpl-top .pkpl-hero'); if (!h || h._held) return; h._held = 1; clearTimeout(TOP.timer); h._loop = function () { clearTimeout(TOP.timer); }; }, true);   /* visitor r1 (low vision): once the visitor touches the photo it stops turning, so its caption can be read at any pace; the arrows still step */
+  document.addEventListener('mouseout', function (e) { var h = e.target && e.target.closest && e.target.closest('#pkpl-top .pkpl-hero'); if (h && !h.contains(e.relatedTarget) && h._loop) h._loop(); }, true);   /* r7: leaving the photo starts a full 6.5 s before the next turn */
+  document.addEventListener('focusout', function (e) { var h = e.target && e.target.closest && e.target.closest('#pkpl-top .pkpl-hero'); if (h && !h.contains(e.relatedTarget) && h._loop) h._loop(); }, true);
   function heroShow(hero, i) {   /* Zale, Nov 19: a true crossfade. The new photo fades in on top; the one under it stays fully visible until the fade ends, then drops out unseen. No dark dip between photos */
     var imgs = $$('img', hero).filter(function (x) { return x.parentNode === hero; }); var nx = imgs[i]; if (!nx) return;
-    var tok = (hero._tok = (hero._tok || 0) + 1); TOP.i = i;
+    var tok = (hero._tok = (hero._tok || 0) + 1); TOP.i = i; cxStop(hero);
+    if (hero._cs && hero._cs[i]) { var hi = $('.pkpl-chw', hero), pb = $('.pkpl-cplay', hero); if (hi) { clearTimeout(hi._ft); hi.classList.add('pkpl-wfade'); hi._ft = setTimeout(function () { if (tok !== hero._tok) return; hi.innerHTML = cardHi(hero._cs[i]); ringPlace(hero); hi.classList.remove('pkpl-wfade'); }, calm() ? 0 : 450); } if (pb) pb.hidden = !hero._cs[i].c.v; ringPlace(hero); }   /* the card's words travel with its photo */
     $$('.pkpl-dots button', hero).forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     heroReady(nx).then(function (ok) {
       if (tok !== hero._tok || !hero.isConnected) return;
       if (!ok) return;
       imgs.forEach(function (x) { x.classList.remove('top'); });
       nx.classList.add('top'); requestAnimationFrame(function () { nx.classList.add('on'); });
-      clearTimeout(hero._xt); hero._xt = setTimeout(function () { if (tok !== hero._tok) return; imgs.forEach(function (x) { if (x !== nx && x.classList.contains('on')) { x.classList.add('cut'); x.classList.remove('on'); void x.offsetWidth; x.classList.remove('cut'); } }); var nn = imgs[(i + 1) % imgs.length]; if (nn) heroReady(nn); }, HERO_FADE + 60);
+      clearTimeout(hero._xt); hero._xt = setTimeout(function () { if (tok !== hero._tok) return; cxRun(hero); imgs.forEach(function (x) { if (x !== nx && x.classList.contains('on')) { x.classList.add('cut'); x.classList.remove('on'); void x.offsetWidth; x.classList.remove('cut'); } }); var nn = imgs[(i + 1) % imgs.length]; if (nn) heroReady(nn); }, HERO_FADE + 60);
     });
   }
   /* phone and portrait tablet: the sheet. Its scroll is the phone scroller: the space above it is see-through, so dragging the sheet down shows the map and dragging it up opens the page */
@@ -795,11 +945,11 @@
   }
   var lastHood = '';
   function xbVar() { if (!M || wide()) return; var x = $('.pkpl-xb', M.el); if (x && x.offsetHeight) document.documentElement.style.setProperty('--pkpl-xbh', (x.offsetHeight + 5) + 'px'); }   /* tablet: the row can be two lines on a neighborhood page */
-  function hhVar() { var hd = document.querySelector('#root header'); if (hd && wide()) document.documentElement.style.setProperty('--pkpl-hh', hd.offsetHeight + 'px'); }
+  function hhVar() { var hd = document.querySelector('#root header'); if (!hd || !wide()) return; var t = document.getElementById('pkpl-top'), sc = t && t.parentElement, inner = sc && sc !== document.body && /(auto|scroll)/.test(getComputedStyle(sc).overflowY); document.documentElement.style.setProperty('--pkpl-hh', (inner ? 0 : hd.offsetHeight) + 'px'); }   /* Nov 24 panel test: in the app shell (1024 and tablets) the page scrolls inside a box that already starts under the header, so the sticky back link sits at its top, not a header height lower */
   function settleSheet() { xbVar(); setTimeout(xbVar, 300); hhVar();   /* a new place opens with the sheet at about 60% (55% on portrait tablet) */
     var t = top(); if (t.r !== 'hood' || wide()) { lastHood = t.r === 'hood' ? t.h : ''; return; }
-    if (lastHood === t.h) return; lastHood = t.h;
-    var sc0 = scroller(); if (sc0) sc0.scrollTop = 0; var kf = KEEPFOLD; KEEPFOLD = false; setFold(kf); return;   /* Zale, Nov 22: stepping from the folded bar stays folded */   /* the card is pinned on phone; the page never scrolls to place it */
+    if (lastHood === t.h) return; var prevHood = lastHood; lastHood = t.h;
+    var sc0 = scroller(); if (sc0) sc0.scrollTop = 0; var kf = KEEPFOLD; KEEPFOLD = false; var raised = RAISE; RAISE = false; var keepFold = prevHood ? (raised ? false : SHEETFOLD) : false, keepY = prevHood && !raised ? SHEETY : 0; setFold(keepFold); if (prevHood && !keepFold && keepY < 0) { var ce1 = cardEl(); if (ce1) { ce1.classList.add('pkpl-anim'); setY(ce1, keepY); SHEETY = keepY; } } return;   /* Zale, Nov 25: the sheet is the visitor's to control. Picking another neighborhood (a tap on the map, the arrows) keeps it folded or open exactly as they left it; it only opens by itself when you first arrive from the map list */   /* Zale, Nov 22: stepping from the folded bar stays folded */   /* the card is pinned on phone; the page never scrolls to place it */
     var sc = scroller(), sp = document.getElementById('pkpl-sp'); if (!sc || !sp) return;
     var set = function () { if (!sp.isConnected) return; var vh = sc.clientHeight, f = window.innerWidth >= 700 ? 0.55 : 0.6; sc.scrollTop = Math.max(0, sp.offsetTop + sp.offsetHeight - Math.round(vh * (1 - f))); };
     var touched = false, mv = function () { touched = true; };
@@ -817,17 +967,28 @@
     document.body.classList.toggle('pkpl-hood', !!isle && t.r === 'hood');
     if (isle && t.r === 'hood' && M) { var xr7 = $('.pkpl-xb', M.el); if (xr7) xr7.style.bottom = ''; }   /* the map sheet lifts the row; on a neighborhood page it goes back to just above the nav */
     document.body.classList.toggle('pkpl-wide', !!isle && wide());
+    document.body.classList.toggle('pkpl-panel', !!isle && wide() && PANEL); if (PANEL) document.documentElement.style.setProperty('--pkpl-pw', lw() + 'px');
+    document.body.classList.toggle('pkpl-touch', !!isle && wide() && PANEL && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches));   /* Nov 28: a sideways tablet gets the phone's round buttons, no header or tabs */
     if (!isle) { lastHood = ''; return; }
     if (!data()) return;
     if (!M) makeMap();
+    if (landedOnFarm() && !M._wel) { M._wel = 1; var D0 = data() || {}, XW = (D0.xpWords && D0.xpWords.home) || {}, t0 = top(), hn0 = t0.r === 'hood' && D0.hoods && D0.hoods[t0.h] ? D0.hoods[t0.h].n : '';
+      var wl = document.createElement('section'); wl.className = 'pkpl-welcome'; wl.setAttribute('aria-label', 'Welcome to Pickathon');
+      wl.innerHTML = '<button type="button" class="pkpl-wx" aria-label="Close">\u00d7</button><p class="pkpl-wk"><img src="logo27-gold.png" alt="">' + esc(M0W.welcomeKick || 'Pickathon · Aug 5–8, 2027 · Happy Valley, Oregon') + '</p><h2>' + esc(M0W.welcomeHead || 'Summer camp for your soul') + '</h2><p class="pkpl-wl">' + esc(M0W.welcome || XW.campIntro || 'Each year, Pickathon builds a city of neighborhoods. Then it\u2019s gone.') + '</p><div class="pkpl-wb"><button type="button" class="pk-cta pri" data-w="in">' + esc(hn0 ? 'Step inside ' + hn0 : 'Explore the farm') + '</button><button type="button" class="pk-cta sec" data-w="tix">Tickets</button></div>';
+      M.el.appendChild(wl); document.body.classList.add('pkpl-welc');
+      var wph = function (n) { var im = $('#pkpl-top .pkpl-hero img'), src = im && (im.currentSrc || im.getAttribute('src')); if (!src && t0.h && n < 12) { setTimeout(function () { wph(n + 1); }, 250); return; } if (!src) return; var f = document.createElement('div'); f.className = 'pkpl-wph'; f.style.backgroundImage = 'url(' + JSON.stringify(src) + ')'; wl.insertBefore(f, wl.firstChild); wl.classList.add('pkpl-wph-on'); }; wph(0);   /* Zale, Nov 29 21:40: the card leads with a photo of that place (the first photo on its card: its build, people in it) */
+      var gone = M.welGone = function () { M.welGone = null; if (!wl.isConnected) return; wl.classList.add('pkpl-gone'); document.body.classList.remove('pkpl-welc'); setTimeout(function () { wl.remove(); }, 350); };
+      wl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.stopPropagation(); gone(); if (b.getAttribute('data-w') === 'tix') go('tickets'); }); }   /* Zale, Nov 29 21:18: a shared link is a funnel for a new visitor: Home's "Summer camp for your soul" in one card (what Pickathon is, when, where), then step inside the place or go to tickets; words: Copy Review keys welcomeKick, welcomeHead, welcome */
     if (M.el.parentNode !== isle) { isle.appendChild(M.el); }
     sheetVars(); layout();
     if (M._tw !== wide()) { M._tw = wide(); titleDraw(); }   /* first paint and phone/desktop switch: the title's words and buttons */
-    drawTop();
-    var hx = window.__pkMapXP; if (hx) { window.__pkMapXP = '';   /* Zale Nov 22 01:03: Home's 'Find Music in 9 neighborhoods' opens the map with Music picked; a place opened from Home keeps the experience (design_home-34) */
+    var hx = window.__pkMapXP; if (hx) { window.__pkMapXP = '';   /* Nov 28 (design_home-71): read BEFORE drawTop, so a place opened from a Home experience card opens on that experience's cards and chip (it opened on Wonders because the card was drawn first). Zale Nov 22 01:03: Home's 'Find Music in 9 neighborhoods' opens the map with Music picked; a place opened from Home keeps the experience (design_home-34) */
       if (XO.indexOf(hx) >= 0) { if (t.r === 'hoods') { if (M.xp !== hx) setTimeout(function () { if (M.xp !== hx) xpPick(hx); }, 0); } else if (t.r === 'hood') M.xp = hx; } }
+    if (t.r === 'hood' && !M.cur && !wide()) { var ps0 = $('.pkpl-ps', M.el); M.psBack = { ps: M.ps == null ? 1 : M.ps, sc: M.psSc || (ps0 ? ps0.scrollTop : 0) }; }   /* final round: remember the sheet's height and scroll when a place opens from it */
+    if (!M._scw) { M._scw = 1; M.el.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('pkpl-ps') && top().r === 'hoods') M.psSc = e.target.scrollTop; }, true); }
+    drawTop();
     if (t.r === 'hood' && t.h && t.h !== M.cur && HH.shapes[t.h]) { if (M.title) { M.title = false; M.el.classList.add('pkpl-notitle'); } frame(t.h, !M.s); }   /* arriving at a place shows it, never the title screen */
-    if (t.r === 'hoods' && M.cur) { M.was = M.cur; M.cur = ''; M.hot = ''; $$('.pkpl-hot', M.el).forEach(function (r) { r.classList.remove('pkpl-hot'); }); var bd9 = $('.pkpl-body', M.el), pd9 = bd9 && $('.pkpl-pd', bd9); if (bd9) bd9._hk = null; if (pd9 && bd9._sum) { pd9.textContent = bd9._sum; pd9.classList.remove('on'); } var from9 = M.was; if (wide() && from9 && bd9) { var r9 = $('.pkpl-pr[data-hp="' + from9 + '"]', bd9); if (r9 && pd9) { var xl9 = M.xp ? xpLine(M.xp, from9) : ''; if (xl9) { pd9.innerHTML = '<b>' + esc(data().hoods[from9].n) + '</b> ' + esc(xl9); } } if (r9) { r9.classList.add('pkpl-was'); setTimeout(function () { r9.classList.remove('pkpl-was'); }, 4000); } } if (v2p()) { M.ps = 1; titleDraw(); psPlace(); var mo2 = $('.pkpl-psmore', M.el); if (mo2) mo2.textContent = litSet().length === 1 ? 'See it' : 'See them'; }   /* round 2 #5 */ lit(); if (M.xp || M.amen) fitLit(); setTimeout(xbShow, 60); }   /* closing a card: back to the map you left, the experience's places lit, the sheet half open and the pick in view (review Nov 22 #1) */   /* closing a card: back to the experience's places, lit */
+    if (t.r === 'hoods' && M.cur) { M.was = M.cur; M.cur = ''; M.hot = ''; $$('.pkpl-hot', M.el).forEach(function (r) { r.classList.remove('pkpl-hot'); }); var bd9 = $('.pkpl-body', M.el), pd9 = bd9 && $('.pkpl-pd', bd9); if (bd9) bd9._hk = null; if (pd9 && bd9._sum) { pd9.textContent = bd9._sum; pd9.classList.remove('on'); } var from9 = M.was; if (wide() && from9 && bd9) { var r9 = $('.pkpl-pr[data-hp="' + from9 + '"]', bd9); if (r9 && pd9) { var xl9 = M.xp ? xpLine(M.xp, from9) : ''; if (xl9) { pd9.innerHTML = '<b>' + esc(data().hoods[from9].n) + '</b> ' + esc(xl9); } } if (r9) { r9.classList.add('pkpl-was'); setTimeout(function () { r9.classList.remove('pkpl-was'); }, 4000); } } if (v2p()) { var pb9 = M.psBack; M.psBack = null; M.ps = pb9 ? pb9.ps : 1; titleDraw(); psPlace(); if (pb9 && pb9.sc) { var ps9 = $('.pkpl-ps', M.el); if (ps9) [60, 400].forEach(function (d) { setTimeout(function () { var q = $('.pkpl-ps', M.el); if (q && !top().h) q.scrollTop = pb9.sc; }, d); }); }   /* final round: closing a place (X or Back) returns the sheet to the height and scroll the visitor left */ var mo2 = $('.pkpl-psmore', M.el); if (mo2) mo2.textContent = litSet().length === 1 ? 'See it' : 'See them'; }   /* round 2 #5 */ lit(); if (M.xp || M.amen) fitLit(); setTimeout(xbShow, 60); }   /* closing a card: back to the map you left, the experience's places lit, the sheet half open and the pick in view (review Nov 22 #1) */   /* closing a card: back to the experience's places, lit */
     settleSheet(); dedupe(); shape(); backMap(); setTimeout(railArrows, 600);
     var full = $('[data-pl="full"]', M.el); if (full) full.hidden = !M.cur && !M.amen && !(M.s > startView()[0] * 1.15);
     moreCue();
@@ -882,7 +1043,7 @@
     var b = box(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, bw = Math.max(b[2] - b[0], b[3] - b[1]) * 2.6, bh = bw * 0.55;
     var vb = (cx - bw / 2) + ' ' + (cy - bh / 2) + ' ' + bw + ' ' + bh;
     var d = document.createElement('section'); d.id = 'pkpl-back'; d._key = key; d.className = 'pkpl-back';
-    d.innerHTML = '<button type="button" aria-label="Back to the map' + (xe ? ': ' + esc(xe) + ' at Pickathon' : '') + '"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="farmmap/map2.webp?v=3" x="0" y="0" width="' + W + '" height="' + H + '"/><path d="' + HH.shapes[k] + '" fill="rgba(255,236,170,.12)" stroke="#FFE7A3" stroke-width="' + (bw / 160) + '" stroke-linejoin="round"/></svg>' +
+    d.innerHTML = '<button type="button" aria-label="Back to the map' + (xe ? ': ' + esc(xe) + ' at Pickathon' : '') + '"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" x="0" y="0" width="' + W + '" height="' + H + '"/><path d="' + HH.shapes[k] + '" fill="rgba(255,236,170,.12)" stroke="#FFE7A3" stroke-width="' + (bw / 160) + '" stroke-linejoin="round"/></svg>' +
       '<span class="pkpl-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>' + (xe ? 'Back to ' + esc(xe) + ' at Pickathon' : 'Back to the map') + '</span></button>';
     d.querySelector('button').addEventListener('click', function () { if (M && xe) M.xp = xe; go('hoods'); });
     var lk = w.querySelector('.pk-hd-links'); if (lk) { var l2 = lk.cloneNode(true); l2.className = 'pk-hd-links pkpl-walk'; l2.querySelectorAll('button').forEach(function (x, i) { var src = lk.querySelectorAll('button')[i]; x.addEventListener('click', function () { src.click(); }); }); d.appendChild(l2); }
@@ -892,11 +1053,21 @@
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('[data-pk]') : null; if (!b || !b.closest('#pkpl-top')) return;
     var a = b.getAttribute('data-pk');
-    if (a === 'step') { var ce0 = cardEl(); KEEPFOLD = !wide() && !!(ce0 && ce0.classList.contains('pkpl-folded')); FROM = null; if (TOP.xp && TOP.xp !== 'Architecture' && M) M.xp = TOP.xp; go('hood', { h: b.getAttribute('data-to') }); return; }   /* the arrows keep the experience: next Wellness place, and so on */
-    if (a === 'dot') { var hero = b.closest('.pkpl-hero'); clearTimeout(TOP.timer); heroShow(hero, +b.getAttribute('data-i')); return; }
+    if (a === 'step') { var ce0 = cardEl(); KEEPFOLD = !wide() && !!(ce0 && ce0.classList.contains('pkpl-folded')); FROM = null; if (TOP.xp && TOP.xp !== 'Architecture' && M) M.xp = TOP.xp; go('hood', { h: b.getAttribute('data-to') }, top().r === 'hood'); return; }   /* the arrows keep the experience: next Wellness place, and so on */
+    if (a === 'close') { var S1 = site().stack || [], pv = S1[S1.length - 2], ap = app();   /* test r3: the X decides from the route stack: one step back when the entry under the place is another place or the Farm, else the Farm replaces the place (a place opened straight from Home or a shared link) */
+      if (pv && ap && ap.back && (pv.r === 'hood' || pv.r === 'hoods')) { if (NB.length) NB.pop(); ap.back(); return; }
+      NB = []; go('hoods', null, true); return; }
+    if (a === 'near') { NB.push(top().h); go('hood', { h: b.getAttribute('data-to') }); return; }
+    if (a === 'cplay') { var el9 = document.getElementById('pkpl-top'), z9 = el9 && el9._cs && el9._cs[TOP.i]; if (z9 && z9.c.v && window.__pkPlayVid) window.__pkPlayVid(z9.c.v, z9.c.t + ' \u00b7 Pickathon ' + z9.c.y); return; }
+    if (a === 'tosched') { var sc9 = document.querySelector('#pkpl-top .pkpl-soon, #pkpl-top .pkpl-sc'); if (sc9) sc9.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (a === 'q') { var ab = b.parentNode; if (ab && ab.classList.contains('pkpl-acts2')) $$('button', ab).forEach(function (x) { x.classList.toggle('pri', x === b); if (x.getAttribute('data-pk') === 'q') x.setAttribute('aria-current', x === b ? 'true' : 'false'); });   /* final round: the button you tapped is the lit one */
+      var cq = cardEl(), sel = { soon: ['.pkpl-sc', '.pkpl-soon', '.pkpl-what'], more: ['.pkpl-xa', '.pkpl-what', '.pkpl-soon'], info: ['.pkpl-what', '.pkpl-xa', '.pkpl-yr'] }[b.getAttribute('data-to')] || [], tq = null; if (!wide() && window.__pkplPullUp) window.__pkplPullUp(); sel.some(function (q) { tq = cq && $(q, cq); return tq; });
+      if (tq) { if (cq.classList.contains('pkpl-folded')) setFold(false); setTimeout(function () { tq.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }, 60); } return; }   /* Zale, Nov 24: quick links under the card pull you down the page (Schedule, More about) */
+    if (a === 'photo') { var heroP = b.closest('.pkpl-hero'), nP = (heroP._cs && heroP._cs.length) || $$('img', heroP).filter(function (x) { return x.parentNode === heroP; }).length || 1; clearTimeout(TOP.timer); heroShow(heroP, ((TOP.i || 0) + (+b.getAttribute('data-d')) + nP) % nP); if (heroP._loop) heroP._loop(); return; }   /* Nov 29 (design review r5): photo arrows for mouse and keyboard */
+    if (a === 'dot') { var hero = b.closest('.pkpl-hero'); clearTimeout(TOP.timer); heroShow(hero, +b.getAttribute('data-i')); if (hero._loop) hero._loop(); return; }
     if (a === 'day') { TOP.day = b.getAttribute('data-d'); TOP.all = false; drawTop(); return; }
     if (a === 'whole') { TOP.all = !TOP.all; drawTop(); return; }
-    if (a === 'up') { go('hoods'); return; }
+    if (a === 'up') { if (TOP.xp && TOP.xp !== M.xp) { M.xp = TOP.xp; M.cur = ''; } go('hoods'); return; }   /* panel test Nov 24: back returns to the experience this page shows, as its label says */
     if (a === 'rm') { var mo = b.closest('.pkpl-more'), o = mo.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Keep reading'; b.setAttribute('aria-expanded', o); return; }
     if (a === 'vid') { var L = VPK[b.getAttribute('data-vk')] || [], i0 = +b.getAttribute('data-i') || 0, Q = L.slice(i0).concat(L.slice(0, i0)).map(function (v) { return { u: vidU(v), c: v.a + ' · Pickathon ' + v.y }; });
       if (Q.length > 1 && window.__pkRadio) window.__pkRadio(Q, ''); else if (Q[0] && window.__pkPlayVid) window.__pkPlayVid(Q[0].u, Q[0].c); return; }   /* tap one: the five play in a row */
@@ -914,26 +1085,29 @@
     var s = null;
     document.addEventListener('pointerdown', function (e) { var t = e.target.closest && e.target.closest('#pkpl-top .pkpl-hero'); s = t ? { x: e.clientX, y: e.clientY, t: Date.now() } : null; }, true);
     document.addEventListener('pointerup', function (e) { if (!s) return; var dx = e.clientX - s.x, dy = e.clientY - s.y, dt = Date.now() - s.t; s = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 700) { var k = top().h, L = ids(), j = L.indexOf(k); if (j < 0) return; FROM = null; go('hood', { h: L[(j + (dx < 0 ? 1 : -1) + L.length) % L.length] }); } }, true);
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 700) { var hero = $('#pkpl-top .pkpl-hero'); if (!hero) return; var n = $$('img', hero).filter(function (x) { return x.parentNode === hero; }).length; if (n < 2) return; clearTimeout(TOP.timer); heroShow(hero, ((TOP.i || 0) + (dx < 0 ? 1 : -1) + n) % n); if (hero._loop) hero._loop(); } }, true);   /* Zale, Nov 24 panel test: a sideways swipe on the photo shows the next photo, as the dots promise; the next place is the name bar swipe and the arrows */
   })();
+  document.addEventListener('touchend', function (e) { if (e.target && e.target.closest && e.target.closest('#pkpl-top .pkpl-hero')) e.stopPropagation(); }, true);   /* Nov 24: the site's older hood-page swipe (index.html) would step to the next place; on the photo the swipe belongs to the photos */
   /* the phone card: the bar is the handle; drag it down to fold, up to open, or tap it to flip */
   function cardEl() { return document.getElementById('pkpl-top'); }
   function foldY() { var c = cardEl(), b = c ? parseFloat(getComputedStyle(c).bottom) || 0 : 0; return sheetOpen() - 56 + (V2 && !wide() ? 0 : b); }   /* Nov 22: on phone the folded bar sits right above the experience row, which stays above the nav */   /* folded: only the bar with the logo and name shows above the tab bar (Zale, Nov 21) */
   var KEEPFOLD = false;
-  function setFold(f) { var el = cardEl(); if (!el) return; el.classList.add('pkpl-anim'); el.classList.toggle('pkpl-folded', !!f); el.style.setProperty('--pkpl-y', (f ? foldY() : 0) + 'px'); document.documentElement.style.setProperty('--pkpl-y', (f ? foldY() : 0) + 'px');   /* the chip row above the sheet follows it */ if (M.cur && !wide()) setTimeout(function () { if (M.cur) recenter(); }, 420); setTimeout(chipsAboveFold, 360);   /* after the sheet has finished sliding, so the strip above it is measured at rest */   /* the map re-centers on the selected place in the strip that shows */ var b = el.querySelector('.pkpl-bar'); if (b) b.setAttribute('aria-expanded', String(!f)); }
+  var SHEETFOLD = false, SHEETY = 0, MINI = false, RAISE = false;   /* Zale, Nov 25 02:27: the phone sheet has two states, full or pulled down to a banner; MINI is the visitor's last choice and both sheets (experience list, neighborhood page) follow it */
+  function setFold(f) { SHEETFOLD = !!f; MINI = !!f; SHEETY = f ? foldY() : 0; var el = cardEl(); if (!el) return; el.classList.add('pkpl-anim'); el.classList.toggle('pkpl-folded', !!f); el.style.setProperty('--pkpl-y', (f ? foldY() : 0) + 'px'); document.documentElement.style.setProperty('--pkpl-y', (f ? foldY() : 0) + 'px');   /* the chip row above the sheet follows it */ if (M.cur && !wide()) setTimeout(function () { if (M.cur) recenter(); }, 420); setTimeout(chipsAboveFold, 360);   /* after the sheet has finished sliding, so the strip above it is measured at rest */   /* the map re-centers on the selected place in the strip that shows */ var b = el.querySelector('.pkpl-bar'); if (b) b.setAttribute('aria-expanded', String(!f)); }
   (function sheetDrag() {
     /* Nov 20 (Zale): the bar is a handle. Three rests: full frame (pulled up past open), open (the default: a little map above), and folded (a thin bar). A pull down of about 30% of the travel folds it; a pull up past half the map strip takes the whole frame. */
     var st = null;
     var onBar = function (t) { return t && t.closest && t.closest('#pkpl-top .pkpl-bar'); };
-    var gapOf = function () { var sc = scroller(), c = cardEl(); if (!sc || !c) return 0; return Math.max(0, Math.round(c.getBoundingClientRect().top - sc.getBoundingClientRect().top)); };
+    var gapOf = function () { var sc = scroller(), c = cardEl(); if (!sc || !c) return 0; var fbH = !wide() ? 68 : 0; return Math.max(0, Math.round(c.getBoundingClientRect().top - sc.getBoundingClientRect().top) - fbH); };   /* Nov 28: pulled up, the card stops under the round back and Listen buttons */
+    window.__pkplPullUp = function () { var el = cardEl(); if (!el || wide()) return; var g = gapOf() - yNow(el); el.classList.add('pkpl-anim'); el.classList.remove('pkpl-folded'); SHEETFOLD = false; MINI = false; SHEETY = -g; setY(el, -g); };
     var yNow = function (el) { return parseFloat(el.style.getPropertyValue('--pkpl-y')) || 0; };
     var setY = function (el, y) { el.style.setProperty('--pkpl-y', y + 'px'); document.documentElement.style.setProperty('--pkpl-y', y + 'px'); };
-    document.addEventListener('pointerdown', function (e) { if (wide() || !onBar(e.target) || e.target.closest('.pkpl-bst')) return; var el = cardEl(); if (!el) return; st = { x: e.clientX, y: e.clientY, base: yNow(el), gap: gapOf(), moved: false }; el.classList.remove('pkpl-anim'); try { e.target.closest('.pkpl-bar').setPointerCapture(e.pointerId); } catch (x) {} }, true);
+    document.addEventListener('pointerdown', function (e) { if (wide() || !onBar(e.target) || e.target.closest('.pkpl-bst,.pkpl-bx')) return; var el = cardEl(); if (!el) return; st = { x: e.clientX, y: e.clientY, base: yNow(el), gap: gapOf(), moved: false }; el.classList.remove('pkpl-anim'); try { e.target.closest('.pkpl-bar').setPointerCapture(e.pointerId); } catch (x) {} }, true);
     document.addEventListener('pointermove', function (e) { if (!st) return; var dy = e.clientY - st.y; if (Math.abs(e.clientX - st.x) > Math.abs(dy) * 1.5 && Math.abs(e.clientX - st.x) > 10) return; if (Math.abs(dy) > 6) st.moved = true; if (!st.moved) return; var lo = -st.gap, hi = foldY(); setY(cardEl(), Math.min(hi, Math.max(lo, st.base + dy))); }, true);
     var end = function (e) { if (!st) return; var s = st; st = null; var el = cardEl(); if (!el) return;
       var dx9 = e && e.clientX != null ? e.clientX - s.x : 0, dy9 = e && e.clientY != null ? e.clientY - s.y : 0;
       if (Math.abs(dx9) > 44 && Math.abs(dx9) > Math.abs(dy9) * 1.5) { var bs = el.querySelector('.pkpl-bst.' + (dx9 < 0 ? 'r' : 'l')); setY(el, s.base); el.classList.add('pkpl-anim'); if (bs) bs.click(); return; }   /* Zale, Nov 22: swipe the bar sideways for the next or previous place */
-      if (!s.moved) { setFold(!el.classList.contains('pkpl-folded')); return; } var y = yNow(el), f = foldY(), dir = y - s.base, t, folded = false; if (dir < -20) { t = y < -s.gap / 2 ? -s.gap : 0; } else if (dir > 20) { if (y > f * 0.3) { t = f; folded = true; } else { t = Math.max(0, s.base); } } else { t = s.base; folded = s.base >= f - 1; } el.classList.add('pkpl-anim'); el.classList.toggle('pkpl-folded', folded); var b = el.querySelector('.pkpl-bar'); if (b) b.setAttribute('aria-expanded', String(!folded)); setY(el, t); if (M.cur && !wide()) setTimeout(function () { if (M.cur) recenter(); }, 420); setTimeout(chipsAboveFold, 360);   /* after the sheet has finished sliding, so the strip above it is measured at rest */ };
+      if (!s.moved) { setFold(!el.classList.contains('pkpl-folded')); return; } var y = yNow(el), f = foldY(), dir = y - s.base, t, folded = false; if (dir < -20) { t = y < -s.gap / 2 ? -s.gap : 0; } else if (dir > 20) { if (y > f * 0.3) { t = f; folded = true; } else { t = Math.max(0, s.base); } } else { t = s.base; folded = s.base >= f - 1; } el.classList.add('pkpl-anim'); el.classList.toggle('pkpl-folded', folded); SHEETFOLD = folded; MINI = folded; SHEETY = t; var b = el.querySelector('.pkpl-bar'); if (b) b.setAttribute('aria-expanded', String(!folded)); setY(el, t); if (M.cur && !wide()) setTimeout(function () { if (M.cur) recenter(); }, 420); setTimeout(chipsAboveFold, 360);   /* after the sheet has finished sliding, so the strip above it is measured at rest */ };
     document.addEventListener('pointerup', end, true); document.addEventListener('pointercancel', end, true);
     /* Nov 21 (Zale): the sheet follows a swipe on its content, not only the bar. Swipe up: it grows to the full frame first, then the story scrolls. At the top of the story, swipe down: it slides back to open, and on down to the folded bar. */
     var tc = null;
@@ -956,7 +1130,14 @@
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); sync(); return r; };
   document.addEventListener('click', onClick);
-  window.addEventListener('resize', function () { sheetVars(); if (M) { layout(); } sync(); });
+  var WAS_W = wide(), WAS_W0 = WAS_W;
+  function onSize() { var w = wide(); if (M && w !== WAS_W) { if (w) M.psKeep = M.ps; else { var k = M.psKeep != null ? M.psKeep : (M.ps == null ? 1 : M.ps); M.psKeep = null; setTimeout(function () { if (!wide() && M && v2p()) { M.ps = k; psPlace(); } }, 80); } } WAS_W = w;   /* Nov 29 (design review): turning a phone or tablet sideways and back returns the sheet to the height the visitor left it at */
+    var turned = M && w !== WAS_W0; WAS_W0 = w;
+    sheetVars(); if (M) { layout(); } sync(); requestAnimationFrame(fitCov);
+    if (turned) setTimeout(function () { if (!M) return; if (top().r === 'hood' && M.cur) frame(M.cur, true); else if (M.xp || M.amen) fitLit(); else home(); }, 260); }   /* Nov 29 (design review r4): after a turn the map re-frames what is open (a place, a guide or the whole farm) */
+  window.addEventListener('resize', onSize);
+  /* Nov 28, browser tab: Safari and Chrome change the visible screen as their address and tool bars slide away, and a phone does not always send a window resize for it. visualViewport resize is the second signal (the ResizeObserver on the scroller below is the third). Events only, no timers; sheetVars writes only when a height changed. */
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onSize);
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { sheetVars(); layout(); }); var watch = function () { var sc = scroller(); if (sc && sc !== watch._on) { if (watch._on) ro.unobserve(watch._on); ro.observe(sc); watch._on = sc; } if (M && !M._ro) { M._ro = 1; ro.observe(M.el); } }; var mount0 = mount; mount = function () { mount0(); watch(); }; }
   window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); } };
   sync();

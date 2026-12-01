@@ -1342,3 +1342,8 @@ a.hd-yr{text-decoration:none}
 /* r113 (Zale Nov 29): follow links as icon buttons, kind 4 (44x44, 4px corners, 2px #6A6163 border) */
 .fol .fol-l a{width:44px;min-height:44px;height:44px;padding:0;justify-content:center;border:2px solid #6A6163;border-radius:4px;color:#F2EDE3}
 .fol .fol-l a:hover{border-color:#D6B54A;color:#F2CF62}
+
+main[id^="a-"] .hact{height:clamp(700px,calc(100vh - 100px),820px)}
+main[id^="a-"] .hact .hero-tx{padding-bottom:74px}
+main[id^="a-"] .hact .ring.lg,.hact .ring.lg{left:50%;top:42%;transform:translate(-50%,-50%)}
+@media (min-width:1000px){main[id^="a-"] .hact{height:clamp(660px,calc(100vh - 140px),760px)}main[id^="a-"] .hact .hero-tx{padding-bottom:90px}main[id^="a-"] .hact .ring.lg{top:40%}}

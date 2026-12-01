@@ -15,8 +15,8 @@
     document.body.classList.add('pkpl-ld');
     prefetch('preload');
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = C;
-    l.onload = function () { var s = document.createElement('script'); s.src = J; s.onload = function () { if (!window.__pkPlaces) st = 0; end(); }; s.onerror = function () { st = 0; end(); }; document.head.appendChild(s); };
-    l.onerror = function () { st = 0; end(); };
+    l.onload = function () { var s = document.createElement('script'); s.src = J; s.onload = function () { end(); if (!window.__pkPlaces) st = 0; }; s.onerror = function () { end(); st = 0; }; document.head.appendChild(s); };
+    l.onerror = function () { end(); st = 0; };
     document.head.appendChild(l);
   }
   var render0 = window.__render;
