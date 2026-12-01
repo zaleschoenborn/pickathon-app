@@ -1,0 +1,9 @@
+amenity_id,year,kind,name,place_key,audience,is_host
+AMN-D-STAGE-woods-2026,2026,Stages,Woods Stage,woods,public,yes
+AMN-D-BAR-woods-2026,2026,Bars,,woods,public,yes
+AMN-D-COFFEE-BAR-woods-2026,2026,Coffee,,woods,public,yes
+AMN-D-FOOD-woods-2026,2026,Food,,woods,public,yes
+AMN-D-DJBOOTH-woods-2026,2026,DJ booths,Woods DJ booth,woods,public,yes
+AMN-D-GATES-ENTRY-woods-2026,2026,Gates & entry,,woods,public,no
+AMN-D-RESTROOMS-woods-2026,2026,Restrooms,,woods,public,no
+AMN-D-WATER-woods-2026,2026,Water,,woods,public,no
