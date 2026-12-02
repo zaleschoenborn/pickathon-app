@@ -325,11 +325,11 @@ function pkPick(box, opt) {
     if (window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (en) {
-          if (!en.isIntersecting || en.intersectionRatio < 0.6 || touched) return;
+          if (!en.isIntersecting || touched) return;   // Dec 2 (Zale): start once the names are in view, not after scrolling far
           io.disconnect();
-          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) go(true, 2400); }, p.classList.contains('r119') ? 5000 : 3000);
+          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) go(true, 2400); }, 2200);
         });
-      }, { threshold: [0.6, 0.8] });
+      }, { threshold: [0.35] });
       io.observe(p.querySelector('.po-names.then') || p);
     }
   });

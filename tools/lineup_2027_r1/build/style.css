@@ -1439,3 +1439,12 @@ a.hd-yr{text-decoration:none}
 .cbody .krow .k,.cbody .krow .g{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cbody .krow .g{letter-spacing:.04em;text-transform:none;font-weight:700}
 .cbody .cname{overflow-wrap:anywhere}
+
+/* Dec 2 (Zale): the poster's switch is a real pill: two halves, the picked one filled; names bigger on phones */
+.po-ctl{display:flex;gap:0;max-width:300px;margin:18px auto 0;border:2px solid var(--ink);border-radius:999px;padding:3px;position:relative}
+.po-ctl .po-track{display:none}
+.po-ctl .po-b{flex:1;min-width:0;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:15px;letter-spacing:.08em;font-weight:800;cursor:pointer}
+.po-ctl .po-b.on{background:var(--ink);color:var(--paper)}
+.poster .po-cap{font-size:22px}
+@media(max-width:600px){.poster .po-tap{font-size:14px}}
+.ypick .pk{max-width:560px}

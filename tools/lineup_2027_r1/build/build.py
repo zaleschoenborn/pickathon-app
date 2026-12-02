@@ -555,7 +555,7 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     TG = {nm(a): ctag(a.get('kb', 'none')) for a in then}  # booking model tags (class_booking), printed order
     _hi, _top, _fact = poster_risers(yr, now) if ranked else ([], '', '')
     _yy = str(yr)[2:]
-    _pdata = (' data-hi="%s" data-top="%s" data-fact="%s" data-early="%d" data-r119="1"' % (
+    _pdata = '' if True else (' data-hi="%s" data-top="%s" data-fact="%s" data-early="%d" data-r119="1"' % (   # Dec 2 (Zale): r119 'only up' retired: today's view reorders, the top act leads
         E(json.dumps(_hi, ensure_ascii=False)), E(_top), E(_fact), 1 if int(yr) >= 2025 else 0,
 )) if ranked else ''
     _lg = img('i/y%s-logo.webp' % _yy, 520, fmt='PNG') if ranked and os.path.exists(_src('i/y%s-logo.webp' % _yy)) else ''
@@ -569,9 +569,9 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     html_ = ('<section class="poster JOIN" style="--paper:%s;--ink:%s;--ink2:%s;--band:%s;--cap:%s" data-yr="%s"%s>%s<div class="po-in">'
             '<div class="po-art"><img class="po-badge" src="%s" alt="Pickathon %s poster art">%s</div>%s'
             '<h2 class="po-cap" data-then="The %s lineup, as we booked it." data-now="The %s lineup, if we booked it today.">The %s lineup, as we booked it.</h2>'
-            '<div class="po-ctl"><button class="po-b on" data-m="then">Lineup %s</button><span class="po-track"><i class="po-knob" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><b class="po-yr" data-y0="%s">%s</b></i></span><button class="po-b" data-m="now">Lineup today</button></div>'
+            '<div class="po-ctl"><button class="po-b on" data-m="then">%s</button><span class="po-track"><i class="po-knob" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><b class="po-yr" data-y0="%s">%s</b></i></span><button class="po-b" data-m="now">Today</button></div>'
             '<div class="po-names then">%s<div class="po-rest" hidden>%s</div></div><div class="po-names now" hidden>%s<div class="po-rest" hidden>%s</div></div>'
-            '<button class="po-all" data-open="Show the top ten" data-shut="See the whole bill · %d bands">See the whole bill · %d bands</button>'
+            '<button class="po-all" data-open="Show the top ten" data-shut="All %d bands">All %d bands</button>'
             '<p class="po-tap">Tap any name</p></div>%s</section>') % (
             P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), yr, _pdata, cloud, badge, yr, dates, _pimg, yr, yr, yr, yr, yr, yr, yr,
             now_html(then[:10], then=True, pos=_pos), now_html(then[10:], True, then=True, pos=_pos), now_html(now[:10]), now_html(now[10:], True), total, total, stripe)
