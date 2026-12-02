@@ -1618,3 +1618,6 @@ html body.pkpl-hood:not(.pkpl-wide) #root#root#root#root#root#root#root#root#roo
 html body.pkpl-hood.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbcr dd{white-space:normal!important;overflow:visible!important;line-height:1.35!important}
 html body.pkpl-hood.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbv{padding-bottom:40px!important}
 html body.pkpl-hood.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbp span{font-size:12.5px!important;padding:5px 9px!important}
+
+/* Copy Review 'good for' line, Visit section (Dec 1) */
+html body #root#root#root .pkpl-nbgf{margin:0 0 12px;font-size:15px;line-height:1.4;color:#E9E2CF;}
