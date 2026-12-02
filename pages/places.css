@@ -1699,3 +1699,33 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kclr{margin-left:0!important;white-space:nowrap}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt small{color:#E2D9C6!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt.on small{color:#F2CF62!important}
+
+/* Dec 2 (Zale): kind panel on the guide, kind schedule with stars on the place (prototype from 2026) */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt0{height:76px!important;background:#1F1A1C!important;box-shadow:inset 0 0 0 1px rgba(239,230,210,.14)!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt0:after{display:none!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt0 span{top:0;bottom:0;justify-content:center}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt0 b{font-size:17px!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kp{grid-column:1 / -1;margin:2px 0 8px;padding:16px 16px 14px;border-radius:14px;background:#1A1517;border:1px solid rgba(227,185,79,.45)}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kps{margin:0 0 6px;font:600 15px/1.35 system-ui,sans-serif;color:#F2EDE3}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpf{margin:0 0 10px;font:500 14px/1.35 system-ui,sans-serif;color:#C9BFAE}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpl{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpl li{display:flex;flex-direction:column;gap:1px;padding-left:12px;border-left:2px solid #E3B94F}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpl b{font:700 15px/1.25 system-ui,sans-serif;color:#F2EDE3}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpl small{font:500 13px/1.25 system-ui,sans-serif;color:#C9BFAE}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpl .pkpl-kpm{border:0;padding-left:0;font:500 13px system-ui,sans-serif;color:#C9BFAE}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpb{display:flex;flex-direction:column;gap:8px}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kpg{width:100%;min-height:48px;text-transform:none!important;letter-spacing:0!important;font-size:15px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ks{padding:18px 16px 6px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ks .pkpl-kps{margin:4px 0 6px;font:600 15px/1.35 system-ui,sans-serif;color:#F2EDE3}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ksd{margin:16px 0 6px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E3B94F}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ksl{list-style:none;margin:0;padding:0}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ksl li{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-bottom:1px solid rgba(239,230,210,.1)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-kst{flex:none;width:68px;font:700 15px/1.2 system-ui,sans-serif;color:#F2EDE3}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-kst small{display:block;font:500 12px/1.2 system-ui,sans-serif;color:#B9B3A6}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ksn{flex:1;min-width:0;display:flex;flex-direction:column}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ksn b{font:700 15px/1.25 system-ui,sans-serif;color:#F2EDE3}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-ksn small{font:500 13px/1.25 system-ui,sans-serif;color:#B9B3A6}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-star{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-star svg{width:24px;height:24px;fill:none;stroke:#C9BFAE;stroke-width:1.8;stroke-linejoin:round}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-star.on svg{fill:#E3B94F;stroke:#E3B94F}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-star:focus-visible{outline:3px solid #F2CF62}
