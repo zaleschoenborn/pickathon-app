@@ -1,0 +1,25 @@
+@font-face{font-family:'Bric';src:url(data:font/woff2;base64,@BRIC) format('woff2');font-weight:200 800}
+@font-face{font-family:'Pickathon 2014';src:url(file:///home/claude/pickathon-app/fonts/pickathon-2014.ttf) format('truetype')}
+*{box-sizing:border-box}body{margin:0;padding:28px;background:#EDE7DA;font-family:'Bric',sans-serif;color:#2B2628}
+h1{font:800 22px 'Bric';margin:0 0 18px}h1 small{display:block;font:500 13px 'Bric';color:#6a6163;margin-top:4px}
+.row{display:flex;gap:22px;margin-bottom:26px;align-items:flex-start}
+.ph{width:390px;flex:none}.tag{font:800 12px 'Bric';letter-spacing:.1em;color:#86526B;margin:0 0 6px}
+.scr{width:390px;height:844px;overflow:hidden;background:#2B2628;color:#F2EDE3;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;background:#453E40;border-bottom:3px solid #5E5557}
+header b{font:800 18px 'Bric';letter-spacing:.06em;color:#F2CF62}header span{font:600 13px 'Bric';color:#CFC9BC}
+.ttl{padding:14px 16px 6px}.kick{margin:0;font:400 30px/1 'Pickathon 2014','Bric';text-transform:uppercase;letter-spacing:.02em}
+.map{display:block;width:100%;height:440px;background:#332d2f}
+.map path{stroke-width:6;stroke-linejoin:round}.map .off{fill:#4a4244;stroke:#5a5254}.map .on{fill:#6b5a4e;stroke:#D6B54A}.map .f{fill:#D6B54A;stroke:#F2CF62}
+.map text{font:800 46px 'Bric';fill:#F2EDE3;text-anchor:middle;letter-spacing:2px;paint-order:stroke;stroke:#2B2628;stroke-width:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}.chips span{border:2px solid #6A6163;border-radius:22px;padding:6px 12px;font:700 13px 'Bric'}
+.note{font:500 13px/1.4 'Bric';color:#CFC9BC;margin:10px 0 0}.pad{padding:0 16px}
+.card{margin:10px 12px;padding:14px;background:#383133;border-radius:6px}
+.cap{margin:0;font:800 11px 'Bric';letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}
+.card h2{margin:4px 0 8px;font:400 26px/1.05 'Pickathon 2014','Bric';text-transform:uppercase}.card h2 small{font:600 15px 'Bric';color:#CFC9BC}
+.krow{padding:8px 0;border-top:1px solid #4a4244;display:grid;gap:2px}.krow b{font:800 14px 'Bric'}.krow b em{font-style:normal;color:#CFC9BC;font-weight:600}
+.krow span{font:500 14px/1.35 'Bric'}.krow i{font:500 12px 'Bric';font-style:normal;color:#A9A294}
+.glist{padding:4px 12px}.g{display:grid;grid-template-columns:1fr auto;padding:9px 4px;border-top:1px solid #4a4244}.g b{font:800 16px 'Bric'}.g span{font:600 15px 'Bric';color:#F2CF62}.g i{grid-column:1/-1;font:500 12px 'Bric';font-style:normal;color:#A9A294}
+.act .sty{margin:0 0 8px;font:600 13px 'Bric';color:#CFC9BC}.where{font:700 15px 'Bric';margin:4px 0}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #4a4244;font:500 14px/1.3 'Bric'}
+.slot b{font-weight:800;color:#F2CF62;margin-right:4px}.slot i{font-style:normal;color:#A9A294;font-size:12px}
+.star{flex:none;width:40px;height:40px;border:2px solid #6A6163;border-radius:4px;background:none;color:#F2EDE3;font-size:18px}.star.on{color:#F2CF62;border-color:#D6B54A}
