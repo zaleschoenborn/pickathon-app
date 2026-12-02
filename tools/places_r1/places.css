@@ -1862,3 +1862,15 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fcf{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;margin-top:4px}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fclr{min-height:44px;border:0;background:none;color:#F2CF62;font:700 14px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fdone{min-height:44px!important;padding:0 22px!important}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lur{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px 6px;padding:0 16px 4px}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lur::-webkit-scrollbar{display:none}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lub{flex:none;width:240px;height:300px!important;scroll-snap-align:start}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lub b{font-size:24px!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gsw .pkpl-ksd{margin:18px 0 8px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E3B94F}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lutop{margin-top:8px!important}
+
+/* Dec 2 (Zale): taller lineup tiles, the year pages' shelf words */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lut{height:auto!important;aspect-ratio:4/5}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lub{width:248px!important;height:auto!important;aspect-ratio:4/5}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lut:after{height:58%!important}

@@ -22,7 +22,15 @@ _hh = json.load(open(os.path.join(ROOT, 'tools/home_r2/hoods_home.json'), encodi
 _hh['shapes'].update(json.load(open(os.path.join(D, 'shape_fixes.json'), encoding='utf-8')))   # Farm-only outline fixes (Zale Dec 2: Wild Camp's outline follows the Back 40 Loop trail all the way around the NW corner); Home's own file is untouched
 HH = json.dumps(_hh, ensure_ascii=False, separators=(',', ':'))
 J = lambda f: json.dumps(json.load(open(os.path.join(D, f), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
-js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/null', J('xp_home.json')).replace('/*@XP_MINE*/null', J('xp_manifest.json')).replace('/*@XP_WORDS*/null', J('xp_words.json')).replace('/*@BY_WORDS*/null', J('by_words.json')).replace('/*@MAP_ICONS*/null', J('map_icons.json')).replace('/*@NAME_BOXES*/null', J('name_boxes.json')).replace('/*@NAME_PATHS*/null', J('name_paths.json')).replace('/*@AMEN_ICONS*/null', J('amen_icons.json')).replace('/*@CARDS*/null', J('cards.json')).replace('/*@BUILD_CARDS*/null', J('build_cards.json')).replace('/*@KINDS26*/null', J('kinds_2026.json'))
+
+# Dec 2 (Zale): the Music guide reads the Lineup page's bill (data.json yearBill, which the runtime copy drops): name and poster tier only, in the bill's own order, re-read on every build
+try:
+    _D = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'data.json'), encoding='utf-8'))
+    _Y = str(_D.get('year') or '2026'); _B = (_D.get('yearBill') or {}).get(_Y) or []
+    BILL = json.dumps({'y': _Y, 'b': [[r.get('n', ''), r.get('t') or 4] for r in _B]}, ensure_ascii=False)
+except Exception as _e:
+    BILL = 'null'
+js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/null', J('xp_home.json')).replace('/*@XP_MINE*/null', J('xp_manifest.json')).replace('/*@XP_WORDS*/null', J('xp_words.json')).replace('/*@BY_WORDS*/null', J('by_words.json')).replace('/*@MAP_ICONS*/null', J('map_icons.json')).replace('/*@NAME_BOXES*/null', J('name_boxes.json')).replace('/*@NAME_PATHS*/null', J('name_paths.json')).replace('/*@AMEN_ICONS*/null', J('amen_icons.json')).replace('/*@CARDS*/null', J('cards.json')).replace('/*@BUILD_CARDS*/null', J('build_cards.json')).replace('/*@KINDS26*/null', J('kinds_2026.json')).replace('/*@BILL*/null', BILL)
 os.makedirs(os.path.join(ROOT, 'pages'), exist_ok=True)
 open(os.path.join(ROOT, 'pages', 'places.js'), 'w', encoding='utf-8').write(js)
 open(os.path.join(ROOT, 'pages', 'places.css'), 'w', encoding='utf-8').write(rd('places.css'))
