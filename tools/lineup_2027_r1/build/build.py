@@ -275,6 +275,7 @@ def clip_ring(url, sz=''):
     if not url: return ''
     return ('<span class="ring %s" data-clip="%s" role="button" tabindex="0" aria-label="Play clip">'
             '<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span>') % (sz, _h.escape(url, quote=True))
+_YR20 = json.load(open(ROOT + 'ext/year_reel_nov20.json', encoding='utf-8'))   # Dec 2: the hand-picked year reels as of Nov 20
 def reel_slides(y):
     out = []
     for r in d['yearReel'].get(y, []):
@@ -991,7 +992,7 @@ def year_page(y):
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
     h = header('', '', chip=y)
     h += _hzn(y, 'yr')
-    reel = d['yearReel'].get(y, []); r0 = reel[0] if reel else None
+    reel = _YR20.get(y) or d['yearReel'].get(y, []); r0 = reel[0] if reel else None
     hero = None
     if r0 and loc(r0.get('i')) and 'poster' not in r0['i']:
         kk = (r0.get('k') or '').split(' · ')
@@ -1005,14 +1006,21 @@ def year_page(y):
     _ov = {r['n']: r for r in reel}
     sl = []
     _ovc = {_canon(r['n']): r for r in reel}
-    for a in today:
-        o = _ov.get(a['n']) or _ovc.get(_canon(a['n'])) or {}
+    # Dec 2 (Zale): bring back the hand-picked Nov 20 reel photos and songs (ext/year_reel_nov20.json); they win over catalog picks,
+    # the order stays today's magnitude (Nov 22 rule), and Nov 20 frames for acts outside the top fill any gap.
+    _n20 = {_canon(r['n']): r for r in _YR20.get(y, []) if r.get('i') and loc(r['i']) and 'poster' not in r['i']}
+    _seen = set()
+    for a in today + [x for x in today_all if _canon(x['n']) in _n20 and x not in today]:
+        o = _n20.get(_canon(a['n'])) or _ov.get(a['n']) or _ovc.get(_canon(a['n'])) or {}
         rp = o.get('i') if (o.get('i') and loc(o['i']) and 'poster' not in o['i']) else ''
-        p = ph(a) or rp or ARCHF.get((_canon(a['n']), y), '')
-        clip = year_clip(a['n'], y) or (o.get('v') if (o.get('v') or '').split('&')[0] in YURLS.get(y, ()) else '')
+        p = rp or ph(a) or ARCHF.get((_canon(a['n']), y), '')
+        _ov20 = (o.get('v') or '') if (o.get('v') or '').split('&')[0] in YURLS.get(y, ()) or _canon(a['n']) in _n20 else ''
+        clip = _ov20 or year_clip(a['n'], y)
+        if _canon(a['n']) in _seen: continue
+        _seen.add(_canon(a['n']))
         if not p or 'poster' in p or not clip or p in _RF['drop']: continue  # every frame plays a song (Zale: 'we go to different videos if we can't find them')
         _fx = _RF['focus'].get(p)
-        sl.append({'i': img(p, 1100, 80), 'raw': p, 'pos': ('%s%% %s%%' % tuple(_fx)) if _fx else fpos(p, FOC), 'n': a['n'], 'k': KLAB[a['k']], 'g': gp_a(a), 'l': _YRL.get((_k0(a['n']), str(y))) or _rline(a['n'], y, a['k']) or o.get('l', ''), 'clip': clip, 'sg': ''})
+        sl.append({'i': img(p, 1100, 80), 'raw': p, 'pos': ('%s%% %s%%' % tuple(_fx)) if _fx else fpos(p, FOC), 'n': a['n'], 'k': KLAB[a['k']], 'g': gp_a(a), 'l': _YRL.get((_k0(a['n']), str(y))) or _rline(a['n'], y, a['k']) or o.get('l', ''), 'clip': clip, 'sg': (o.get('sg', '') if _canon(a['n']) in _n20 and clip == _ov20 else '')})
         if len(sl) == 10: break
     if not sl and hero:
         sl = [{'i': img(hero[0], 1100, 80), 'raw': hero[0], 'n': hero[1], 'k': hero[2], 'g': hero[3], 'l': hero[4], 'clip': hero[6], 'sg': ''}]
