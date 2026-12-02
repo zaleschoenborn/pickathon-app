@@ -127,6 +127,67 @@
     var thenEl = p.querySelector('.po-names.then'), nowEl = p.querySelector('.po-names.now');
     var morph = document.createElement('div'); morph.className = 'po-names morph'; morph.hidden = true; nowEl.parentNode.insertBefore(morph, nowEl.nextSibling);
     var t = 0, items = [], h0 = 0, h1 = 0, raf = 0, busy = false;
+    // r119 (Zale, Dec 1; panel rounds 4-9): poster top = year logo (desktop) or circle icon + wordmark (phone), a two-line headline that
+    // swaps at the ends, one proof line with a checked fact, the highlighted acts (gold, or brick on pale paper), a timeline with fixed ends
+    // (years, or months under three years), dots between names on a line. "Only up": in today's view nobody shrinks; each act shows at the
+    // bigger of its booked or today size, top 14 plus every highlighted act. Highlighted acts sit small in the booked view and grow.
+    (function enhance() {
+      var ds = p.dataset; if (!('hi' in ds)) return; var LG = p.querySelector('.r119-logo'), CV = p.querySelector('.r119-cover'); ds.logo = LG ? LG.getAttribute('src') : ''; ds.cover = CV ? CV.getAttribute('src') : '';
+      var HI = []; try { HI = JSON.parse(ds.hi || '[]'); } catch (e) {}
+      var y0 = +ds.yr, early = ds.early === '1', ph = innerWidth < 1000, nm = function (e) { return e.textContent.trim(); };
+      var tc = function (w) { return w.toLowerCase().replace(/(^|[\s(&-])(\S)/g, function (m, a, c) { return a + c.toUpperCase(); }); };
+      var cap = p.querySelector('.po-cap'), capF = getComputedStyle(cap).fontFamily, lst = p.querySelector('.po-listen');
+      var yrEl = [].slice.call(root.querySelectorAll('.hero *')).filter(function (e) { return /^\d{4}$/.test(e.textContent.trim()); })[0];
+      var ff = yrEl ? getComputedStyle(yrEl).fontFamily : 'inherit';
+      p.style.setProperty('--capfont', capF); p.style.setProperty('--bodyfont', lst ? getComputedStyle(lst).fontFamily : 'sans-serif');
+      p.classList.add('r119');
+      // highlight colour that reads on this year's paper
+      var el = p, bg = ''; while (el && el.nodeType === 1) { var c = getComputedStyle(el).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) { bg = c; break; } el = el.parentElement || el.host; }
+      var mm = (bg.match(/\d+(\.\d+)?/g) || [0, 0, 0]).map(Number); p.style.setProperty('--rise', (0.2126 * mm[0] + 0.7152 * mm[1] + 0.0722 * mm[2]) / 255 > 0.55 ? '#B4372A' : '#F2CF62');
+      var fn = p.querySelector('.po-names.then .pn'); if (fn) p.style.setProperty('--one', getComputedStyle(fn).color);
+      var ctl = p.querySelector('.po-ctl'), par = ctl.parentNode, set = new Set(HI);
+      var mk = document.createElement('div'); mk.className = 'mkw';
+      mk.innerHTML = ph ? (ds.cover ? '<img src="' + ds.cover + '" alt="" style="width:56px;height:56px">' : '') + '<span style="font-family:' + ff + '">PICKATHON ' + y0 + '</span>'
+                        : (ds.logo ? '<img src="' + ds.logo + '" alt="Pickathon ' + y0 + '" style="max-height:190px;max-width:260px">' : (ds.cover ? '<img src="' + ds.cover + '" alt="" style="width:120px;height:120px">' : ''));
+      var hd = document.createElement('h2'); hd.className = 'hd'; hd.style.fontFamily = capF;
+      var T0 = 'The ' + y0 + ' lineup,<br>as we booked it.', T1 = 'The ' + y0 + ' lineup,<br>with what we know now.';
+      var months = (2026 - y0) * 12 + 11, byMonth = (2026 - y0) < 3, d = document.createElement('div'); d.className = 'tlx'; d.setAttribute('aria-hidden', 'true');
+      var sx = '<i class="ln"></i>', i, n = 2026 - y0;
+      if (byMonth) { for (i = 0; i <= months; i++) sx += '<i class="tk' + (i % 12 ? ' m' : '') + '" style="left:' + (i / months * 100) + '%"></i>'; }
+      else { for (i = 0; i <= n; i++) sx += '<i class="tk' + ((y0 + i === 2020 || y0 + i === 2021) ? ' gap' : '') + '" style="left:' + (i / n * 100) + '%"></i>'; }
+      d.innerHTML = sx + '<span class="end l" style="font-family:' + ff + '">' + y0 + '</span><span class="end r" style="font-family:' + ff + '">TODAY</span><i class="kn"></i>';
+      var rise = document.createElement('p'); rise.className = 'rise';
+      par.insertBefore(mk, ctl); par.insertBefore(hd, ctl); par.insertBefore(rise, ctl); par.insertBefore(d, ctl);
+      var top = ds.top, fact = ds.fact;
+      var PL = top ? ((early ? (fact ? '<b>' + tc(top) + '</b>: ' + fact : '') : '<b>' + tc(top) + '</b>' + (fact ? ': ' + fact : ' broke out after we booked them.'))
+               + (HI.length > 1 || early ? '<small class="also">Highlighted: ' + (early ? 'early risers so far.' : 'the acts that broke out after we booked them.') + '</small>' : '')) : '';
+      var R0 = PL + '<small class="hint">Slide to today →</small>', R1 = PL + '<small class="hint">← Slide back to ' + y0 + '</small>';
+      hd.innerHTML = T0; rise.innerHTML = R0;
+      // highlighted acts: small, in their booked place, in the booked view
+      var tc2 = p.querySelector('.po-names.then .pcloud:not(.rest)'), mine = [];
+      HI.forEach(function (h) {
+        var r = [].slice.call(p.querySelectorAll('.po-names.then .pn')).filter(function (e) { return nm(e) === h; })[0];
+        if (!r || !tc2.contains(r)) { var src = r || [].slice.call(p.querySelectorAll('.po-names.now .pn')).filter(function (e) { return nm(e) === h; })[0]; if (!src) return; var c2 = src.cloneNode(true); if (r) r.remove(); r = c2; tc2.appendChild(r); }
+        r.style.setProperty('--s', '0.34'); r.classList.add('up'); mine.push(r);
+      });
+      if (ph) [].slice.call(tc2.querySelectorAll('.pn')).filter(function (e) { return mine.indexOf(e) < 0; }).slice(8).forEach(function (e) { e.remove(); });
+      // only up: today's view
+      var nc = p.querySelector('.po-names.now .pcloud:not(.rest)'), S = {}, it = [];
+      [].slice.call(tc2.querySelectorAll('.pn')).forEach(function (e, k) { S[nm(e)] = { s: e.classList.contains('up') ? 0 : +e.style.getPropertyValue('--s'), i: k, el: e }; });
+      [].slice.call(nc.querySelectorAll('.pn')).forEach(function (e, k) { var o = S[nm(e)]; it.push({ e: e, s: Math.max(+e.style.getPropertyValue('--s'), o ? o.s : 0), i: o ? o.i : 100 + k }); });
+      Object.keys(S).forEach(function (k) { if (!it.some(function (x) { return nm(x.e) === k; })) { var own = [].slice.call(p.querySelectorAll('.po-names.now .pn')).filter(function (r) { return nm(r) === k && !nc.contains(r); }); var c3 = own[0] || S[k].el.cloneNode(true); own.slice(1).forEach(function (r) { r.remove(); }); c3.classList.remove('up'); it.push({ e: c3, s: Math.max(S[k].s, +c3.style.getPropertyValue('--s') || 0), i: S[k].i }); } });
+      it.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+      it.forEach(function (x, k) { if (k < 14 || set.has(nm(x.e))) { x.e.style.setProperty('--s', x.s.toFixed(3)); x.e.classList.toggle('up', set.has(nm(x.e))); nc.appendChild(x.e); } else x.e.remove(); });
+      p.querySelectorAll('.po-names.now .pn').forEach(function (e) { e.classList.toggle('up', set.has(nm(e))); });
+      var dots = function () { p.querySelectorAll('.pcloud').forEach(function (cl) { var pr = null; cl.querySelectorAll('.pn').forEach(function (e) { var r = e.getBoundingClientRect(); var on = !!(pr && r.width && pr.width && Math.abs(r.top - pr.top) < 4 && r.left >= pr.right - 2); e.classList.toggle('dot', on); if (r.width) pr = r; }); }); };
+      var kn = d.querySelector('.kn'), last = -1;
+      p._r119 = function (t) {
+        kn.style.left = (t * 100) + '%'; var sv = t >= 0.98 ? 1 : 0;
+        if (sv !== last) { last = sv; hd.style.opacity = 0; rise.style.opacity = 0; setTimeout(function () { hd.innerHTML = sv ? T1 : T0; rise.innerHTML = sv ? R1 : R0; hd.style.opacity = 1; rise.style.opacity = 1; }, 150); }
+        p.querySelectorAll('.pm').forEach(function (e) { e.classList.toggle('up', set.has(nm(e))); }); dots();
+      };
+      setTimeout(dots, 300); if (window.ResizeObserver) new ResizeObserver(dots).observe(p);
+    })();
     function rel(el, box) { var r = el.getBoundingClientRect(), o = box.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, fs: parseFloat(getComputedStyle(el).fontSize), c: getComputedStyle(el).color }; }
     function measure() {
       var th = thenEl.hidden, nh = nowEl.hidden; thenEl.hidden = false; nowEl.hidden = false;
@@ -148,14 +209,14 @@
       items.forEach(function (it) {
         var a = it.a || it.b, b = it.b || it.a, s = it.el.style;
         s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
-        s.color = t < 0.5 ? a.c : b.c; s.opacity = it.a && it.b ? 1 : (it.a ? 1 - t : t);
+        s.color = t < 0.5 ? a.c : b.c; s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
       });
-      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t);
+      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); if (p._r119) p._r119(t);
       cap.textContent = t > 0.5 ? cap.dataset.now : cap.dataset.then; cap.style.opacity = Math.min(1, Math.abs(t - 0.5) * 2.4); knob.setAttribute('aria-valuenow', t > 0.5 ? 1 : 0);
     }
     function flags(now) { p.classList.toggle('is-now', now); p.querySelectorAll('.po-b').forEach(function (x) { x.classList.toggle('on', (x.dataset.m === 'now') === now); }); }
     function settle(now) {
-      t = now ? 1 : 0; yearLabel(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
+      t = now ? 1 : 0; yearLabel(t); if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
       cap.textContent = now ? cap.dataset.now : cap.dataset.then; cap.style.opacity = 1; knob.setAttribute('aria-valuenow', now ? 1 : 0);
     }
     function begin() { measure(); busy = true; thenEl.hidden = true; nowEl.hidden = true; morph.hidden = false; }
@@ -190,7 +251,7 @@
         es.forEach(function (en) {
           if (!en.isIntersecting || en.intersectionRatio < 0.6 || touched) return;
           io.disconnect();
-          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) go(true, 2400); }, 3000);
+          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) go(true, 2400); }, p.classList.contains('r119') ? 5000 : 3000);
         });
       }, { threshold: [0.6, 0.8] });
       io.observe(p.querySelector('.po-names.then') || p);

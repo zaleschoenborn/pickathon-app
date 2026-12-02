@@ -1388,3 +1388,30 @@ a.hd-yr{text-decoration:none}
 .yrtop.has-hzn .poster .po-cap{width:100%;text-align:center!important}
 .yrtop.has-hzn .poster .po-art{height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;align-self:center!important;flex:none!important}
 .yrtop.has-hzn .poster .po-cap{margin-top:12px!important}
+
+/* r119 (Zale, Dec 1; panel rounds 4-9): year poster top. Logo or icon, headline, proof line, timeline over the slider, highlighted acts. */
+.yrtop .poster.r119 .po-art,.yrtop .poster.r119 .po-cap,.yrtop.has-hzn .poster.r119 .po-art,.yrtop.has-hzn .poster.r119 .po-cap{display:none!important}
+.poster.r119 .mkw{order:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 0}
+.poster.r119 .mkw img{object-fit:contain}.poster.r119 .mkw span{font-size:24px;letter-spacing:.04em;color:var(--cap,#F2CF62);line-height:1}
+.poster.r119 .hd{order:1;background:none!important;padding:0!important;border:0!important;margin:14px 0 0;text-align:center;font-size:30px;line-height:1.12;letter-spacing:.06em;text-transform:uppercase;color:var(--cap,#F2CF62);transition:opacity .3s}
+.poster.r119 .rise{order:1;margin:10px auto 0;min-height:2.9em;max-width:560px;text-align:center;font:500 20px/1.35 var(--bodyfont);color:var(--cap,#F2CF62);transition:opacity .3s}
+.poster.r119 .rise b{font-weight:800}.poster.r119 .rise small{display:block}
+.poster.r119 .rise small.also{font-size:.85em;margin-top:4px;opacity:.95}.poster.r119 .rise small.hint{font-size:.85em;opacity:.85;margin-top:8px;letter-spacing:.02em}
+.poster.r119 .tlx{order:2;position:relative;width:min(92%,560px);height:64px;margin:16px auto 4px;pointer-events:none;color:var(--cap,#F2CF62)}
+.poster.r119 .tlx .ln{position:absolute;left:0;right:0;bottom:30px;height:2px;background:currentColor;opacity:.45}
+.poster.r119 .tlx .tk{position:absolute;bottom:26px;width:2px;height:10px;margin-left:-1px;background:currentColor;opacity:.6}
+.poster.r119 .tlx .tk.m{height:5px;bottom:28px;opacity:.35;width:1px}.poster.r119 .tlx .tk.gap{height:5px;bottom:28px;opacity:.3}
+.poster.r119 .tlx .end{position:absolute;bottom:0;font-size:22px;line-height:1}.poster.r119 .tlx .end.l{left:0}.poster.r119 .tlx .end.r{right:0}
+.poster.r119 .tlx .kn{position:absolute;left:0;bottom:23px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:currentColor}
+/* the real slider stays on top of the drawn timeline (invisible, still focusable and draggable) */
+.yrtop .poster.r119 .po-ctl{opacity:.001!important;position:relative;z-index:3;height:44px!important;min-height:0!important;margin:-58px 0 16px!important;padding:0!important;order:3}
+.poster.r119:has(.po-knob:focus-visible) .tlx .kn{outline:3px solid currentColor;outline-offset:3px}
+.yrtop.has-hzn .poster.r119 .po-names{margin-top:0!important}
+.poster.r119 .pcloud .pn,.poster.r119 .pm{color:var(--one)!important}
+.poster.r119 .po-names .pcloud .pn.up,.poster.r119 .po-names.morph .pm.up{color:var(--rise,#F2CF62)!important;-webkit-text-fill-color:var(--rise,#F2CF62)!important}
+.poster.r119 .pcloud .pn.dot{position:relative}.poster.r119 .pcloud .pn.dot::before{content:"\00B7";position:absolute;left:-.42em;top:0;opacity:.55}
+@media (max-width:999px){
+ .poster.r119 .rise{font-size:18px}.poster.r119 .tlx{height:58px}.poster.r119 .hd{font-size:21px}.poster.r119 .tlx .end{font-size:18px}
+}
+.poster .r119-logo,.poster .r119-cover{display:none!important}
+.poster.r119 .po-names .pcloud .pn,.poster.r119 .po-names.morph .pm{line-height:1.04!important}

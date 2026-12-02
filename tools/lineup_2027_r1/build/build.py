@@ -492,23 +492,50 @@ def now_html(acts, rest=False, then=False, pos=False):
         out += '<span class="pn" style="--s:%.3f;--n:%d" data-c="%s" data-art="%s" data-an="%s">%s</span>' % (v, len(nm(a)), ctag(a.get('kb', 'none') if then else a['k']), _aslug(nm(a)), E(a['n']), E(nm(a)))
     return '<div class="pcloud%s">%s</div>' % (' rest' if rest else '', out)
 
+# r119 (Zale, Dec 1 15:47-16:55; panel rounds 4-9): HIGHLIGHTED acts on the year poster. Not a Legend when booked, and either
+# (a) Artist Classification now classes it Discovery (it was not when booked) and it is in that year's top N today (N = 6 for years
+# five or more summers back, 10 for the last four), or (b) it grew 2.0+ points (magnitude_dec - at_festival_magnitude_dec). No cap.
+# The proof line names a highlighted act with a checked fact (stand-ins until Artist Classification and Copy Review answer row -97).
+PROOF = {('BILLY STRINGS', '2017'): 'Now he plays two nights at Nashville\u2019s Bridgestone Arena.',
+         ('GEESE', '2024'): 'This fall they headlined Forest Hills Stadium.',
+         ('TYLER CHILDERS', '2019'): 'In July 2026 he headlined Wrigley Field.',
+         ('THE WOMACK SISTERS', '2026'): 'This August they played the Hollywood Bowl with Al Green.'}
+def poster_risers(yr, now):
+    N = 10 if int(yr) >= 2023 else 6
+    topN = {nm(a) for a in now[:N]}
+    hi = []
+    for a in now:
+        if a.get('kb') == 'leg' or ',' in a['n']: continue
+        m, mb = a.get('m') or 0, a.get('mb')
+        if (mb is not None and m - mb >= 2) or (a.get('kb') != 'disc' and a.get('k') == 'disc' and nm(a) in topN): hi.append(nm(a))
+    top = next((h for h in hi if (h, str(yr)) in PROOF), hi[0] if hi else '')
+    return hi, top, PROOF.get((top, str(yr)), '')
+
 def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     _pos = int(yr) < 2009  # the booked view before 2009 is the printed bill
     for _a in then + now: _ORIG.setdefault(nm(_a), _a['n'])
     TG = {nm(a): ctag(a.get('kb', 'none')) for a in then}  # booking model tags (class_booking), printed order
+    _hi, _top, _fact = poster_risers(yr, now) if ranked else ([], '', '')
+    _yy = str(yr)[2:]
+    _pdata = (' data-hi="%s" data-top="%s" data-fact="%s" data-early="%d" data-r119="1"' % (
+        E(json.dumps(_hi, ensure_ascii=False)), E(_top), E(_fact), 1 if int(yr) >= 2025 else 0,
+)) if ranked else ''
+    _lg = img('i/y%s-logo.webp' % _yy, 520, fmt='PNG') if ranked and os.path.exists(_src('i/y%s-logo.webp' % _yy)) else ''
+    _cv = img('ext/covers/y%s-cover.webp' % _yy, 240, fmt='PNG') if ranked and os.path.exists(ROOT + 'ext/covers/y%s-cover.webp' % _yy) else ''
+    _pimg = (('<img class="r119-logo" hidden alt="Pickathon %s" src="%s">' % (yr, _lg)) if _lg else '') + (('<img class="r119-cover" hidden alt="" src="%s">' % _cv) if _cv else '')
     s = P['stripe']
     stripe = '<div class="stripe">%s</div>' % ''.join('<i style="background:%s"></i>' % c for c in s[:3])
     cc = P['light'] if P['light'].upper() != P['paper'].upper() else P['warm']
     cloud = seam(yr, P) if joined else stripe
     dates = ('<p class="po-dates" style="color:%s">%s</p>' % (P.get('bandText', P['paper']), E(P['dates'].upper()))) if P.get('dates') else ''
-    html_ = ('<section class="poster JOIN" style="--paper:%s;--ink:%s;--ink2:%s;--band:%s;--cap:%s" data-yr="%s">%s<div class="po-in">'
-            '<div class="po-art"><img class="po-badge" src="%s" alt="Pickathon %s poster art">%s</div>'
+    html_ = ('<section class="poster JOIN" style="--paper:%s;--ink:%s;--ink2:%s;--band:%s;--cap:%s" data-yr="%s"%s>%s<div class="po-in">'
+            '<div class="po-art"><img class="po-badge" src="%s" alt="Pickathon %s poster art">%s</div>%s'
             '<h2 class="po-cap" data-then="The %s lineup, as we booked it." data-now="The %s lineup, if we booked it today.">The %s lineup, as we booked it.</h2>'
             '<div class="po-ctl"><button class="po-b on" data-m="then">Lineup %s</button><span class="po-track"><i class="po-knob" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><b class="po-yr" data-y0="%s">%s</b></i></span><button class="po-b" data-m="now">Lineup today</button></div>'
             '<div class="po-names then">%s<div class="po-rest" hidden>%s</div></div><div class="po-names now" hidden>%s<div class="po-rest" hidden>%s</div></div>'
             '<button class="po-all" data-open="Show the top ten" data-shut="See the whole bill · %d bands">See the whole bill · %d bands</button>'
             '<p class="po-tap">Tap any name</p></div>%s</section>') % (
-            P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), yr, cloud, badge, yr, dates, yr, yr, yr, yr, yr, yr, yr,
+            P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), yr, _pdata, cloud, badge, yr, dates, _pimg, yr, yr, yr, yr, yr, yr, yr,
             now_html(then[:10], then=True, pos=_pos), now_html(then[10:], True, then=True, pos=_pos), now_html(now[:10]), now_html(now[10:], True), total, total, stripe)
     html_ = html_.replace('poster JOIN', 'poster joined' if joined else 'poster solo')
     if not ranked:
