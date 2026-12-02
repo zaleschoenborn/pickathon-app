@@ -327,6 +327,22 @@ for _o in _LC:
         _ks = ''.join(ch for ch in _ud.normalize('NFD', _nm.lower()) if ch.isalnum())
         _l = CLIPYL.setdefault((_ks, str(_o['y'])), [])
         if _u not in [x[0] for x in _l]: _l.append((_u, _sg if 0 < len(_sg) < 60 else (_o.get('title') or '')))  # r101: no short song field, keep the ledger title so it can be parsed
+# Dec 2 (Zale): one copy of each song per act-year (the ledger holds the same song on YouTube and Vimeo); 'unknown' titles go
+def _songkey(name, t):
+    nm = ''.join(ch for ch in _ud.normalize('NFD', name.lower()) if ch.isalnum())
+    for seg in _re.split(r'\s+[-\u2013\u00b7|]\s+|\s*[|\u00b7]\s*|_-_|-(?=[A-Z])', (t or '').replace('_', ' ')):
+        k = ''.join(ch for ch in _ud.normalize('NFD', seg.lower()) if ch.isalpha())
+        if not k or k == nm or k.startswith('pickathon') or k in ('live', 'fullset', 'official', 'video') or nm.startswith(k) or k.startswith(nm): continue
+        return k[:20]
+    return ''
+for _key, _l in list(CLIPYL.items()):
+    _nm = _key[0]; _seen_s = set(); _out = []
+    for _u, _t in _l:
+        if (_t or '').strip().lower() in ('unknown', 'untitled'): continue
+        _sk = _songkey(_nm, _t) or _u
+        if _sk in _seen_s: continue
+        _seen_s.add(_sk); _out.append((_u, _t))
+    CLIPYL[_key] = _out or _l[:1]
 # r57 (Zale, Nov 22 19:57): a year reel plays only that year's recordings; an act not recorded that year gets no reel frame
 YURLS = {}
 for _v in d['videos']:
@@ -383,7 +399,7 @@ def star(n, yr):
 def card(n, yr, k, g, src, pos='50% 40%', vid=True, cls='', noplay=False):
     if vid is True: vid = (clip_for(n, yr) if yr else '') or clip_for(n)  # r31: no ring without a song to play
     g_all, g = gall_n(n, g), gp_n(n, g)  # r42: filter on every tag, print the primary
-    return ('<a class="card %s" data-g="%s" data-art="%s" data-an="%s" href="#"><img src="%s" alt="" style="object-position:%s">%s<span class="cyr">%s</span>%s'
+    return ('<a class="card %s" data-g="%s" data-art="%s" data-an="%s" data-ay="' + str(yr) + '" href="#"><img src="%s" alt="" style="object-position:%s">%s<span class="cyr">%s</span>%s'
             '<span class="cbody"><span class="krow"><span class="k k-%s">%s</span><span class="g">%s</span></span>'
             '<span class="cname">%s</span>%s</span></a>') % (cls, E(g_all), _aslug(n), E(n), src, pos, '', yr, star(n, yr), k, KLAB[k], E(g), E(n),
             '')   # Dec 2 (Zale): no 'Their story' line under the photo; the whole card opens the artist page. r111 (Zale Nov 25): a year-page photo opens the artist page; clips play only in the reel
@@ -727,7 +743,7 @@ def _vcard(n, y, k, g, p, pos):
     if not p:  # no photo for that year: a plain site-color card, same anatomy; r36: it still plays the act's best song when the ledger has one
         _cv = archive_clip(n, y)
         g_all, g = gall_n(n, g), gp_n(n, g)
-        return ('<a class="card tt arch nop%s" data-g="%s" data-art="%s" data-an="%s" href="#"><span class="cyr">%s</span>%s%s'
+        return ('<a class="card tt arch nop%s" data-g="%s" data-art="%s" data-an="%s" data-ay="' + str(y) + '" href="#"><span class="cyr">%s</span>%s%s'
                 '<span class="cbody"><span class="krow"><span class="k k-%s">%s</span></span><span class="cname">%s</span>%s</span></a>') % (
                 ' pc' if _cv else '', E(g_all), _aslug(n), E(n), y, star(n, y), photo_play(_cv, n) if _cv else '', k, KLAB[k], E(n), '<span class="cstory">Their story \u2192</span>' if _cv else '')
     return card(n, y, k, g, img(p, 520), pos, archive_clip(n, y), 'tt arch').replace('<img src=', '<img loading="lazy" src=', 1)
