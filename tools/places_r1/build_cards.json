@@ -105,7 +105,7 @@
       "Sabin CDC"
      ],
      [
-      "Design-build",
+      "Made by",
       "Kaleido, Pinnacle, Waterleaf and others"
      ]
     ]
@@ -118,11 +118,11 @@
     "i": "i/farm27/pho-0041416.webp",
     "cr": [
      [
-      "Architect",
+      "Designed by",
       "Waechter Architecture"
      ],
      [
-      "With",
+      "Built with",
       "Pete Rust, Port Townsend Shipwrights"
      ]
     ]
@@ -138,11 +138,11 @@
   "how": "A walk through four Oregon landscapes, from a farmstead to a cedar shower village by the coast, all built by hand.",
   "credits": [
    [
-    "Designed and built",
+    "Made by",
     "Peter Mangano and Duke Stebbins"
    ],
    [
-    "Decor",
+    "Decor by",
     "Glyness Dean"
    ]
   ],
@@ -181,14 +181,14 @@
   "cred": "2026: Mark Lakeman + the Branch Crew",
   "spread": "i/farm27/pho-0032973.webp",
   "pq": "The Woods Stage",
-  "how": "Woven from fallen forest wood, and reborn about every seven years.",
+  "how": "Woven by hand from wood that fell in the forest, and reborn about every seven years.",
   "credits": [
    [
-    "Lead designer",
+    "Designed by",
     "Mark Lakeman (Communitecture)"
    ],
    [
-    "Built with",
+    "Built by",
     "The Pickathon Branch Crew"
    ]
   ],
@@ -239,7 +239,7 @@
     "d": "Kinetic pieces hung high in the trees: Random Walk (2023), Seeds #3 (2024) and Trickle (2025)."
    }
   ],
-  "next_short": "It stays on the farm, made from winter's downed wood.",
+  "next_short": "It stays on the farm.",
   "line": "The stage in the forest, made from the forest.",
   "good": "Good for forest sets, DJs and workshops.",
   "join_p": "50% 42%"
@@ -311,7 +311,7 @@
   "how": "A stage drawn from skateparks, built as a kit of parts to move on after the festival.",
   "credits": [
    [
-    "Architect",
+    "Designed by",
     "Scott Edwards Architecture"
    ],
    [
@@ -351,15 +351,15 @@
   "how": "Old fishing nets hung in cylinders from tall towers and caught the light behind the band.",
   "credits": [
    [
-    "Design-build",
+    "Made by",
     "PSU School of Architecture students"
    ],
    [
-    "Faculty lead",
+    "Led by",
     "Prof. Travis Bell"
    ],
    [
-    "Nets",
+    "Nets from",
     "Net Your Problem"
    ]
   ],
@@ -408,7 +408,7 @@
   "how": "Weathered monuments in the woods, a gate and an altar among them, to explore.",
   "credits": [
    [
-    "Architect",
+    "Designed by",
     "WORKS Architecture"
    ],
    [
@@ -497,7 +497,7 @@
   "how": "Modular shade structures that link, split and multiply like living cells.",
   "credits": [
    [
-    "Shade modules",
+    "Designed by",
     "Holst Architecture"
    ],
    [
@@ -537,7 +537,7 @@
   "how": "Skatepark parts reused as archways, story poles and a busking stage.",
   "credits": [
    [
-    "Architect",
+    "Designed by",
     "Bora Architecture & Interiors"
    ],
    [
@@ -571,7 +571,7 @@
   "how": "Shares the Dream Plaza parts with the Farmhouse.",
   "credits": [
    [
-    "Architect",
+    "Designed by",
     "Bora Architecture & Interiors"
    ],
    [
@@ -644,11 +644,11 @@
   "how": "A new design for 2026: a circular pavilion of 120 timber frames, inspired by Wizard Island.",
   "credits": [
    [
-    "Architect",
+    "Designed by",
     "West of West"
    ],
    [
-    "Engineers",
+    "Engineered by",
     "Holmes"
    ]
   ],
@@ -820,6 +820,20 @@
       "b": "A hillside of tents under big trees at the top of the farm.",
       "i": "i/farm27/pho-0033569.webp",
       "p": "50% 55%"
+     },
+     {
+      "t": "Haul It Up",
+      "y": "2023",
+      "b": "Campers carry their gear up the hill on arrival day.",
+      "i": "i/farm27/pho-0023558.webp",
+      "p": "50% 45%"
+     },
+     {
+      "t": "Lanterns",
+      "y": "2023",
+      "b": "Paper lanterns hung between the firs over the tents.",
+      "i": "i/farm27/pho-0020579.webp",
+      "p": "50% 40%"
      }
     ]
    }
@@ -831,7 +845,7 @@
   "t": "Vehicle Camping with Room",
   "xp": {
    "Camping": {
-    "line": "Car, van and RV camping with room around you",
+    "line": "Car, van and RV camping. Park once, then walk to the music",
     "cards": [
      {
       "t": "Sleep in Your Rig",
