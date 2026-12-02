@@ -21,7 +21,7 @@ d['buildPage'] = {
     "done": "Thank you. We’ll be in touch.", "doneX": "A person from Creative Neighborhoods will write to {email}.",
     "test": "Test version: this form doesn’t send yet."},
   "cards": {"paddock": "i/bcard-paddock.jpg", "windmill": "i/bcard-windmill.jpg", "market": "i/bcard-market.jpg", "cherryhill": "i/bcard-cherryhill.jpg"},
-  "went": {"k": "Where the builds went", "t": "Built for one weekend, then sent to work", "chips": [["hood", "Neighborhoods"], ["priv", "Private builds"]], "now": "Now", "more": "Read the build stories", "skip": "stays on the farm|no downstream|no physical build|^$", "skipName": "Starburst", "_skipName": "Zale, Dec 2: nothing was delivered to the Showdown, so Starburst is not shown as a downstream build"},
+  "went": {"k": "Where the builds went", "t": "Built for one weekend, then sent to work", "chips": [["hood", "Neighborhoods"], ["priv", "Private builds"]], "now": "Now", "more": "Read the build stories", "skip": "stays on the farm|no downstream|no physical build|^$"},
   "get": {"k": "What you get", "t": "Commission a build, get three things", "items": [
     ["Designed by leading architects", "Firms like {firms} design it for your site."],
     ["Seen by thousands first", "It debuts at Pickathon as a working stage, bar or gathering place, with your name on it."],
@@ -47,11 +47,13 @@ d['buildPage'] = {
     "test": "Test version: this form doesn’t send yet."}
 }
 
-NX = {"Starburst (on The Bluff)": "Its materials were donated for reuse",
+NX = {"Starburst (on The Bluff)": "Its materials are being upcycled for reuse in the community",
       "Wild Horse": "Its lumber went back to Sabin-Schellenberg construction classes and to PSU’s Oak Savanna outdoor classroom",
       "HQ": "All of its lumber went to construction classes at Sabin-Schellenberg Technical Professional Center"}
 for p in d.get('privateBuilds') or []:
-    if not p.get('nx') and p.get('n') in NX: p['nx'] = NX[p['n']]
+    if p.get('n') in NX and (not p.get('nx') or p.get('n') == 'Starburst (on The Bluff)'): p['nx'] = NX[p['n']]
+    if p.get('n') == 'Starburst (on The Bluff)':  # Zale, Dec 2: nothing went to the Showdown; its materials are upcycled in the community
+        p['d'] = p.get('d', '').replace('Next: its materials were donated for reuse.', 'Next: its materials are being upcycled for reuse in the community.')
 
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
 print('data.json buildPage written')

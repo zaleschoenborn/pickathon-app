@@ -1646,8 +1646,9 @@ html.pk-tmon #root header + *{margin-top:44px}
       var st = p.story && (d.stories || []).filter(function (x) { return x.id === p.story; })[0], ps = [], pr = [];
       if (st) { ps = (st.f || []).filter(function (x) { return x[0] === 'p'; }).map(function (x) { return x[1]; }); pr = ((st.f || []).filter(function (x) { return x[0] === 'l'; })[0] || [0, []])[1]; }
       var sb = !!(st && ps.length > 3);
-      out.push({ id: 'pb-' + j, y: p.y, hood: sb ? 'The Bluff' : 'Backstage', kind: 'gathering', name: p.n.replace(/ \(on The Bluff\)/, ''), de: sb ? 'FFA Architecture and Interiors' : '', w: sb ? pr.slice(1).join(' and ') : '', bu: '', next: sb ? 'A permanent patio cover at The Showdown' : '', d: p.d || '',
-        parts: sb ? [['The build', sent(ps[0], 2) + ' ' + sent(ps[2], 2)], ['At Pickathon', sent(ps[1].replace(/^For those who haven’t explored it before: /, ''), 3)], ['Where it’s going', sent(ps[3], 2)]] : null, img: p.i, title: sb ? 'A backstage pavilion on the bluff, built to become a patio' : '' });
+      out.push({ id: 'pb-' + j, y: p.y, hood: sb ? 'The Bluff' : 'Backstage', kind: 'gathering', name: p.n.replace(/ \(on The Bluff\)/, ''), de: sb ? 'FFA Architecture and Interiors' : '', w: sb ? pr.slice(1).join(' and ') : '', bu: '', next: p.nx || '', d: p.d || '',
+        /* Zale, Dec 2: nothing went to the Showdown; the materials are upcycled in the community (never the news post's Showdown paragraph) */
+        parts: sb ? [['The build', sent(ps[0], 2) + ' ' + sent(ps[2], 2)], ['At Pickathon', sent(ps[1].replace(/^For those who haven’t explored it before: /, ''), 3)], ['Where it went', sent(p.nx || '', 1)]] : null, img: p.i, title: sb ? 'A backstage pavilion on the bluff, its materials upcycled in the community' : '' });
     });
     Object.keys(H).forEach(function (k) { var h = H[k]; if ((h.de || h.bu) && h.i) out.push({ id: k + '-2026', y: '2026', hood: h.n, kind: h.k, name: h.n, de: h.de || '', bu: h.bu || '', next: none(h.nx) ? '' : h.nx, d: '', img: h.i }); });
     return out.filter(function (b) { var key = b.y + '|' + b.name; if (seen[key]) return false; seen[key] = 1; return true; });
