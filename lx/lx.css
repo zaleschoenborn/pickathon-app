@@ -598,6 +598,8 @@ h2{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.14;le
 @media (max-width:999px){.bkw .gpc .gp-list{left:14px;right:14px;width:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .gp-list .gp-done{flex:1 1 100%}
 .gp-list .gp-o{white-space:nowrap}
+/* Zale Dec 2: phone picker = one tidy two-column grid (Everything and Show full width), not a ragged wrap */
+@media (max-width:999px){.gp:not(.gpc) .gp-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.gp:not(.gpc) .gp-list .gp-o{white-space:normal;line-height:1.15;padding:6px 10px;gap:8px;width:100%}.gp:not(.gpc) .gp-list .gp-o.mx::before{width:18px;height:18px}.gp:not(.gpc) .gp-list .gp-o.all{grid-column:1/-1;justify-content:center}.gp:not(.gpc) .gp-list .gp-done{grid-column:1/-1}}
 @media (min-width:1000px){.gp:not(.gpc) .gp-list{width:min(520px,90vw)}}
 
 /* r30 (Nov 21): full archive with paging, cards without a photo, "See everyone", year story that opens */
