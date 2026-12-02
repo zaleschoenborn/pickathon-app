@@ -10,7 +10,7 @@
   "cred": "2026: Waechter + Sabin CDC",
   "spread": "i/farm27/pho-0041428.webp",
   "pq": "Two teams built Windmill: North and South",
-  "how": "Two teams built it side by side, and each build went on to a new home.",
+  "how": "",
   "join": "i/farm27/pho-0042445.webp",
   "years": [
    [
@@ -107,7 +107,8 @@
     "next": "Menucha Retreat.",
     "i": "i/farm27/pho-0041416.webp"
    }
-  ]
+  ],
+  "next_short": "Sabin CDC gardens and Menucha Retreat"
  },
  "refuge": {
   "cred": "2026: Peter Mangano + Duke Stebbins",
@@ -155,7 +156,8 @@
     "i/farm27/pho-0014878.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Alliance Charter Academy"
  },
  "woods": {
   "cred": "Mark Lakeman + the Branch Crew",
@@ -215,7 +217,15 @@
     "50% 40%"
    ]
   ],
-  "spread_y": "2025"
+  "spread_y": "2025",
+  "art": [
+   {
+    "t": "Mike Taluc",
+    "y": "2023 to 2025",
+    "d": "Kinetic pieces high in the trees: Random Walk (2023), Seeds #3 (2024) and Trickle (2025)."
+   }
+  ],
+  "next_short": "Back to the forest"
  },
  "coyote": {
   "cred": "2026: Cedarwood Waldorf + Red Yarn",
@@ -268,7 +278,8 @@
     "i/farm27/pho-0016383.webp",
     "15% 40%"
    ]
-  ]
+  ],
+  "next_short": "Stays at Coyote"
  },
  "_hero_p": {
   "i/xp-family-coyote.jpg": "50% 26%",
@@ -276,7 +287,7 @@
  },
  "paddock": {
   "cred": "2026: Scott Edwards Architecture + Bremik",
-  "spread": "i/xw/paddock-2026.webp",
+  "spread": "i/farm27/pho-0041347.webp",
   "pq": "Synthesis",
   "how": "A stage built from a modular kit first designed for Portland’s Q-Side Skatepark.",
   "credits": [
@@ -312,7 +323,8 @@
     "i/farm27/pho-0015874.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Q-Side Skatepark"
  },
  "cherryhill": {
   "cred": "2026: PSU School of Architecture",
@@ -358,7 +370,8 @@
     "i/farm27/pho-0015872.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Ukraine, via Net Your Problem"
  },
  "grove": {
   "cred": "2026: WORKS Architecture + Whitaker/Ellis",
@@ -404,11 +417,12 @@
     "i/farm27/pho-0015886.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Girls Build"
  },
  "galaxy": {
   "cred": "Inside built by Mike Dunn",
-  "spread": "i/pk-galaxy-m11.jpg",
+  "spread": "i/farm27/pho-0034141.webp",
   "pq": "The Historic Heart",
   "how": "The old barn stays; the inside is redesigned and rebuilt every year, mostly by Pickathon’s Mike Dunn.",
   "credits": [
@@ -446,7 +460,9 @@
     "i/farm27/pho-0011135.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "spread_y": "2025",
+  "next_short": "Stays on the farm"
  },
  "lucky": {
   "cred": "2026: Holst Architecture",
@@ -486,7 +502,8 @@
     "i/farm27/pho-0017411.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Parrott Creek"
  },
  "farmhouse": {
   "cred": "2026: Bora Architecture + Dream Big City",
@@ -521,7 +538,8 @@
     "50% 40%"
    ]
   ],
-  "spread_p": "50% 55%"
+  "spread_p": "50% 55%",
+  "next_short": "Dream Plaza 2.0"
  },
  "orchard": {
   "cred": "2026: Bora Architecture + Dream Big City",
@@ -555,7 +573,8 @@
     "i/farm27/pho-0023563.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Dream Plaza 2.0"
  },
  "courtyard": {
   "cred": "2026: Blackbird Public Arts",
@@ -595,7 +614,8 @@
     "i/farm27/pho-0020528.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Guild of Oregon Woodworkers"
  },
  "market": {
   "cred": "2026: West of West + Holmes",
@@ -641,7 +661,8 @@
     "i/farm27/pho-0017101.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "next_short": "Alliance Charter Academy"
  },
  "welcomelot": {
   "cred": "2026: Big-Marks + DRAWINGS",
@@ -660,6 +681,17 @@
   "next": {
    "t": "Next: a greenhouse and a gallery",
    "d": "A garden greenhouse in Milwaukie and a gallery installation in North Portland."
-  }
+  },
+  "next_short": "A greenhouse and a gallery"
+ },
+ "lushcamp": {
+  "art": [
+   {
+    "t": "Mike Taluc",
+    "y": "2026",
+    "d": "Silver and dark panels hung high on wooden spars above the tents.",
+    "i": "i/farm27/pho-0049507.webp"
+   }
+  ]
  }
 }
