@@ -696,17 +696,17 @@
   "t": "The Wooded Path to the Refuge"
  },
  "southcamp": {
-  "line": "Car camping.",
+  "line": "Car, van and RV camping by the gate.",
   "good": "Good for arriving and unloading fast.",
-  "t": "Car Camping",
+  "t": "Vehicle Camping by the Gate",
   "xp": {
    "Camping": {
-    "line": "Park by the gate, with the shuttle and ticketing right there",
+    "line": "Car, van and RV camping in the South Lot",
     "cards": [
      {
-      "t": "Car Camp by the Gate",
+      "t": "Camp by the Gate",
       "y": "",
-      "b": "Car camping in the South Lot, with the shuttle and ticketing right there.",
+      "b": "Car, van and RV camping in the South Lot, with the shuttle and ticketing right there.",
       "i": "i/farm27/pho-0042061.webp",
       "p": "28% 40%"
      }
@@ -719,17 +719,17 @@
   "good": "Good for a rugged spot on the ridge."
  },
  "willowcamp": {
-  "line": "Van camping, with space to spread out.",
-  "good": "Good for van camping with room around you.",
-  "t": "Van Camping",
+  "line": "Car, van and RV camping, with space to spread out.",
+  "good": "Good for spreading out with your rig.",
+  "t": "Vehicle Camping with Room",
   "xp": {
    "Camping": {
-    "line": "Van camping with room around you",
+    "line": "Car, van and RV camping with room around you",
     "cards": [
      {
-      "t": "Sleep in Your Van",
+      "t": "Sleep in Your Rig",
       "y": "",
-      "b": "Van camping at Willow Camp. Park once, then walk to the music.",
+      "b": "Car, van and RV camping at Willow Camp. Park once, then walk to the music.",
       "i": "i/farm27/pho-0042043.webp",
       "p": "60% 72%"
      }
