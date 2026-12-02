@@ -262,6 +262,8 @@
 @media (min-width:1025px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-ftot{display:flex!important}}   /* visitor r1: the total shows in the footer at every width */
 .tk2 .tk-g-edits .tk-g-clr{margin-left:auto;color:rgba(245,239,226,.82)}
 @media (min-width:768px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-ftot span{font-size:15px!important}}@media (min-width:1180px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-ftot span{font-size:16px!important}}   /* final round: text floors */
+.tk2 .tk-e-from{margin:-4px 0 14px;font-size:16px;font-weight:700;color:#F2EDE3}
+.tk2 .tk-g-bar2 li button{position:relative}.tk2 .tk-g-bar2 li button::before{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
 .tk2 .tk-e-vet{margin:14px 0 0;font-size:15px;color:rgba(245,239,226,.82)}.tk2 .tk-e-vet .tk-tlink{min-height:44px}
 html.tk-lock,html.tk-lock body{overflow:hidden!important;overscroll-behavior:none}
 html.tk-lock #root main,html.tk-lock #root .pkp main{overflow:hidden!important;touch-action:none}
