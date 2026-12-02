@@ -12602,6 +12602,8 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   #root#root#root#root#root#root#root#root #pkh2 .h2-s3c{min-height:0!important;padding-top:12px!important;padding-bottom:10px!important;gap:8px!important}
   #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{height:calc(100svh - 234px)!important;min-height:300px}
   }
+/* Home step 2 day line (design_home-88) */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday{margin:10px 0 0!important;font:500 16px/1.45 'Bricolage Grotesque',system-ui,sans-serif!important;color:rgba(242,237,227,.86)!important;max-width:60ch}@media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday{font-size:18px!important;margin-top:12px!important}}
 /* Home tight review, Dec 1: the Early Bird bar runs the full width on tablets */
 @media (min-width:600px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-ann{max-width:none!important;width:100%!important}}
 /* Home tight review, Dec 1: short landscape phones: Before-they-were-big grows to fit its card row instead of spilling into section 2 */
@@ -13089,7 +13091,7 @@ window.pkClimbRank = function (C, dd) {
       var XOVI = [{ i: 'i/r3-hood-paddock.jpg', p: '50% 35%' }, { i: 'i/r35-grove-1.jpg', p: '50% 40%' }, { i: 'i/p656.jpg', p: '50% 55%' }, { i: 'i/pk-paddock-01.jpg', p: '50% 45%' }];
       ALLH = ids.slice(); ROT0 = xpAll(ids).filter(function (k) { return d.hoods[k].k !== 'camp'; }); ROT = ROT0.slice(); XPF = 'Architecture';
       h += '<div class="h2-bt h2-bt-s3"><p class="h2-btn" aria-hidden="true">2</p><h2 class="h2-bth" id="h2-h3">Summer camp for your soul</h2></div><section class="h2-s h2-s3 h2-xcs" aria-labelledby="h2-h3">' +
-        '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' + esc(homeW('campIntro')) + '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' +
+        '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' + esc(XINTRO[0]) + '</p><p class="h2-xday">' + esc(XINTRO[1]) + '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' +
         '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the map</button></div></div>' +
         '<div class="h2-xchips" data-h2="xrow" role="group" aria-label="Experiences">' + XPO.map(function (t) { return '<button type="button" class="h2-xb" data-h2="xpsel" data-xp="' + t + '" aria-pressed="false">' + xpIc(t) + '<span>' + esc(XPLAB(t)) + '</span></button>'; }).join('') + '</div>' +
         '<p class="h2-xcl" data-h2="xcl"></p>' +
@@ -13579,15 +13581,15 @@ window.pkClimbRank = function (C, dd) {
      the photo and title are one visceral moment, the line is a guide-style sweep of everything in that experience (draft words; Copy Review to finish).
      "Architecture" is the label here (Zale Nov 28, replacing "Wonders" in this row). Music is in the row but not first. Ends with The Farm. */
   /* Zale Nov 28 15:43: the EXPERIENCE is the card's title; the line says, viscerally, what it is and how many places have it; photo is the hero moment. Draft words, Copy Review to finish. */
-  var XMIX = [   /* lines: Copy Review, home_step2_cards_nov28_draft1.csv (design_home-72) */
-    ['Architecture', 'woods', 'Architecture', 'Each summer, new neighborhoods rise from woven branches, stacked cable reels and old fishing nets. Then they’re gone.'],
-    ['Family', "Kids' Music All Weekend", 'Family', 'Kids get a festival of their own at Coyote: a stage, forts in the woods and a Sunday puppet parade.'],
-    ['Wellness', 'Sound Bath', 'Wellness', 'Morning yoga in the barns, sound baths and cedar showers under the trees. Slow down between loud nights.'],
-    ['Art', 'The Glowing Frog', 'Art', 'Artists paint a wall live over the weekend, and a big green frog glows in the Grove after dark.'],
-    ['Music', '@i/xp-music-galaxy-5.jpg|40% 45%', 'Music', 'Stages in the forest, in old barns and on a meadow facing Mt. Hood. Find the band you will talk about all year.'],
-    ['DJs', 'Dance Under the Lights', 'DJs', 'When the last band ends, the dancing moves under strings of lights at the Windmill and onto the forest floor.'],
-    ['Camping', 'Earn Your View', 'Camping', 'Wake up in a tent high on the hillside or under giant ferns, a short walk from the music.'],
-    ['Food', 'Dinner at a Hidden Table', 'Food', 'A chef and an artist cook dinner beside the creek as a band plays. Northwest kitchens fill the Market.']];
+  var XMIX = [   /* lines: Copy Review, home_step2_cards_dec01_draft2.csv (design_home-88): one day, morning to night; Architecture and Art are one visitor card, Art (design_neighborhoods-77) */
+    ['Camping', 'Earn Your View', 'Camping', 'Unzip the tent under giant ferns or high on the hillside, and the music is a short walk away.'],
+    ['Wellness', 'Vinyasa Before the Music', 'Wellness', 'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music starts.'],
+    ['Family', "Kids' Music All Weekend", 'Family', 'Kids get their own festival at Coyote: a stage, forts in the woods and a Sunday puppet parade.'],
+    ['Food', 'Dinner at a Hidden Table', 'Food', 'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.'],
+    ['Architecture', '@i/farm27/pho-0044521.webp|50% 55%', 'Art', 'Every neighborhood is built by hand, from woven branches to old fishing nets, and many are new each summer.'],
+    ['Music', '@i/xp-music-woods-3.jpg|50% 55%', 'Music', 'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood. Find your band.'],
+    ['DJs', 'Dance Under the Lights', 'DJs', 'After the last band, the dancing moves under strings of lights at the Windmill and onto the forest floor.']];
+  var XINTRO = ['Not a field with rented stages. A place built by hand in a forest, and you live in it all weekend.', 'Yoga in a barn in the morning, a new band by noon, dinner by the creek, dancing under lights at night.'];
   function xcN(e) { var A = e === 'Architecture' ? xpArch() : xpList(e); return A.filter(function (k) { return k !== 'trails' && D.hoods[k]; }); }
   function xcMix() { var out = [], sv = XPF, arch; XPF = 'Architecture'; try { arch = xcCards(); } finally { XPF = sv; }
     XMIX.forEach(function (m) { var e = m[0], c = null, N = xcN(e);
@@ -13624,7 +13626,7 @@ window.pkClimbRank = function (C, dd) {
       return '<article class="h2-xcc" role="listitem"><button type="button" class="h2-xcb2" data-h2="xcard" data-i="' + i + '" data-h="' + c.k + '" aria-label="' + esc((c.vu ? 'Watch ' + c.t + ' at ' + (H.n || '') + ', Pickathon ' + c.y : (c.t ? c.t + ', ' : '') + (H.n || '') + '. Open its page')) + '">' +
         '<img class="h2-xci2" src="' + esc(c.img) + '" alt="" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async" style="object-position:' + esc(c.pos) + '"><span class="h2-xsh"></span>' +
         (c.xe ? '' : '<span class="h2-xwh">' + (ic ? '<img src="' + esc(ic) + '" alt="" width="26" height="26">' : '') + esc(H.n || '') + '' + '</span>') + (c.vu ? '<span class="h2-xrg" aria-hidden="true"></span>' : '') +
-        '<span class="h2-xlo">' + (c.t ? '<span class="h2-d h2-xt' + (c.t.length > 21 ? ' h2-xtl' : '') + (c.xe ? ' h2-xtm' + (c.t.length > 9 ? ' h2-xtw' : '') : '') + '">' + (c.xe ? xpIc(c.xe) : '') + '<span>' + esc(c.t) + '</span>' + (c.y ? '<b class="h2-xy">' + esc(c.y) + '</b>' : '') + '</span>' : '') + (c.b ? '<span class="h2-xb2">' + esc(c.b) + '</span>' : '') + '</span></button></article>'; }).join('');
+        '<span class="h2-xlo">' + (c.t ? '<span class="h2-d h2-xt' + (c.t.length > 21 ? ' h2-xtl' : '') + (c.xe ? ' h2-xtm' + (c.t.length > 9 ? ' h2-xtw' : '') : '') + '">' + (c.xe ? xpIc(c.t === 'Art' ? 'Art' : c.xe) : '') + '<span>' + esc(c.t) + '</span>' + (c.y ? '<b class="h2-xy">' + esc(c.y) + '</b>' : '') + '</span>' : '') + (c.b ? '<span class="h2-xb2">' + esc(c.b) + '</span>' : '') + '</span></button></article>'; }).join('');
     box._L = L; box.scrollLeft = 0; var dt = $('[data-h2="xcdots"]', root); if (dt) dt.innerHTML = L.map(function (c, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
     xcInit(box); xcMatch(); setTimeout(xcMatch, 700); setTimeout(xcMatch, 2000); }
   /* Zale Nov 28: experience cards take the same size as the Before they were big cards, so both steps swipe the same */
