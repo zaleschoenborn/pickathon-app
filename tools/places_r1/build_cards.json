@@ -177,7 +177,7 @@
     "The Pickathon Branch Crew"
    ]
   ],
-  "join": "i/farm27/pho-0042542.webp",
+  "join": "i/farm27/pho-0024331.webp",
   "years": [
    [
     "2026",
@@ -226,7 +226,8 @@
   ],
   "next_short": "Made from winter's downed wood on the farm. It stays here.",
   "line": "The stage in the forest, made from the forest.",
-  "good": "Good for forest sets, DJs and workshops."
+  "good": "Good for forest sets, DJs and workshops.",
+  "join_p": "50% 42%"
  },
  "coyote": {
   "cred": "2026: Red Yarn + Cedarwood Waldorf",
