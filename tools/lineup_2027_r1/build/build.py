@@ -1813,7 +1813,7 @@ for _s in sorted(k for k in ARTISTS if k in _NAMES):
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<div class="ar-chips" role="group" aria-label="What do you love?"></div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<p class="ar-q" id="ar-q">What do you love?</p><div class="ar-chips" role="group" aria-label="What do you love?"></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read(),
              open(ROOT + 'arc.js').read().replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))

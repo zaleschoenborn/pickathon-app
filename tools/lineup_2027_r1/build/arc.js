@@ -31,6 +31,7 @@ function chips() {
       (g.tags || []).map(function (t) { return '<button type="button" class="ar-chip" data-tag="' + esc(t) + '" aria-pressed="' + (TAG === t) + '">' + esc(t) + '</button>'; }).join('');
   }
   $('.ar-chips').innerHTML = h;
+  var q = $('#ar-q'); if (q) q.textContent = !LU ? 'What do you love?' : (LU === 'music' ? 'What kind of music do you love?' : 'What do you love?');
 }
 function row(id, title, sub, items, opt) {
   opt = opt || {};

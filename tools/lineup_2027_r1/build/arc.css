@@ -140,3 +140,9 @@
 @media (min-width:600px){#arc .ar-ywall{grid-template-columns:repeat(5,1fr)}}
 @media (min-width:1000px){#arc .ar-ywall{grid-template-columns:repeat(9,1fr)}}
 @media (max-height:520px) and (orientation:landscape){#arc .ar-kick{display:none}#arc .ar-h1{font-size:26px}#arc .ov{width:200px;aspect-ratio:1/1}#arc .ov-l{display:none}#arc .ov-n{font-size:18px}#arc .ov .ring{width:44px;height:44px;top:38%}#arc .yc{width:120px}}
+
+/* Dec 2 (Zale): a human question over the chips; chips wrap instead of running off the edge; tighter top so a full card shows on first view */
+#arc .ar-q{margin:14px var(--pad) 0;font:700 17px/1.2 var(--text);color:#D6B54A;letter-spacing:.01em}
+#arc .ar-chips{flex-wrap:wrap;overflow:visible;padding-top:10px}
+@media(max-width:999px){#arc .ar-top{padding-top:12px}#arc .ar-h1{font-size:30px}#arc .ar-sch{margin-top:10px}#arc .ar-row{margin-top:24px}}
+@media(min-width:1000px){#arc .ar-q{font-size:20px}}
