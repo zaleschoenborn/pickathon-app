@@ -1662,3 +1662,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbcr div.w dd{font-size:14px;line-height:19px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nby{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbt b span{font-size:15px}
+
+/* the sale line above the Tickets button (Zale, Dec 2) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-tixs{margin:0 0 8px;text-align:center;font:600 13px/1.25 'Bricolage Grotesque',system-ui,sans-serif;color:rgba(242,237,227,.9)}

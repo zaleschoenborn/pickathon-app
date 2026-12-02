@@ -98,7 +98,7 @@
     "by": "Sabin CDC with Kaleido, Pinnacle, Waterleaf and other design-build teams",
     "what": "Glowing planter boxes became the stage, the booths, the bar and little free libraries at the campground gate.",
     "next": "The kits went to Sabin CDC's 17 properties; the booths are going to Waterside Renewal Foundation.",
-    "i": "i/farm27/pho-0041388.webp",
+    "i": "i/farm27/pho-0041383.webp",
     "cr": [
      [
       "Partner",
@@ -350,7 +350,7 @@
  },
  "cherryhill": {
   "cred": "2026: PSU School of Architecture students",
-  "spread": "i/farm27/pho-0041188.webp",
+  "spread": "i/farm27/pho-0041190.webp",
   "pq": "The net-woven ocean stage",
   "how": "Old fishing nets hung in cylinders from tall towers and caught the light behind the band.",
   "credits": [
@@ -371,8 +371,8 @@
    [
     "2026",
     "Net-woven ocean stage",
-    "i/farm27/pho-0041188.webp",
-    "50% 45%"
+    "i/farm27/pho-0041194.webp",
+    "50% 40%"
    ],
    [
     "2025",
@@ -403,7 +403,7 @@
   "line": "The stage that glows after dark.",
   "good": "Good for staying out after dark.",
   "spread_y": "2026",
-  "spread_p": "50% 45%"
+  "spread_p": "50% 42%"
  },
  "grove": {
   "cred": "2026: WORKS Architecture + Whitaker/Ellis",
@@ -752,34 +752,41 @@
   "nocred": true
  },
  "quailtrail": {
-  "line": "Art hung over the path, and it glowed after dark.",
-  "good": "Good for the walk to the Refuge.",
-  "cred": "Art · 2024: Inflatabill",
+  "line": "Lanterns, butterflies and balloons have hung over this path.",
+  "good": "Good for a slow walk with art overhead.",
+  "cred": "Art · Inflatabill, 2016 and 2024",
   "t": "Path to the Refuge",
   "xp": {
    "Architecture": {
     "line": "Art hung over the path, and it glowed after dark",
     "cards": [
      {
+      "t": "Lanterns After Dark",
+      "y": "2015",
+      "b": "Lit lanterns hung over the trail, and a streak of light wound through the forest.",
+      "i": "i/farm27/pho-0001699.webp",
+      "p": "62% 30%"
+     },
+     {
+      "t": "Under the Butterflies",
+      "y": "2017",
+      "b": "Inflatable butterflies floated over the path as people walked along it.",
+      "i": "i/farm27/pho-0055576.webp",
+      "p": "50% 24%"
+     },
+     {
+      "t": "Striped Forms",
+      "y": "2016",
+      "b": "Inflatabill’s striped forms hung high in the alders, lit from inside.",
+      "i": "i/farm27/pho-0002944.webp",
+      "p": "42% 38%"
+     },
+     {
       "t": "Art Over the Trail",
       "y": "2024",
-      "b": "Inflatabill's hanging sculptures over the path, lit up after dark.",
+      "b": "A black and white balloon hung over the trail between the trees.",
       "i": "i/farm27/pho-0027402.webp",
-      "p": "50% 35%"
-     },
-     {
-      "t": "Under the Sculpture",
-      "y": "2024",
-      "b": "Inflatabill hung the sculptures high over the trail between the trees.",
-      "i": "i/farm27/pho-0027406.webp",
-      "p": "50% 30%"
-     },
-     {
-      "t": "The Grotto Gallery",
-      "y": "",
-      "b": "A small gallery tucked just up the trail from the Market. Worth the detour.",
-      "i": "i/xp2-art-quailtrail-1.jpg",
-      "p": "50% 50%"
+      "p": "50% 18%"
      }
     ]
    }
