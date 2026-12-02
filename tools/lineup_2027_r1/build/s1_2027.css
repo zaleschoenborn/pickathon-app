@@ -8,3 +8,6 @@
 /* Dec 2 (Zale: all form factors): desktop sticky bar sits under the 89px site header, not over its nav; tablet feed is two across, not one giant card per row */
 @media(min-width:1000px){#s1 .sb{top:89px}}
 @media(min-width:640px) and (max-width:999px){#s1 .ovs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+/* Dec 2 panel round 2: one question wording at every size; card blurbs reserve three lines so names and tags line up across a row */
+@media(max-width:520px){#s1 .sb-g small .lg{display:inline!important}#s1 .sb-g small .sm{display:none!important}#s1 .sb-g small{font-size:13px!important}}
+#s1 .ov-l{min-height:calc(3*1.38em)}
