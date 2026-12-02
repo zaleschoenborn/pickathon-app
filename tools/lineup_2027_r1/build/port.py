@@ -94,6 +94,7 @@ widgets = widgets.replace('document.addEventListener(', 'docOn(')
 widgets = widgets.replace('timer = setInterval(', 'timer = ivOn(')
 widgets = widgets.replace('e.target.closest(', 'lxT(e).closest(')   # r51: page-level taps see the shadow host; use the real tapped element   # reel timers stop on the next redraw
 widgets = widgets.replace("root.querySelector('.pkvid')", "(document.querySelector('.pkvid') || document.querySelector('.pk-vo'))")   # the video player lives in the page, not the shadow root   # page-level listeners are dropped on the next redraw
+widgets = open(os.path.join(ROOT, 'tools/lineup_2027_r1/build/pick.js'), encoding='utf-8').read() + widgets   # Dec 2: the shared picker
 rt = open(os.path.join(ROOT, 'tools/lineup_2027_r1/build/lx_runtime.js'), encoding='utf-8').read()
 open(OUT + '/lx.js', 'w', encoding='utf-8').write(rt.replace('/*WIDGETS*/', widgets))
 print('lx.js written')

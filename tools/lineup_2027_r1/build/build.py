@@ -386,7 +386,7 @@ def card(n, yr, k, g, src, pos='50% 40%', vid=True, cls='', noplay=False):
     return ('<a class="card %s" data-g="%s" data-art="%s" data-an="%s" href="#"><img src="%s" alt="" style="object-position:%s">%s<span class="cyr">%s</span>%s'
             '<span class="cbody"><span class="krow"><span class="k k-%s">%s</span><span class="g">%s</span></span>'
             '<span class="cname">%s</span>%s</span></a>') % (cls, E(g_all), _aslug(n), E(n), src, pos, '', yr, star(n, yr), k, KLAB[k], E(g), E(n),
-            '<span class="cstory">Their story \u2192</span>')   # r111 (Zale Nov 25): a year-page photo opens the artist page; clips play only in the reel
+            '')   # Dec 2 (Zale): no 'Their story' line under the photo; the whole card opens the artist page. r111 (Zale Nov 25): a year-page photo opens the artist page; clips play only in the reel
 
 # ---------- shared chrome ----------
 ICON = {
@@ -695,6 +695,26 @@ def gpick(target, q='What kind of music do you love?', opts=GLIST):
             '<span class="gp-a"><b>%s</b>%s</span></button><div class="gp-list" hidden>%s<button class="gp-done">Show</button></div><p class="gp-none" hidden>Nothing under this one here.</p></div>') % (
             target, opts[0], q, opts[0], ICON['caret'], ''.join('<button class="gp-o%s" data-g="%s" aria-pressed="%s">%s</button>' % (' all on' if g == opts[0] else ' mx', g, 'true' if g == opts[0] else 'false', g) for g in opts))
 
+_NMF = None
+def _nmframes():  # Dec 2: reel frames for the year page's comedy, stories and family cards (read before the artist pages load them)
+    global _NMF
+    if _NMF is None:
+        import glob as _g2, re as _r2
+        _NMF = {}
+        _fs = sorted(_g2.glob(ROOT + 'ext/reel/artist_reel_frames_draft*.csv'), key=lambda f: int(_r2.search(r'draft(\d+)', f).group(1)))
+        if _fs:
+            for _r in csv.DictReader(open(_fs[-1], encoding='utf-8-sig')):
+                if os.path.exists(ROOT + _r['file']): _NMF.setdefault((_r2.sub('[^a-z0-9]', '', _r['act'].lower()), str(_r['year'])), []).append((_r['file'], _r['pos'] or '50% 45%'))
+    return _NMF
+_NMG = [('comedy', 'Comedy', 'Comedy'), ('literary', 'Stories and words', 'Literary'), ('family', 'Life at Pickathon', 'Family')]
+def pick_html(groups):
+    # Dec 2 (Zale, shape A): one picker box for Lineup, Archive and the year pages (pick.js / pick.css)
+    q = 'What kind of music do you love?' if len(groups) == 1 else 'What do you love?'
+    return ('<div class="pk" data-groups="%s"><button type="button" class="pk-b" aria-expanded="false" aria-haspopup="dialog"><span class="pk-in2"><span class="pk-q">%s</span>'
+            '<span class="pk-a"><b>Everything</b></span></span><span class="pk-c" aria-hidden="true"></span></button><div class="pk-sh" hidden><div class="pk-dim"></div>'
+            '<div class="pk-in" role="dialog" aria-label="%s"><div class="pk-grab"></div><button type="button" class="pk-x" aria-label="Close">\u00d7</button><div class="pk-body"></div>'
+            '<button type="button" class="pk-go">Show</button></div></div></div>') % (E(json.dumps(groups, ensure_ascii=False)), q, q)
+
 _ALINES = json.load(open(ROOT + 'arch_lines.json'))  # r44: Copy Review's one line per card (archCT l, copy_review-39), 93 characters or fewer
 def vcard(n, y, k, g, p, pos):
     h = _vcard(n, y, k, g, p, pos)
@@ -818,9 +838,9 @@ year_wall('')  # fills _YW
 _YRS27 = _YW.split('</button>', 1)[1]  # every year but 2027
 _SHEET = ('<div class="sheet" id="p27-sheet" hidden><div class="sheet-in"><p>What kind of music do you love?</p><button class="on" data-g="">Every kind</button>%s</div></div>'
           % ''.join('<button data-g="%s">%s</button>' % (E(t), E(t)) for t in TAGS15))
-s1 += (open(ROOT + 's1_2027.html').read().replace('@SEAL', img('ext/y27-seal.png', 950, fmt='PNG')).replace('<i id="p27-tot">459</i>', '<i id="p27-tot">%d</i>' % len(_P27A))
-       + _SHEET + '<style>%s</style>' % open(ROOT + 's1_2027.css').read().replace('url(y27/rays2400.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG')).replace('url(y27/rays.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG'))
-       + '<script>%s</script>' % open(ROOT + 's1_2027.js').read().replace('__YRS__', _YRS27.replace('`', '')).replace('__ALL__', json.dumps(_P27A, ensure_ascii=False).replace('</', '<\\/')))
+s1 += (open(ROOT + 's1_2027.html').read().replace('@PICK', pick_html([{'id': 'music', 'label': 'Music', 'kinds': TAGS15, 'all': 'Every kind'}])).replace('@SEAL', img('ext/y27-seal.png', 950, fmt='PNG')).replace('<i id="p27-tot">459</i>', '<i id="p27-tot">%d</i>' % len(_P27A))
+       + '<style>%s</style>' % (open(ROOT + 's1_2027.css').read() + open(ROOT + 'pick.css').read()).replace('url(y27/rays2400.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG')).replace('url(y27/rays.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG'))
+       + '<script>%s</script>' % (open(ROOT + 'pick.js').read() + open(ROOT + 's1_2027.js').read()).replace('__YRS__', _YRS27.replace('`', '')).replace('__ALL__', json.dumps(_P27A, ensure_ascii=False).replace('</', '<\\/')))
 print('2027 preview wall: %d cards, %d with a song, %d with a blurb' % (len(_P27A), sum(1 for x in _P27A if x['c']), sum(1 for x in _P27A if x['l'])))
 
 P24 = d['yearBrand']['2024']
@@ -1111,8 +1131,15 @@ def year_page(y):
     lp = ''  # Nov 21 r27 (Zale): the lineup picker is off until the other lineups (Family, DJs, Comedy...) are drawn; it listed them with nothing behind them
     # r49 (Zale, Nov 22): the music question comes first, before "Begin here", and filters both Begin here and everyone below
     _gall = gopts([x for x in music if x.get('g')])
-    if len(_gall) >= 3:
-        h += '<section class="ypick">%s</section>' % gpick('#y%s .topten .card, %s' % (y, '#y%s .mini' % y if True else ''), opts=['Everything'] + _gall).replace(", #y%s .mini" % y, ", #y%s .mini, #y%s .rest .row" % (y, y))
+    # Dec 2 (Zale): the year page asks what you love first (music, comedy, stories, family), then the kind of music
+    _nm = {}
+    for _x in allb:
+        _c = (_x.get('c') or '').split(' \u00b7 ')[0]
+        for _id, _lab, _cat in _NMG:
+            if _c == _cat and _x['n'] not in [z['n'] for z in _nm.get(_id, [])]: _nm.setdefault(_id, []).append(_x)
+    _groups = [{'id': 'music', 'label': 'Music', 'kinds': _gall, 'all': 'Every kind'}] + [{'id': _id, 'label': _lab, 'sub': '%d in %s' % (len(_nm[_id]), y)} for _id, _lab, _cat in _NMG if _nm.get(_id)]
+    if len(_gall) >= 3 or len(_groups) > 1:
+        h += '<section class="ypick">%s</section>' % pick_html(_groups)
     if ten:
         h += ('<section class="topten">%s<h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p><div class="grid2%s">%s</div></section>') % (
               lp, NUM.get(len(ten), str(len(ten))), y, '' if any(ph(a) for a in ten) else ' flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
@@ -1136,6 +1163,14 @@ def year_page(y):
         body = '<div class="rows">%s</div>' % ''.join('<a class="row" data-g="%s" data-art="%s" data-an="%s" href="#"><b>%s</b><span>%s</span></a>' % (E(gall_a(x)), _aslug(x['n']), E(x['n']), E(x['n']), E(' · '.join(t for t in (KLAB.get(x.get('k'), ''), gp_a(x)) if t))) for x in others)
     if others:
         h += '<section class="rest"><h2 class="h-big">Keep wandering</h2>%s</section>' % body
+    if _nm:  # Dec 2: comedy, stories and family acts of the year, each opens its own page
+        _nb = ''
+        for _id, _lab, _cat in _NMG:
+            for _x in _nm.get(_id, []):
+                _fr = _nmframes().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y)) or []
+                _pi = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(_fr[0][0], 400, 70), _fr[0][1])) if _fr else ('<span class="mini-n" style="background:%s;color:%s">%s</span>' % (P['paper'], P['ink'], E(_x['n'].upper())))
+                _nb += '<a class="mini nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" href="#">%s<b>%s</b><span>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), _pi, E(_x['n']), _lab)
+        h += '<section class="rest nmrest"><h2 class="h-big">Comedy, stories and family</h2><div class="grid2 minis open">%s</div></section>' % _nb
     h += ('<section class="years"><p class="kick">See other years</p><div class="swipe yrs"><a class="yr" data-go="s1" href="#">2027</a>%s</div></section>') % ''.join(
          ('<span class="yr off">2020–21 · no festival</span>' if x == '2019' else '') + '<a class="yr%s" data-go="y%s" href="#">%s</a>' % (' on' if x == y else '', x, x) for x in YEARS)
     return h
@@ -1166,12 +1201,12 @@ s6 += shelf('Same sound, other summers', 'IF YOU LIKE GREG BROWN', 'Folk and son
             [card(n, y, k, 'Folk', img(p, 520), '50% 35%') for n, y, k, p in sug2]).replace(
             '<span class="sa-n"></span><span class="sa-t">See all If You Like Greg Brown', '<span class="sa-n"></span><span class="sa-t">More folk')
 
-CSS = open(ROOT + 'style.css').read()
+CSS = open(ROOT + 'style.css').read() + open(ROOT + 'pick.css').read()
 FONTS = ("@font-face{font-family:'Pickathon 2014';src:url(%s) format('truetype');font-display:block}"
          "@font-face{font-family:'Bricolage Grotesque';src:url(%s) format('woff2');font-weight:200 800;font-display:block}") % (
          b64(APP + 'fonts/pickathon-2014.ttf', 'font/ttf'),
          b64(ROOT + 'fonts/bricolage-grotesque-latin-wght-normal.woff2', 'font/woff2'))
-JS = open(ROOT + 'app.js').read()
+JS = open(ROOT + 'pick.js').read() + open(ROOT + 'app.js').read()
 
 page = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Pickathon phone mockups: Lineup, year and artist pages (draft 1)</title><style>%s%s</style></head><body>'
@@ -1309,7 +1344,7 @@ _RFRAMES = {}
 _rfs = sorted(_gl.glob(ROOT + 'ext/reel/artist_reel_frames_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
 if _rfs:
     for _r in csv.DictReader(open(_rfs[-1], encoding='utf-8-sig')):
-        if os.path.exists(ROOT + _r['file']): _RFRAMES.setdefault((_slug(_r['act']), str(_r['year'])), []).append((_r['file'], _r['pos'] or '50% 45%', _r['place'], (_r.get('clip') or '').strip()))
+        if os.path.exists(ROOT + _r['file']) and '/v2/' not in _r['file']: _RFRAMES.setdefault((_slug(_r['act']), str(_r['year'])), []).append((_r['file'], _r['pos'] or '50% 45%', _r['place'], (_r.get('clip') or '').strip()))
 def _sents(t):
     return [s for s in _re.split(r'(?<=[.!?])\s+(?=[A-Z0-9"\u201c])', t.strip()) if s]
 # r120 (Zale, Dec 1 17:25; panel: dates on the story's rail, not a box): Copy Review's liner timeline (copy_review-168/-171), highest
@@ -1821,9 +1856,9 @@ for _s in sorted(k for k in ARTISTS if k in _NAMES):
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<p class="ar-q" id="ar-q">What do you love?</p><div class="ar-chips" role="group" aria-label="What do you love?"></div><div class="ar-home"></div><div class="ar-one"></div>'
-             '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read(),
-             open(ROOT + 'arc.js').read().replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
+             '<div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
+             (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')

@@ -146,3 +146,6 @@
 #arc .ar-chips{flex-wrap:wrap;overflow:visible;padding-top:10px}
 @media(max-width:999px){#arc .ar-top{padding-top:12px}#arc .ar-h1{font-size:30px}#arc .ar-sch{margin-top:10px}#arc .ar-row{margin-top:24px}}
 @media(min-width:1000px){#arc .ar-q{font-size:20px}}
+
+#arc .ar-pick{padding:12px var(--pad) 4px;display:flex}
+@media(min-width:1000px){#arc .ar-pick .pk{max-width:520px}}

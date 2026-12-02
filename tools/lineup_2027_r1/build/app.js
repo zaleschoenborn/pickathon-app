@@ -262,6 +262,28 @@
     document.addEventListener('click', function (e) { var path = e.composedPath ? e.composedPath() : []; if (!list.hidden && path.indexOf(gp) < 0 && !gp.contains(e.target)) shut(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { shut(); btn.focus(); } });
   });
+  // Dec 2 (Zale, shape A): the shared picker on year pages: what you love, then the kind of music
+  document.querySelectorAll('.ypick .pk').forEach(function (box) {
+    var main_ = box.closest('main') || document;
+    function items() { return main_.querySelectorAll('.topten .card, .rest .mini, .rest .row'); }
+    function hit(c, lu, p) {
+      var cl = c.getAttribute('data-lu') || 'music';
+      if (lu && cl !== lu) return false;
+      if (!p.length) return true;
+      var ct = (c.getAttribute('data-g') || '').split('|');
+      return p.some(function (g) { return ct.indexOf(g) > -1; });
+    }
+    if (typeof pkPick !== 'function') return;
+    pkPick(box, {
+      count: function (lu, p) { var n = 0; items().forEach(function (c) { if (hit(c, lu, p)) n++; }); return n; },
+      apply: function (lu, p) {
+        items().forEach(function (c) { c.classList.toggle('gone', !hit(c, lu, p)); });
+        main_.querySelectorAll('.topten, section.rest').forEach(function (s) { s.hidden = !s.querySelector('.card:not(.gone), .mini:not(.gone), .row:not(.gone)'); });
+        main_.querySelectorAll('section.rest .minis').forEach(function (m) { m.classList.toggle('filt', !!(lu || p.length)); });
+        box.dispatchEvent(new CustomEvent('lxfilter', { bubbles: true }));
+      }
+    });
+  });
   document.querySelectorAll('.bk').forEach(function (bk) {
     bk.addEventListener('click', function (e) {
       var b = e.target.closest('.bkb'); if (!b) return;
@@ -288,7 +310,7 @@
   });
   // r30: "See everyone" opens the rest of the year's acts; picking a kind of music shows every match
   document.querySelectorAll('section.rest').forEach(function (rest) {
-    var main_ = rest.closest('main') || document, minis = rest.querySelector('.minis'), evy = rest.querySelector('.evy'), gp = main_.querySelector('.ypick .gp') || rest.querySelector('.gp'); if (!minis) return;
+    var main_ = rest.closest('main') || document, minis = rest.querySelector('.minis'), evy = rest.querySelector('.evy'), gp = main_.querySelector('.ypick .pk') || main_.querySelector('.ypick .gp') || rest.querySelector('.gp'); if (!minis) return;
     function sync() { var f = !!(gp && gp.classList.contains('set')); minis.classList.toggle('filt', f); if (evy) evy.hidden = f || minis.classList.contains('open'); }
     if (evy) evy.addEventListener('click', function () { minis.classList.add('open'); sync(); });
     main_.addEventListener('lxfilter', sync);

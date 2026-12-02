@@ -1433,3 +1433,9 @@ a.hd-yr{text-decoration:none}
 /* r121 (panel: reel ticks too faint) */
 .hero.areel .segs i{height:4px;background:rgba(255,255,255,.45);background-clip:content-box}
 .hero.areel .segs i b{height:4px}
+
+/* Dec 2 (Zale): card words stay inside the card: class on one line, genre under it, both clipped with an ellipsis */
+.cbody .krow{flex-wrap:wrap;row-gap:2px;white-space:normal}
+.cbody .krow .k,.cbody .krow .g{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cbody .krow .g{letter-spacing:.04em;text-transform:none;font-weight:700}
+.cbody .cname{overflow-wrap:anywhere}

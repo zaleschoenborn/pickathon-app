@@ -11,24 +11,26 @@ function card(c) {
   return '<a class="ov' + (c.img ? '' : ' nop') + '" data-art="' + esc(c.a) + '" data-an="' + esc(c.n) + '" href="#">' + (c.img ? '<img loading="lazy" alt="" src="' + esc(c.img) + '" style="object-position:' + esc(c.pos.split(' ')[0]) + ' 30%">' : '') +
     '<span class="ov-y" role="link" tabindex="0" data-yr="' + c.y + '" aria-label="Pickathon ' + c.y + '">' + c.y + '</span>' +
     '<button type="button" class="pk-star1 cstar" data-pkstar="past" data-id="' + esc(c.n) + '" data-x=\'{"y":"' + c.y + '"}\' aria-pressed="false" aria-label="Star ' + esc(c.n) + ', Pickathon ' + c.y + '">' + STAR + '</button>' + pz +
-    '<span class="ov-b"><span class="ov-k"><span class="k ' + c.kc + '">' + esc(c.k) + '</span><span class="ov-g">' + esc(TAG && (c.g || []).indexOf(TAG) >= 0 ? TAG : (c.g || [])[0] || '') + '</span></span><span class="ov-n">' + esc(c.n) + '</span><span class="ov-l">' + esc(c.l || '') + '</span></span></a>';
+    '<span class="ov-b"><span class="ov-k"><span class="k ' + c.kc + '">' + esc(c.k) + '</span><span class="ov-g">' + esc((c.g || []).filter(function (t) { return TAGS.indexOf(t) >= 0; })[0] || (c.g || [])[0] || '') + '</span></span><span class="ov-n">' + esc(c.n) + '</span><span class="ov-l">' + esc(c.l || '') + '</span></span></a>';
 }
 function fit(box) { return; /* names take one size per card type and up to two lines (panel round 1) */ $$('.ov-n:not([data-f])', box).forEach(function (n) { n.setAttribute('data-f', 1); var w = n.clientWidth; if (!w) { n.removeAttribute('data-f'); return; } var s = parseFloat(getComputedStyle(n).fontSize), lo = Math.max(16, Math.round(s * .7)); while (n.scrollWidth > w && s > lo) { s--; n.style.fontSize = s + 'px'; } if (n.scrollWidth > w) n.classList.add('two'); }); }   /* long names shrink a little, then take two lines; never cut */
 
 /* state: lineup group (''=everything) and a tag under it */
-var LU = '', TAG = '', VIEW = '';
+var LU = '', TAGS = [], VIEW = '';
+function th(c) { return !TAGS.length || TAGS.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); }
 var CLS = [['disc', 'Before they were big'], ['leg', 'Legends'], ['deep', 'Deep cuts']];
-function list(k) { var L = A.rows[k] || []; return TAG && LU === 'music' ? L.filter(function (c) { return (c.g || []).indexOf(TAG) >= 0; }) : L; }
-function olist(g) { return TAG && LU === g.id ? g.items.filter(function (c) { return (c.g || []).indexOf(TAG) >= 0; }) : g.items; }
+function list(k) { var L = A.rows[k] || []; return TAGS.length && LU === 'music' ? L.filter(th) : L; }
+function olist(g) { return TAGS.length && LU === g.id ? g.items.filter(th) : g.items; }
 
 function chips() {
+  if (!$('.ar-chips')) return;
   var h = '';
   if (!LU) h = A.groups.map(function (g) { return '<button type="button" class="ar-chip" data-lu="' + g.id + '" aria-pressed="false">' + esc(g.label) + '</button>'; }).join('');
   else {
     var g = A.groups.filter(function (x) { return x.id === LU; })[0] || {};
     h = '<button type="button" class="ar-chip x" data-lu="" aria-label="Clear ' + esc(g.label) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
       '<button type="button" class="ar-chip" data-lu="' + g.id + '" aria-pressed="true">' + esc(g.label) + '</button>' +
-      (g.tags || []).map(function (t) { return '<button type="button" class="ar-chip" data-tag="' + esc(t) + '" aria-pressed="' + (TAG === t) + '">' + esc(t) + '</button>'; }).join('');
+      (g.tags || []).map(function (t) { return '<button type="button" class="ar-chip" data-tag="' + esc(t) + '" aria-pressed="' + (TAGS.indexOf(t) > -1) + '">' + esc(t) + '</button>'; }).join('');
   }
   $('.ar-chips').innerHTML = h;
   var q = $('#ar-q'); if (q) q.textContent = !LU ? 'What do you love?' : (LU === 'music' ? 'What kind of music do you love?' : 'What do you love?');
@@ -55,7 +57,7 @@ function home() {
     CLS.forEach(function (c, i) { var L = list(c[0]); if (!L.length) return; h += row(c[0], T[c[0]] || c[1], '', L, { play: true, all: true });
       if (i === 0) h += row('years', T.years, '', A.years, { html: years(), all: true, allLabel: 'See all ' + A.years.length + ' summers' }); });
   }
-  if (!LU || LU === 'music') { if (!h) h += '<p class="ar-none">Nothing under ' + esc(TAG) + ' here yet.</p>'; }
+  if (!LU || LU === 'music') { if (!h) h += '<p class="ar-none">Nothing under ' + esc(TAGS.join(' + ')) + ' here yet.</p>'; }
   A.other.forEach(function (g) { if (LU && LU !== g.id) return; var L = olist(g); if (L.length) h += row(g.id, g.label, '', L, { play: true, all: true }); });
   if (LU && LU !== 'music') h += row('years', T.years, '', [], { html: years() });
   $('.ar-home').innerHTML = h; fit($('.ar-home')); arrows();
@@ -67,7 +69,7 @@ function one(id) {
   CUR = g ? olist(g) : list(id); SHOWN = 0;
   var title = g ? g.label : (A.titles[id] || id);
   $('.ar-one').innerHTML = '<a class="ar-back" href="#" data-view=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a>' +
-    '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(title) + ' <span class="ar-count">· ' + CUR.length + '</span></h2>' + (TAG ? '<p>' + esc(TAG) + '</p>' : '') + '</div>' +
+    '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(title) + ' <span class="ar-count">· ' + CUR.length + '</span></h2>' + (TAGS.length ? '<p>' + esc(TAGS.join(' + ')) + '</p>' : '') + '</div>' +
     (CUR.some(function (c) { return c.c; }) ? '<button type="button" class="ar-play" data-playrow="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button>' : '') +
     '</div><div class="ar-grid"></div><div class="ar-more" hidden><button type="button">Show more</button></div></section>';
   more();
@@ -101,8 +103,8 @@ docOn('click', function (e) { var p = e.composedPath ? e.composedPath() : []; if
 
 el.addEventListener('click', function (e) {
   var t = e.target, b;
-  if ((b = t.closest('[data-lu]'))) { e.preventDefault(); var v = b.getAttribute('data-lu'); LU = LU === v ? '' : v; TAG = ''; chips(); if (VIEW) setView('', true); home(); return; }
-  if ((b = t.closest('[data-tag]'))) { e.preventDefault(); var tg = b.getAttribute('data-tag'); TAG = TAG === tg ? '' : tg; chips(); home(); if (VIEW) one(VIEW); return; }
+  if ((b = t.closest('[data-lu]'))) { e.preventDefault(); var v = b.getAttribute('data-lu'); LU = LU === v ? '' : v; TAGS = []; chips(); if (VIEW) setView('', true); home(); return; }
+  if ((b = t.closest('[data-tag]'))) { e.preventDefault(); var tg = b.getAttribute('data-tag'); TAGS = TAGS[0] === tg ? [] : [tg]; chips(); home(); if (VIEW) one(VIEW); return; }
   if ((b = t.closest('[data-view]'))) { e.preventDefault(); e.stopPropagation(); setView(b.getAttribute('data-view'), true); return; }
   if ((b = t.closest('.ar-more button'))) { e.preventDefault(); more(); return; }
   if ((b = t.closest('[data-arr]'))) { var tr = $('.ar-track', b.closest('.ar-row')); tr.scrollBy({ left: (+b.getAttribute('data-arr')) * tr.clientWidth * .85, behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' }); return; }
@@ -119,5 +121,15 @@ el.addEventListener('scroll', function (e) { if (e.target.classList && e.target.
 window.__arcSync = fromHash;
 if (!window.__arcPop) { window.__arcPop = 1; window.addEventListener('popstate', function () { setTimeout(function () { try { window.__arcSync && window.__arcSync(); } catch (e) {} }, 60); }); }
 
-chips(); home(); fromHash();
+chips();
+(function () { var bx = $('.pk'); if (!bx || typeof pkPick !== 'function') return;
+  pkPick(bx, {
+    count: function (lu, p) { var n = 0, f = function (c) { return !p.length || p.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); };
+      if (!lu || lu === 'music') CLS.forEach(function (k) { n += (A.rows[k[0]] || []).filter(lu === 'music' ? f : function () { return true; }).length; });
+      A.other.forEach(function (g) { if (!lu || lu === g.id) n += g.items.filter(lu === g.id ? f : function () { return true; }).length; });
+      return n; },
+    apply: function (lu, p) { LU = lu; TAGS = p.slice(); if (VIEW) setView('', true); home(); }
+  });
+})();
+home(); fromHash();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { $$('.ov-n').forEach(function (n) { n.removeAttribute('data-f'); n.style.fontSize = ''; n.classList.remove('two'); }); fit(el); });
