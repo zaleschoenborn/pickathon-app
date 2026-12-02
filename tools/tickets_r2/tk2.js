@@ -275,15 +275,21 @@
     var G = groups(S), h = '', rmb = function (g, v, i, what) { return '<button type="button" class="tk-cart-rm" data-g="' + g + '"' + (v ? ' data-v="' + v + '"' : '') + (i !== undefined ? ' data-i="' + i + '"' : '') + ' aria-label="Remove ' + esc(what) + '">Remove</button>'; };
     var row = function (label, amt, ctl) { return '<li class="tk-cart-r"><span class="tk-cart-n">' + label + '</span><span class="tk-num">' + amt + '</span>' + (ctl || '') + '</li>'; };
     var ord = G.map(function (g, i) { return i; }); if (ord.length > 1) ord.unshift(ord.pop());   /* the pass being built (the main one) first, then the ones added */
-    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + (kind(g.pass) === 'day' && g.adult === 1 ? '' : ''), money(gAmt(one)), rmb('rmg', '', i, gshort(g)) + (g.adult + (g.teen || 0) + (g.kid || 0) > 0 ? '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-i="' + i + '" data-d="-1" aria-label="One less ' + (g.pass === 'pat' ? 'person' : 'adult') + ', ' + esc(gshort(g)) + '"' + (g.adult <= 1 ? ' disabled' : '') + '>−</button><b aria-live="polite">' + g.adult + ' ' + (g.pass === 'pat' ? (g.adult === 1 ? 'person' : 'people') : (g.adult === 1 ? 'adult' : 'adults')) + '</b><button type="button" data-g="gadj" data-i="' + i + '" data-d="1" aria-label="One more ' + (g.pass === 'pat' ? 'person' : 'adult') + ', ' + esc(gshort(g)) + '">+</button></span>' : '')); });   /* visitor panel: drop one friend without removing the whole group */
+    ord.forEach(function (i) { var g = G[i]; var one = Object.assign(clean(null), cleanG(g), { more: [], sleep: 'none', go: 'later', x: {} }); row; h += row(esc(gshort(g)) + '<small class="tk-cart-d">' + esc(String(GSUB[gkey(g)] || '').split(' · ')[0].replace(/, \d{4}$/, '')) + (kind(g.pass) === 'wk' && g.teen && g.pass !== 'p4' ? ' · teens get all four days' : '') + '</small>', money(gAmt(one)), rmb('rmg', '', i, gshort(g)) + (function () {   /* Dec 1 (Zale: change the order as you go): each kind of person has its own −/+, and the main pass can change its days right here */
+      var pat = g.pass === 'pat', wk = kind(g.pass) === 'wk', W = esc(gshort(g)), main = i === G.length - 1;
+      var WE = g.pass === 'p4' && g.wed ? PS('early') : 0, EA = { adult: money(PS(gkey(g)) + WE) + ' each' + (WE ? ', Wed included' : ''), teen: money(PS('teen') + WE) + ' each' + (WE ? ', Wed included' : ''), kid: 'free' };
+      var st = function (t, n, one, many, min) { return '<span class="tk-g-stp tk-cart-ppl"><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="-1" aria-label="One less ' + one + ', ' + W + '"' + (n <= min ? ' disabled' : '') + '>−</button><b aria-live="polite">' + n + ' ' + (n === 1 ? one : many) + '</b><button type="button" data-g="gadj" data-t="' + t + '" data-i="' + i + '" data-d="1" aria-label="One more ' + one + ', ' + W + '">+</button><small>' + EA[t] + '</small></span>'; };
+      return '<span class="tk-cart-ppls">' + st('adult', g.adult, pat ? 'person' : 'adult', pat ? 'people' : 'adults', 1) + (wk ? st('teen', g.teen || 0, 'teen', 'teens', 0) : '') + (!pat ? st('kid', g.kid || 0, 'kid', 'kids', 0) : '') + '</span>' + (main && S.pass !== 'none' ? '<button type="button" class="tk-tlink tk-cart-chg" data-g="go" data-to="days">Change days</button>' : '');
+    })()); });   /* visitor panel: drop one friend without removing the whole group */
     var wkOn = G.some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; });
     var gp = { pass: {}, camp: {}, go: {} }; G.forEach(function (g) { gp.pass[gkey(g)] = 1; });
     var campIds = {}, goIds = { shuttle: 1, bike: 1 }; Object.keys(SLEEPN).forEach(function (k) { campIds[k] = 1; }); Object.keys(PWR).forEach(function (k) { campIds[PWR[k]] = 1; }); parkIds(S).forEach(function (k) { if (k) goIds[k] = 1; });
     var camp = t.lines.filter(function (l) { return campIds[l.id] && l.id !== 'tent'; }), trav = t.lines.filter(function (l) { return goIds[l.id] && l.amt > 0; });
     var amtOf = function (L) { return money(Math.round(L.reduce(function (a, l) { var u = l.q ? l.amt / l.q : l.amt; return a + (l.q || 1) * WF(u); }, 0) * 100) / 100); };
-    if (camp.length) h += row(camp.map(lineLabel).join(' + '), amtOf(camp), rmb('rm', 'sleep', undefined, 'camping'));
-    else if (wkOn && S.sleep === 'tent') h += '<li class="tk-cart-note"><span>Tent camping in the woods is included.</span></li>';
-    if (trav.length) h += row(trav.map(lineLabel).join(' + '), amtOf(trav), rmb('rm', 'go', undefined, 'parking or shuttle'));
+    var chg = function (to, what) { return '<button type="button" class="tk-tlink tk-cart-chg" data-g="go" data-to="' + to + '" aria-label="Change ' + what + '">Change</button>'; };
+    if (camp.length) h += row(camp.map(lineLabel).join(' + '), amtOf(camp), rmb('rm', 'sleep', undefined, 'camping') + chg('camp', 'camping'));
+    else if (wkOn && S.sleep === 'tent') h += '<li class="tk-cart-note"><span>Tent camping in the woods is included.</span>' + chg('camp', 'camping') + '</li>';
+    if (trav.length) h += row(trav.map(lineLabel).join(' + '), amtOf(trav), rmb('rm', 'go', undefined, 'parking or shuttle') + chg('sleep', 'travel'));
     else if (t.unadded) h += '<li class="tk-cart-note"><button type="button" class="tk-tlink" data-g="go" data-to="sleep">Add parking or the shuttle →</button></li>';
     XID.forEach(function (id) { var q = (S.x || {})[id] || 0; if (!q || !xok(id, S)) return; var u = WF(P(id));
       h += '<li class="tk-cart-r tk-cart-x"><span class="tk-cart-n">' + esc(XN[id]) + '</span><span class="tk-num">' + money(Math.round(q * u * 100) / 100) + '</span><span class="tk-g-stp"><button type="button" data-g="step" data-k="x-' + id + '" data-d="-1" aria-label="One fewer, ' + esc(XN[id]) + '">−</button><b aria-live="polite">' + q + '</b><button type="button" data-g="step" data-k="x-' + id + '" data-d="1" aria-label="One more, ' + esc(XN[id]) + '">+</button></span></li>'; });
@@ -308,7 +314,7 @@
   var scrim = null, opener = null, inerted = [];
   var shPushed = false;   /* Nov 29: browser Back (and the phone's back swipe) closes an open ticket sheet instead of leaving the page */
   function closeSheet(keepFocus, fromPop, keepHist) {
-    if (!scrim) return; scrim.remove(); scrim = null;
+    if (!scrim) return; scrim.remove(); scrim = null; document.documentElement.classList.remove('tk-lock');   /* Dec 1 (Zale): the page behind a sheet stays still */
     if (shPushed && !fromPop && !keepHist) { shPushed = false; try { var hs = history.state || {}; if (hs.tks) { if (keepFocus) { var h2 = Object.assign({}, hs); delete h2.tks; history.replaceState(h2, '', window.location.href); } else history.back(); } } catch (e) {} } else if (fromPop) shPushed = false;   /* X or Escape steps Back; a close made by the flow (next sheet, checkout) only clears the mark, so it never races Checkout's own entry */
     inerted.forEach(function (e) { e.removeAttribute('inert'); }); inerted = [];
     if (!keepFocus && opener && opener.focus && document.contains(opener)) { try { opener.focus(); } catch (e) {} }
@@ -318,14 +324,14 @@
     scrim = document.createElement('div'); scrim.className = 'tk2 tk-scrim';
     scrim.innerHTML = '<div class="tk-sheet" role="dialog" aria-modal="true" aria-label="' + esc(label) + '">' + html + '</div>';
     ['root', 'pk-co'].forEach(function (id) { var e = document.getElementById(id); if (e && !e.hasAttribute('inert')) { e.setAttribute('inert', ''); inerted.push(e); } });
-    document.body.appendChild(scrim); guard(scrim);
+    document.body.appendChild(scrim); guard(scrim); document.documentElement.classList.add('tk-lock');
     if (opts.modal && !shPushed) { try { history.pushState(Object.assign({}, history.state || {}, { tks: 1 }), '', window.location.href); shPushed = true; } catch (e) {} }
     scrim.addEventListener('click', function (e) { if ((e.target === scrim && !opts.modal) || (e.target.closest && e.target.closest('[data-close]'))) closeSheet(); });
     scrim.__modal = !!opts.modal;
     var f = $('[data-focus]', scrim) || $('.tk-sheet-top h2[tabindex]', scrim) || $('button,a,input', scrim);   /* Gate 1 loop 2 F: open on the heading, not the close button */ if (f) { try { f.focus(); } catch (e) {} }
     return scrim;
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim && !scrim.__modal) { e.stopPropagation(); closeSheet(); } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && scrim && (!scrim.__modal || scrim.classList.contains('tk-gscrim'))) { e.stopPropagation(); closeSheet(); } }, true);
   window.addEventListener('popstate', function () { if (scrim && shPushed && !(history.state && history.state.tks)) closeSheet(false, true); });
   /* Gate 1 (user panel P3): "See the camps" opens the four camps right here, in a sheet, so the order and the page stay put
      (it used to leave for the Places map on Stages, with no way back). Each camp: its photo, what it is, and which choice below books it. */
@@ -349,7 +355,7 @@
   var root = null, lastKey = '';
   function headline() {
     var w = when(), r = T.show;
-    if (w === 'sale') return esc(r.name) + ' prices<span class="tk-runout">Tickets are running out</span>';   // Zale, Nov 12: the pressure line in every sale round   // Zale, Nov 11 23:30: no end date and no price-rise claim (the round's endS is '' while announceEnd is false)
+    if (w === 'sale') return '<span class="tk-salen">' + esc(r.name) + ' prices</span><span class="tk-runout">Tickets are running out</span>';   // Zale, Nov 12: the pressure line in every sale round   // Zale, Nov 11 23:30: no end date and no price-rise claim (the round's endS is '' while announceEnd is false)
     if (w === 'pre') return 'Open ' + esc(r.isToday ? 'today' : r.dayS) + (r.time ? ' · ' + esc(pacific(r.time)) : '');
     return 'Not on sale right now';
   }
@@ -671,7 +677,8 @@
       '<div class="tk-e3-buy">' +
         '<p class="tk-e3-sale">' + headline() + '</p>' +
         '<div class="tk-e-vet" id="tk-e-vet"></div>' +
-        '<div class="tk-e-days" id="tk-e-days"><h1 class="tk-d" tabindex="-1">When are you coming?</h1><p class="tk-g-sub">Tap your days. We’ll find the ticket.</p><div id="tk-e-pick"></div><button type="button" class="tk-g-btn tk-e-next" data-act="e-next" id="tk-e-next">Next: who’s coming</button></div>' +
+        '<div class="tk-e-days" id="tk-e-days"><h1 class="tk-d" tabindex="-1">When are you coming?</h1><p class="tk-g-sub">Tap your days. We’ll find the ticket.</p>' + (function () { try { var a = []; if (!sold('p3')) a.push('3-Day ' + money(PS('p3'))); if (!sold('p4')) a.push('4-Day ' + money(PS('p4'))); return a.length ? '<p class="tk-e-from">' + a.join(' · ') + ' · Kids free · Fee included</p>' : ''; } catch (e) { return ''; } })() + '<div id="tk-e-pick"></div><button type="button" class="tk-g-btn tk-e-next" data-act="e-next" id="tk-e-next">Next: who’s coming</button><p class="tk-e-vet">Already have a pass? <button type="button" class="tk-tlink" data-act="e-addons">Add-ons for a pass I have</button></p></div>' +
+        '<aside class="tk-e3-inc" aria-label="What your pass includes"><p class="tk-e3-inck">Good to know</p><ul><li><b>Camping included</b><span>Tent camping comes with 3- and 4-Day passes</span></li><li><b>Kids are free</b><span>12 and under</span></li><li><b>Teens half price</b><span>13–17 pay half the 4-Day</span></li><li><b>No surprises</b><span>Prices include the 5% fee</span></li></ul></aside>' +   /* Dec 1 (design_studio-111 item 5): desktop uses the width; Copy Review to confirm the words */
         '<details class="tk-e3-know" id="tk-e3-know"><summary><b>I know what I want</b>' + ic('chev', 'tk-e-chev') + '</summary><div class="tk-t-hd"><button type="button" class="tk-tlink" data-act="t-back">← Help me choose instead</button><h2 class="tk-d" tabindex="-1">Pick what you want</h2></div><div class="tk-e-grid" id="tk-e-grid"></div></details>' +
       '</div></div>' +
       '<div class="tk-e3-more"><div class="tk-e-plan" id="tk-e-plan"></div>' + (cold ? '' : '<p class="tk-e3-why"><button type="button" class="tk-tlink" data-act="e-why">New here? Why Pickathon →</button></p>') + '</div></section>';
@@ -697,7 +704,7 @@
     var t = totals(S);
     /* Welcome back (Design: Home, Nov 28; Zale: "when you come back and you have tickets remaining, remember that"): what is in the order, Finish, Start over */
     if (!t.ready && OVER && Date.now() - OVER.t < 8000) return '<p class="tk-e-wbu" role="status"><span>Order cleared.</span><button type="button" class="tk-tlink" data-act="e-undo">Undo</button></p>';   /* Nov 29: Start over can be taken back, like every Remove */
-    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">' + (PRIOR ? 'Welcome back' : 'Your order') + '</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-g-btn" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';
+    return t.ready ? '<div class="tk-e-wb"><p class="tk-e-wbk">' + (PRIOR ? 'Welcome back' : 'Your order') + '</p><p class="tk-e-wbo">' + esc(short(S)) + '</p><div class="tk-e-vet-b"><button type="button" class="tk-g-btn" data-act="e-fin" aria-haspopup="dialog">Finish your order · ' + money(t.total) + '</button></div><p class="tk-e-wbl"><button type="button" class="tk-tlink" data-act="e-fin" aria-haspopup="dialog">Change or remove items</button><button type="button" class="tk-tlink" data-act="e-over">Start over</button></p></div>' : '';   /* Dec 1 (Zale): "I don't know where I can delete my tickets": say it on the card */
   }
   /* Nov 15 late, Zale: experts see every option at once. A tap on a pass tile goes to "who's coming" with that pass chosen; a tap on an add-on goes to its step. */
   /* Nov 22 draft "Pick what you want": the expert route is one plain list, every item a row with − n +. Counts are read from the order
@@ -750,7 +757,7 @@
       guide('who', EN, has && !same); if (has && !same) live(p.name + ' added to your order. Set who it is for.'); return;
     }
     var vt = { car: 'wcar', van: 'wvan', rv: 'wrv' }[t];
-    addOn(t === 'park' ? 'sleep' : t === 'meals' ? 'order' : 'sleep', vt || '');
+    addOn(t === 'park' ? 'sleep' : t === 'meals' ? 'order' : 'camp', vt || '');
   }
   function addOn(step, sleepId) {
     var has = (S.pass && S.pass !== 'none' && gok(cleanG(S))) || (S.more || []).length;
@@ -794,6 +801,7 @@
     if (g && gDayTap(EN, g, b.getAttribute('data-d'))) { entryDraw(); return true; }
     if (act === 'e-days') { var hd = $('#tk-e-help', root); if (hd) hd.open = true; to = $('#tk-e-days', root); if (to) { try { to.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) { to.scrollIntoView(); } var hh = $('h2', to); if (hh) { try { hh.focus({ preventScroll: true }); } catch (x) {} } } return true; }
     if (act === 'e-plan') { var pt = b.getAttribute('data-to'); if (S.pass === 'none') guide(pt === 'who' ? 'days' : pt); else if (gok(cleanG(S))) guide(pt); else { to = $('#tk-e-days', root); if (to) { try { to.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) { to.scrollIntoView(); } } live('Pick your days first.'); } return true; }
+    if (act === 'e-addons') { addonsOnly(); return true; }
     if (act === 'e-next') { var p = gPlan(EN); if (p && p.k) guide('who', EN); return true; }
     if (act === 's-hoods') { var AH = app(); if (window.__pkGoFarm) window.__pkGoFarm(); else if (AH) AH.go('hoods'); return true; }
     if (act === 'e-all') { var A = app(); if (A) { A.setState({ archLead: null, archT: null, archC: null, archY: '', luYear: 'disc', luArch: true, lineup: 'music' }); A.go('lineup', { keepArch: true }); } return true; }
@@ -1074,7 +1082,7 @@
   function jump(sec) {   /* Zale, Nov 15: the old order list is gone; every link opens the guided steps at the right step */
     if (!root || !when || when() !== 'sale') return;
     if (sec === 'addons') { addonsOnly(); return; }
-    guide(sec === 'camping' || sec === 'parking' ? 'sleep' : sec === 'meals' || sec === 'extras' ? 'order' : 'days');
+    guide(sec === 'camping' ? (gCamps() || gNone() ? 'camp' : 'days') : sec === 'parking' ? 'sleep' : sec === 'meals' || sec === 'extras' ? 'order' : 'days');
   }
   var DLRX = /^#\/?tickets\/(camping|parking|meals|extras|addons|passes)\b/, hash0 = window.location.hash || '', deep0 = DLRX.test(hash0);   // the site's router rewrites the address to #/tickets, so the section is read as the page loads
   function deepLink(h) { var m = DLRX.exec(h || window.location.hash || ''), n = 0; if (!m) return;
@@ -1257,7 +1265,7 @@
   function gNone() { return S.pass === 'none'; }
   function addonsOnly(sleepId) {   /* already has a pass: add camping, parking, meals only */
     S.pass = 'none'; S.more = []; S.day = null; S.adult = 1; S.teen = 0; S.kid = 0; S.wed = false; if (sleepId) S.sleep = sleepId; S = clean(S); save(); update();
-    if (GS) { GS.keep = []; GS.step = 'sleep'; gDraw(true); } else { guide('sleep'); }
+    if (GS) { GS.keep = []; GS.step = sleepId ? 'camp' : 'sleep'; gDraw(true); } else { guide(sleepId ? 'camp' : 'sleep'); }
   }
   function gFromOrder() {
     var on = {}, k = S.pass;
@@ -1310,11 +1318,13 @@
   var GBAN = { 1: ['', GHERO, '62% 22%'], 2: ['coyote', 'i/r35-grove-1.jpg', '50% 62%'], 3: ['wildcamp', 'i/r3-hood-lushcamp.jpg', '50% 70%'], 4: ['galaxy', 'i/r3-hood-woods.jpg', '50% 30%'] };
   /* Nov 22 drafts: a plain page header ("Tickets · Aug 5–8, 2027"), the four steps by name, "Step n of 4"; no photo banner */
   function gTop(n) {
-    var names = ['Days', 'Who', 'Travel', 'Order'], keys = ['days', 'who', 'sleep', 'order'];
+    var keys = gKeys(), NM = { days: 'Days', who: 'Who', sleep: 'Travel', camp: 'Camping', order: 'Order' }, names = keys.map(function (k) { return NM[k]; }), cur = typeof n === 'string' ? n : n ? ['days', 'who', 'sleep', 'order'][n - 1] : '', ALL = keys.length; n = cur ? keys.indexOf(cur) + 1 : 0;   /* Dec 1 (design_studio-111): one question per screen, Travel and Camping are two steps */
     return '<div class="tk-g-top tk-g-hd2"><button type="button" class="tk-g-hdb" data-g="fast" aria-label="Back to Tickets">‹</button>' + logo() + '<p class="tk-g-hdt"><b>Tickets</b><span>' + DAY.dthu[4] + '–' + DAY.dsun[4].split(' ')[1] + ', ' + YEAR + '</span></p></div>' +
-      (n ? '<ol class="tk-g-bar2" aria-label="Step ' + n + ' of 4">' + names.map(function (nm, i) { var k = i + 1; return '<li class="' + (k < n ? 'done' : k === n ? 'on' : '') + '"' + (k === n ? ' aria-current="step"' : '') + '>' + (k < n && !(gNone() && k < 3) ? '<button type="button" data-g="go" data-to="' + keys[i] + '">' + nm + '</button>' : nm) + '</li>'; }).join('') + '</ol><p class="tk-g-stepn">Step ' + n + ' of 4</p>' : '');
+      (n ? '<ol class="tk-g-bar2" aria-label="Step ' + n + ' of ' + ALL + '">' + names.map(function (nm, i) { var k = i + 1; return '<li class="' + (k < n ? 'done' : k === n ? 'on' : '') + '"' + (k === n ? ' aria-current="step"' : '') + '>' + (k < n && !(gNone() && (keys[i] === 'days' || keys[i] === 'who')) ? '<button type="button" data-g="go" data-to="' + keys[i] + '">' + nm + '</button>' : nm) + '</li>'; }).join('') + '</ol><p class="tk-g-stepn">Step ' + n + ' of ' + ALL + '</p>' : '');
   }
-  function gFoot(label, act, back, off) { var tt = GS && GS.step !== 'days' ? totals(S) : null, np = tt ? groups(S).reduce(function (a, g) { return a + g.adult + g.teen + g.kid; }, 0) : 0; return '<div class="tk-g-foot">' + (tt ? '<button type="button" class="tk-g-ftot" data-g="review" aria-label="Review order"><b class="tk-num">' + money(tt.total) + '</b><span>' + (np > 1 ? np + ' people · ' : '') + 'fee in</span>' + (GS.step !== 'order' ? '<i>Review order ' + (GS.rev ? '▾' : '▴') + '</i>' : '') + '</button>' : (back ? '<button type="button" class="tk-g-back" data-g="go" data-to="' + back + '" aria-label="Back">←</button>' : '')) + '<button type="button" class="tk-g-btn" data-g="next" data-to="' + act + '"' + (off ? ' disabled' : '') + '>' + label + '</button></div>'; }
+  function gKeys() { return ['days', 'who', 'sleep'].concat(gCamps() || gNone() ? ['camp'] : []).concat(['order']);
+  }
+  function gFoot(label, act, back, off) { var tt = GS && GS.step !== 'days' ? totals(S) : null, np = tt ? groups(S).reduce(function (a, g) { return a + g.adult + g.teen + g.kid; }, 0) : 0; return '<div class="tk-g-foot">' + (tt ? '<button type="button" class="tk-g-ftot" data-g="review" aria-label="Review order"><b class="tk-num">' + money(tt.total) + '</b>' + (GS.step !== 'order' ? '<i>Your order →</i>' : '<span>fee included</span>') + '</button>' : (back ? '<button type="button" class="tk-g-back" data-g="go" data-to="' + back + '" aria-label="Back">←</button>' : '')) + (GS && GS.ret === 'order' && GS.step !== 'order' && GS.step !== 'days' ? '' : '') + '<button type="button" class="tk-g-btn" data-g="next" data-to="' + (GS && GS.ret === 'order' && GS.step !== 'order' ? 'order' : act) + '"' + (off ? ' disabled' : '') + '>' + (GS && GS.ret === 'order' && GS.step !== 'order' ? 'Back to your order →' : label) + '</button></div>'; }   /* Dec 1 (design panel r1): a change made from the order comes straight back to it */
   function gDaysHTML(q, bare) {
     var p = gPlan(q), h = '<div class="tk-g-days" role="group" aria-label="Festival days">' +
       GD.map(function (d) { var so = d === 'w' ? off('early') || sold('p4') : sold(d) && sold('p4'); return '<button type="button" class="tk-g-day" data-g="day" data-d="' + d + '" aria-pressed="' + (!q.pat && q.on[d] ? 'true' : 'false') + '"' + (so ? ' disabled' : '') + '><b class="tk-d">' + DAY[d][2] + '</b><span>' + DAY[d][4] + '</span>' + (d === 'w' ? '<em>Early arrival</em>' : '') + '</button>'; }).join('') + '</div>';
@@ -1352,30 +1362,32 @@
     t = totals(S);
     if (st === 'who') {
       var kd = kind(S.pass);
-      h += gTop(2) + '<div class="tk-g-pad"><h2 class="tk-d" tabindex="-1">Who’s coming?</h2><p class="tk-g-sub">' + (kd === 'pat' ? 'A Patron Pass is for any age, one per person.' : kd === 'wk' ? 'Kids are free. Teens 13–17 are ' + money(PS('teen')) + ', half the 4-Day.' : 'Day tickets are one price for ages 13 and up. Kids are free.') + '</p>' + (GS.same === false && !GS.cnt && kd !== 'pat' ? '<p class="tk-g-fold"><span>' + [[GS.adult, 'adult'], [GS.teen, 'teen'], [GS.kid, 'kid']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1] + (x[0] > 1 ? 's' : ''); }).join(' · ') + '</span><button type="button" class="tk-tlink" data-g="cnt">Change</button></p><div class="tk-g-who" hidden>' : '<div class="tk-g-who">') +
+      h += gTop(2) + '<div class="tk-g-pad"><h2 class="tk-d" tabindex="-1">Who’s coming?</h2><p class="tk-g-sub">' + (kd === 'pat' ? 'A Patron Pass is for any age, one per person.' : kd === 'wk' ? 'Kids are free. Teens 13–17 pay ' + money(PS('teen')) + ': the 4-Day at half price, so they get Thursday too.' : 'Day tickets are one price for ages 13 and up. Kids are free.') + '</p>' + (GS.same === false && !GS.cnt && kd !== 'pat' ? '<p class="tk-g-fold"><span>' + [[GS.adult, 'adult'], [GS.teen, 'teen'], [GS.kid, 'kid']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1] + (x[0] > 1 ? 's' : ''); }).join(' · ') + '</span><button type="button" class="tk-tlink" data-g="cnt">Change</button></p><div class="tk-g-who" hidden>' : '<div class="tk-g-who">') +
         gStepper('adult', kd === 'pat' ? 'People' : kd === 'wk' ? 'Adults' : 'Ages 13 and up', kd === 'pat' ? 'Any age · ' + money(PS('patron')) : kd === 'wk' ? '18 and up · ' + money(PS(S.pass)) : 'One price for everyone', GS.adult, 1) +
-        (kd === 'wk' && !sold('teen') ? gStepper('teen', 'Teens', '13–17 · ' + money(PS('teen')) + ', half the 4-Day', GS.teen, 0) : '') +
+        (kd === 'wk' && !sold('teen') ? gStepper('teen', 'Teens', '13–17 · ' + money(PS('teen')) + ', the 4-Day at half price', GS.teen, 0) : '') +
         (kd !== 'pat' ? (xpPick() === 'Family' ? gStepper('kid', 'Kids', '12 and under · free · <em class="tk-g-yp">You picked Family</em>', GS.kid, 0).replace('class="tk-g-r"', 'class="tk-g-r tk-g-hl"') : gStepper('kid', 'Kids', '12 and under · free', GS.kid, 0)) : '') + '</div>' + (kd !== 'pat' && GS.adult + GS.teen > 1 ? '<button type="button" class="tk-g-same" data-g="same" role="switch" aria-checked="' + (GS.same !== false ? 'true' : 'false') + '"><span class="tk-g-sw"></span>Everyone on the same days</button>' + (GS.same === false ? gWhoSplitHTML() : '') : '') + '</div>';
       return h + gFoot('Travel →', 'sleep', 'days', GS.same === false && !gSplit()) + gRev(t);
     }
-    if (st === 'sleep') {   /* Nov 22 drafts: two plain questions, getting there first; car, van or RV opens the camps */
+    if (st === 'camp' && !(gCamps() || gNone())) st = GS.step = 'order';
+    if (st === 'sleep' || st === 'camp') {   /* Nov 22 drafts: two plain questions, getting there first; car, van or RV opens the camps. Dec 1: each on its own screen */
       var camp = gCamps() || gNone(), none = gNone(), veh = VEH.test(S.sleep), TG = 'https://pickathon.com/info/traveling-to-pickathon/';
       var radio = function (g, v, on, title, sub, price, link, dis) { return '<div class="tk-g-rad' + (on ? ' on' : '') + (dis ? ' off' : '') + '"><button type="button" data-g="' + g + '" data-v="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (dis ? ' disabled' : '') + '><i></i><span><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><em class="tk-num">' + price + '</em></button>' + (link ? '<a href="' + TG + '" target="_blank" rel="noopener">' + link + ' →</a>' : '') + '</div>'; };
-      h += gTop(3) + '<div class="tk-g-pad">';
-      if (!veh) {
+      h += gTop(st) + '<div class="tk-g-pad">';
+      if (st === 'sleep' && veh) h += '<h2 class="tk-d" tabindex="-1">How are you getting there?</h2><p class="tk-g-note">You’re camping in your vehicle, so you’ll drive in with it.</p><p class="tk-g-links"><button type="button" class="tk-tlink" data-g="go" data-to="camp">Change camping</button></p>';
+      if (st === 'sleep' && !veh) {
         var pks = parkIds(Object.assign({}, S, { go: 'drive' })).filter(Boolean), pk = pks.length && pks.every(function (x) { return !off(x); });
-        h += '<h2 class="tk-d" tabindex="-1">How are you getting there?</h2><div class="tk-g-rads">' +
+        h += '<h2 class="tk-d" tabindex="-1">How are you getting there?</h2><p class="tk-g-sub">Driving in? Add parking so your car has a spot. You can also add it later.</p><div class="tk-g-rads">' +
           (pk ? radio('goway', 'drive', S.go === 'drive', 'Drive and park', 'Welcome Lot, half a mile. Free shuttle to the gate', money(Math.round(pks.reduce(function (t0, x) { return t0 + PS(x); }, 0) * 100) / 100), 'Where to park') : '') +
           (!off('shuttle') ? radio('goway', 'shuttle', S.go === 'shuttle', 'Shuttle from the MAX', 'Lents Town Center stop. Rides all weekend. Ages 13 and up need a pass', money(PS('shuttle')) + ' ea', 'Where it picks up') : '') +
           radio('goway', 'bike', S.go === 'bike' || S.go === 'drop', 'Bike, walk or drop-off', 'Staffed bike parking', 'Free', 'Drop-off spots') + '</div>' +
           (S.go === 'drive' ? '<button type="button" class="tk-g-big" data-g="big" aria-pressed="' + (S.big ? 'true' : 'false') + '">Truck or van over 16 ft? <u>Oversized parking</u></button>' : '');
         if (none && S.go === 'drive') h += '<p class="tk-g-k tk-g-k2">Which day are you driving?</p><div class="tk-g-chips" role="group" aria-label="Parking day"><button type="button" class="tk-g-chip" data-g="pday" data-v="" aria-pressed="' + (!S.pday ? 'true' : 'false') + '">All weekend</button>' + OK.day.map(function (d) { return '<button type="button" class="tk-g-chip" data-g="pday" data-v="' + d + '" aria-pressed="' + (S.pday === d ? 'true' : 'false') + '">' + DAY[d][2] + '</button>'; }).join('') + '</div>';
       }
-      if (camp) {
+      if (st === 'camp' && camp) {
         var vIds = ['wcar', 'wvan', 'wrv', 'scar', 'svan', 'srv'], vOpen = veh || GS.veh, vMin = vIds.filter(function (id) { return !off(id); });
-        h += (veh ? '<h2 class="tk-d" tabindex="-1">Where will you sleep?</h2>' : '<p class="tk-g-k tk-g-k2 tk-g-q">Where will you sleep?</p>') + '<div class="tk-g-rads">' +
+        h += '<h2 class="tk-d" tabindex="-1">Where will you sleep?</h2><div class="tk-g-rads">' +
           (!none ? radio('sleep', 'tent', S.sleep === 'tent' && !vOpen, 'Tent in the woods', 'Included with weekend passes', 'Included') : '') +
-          (vMin.length ? (vOpen ? '' : radio('veh', '1', false, 'Car, van or RV', '', 'from ' + money(Math.min.apply(null, vMin.map(PS))))) : '') + '</div>';
+          (vMin.length ? (vOpen ? '' : radio('veh', '1', false, 'Car, van or RV', 'Sleep in or beside your vehicle instead of a tent', 'from ' + money(Math.min.apply(null, vMin.map(PS))))) : '') + '</div>';
         if (vOpen && vMin.length) {
           var row = function (id, title, sub) { return radio('sleep', id, S.sleep === id, title, sub, off(id) ? 'Sold out' : money(PS(id)), '', off(id)); };
           var camp1 = function (label, rows) { var open = rows.filter(function (r) { return !off(r[0]); }), so = rows.filter(function (r) { return off(r[0]); }); return '<p class="tk-g-k tk-g-k2">' + label + '</p><div class="tk-g-rads">' + open.concat(so).map(function (r) { return row(r[0], r[1], r[2]); }).join('') + '</div>'; };
@@ -1388,7 +1400,8 @@
         }
       }
       h += '</div>';
-      return h + gFoot('Your order →', 'order', none ? 'days' : 'who') + gRev(t);
+      if (st === 'sleep') return h + (camp ? gFoot('Camping →', 'camp', none ? 'days' : 'who') : gFoot('Your order →', 'order', none ? 'days' : 'who')) + gRev(t);
+      return h + gFoot('Your order →', 'order', 'sleep') + gRev(t);
     }
     /* order (Nov 22 draft): one plain list, the total, edit links, three add-ons one tap away */
     var meals = MEALS.filter(function (id) { return xok(id, S); }), dish = DISH.filter(function (id) { return !off(id); }), give = GIVE.filter(function (id) { return !off(id); }), X = S.x || {}, go = goLabel(t);
@@ -1396,7 +1409,7 @@
     var cnt = function (ids) { return ids.reduce(function (a, id) { return a + (X[id] || 0); }, 0); };
     var card = function (k, title, sub, ids) { if (!ids.length) return ''; var n = cnt(ids), op = GS.add === k; return '<button type="button" class="tk-g-addc' + (op || n ? ' on' : '') + (k === 'meal' && xpPick() === 'Food' ? ' tk-g-hl' : '') + '" data-g="addp" data-v="' + k + '" aria-expanded="' + (op ? 'true' : 'false') + '"><b>' + title + '</b><span>' + sub + '</span><em class="tk-num">' + money(Math.min.apply(null, ids.map(PS))) + (ids.length > 1 && k !== 'meal' ? '+' : '') + '</em><i>' + (n ? n : '+') + '</i></button>'; };
     h += gTop(4) + '<div class="tk-g-pad tk-g-pad4"><div class="tk-g-o1"><h2 class="tk-d" tabindex="-1">Your order</h2><ul class="tk-g-olist tk-cart">' + cartHTML(t) + '</ul><p class="tk-g-ototal"><span><b>Total</b><small>fee included</small></span><b class="tk-num">' + money(t.total) + '</b></p>' +
-      '<p class="tk-g-edits"><span>Change</span>' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="go" data-to="days">Days</button><button type="button" class="tk-tlink" data-g="go" data-to="who">Who</button>' : '') + '<button type="button" class="tk-tlink" data-g="go" data-to="sleep">Travel</button></p></div><div class="tk-g-o2">';
+      '<p class="tk-g-edits"' + (t.lines.some(function (l) { return l.id !== 'tent'; }) || groups(S).length ? '' : ' hidden') + '><span>Change</span>' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="go" data-to="days">Days</button><button type="button" class="tk-tlink" data-g="go" data-to="who">Who</button>' : '') + '<button type="button" class="tk-tlink" data-g="go" data-to="sleep">Travel</button>' + (gCamps() || gNone() ? '<button type="button" class="tk-tlink" data-g="go" data-to="camp">Camping</button>' : '') + '<button type="button" class="tk-tlink tk-g-clr" data-g="gclr">Start over</button></p></div><div class="tk-g-o2">';
     if (meals.length || dish.length || give.length) {
       h += '<p class="tk-g-k tk-g-k2">Add to your weekend</p><div class="tk-g-adds">' + card('meal', 'Curation meal', meals.length + (meals.length === 1 ? ' seating' : ' seatings') + ' on your days', meals) + card('dish', 'Dishware', 'Cup, plate', dish) + card('give', 'Build the Wonders', 'Give to Creative Neighborhoods', give) + '</div>';
       if (GS.add === 'meal') h += '<p class="tk-g-addk">On your days, pick a seating</p><div class="tk-g-who tk-g-x">' + meals.map(xr).join('') + '</div>';
@@ -1406,7 +1419,7 @@
     h += (w === 'pre' ? '<p class="tk-g-note">Checkout opens ' + esc(T.show.isToday ? 'today' : T.show.dayS) + '. Save your order now and pay in one tap then.</p>' : '') +
       (window.pkGift && w === 'sale' && (giftable(S).length || (S.gifts || []).length) ? '<div class="tk-g-gift">' + giftsOk(S).map(function (g, i) { return '<p><span>' + giftLabel(g) + '</span><button type="button" class="tk-tlink" data-g="gift" data-i="' + i + '">Edit</button></p>'; }).join('') + (giftable(S).length ? '<button type="button" class="tk-pill tk-pill-sm" data-g="gift" data-i="-1">' + ((S.gifts || []).length ? 'Give another as a gift' : 'Give any of it as a gift') + '</button>' : '') + '</div>' : '') +
       '<p class="tk-g-links"><span></span>' + (S.pass !== 'none' ? '<button type="button" class="tk-tlink" data-g="another">Add a different pass →</button>' : '<button type="button" class="tk-tlink" data-g="go" data-to="days">I need a pass too →</button>') + '</p></div></div>';
-    return h + gFoot(esc(go.t).replace(/^Checkout · .*/, 'Checkout →'), 'pay', 'sleep', !!go.off || !t.ready);
+    return h + gFoot(esc(go.t).replace(/^Checkout · .*/, 'Checkout →'), 'pay', gCamps() || gNone() ? 'camp' : 'sleep', !!go.off || !t.ready);
   }
   /* Nov 22 draft: from step 2 on, the total in the bar opens "So far" */
   function gSide(t) { return '<aside class="tk-g-side" aria-label="So far"><p class="tk-g-k">So far</p><ul class="tk-g-olist">' + olines(t) + '</ul><p class="tk-g-ototal"><span><b>Total</b><small>5% fee included</small></span><b class="tk-num">' + money(t.total) + '</b></p></aside>'; }   /* desktop: So far stays open beside the steps (Zale OK, Nov 24) */
@@ -1430,30 +1443,31 @@
       if (a === 'another') { var cur = cleanG(S), ks = (S.more || []).slice(); if (gok(cur)) ks.push(cur); GS.keep = ks.slice(0, 5); GS.on = {}; GS.pat = false; GS.adult = 1; GS.teen = 0; GS.kid = 0; GS.step = 'days'; gDraw(true); return; }
       if (a === 'same') { if (GS.same === false) { GS.same = true; gApply(); } else { GS.same = false; gPeople(); gApplySplit(); } gDraw(); return; }
       if (a === 'pd') { var pp = gPeople()[+b.getAttribute('data-i')]; if (pp) { pp.on[d] = !pp.on[d]; gApplySplit(); } gDraw(); return; }
-      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), GM = (S.more || []).slice(); if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], { adult: Math.max(1, Math.min(12, (GM[gi].adult || 1) + gd)) }); S.more = GM; } else S.adult = Math.max(1, Math.min(12, (S.adult || 1) + gd)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); return; }
+      if (a === 'gadj') { var gi = +b.getAttribute('data-i'), gd = +b.getAttribute('data-d'), gt = b.getAttribute('data-t') || 'adult', gmin = gt === 'adult' ? 1 : 0, GM = (S.more || []).slice(), nv = function (o) { var x = {}; x[gt] = Math.max(gmin, Math.min(12, (o[gt] || 0) + gd)); return x; }; if (gi < GM.length) { GM[gi] = Object.assign({}, GM[gi], nv(GM[gi])); S.more = GM; } else Object.assign(S, nv(S)); S = clean(S); save(); update(); var sg = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = sg; gDraw(); var fb = document.querySelector('.tk-gscrim [data-g="gadj"][data-t="' + gt + '"][data-i="' + gi + '"][data-d="' + gd + '"]'); if (fb) { if (fb.disabled) fb = document.querySelector('.tk-gscrim [data-g="gadj"][data-t="' + gt + '"][data-i="' + gi + '"]:not([disabled])'); if (fb) fb.focus(); } return; }
       if (a === 'undo' && UNDO) { S = clean(UNDO.s); UNDO = null; save(); update(); var su = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = su === 'days' ? 'order' : su; gDraw(true); live('Put back.'); return; }
+      if (a === 'gclr') { UNDO = { s: JSON.parse(JSON.stringify(S)), what: 'everything', t: Date.now() }; clearTimeout(UNDO_T); UNDO_T = setTimeout(function () { UNDO = null; if (GS && GS.step === 'order' && document.querySelector('.tk-cart-undo')) gDraw(); }, 8000); S = clean(null); save(); update(); GS = gFromOrder(); GS.keep = []; GS.ret = ''; GS.step = 'order'; gDraw(true); live('Order cleared. Undo is there for a few seconds.'); return; }
       if (a === 'rmg' || a === 'rm') { UNDO = { s: JSON.parse(JSON.stringify(S)), what: b.getAttribute('aria-label').replace(/^Remove /, ''), t: Date.now() }; clearTimeout(UNDO_T); UNDO_T = setTimeout(function () { UNDO = null; if (GS && GS.step === 'order' && document.querySelector('.tk-cart-undo')) gDraw(); }, 8000); }
       if (a === 'rmg') {   /* cart: take one pass group out; the order and the draft are rebuilt so nothing comes back */
         var ri = +b.getAttribute('data-i'), M = (S.more || []).slice(), G0 = groups(S);
         if (ri < M.length) M.splice(ri, 1); else if (M.length) { var last = M.pop(); S = Object.assign({}, S, last); } else { S = Object.assign({}, S, { pass: null, day: null, adult: 1, teen: 0, kid: 0, wed: false }); }
-        S.more = M; if (!groups(Object.assign({}, S, { more: M })).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) && VEH.test(S.sleep || '')) S.sleep = 'none';
+        S.more = M; if (!groups(Object.assign({}, S, { more: M })).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) && VEH.test(S.sleep || '')) S.sleep = 'tent';
         S = clean(S); save(); update(); var st = GS.step; GS = gFromOrder(); GS.keep = (S.more || []).slice(); GS.step = st; gDraw(true); live('Removed.'); return;
       }
       if (a === 'rm') { if (v === 'sleep') { S.sleep = groups(S).some(function (g) { return kind(g.pass) === 'wk' || g.pass === 'pat'; }) ? 'tent' : 'none'; S.pwr = false; S.sites = 1; } if (v === 'go') S.go = 'later'; S = clean(S); save(); update(); gDraw(); live('Removed.'); return; }
-      if (a === 'review') { GS.rev = !GS.rev; gDraw(); return; }
+      if (a === 'review') { GS.rev = false; GS.back = GS.step; GS.step = 'order'; gDraw(true); return; }   /* Dec 1 (design panel r1): the editable order, not a read-only tray */
       if (a === 'veh') { GS.veh = true; gDraw(); return; }
       if (a === 'big') { S.big = !S.big; S = clean(S); save(); update(); gDraw(); return; }
       if (a === 'addp') { GS.add = GS.add === v ? '' : v; gDraw(); return; }
       if (a === 'cnt') { GS.cnt = true; gDraw(); return; }   /* Nov 24: with different days on, the counters fold to one line until you tap Change */
       if (a === 'pday') { S.pday = v; S = clean(S); save(); update(); gDraw(); return; }
-      if (a === 'go') { GS.rev = false; GS.step = b.getAttribute('data-to'); gDraw(true); return; }
+      if (a === 'go') { var gto = b.getAttribute('data-to'); if (GS.step === 'order' && gto !== 'order' && groups(S).length) GS.ret = 'order'; if (!groups(S).length) { UNDO = null; GS.ret = ''; } if (gto === 'order') GS.ret = ''; GS.rev = false; GS.step = gto; gDraw(true); return; }
       if (a === 'gift') { giftForm(+b.getAttribute('data-i'), function () { gDraw(); }); return; }
       if (gDayTap(GS, a, d)) { gDraw(); return; }
       if (a === 'next') {
         var to = b.getAttribute('data-to');
         if (to === 'pay') { var wn = when(); GS = null; closeSheet(true); lastKey = ''; sync(); proceed(); if (wn === 'pre') live('Order saved. Checkout opens ' + (T.show.isToday ? 'today' : T.show.dayS) + '.'); return; }
-        if (to === 'who' && !gApply()) return;
-        GS.rev = false; GS.step = to; gDraw(true); return;
+        if ((to === 'who' || (to === 'order' && GS.step === 'days')) && !gApply()) return;
+        if (to === 'order') GS.ret = ''; GS.rev = false; GS.step = to; gDraw(true); return;
       }
       if (a === 'step') {
         var n = +d;
@@ -1466,6 +1480,57 @@
       if (a === 'goway') { S.go = v; S = clean(S); save(); update(); gDraw(); return; }
     });
   }
+  /* Dec 1 (Zale: "the only place I see my order is the pop-up"): once an order exists it stays in view on every page,
+     a slim bar on phones and tablets (above the app's tabs, or at the bottom of a browser tab) and a small card on desktop.
+     It hides over sheets and checkout, on the Farm's full-screen map, and while step 3's order card is on screen. */
+  var OBAR = null, OBK = '', HC = null;
+  /* Dec 1 (Zale picked: icon everywhere, bar on Tickets): a ticket icon with a count in the header on every page (on desktop it takes the
+     place of the gold Get tickets as "Your order · $X"; in the installed app the Tickets tab also gets a count); the full order bar only
+     on the Tickets page, on phones and tablets under 1024px. */
+  function obSum() {
+    var G = groups(S), g = G[G.length - 1]; if (!g) return short(S);
+    var k = gkey(g), d = String(GSUB[k] || '').split(' · ')[0].split(',')[0], n = (g.adult || 0) + (g.teen || 0) + (g.kid || 0);
+    if (window.innerWidth < 400) d = '';   /* design panel r4: fits a small phone; the days are in the order itself */
+    return [NS[k] || '', d, plural(n, g.pass === 'pat' ? 'person' : n === (g.adult || 0) ? 'adult' : 'person').replace('persons', 'people')].filter(Boolean).join(' · ') + (G.length > 1 ? ' + ' + (G.length - 1) + ' more' : '');
+  }
+  function obarTick() {
+    try {
+      var t = totals(S), G = groups(S), has = t.lines.some(function (l) { return l.id !== 'tent'; }) || G.length;
+      var nTk = G.reduce(function (a, g) { return a + (g.adult || 0) + (g.teen || 0) + (g.kid || 0); }, 0) || (has ? 1 : 0);
+      var onTix = !!document.querySelector('#root #pkh2'), wide = window.innerWidth >= 1024, deskH = window.innerWidth >= 1200;
+      var s3 = document.querySelector('section[aria-labelledby="h2-h4"]'), s3on = false;
+      if (s3) { var r = s3.getBoundingClientRect(), vh = window.innerHeight; s3on = r.top < vh * 0.8 && r.bottom > vh * 0.2; }
+      var mn = document.querySelector('#root main'), heroOn = onTix && mn && mn.scrollTop < window.innerHeight * 0.8;
+      var hide = !has || !onTix || wide || heroOn || !!scrim || !!document.getElementById('pk-co') || s3on || !!document.querySelector('[aria-label="Cookie choices"]');
+      var nav = document.querySelector('#root nav[aria-label="App"]'), nb = nav && nav.offsetHeight && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
+      /* header icon (every page) */
+      var hdr = document.querySelector('#root header'), star = hdr && hdr.querySelector('[aria-label="My Pickathon"]');
+      if (has && star) {
+        if (!HC || !document.contains(HC)) { HC = document.createElement('button'); HC.type = 'button'; HC.id = 'tk-hcart'; HC.className = 'tk-hcart'; HC.setAttribute('aria-haspopup', 'dialog'); HC.addEventListener('click', function () { guide('order'); }); }
+        if (HC.nextSibling !== star || HC.parentNode !== star.parentNode) star.parentNode.insertBefore(HC, star);
+        var lab = 'Your order, ' + plural(nTk, 'ticket') + ', ' + money(t.total);
+        var hk = [nTk, t.total, deskH].join('|');
+        if (HC.__k !== hk) { HC.__k = hk; HC.setAttribute('aria-label', lab); HC.innerHTML = deskH ? '<span>Your order · <b class="tk-num">' + money(t.total) + '</b></span>' : '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i>' + nTk + '</i>'; }
+        document.documentElement.classList.add('tk-has-order');
+      } else { if (HC && HC.parentNode) HC.parentNode.removeChild(HC); document.documentElement.classList.remove('tk-has-order'); }
+      /* app tabs: a count on the Tickets tab */
+      var tab = nav && nav.querySelector('button'), dot = tab && tab.querySelector('.tk-tabn'); if (dot) dot.remove();   /* design panel r3: the header icon and the bar are enough */
+      /* the bar (Tickets page, under 1024px) */
+      var key = [has, hide, obSum(), t.total, nb ? Math.round(window.innerHeight - nb.top) : 0].join('|');
+      if (key === OBK) return; OBK = key;
+      if (!OBAR) {
+        OBAR = document.createElement('div'); OBAR.id = 'tk-obar'; OBAR.className = 'tk2 tk-obar';
+        OBAR.addEventListener('click', function (e) { if (e.target.closest('button')) guide('order'); });
+        document.body.appendChild(OBAR);
+      }
+      if (hide) { OBAR.hidden = true; document.documentElement.classList.remove('tk-obar-on'); return; }
+      OBAR.hidden = false; document.documentElement.classList.add('tk-obar-on');
+      OBAR.style.bottom = nb ? Math.max(0, Math.round(window.innerHeight - nb.top)) + 'px' : '';
+      OBAR.innerHTML = '<button type="button" aria-haspopup="dialog" aria-label="Your order: ' + esc(obSum()) + ', ' + money(t.total) + '. View"><span class="tk-ob-t"><b>Your order</b><span>' + esc(obSum()) + '</span></span><span class="tk-ob-m"><b class="tk-num">' + money(t.total) + '</b><i>View →</i></span></button>';
+    } catch (e) {}
+  }
+  setInterval(obarTick, 700); window.addEventListener('resize', function () { OBK = ''; obarTick(); });
+  document.addEventListener('scroll', function () { obarTick(); }, true);
   window.addEventListener('pk-sale-switch', function () { try { readTix(); lastKey = ''; sync(); } catch (e) {} });   /* the WordPress sale switch answered: redraw */
   window.__pkTk2 = {
     refresh: function () { lastKey = ''; sync(); },
