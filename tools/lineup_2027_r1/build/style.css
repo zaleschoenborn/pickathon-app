@@ -1440,11 +1440,33 @@ a.hd-yr{text-decoration:none}
 .cbody .krow .g{letter-spacing:.04em;text-transform:none;font-weight:700}
 .cbody .cname{overflow-wrap:anywhere}
 
-/* Dec 2 (Zale): the poster's switch is a real pill: two halves, the picked one filled; names bigger on phones */
-.po-ctl{display:flex;gap:0;max-width:300px;margin:18px auto 0;border:2px solid var(--ink);border-radius:999px;padding:3px;position:relative}
-.po-ctl .po-track{display:none}
-.po-ctl .po-b{flex:1;min-width:0;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:15px;letter-spacing:.08em;font-weight:800;cursor:pointer}
-.po-ctl .po-b.on{background:var(--ink);color:var(--paper)}
-.poster .po-cap{font-size:22px}
-@media(max-width:600px){.poster .po-tap{font-size:14px}}
+/* Dec 2 (Zale, round 3): a slider through time. 2019 and Today at the ends, a knob that carries the year as it moves;
+   the booked poster is one ink (the year's accent), climbers turn white; one bigger line of words; listen is a small button */
+.po-ctl{display:flex;align-items:center;gap:8px;max-width:360px;margin:16px auto 0;border:0;padding:0}
+.po-ctl .po-b{flex:none;min-width:0;height:44px;padding:0 6px;border:0;background:transparent;color:var(--ink2);font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:.7}
+.po-ctl .po-b.on{background:transparent;color:#fff;opacity:1}
+.po-ctl .po-track{display:flex;flex:1;position:relative;height:44px;align-items:center;touch-action:none;cursor:grab}
+.po-ctl .po-track::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink2) 45%,transparent)}
+.po-ctl .po-track .po-knob{position:absolute;top:6px;left:0;width:64px;height:32px;margin-left:-32px;border-radius:16px;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;transition:left .28s ease}
+.po-ctl .po-track .po-knob .po-yr{font:800 14px/1 var(--text);color:#2B2628;letter-spacing:.04em}
+.po-ctl .po-track:not(.drag) .po-knob{left:32px}
+.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(100% - 32px)}
+.po-ctl .po-track .po-knob .po-yr{position:static!important;transform:none!important;top:auto!important;left:auto!important;display:block}
+.po-ctl .po-lsn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink2);color:var(--ink2);display:flex;align-items:center;justify-content:center;margin-left:4px}
+.po-ctl .po-lsn svg{width:20px;height:20px}
+.po-listen{display:none!important}
+.poster h2.po-cap{font-size:26px!important;line-height:1.15!important;letter-spacing:.03em!important;max-width:none!important}
+@media(min-width:1000px){.poster h2.po-cap{font-size:34px!important}}
+.poster .po-names .pn,.poster .pm{color:var(--ink2)!important}
+.poster .po-names.now .pn.rise{color:#fff!important}
+.poster .pm.rise{color:#fff!important;transition:color .4s}
 .ypick .pk{max-width:560px}
+/* Dec 2 round 3: the last word on the poster's slider and words (older rules above layered on each other) */
+.yrtop .poster .po-ctl,.poster .po-ctl{display:flex!important;flex-wrap:nowrap!important;row-gap:0!important;align-items:center!important;gap:8px!important;width:calc(100% - 24px)!important;max-width:380px!important;margin:16px auto 0!important;opacity:1!important;height:auto!important}
+.yrtop .poster .po-ctl>.po-track,.poster .po-ctl>.po-track{order:0!important;flex:1 1 auto!important;width:auto!important;min-width:90px!important;margin:0!important}
+.yrtop .poster .po-ctl .po-b,.poster .po-ctl .po-b{order:0!important;flex:none!important;font-size:13px!important;padding:0 4px!important;height:44px!important;letter-spacing:.08em!important}
+.yrtop .poster h2.po-cap,.poster h2.po-cap{font-size:26px!important;line-height:1.15!important;letter-spacing:.03em!important;text-align:center!important}
+@media(min-width:1000px){.yrtop .poster h2.po-cap,.poster h2.po-cap{font-size:34px!important}}
+.po-ctl .po-track .po-knob{width:74px!important;margin-left:-37px!important}
+.po-ctl .po-track:not(.drag) .po-knob{left:37px!important}
+.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(100% - 37px)!important}

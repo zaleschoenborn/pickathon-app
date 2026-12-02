@@ -270,7 +270,7 @@ function pkPick(box, opt) {
       if (typeof fitPoster === 'function') fitPoster(root);   // r114: both lineups fitted (two lines, one shared scale) before the move is measured
       var A = {}, B = {};
       thenEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { A[s.textContent] = rel(s, thenEl); });
-      nowEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { B[s.textContent] = rel(s, nowEl); });
+      nowEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { B[s.textContent] = rel(s, nowEl); B[s.textContent].rise = s.classList.contains('rise'); });
       var hh0 = 0, hh1 = 0; hh0 = thenEl.querySelector(':scope > .pcloud').getBoundingClientRect().height;
       hh1 = nowEl.querySelector(':scope > .pcloud').getBoundingClientRect().height;
       thenEl.hidden = th; nowEl.hidden = nh; h0 = hh0; h1 = hh1;
@@ -285,11 +285,14 @@ function pkPick(box, opt) {
       items.forEach(function (it) {
         var a = it.a || it.b, b = it.b || it.a, s = it.el.style;
         s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
-        s.color = t < 0.5 ? a.c : b.c; s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
+        s.color = t < 0.5 ? a.c : b.c; it.el.classList.toggle('rise', !!(it.b && it.b.rise && t > 0.35)); s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
       });
       morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); if (p._r119) p._r119(t);
       cap.textContent = t > 0.5 ? cap.dataset.now : cap.dataset.then; cap.style.opacity = Math.min(1, Math.abs(t - 0.5) * 2.4); knob.setAttribute('aria-valuenow', t > 0.5 ? 1 : 0);
     }
+    // Dec 2 (Zale): the poster keeps one height (the taller of its two views) so the photo beside it never jumps
+    function hold() { try { measure(); var m = Math.max(h0, h1); if (m > 0) { thenEl.style.minHeight = m + 'px'; nowEl.style.minHeight = m + 'px'; } } catch (x) {} }
+    setTimeout(hold, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(hold, 50); });
     function flags(now) { p.classList.toggle('is-now', now); p.querySelectorAll('.po-b').forEach(function (x) { x.classList.toggle('on', (x.dataset.m === 'now') === now); }); }
     function settle(now) {
       t = now ? 1 : 0; yearLabel(t); if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
@@ -311,7 +314,7 @@ function pkPick(box, opt) {
       }
     });
     function frac(e) { var r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
-    function drag(e) { var f = frac(e); yearLabel(f); knob.style.left = 'calc(' + (f * 100) + '% - 11px)'; if (p.classList.contains('all')) { flags(f > 0.5); thenEl.hidden = f > 0.5; nowEl.hidden = f <= 0.5; return; } cancelAnimationFrame(raf); if (!busy) begin(); t = f; render(); }
+    function drag(e) { var f = frac(e); yearLabel(f); knob.style.left = 'calc(37px + ' + f + ' * (100% - 74px))'; if (p.classList.contains('all')) { flags(f > 0.5); thenEl.hidden = f > 0.5; nowEl.hidden = f <= 0.5; return; } cancelAnimationFrame(raf); if (!busy) begin(); t = f; render(); }
     track.addEventListener('pointerdown', function (e) { track.setPointerCapture(e.pointerId); track.classList.add('drag'); drag(e); });
     track.addEventListener('pointermove', function (e) { if (track.classList.contains('drag')) drag(e); });
     function up(e) { if (!track.classList.contains('drag')) return; track.classList.remove('drag'); var now = frac(e) > 0.5; knob.style.left = ''; if (p.classList.contains('all')) settle(now); else go(now); }

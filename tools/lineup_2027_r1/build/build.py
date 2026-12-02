@@ -518,7 +518,7 @@ def rest_lines(acts):
         out.append(('l4', row))
     return out
 
-def now_html(acts, rest=False, then=False, pos=False):
+def now_html(acts, rest=False, then=False, pos=False, rise=()):
     # r116 (Zale, Dec 1): sizes are measured against the top act (m / top), not stretched between biggest and smallest, so near-equals
     # look near-equal and one big act does not shrink the rest; an act with no number sits small. pos=True (the printed bill: every
     # booked view before 2009, and the still posters before 2006) steps down gently by printed position instead of numbers we do not have.
@@ -527,7 +527,7 @@ def now_html(acts, rest=False, then=False, pos=False):
     for i, a in enumerate(acts):
         if pos: v = 0.45 if rest else max(0.3, 1 - 0.09 * i)
         else: v = (mk(a) / mx) ** 2 if mx > 0 and mk(a) > 0 else 0.0   # squared: keeps a clear top without stretching the gaps
-        out += '<span class="pn" style="--s:%.3f;--n:%d" data-c="%s" data-art="%s" data-an="%s">%s</span>' % (v, len(nm(a)), ctag(a.get('kb', 'none') if then else a['k']), _aslug(nm(a)), E(a['n']), E(nm(a)))
+        out += '<span class="pn%s" style="--s:%.3f;--n:%d" data-c="%s" data-art="%s" data-an="%s">%s</span>' % (' rise' if nm(a) in rise else '', v, len(nm(a)), ctag(a.get('kb', 'none') if then else a['k']), _aslug(nm(a)), E(a['n']), E(nm(a)))
     return '<div class="pcloud%s">%s</div>' % (' rest' if rest else '', out)
 
 # r119 (Zale, Dec 1 15:47-16:55; panel rounds 4-9): HIGHLIGHTED acts on the year poster. Not a Legend when booked, and either
@@ -554,6 +554,9 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     for _a in then + now: _ORIG.setdefault(nm(_a), _a['n'])
     TG = {nm(a): ctag(a.get('kb', 'none')) for a in then}  # booking model tags (class_booking), printed order
     _hi, _top, _fact = poster_risers(yr, now) if ranked else ([], '', '')
+    # Dec 2 (Zale): the booked poster is one ink; acts that climbed two or more places by today turn white
+    _tix = {nm(a): i for i, a in enumerate(then)}
+    _rise = {nm(a) for i, a in enumerate(now[:10]) if _tix.get(nm(a), 999) >= i + 2} if ranked else set()
     _yy = str(yr)[2:]
     _pdata = '' if True else (' data-hi="%s" data-top="%s" data-fact="%s" data-early="%d" data-r119="1"' % (   # Dec 2 (Zale): r119 'only up' retired: today's view reorders, the top act leads
         E(json.dumps(_hi, ensure_ascii=False)), E(_top), E(_fact), 1 if int(yr) >= 2025 else 0,
@@ -568,13 +571,13 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     dates = ('<p class="po-dates" style="color:%s">%s</p>' % (P.get('bandText', P['paper']), E(P['dates'].upper()))) if P.get('dates') else ''
     html_ = ('<section class="poster JOIN" style="--paper:%s;--ink:%s;--ink2:%s;--band:%s;--cap:%s" data-yr="%s"%s>%s<div class="po-in">'
             '<div class="po-art"><img class="po-badge" src="%s" alt="Pickathon %s poster art">%s</div>%s'
-            '<h2 class="po-cap" data-then="The %s lineup, as we booked it." data-now="The %s lineup, if we booked it today.">The %s lineup, as we booked it.</h2>'
+            '<h2 class="po-cap" data-then="As we booked it, %s" data-now="If we booked it today%.0s">As we booked it, %s</h2>'
             '<div class="po-ctl"><button class="po-b on" data-m="then">%s</button><span class="po-track"><i class="po-knob" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><b class="po-yr" data-y0="%s">%s</b></i></span><button class="po-b" data-m="now">Today</button></div>'
             '<div class="po-names then">%s<div class="po-rest" hidden>%s</div></div><div class="po-names now" hidden>%s<div class="po-rest" hidden>%s</div></div>'
             '<button class="po-all" data-open="Show the top ten" data-shut="All %d bands">All %d bands</button>'
             '<p class="po-tap">Tap any name</p></div>%s</section>') % (
             P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), yr, _pdata, cloud, badge, yr, dates, _pimg, yr, yr, yr, yr, yr, yr, yr,
-            now_html(then[:10], then=True, pos=_pos), now_html(then[10:], True, then=True, pos=_pos), now_html(now[:10]), now_html(now[10:], True), total, total, stripe)
+            now_html(then[:10], then=True, pos=_pos), now_html(then[10:], True, then=True, pos=_pos), now_html(now[:10], rise=_rise), now_html(now[10:], True, rise=_rise), total, total, stripe)
     html_ = html_.replace('poster JOIN', 'poster joined' if joined else 'poster solo')
     if not ranked:
         a = html_.index('<div class="po-ctl">'); b = html_.index('<div class="po-names then">')
@@ -583,7 +586,7 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     _pl = d.get('playlistMain', {}).get(str(yr))
     if _pl:
         _u = 'https://open.spotify.com/playlist/' + _pl
-        html_ = html_.replace('<p class="po-tap">Tap any name</p>', '<p class="po-tap">Tap any name</p><a class="po-listen" href="%s" data-sp="%s">Hear the %s lineup <span aria-hidden="true">&rarr;</span></a>' % (_u, _u, yr), 1)
+        html_ = html_.replace('</button></div><div class="po-names then">', '</button><a class="po-lsn" href="%s" data-sp="%s" aria-label="Hear the %s lineup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="16.5" cy="16" r="2.6" fill="currentColor"/></svg></a></div><div class="po-names then">' % (_u, _u, yr), 1)   # Dec 2 (Zale): listen as a small button by the slider
     if total <= 10:
         a = html_.index('<button class="po-all"'); b = html_.index('<p class="po-tap">')
         html_ = html_[:a] + html_[b:]
