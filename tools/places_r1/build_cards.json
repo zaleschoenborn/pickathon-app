@@ -7,25 +7,10 @@
   "a": "Join the 2027 build crew"
  },
  "windmill": {
-  "cred": "2026: Waechter Architecture + Sabin CDC",
+  "cred": "2026: Waechter Architecture · Sabin CDC",
   "spread": "i/farm27/pho-0041428.webp",
-  "pq": "One kit of parts became the booths, the bar, the seats and the stage",
-  "how": "Sabin CDC brought the furniture kit; Waechter Architecture built the forest rooms and gateway around it.",
-  "credits": [
-   [
-    "Architect",
-    "Waechter Architecture"
-   ],
-   [
-    "Kit of parts",
-    "Sabin CDC"
-   ]
-  ],
-  "next": {
-   "t": "Next: Sabin CDC gardens, Portland",
-   "i": "i/farm27/pho-0041429.webp",
-   "d": "After the festival the pieces moved on to Sabin CDC's gardening and placemaking work across Portland."
-  },
+  "pq": "Two teams, one neighborhood: the cubes and the kit of parts",
+  "how": "Two collaborative teams built Windmill side by side, and each build went on to a new home.",
   "join": "i/farm27/pho-0042445.webp",
   "years": [
    [
@@ -69,7 +54,24 @@
      }
     ]
    }
-  }
+  },
+  "builds": [
+   {
+    "h": "The cubes",
+    "by": "Waechter Architecture",
+    "what": "Forest rooms, a gateway and a DJ stage, all from one repeating module.",
+    "next": "The DJ structures went to Menucha Retreat.",
+    "i": "i/farm27/pho-0041416.webp"
+   },
+   {
+    "h": "The planters and furniture",
+    "by": "Sabin CDC, after artist Isaka Shamsud-Din",
+    "what": "A kit of parts that became the booths, the bar, the seats and planters.",
+    "next": "Picnic tables, share libraries, a greenhouse and planter boxes for 17 Sabin CDC affordable-housing properties.",
+    "i": "i/farm27/pho-0041429.webp"
+   }
+  ],
+  "also_next": "Vendor booths: Waterside Renewal Foundation."
  },
  "refuge": {
   "cred": "2026: Peter Mangano + Duke Stebbins",
