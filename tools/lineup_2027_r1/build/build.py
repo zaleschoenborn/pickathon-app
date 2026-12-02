@@ -180,16 +180,23 @@ _TOLD = {'Folk & songwriters': 'Singer-songwriter', 'Country & Americana': 'Alt-
          'Soul, funk & R&B': 'Soul, R&B & hip-hop', 'Hip-hop': 'Soul, R&B & hip-hop', 'Experimental & jams': 'Psychedelic & jams',
          'Cajun & zydeco': 'Cajun, zydeco & brass', 'Brass & Mardi Gras': 'Cajun, zydeco & brass', 'Indie rock & pop': 'Indie rock',
          'Electronic & dance': 'Electronic & experimental', 'African & global': 'Latin & global', 'Latin': 'Latin & global'}
-_tcnt = {}
-for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
-    if (_r.get('lineup') or 'Music') != 'Music': continue
-    for _t in (_r.get('genre_tags') or '').split('|'):
-        _t = _TOLD.get(_t.strip(), _t.strip())
-        if _t: _tcnt[_t] = _tcnt.get(_t, 0) + 1
-TAGS15 = [t for t, n in sorted(_tcnt.items(), key=lambda x: -x[1]) if n >= 20]
+# Zale, Dec 2: the picker keeps the familiar words and order. The class table's current tags fold onto them (Hip-hop and African & global are no
+# longer separate tags in the table, so they sit under Soul, funk & R&B and Latin & global).
+_PF = {'Singer-songwriter': 'Folk & songwriters', 'Indie folk': 'Folk & songwriters', 'Folk & songwriters': 'Folk & songwriters',
+       'Alt-country & Americana': 'Country & Americana', 'Country & honky-tonk': 'Country & Americana', 'Country & Americana': 'Country & Americana',
+       'Indie rock': 'Indie rock', 'Indie rock & pop': 'Indie rock', 'Indie pop': 'Indie pop',
+       'Bluegrass & old-time': 'Bluegrass & string band', 'Bluegrass & string band': 'Bluegrass & string band',
+       'Soul, R&B & hip-hop': 'Soul, funk & R&B', 'Soul, funk & R&B': 'Soul, funk & R&B', 'Hip-hop': 'Soul, funk & R&B',
+       'Psychedelic & jams': 'Psychedelic & jams', 'Experimental & jams': 'Psychedelic & jams',
+       'Electronic & experimental': 'Electronic & experimental', 'Electronic & dance': 'Electronic & experimental',
+       'Punk & heavy': 'Punk & heavy', 'Blues': 'Blues', 'Jazz': 'Jazz',
+       'Latin & global': 'Latin & global', 'Latin': 'Latin & global', 'African & global': 'Latin & global',
+       'Cajun, zydeco & brass': 'Cajun, zydeco & brass', 'Cajun & zydeco': 'Cajun, zydeco & brass', 'Brass & Mardi Gras': 'Cajun, zydeco & brass'}
+TAGS15 = ['Folk & songwriters', 'Country & Americana', 'Indie rock', 'Indie pop', 'Bluegrass & string band', 'Soul, funk & R&B', 'Psychedelic & jams',
+          'Electronic & experimental', 'Punk & heavy', 'Blues', 'Jazz', 'Latin & global', 'Cajun, zydeco & brass']
 _TG = {}
 for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
-    _t = list(dict.fromkeys(_TOLD.get(t.strip(), t.strip()) for t in (_r.get('genre_tags') or '').split('|')))
+    _t = list(dict.fromkeys(_PF.get(t.strip(), '') for t in (_r.get('genre_tags') or '').split('|')))
     _t = [t for t in _t if t in TAGS15]
     if not _t: continue
     for _nm in (_r.get('act'), _r.get('lineup_act')):
