@@ -149,3 +149,4 @@
 
 #arc .ar-pick{padding:12px var(--pad) 4px;display:flex}
 @media(min-width:1000px){#arc .ar-pick .pk{max-width:520px}}
+#arc .ar-grid .ov .ring{top:46%!important}
