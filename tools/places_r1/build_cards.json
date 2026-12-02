@@ -98,18 +98,38 @@
     "by": "Sabin CDC with Kaleido, Pinnacle, Waterleaf and other design-build teams",
     "what": "Glowing planter boxes became the stage, the booths, the bar and little free libraries at the campground gate.",
     "next": "The kits went to Sabin CDC's 17 properties; the booths are going to Waterside Renewal Foundation.",
-    "i": "i/farm27/pho-0041388.webp"
+    "i": "i/farm27/pho-0041388.webp",
+    "cr": [
+     [
+      "Partner",
+      "Sabin CDC"
+     ],
+     [
+      "Design-build",
+      "Kaleido, Pinnacle, Waterleaf and others"
+     ]
+    ]
    },
    {
     "h": "Windmill South",
     "by": "Waechter Architecture with Pete Rust",
     "what": "Four forest rooms stood around the DJ booth: seats outside, a passage through to a quiet room open to the sky.",
     "next": "The DJ structures are going to Menucha Retreat.",
-    "i": "i/farm27/pho-0041416.webp"
+    "i": "i/farm27/pho-0041416.webp",
+    "cr": [
+     [
+      "Architect",
+      "Waechter Architecture"
+     ],
+     [
+      "With",
+      "Pete Rust, Port Townsend Shipwrights"
+     ]
+    ]
    }
   ],
   "line": "Music, a bar and a lounge on the hillside, with coffee in the morning.",
-  "good": "Good for morning coffee and an evening DJ."
+  "good": "Good for an evening DJ on the hill."
  },
  "refuge": {
   "cred": "2026: Peter Mangano + Duke Stebbins",
@@ -219,7 +239,7 @@
     "d": "Kinetic pieces hung high in the trees: Random Walk (2023), Seeds #3 (2024) and Trickle (2025)."
    }
   ],
-  "next_short": "It stays on the farm, rebuilt from winter's downed wood.",
+  "next_short": "It stays on the farm, made from winter's downed wood.",
   "line": "The stage in the forest, made from the forest.",
   "good": "Good for forest sets, DJs and workshops.",
   "join_p": "50% 42%"
@@ -274,13 +294,15 @@
   ],
   "line": "Kids' music, puppets and play, with childcare nearby.",
   "good": "Good for families. Kids 12 and under are free.",
-  "t": "Play, Puppets and Music for Kids",
+  "t": "Play, Puppets and Kids' Music",
   "nonext": true
  },
  "_hero_p": {
   "i/xp-family-coyote.jpg": "50% 26%",
   "i/xc/bowl.webp": "45% 20%",
-  "i/farm27/pho-0042061.webp": "60% 12%"
+  "i/farm27/pho-0042061.webp": "60% 12%",
+  "i/farm27/pho-0040118.webp": "30% 62%",
+  "i/farm27/pho-0027402.webp": "50% 18%"
  },
  "paddock": {
   "cred": "2026: Scott Edwards Architecture + Bremik Construction",
@@ -324,7 +346,7 @@
  },
  "cherryhill": {
   "cred": "2026: PSU School of Architecture students",
-  "spread": "i/xw/cherryhill-2026.webp",
+  "spread": "i/farm27/pho-0041188.webp",
   "pq": "The net-woven ocean stage",
   "how": "Old fishing nets hung in cylinders from tall towers and caught the light behind the band.",
   "credits": [
@@ -343,9 +365,15 @@
   ],
   "years": [
    [
+    "2026",
+    "Net-woven ocean stage",
+    "i/farm27/pho-0041188.webp",
+    "50% 45%"
+   ],
+   [
     "2025",
-    "",
-    "i/farm27/pho-0032756.webp",
+    "The Water Serpent",
+    "i/farm27/pho-0032753.webp",
     "50% 40%"
    ],
    [
@@ -369,7 +397,9 @@
   ],
   "next_short": "Its nets are going to Ukraine through Net Your Problem.",
   "line": "The stage that glows after dark.",
-  "good": "Good for staying out after dark."
+  "good": "Good for staying out after dark.",
+  "spread_y": "2026",
+  "spread_p": "50% 45%"
  },
  "grove": {
   "cred": "2026: WORKS Architecture + Whitaker/Ellis",
@@ -680,20 +710,76 @@
    }
   ],
   "line": "Quiet camping in the forest.",
-  "good": "Good for sleeping in quiet.",
-  "cred": "Art · 2026: Mike Taluc"
+  "good": "Good for an early night and a slow morning.",
+  "cred": "Art · 2026: Mike Taluc",
+  "xp": {
+   "Camping": {
+    "line": "Fern-shaded sites, with a quiet zone for families",
+    "cards": [
+     {
+      "t": "Under the Ferns",
+      "y": "2025",
+      "b": "Giant ferns and leafy shade at Lush Camp. Wake under a green canopy, not in a hot tent.",
+      "i": "i/farm27/pho-0035580.webp",
+      "p": "50% 45%"
+     },
+     {
+      "t": "Hammocks",
+      "y": "2022",
+      "b": "Hammocks strung between the firs, a few steps from your tent.",
+      "i": "i/farm27/pho-0014921.webp",
+      "p": "50% 45%"
+     },
+     {
+      "t": "Tents in the Firs",
+      "y": "2023",
+      "b": "Tents tucked between tall firs and ferns, out of the afternoon sun.",
+      "i": "i/farm27/pho-0021016.webp",
+      "p": "50% 55%"
+     }
+    ]
+   }
+  }
  },
  "curation": {
   "line": "A chef's dinner by the creek, with music.",
-  "good": "Good for a long dinner with the music.",
+  "good": "Good for a long meal with the music.",
   "t": "Dinner by the Creek",
   "nocred": true
  },
  "quailtrail": {
-  "line": "A wooded path, with art along the way.",
+  "line": "Art hung over the path, and it glowed after dark.",
   "good": "Good for the walk to the Refuge.",
-  "cred": "2026: Inflatabill",
-  "t": "The Wooded Path to the Refuge"
+  "cred": "Art · 2024: Inflatabill",
+  "t": "Path to the Refuge",
+  "xp": {
+   "Architecture": {
+    "line": "Art hung over the path, and it glowed after dark",
+    "cards": [
+     {
+      "t": "Art Over the Trail",
+      "y": "2024",
+      "b": "Inflatabill's hanging sculptures over the path, lit up after dark.",
+      "i": "i/farm27/pho-0027402.webp",
+      "p": "50% 35%"
+     },
+     {
+      "t": "Under the Sculpture",
+      "y": "2024",
+      "b": "Inflatabill hung the sculptures high over the trail between the trees.",
+      "i": "i/farm27/pho-0027406.webp",
+      "p": "50% 30%"
+     },
+     {
+      "t": "The Grotto Gallery",
+      "y": "",
+      "b": "A small gallery tucked just up the trail from the Market. Worth the detour.",
+      "i": "i/xp2-art-quailtrail-1.jpg",
+      "p": "50% 50%"
+     }
+    ]
+   }
+  }
  },
  "southcamp": {
   "line": "Car, van and RV camping by the gate.",
@@ -704,9 +790,16 @@
     "line": "Car, van and RV camping in the South Lot",
     "cards": [
      {
-      "t": "Camp by the Gate",
-      "y": "",
+      "t": "Park and Pitch",
+      "y": "2025",
       "b": "Car, van and RV camping in the South Lot, with the shuttle and ticketing right there.",
+      "i": "i/farm27/pho-0040118.webp",
+      "p": "30% 60%"
+     },
+     {
+      "t": "Camp Mornings",
+      "y": "2026",
+      "b": "Breakfast between the cars and the tents.",
       "i": "i/farm27/pho-0042061.webp",
       "p": "28% 40%"
      }
@@ -716,7 +809,21 @@
  },
  "wildcamp": {
   "line": "Camping on the ridge.",
-  "good": "Good for a rugged spot on the ridge."
+  "good": "Good for big trees and a short walk down to the music.",
+  "xp": {
+   "Camping": {
+    "line": "Tents among tall firs at the top of the farm",
+    "cards": [
+     {
+      "t": "Tents on the Hill",
+      "y": "2025",
+      "b": "A hillside of tents under big trees at the top of the farm.",
+      "i": "i/farm27/pho-0033569.webp",
+      "p": "50% 55%"
+     }
+    ]
+   }
+  }
  },
  "willowcamp": {
   "line": "Car, van and RV camping, with space to spread out.",

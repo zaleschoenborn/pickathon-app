@@ -1641,3 +1641,16 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbt b{left:0;right:0;bottom:0;padding:18px 8px 8px;background:linear-gradient(transparent,rgba(12,10,9,.9) 50%)}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbja{height:48px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbt.on b{color:#F2EDE3;opacity:1}
+
+/* panel round 4 (Dec 1): fixes that lost to older !important rules */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbt.on b,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbt.on b span{color:#F2EDE3!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bn em .pkpl-bkd{font-size:13px!important;color:rgba(242,237,227,.82)!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bx{width:44px!important;height:44px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbbl{text-decoration:underline;text-decoration-color:rgba(233,185,60,.45);text-underline-offset:4px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbi svg{width:20px;height:20px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-ck{flex-wrap:wrap!important;row-gap:4px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-ck .pkpl-cpy{white-space:nowrap!important;flex:0 0 auto!important;width:auto!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-ck .pkpl-cpy::before{content:'\00b7\00a0'}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-ck .pkpl-cpy{flex:0 0 100%!important}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-ck .pkpl-cpy::before{content:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bn em{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
