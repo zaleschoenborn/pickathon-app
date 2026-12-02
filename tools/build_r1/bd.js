@@ -32,7 +32,7 @@
         if (ph) out.push({ kind: 'hood', y: b.y, h: k, nm: h.n, now: pt, im: ph.i });
       });
     });
-    var pbi = 0; (d.privateBuilds || []).filter(function (p) { return p.i; }).forEach(function (p, j) { if (p.nx) out.push({ kind: 'priv', y: String(p.y), nm: String(p.n).replace(/\s*\(.*\)$/, ''), now: p.nx, im: p.i, story: p.story || 0, bs: 'pb-' + j }); });  /* each private build opens its build story page (#/built/pb-N) */
+    var skipN = P.went.skipName ? new RegExp(P.went.skipName, 'i') : null; (d.privateBuilds || []).filter(function (p) { return p.i; }).forEach(function (p, j) { if (p.nx && !(skipN && skipN.test(p.n))) out.push({ kind: 'priv', y: String(p.y), nm: String(p.n).replace(/\s*\(.*\)$/, ''), now: p.nx, im: p.i, story: p.story || 0, bs: 'pb-' + j }); });  /* each private build opens its build story page (#/built/pb-N) */
     return out;
   }
   function firms(d) {
@@ -55,13 +55,15 @@
   var V = { kind: 'hood', y: '' };
   function page(d) {
     var P = d.buildPage, C = d.buildCopy || {}, all = builds(d, P);
-    var years = []; all.forEach(function (b) { if (b.kind === V.kind && years.indexOf(b.y) < 0) years.push(b.y); }); years.sort().reverse();
-    if (years.indexOf(V.y) < 0) V.y = years[0] || '';
-    var row = all.filter(function (b) { return b.kind === V.kind && b.y === V.y; });
-    var H = P.hero, W = P.went, G = P.get, D = P.doors;
-    var chips = W.chips.filter(function (c) { return all.some(function (b) { return b.kind === c[0]; }); }).map(function (c) {
-      return '<button type="button" class="bd-chip" aria-pressed="' + (V.kind === c[0]) + '" data-bd-kind="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('');
-    var ysel = years.length > 1 ? '<label class="bd-ysel"><span class="bd-sr">Year</span><select data-bd-year>' + years.map(function (y) { return '<option' + (y === V.y ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select></label>' : '';
+    /* Zale, Dec 2: one row, where did it all go; no neighborhood or private split, newest first */
+    /* newest first, but mix the years so one place does not open the row twice (Zale, Dec 2) */
+    var byY = {}; all.forEach(function (b) { (byY[b.y] = byY[b.y] || []).push(b); });
+    var ys = Object.keys(byY).sort().reverse(), row = [], last = [];
+    while (row.length < all.length) { var moved = false;
+      ys.forEach(function (y) { var q = byY[y]; if (!q.length) return; var i = 0; while (i < q.length - 1 && last.indexOf(q[i].nm) >= 0) i++;
+        var c = q.splice(i, 1)[0]; row.push(c); last.push(c.nm); if (last.length > 6) last.shift(); moved = true; });
+      if (!moved) break; }
+    var H = P.hero, W = P.went, G = P.get;
     var cards = row.map(function (b) {
       var go = b.kind === 'hood' ? 'hood:' + b.h + ':' + b.y : b.bs ? 'built:' + b.bs : b.story ? 'story:' + b.story : '';
       var tag = go ? 'button type="button" data-bd-go="' + esc(go) + '"' : 'div';
@@ -71,27 +73,62 @@
     return '<section class="bd-hero"><img class="bd-him" src="' + esc(H.im) + '" alt="" style="object-position:' + focusOf(H.im) + '"><div class="bd-hsh" aria-hidden="true"></div>' +
       '<button type="button" class="bd-tour" data-bd-tour="1" aria-label="' + esc(H.tour) + '"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4 L20 12 L7 20 Z"/></svg></span>' + esc(H.tour) + '</button>' +
       '<div class="bd-hin"><p class="bd-k bd-hk">' + esc(H.k || C.eye || '') + '</p><h1 class="pl-d bd-h1">' + esc(H.t) + '</h1><p class="bd-hx">' + esc(H.x) + '</p>' +
-      '<div class="bd-hb"><button type="button" class="pk-cta pri bd-cta" data-bd-doors="1">' + esc(H.cta) + '</button></div></div></section>' + doors(d) +
+      '<div class="bd-hb"><button type="button" class="pk-cta pri bd-cta" data-bd-join="1">' + esc(H.cta) + '</button></div></div></section>' +
+      '<section class="bd-sec bd-join" id="bd-join"><div class="bd-in"><div class="bd-jc" id="bd-jc">' + joinHTML(d) + '</div></div></section>' +
       '<section class="bd-sec bd-went" id="bd-went"><div class="bd-in"><div class="bd-wh"><div><p class="bd-k">' + esc(W.k) + '</p><h2 class="pl-d bd-h2">' + esc(W.t) + '</h2></div>' +
       '<div class="bd-arr"><button type="button" class="bd-ib" data-bd-arr="-1" aria-label="Previous builds">‹</button><button type="button" class="bd-ib" data-bd-arr="1" aria-label="Next builds">›</button></div></div>' +
-      '<div class="bd-chips">' + chips + ysel + '</div></div>' +
+      '</div>' +
       '<ul class="bd-row" data-bd-row="1">' + cards + '</ul>' + (W.more ? '<div class="bd-in bd-mo"><button type="button" class="pk-cta sec bd-more" data-bd-go="built:">' + esc(W.more) + '</button></div>' : '') + '</section>' +
       '<section class="bd-sec"><div class="bd-in"><div class="bd-get"><p class="bd-k">' + esc(G.k) + '</p><h2 class="pl-d bd-h2">' + esc(G.t) + '</h2><ol class="bd-gl">' +
       G.items.map(function (g, i) { var x = g[1].replace('{firms}', fs); if (!fs) x = x.replace(/^Firms like\s+design it/, 'Leading firms design it'); return '<li><span class="bd-gn" aria-hidden="true">' + (i + 1) + '</span><span><strong>' + esc(g[0]) + '</strong>' + esc(x) + '</span></li>'; }).join('') + '</ol></div>' +
-      '</div></section>' +
-      '<section class="bd-sec bd-last"><div class="bd-in"><div class="bd-due"><h2 class="pl-d bd-h2">' + esc(D.hello.t) + '</h2><p class="bd-dx">' + esc(D.hello.x) + '</p>' +
-      '<button type="button" class="pk-cta sec bd-cta" data-bd-ask="hello">' + esc(D.hello.cta) + '</button></div></div></section>';
+      '</div></section>';
   }
-  /* the three doors (Zale, Dec 1): one photo card each; the whole card opens that door's one-screen sheet */
-  function doors(d) {
-    var D = d.buildPage.doors;
-    return '<section class="bd-sec bd-doors" id="bd-doors"><div class="bd-in"><p class="bd-k">' + esc(D.k) + '</p><h2 class="pl-d bd-h2">' + esc(D.t) + '</h2><ul class="bd-dg">' +
-      D.items.map(function (o) {
-        return '<li><button type="button" class="bd-door' + (o.gold ? ' bd-gold' : '') + '" data-bd-ask="' + o.id + '"><span class="bd-dim"><img src="' + esc(o.im) + '" alt="" loading="lazy" decoding="async" style="object-position:' + focusOf(o.im) + '"><span class="bd-dch">' + esc(o.chip) + '</span></span>' +
-          '<span class="bd-dtx"><span class="bd-dk">' + esc(o.k) + '</span><span class="bd-dt">' + esc(o.t) + '</span><span class="bd-dx2">' + esc(o.x) + '</span>' +
-          '<span class="bd-db' + (o.gold ? ' pri' : '') + '">' + esc(o.cta) + '<span aria-hidden="true">→</span></span><span class="bd-df">' + esc(fill(o.foot, d)) + '</span></span></button></li>'; }).join('') +
-      '</ul></div></section>';
+  /* ---------- Build with us: two ways in, one card (Zale, Dec 2: like the old page's switch, far less reading) ----------
+     A two-way switch (I want something built / I want to be part of it), optional tap chips, name and email, Send.
+     Posts the Creative Neighborhoods Lead Capture Google Form (data.json buildForm); the way in and the picks go in the
+     extra field. buildForm.live false = test mode. */
+  var J = { mode: 'need', ans: {}, a: {}, sent: false, err: '', ctx: '' };
+  function modeOf(Q) { return Q.modes.filter(function (m) { return m.id === J.mode; })[0] || Q.modes[0]; }
+  function joinHTML(d) {
+    var Q = d.buildPage.join, M = modeOf(Q), live = !!(d.buildForm || {}).live;
+    var sw = '<div class="bd-sw" role="radiogroup" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
+      return '<button type="button" role="radio" class="bd-swb" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span></button>'; }).join('') + '</div>';
+    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
+    if (J.sent) return head + sw + '<div class="bd-jdone" tabindex="-1"><p class="bd-jdt">' + esc(Q.done) + '</p><p class="bd-jdx">' + esc(Q.doneX.replace('{email}', J.a.email || '')) + '</p>' + (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>') + '</div>';
+    var qs = M.qs.map(function (q, n) {
+      var got = J.ans[q[0]] || [];
+      return '<p class="bd-jq" id="bd-jq' + n + '">' + esc(q[1]) + '</p><div class="bd-jchips" role="group" aria-labelledby="bd-jq' + n + '">' +
+        q[2].map(function (o) { return '<button type="button" class="bd-jchip" aria-pressed="' + (got.indexOf(o[0]) >= 0) + '" data-bd-q="' + q[0] + '" data-bd-pick="' + esc(o[0]) + '"' + (q[3] ? ' data-bd-multi="1"' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }).join('');
+    var fld = function (k, lab, type, ac) { return '<label class="bd-jl">' + esc(lab) + '<input type="' + type + '" autocomplete="' + ac + '" data-bd-f="' + k + '" value="' + esc(J.a[k] || '') + '" required></label>'; };
+    return head + sw + qs +
+      '<label class="bd-jl bd-jnote">' + esc(M.note) + ' <span>' + esc(Q.opt) + '</span><textarea rows="2" data-bd-f="note">' + esc(J.a.note || '') + '</textarea></label>' +
+      '<div class="bd-jfs">' + fld('name', Q.name, 'text', 'name') + fld('email', Q.email, 'email', 'email') + '</div>' +
+      (J.err ? '<p class="bd-jerr" role="alert">' + esc(J.err) + '</p>' : '') +
+      '<div class="bd-jgo"><button type="button" class="pk-cta pri bd-cta bd-jsend" data-bd-send="1">' + esc(Q.send) + '</button><span class="bd-jfoot">' + esc(fill(M.foot, d)) + '</span></div>' +
+      (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>');
   }
+  function joinDraw(focus) {
+    var c = root && root.querySelector('#bd-jc'), d = data(); if (!c || !d) return;
+    c.innerHTML = joinHTML(d);
+    if (focus === 'done') { var x = c.querySelector('.bd-jdone'); if (x) try { x.focus({ preventScroll: true }); } catch (e) {} }
+    if (focus === 'err') { var y = c.querySelector('[data-bd-f="' + (String(J.a.name || '').trim() ? 'email' : 'name') + '"]'); if (y) y.focus(); }
+  }
+  function joinSend() {
+    var d = data(), Q = d.buildPage.join, M = modeOf(Q), G = d.buildForm || {}, b = J.a;
+    var nm = String(b.name || '').trim(), em = String(b.email || '').trim();
+    if (!nm || !em) { J.err = Q.need2; joinDraw('err'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { J.err = Q.badEmail; joinDraw('err'); return; }
+    b.email = em;
+    var lines = ['Way in: ' + M.door];
+    M.qs.forEach(function (q) { var got = J.ans[q[0]] || []; lines.push(q[1].replace(/ Pick any\.$/, '') + ' ' + (q[2].filter(function (o) { return got.indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; }).join(', ') || 'not answered')); });
+    if (J.ctx) lines.push('Came from the build story button, build type: ' + J.ctx);
+    lines.push('Source: pickathon.com Build page'); var extra = lines.join('\n');
+    var E = G.entries || {}, fd = new URLSearchParams();
+    fd.append(E.name, nm); fd.append(E.org, ''); fd.append(E.web, ''); fd.append(E.email, em); fd.append(E.phone, ''); fd.append(E.vision, b.note || ''); fd.append(E.extra, extra);
+    if (G.live && G.action) { try { fetch(G.action, { method: 'POST', mode: 'no-cors', body: fd }).catch(function () {}); } catch (e) {} }
+    window.__pkBuildLast = extra; J.sent = true; J.err = ''; joinDraw('done');
+  }
+  function toJoin() { var c = root && root.querySelector('#bd-join'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   var root = null, lastKey = '';
   function sync() {
@@ -149,11 +186,14 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
-    var s = t.closest('#bd1-sheet'); if (s) { sheetClick(e, t); return; }
     if (!root || !root.contains(t)) return;
     var b;
-    if ((b = t.closest('[data-bd-ask]'))) { e.preventDefault(); open(b.getAttribute('data-bd-ask')); return; }
-    if ((b = t.closest('[data-bd-doors]'))) { e.preventDefault(); var dd = root.querySelector('#bd-doors'); if (dd) dd.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if ((b = t.closest('[data-bd-join]'))) { e.preventDefault(); toJoin(); return; }
+    if ((b = t.closest('[data-bd-mode]'))) { var m = b.getAttribute('data-bd-mode'); if (m !== J.mode || J.sent) { J.mode = m; J.ans = {}; J.ctx = ''; J.sent = false; J.err = ''; joinDraw(); var nb = root.querySelector('[data-bd-mode="' + m + '"]'); if (nb) nb.focus(); } return; }
+    if ((b = t.closest('[data-bd-pick]'))) { var qk = b.getAttribute('data-bd-q'), v = b.getAttribute('data-bd-pick'), arr = J.ans[qk] || [], k = arr.indexOf(v);
+      if (b.hasAttribute('data-bd-multi')) { if (k >= 0) arr.splice(k, 1); else arr.push(v); } else { arr = k >= 0 ? [] : [v]; }
+      J.ans[qk] = arr; [].forEach.call(root.querySelectorAll('[data-bd-q="' + qk + '"]'), function (x) { x.setAttribute('aria-pressed', String(arr.indexOf(x.getAttribute('data-bd-pick')) >= 0)); }); return; }
+    if ((b = t.closest('[data-bd-send]'))) { e.preventDefault(); joinSend(); return; }
     if ((b = t.closest('[data-bd-tour]'))) { e.preventDefault(); var A = app(); if (A && A.ssOpen) A.ssOpen('builds'); return; }
     if ((b = t.closest('[data-bd-kind]'))) { V.kind = b.getAttribute('data-bd-kind'); V.y = ''; sync(); return; }
     if ((b = t.closest('[data-bd-arr]'))) { var r = root.querySelector('[data-bd-row]'), c = r && r.querySelector('.bd-card'); if (r && c) r.scrollBy({ left: (+b.getAttribute('data-bd-arr')) * (c.offsetWidth + 16) * (window.innerWidth >= 1200 ? 2 : 1), behavior: 'smooth' }); return; }
@@ -161,80 +201,22 @@
   });
   document.addEventListener('change', function (e) { var t = e.target; if (root && t && t.hasAttribute && t.hasAttribute('data-bd-year') && root.contains(t)) { V.y = t.value; sync(); } });
 
-  /* ---------- One door, one screen (Zale, Dec 2: "as simple as possible; get them in the door, talk after") ----------
-     Optional tap chips, name and email (required), organization and a note (optional), Send. Every door posts the same
-     Google Form (data.json buildForm, Creative Neighborhoods Lead Capture); the door and the picks go in the extra field.
-     buildForm.live false = test mode: nothing is sent and the sheet says so. Flip it to true to connect. */
-  var S = { door: 'need', a: {}, picks: [], sent: false, err: '', last: null };
-  function sheetEl() { var s = document.getElementById('bd1-sheet'); if (!s) { s = document.createElement('div'); s.id = 'bd1-sheet'; s.className = 'bd1s'; s.hidden = true; document.body.appendChild(s); } return s; }
-  function open(door, pre) {
-    var d = data(); if (!d || !d.buildPage || !d.buildPage.ask) return;
-    var A = d.buildPage.ask; door = A[door] ? door : 'need';
-    S.last = document.activeElement; S.err = '';
-    if (S.sent || S.door !== door) { S.sent = false; S.picks = []; }
-    S.door = door; if (pre && S.picks.indexOf(pre) < 0) S.picks.push(pre);
-    var s = sheetEl(); s.hidden = false; document.documentElement.classList.add('bd1-lock'); draw(true);
-  }
-  /* story pages call pkBuildStart('', buildType): door 1 with that build type picked */
-  window.pkBuildStart = function (kind, builds) { open('need', builds || ''); };
-  window.pkBuildDoor = open;
-  function close() { var s = sheetEl(); s.hidden = true; document.documentElement.classList.remove('bd1-lock'); try { if (S.last && S.last.focus) S.last.focus(); } catch (e) {} }
-  function draw(focusHead) {
-    var d = data(), A = d.buildPage.ask, Q = A[S.door], s = sheetEl(), live = !!(d.buildForm || {}).live, h;
-    var top = '<div class="bds-top"><span class="bds-sp"></span><span class="bds-ct">' + esc(Q.k) + '</span><button type="button" class="bds-ib" data-bds="close" aria-label="Close">✕</button></div>';
-    if (S.sent) {
-      h = '<h2 class="bds-q" tabindex="-1">' + esc(A.done) + '</h2><p class="bds-h">' + esc(A.doneX.replace('{email}', S.a.email || '')) + '</p>' +
-        (live ? '' : '<p class="bds-test">' + esc(A.test) + '</p>') + '<button type="button" class="bds-btn sec" data-bds="builds">' + esc(A.doneB) + '</button>';
-    } else {
-      var fld = function (k, type, ac) { return '<label class="bds-l">' + esc(A[k]) + '<input type="' + type + '" autocomplete="' + ac + '" data-bds-f="' + k + '" value="' + esc(S.a[k] || '') + '"' + (k === 'name' || k === 'email' ? ' required' : '') + '></label>'; };
-      h = '<h2 class="bds-q" tabindex="-1" id="bds-q">' + esc(Q.q) + '</h2>' +
-        (Q.o ? '<p class="bds-h">' + esc(A.pick) + '</p><div class="bds-chips" role="group" aria-labelledby="bds-q">' + Q.o.map(function (o) { return '<button type="button" class="bds-chip" aria-pressed="' + (S.picks.indexOf(o[0]) >= 0) + '" data-bds-pick="' + esc(o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' : '') +
-        '<div class="bds-fs">' + fld('name', 'text', 'name') + fld('email', 'email', 'email') + fld('org', 'text', 'organization') +
-        '<label class="bds-l bds-wide">' + esc(A.note) + '<textarea rows="2" data-bds-f="note">' + esc(S.a.note || '') + '</textarea></label></div>' +
-        (S.err ? '<p class="bds-err" role="alert">' + esc(S.err) + '</p>' : '') + '<button type="button" class="bds-btn pri" data-bds="send">' + esc(A.send) + '</button>' +
-        (live ? '' : '<p class="bds-test">' + esc(A.test) + '</p>');
-    }
-    s.innerHTML = '<div class="bds-back" data-bds="close"></div><div class="bds-panel" role="dialog" aria-modal="true" aria-label="' + esc(Q.k) + '">' + top + '<div class="bds-body">' + h + '</div></div>';
-    if (focusHead) { var q = s.querySelector('.bds-q'); if (q) try { q.focus({ preventScroll: true }); } catch (e) {} }
-  }
-  function send() {
-    var d = data(), A = d.buildPage.ask, Q = A[S.door], b = S.a, G = d.buildForm || {};
-    var nm = String(b.name || '').trim(), em = String(b.email || '').trim();
-    if (!nm || !em) { S.err = A.need2; draw(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { S.err = A.badEmail; draw(); return; }
-    b.email = em;
-    var picks = (Q.o || []).filter(function (o) { return S.picks.indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; });
-    var extra = ['Door: ' + Q.door, (Q.o ? Q.q + ' ' + (picks.join(', ') || 'not answered') : ''), 'Source: pickathon.com Build page'].filter(Boolean).join('\n');
-    var E = G.entries || {}, fd = new URLSearchParams();
-    fd.append(E.name, nm); fd.append(E.org, b.org || ''); fd.append(E.web, ''); fd.append(E.email, em); fd.append(E.phone, ''); fd.append(E.vision, b.note || ''); fd.append(E.extra, extra);
-    if (G.live && G.action) { try { fetch(G.action, { method: 'POST', mode: 'no-cors', body: fd }).catch(function () {}); } catch (e) {} }
-    window.__pkBuildLast = extra; S.sent = true; S.err = ''; draw(true);
-  }
-  function sheetClick(e, t) {
-    var b;
-    if ((b = t.closest('[data-bds-pick]'))) { var v = b.getAttribute('data-bds-pick'), i = S.picks.indexOf(v); if (i >= 0) S.picks.splice(i, 1); else S.picks.push(v); b.setAttribute('aria-pressed', String(i < 0)); return; }
-    if (!(b = t.closest('[data-bds]'))) return; var k = b.getAttribute('data-bds');
-    if (k === 'close') close();
-    else if (k === 'send') send();
-    else if (k === 'builds') { close(); var w = document.getElementById('bd-went'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  }
-  /* deep links: #/build?door=need|help|back|hello opens that door once (the neighborhood card's build-crew button uses door=help) */
+  /* story pages call pkBuildStart('', buildType): the Build page, "I want something built", that type picked */
+  window.pkBuildStart = function (kind, builds) { window.location.hash = '#/build?door=need' + (builds ? '&pick=' + encodeURIComponent(builds) : ''); };
+  /* deep links: #/build?door=need (something built) or door=part|help|back|hello (be part of it), optional &pick= */
   var doorDone = '';
   function deepLink() {
-    var m = String(window.location.hash || '').match(/^#\/build\?(?:.*&)?door=(need|help|back|hello)/);
-    if (!m) { doorDone = ''; return; } if (doorDone === window.location.hash) return; doorDone = window.location.hash; setTimeout(function () { open(m[1]); }, 60);
+    var h = String(window.location.hash || ''), m = h.match(/^#\/build\?(?:.*&)?door=(need|part|help|back|hello)/);
+    if (!m) { doorDone = ''; return; } if (doorDone === h) return; doorDone = h;
+    var pk = h.match(/[?&]pick=([^&]+)/);
+    J.mode = m[1] === 'need' ? 'need' : 'part'; J.ans = {}; J.ctx = pk ? decodeURIComponent(pk[1]) : ''; J.sent = false; J.err = '';
+    joinDraw(); setTimeout(toJoin, 80);
   }
-  document.addEventListener('input', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-bds-f')) S.a[t.getAttribute('data-bds-f')] = t.value; });
-  document.addEventListener('change', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-bds-f')) S.a[t.getAttribute('data-bds-f')] = t.value; });
-  document.addEventListener('keydown', function (e) {
-    var s = document.getElementById('bd1-sheet'); if (!s || s.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-    if (e.key === 'Tab') { var f = [].filter.call(s.querySelectorAll('button,input,select,textarea'), function (x) { return !x.disabled && x.offsetParent !== null; }); if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
-  });
-  /* leaving the Build page closes the sheet */
+  document.addEventListener('input', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-bd-f')) { J.a[t.getAttribute('data-bd-f')] = t.value; if (J.err) { J.err = ''; var x = root && root.querySelector('.bd-jerr'); if (x) x.remove(); } } });
+  document.addEventListener('keydown', function (e) { var t = e.target; if (e.key === 'Enter' && t && t.tagName === 'INPUT' && t.getAttribute && t.getAttribute('data-bd-f')) { e.preventDefault(); joinSend(); } });
+  /* rerender hook */
   var render0 = window.__render;
-  if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); try { sync(); if (document.getElementById('bd1')) deepLink(); var s = document.getElementById('bd1-sheet'); if (s && !s.hidden && !document.getElementById('bd1')) close(); } catch (e) { if (window.console) console.error('pk-build1', e); } return r; };
+  if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); try { sync(); if (document.getElementById('bd1')) deepLink(); } catch (e) { if (window.console) console.error('pk-build1', e); } return r; };
   function boot(n) { var a = app(); if (!a || !a.state || !a.state.data) { if (n < 200) setTimeout(function () { boot(n + 1); }, 50); return; } try { sync(); if (document.getElementById('bd1')) deepLink(); } catch (e) {} }
   boot(0);
 })();
