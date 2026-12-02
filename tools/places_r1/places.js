@@ -781,7 +781,7 @@
   function nbBot(k, h, XE) {
     var b = bcOf(k), by = h.by || {}, y = Object.keys(by).sort().pop(), st = y && by[y], J = (BC && BC._join) || {};
     var pq = b.pq || (st && st.t) || '', how = b.how || '';
-    var o = '<section class="pkpl-nbs" id="pkpl-nb-build"><p class="pkpl-nbk">The build' + (y ? ' · ' + y : '') + '</p>' + (b.spread ? '<div class="pkpl-nbp"><img src="' + esc(b.spread) + '" alt="" loading="lazy"><span>Photo from ' + esc(y || '') + '</span></div>' : '') +
+    var o = '<section class="pkpl-nbs" id="pkpl-nb-build"><p class="pkpl-nbk">The build' + (y ? ' · ' + y : '') + '</p>' + (b.spread ? '<div class="pkpl-nbp"><img src="' + esc(b.spread) + '" alt="" loading="lazy"><span>Photo from ' + esc(b.spread_y || y || '') + '</span></div>' : '') +
       (pq ? '<i class="pkpl-nbrule" aria-hidden="true"></i><h2 class="pkpl-nbq">' + esc(pq) + '</h2>' : '') + (how ? '<p class="pkpl-nbw">' + esc(how) + '</p>' : '') +
       ((b.credits || []).length ? '<dl class="pkpl-nbcr">' + b.credits.slice(0, 2).map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</section>';
     if ((b.builds || []).length) {   /* Zale, Dec 1 16:04: a place can have more than one build, each with its own team and its own next home (Windmill 2026: the cubes and the planters) */
