@@ -1468,5 +1468,16 @@ a.hd-yr{text-decoration:none}
 .yrtop .poster h2.po-cap,.poster h2.po-cap{font-size:26px!important;line-height:1.15!important;letter-spacing:.03em!important;text-align:center!important}
 @media(min-width:1000px){.yrtop .poster h2.po-cap,.poster h2.po-cap{font-size:34px!important}}
 .po-ctl .po-track .po-knob{width:74px!important;margin-left:-37px!important}
-.po-ctl .po-track:not(.drag) .po-knob{left:37px!important}
-.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(100% - 37px)!important}
+.poster .po-ctl .po-track:not(.drag) .po-knob{left:37px}
+.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(100% - 37px)}
+/* Dec 2 round 4 (Zale 15:30): the pill starts over "2019", counts the years as it travels, and lands over "Today"; the end words sit
+   behind it; after that the two ends are a toggle (no dragging) and the names re-rank smoothly */
+.yrtop .poster .po-ctl,.poster .po-ctl{display:block!important;position:relative!important;height:44px!important;width:calc(100% - 84px)!important;max-width:300px!important;margin:16px auto 0!important;left:-26px}
+.yrtop .poster .po-ctl .po-b,.poster .po-ctl .po-b{position:absolute!important;top:0!important;width:50%!important;height:44px!important;padding:0!important;display:flex!important;align-items:center;color:var(--ink2)!important;opacity:.85;z-index:1}
+.poster .po-ctl .po-b[data-m="then"]{left:0!important;justify-content:flex-start;padding-left:17px!important}
+.poster .po-ctl .po-b[data-m="now"]{right:0!important;justify-content:flex-end;padding-right:12px!important}
+.yrtop .poster .po-ctl>.po-track,.poster .po-ctl>.po-track{position:absolute!important;left:0!important;right:0!important;top:0!important;width:auto!important;z-index:2;cursor:grab;touch-action:none}
+.poster .po-ctl .po-b{pointer-events:none}
+.poster .po-ctl .po-track .po-knob{transition:left .5s cubic-bezier(.45,0,.2,1);pointer-events:none}
+.poster .po-ctl .po-lsn{position:absolute!important;right:-56px;top:0;margin:0!important}
+.poster .pm{transition:color .5s ease}

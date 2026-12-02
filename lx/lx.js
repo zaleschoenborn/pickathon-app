@@ -280,14 +280,15 @@ function pkPick(box, opt) {
     }
     var yrEl = knob.querySelector('.po-yr'), Y0 = parseInt(p.dataset.yr, 10) || 0, Y1 = 2026;
     function mix(u, v, k) { return u + (v - u) * k; }
-    function yearLabel(k) { if (!yrEl) return; yrEl.textContent = k >= 0.995 ? 'Today' : String(Math.round(Y0 + (Y1 - Y0) * k)); }
+    var firstRun = false;   // Dec 2 (Zale): the years count across the pill only on the first, automatic run; after that it is 2019 or Today
+    function yearLabel(k) { if (!yrEl) return; yrEl.textContent = k >= 0.995 ? 'Today' : (firstRun ? String(Math.round(Y0 + (Y1 - Y0) * k)) : (k > 0.5 ? 'Today' : String(Y0))); }
     function render() {
       items.forEach(function (it) {
         var a = it.a || it.b, b = it.b || it.a, s = it.el.style;
         s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
         s.color = t < 0.5 ? a.c : b.c; it.el.classList.toggle('rise', !!(it.b && it.b.rise && t > 0.35)); s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
       });
-      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); if (p._r119) p._r119(t);
+      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); knob.style.transition = 'none'; knob.style.left = 'calc(37px + ' + t + ' * (100% - 74px))'; if (p._r119) p._r119(t);
       cap.textContent = t > 0.5 ? cap.dataset.now : cap.dataset.then; cap.style.opacity = Math.min(1, Math.abs(t - 0.5) * 2.4); knob.setAttribute('aria-valuenow', t > 0.5 ? 1 : 0);
     }
     // Dec 2 (Zale): the poster keeps one height (the taller of its two views) so the photo beside it never jumps
@@ -295,14 +296,14 @@ function pkPick(box, opt) {
     setTimeout(hold, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(hold, 50); });
     function flags(now) { p.classList.toggle('is-now', now); p.querySelectorAll('.po-b').forEach(function (x) { x.classList.toggle('on', (x.dataset.m === 'now') === now); }); }
     function settle(now) {
-      t = now ? 1 : 0; yearLabel(t); if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
+      firstRun = false; t = now ? 1 : 0; yearLabel(t); knob.style.left = ''; knob.style.transition = ''; if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
       cap.textContent = now ? cap.dataset.now : cap.dataset.then; cap.style.opacity = 1; knob.setAttribute('aria-valuenow', now ? 1 : 0);
     }
     function begin() { measure(); busy = true; thenEl.hidden = true; nowEl.hidden = true; morph.hidden = false; }
     function go(now, slow) {
       if (p.classList.contains('all')) { settle(now); return; }
       cancelAnimationFrame(raf); if (!busy) begin(); flags(now);
-      var from = t, to = now ? 1 : 0, t0 = performance.now(), dur = slow || (150 + 650 * Math.abs(to - from));
+      var from = t, to = now ? 1 : 0, t0 = performance.now(), dur = slow || (250 + 750 * Math.abs(to - from));   // Dec 2: a tap glides as smoothly as the first run
       (function step(n) { var k = Math.min(1, (n - t0) / dur); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; t = from + (to - from) * k; render(); if (n - t0 < dur) raf = requestAnimationFrame(step); else settle(now); })(t0);
     }
     p.addEventListener('click', function (e) {
@@ -330,7 +331,7 @@ function pkPick(box, opt) {
         es.forEach(function (en) {
           if (!en.isIntersecting || touched) return;   // Dec 2 (Zale): start once the names are in view, not after scrolling far
           io.disconnect();
-          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) go(true, 2400); }, 2200);
+          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) { firstRun = true; go(true, 2800); } }, 2200);
         });
       }, { threshold: [0.35] });
       io.observe(p.querySelector('.po-names.then') || p);
