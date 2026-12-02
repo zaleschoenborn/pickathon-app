@@ -273,5 +273,392 @@
  "_hero_p": {
   "i/xp-family-coyote.jpg": "50% 26%",
   "i/xc/bowl.webp": "45% 20%"
+ },
+ "paddock": {
+  "cred": "2026: Scott Edwards Architecture + Bremik",
+  "spread": "i/xw/paddock-2026.webp",
+  "pq": "Synthesis",
+  "how": "A stage built from a modular kit first designed for Portland’s Q-Side Skatepark.",
+  "credits": [
+   [
+    "Architect",
+    "Scott Edwards Architecture"
+   ],
+   [
+    "Built by",
+    "Bremik Construction"
+   ]
+  ],
+  "next": {
+   "t": "Next: Q-Side Skatepark and more",
+   "d": "Parts went to Q-Side Skatepark, P:ear Mentor’s flower market and Oasis Day Center, with hands-on training for Building to Scale students."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032897.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0023571.webp",
+    "50% 40%"
+   ],
+   [
+    "2022",
+    "",
+    "i/farm27/pho-0015874.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "cherryhill": {
+  "cred": "2026: PSU School of Architecture",
+  "spread": "i/xw/cherryhill-2026.webp",
+  "pq": "A net-woven ocean",
+  "how": "Disused fishing nets stretched from towers like fishing huts, catching the light behind the band.",
+  "credits": [
+   [
+    "Designed and built",
+    "Portland State students, led by Prof. Travis Bell"
+   ],
+   [
+    "Nets",
+    "Net Your Problem"
+   ]
+  ],
+  "next": {
+   "t": "Next: Ukraine",
+   "d": "Net Your Problem ships the nets to Ukraine, where they help shield villages from drones."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032756.webp",
+    "50% 40%"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0025493.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0021657.webp",
+    "50% 40%"
+   ],
+   [
+    "2022",
+    "",
+    "i/farm27/pho-0015872.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "grove": {
+  "cred": "2026: WORKS Architecture + Whitaker/Ellis",
+  "spread": "i/xw/grove-2026.webp",
+  "pq": "Unknown Relics",
+  "how": "Strange, weathered monuments in the firs, the Gate and the Altar, waiting to be investigated.",
+  "credits": [
+   [
+    "Architect",
+    "WORKS Architecture"
+   ],
+   [
+    "Built by",
+    "Whitaker/Ellis"
+   ]
+  ],
+  "next": {
+   "t": "Next: Girls Build",
+   "d": "Every material found a new home with Girls Build."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032869.webp",
+    "50% 40%"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0028697.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0018360.webp",
+    "50% 40%"
+   ],
+   [
+    "2022",
+    "",
+    "i/farm27/pho-0015886.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "galaxy": {
+  "cred": "Inside built by Mike Dunn",
+  "spread": "i/pk-galaxy-m11.jpg",
+  "pq": "The Historic Heart",
+  "how": "The old barn stays; the inside is redesigned and rebuilt every year, mostly by Pickathon’s Mike Dunn.",
+  "credits": [
+   [
+    "Inside built by",
+    "Mike Dunn"
+   ]
+  ],
+  "next": {
+   "t": "Stays on the farm",
+   "d": "The barn stays; next year’s inside starts fresh."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0034141.webp",
+    "50% 40%"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0026312.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0020531.webp",
+    "50% 40%"
+   ],
+   [
+    "2019",
+    "",
+    "i/farm27/pho-0011135.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "lucky": {
+  "cred": "2026: Holst Architecture",
+  "spread": "i/xw/lucky-2026.webp",
+  "pq": "Kaleidoscope City",
+  "how": "Holst’s shading modules around the barn, which Sherry Pendarvis, who owns the farm, keeps changing in small ways each year.",
+  "credits": [
+   [
+    "Shade modules",
+    "Holst Architecture"
+   ],
+   [
+    "The barn",
+    "Sherry Pendarvis"
+   ]
+  ],
+  "next": {
+   "t": "Next: Parrott Creek",
+   "d": "The modules go to Parrott Creek Child & Family Services in Oregon City, for outdoor Cultural Ecology spaces."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032834.webp",
+    "50% 40%"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0025925.webp",
+    "50% 40%"
+   ],
+   [
+    "2022",
+    "",
+    "i/farm27/pho-0017411.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "farmhouse": {
+  "cred": "2026: Bora Architecture + Dream Big City",
+  "spread": "i/p764.jpg",
+  "pq": "Rooted in Place",
+  "how": "Story poles, archways, a busking stage and the ticket pavilion, built as modules with a life after the festival.",
+  "credits": [
+   [
+    "Architect",
+    "Bora Architecture & Interiors"
+   ],
+   [
+    "Partner",
+    "Dream Big City"
+   ]
+  ],
+  "next": {
+   "t": "Next: Dream Plaza 2.0",
+   "d": "The pieces become Dream Plaza 2.0, a community skate and arts space in Portland’s Central Eastside."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032783.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "Mt. Pickathon",
+    "i/farm27/pho-0021480.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "orchard": {
+  "cred": "2026: Bora Architecture + Dream Big City",
+  "spread": "i/p523.jpg",
+  "pq": "Rooted in Place",
+  "how": "Story poles and archways line the path, each piece on its way to Portland.",
+  "credits": [
+   [
+    "Architect",
+    "Bora Architecture & Interiors"
+   ],
+   [
+    "Partner",
+    "Dream Big City"
+   ]
+  ],
+  "next": {
+   "t": "Next: Dream Plaza 2.0",
+   "d": "A community skate and arts space in Portland’s Central Eastside."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0037912.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0023563.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "courtyard": {
+  "cred": "2026: Blackbird Public Arts",
+  "spread": "i/farm27/pho-0042796.webp",
+  "pq": "Two giant water lilies",
+  "how": "Layered lumber stacked petal by petal; by night light pours through and a DJ plays from inside one flower.",
+  "credits": [
+   [
+    "Designed by",
+    "Matt Thomas & Chris Cardoza"
+   ],
+   [
+    "Built by",
+    "Blackbird Public Arts"
+   ]
+  ],
+  "next": {
+   "t": "Next: Guild of Oregon Woodworkers",
+   "d": "Shared between the Guild of Oregon Woodworkers and Blackbird Public Arts."
+  },
+  "years": [
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032807.webp",
+    "50% 40%"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0028146.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0020528.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "market": {
+  "cred": "2026: West of West + Holmes",
+  "spread": "i/farm27/pho-0044521.webp",
+  "pq": "Mountains of Sound",
+  "how": "120 radiating timber frames inspired by Crater Lake’s Wizard Island; shade by day, a DJ in the crowd at night.",
+  "credits": [
+   [
+    "Architect",
+    "West of West"
+   ],
+   [
+    "Engineers",
+    "Holmes"
+   ]
+  ],
+  "next": {
+   "t": "Next: Alliance Charter Academy",
+   "d": "Built from the start to become a community asset."
+  },
+  "years": [
+   [
+    "2025",
+    "Mountains of Sound",
+    "i/farm27/pho-0032862.webp",
+    "50% 40%"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0025243.webp",
+    "50% 40%"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0018957.webp",
+    "50% 40%"
+   ],
+   [
+    "2022",
+    "",
+    "i/farm27/pho-0017101.webp",
+    "50% 40%"
+   ]
+  ]
+ },
+ "welcomelot": {
+  "cred": "2026: Big-Marks + DRAWINGS",
+  "pq": "Two Long Porch pavilions",
+  "how": "Built by Schommer and Sons Construction.",
+  "credits": [
+   [
+    "Designed by",
+    "Big-Marks and DRAWINGS"
+   ],
+   [
+    "Built by",
+    "Schommer and Sons"
+   ]
+  ],
+  "next": {
+   "t": "Next: a greenhouse and a gallery",
+   "d": "A garden greenhouse in Milwaukie and a gallery installation in North Portland."
+  }
  }
 }
