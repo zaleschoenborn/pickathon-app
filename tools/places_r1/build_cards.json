@@ -103,7 +103,7 @@
    {
     "h": "Windmill South",
     "by": "Waechter Architecture with Pete Rust",
-    "what": "Four forest rooms around the DJ booth: seats outside, a passage through to a quiet room open to the sky.",
+    "what": "Four forest rooms stood around the DJ booth: seats outside, a passage through to a quiet room open to the sky.",
     "next": "The DJ structures are going to Menucha Retreat.",
     "i": "i/farm27/pho-0041416.webp"
    }
@@ -115,7 +115,7 @@
   "cred": "2026: Peter Mangano + Duke Stebbins",
   "spread": "i/farm27/pho-0041360.webp",
   "pq": "Coming Home",
-  "how": "Walk through four Oregon landscapes, from a farmstead to a coast shower village, in hand built cedar.",
+  "how": "A walk through four Oregon landscapes, from a farmstead to a cedar shower village by the coast, all built by hand.",
   "credits": [
    [
     "Designed and built",
@@ -126,11 +126,6 @@
     "Glyness Dean"
    ]
   ],
-  "next": {
-   "t": "Next: Alliance Charter Academy",
-   "i": "i/farm27/pho-0041363.webp",
-   "d": "The wood was set to go to Alliance Charter Academy in Oregon City, for hands-on learning."
-  },
   "join": "i/farm27/pho-0042421.webp",
   "years": [
    [
@@ -166,7 +161,7 @@
   "cred": "2026: Mark Lakeman + the Branch Crew",
   "spread": "i/farm27/pho-0032973.webp",
   "pq": "The Woods Stage",
-  "how": "Built by Mark Lakeman and the Branch Crew from fallen forest wood, and reborn about every seven years.",
+  "how": "Woven from fallen forest wood, and reborn about every seven years.",
   "credits": [
    [
     "Lead designer",
@@ -221,10 +216,10 @@
    {
     "t": "Mike Taluc",
     "y": "2023 to 2025",
-    "d": "Kinetic pieces high in the trees: Random Walk (2023), Seeds #3 (2024) and Trickle (2025)."
+    "d": "Kinetic pieces hung high in the trees: Random Walk (2023), Seeds #3 (2024) and Trickle (2025)."
    }
   ],
-  "next_short": "Made from winter's downed wood on the farm. It stays here.",
+  "next_short": "It stays on the farm, rebuilt from winter's downed wood.",
   "line": "The stage in the forest, made from the forest.",
   "good": "Good for forest sets, DJs and workshops.",
   "join_p": "50% 42%"
@@ -260,7 +255,7 @@
    ],
    [
     "2024",
-    "Coyote Cove: the S.S. Sea Woof",
+    "The S.S. Sea Woof",
     "i/farm27/pho-0024265.webp",
     "50% 40%"
    ],
@@ -279,11 +274,13 @@
   ],
   "line": "Kids' music, puppets and play, with childcare nearby.",
   "good": "Good for families. Kids 12 and under are free.",
-  "t": "Play, Puppets and Music for Kids"
+  "t": "Play, Puppets and Music for Kids",
+  "nonext": true
  },
  "_hero_p": {
   "i/xp-family-coyote.jpg": "50% 26%",
-  "i/xc/bowl.webp": "45% 20%"
+  "i/xc/bowl.webp": "45% 20%",
+  "i/farm27/pho-0042061.webp": "60% 12%"
  },
  "paddock": {
   "cred": "2026: Scott Edwards Architecture + Bremik Construction",
@@ -329,11 +326,15 @@
   "cred": "2026: PSU School of Architecture students",
   "spread": "i/xw/cherryhill-2026.webp",
   "pq": "The net-woven ocean stage",
-  "how": "Old fishing nets hang in cylinders from tall towers and catch the light behind the band.",
+  "how": "Old fishing nets hung in cylinders from tall towers and caught the light behind the band.",
   "credits": [
    [
-    "Designed and built",
-    "Portland State students, led by Prof. Travis Bell"
+    "Design-build",
+    "PSU School of Architecture students"
+   ],
+   [
+    "Faculty lead",
+    "Prof. Travis Bell"
    ],
    [
     "Nets",
@@ -610,7 +611,7 @@
   "cred": "2026: West of West + Holmes",
   "spread": "i/farm27/pho-0044521.webp",
   "pq": "Mountains of Sound (Wizard Island)",
-  "how": "A new design this year: a circular pavilion of 120 timber frames, inspired by Wizard Island.",
+  "how": "A new design for 2026: a circular pavilion of 120 timber frames, inspired by Wizard Island.",
   "credits": [
    [
     "Architect",
@@ -680,13 +681,13 @@
   ],
   "line": "Quiet camping in the forest.",
   "good": "Good for sleeping in quiet.",
-  "cred": "2026 art: Mike Taluc"
+  "cred": "Art · 2026: Mike Taluc"
  },
  "curation": {
   "line": "A chef's dinner by the creek, with music.",
   "good": "Good for a long dinner with the music.",
-  "cred": "2026: Allison Bonifay + Kaya Lydamore",
-  "t": "Dinner by the Creek"
+  "t": "Dinner by the Creek",
+  "nocred": true
  },
  "quailtrail": {
   "line": "A wooded path, with art along the way.",
@@ -696,15 +697,15 @@
  },
  "southcamp": {
   "line": "Car camping.",
-  "good": "Good for pulling in with your car.",
+  "good": "Good for arriving and unloading fast.",
   "t": "Car Camping",
   "xp": {
    "Camping": {
-    "line": "Car camping in the South Lot, by the gate",
+    "line": "Park by the gate, with the shuttle and ticketing right there",
     "cards": [
      {
       "t": "Car Camp by the Gate",
-      "y": "2026",
+      "y": "",
       "b": "Car camping in the South Lot, with the shuttle and ticketing right there.",
       "i": "i/farm27/pho-0042061.webp",
       "p": "28% 40%"
@@ -727,7 +728,7 @@
     "cards": [
      {
       "t": "Sleep in Your Van",
-      "y": "2026",
+      "y": "",
       "b": "Van camping at Willow Camp. Park once, then walk to the music.",
       "i": "i/farm27/pho-0042043.webp",
       "p": "60% 72%"
