@@ -490,7 +490,7 @@
  },
  "farmhouse": {
   "cred": "2026: Bora Architecture + Dream Big City",
-  "spread": "i/p764.jpg",
+  "spread": "i/farm27/pho-0047202.webp",
   "pq": "Rooted in Place",
   "how": "Story poles, archways, a busking stage and the ticket pavilion, built as modules with a life after the festival.",
   "credits": [
@@ -520,7 +520,8 @@
     "i/farm27/pho-0021480.webp",
     "50% 40%"
    ]
-  ]
+  ],
+  "spread_p": "50% 55%"
  },
  "orchard": {
   "cred": "2026: Bora Architecture + Dream Big City",
