@@ -1665,3 +1665,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 
 /* the sale line above the Tickets button (Zale, Dec 2) */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-tixs{margin:0 0 8px;text-align:center;font:600 13px/1.25 'Bricolage Grotesque',system-ui,sans-serif;color:rgba(242,237,227,.9)}
+/* hero dots a little brighter so the swipe is easy to find (panel, Dec 2) */
+html body #root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-dots i{opacity:1!important;background:rgba(242,237,227,.7)!important;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+html body #root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-dots [aria-current] i{background:#F2EDE3!important}
