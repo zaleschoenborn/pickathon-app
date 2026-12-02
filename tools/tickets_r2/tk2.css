@@ -233,42 +233,6 @@
 .tk2 .tk-sheet-x{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer;color:var(--cream);padding:0}
 .tk2 .tk-sheet .tk-sheet-go{width:100%;min-height:3rem;font-size:1.0625rem;margin-top:14px}
 @media (min-width:600px){.tk2 .tk-sheet{--gutter:28px}}
-/* Dec 1 (design_studio-111): text floors in the picker and buttons (labels 14/15/16) */
-.tk2 .tk-g-day span{font-size:14px}.tk2 .tk-g-day em{font-size:12px;letter-spacing:.02em}
-.tk2 .tk-g-btn{font-size:14px}
-@media (min-width:600px){.tk2 .tk-g-day span,.tk2 .tk-g-btn{font-size:15px}}
-@media (min-width:1200px){.tk2 .tk-g-day span,.tk2 .tk-g-btn{font-size:16px}.tk2 .tk-g-day em{font-size:13px}}
-.tk2 .tk-g-day em{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:700!important}
-/* the merged page: the sale's name lives in the banner only */
-.tk2.tk2-home .tk-salen{display:none}.tk2.tk2-home .tk-e3-sale .tk-runout{margin-left:0}.tk2.tk2-home .tk-e3-sale .tk-runout:before{content:none}
-/* the welcome card is the order: the day picker steps aside while it shows */
-.tk2.tk2-home .tk-e3-buy:has(.tk-e-wb) .tk-e-days{display:none}
-.tk2 .tk-e-wbl{display:flex;flex-wrap:wrap;gap:4px 20px}
-/* desktop: Good to know beside the picker */
-.tk2 .tk-e3-inc{display:none}
-@media (min-width:1200px){.tk2.tk2-home .tk-e3-in{display:grid!important;grid-template-columns:664px minmax(0,1fr)!important;gap:0 56px;max-width:none!important;align-items:start}
- .tk2.tk2-home .tk-e3-inc{display:block;grid-column:2;grid-row:1 / span 3;margin-top:4px;padding:22px 26px;border:1px solid rgba(245,239,226,.18);border-radius:10px;max-width:420px}
- .tk2.tk2-home .tk-e3-buy{grid-column:1;display:contents}
- .tk2.tk2-home .tk-e3-buy>*:not(.tk-e3-inc){grid-column:1}}
-.tk2 .tk-e3-inck{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#F2CF62)}
-.tk2 .tk-e3-inc ul{list-style:none;margin:0;padding:0}.tk2 .tk-e3-inc li{padding:12px 0;border-top:1px solid rgba(245,239,226,.12)}
-.tk2 .tk-e3-inc b{display:block;font-size:18px;color:#F5EFE2}.tk2 .tk-e3-inc span{display:block;font-size:16px;color:rgba(245,239,226,.82);margin-top:2px}
-/* add-ons on a phone: full-width rows so nothing runs into its price */
-@media (max-width:599px){.tk-gscrim .tk-g-adds{grid-template-columns:1fr!important}
- .tk-gscrim .tk-g-addc{min-height:64px;padding:12px 56px 12px 14px;display:grid!important;grid-template-columns:1fr auto;column-gap:12px;align-items:center}
- .tk-gscrim .tk-g-addc b{grid-column:1}.tk-gscrim .tk-g-addc span{grid-column:1}.tk-gscrim .tk-g-addc em{grid-column:2;grid-row:1 / span 2;margin:0}
- .tk-gscrim .tk-g-addc i{top:50%;bottom:auto;transform:translateY(-50%);right:12px;width:32px;height:32px}}
-/* Dec 1 (Zale): while a sheet is open the page behind it does not scroll; scrolling stays inside the sheet */
-@media (min-width:1025px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-ftot{display:flex!important}}   /* visitor r1: the total shows in the footer at every width */
-.tk2 .tk-g-edits .tk-g-clr{margin-left:auto;color:rgba(245,239,226,.82)}
-@media (min-width:768px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-ftot span{font-size:15px!important}}@media (min-width:1180px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-ftot span{font-size:16px!important}}   /* final round: text floors */
-.tk2 .tk-e-from{margin:-4px 0 14px;font-size:16px;font-weight:700;color:#F2EDE3}
-.tk2 .tk-g-bar2 li button{position:relative}.tk2 .tk-g-bar2 li button::before{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
-.tk2 .tk-e-vet{margin:14px 0 0;font-size:15px;color:rgba(245,239,226,.82)}.tk2 .tk-e-vet .tk-tlink{min-height:44px}
-html.tk-lock,html.tk-lock body{overflow:hidden!important;overscroll-behavior:none}
-html.tk-lock #root main,html.tk-lock #root .pkp main{overflow:hidden!important;touch-action:none}
-.tk2.tk-scrim,.tk2.tk-gscrim{overscroll-behavior:contain;touch-action:none}
-.tk2 .tk-sheet{overscroll-behavior:contain;touch-action:pan-y}
 @media (min-width:1200px){.tk2.tk-scrim{align-items:center}.tk2 .tk-sheet{border-radius:18px;padding:14px 28px 28px}}
 .tk2 .tk-help{display:grid;gap:6px}
 .tk2 .tk-help .tk-pass{cursor:default}
@@ -1125,70 +1089,15 @@ body:has(.tk-gscrim) #tk-bar{visibility:hidden}
 .tk2 .tk-x-star{position:absolute;right:4px;top:4px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .tk2 .tk-x-star path{fill:rgba(0,0,0,.25);stroke:#F5EFE2;stroke-width:1.6}
 .tk2 .tk-x-star[aria-pressed="true"] path{fill:#F2CF62;stroke:#F2CF62}
-/* Dec 1 (design panel r2): the bar is 56px on phones, one 48px line in landscape; View is plain text */
-html body .tk2.tk-obar{padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
-html body .tk2.tk-obar>button{min-height:44px;padding:4px 12px}
-html body .tk2 .tk-ob-m i{background:none;color:#F2CF62;padding:0;letter-spacing:.04em}
-@media (max-height:500px){html body .tk2.tk-obar{padding-top:3px;padding-bottom:3px}html body .tk2 .tk-ob-t{display:flex;gap:10px;align-items:baseline}html body .tk2 .tk-ob-t b{display:inline}}
-/* header ticket icon with a count; on desktop it replaces the gold Get tickets */
-.tk-hcart{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
-.tk-hcart i{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#D6B54A;color:#2B2628;font:800 12px/18px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
-.tk-hcart:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
-/* Dec 1 (design panel r4): last four floors, with selectors that outrank the earlier blocks */
-@media (min-width:600px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-stepn,html body .tk2.tk2.tk2.tk-gscrim .tk-g-day em,html body .tk2.tk2.tk2.tk-gscrim .tk-g-who span,html body .tk2.tk2.tk2.tk-gscrim .tk-g-thatp span{font-size:15px!important}}
-@media (min-width:1200px){html body .tk2.tk2.tk2.tk-gscrim .tk-g-stepn,html body .tk2.tk2.tk2.tk-gscrim .tk-g-day em,html body .tk2.tk2.tk2.tk-gscrim .tk-g-who span,html body .tk2.tk2.tk2.tk-gscrim .tk-g-thatp span{font-size:16px!important}
- html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-btn{width:auto;min-width:240px}}
-html body .tk2.tk2 .tk-cart-ppls{flex-direction:column;align-items:flex-start}
-@media (max-width:399px){html.tk-has-order.pk-brw #root header .pk-lnh-b{display:none!important}}
-/* Dec 1 (design panel r3) */
-@media (max-width:399px){html.tk-has-order #root header .pk-mast>span:last-child,html.tk-has-order #root header button[aria-label="Pickathon home"] .pkp-mono:last-child{display:none!important}}   /* small phones with an order: the date stays, the place gives the ticket icon room */
-html body .tk-hcart i{top:0;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;font-size:14px!important;line-height:20px}
-html body .tk-hcart svg{margin-right:2px}
-@media (max-width:399px){html body .tk2 .tk-ob-t b{display:none}}
-.tk-g-stp small{display:block;font-size:14px;font-weight:400;color:rgba(245,239,226,.75);text-align:center}
-@media (min-width:600px){html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-hdt span,html body .tk2.tk2 .tk-g-ftot i,html body .tk2.tk2 .tk-g-stp small{font-size:15px!important}}
-@media (min-width:1200px){html body .tk2.tk2 .tk-cart-n,html body .tk2.tk2 .tk-cart-r .tk-num,html body .tk2.tk2 .tk-g-stp b,html body .tk2.tk2 .tk-g-stp small,html body .tk2.tk2 .tk-g-addc b,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-who b,html body .tk2.tk2 .tk-g-olist li,html body .tk2.tk2 .tk-g-olist span,html body .tk2.tk2 .tk-g-thatm,html body .tk2.tk2 .tk-g-rad em,html body .tk2.tk2 .tk-g-rad b,html body .tk2.tk2 .tk-feeq span,html body .tk2.tk2 .tk-cart-d,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-hdt span,html body .tk2.tk2 .tk-g-ftot i{font-size:16px!important}
- html body .tk-hcart{font-size:16px!important;min-height:44px!important}}   /* small phones: the ticket icon needs the room; Lineup's year picker is going away (design_lineup_artist-80) */
-@media (min-width:1200px){html.tk-has-order #root header .pk-tb2w{display:none!important}
- .tk-hcart{order:99;min-height:40px;padding:0 18px;margin-left:8px;border-radius:6px;background:#D6B54A;color:#2B2628;font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap}}
-#root nav[aria-label="App"] button{position:relative}
-.tk-tabn{position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#D6B54A;color:#2B2628;font:800 11px/16px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
-/* tablet and desktop floors in the sheet: labels 15/16, sentences 17/18 */
-@media (min-width:600px){html body .tk2.tk2 .tk-cart-rm,html body .tk2.tk2 .tk-cart-chg,html body .tk2.tk2 .tk-tlink,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-k,html body .tk2.tk2 .tk-g-addc em,html body .tk2.tk2 .tk-g-addc span,html body .tk2.tk2 .tk-g-ototal small,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-nudge span,html body .tk2.tk2 .tk-g-nudge b,html body .tk2.tk2 .tk-g-day em,html body .tk2.tk2 .tk-cart-d{font-size:15px!important}
- html body .tk2.tk2 .tk-cart-note span,html body .tk2.tk2 .tk-g-rad small,html body .tk2.tk2 .tk-g-sub{font-size:17px!important}}
-@media (min-width:1200px){html body .tk2.tk2 .tk-cart-rm,html body .tk2.tk2 .tk-cart-chg,html body .tk2.tk2 .tk-tlink,html body .tk2.tk2 .tk-g-stepn,html body .tk2.tk2 .tk-g-k,html body .tk2.tk2 .tk-g-addc em,html body .tk2.tk2 .tk-g-addc span,html body .tk2.tk2 .tk-g-ototal small,html body .tk2.tk2 .tk-g-who small,html body .tk2.tk2 .tk-g-nudge span,html body .tk2.tk2 .tk-g-nudge b,html body .tk2.tk2 .tk-g-day em,html body .tk2.tk2 .tk-cart-d{font-size:16px!important}
- html body .tk2.tk2 .tk-cart-note span,html body .tk2.tk2 .tk-g-rad small,html body .tk2.tk2 .tk-g-sub{font-size:18px!important}
- html body .tk2.tk2.tk2.tk-gscrim .tk-sheet>.tk-g-foot{grid-column:1 / -1;max-width:none;margin:18px 0 0;padding:14px 28px 18px;width:auto}
- html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-ftot{display:flex!important}
- html body .tk2.tk2.tk2.tk-gscrim .tk-g-foot .tk-g-btn{max-width:560px;flex:0 1 420px}   /* design panel r4: the footer owns the full row, total left, Checkout right */}
-/* Dec 1, design panel r1: label and button floors 14/15/16 (placed last so older rules cannot shrink them) */
-html body .tk2.tk2 .tk-g-btn,html body .tk2.tk2 .tk-pill,html body .tk2.tk2 .tk-g-patb,html body .tk2.tk2 .tk-g-bar2 li,html body .tk2.tk2 .tk-g-bar2 li button,html body .tk2.tk2 .tk-g-day span,html body .tk2.tk2 .tk-g-day em,html body .tk2.tk2 .tk-g-thatk,html body .tk2.tk2 .tk-g-rad a,html body .tk2.tk2 .tk-g-stepn{font-size:14px!important}
-@media (min-width:600px){html body .tk2.tk2 .tk-g-btn,html body .tk2.tk2 .tk-pill,html body .tk2.tk2 .tk-g-patb,html body .tk2.tk2 .tk-g-bar2 li,html body .tk2.tk2 .tk-g-bar2 li button,html body .tk2.tk2 .tk-g-day span,html body .tk2.tk2 .tk-g-thatk,html body .tk2.tk2 .tk-g-rad a{font-size:15px!important}}
-@media (min-width:1200px){html body .tk2.tk2 .tk-g-btn,html body .tk2.tk2 .tk-pill,html body .tk2.tk2 .tk-g-patb,html body .tk2.tk2 .tk-g-bar2 li,html body .tk2.tk2 .tk-g-bar2 li button,html body .tk2.tk2 .tk-g-day span,html body .tk2.tk2 .tk-g-thatk,html body .tk2.tk2 .tk-g-rad a{font-size:16px!important}}
-html body .tk2.tk2 .tk-g-hdb{min-width:44px!important;min-height:44px!important}
-html body .tk2.tk2 .tk-cart-d{display:block;font-size:14px;font-weight:400;color:rgba(245,239,226,.75);margin-top:2px}
-/* Dec 1: the order bar (phones and tablets: full width at the bottom; desktop: a small card bottom right) */
-.tk2.tk-obar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#1C1714;border-top:1px solid rgba(245,239,226,.16);box-shadow:0 -6px 18px rgba(0,0,0,.25)}
-.tk2.tk-obar[hidden]{display:none}
-.tk2.tk-obar>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:6px 12px;border:1.5px solid rgba(214,181,74,.7);border-radius:6px;color:#F5EFE2;font-family:'Bricolage Grotesque',system-ui,sans-serif}
-.tk2.tk-obar>button:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}
-.tk2 .tk-ob-t{flex:1;min-width:0;line-height:1.2}.tk2 .tk-ob-t b{display:block;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F2CF62}
-.tk2 .tk-ob-t span{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk2 .tk-ob-m{flex:none;display:flex;align-items:center;gap:12px}.tk2 .tk-ob-m b{font-size:18px}.tk2 .tk-ob-m i{font-style:normal;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:#D6B54A;color:#2B2628;border-radius:6px;padding:10px 14px}
-html.tk-obar-on #root main::after{content:'';display:block;height:84px}
 
-@media (min-width:600px){.tk2 .tk-ob-t span{font-size:17px}.tk2 .tk-ob-t b,.tk2 .tk-ob-m i{font-size:15px}}
-/* Dec 1: editable order lines */
-.tk-gscrim .tk-cart-ppls{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
-.tk-gscrim .tk-cart-chg{min-height:44px;margin-left:16px}
-.tk-gscrim .tk-cart-note{display:flex;align-items:center;justify-content:space-between;gap:12px}
-/* Dec 1 (design_studio-111), placed last so it wins over Home's older rules */
-#root#root .tk2.tk2-home .tk-g-day em{font-size:14px;line-height:1.1}
-@media (min-width:1200px){#root#root .tk2.tk2-home .tk-e3-in{display:grid!important;grid-template-columns:664px minmax(260px,420px)!important;gap:0 56px!important;max-width:none!important;align-items:start}
- #root#root .tk2.tk2-home .tk-e3-buy{display:contents!important}
- #root#root .tk2.tk2-home .tk-e3-buy>*{grid-column:1}
- #root#root .tk2.tk2-home .tk-e3-buy>.tk-e3-inc{display:block;grid-column:2;grid-row:1 / span 4;margin-top:6px}}
-@media (max-width:599px){.tk2.tk-gscrim.tk-gscrim .tk-g-addc{display:grid!important;grid-template-columns:1fr auto;column-gap:12px;align-items:center;min-height:64px;padding:12px 60px 12px 14px}
- .tk2.tk-gscrim.tk-gscrim .tk-g-addc b,.tk2.tk-gscrim.tk-gscrim .tk-g-addc span{grid-column:1}
- .tk2.tk-gscrim.tk-gscrim .tk-g-addc em{grid-column:2;grid-row:1 / span 2;margin:0!important;align-self:center}
- .tk2.tk-gscrim.tk-gscrim .tk-g-addc i{top:50%!important;bottom:auto!important;transform:translateY(-50%);right:12px!important;width:32px;height:32px}}
+/* Dec 2 restore of the Nov 29 flow, plus keepers */
+html.tk-lock,html.tk-lock body{overflow:hidden!important;overscroll-behavior:none}
+html.tk-lock #root main,html.tk-lock #root .pkp main{overflow:hidden!important;touch-action:none}
+.tk2.tk-scrim,.tk2.tk-gscrim{overscroll-behavior:contain;touch-action:none}
+.tk2 .tk-sheet{overscroll-behavior:contain;touch-action:pan-y}
+.tk2 .tk-e-from{margin:-4px 0 14px;font-size:16px;font-weight:700;color:#F2EDE3}
+.tk2 .tk-e-own{margin:14px 0 0;font-size:15px;color:rgba(245,239,226,.82)}.tk2 .tk-e-own .tk-tlink{min-height:44px}
+html body .tk2 .tk-g-foot .tk-g-back{flex:none;min-width:88px;min-height:50px;padding:0 14px;border-radius:6px;border:2px solid rgba(245,239,226,.5);background:transparent;color:#F2EDE3;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tk-hcart{position:relative;display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.tk-hcart i{position:absolute;top:0;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#D6B54A;color:#2B2628;font:800 14px/20px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center}
+.tk-tabn{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D6B54A;color:#2B2628;font:800 12px/18px 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;text-align:center;pointer-events:none}

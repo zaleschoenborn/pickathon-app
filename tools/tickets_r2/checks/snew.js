@@ -44,7 +44,7 @@ const clk2=(page,sel)=>page.evaluate(s=>{const e=document.querySelector(s);if(!e
  for(const d of ['dfri','dsat','dsun'])await clk2(page,`.tk-gscrim [data-g="day"][data-d="${d}"]`);
  await clk2(page,'.tk-gscrim [data-g="next"]');await page.waitForTimeout(300);await shot(page,'n2b_who');
  await clk2(page,'.tk-gscrim [data-g="next"]');await page.waitForTimeout(300);
- await shot(page,'n3_sleep');await clk2(page,'.tk-gscrim [data-g="next"]');await page.waitForTimeout(300);   // Dec 1: Camping is its own step
+ await shot(page,'n3_sleep');
  await clk2(page,'.tk-gscrim [data-g="next"]');await page.waitForTimeout(300);
  await shot(page,'n4_order');
  ok(await page.evaluate(()=>!!document.querySelector('[data-g="another"]')),'add different pass link');
