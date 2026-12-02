@@ -122,6 +122,8 @@
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     window.__pkVideo(L, '');
   }, true);
+  // r120: "Whole career" opens the rest of the career dates on the story's rail
+  docOn('click', function (e) { var b = e.target.closest && lxT(e).closest('.rlx'); if (!b) return; var r = b.closest('.tl-rail') || b.parentNode; r.querySelectorAll('.rl li[hidden]').forEach(function (li) { li.hidden = false; }); b.remove(); });
   root.querySelectorAll('.poster').forEach(function (p) {
     var track = p.querySelector('.po-track'), knob = p.querySelector('.po-knob'), cap = p.querySelector('.po-cap'); if (!track || !knob || !cap) return;
     var thenEl = p.querySelector('.po-names.then'), nowEl = p.querySelector('.po-names.now');

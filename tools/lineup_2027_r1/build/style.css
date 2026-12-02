@@ -1415,3 +1415,12 @@ a.hd-yr{text-decoration:none}
 }
 .poster .r119-logo,.poster .r119-cover{display:none!important}
 .poster.r119 .po-names .pcloud .pn,.poster.r119 .po-names.morph .pm{line-height:1.04!important}
+
+/* r120 (Zale, Dec 1; artist page panel): Copy Review's career dates as margin notes on the story's rail */
+.liner.tl .rl{list-style:none;margin:0 0 14px;padding:0}
+.liner.tl .rl li{position:relative;margin:0 0 6px;font-size:14px;line-height:1.35;color:var(--dim)}
+.liner.tl .rl li::before{content:"";position:absolute;left:-23px;top:5px;width:9px;height:9px;margin-left:-5.5px;border-radius:50%;background:var(--bg,#2a2526);border:2px solid rgba(255,255,255,.55)}
+.liner.tl .rl li b{font-weight:700;color:var(--cream);margin-right:.45em;letter-spacing:.02em}
+.liner.tl .rl li.pk,.liner.tl .rl li.pk b{color:var(--acc,#D6B54A)}.liner.tl .rl li.pk::before{background:var(--acc,#D6B54A);border-color:var(--acc,#D6B54A)}
+.liner.tl .rl li[hidden]{display:none}
+.liner.tl .rlx{display:inline-block;min-height:44px;margin:-8px 0 6px;padding:0;background:none;border:0;color:var(--gold,#D6B54A);font:700 12px/44px var(--text);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer}

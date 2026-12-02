@@ -1168,10 +1168,12 @@ for _f in sorted(_gl.glob(ROOT + 'stories/stories_[0-9]*_draft*.csv')):
 def _rorder(f):  # r103: oldest batch first so a newer file always wins; single-act and voice-pass files come last
     b = os.path.basename(f)
     _m = _re.match(r'stories_changes_journey(\d*)_', b)  # r112: journey files (copy_review-129/-130/-132) sit last, journey < journey2 < journey3 < journey4, so the newest wins
-    if _m: return (50, int(_m.group(1) or 1), b)
+    if _m:
+        _d = _re.search(r'_draft(\d+)', b)  # r120: draft10 after draft2
+        return (50, int(_m.group(1) or 1), int(_d.group(1)) if _d else 0, b)
     for i, t in enumerate(('_gapfile', '_b16_21', '_b22_25', '_b26_30', '_b31_35_', '_b31_35a', 'late_gapfiles', 'otis_taylor', 'shakey_graves', 'heft_returns', 'voice_pass')):
-        if t in b: return (i + 1, 0, b)
-    return (0, 0, b)
+        if t in b: return (i + 1, 0, 0, b)
+    return (0, 0, 0, b)
 _NCHG = 0
 for _f in sorted([x for x in _gl.glob(ROOT + 'stories/stories_changes_*.csv') if '_v3_' not in x], key=_rorder):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
@@ -1262,7 +1264,37 @@ def _follow(name, yr, slug=''):
     return h + '</aside>'
 def _sents(t):
     return [s for s in _re.split(r'(?<=[.!?])\s+(?=[A-Z0-9"\u201c])', t.strip()) if s]
-def _timeline(story, yr, sets):
+# r120 (Zale, Dec 1 17:25; panel: dates on the story's rail, not a box): Copy Review's liner timeline (copy_review-168/-171), highest
+# liner_timeline_draft<N>.csv in build/. Up to three points before the visit card and three after the story; the rest behind
+# "Whole career". Checked points only. Year-only points in a visit year: records and turns sit before it, awards and lists after.
+_LINER = {}
+_lfs = sorted(_gl.glob(ROOT + 'liner_timeline_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
+if _lfs:
+    for _r in csv.DictReader(open(_lfs[-1], encoding='utf-8-sig')):
+        if (_r.get('proof') or '').strip() == 'probable': continue
+        _LINER.setdefault(_slug(_r['act']), []).append(_r)
+_LMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+def _lkey(r):
+    d = r['date_point'].strip()
+    if _re.match(r'^\d{4}$', d): return d + {'pickathon': '-08', 'list': '-12', 'award': '-10'}.get(r['kind'], '-06')
+    return d
+def _lfmt(r):
+    m = _re.match(r'^(\d{4})(?:-(\d{2}))?', r['date_point'].strip())
+    return ((_LMON[int(m.group(2)) - 1] + ' ') if m and m.group(2) else '') + (m.group(1) if m else r['date_point'])
+def _lli(r, hide):
+    pk = r['kind'] == 'pickathon'
+    lab = ('Pickathon ' + r['date_point'][:4]) if (pk and r['label'].strip() == 'Pickathon') else (('Pickathon: ' if pk else '') + r['label'].strip())
+    return '<li%s%s><b>%s</b>%s</li>' % (' class="pk"' if pk else '', ' hidden' if hide else '', E(_lfmt(r)), E(lab))
+def _liner_lists(name, yr):
+    pts = sorted(_LINER.get(_slug(name), []), key=_lkey)
+    vi = next((i for i, r in enumerate(pts) if r['kind'] == 'pickathon' and r['date_point'][:4] == str(yr)), None)
+    if vi is None or len(pts) < 2: return '', ''
+    bf, af = pts[:vi], pts[vi + 1:]
+    b = ''.join(_lli(r, i < len(bf) - 3) for i, r in enumerate(bf))
+    a = ''.join(_lli(r, i >= 3) for i, r in enumerate(af))
+    more = len(bf) > 3 or len(af) > 3
+    return (('<ol class="rl">%s</ol>' % b) if b else ''), (('<ol class="rl">%s</ol>' % a) if a else '') + ('<button type="button" class="rlx">Whole career</button>' if more else '')
+def _timeline(story, yr, sets, name=''):
     """r88 (Zale, Nov 24 07:46): the story runs down a thin line; where it reaches Pickathon a gold marker holds that year's sets as
     one-line chips, so before comes before and after comes after."""
     paras = [p.strip() for p in story.split('\n\n') if p.strip()]
@@ -1279,6 +1311,7 @@ def _timeline(story, yr, sets):
     # r101 (Zale, Nov 24 12:53): each set on its own line, a bold day and time, the place after it
     node = '<div class="tl-pk"><span class="tl-dot" aria-hidden="true"></span><p class="tl-y">Pickathon %s</p>%s</div>' % (
         yr, ('<ul class="tl-s">%s</ul>' % ''.join(chips)) if chips else '')
+    _lb, _la = _liner_lists(name, yr) if name else ('', '')
     out, placed = [], False
     for p in paras:
         ss = _sents(p)
@@ -1286,13 +1319,14 @@ def _timeline(story, yr, sets):
             for i, s in enumerate(ss):
                 if 'Pickathon' in s:
                     before, after = ' '.join(ss[:i + 1]), ' '.join(ss[i + 1:])
-                    out.append('<p class="body">%s</p>' % E(before)); out.append(node)
+                    out.append('<p class="body">%s</p>' % E(before)); out.append(_lb); out.append(node)
                     if after: out.append('<p class="body">%s</p>' % E(after))
                     placed = True; break
             if placed: continue
         out.append('<p class="body">%s</p>' % E(p))
     if not placed:
-        out.insert(1 if out else 0, node)
+        out.insert(1 if out else 0, node); out.insert(1 if len(out) > 1 else 0, _lb)
+    out.append(_la)
     return '<div class="tl-rail">%s</div>' % ''.join(out)
 _CURART = ''
 def _rawparts(sg):
@@ -1408,7 +1442,7 @@ def art_page(slug, ap, pid=None):
     story = [] if _st else [s for s in (ap.get('story') or []) if s.get('t')]
     if _st:
         h += '<section class="liner one tl"><div class="tl-main"><p class="kick">Liner notes</p>%s</div>%s</section>' % (
-            _timeline(_st['story'], yr, _st.get('sets') or ''), _follow(name, yr, slug))
+            _timeline(_st['story'], yr, _st.get('sets') or '', name), _follow(name, yr, slug))
     if story:
         h += '<section class="liner"><p class="kick">Liner notes</p><p class="lead">%s</p>' % E(story[0]['t'])
         for s in story[1:]:
