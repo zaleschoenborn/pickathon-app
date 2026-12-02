@@ -1448,7 +1448,7 @@ def art_page(slug, ap, pid=None):
     _cand = [c_ for c_ in _cand if ('/y%s' % yr[2:]) in c_[0] or c_[0] == ap['hero']]
     # r121 (Zale Dec 2, panel 4/4 keep the reel): a curated frame list per act-year (ext/reel/artist_reel_frames_draft<N>.csv, picked from the
     # photo catalog, same year) goes first, up to seven frames; a frame may carry its own clip (a session), which the ring then plays
-    _man = _RFRAMES.get((_slug(name), yr), [])
+    _man = _RFRAMES.get((_slug(name), yr)) or _RFRAMES.get(('the' + _slug(name), yr)) or _RFRAMES.get((_re.sub('^the', '', _slug(name)), yr)) or []
     if len(_man) >= 3: _cand = [(m_[0], m_[1], m_[2]) for m_ in _man]
     _FCLIP = {m_[0]: m_[3] for m_ in _man if m_[3]}
     for _pass in (0, 1):  # first one photo per stage, then fill
