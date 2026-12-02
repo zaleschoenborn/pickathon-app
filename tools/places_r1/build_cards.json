@@ -16,22 +16,26 @@
    [
     "2026",
     "One Neighborhood, Many Hands",
-    "i/farm27/pho-0041416.webp"
+    "i/farm27/pho-0041416.webp",
+    "50% 40%"
    ],
    [
     "2025",
     "Afrofuturist portal, AfroVillage PDX",
-    "i/farm27/pho-0032951.webp"
+    "i/farm27/pho-0032951.webp",
+    "50% 40%"
    ],
    [
     "2024",
     "",
-    "i/farm27/pho-0026146.webp"
+    "i/farm27/pho-0026146.webp",
+    "50% 40%"
    ],
    [
     "2022",
     "",
-    "i/farm27/pho-0017254.webp"
+    "i/farm27/pho-0017254.webp",
+    "50% 40%"
    ]
   ],
   "xp": {
@@ -43,7 +47,7 @@
       "y": "2026",
       "b": "A DJ in a lit cube after dark, the courtyard dancing around it.",
       "i": "i/farm27/pho-0048439.webp",
-      "p": "50% 45%"
+      "p": "30% 45%"
      },
      {
       "t": "After Dark on the Hill",
@@ -104,22 +108,26 @@
    [
     "2026",
     "Coming Home",
-    "i/farm27/pho-0041354.webp"
+    "i/farm27/pho-0041354.webp",
+    "60% 40%"
    ],
    [
     "2025",
     "",
-    "i/farm27/pho-0036498.webp"
+    "i/farm27/pho-0036498.webp",
+    "40% 40%"
    ],
    [
     "2023",
     "",
-    "i/farm27/pho-0019080.webp"
+    "i/farm27/pho-0019080.webp",
+    "50% 40%"
    ],
    [
     "2022",
     "",
-    "i/farm27/pho-0014878.webp"
+    "i/farm27/pho-0014878.webp",
+    "50% 40%"
    ]
   ]
  },
@@ -147,32 +155,38 @@
    [
     "2026",
     "The full flower",
-    "i/farm27/pho-0047248.webp"
+    "i/farm27/pho-0047248.webp",
+    "50% 40%"
    ],
    [
     "2025",
     "",
-    "i/farm27/pho-0032983.webp"
+    "i/farm27/pho-0032983.webp",
+    "50% 40%"
    ],
    [
     "2024",
     "",
-    "i/farm27/pho-0027724.webp"
+    "i/farm27/pho-0027724.webp",
+    "50% 40%"
    ],
    [
     "2022",
     "",
-    "i/farm27/pho-0017293.webp"
+    "i/farm27/pho-0017293.webp",
+    "40% 40%"
    ],
    [
     "2019",
     "",
-    "i/farm27/pho-0011545.webp"
+    "i/farm27/pho-0011545.webp",
+    "50% 40%"
    ],
    [
     "2018",
     "",
-    "i/farm27/pho-0006249.webp"
+    "i/farm27/pho-0006249.webp",
+    "50% 40%"
    ]
   ],
   "spread_y": "2025"
@@ -201,27 +215,32 @@
    [
     "2026",
     "Captain Coyote’s Frog Bog",
-    "i/farm27/pho-0041240.webp"
+    "i/farm27/pho-0041240.webp",
+    "60% 40%"
    ],
    [
     "2025",
     "Coyote Cove",
-    "i/farm27/pho-0032766.webp"
+    "i/farm27/pho-0032766.webp",
+    "50% 40%"
    ],
    [
     "2024",
     "",
-    "i/farm27/pho-0024265.webp"
+    "i/farm27/pho-0024265.webp",
+    "50% 40%"
    ],
    [
     "2023",
     "",
-    "i/farm27/pho-0019327.webp"
+    "i/farm27/pho-0019327.webp",
+    "40% 40%"
    ],
    [
     "2022",
     "Coyote Corner",
-    "i/farm27/pho-0016383.webp"
+    "i/farm27/pho-0016383.webp",
+    "15% 40%"
    ]
   ]
  }
