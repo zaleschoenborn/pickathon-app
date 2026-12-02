@@ -776,7 +776,7 @@
     var exp = XE && XE !== 'Architecture', el1 = exp ? (((((BC || {})[k] || {}).xp || {})[XE] || {}).line || ((XH.XPB || {})[XE] || {})[k] || (cardsOf(XE, k)[0] || {}).b || '') : (b.line || (BC && BC._line) || '');   /* panel, Dec 1: the words follow what you tapped; the build line shows when you arrive for the place or its Art */
     return '<div class="pkpl-nb">' + (el1 ? '<p class="pkpl-nbl">' + esc(el1) + '</p>' : '') + (cred && (!exp || !TOP.tap) ? '<p class="pkpl-nbc">' + (exp ? '<span>Art \u00b7 </span>' : '') + esc(cred) + '</p>' : '') + 
       (tiles ? '<div class="pkpl-nbh"><span>What you’ll find here</span><b>Tap a photo ›</b></div><div class="pkpl-nbr">' + tiles + '</div>' + (XE && XE !== 'Architecture' ? '<button type="button" class="pkpl-nbg" data-pk="xprow" data-e="' + esc(XE) + '">' + XN(XE) + ' everywhere on the farm ›</button>' : '') : '') +
-      ((BC && BC._lineup && h.k !== 'camp') ? '<p class="pkpl-nbu">' + esc(BC._lineup) + '</p>' : '') + ((BC && BC._join && BC._join.a) ? '<button type="button" class="pkpl-nbjl" data-pk="nbjump" data-to="pkpl-nb-join">' + esc(BC._join.a) + ' \u203a</button>' : '') + '</div>';
+      ((BC && BC._lineup && h.k !== 'camp') ? '<p class="pkpl-nbu">' + esc(BC._lineup) + '</p>' : '') + ((BC && BC._join && BC._join.a && (BC[k] && (BC[k].pq || BC[k].spread || (BC[k].builds || []).length) || h.bu)) ? '<button type="button" class="pkpl-nbjl" data-pk="nbjump" data-to="pkpl-nb-join">' + esc(BC._join.a) + ' \u203a</button>' : '') + '</div>';
   }
   function nbBot(k, h, XE) {
     var b = bcOf(k), by = h.by || {}, y = Object.keys(by).sort().pop(), st = y && by[y], J = (BC && BC._join) || {};
