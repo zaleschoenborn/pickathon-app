@@ -16468,11 +16468,11 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 .bd1 .bd-join{padding-top:28px;scroll-margin-top:96px}
 .bd1 .bd-jc{padding:22px 18px 24px;border:1px solid #2A3125;border-radius:14px;background:#1A2017}
 .bd1 .bd-jc .bd-h2{margin-bottom:16px}
-.bd1 .bd-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.bd1 .bd-swb{display:flex;flex-direction:column;gap:6px;min-height:44px;padding:14px 14px 15px;border:2px solid #4A5243;border-radius:10px;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
+.bd1 .bd-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bd1 .bd-swb{display:flex;flex-direction:column;gap:6px;min-height:44px;padding:12px 12px 13px;border:2px solid #4A5243;border-radius:10px;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
 .bd1 .bd-swb[aria-checked="true"]{background:#F2CF62;border-color:#F2CF62;color:#12160F}
 .bd1 .bd-swb:focus-visible,.bd1 .bd-jchip:focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
-.bd1 .bd-swt{font-size:1.0625rem;font-weight:800;line-height:1.15}
+.bd1 .bd-swt{font-size:1rem;font-weight:800;line-height:1.15}
 .bd1 .bd-swx{font-size:.8125rem;line-height:1.35;opacity:.82}
 .bd1 .bd-jq{margin:20px 0 0;font-weight:700;font-size:1rem}
 .bd1 .bd-jq span{font-weight:400;color:#B9B3A6}
@@ -16563,7 +16563,13 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
   function page(d) {
     var P = d.buildPage, C = d.buildCopy || {}, all = builds(d, P);
     /* Zale, Dec 2: one row, where did it all go; no neighborhood or private split, newest first */
-    var row = all.slice().sort(function (a, b) { return (+b.y) - (+a.y); });
+    /* newest first, but mix the years so one place does not open the row twice (Zale, Dec 2) */
+    var byY = {}; all.forEach(function (b) { (byY[b.y] = byY[b.y] || []).push(b); });
+    var ys = Object.keys(byY).sort().reverse(), row = [], last = [];
+    while (row.length < all.length) { var moved = false;
+      ys.forEach(function (y) { var q = byY[y]; if (!q.length) return; var i = 0; while (i < q.length - 1 && last.indexOf(q[i].nm) >= 0) i++;
+        var c = q.splice(i, 1)[0]; row.push(c); last.push(c.nm); if (last.length > 6) last.shift(); moved = true; });
+      if (!moved) break; }
     var H = P.hero, W = P.went, G = P.get;
     var cards = row.map(function (b) {
       var go = b.kind === 'hood' ? 'hood:' + b.h + ':' + b.y : b.bs ? 'built:' + b.bs : b.story ? 'story:' + b.story : '';
@@ -16594,7 +16600,7 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
     var Q = d.buildPage.join, M = modeOf(Q), live = !!(d.buildForm || {}).live;
     var sw = '<div class="bd-sw" role="radiogroup" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
       return '<button type="button" role="radio" class="bd-swb" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span></button>'; }).join('') + '</div>';
-    var head = '<p class="bd-k">' + esc(Q.k) + '</p><h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
+    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
     if (J.sent) return head + sw + '<div class="bd-jdone" tabindex="-1"><p class="bd-jdt">' + esc(Q.done) + '</p><p class="bd-jdx">' + esc(Q.doneX.replace('{email}', J.a.email || '')) + '</p>' + (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>') + '</div>';
     var qs = M.qs.map(function (q, n) {
       var got = J.ans[q[0]] || [];

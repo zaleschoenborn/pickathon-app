@@ -56,7 +56,13 @@
   function page(d) {
     var P = d.buildPage, C = d.buildCopy || {}, all = builds(d, P);
     /* Zale, Dec 2: one row, where did it all go; no neighborhood or private split, newest first */
-    var row = all.slice().sort(function (a, b) { return (+b.y) - (+a.y); });
+    /* newest first, but mix the years so one place does not open the row twice (Zale, Dec 2) */
+    var byY = {}; all.forEach(function (b) { (byY[b.y] = byY[b.y] || []).push(b); });
+    var ys = Object.keys(byY).sort().reverse(), row = [], last = [];
+    while (row.length < all.length) { var moved = false;
+      ys.forEach(function (y) { var q = byY[y]; if (!q.length) return; var i = 0; while (i < q.length - 1 && last.indexOf(q[i].nm) >= 0) i++;
+        var c = q.splice(i, 1)[0]; row.push(c); last.push(c.nm); if (last.length > 6) last.shift(); moved = true; });
+      if (!moved) break; }
     var H = P.hero, W = P.went, G = P.get;
     var cards = row.map(function (b) {
       var go = b.kind === 'hood' ? 'hood:' + b.h + ':' + b.y : b.bs ? 'built:' + b.bs : b.story ? 'story:' + b.story : '';
@@ -87,7 +93,7 @@
     var Q = d.buildPage.join, M = modeOf(Q), live = !!(d.buildForm || {}).live;
     var sw = '<div class="bd-sw" role="radiogroup" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
       return '<button type="button" role="radio" class="bd-swb" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span></button>'; }).join('') + '</div>';
-    var head = '<p class="bd-k">' + esc(Q.k) + '</p><h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
+    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
     if (J.sent) return head + sw + '<div class="bd-jdone" tabindex="-1"><p class="bd-jdt">' + esc(Q.done) + '</p><p class="bd-jdx">' + esc(Q.doneX.replace('{email}', J.a.email || '')) + '</p>' + (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>') + '</div>';
     var qs = M.qs.map(function (q, n) {
       var got = J.ans[q[0]] || [];
