@@ -774,7 +774,7 @@
     if (one) { var tk = CSn.map(function (z, i) { return z.e === X[0] ? '<button type="button" class="pkpl-nbt" data-pk="nbk" data-i="' + i + '" data-b="' + esc(z.c.b || '') + '"><img src="' + esc(z.c.i) + '" alt="" loading="lazy" style="object-position:' + esc(z.c.p || '50% 50%') + '"><b>' + esc(z.c.t) + '<span aria-hidden="true">\u203a</span></b></button>' : ''; }).join(''); }
     var tiles = one ? tk : X.map(function (e) { var c = cardsOf(e, k)[0] || xpPhotos(e, k)[0]; if (!c) return ''; return '<button type="button" class="pkpl-nbt' + (e === XE ? ' on' : '') + '" data-pk="xp" data-e="' + esc(e) + '" aria-pressed="' + (e === XE) + '"><img src="' + esc(c.i) + '" alt="" loading="lazy" style="object-position:' + esc(c.p || '50% 50%') + '"><b>' + XN(e) + '<span aria-hidden="true">›</span></b></button>'; }).join('');
     var exp = XE && XE !== 'Architecture', el1 = exp ? (((((BC || {})[k] || {}).xp || {})[XE] || {}).line || ((XH.XPB || {})[XE] || {})[k] || (cardsOf(XE, k)[0] || {}).b || '') : (b.line || (BC && BC._line) || '');   /* panel, Dec 1: the words follow what you tapped; the build line shows when you arrive for the place or its Art */
-    return '<div class="pkpl-nb">' + (el1 ? '<p class="pkpl-nbl">' + esc(el1) + '</p>' : '') + (cred && !exp ? '<p class="pkpl-nbc">' + esc(cred) + '</p>' : '') + 
+    return '<div class="pkpl-nb">' + (el1 ? '<p class="pkpl-nbl">' + esc(el1) + '</p>' : '') + (cred && (!exp || !TOP.tap) ? '<p class="pkpl-nbc">' + (exp ? '<span>Art \u00b7 </span>' : '') + esc(cred) + '</p>' : '') + 
       (tiles ? '<div class="pkpl-nbh"><span>What you’ll find here</span><b>Tap a photo ›</b></div><div class="pkpl-nbr">' + tiles + '</div>' + (XE && XE !== 'Architecture' ? '<button type="button" class="pkpl-nbg" data-pk="xprow" data-e="' + esc(XE) + '">' + XN(XE) + ' everywhere on the farm ›</button>' : '') : '') +
       ((BC && BC._lineup) ? '<p class="pkpl-nbu">' + esc(BC._lineup) + '</p>' : '') + ((BC && BC._join && BC._join.a) ? '<button type="button" class="pkpl-nbjl" data-pk="nbjump" data-to="pkpl-nb-join">' + esc(BC._join.a) + ' \u203a</button>' : '') + '</div>';
   }
@@ -796,7 +796,7 @@
     var el = document.getElementById('pkpl-top'); if (!el) return;
     var t = top(), k = t.h, D = data(); if (!k || !D.hoods[k]) { el.innerHTML = ''; return; }
     var h = D.hoods[k], season = site().season || 'off', S = (season === 'sched' || season === 'fest') ? sched(k) : {}, XA = XH ? xpAt(k) : [];
-    if (TOP.k !== k) TOP.xp = (M && M.xp && XA.indexOf(M.xp) >= 0) ? M.xp : (XA.indexOf('Architecture') >= 0 ? 'Architecture' : (XA[0] || ''));   /* a lit place opens as the picked experience; a dimmed one opens as Architecture */
+    if (TOP.k !== k) { var XM = XA.filter(function (e) { return e !== 'Architecture'; }); TOP.tap = false; TOP.xp = (M && M.xp && XA.indexOf(M.xp) >= 0) ? M.xp : (!wide() && XM.length ? ((h.k === 'stage' && XM.indexOf('Music') >= 0) ? 'Music' : XM[0]) : (XA.indexOf('Architecture') >= 0 ? 'Architecture' : (XA[0] || ''))); }   /* Zale, Dec 1 16:35: on phones a map tap opens on the place's main experience (stages on Music); the build stays in the credit line and one scroll down */   /* a lit place opens as the picked experience; a dimmed one opens as Architecture */
     var XE = XH ? TOP.xp : '';
     if (XE) { if (XE === 'Architecture') S = {}; else Object.keys(S).forEach(function (d) { var r = S[d].filter(function (z) { return z.l === XE.toLowerCase(); }); if (r.length) S[d] = r; else delete S[d]; }); }
     var days = Object.keys(S).sort(), has = days.length > 0;
@@ -1115,7 +1115,7 @@
     if (a === 'nbjump') { var tg = document.getElementById(b.getAttribute('data-to')), shj = $('#pkpl-top .pkpl-sheet'); if (tg && shj) shj.scrollTo({ top: tg.offsetTop - 8, behavior: calm() ? 'auto' : 'smooth' }); return; }
     if (a === 'nbk') { var nl = $('#pkpl-top .pkpl-nbl'); if (nl && b.getAttribute('data-b')) nl.textContent = b.getAttribute('data-b'); $$('#pkpl-top .pkpl-nbt').forEach(function (x) { x.classList.toggle('on', x === b); }); var dt = $('#pkpl-top .pkpl-dots [data-i="' + b.getAttribute('data-i') + '"]'); if (dt) dt.click(); var shk = $('#pkpl-top .pkpl-sheet'); if (shk) shk.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); return; }
     if (a === 'bwp') { go('build'); return; }
-    if (a === 'xp') { TOP.xp = b.getAttribute('data-e'); TOP.all = false; if (M) { M.xp = TOP.xp; lit(); } var sc = scroller(); drawTop(); xbDraw(); var sh = $('#pkpl-top .pkpl-sheet'); if (sh) sh.scrollTop = 0; if (wide()) { var msc = moreScroller(); if (msc) msc.scrollTop = 0; } shape(); return; }   /* round 3: the switch is seen (back to the photo), credits stay */   /* Zale, Nov 22: switching here also switches the row and the map */
+    if (a === 'xp') { TOP.tap = !!b.closest('.pkpl-nb'); TOP.xp = b.getAttribute('data-e'); TOP.all = false; if (M) { M.xp = TOP.xp; lit(); } var sc = scroller(); drawTop(); xbDraw(); var sh = $('#pkpl-top .pkpl-sheet'); if (sh) sh.scrollTop = 0; if (wide()) { var msc = moreScroller(); if (msc) msc.scrollTop = 0; } shape(); return; }   /* round 3: the switch is seen (back to the photo), credits stay */   /* Zale, Nov 22: switching here also switches the row and the map */
   }
   /* sideways swipe on the sheet steps to the next place (phone, tablet; a mouse drag on desktop) */
   (function swipe() {
