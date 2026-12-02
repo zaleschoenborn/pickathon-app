@@ -30,7 +30,7 @@ rank,act,first_year,magnitude_dec,clip_url,tags
 29,MJ Lenderman,2023,5.4,https://www.youtube.com/watch?v=ShrsOtNw52E,Indie rock|Country & Americana
 30,Marlon Williams,2017,5.4,https://www.youtube.com/watch?v=BVkhJWH3Uro,Country & Americana|Folk & songwriters
 31,Punch Brothers,2010,5.4,https://www.youtube.com/watch?v=-0UlRDMDjxM,Bluegrass & string band
-32,Shakey Graves,2013,5.3,https://www.youtube.com/watch?v=5BOaL2Qns5M,Country & Americana|Folk & songwriters
+32,Shakey Graves,2013,5.3,https://www.youtube.com/watch?v=T3k6mp85cj8,Country & Americana|Folk & songwriters
 33,Warpaint,2014,5.3,https://www.youtube.com/watch?v=j-6hVhnOWD0,Indie pop|Psychedelic & jams
 34,Angel Olsen,2014,5.1,https://www.youtube.com/watch?v=wRFJ1o7xQAw,Indie rock|Folk & songwriters
 35,Lucius,2019,5.1,https://www.youtube.com/watch?v=YSAAn68F8WQ,Indie pop|Electronic & experimental|Folk & songwriters
@@ -69,7 +69,7 @@ rank,act,first_year,magnitude_dec,clip_url,tags
 68,Cory Henry,2016,4.4,https://www.youtube.com/watch?v=K8ftFhxZ5hY,"Soul, funk & R&B|Jazz"
 69,Fruit Bats,2010,4.4,https://www.youtube.com/watch?v=UW7bzddzk6g,Folk & songwriters|Indie pop
 70,Futurebirds,2016,4.4,https://www.youtube.com/watch?v=rjmmJqkXLkg,Indie rock|Country & Americana|Psychedelic & jams
-71,Israel Nash,2015,4.4,https://www.youtube.com/watch?v=IBzyXnwdehg,Country & Americana|Indie rock|Psychedelic & jams
+71,Israel Nash,2015,4.4,https://www.youtube.com/watch?v=cLgl0dGpxKk,Country & Americana|Indie rock|Psychedelic & jams
 72,JD McPherson,2013,4.4,https://www.youtube.com/watch?v=r5CBB573uZ4,"Country & Americana|Soul, funk & R&B|Indie rock"
 73,Jamila Woods,2018,4.4,https://www.youtube.com/watch?v=NpEu76SXnCk,"Soul, funk & R&B"
 74,Joseph,2015,4.4,https://www.youtube.com/watch?v=HQMeoUkp0KA,Folk & songwriters|Indie pop
@@ -85,7 +85,7 @@ rank,act,first_year,magnitude_dec,clip_url,tags
 84,Automatic,2022,4.3,https://www.youtube.com/watch?v=w9nuxck3XpI,Punk & heavy|Electronic & experimental
 85,Bonny Light Horseman,2019,4.3,https://www.youtube.com/watch?v=earnR8SBDzw,Folk & songwriters|Country & Americana
 86,Hurray For The Riff Raff,2016,4.3,https://www.youtube.com/watch?v=651zc7BR5cs,Folk & songwriters|Country & Americana
-87,Jessica Pratt,2013,4.3,https://www.youtube.com/watch?v=ja53UBAzom8,Folk & songwriters
+87,Jessica Pratt,2013,4.3,https://www.youtube.com/watch?v=DUO2KExuQlU,Folk & songwriters
 88,LA LOM,2024,4.3,https://www.youtube.com/watch?v=LT_LFsBmiWg,Latin & global|Psychedelic & jams
 89,Shinyribs,2007,4.3,https://www.youtube.com/watch?v=H4Wib5rJaS4,"Country & Americana|Soul, funk & R&B"
 90,The Lone Bellow,2013,4.3,https://www.youtube.com/watch?v=38WNf31yqgY,Folk & songwriters|Country & Americana
@@ -118,76 +118,75 @@ rank,act,first_year,magnitude_dec,clip_url,tags
 117,Mereba,2019,4.0,https://www.youtube.com/watch?v=YfD7CG8-q4U,"Soul, funk & R&B|Folk & songwriters"
 118,Pokey LaFarge,2008,4.0,https://www.youtube.com/watch?v=yyiRewouPuw,"Country & Americana|Bluegrass & string band|Soul, funk & R&B"
 119,Pure Bathing Culture,2013,4.0,https://www.youtube.com/watch?v=HZF3Hl7YdP4,Indie pop|Electronic & experimental
-120,Say She She,2023,4.0,https://vimeo.com/858761233/59a71785ea,"Soul, funk & R&B|Electronic & experimental"
-121,The Altons,2023,4.0,https://www.youtube.com/watch?v=ps6hwBEevzE,"Soul, funk & R&B|Latin & global"
-122,The Brothers Comatose,2015,4.0,https://www.youtube.com/watch?v=SyoBQ8992c8,Bluegrass & string band|Country & Americana
-123,Wye Oak,2011,4.0,https://vimeo.com/28157072/eb9e9b09b2,Indie rock|Folk & songwriters
-124,YOB,2019,4.0,https://www.youtube.com/watch?v=dLg89G7J-h8,Punk & heavy|Psychedelic & jams
-125,denver,2012,4.0,https://www.youtube.com/watch?v=lFRvZ-EhL28,Country & Americana|Folk & songwriters
-126,A-WA,2017,3.9,https://www.youtube.com/watch?v=vPjs_7v-4y8,"Latin & global|Soul, funk & R&B"
-127,Anaïs Mitchell,2010,3.9,https://www.youtube.com/watch?v=EY_IbPbpdBY,Folk & songwriters
-128,Boulevards,2016,3.9,https://www.youtube.com/watch?v=FCnrNrKSscU,"Soul, funk & R&B"
-129,C.W. Stoneking,2009,3.9,https://www.youtube.com/watch?v=TiLcQJX0pEU,Blues|Folk & songwriters
-130,Charlie Parr,2011,3.9,https://www.youtube.com/watch?v=pqXJm_yrUCA,Blues|Bluegrass & string band
-131,Hiss Golden Messenger,2014,3.9,https://www.youtube.com/watch?v=5CEkoleE4X8,"Folk & songwriters|Soul, funk & R&B|Country & Americana"
-132,Mike and the Moonpies,2019,3.9,https://www.youtube.com/watch?v=gJ26Vm5-kpE,Country & Americana
-133,Overcoats,2018,3.9,https://www.youtube.com/watch?v=5ru8eSZgRdA,"Indie pop|Soul, funk & R&B|Electronic & experimental"
-134,Ron Artis II,2017,3.9,https://www.youtube.com/watch?v=XGFrMkuBwy8,"Soul, funk & R&B|Blues"
-135,Sallie Ford,2010,3.9,https://www.youtube.com/watch?v=wFtWYIYbKUg,"Indie rock|Blues|Soul, funk & R&B"
-136,79rs Gang,2022,3.8,https://www.youtube.com/watch?v=jr_Tqq6uncQ,"Soul, funk & R&B|Latin & global|Cajun, zydeco & brass"
-137,Black Belt Eagle Scout,2019,3.8,https://www.youtube.com/watch?v=aQPSybT-b3Q,Indie rock|Folk & songwriters
-138,Brownout Presents Brown Sabbath,2014,3.8,https://www.youtube.com/watch?v=r92O3HcRUW0,"Soul, funk & R&B"
-139,Cass McCombs,2012,3.8,https://www.youtube.com/watch?v=zYl79bComSk,Folk & songwriters|Indie rock
-140,Damien Jurado,2011,3.8,https://vimeo.com/34296783/19ed2a2240,Indie rock|Folk & songwriters|Psychedelic & jams
-141,Haram,2018,3.8,https://www.youtube.com/watch?v=SRhBhk_zf5k,Punk & heavy|Latin & global
-142,King Tuff,2013,3.8,https://www.youtube.com/watch?v=JAUgXUMPhuo,Punk & heavy|Indie rock|Psychedelic & jams
-143,Langhorne Slim,2007,3.8,https://www.youtube.com/watch?v=uNcw7dlVwuM,Folk & songwriters|Country & Americana
-144,Martha Scanlan,2006,3.8,https://www.youtube.com/watch?v=_XHZO9s1Hmk,Folk & songwriters|Country & Americana
-145,Megafaun,2010,3.8,https://www.youtube.com/watch?v=zQBdNNRXvY8,Country & Americana|Folk & songwriters|Indie rock
-146,Moon Duo,2016,3.8,https://www.youtube.com/watch?v=c_Z-PcTB7_o,Indie rock|Psychedelic & jams
-147,Riley Downing,2022,3.8,https://www.youtube.com/watch?v=KcRZr5TSbMU,Country & Americana|Folk & songwriters
-148,Soft Kill,2019,3.8,https://www.youtube.com/watch?v=idfkO3fG2gA,Punk & heavy|Indie rock
-149,The Cave Singers,2008,3.8,https://www.youtube.com/watch?v=PXz4w8Tcr40,Indie rock|Folk & songwriters
-150,The Dead Tongues,2018,3.8,https://www.youtube.com/watch?v=E-bzf131IzI,Indie rock|Folk & songwriters|Country & Americana
-151,The Deep Dark Woods,2009,3.8,https://www.youtube.com/watch?v=Xs1GSp7QtX0,Country & Americana|Folk & songwriters
-152,Town Mountain,2009,3.8,https://www.youtube.com/watch?v=PZJWvEdlMR8,Bluegrass & string band|Country & Americana
-153,Yasmin Williams,2022,3.8,https://vimeo.com/750098398/84d75c16a7,Bluegrass & string band
-154,Bella White,2022,3.7,https://www.youtube.com/watch?v=0NcsN-Z-LOo,Bluegrass & string band|Country & Americana
-155,Courtney Marie Andrews,2017,3.7,https://www.youtube.com/watch?v=SY997vHQf5A,Folk & songwriters|Country & Americana
-156,Della Mae,2014,3.7,https://www.youtube.com/watch?v=auIfRIzBomI,Bluegrass & string band|Country & Americana
-157,Ghost-Note,2017,3.7,https://www.youtube.com/watch?v=TBL_Ee_mfRQ,"Jazz|Soul, funk & R&B"
-158,Jay Som,2017,3.7,https://www.youtube.com/watch?v=YIrjutJVgc8,Indie pop
-159,Kassi Valazza,2022,3.7,https://www.youtube.com/watch?v=7QCoWiyXSmQ,Country & Americana|Folk & songwriters
-160,Liz Vice,2015,3.7,https://www.youtube.com/watch?v=xR8M3-NR7ac,"Soul, funk & R&B|Folk & songwriters"
-161,Meatbodies,2015,3.7,https://www.youtube.com/watch?v=xyvePzf3eFQ,Punk & heavy|Psychedelic & jams|Indie rock
-162,Son Little,2014,3.7,https://www.youtube.com/watch?v=zUbobl2BYLM,"Blues|Soul, funk & R&B|Indie rock"
-163,Water From Your Eyes,2024,3.7,https://www.youtube.com/watch?v=XUMRMyR72C8,Electronic & experimental|Indie pop
-164,Willie Watson,2014,3.7,https://www.youtube.com/watch?v=KkbisHcW2Ko,Bluegrass & string band|Folk & songwriters
-165,Bodega,2019,3.6,https://www.youtube.com/watch?v=qW6_A3CgsYE,Indie rock|Punk & heavy
-166,Cat Clyde,2023,3.6,https://vimeo.com/862212217/0e4e42ccdb,Folk & songwriters|Country & Americana|Blues
-167,Dori Freeman,2017,3.6,https://www.youtube.com/watch?v=3PQjYEDrX9w,Country & Americana|Folk & songwriters
-168,Frankie and the Witch Fingers,2022,3.6,https://www.youtube.com/watch?v=9Sb3Rz9xjrE,Indie rock|Psychedelic & jams|Punk & heavy
-169,Garrett T Capps,2019,3.6,https://www.youtube.com/watch?v=wz2nRmiHf6o,Country & Americana
-170,Glorietta,2018,3.6,https://www.youtube.com/watch?v=y8U0MMJlitQ,Indie rock|Country & Americana
-171,John Craigie,2018,3.6,https://www.youtube.com/watch?v=flf-ObYbD9g,Folk & songwriters|Country & Americana
-172,L'Rain,2022,3.6,https://www.youtube.com/watch?v=2Hl7VjGYr6E,"Indie pop|Psychedelic & jams|Soul, funk & R&B"
-173,M.A.K.U. Soundsystem,2017,3.6,https://www.youtube.com/watch?v=RxSy684DC7Y,Latin & global|Jazz|Psychedelic & jams
-174,Milo,2018,3.6,https://www.youtube.com/watch?v=OWtSYbARAtM,"Soul, funk & R&B"
-175,The Builders and The Butchers,2011,3.6,https://www.youtube.com/watch?v=nbOESZCNFes,Folk & songwriters|Country & Americana
-176,Vetiver,2009,3.6,https://vimeo.com/28069816/ca0d8c79f6,Folk & songwriters|Psychedelic & jams|Indie pop
-177,Woods,2014,3.6,https://www.youtube.com/watch?v=Pc8ycWqZsug,Folk & songwriters|Indie rock|Psychedelic & jams
-178,Young Jesus,2019,3.6,https://www.youtube.com/watch?v=UD7zHTjhpCk,Indie rock|Electronic & experimental
-179,Hannah Cohen,2025,3.5,https://www.youtube.com/watch?v=gbuuR0_l_4E,Indie pop|Folk & songwriters
-180,Malcolm Holcombe,2013,3.5,https://www.youtube.com/watch?v=7Ml7_hrMLEk,Country & Americana
-181,Margo Cilker,2022,3.5,https://www.youtube.com/watch?v=-HaTq_UMsVM,Country & Americana|Folk & songwriters
-182,Ratboys,2024,3.5,https://www.youtube.com/watch?v=A9ujuCEH5Dk,Indie rock|Country & Americana
-183,Sam Amidon,2015,3.5,https://www.youtube.com/watch?v=19Wm3S86fco,Folk & songwriters|Indie pop|Country & Americana
-184,Sonny & The Sunsets,2011,3.5,https://vimeo.com/28736779/5acab4091c,Indie rock
-185,Sunflower Bean,2017,3.5,https://www.youtube.com/watch?v=36WaC73vO_w,Indie rock|Psychedelic & jams|Punk & heavy
-186,Tennyson,2016,3.5,https://www.youtube.com/watch?v=eqwrY9Ld6O4,Electronic & experimental|Jazz
-187,Y La Bamba,2012,3.5,https://www.youtube.com/watch?v=IOXS0nIUW8I,Indie pop|Folk & songwriters|Latin & global
-188,Sunday Valley,2011,2.0,https://vimeo.com/28735540/ce45b0d17a,Country & Americana
-189,Cairo Gang,2016,0,https://www.youtube.com/watch?v=WyLvfDECWZc,
-190,Foxygen,2013,0,https://vimeo.com/69452216/9895b537db,Psychedelic & jams|Indie rock
-191,Mandolin Orange,2014,0.0,https://www.youtube.com/watch?v=n1fY-23ffl0,Folk & songwriters|Country & Americana
-192,Vieux Farka Toure,2013,0,https://www.youtube.com/watch?v=OyeioaTtrgA,
+120,The Altons,2023,4.0,https://www.youtube.com/watch?v=ps6hwBEevzE,"Soul, funk & R&B|Latin & global"
+121,The Brothers Comatose,2015,4.0,https://www.youtube.com/watch?v=SyoBQ8992c8,Bluegrass & string band|Country & Americana
+122,Wye Oak,2011,4.0,https://vimeo.com/28157072/eb9e9b09b2,Indie rock|Folk & songwriters
+123,YOB,2019,4.0,https://www.youtube.com/watch?v=dLg89G7J-h8,Punk & heavy|Psychedelic & jams
+124,denver,2012,4.0,https://www.youtube.com/watch?v=lFRvZ-EhL28,Country & Americana|Folk & songwriters
+125,A-WA,2017,3.9,https://www.youtube.com/watch?v=vPjs_7v-4y8,"Latin & global|Soul, funk & R&B"
+126,Anaïs Mitchell,2010,3.9,https://www.youtube.com/watch?v=EY_IbPbpdBY,Folk & songwriters
+127,Boulevards,2016,3.9,https://www.youtube.com/watch?v=FCnrNrKSscU,"Soul, funk & R&B"
+128,C.W. Stoneking,2009,3.9,https://www.youtube.com/watch?v=TiLcQJX0pEU,Blues|Folk & songwriters
+129,Charlie Parr,2011,3.9,https://www.youtube.com/watch?v=pqXJm_yrUCA,Blues|Bluegrass & string band
+130,Hiss Golden Messenger,2014,3.9,https://www.youtube.com/watch?v=5CEkoleE4X8,"Folk & songwriters|Soul, funk & R&B|Country & Americana"
+131,Mike and the Moonpies,2019,3.9,https://www.youtube.com/watch?v=gJ26Vm5-kpE,Country & Americana
+132,Overcoats,2018,3.9,https://www.youtube.com/watch?v=5ru8eSZgRdA,"Indie pop|Soul, funk & R&B|Electronic & experimental"
+133,Ron Artis II,2017,3.9,https://www.youtube.com/watch?v=XGFrMkuBwy8,"Soul, funk & R&B|Blues"
+134,Sallie Ford,2010,3.9,https://www.youtube.com/watch?v=wFtWYIYbKUg,"Indie rock|Blues|Soul, funk & R&B"
+135,79rs Gang,2022,3.8,https://www.youtube.com/watch?v=jr_Tqq6uncQ,"Soul, funk & R&B|Latin & global|Cajun, zydeco & brass"
+136,Black Belt Eagle Scout,2019,3.8,https://www.youtube.com/watch?v=aQPSybT-b3Q,Indie rock|Folk & songwriters
+137,Brownout Presents Brown Sabbath,2014,3.8,https://www.youtube.com/watch?v=r92O3HcRUW0,"Soul, funk & R&B"
+138,Cass McCombs,2012,3.8,https://www.youtube.com/watch?v=zYl79bComSk,Folk & songwriters|Indie rock
+139,Damien Jurado,2011,3.8,https://vimeo.com/34296783/19ed2a2240,Indie rock|Folk & songwriters|Psychedelic & jams
+140,Haram,2018,3.8,https://www.youtube.com/watch?v=SRhBhk_zf5k,Punk & heavy|Latin & global
+141,King Tuff,2013,3.8,https://www.youtube.com/watch?v=JAUgXUMPhuo,Punk & heavy|Indie rock|Psychedelic & jams
+142,Langhorne Slim,2007,3.8,https://www.youtube.com/watch?v=uNcw7dlVwuM,Folk & songwriters|Country & Americana
+143,Martha Scanlan,2006,3.8,https://www.youtube.com/watch?v=_XHZO9s1Hmk,Folk & songwriters|Country & Americana
+144,Megafaun,2010,3.8,https://www.youtube.com/watch?v=zQBdNNRXvY8,Country & Americana|Folk & songwriters|Indie rock
+145,Moon Duo,2016,3.8,https://www.youtube.com/watch?v=c_Z-PcTB7_o,Indie rock|Psychedelic & jams
+146,Riley Downing,2022,3.8,https://www.youtube.com/watch?v=KcRZr5TSbMU,Country & Americana|Folk & songwriters
+147,Soft Kill,2019,3.8,https://www.youtube.com/watch?v=idfkO3fG2gA,Punk & heavy|Indie rock
+148,The Cave Singers,2008,3.8,https://www.youtube.com/watch?v=PXz4w8Tcr40,Indie rock|Folk & songwriters
+149,The Dead Tongues,2018,3.8,https://www.youtube.com/watch?v=E-bzf131IzI,Indie rock|Folk & songwriters|Country & Americana
+150,The Deep Dark Woods,2009,3.8,https://www.youtube.com/watch?v=Xs1GSp7QtX0,Country & Americana|Folk & songwriters
+151,Town Mountain,2009,3.8,https://www.youtube.com/watch?v=PZJWvEdlMR8,Bluegrass & string band|Country & Americana
+152,Yasmin Williams,2022,3.8,https://vimeo.com/750098398/84d75c16a7,Bluegrass & string band
+153,Bella White,2022,3.7,https://www.youtube.com/watch?v=0NcsN-Z-LOo,Bluegrass & string band|Country & Americana
+154,Courtney Marie Andrews,2017,3.7,https://www.youtube.com/watch?v=SY997vHQf5A,Folk & songwriters|Country & Americana
+155,Della Mae,2014,3.7,https://www.youtube.com/watch?v=auIfRIzBomI,Bluegrass & string band|Country & Americana
+156,Ghost-Note,2017,3.7,https://www.youtube.com/watch?v=TBL_Ee_mfRQ,"Jazz|Soul, funk & R&B"
+157,Jay Som,2017,3.7,https://www.youtube.com/watch?v=YIrjutJVgc8,Indie pop
+158,Kassi Valazza,2022,3.7,https://www.youtube.com/watch?v=7QCoWiyXSmQ,Country & Americana|Folk & songwriters
+159,Liz Vice,2015,3.7,https://www.youtube.com/watch?v=xR8M3-NR7ac,"Soul, funk & R&B|Folk & songwriters"
+160,Meatbodies,2015,3.7,https://www.youtube.com/watch?v=xyvePzf3eFQ,Punk & heavy|Psychedelic & jams|Indie rock
+161,Son Little,2014,3.7,https://www.youtube.com/watch?v=zUbobl2BYLM,"Blues|Soul, funk & R&B|Indie rock"
+162,Water From Your Eyes,2024,3.7,https://www.youtube.com/watch?v=XUMRMyR72C8,Electronic & experimental|Indie pop
+163,Willie Watson,2014,3.7,https://www.youtube.com/watch?v=KkbisHcW2Ko,Bluegrass & string band|Folk & songwriters
+164,Bodega,2019,3.6,https://www.youtube.com/watch?v=qW6_A3CgsYE,Indie rock|Punk & heavy
+165,Cat Clyde,2023,3.6,https://vimeo.com/862212217/0e4e42ccdb,Folk & songwriters|Country & Americana|Blues
+166,Dori Freeman,2017,3.6,https://www.youtube.com/watch?v=3PQjYEDrX9w,Country & Americana|Folk & songwriters
+167,Frankie and the Witch Fingers,2022,3.6,https://www.youtube.com/watch?v=9Sb3Rz9xjrE,Indie rock|Psychedelic & jams|Punk & heavy
+168,Garrett T Capps,2019,3.6,https://www.youtube.com/watch?v=wz2nRmiHf6o,Country & Americana
+169,Glorietta,2018,3.6,https://www.youtube.com/watch?v=y8U0MMJlitQ,Indie rock|Country & Americana
+170,John Craigie,2018,3.6,https://www.youtube.com/watch?v=flf-ObYbD9g,Folk & songwriters|Country & Americana
+171,L'Rain,2022,3.6,https://www.youtube.com/watch?v=2Hl7VjGYr6E,"Indie pop|Psychedelic & jams|Soul, funk & R&B"
+172,M.A.K.U. Soundsystem,2017,3.6,https://www.youtube.com/watch?v=RxSy684DC7Y,Latin & global|Jazz|Psychedelic & jams
+173,Milo,2018,3.6,https://www.youtube.com/watch?v=OWtSYbARAtM,"Soul, funk & R&B"
+174,The Builders and The Butchers,2011,3.6,https://www.youtube.com/watch?v=nbOESZCNFes,Folk & songwriters|Country & Americana
+175,Vetiver,2009,3.6,https://vimeo.com/28069816/ca0d8c79f6,Folk & songwriters|Psychedelic & jams|Indie pop
+176,Woods,2014,3.6,https://www.youtube.com/watch?v=Pc8ycWqZsug,Folk & songwriters|Indie rock|Psychedelic & jams
+177,Young Jesus,2019,3.6,https://www.youtube.com/watch?v=UD7zHTjhpCk,Indie rock|Electronic & experimental
+178,Hannah Cohen,2025,3.5,https://www.youtube.com/watch?v=gbuuR0_l_4E,Indie pop|Folk & songwriters
+179,Malcolm Holcombe,2013,3.5,https://www.youtube.com/watch?v=7Ml7_hrMLEk,Country & Americana
+180,Margo Cilker,2022,3.5,https://www.youtube.com/watch?v=-HaTq_UMsVM,Country & Americana|Folk & songwriters
+181,Ratboys,2024,3.5,https://www.youtube.com/watch?v=A9ujuCEH5Dk,Indie rock|Country & Americana
+182,Sam Amidon,2015,3.5,https://www.youtube.com/watch?v=19Wm3S86fco,Folk & songwriters|Indie pop|Country & Americana
+183,Sonny & The Sunsets,2011,3.5,https://vimeo.com/28736779/5acab4091c,Indie rock
+184,Sunflower Bean,2017,3.5,https://www.youtube.com/watch?v=36WaC73vO_w,Indie rock|Psychedelic & jams|Punk & heavy
+185,Tennyson,2016,3.5,https://www.youtube.com/watch?v=eqwrY9Ld6O4,Electronic & experimental|Jazz
+186,Y La Bamba,2012,3.5,https://www.youtube.com/watch?v=IOXS0nIUW8I,Indie pop|Folk & songwriters|Latin & global
+187,Sunday Valley,2011,2.0,https://vimeo.com/28735540/ce45b0d17a,Country & Americana
+188,Cairo Gang,2016,0,https://www.youtube.com/watch?v=WyLvfDECWZc,
+189,Foxygen,2013,0,https://vimeo.com/69452216/9895b537db,Psychedelic & jams|Indie rock
+190,Mandolin Orange,2014,0.0,https://www.youtube.com/watch?v=n1fY-23ffl0,Folk & songwriters|Country & Americana
+191,Vieux Farka Toure,2013,0,https://www.youtube.com/watch?v=OyeioaTtrgA,

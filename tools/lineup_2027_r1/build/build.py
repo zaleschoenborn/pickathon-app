@@ -310,7 +310,7 @@ _LC = json.load(open(ROOT + 'ledger_clips.json', encoding='utf-8'))
 def _partner(o):  # r36 (Zale, Nov 22): our own clips first, then partners (KEXP, Live & Breathing, Slab, Edge ...)
     t = (o.get('tail') or '') + ' ' + (o.get('title') or '')
     return 1 if ('KEXP' in t or 'Live & Breathing' in t or 'Live and Breathing' in t) else 0
-_LC += [o for o in json.load(open(ROOT + 'ext/nm_series_clips.json', encoding='utf-8')) if o['url'] not in {x['url'].split('&')[0] for x in _LC}]   # Dec 2: Spoken, Laugh and Imagine pieces from the Video Ledger (by ART + year), single pieces of the series
+# Dec 2: nm_series_clips.json retired; Spoken, Laugh and Imagine now come straight from the Video Ledger's find index (ledger/make_ledger_clips_v2.py)
 _LC.sort(key=lambda o: (_partner(o), 0 if o['kind'] == 'song' else 1, 0 if 'youtu' in o['url'] else 1))
 _LY, _LA = {}, {}
 for _o in _LC:
