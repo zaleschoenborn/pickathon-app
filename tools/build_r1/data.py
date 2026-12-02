@@ -9,7 +9,23 @@ d = json.loads(open(P, encoding='utf-8').read())
 
 d['buildPage'] = {
   "_edit": "Build with Pickathon page (route build). Every word on the page is here; the deadline lines come from buildCopy, the builds from hoods (nx, by, pb, hr) and privateBuilds. {firms} is filled from the 2026 architecture credits; {year} from buildCopy.year.",
-  "hero": {"t": "What do you want Pickathon to build for you?", "x": "Leading architects design it. Thousands see it at Pickathon. Then it goes to work at your place, for years.", "im": "i/bhero-paddock-2025.jpg", "tour": "Tour the builds", "cta": "Start a project"},
+  "hero": {"k": "Build with Pickathon", "t": "Our stages don’t get torn down. They get given away.", "x": "Leading architects design them. Thousands live in them for one weekend. Then they go to work for schools, nonprofits and towns, for years.", "im": "i/bhero-paddock-2025.jpg", "tour": "Tour the builds", "cta": "Find your way in"},
+  "doors": {"k": "Three ways in", "t": "Every neighborhood takes three kinds of people.",
+    "items": [
+      {"id": "need", "k": "01 · Commission", "t": "We need something built", "x": "A stage, pavilion, classroom or gathering place for your business, school or group. It debuts at Pickathon, then moves to you.", "cta": "Tell us what you need", "im": "i/bcard-paddock.jpg", "chip": "Debuts here, then moves to you", "foot": "{year} proposals due Dec 15"},
+      {"id": "help", "k": "02 · Make", "t": "I want to help build", "x": "Architects, engineers, builders, makers, materials suppliers, students and volunteers. Design one, build one, or give the wood.", "cta": "Raise your hand", "im": "i/bcard-windmill.jpg", "chip": "AIA awards: Treeline Stage, Cherry Hill", "foot": "Hampton Lumber supplies the wood for every neighborhood."},
+      {"id": "back", "k": "03 · Back", "t": "I want to back a build", "x": "Put your name on a neighborhood, or give to Creative Neighborhoods so the next one can be built for a school or town.", "cta": "Start the conversation", "im": "i/bcard-market.jpg", "chip": "Creative Neighborhoods is a nonprofit", "foot": "Creative Neighborhoods is a 501(c)(3) nonprofit.", "gold": 1}],
+    "hello": {"t": "Not sure which door is yours?", "x": "Tell us who you are and what you are thinking. A person from Creative Neighborhoods writes back.", "cta": "Just say hello"}},
+  "ask": {
+    "_edit": "The one-screen sheet each door opens. Pick chips are optional; only name and email are required. Everything is sent to the Creative Neighborhoods Lead Capture Google Form (buildForm), with the door in the extra field.",
+    "need": {"k": "We need something built", "q": "What would you like built?", "door": "Wants something built", "o": [["stage", "A stage"], ["gather", "A gathering place"], ["class", "A classroom"], ["play", "A play space"], ["art", "An art piece"], ["other", "Something else"]]},
+    "help": {"k": "I want to help build", "q": "What do you do?", "door": "Wants to help build", "o": [["arch", "Architect or designer"], ["eng", "Engineer"], ["build", "Builder or contractor"], ["fab", "Maker or fabricator"], ["supply", "Materials supplier"], ["school", "Student or teacher"], ["vol", "Volunteer"]]},
+    "back": {"k": "I want to back a build", "q": "How would you like to help?", "door": "Wants to back a build", "o": [["sponsor", "Put our name on a neighborhood"], ["give", "Give to Creative Neighborhoods"], ["talk", "Not sure yet, let’s talk"]]},
+    "hello": {"k": "Just say hello", "q": "Tell us who you are.", "door": "Said hello"},
+    "pick": "Pick any (optional)", "name": "Your name", "email": "Email", "org": "Business, school or group (optional)", "note": "Anything else? (optional)",
+    "send": "Start the conversation", "need2": "Please add your name and email.", "badEmail": "Please check your email address.",
+    "done": "Thank you. We’ll be in touch.", "doneX": "A person from Creative Neighborhoods will write to {email}.", "doneB": "See the builds",
+    "test": "Test version: this form doesn’t send yet."},
   "cards": {"paddock": "i/bcard-paddock.jpg", "windmill": "i/bcard-windmill.jpg", "market": "i/bcard-market.jpg", "cherryhill": "i/bcard-cherryhill.jpg"},
   "went": {"k": "Where the builds went", "t": "Built for one weekend, then sent to work", "chips": [["hood", "Neighborhoods"], ["priv", "Private builds"]], "now": "Now", "more": "Read the build stories", "skip": "stays on the farm|no downstream|no physical build|^$"},
   "get": {"k": "What you get", "t": "Commission a build, get three things", "items": [
