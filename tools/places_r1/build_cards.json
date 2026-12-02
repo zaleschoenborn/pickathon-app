@@ -568,11 +568,15 @@
   "t": "The Orchard Lounge"
  },
  "courtyard": {
-  "cred": "Blackbird Public Arts",
+  "cred": "2026: Matt Thomas + Chris Cardoza, Blackbird Public Arts",
   "spread": "i/farm27/pho-0042796.webp",
-  "pq": "Water lilies",
+  "pq": "Habitats",
   "how": "Two big water lilies of layered lumber, with a DJ playing from inside one.",
   "credits": [
+   [
+    "Designed by",
+    "Matt Thomas & Chris Cardoza"
+   ],
    [
     "Built by",
     "Blackbird Public Arts"
@@ -598,7 +602,7 @@
     "50% 40%"
    ]
   ],
-  "next_short": "It is going to Blackbird Public Arts for construction education.",
+  "next_short": "Blackbird Public Arts reuses the lumber, then gives it to the Guild of Oregon Woodworkers' classes.",
   "line": "An open air plaza with a bar and DJs.",
   "good": "Good for a drink and a DJ outdoors."
  },
@@ -691,9 +695,23 @@
   "t": "The Wooded Path to the Refuge"
  },
  "southcamp": {
-  "line": "Car and RV camping.",
-  "good": "Good for bringing a car or RV.",
-  "t": "Car and RV Camping"
+  "line": "Car camping.",
+  "good": "Good for pulling in with your car.",
+  "t": "Car Camping",
+  "xp": {
+   "Camping": {
+    "line": "Car camping in the South Lot, by the gate",
+    "cards": [
+     {
+      "t": "Car Camp by the Gate",
+      "y": "2026",
+      "b": "Car camping in the South Lot, with the shuttle and ticketing right there.",
+      "i": "i/farm27/pho-0042061.webp",
+      "p": "28% 40%"
+     }
+    ]
+   }
+  }
  },
  "wildcamp": {
   "line": "Camping on the ridge.",
@@ -701,7 +719,21 @@
  },
  "willowcamp": {
   "line": "Van camping, with space to spread out.",
-  "good": "Good for van camping with space around you.",
-  "t": "Van Camping with Space"
+  "good": "Good for van camping with room around you.",
+  "t": "Van Camping",
+  "xp": {
+   "Camping": {
+    "line": "Van camping with room around you",
+    "cards": [
+     {
+      "t": "Sleep in Your Van",
+      "y": "2026",
+      "b": "Van camping at Willow Camp. Park once, then walk to the music.",
+      "i": "i/farm27/pho-0042043.webp",
+      "p": "60% 72%"
+     }
+    ]
+   }
+  }
  }
 }
