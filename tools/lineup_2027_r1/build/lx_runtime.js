@@ -19,7 +19,7 @@
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
     if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
-    if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); return s ? 'a/' + s : ''; }
+    if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
     return '';
   };
 
@@ -28,9 +28,11 @@
 
   function go(r, x) { if (window.__pkGo) window.__pkGo(r, x || {}); }
   function goScreen(id) { if (id === 'arc') go('lineup', { keepArch: true, arch: 'all' }); else if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) go('past', { y: id.slice(1) }); }
-  function openAct(sl, an) {
+  function openAct(sl, an, ay) {
     var k = IDX && (IDX.names[sl] ? sl : (IDX.names[String(sl).replace(/^the/, '')] ? String(sl).replace(/^the/, '') : '')); if (!k) return;
-    go('act', { n: IDX.names[k], y: (IDX.yr && IDX.yr[k]) || '' });   // the year it was built for, so the header and the page agree
+    /* r121 (Dec 2): open the visit the visitor came from: the link's own year, else the year page they are on */
+    var st = window.__pkSt, top = st && st.stack && st.stack[st.stack.length - 1], cy = top && top.r === 'past' ? String(top.y || '') : '';
+    go('act', { n: IDX.names[k], y: ay || cy || (IDX.yr && IDX.yr[k]) || '' });   // the year it was built for, so the header and the page agree
   }
   function back() {
     var st = window.__pkSt; if (st && st.stack && st.stack.length > 1) history.back(); else go('lineup', { keepArch: true, arch: 'all' });   /* Zale Nov 29: past years and artists live in the Archive */
@@ -48,7 +50,7 @@
     if (root._lxw) return; root._lxw = 1;   // the root lives as long as its host: wire it once, not on every redraw
     root.addEventListener('click', function (e) {
       var t = e.target;
-      var a = t.closest('[data-art]'); if (a) { e.preventDefault(); openAct(a.getAttribute('data-art'), a.getAttribute('data-an')); return; }
+      var a = t.closest('[data-art]'); if (a) { e.preventDefault(); openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }

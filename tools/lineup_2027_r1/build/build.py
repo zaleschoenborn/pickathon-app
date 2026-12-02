@@ -173,11 +173,24 @@ KLAB = {'disc': 'Discovery', 'leg': 'Legend', 'deep': 'Deep cut', 'none': ''}
 
 # r42 (Zale, Nov 22): the 15-tag Music list from Artist Classification (class table genre_tags / genre_primary; first tag = primary, "|" splits,
 # never split on commas). Each act has 1 to 3 tags; a picker matches ANY tag. Acts with no tag keep the old one-word genre.
-TAGS15 = ['Folk & songwriters', 'Country & Americana', 'Indie rock', 'Indie pop', 'Bluegrass & string band', 'Soul, funk & R&B', 'Psychedelic & jams',
-          'Electronic & experimental', 'Punk & heavy', 'Blues', 'Jazz', 'Hip-hop', 'African & global', 'Latin', 'Cajun, zydeco & brass']
+# r121 (Dec 2): Artist Classification renamed the 15 Music tags (v194+: 'Alt-country & Americana', 'Singer-songwriter', 'Soul, R&B & hip-hop' ...);
+# the fixed list here was stale, so acts with new tags lost their genre, their chips and "If you like" (258 of 1,110 pages). The list is now
+# READ from the class table: Music tags carried by 20+ rows, most first. Rows still on a retired tag map to its successor (listed for AC).
+_TOLD = {'Folk & songwriters': 'Singer-songwriter', 'Country & Americana': 'Alt-country & Americana', 'Bluegrass & string band': 'Bluegrass & old-time',
+         'Soul, funk & R&B': 'Soul, R&B & hip-hop', 'Hip-hop': 'Soul, R&B & hip-hop', 'Experimental & jams': 'Psychedelic & jams',
+         'Cajun & zydeco': 'Cajun, zydeco & brass', 'Brass & Mardi Gras': 'Cajun, zydeco & brass', 'Indie rock & pop': 'Indie rock',
+         'Electronic & dance': 'Electronic & experimental', 'African & global': 'Latin & global', 'Latin': 'Latin & global'}
+_tcnt = {}
+for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
+    if (_r.get('lineup') or 'Music') != 'Music': continue
+    for _t in (_r.get('genre_tags') or '').split('|'):
+        _t = _TOLD.get(_t.strip(), _t.strip())
+        if _t: _tcnt[_t] = _tcnt.get(_t, 0) + 1
+TAGS15 = [t for t, n in sorted(_tcnt.items(), key=lambda x: -x[1]) if n >= 20]
 _TG = {}
 for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
-    _t = [t for t in (_r.get('genre_tags') or '').split('|') if t in TAGS15]
+    _t = list(dict.fromkeys(_TOLD.get(t.strip(), t.strip()) for t in (_r.get('genre_tags') or '').split('|')))
+    _t = [t for t in _t if t in TAGS15]
     if not _t: continue
     for _nm in (_r.get('act'), _r.get('lineup_act')):
         if _nm: _TG.setdefault(_aslug(_nm), _t)
@@ -903,6 +916,17 @@ for _f in sorted(_gl0.glob(ROOT + 'stories/stories_changes_returns_*.csv')):
 for _f in sorted(_gl0.glob(ROOT + 'reels/artist_reel_*.csv')):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
         if (_r.get('artist_reel_line') or '').strip(): _ARL[(_k0(_r['act']), str(_r['year']))] = _r['artist_reel_line'].strip()
+# r121 (Zale Dec 2: "check you have the latest copy"): Copy Review's card lines (card_lines_<year>_*_draftN.csv: archive_line, year_line,
+# artist_line), highest draft per year, are newer than artist_reel_*; their artist_line wins on the artist photo.
+_CLF = {}
+for _f in _gl0.glob(ROOT + 'stories/card_lines_*.csv'):
+    _m = __import__('re').search(r'card_lines_(\d{4})_.*draft(\d+)', os.path.basename(_f))
+    if _m and int(_m.group(2)) >= _CLF.get(_m.group(1), (0, ''))[0]: _CLF[_m.group(1)] = (int(_m.group(2)), _f)
+_NCL = 0
+for _y, (_dn, _f) in sorted(_CLF.items()):
+    for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
+        if (_r.get('artist_line') or '').strip(): _ARL[(_k0(_r['act']), str(_r['year']))] = _r['artist_line'].strip(); _NCL += 1
+print('card lines: %d artist lines from %d year files' % (_NCL, len(_CLF)))
 print('reel lines: %d year-reel, %d artist-reel' % (len(_YRL), len(_ARL)))
 def _rline(n, y, k):  # r50: the reel frame carries Copy Review's three-line card line (then -> now) when one exists
     sl_ = ''.join(c for c in _ud.normalize('NFD', n.lower()) if c.isalnum() and ord(c) < 128)
