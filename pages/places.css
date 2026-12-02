@@ -1844,3 +1844,21 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-sjt b{font:400 22px/1.05 "Pickathon 2014",system-ui,sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-sjb{min-width:44px;justify-content:center;padding:0!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-sjh{margin-top:12px!important}
+
+/* Dec 2: Design Studio's sentence filter (filter_sentence_dec2_draft1) */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gsq{font:400 17px/1.5 system-ui,sans-serif!important;color:#F2EDE3!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gw{min-height:44px!important;margin:2px 0;padding:0 6px 0 8px!important;border:0!important;border-radius:4px!important;background:rgba(242,237,227,.10)!important;color:#F2EDE3!important;font:700 17px system-ui,sans-serif!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gw svg{stroke:#F2EDE3!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gw.open{background:rgba(242,237,227,.18)!important;color:#F2EDE3!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gw.open svg{stroke:#F2EDE3!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gpk{display:flex!important;flex-wrap:wrap;gap:8px;max-height:60vh;overflow-y:auto;padding:12px!important;grid-template-columns:none!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(239,230,210,.25);background:#1F1A1C;color:#F2EDE3;font:700 14px system-ui,sans-serif;cursor:pointer}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc img{width:24px;height:24px;border-radius:50%}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc small{font-weight:500;color:#B9B3A6}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc.on{background:#E3B94F;border-color:#E3B94F;color:#15110F}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc.on small{color:#3A2E12}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fc.dim{opacity:.4;cursor:default}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fcf{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fclr{min-height:44px;border:0;background:none;color:#F2CF62;font:700 14px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fdone{min-height:44px!important;padding:0 22px!important}
