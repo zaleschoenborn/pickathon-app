@@ -1175,12 +1175,14 @@ def _rorder(f):  # r103: oldest batch first so a newer file always wins; single-
         if t in b: return (i + 1, 0, 0, b)
     return (0, 0, 0, b)
 _NCHG = 0
+_JKEYS = set()  # r121: act-years with a journey story; the old Nov 24 mock no longer overrides them
 for _f in sorted([x for x in _gl.glob(ROOT + 'stories/stories_changes_*.csv') if '_v3_' not in x], key=_rorder):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
         if not _r.get('story'): continue
         _k = (_slug(_r['act']), str(_r['year']))
         _base = dict(_STORIES.get(_k) or {'year': _r['year'], 'act': _r['act'], 'sets': '', 'line': ''})
         _base.update(intro=_r.get('intro') or _base.get('intro', ''), story=_r['story']); _STORIES[_k] = _base; _NCHG += 1
+        if 'journey' in os.path.basename(_f): _JKEYS.add(_k)
 # r104 (Zale Nov 24 13:47, copy_review-106): the artist photo carries Copy Review's longer hero line (115 to 140 characters); files hero_line_<year>_*.csv
 # (year, act, hero_line), newest draft of a year wins; a year with no file, or a blank row, falls back to the intro / card line below
 _HERO = {}
@@ -1203,6 +1205,7 @@ for _mf in _gl.glob(ROOT + 'mock_copy/*_versions_draft*.md'):
         _mi = _re.search(r'Intro:\s*(.+)', _blk); _ms = _re.search(r'Story:\s*(.+)', _blk, _re.S)
         if not (_mi and _ms): continue
         _k = (_slug(_ma), _yy)
+        if _k in _JKEYS: continue
         _base = dict(_STORIES.get(_k) or {'year': _yy, 'act': _ma, 'sets': '', 'line': ''})
         _base.update(intro=_mi.group(1).strip(), story=_ms.group(1).strip()); _STORIES[_k] = _base
 def _salt(s):  # r84: loose key so 'The Black Lillies' / 'Black Lillies', '&' / 'and', 'ft.' billings meet
@@ -1285,14 +1288,34 @@ def _lli(r, hide):
     pk = r['kind'] == 'pickathon'
     lab = ('Pickathon ' + r['date_point'][:4]) if (pk and r['label'].strip() == 'Pickathon') else (('Pickathon: ' if pk else '') + r['label'].strip())
     return '<li%s%s><b>%s</b>%s</li>' % (' class="pk"' if pk else '', ' hidden' if hide else '', E(_lfmt(r)), E(lab))
-def _liner_lists(name, yr):
+# r121 (Zale, Dec 2; panel split 2-2: notes that repeat the paragraph read as a resume, notes with new facts are wanted): a point whose
+# label the story already says waits behind "Whole career"; only points that add something show on the rail.
+_LSTOP = set('with from their that this into after first last best year years album albums record song songs plays wins nomination for the and its his her they them'.split())
+def _ltok(t):
+    t = _re.sub(r"[\u2019']s\b", '', t.lower())
+    return {(w[:-1] if len(w) > 4 and w.endswith('s') and not w.endswith('ss') else w) for w in _re.findall(r"[a-z0-9]+", t) if (len(w) >= 4 or w.isdigit()) and w not in _LSTOP}
+def _lrepeat(r, stok):
+    if r['kind'] == 'pickathon': return False
+    lt = _ltok(r['label'])
+    if not lt: return False
+    return len(lt & stok) / len(lt) >= 0.5
+def _liner_lists(name, yr, story=''):
     pts = sorted(_LINER.get(_slug(name), []), key=_lkey)
     vi = next((i for i, r in enumerate(pts) if r['kind'] == 'pickathon' and r['date_point'][:4] == str(yr)), None)
     if vi is None or len(pts) < 2: return '', ''
+    stok = _ltok(story)
     bf, af = pts[:vi], pts[vi + 1:]
-    b = ''.join(_lli(r, i < len(bf) - 3) for i, r in enumerate(bf))
-    a = ''.join(_lli(r, i >= 3) for i, r in enumerate(af))
-    more = len(bf) > 3 or len(af) > 3
+    def _show(lst, near_end):
+        sh, k = [], 0
+        seq = list(reversed(lst)) if near_end else lst
+        for r in seq:
+            ok = k < 3 and not _lrepeat(r, stok)
+            k += ok; sh.append(not ok)
+        return list(reversed(sh)) if near_end else sh
+    hb, ha = _show(bf, True), _show(af, False)
+    b = ''.join(_lli(r, h) for r, h in zip(bf, hb))
+    a = ''.join(_lli(r, h) for r, h in zip(af, ha))
+    more = any(hb) or any(ha)
     return (('<ol class="rl">%s</ol>' % b) if b else ''), (('<ol class="rl">%s</ol>' % a) if a else '') + ('<button type="button" class="rlx">Whole career</button>' if more else '')
 def _timeline(story, yr, sets, name=''):
     """r88 (Zale, Nov 24 07:46): the story runs down a thin line; where it reaches Pickathon a gold marker holds that year's sets as
@@ -1311,7 +1334,7 @@ def _timeline(story, yr, sets, name=''):
     # r101 (Zale, Nov 24 12:53): each set on its own line, a bold day and time, the place after it
     node = '<div class="tl-pk"><span class="tl-dot" aria-hidden="true"></span><p class="tl-y">Pickathon %s</p>%s</div>' % (
         yr, ('<ul class="tl-s">%s</ul>' % ''.join(chips)) if chips else '')
-    _lb, _la = _liner_lists(name, yr) if name else ('', '')
+    _lb, _la = _liner_lists(name, yr, story) if name else ('', '')
     out, placed = [], False
     for p in paras:
         ss = _sents(p)

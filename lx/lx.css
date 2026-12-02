@@ -1416,6 +1416,7 @@ a.hd-yr{text-decoration:none}
 .liner.tl .rl li::before{content:"";position:absolute;left:-23px;top:5px;width:9px;height:9px;margin-left:-5.5px;border-radius:50%;background:var(--bg,#2a2526);border:2px solid rgba(255,255,255,.55)}
 .liner.tl .rl li b{font-weight:700;color:var(--cream);margin-right:.45em;letter-spacing:.02em}
 .liner.tl .rl li.pk,.liner.tl .rl li.pk b{color:var(--acc,#D6B54A)}.liner.tl .rl li.pk::before{background:var(--acc,#D6B54A);border-color:var(--acc,#D6B54A)}
+.liner.tl .rl:not(:has(li:not([hidden]))){display:none}
 .liner.tl .rl li[hidden]{display:none}
 .liner.tl .rlx{display:inline-block;min-height:44px;margin:-8px 0 6px;padding:0;background:none;border:0;color:var(--gold,#D6B54A);font:700 12px/44px var(--text);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
