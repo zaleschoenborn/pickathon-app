@@ -309,6 +309,7 @@ _LC = json.load(open(ROOT + 'ledger_clips.json', encoding='utf-8'))
 def _partner(o):  # r36 (Zale, Nov 22): our own clips first, then partners (KEXP, Live & Breathing, Slab, Edge ...)
     t = (o.get('tail') or '') + ' ' + (o.get('title') or '')
     return 1 if ('KEXP' in t or 'Live & Breathing' in t or 'Live and Breathing' in t) else 0
+_LC += [o for o in json.load(open(ROOT + 'ext/nm_series_clips.json', encoding='utf-8')) if o['url'] not in {x['url'].split('&')[0] for x in _LC}]   # Dec 2: Spoken, Laugh and Imagine pieces from the Video Ledger (by ART + year), single pieces of the series
 _LC.sort(key=lambda o: (_partner(o), 0 if o['kind'] == 'song' else 1, 0 if 'youtu' in o['url'] else 1))
 _LY, _LA = {}, {}
 for _o in _LC:
@@ -1456,11 +1457,11 @@ def art_page(slug, ap, pid=None):
     # r121 (Zale Dec 2, panel 4/4 keep the reel): a curated frame list per act-year (ext/reel/artist_reel_frames_draft<N>.csv, picked from the
     # photo catalog, same year) goes first, up to seven frames; a frame may carry its own clip (a session), which the ring then plays
     _man = _RFRAMES.get((_slug(name), yr)) or _RFRAMES.get(('the' + _slug(name), yr)) or _RFRAMES.get((_re.sub('^the', '', _slug(name)), yr)) or []
-    if len(_man) >= 2: _cand = [(m_[0], m_[1], m_[2]) for m_ in _man]
+    if len(_man) >= 2 or (len(_man) == 1 and _man[0][0].startswith("ext/reel/nm_")): _cand = [(m_[0], m_[1], m_[2]) for m_ in _man]
     _FCLIP = {m_[0]: m_[3] for m_ in _man if m_[3]}
     for _pass in (0, 1):  # first one photo per stage, then fill
         for c_ in _cand:
-            if c_[0] in _seen or len(_fr) >= (7 if len(_man) >= 2 else 5): continue
+            if c_[0] in _seen or len(_fr) >= (7 if len(_man) >= 1 else 5): continue
             if _pass == 0 and c_[2] and c_[2] in _sts and len(_fr) > 0: continue
             _seen.add(c_[0]); _sts.add(c_[2]); _fr.append(c_)
     _ksy = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(name, name).lower()) if ch.isalnum())
@@ -1690,7 +1691,7 @@ _OWN = {'altngn': 'altngn', 'anasmitchell': 'anasmitchell', 'billywoods': 'billy
 # Nov 21 (Zale): every Music act on a year's lineup gets a page; acts with no story yet get the lineup-facts page
 for _yy, _lst in d['yearBill'].items():
     for _x in _lst:
-        if _x.get('c'): continue
+        if _x.get('c') and _x['c'].split(' \u00b7 ')[0] not in ('Comedy', 'Literary', 'Family'): continue   # Dec 2 (Zale): Comedy, Literary and Family acts get pages too
         _sx = _slug(_x['n']); _tx = _ALIAS.get(_sx, _sx)
         if _tx in d['actPages'] or (_tx.startswith('the') and _tx[3:] in d['actPages']) or _tx in _OWN: continue
         if _tx == _sx: _OWN[_tx] = _tx
