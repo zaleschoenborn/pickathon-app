@@ -1656,3 +1656,15 @@ html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-bn em{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbj h3{font-size:15px!important;letter-spacing:.06em;color:rgba(242,237,227,.9)}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-ck{display:flex!important;align-items:center;column-gap:7px!important}
+
+/* panel round 8 (Dec 2): long credit cells run the full width; the year rail fades at its right edge so a cut card reads as scrollable */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbcr div.w{grid-column:1/-1}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbcr div.w dd{font-size:14px;line-height:19px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nby{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbt b span{font-size:15px}
+
+/* the sale line above the Tickets button (Zale, Dec 2) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-tixs{margin:0 0 8px;text-align:center;font:600 13px/1.25 'Bricolage Grotesque',system-ui,sans-serif;color:rgba(242,237,227,.9)}
+/* hero dots a little brighter so the swipe is easy to find (panel, Dec 2) */
+html body #root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-dots i{opacity:1!important;background:rgba(242,237,227,.7)!important;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+html body #root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-dots [aria-current] i{background:#F2EDE3!important}

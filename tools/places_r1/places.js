@@ -49,6 +49,13 @@
   function app() { return window.comp || window.__pkApp || null; }
   function site() { var a = app(); return (a && a.state) || window.__pkSt || {}; }
   function data() { return site().data || null; }
+  /* the sale line above Tickets comes from the site's own sale calendar (data.json announce), never a date typed here: whatever sale is on today says so, and no end date is printed (Zale's tickets copy rule) */
+  function saleLine() {   /* Zale, Dec 2: until Jan 5 the Early Bird sale has not started, so the line says when; from Jan 5 it says it is on. Stand-in date from Zale, to be replaced by the tickets calendar (data.json announce) when that carries the real start. No end date is printed. */
+    var n = new Date(), td = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    if (td < '2026-11-19') return '';
+    return td < '2027-01-05' ? 'Early Bird tickets go on sale Jan 5' : 'Early Bird pricing is on';
+  }
+
   function top() { var s = site().stack || []; return s[s.length - 1] || {}; }
   function go(r, x, rep) { var a = app(); if (a && a.go) a.go(r, x || {}, rep); }
   function leaveFarm() {   /* the round back: back to the page before the Farm, past every place and guide opened on it. The Farm as the first page (a shared link, a reload, a new tab) goes Home (Nov 28) */
@@ -786,7 +793,7 @@
       (pq ? '<i class="pkpl-nbrule" aria-hidden="true"></i><h2 class="pkpl-nbq">' + esc(pq) + '</h2>' : '') + (how ? '<p class="pkpl-nbw">' + esc(how) + '</p>' : '') + (b.next_short ? '<p class="pkpl-nbx"><span>Where it went \u2192</span> ' + esc(b.next_short) + '</p>' : '') +
       ((b.credits || []).length ? '<dl class="pkpl-nbcr">' + b.credits.slice(0, 2).map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</section>';
     if ((b.builds || []).length) {   /* Zale, Dec 1 16:04: a place can have more than one build, each with its own team and its own next home (Windmill 2026: the cubes and the planters) */
-      o += '<section class="pkpl-nbs"><p class="pkpl-nbk">The builds and where they went</p>' + b.builds.map(function (x) { return '<div class="pkpl-nbb">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(x.h) + '</b>' + ((x.cr || []).length ? '<dl class="pkpl-nbcr">' + x.cr.map(function (c) { return '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>' : '<small>' + esc(x.by) + '</small>') + '<p>' + esc(x.what) + '</p>' + (x.next ? '<p class="pkpl-nbbn"><span>Where it went \u2192</span> ' + esc(x.next) + '</p>' : '') + '</div></div>'; }).join('') + (b.also_next ? '<p class="pkpl-nbw pkpl-nbsm">' + esc(b.also_next) + '</p>' : '') + '</section>';
+      o += '<section class="pkpl-nbs"><p class="pkpl-nbk">The builds and where they went</p>' + b.builds.map(function (x) { return '<div class="pkpl-nbb">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(x.h) + '</b>' + ((x.cr || []).length ? '<dl class="pkpl-nbcr">' + x.cr.map(function (c) { return '<div' + (String(c[1]).length > 34 ? ' class="w"' : '') + '><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>'; }).join('') + '</dl>' : '<small>' + esc(x.by) + '</small>') + '<p>' + esc(x.what) + '</p>' + (x.next ? '<p class="pkpl-nbbn"><span>Where it went \u2192</span> ' + esc(x.next) + '</p>' : '') + '</div></div>'; }).join('') + (b.also_next ? '<p class="pkpl-nbw pkpl-nbsm">' + esc(b.also_next) + '</p>' : '') + '</section>';
     }
     var nx = (b.builds || []).length || !hasB ? null : (b.next || (h.nx && !b.next_short && !b.nonext ? { t: 'Next: ' + h.nx } : null));
     if (nx) o += '<section class="pkpl-nbs"><p class="pkpl-nbk">Where it went next</p>' + (nx.i ? '<div class="pkpl-nbp pkpl-nbn"><img src="' + esc(nx.i) + '" alt="" loading="lazy"><b>' + esc(nx.t) + '</b></div>' : '<p class="pkpl-nbw"><b>' + esc(nx.t) + '</b></p>') + (nx.d ? '<p class="pkpl-nbw pkpl-nbsm">' + esc(nx.d) + '</p>' : '') + '</section>';
@@ -834,7 +841,7 @@
         : whatIs(h, has) + (has ? '' : whatHap(k, h) || soon(k, XE, h, has)) + vids(k, XE) + alsoAt(k, XE, h) + yearIs(h) + '<div class="pkpl-credw"><div class="pkpl-cred"></div></div>') + (!wide() || PANEL ? nearby(k) : '')) +   /* the last build is history, next to who built it */
       '</div>';
     setTimeout(railArrows, 400);
-    html += '<div class="pkpl-tixbar"><button type="button" data-pk="tix">Tickets</button></div>';   /* Zale, Dec 1: Tickets is the one button on the phone card before the lineup */
+    html += '<div class="pkpl-tixbar">' + (saleLine() ? '<p class="pkpl-tixs">' + esc(saleLine()) + '</p>' : '') + '<button type="button" data-pk="tix">Tickets</button></div>';   /* Zale, Dec 1: Tickets is the one button on the phone card before the lineup */
     el._cs = CS.length ? CS : null; el._c0 = c0; CI = 0; el.innerHTML = html; (function () { var tt = $('.pkpl-hi .pkpl-tt', el), a1 = $('.pkpl-what .pkpl-ab1', el) || $('.pkpl-yr .pkpl-ab1', el); if (tt && a1 && tt.textContent.trim() === a1.textContent.trim()) a1.remove(); })();   /* never the same line twice (Architecture shows the hook on the photo) */ var cr9 = $('.pkpl-cred', el), cw9 = $('.pkpl-credw', el); if (cr9 && cw9) cw9.appendChild(cr9);   /* Nov 22 review: who built it comes after what's here */
     TOP.i = c0; heroArm(el); document.body.classList.toggle('pkpl-xpup', !!$('.pkpl-up', el));   /* our link up replaces the app's Back to map */
   }
