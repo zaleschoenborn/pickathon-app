@@ -16,21 +16,26 @@
   "soonLine": "{What} at {place}, Thursday to Sunday, August 5 to 8. The full schedule comes with the 2027 lineup.",
   "vidHead": "Then and now",
   "vidMore": "Their stories:",
-  "cnLine": "Most of each neighborhood is built new each summer by architects, builders and students, and much of it moves on to community projects after the festival."
+  "cnLine": "Most of each neighborhood is built new each summer by architects, builders and students, and much of it moves on to community projects after the festival.",
+  "farmKick": "The Farm · Aug 5 to 8, 2027",
+  "farmHead": "Built by hand, and new every summer.",
+  "farmLine": "Each neighborhood keeps its own hours and its own mood. Start with what you love, or just wander.",
+  "subStage": "Where the bands play, each stage its own sound.",
+  "themeClosing": "Many of these builds go on to a second life in the community."
  },
  "XPD": {
-  "Architecture": "Wander stages, bars and hideouts built by hand, and find your own favorite corner.",
-  "Music": "Over 60 bands in nine neighborhoods, kept small so you're up close.",
-  "DJs": "Dance under the trees until the stars come out, and long after.",
-  "Family": "Bring the kids. They get a camp of their own in the woods, and 12 and under get in free.",
+  "Architecture": "Every neighborhood is built by hand, and many are new each summer.",
+  "Music": "New bands you have not heard yet, played in the woods, a short walk apart.",
+  "DJs": "After dark the DJs take over and the Windmill glows.",
+  "Family": "A festival of their own: a stage, forts and a Sunday puppet parade.",
   "Comedy": "Laugh with touring comics in a room small enough to heckle back.",
   "Literary": "Slow down and hear stories and poems read aloud under the trees.",
-  "Wellness": "Start your day with yoga or a forest hike, then find a quiet place to rest.",
-  "Food": "Eat your way through local kitchens, or sit down at a long table by the creek.",
+  "Wellness": "Yoga in a barn in the morning, a sound bath at the Refuge, a cedar shower after.",
+  "Food": "Northwest kitchens by day, a chef and an artist cooking by the creek on Curation nights.",
   "Craft": "Browse the makers' booths and take home something made by hand.",
   "Drinks": "Grab a local beer, a cocktail or a coffee, never far from the next set.",
-  "Art": "Stumble on art that glows after dark, and watch murals take shape.",
-  "Camping": "Sleep under giant firs, or in your own rig, and walk to the music."
+  "Art": "Every neighborhood is built by hand, and many are new each summer.",
+  "Camping": "Unzip the tent under giant ferns, with the music a short walk away."
  },
  "XPB": {
   "Music": {
@@ -155,5 +160,11 @@
   "family": "Kids get their own festival in the woods, all weekend.",
   "camping": "Camping comes with 3-day and 4-day weekend tickets.",
   "lineupSoon": "Announced in January."
+ },
+ "XPF": {
+  "Family": "Kids 12 and under are free.",
+  "Architecture": "Built by architects, students, builders and neighbors.",
+  "Art": "Built by architects, students, builders and neighbors.",
+  "Food": "Curation dinners need their own ticket."
  }
 }
