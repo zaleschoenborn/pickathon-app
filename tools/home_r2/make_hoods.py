@@ -11,7 +11,8 @@ SKIP = {'r35-coyote-3.jpg', 'i/r3-hood-southcamp.jpg'}   # a child up front (lea
 LEAD = {'southcamp': 'i/r3b-hood-southcamp-2.jpg'}   # Gate 1 fix 6: adults at their cars and tents leads South Camp
 s = open(os.path.join(ROOT, 'farmmap/index.html'), encoding='utf-8').read(); i = s.find('const D=') + 8
 M, _ = json.JSONDecoder().raw_decode(s[i:])
-out = {'size': M['size'], 'shapes': {k: v['d'] for k, v in M['shapes'].items()}, 'pts': {h['id']: h['p'] for h in M['hoods']}, 'prev': {}}
+out = {'size': M['size'], 'shapes': {k: v['d'] for k, v in M['shapes'].items()}
+out['shapes'].update(json.load(open(os.path.join(ROOT, 'tools/places_r1/shape_fixes.json'), encoding='utf-8')))   # outline fixes made after the map was drawn (Zale Dec 2: Wild Camp's outline follows the Back 40 Loop trail around the NW corner); kept here so a regeneration does not undo them, 'pts': {h['id']: h['p'] for h in M['hoods']}, 'prev': {}}
 rows = [r for r in csv.DictReader(open(PICKS, encoding='utf-8')) if r['slot'].startswith('preview.')]
 for r in sorted(rows, key=lambda r: (r['slot'].split('.')[1], int(r['slot'].split('.')[2]))):
     h = r['slot'].split('.')[1]; f = r['new_file'].strip()
