@@ -1874,3 +1874,10 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lut{height:auto!important;aspect-ratio:4/5}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lub{width:248px!important;height:auto!important;aspect-ratio:4/5}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lut:after{height:58%!important}
+
+/* Dec 2 (Zale): one standard tile on the Farm: 4:5, two across, for places, lineup and kinds; the big shelf only for a ranked "Begin here" */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ggc{height:auto!important;min-height:0!important;aspect-ratio:4/5}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt:first-child{grid-column:auto!important;height:auto!important;aspect-ratio:4/5}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt:first-child b{font-size:19px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt0{aspect-ratio:auto!important;min-height:76px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lut{aspect-ratio:4/5}
