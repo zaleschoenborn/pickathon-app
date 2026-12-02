@@ -7,10 +7,10 @@
   "a": "Join the 2027 build crew"
  },
  "windmill": {
-  "cred": "2026: Waechter Architecture · Sabin CDC",
+  "cred": "2026: Waechter Architecture · Sabin CDC kit of parts",
   "spread": "i/farm27/pho-0041428.webp",
-  "pq": "Two teams, one neighborhood: the cubes and the kit of parts",
-  "how": "Two collaborative teams built Windmill side by side, and each build went on to a new home.",
+  "pq": "Two teams built Windmill: North and South",
+  "how": "Each side had its own team, and each build went on to a new home.",
   "join": "i/farm27/pho-0042445.webp",
   "years": [
    [
@@ -39,6 +39,13 @@
     "line": "Late-night DJ sets on the hillside, under lit booths and firs.",
     "cards": [
      {
+      "t": "Wayward Girls Soul Club",
+      "y": "2026",
+      "b": "A DJ in a lit cube after dark, the courtyard dancing around it.",
+      "i": "i/farm27/pho-0048439.webp",
+      "p": "50% 45%"
+     },
+     {
       "t": "After Dark on the Hill",
       "y": "2026",
       "b": "DJs spun late under the lit booths and the firs, and one night the frogs came out to dance.",
@@ -57,21 +64,20 @@
   },
   "builds": [
    {
-    "h": "The cubes",
-    "by": "Waechter Architecture",
-    "what": "Forest rooms, a gateway and a DJ stage, all from one repeating module.",
-    "next": "The DJ structures went to Menucha Retreat.",
-    "i": "i/farm27/pho-0041416.webp"
+    "h": "Windmill North · the stage and the kit of parts",
+    "by": "Sabin CDC kit of parts, after artist Isaka Shamsud-Din",
+    "what": "Planter components became the main stage, glowing at night, plus the vendor booths, the bar and the gateway to the campground.",
+    "next": "Picnic tables, share libraries, a greenhouse and planter boxes for 17 Sabin CDC affordable-housing properties. The vendor booths went to Waterside Renewal Foundation.",
+    "i": "i/farm27/pho-0041388.webp"
    },
    {
-    "h": "The planters and furniture",
-    "by": "Sabin CDC, after artist Isaka Shamsud-Din",
-    "what": "A kit of parts that became the booths, the bar, the seats and planters.",
-    "next": "Picnic tables, share libraries, a greenhouse and planter boxes for 17 Sabin CDC affordable-housing properties.",
-    "i": "i/farm27/pho-0041429.webp"
+    "h": "Windmill South · the cubes",
+    "by": "Waechter Architecture",
+    "what": "Four DJ cubes around a courtyard where people danced, a lit walk-through toward the Paddock, and a little observatory cube.",
+    "next": "The DJ structures went to Menucha Retreat.",
+    "i": "i/farm27/pho-0041416.webp"
    }
-  ],
-  "also_next": "Vendor booths: Waterside Renewal Foundation."
+  ]
  },
  "refuge": {
   "cred": "2026: Peter Mangano + Duke Stebbins",
@@ -114,6 +120,102 @@
     "2022",
     "",
     "i/farm27/pho-0014878.webp"
+   ]
+  ]
+ },
+ "woods": {
+  "cred": "Built by Mark Lakeman and the Branch Crew",
+  "spread": "i/farm27/pho-0041452.webp",
+  "pq": "Woven from the forest it stands in",
+  "how": "Mark Lakeman and the Branch Crew build the Woods from the forest around it: fallen fir, maple, cedar and vine maple, gathered with permaculture practice. It grows for about seven years, then is taken down and reborn; 2026 was this cycle’s full flower.",
+  "credits": [
+   [
+    "Lead builder",
+    "Mark Lakeman"
+   ],
+   [
+    "Built with",
+    "The Branch Crew"
+   ]
+  ],
+  "next": {
+   "t": "Back to the forest",
+   "d": "It stays on the farm. Each winter’s downed wood becomes next summer’s stage."
+  },
+  "join": "i/farm27/pho-0032981.webp",
+  "years": [
+   [
+    "2026",
+    "The full flower",
+    "i/farm27/pho-0041458.webp"
+   ],
+   [
+    "2025",
+    "",
+    "i/farm27/pho-0032983.webp"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0027724.webp"
+   ],
+   [
+    "2022",
+    "",
+    "i/farm27/pho-0017293.webp"
+   ],
+   [
+    "2019",
+    "",
+    "i/farm27/pho-0011446.webp"
+   ]
+  ]
+ },
+ "coyote": {
+  "cred": "2026: Cedarwood Waldorf School + resident artists",
+  "spread": "i/farm27/pho-0041221.webp",
+  "pq": "Captain Coyote’s Frog Bog",
+  "how": "Cedarwood Waldorf School and Pickathon’s resident artists built the stage sets, play structures and art; Red Yarn’s Andy Furgeson curates the whole neighborhood with a team of artists and educators.",
+  "credits": [
+   [
+    "Built by",
+    "Cedarwood Waldorf School and resident artists"
+   ],
+   [
+    "Curated by",
+    "Red Yarn (Andy Furgeson)"
+   ]
+  ],
+  "next": {
+   "t": "Stays on the farm",
+   "d": "The Frog Bog stays at Coyote for the kids."
+  },
+  "join": "i/farm27/pho-0041231.webp",
+  "years": [
+   [
+    "2026",
+    "Captain Coyote’s Frog Bog",
+    "i/farm27/pho-0041240.webp"
+   ],
+   [
+    "2025",
+    "Coyote Cove",
+    "i/farm27/pho-0032766.webp"
+   ],
+   [
+    "2024",
+    "",
+    "i/farm27/pho-0024265.webp"
+   ],
+   [
+    "2023",
+    "",
+    "i/farm27/pho-0019327.webp"
+   ],
+   [
+    "2022",
+    "Coyote Corner",
+    "i/farm27/pho-0016383.webp"
    ]
   ]
  }
