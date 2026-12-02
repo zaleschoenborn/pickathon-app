@@ -12,6 +12,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sun 13:00 Coyote Stage",
+"wp": "44586",
 "sl": [
 {
 "id": "SET-003742",
@@ -19,10 +20,12 @@
 "s": "13:00",
 "e": "14:00",
 "w": "Coyote Stage",
-"t": "123 Andrés"
+"t": "123 Andrés",
+"wp": "44631"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "123-andres"
 },
 {
 "l": "Family",
@@ -38,6 +41,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sat 13:00 Coyote Stage",
+"wp": "44576",
 "sl": [
 {
 "id": "SET-003633",
@@ -45,10 +49,12 @@
 "s": "13:00",
 "e": "14:00",
 "w": "Coyote Stage",
-"t": "Aaron Nigel Smith"
+"t": "Aaron Nigel Smith",
+"wp": "44636"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "aaron-nigel-smith-2"
 },
 {
 "l": "Family",
@@ -62,6 +68,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Thu 18:00 Coyote Stage",
+"wp": "44610",
 "sl": [
 {
 "id": "SET-003465",
@@ -69,10 +76,12 @@
 "s": "18:00",
 "e": "19:00",
 "w": "Coyote Stage",
-"t": "Adnauseam"
+"t": "Adnauseam",
+"wp": "44644"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "adnauseam"
 },
 {
 "l": "Family",
@@ -87,6 +96,7 @@
 "h": "Cedarwood",
 "spot": "Cedarwood",
 "when": "Thu 12:00 Cedarwood; Fri 12:00 Cedarwood; Sun 12:00 Cedarwood",
+"wp": "44574",
 "sl": [
 {
 "id": "SET-003429",
@@ -94,7 +104,8 @@
 "s": "12:00",
 "e": "15:30",
 "w": "Cedarwood",
-"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm & 2pm"
+"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm & 2pm",
+"wp": "44649"
 },
 {
 "id": "SET-003514",
@@ -102,7 +113,8 @@
 "s": "12:00",
 "e": "17:30",
 "w": "Cedarwood",
-"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm, 2pm & 4pm"
+"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm, 2pm & 4pm",
+"wp": "44648"
 },
 {
 "id": "SET-003815",
@@ -110,7 +122,8 @@
 "s": "12:00",
 "e": "17:30",
 "w": "Cedarwood",
-"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm, 2pm & 4pm"
+"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm, 2pm & 4pm",
+"wp": "44647"
 },
 {
 "id": "SET-003734",
@@ -118,10 +131,12 @@
 "s": "12:00",
 "e": "17:30",
 "w": "Cedarwood",
-"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm, 2pm & 4pm"
+"t": "Cedarwood Waldorf School: 90-min drop-off care at 12pm, 2pm & 4pm",
+"wp": "44646"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "cedarwood-waldorf-school-4"
 },
 {
 "l": "Family",
@@ -136,6 +151,7 @@
 "h": "Coyote Crafts",
 "spot": "Coyote Crafts",
 "when": "Thu 13:00 Coyote Crafts; Fri 10:00 Coyote Crafts; Sat 10:00 Coyote Crafts; Sun 10:00 Coyote Crafts",
+"wp": "44596",
 "sl": [
 {
 "id": "SET-003433",
@@ -143,7 +159,8 @@
 "s": "13:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Crafty Critters: Guided and Free-Form Arts & Crafts"
+"t": "Crafty Critters: Guided and Free-Form Arts & Crafts",
+"wp": "44697"
 },
 {
 "id": "SET-003504",
@@ -151,7 +168,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Crafty Critters: Guided and Free-Form Arts & Crafts"
+"t": "Crafty Critters: Guided and Free-Form Arts & Crafts",
+"wp": "44695"
 },
 {
 "id": "SET-003608",
@@ -159,7 +177,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Crafty Critters: Guided and Free-Form Arts & Crafts"
+"t": "Crafty Critters: Guided and Free-Form Arts & Crafts",
+"wp": "44692"
 },
 {
 "id": "SET-003723",
@@ -167,10 +186,12 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Crafty Critters: Guided and Free-Form Arts & Crafts"
+"t": "Crafty Critters: Guided and Free-Form Arts & Crafts",
+"wp": "44690"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "crafty-critters-4"
 },
 {
 "l": "Family",
@@ -185,6 +206,7 @@
 "h": "Feeding Nest",
 "spot": "Feeding Nest",
 "when": "Thu 13:00 Feeding Nest; Fri 09:00 Feeding Nest; Sat 09:00 Feeding Nest; Sun 09:00 Feeding Nest",
+"wp": "44582",
 "sl": [
 {
 "id": "SET-003435",
@@ -192,7 +214,8 @@
 "s": "13:00",
 "e": "17:00",
 "w": "Feeding Nest",
-"t": "Family Feeding Nest Hosted by Bridgetown Baby"
+"t": "Family Feeding Nest Hosted by Bridgetown Baby",
+"wp": "44673"
 },
 {
 "id": "SET-003499",
@@ -200,7 +223,8 @@
 "s": "09:00",
 "e": "17:00",
 "w": "Feeding Nest",
-"t": "Family Feeding Nest Hosted by Bridgetown Baby"
+"t": "Family Feeding Nest Hosted by Bridgetown Baby",
+"wp": "44672"
 },
 {
 "id": "SET-003603",
@@ -208,7 +232,8 @@
 "s": "09:00",
 "e": "17:00",
 "w": "Feeding Nest",
-"t": "Family Feeding Nest Hosted by Bridgetown Baby"
+"t": "Family Feeding Nest Hosted by Bridgetown Baby",
+"wp": "44671"
 },
 {
 "id": "SET-003718",
@@ -216,10 +241,12 @@
 "s": "09:00",
 "e": "17:00",
 "w": "Feeding Nest",
-"t": "Family Feeding Nest Hosted by Bridgetown Baby"
+"t": "Family Feeding Nest Hosted by Bridgetown Baby",
+"wp": "44670"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "family-feeding-nest-hosted-by-bridgetown-baby"
 },
 {
 "l": "Family",
@@ -234,6 +261,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sat 15:00 Coyote Stage",
+"wp": "44578",
 "sl": [
 {
 "id": "SET-003650",
@@ -241,10 +269,12 @@
 "s": "15:00",
 "e": "16:00",
 "w": "Coyote Stage",
-"t": "Family Square Dance: Steph Noll calling with Triple File"
+"t": "Family Square Dance: Steph Noll calling with Triple File",
+"wp": "44634"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "family-square-dance-steph-noll-calling-with-triple-file-2"
 },
 {
 "l": "Family",
@@ -259,6 +289,7 @@
 "h": "Coyote Workshop",
 "spot": "Coyote Workshop",
 "when": "Fri 08:30 Coyote Workshop; Sat 08:30 Coyote Workshop; Sun 08:30 Coyote Workshop",
+"wp": "45167",
 "sl": [
 {
 "id": "SET-003498",
@@ -266,7 +297,8 @@
 "s": "08:30",
 "e": "09:30",
 "w": "Coyote Workshop",
-"t": "Family Yoga with Tanvi"
+"t": "Family Yoga with Tanvi",
+"wp": "44658"
 },
 {
 "id": "SET-003602",
@@ -274,7 +306,8 @@
 "s": "08:30",
 "e": "09:30",
 "w": "Coyote Workshop",
-"t": "Family Yoga with Tanvi"
+"t": "Family Yoga with Tanvi",
+"wp": "45172"
 },
 {
 "id": "SET-003717",
@@ -282,10 +315,12 @@
 "s": "08:30",
 "e": "09:30",
 "w": "Coyote Workshop",
-"t": "Family Yoga with Tanvi"
+"t": "Family Yoga with Tanvi",
+"wp": "45173"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "family-yoga-with-tanvi"
 },
 {
 "l": "Family",
@@ -299,6 +334,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Fri 11:00 Coyote Stage",
+"wp": "44580",
 "sl": [
 {
 "id": "SET-003509",
@@ -306,10 +342,12 @@
 "s": "11:00",
 "e": "12:00",
 "w": "Coyote Stage",
-"t": "Flor Bromley"
+"t": "Flor Bromley",
+"wp": "44643"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "flor-bromley"
 },
 {
 "l": "Family",
@@ -324,6 +362,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sat 11:00 Coyote Stage",
+"wp": "44572",
 "sl": [
 {
 "id": "SET-003616",
@@ -331,10 +370,12 @@
 "s": "11:00",
 "e": "12:00",
 "w": "Coyote Stage",
-"t": "Fyütch"
+"t": "Fyütch",
+"wp": "44638"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "fyutch"
 },
 {
 "l": "Family",
@@ -348,6 +389,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sat 10:45 Coyote Stage; Sat 12:45 Coyote Stage; Sat 14:45 Coyote Stage",
+"wp": "44598",
 "sl": [
 {
 "id": "SET-003614",
@@ -355,7 +397,8 @@
 "s": "10:45",
 "e": "11:00",
 "w": "Coyote Stage",
-"t": "Jokey Jokes with David DaCosta"
+"t": "Jokey Jokes with David DaCosta",
+"wp": "44639"
 },
 {
 "id": "SET-003631",
@@ -363,7 +406,8 @@
 "s": "12:45",
 "e": "13:00",
 "w": "Coyote Stage",
-"t": "Jokey Jokes with David DaCosta"
+"t": "Jokey Jokes with David DaCosta",
+"wp": "44637"
 },
 {
 "id": "SET-003648",
@@ -371,10 +415,12 @@
 "s": "14:45",
 "e": "15:00",
 "w": "Coyote Stage",
-"t": "Jokey Jokes with David DaCosta"
+"t": "Jokey Jokes with David DaCosta",
+"wp": "44635"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "jokey-jokes-with-david-dacosta-2"
 },
 {
 "l": "Family",
@@ -388,6 +434,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sat 18:00 Coyote Stage",
+"wp": "44600",
 "sl": [
 {
 "id": "SET-003672",
@@ -395,10 +442,12 @@
 "s": "18:00",
 "e": "19:00",
 "w": "Coyote Stage",
-"t": "MVM Student Showcase"
+"t": "MVM Student Showcase",
+"wp": "44633"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "mvm-student-showcase"
 },
 {
 "l": "Family",
@@ -413,6 +462,7 @@
 "h": "Coyote Crafts",
 "spot": "Coyote Crafts",
 "when": "Thu 13:00 Coyote Crafts; Fri 10:00 Coyote Crafts; Sat 10:00 Coyote Crafts; Sun 10:00 Coyote Crafts",
+"wp": "44594",
 "sl": [
 {
 "id": "SET-003434",
@@ -420,7 +470,8 @@
 "s": "13:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Making Earth Cool: Collaborative Art with Recycled Materials"
+"t": "Making Earth Cool: Collaborative Art with Recycled Materials",
+"wp": "44664"
 },
 {
 "id": "SET-003505",
@@ -428,7 +479,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Making Earth Cool: Collaborative Art with Recycled Materials"
+"t": "Making Earth Cool: Collaborative Art with Recycled Materials",
+"wp": "44696"
 },
 {
 "id": "SET-003609",
@@ -436,7 +488,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Making Earth Cool: Collaborative Art with Recycled Materials"
+"t": "Making Earth Cool: Collaborative Art with Recycled Materials",
+"wp": "44693"
 },
 {
 "id": "SET-003724",
@@ -444,10 +497,12 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Making Earth Cool: Collaborative Art with Recycled Materials"
+"t": "Making Earth Cool: Collaborative Art with Recycled Materials",
+"wp": "44691"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "making-earth-cool-2"
 },
 {
 "l": "Family",
@@ -461,6 +516,7 @@
 "h": "Coyote Crafts",
 "spot": "Coyote Crafts",
 "when": "Sat 10:00 Coyote Crafts; Sat 13:30 Coyote Crafts",
+"wp": "44606",
 "sl": [
 {
 "id": "SET-003610",
@@ -468,7 +524,8 @@
 "s": "10:00",
 "e": "12:30",
 "w": "Coyote Crafts",
-"t": "Bubbles & Facepainting with Miss Josephine"
+"t": "Bubbles & Facepainting with Miss Josephine",
+"wp": "44694"
 },
 {
 "id": "SET-003639",
@@ -476,10 +533,12 @@
 "s": "13:30",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Bubbles & Facepainting with Miss Josephine"
+"t": "Bubbles & Facepainting with Miss Josephine",
+"wp": "44661"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "miss-josephine"
 },
 {
 "l": "Family",
@@ -494,6 +553,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Fri 15:00 Coyote Stage",
+"wp": "44602",
 "sl": [
 {
 "id": "SET-003538",
@@ -501,10 +561,12 @@
 "s": "15:00",
 "e": "16:00",
 "w": "Coyote Stage",
-"t": "Mo Phillips and the Spaghetti Pants Dance Band"
+"t": "Mo Phillips and the Spaghetti Pants Dance Band",
+"wp": "44799"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "mo-phillips-and-the-spaghetti-pants-dance-band"
 },
 {
 "l": "Family",
@@ -519,6 +581,7 @@
 "h": "Coyote Workshop",
 "spot": "Coyote Workshop",
 "when": "Fri 09:30 Coyote Workshop; Sat 09:30 Coyote Workshop; Sun 09:30 Coyote Workshop",
+"wp": "44608",
 "sl": [
 {
 "id": "SET-003502",
@@ -526,7 +589,8 @@
 "s": "09:30",
 "e": "10:30",
 "w": "Coyote Workshop",
-"t": "Music Together of Portland"
+"t": "Music Together of Portland",
+"wp": "44657"
 },
 {
 "id": "SET-003606",
@@ -534,7 +598,8 @@
 "s": "09:30",
 "e": "10:30",
 "w": "Coyote Workshop",
-"t": "Music Together of Portland"
+"t": "Music Together of Portland",
+"wp": "44654"
 },
 {
 "id": "SET-003721",
@@ -542,10 +607,12 @@
 "s": "09:30",
 "e": "10:30",
 "w": "Coyote Workshop",
-"t": "Music Together of Portland"
+"t": "Music Together of Portland",
+"wp": "44651"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "music-together-of-portland-4"
 },
 {
 "l": "Family",
@@ -560,6 +627,7 @@
 "h": "Coyote | Coyote Workshop",
 "spot": "Coyote Stage | Coyote Workshop",
 "when": "Thu 14:00 Coyote Workshop; Fri 12:00 Coyote Workshop; Sat 12:00 Coyote Workshop; Sun 12:00 Coyote Workshop; Sun 15:00 Coyote Stage",
+"wp": "44590",
 "sl": [
 {
 "id": "SET-003437",
@@ -567,7 +635,8 @@
 "s": "14:00",
 "e": "17:00",
 "w": "Coyote Workshop",
-"t": "My Voice Music: 45-min workshops at 2pm & 4pm"
+"t": "My Voice Music: 45-min workshops at 2pm & 4pm",
+"wp": "44659"
 },
 {
 "id": "SET-003515",
@@ -575,7 +644,8 @@
 "s": "12:00",
 "e": "17:00",
 "w": "Coyote Workshop",
-"t": "My Voice Music: 45-min workshops at 12pm, 2pm & 4pm"
+"t": "My Voice Music: 45-min workshops at 12pm, 2pm & 4pm",
+"wp": "44656"
 },
 {
 "id": "SET-003624",
@@ -583,7 +653,8 @@
 "s": "12:00",
 "e": "17:00",
 "w": "Coyote Workshop",
-"t": "My Voice Music: 45-min workshops at 12pm, 2pm & 4pm"
+"t": "My Voice Music: 45-min workshops at 12pm, 2pm & 4pm",
+"wp": "44653"
 },
 {
 "id": "SET-003735",
@@ -591,7 +662,8 @@
 "s": "12:00",
 "e": "12:45",
 "w": "Coyote Workshop",
-"t": "My Voice Music: 45-min workshop at 12pm"
+"t": "My Voice Music: 45-min workshop at 12pm",
+"wp": "44650"
 },
 {
 "id": "SET-003756",
@@ -599,10 +671,12 @@
 "s": "15:00",
 "e": "16:00",
 "w": "Coyote Stage",
-"t": "Kids’ Talent Show hosted by My Voice Music"
+"t": "Kids’ Talent Show hosted by My Voice Music",
+"wp": "44744"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "my-voice-music-5"
 },
 {
 "l": "Family",
@@ -616,6 +690,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sun 14:00 Coyote Stage",
+"wp": "44604",
 "sl": [
 {
 "id": "SET-003748",
@@ -623,10 +698,12 @@
 "s": "14:00",
 "e": "15:00",
 "w": "Coyote Stage",
-"t": "Puppet Parade!"
+"t": "Puppet Parade!",
+"wp": "44676"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "puppet-parade"
 },
 {
 "l": "Family",
@@ -641,6 +718,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Sun 11:00 Coyote Stage",
+"wp": "44570",
 "sl": [
 {
 "id": "SET-003729",
@@ -648,10 +726,12 @@
 "s": "11:00",
 "e": "12:00",
 "w": "Coyote Stage",
-"t": "Red Yarn"
+"t": "Red Yarn",
+"wp": "44632"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "red-yarn-5"
 },
 {
 "l": "Family",
@@ -665,6 +745,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Thu 15:00 Coyote Stage",
+"wp": "44612",
 "sl": [
 {
 "id": "SET-003446",
@@ -672,10 +753,12 @@
 "s": "15:00",
 "e": "16:00",
 "w": "Coyote Stage",
-"t": "Shady Pines Radio Open Mic"
+"t": "Shady Pines Radio Open Mic",
+"wp": "44645"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "shady-pines-radio"
 },
 {
 "l": "Family",
@@ -690,6 +773,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Fri 13:00 Coyote Stage",
+"wp": "44584",
 "sl": [
 {
 "id": "SET-003522",
@@ -697,10 +781,12 @@
 "s": "13:00",
 "e": "14:00",
 "w": "Coyote Stage",
-"t": "Sing with Teacher Brittany"
+"t": "Sing with Teacher Brittany",
+"wp": "44642"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "sing-with-teacher-brittany-2"
 },
 {
 "l": "Family",
@@ -714,6 +800,7 @@
 "h": "Coyote",
 "spot": "Coyote Stage",
 "when": "Fri 18:00 Coyote Stage",
+"wp": "44614",
 "sl": [
 {
 "id": "SET-003559",
@@ -721,10 +808,12 @@
 "s": "18:00",
 "e": "19:00",
 "w": "Coyote Stage",
-"t": "Stamp Collecting"
+"t": "Stamp Collecting",
+"wp": "44640"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "stamp-collecting"
 },
 {
 "l": "Family",
@@ -739,6 +828,7 @@
 "h": "Coyote Crafts",
 "spot": "Coyote Crafts",
 "when": "Thu 10:00 Coyote Crafts; Fri 10:00 Coyote Crafts; Sat 10:00 Coyote Crafts; Sun 10:00 Coyote Crafts",
+"wp": "44588",
 "sl": [
 {
 "id": "SET-003427",
@@ -746,7 +836,8 @@
 "s": "10:00",
 "e": "14:00",
 "w": "Coyote Crafts",
-"t": "Typewriter Discovery with The Traveling Typist"
+"t": "Typewriter Discovery with The Traveling Typist",
+"wp": "44665"
 },
 {
 "id": "SET-003506",
@@ -754,7 +845,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Typewriter Discovery with The Traveling Typist"
+"t": "Typewriter Discovery with The Traveling Typist",
+"wp": "44663"
 },
 {
 "id": "SET-003611",
@@ -762,7 +854,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Typewriter Discovery with The Traveling Typist"
+"t": "Typewriter Discovery with The Traveling Typist",
+"wp": "44662"
 },
 {
 "id": "SET-003725",
@@ -770,10 +863,12 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Coyote Crafts",
-"t": "Typewriter Discovery with The Traveling Typist"
+"t": "Typewriter Discovery with The Traveling Typist",
+"wp": "44660"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "the-traveling-typist-2"
 },
 {
 "l": "Family",
@@ -790,6 +885,7 @@
 "h": "Trackers",
 "spot": "Trackers",
 "when": "Thu 11:30 Trackers; Fri 11:30 Trackers; Sat 10:00 Trackers; Sun 10:00 Trackers",
+"wp": "44592",
 "sl": [
 {
 "id": "SET-003428",
@@ -797,7 +893,8 @@
 "s": "11:30",
 "e": "16:00",
 "w": "Trackers",
-"t": "Trackers Earth: Outdoor Skills & Role-Playing Games"
+"t": "Trackers Earth: Outdoor Skills & Role-Playing Games",
+"wp": "44669"
 },
 {
 "id": "SET-003513",
@@ -805,7 +902,8 @@
 "s": "11:30",
 "e": "16:00",
 "w": "Trackers",
-"t": "Trackers Earth: Outdoor Skills & Role-Playing Games"
+"t": "Trackers Earth: Outdoor Skills & Role-Playing Games",
+"wp": "44668"
 },
 {
 "id": "SET-003612",
@@ -813,7 +911,8 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Trackers",
-"t": "Trackers Earth: Outdoor Skills & Role-Playing Games"
+"t": "Trackers Earth: Outdoor Skills & Role-Playing Games",
+"wp": "44667"
 },
 {
 "id": "SET-003726",
@@ -821,10 +920,12 @@
 "s": "10:00",
 "e": "16:00",
 "w": "Trackers",
-"t": "Trackers Earth: Outdoor Skills & Role-Playing Games"
+"t": "Trackers Earth: Outdoor Skills & Role-Playing Games",
+"wp": "44666"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "trackers-earth-4"
 },
 {
 "l": "Wellness",
@@ -839,6 +940,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sat 00:00 The Refuge; Sat 09:00 The Refuge",
+"wp": "44943",
 "sl": [
 {
 "id": "SET-003708",
@@ -846,7 +948,8 @@
 "s": "00:00",
 "e": "01:00",
 "w": "The Refuge",
-"t": "13th Moon Soundbath Collective"
+"t": "13th Moon Soundbath Collective",
+"wp": "45012"
 },
 {
 "id": "SET-003605",
@@ -854,10 +957,12 @@
 "s": "09:00",
 "e": "10:00",
 "w": "The Refuge",
-"t": "13th Moon Soundbath Collective"
+"t": "13th Moon Soundbath Collective",
+"wp": "45006"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "13th-moon-monica-metzler-soundbath"
 },
 {
 "l": "Wellness",
@@ -872,6 +977,7 @@
 "h": "The Refuge",
 "spot": "Refuge sound bath space",
 "when": "Thu 2026-07-30 18:00",
+"wp": "45230",
 "sl": [
 {
 "id": "SET-003811",
@@ -879,10 +985,12 @@
 "s": "18:00",
 "e": "19:00",
 "w": "The Refuge",
-"t": "A-musement Sound Bath with Lizz Bacon"
+"t": "A-musement Sound Bath with Lizz Bacon",
+"wp": "45232"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "a-musement-sound-bath-with-lizz-bacon"
 },
 {
 "l": "Wellness",
@@ -896,6 +1004,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Fri 14:00 The Refuge; Sat 14:00 The Refuge",
+"wp": "44958",
 "sl": [
 {
 "id": "SET-004001",
@@ -903,7 +1012,8 @@
 "s": "14:00",
 "e": "15:30",
 "w": "The Refuge",
-"t": "Mini Tarot Readings With Era, Autumn, and Landon"
+"t": "Mini Tarot Readings With Era, Autumn, and Landon",
+"wp": "45002"
 },
 {
 "id": "SET-004013",
@@ -911,10 +1021,12 @@
 "s": "14:00",
 "e": "15:30",
 "w": "The Refuge",
-"t": "Mini Tarot Readings With Era, Autumn, and Landon"
+"t": "Mini Tarot Readings With Era, Autumn, and Landon",
+"wp": "45009"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "45002"
 },
 {
 "l": "Wellness",
@@ -929,6 +1041,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Fri 09:00 The Refuge",
+"wp": "44947",
 "sl": [
 {
 "id": "SET-003501",
@@ -936,10 +1049,12 @@
 "s": "09:00",
 "e": "10:30",
 "w": "The Refuge",
-"t": "Bardo Ritmo - Sound Journey (Eric Alterman + Lucas Silva)"
+"t": "Bardo Ritmo - Sound Journey (Eric Alterman + Lucas Silva)",
+"wp": "44999"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "bardo-ritmo-sound-journey-eric-alterman-lucas-silva"
 },
 {
 "l": "Wellness",
@@ -953,6 +1068,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sun 15:00 The Refuge",
+"wp": "41710",
 "sl": [
 {
 "id": "SET-003759",
@@ -960,10 +1076,12 @@
 "s": "15:00",
 "e": "16:00",
 "w": "The Refuge",
-"t": "Brianna Taylor - Somatic Movement"
+"t": "Brianna Taylor - Somatic Movement",
+"wp": "45018"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "somatic-movement-with-brianna-taylor"
 },
 {
 "l": "Wellness",
@@ -978,8 +1096,10 @@
 "h": "The Refuge",
 "spot": "Showers (Wellness) host, PLY-00267",
 "when": "Thu-Sun, 6:00 AM to 10:00 PM daily",
+"wp": "37750",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": "cedar-showers-under-the-trees"
 },
 {
 "l": "Wellness",
@@ -993,6 +1113,7 @@
 "h": "Galaxy Barn",
 "spot": "Galaxy Barn",
 "when": "Fri 08:00 Galaxy Barn; Sat 08:00 Galaxy Barn",
+"wp": "38702",
 "sl": [
 {
 "id": "SET-003495",
@@ -1000,7 +1121,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "Galaxy Barn",
-"t": "Deep Stretch Yoga with Karli Janine Erickson"
+"t": "Deep Stretch Yoga with Karli Janine Erickson",
+"wp": "45025"
 },
 {
 "id": "SET-003599",
@@ -1008,10 +1130,12 @@
 "s": "08:00",
 "e": "09:00",
 "w": "Galaxy Barn",
-"t": "Deep Stretch Yoga with Karli Janine Erickson"
+"t": "Deep Stretch Yoga with Karli Janine Erickson",
+"wp": "45029"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "deep-stretch-yoga-with-karli-janine-erickson"
 },
 {
 "l": "Wellness",
@@ -1025,6 +1149,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Fri 14:00 The Refuge; Sat 14:00 The Refuge",
+"wp": "45239",
 "sl": [
 {
 "id": "SET-003534",
@@ -1032,7 +1157,8 @@
 "s": "14:00",
 "e": "15:30",
 "w": "The Refuge",
-"t": "Mini Tarot Readings With Era, Autumn, and Landon"
+"t": "Mini Tarot Readings With Era, Autumn, and Landon",
+"wp": "45002"
 },
 {
 "id": "SET-003645",
@@ -1040,10 +1166,12 @@
 "s": "14:00",
 "e": "15:30",
 "w": "The Refuge",
-"t": "Mini Tarot Readings With Era, Autumn, and Landon"
+"t": "Mini Tarot Readings With Era, Autumn, and Landon",
+"wp": "45009"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "45002"
 },
 {
 "l": "Wellness",
@@ -1057,6 +1185,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Fri 13:00 The Refuge; Sat 13:00 The Refuge",
+"wp": "44949",
 "sl": [
 {
 "id": "SET-003526",
@@ -1064,7 +1193,8 @@
 "s": "13:00",
 "e": "14:00",
 "w": "The Refuge",
-"t": "Estella Dachenhausen – Water Horse Tarot"
+"t": "Estella Dachenhausen – Water Horse Tarot",
+"wp": "45001"
 },
 {
 "id": "SET-003636",
@@ -1072,10 +1202,12 @@
 "s": "13:00",
 "e": "14:00",
 "w": "The Refuge",
-"t": "Estella Dachenhausen – Water Horse Tarot"
+"t": "Estella Dachenhausen – Water Horse Tarot",
+"wp": "45008"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "estella-dachenhausen-water-horse-tarot"
 },
 {
 "l": "Wellness",
@@ -1089,6 +1221,7 @@
 "h": "Windmill",
 "spot": "Windmill",
 "when": "Sat 07:30 Windmill; Sun 07:30 Windmill",
+"wp": "38920",
 "sl": [
 {
 "id": "SET-003598",
@@ -1096,7 +1229,8 @@
 "s": "07:30",
 "e": "08:30",
 "w": "Windmill",
-"t": "Fun Run with Sam"
+"t": "Fun Run with Sam",
+"wp": "45038"
 },
 {
 "id": "SET-003713",
@@ -1104,10 +1238,12 @@
 "s": "07:30",
 "e": "08:30",
 "w": "Windmill",
-"t": "Fun Run with Sam"
+"t": "Fun Run with Sam",
+"wp": "45040"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "fun-run-with-sam"
 },
 {
 "l": "Wellness",
@@ -1121,6 +1257,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Fri 11:00 The Refuge; Sat 11:00 The Refuge",
+"wp": "41702",
 "sl": [
 {
 "id": "SET-003510",
@@ -1128,7 +1265,8 @@
 "s": "11:00",
 "e": "12:30",
 "w": "The Refuge",
-"t": "Guided Plant Meditations with Amanda Furbee of The Herb Shoppe"
+"t": "Guided Plant Meditations with Amanda Furbee of The Herb Shoppe",
+"wp": "45000"
 },
 {
 "id": "SET-003618",
@@ -1136,10 +1274,12 @@
 "s": "11:00",
 "e": "12:30",
 "w": "The Refuge",
-"t": "Guided Plant Meditations with Amanda Furbee of The Herb Shoppe"
+"t": "Guided Plant Meditations with Amanda Furbee of The Herb Shoppe",
+"wp": "45007"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "guided-plant-meditations-with-amanda-furbee-with-amanda-furbee-of-the-herb-shoppe"
 },
 {
 "l": "Wellness",
@@ -1153,6 +1293,7 @@
 "h": "Windmill",
 "spot": "Windmill",
 "when": "Fri 08:00 Windmill; Sat 08:00 Windmill; Sun 08:00 Windmill",
+"wp": "41714",
 "sl": [
 {
 "id": "SET-003497",
@@ -1160,7 +1301,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "Windmill",
-"t": "Hike Scouters Mountain Nature Park with Brett Sherman"
+"t": "Hike Scouters Mountain Nature Park with Brett Sherman",
+"wp": "45037"
 },
 {
 "id": "SET-003601",
@@ -1168,7 +1310,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "Windmill",
-"t": "Hike Scouters Mountain Nature Park with Brett Sherman"
+"t": "Hike Scouters Mountain Nature Park with Brett Sherman",
+"wp": "45039"
 },
 {
 "id": "SET-003716",
@@ -1176,10 +1319,12 @@
 "s": "08:00",
 "e": "09:00",
 "w": "Windmill",
-"t": "Hike Scouters Mountain Nature Park with Brett Sherman"
+"t": "Hike Scouters Mountain Nature Park with Brett Sherman",
+"wp": "45041"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "hike-scouters-mountain-nature-park-with-brett-sherman-2"
 },
 {
 "l": "Wellness",
@@ -1193,6 +1338,7 @@
 "h": "Lucky Barn | The Refuge",
 "spot": "Lucky Barn | The Refuge",
 "when": "Fri 17:00 The Refuge; Sun 07:30 Lucky Barn; Sun 09:00 Lucky Barn",
+"wp": "41700",
 "sl": [
 {
 "id": "SET-003556",
@@ -1200,7 +1346,8 @@
 "s": "17:00",
 "e": "18:00",
 "w": "The Refuge",
-"t": "Jess Noble – Slow Movement"
+"t": "Jess Noble – Slow Movement",
+"wp": "45003"
 },
 {
 "id": "SET-003712",
@@ -1208,7 +1355,8 @@
 "s": "07:30",
 "e": "08:30",
 "w": "Lucky Barn",
-"t": "Jess Noble – Vinyasa Flow"
+"t": "Jess Noble – Vinyasa Flow",
+"wp": "45031"
 },
 {
 "id": "SET-003719",
@@ -1216,10 +1364,12 @@
 "s": "09:00",
 "e": "10:00",
 "w": "Lucky Barn",
-"t": "Jess Noble – Vinyasa Flow"
+"t": "Jess Noble – Vinyasa Flow",
+"wp": "45032"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "slow-movement-with-jess"
 },
 {
 "l": "Wellness",
@@ -1233,6 +1383,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Thu 16:00 The Refuge",
+"wp": "41708",
 "sl": [
 {
 "id": "SET-003455",
@@ -1240,10 +1391,12 @@
 "s": "16:00",
 "e": "17:00",
 "w": "The Refuge",
-"t": "Kalayaan Sound - Soundbath (Andre Ignacio Dimapilis)"
+"t": "Kalayaan Sound - Soundbath (Andre Ignacio Dimapilis)",
+"wp": "44996"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "kalayaan-sound"
 },
 {
 "l": "Wellness",
@@ -1258,6 +1411,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Fri 14:00 The Refuge; Sat 14:00 The Refuge",
+"wp": "45233",
 "sl": [
 {
 "id": "SET-004002",
@@ -1265,7 +1419,8 @@
 "s": "14:00",
 "e": "15:30",
 "w": "The Refuge",
-"t": "Mini Tarot Readings With Era, Autumn, and Landon"
+"t": "Mini Tarot Readings With Era, Autumn, and Landon",
+"wp": "45002"
 },
 {
 "id": "SET-004014",
@@ -1273,10 +1428,12 @@
 "s": "14:00",
 "e": "15:30",
 "w": "The Refuge",
-"t": "Mini Tarot Readings With Era, Autumn, and Landon"
+"t": "Mini Tarot Readings With Era, Autumn, and Landon",
+"wp": "45009"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "45002"
 },
 {
 "l": "Wellness",
@@ -1290,6 +1447,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sun 11:00 The Refuge",
+"wp": "44965",
 "sl": [
 {
 "id": "SET-003731",
@@ -1297,10 +1455,12 @@
 "s": "11:00",
 "e": "12:00",
 "w": "The Refuge",
-"t": "Mae Kinglove & Landon Neeff - Plant Witnessing"
+"t": "Mae Kinglove & Landon Neeff - Plant Witnessing",
+"wp": "45015"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "mae-kinglove-landon-neeff-plant-witnessing"
 },
 {
 "l": "Wellness",
@@ -1312,8 +1472,10 @@
 "h": "The Refuge",
 "spot": "The Refuge (Refuge Massage host)",
 "when": "bookable 45-minute sessions (hours not in post 45402)",
+"wp": "37752",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": "massage-in-the-woods"
 },
 {
 "l": "Wellness",
@@ -1327,6 +1489,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sat 17:00 The Refuge; Sun 17:00 The Refuge",
+"wp": "41690",
 "sl": [
 {
 "id": "SET-003669",
@@ -1334,7 +1497,8 @@
 "s": "17:00",
 "e": "18:00",
 "w": "The Refuge",
-"t": "Megan Barella - Nature Weaving"
+"t": "Megan Barella - Nature Weaving",
+"wp": "45010"
 },
 {
 "id": "SET-003769",
@@ -1342,10 +1506,12 @@
 "s": "17:00",
 "e": "18:00",
 "w": "The Refuge",
-"t": "Megan Barella - Nature Weaving"
+"t": "Megan Barella - Nature Weaving",
+"wp": "45019"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "nature-weaving-with-megan-barella"
 },
 {
 "l": "Wellness",
@@ -1359,6 +1525,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Thu 08:00 The Refuge; Thu 20:00 The Refuge; Fri 08:00 The Refuge; Fri 20:00 The Refuge; Sat 08:00 The Refuge; Sat 20:00 The Refuge; Sun 08:00 The Refuge; Sun 20:00 The Refuge",
+"wp": "41688",
 "sl": [
 {
 "id": "SET-003426",
@@ -1366,7 +1533,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "44995"
 },
 {
 "id": "SET-003479",
@@ -1374,7 +1542,8 @@
 "s": "20:00",
 "e": "21:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "44997"
 },
 {
 "id": "SET-003496",
@@ -1382,7 +1551,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "44998"
 },
 {
 "id": "SET-003575",
@@ -1390,7 +1560,8 @@
 "s": "20:00",
 "e": "21:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "45004"
 },
 {
 "id": "SET-003600",
@@ -1398,7 +1569,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "45005"
 },
 {
 "id": "SET-003689",
@@ -1406,7 +1578,8 @@
 "s": "20:00",
 "e": "21:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "45011"
 },
 {
 "id": "SET-003715",
@@ -1414,7 +1587,8 @@
 "s": "08:00",
 "e": "09:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "45013"
 },
 {
 "id": "SET-003783",
@@ -1422,10 +1596,12 @@
 "s": "20:00",
 "e": "21:00",
 "w": "The Refuge",
-"t": "Mindful Recovery Support Group"
+"t": "Mindful Recovery Support Group",
+"wp": "45020"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "mindful-recovery-support-group"
 },
 {
 "l": "Wellness",
@@ -1439,6 +1615,7 @@
 "h": "Galaxy Barn",
 "spot": "Galaxy Barn",
 "when": "Fri 09:30 Galaxy Barn; Sat 09:30 Galaxy Barn; Sun 09:30 Galaxy Barn",
+"wp": "41706",
 "sl": [
 {
 "id": "SET-003503",
@@ -1446,7 +1623,8 @@
 "s": "09:30",
 "e": "10:30",
 "w": "Galaxy Barn",
-"t": "Rise & Shine Vinyasa Flow Yoga with Pamela Sery"
+"t": "Rise & Shine Vinyasa Flow Yoga with Pamela Sery",
+"wp": "45026"
 },
 {
 "id": "SET-003607",
@@ -1454,7 +1632,8 @@
 "s": "09:30",
 "e": "10:30",
 "w": "Galaxy Barn",
-"t": "Rise & Shine Vinyasa Flow Yoga with Pamela Sery"
+"t": "Rise & Shine Vinyasa Flow Yoga with Pamela Sery",
+"wp": "45030"
 },
 {
 "id": "SET-003722",
@@ -1462,10 +1641,12 @@
 "s": "09:30",
 "e": "10:30",
 "w": "Galaxy Barn",
-"t": "Rise & Shine Vinyasa Flow Yoga with Pamela Sery"
+"t": "Rise & Shine Vinyasa Flow Yoga with Pamela Sery",
+"wp": "45034"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "rise-shine-vinyasa-flow-yoga-with-pamela-sery"
 },
 {
 "l": "Wellness",
@@ -1479,6 +1660,7 @@
 "h": "Galaxy Barn | Lucky Barn",
 "spot": "Galaxy Barn | Lucky Barn",
 "when": "Fri 09:00 Lucky Barn; Sat 09:00 Lucky Barn; Sun 08:00 Galaxy Barn",
+"wp": "44941",
 "sl": [
 {
 "id": "SET-003500",
@@ -1486,7 +1668,8 @@
 "s": "09:00",
 "e": "10:00",
 "w": "Lucky Barn",
-"t": "Rose Allen - Qigong"
+"t": "Rose Allen - Qigong",
+"wp": "45024"
 },
 {
 "id": "SET-003604",
@@ -1494,7 +1677,8 @@
 "s": "09:00",
 "e": "10:00",
 "w": "Lucky Barn",
-"t": "Rose Allen - Qigong"
+"t": "Rose Allen - Qigong",
+"wp": "45028"
 },
 {
 "id": "SET-003714",
@@ -1502,10 +1686,12 @@
 "s": "08:00",
 "e": "09:00",
 "w": "Galaxy Barn",
-"t": "Rose Allen - Qigong"
+"t": "Rose Allen - Qigong",
+"wp": "45033"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "rose-allen-qigong"
 },
 {
 "l": "Wellness",
@@ -1519,6 +1705,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sun 13:00 The Refuge",
+"wp": "41694",
 "sl": [
 {
 "id": "SET-003744",
@@ -1526,10 +1713,12 @@
 "s": "13:00",
 "e": "14:30",
 "w": "The Refuge",
-"t": "Sasha’s Dried Floral Hair Clips & Auntie Sparkle’s Booth"
+"t": "Sasha’s Dried Floral Hair Clips & Auntie Sparkle’s Booth",
+"wp": "45017"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "45017"
 },
 {
 "l": "Wellness",
@@ -1543,8 +1732,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "all festival (hours unknown)",
+"wp": "44990",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": "sun-god-medicinals"
 },
 {
 "l": "Wellness",
@@ -1558,6 +1749,7 @@
 "h": "Lucky Barn",
 "spot": "Lucky Barn",
 "when": "Thu 16:00 Lucky Barn; Fri 07:30 Lucky Barn; Sat 07:30 Lucky Barn",
+"wp": "41704",
 "sl": [
 {
 "id": "SET-003454",
@@ -1565,7 +1757,8 @@
 "s": "16:00",
 "e": "17:00",
 "w": "Lucky Barn",
-"t": "Vinyasa with Danny Meza"
+"t": "Vinyasa with Danny Meza",
+"wp": "45022"
 },
 {
 "id": "SET-003494",
@@ -1573,7 +1766,8 @@
 "s": "07:30",
 "e": "08:30",
 "w": "Lucky Barn",
-"t": "Vinyasa with Danny Meza"
+"t": "Vinyasa with Danny Meza",
+"wp": "45023"
 },
 {
 "id": "SET-003597",
@@ -1581,10 +1775,12 @@
 "s": "07:30",
 "e": "08:30",
 "w": "Lucky Barn",
-"t": "Vinyasa with Danny Meza"
+"t": "Vinyasa with Danny Meza",
+"wp": "45027"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "vinyasa-with-danny-meza"
 },
 {
 "l": "Wellness",
@@ -1598,6 +1794,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sun 12:00 The Refuge",
+"wp": "44951",
 "sl": [
 {
 "id": "SET-003739",
@@ -1605,10 +1802,12 @@
 "s": "12:00",
 "e": "13:00",
 "w": "The Refuge",
-"t": "Zsuzsanna Mangu - Cacao Meditation"
+"t": "Zsuzsanna Mangu - Cacao Meditation",
+"wp": "45016"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "zsuzsanna-mangu-cacao-meditation"
 },
 {
 "l": "Wellness",
@@ -1622,6 +1821,7 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "Sun 09:00 The Refuge",
+"wp": "41757",
 "sl": [
 {
 "id": "SET-003720",
@@ -1629,10 +1829,12 @@
 "s": "09:00",
 "e": "10:30",
 "w": "The Refuge",
-"t": "vals + Dashka - Ambient Set"
+"t": "vals + Dashka - Ambient Set",
+"wp": "45014"
 }
 ],
-"status": "played"
+"status": "played",
+"a": "dasha-vals"
 },
 {
 "l": "Wellness",
@@ -1647,8 +1849,10 @@
 "h": "The Refuge",
 "spot": "The Refuge (Atrium)",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1665,8 +1869,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1681,8 +1887,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1699,8 +1907,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1719,8 +1929,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1738,8 +1950,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1756,8 +1970,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1775,8 +1991,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1793,8 +2011,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1809,8 +2029,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1827,8 +2049,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1847,8 +2071,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1866,8 +2092,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1883,8 +2111,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1899,8 +2129,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1916,8 +2148,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1933,8 +2167,10 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Family",
@@ -1948,8 +2184,10 @@
 "h": "Cedarwood",
 "spot": "Coyote",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Family",
@@ -1963,8 +2201,10 @@
 "h": "Cedarwood",
 "spot": "Coyote",
 "when": "",
+"wp": "41279",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 },
 {
 "l": "Wellness",
@@ -1976,7 +2216,9 @@
 "h": "The Refuge",
 "spot": "The Refuge",
 "when": "",
+"wp": "",
 "sl": [],
-"status": "played"
+"status": "played",
+"a": ""
 }
 ]
