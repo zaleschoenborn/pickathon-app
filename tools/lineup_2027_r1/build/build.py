@@ -1289,6 +1289,11 @@ def _follow(name, yr, slug=''):
     elif yrs:
         h += '<dl class="fol-f"><dt>Pickathon</dt><dd>%s</dd></dl>' % yrs[0]
     return h + '</aside>'
+_RFRAMES = {}
+_rfs = sorted(_gl.glob(ROOT + 'ext/reel/artist_reel_frames_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
+if _rfs:
+    for _r in csv.DictReader(open(_rfs[-1], encoding='utf-8-sig')):
+        if os.path.exists(ROOT + _r['file']): _RFRAMES.setdefault((_slug(_r['act']), str(_r['year'])), []).append((_r['file'], _r['pos'] or '50% 45%', _r['place'], (_r.get('clip') or '').strip()))
 def _sents(t):
     return [s for s in _re.split(r'(?<=[.!?])\s+(?=[A-Z0-9"\u201c])', t.strip()) if s]
 # r120 (Zale, Dec 1 17:25; panel: dates on the story's rail, not a box): Copy Review's liner timeline (copy_review-168/-171), highest
@@ -1337,9 +1342,10 @@ def _liner_lists(name, yr, story=''):
             k += ok; sh.append(not ok)
         return list(reversed(sh)) if near_end else sh
     hb, ha = _show(bf, True), _show(af, False)
-    b = ''.join(_lli(r, h) for r, h in zip(bf, hb))
-    a = ''.join(_lli(r, h) for r, h in zip(af, ha))
-    more = any(hb) or any(ha)
+    # r121b (Zale Dec 2, panel 4/4 could not tell what it does): no "Whole career"; a note the story already tells is simply not printed
+    b = ''.join(_lli(r, False) for r, h in zip(bf, hb) if not h)
+    a = ''.join(_lli(r, False) for r, h in zip(af, ha) if not h)
+    more = False
     return (('<ol class="rl">%s</ol>' % b) if b else ''), (('<ol class="rl">%s</ol>' % a) if a else '') + ('<button type="button" class="rlx">Whole career</button>' if more else '')
 def _timeline(story, yr, sets, name=''):
     """r88 (Zale, Nov 24 07:46): the story runs down a thin line; where it reaches Pickathon a gold marker holds that year's sets as
@@ -1440,9 +1446,14 @@ def art_page(slug, ap, pid=None):
     _fr, _seen, _sts = [], set(), set()
     _cand = [(ap['hero'], ap.get('hpos', '50% 40%'), ap.get('heroSt', ''))] + [(g_['i'], g_.get('pos', '50% 50%'), g_.get('st', '')) for g_ in (ap.get('gal') or [])]
     _cand = [c_ for c_ in _cand if ('/y%s' % yr[2:]) in c_[0] or c_[0] == ap['hero']]
+    # r121 (Zale Dec 2, panel 4/4 keep the reel): a curated frame list per act-year (ext/reel/artist_reel_frames_draft<N>.csv, picked from the
+    # photo catalog, same year) goes first, up to seven frames; a frame may carry its own clip (a session), which the ring then plays
+    _man = _RFRAMES.get((_slug(name), yr), [])
+    if len(_man) >= 3: _cand = [(m_[0], m_[1], m_[2]) for m_ in _man]
+    _FCLIP = {m_[0]: m_[3] for m_ in _man if m_[3]}
     for _pass in (0, 1):  # first one photo per stage, then fill
         for c_ in _cand:
-            if c_[0] in _seen or len(_fr) >= 5: continue
+            if c_[0] in _seen or len(_fr) >= (7 if len(_man) >= 3 else 5): continue
             if _pass == 0 and c_[2] and c_[2] in _sts and len(_fr) > 0: continue
             _seen.add(c_[0]); _sts.add(c_[2]); _fr.append(c_)
     _ksy = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(name, name).lower()) if ch.isalnum())
@@ -1463,7 +1474,7 @@ def art_page(slug, ap, pid=None):
     # r112 (Zale Nov 28 15:17; copy_review-135): the photo carries the ARTIST LINE only (artist_reel_<year>_*.csv, loaded into _ARL); hero line and card line are retired. INTERIM copy: reloads from the files on every build.
     _line = _ARL.get((_k0(name), yr)) or _ARL.get((_k0(_salt(_slug(name))), yr)) or ''
     _gt = gp_n(name, GSHORT.get(g, g)) if (gp_n(name) or g) else ''
-    _sl = [{'i': img(f_[0], 780), 'pos': f_[1], 'n': name, 'k': KLAB.get(k, ''), 'g': _gt, 'l': _line, 'clip': _ysongs[0][0] if _ysongs else ''} for f_ in _fr]
+    _sl = [{'i': img(f_[0], 780), 'pos': f_[1], 'n': name, 'k': KLAB.get(k, ''), 'g': _gt, 'l': _line, 'clip': _FCLIP.get(f_[0]) or (_ysongs[0][0] if _ysongs else '')} for f_ in _fr]
     _segs = ''.join('<i data-slide="%d"%s><b></b></i>' % (n_, ' class="on"' if n_ == 0 else '') for n_ in range(len(_sl))) if len(_sl) > 1 else ''
     h += ('<section class="hero hact%s"%s><img src="%s" alt="" style="object-position:%s"><div class="hero-sc"></div>%s%s'
           '<span class="hyr-y">%s</span>%s<div class="hero-tx"><p class="krow"><span class="k k-%s">%s</span>%s</p><h1>%s</h1>%s</div></section>') % (
@@ -1616,6 +1627,14 @@ def art_page(slug, ap, pid=None):
     # Records (Spotify tracks with album covers) join here once Artist Classification sends them (design_lineup_artist-61)
     if _all:
         h += '<section class="shelf vids weekend onesh"><div class="sh-h"><div><p class="kick">Filmed on the farm</p><h2>%s at Pickathon</h2></div></div><div class="swipe">%s</div></section>' % (E(name), ''.join(_all))
+    else:
+        # r121 (Zale Dec 2: a page with no festival video feels thin; panel wants something to hear): one Listen link, routed through the
+        # visitor's Listen choice by data-sp (Site Build, row -63); Spotify when nothing else. Shown only when the act has a Spotify artist id.
+        _spa = (_ART_BY_NAME.get(_slug(name)) or {}).get('sp')
+        if _spa:
+            _spu = 'https://open.spotify.com/artist/' + _spa
+            h += ('<section class="shelf hear"><div class="sh-h"><div><p class="kick">Hear them</p><h2>%s on record</h2></div></div>'
+                  '<a class="hear-b" href="%s" data-sp="%s" target="_blank" rel="noopener">Listen to %s</a></section>') % (E(name), _spu, _spu, E(name))
     # r85 (Zale, Nov 23 23:55): "If you like" is a fan's recommendation, not a size match. Same sound first (shared music tags,
     # primary tag weighted), other summers only, one or two names a fan likely knows, the rest Deep cuts and Discoveries they may not;
     # no two picks from the same year; a fixed per-act shuffle so neighboring pages differ.
