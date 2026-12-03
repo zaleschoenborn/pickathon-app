@@ -388,7 +388,7 @@ def photo_play(url, n, q=''):
     """r36 (Zale, Nov 22): on a card with a song, the whole photo plays it; the ring is centered and only marks it.
     The name and 'Their story' open the artist page."""
     return ('<span class="pz" data-clip="%s"%s role="button" tabindex="0" aria-label="Play a song by %s">'
-            '<span class="ring sm"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span></span>') % (_h.escape(url, quote=True), (' data-q="%s"' % _h.escape(q, quote=True)) if q else '', E(n))
+            '<span class="ring sm"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span></span>') % (_h.escape(url, quote=True), (' data-q="%s" data-qt="%s"' % (_h.escape(q, quote=True), E(n + ' at Pickathon'))) if q else '', E(n))
 
 _STAR_SV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z" stroke-width="1.8"/></svg>'
 def star(n, yr):
@@ -985,6 +985,9 @@ _NCL = 0
 for _y, (_dn, _f) in sorted(_CLF.items()):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
         if (_r.get('artist_line') or '').strip(): _ARL[(_k0(_r['act']), str(_r['year']))] = _r['artist_line'].strip(); _NCL += 1
+        # Dec 2 22:27 (Zale: the reels use the latest text we developed with Copy): the card lines' year_line is newer than the
+        # Nov 24 reel-archive year lines, so it carries the year reel's frame
+        if (_r.get('year_line') or '').strip(): _YRL[(_k0(_r['act']), str(_r['year']))] = _r['year_line'].strip()
 print('card lines: %d artist lines from %d year files' % (_NCL, len(_CLF)))
 print('reel lines: %d year-reel, %d artist-reel' % (len(_YRL), len(_ARL)))
 def _rline(n, y, k):  # r50: the reel frame carries Copy Review's three-line card line (then -> now) when one exists
@@ -1372,19 +1375,48 @@ def _follow(name, yr, slug=''):
     return h + '</aside>'
 def _poss(name):
     return name + ("'" if name.endswith('s') else "'s")
+def year_queue(name, yr):
+    """Dec 2 22:17 (Zale: "listen to Shakey in the 2014 playlist"): that year's songs from our own clips, this act's first, then one song
+    from each other act on the bill (bill order), up to 40. Format: url|caption;;url|caption"""
+    def kk(n):
+        n2 = _CLIPALIAS.get(n, n); return ''.join(ch for ch in _ud.normalize('NFD', n2.lower()) if ch.isalnum())
+    out, seen = [], set()
+    for u, sg in (CLIPYL.get((kk(name), str(yr))) or []):
+        if u and u not in seen: seen.add(u); out.append('%s|%s%s \u00b7 Pickathon %s' % (u, name, (' \u00b7 ' + sg) if sg and len(sg) < 60 else '', yr))
+    if not out: return ''
+    for x in d['yearBill'].get(str(yr), []):
+        n = x.get('n') or ''
+        if not n or kk(n) == kk(name): continue
+        L = CLIPYL.get((kk(n), str(yr))) or []
+        _pf = 'y' if 'youtu' in out[-1].split('|')[0] else 'v'
+        L = sorted(L, key=lambda t: 0 if (('youtu' in t[0]) == (_pf == 'y')) else 1)   # same service as the song before: no forced mute between songs
+        if L and L[0][0] not in seen:
+            u, sg = L[0]; seen.add(u); out.append('%s|%s%s \u00b7 Pickathon %s' % (u, n, (' \u00b7 ' + sg) if sg and len(sg) < 60 else '', yr))
+        if len(out) >= 40: break
+    return ';;'.join(out) if len(out) > 1 else ''
 def _visits(name, yr, slug=''):
-    """Dec 2 20:37 (Zale): one band after the story replaces the Follow box and the gold Explore pill: the act's Pickathons as the
-    round year badges the Archive and the timeline use (this page's year ringed), then a quiet 'Explore Pickathon <year>' link."""
+    """Dec 2 20:37 / 22:17 (Zale): one panel for the act's Pickathons, beside the story on desktop and under it on a phone: the round
+    year badges the Archive and the timeline use; this page's year is the call to action to explore that Pickathon; the others open
+    the act's other years; then 'Listen to <act> in the <year> playlist' from our own clips."""
     yrs = sorted({str(y_) for y_, _ in _KIN.get(name, [])} | {str(yr)})
+    yok = bool(yr and str(yr) in YEARS)
     def bd(y_):
         f = 'ext/covers/_j/y%s-cover.jpg' % y_[2:]
         im = ('<img src="%s" alt="">' % img(f, 160)) if os.path.exists(ROOT + f) else '<span class="vb-n">%s</span>' % y_[2:]
-        if y_ == str(yr): return '<span class="vb on" aria-current="page">%s<b>%s</b><small>This page</small></span>' % (im, y_)
-        return '<a class="vb" href="#" data-art="%s" data-an="%s" data-ay="%s">%s<b>%s</b></a>' % (slug, E(name), y_, im, y_)
-    h = '<section class="visits"><h2>%s %s</h2><div class="vbs">%s</div>' % (E(_poss(name)), 'Pickathons' if len(yrs) > 1 else 'Pickathon', ''.join(bd(y_) for y_ in yrs))
-    if yr and str(yr) in YEARS:
+        if y_ == str(yr):
+            if yok: return '<a class="vb on" href="#" data-go="y%s" aria-label="Explore Pickathon %s">%s<b>%s</b><small>Explore %s &rarr;</small></a>' % (y_, y_, im, y_, y_)
+            return '<span class="vb on" aria-current="page">%s<b>%s</b></span>' % (im, y_)
+        return '<a class="vb" href="#" data-art="%s" data-an="%s" data-ay="%s" aria-label="%s at Pickathon %s">%s<b>%s</b></a>' % (slug, E(name), y_, E(name), y_, im, y_)
+    one = len(yrs) == 1
+    h = '<aside class="fol vside%s"><p class="kick">%s</p><div class="vbs">%s</div>' % (' one' if one else '', E(_poss(name)) + (' Pickathon' if one else ' Pickathons'), ''.join(bd(y_) for y_ in yrs))
+    if one and yok:
         h += '<a class="vb-x" data-go="y%s" href="#">Explore Pickathon %s <span aria-hidden="true">&rarr;</span></a>' % (yr, yr)
-    return h + '</section>'
+    q = year_queue(name, yr)
+    if q:
+        first = q.split(';;')[0].split('|')[0]
+        h += ('<button type="button" class="vlisten" data-qt="Pickathon %s playlist \u00b7 starting with %s" data-clip="%s" data-q="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+              '<path d="M10 8v8l6-4z" fill="currentColor"/></svg><span>Listen to %s in the Pickathon %s playlist</span></button>') % (yr, E(name), _h.escape(first, quote=True), _h.escape(q, quote=True), E(name), yr)
+    return h + '</aside>'
 def _hsoc(name):
     """the act's own links as a slim icon row on the photo; nothing when there are none"""
     a = _ART_BY_NAME.get(_slug(name)) or {}
@@ -1737,7 +1769,7 @@ def art_page(slug, ap, pid=None):
     # r66 (Zale picked one continuous story, copy_review-54): intro, one story in a few paragraphs, then a small sets block; read from Copy Review's stories_<year> CSVs
     story = [] if _st else [s for s in (ap.get('story') or []) if s.get('t')]
     if _st:
-        h += '<section class="liner one tl"><div class="tl-main"><p class="kick">Liner notes</p>%s%s</div></section>' % (
+        h += '<section class="liner one tl"><div class="tl-main"><p class="kick">Liner notes</p>%s</div>%s</section>' % (
             _timeline(_st['story'], yr, _st.get('sets') or '', name), _visits(name, yr, slug))
     if story:
         h += '<section class="liner"><p class="kick">Liner notes</p><p class="lead">%s</p>' % E(story[0]['t'])

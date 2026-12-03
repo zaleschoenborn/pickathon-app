@@ -160,30 +160,59 @@ function pkPick(box, opt) {
   word.textContent = label(lu, picks);
   return { set: function (l, p) { lu = l; picks = p || []; word.textContent = label(lu, picks); box.classList.toggle('set', !!(lu && !one) || picks.length > 0); opt.apply(lu, picks); } };
 }
-  // r45 (Zale, Nov 22): the year reel plays on its own, 4 s a frame, hard cut; a segment jumps; the photo plays that band's song
+  // r45 (Zale, Nov 22): the year reel (port.py starts the page widgets at this line; keep it)
+  // Dec 2 22:17 (Zale: "hold, crossfade, smooth; protect the beauty"): the year reel and the artist reel hold each photo 5 s, then the
+  // next photo (already loaded underneath) fades in over 1.2 s while the words fade across; never a hard cut, never a half-loaded frame.
   root.querySelectorAll('.hero.reel, .hero.areel').forEach(function (hero) {
     var S; try { S = JSON.parse(hero.dataset.slides); } catch (e) { return; }
     if (!S || S.length < 2) return;
-    var i = 0, T = 4000, timer = 0, ph = hero.querySelector(':scope > img'), segs = hero.querySelectorAll('.segs [data-slide]');
+    var HOLD = 5000, FADE = 1200, i = 0, timer = 0, busy = false, ph = hero.querySelector(':scope > img'), segs = hero.querySelectorAll('.segs [data-slide]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // r58: the app serves these pages from another folder; take the folder from the first photo so every frame finds its picture
     var base = (ph.getAttribute('src') || '').replace(/img\/[^\/]*$/, '');
-    S.forEach(function (f) { if (/^img\//.test(f.i)) f.i = base + f.i; var im = new Image(); im.src = f.i; });
+    var ready = {};
+    S.forEach(function (f, x) { if (/^img\//.test(f.i)) f.i = base + f.i; var im = new Image(); im.onload = function () { ready[x] = 1; }; im.src = f.i; });
+    ready[0] = 1;
+    var top = ph.cloneNode(false); top.className = 'hero-x'; top.removeAttribute('data-clip'); top.setAttribute('aria-hidden', 'true'); top.style.opacity = '0';
+    ph.parentNode.insertBefore(top, ph.nextSibling);
+    var tx = hero.querySelector('.hero-tx');
     var KC = { Discovery: 'disc', Legend: 'leg', 'Deep cut': 'deep' };
-    function go(n) {
-      i = (n + S.length) % S.length; var f = S[i];
-      ph.src = f.i; if (f.pos) ph.style.objectPosition = f.pos; ph.setAttribute('data-clip', f.clip || ''); if (!f.clip) ph.removeAttribute('data-clip');
+    function words(f) {
       var k = hero.querySelector('.krow .k'), g = hero.querySelector('.krow .g'), h1 = hero.querySelector('h1'), sub = hero.querySelector('.hero-sub'), ring = hero.querySelector('.ring');
-      if (k) { k.textContent = f.k; k.className = 'k k-' + (KC[f.k] || 'none'); } if (g) g.textContent = f.g;
+      if (k) { k.textContent = f.k; k.className = 'k k-' + (KC[f.k] || 'none'); } if (g && f.g != null) g.textContent = f.g;
       if (h1) { h1.textContent = f.n; h1.classList.toggle('sm', f.n.length > 12); }
       if (sub) { sub.textContent = f.l; sub.hidden = !f.l; }
       if (ring) { if (f.clip) { ring.dataset.clip = f.clip; ring.hidden = false; } else ring.hidden = true; }
-      segs.forEach(function (s, x) { s.classList.remove('on'); s.classList.toggle('done', x < i); });
-      void hero.offsetWidth; segs[i].classList.add('on');
+    }
+    function bars() { segs.forEach(function (s, x) { s.classList.remove('on'); s.classList.toggle('done', x < i); }); void hero.offsetWidth; if (segs[i]) segs[i].classList.add('on'); }
+    function go(n, now) {
+      if (busy) return;
+      var j = (n + S.length) % S.length, f = S[j];
+      if (!ready[j] && !now) return;   // wait for the picture rather than show it half-loaded
+      i = j; bars();
+      var multi = tx && S.some(function (o) { return o.n !== S[0].n; });   // the year reel changes the words; one act's reel keeps them
+      if (reduce || now) {
+        ph.src = f.i; if (f.pos) ph.style.objectPosition = f.pos;
+        if (f.clip) ph.setAttribute('data-clip', f.clip); else ph.removeAttribute('data-clip');
+        words(f); return;
+      }
+      busy = true;
+      top.src = f.i; top.style.objectPosition = f.pos || ph.style.objectPosition;
+      top.style.transition = 'none'; top.style.opacity = '0'; void top.offsetWidth;
+      top.style.transition = 'opacity ' + FADE + 'ms ease'; top.style.opacity = '1';
+      if (multi) { tx.style.transition = 'opacity ' + (FADE / 2) + 'ms ease'; tx.style.opacity = '0'; setTimeout(function () { words(f); tx.style.opacity = '1'; }, FADE / 2); }
+      else words(f);
+      setTimeout(function () {
+        ph.src = f.i; if (f.pos) ph.style.objectPosition = f.pos;
+        if (f.clip) ph.setAttribute('data-clip', f.clip); else ph.removeAttribute('data-clip');
+        var done = function () { top.style.transition = 'none'; top.style.opacity = '0'; busy = false; };
+        if (ph.complete) done(); else ph.onload = done;
+      }, FADE + 30);
     }
     function live() { return !!hero.getClientRects().length && !document.hidden && !(document.querySelector('.pkvid') || document.querySelector('.pk-vo')); }  // r53: offsetParent is null inside the app's fixed shell
-    function restart() { clearInterval(timer); timer = ivOn(function () { if (live()) go(i + 1); }, T); }
-    hero.querySelector('.segs').addEventListener('click', function (e) { var s = lxT(e).closest('[data-slide]'); if (!s) return; e.stopPropagation(); go(+s.dataset.slide); restart(); });
-    restart();
+    function restart() { clearInterval(timer); timer = ivOn(function () { if (live()) go(i + 1); }, HOLD + FADE); }
+    var sg = hero.querySelector('.segs'); if (sg) sg.addEventListener('click', function (e) { var s = lxT(e).closest('[data-slide]'); if (!s) return; e.stopPropagation(); busy = false; go(+s.dataset.slide, true); restart(); });
+    bars(); restart();
   });
 
   // r51 (Zale, Nov 22): the sitewide player takes a list. Year reel: the year's ten songs in reel order, from the frame you tapped.
@@ -209,7 +238,10 @@ function pkPick(box, opt) {
     }
     if (L.length < 2) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    window.__pkVideo(L, '');
+    // Dec 2 22:25 (Zale): the player names the playlist: the link's own title, else the reel's year, else this artist's songs
+    var qt = c.getAttribute('data-qt') || (hero ? 'Pickathon ' + ((hero.querySelector('.hyr-y') || {}).textContent || '') + ' reel' : '');
+    if (!qt && /^a-/.test((c.closest('main') || {}).id || '')) { var nm1 = ((c.closest('main').querySelector('.hero-tx h1') || {}).textContent || '').trim(); if (nm1) qt = nm1 + ' at Pickathon'; }
+    window.__pkVideo(L, qt);
   }, true);
   // r120: "Whole career" opens the rest of the career dates on the story's rail
   docOn('click', function (e) { var b = e.target.closest && lxT(e).closest('.rlx'); if (!b) return; var r = b.closest('.tl-rail') || b.parentNode; r.querySelectorAll('.rl li[hidden]').forEach(function (li) { li.hidden = false; }); b.remove(); });

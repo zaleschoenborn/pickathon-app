@@ -660,7 +660,7 @@ h2{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.14;le
 .segs i.on{background:rgba(255,255,255,.34);background-clip:content-box}
 .segs i b{position:absolute;left:0;top:21px;height:3px;width:0;background:#fff;border-radius:2px}
 .segs i.done b{width:100%}
-.segs i.on b{animation:segfill 4s linear forwards}
+.segs i.on b{animation:segfill 6.2s linear forwards}
 @keyframes segfill{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.segs i.on b{animation:none;width:100%}}
 .hd .yrchip{display:inline-flex;align-items:center;gap:8px;position:relative;height:46px;min-height:46px;padding:0 8px 0 12px;border:2px solid var(--gold,#D6B54A);border-radius:6px;cursor:pointer}
@@ -1543,3 +1543,37 @@ a.hd-yr{text-decoration:none}
 .hero-tx .krow .g{white-space:nowrap}
 
 .liner .tl-main .visits{margin-left:0;margin-right:0}
+
+/* Dec 2 22:17: the reel's crossfade layer sits exactly over the photo, under the shade, the words and the play ring */
+.hero .hero-x{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero > img:first-of-type + .hero-x ~ .hero-sc{z-index:1}
+
+/* Dec 2 22:17: the visits panel (beside the story on desktop, under it on a phone) */
+.fol.vside{border:0;border-top:1px solid #4a4345;border-radius:0;padding:18px 0 4px;margin:22px 0 8px}
+.fol.vside .kick{margin:0 0 12px}
+.fol.vside .vbs{display:flex;flex-wrap:wrap;gap:14px 10px}
+.fol.vside .vb{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;text-decoration:none;color:var(--cream)}
+.fol.vside .vb img,.fol.vside .vb .vb-n{width:54px;height:54px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--deep);font:400 17px var(--display);color:var(--gold)}
+.fol.vside .vb b{font:400 16px/1 var(--display);letter-spacing:.02em}
+.fol.vside .vb.on img,.fol.vside .vb.on .vb-n{box-shadow:0 0 0 3px var(--gold)}
+.fol.vside .vb.on b{color:var(--gold)}
+.fol.vside .vb small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);white-space:nowrap;margin-top:-2px}
+.fol.vside a.vb:hover img{box-shadow:0 0 0 2px var(--cream)}.fol.vside a.vb.on:hover img{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(242,207,98,.25)}
+.fol.vside.one .vbs{align-items:center}
+.fol.vside.one .vb small{display:none}
+.fol.vside .vb-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:16px;font-weight:800;color:var(--gold);text-decoration:none}
+.fol.vside .vlisten{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:16px 0 0;padding:10px 14px;border:1.5px solid var(--line2);border-radius:8px;background:transparent;color:var(--cream);font:700 15px/1.25 var(--text);text-align:left;cursor:pointer}
+.fol.vside .vlisten svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.fol.vside .vlisten:hover{border-color:var(--gold)}
+@media (min-width:900px){.liner.one.tl>.fol.vside{margin:40px 0 0;border-top:0;padding-top:0}}
+/* Dec 2 22:25 (Zale): the artist page's video cards take the site's 4:5 card shape, words on the photo, ring centered */
+.shelf.onesh .wk.vid{position:relative;width:176px}
+.shelf.onesh .wk.vid .gl{display:none}
+.shelf.onesh .wk.vid .vth{height:auto;aspect-ratio:4/5;border-radius:6px}
+.shelf.onesh .wk.vid .vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(20,16,18,.85) 100%);pointer-events:none}
+.shelf.onesh .wk.vid .vth img{object-position:50% 40%}
+.shelf.onesh .wk.vid>b{position:absolute;left:12px;right:12px;bottom:30px;margin:0;font:400 17px/1.08 var(--display);text-transform:uppercase;color:#fff;z-index:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.shelf.onesh .wk.vid>span:last-child{position:absolute;left:12px;right:12px;bottom:11px;margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);z-index:2}
+@media (min-width:900px){.shelf.onesh .wk.vid{width:200px}}
+/* YouTube's hqdefault thumbnails are letterboxed (black bars top and bottom): zoom past the bars in the 4:5 card */
+.shelf.onesh .wk.vid .vth img[src*="ytimg"]{transform:scale(1.34)}

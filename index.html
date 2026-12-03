@@ -1799,6 +1799,7 @@ html body header button.pk-lnh-b.pk-lnh-bk{border-bottom-color:transparent!impor
 html body header button.pk-lnh-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:8px;padding:0 8px 0 10px;border:0!important;border-bottom:2px solid #D6B54A!important;border-radius:4px 4px 0 0!important;background:transparent!important;color:#F2EDE3!important;cursor:pointer}
 html body header button.pk-lnh-b .pk-lnb-k{font:800 12px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 html body header button.pk-lnh-b .pk-lnb-y{font:400 22px/1 "Pickathon 2014",'Bricolage Grotesque',sans-serif!important;letter-spacing:.04em!important;padding-top:3px}
+html body header button.pk-lnh-y{margin-left:-6px;padding-left:6px!important;padding-right:8px!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(242,237,227,.45)}
 html.pk-lnh .pk-hdw{display:none}
 html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child>span{display:none!important}
 </style>
@@ -1811,13 +1812,21 @@ html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child>span{disp
   function syncHdr(on, yr) {
     var H = document.querySelector('#root .pkp > header'), d = H && H.querySelector(':scope > div:first-child'), b = d && d.querySelector('button.pk-lnh-b');
     document.documentElement.classList.toggle('pk-lnh', !!(on && d));
-    if (!on || !d) { if (b) b.remove(); return; }
+    if (!on || !d) { if (b) b.remove(); var yb0 = d && d.querySelector('button.pk-lnh-y'); if (yb0) yb0.remove(); return; }
     /* design_lineup_artist-80 (Zale Nov 29-30): no year dropdown. On a year or artist page the header keeps the year's colors and reads "< Archive 2019": one tap back */
+    /* Dec 2 22:17 (Zale: tapping the year didn't take me to the year): two targets. "< Archive" goes back; the year opens that year's
+       page at the top (on the year page itself it scrolls to the top). */
+    var yb = d.querySelector('button.pk-lnh-y');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'pk-lnh-b pk-lnh-bk';
       b.addEventListener('click', function (e) { e.stopPropagation(); try { var A2 = window.__pkApp, s2 = A2 && A2.state.stack || []; if (s2.length > 1) history.back(); else if (window.__pkOpenArch) window.__pkOpenArch(); } catch (x) {} }); d.appendChild(b); }
-    if (b.getAttribute('data-y') !== yr) { b.setAttribute('data-y', yr); b.setAttribute('aria-label', 'Pickathon ' + yr + '. Back to the Archive');
+    if (!yb) { yb = document.createElement('button'); yb.type = 'button'; yb.className = 'pk-lnh-b pk-lnh-y';
+      yb.addEventListener('click', function (e) { e.stopPropagation(); try { var y0 = this.getAttribute('data-y'), T0 = window.__pkTM || {}, A3 = window.__pkApp, cur = A3 && A3.state.stack && A3.state.stack[A3.state.stack.length - 1];
+        var top = function () { var m = document.getElementById('pk-scroll-phone') || document.scrollingElement; if (m) m.scrollTop = 0; window.scrollTo(0, 0); };
+        if (cur && cur.r === 'past' && String(cur.y) === y0) top(); else if (window.__pkGo) { window.__pkGo('past', { y: y0 }); setTimeout(top, 60); } } catch (x) {} }); d.appendChild(yb); }
+    if (b.getAttribute('data-y') !== yr) { b.setAttribute('data-y', yr); b.setAttribute('aria-label', 'Back to the Archive');
       var hb = H && H.querySelector('button[aria-label="Back"]'), twoBk = !!(hb && hb.offsetParent);   /* the installed app has its own back arrow: show one, not two */
-      b.innerHTML = (twoBk ? '' : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') + '<span class="pk-lnb-k">Archive</span><b class="pk-lnb-y pkp-head">' + yr + '</b>'; }
+      b.innerHTML = (twoBk ? '' : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') + '<span class="pk-lnb-k">Archive</span>';
+      yb.setAttribute('data-y', yr); yb.setAttribute('aria-label', 'Go to Pickathon ' + yr); yb.innerHTML = '<b class="pk-lnb-y pkp-head">' + yr + '</b>'; }
   }
   function syncNav(on, yr) {
     var nb = document.querySelectorAll('header nav[aria-label="Main"] button[data-nav]'), i, b;
@@ -7396,6 +7405,7 @@ function css(){if(document.getElementById('pk-vo-css'))return;var s=document.cre
 +'.pk-vo-x{position:fixed;right:14px;top:14px;z-index:3;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(242,237,227,.06);color:#F2EDE3;font:400 17px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}.pk-vo-x:hover{background:rgba(242,237,227,.16)}.pk-vo-x:focus-visible,.pk-vo-nav button:focus-visible{outline:2px solid #F2B33D;outline-offset:2px}'
 +'.pk-vo-kick span i{display:block;font-style:normal}.pk-vo-kick span i+i{color:#B9B3A6;margin-top:3px;font-size:11px}'
 +'.pk-vo-low{position:static;margin-top:12px;display:flex;flex-direction:column;gap:8px;text-align:left}'
++'.pk-vo-pl{font:800 11.5px/1.3 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-pl:empty{display:none}'
 +'@media (orientation:landscape) and (max-height:520px){.pk-vo{align-items:center;padding:12px max(64px,calc(env(safe-area-inset-right,0px) + 24px)) 12px max(28px,calc(env(safe-area-inset-left,0px) + 12px))}.pk-vo-x{right:max(14px,env(safe-area-inset-right,0px))}.pk-vo-nav button{padding:0 12px;min-height:40px}.pk-vo-row{gap:8px}.pk-vo-col{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:16px;align-items:start;margin:0 auto}.pk-vo-low{margin-top:0;padding-top:34px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:none}.pk-vo-low::-webkit-scrollbar{display:none}.pk-vo-name{font-size:clamp(20px,3.4vw,28px)}.pk-vo-upl,.pk-vo-up{display:none}.pk-vo-fr.pk-sp{height:300px}}'
 +'.pk-vo-kick{display:flex;align-items:center;gap:10px;min-width:0}.pk-vo-kick img{height:34px;width:auto;flex:none}.pk-vo-kick span{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
 +'.pk-vo-name{font-family:"Pickathon 2014",sans-serif;font-size:clamp(24px,4.4vw,36px);line-height:1.02;color:#F2EDE3;margin:0;font-weight:400;overflow-wrap:anywhere}.pk-vo-song{font:700 clamp(16px,2.6vw,20px)/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#DCD6C9;margin:0}.pk-vo-name:empty,.pk-vo-song:empty,.pk-vo-cap:empty{display:none}.pk-vo-cap{font:600 13px/1.35 system-ui,sans-serif;color:#CFC9BC}'
@@ -7432,7 +7442,7 @@ function show(list,label,nm){if(!list||!list.length)return false;var s0=String(l
 o=document.createElement('div');o.className='pk-vo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label?'Pickathon Radio · '+label:'Video');
 col=document.createElement('div');col.className='pk-vo-col';box=document.createElement('div');box.className='pk-vo-fr';var g=document.createElement('div');g.className='pk-vo-g';g.setAttribute('aria-hidden','true');box.appendChild(g);sndEl=document.createElement('button');sndEl.type='button';sndEl.className='pk-vo-snd';sndEl.textContent='🔊 Tap for sound';sndEl.hidden=true;sndEl.onclick=unmute;box.appendChild(sndEl);
 var x=document.createElement('button');x.type='button';x.className='pk-vo-x';x.textContent='✕';x.setAttribute('aria-label','Close video');x.onclick=close;
-var low=document.createElement('div');low.className='pk-vo-low';kickEl=document.createElement('div');kickEl.className='pk-vo-kick';nameEl=document.createElement('h2');nameEl.className='pk-vo-name';songEl=document.createElement('p');songEl.className='pk-vo-song';capEl=document.createElement('div');capEl.className='pk-vo-cap';ticksEl=document.createElement('div');ticksEl.className='pk-vo-ticks';ticksEl.hidden=Q.length<2;
+var low=document.createElement('div');low.className='pk-vo-low';var plEl=document.createElement('div');plEl.className='pk-vo-pl';plEl.textContent=label||'';low.appendChild(plEl);/* Dec 2 22:25 (Zale): the player says what this playlist is */kickEl=document.createElement('div');kickEl.className='pk-vo-kick';nameEl=document.createElement('h2');nameEl.className='pk-vo-name';songEl=document.createElement('p');songEl.className='pk-vo-song';capEl=document.createElement('div');capEl.className='pk-vo-cap';ticksEl=document.createElement('div');ticksEl.className='pk-vo-ticks';ticksEl.hidden=Q.length<2;
 for(var ti=0;ti<Q.length&&ti<80;ti++){(function(n){var e=document.createElement('i');ticksEl.appendChild(e)})(ti)}
 var rowEl=document.createElement('div');rowEl.className='pk-vo-row';cntEl=document.createElement('span');cntEl.className='pk-vo-cnt';navEl=document.createElement('div');navEl.className='pk-vo-nav';navEl.hidden=Q.length<2;
 var pv=document.createElement('button');pv.type='button';pv.textContent='Back';pv.onclick=function(){step(-1)};var nx=document.createElement('button');nx.type='button';nx.className='nx';nx.textContent='Next song';nx.onclick=function(){step(1)};navEl.appendChild(pv);navEl.appendChild(nx);rowEl.appendChild(cntEl);rowEl.appendChild(navEl);upLab=document.createElement('div');upLab.className='pk-vo-upl';upLab.textContent='Up next';upEl=document.createElement('div');upEl.className='pk-vo-up';
