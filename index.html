@@ -5466,7 +5466,7 @@ window.pkNBHM = NBHM;   // pk-home2 (Home round 2) reads each neighborhood's cur
     mItems.push({ isHead: false, isItem: true, label: st.user ? 'Your account & tickets' : 'Sign in', cur: R === 'account' ? 'page' : 'false', go: function () { self.setState({ deskMore: false }); self.reset('account'); } });   /* sign-in lives in More and at the top of My Pickathon (Zale Nov 24) */
     var moreOn = Object.keys(moreKeys).some(function (k) { return R === k || (k === 'hoods' && R === 'hood') || (k === 'stories' && R === 'story') || (k === 'build' && R === 'buildstory') || (k === 'info' && R === 'page') || (k === 'lineup' && (R === 'artist' || R === 'past')); });
     var navSt = function (on) { return 'min-height: 44px; padding: 0 18px; border: 0; border-top: 3px solid transparent; border-bottom: 3px solid ' + (on ? '#D6B54A' : 'transparent') + '; border-radius: 0; background: transparent; color: #1E2A1B; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; opacity: ' + (on ? '1' : '0.86'); };
-    out.star = (function () { var n = 0; try { n += Object.keys(stars || {}).length; } catch (e) {} try { n += (st.pstars || []).length; } catch (e) {} try { var xs = JSON.parse(window.localStorage.getItem('pk-xstars-2027') || 'null'); if (xs) n += Array.isArray(xs) ? xs.length : Object.keys(xs).length; } catch (e) {} return { n: n, has: n > 0, nT: n > 99 ? '99+' : String(n), cls: (n > 0 ? 'is-on' : '') + (R === 'mine' ? ' is-here' : ''), cur: R === 'mine' ? 'page' : 'false', label: n > 0 ? 'My Pickathon, ' + n + (n === 1 ? ' star' : ' stars') : 'My Pickathon', go: function () { try { if (R === 'mine') { var ph = window.__pkPreMine; if (!ph || /^#\/mine/.test(ph)) ph = '#/'; window.location.hash = ph; return; } window.__pkPreMine = window.location.hash || '#/'; } catch (e) {} self.reset('mine'); } }; })();   /* Nov 25 (Zale): tapping the star again closes My Pickathon and returns */
+    out.star = (function () { var n = 0; try { n += Object.keys(stars || {}).length; } catch (e) {} try { n += (st.pstars || []).length; } catch (e) {} try { var xs = JSON.parse(window.localStorage.getItem('pk-xstars-2027') || 'null'); if (xs) n += Array.isArray(xs) ? xs.length : Object.keys(xs).length; } catch (e) {} try { var ss = JSON.parse(window.localStorage.getItem('pk-sstars-2027') || 'null') || {}; Object.keys(ss).forEach(function (k) { if (!(ss[k].l === 'Music' || ss[k].l === 'DJs')) n++; }); var gs = JSON.parse(window.localStorage.getItem('pk-gstars-2027') || 'null') || {}; n += Object.keys(gs).length; } catch (e) {} return { n: n, has: n > 0, nT: n > 99 ? '99+' : String(n), cls: (n > 0 ? 'is-on' : '') + (R === 'mine' ? ' is-here' : ''), cur: R === 'mine' ? 'page' : 'false', label: n > 0 ? 'My Pickathon, ' + n + (n === 1 ? ' star' : ' stars') : 'My Pickathon', go: function () { try { if (R === 'mine') { var ph = window.__pkPreMine; if (!ph || /^#\/mine/.test(ph)) ph = '#/'; window.location.hash = ph; return; } window.__pkPreMine = window.location.hash || '#/'; } catch (e) {} self.reset('mine'); } }; })();   /* Nov 25 (Zale): tapping the star again closes My Pickathon and returns */
     out.deskAcct = false; out.deskBuild = false; out.deskBuildCur = 'false'; out.deskBuildStyle = '';
     out.deskSurveyU = (d && d.survey && d.survey.u) || ''; out.deskSurvey = !!(out.deskSurveyU && !/your-2026-survey/.test(out.deskSurveyU) && SEA === 'off' && saleBefore); out.deskSurveyStyle = 'display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 0 12px; border-top: 3px solid transparent; border-bottom: 3px solid transparent; color: #1E2A1B; font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.86';
     out.deskMore = { show: mItems.length > 0, isOpen: !!st.deskMore, open: st.deskMore ? 'true' : 'false', toggle: function () { self.setState({ deskMore: !self.state.deskMore }); }, style: navSt(moreOn), items: mItems };
@@ -7579,22 +7579,33 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   kinds: 'act'  = a 2027 act (id = artist key; feeds the Schedule plan; pk-site-mine-2027 'a:<key>')
          'past' = a past act-year (id = act name, extra.y = year; no cap; the fifth star on a year shows the share offer once for that year; pk-pstars-2027)
          'todo' = a thing to do at a place (extra = {e, hk, p, t, img}; id = e|hk|t; window.__pkXS)
+         'set'  = one session or untimed listing (Dec 2, Zale: saves it, flags the session in the Schedule, suggests it in Your weekend; id = SET id, or APP id for an untimed listing; extra = {t title, d day, hk place key, p place name, l lineup, a artist key}; pk-sstars-2027). A Music or DJs set also stars its act (a:<key>) and leaves it starred when the set is unstarred.
+         'guide'= a whole guide on the Farm (id = the guide's visitor name; extra = {t}; pk-gstars-2027). Saves a card in My Pickathon that opens the guide; flags no sessions.
+  __pkStar.migrate() moves the Farm's prototype stars (localStorage pk-stars-proto) once: SET id -> 'set', subj:<slug> -> 'act', guide:<Guide> -> 'guide'.
   Every change fires window event 'pkstar' {kind, id, on}. Clicks on [data-pkstar] buttons are handled here.*/
 (function () {
   var SV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z" stroke-width="1.8"/></svg>';
   var J = function (k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
   var A = function () { return window.__pkApp || null; };
-  var MK = 'pk-site-mine-2027';
+  var MK = 'pk-site-mine-2027', SSK = 'pk-sstars-2027', GSK = 'pk-gstars-2027';
+  function SS() { var o = J(SSK, {}); return (o && typeof o === 'object') ? o : {}; }
+  function GS() { var o = J(GSK, {}); return (o && typeof o === 'object') ? o : {}; }
+  function put(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  var MUS = { Music: 1, DJs: 1 };
   function has(kind, id, x) {
+    if (kind === 'set') return !!SS()[String(id)];
+    if (kind === 'guide') return !!GS()[String(id)];
     if (kind === 'act') return !!J(MK, {})['a:' + id];
     if (kind === 'past') { var y = String((x && x.y) || ''); return J('pk-pstars-2027', []).some(function (z) { return z.n === id && String(z.y) === y; }); }
     if (kind === 'todo') return !!(window.__pkXS && window.__pkXS.has(id));
     return false; }
-  function count(kind, y) { if (kind === 'past') return J('pk-pstars-2027', []).filter(function (z) { return String(z.y) === String(y); }).length; if (kind === 'act') return Object.keys(J(MK, {})).filter(function (k) { return k.indexOf('a:') === 0; }).length; if (kind === 'todo') return ((window.__pkXS && window.__pkXS.all()) || []).length; return 0; }
+  function count(kind, y) { if (kind === 'past') return J('pk-pstars-2027', []).filter(function (z) { return String(z.y) === String(y); }).length; if (kind === 'act') return Object.keys(J(MK, {})).filter(function (k) { return k.indexOf('a:') === 0; }).length; if (kind === 'todo') return ((window.__pkXS && window.__pkXS.all()) || []).length; if (kind === 'set') return Object.keys(SS()).length; if (kind === 'guide') return Object.keys(GS()).length; return 0; }
   function toggle(kind, id, x) {
     if (kind === 'act') { var s = J(MK, {}); if (s['a:' + id]) { delete s['a:' + id]; } else s['a:' + id] = true; try { localStorage.setItem(MK, JSON.stringify(s)); } catch (e) {} var a = A(); if (a && a.setState && (window.__pkSY || '2026') === '2027') a.setState({ stars: s }); }
     else if (kind === 'past') { var a2 = A(), y = (x && x.y) || ''; if (a2 && a2.pStar) a2.pStar(id, y); else { var L = J('pk-pstars-2027', []), i = -1; L.forEach(function (z, j) { if (z.n === id && String(z.y) === String(y)) i = j; }); if (i >= 0) L.splice(i, 1); else L.push({ n: id, y: y }); try { localStorage.setItem('pk-pstars-2027', JSON.stringify(L)); } catch (e) {} } }
     else if (kind === 'todo' && window.__pkXS) window.__pkXS.toggle(Object.assign({ k: id }, x || {}));
+    else if (kind === 'set') { var q = SS(), sk = String(id); if (q[sk]) delete q[sk]; else { q[sk] = Object.assign({ at: Date.now() }, x || {}); if (x && x.a && MUS[x.l]) { var m2 = J(MK, {}); m2['a:' + x.a] = true; put(MK, m2); } } put(SSK, q); }
+    else if (kind === 'guide') { var g = GS(), gk = String(id); if (g[gk]) delete g[gk]; else g[gk] = Object.assign({ at: Date.now() }, x || {}); put(GSK, g); }
     try { var ap = A(); if (ap && ap.setState) ap.setState({ starTick: (ap.state.starTick || 0) + 1, starAsk: null }); } catch (e) {}
     if (kind === 'past' && has(kind, id, x) && count('past', (x || {}).y) === 5 && window.__pkFive) window.__pkFive.offer((x || {}).y);   /* header spec 5: one offer per year, at the fifth star */   /* re-render so the header star's total follows every star (Design Studio -110) */
     var on = has(kind, id, x); try { window.dispatchEvent(new CustomEvent('pkstar', { detail: { kind: kind, id: id, on: on, n: kind === 'past' ? count('past', (x || {}).y) : count(kind) } })); } catch (e) {}
@@ -7604,7 +7615,19 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pkstar]'); if (!b) return; e.preventDefault(); e.stopPropagation(); var x = null; try { x = JSON.parse(b.getAttribute('data-x') || 'null'); } catch (er) {} toggle(b.getAttribute('data-pkstar'), b.getAttribute('data-id'), x); }, true);
   window.addEventListener('pkxs', paintAll); window.addEventListener('storage', paintAll);
   var st = document.createElement('style'); st.textContent = '.pk-star1{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:4px;background:rgba(43,38,40,.55);cursor:pointer}.pk-star1 path{fill:none;stroke:#F5EFE2}.pk-star1[aria-pressed=true] path{fill:#F2CF62;stroke:#F2CF62}'; document.head.appendChild(st);
-  window.__pkStar = { has: has, toggle: toggle, count: count, button: button, refresh: paintAll };
+  function migrate() {   /* the Farm's prototype stars (pk-stars-proto: {id: 1}) move into the real store, once */
+    var P = J('pk-stars-proto', null), n = 0; if (!P) return 0;
+    var q = SS(), g = GS(), m = J(MK, {});
+    Object.keys(P).forEach(function (k) { if (!P[k]) return; n++;
+      if (k.indexOf('subj:') === 0) m['a:' + k.slice(5)] = true;
+      else if (k.indexOf('guide:') === 0) { var gn = k.slice(6); if (!g[gn]) g[gn] = { at: Date.now(), t: gn }; }
+      else if (!q[k]) q[k] = { at: Date.now() }; });
+    put(SSK, q); put(GSK, g); put(MK, m);
+    try { localStorage.removeItem('pk-stars-proto'); } catch (e) {}
+    try { var ap = A(); if (ap && ap.setState) ap.setState({ starTick: (ap.state.starTick || 0) + 1, stars: m }); } catch (e) {}
+    paintAll(); try { window.dispatchEvent(new CustomEvent('pkstar', { detail: { kind: 'migrate', n: n } })); } catch (e) {}
+    return n; }
+  window.__pkStar = { has: has, toggle: toggle, count: count, button: button, refresh: paintAll, migrate: migrate };
 })();
 </script>
 <script>/*pk-five: the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30).
@@ -7718,14 +7741,15 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   var mem = {}, RAF = 0, ACT = {};
   function mins(iso, day) { return Math.round((Date.parse(iso.replace(' ', 'T') + ':00Z') - Date.parse(day + 'T00:00:00Z')) / 6e4); }
   function t12(m) { var H = Math.floor(m / 60) % 24, M = m % 60; return ((H + 11) % 12 + 1) + (M ? ':' + (M < 10 ? '0' : '') + M : '') + (H < 12 ? 'a' : 'p'); }
-  function flags(sets) { var F = {}, X = []; try { X = (window.__pkXS && window.__pkXS.all && window.__pkXS.all()) || []; } catch (e) {} if (!X.length) return F;
+  function flags(sets) { var F = {}, X = []; try { X = (window.__pkXS && window.__pkXS.all && window.__pkXS.all()) || []; } catch (e) {}
+    try { var SSm = JSON.parse(localStorage.getItem('pk-sstars-2027') || 'null') || {}; Object.keys(SSm).forEach(function (k) { F[k] = SSm[k].t || 'this'; }); } catch (e) {}
     X.forEach(function (r) { var c = CAT[r.e] || r.e, pool = sets.filter(function (s) { return s.hk === r.hk && s.l === c; }); if (!pool.length) return;
       var kw = String(r.t || '').toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length >= 5 && !STOP[w]; });
       var hit = pool.filter(function (s) { var n = s.n.toLowerCase(); return kw.some(function (w) { return n.indexOf(w.slice(0, 5)) >= 0; }); });
       (hit.length ? hit : pool).forEach(function (s) { if (!F[s.id]) F[s.id] = r.t; }); }); return F; }
   function lanes(list) { var L = []; list.sort(function (a, b) { return a.a - b.a; }).forEach(function (x) { var i = 0; while (i < L.length && L[i] > x.a) i++; L[i] = x.b; x.ln = i; }); return Math.max(1, L.length); }
   function blk(x, F, style, meta) { var s = x.s0, fl = F[s.id], on = s.w === 'mine' || !!fl; ACT[s.id] = s;
-    return '<div class="sg-b ' + esc(s.l) + (on ? ' on' : s.w === 'auto' ? ' auto' : '') + '" style="' + style + '"><button type="button" class="sg-o" data-sg="o" data-i="' + esc(s.id) + '"' + (fl ? ' title="You starred ' + esc(fl) + ' on Tickets"' : '') + '><b>' + esc(s.n) + '</b><i>' + meta + '</i>' + (fl ? '<i class="tg">★ You starred ' + esc(fl) + '</i>' : '') + '</button><button type="button" class="sg-s" data-sg="s" data-i="' + esc(s.id) + '" aria-pressed="' + (s.w === 'mine' ? 'true' : s.w === 'auto' ? 'mixed' : 'false') + '" aria-label="' + esc(s.label) + '">' + SV(s.w !== 'off' || !!fl) + '</button></div>'; }
+    return '<div class="sg-b ' + esc(s.l) + (on ? ' on' : s.w === 'auto' ? ' auto' : '') + '" style="' + style + '"><button type="button" class="sg-o" data-sg="o" data-i="' + esc(s.id) + '"' + (fl ? ' title="You starred ' + esc(fl) + '"' : '') + '><b>' + esc(s.n) + '</b><i>' + meta + '</i>' + (fl ? '<i class="tg">★ You starred ' + esc(fl) + '</i>' : '') + '</button><button type="button" class="sg-s" data-sg="s" data-i="' + esc(s.id) + '" aria-pressed="' + (s.w === 'mine' ? 'true' : s.w === 'auto' ? 'mixed' : 'false') + '" aria-label="' + esc(s.label) + '">' + SV(s.w !== 'off' || !!fl) + '</button></div>'; }
   function paint() {
     var host = document.getElementById('pk-sg'), G = window.__pkSG; if (!host || !G) return;
     var sig = G.v + '|' + (function () { try { return JSON.stringify((window.__pkXS && window.__pkXS.all()) || []).length; } catch (e) { return 0; } })();
@@ -7820,7 +7844,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     '#pk-stars2 .ms-c{position:relative;flex:0 0 150px;height:200px;border-radius:10px;overflow:hidden;background:#111;border:0;padding:0;color:#F2EDE3;text-align:left;font:inherit}#pk-stars2 .ms-c>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pk-stars2 .ms-c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 32%,transparent 45%,rgba(0,0,0,.85));pointer-events:none}' +
     '#pk-stars2 .ms-w{position:absolute;left:8px;top:9px;z-index:2;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#pk-stars2 .ms-w img{width:18px;height:18px}' +
     '#pk-stars2 .ms-s{position:absolute;right:0;top:0;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}#pk-stars2 .ms-s path{fill:#F2CF62;stroke:#F2CF62}' +
-    '#pk-stars2 .ms-t{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;font:400 17px/1.05 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.03em;text-transform:uppercase}' +
+    '#pk-stars2 .ms-set,#pk-stars2 .ms-gd{background:#2B2628}#pk-stars2 .ms-d{display:block;margin-top:3px;font:700 12px/1.2 inherit;letter-spacing:.02em;color:#CFC9BC}#pk-stars2 .ms-gb{position:absolute;inset:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}#pk-stars2 .ms-t{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;font:400 17px/1.05 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.03em;text-transform:uppercase}' +
     '#pk-acct .ac-none{font-size:15px}#pk-acct .ac-fold{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;padding:12px 16px;border:1px solid #3A4331;border-radius:8px;max-width:660px;font-size:15px}#pk-acct .ac-fold .ac-k{display:block}#pk-acct .ac-fold .ac-link{min-height:44px}' +
     '#pk-past .pw button{aspect-ratio:auto!important;flex-direction:column;background:transparent!important;padding:4px 0 0!important;overflow:visible!important}#pk-past .pw button img{position:static!important;width:64px!important;height:64px!important;max-width:64px;object-fit:contain!important;border-radius:50%;filter:grayscale(.85);opacity:.42;margin:0 auto}#pk-past .pw button[aria-pressed="true"] img{filter:none;opacity:1}' +
     '#pk-past .pw button s{position:static!important;display:block;text-decoration:none;margin:5px 0 0;font:800 13px "Bricolage Grotesque",sans-serif;color:#B9B3A6;background:none!important}#pk-past .pw button[aria-pressed="true"] s{color:#F2CF62}#pk-past .pw{grid-template-columns:repeat(5,minmax(0,1fr))!important}' +
@@ -7867,15 +7891,17 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   var STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z"/></svg>';
   function starsHtml() {
     var a = A(); if (!a) return '';
-    var se = SEASON(), xs = xsAll(), bands = (function () { var o = [], st = {}, AR = ((ST().data || {}).artists) || {}; try { st = JSON.parse(localStorage.getItem('pk-site-mine-2027') || 'null') || {}; } catch (e) {} Object.keys(st).forEach(function (k) { if (st[k] && k.indexOf('a:') === 0 && AR[k.slice(2)]) o.push({ n: AR[k.slice(2)].n, k: k.slice(2) }); }); (ST().pstars || []).forEach(function (z) { if (String(z.y) === '2027' && !o.some(function (q) { return q.n === z.n; })) o.push({ n: z.n }); }); return o; })();   /* 2027 band stars: artist stars (pk-site-mine-2027, a:<key>) that the weekend plan reads, plus any 2027 top-five picks */
-    var h = '<section class="ms" aria-label="Your stars"><div class="ms-h"><h2 class="pw-t">Your stars</h2>' + (xs.length || bands.length ? '<button type="button" class="ac-link" data-ms="share">Share ↗</button>' : '') + '</div>';
+    var se = SEASON(), xs = xsAll(), sets = (function () { var q = {}; try { q = JSON.parse(localStorage.getItem('pk-sstars-2027') || 'null') || {}; } catch (e) {} return Object.keys(q).map(function (k) { var r = q[k]; r.k = k; return r; }).filter(function (r) { return !(r.l === 'Music' || r.l === 'DJs'); }); })(), guides = (function () { var q = {}; try { q = JSON.parse(localStorage.getItem('pk-gstars-2027') || 'null') || {}; } catch (e) {} return Object.keys(q).map(function (k) { return { n: k, t: q[k].t || k }; }); })(), bands = (function () { var o = [], st = {}, AR = ((ST().data || {}).artists) || {}; try { st = JSON.parse(localStorage.getItem('pk-site-mine-2027') || 'null') || {}; } catch (e) {} Object.keys(st).forEach(function (k) { if (st[k] && k.indexOf('a:') === 0 && AR[k.slice(2)]) o.push({ n: AR[k.slice(2)].n, k: k.slice(2) }); }); (ST().pstars || []).forEach(function (z) { if (String(z.y) === '2027' && !o.some(function (q) { return q.n === z.n; })) o.push({ n: z.n }); }); return o; })();   /* 2027 band stars: artist stars (pk-site-mine-2027, a:<key>) that the weekend plan reads, plus any 2027 top-five picks */
+    var h = '<section class="ms" aria-label="Your stars"><div class="ms-h"><h2 class="pw-t">Your stars</h2>' + (xs.length || bands.length || sets.length ? '<button type="button" class="ac-link" data-ms="share">Share ↗</button>' : '') + '</div>';
     if (!ME) h += '<div class="ms-in"><span>Saved on this phone. Sign in to keep your stars on every device.</span><button type="button" class="ms-inb" data-ac="in">Sign in</button></div>';   /* header spec 4: Sign in is a button at the top of My Pickathon */
     if (se === 'pre') h += '<p class="ms-x">The 2027 lineup is out <b>Jan 13</b>. Star the bands you want and your weekend builds itself.</p>';
-    else h += '<p class="ms-x"><b>' + bands.length + (bands.length === 1 ? ' band' : ' bands') + ', ' + xs.length + (xs.length === 1 ? ' thing' : ' things') + ' to do.</b> Your weekend fills in when the schedule is out.</p>';
+    else h += '<p class="ms-x"><b>' + bands.length + (bands.length === 1 ? ' band' : ' bands') + ', ' + (xs.length + sets.length) + (xs.length + sets.length === 1 ? ' thing' : ' things') + ' to do.</b> Your weekend fills in when the schedule is out.</p>';
     if (se !== 'pre') h += '<p class="ms-g">Bands</p>' + (bands.length ? '<div class="ms-r">' + bands.map(function (z) { return '<button type="button" class="ms-c" data-ms="act" data-n="' + esc(z.n) + '"><span class="ms-t">' + esc(z.n) + '</span></button>'; }).join('') + '</div>' : '<p class="ms-x"><button type="button" class="ac-link" data-ms="lineup">Star bands on the 2027 lineup →</button></p>');
     h += '<p class="ms-g">Things to do</p>';
-    if (xs.length) h += '<div class="ms-r">' + xs.map(function (r) { return '<div class="ms-c"><img src="' + esc(r.img || '') + '" alt="" loading="lazy" decoding="async"><span class="ms-w">' + (r.hk ? '<img src="ic2/' + esc(r.hk) + '.png" alt="">' : '') + esc(r.p || '') + '</span><button type="button" class="ms-s" data-ms="unstar" data-k="' + esc(r.k) + '" aria-pressed="true" aria-label="Unstar ' + esc(r.t) + '">' + STAR + '</button><span class="ms-t">' + esc(r.t) + '</span></div>'; }).join('') + '</div>' + (xs.some(function (r) { return r.e === 'Food' && /Curation/i.test((r.p || '') + r.t); }) ? '<p class="ms-n">Curation seats sell separately · <button type="button" class="ac-link" data-ac="buy">Get a seat →</button></p>' : '');
+    var SETC = sets.map(function (r) { return '<div class="ms-c ms-set"><span class="ms-w">' + (r.hk ? '<img src="ic2/' + esc(r.hk) + '.png" alt="">' : '') + esc(r.p || '') + '</span><button type="button" class="ms-s" data-ms="unset" data-k="' + esc(r.k) + '" aria-pressed="true" aria-label="Unstar ' + esc(r.t || 'this') + '">' + STAR + '</button><span class="ms-t">' + esc(r.t || 'Session') + (r.d ? '<small class="ms-d">' + esc(r.d) + '</small>' : '') + '</span></div>'; });
+    if (xs.length || sets.length) h += '<div class="ms-r">' + SETC.join('') + xs.map(function (r) { return '<div class="ms-c"><img src="' + esc(r.img || '') + '" alt="" loading="lazy" decoding="async"><span class="ms-w">' + (r.hk ? '<img src="ic2/' + esc(r.hk) + '.png" alt="">' : '') + esc(r.p || '') + '</span><button type="button" class="ms-s" data-ms="unstar" data-k="' + esc(r.k) + '" aria-pressed="true" aria-label="Unstar ' + esc(r.t) + '">' + STAR + '</button><span class="ms-t">' + esc(r.t) + '</span></div>'; }).join('') + '</div>' + (xs.some(function (r) { return r.e === 'Food' && /Curation/i.test((r.p || '') + r.t); }) ? '<p class="ms-n">Curation seats sell separately · <button type="button" class="ac-link" data-ac="buy">Get a seat →</button></p>' : '');
     else h += '<p class="ms-x"><button type="button" class="ac-link" data-ms="todo">Star the things you want to do →</button></p>';
+    if (guides.length) h += '<p class="ms-g">Guides I’m into</p><div class="ms-r">' + guides.map(function (z) { return '<div class="ms-c ms-gd"><button type="button" class="ms-s" data-ms="ungd" data-n="' + esc(z.n) + '" aria-pressed="true" aria-label="Unstar ' + esc(z.t) + '">' + STAR + '</button><button type="button" class="ms-gb" data-ms="guide" data-n="' + esc(z.n) + '"><span class="ms-t">' + esc(z.t) + '</span></button></div>'; }).join('') + '</div>';
     if (ME) h += '<p class="ms-n">Signed in · your stars follow you to every device.</p>';
     return h + '</section>';
   }
@@ -8051,7 +8077,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   document.addEventListener('click', function (e) {
     var m = e.target.closest && e.target.closest('#pk-stars2 [data-ms]');
     if (m) { e.preventDefault(); var mk = m.dataset.ms, ap = A();
-      if (mk === 'unstar') { var hit = xsAll().filter(function (r) { return r.k === m.dataset.k; })[0]; if (hit) window.__pkXS.toggle(hit); }
+      if (mk === 'unset') { window.__pkStar.toggle('set', m.dataset.k); try { later(); } catch (e) {} }
+      else if (mk === 'ungd') { window.__pkStar.toggle('guide', m.dataset.n); try { later(); } catch (e) {} }
+      else if (mk === 'guide' && ap) { window.__pkMapXP = m.dataset.n; ap.go('hoods'); }
+      else if (mk === 'unstar') { var hit = xsAll().filter(function (r) { return r.k === m.dataset.k; })[0]; if (hit) window.__pkXS.toggle(hit); }
       else if (mk === 'lineup' && ap) ap.go('lineup');
       else if (mk === 'todo' && ap) ap.go('tickets');
       else if (mk === 'act' && ap) ap.go('act', { n: m.dataset.n });
