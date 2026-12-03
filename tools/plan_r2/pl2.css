@@ -340,3 +340,18 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 .pl2 .pl-door-p:focus-visible,.pl2 .pl-door-q button:focus-visible,.pl2 .pl-what:focus-visible,.pl2 .pl-mrows button:focus-visible{outline:2px solid var(--gold)!important;outline-offset:-2px!important}
 @media (hover:hover){.pl2 .pl-door-q button:hover{background:rgba(242,237,227,.06)!important}.pl2 .pl-mrows button:hover .pl-mr-t{color:var(--gold)!important}}
 @media (min-width:900px){.pl2 .pl-sheet{max-width:980px!important}.pl2 .pl-doors{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pl2 .pl-door-p{height:150px!important}.pl2 .pl-what{height:130px!important}.pl2 .pl-mrows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:24px!important}}
+
+/* Dec 2 (Zale: one look sitewide): Plan opens on a photo like Home, About and Build; the ask and plan cards drop the cream paper for the site's dark card */
+.pl2 .pl-hero{position:relative;height:min(52vh,440px);min-height:320px;overflow:hidden;background:var(--deep);margin:0 calc(-1 * var(--gutter))}
+.pl2 .pl-hero img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:42% 38%}
+.pl2 .pl-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 35%,rgba(21,17,15,.82) 78%,var(--ground) 100%)}
+.pl2 .pl-hero-t{position:absolute;left:var(--gutter);right:var(--gutter);bottom:18px;z-index:1}
+#root .pl2 .pl-hero .pl-h1{font-size:2.25rem!important;color:var(--cream)}
+#root .pl2 .pl-hero-x{margin-top:6px!important;font-size:1rem;color:var(--cream);max-width:34rem}
+@media (min-width:1200px){.pl2 .pl-hero{height:min(56vh,480px);margin:0;border-radius:0}#root .pl2 .pl-hero .pl-h1{font-size:3.5rem!important}.pl2 .pl-hero-t{bottom:32px}}
+.pl2 .pl-paper{--ink:#F2EDE3;--ink-dim:#CFC9BC;--paper:#383133;background:var(--raise);color:var(--cream);border-radius:8px}
+.pl2 .pl-paper :focus-visible{outline-color:var(--gold)}
+.pl2 .pl-ask,.pl2 .pl-plan{border:1px solid var(--line)!important;outline:0!important}
+.pl2 .pl-paper .pl-next-k{color:var(--gold)}
+.pl2 .pl-hero{margin-top:-14px}
+@media (min-width:1200px){.pl2 .pl-hero{margin-top:-32px}}

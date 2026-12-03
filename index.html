@@ -14861,6 +14861,21 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 .pl2 .pl-door-p:focus-visible,.pl2 .pl-door-q button:focus-visible,.pl2 .pl-what:focus-visible,.pl2 .pl-mrows button:focus-visible{outline:2px solid var(--gold)!important;outline-offset:-2px!important}
 @media (hover:hover){.pl2 .pl-door-q button:hover{background:rgba(242,237,227,.06)!important}.pl2 .pl-mrows button:hover .pl-mr-t{color:var(--gold)!important}}
 @media (min-width:900px){.pl2 .pl-sheet{max-width:980px!important}.pl2 .pl-doors{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pl2 .pl-door-p{height:150px!important}.pl2 .pl-what{height:130px!important}.pl2 .pl-mrows{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:24px!important}}
+
+/* Dec 2 (Zale: one look sitewide): Plan opens on a photo like Home, About and Build; the ask and plan cards drop the cream paper for the site's dark card */
+.pl2 .pl-hero{position:relative;height:min(52vh,440px);min-height:320px;overflow:hidden;background:var(--deep);margin:0 calc(-1 * var(--gutter))}
+.pl2 .pl-hero img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:42% 38%}
+.pl2 .pl-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 35%,rgba(21,17,15,.82) 78%,var(--ground) 100%)}
+.pl2 .pl-hero-t{position:absolute;left:var(--gutter);right:var(--gutter);bottom:18px;z-index:1}
+#root .pl2 .pl-hero .pl-h1{font-size:2.25rem!important;color:var(--cream)}
+#root .pl2 .pl-hero-x{margin-top:6px!important;font-size:1rem;color:var(--cream);max-width:34rem}
+@media (min-width:1200px){.pl2 .pl-hero{height:min(56vh,480px);margin:0;border-radius:0}#root .pl2 .pl-hero .pl-h1{font-size:3.5rem!important}.pl2 .pl-hero-t{bottom:32px}}
+.pl2 .pl-paper{--ink:#F2EDE3;--ink-dim:#CFC9BC;--paper:#383133;background:var(--raise);color:var(--cream);border-radius:8px}
+.pl2 .pl-paper :focus-visible{outline-color:var(--gold)}
+.pl2 .pl-ask,.pl2 .pl-plan{border:1px solid var(--line)!important;outline:0!important}
+.pl2 .pl-paper .pl-next-k{color:var(--gold)}
+.pl2 .pl-hero{margin-top:-14px}
+@media (min-width:1200px){.pl2 .pl-hero{margin-top:-32px}}
 </style>
 <script id="pk-plan2">
 /* pk-plan2: Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026).
@@ -15093,7 +15108,8 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 
   function hubHTML() {
     return '<div class="pl-in">' +
-      '<div class="pl-top"><h1 class="pl-d pl-h1">Plan your trip</h1></div>' +
+      '<div class="pl-hero"><img src="i/plan-hero-arrive.jpg" alt="Two campers with backpacks arriving under the Pickathon sign" width="1800" height="1200" decoding="async">' +
+        '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Getting here, where to sleep and what to bring.</p></div></div>' +
       '<section class="pl-paper pl-ask" id="pl-ask" aria-labelledby="pl-ask-q"><p class="pl-next-k" id="pl-ask-k">Start here</p><h2 class="pl-d pl-d-card" id="pl-ask-q">Are you camping?</h2>' +
         '<p class="pl-ask-x">Tents in the woods are included with a 3-Day or 4-Day Pass.</p>' +
         '<div class="pl-ask-b"><button type="button" class="pk-cta pri pl-btn" data-ask="camp">Yes, camping</button><button type="button" class="pk-cta sec pl-btn" data-ask="day">Just for the day</button></div></section>' +
@@ -15368,7 +15384,6 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
   function mapH(id) { try { sessionStorage.setItem('pkmap.focus', id); sessionStorage.setItem('pkmap.force', '1'); } catch (e) {} var a = app(); if (!a) return; a.setState({ mapHood: id, sheet: false, mapHover: null }); a.go('hoods'); }
   function go(to) {
     var a = app(); if (!a) return; var c = to.indexOf(':'), k = c < 0 ? to : to.slice(0, c), v = c < 0 ? '' : to.slice(c + 1);
-    if (k === 'arch') { if (window.__pkOpenArch) window.__pkOpenArch(); else a.reset('lineup'); return; }
     if (k === 'route') { if (['home', 'lineup', 'schedule', 'stories', 'tickets', 'mine', 'info', 'hoods', 'about', 'aboutus', 'getinv', 'past', 'build', 'partners', 'press', 'presents'].indexOf(v) >= 0) a.reset(v); else a.go(v); return; }
     if (k === 'page') { a.go('page', { p: v }); return; }
     if (k === 'hood') { a.go('hood', { h: v }); return; }
@@ -15399,11 +15414,7 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
   var WHATS = [['Shows', 'Pickathon Presents, all year', 'i/p9507.jpg', 'route:presents'], ['Stories', 'News from the farm', 'i/p596.jpg', 'route:stories']];
   function moreHTML() {
     var u = site().user;
-    var brw = document.documentElement.classList.contains('pk-brw') && !!document.querySelector('#root nav[aria-label="App"]');   /* Nov 29 (Zale): in a browser the menu carries the four main pages too */
-    var MI = { home: 'M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z', lineup: 'M9 18V6l11-2v12', hoods: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z', arch: 'M3 5h18v4H3zM5 9v10h14V9M10 13h4' };
-    var mains = brw ? '<div class="pk-mmain" role="navigation" aria-label="Main">' + [['Tickets', 'Pick your days and get your passes', 'route:tickets', 'home'], ['Lineup', '2027 names soon, and every year since 1999', 'route:lineup', 'lineup'], ['The Farm', 'Neighborhoods, stages and the map', 'route:hoods', 'hoods'], ['Archive', 'Wait, they played here?', 'arch', 'arch']].map(function (m) {
-      return '<button type="button" data-go="' + m[2] + '"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="' + MI[m[3]] + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span><span class="pk-mm-t">' + m[0] + '</span><span class="pk-mm-x">' + m[1] + '</span></span><span aria-hidden="true" class="pk-mm-c">›</span></button>'; }).join('') + '</div>' : '';
-    return '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">' + (brw ? 'Menu' : 'More') + '</h2><button type="button" class="pl-x" data-close aria-label="Close">' + ic('x') + '</button></div>' + mains +
+    return '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">More</h2><button type="button" class="pl-x" data-close aria-label="Close">' + ic('x') + '</button></div>' +
       '<form class="pl-search" role="search" id="pl-more-f"><label class="pl-search-l">' + ic('search', 'pl-ic-sm') + '<span class="pl-vh">Search Pickathon</span><input type="search" name="q" placeholder="What do you need?" enterkeyhint="search" autocomplete="off"></label></form>' +
       '<div class="pl-chips pl-mchips">' + [['Parking', 'step:arrive:drive'], ['Camping', 'step:sleep'], ['Shuttle', 'step:arrive:shuttle'], ['Kids', 'step:farm:kids']].map(function (c) { return '<button type="button" class="pl-pill pl-pill-sm" data-go="' + c[1] + '">' + c[0] + '</button>'; }).join('') + '</div>' +
       '<div class="pl-doors" role="navigation" aria-label="Info">' + DOORS.map(function (d) {
@@ -15457,8 +15468,8 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
   /* the phone More tab and the desktop More button open this sheet instead of the old menu (capture runs before the app's own handler) */
   document.addEventListener('click', function (e) {
     if (OLD.more || !e.target.closest) return;
-    var b = e.target.closest('#root nav[aria-label="App"] button, #root [data-more-wrap] > button, #root .pk-mnu'); if (!b) return;
-    if (b.closest('[data-more-wrap]') || b.classList.contains('pk-mnu') || /^\s*More\s*$/.test(b.textContent)) { e.preventDefault(); e.stopPropagation(); openMore(b); }
+    var b = e.target.closest('#root nav[aria-label="App"] button, #root [data-more-wrap] > button'); if (!b) return;
+    if (b.closest('[data-more-wrap]') || /^\s*More\s*$/.test(b.textContent)) { e.preventDefault(); e.stopPropagation(); openMore(b); }
   }, true);
 
   /* ---------- the short footer ---------- */
