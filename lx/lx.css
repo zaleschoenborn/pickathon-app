@@ -1571,6 +1571,37 @@ a.hd-yr{text-decoration:none}
 @media (min-width:900px){.shelf.onesh .wk.vid{width:200px}}
 /* YouTube's hqdefault thumbnails are letterboxed (black bars top and bottom): zoom past the bars in the 4:5 card */
 .shelf.onesh .wk.vid .vth img[src*="ytimg"]{transform:scale(1.34)}
+
+/* Dec 2 23:40 (Zale, Farm Music Guide reference): Begin here is a shelf of big photo cards; Keep wandering is 2-across 4:5 cards. Name, one line, no genre, all on the photo. */
+.bshelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -14px 0;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bshelf::-webkit-scrollbar{display:none}
+.bshelf .card.bh{flex:0 0 84%;max-width:360px;aspect-ratio:4/5;height:auto;width:auto;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:14px}
+.bshelf .card.bh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bshelf .card.bh::after,.mini.mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,0) 38%,rgba(20,16,17,.55) 64%,rgba(20,16,17,.9) 100%);pointer-events:none}
+.bh-tx{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:5px;color:#fff}
+.bh-tx .k{font-size:var(--lab);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bh-n{font-family:var(--display);font-size:32px;line-height:1.02;letter-spacing:.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.bh-l{font-size:15px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bh-tx .ctrk{font-size:var(--lab);color:var(--gold,#F2CF62)}
+.mini.mv{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:4/5;background:#1a1617}
+.mini.mv>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.mini.mv .mini-n{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;font-size:max(18px,var(--lab))}
+.mini.mv .mv-tx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;margin:0;display:flex;flex-direction:column;gap:3px}
+.mini.mv .mv-tx b{display:block;margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;letter-spacing:.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.mini.mv .mv-tx span{display:-webkit-box;margin:0;font-size:var(--lab);line-height:1.28;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.92);-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini.mvn .mv-tx{display:none}
+@media (min-width:700px){.bshelf .card.bh{flex-basis:44%}.bh-n{font-size:36px}.mini.mv .mv-tx b{font-size:24px}}
+@media (min-width:1000px){.bshelf{margin-left:0;margin-right:0;padding-left:0}.bshelf .card.bh{flex-basis:27%;max-width:none}}
+/* year reel: the photo layers sit under the scrim and the words (the crossfade layer was drawing over them) */
+.hero>img:first-of-type,.hero .hero-x{z-index:0}
+.hero .hero-sc{z-index:1}
+.hero .hero-tx,.hero .segs,.hero .hero-top{z-index:3}
+.hero .hero-tx{position:absolute}
+/* poster: risers wear the year's caption color in Today (they were white like everyone else) */
+.poster .po-names.now .pn.rise,.poster .pm.rise{color:var(--cap,#F2CF62)!important;-webkit-text-fill-color:var(--cap,#F2CF62)!important}
+/* poster pill: a short press feel on the year side, the knob eases with a small overshoot */
+.poster .po-ctl .po-track .po-knob{transition:left .38s cubic-bezier(.3,1.25,.5,1),transform .12s ease!important}
+.poster .po-ctl .po-track:active .po-knob{transform:scale(.96)}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

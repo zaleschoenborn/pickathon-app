@@ -935,13 +935,21 @@ def name_lines(n):
     lines.append(cur)
     return lines
 
+def _bio(n, y, k):
+    """Dec 2: one line under a name on the year page: Copy Review's year_line, else the first line of the card line."""
+    v = _YRL.get((_k0(n), str(y))) or _rline(n, y, k) or ''
+    return v.split('\n')[0].strip()
+
 def tile(a, y, P, photo):
     n = a['n']; k = a['k']; cd = CD.get((norm(n), y)); vid = (norm(n), y) in VID
     if photo:
-        h = card(n, '', k, '', img(photo, 560), fpos(photo), clip_for(n, y) or bool(cd), 'tt', noplay=True)   # Nov 25 (Zale): Begin here cards keep their text and link to the artist page; no play button, no play-on-tap
-        if cd:
-            h = h.replace('</span></span></a>', '</span><span class="ctrk">%s · CD</span></span></a>' % E(cd))
-        return h
+        # Dec 2 23:40 (Zale, Farm Music Guide reference): Begin here is a shelf of big photo cards; the class word, the name in the display face
+        # and Copy Review's one-line year line sit on the photo. No genre (it was unreadable). The whole card opens the artist page.
+        bio = _bio(n, y, k)
+        return ('<a class="card tt bh" data-g="%s" data-art="%s" data-an="%s" data-ay="%s" href="#"><img src="%s" alt="" style="object-position:%s">'
+                '<span class="bh-tx"><span class="k k-%s">%s</span><span class="bh-n">%s</span>%s%s</span></a>') % (
+                E(gall_n(n, '')), _aslug(n), E(n), y, img(photo, 760), fpos(photo), k, KLAB[k], E(n),
+                ('<span class="bh-l">%s</span>' % E(bio)) if bio else '', ('<span class="ctrk">%s · CD</span>' % E(cd)) if cd else '')
     lines = name_lines(n); L = max(len(x) for x in lines)
     fs = max(13.5, min(40, 150 / (0.76 * L)))
     if len(lines) > 3: fs = min(fs, 21)
@@ -1177,8 +1185,8 @@ def year_page(y):
     if len(_gall) >= 3 or len(_groups) > 1:
         h += '<section class="ypick">%s</section>' % pick_html(_groups)
     if ten:
-        h += ('<section class="topten">%s<h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p><div class="grid2%s">%s</div></section>') % (
-              lp, NUM.get(len(ten), str(len(ten))), y, '' if any(ph(a) for a in ten) else ' flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
+        h += ('<section class="topten">%s<h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p><div class="%s">%s</div></section>') % (
+              lp, NUM.get(len(ten), str(len(ten))), y, 'bshelf' if any(ph(a) for a in ten) else 'grid2 flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
     gs = gopts([x for x in music if x.get('g')])
     withph = [a for a in others if ph(a)]
     if len(withph) >= 6:
@@ -1187,10 +1195,11 @@ def year_page(y):
         for _i, a in enumerate(show):
             g = gp_a(a); gA = gall_a(a); _b0 = len(body)
             if ph(a):
-                body += '<a class="mini" data-g="%s" data-art="%s" data-an="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><b>%s</b><span>%s</span></a>' % (E(gA), _aslug(a['n']), E(a['n']), img(ph(a), 400, 70), fpos(ph(a), d and json.load(open(APP + 'focus.json')) if False else FOC), E(a['n']), E(g))
+                _bl = _bio(a['n'], y, a.get('k'))   # Dec 2 23:40 (Zale): Keep wandering looks like Begin here: 4:5 photo, name and one line on it, no genre
+                body += '<a class="mini mv" data-g="%s" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (E(gA), _aslug(a['n']), E(a['n']), y, img(ph(a), 480, 72), fpos(ph(a), FOC), E(a['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
             else:
-                body += '<a class="mini" data-g="%s" data-art="%s" data-an="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span><b>%s</b><span>%s</span></a>' % (E(gA), _aslug(a['n']), E(a['n']), P['paper'], P['ink'], E(a['n'].upper()), E(a['n']), E(g))
-            if _i >= 8: body = body[:_b0] + body[_b0:].replace('<a class="mini"', '<a class="mini xtra"', 1)
+                body += '<a class="mini mv mvn" data-g="%s" data-art="%s" data-an="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span><span class="mv-tx"><span>%s</span></span></a>' % (E(gA), _aslug(a['n']), E(a['n']), P['paper'], P['ink'], E(a['n'].upper()), E(_bio(a['n'], y, a.get('k'))))
+            if _i >= 8: body = body[:_b0] + body[_b0:].replace('<a class="mini ', '<a class="mini xtra ', 1)
         sel = '#y%s .mini' % y
         body = '<div class="grid2 minis">%s</div>' % body + ('<button class="btn line wide evy">See everyone · %d more</button>' % (len(others) - 8) if len(others) > 8 else '')
     else:
