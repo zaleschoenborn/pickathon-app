@@ -1909,7 +1909,8 @@ if os.path.exists(_CPF):
             if _nk(_nm_): _ATL.setdefault(_nk(_nm_), []).append(_p)
 for _k, _rows in _LINER.items():
     for _r in _rows:
-        if _r['kind'] == 'pickathon' or not _r['label'].strip() or 'pickathon' in _r['label'].lower(): continue
+        _r['label'] = _re.sub(r'\s*<.*$', '', _r['label']).strip(' ,;')   # web markup left in a liner label (Polaris rows) is cut
+        if _r['kind'] == 'pickathon' or not _r['label'].strip() or 'pickathon' in _r['label'].lower() or _re.search(r'[_=]', _r['label']): continue
         _have = _ATL.setdefault(_nk(_r['act']), [])
         _lt = _ltok(_r['label'])
         if any(_h[0][:4] == _r['date_point'][:4] and _lt and len(_lt & _ltok(_h[2])) / len(_lt) >= 0.5 for _h in _have): continue
