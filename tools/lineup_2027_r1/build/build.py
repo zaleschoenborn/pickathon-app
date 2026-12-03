@@ -1370,6 +1370,35 @@ def _follow(name, yr, slug=''):
     elif yrs:
         h += '<dl class="fol-f"><dt>Pickathon</dt><dd>%s</dd></dl>' % yrs[0]
     return h + '</aside>'
+def _poss(name):
+    return name + ("'" if name.endswith('s') else "'s")
+def _visits(name, yr, slug=''):
+    """Dec 2 20:37 (Zale): one band after the story replaces the Follow box and the gold Explore pill: the act's Pickathons as the
+    round year badges the Archive and the timeline use (this page's year ringed), then a quiet 'Explore Pickathon <year>' link."""
+    yrs = sorted({str(y_) for y_, _ in _KIN.get(name, [])} | {str(yr)})
+    def bd(y_):
+        f = 'ext/covers/_j/y%s-cover.jpg' % y_[2:]
+        im = ('<img src="%s" alt="">' % img(f, 160)) if os.path.exists(ROOT + f) else '<span class="vb-n">%s</span>' % y_[2:]
+        if y_ == str(yr): return '<span class="vb on" aria-current="page">%s<b>%s</b><small>This page</small></span>' % (im, y_)
+        return '<a class="vb" href="#" data-art="%s" data-an="%s" data-ay="%s">%s<b>%s</b></a>' % (slug, E(name), y_, im, y_)
+    h = '<section class="visits"><h2>%s %s</h2><div class="vbs">%s</div>' % (E(_poss(name)), 'Pickathons' if len(yrs) > 1 else 'Pickathon', ''.join(bd(y_) for y_ in yrs))
+    if yr and str(yr) in YEARS:
+        h += '<a class="vb-x" data-go="y%s" href="#">Explore Pickathon %s <span aria-hidden="true">&rarr;</span></a>' % (yr, yr)
+    return h + '</section>'
+def _hsoc(name):
+    """the act's own links as a slim icon row on the photo; nothing when there are none"""
+    a = _ART_BY_NAME.get(_slug(name)) or {}
+    links = []
+    if a.get('sp'): links.append(('https://open.spotify.com/artist/' + a['sp'], 'Spotify'))
+    order = ['Website', 'Instagram', 'Bandcamp', 'YouTube', 'TikTok', 'SoundCloud', 'X', 'Facebook']
+    seen = set(l for _, l in links)
+    for u, l in sorted(((u, _soc_label(u)) for u in (a.get('x') or []) if u.startswith('http')), key=lambda t: order.index(t[1]) if t[1] in order else 99):
+        if l not in seen: links.append((u, l)); seen.add(l)
+    if not links: return ''
+    return '<div class="hsoc">%s</div>' % ''.join('<a href="%s" target="_blank" rel="noopener" aria-label="%s" title="%s">%s</a>' % (_h.escape(u, quote=True), E(l), E(l), _SOC_ICON.get(l, _SOC_ICON['Website'])) for u, l in links[:6])
+def _from(name):
+    a = _ART_BY_NAME.get(_slug(name)) or {}
+    return a['ol'].split(' \u00b7 ')[0] if a.get('ol') else ''
 _RFRAMES = {}
 _rfs = sorted(_gl.glob(ROOT + 'ext/reel/artist_reel_frames_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
 if _rfs:
@@ -1577,8 +1606,11 @@ def _timeline(story, yr, sets, name=''):
         if not placed:
             for i, s in enumerate(ss):
                 if 'Pickathon' in s:
-                    before, after = ' '.join(ss[:i + 1]), ' '.join(ss[i + 1:])
-                    out.append('<p class="body"%s>%s</p>' % (_sb, E(before))); out.append(_lb); out.append(node)
+                    # Dec 2 20:37 (Zale: fix the order editorially): the earlier dated points come before the sentence that brings
+                    # them to Pickathon, then the visit, then that sentence and the rest
+                    before, after = ' '.join(ss[:i]), ' '.join(ss[i:])
+                    if before: out.append('<p class="body"%s>%s</p>' % (_sb, E(before)))
+                    out.append(_lb); out.append(node)
                     if after: out.append('<p class="body"%s>%s</p>' % (_sa, E(after)))
                     placed = True; break
             if placed: continue
@@ -1687,8 +1719,8 @@ def art_page(slug, ap, pid=None):
           ' areel' if _segs else '', (' data-slides="%s"' % html.escape(json.dumps(_sl), quote=True)) if _segs else '',
           img(_fr[0][0], 780) if _fr else img(ap['hero'], 780), _fr[0][1] if _fr else ap.get('hpos', '50% 40%'),
           ('<div class="segs">%s</div>' % _segs) if _segs else '', _ring, yr, star(name, yr),
-          k, KLAB.get(k, ''), ('<span class="g">%s</span>' % E(gp_n(name, GSHORT.get(g, g)))) if (gp_n(name) or g) else '', E(name),
-          ('<p class="hero-sub">%s</p>' % E(_line)) if _line else '')
+          k, KLAB.get(k, ''), (('<span class="g">%s</span>' % E(gp_n(name, GSHORT.get(g, g)))) if (gp_n(name) or g) else '') + (('<span class="g hfrom">%s</span>' % E(_from(name))) if _from(name) else ''), E(name),
+          (('<p class="hero-sub">%s</p>' % E(_line)) if _line else '') + _hsoc(name))
     # r73 (Zale, Nov 22 21:56): the same year strip turned upside down closes the bottom of the photo
     h += '<div class="hzn-foot" aria-hidden="true"></div>' if _hz else '<div class="acrown afoot" aria-hidden="true">%s</div>' % (seam(yr, _P2) if yr != '2027' else generic_seam('2027', P27))
     # r74 (Zale, Nov 22 22:03; picked "go to that year's page"): a small year block under the reel ties the act to its Pickathon:
@@ -1705,16 +1737,16 @@ def art_page(slug, ap, pid=None):
     # r66 (Zale picked one continuous story, copy_review-54): intro, one story in a few paragraphs, then a small sets block; read from Copy Review's stories_<year> CSVs
     story = [] if _st else [s for s in (ap.get('story') or []) if s.get('t')]
     if _st:
-        h += '<section class="liner one tl"><div class="tl-main"><p class="kick">Liner notes</p>%s</div>%s</section>' % (
-            _timeline(_st['story'], yr, _st.get('sets') or '', name), _follow(name, yr, slug))
+        h += '<section class="liner one tl"><div class="tl-main"><p class="kick">Liner notes</p>%s%s</div></section>' % (
+            _timeline(_st['story'], yr, _st.get('sets') or '', name), _visits(name, yr, slug))
     if story:
         h += '<section class="liner"><p class="kick">Liner notes</p><p class="lead">%s</p>' % E(story[0]['t'])
         for s in story[1:]:
             if s.get('h'): h += '<h3>%s</h3>' % E(s['h'])
             h += '<p class="body">%s</p>' % E(s['t'])
         h += '</section>'
-    if yr and str(yr) in YEARS:   # Dec 2 (Zale): one way on to the visit's own year, wherever the visitor came from
-        h += '<div class="xyr"><a class="xyr-b" data-go="y%s" href="#">Explore %s <span aria-hidden="true">&rarr;</span></a></div>' % (yr, yr)
+    if yr and not _st:   # Dec 2 20:37 (Zale): the band of their Pickathons (inside the story column when there is a story)
+        h += _visits(name, yr, slug)
     gal = ap.get('gal') or []
     if gal:
         h += '<section class="shelf photos"><div class="sh-h"><div><p class="kick">Photos</p><h2>Pickathon %s</h2></div></div><div class="swipe">' % yr

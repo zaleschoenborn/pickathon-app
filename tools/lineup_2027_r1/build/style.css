@@ -1520,3 +1520,26 @@ a.hd-yr{text-decoration:none}
 .liner.tl .rl li.mk span{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
 .liner.tl .rl li.mk::before{width:11px;height:11px;margin-left:-6.5px;top:18px;border:2px solid var(--cream);background:var(--bg,#2a2526)}
 .liner.tl .rl li.mk-r::before{border-radius:2px;transform:rotate(45deg)}
+
+/* Dec 2 20:37 (Zale): the visits band after the story; socials and home town on the photo */
+.visits{margin:6px 18px 30px;padding:20px 0 0;border-top:1px solid #4a4345;max-width:760px}
+.visits h2{font:400 24px/1.05 var(--display);text-transform:uppercase;color:var(--cream);margin:0 0 14px;letter-spacing:.01em}
+.visits .vbs{display:flex;flex-wrap:wrap;gap:14px 12px}
+.visits .vb{display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;text-decoration:none;color:var(--cream)}
+.visits .vb img,.visits .vb .vb-n{width:58px;height:58px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--deep);font:400 18px var(--display);color:var(--gold)}
+.visits .vb b{font:400 17px/1 var(--display);letter-spacing:.02em}
+.visits .vb.on img,.visits .vb.on .vb-n{box-shadow:0 0 0 3px var(--gold)}
+.visits .vb.on b{color:var(--gold)}
+.visits .vb small{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:-3px}
+.visits a.vb:hover img{box-shadow:0 0 0 2px var(--cream)}
+.visits .vb-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-size:16px;font-weight:800;color:var(--gold);text-decoration:none}
+.hero-tx .hsoc{display:flex;gap:6px;margin-top:10px}
+.hero-tx .hsoc a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--cream);opacity:.85;border-radius:50%}
+.hero-tx .hsoc a:hover{opacity:1;background:rgba(0,0,0,.3)}
+.hero-tx .hsoc svg{width:19px;height:19px}
+.hero-tx .krow .hfrom::before{content:"\00b7";margin:0 .45em 0 -.2em}
+@media (min-width:900px){.visits{margin:14px 0 40px;padding-top:26px}.visits h2{font-size:30px}.visits .vb{width:78px}.visits .vb img,.visits .vb .vb-n{width:66px;height:66px}}
+.hero-tx .krow{flex-wrap:wrap;row-gap:4px}
+.hero-tx .krow .g{white-space:nowrap}
+
+.liner .tl-main .visits{margin-left:0;margin-right:0}
