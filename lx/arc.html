@@ -183,6 +183,17 @@
 #arc .ar-act .ov{width:auto}
 @media(min-width:1000px){#arc .ar-yrs{flex-wrap:nowrap;justify-content:space-between;overflow:visible;-webkit-mask-image:none}#arc .yb{width:40px}#arc .yb img{width:40px;height:40px}#arc .yb b{font-size:11px}#arc .ar-grid.rcs{grid-template-columns:repeat(4,1fr)}#arc .ar-act .ar-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1000px){#arc .yb{flex:1 1 0;min-width:0;width:auto}#arc .yb img{width:100%;max-width:40px;height:auto;aspect-ratio:1}#arc .ar-yrs{gap:4px}}
+
+/* Dec 2 (Zale): series cards carry their words on the video, one fixed size; long names stay inside */
+#arc .rcs .rc{width:230px}
+#arc .rc-t{aspect-ratio:4/5!important}
+#arc .rc-t img{position:absolute;inset:0}
+#arc .rc-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,9,.35) 0%,transparent 30%,transparent 45%,rgba(10,8,9,.92) 100%)}
+#arc .rc-t .ring{z-index:2;top:42%}
+#arc .rc-y{position:absolute;top:10px;left:12px;z-index:2;font:400 20px/1 var(--display)}
+#arc .rc-b{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;height:64px;display:flex;flex-direction:column;justify-content:flex-end}
+#arc .rc-b b{margin:0;font:400 17px/1.08 var(--display);text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#arc .rc-b i{margin-top:4px;font:500 13px/1.25 var(--text);font-style:normal;color:#e6dfd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -365,7 +376,7 @@ function years() {
 }
 function yearRow() {
   var lit = ACT ? ((A.names.filter(function (x) { return x[1] === ACT; })[0] || [])[2] || []) : null;
-  $('.ar-yrs').innerHTML = A.years.map(function (y) {
+  $('.ar-yrs').innerHTML = A.years.filter(function (y) { return !lit || lit.indexOf(String(y.y)) > -1; }).map(function (y) {   // Dec 2 (Zale): a searched act shows only its own years
     var on = YRS.indexOf(String(y.y)) > -1, l = lit && lit.indexOf(String(y.y)) > -1;
     return '<button type="button" class="yb' + (on ? ' on' : '') + (lit ? (l ? ' lit' : ' dim') : '') + (y.off ? ' off' : '') + '" data-ypick="' + y.y + '"' + (y.off || (lit && !l) ? ' disabled' : '') +
       ' aria-pressed="' + on + '" aria-label="Pickathon ' + y.y + '"><img loading="lazy" alt="" src="' + esc(y.img) + '"><b>' + String(y.y) + '</b></button>';
@@ -381,7 +392,7 @@ function srs() { return (A.series || []).filter(function (s) { return (!LU ? tru
   return { id: s.id, title: s.title, items: s.items.filter(function (o) { return !YRS.length || YRS.indexOf(String(o.y)) > -1; }) }; }).filter(function (s) { return s.items.length; }); }
 function rc(o, i, sid) {
   return '<button type="button" class="rc" data-rs="' + sid + '" data-ri="' + i + '" aria-label="Play ' + esc(o.n) + (o.s ? ', ' + esc(o.s) : '') + ', Pickathon ' + o.y + '"><span class="rc-t">' +
-    (o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '</span><b>' + esc(o.n) + '</b><i>' + esc((o.s ? o.s + ' · ' : '') + o.y) + '</i></button>';
+    (o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '<span class="rc-y">' + o.y + '</span><span class="rc-b"><b>' + esc(o.n) + '</b>' + (o.s ? '<i>' + esc(o.s) + '</i>' : '') + '</span></span></button>';   // Dec 2 (Zale): words on the video, one fixed card size
 }
 function srow(s) {
   var N = 18;

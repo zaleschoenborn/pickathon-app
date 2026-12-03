@@ -54,7 +54,7 @@ function years() {
 }
 function yearRow() {
   var lit = ACT ? ((A.names.filter(function (x) { return x[1] === ACT; })[0] || [])[2] || []) : null;
-  $('.ar-yrs').innerHTML = A.years.map(function (y) {
+  $('.ar-yrs').innerHTML = A.years.filter(function (y) { return !lit || lit.indexOf(String(y.y)) > -1; }).map(function (y) {   // Dec 2 (Zale): a searched act shows only its own years
     var on = YRS.indexOf(String(y.y)) > -1, l = lit && lit.indexOf(String(y.y)) > -1;
     return '<button type="button" class="yb' + (on ? ' on' : '') + (lit ? (l ? ' lit' : ' dim') : '') + (y.off ? ' off' : '') + '" data-ypick="' + y.y + '"' + (y.off || (lit && !l) ? ' disabled' : '') +
       ' aria-pressed="' + on + '" aria-label="Pickathon ' + y.y + '"><img loading="lazy" alt="" src="' + esc(y.img) + '"><b>' + String(y.y) + '</b></button>';
@@ -70,7 +70,7 @@ function srs() { return (A.series || []).filter(function (s) { return (!LU ? tru
   return { id: s.id, title: s.title, items: s.items.filter(function (o) { return !YRS.length || YRS.indexOf(String(o.y)) > -1; }) }; }).filter(function (s) { return s.items.length; }); }
 function rc(o, i, sid) {
   return '<button type="button" class="rc" data-rs="' + sid + '" data-ri="' + i + '" aria-label="Play ' + esc(o.n) + (o.s ? ', ' + esc(o.s) : '') + ', Pickathon ' + o.y + '"><span class="rc-t">' +
-    (o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '</span><b>' + esc(o.n) + '</b><i>' + esc((o.s ? o.s + ' · ' : '') + o.y) + '</i></button>';
+    (o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '<span class="rc-y">' + o.y + '</span><span class="rc-b"><b>' + esc(o.n) + '</b>' + (o.s ? '<i>' + esc(o.s) + '</i>' : '') + '</span></span></button>';   // Dec 2 (Zale): words on the video, one fixed card size
 }
 function srow(s) {
   var N = 18;
