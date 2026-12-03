@@ -78,17 +78,27 @@ function srow(s) {
     '<button type="button" class="ar-play" data-playser="' + s.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button>' +
     (s.items.length > 6 ? '<a class="ar-all" href="#" data-view="' + s.id + '">See all ' + s.items.length + '</a>' : '') + '</div><div class="ar-track rcs">' + s.items.slice(0, N).map(function (o, i) { return rc(o, i, s.id); }).join('') + '</div></section>';
 }
+var TL = null, TLW = false;
+function tlLoad() { if (TL || TLW) return; TLW = true; try { fetch('lx/arc_tl.json').then(function (r) { return r.json(); }).then(function (j) { TL = j; if (ACT) home(); }).catch(function () { TL = {}; }); } catch (e) { TL = {}; } }
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dfmt(d) { var m = /^(\d{4})(?:-(\d{2}))?/.exec(d || ''); return m ? (m[2] ? MON[+m[2] - 1] + ' ' : '') + m[1] : d; }
 function actView() {
   var x = A.names.filter(function (n) { return n[1] === ACT; })[0]; if (!x) { ACT = ''; return ''; }
+  tlLoad();
   var V = (A.visits || {})[ACT] || [], allq = V.map(function (v) { return v[5]; }).filter(Boolean).join(';;');
+  var key = String(x[0]).toLowerCase().replace(/[^a-z0-9]/g, ''), P = (TL && (TL[key] || TL[ACT])) || [];
+  var ev = V.map(function (v) { return { k: v[0] + '-08', v: v }; }).concat(P.map(function (p) { return { k: p[1], p: p }; }));
+  ev.sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : (a.v ? 1 : -1); });
   var h = '<section class="ar-act"><div class="ar-acth"><h2>' + esc(x[0]) + '</h2><button type="button" class="ar-clr" data-clr="a" aria-label="Clear the search">Clear</button></div>' +
     (allq ? '<button type="button" class="ar-play ar-pall" data-pq="' + esc(allq) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play everything</button>' : '') +
-    '<div class="ar-grid">' + V.map(function (v) {
-      if (v[1] && v[1].indexOf('img/') === 0) v[1] = 'tools/lineup_2027_r1/' + v[1];   // the port rewrites card paths, not these lists
-      return '<a class="ov' + (v[1] ? '' : ' nop') + '" data-art="' + esc(ACT) + '" data-an="' + esc(x[0]) + '" data-ay="' + v[0] + '" href="#">' + (v[1] ? '<img loading="lazy" alt="" src="' + esc(v[1]) + '" style="object-position:' + esc(v[2].split(' ')[0]) + ' 30%">' : '') +
-        '<span class="ov-y">' + v[0] + '</span>' + (v[5] ? '<span class="pz" data-q="' + esc(v[5]) + '" data-clip="' + esc(v[5].split('|')[0]) + '" role="button" tabindex="0" aria-label="Play ' + esc(x[0]) + ', Pickathon ' + v[0] + '">' + RING + '</span>' : '') +
-        '<span class="ov-b"><span class="ov-k"><span class="k ' + esc(v[4]) + '">' + esc(v[3] === 'Neither' ? '' : v[3]) + '</span></span><span class="ov-n">' + esc(x[0]) + '</span></span></a>';
-    }).join('') + '</div></section>';
+    '<ol class="atl">' + ev.map(function (e) {
+      if (e.p) return '<li class="atl-p"><b>' + esc(dfmt(e.p[0])) + '</b><span>' + esc(e.p[2]) + '</span></li>';
+      var v = e.v; if (v[1] && v[1].indexOf('img/') === 0) v[1] = 'tools/lineup_2027_r1/' + v[1];
+      return '<li class="atl-v"><span class="atl-dot">' + v[0] + '</span><a class="ov atl-c' + (v[1] ? '' : ' nop') + '" data-art="' + esc(ACT) + '" data-an="' + esc(x[0]) + '" data-ay="' + v[0] + '" href="#">' +
+        (v[1] ? '<img loading="lazy" alt="" src="' + esc(v[1]) + '" style="object-position:' + esc(v[2].split(' ')[0]) + ' 30%">' : '') +
+        '<span class="ov-y">Pickathon ' + v[0] + '</span>' + (v[5] ? '<span class="pz" data-q="' + esc(v[5]) + '" data-clip="' + esc(v[5].split('|')[0]) + '" role="button" tabindex="0" aria-label="Play ' + esc(x[0]) + ', Pickathon ' + v[0] + '">' + RING + '</span>' : '') +
+        '<span class="ov-b"><span class="ov-k"><span class="k ' + esc(v[4]) + '">' + esc(v[3] === 'Neither' ? '' : v[3]) + '</span></span><span class="ov-n">' + esc(x[0]) + '</span></span></a></li>';
+    }).join('') + '</ol></section>';
   return h;
 }
 function home() {

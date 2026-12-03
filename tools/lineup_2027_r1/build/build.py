@@ -1890,6 +1890,13 @@ for _s in sorted(k for k in ARTISTS if k in _NAMES):
 _NY = {x[1]: x[2] for x in _ARC['names']}
 for _L in list(_ARC['rows'].values()) + [g['items'] for g in _ARC['other']]:
     for _c in _L: _c['ys'] = _NY.get(_c['a']) or _NY.get(_ALIAS.get(_c['a'], '')) or [_c['y']]
+# Dec 2 (Zale): a searched act opens as a timeline: its Pickathon visits as big cards on the rail, the career points from Copy Review's
+# liner timeline between them. Loaded only when someone picks an act (lx/arc_tl.json), so the Archive itself stays light.
+_ATL = {}
+for _k, _rows in _LINER.items():
+    _pts = [[_r['date_point'].strip(), _lkey(_r), _r['label'].strip()] for _r in sorted(_rows, key=_lkey) if _r['kind'] != 'pickathon' and _r['label'].strip()]
+    if _pts: _ATL[_k] = _pts
+json.dump(_ATL, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 _ARC['visits'] = {}
 _BYN = {}
 for _yy, _L in d['yearBill'].items():
