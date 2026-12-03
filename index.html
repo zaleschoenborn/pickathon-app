@@ -12603,7 +12603,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   #root#root#root#root#root#root#root#root #pkh2 .h2-s3c{min-height:0!important;padding-top:12px!important;padding-bottom:10px!important;gap:8px!important}
   #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{height:calc(100svh - 234px)!important;min-height:300px}
   }
-/* Home step 2 day line (design_home-88) */
+/* Home step 2 day line (design_home-88); Zale Dec 2 20:14: Music third (top three or four), so a stranger is oriented: art, food, music, then the rest of the day */
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday{margin:10px 0 0!important;font:500 16px/1.45 'Bricolage Grotesque',system-ui,sans-serif!important;color:rgba(242,237,227,.86)!important;max-width:60ch;padding-bottom:12px}@media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday{font-size:18px!important;margin-top:12px!important}}
 /* Home tight review, Dec 1: the Early Bird bar runs the full width on tablets */
 @media (min-width:600px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-ann{max-width:none!important;width:100%!important}}
@@ -13318,7 +13318,7 @@ window.pkClimbRank = function (C, dd) {
       var v = vidOf(a.vu), r = vidRec(v), full = !!(r && r.f), watch = !!a.vu && !full && /^(Watch|Listen)/.test(a.vt || '');
       var up = UPT[a.n]; return { n: a.n, cl: a.ctl || '', kind: a.kind || 'Discovery', y: String(a.yr || ''), line: shortLine(a.line), img: up ? 'i/' + up + '.jpg' : img, ss: up ? 'i/' + up + '-s.jpg 720w, i/' + up + '.jpg 1080w' : '', vu: watch ? a.vu : '', vt: watch ? a.vt : '', m: a.m, k: 'disc', c: a.cf };
     }).filter(function (a) { return a.img; });
-    BL.sort(window.pkRankCmp || function () { return 0; }); BL = BL.slice(0, 15); BLd = D; return BL;   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
+    BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0]; BL = BL.slice(0, 15); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
   /* Who's up next, Nov 13: tall card photos re-exported from the Dropbox originals (2:3, subject-cropped, 1080 and 720 wide; source list in
      Dropbox _claude_work/upnext_nov13/map.json). Acts not listed keep their old photo until a better frame is picked. */
@@ -13360,7 +13360,7 @@ window.pkClimbRank = function (C, dd) {
     var A = sudoku(L.slice(0, NCARD)), K = Math.min(2, A.length), seq = [];
     /* Zale, Nov 15: the row opens on names a stranger already knows (Home only; the archive keeps the ranking) */
     /* Zale Nov 22: the row opens on a random one of seven curated acts (Khruangbin always in the draw); the rest keep their ranked order */
-    (function () { var OPEN7 = ['Sturgill Simpson', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'The War on Drugs'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
+    (function () { var OPEN7 = window.__pkBtbOpen = ['Sturgill Simpson', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'The War on Drugs', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
     L = A;   /* data-i indexes this order */
     for (var q = A.length - K; q < A.length; q++) seq.push([q, 1]);
     A.forEach(function (x, q) { seq.push([q, 0]); });
@@ -13585,9 +13585,9 @@ window.pkClimbRank = function (C, dd) {
   var XMIX = [   /* lines: Copy Review, home_step2_cards_dec01_draft2.csv (design_home-88): most unusual first (Zale Dec 2 19:48); the intro lines carry the day; Architecture and Art are one visitor card, Art (design_neighborhoods-77) */
     ['Architecture', '@i/farm27/pho-0044521.webp|50% 55%', 'Art', 'Every neighborhood is built by hand, from woven branches to old fishing nets, and many are new each summer.'],
     ['Food', '@i/pk-curation-09.jpg|55% 50%', 'Food', 'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.'],
+    ['Music', '@i/xp-music-woods-3.jpg|50% 55%', 'Music', 'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood. Find your band.'],
     ['Family', "Kids' Music All Weekend", 'Family', 'Kids get their own festival at Coyote: a stage, forts in the woods and a Sunday puppet parade.'],
     ['Wellness', 'Vinyasa Before the Music', 'Wellness', 'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music starts.'],
-    ['Music', '@i/xp-music-woods-3.jpg|50% 55%', 'Music', 'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood. Find your band.'],
     ['DJs', 'Dance Under the Lights', 'DJs', 'After the last band, the dancing moves under strings of lights at the Windmill and onto the forest floor.'],
     ['Camping', 'Earn Your View', 'Camping', 'Unzip the tent under giant ferns or high on the hillside, and the music is a short walk away.']];
   var XINTRO = ['Not a field with rented stages. A place built by hand in a forest, and you live in it all weekend.', 'Yoga in a barn in the morning, a new band by noon, dinner by the creek, dancing under lights at night.'];
@@ -13683,9 +13683,11 @@ window.pkClimbRank = function (C, dd) {
   /* open on the real first card (rank 1), centered */
   /* Zale, Nov 13: each visit opens on a random one of the top 10 Discoveries (by rank), so Home stays fresh. Nov 15: random among the best-known names first. */
   function loopHome(r, keep) { var go = function () { if (!r.clientWidth) return; var k = r._K || 0;
-      if (r._start == null) { var L = ($('.h2-s5', root) || {})._L || [], top = L.slice().sort(window.pkRankCmp || function () { return 0; }).slice(0, 7), FAM = { 'Tyler Childers': 1, 'Khruangbin': 1, 'Sturgill Simpson': 1 }, fam = L.filter(function (x) { return FAM[x.n]; });
-        /* Zale, Nov 15: open on one of the names a stranger already knows (random among them, so Home stays fresh); falls back to the top 10 */
-        fam = fam.filter(function (x) { return top.indexOf(x) > -1; }); if (fam.length) top = fam;   /* Zale Nov 23: open on one of the top seven */ var pick = top[Math.floor(Math.random() * top.length)];
+      if (r._start == null) { var L = ($('.h2-s5', root) || {})._L || [], OP = window.__pkBtbOpen || [], top = L.filter(function (x) { return OP.indexOf(x.n) > -1; }), last = ''; if (!top.length) top = L.slice(0, 8);
+        /* Zale Dec 2 20:09: open on any of the top names, Geese included, at random, and never the same opener twice in a row (sudoku). Replaces the Nov 15 pin to three familiar names. */
+        try { last = localStorage.getItem('pkBtbOpen') || ''; } catch (e) {}
+        var pool8 = top.filter(function (x) { return x.n !== last; }); if (!pool8.length) pool8 = top; var pick = pool8[Math.floor(Math.random() * pool8.length)];
+        try { if (pick) localStorage.setItem('pkBtbOpen', pick.n); } catch (e) {}
         r._start = Math.max(0, L.indexOf(pick)); }
       k += r._start; if (keep) { var m = ccMid(r); k = m.i; } jumpTo(r, k); };
     if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(go); }); else setTimeout(go, 30); }
