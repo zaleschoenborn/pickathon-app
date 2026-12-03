@@ -1881,3 +1881,28 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt:first-child b{font-size:19px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kt0{aspect-ratio:auto!important;min-height:76px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-lut{aspect-ratio:4/5}
+
+/* Dec 2 (Zale): kinds as a swipe row that filters the guide */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kst2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 4px;padding:0 16px 4px;scroll-snap-type:x proximity}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kst2::-webkit-scrollbar{display:none}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3{position:relative;flex:none;width:112px;height:84px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#1F1A1C;cursor:pointer;scroll-snap-align:start;box-shadow:inset 0 0 0 1px rgba(239,230,210,.12)}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 30%,rgba(21,17,15,.85))}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks0:after{display:none}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 span{position:absolute;left:8px;right:6px;bottom:6px;z-index:1;display:flex;align-items:baseline;gap:5px;text-align:left}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 b{font:700 13px/1.15 system-ui,sans-serif;color:#F2EDE3}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 small{font:500 11px system-ui,sans-serif;color:#C9BFAE}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3.on{box-shadow:inset 0 0 0 3px #E3B94F}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kp{margin:8px 16px 6px!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 6px}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kph b{font:400 20px/1.1 "Pickathon 2014",system-ui,sans-serif!important;letter-spacing:.03em;text-transform:uppercase;color:#F2EDE3}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kph .pkpl-kclr{margin:0!important;white-space:nowrap}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 b,html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3.on b{color:#F2EDE3!important;opacity:1!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3 small{opacity:1!important;color:#C9BFAE!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ks3.on img{opacity:1!important;filter:none!important}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;min-height:52px;margin:0;padding:6px 64px 6px 16px;background:#2B2628;border-bottom:1px solid rgba(239,230,210,.1)}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gbar small{font:800 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E3B94F}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gbar b{font:400 20px/1 "Pickathon 2014",system-ui,sans-serif!important;letter-spacing:.03em;text-transform:uppercase;color:#F2EDE3}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gbar span{color:#B9B3A6}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gbk{min-height:40px;padding:0 10px;border:0;border-radius:4px;background:rgba(242,237,227,.10);color:#F2EDE3;font:700 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
