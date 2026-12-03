@@ -79,6 +79,12 @@ exports.discover = async (browser, base, log) => {
     if (phone) add({ kind: 'panel', id: 'panel:menu', r: 'home', p: {}, st: { menu: true } });
     await ctx.close();
   }
+  // design_trip_info, Dec 2 (Zale): Plan your trip, its three doors and the pages folded into them, About and Our story are always checked.
+  // goto() opens each one after Home, which is the path that crashed Plan in 5516 (Trails had no map position).
+  add({ kind: 'view', id: 'info', r: 'info', p: {} });
+  ['arrive', 'sleep', 'farm', 'home', 'pack'].forEach((st) => add({ kind: 'plan-step', id: 'plan:' + st, r: 'info', p: { step: st } }));
+  add({ kind: 'view', id: 'aboutus', r: 'aboutus', p: {} });
+  add({ kind: 'view', id: 'about', r: 'about', p: {} });
   const list = [...out.values()];
   log && log('found ' + list.length + ' pages/states: ' + Object.entries(list.reduce((a, t) => ((a[t.kind] = (a[t.kind] || 0) + 1), a), {})).map(([k, v]) => k + ' ' + v).join(', '));
   return list;

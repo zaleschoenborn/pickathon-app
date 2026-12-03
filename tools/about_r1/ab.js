@@ -1,6 +1,6 @@
 /* pk-about1: the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). Route 'aboutus', address #/about-us.
    Source: tools/about_r1/ab.js, spliced into index.html by tools/about_r1/build.py (<script id="pk-about1">, <style id="pk-about1-css">).
-   Draws into <div id="ab1" class="pl2 ab1" data-pk-own>. Words and photos come from data.json aboutStory; until Site Build moves it
+   Draws into <div id="ab1" class="pl2 ab1" data-pk-own>. Words and photos come from data.json aboutStory (copied there from about_story.json by build.py, Dec 2); until then
    there, build.py embeds tools/about_r1/about_story.json as window.__pkAboutStory. Posters show whole, never cropped. */
 (function () {
   'use strict';
