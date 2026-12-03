@@ -109,13 +109,72 @@ function tlItem(e, x, last) {
   }
   if (e.r != null) return '<li class="tl-i tl-rm" data-k="' + e.k + '">' + d + '<div class="tl-m"><b></b></div><div class="tl-t"><span>' + (e.first ? 'Playing ' : 'Now playing ') + TIER[e.r] + '</span></div></li>';
   if (e.c) return '<li class="tl-i tl-cl" data-k="' + e.k + '" data-c="' + e.c + '">' + d + '<div class="tl-m"><i style="background:' + TLC[e.c] + '"></i></div><div class="tl-t"><span style="color:' + TLC[e.c] + '">' + TLW_[e.c] + '</span></div></li>';
-  return '<li class="tl-i" data-k="' + e.k + '">' + d + '<div class="tl-m"><i></i></div><div class="tl-t">' + esc(e.p[2]) + '</div></li>';
+  var ic = tlIcon(e.p), t = esc(e.p[2]), cls = '';
+  var rm = /^Released (.+?)(?: on (.+))?$/.exec(e.p[2]);
+  if (rm) { t = '<em>' + esc(rm[1]) + '</em>' + (rm[2] ? '<small> \u00b7 ' + esc(rm[2]) + '</small>' : ''); cls = ' tl-rec'; }
+  return '<li class="tl-i' + cls + '" data-k="' + e.k + '">' + d + '<div class="tl-m">' + ic + '</div><div class="tl-t">' + t + '</div></li>';
+}
+
+/* Dec 2 20:01 (Zale: records and awards as icons; go deep): five marks on the line, our own line icons, cream; gold only for a win */
+var ICO = {
+  rec: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.1" fill="currentColor"/></svg>',
+  win: '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.8" fill="currentColor"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  nom: '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  rank: '<svg viewBox="0 0 20 20"><path d="M4 16V12M10 16V8M16 16V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+  tv: '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+};
+function tlKind(p) {
+  var k = p[4] || '', t = p[2] || '';
+  if (k === 'album' || /^Released /.test(t)) return 'rec';
+  if (k === 'award_won' || /^Won\b|\bwon (the )?(best|album of the year|song of the year|artist of the year|emerging|a grammy)/i.test(t)) return 'win';
+  if (k === 'award_nom' || /^Nominated\b|\bnominat/i.test(t)) return 'nom';
+  if (k === 'chart' || k === 'list' || /billboard|\bno\. ?\d|#\d|riaa|gold|platinum|year-end|best albums/i.test(t)) return 'rank';
+  if (k === 'fest' || k === 'festival') return '';
+  if (k === 'tv' || /tiny desk|tonight show|late night|late show|colbert|fallon|conan|kimmel|saturday night live|jools|austin city limits/i.test(t)) return 'tv';
+  if (k === 'record' || k === 'origin') return 'rec';
+  return '';
+}
+function tlIcon(p) { var k = tlKind(p); return k ? '<span class="tl-ic tl-' + k + '">' + ICO[k] + '</span>' : '<i></i>'; }
+// two TV or session spots in one year read as one row
+function tvGroup(P) {
+  var out = [], by = {};
+  P.forEach(function (p) {
+    if (tlKind(p) !== 'tv' || p[4] === 'liner') { out.push(p); return; }
+    var y = p[0].slice(0, 4);
+    if (by[y]) { var g = by[y]; g.parts.push(p[2]); g.p[3] = Math.min(g.p[3], p[3]); if (p[1] < g.p[1]) { g.p[1] = p[1]; g.p[0] = p[0]; } }
+    else { by[y] = { p: [p[0], p[1], p[2], p[3], 'tv'], parts: [p[2]] }; out.push(by[y].p); }
+  });
+  Object.keys(by).forEach(function (y) {
+    var g = by[y]; if (g.parts.length < 2) return;
+    var names = g.parts.map(function (s) {
+      s = s.replace(/^(On|Played an?|Played|Taped)\s+/i, '').replace(/\s+for PBS$/i, '').replace(/\s+concert$/i, '').replace(/\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}$/, '').trim();
+      return /^NPR Tiny Desk/i.test(s) ? 'an NPR Tiny Desk' : s;
+    }).filter(function (s, i, A_) { return s && A_.indexOf(s) === i; });
+    g.p[2] = 'On ' + (names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]);
+    g.p[0] = y;
+  });
+  return out;
+}
+var TIER_SING = ['clubs', 'halls', 'theaters', 'amphitheaters', 'arenas'];
+// the one-line payoff above the timeline (Zale Dec 2: "booked in theaters, 2019; playing arenas by 2024"); shown only when they grew
+function tlSummary(V, L) {
+  if (!V.length || !L.length) return '';
+  var fy = +V[0][0], f0 = fy * 12 + 7, at = null, i;
+  for (i = 0; i < L.length; i++) { if (km(L[i][0]) <= f0) at = L[i]; else break; }
+  if (!at) at = L[0];
+  var t0 = at[3], top = t0, ty = 0, ds = 0, ls = 0;
+  L.forEach(function (w) { var m = km(w[0]); if (m > f0 && w[3] > top) { top = w[3]; ty = Math.floor(m / 12); } if (!ds && w[2] === 's') ds = Math.floor(m / 12); if (!ls && w[2] === 'l') ls = Math.floor(m / 12); });
+  var a = t0 >= 0 ? 'Booked in ' + TIER_SING[t0] + ', ' + fy + '.' : 'First played Pickathon in ' + fy + '.';
+  if (top > t0 && t0 >= 0) return a + ' Playing ' + TIER_SING[top] + ' by ' + ty + '.';
+  if (ls) return a + ' A Legend by ' + ls + '.';
+  if (ds) return a + ' A Discovery by ' + ds + '.';
+  return '';
 }
 function actView() {
   var x = A.names.filter(function (n) { return n[1] === ACT; })[0]; if (!x) { ACT = ''; return ''; }
   tlLoad();
   var V = (A.visits || {})[ACT] || [], allq = V.map(function (v) { return v[5]; }).filter(Boolean).join(';;');
-  var key = String(x[0]).toLowerCase().replace(/[^a-z0-9]/g, ''), P = (TL && (TL[key] || TL[ACT])) || [], L = TLL[key] || TLL[ACT] || [];
+  var key = String(x[0]).toLowerCase().replace(/[^a-z0-9]/g, ''), P = tvGroup((TL && (TL[key] || TL[ACT])) || []), L = TLL[key] || TLL[ACT] || [];
   // the best few career points in each stretch (before the first visit, between visits, after the last), in date order
   var vk = V.map(function (v) { return v[0] + '-08'; }), seg = {}, keep = [];
   P.forEach(function (p) { var i = 0; while (i < vk.length && p[1] >= vk[i]) i++; (seg[i] = seg[i] || []).push(p); });
@@ -137,7 +196,9 @@ function actView() {
     if (sc < best) { best = sc; cut = i; }
   }
   var c1 = ev.slice(0, cut), c2 = ev.slice(cut), l1 = { y: '' }, l2 = { y: '' };
+  var sum = tlSummary(V, L);
   var h = '<section class="ar-act"><div class="ar-acth"><h2>' + esc(x[0]) + '</h2><button type="button" class="ar-clr" data-clr="a" aria-label="Clear the search">Clear</button></div>' +
+    (sum ? '<p class="tl-sum">' + esc(sum) + '</p>' : '') +
     (allq ? '<button type="button" class="ar-play ar-pall" data-pq="' + esc(allq) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play everything</button>' : '') +
     '<div class="tlw' + (c2.length ? ' two' : '') + '"><svg class="tl-svg" aria-hidden="true"></svg><ol class="tl">' + c1.map(function (e) { return tlItem(e, x, l1); }).join('') + '</ol>' +
     (c2.length ? '<ol class="tl">' + c2.map(function (e) { return tlItem(e, x, l2); }).join('') + '</ol>' : '') + '</div></section>';
