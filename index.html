@@ -13582,14 +13582,14 @@ window.pkClimbRank = function (C, dd) {
      the photo and title are one visceral moment, the line is a guide-style sweep of everything in that experience (draft words; Copy Review to finish).
      "Architecture" is the label here (Zale Nov 28, replacing "Wonders" in this row). Music is in the row but not first. Ends with The Farm. */
   /* Zale Nov 28 15:43: the EXPERIENCE is the card's title; the line says, viscerally, what it is and how many places have it; photo is the hero moment. Draft words, Copy Review to finish. */
-  var XMIX = [   /* lines: Copy Review, home_step2_cards_dec01_draft2.csv (design_home-88): one day, morning to night; Architecture and Art are one visitor card, Art (design_neighborhoods-77) */
-    ['Camping', 'Earn Your View', 'Camping', 'Unzip the tent under giant ferns or high on the hillside, and the music is a short walk away.'],
-    ['Wellness', 'Vinyasa Before the Music', 'Wellness', 'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music starts.'],
-    ['Family', "Kids' Music All Weekend", 'Family', 'Kids get their own festival at Coyote: a stage, forts in the woods and a Sunday puppet parade.'],
-    ['Food', '@i/pk-curation-09.jpg|55% 50%', 'Food', 'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.'],
+  var XMIX = [   /* lines: Copy Review, home_step2_cards_dec01_draft2.csv (design_home-88): most unusual first (Zale Dec 2 19:48); the intro lines carry the day; Architecture and Art are one visitor card, Art (design_neighborhoods-77) */
     ['Architecture', '@i/farm27/pho-0044521.webp|50% 55%', 'Art', 'Every neighborhood is built by hand, from woven branches to old fishing nets, and many are new each summer.'],
+    ['Food', '@i/pk-curation-09.jpg|55% 50%', 'Food', 'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.'],
+    ['Family', "Kids' Music All Weekend", 'Family', 'Kids get their own festival at Coyote: a stage, forts in the woods and a Sunday puppet parade.'],
+    ['Wellness', 'Vinyasa Before the Music', 'Wellness', 'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music starts.'],
     ['Music', '@i/xp-music-woods-3.jpg|50% 55%', 'Music', 'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood. Find your band.'],
-    ['DJs', 'Dance Under the Lights', 'DJs', 'After the last band, the dancing moves under strings of lights at the Windmill and onto the forest floor.']];
+    ['DJs', 'Dance Under the Lights', 'DJs', 'After the last band, the dancing moves under strings of lights at the Windmill and onto the forest floor.'],
+    ['Camping', 'Earn Your View', 'Camping', 'Unzip the tent under giant ferns or high on the hillside, and the music is a short walk away.']];
   var XINTRO = ['Not a field with rented stages. A place built by hand in a forest, and you live in it all weekend.', 'Yoga in a barn in the morning, a new band by noon, dinner by the creek, dancing under lights at night.'];
   function xcN(e) { var A = e === 'Architecture' ? xpArch() : xpList(e); return A.filter(function (k) { return k !== 'trails' && D.hoods[k]; }); }
   function xcMix() { var out = [], sv = XPF, arch; XPF = 'Architecture'; try { arch = xcCards(); } finally { XPF = sv; }
