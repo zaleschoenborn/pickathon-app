@@ -1904,7 +1904,7 @@ if os.path.exists(_CPF):
     for _r in csv.DictReader(open(_CPF, encoding='utf-8')):
         _d = _r['year'] + ('-%02d' % int(_r['month']) if _r['month'] else '')
         _sk = _d if _r['month'] else _r['year'] + _CPOFF.get(_r['kind'], '-06')
-        _p = [_d, _sk, _r['text'], int(_r['rank'])]
+        _p = [_d, _sk, _r['text'], int(_r['rank']), _r['kind']]
         for _nm_ in set(_r['names'].split(';')):
             if _nk(_nm_): _ATL.setdefault(_nk(_nm_), []).append(_p)
 for _k, _rows in _LINER.items():
@@ -1913,15 +1913,55 @@ for _k, _rows in _LINER.items():
         _have = _ATL.setdefault(_nk(_r['act']), [])
         _lt = _ltok(_r['label'])
         if any(_h[0][:4] == _r['date_point'][:4] and _lt and len(_lt & _ltok(_h[2])) / len(_lt) >= 0.5 for _h in _have): continue
-        _have.append([_r['date_point'].strip(), _lkey(_r), _r['label'].strip(), 3])
+        _have.append([_r['date_point'].strip(), _lkey(_r), _r['label'].strip(), 3, 'liner'])
+# Dec 2 19:06 (Zale: "do not have duplicate comments"): two lines in one year that open on the same title tell the same news; the
+# stronger one stays (charts and wins over records over notes; a tie keeps the fuller line). Zale: the timeline starts when the career
+# does, so points before the first record (or the origin line) are dropped.
+_SMALL = {'of', 'the', 'a', 'an', 'and', 'to', 'in', 'on', 'for', 'my', 'i', 'or'}
+def _lead(t):
+    t = _re.sub(r'^(Released|Debut)\s+', '', t.strip())
+    w = []
+    for x in t.split():
+        c = _re.sub(r'[^\w&\']', '', x)
+        if not c: break
+        if c[0].isupper() or (w and c.lower() in _SMALL): w.append(c.lower())
+        else: break
+        if _re.search(r'[?!:(,.]$', x): break
+    while w and w[-1] in _SMALL: w.pop()
+    if len(w) < 2 or w[0] in ('he', 'she', 'they', 'his', 'her', 'their', 'the', 'won', 'nominated', 'on', 'played', 'taped', 'headlined', 'in', 'after', 'by'): return ''
+    return ' '.join(w)
 for _k in list(_ATL):
+    _cy = min((p[0][:4] for p in _ATL[_k] if p[4] in ('album', 'origin', 'record')), default='')   # career start, before any folding
     _seen, _out = set(), []
     for _p in sorted(_ATL[_k], key=lambda p: (p[1], p[3])):
         if _p[2] in _seen: continue
         _seen.add(_p[2]); _out.append(_p)
-    _ATL[_k] = _out
+    _keep = []
+    for _p in sorted(_out, key=lambda p: (p[3], -len(p[2]))):
+        _l = _lead(_p[2])
+        if _l and any(_q[0][:4] == _p[0][:4] and _lead(_q[2]) == _l for _q in _keep): continue
+        _keep.append(_p)
+    # one-word titles (Fondness, Purgatory): same year, same distinctive opening word -> keep the fuller line
+    def _w1(t):
+        m = _re.match(r"^(?:Released\s+)?([A-Z][\w']{4,})", t.strip())
+        return m.group(1).lower() if m and m.group(1).lower() not in ('played', 'austin', 'nominated', 'headlined', 'released', 'their', 'after', 'taped') else ''
+    _k2 = []
+    for _p in sorted(_keep, key=lambda p: -len(p[2])):
+        _w = _w1(_p[2])
+        if _w and any(_q[0][:4] == _p[0][:4] and _w1(_q[2]) == _w for _q in _k2): continue
+        _k2.append(_p)
+    _keep = _k2
+    _keep.sort(key=lambda p: (p[1], p[3]))
+    _ATL[_k] = [p for p in _keep if not _cy or p[0][:4] >= _cy]
 print('archive timeline: %d name keys with career points' % len(_ATL))
-json.dump(_ATL, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# Dec 2 19:12 (Zale): the growth line: line_path.py writes ledger/act_lines.json from Artist Classification's six-month class path.
+_ALN = {}
+if os.path.exists(ROOT + 'ledger/act_lines.json'):
+    for _a, _v in json.load(open(ROOT + 'ledger/act_lines.json', encoding='utf-8')).items():
+        for _nm_ in _v['names']:
+            if _nk(_nm_): _ALN[_nk(_nm_)] = _v['pts']
+print('archive timeline: %d acts with a growth line' % len(_ALN))
+json.dump({'p': _ATL, 'l': _ALN}, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 _ARC['visits'] = {}
 _BYN = {}
 for _yy, _L in d['yearBill'].items():

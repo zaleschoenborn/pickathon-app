@@ -122,7 +122,18 @@ def add_store(by, names):
         names[a] |= nm[a]
         by[a][text] = {'art_id': a, 'year': y, 'month': mo or '', 'kind': kind, 'rank': RANK[kind], 'text': text, 'fact_id': fid, 'checked': 'no'}
     # records: studio albums with a release year; wrong-act matches (suspect, denied) left out
-    for a, alb, rd, ry, label, fid in c.execute("select art_id, album, release_date, release_year, label, alb_id from alb where counts_as_album='yes' and act_match in ('confirmed','unverified') and release_year is not null"):
+    # confirmed matches only, except an act's earliest record (early self-released debuts are often listed only on the artist page);
+    # a guest spot can still read as 'confirmed' (Margo Price's Hard Headed Woman names Tyler Childers): known ones are skipped by id
+    NOT_THEIRS = {'ALB-006177'}
+    rows_ = list(c.execute("select art_id, album, release_date, release_year, label, alb_id, act_match from alb where counts_as_album='yes' and act_match in ('confirmed','unverified') and release_year is not null"))
+    first_c = {}
+    for a, alb, rd, ry, label, fid, am in rows_:
+        if am == 'confirmed' and fid not in NOT_THEIRS: first_c[a] = min(first_c.get(a, 9999), int(ry))
+    first_u = {}
+    for a, alb, rd, ry, label, fid, am in rows_:
+        if am == 'unverified' and int(ry) < first_c.get(a, 9999) and (a not in first_u or int(ry) < first_u[a][0]): first_u[a] = (int(ry), fid)
+    for a, alb, rd, ry, label, fid, am in rows_:
+        if fid in NOT_THEIRS or (am == 'unverified' and first_u.get(a, (0, ''))[1] != fid): continue
         y = str(int(ry)); mo = None
         m = re.match(r'([A-Za-z]+) \d{1,2}, (\d{4})', rd or '')
         if m and m.group(2) == y and m.group(1).lower() in MONTHS: mo = MONTHS.index(m.group(1).lower()) + 1
