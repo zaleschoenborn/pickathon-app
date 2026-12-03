@@ -27,8 +27,8 @@
       return '<li>' + tag(w.go, 'ab-st', '<span class="ab-sp2"><img src="' + esc(w.im) + '" alt="' + esc(w.alt) + '" style="object-position:' + (w.pos || focusOf(w.im)) + '"' + (i ? ' loading="lazy"' : '') + ' decoding="async"></span>' +
         '<span class="ab-sx"><span class="ab-wk">' + esc(w.k) + '</span><span class="ab-wt">' + esc(w.t) + '</span><span class="ab-wl">' + esc(w.x) + '</span>' + (w.b ? '<span class="ab-sb">' + esc(w.b) + ' <span aria-hidden="true">→</span></span>' : '') + '</span>', w.k + ': ' + w.t) + '</li>';
     }).join('') + '</ul></section>';
-    o += '<section class="ab-sec" id="ab-story"><h2 class="ab-d ab-h2">' + esc(E.h) + '</h2><p class="ab-sub">' + esc(E.x) + '</p><ul class="ab-eras">' + (E.r || []).map(function (e) {
-      return '<li>' + tag(E.go, 'ab-era', '<span class="ab-pf"><img src="' + esc(e.im) + '" alt="Pickathon ' + esc(e.py) + ' poster" loading="lazy" decoding="async"></span>' +
+    o += '<section class="ab-sec" id="ab-story"><h2 class="ab-d ab-h2">' + esc(E.h) + '</h2><p class="ab-sub">' + esc(E.x) + '</p><ul class="ab-eras">' + (E.r || []).map(function (e, i) {
+      return '<li>' + tag(ERA_CH[i] ? 'story:' + ERA_CH[i] : E.go, 'ab-era', '<span class="ab-pf"><img src="' + esc(e.im) + '" alt="Pickathon ' + esc(e.py) + ' poster" loading="lazy" decoding="async"></span>' +
         '<span class="ab-ey">' + esc(e.y) + '</span><span class="ab-en">' + esc(e.n) + '</span><span class="ab-ex">' + esc(e.x) + '</span>') + '</li>';
     }).join('') + '</ul>';
     if ((E.strip || []).length) o += '<ul class="ab-strip" aria-label="More posters">' + E.strip.map(function (y) {
@@ -43,8 +43,10 @@
       (J.b ? '<button type="button" class="pk-cta pri pl-btn ab-btn ab-go" data-ab-go="' + esc(J.b[1]) + '">' + esc(J.b[0]) + '</button>' : '') + '</section>';
     return o + '</div>';
   }
+  var ERA_CH = ['before', 'home', 'again', 'last'];   // Dec 2 (Zale: one job per page): each era card opens Our story at that chapter, so the history is told once
   function go(to) {
     var a = app(); if (!a) return; var c = to.indexOf(':'), k = to.slice(0, c), v = to.slice(c + 1);
+    if (k === 'story') { a.go('about'); var n = 0, tm = setInterval(function () { var t = document.getElementById('pk-ab-' + v); if (t || ++n > 20) { clearInterval(tm); if (t) t.scrollIntoView({ block: 'start' }); } }, 100); return; }
     if (k === 'scroll') { var t = document.getElementById(v); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (k === 'route') { var p = v.split(':'); if (p[1]) { var kv = p[1].split('='), q = {}; q[kv[0]] = kv[1] === '1' ? true : kv[1]; a.go(p[0], q); } else a.go(v); return; }
     if (k === 'page') { a.go('page', { p: v }); return; }
