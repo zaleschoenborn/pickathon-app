@@ -66,6 +66,8 @@ function yearRow() {
       (ys.length === 1 ? ' · <a href="#" data-yr="' + ys[0] + '">Open the ' + ys[0] + ' page</a>' : '') + ' · <button type="button" class="ar-clr" data-clr="y">Clear</button>'; }
   else sh.hidden = true;
 }
+var SW = false;
+function serLoad() { if (A.series || SW) return; SW = true; try { fetch('lx/arc_series.json').then(function (r) { return r.json(); }).then(function (j) { A.series = j; if (TAB === 'series' || VIEW) home(); }).catch(function () { A.series = []; }); } catch (e) { A.series = []; } }
 function srs() { return (A.series || []).filter(function (s) { return (!LU ? true : s.lu === LU); }).map(function (s) {
   return { id: s.id, title: s.title, items: s.items.filter(function (o) { return !YRS.length || YRS.indexOf(String(o.y)) > -1; }) }; }).filter(function (s) { return s.items.length; }); }
 function rc(o, i, sid) {
@@ -107,7 +109,7 @@ function home() {
   $('.ar-tabs').hidden = !!ACT;
   $$('.ar-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === TAB)); });
   if (ACT) { h = actView(); }
-  else if (TAB === 'series') { srs().forEach(function (s) { h += srow(s); }); if (!h) h = '<p class="ar-none">No series for this pick.</p>'; }
+  else if (TAB === 'series') { if (!A.series) { serLoad(); h = '<p class="ar-none">Loading the series\u2026</p>'; } else { srs().forEach(function (s) { h += srow(s); }); if (!h) h = '<p class="ar-none">No series for this pick.</p>'; } }
   else {
     if (!LU || LU === 'music') { CLS.forEach(function (c) { var L = list(c[0]); if (!L.length) return; h += row(c[0], T[c[0]] || c[1], '', L, { play: true, all: true }); }); if (!h) h += '<p class="ar-none">Nothing for this pick yet.</p>'; }
     A.other.forEach(function (g) { if (LU && LU !== g.id) return; var L = olist(g); if (L.length) h += row(g.id, g.label, '', L, { play: true, all: true }); });
