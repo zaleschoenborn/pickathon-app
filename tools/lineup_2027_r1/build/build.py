@@ -731,8 +731,8 @@ def pick_html(groups):
     q = 'What kind of music do you love?' if len(groups) == 1 else 'What do you love?'
     return ('<div class="pk" data-groups="%s"><button type="button" class="pk-b" aria-expanded="false" aria-haspopup="dialog"><span class="pk-in2"><span class="pk-q">%s</span>'
             '<span class="pk-a"><b>Everything</b></span></span><span class="pk-c" aria-hidden="true"></span></button><div class="pk-sh" hidden><div class="pk-dim"></div>'
-            '<div class="pk-in" role="dialog" aria-label="%s"><div class="pk-grab"></div><button type="button" class="pk-x" aria-label="Close">\u00d7</button><div class="pk-body"></div>'
-            '<button type="button" class="pk-go">Show</button></div></div></div>') % (E(json.dumps(groups, ensure_ascii=False)), q, q)
+            '<div class="pk-in" role="dialog" aria-label="%s"><div class="pk-grab"></div><button type="button" class="pk-x" aria-label="Close">\u00d7</button><div class="pk-top"></div><div class="pk-body"></div>'
+            '<div class="pk-foot"><button type="button" class="pk-clear" hidden>Clear</button><button type="button" class="pk-go">Show</button></div></div></div></div>') % (E(json.dumps(groups, ensure_ascii=False)), q, q)
 
 _ALINES = json.load(open(ROOT + 'arch_lines.json'))  # r44: Copy Review's one line per card (archCT l, copy_review-39), 93 characters or fewer
 def vcard(n, y, k, g, p, pos):

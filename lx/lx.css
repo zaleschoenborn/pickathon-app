@@ -1515,6 +1515,20 @@ a.hd-yr{text-decoration:none}
 .pk-go:disabled{opacity:.45}
 @media(min-width:700px){.pk-in{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px;border:1px solid #555;max-height:84vh}.pk-g{grid-template-columns:1fr 1fr 1fr}.pk-grab{display:none}}
 
+/* Dec 2 (Zale): tabs, pinned Show, the sheet between the header and the bottom bar */
+.pk-in{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:12px}
+.pk-body{flex:1 1 auto;overflow:auto;min-height:0;padding-bottom:6px}
+.pk-foot{flex:none;display:flex;gap:10px;align-items:center;padding-top:10px;border-top:1px solid #4a4445}
+.pk-foot .pk-go{margin:0;flex:1}
+.pk-clear{flex:none;height:52px;padding:0 16px;border:2px solid #555;border-radius:10px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+.pk-clear[hidden]{display:none}
+.pk-top{flex:none}
+.pk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 48px 14px 0}
+@media(min-width:700px){.pk-tabs{grid-template-columns:repeat(4,auto);justify-content:start}}
+.pk-tab{min-height:44px;padding:0 12px;border:2px solid #555;border-radius:22px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+.pk-tab.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
+.pk-only{margin-top:4px}
+
 main[id^="a-"] .hact{height:clamp(700px,calc(100vh - 100px),820px)}
 main[id^="a-"] .hact .hero-tx{padding-bottom:74px}
 main[id^="a-"] .hact .ring.lg,.hact .ring.lg{left:50%;top:42%;transform:translate(-50%,-50%)}
