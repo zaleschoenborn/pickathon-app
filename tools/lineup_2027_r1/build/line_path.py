@@ -62,6 +62,9 @@ def main():
         # a single window far off its neighbors (Avett Brothers 2012: 100 between 61 and 68) is smoothed to the middle of the three
         sm = [p[1] if i in (0, len(pts) - 1) else sorted([pts[i - 1][1], p[1], pts[i + 1][1]])[1] for i, p in enumerate(pts)]
         for p, v in zip(pts, sm): p[1] = v
+        # Zale Dec 2 19:27: width is the career high so far (peak magnitude), so a quiet touring year never reads as fading
+        hi = 0
+        for p in pts: hi = max(hi, p[1]); p[1] = hi
         if pts: out[a] = {'names': sorted(names[a]), 'pts': pts}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
