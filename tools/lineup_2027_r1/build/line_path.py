@@ -27,7 +27,7 @@ def main():
     for r in rows:
         a = (r.get('art_id') or '').strip(); y = (r.get('year') or '')[:4]
         if a and y.isdigit(): first[a] = min(first.get(a, y), y)
-    by = defaultdict(lambda: defaultdict(lambda: [None, 'n']))
+    by = defaultdict(lambda: defaultdict(lambda: [None, 'n', None]))
     names = defaultdict(set)
     for r in rows:
         a = (r.get('art_id') or '').strip()
@@ -49,22 +49,39 @@ def main():
         except (TypeError, ValueError):
             pass
         if RANK[st] > RANK[cell[1]]: cell[1] = st
+        try:
+            mr = float(r['median_room'])
+            if mr > 0: cell[2] = mr if cell[2] is None else max(cell[2], mr)
+        except (TypeError, ValueError):
+            pass
     out = {}
     for a, cells in by.items():
         pts, last, best = [], None, 'n'
         for d in sorted(cells):
-            v, st = cells[d]
+            v, st, mr = cells[d]
             if v is None: v = last
             if v is None: continue
             last = v
             if RANK[st] > RANK[best]: best = st
-            pts.append([d, v, best])
+            pts.append([d, v, best, mr])
         # a single window far off its neighbors (Avett Brothers 2012: 100 between 61 and 68) is smoothed to the middle of the three
         sm = [p[1] if i in (0, len(pts) - 1) else sorted([pts[i - 1][1], p[1], pts[i + 1][1]])[1] for i, p in enumerate(pts)]
         for p, v in zip(pts, sm): p[1] = v
         # Zale Dec 2 19:27: width is the career high so far (peak magnitude), so a quiet touring year never reads as fading
         hi = 0
         for p in pts: hi = max(hi, p[1]); p[1] = hi
+        # Zale Dec 2 19:45: how much bigger, in words. The typical room each window (median, so one festival slot can't make a club act
+        # look like an arena act), smoothed against its neighbors, sorted into tiers; the tier only steps up. 0 clubs (under 500),
+        # 1 halls (500+), 2 theaters (1,500+), 3 amphitheaters (3,500+), 4 arenas (10,000+). Only the tier leaves this file, never a size.
+        rm = [p[3] for p in pts]
+        sm2 = []
+        for i, x in enumerate(rm):
+            near = [y for y in rm[max(0, i - 1):i + 2] if y]
+            sm2.append(sorted(near)[len(near) // 2] if len(near) >= 2 else (x if x else None))
+        top = -1
+        for p, x in zip(pts, sm2):
+            t = -1 if not x else (4 if x >= 10000 else 3 if x >= 3500 else 2 if x >= 1500 else 1 if x >= 500 else 0)
+            top = max(top, t); p[3] = top
         if pts: out[a] = {'names': sorted(names[a]), 'pts': pts}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
