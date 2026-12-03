@@ -381,8 +381,8 @@ def act_queue(n, y):
     yrs = sorted(int(yy) for (kk, yy) in CLIPY if kk == k); y = int(y)
     seen, out = set(), []
     for yy in [y] + [a for a in yrs if a > y] + [a for a in reversed(yrs) if a < y]:
-        u = CLIPY.get((k, str(yy)))
-        if u and u not in seen: seen.add(u); out.append('%s|%s · Pickathon %s' % (u, n, yy))
+        for u, sg in (CLIPYL.get((k, str(yy))) or ([(CLIPY.get((k, str(yy))), '')] if CLIPY.get((k, str(yy))) else [])):   # Dec 2 (Zale): a card plays all of the act's songs
+            if u and u not in seen: seen.add(u); out.append('%s|%s%s · Pickathon %s' % (u, n, (' · ' + sg) if sg and len(sg) < 60 else '', yy))
     return ';;'.join(out)
 def photo_play(url, n, q=''):
     """r36 (Zale, Nov 22): on a card with a song, the whole photo plays it; the ring is centered and only marks it.
@@ -792,6 +792,16 @@ def _fill(lst, kind, want):
     extra = sorted(first.values(), key=lambda t: (not t[3], -t[5]))
     lst.extend(t[:5] for t in extra)
 _fill(disc, 'disc', 0); _fill(leg, 'leg', 0); _fill(deep, 'deep', 0)
+# Dec 2 (Zale): Deep cuts holds every other act that played (Neither too), so no act with video is missing from the Archive
+_have = {_canon(x[0]) for L_ in (disc, leg, deep) for x in L_}
+_NONEADD = set()
+for _yy in sorted(d['yearBill']):
+    for _a in d['yearBill'][_yy]:
+        if _a.get('c') or _a['k'] != 'none' or _canon(_a['n']) in _have: continue
+        _p = (d['yearPhotos'].get(_yy, {}).get(_a['n']) or {}).get('i')
+        if not _p or _p.startswith('http') or not (os.path.exists(APP + _p) or os.path.exists(ROOT + _p)): _p = ARCHF.get((_canon(_a['n']), _yy), '')
+        _v = (_FT.get(_p) or EXTF.get(_p)) if _p else None
+        _have.add(_canon(_a['n'])); _NONEADD.add(_canon(_a['n'])); deep.append((_a['n'], int(_yy), GSHORT.get(_a.get('g'), ''), _p, ('%s%% %s%%' % (_v[0], _v[1])) if _v else '50% 35%'))
 # r40 (Zale, Nov 22: video only, hide the rest): the Archive draws only acts that have a song to play; counts follow the cards drawn
 for _lst in (disc, leg, deep):
     _keep = [x for x in _lst if archive_clip(x[0], x[1])]
@@ -845,6 +855,7 @@ P27 = {'paper': '#F2EDE3', 'ink': '#3B2935', 'light': '#E3B5CF', 'warm': '#F2CF6
 # Parts: s1_2027.html / .css / .js (cut from the locked mock m16). Card data comes live from ARCH_ALL below.
 _P27A = []
 for _r, (k, n, y, g, p, pos) in enumerate(ARCH_ALL):
+    if _canon(n) in _NONEADD: continue   # Dec 2: acts with no class stay in the Archive's Deep cuts shelf only, never on the 2027 proof wall
     _ga = [t for t in (gall_n(n, g) or '').split('|') if t]
     _gp = gp_n(n, g)
     if _gp in _ga: _ga.remove(_gp); _ga.insert(0, _gp)
@@ -1821,7 +1832,8 @@ def _arc_item(k, x):
     _ga = [t for t in (gall_n(n, g) or '').split('|') if t]; _gp = gp_n(n, g)
     if _gp in _ga: _ga.remove(_gp); _ga.insert(0, _gp)
     _q = act_queue(n, y)
-    return {'n': n, 'a': _aslug(n), 'y': str(y), 'img': img(p, 520) if p else '', 'pos': pos or '50% 40%', 'k': KLAB[k], 'kc': 'k-' + k, 'g': _ga or [''],
+    _nc = _canon(n) in _NONEADD   # no class word on acts that never held one (class words come only from the class table)
+    return {'n': n, 'a': _aslug(n), 'y': str(y), 'img': img(p, 520) if p else '', 'pos': pos or '50% 40%', 'k': '' if _nc else KLAB[k], 'kc': 'k-none' if _nc else 'k-' + k, 'g': _ga or [''],
             'c': archive_clip(n, y) or '', 'q': _q if _q.count(';;') else '',
             'l': _ALINES.get('%s|%s|%s' % (k, ''.join(c for c in _ud.normalize('NFD', n.lower()) if c.isalnum() and ord(c) < 128), y), '')}
 _ARC = {'rows': {k: [_arc_item(k, x) for x in L] for k, L in (('disc', disc), ('leg', leg), ('deep', deep))},
@@ -1874,10 +1886,58 @@ for _s in sorted(k for k in ARTISTS if k in _NAMES):
     _nm = _NAMES[_s]; _m = _re.search(r'class="hyr-y">(\d{4})<', ARTISTS[_s])
     _ys = sorted({y for y, _ in _KIN.get(_nm, [])} | ({int(_m.group(1))} if _m else set()) | {int(k[len(_s) + 1:]) for k in ARTISTS if k.startswith(_s + 'y') and k[len(_s) + 1:].isdigit()})   # every year that has a page for this act
     _ARC['names'].append([_nm, _s, [str(y) for y in _ys]])   # the real years (panel: '2013–26' read as every year)
+# Dec 2 (Zale): every card knows all the years its act played (the year row filters on them); a searched act shows one card per visit
+_NY = {x[1]: x[2] for x in _ARC['names']}
+for _L in list(_ARC['rows'].values()) + [g['items'] for g in _ARC['other']]:
+    for _c in _L: _c['ys'] = _NY.get(_c['a']) or _NY.get(_ALIAS.get(_c['a'], '')) or [_c['y']]
+_ARC['visits'] = {}
+_BYN = {}
+for _yy, _L in d['yearBill'].items():
+    for _a in _L: _BYN.setdefault(_canon(_a['n']), {})[_yy] = _a
+for _nm, _s, _ys in _ARC['names']:
+    _vs = []
+    for _yy in _ys:
+        _a = _BYN.get(_canon(_nm), {}).get(_yy) or {}
+        _p = (d['yearPhotos'].get(_yy, {}).get(_a.get('n', _nm)) or {}).get('i') or ''
+        if not _p or _p.startswith('http') or not (os.path.exists(APP + _p) or os.path.exists(ROOT + _p)): _p = ARCHF.get((_canon(_nm), _yy), '')
+        _kk = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(_nm, _nm).lower()) if ch.isalnum())
+        _q = ';;'.join('%s|%s%s · Pickathon %s' % (u_, _nm, (' · ' + sg_) if sg_ and len(sg_) < 60 else '', _yy) for u_, sg_ in (CLIPYL.get((_kk, _yy)) or []))
+        _cat = (_a.get('c') or '').split(' \u00b7 ')[0]
+        _vs.append([_yy, img(_p, 520) if _p else '', (fpos(_p, FOC) if _p else '50% 40%'), _cat or KLAB.get(_a.get('k', 'none'), ''), 'k-lu' if _cat else 'k-' + _a.get('k', 'none'), _q])
+    _ARC['visits'][_s] = _vs
+# Series: shows from the Video Ledger (series_name), most watched first; old place names wait for Festival History's roll-up
+_SER_LU = {'Spoken': 'words', 'Imagine': 'words', 'Laugh': 'comedy', 'Seriously?': 'comedy', 'Family program': 'life'}
+_SER_MUSIC = ['A Concert A Day', 'Live and Breathing', 'KEXP at Pickathon', 'Slab Sessions', 'Pumphouse Sessions', 'Edge Sessions', 'On The Farm Sessions',
+              'Luna Sessions', 'Old Growth Sessions', 'Logging Road Sessions', 'Natural Beardy Sessions', 'Curation Series']
+_VTH = {}; _VW = {}
+for _v in d['videos']:
+    _u = _vurl(_v).split('&')[0] if _vurl(_v) else ''
+    if _u: _VTH[_u] = _v.get('th') or ''; _VW[_u] = _v.get('v') or 0
+_ser = {}
+for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
+    if _r['do_not_use'] == 'Yes' or _r['approved'] == 'no' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
+    _sn = _r['series_name']
+    if _sn not in _SER_MUSIC and _sn not in _SER_LU: continue
+    if _sn == 'A Concert A Day' and _r['video_kind'] != 'full set': continue
+    if _sn != 'A Concert A Day' and _r['video_kind'] in ('full set', 'interview', 'podcast', 'audio track', ''): continue
+    _u = _r['video_url'].split('&')[0]
+    _yt = (_re.search(r'[?&]v=([\w-]{11})', _u) or [None, None])[1]
+    _th = ('https://i.ytimg.com/vi/%s/mqdefault.jpg' % _yt) if _yt else _VTH.get(_u, '')
+    _sg = _r['song'] if _r['song'] and _r['song'].lower() not in ('unknown',) else ''
+    _ser.setdefault(_sn, {}).setdefault(_u, {'u': _r['video_url'], 'n': _r['subject_name'], 'a': _aslug(_r['subject_name']), 'y': _r['year'], 's': _sg, 't': _th, 'w': _VW.get(_u, 0)})
+_ARC['series'] = []
+for _sn in _SER_MUSIC + sorted(_SER_LU):
+    _it = list((_ser.get(_sn) or {}).values())
+    if not _it: continue
+    _it.sort(key=lambda o: (-int(o['y']), o['n']))
+    _ARC['series'].append({'id': 's-' + _re.sub('[^a-z0-9]+', '-', _sn.lower()).strip('-'), 'title': _sn, 'lu': _SER_LU.get(_sn, 'music'), 'items': _it})
+_mw = sorted([o for s_ in _ARC['series'] if s_['lu'] == 'music' and s_['title'] != 'A Concert A Day' for o in s_['items'] if o['w']], key=lambda o: -o['w'])[:30]
+if _mw: _ARC['series'].insert(0, {'id': 's-most-watched', 'title': 'Most watched', 'lu': 'music', 'items': _mw})
+print('archive series:', [(s_['title'], len(s_['items'])) for s_ in _ARC['series']])
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
-             '<input type="search" placeholder="Search bands and years" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<input type="search" placeholder="Search for a band" aria-label="Search the Archive for a band" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
+             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-tabs" role="tablist"><button type="button" role="tab" data-tab="acts" aria-selected="true">Acts</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
