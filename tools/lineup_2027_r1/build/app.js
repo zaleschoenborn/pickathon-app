@@ -185,7 +185,7 @@
         s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
         s.color = t < 0.5 ? a.c : b.c; it.el.classList.toggle('rise', !!(it.b && it.b.rise && t > 0.35)); s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
       });
-      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); knob.style.transition = 'none'; knob.style.left = 'calc(37px + ' + t + ' * (100% - 74px))'; if (p._r119) p._r119(t);
+      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); knob.style.transition = 'none'; knob.style.left = 'calc(3px + ' + t + ' * 50%)'; if (p._r119) p._r119(t);
       cap.textContent = t > 0.5 ? cap.dataset.now : cap.dataset.then; cap.style.opacity = Math.min(1, Math.abs(t - 0.5) * 2.4); knob.setAttribute('aria-valuenow', t > 0.5 ? 1 : 0);
     }
     // Dec 2 (Zale): the poster keeps one height (the taller of its two views) so the photo beside it never jumps
@@ -193,10 +193,10 @@
     setTimeout(hold, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(hold, 50); });
     function flags(now) { p.classList.toggle('is-now', now); p.querySelectorAll('.po-b').forEach(function (x) { x.classList.toggle('on', (x.dataset.m === 'now') === now); }); }
     function settle(now) {
-      firstRun = false; t = now ? 1 : 0; yearLabel(t); knob.style.left = ''; knob.style.transition = ''; if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
+      firstRun = false; p.classList.remove('po-moving'); p.classList.add('po-ran'); t = now ? 1 : 0; yearLabel(t); knob.style.left = ''; knob.style.transition = ''; if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
       cap.textContent = now ? cap.dataset.now : cap.dataset.then; cap.style.opacity = 1; knob.setAttribute('aria-valuenow', now ? 1 : 0);
     }
-    function begin() { measure(); busy = true; thenEl.hidden = true; nowEl.hidden = true; morph.hidden = false; }
+    function begin() { p.classList.add('po-moving'); measure(); busy = true; thenEl.hidden = true; nowEl.hidden = true; morph.hidden = false; }
     function go(now, slow) {
       if (p.classList.contains('all')) { settle(now); return; }
       cancelAnimationFrame(raf); if (!busy) begin(); flags(now);
@@ -212,7 +212,7 @@
       }
     });
     function frac(e) { var r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
-    function drag(e) { var f = frac(e); yearLabel(f); knob.style.left = 'calc(37px + ' + f + ' * (100% - 74px))'; if (p.classList.contains('all')) { flags(f > 0.5); thenEl.hidden = f > 0.5; nowEl.hidden = f <= 0.5; return; } cancelAnimationFrame(raf); if (!busy) begin(); t = f; render(); }
+    function drag(e) { var f = frac(e); yearLabel(f); knob.style.left = 'calc(3px + ' + f + ' * 50%)'; p.classList.add('po-moving'); if (p.classList.contains('all')) { flags(f > 0.5); thenEl.hidden = f > 0.5; nowEl.hidden = f <= 0.5; return; } cancelAnimationFrame(raf); if (!busy) begin(); t = f; render(); }
     track.addEventListener('pointerdown', function (e) { track.setPointerCapture(e.pointerId); track.classList.add('drag'); drag(e); });
     track.addEventListener('pointermove', function (e) { if (track.classList.contains('drag')) drag(e); });
     function up(e) { if (!track.classList.contains('drag')) return; track.classList.remove('drag'); var now = frac(e) > 0.5; knob.style.left = ''; if (p.classList.contains('all')) settle(now); else go(now); }
@@ -223,6 +223,7 @@
     // r53: only a real choice cancels it (a lineup button, the track or the knob), never a finger scrolling across the poster
     var touched = false; p.querySelectorAll('.po-b, .po-track, .po-all').forEach(function (x) { x.addEventListener('pointerdown', function () { touched = true; }); }); knob.addEventListener('keydown', function () { touched = true; });
     function shown(el) { return !!(el && el.getClientRects().length); }
+    if (!window.IntersectionObserver || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) p.classList.add('po-ran');
     if (window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (en) {
