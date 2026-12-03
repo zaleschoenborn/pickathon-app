@@ -1577,6 +1577,8 @@ def art_page(slug, ap, pid=None):
             if s.get('h'): h += '<h3>%s</h3>' % E(s['h'])
             h += '<p class="body">%s</p>' % E(s['t'])
         h += '</section>'
+    if yr and str(yr) in YEARS:   # Dec 2 (Zale): one way on to the visit's own year, wherever the visitor came from
+        h += '<div class="xyr"><a class="xyr-b" data-go="y%s" href="#">Explore %s <span aria-hidden="true">&rarr;</span></a></div>' % (yr, yr)
     gal = ap.get('gal') or []
     if gal:
         h += '<section class="shelf photos"><div class="sh-h"><div><p class="kick">Photos</p><h2>Pickathon %s</h2></div></div><div class="swipe">' % yr

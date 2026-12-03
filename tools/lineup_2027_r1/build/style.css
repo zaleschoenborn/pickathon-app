@@ -1495,3 +1495,7 @@ a.hd-yr{text-decoration:none}
 .poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(50% + 3px)}
 .poster .po-ctl .po-track .po-knob .po-yr{font:800 15px/1 var(--text)!important;letter-spacing:.08em!important;color:#2B2628!important;text-transform:uppercase}
 .poster .po-ctl .po-track::before{display:none!important}
+
+/* Dec 2 (Zale): "Explore 2018 →" after the artist's story */
+.xyr{padding:8px var(--pad,20px) 28px;display:flex;justify-content:center}
+.xyr-b{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#E9C96B;color:#2B2628;font:800 16px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
