@@ -28,7 +28,7 @@
         '<span class="ab-sx"><span class="ab-wk">' + esc(w.k) + '</span><span class="ab-wt">' + esc(w.t) + '</span><span class="ab-wl">' + esc(w.x) + '</span>' + (w.b ? '<span class="ab-sb">' + esc(w.b) + ' <span aria-hidden="true">→</span></span>' : '') + '</span>', w.k + ': ' + w.t) + '</li>';
     }).join('') + '</ul></section>';
     o += '<section class="ab-sec" id="ab-story"><h2 class="ab-d ab-h2">' + esc(E.h) + '</h2><p class="ab-sub">' + esc(E.x) + '</p><ul class="ab-eras">' + (E.r || []).map(function (e, i) {
-      return '<li>' + tag(ERA_CH[i] ? 'story:' + ERA_CH[i] : E.go, 'ab-era', '<span class="ab-pf"><img src="' + esc(e.im) + '" alt="Pickathon ' + esc(e.py) + ' poster" loading="lazy" decoding="async"></span>' +
+      return '<li>' + tag(ERA_CH[i] ? 'story:' + ERA_CH[i] : E.go, 'ab-era', '<span class="ab-pf"><img src="' + esc(e.im) + '" alt="Pickathon ' + esc(e.py) + ' year badge" loading="lazy" decoding="async"></span>' +
         '<span class="ab-ey">' + esc(e.y) + '</span><span class="ab-en">' + esc(e.n) + '</span><span class="ab-ex">' + esc(e.x) + '</span>') + '</li>';
     }).join('') + '</ul>';
     if ((E.strip || []).length) o += '<ul class="ab-strip" aria-label="More posters">' + E.strip.map(function (y) {
