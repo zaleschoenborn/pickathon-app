@@ -31,12 +31,14 @@ def sub1(s, pat, rep, what):
 p = os.path.join(root, 'index.html'); s = open(p, encoding='utf-8').read()
 s = sub1(s, r"window\.__pkBuild='[^']*'", "window.__pkBuild='%s'" % stamp, '__pkBuild in index.html')
 s = sub1(s, r'src="focus\.js(\?v=[^"]*)?"', 'src="focus.js?v=%d"' % n, 'focus.js script tag in index.html')
+s = sub1(s, r'src="lx/lx\.js(\?v=[^"]*)?"', 'src="lx/lx.js?v=%d"' % n, 'lx.js script tag in index.html')   # Dec 2 (Zale didn't see the new Archive): the page code's cache key follows the build
 open(p, 'w', encoding='utf-8').write(s)
 
 p = os.path.join(root, 'sw.js'); s = open(p, encoding='utf-8').read()
 s = sub1(s, r'^// Pickathon service worker\. Build [0-9-]+', '// Pickathon service worker. Build ' + stamp, 'line-1 build comment in sw.js')
 s = sub1(s, r"const V='[^']*'", "const V='%s'" % V, "const V in sw.js")
 s = sub1(s, r"'focus\.js(\?v=[^']*)?'", "'focus.js?v=%d'" % n, 'focus.js in the sw.js SHELL list')
+s = sub1(s, r"'lx/lx\.js(\?v=[^']*)?'", "'lx/lx.js?v=%d'" % n, 'lx.js in the sw.js SHELL list')
 open(p, 'w', encoding='utf-8').write(s)
 
 import subprocess; subprocess.check_call([sys.executable, os.path.join(root, 'tools', 'data_runtime.py')])   # data.rt.json: the copy of data.json the page downloads (speed step 3)

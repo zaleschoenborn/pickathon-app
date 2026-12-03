@@ -381,7 +381,10 @@ def act_queue(n, y):
     yrs = sorted(int(yy) for (kk, yy) in CLIPY if kk == k); y = int(y)
     seen, out = set(), []
     for yy in [y] + [a for a in yrs if a > y] + [a for a in reversed(yrs) if a < y]:
-        for u, sg in (CLIPYL.get((k, str(yy))) or ([(CLIPY.get((k, str(yy))), '')] if CLIPY.get((k, str(yy))) else [])):   # Dec 2 (Zale): a card plays all of the act's songs
+        _L0 = (CLIPYL.get((k, str(yy))) or ([(CLIPY.get((k, str(yy))), '')] if CLIPY.get((k, str(yy))) else []))
+        _pf = ('youtu' in out[0].split('|')[0]) if out else (sum(1 for t in _L0 if t[0] and 'youtu' in t[0]) * 2 >= len(_L0))
+        _L0 = sorted(_L0, key=lambda t: 0 if (bool(t[0]) and ('youtu' in t[0]) == _pf) else 1)   # Dec 2: one service where it can, so the next song keeps its sound
+        for u, sg in _L0:   # Dec 2 (Zale): a card plays all of the act's songs
             if u and u not in seen: seen.add(u); out.append('%s|%s%s · Pickathon %s' % (u, n, (' · ' + sg) if sg and len(sg) < 60 else '', yy))
     return ';;'.join(out)
 def photo_play(url, n, q=''):
@@ -2129,7 +2132,7 @@ print('archive series:', [(s_['title'], len(s_['items'])) for s_ in _ARC['series
 json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))   # Dec 2: loaded only when the Series tab opens
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
-             '<input type="search" placeholder="Search for a band" aria-label="Search the Archive for a band" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
+             '<input type="search" placeholder="Search a band or a year" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
              '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-tabs" role="tablist"><button type="button" role="tab" data-tab="acts" aria-selected="true">Acts</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))

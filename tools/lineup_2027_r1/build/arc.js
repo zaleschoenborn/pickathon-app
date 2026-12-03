@@ -298,11 +298,12 @@ function words(n) { return String(n || '').split(/[\s&,/+\-]+/).map(fold).filter
 function search() {
   var q = IN.value.trim(), f = fold(q); if (!f) { RES.hidden = true; RES.innerHTML = ''; IN.setAttribute('aria-expanded', 'false'); if (LIVE) LIVE.textContent = ''; return; }
   var out = [];
-  if (false) A.years.forEach(function (y) { if (!y.off && String(y.y).indexOf(q.length === 2 ? '20' + q : q) === 0 || (!y.off && q.length === 2 && String(y.y).slice(2) === q)) out.push('<a href="#" data-yr="' + y.y + '"><span>Pickathon ' + y.y + '</span><i>Year</i></a>'); });
+  // Dec 2 (Zale: search by artist or year): digits find a year ("2014", "14", "201"), which opens that year's page
+  if (/^\d{2,4}$/.test(q)) A.years.forEach(function (y) { var ys = String(y.y); if (y.off) return; if (ys.indexOf(q) === 0 || (q.length === 2 && ys.slice(2) === q)) out.push('<a href="#" data-yr="' + ys + '"><span>Pickathon ' + ys + '</span><i>Year</i></a>'); });
   var hit = [], pre = [];
   A.names.forEach(function (x) { var k = fold(x[0]), k2 = k.replace(/^the/, ''); if (k.indexOf(f) === 0 || k2.indexOf(f) === 0) pre.push(x); else if (words(x[0]).some(function (w) { return w.indexOf(f) === 0; })) hit.push(x); });   /* names and word starts only (panel: 'sha' found Aldous Harding) */
   pre.concat(hit).slice(0, 8).forEach(function (x) { out.push('<a href="#" data-act="' + esc(x[1]) + '"><span>' + esc(x[0]) + '</span><i>' + esc(yrs(x[2])) + '</i></a>'); });
-  RES.innerHTML = out.length ? out.join('') : '<p>No band by that name in the Archive.</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = out.length ? out.length + (out.length === 1 ? ' match' : ' matches') : 'No matches';
+  RES.innerHTML = out.length ? out.join('') : '<p>' + (/^\d+$/.test(q) ? 'No Pickathon that year.' : 'No band by that name in the Archive.') + '</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = out.length ? out.length + (out.length === 1 ? ' match' : ' matches') : 'No matches';
 }
 IN.addEventListener('input', search);
 IN.addEventListener('keydown', function (e) { if (e.key === 'Escape') { RES.hidden = true; IN.setAttribute('aria-expanded', 'false'); return; } var L = $$('a', RES); if (!L.length) return; var i = L.indexOf(root.activeElement); if (e.key === 'ArrowDown') { e.preventDefault(); (L[i + 1] || L[0]).focus(); } if (e.key === 'Enter' && i < 0) { e.preventDefault(); L[0].click(); } });

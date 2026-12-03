@@ -18,7 +18,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(m){e.waitUntil(net.catch(()=>{}));return m}
   return net.catch(()=>new Response('',{status:504}))})));return}
  /* Rule: anything that changes (pages, data, the map page) always comes from the network when online; the saved copy is only for offline. Big files that never change (map tiles, photos, fonts) come from the cache. */
- const fresh=r.mode==='navigate'||/(\.html|data\.json|data\.rt\.json|manifest\.json)$/.test(u.pathname)||u.pathname.endsWith('/');
+ const fresh=r.mode==='navigate'||(/(\.html|data\.json|data\.rt\.json|manifest\.json)$/.test(u.pathname)||/\/lx\/[\w-]+\.json$/.test(u.pathname))||u.pathname.endsWith('/');
  /* Nov 13 (Zale): show the saved copy at once and check for a newer one in the background; the next visit gets the new version. First load after the install is the saved copy. Offline still falls back to the saved copy. */
  /* Site Build Nov 22 (Zale: slow first paint): a copy saved by THIS build's install is already the current file (every deploy bumps V and the page's
     version check reloads onto a newer build), so serve it with no background download; only a copy from elsewhere is refreshed in the background. */
