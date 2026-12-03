@@ -27,7 +27,7 @@
   function toTop() { try { var m = scroller(); if (m) m.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} }
 
   function go(r, x) { if (window.__pkGo) window.__pkGo(r, x || {}); }
-  function goScreen(id) { if (id === 'arc') go('lineup', { keepArch: true, arch: 'all' }); else if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) go('past', { y: id.slice(1) }); }
+  function goScreen(id) { if (id === 'arc') go('lineup', { keepArch: true, arch: 'all' }); else if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) { go('past', { y: id.slice(1) }); toTop(); setTimeout(toTop, 60); setTimeout(toTop, 300); } }
   function openAct(sl, an, ay) {
     var k = IDX && (IDX.names[sl] ? sl : (IDX.names[String(sl).replace(/^the/, '')] ? String(sl).replace(/^the/, '') : '')); if (!k) return;
     /* r121 (Dec 2): open the visit the visitor came from: the link's own year, else the year page they are on */
@@ -118,10 +118,14 @@ function pkPick(box, opt) {
   }
   // the sheet sits between the app's own header and bottom bar (they are fixed outside this page), so nothing hides under them
   function edge(y) {
+    // Dec 3 (Zale: the picker sat under the header and the bottom bar): the app's own bars are often plain flex rows inside one fixed
+    // app box, not fixed themselves, so a bar is any HEADER / NAV / FOOTER, a fixed or sticky strip, or a short direct child of a full-screen fixed box.
     var el = document.elementFromPoint(innerWidth / 2, y);
     while (el && el !== document.body && el !== document.documentElement) {
-      var cs = getComputedStyle(el);
-      if ((cs.position === 'fixed' || cs.position === 'sticky') && !box.contains(el) && el.getBoundingClientRect().height < innerHeight * 0.4) return el.getBoundingClientRect();
+      if (box.contains(el) || (el.classList && el.classList.contains('lx-host'))) return null;
+      var cs = getComputedStyle(el), r = el.getBoundingClientRect(), par = el.parentElement, pcs = par ? getComputedStyle(par) : null;
+      if (r.height > 0 && r.height < innerHeight * 0.4 && (cs.position === 'fixed' || cs.position === 'sticky' || /^(HEADER|NAV|FOOTER)$/.test(el.tagName) ||
+          (pcs && pcs.position === 'fixed' && par.getBoundingClientRect().height >= innerHeight * 0.9 && el.tagName !== 'MAIN'))) return r;
       el = el.parentElement;
     }
     return null;

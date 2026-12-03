@@ -1602,6 +1602,13 @@ a.hd-yr{text-decoration:none}
 /* poster pill: a short press feel on the year side, the knob eases with a small overshoot */
 .poster .po-ctl .po-track .po-knob{transition:left .38s cubic-bezier(.3,1.25,.5,1),transform .12s ease!important}
 .poster .po-ctl .po-track:active .po-knob{transform:scale(.96)}
+
+/* Dec 3 (Zale): See other years uses the Archive's round year icons */
+.years .yi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--cream);text-decoration:none}
+.years .yi img,.years .yi .yi-n{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid transparent;box-sizing:border-box}
+.years .yi .yi-n{display:grid;place-items:center;border-color:var(--line2);font:800 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase}
+.years .yi b{font:800 12px/1 var(--text);letter-spacing:.04em}
+.years .yi.on img{border-color:#D6B54A}.years .yi.on b{color:#D6B54A}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

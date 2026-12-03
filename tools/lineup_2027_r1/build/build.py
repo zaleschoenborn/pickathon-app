@@ -1216,8 +1216,11 @@ def year_page(y):
                 _pi = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(_fr[0][0], 400, 70), _fr[0][1])) if _fr else ('<span class="mini-n" style="background:%s;color:%s">%s</span>' % (P['paper'], P['ink'], E(_x['n'].upper())))
                 _nb += '<a class="mini nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" href="#">%s<b>%s</b><span>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), _pi, E(_x['n']), _lab)
         h += '<section class="rest nmrest"><h2 class="h-big">Comedy, stories and family</h2><div class="grid2 minis open">%s</div></section>' % _nb
-    h += ('<section class="years"><p class="kick">See other years</p><div class="swipe yrs"><a class="yr" data-go="s1" href="#">2027</a>%s</div></section>') % ''.join(
-         ('<span class="yr off">2020–21 · no festival</span>' if x == '2019' else '') + '<a class="yr%s" data-go="y%s" href="#">%s</a>' % (' on' if x == y else '', x, x) for x in YEARS)
+    def _yi(x):   # Dec 3 (Zale): same round year icons as the Archive picker
+        _f = 'ext/covers/_j/y%s-cover.jpg' % x[2:]
+        if not os.path.exists(ROOT + _f): return '<a class="yr%s" data-go="y%s" href="#">%s</a>' % (' on' if x == y else '', x, x)
+        return '<a class="yi%s" data-go="y%s" href="#" aria-label="Pickathon %s"><img loading="lazy" alt="" src="%s"><b>%s</b></a>' % (' on' if x == y else '', x, x, img(_f, 160), x)
+    h += ('<section class="years"><p class="kick">See other years</p><div class="swipe yrs"><a class="yi" data-go="s1" href="#"><span class="yi-n">Now</span><b>2027</b></a>%s</div></section>') % ''.join(_yi(x) for x in YEARS if x != '2019' or True)
     return h
 
 YP = {y: year_page(y) for y in YEARS}

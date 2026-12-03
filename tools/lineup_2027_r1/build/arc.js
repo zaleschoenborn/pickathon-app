@@ -298,8 +298,8 @@ function words(n) { return String(n || '').split(/[\s&,/+\-]+/).map(fold).filter
 function search() {
   var q = IN.value.trim(), f = fold(q); if (!f) { RES.hidden = true; RES.innerHTML = ''; IN.setAttribute('aria-expanded', 'false'); if (LIVE) LIVE.textContent = ''; return; }
   var out = [];
-  // Dec 2 (Zale: search by artist or year): digits find a year ("2014", "14", "201"), which opens that year's page
-  if (/^\d{2,4}$/.test(q)) A.years.forEach(function (y) { var ys = String(y.y); if (y.off) return; if (ys.indexOf(q) === 0 || (q.length === 2 && ys.slice(2) === q)) out.push('<a href="#" data-yr="' + ys + '"><span>Pickathon ' + ys + '</span><i>Year</i></a>'); });
+  // Dec 2 (Zale: search by artist or year): digits find a year ("2014", "14", "201"), which filters the feed to that year (Dec 3, Zale)
+  if (/^\d{2,4}$/.test(q)) A.years.forEach(function (y) { var ys = String(y.y); if (y.off) return; if (ys.indexOf(q) === 0 || (q.length === 2 && ys.slice(2) === q)) out.push('<a href="#" data-yf="' + ys + '"><span>Pickathon ' + ys + '</span><i>Year</i></a>'); });
   var hit = [], pre = [];
   A.names.forEach(function (x) { var k = fold(x[0]), k2 = k.replace(/^the/, ''); if (k.indexOf(f) === 0 || k2.indexOf(f) === 0) pre.push(x); else if (words(x[0]).some(function (w) { return w.indexOf(f) === 0; })) hit.push(x); });   /* names and word starts only (panel: 'sha' found Aldous Harding) */
   pre.concat(hit).slice(0, 8).forEach(function (x) { out.push('<a href="#" data-act="' + esc(x[1]) + '"><span>' + esc(x[0]) + '</span><i>' + esc(yrs(x[2])) + '</i></a>'); });
@@ -329,6 +329,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-playrow]'))) { e.preventDefault(); var id = b.getAttribute('data-playrow'), g = A.other.filter(function (x) { return x.id === id; })[0], L = (g ? olist(g) : list(id)).filter(function (c) { return c.c; });
     var q = L.map(function (c) { return { u: c.c, c: c.n + ' · Pickathon ' + c.y }; }); if (!q.length) return;
     try { if (window.__pkRadio) window.__pkRadio(q, b.closest('.ar-row').querySelector('h2').textContent); else if (window.__pkPlayVid) window.__pkPlayVid(q[0].u, q[0].c); } catch (x) {} return; }
+  if ((b = t.closest('[data-yf]'))) { e.preventDefault(); e.stopPropagation(); YRS = [b.getAttribute('data-yf')]; ACT = ''; RES.hidden = true; RES.innerHTML = ''; IN.value = ''; if (VIEW) setView('', true); home(); try { var sc = el.querySelector('.ar-show') || el; sc.scrollIntoView({ block: 'start' }); } catch (x) {} return; }
   if ((b = t.closest('[data-yr]'))) { e.preventDefault(); e.stopPropagation(); RES.hidden = true; try { go('past', { y: b.getAttribute('data-yr') }); } catch (x) {} return; }
   if ((b = t.closest('.pz[data-clip]'))) { e.preventDefault(); e.stopPropagation(); var dq = b.getAttribute('data-q') || '';
     try { if (dq.indexOf(';;') > 0 && window.__pkRadio) window.__pkRadio(dq.split(';;').map(function (s) { var p = s.split('|'); return { u: p[0], c: p[1] || '' }; }), '');

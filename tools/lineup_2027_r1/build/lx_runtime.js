@@ -27,7 +27,7 @@
   function toTop() { try { var m = scroller(); if (m) m.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} }
 
   function go(r, x) { if (window.__pkGo) window.__pkGo(r, x || {}); }
-  function goScreen(id) { if (id === 'arc') go('lineup', { keepArch: true, arch: 'all' }); else if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) go('past', { y: id.slice(1) }); }
+  function goScreen(id) { if (id === 'arc') go('lineup', { keepArch: true, arch: 'all' }); else if (id === 's1') go('lineup', {}); else if (/^y\d{4}$/.test(id)) { go('past', { y: id.slice(1) }); toTop(); setTimeout(toTop, 60); setTimeout(toTop, 300); } }
   function openAct(sl, an, ay) {
     var k = IDX && (IDX.names[sl] ? sl : (IDX.names[String(sl).replace(/^the/, '')] ? String(sl).replace(/^the/, '') : '')); if (!k) return;
     /* r121 (Dec 2): open the visit the visitor came from: the link's own year, else the year page they are on */
