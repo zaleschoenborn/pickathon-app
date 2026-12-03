@@ -2157,7 +2157,15 @@ function actView() {
   tlLoad();
   var V = (A.visits || {})[ACT] || [], allq = V.map(function (v) { return v[5]; }).filter(Boolean).join(';;');
   var key = String(x[0]).toLowerCase().replace(/[^a-z0-9]/g, ''), P = (TL && (TL[key] || TL[ACT])) || [];
-  var ev = V.map(function (v) { return { k: v[0] + '-08', v: v }; }).concat(P.map(function (p) { return { k: p[1], p: p }; }));
+  // Dec 2: the best few career points in each stretch (before the first visit, between visits, after the last), in date order
+  var vk = V.map(function (v) { return v[0] + '-08'; }), seg = {}, keep = [];
+  P.forEach(function (p) { var i = 0; while (i < vk.length && p[1] >= vk[i]) i++; (seg[i] = seg[i] || []).push(p); });
+  Object.keys(seg).forEach(function (i) {
+    var cap = +i === 0 ? 3 : 6;
+    seg[i].map(function (p, j) { return [p, j]; }).sort(function (a, b) { return ((a[0][3] || 3) - (b[0][3] || 3)) || (+i === 0 ? b[1] - a[1] : a[1] - b[1]); })
+      .slice(0, cap).forEach(function (x) { keep.push(x[0]); });
+  });
+  var ev = V.map(function (v) { return { k: v[0] + '-08', v: v }; }).concat(keep.map(function (p) { return { k: p[1], p: p }; }));
   ev.sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : (a.v ? 1 : -1); });
   var h = '<section class="ar-act"><div class="ar-acth"><h2>' + esc(x[0]) + '</h2><button type="button" class="ar-clr" data-clr="a" aria-label="Clear the search">Clear</button></div>' +
     (allq ? '<button type="button" class="ar-play ar-pall" data-pq="' + esc(allq) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play everything</button>' : '') +

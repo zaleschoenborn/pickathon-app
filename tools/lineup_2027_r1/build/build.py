@@ -1892,10 +1892,35 @@ for _L in list(_ARC['rows'].values()) + [g['items'] for g in _ARC['other']]:
     for _c in _L: _c['ys'] = _NY.get(_c['a']) or _NY.get(_ALIAS.get(_c['a'], '')) or [_c['y']]
 # Dec 2 (Zale): a searched act opens as a timeline: its Pickathon visits as big cards on the rail, the career points from Copy Review's
 # liner timeline between them. Loaded only when someone picks an act (lx/arc_tl.json), so the Archive itself stays light.
+# Dec 2 18:18-18:24 (Zale: pull it from Artist Classification's timeline; records, year-end lists, awards, charts, TV; unchecked notes
+# allowed; redo every act): career_points.py picks the points from the research store and its checked export into
+# ledger/career_points.csv. Copy Review's liner points join them; one that says the same thing in the same year is dropped.
+# Each point carries a rank so the page keeps the best few in each stretch between visits.
+def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
 _ATL = {}
+_CPF = ROOT + 'ledger/career_points.csv'
+_CPOFF = {'award_won': '-10', 'award_nom': '-10', 'list': '-12', 'after': '-10', 'award': '-10', 'chart': '-12'}
+if os.path.exists(_CPF):
+    for _r in csv.DictReader(open(_CPF, encoding='utf-8')):
+        _d = _r['year'] + ('-%02d' % int(_r['month']) if _r['month'] else '')
+        _sk = _d if _r['month'] else _r['year'] + _CPOFF.get(_r['kind'], '-06')
+        _p = [_d, _sk, _r['text'], int(_r['rank'])]
+        for _nm_ in set(_r['names'].split(';')):
+            if _nk(_nm_): _ATL.setdefault(_nk(_nm_), []).append(_p)
 for _k, _rows in _LINER.items():
-    _pts = [[_r['date_point'].strip(), _lkey(_r), _r['label'].strip()] for _r in sorted(_rows, key=_lkey) if _r['kind'] != 'pickathon' and _r['label'].strip()]
-    if _pts: _ATL[_k] = _pts
+    for _r in _rows:
+        if _r['kind'] == 'pickathon' or not _r['label'].strip() or 'pickathon' in _r['label'].lower(): continue
+        _have = _ATL.setdefault(_nk(_r['act']), [])
+        _lt = _ltok(_r['label'])
+        if any(_h[0][:4] == _r['date_point'][:4] and _lt and len(_lt & _ltok(_h[2])) / len(_lt) >= 0.5 for _h in _have): continue
+        _have.append([_r['date_point'].strip(), _lkey(_r), _r['label'].strip(), 3])
+for _k in list(_ATL):
+    _seen, _out = set(), []
+    for _p in sorted(_ATL[_k], key=lambda p: (p[1], p[3])):
+        if _p[2] in _seen: continue
+        _seen.add(_p[2]); _out.append(_p)
+    _ATL[_k] = _out
+print('archive timeline: %d name keys with career points' % len(_ATL))
 json.dump(_ATL, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 _ARC['visits'] = {}
 _BYN = {}
