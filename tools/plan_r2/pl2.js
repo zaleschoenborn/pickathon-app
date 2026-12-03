@@ -228,7 +228,8 @@
 
   function hubHTML() {
     return '<div class="pl-in">' +
-      '<div class="pl-top"><h1 class="pl-d pl-h1">Plan your trip</h1></div>' +
+      '<div class="pl-hero"><img src="i/plan-hero-arrive.jpg" alt="Two campers with backpacks arriving under the Pickathon sign" width="1800" height="1200" decoding="async">' +
+        '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Getting here, where to sleep and what to bring.</p></div></div>' +
       '<section class="pl-paper pl-ask" id="pl-ask" aria-labelledby="pl-ask-q"><p class="pl-next-k" id="pl-ask-k">Start here</p><h2 class="pl-d pl-d-card" id="pl-ask-q">Are you camping?</h2>' +
         '<p class="pl-ask-x">Tents in the woods are included with a 3-Day or 4-Day Pass.</p>' +
         '<div class="pl-ask-b"><button type="button" class="pk-cta pri pl-btn" data-ask="camp">Yes, camping</button><button type="button" class="pk-cta sec pl-btn" data-ask="day">Just for the day</button></div></section>' +
