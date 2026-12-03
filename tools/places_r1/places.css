@@ -1992,3 +1992,46 @@ html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ght2{min-height:46px!important}
 html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2{padding-bottom:3px!important}
 html body.pkpl-v2p:not(.pkpl-hood):not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ps:not(.pkpl-psfull){overflow-y:hidden!important}
+
+/* Dec 2 22:54 (Zale): a place is the guide with the place locked */
+html body #root#root#root #pkpl-top .pkpl-ps5{padding:14px 0 6px}
+html body #root#root#root #pkpl-top .pkpl-pq{margin:6px 16px 10px;font:400 22px/1.1 'Pickathon 2014',system-ui,sans-serif;letter-spacing:.02em;color:#F2EDE3}
+html body #root#root#root #pkpl-top .pkpl-ptw{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 6px;scroll-snap-type:x proximity}
+html body #root#root#root #pkpl-top .pkpl-ptw::-webkit-scrollbar{display:none}
+html body #root#root#root #pkpl-top .pkpl-ptt{position:relative;flex:0 0 112px;height:140px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#15110F;cursor:pointer;scroll-snap-align:start;box-shadow:0 0 0 1px rgba(239,230,210,.08)}
+html body #root#root#root #pkpl-top .pkpl-ptt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body #root#root#root #pkpl-top .pkpl-ptt:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(180deg,rgba(21,17,15,0),rgba(21,17,15,.88))}
+html body #root#root#root #pkpl-top .pkpl-ptt span{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;text-align:left}
+html body #root#root#root #pkpl-top .pkpl-ptt b{font:400 17px/1.05 'Pickathon 2014',system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#F2EDE3}
+html body #root#root#root #pkpl-top .pkpl-ptt.on{box-shadow:0 0 0 3px #E3B94F}
+html body #root#root#root #pkpl-top .pkpl-pln{margin:10px 16px 2px;font:500 15px/1.35 system-ui,sans-serif;color:#D8CFB8}
+html body #root#root#root #pkpl-top .pkpl-pdr{display:flex;align-items:center;gap:8px;padding:6px 16px 4px}
+html body #root#root#root #pkpl-top .pkpl-pdr .pkpl-kch{flex:1;min-width:0;margin:0;padding:0 0 2px}
+html body #root#root#root #pkpl-top .pkpl-pls{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;width:auto}
+html body #root#root#root #pkpl-top .pkpl-pls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #root#root#root #pkpl-top .pkpl-prl{list-style:none;margin:0;padding:0 16px}
+html body #root#root#root #pkpl-top .pkpl-pr{display:grid;grid-template-columns:50px 62px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:12px 0;border-top:1px solid rgba(239,230,210,.1)}
+html body #root#root#root #pkpl-top .pkpl-prt{font:800 15px/1.2 system-ui,sans-serif;color:#F2CF62;padding-top:3px}
+html body #root#root#root #pkpl-top .pkpl-prt small{display:block;font:600 12px/1.2 system-ui,sans-serif;color:#B9B3A6}
+html body #root#root#root #pkpl-top .pkpl-pri{width:62px;height:78px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#241F1B;cursor:pointer}
+html body #root#root#root #pkpl-top .pkpl-pri img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+html body #root#root#root #pkpl-top button.pkpl-prn{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;min-height:44px;display:flex;flex-direction:column;gap:2px}
+html body #root#root#root #pkpl-top .pkpl-prn b{font:700 17px/1.18 system-ui,sans-serif;color:#F2EDE3}
+html body #root#root#root #pkpl-top .pkpl-prn small{font:700 13px/1.25 system-ui,sans-serif;color:#F2CF62}
+html body #root#root#root #pkpl-top .pkpl-prn em{font:500 14px/1.32 system-ui,sans-serif;font-style:normal;color:#D8CFB8;margin-top:2px}
+html body #root#root#root #pkpl-top .pkpl-pqr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-right:16px}
+html body #root#root#root #pkpl-top .pkpl-pqr .pkpl-pq{margin-right:0}
+html body #root#root#root #pkpl-top button.pkpl-pls{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid rgba(239,230,210,.35);background:rgba(239,230,210,.08);color:#F2CF62;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+html body #root#root#root #pkpl-top .pkpl-pls svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #root#root#root#root#root#root #pkpl-top .pkpl-ptt b{font-family:"Pickathon 2014",system-ui,sans-serif!important;font-weight:400!important;color:#F2EDE3!important;opacity:1!important}
+html body #root#root#root#root#root#root #pkpl-top .pkpl-ptt span{opacity:1!important}
+html body #root#root#root#root#root#root #pkpl-top .pkpl-ptt.on img{opacity:1!important;filter:none!important}
+html body #root#root#root#root#root#root #pkpl-top .pkpl-pq{font-family:"Pickathon 2014",system-ui,sans-serif!important;font-weight:400!important}
+/* Dec 2 23:01 (Zale): days are one scrolling list; chips stay on top and follow the day in view */
+html body #root#root#root #pkpl-top .pkpl-pdr{position:sticky;top:0;z-index:4;background:#2B2628;padding-top:8px;padding-bottom:8px}
+html body #root#root#root #pkpl-top .pkpl-dh{margin:18px 16px 4px;display:flex;align-items:baseline;gap:10px}
+html body #root#root#root #pkpl-top .pkpl-dh small{font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:none;color:#B9B3A6}
+html body #root#root#root #pkpl .pkpl-dh{margin:18px 16px 4px;display:flex;align-items:baseline;gap:10px}
+html body #root#root#root #pkpl .pkpl-gsl{padding-left:16px;padding-right:16px}
+html body #root#root#root #pkpl-top .pkpl-dh,html body #root#root#root #pkpl .pkpl-dh{margin:18px 0 4px!important;padding:0 16px!important}
+html body #root#root#root #pkpl .pkpl-ps .pkpl-dh{position:sticky;top:0;z-index:3;background:#2B2628;margin:0!important;padding:14px 16px 6px!important}
