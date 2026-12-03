@@ -226,9 +226,36 @@
     }).join('') + '</ul></section>';
   }
 
+  /* Dec 2 (Zale): three doors instead of a list of questions. Every answer stays, sorted behind the door it belongs to; passes live on Tickets. */
+  var DOORS3 = [
+    ['arrive', 'Getting here and home', 'Park at the Welcome Lot, or ride the shuttle from Portland.', 'i/pk-welcomelot-13.jpg'],
+    ['sleep', 'Where you’ll sleep', 'Camping in the woods comes with a 3- or 4-Day Pass.', 'i/pk-lushcamp-05.jpg'],
+    ['farm', 'Life on the farm', 'Food, water, kids and what to bring.', 'i/pk-paddock-c11.jpg']
+  ];
+  var GROUP_QA = {
+    arrive: [0, 1, 4, ['How do I leave?', 'Gear trucks out Sunday and Monday. Off the farm by noon Monday.', 'step:home']],
+    sleep: [2, ['Not camping?', 'Day tickets work from home or a hotel nearby.', 'step:sleep:hotel']],
+    farm: [3, 5, 6, 7]
+  };
+  function doorsHTML() {
+    return '<ul class="pl-doors3" id="pl-doors">' + DOORS3.map(function (d) {
+      return '<li><button type="button" class="pl-door3" data-go="step:' + d[0] + '">' + img(d[3], 'pl-door3-img') +
+        '<span class="pl-door3-t"><span class="pl-d pl-door3-h">' + esc(d[1]) + '</span><span class="pl-door3-x">' + esc(d[2]) + '</span></span></button></li>';
+    }).join('') + '</ul><p class="pl-tixln" id="pl-tixln">Which pass, and what it costs: ' + lnk('see Tickets →', 'route:tickets') + '</p>';
+  }
+  function groupQA(step) {
+    var L = GROUP_QA[step]; if (!L) return '';
+    return '<section class="pl-qa pl-qa-g" aria-label="Quick answers"><ul class="pl-qa-l">' + L.map(function (x) {
+      var q = typeof x === 'number' ? QA[x] : x;
+      return '<li><button type="button" class="pl-qa-r" data-go="' + q[2] + '"><span class="pl-qa-q">' + esc(q[0]) + '</span><span class="pl-qa-a">' + esc(q[1]) + '</span>' +
+        '<svg class="pl-qa-c" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>';
+    }).join('') + '</ul></section>';
+  }
   function hubHTML() {
     return '<div class="pl-in">' +
-      '<div class="pl-top"><h1 class="pl-d pl-h1">Plan your trip</h1></div>' +
+      '<div class="pl-hero"><img src="i/plan-hero-icecream.jpg" alt="Three friends laughing over ice cream at the Market" width="1800" height="1200" decoding="async">' +
+        '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Aug 5–8, 2027 · Happy Valley, Oregon</p></div></div>' +
+      doorsHTML() +
       '<section class="pl-paper pl-ask" id="pl-ask" aria-labelledby="pl-ask-q"><p class="pl-next-k" id="pl-ask-k">Start here</p><h2 class="pl-d pl-d-card" id="pl-ask-q">Are you camping?</h2>' +
         '<p class="pl-ask-x">Tents in the woods are included with a 3-Day or 4-Day Pass.</p>' +
         '<div class="pl-ask-b"><button type="button" class="pk-cta pri pl-btn" data-ask="camp">Yes, camping</button><button type="button" class="pk-cta sec pl-btn" data-ask="day">Just for the day</button></div></section>' +
@@ -252,7 +279,7 @@
   function S(t, x) { return [t, x]; }
   var PAGES = {
     arrive: {
-      n: 3, t: 'Arrive', line: 'How you get to the farm and through the gate.',
+      n: 3, t: 'Getting here and home', line: 'How you get to the farm, through the gate, and home again.',
       fact: { k: 'Driving or dropped off with gear', t: '19208 SE Foster Rd', s: 'The Welcome Lot, Damascus, OR 97089', x: 'Don’t type “Pickathon” into your GPS. It sends you to the wrong gate.', b: '<a class="pk-cta sec pl-btn" href="' + MAPS + '" target="_blank" rel="noopener">Open in maps<span class="pl-vh"> (opens in a new tab)</span></a>' },
       q: 'How are you coming?',
       cases: [['drive', 'Drive'], ['shuttle', 'Shuttle'], ['bike', 'Bike'], ['drop', 'Dropped off'], ['fly', 'Fly']],
@@ -282,7 +309,7 @@
       next: 'sleep'
     },
     sleep: {
-      n: 4, t: 'Sleep', line: 'Tents in the woods, a spot for your vehicle, or a bed nearby.',
+      n: 4, t: 'Where you’ll sleep', line: 'Tents in the woods, a spot for your vehicle, or a bed nearby.',
       fact: { k: 'The one people get wrong', t: 'Your car stays in the lot', s: 'Tent camping is included with every 3-Day and 4-Day Pass', x: 'You can’t drive into the woods. Gear rides the trucks; sleeping in a vehicle needs a vehicle camping spot.', b: '' },
       factDay: { k: 'Day tickets', t: 'No camping on day tickets', s: 'Sleep at home or at a hotel nearby', x: 'Want to camp? A 3-Day or 4-Day Pass includes a tent site in the woods.', b: '' },
       q: 'Where will you sleep?',
@@ -309,7 +336,7 @@
       next: 'farm'
     },
     farm: {
-      n: 5, t: 'At the farm', line: 'What it’s like once you’re through the gate.',
+      n: 5, t: 'Life on the farm', line: 'What it’s like once you’re through the gate, and what to bring.',
       fact: { k: 'Find your way', t: 'Every neighborhood, one map', s: 'Stages, food, water, restrooms and camps', x: 'Tap any neighborhood for what’s there this year.', b: btn('Open the map', 'route:hoods', 'sec') },
       q: 'What do you want to know?',
       cases: [['kids', 'Kids'], ['food', 'Food and water'], ['access', 'Access']],
@@ -367,10 +394,10 @@
     var P = PAGES[step], e = effective(), c = pickCase(step), day = !e.camp;
     var F = (step === 'sleep' && day) ? P.factDay : P.fact;
     var steps = P.steps(c, e.camp), buy = P.buy[c];
-    var pf = planFirst(), nxId = pf ? P.next : ({ sleep: 'arrive', arrive: 'farm' }[step] || ''), nx = nxId ? PAGES[nxId] : null;
+    var pf = planFirst(), nxId = ({ arrive: 'sleep', sleep: 'farm' }[step] || ''), nx = nxId ? PAGES[nxId] : null;
     return '<div class="pl-in pl-page">' + backChip() +
-      '<p class="pl-mark">' + (pf ? P.n + ' of 6 · ' : '') + P.t + '</p>' +
-      '<h1 class="pl-d pl-h1">' + P.t + '</h1><p class="pl-lede">' + esc(P.line) + '</p>' +
+      '<h1 class="pl-d pl-h1">' + P.t + '</h1><p class="pl-lede">' + esc(P.line) + '</p>' + groupQA(step) +
+      (step === 'farm' ? '<p class="pl-tixln">' + lnk('The full packing list →', 'step:pack') + '</p>' : '') +
       '<section class="pl-fact" aria-label="' + esc(F.k) + '"><p class="pl-fact-k">' + esc(F.k) + '</p><p class="pl-d pl-fact-t">' + esc(F.t) + '</p><p class="pl-fact-s">' + esc(F.s) + '</p><p class="pl-fact-x">' + esc(F.x) + '</p>' + (F.b ? '<div class="pl-fact-b">' + F.b + '</div>' : '') + '</section>' +
       '<div class="pl-cols2"><div>' +
       '<h2 class="pl-kick" id="pl-q">' + esc(P.q) + '</h2><div class="pl-chips2" role="radiogroup" aria-labelledby="pl-q">' +
@@ -389,7 +416,7 @@
     var every = ['Walking shoes: the farm is dusty and hilly', 'Layers for hot days and cool nights', 'Sunscreen, a hat and sunglasses', 'A water bottle to refill free', 'A steel cup (sold on site, or bring yours)', 'ID (to pick up tickets and to buy a drink) and a card or cash', 'A battery pack: service is fine, but there are no public phones', 'A low chair or a blanket'];
     var camp = ['Pack light: most of what you need is on site', 'Pack in containers you can carry from the Gear Drop to your site, anywhere from 10 yards to a third of a mile', 'A camp stove only with extreme care', 'A yoga mat for the morning classes'];
     return '<div class="pl-in pl-page">' + backChip() +
-      '<p class="pl-mark">' + (planFirst() ? '2 of 6 · ' : '') + 'Get ready</p><h1 class="pl-d pl-h1">What to pack</h1><p class="pl-lede">Everything else is on the farm. Skip the cooler: food and drink are on site all weekend.</p>' +
+      '<p class="pl-mark">Life on the farm</p><h1 class="pl-d pl-h1">What to pack</h1><p class="pl-lede">Everything else is on the farm. Skip the cooler: food and drink are on site all weekend.</p>' +
       '<div class="pl-cols2"><div><h2 class="pl-kick">Everyone</h2><ul class="pl-list">' + every.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (e.camp ? '<h2 class="pl-kick">Tent campers</h2><ul class="pl-list">' + camp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
       '<section class="pl-paper pl-card" aria-labelledby="pl-h-rules"><h2 class="pl-d pl-d-card" id="pl-h-rules">The rules</h2><hr class="pl-rule2">' +
@@ -452,10 +479,10 @@
     var inn = $('.pl-in', root), pf = planFirst(), ld = pf ? 'plan' : 'look';
     if (inn && inn.getAttribute('data-lead') !== ld) {   // move the real nodes, so reading and tab order match what is on screen
       inn.setAttribute('data-lead', ld);
-      (pf ? ['#pl-ask', '#pl-plan', '.pl-basics', '#pl-qa', '#pl-st-h', '#pl-steps', '#pl-steps2'] : ['.pl-basics', '#pl-qa', '#pl-st-h', '#pl-steps', '#pl-steps2', '#pl-ask', '#pl-plan']).forEach(function (q) { var n = $(q, root); if (n) inn.appendChild(n); });
+      (pf ? ['#pl-ask', '#pl-plan', '#pl-doors', '#pl-tixln', '.pl-basics', '#pl-qa', '#pl-st-h', '#pl-steps', '#pl-steps2'] : ['#pl-doors', '#pl-tixln', '.pl-basics', '#pl-qa', '#pl-st-h', '#pl-steps', '#pl-steps2', '#pl-ask', '#pl-plan']).forEach(function (q) { var n = $(q, root); if (n) inn.appendChild(n); });
     }
     $('#pl-ask-k', root).textContent = pf ? 'Start here' : 'Ready to plan?';
-    var asked = !!lsGet(LSQ) || orderNow().real; $('#pl-ask', root).hidden = asked; $('#pl-plan', root).hidden = !asked;
+    var asked = !!lsGet(LSQ) || orderNow().real; $('#pl-ask', root).hidden = asked || !pf; $('#pl-plan', root).hidden = !asked || !pf;   // Dec 2: someone still looking sees the three doors only; the plan card is for passes in hand or a friend's link
     var on = orderNow(), k = $('#pl-nk', root), t = $('#pl-nt', root), n = $('#pl-nn', root), w = when();
     $('#pl-src', root).textContent = on.real ? (w === 'has' ? 'Filled in from your ticket order. Change anything; your order stays as it is.' : 'Filled in from the passes you picked on Tickets. Change anything; your picks there stay as they are.') : (sharedIn ? 'A friend sent you this plan. Change anything to make it yours.' : 'Change any of the three. Saved on this device, used on every step and on Tickets.');
     var nb = $('#pl-nb', root), nx = nextStep(on.real, w);
