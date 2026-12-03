@@ -343,7 +343,7 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 
 /* Dec 2 (Zale: one look sitewide): Plan opens on a photo like Home, About and Build; the ask and plan cards drop the cream paper for the site's dark card */
 .pl2 .pl-hero{position:relative;height:min(52vh,440px);min-height:320px;overflow:hidden;background:var(--deep);margin:0 calc(-1 * var(--gutter))}
-.pl2 .pl-hero img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:42% 38%}
+.pl2 .pl-hero img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:42% 30%}
 .pl2 .pl-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 35%,rgba(21,17,15,.82) 78%,var(--ground) 100%)}
 .pl2 .pl-hero-t{position:absolute;left:var(--gutter);right:var(--gutter);bottom:18px;z-index:1}
 #root .pl2 .pl-hero .pl-h1{font-size:2.25rem!important;color:var(--cream)}
@@ -355,3 +355,18 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 .pl2 .pl-paper .pl-next-k{color:var(--gold)}
 .pl2 .pl-hero{margin-top:-14px}
 @media (min-width:1200px){.pl2 .pl-hero{margin-top:-32px}}
+
+/* Dec 2 (Zale): three doors, every answer behind them */
+.pl2 #pl2 .pl-basics,.pl2 .pl-in:not(.pl-page) > .pl-basics,.pl2 .pl-in:not(.pl-page) > #pl-qa,.pl2 .pl-in:not(.pl-page) > #pl-st-h,.pl2 .pl-in:not(.pl-page) > #pl-steps,.pl2 .pl-in:not(.pl-page) > #pl-steps2{display:none!important}
+.pl2 .pl-doors3{display:grid;gap:14px;margin-top:20px}
+.pl2 .pl-door3{position:relative;display:block;width:100%;height:210px;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--deep);cursor:pointer;text-align:left;color:var(--cream)}
+.pl2 .pl-door3-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pl2 .pl-door3::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 30%,rgba(21,17,15,.86) 100%)}
+.pl2 .pl-door3-t{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:block}
+#root .pl2 .pl-door3-h{display:block;font-size:1.625rem!important;color:var(--cream)}
+.pl2 .pl-door3-x{display:block;margin-top:4px;font-size:1rem;line-height:1.35;color:var(--cream)}
+.pl2 .pl-door3:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pl2 .pl-tixln{margin:18px 0 8px;font-size:1rem;color:var(--cream-dim)}
+.pl2 .pl-qa-g{margin-top:16px!important}
+@media (min-width:600px){.pl2 .pl-door3{height:240px}}
+@media (min-width:1200px){.pl2 .pl-doors3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.pl2 .pl-door3{height:340px}#root .pl2 .pl-door3-h{font-size:1.75rem!important}}
