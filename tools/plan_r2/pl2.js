@@ -229,12 +229,12 @@
   /* Dec 2 (Zale): three doors instead of a list of questions. Every answer stays, sorted behind the door it belongs to; passes live on Tickets. */
   var DOORS3 = [
     ['arrive', 'Getting here and home', 'Park at the Welcome Lot, or ride the shuttle from Portland.', 'i/pk-welcomelot-13.jpg'],
-    ['sleep', 'Where you’ll sleep', 'Camping in the woods comes with a 3- or 4-Day Pass.', 'i/pk-lushcamp-05.jpg'],
+    ['sleep', 'Where you’ll sleep', 'Tent camping in the woods comes with your weekend pass.', 'i/pk-lushcamp-05.jpg'],
     ['farm', 'Life on the farm', 'Food, water, kids and what to bring.', 'i/pk-paddock-c11.jpg']
   ];
   var GROUP_QA = {
     arrive: [0, 1, 4, ['How do I leave?', 'Gear trucks out Sunday and Monday. Off the farm by noon Monday.', 'step:home']],
-    sleep: [2, ['Not camping?', 'Day tickets work from home or a hotel nearby.', 'step:sleep:hotel']],
+    sleep: [2, ['Not camping?', 'Come for the day and sleep at home or at a hotel nearby.', 'step:sleep:hotel']],
     farm: [3, 5, 6, 7]
   };
   function doorsHTML() {
@@ -254,7 +254,7 @@
   function hubHTML() {
     return '<div class="pl-in">' +
       '<div class="pl-hero"><img src="i/plan-hero-icecream.jpg" alt="Three friends laughing over ice cream at the Market" width="1800" height="1200" decoding="async">' +
-        '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Aug 5–8, 2027 · Happy Valley, Oregon</p></div></div>' +
+        '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Aug 5 to 8, 2027 · Happy Valley, Oregon</p></div></div>' +
       doorsHTML() +
       '<section class="pl-paper pl-ask" id="pl-ask" aria-labelledby="pl-ask-q"><p class="pl-next-k" id="pl-ask-k">Start here</p><h2 class="pl-d pl-d-card" id="pl-ask-q">Are you camping?</h2>' +
         '<p class="pl-ask-x">Tents in the woods are included with a 3-Day or 4-Day Pass.</p>' +

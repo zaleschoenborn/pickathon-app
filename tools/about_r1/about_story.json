@@ -13,7 +13,7 @@
       {
         "k": "Community",
         "t": "Built by the people who show up",
-        "x": "It began as a benefit for KBOO community radio. Volunteers still run much of it, and students and makers build the neighborhoods.",
+        "x": "Born in 1999 as a benefit for KBOO community radio, run by volunteers. Makers and students build it now.",
         "im": "i/hb-cherryhill-1.jpg",
         "alt": "The Cherry Hill neighborhood, built by students",
         "go": "page:community",
@@ -22,7 +22,7 @@
       {
         "k": "Sustainable",
         "t": "Leave the farm better",
-        "x": "Real plates and steel cups since 2011. Every structure is built for a second life: the 2017 Treeline stage now shelters veterans.",
+        "x": "No single-use plastic since 2010. Many builds get a second life, like Treeline, now a veterans village.",
         "im": "i/about/world-zero.jpg",
         "pos": "38% 30%",
         "alt": "Hands washing a reusable plate beside a steel cup",
@@ -32,7 +32,7 @@
       {
         "k": "Artists",
         "t": "Good for the people on stage",
-        "x": "Most artists play more than once, so nobody rushes. “This is the kind of festival that’s music for the sake of music.” Kevin Drew, in The Ringer",
+        "x": "Most artists play more than once, on different stages. “This is the kind of festival that’s music for the sake of music.” Kevin Drew, in The Ringer",
         "im": "i/y24-roge.jpg",
         "alt": "Rogê playing in the middle of the Woods crowd",
         "go": "route:lineup",
@@ -42,7 +42,7 @@
   },
   "eras": {
     "h": "Our story, in four eras",
-    "x": "Twenty-six years of working out how a festival can be a community.",
+    "x": "Twenty-six years of working out how a community can live at the heart of a festival. The people on stage are part of it too.",
     "go": "route:about",
     "r": [
       {
