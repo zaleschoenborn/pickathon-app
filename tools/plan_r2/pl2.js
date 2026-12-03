@@ -389,13 +389,15 @@
     return ok(v) ? v : 'kids';
   }
   function stripHTML(step) { var L = STRIP[step] || []; if (!L.length) return ''; return '<div class="pl-strip" aria-label="Photos"><ul>' + L.map(function (s) { return '<li>' + img(s, 'pl-strip-img') + '</li>'; }).join('') + '</ul></div>'; }
-  function backChip(label) { return '<button type="button" class="pk-sqb pl-chip pl-back" data-go="step:">' + '<span class="pl-back-ar" aria-hidden="true">←</span><span>' + esc(label || 'Plan your trip') + '</span></button>'; }
+  function backChip(cur) {   // Dec 2: the in-page back is the breadcrumb link "‹ Parent · Current" (sitewide_rules section 3, buttons.md), replacing the boxed chip
+    return '<nav class="pl-crumb" aria-label="Breadcrumb"><button type="button" class="pl-crumb-b" data-go="step:"><span aria-hidden="true">‹ </span>Plan your trip</button>' + (cur ? '<span class="pl-crumb-c" aria-current="page">· ' + esc(cur) + '</span>' : '') + '</nav>';
+  }
   function stepHTML(step) {
     var P = PAGES[step], e = effective(), c = pickCase(step), day = !e.camp;
     var F = (step === 'sleep' && day) ? P.factDay : P.fact;
     var steps = P.steps(c, e.camp), buy = P.buy[c];
     var pf = planFirst(), nxId = ({ arrive: 'sleep', sleep: 'farm' }[step] || ''), nx = nxId ? PAGES[nxId] : null;
-    return '<div class="pl-in pl-page">' + backChip() +
+    return '<div class="pl-in pl-page">' + backChip(P.t) +
       '<h1 class="pl-d pl-h1">' + P.t + '</h1><p class="pl-lede">' + esc(P.line) + '</p>' + groupQA(step) +
       (step === 'farm' ? '<p class="pl-tixln">' + lnk('The full packing list →', 'step:pack') + '</p>' : '') +
       '<section class="pl-fact" aria-label="' + esc(F.k) + '"><p class="pl-fact-k">' + esc(F.k) + '</p><p class="pl-d pl-fact-t">' + esc(F.t) + '</p><p class="pl-fact-s">' + esc(F.s) + '</p><p class="pl-fact-x">' + esc(F.x) + '</p>' + (F.b ? '<div class="pl-fact-b">' + F.b + '</div>' : '') + '</section>' +
@@ -415,7 +417,7 @@
     var e = effective();
     var every = ['Walking shoes: the farm is dusty and hilly', 'Layers for hot days and cool nights', 'Sunscreen, a hat and sunglasses', 'A water bottle to refill free', 'A steel cup (sold on site, or bring yours)', 'ID (to pick up tickets and to buy a drink) and a card or cash', 'A battery pack: service is fine, but there are no public phones', 'A low chair or a blanket'];
     var camp = ['Pack light: most of what you need is on site', 'Pack in containers you can carry from the Gear Drop to your site, anywhere from 10 yards to a third of a mile', 'A camp stove only with extreme care', 'A yoga mat for the morning classes'];
-    return '<div class="pl-in pl-page">' + backChip() +
+    return '<div class="pl-in pl-page">' + backChip('What to pack') +
       '<p class="pl-mark">Life on the farm</p><h1 class="pl-d pl-h1">What to pack</h1><p class="pl-lede">Everything else is on the farm. Skip the cooler: food and drink are on site all weekend.</p>' +
       '<div class="pl-cols2"><div><h2 class="pl-kick">Everyone</h2><ul class="pl-list">' + every.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (e.camp ? '<h2 class="pl-kick">Tent campers</h2><ul class="pl-list">' + camp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +

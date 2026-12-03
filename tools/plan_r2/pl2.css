@@ -370,3 +370,14 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 .pl2 .pl-qa-g{margin-top:16px!important}
 @media (min-width:600px){.pl2 .pl-door3{height:240px}}
 @media (min-width:1200px){.pl2 .pl-doors3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}.pl2 .pl-door3{height:340px}#root .pl2 .pl-door3-h{font-size:1.75rem!important}}
+
+/* Dec 2: breadcrumb back link (sitewide_rules 3): gold text link, 44px hit area, 14/15/16 */
+.pl2 .pl-crumb{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 6px;font-size:.875rem;line-height:1.2}
+.pl2 .pl-crumb-b{min-height:44px;padding:0;border:0;background:transparent;color:#D6B54A;font:inherit;font-weight:700;cursor:pointer}
+.pl2 .pl-crumb-b:hover{text-decoration:underline}
+.pl2 .pl-crumb-c{color:var(--cream-dim);font-weight:400;overflow-wrap:anywhere}
+@media (min-width:600px){.pl2 .pl-crumb{font-size:.9375rem}}
+@media (min-width:1200px){.pl2 .pl-crumb{font-size:1rem}}
+#root#root#root#root .pl2 .pl-crumb-b{text-transform:none!important;letter-spacing:0!important;font-size:inherit!important;font-family:var(--text)!important}
+#root .pl2 .pl-crumb-c{font-size:inherit!important}
+.pl2 .pl-crumb-c{margin-left:.35em}
