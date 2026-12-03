@@ -1481,3 +1481,4 @@ a.hd-yr{text-decoration:none}
 .poster .po-ctl .po-track .po-knob{transition:left .5s cubic-bezier(.45,0,.2,1);pointer-events:none}
 .poster .po-ctl .po-lsn{position:absolute!important;right:-56px;top:0;margin:0!important}
 .poster .pm{transition:color .5s ease}
+.poster .po-ctl .po-lsn{display:none!important}   /* Dec 2 (Zale): no listen button on the poster; maybe on the artist page later */
