@@ -56,9 +56,10 @@
   function st(act, n, lo, hi, lab) { return '<div class="t7-st" role="group" aria-label="' + esc(lab || '') + '"><button type="button" data-a="' + act + '" data-d="-1"' + (n <= (lo || 0) ? ' disabled' : '') + ' aria-label="Fewer">−</button><span class="n num" aria-live="polite">' + n + '</span><button type="button" data-a="' + act + '" data-d="1"' + (n >= (hi || 12) ? ' disabled' : '') + ' aria-label="More">+</button></div>'; }
   function pk(on) { return '<span class="t7-pk' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '✓' : '') + '</span>'; }
   function facts(a) { return '<ul class="t7-facts">' + a.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ul>'; }
+  var MK = { tent: ['tent', 'What tent camping is like'], willow: ['willow', 'See Willow Camp'], south: ['south', 'See South Camp'], drive: ['park', 'Where to park'], shuttle: ['shuttle', 'Where it picks up'], cur: ['curation', 'What a seating is like'] };
   function acc(id, on, t, p, pr, body, soldOut) {
-    var open = U.open[U.step] === id;
-    return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">SOLD OUT</span>' : pr) + '</span></button>' + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
+    var open = U.open[U.step] === id, mk = MK[id];
+    return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">SOLD OUT</span>' : pr) + '</span></button>' + (mk ? '<button type="button" class="t7-mlink" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
   }
   function hero(big, img, eb, h, lead) { if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>'; return '<div class="t7-hero' + (big ? '' : ' sm') + '" style="background-image:url(' + img + ')"><div class="tx"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1>' + (big && lead ? '<div class="t7-lead">' + lead + '</div>' : '') + '</div></div>'; }
   function more(key, label) { return '<button type="button" class="t7-more" data-a="panel" data-id="' + key + '">More about ' + label + ' →</button>'; }
@@ -145,11 +146,11 @@
     var r = rec(), cur = campOf(r.sleep);
     var pw = r.sleep === 'wvan' || r.sleep === 'wrv' ? '<div class="t7-cnt"><span>Power at your site +' + money(unit(r.sleep + 'p')) + '</span><button type="button" class="t7-chip' + (r.pwr ? ' on' : '') + '" style="flex:none;padding:0 14px" data-a="pwr">' + (r.pwr ? 'Added' : 'Add power') + '</button></div>' : '';
     var body = function (camp) {
-      if (camp === 'tent') return '<p class="t7-why">Most of Pickathon sleeps in the forest. Pitch your tent and walk to every stage.</p>' + facts(['Included with every weekend pass', 'Bring your own tent', 'Wednesday early arrival claims a spot a day early (4-Day)']) + more('tent', 'tent camping');
+      if (camp === 'tent') return '<p class="t7-why">Most of Pickathon sleeps in the forest. Pitch your tent and walk to every stage.</p>' + facts(['Included with every weekend pass', 'Bring your own tent', 'Wednesday early arrival claims a spot a day early (4-Day)']);
       var w = camp === 'willow';
       return '<p class="t7-why">' + (w ? 'An open field under a big willow. Sleep beside your car, van or RV, then walk or ride the free shuttle to the gate.' : 'Right across from the Farmhouse, the main entrance. Van and RV spots include power.') + '</p>' +
         facts(w ? ['About a half-mile walk, or the free shuttle', 'Your site is your car’s parking'] : ['Across from the main entrance', 'Your site is your car’s parking']) +
-        '<div class="t7-lab">Pick your vehicle</div>' + vehChips(camp, r) + (campOf(r.sleep) === camp ? '<div class="t7-cnt"><span>Sites</span>' + st('n:sites', r.sites, 1, 6, 'Sites') + '</div>' + pw : '') + more(camp, w ? 'Willow Camp' : 'South Camp');
+        '<div class="t7-lab">Pick your vehicle</div>' + vehChips(camp, r) + (campOf(r.sleep) === camp ? '<div class="t7-cnt"><span>Sites</span>' + st('n:sites', r.sites, 1, 6, 'Sites') + '</div>' + pw : '');
     };
     var from = function (c) { return 'from ' + money(Math.min.apply(null, VEH[c].map(unit))); };
     
@@ -163,10 +164,10 @@
   function getThere() {
     var r = rec(), veh = VEHID.test(r.sleep), day = kindOf(r) === 'day', riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0);
     var parks = K().parkIds ? K().parkIds() : ['wpark'], pPrice = parks.reduce(function (a, id) { return a + unit(id); }, 0);
-    var driveBody = veh ? '<p class="t7-why">Your car parks at your ' + (campOf(r.sleep) === 'willow' ? 'Willow' : 'South') + ' Camp site, so it needs no parking pass.</p>' + facts(['Pack everything before you park: once you’re in, you stay until Monday']) + more('park', 'parking')
+    var driveBody = veh ? '<p class="t7-why">Your car parks at your ' + (campOf(r.sleep) === 'willow' ? 'Willow' : 'South') + ' Camp site, so it needs no parking pass.</p>' + facts(['Pack everything before you park: once you’re in, you stay until Monday'])
       : '<p class="t7-why">Park at the Welcome Lot, then ride the free shuttle or walk the trail to the gate.</p>' + facts([day ? 'One pass per car, per day' : 'One pass per car, good all weekend', 'The free shuttle runs until about 2 am']) +
-        '<div class="t7-cnt"><span>Cars</span>' + st('n:car', r.car, 1, 12, 'Cars') + '</div><div class="t7-cnt"><span>Oversized vehicle</span><button type="button" class="t7-chip' + (r.big ? ' on' : '') + '" style="flex:none;padding:0 14px" data-a="big">' + (r.big ? 'Yes' : 'No') + '</button></div>' + more('park', 'parking');
-    var shBody = '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. Round trip, unlimited rides.</p>' + facts(['One pass per rider over 12', 'Your camp gear rides on the bus with you']) + '<div class="t7-cnt"><span>Riders</span><b class="num">' + riders + '</b></div>' + more('shuttle', 'the shuttle');
+        '<div class="t7-cnt"><span>Cars</span>' + st('n:car', r.car, 1, 12, 'Cars') + '</div><div class="t7-cnt"><span>Oversized vehicle</span><button type="button" class="t7-chip' + (r.big ? ' on' : '') + '" style="flex:none;padding:0 14px" data-a="big">' + (r.big ? 'Yes' : 'No') + '</button></div>';
+    var shBody = '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. Round trip, unlimited rides.</p>' + facts(['One pass per rider over 12', 'Your camp gear rides on the bus with you']) + '<div class="t7-cnt"><span>Riders</span><b class="num">' + riders + '</b></div>';
     var g = r.go;
     return hero(false, '', day ? 'Day tickets · you come and go each day' : 'Everyone arrives at the Farmhouse', 'How are you getting there?') + '<div class="t7-q">' +
       acc('drive', g === 'drive', 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : money(pPrice) + ' a car', driveBody) +
@@ -181,7 +182,7 @@
   function extras() {
     var r = rec(), x = r.x || {}, has = function (ids) { return ids.some(function (i) { return x[i]; }); };
     var meals = MEALS.filter(function (m) { return K().xok ? K().xok(m[0]) : true; });
-    var cur = '<p class="t7-why">A chef and an artist, one seating at a hidden spot on the farm. Multi-course, about an hour and a half, 100 guests.</p>' + facts(['Its own ticket, one per seat', 'Only the days your group is here']) + '<div class="t7-lab">Seatings on your days</div>' + (meals.length ? meals.map(function (m) { return xrow(m[0], m[1], m[2]); }).join('') : '<p class="t7-note">No seatings on your days.</p>') + more('curation', 'Curation');
+    var cur = '<p class="t7-why">A chef and an artist, one seating at a hidden spot on the farm. Multi-course, about an hour and a half, 100 guests.</p>' + facts(['Its own ticket, one per seat', 'Only the days your group is here']) + '<div class="t7-lab">Seatings on your days</div>' + (meals.length ? meals.map(function (m) { return xrow(m[0], m[1], m[2]); }).join('') : '<p class="t7-note">No seatings on your days.</p>');
     var dish = '<p class="t7-why">The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.</p>' + xrow('cup', 'Souvenir cup', money(unit('cup'))) + xrow('plate', 'Souvenir plate', money(unit('plate'))) + xrow('coozie', 'Cup coozie', money(unit('coozie')));
     var give = '<p class="t7-why">Chip in for the tools and the student crew that build the farm every summer.</p>' + xrow('tools', 'Fund the Tools', money(unit('tools'))) + xrow('student', 'Sponsor a Student', money(unit('student')));
     return hero(false, IMG.extras, 'All optional', 'Add to your weekend') + '<div class="t7-q">' +
@@ -302,7 +303,7 @@
   function stepHTML() { if (U.step === 'stay') U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
     if (!root || !K()) return;
-    var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><img src="logo27-gold.png" alt="Pickathon 2027" class="t7-logo"><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
+    var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><button type="button" class="t7-home" data-a="exit" aria-label="Back to Pickathon. Your order is kept."><img src="logo27-gold.png" alt="" class="t7-logo"></button><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
     root.innerHTML = top + '<div class="t7-page">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
     if (sheetEl && U.cart) cartSheet();
   }
