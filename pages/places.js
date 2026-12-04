@@ -310,6 +310,108 @@
     var SITE9 = { 'biotic ferments (nira soda)': 'biotic ferments', 'brew dr kombucha': 'brew dr.', 'freight beer (the foundry)': 'freight beer', 'ruse': 'ruse brewing', 'portland cider': 'portland cider company', 'lolo hops': 'lolo' }, BYN9 = {}; ((L && L.m) || []).forEach(function (s9) { var n9 = ((D.artists[s9] || {}).n || '').trim().toLowerCase(); if (n9 && s9.indexOf('lst-') !== 0) BYN9[n9] = s9; });   /* hand-checked names only */
     K26.forEach(function (r) { if (r.l !== 'Drinks') return; if ((!r.a || r.a.indexOf('lst-') === 0)) { var hit9 = BYN9[String(r.n).trim().toLowerCase()] || BYN9[SITE9[String(r.n).trim().toLowerCase()] || '@']; if (hit9) r.a = hit9; } if (!r.a) r.a = 'lst-' + String(r.app || r.n).toLowerCase().replace(/[^a-z0-9]+/g, '-'); if (DRPH[r.n] && D.artists[r.a]) { D.artists[r.a].i = DRPH[r.n]; D.artists[r.a].lg = 0; D.artists[r.a].dph = 1; } if (r.a.indexOf('lst-') !== 0) { if (D.artists[r.a] && !D.artists[r.a].dph && /^(freight beer|partybomb|holladay bourbon|kachka spirits|portland cider company|lolo)$/i.test(String(D.artists[r.a].n || ''))) D.artists[r.a].lg = 1; var x9 = D.artists[r.a], s9 = DRL[r.n] || DRL[x9 && x9.n]; if (x9 && !x9.i && s9) { x9.i = s9.replace(/^ph:/, ''); if (s9.indexOf('ph:') !== 0) x9.lg = 1; } return; }   /* fill blanks only on site pages */   /* site pages whose picture is a logo (looked at Dec 3) */ var q9 = DRB[r.n]; if (q9 && !r.k && q9.cat === 'Syrup') r.k = 'Syrup'; if (!D.artists[r.a]) D.artists[r.a] = { n: r.n, ol: [r.k].concat(r.st || []).filter(Boolean).slice(0, 3).join(' \u00b7 '), l: 'beverages', lst: 1 }; if (DRPH[r.n] && D.artists[r.a].lst) { D.artists[r.a].i = DRPH[r.n]; D.artists[r.a].lg = 0; } if (DRL[r.n] && D.artists[r.a].lst && !D.artists[r.a].i) { var ph9 = DRL[r.n].indexOf('ph:') === 0; D.artists[r.a].i = DRL[r.n].replace(/^ph:/, ''); if (!ph9) D.artists[r.a].lg = 1; } if (q9 && D.artists[r.a].lst && !D.artists[r.a].b) { D.artists[r.a].b = q9.b; if (q9.w) D.artists[r.a].x = [q9.w]; } if (L && (L.m || (L.m = [])).indexOf(r.a) < 0) L.m.push(r.a); }); }
   function luList(e) { ensureLst(); var D = data(), id = LUID[e] || String(e || '').toLowerCase(), L = (D.lineups || []).filter(function (x) { return x.id === id; })[0], KF = (e === M.xp) ? kindSet(e) : null; return L ? (L.m || []).filter(function (a) { return (D.artists || {})[a] && (!KF || KF.a[a]); }) : []; }
+  var PKCSS = ".pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}\n.pk-q{display:block;font:600 13px/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:#D6B54A}\n.pk-a{display:flex;align-items:center;gap:10px;min-width:0}\n.pk-a b{font:700 19px/1.15 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}\n.pk-c{flex:none;width:0;height:0;border:6px solid transparent;border-top:7px solid #D6B54A;margin-top:6px}\n.pk-in2{min-width:0;flex:1}\n.pk-sh{position:fixed;inset:0;z-index:2147483000}\n.pk-sh[hidden]{display:none}\n.pk-dim{position:absolute;inset:0;background:rgba(10,8,9,.62)}\n.pk-in{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#2f2a2b;border-radius:18px 18px 0 0;border-top:1px solid #555;padding:12px 16px calc(24px + env(safe-area-inset-bottom));color:#F3EEE3;font-family:'Bricolage Grotesque',system-ui,sans-serif}\n.pk-grab{width:40px;height:5px;border-radius:3px;background:#666;margin:0 auto 10px}\n.pk-x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:transparent;color:#F3EEE3;font-size:28px;line-height:1;cursor:pointer}\n.pk-h{font:700 19px/1.2 'Bricolage Grotesque',system-ui,sans-serif;margin:4px 0 4px}\n.pk-s{font:500 14px/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:#bdb6aa;margin:0 0 12px}\n.pk-back{border:0;background:transparent;color:#D6B54A;font:600 14px 'Bricolage Grotesque',system-ui,sans-serif;padding:8px 0;min-height:44px;cursor:pointer}\n.pk-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.pk-t{border:2px solid #555;border-radius:10px;background:transparent;color:#F3EEE3;min-height:56px;padding:8px 12px;text-align:left;font:700 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:center}\n.pk-t small{font:500 12px/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:#a8a194;margin-top:3px}\n.pk-t.on{border-color:#D6B54A;background:#3b3424}\n.pk-w{grid-column:1/-1}\n.pk-go{margin-top:12px;width:100%;height:52px;border:0;border-radius:10px;background:#E9C96B;color:#2B2628;font:700 16px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}\n.pk-go:disabled{opacity:.45}\n@media(min-width:700px){.pk-in{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px;border:1px solid #555;max-height:84vh}.pk-g{grid-template-columns:1fr 1fr 1fr}.pk-grab{display:none}}\n\n/* Dec 2 (Zale): tabs, pinned Show, the sheet between the header and the bottom bar */\n.pk-in{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:12px}\n.pk-body{flex:1 1 auto;overflow:auto;min-height:0;padding-bottom:6px}\n.pk-foot{flex:none;display:flex;gap:10px;align-items:center;padding-top:10px;border-top:1px solid #4a4445}\n.pk-foot .pk-go{margin:0;flex:1}\n.pk-clear{flex:none;height:52px;padding:0 16px;border:2px solid #555;border-radius:10px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}\n.pk-clear[hidden]{display:none}\n.pk-top{flex:none}\n.pk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 48px 14px 0}\n@media(min-width:700px){.pk-tabs{grid-template-columns:repeat(4,auto);justify-content:start}}\n.pk-tab{min-height:44px;padding:0 12px;border:2px solid #555;border-radius:22px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}\n.pk-tab.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}\n.pk-only{margin-top:4px}"; var PKF = (function () { /* pick.js (Dec 2, Zale: shape A, then tabs): ONE picker for Lineup, Archive and every year page.
+   A box says what you're looking at. Tapping it opens a sheet between the header and the bottom bar:
+   tabs across the top (Music, Comedy, Stories and words, Life at Pickathon; one tab at a time), the kinds of the lit tab
+   below (pick as many as you like), and a pinned "Show N acts" that closes it. Reopening lands on your tab with your kinds lit;
+   "Clear" goes back to everything. A page with one lineup (Lineup) has no tabs.
+   Markup comes from build.py pick_html(); each page passes count(lu, picks) and apply(lu, picks). */
+function pkPick(box, opt) {
+  var G = JSON.parse(box.getAttribute('data-groups') || '[]');
+  var one = G.length === 1;
+  var lu = one ? G[0].id : '', picks = [], tlu = lu, tpicks = [];
+  var btn = box.querySelector('.pk-b'), word = box.querySelector('.pk-a b');
+  var sh = box.querySelector('.pk-sh'), pin = box.querySelector('.pk-in'), body = box.querySelector('.pk-body'), go = box.querySelector('.pk-go');
+  function e(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function grp(id) { for (var i = 0; i < G.length; i++) if (G[i].id === id) return G[i]; return null; }
+  function label(l, p) {
+    if (!l) return box.getAttribute('data-all') || 'Everything';
+    var g = grp(l) || {}, nm = g.label || l;
+    if (!p.length) return one ? (g.all || 'Every kind') : nm;
+    var k = p.length < 3 ? p.join(' + ') : p[0] + ' + ' + (p.length - 1) + ' more';
+    return one ? k : nm + ' · ' + k;
+  }
+  function draw() {
+    var g = grp(tlu) || G[0], h = '', tp = '';
+    if (!one) {   // the tabs stay put at the top of the sheet; only the kinds scroll
+      tp += '<div class="pk-tabs" role="tablist">';
+      G.forEach(function (x) { tp += '<button type="button" role="tab" class="pk-tab' + (x.id === tlu ? ' on' : '') + '" aria-selected="' + (x.id === tlu) + '" data-pl="' + e(x.id) + '">' + e(x.label) + '</button>'; });
+      tp += '</div>';
+    }
+    var top_ = box.querySelector('.pk-top'); if (top_) top_.innerHTML = tp;
+    if (g.kinds && g.kinds.length) {
+      h += '<p class="pk-h">' + e(g.q || 'What kind of music do you love?') + '</p><p class="pk-s">Pick as many as you like.</p><div class="pk-g">';
+      h += '<button type="button" class="pk-t pk-w' + (!tpicks.length ? ' on' : '') + '" data-pk="">' + e(g.all || 'Every kind') + '</button>';
+      g.kinds.forEach(function (k) { h += '<button type="button" class="pk-t' + (tpicks.indexOf(k) > -1 ? ' on' : '') + '" data-pk="' + e(k) + '">' + e(k) + '</button>'; });
+      h += '</div>';
+    } else if (g.sub) {
+      h += '<p class="pk-s pk-only">' + e(g.sub) + '</p>';
+    }
+    body.innerHTML = h;
+    var n = opt.count(tlu, tpicks);
+    go.textContent = 'Show ' + n + (n === 1 ? ' act' : ' acts');
+    go.disabled = !n;
+    var cl = box.querySelector('.pk-clear'); if (cl) cl.hidden = !(lu && !one) && !picks.length && !tpicks.length;
+  }
+  // the sheet sits between the app's own header and bottom bar (they are fixed outside this page), so nothing hides under them
+  function edge(y) {
+    // Dec 3 (Zale: the picker sat under the header and the bottom bar): the app's own bars are often plain flex rows inside one fixed
+    // app box, not fixed themselves, so a bar is any HEADER / NAV / FOOTER, a fixed or sticky strip, or a short direct child of a full-screen fixed box.
+    var el = document.elementFromPoint(innerWidth / 2, y);
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (box.contains(el) || (el.classList && el.classList.contains('lx-host'))) return null;
+      var cs = getComputedStyle(el), r = el.getBoundingClientRect(), par = el.parentElement, pcs = par ? getComputedStyle(par) : null;
+      if (r.height > 0 && r.height < innerHeight * 0.4 && (cs.position === 'fixed' || cs.position === 'sticky' || /^(HEADER|NAV|FOOTER)$/.test(el.tagName) ||
+          (pcs && pcs.position === 'fixed' && par.getBoundingClientRect().height >= innerHeight * 0.9 && el.tagName !== 'MAIN'))) return r;
+      el = el.parentElement;
+    }
+    return null;
+  }
+  function place() {
+    sh.style.transform = ''; sh.style.width = ''; sh.style.height = '';
+    var r = sh.getBoundingClientRect();
+    if (Math.abs(r.top) > 1 || Math.abs(r.height - innerHeight) > 1) { sh.style.transform = 'translate(' + (-r.left) + 'px,' + (-r.top) + 'px)'; sh.style.width = innerWidth + 'px'; sh.style.height = innerHeight + 'px'; }
+  }
+  function open() {
+    var hd = edge(6), bb = edge(innerHeight - 6);
+    var top = hd && hd.top <= 2 ? hd.bottom : 0, bot = bb && bb.bottom >= innerHeight - 2 ? innerHeight - bb.top : 0;
+    tlu = lu || (G[0] && G[0].id) || ''; tpicks = picks.slice();
+    sh.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
+    pin.style.bottom = bot + 'px'; pin.style.maxHeight = (innerHeight - top - bot - 8) + 'px';
+    draw();
+  }
+  function shut() { sh.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  function commit(l, p) {
+    lu = l; picks = p.slice(); word.textContent = label(lu, picks);
+    box.classList.toggle('set', !!(lu && !one) || picks.length > 0); opt.apply(lu, picks); shut();
+  }
+  btn.addEventListener('click', open);
+  sh.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.classList.contains('pk-dim') || t.closest('.pk-x')) { shut(); return; }
+    if (t.closest('.pk-go')) { commit(tlu, tpicks); return; }
+    if (t.closest('.pk-clear')) { tpicks = []; commit(one ? G[0].id : '', []); return; }
+    var tb = t.closest('.pk-tab'); if (tb) { tlu = tb.getAttribute('data-pl'); tpicks = []; draw(); return; }
+    var b = t.closest('.pk-t'); if (!b) return;
+    var k = b.getAttribute('data-pk'), i = tpicks.indexOf(k);
+    if (!k) tpicks = []; else if (i > -1) tpicks.splice(i, 1); else tpicks.push(k);
+    draw();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !sh.hidden) shut(); });
+  word.textContent = label(lu, picks);
+  return { set: function (l, p) { lu = l; picks = p || []; word.textContent = label(lu, picks); box.classList.toggle('set', !!(lu && !one) || picks.length > 0); opt.apply(lu, picks); } };
+}
+ return typeof pkPick === 'function' ? pkPick : null; })();   /* the shared picker's own source (tools/lineup_2027_r1/build/pick.js), read at build time so it stays in step */
+  function pkBoxHTML(e, G) { if (PKCSS && !document.getElementById('pkpl-pkcss')) { var st = document.createElement('style'); st.id = 'pkpl-pkcss'; st.textContent = PKCSS; document.head.appendChild(st); }
+    var grp = [{ id: 'g', label: XN(e), q: 'What kind of music do you love?', all: 'Every style', kinds: G.map(function (g) { return g.n; }) }], q = 'What kind of music do you love?';
+    return '<div class="pk" data-all="Every style" data-groups="' + esc(JSON.stringify(grp)) + '"><button type="button" class="pk-b" aria-expanded="false" aria-haspopup="dialog"><span class="pk-in2"><span class="pk-q">' + q + '</span><span class="pk-a"><b>Every style</b></span></span><span class="pk-c" aria-hidden="true"></span></button><div class="pk-sh" hidden><div class="pk-dim"></div><div class="pk-in" role="dialog" aria-label="' + q + '"><div class="pk-grab"></div><button type="button" class="pk-x" aria-label="Close">\u00d7</button><div class="pk-top"></div><div class="pk-body"></div><div class="pk-foot"><button type="button" class="pk-clear" hidden>Clear</button><button type="button" class="pk-go">Show</button></div></div></div></div>'; }
+  function pkGuidePick(e, G, L, A) {   /* the shared picker (lx/lx.js pkPick, owned by design_lineup_artist); our side only counts and applies */
+    var box = M.el && M.el.querySelector('.pkpl-pkw .pk'); if (!box || box.__pk) return; box.__pk = 1;
+    var byN = {}, byId = {}, init = true; G.forEach(function (g) { byN[g.n] = g.id; byId[g.id] = g.n; });
+    var has = function (a, ids) { return !ids.length || (A[a].gn || []).some(function (x) { return ids.indexOf(x) >= 0; }); };
+    var api = PKF(box, { count: function (lu, p) { var ids = p.map(function (n) { return byN[n]; }); return L.filter(function (a) { return has(a, ids); }).length; },
+      apply: function (lu, p) { if (init) return; M.ggs = p.map(function (n) { return byN[n]; }).filter(Boolean); var p6 = $('.pkpl-ps', M.el), y6 = p6 ? p6.scrollTop : 0; ps7Draw(); lit(); fitLit(); if (p6) p6.scrollTop = y6; } });
+    api.set('g', (M.ggs || []).map(function (id) { return byId[id]; }).filter(Boolean)); init = false; }
   function luHTML(e) {   /* Dec 2 (Zale): a guide's Lineup, before and beside its schedule: who is coming, photo first; Music filters by style */
     var D = data(), A = D.artists || {}, L = luList(e), SH = stageHood(), at = {}; (D.sets || []).forEach(function (z) { var h = SH[z.st] || SPOT26[z.st]; if (h && D.hoods[h]) { (at[z.a] = at[z.a] || []); if (at[z.a].indexOf(h) < 0) at[z.a].push(h); } }); k26(e).forEach(function (r) { if (!r.a) return; hk26(r.h).forEach(function (h) { if (!D.hoods[h]) return; (at[r.a] = at[r.a] || []); if (at[r.a].indexOf(h) < 0) at[r.a].push(h); }); });
     var G = (D.genres || []).filter(function (g) { return L.some(function (a) { return (A[a].gn || []).indexOf(g.id) >= 0; }); });
@@ -319,7 +421,9 @@
     if (pk === 'g') pick = chipPanel('g', gl.map(function (x) { return { v: x, n: XN(x), c: luList(x).length, img: xpIcon(x) }; }), false, e);
     if (pk === 's') pick = chipPanel('s', G.map(function (g) { return { v: g.id, n: g.n, c: L.filter(function (a) { return (A[a].gn || []).indexOf(g.id) >= 0; }).length }; }).sort(function (a, b) { return b.c - a.c || (a.n < b.n ? -1 : 1); }), true, M.ggs);
     var gchips = (e === 'Music' && kindOn(e)) ? (function () { var KZ = xpKinds(e).filter(function (z) { return z.L && z.L.some(function (r) { return r.a; }); }); return KZ.length > 1 ? '<div class="pkpl-gch" role="group" aria-label="Styles"><button type="button" data-xk="" aria-pressed="' + !M.xk + '"' + (M.xk ? '' : ' class="on"') + '>Every style</button>' + KZ.map(function (z) { return '<button type="button" data-xk="' + esc(z.n) + '" aria-pressed="' + (M.xk === z.n) + '"' + (M.xk === z.n ? ' class="on"' : '') + '>' + esc(z.n) + '</button>'; }).join('') + '</div>' : ''; })() : '';   /* Dec 4 (Zale): a style picker for Music, under the heading, above the picks */
-    return '<div class="pkpl-gsw"><h3 class="pkpl-gtt">2026 Lineup <small>' + R.length + '</small></h3>' + '<p class="pkpl-gsq" aria-live="polite">' + (G.length > 1 && (GNOKIND[e] || !(KAX[e] && kindOn(e))) ? '<b class="pkpl-gsg">' + (M.xk && kindOn(e) ? esc(M.xk) : XN(e)) + '</b>' : '') + (G.length > 1 && (GNOKIND[e] || !(KAX[e] && kindOn(e))) ? ' <span>in</span> ' + wordBtn('s', M.ggs.length ? fmtPick(M.ggs.map(function (id) { return (G.filter(function (g) { return g.id === id; })[0] || {}).n; })) : 'every style') : '') + '</p>' + pick +
+    var usePk = PKF && G.length > 1 && GNOKIND[e];   /* Dec 4 (Zale; design_lineup_artist #132): the shared Lineup/Archive picker, not our own boxes */
+    if (usePk) { pick = ''; setTimeout(function () { pkGuidePick(e, G, L, A); }, 0); }
+    return '<div class="pkpl-gsw"><h3 class="pkpl-gtt">2026 Lineup <small>' + R.length + '</small></h3>' + (usePk ? '<div class="pkpl-pkw">' + pkBoxHTML(e, G) + '</div>' : '') + '<p class="pkpl-gsq" aria-live="polite">' + (!usePk && G.length > 1 && (GNOKIND[e] || !(KAX[e] && kindOn(e))) ? '<b class="pkpl-gsg">' + (M.xk && kindOn(e) ? esc(M.xk) : XN(e)) + '</b>' : '') + (!usePk && G.length > 1 && (GNOKIND[e] || !(KAX[e] && kindOn(e))) ? ' <span>in</span> ' + wordBtn('s', M.ggs.length ? fmtPick(M.ggs.map(function (id) { return (G.filter(function (g) { return g.id === id; })[0] || {}).n; })) : 'every style') : '') + '</p>' + pick +
       luBody(e, R, A, at) + (function () { var X = k26(e).filter(function (r) { return !r.a && (!hk26(r.h).length || r.mock) && (!M.xk || (VGRP[e] || {})[r.k] === M.xk || r.k === M.xk); }); return X.length ? '<h3 class="pkpl-ksd">' + esc((M0W.acrossHead || {})[e] || (e === 'Drinks' ? 'More at the bars' : 'Across the farm')) + '</h3><ul class="pkpl-acl">' + X.map(function (r) { return '<li><button type="button" data-lsta="' + esc(r.app) + '"><b>' + esc(r.n) + '</b><small>' + esc(r.k) + (hk26(r.h)[0] ? ' \u00b7 ' + esc(data().hoods[hk26(r.h)[0]].n) : '') + '</small></button></li>'; }).join('') + '</ul>' : ''; })() + '</div>'; }   /* Dec 3 (Zale, via partners_sponsorship): drink partners with no known bar show as poured across the farm; nothing guessed */
   function luTile(a, A, at, big) { var D = data(), x = A[a], hs = at[a] || []; return '<button type="button" class="pkpl-lut' + (big ? ' pkpl-lub' : '') + (x.lg ? ' pkpl-lulg' : '') + '" data-subj="' + esc(a) + '">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy" decoding="async">' : '<i class="pkpl-lu0" aria-hidden="true"><em>' + esc(String(x.n || '').replace(/^the\s+/i, '').charAt(0)) + '</em></i>') + '<span><b>' + esc(x.n) + '</b>' + ((x.l === 'beverages' && ((M0W.drinkLine || {})[x.n] || DRLN[x.n])) || x.ol ? '<small>' + esc((x.l === 'beverages' && ((M0W.drinkLine || {})[x.n] || DRLN[x.n])) || x.ol) + '</small>' : '') + (hs.length ? '<em>' + hs.map(function (h) { return '<img src="' + esc(emb(h)) + '" alt="' + esc(D.hoods[h].n) + '">'; }).join('') + '</em>' : '') + '</span></button>'; }
   var DRLN = {"_note":"Dec 4: Copy Review's lines (work/copy_review/drink_lines_dec04_draft1.csv, re design_neighborhoods #145); hold rows left out.","10 Barrel":"Bend brewery founded in 2006","360 Vodka":"Eco-minded vodka from Weston Missouri","Alchemy Cider":"Small-batch Portland cider","Aloha Juice Co.":"Juices and cocktail ingredients from Clackamas Oregon","Astral":"Blue agave tequila","Athletic Brewing":"Non-alcoholic craft beer with full flavor","Autora Mezcal":"Portland mezcal from single-origin Oaxacan agave","Bale Breaker":"Family-owned Yakima brewery with farm-grown beers","Bauman's Cider":"Cider from a family farm homesteaded in 1895","Bend":"Dry and semi-sweet cider from their own orchard in Bend","Biotic Ferments (Nira soda)":"Fermented sodas that are gut-friendly and low in sugar","Brew Dr Kombucha":"Organic kombucha brewed in Portland","Brokers Gin":"London dry gin from a 200-year-old English distillery","Bull Run Cider":"Northwest Oregon cider from their own orchard","Crux":"Brewer-owned craft brewery in Bend and Portland","Deschutes Brewery":"Bend brewery since 1988 and in Portland since 2008","Division Winemaking":"Portland urban winery making minimal-intervention Northwest wines","Dominio IV":"Wine with artist labels from a winemaker and his vineyard-manager wife","Drink Weird Yerba Mate":"Yerba mate from Eugene made with organic cane sugar and fruit juice","Ecliptic Brewing":"Beer from John Harris, who brewed at McMenamins, Deschutes and Full Sail","Estelbrook":"Sustainably farmed wine from White Salmon Washington","Ferment Brewing":"Hood River brewery above the Columbia with farmhouse techniques","Finnriver":"Farm cider from Finnriver","Five Farms Irish Cream":"Irish cream liqueur from County Cork","Fort George Brewery":"Astoria's brewpub that grew into a city block","Freight Beer (The Foundry)":"American lager with a share of every sale going to the trades","Gigantic Brewing":"Southeast Portland brewery that stays small on purpose","Ginger Cult":"Gluten-free ginger beer made with fresh-pressed ginger juice","Grapex (Lab Wines)":"Wine importer from Richmond California","Holladay Bourbon":"Handcrafted bourbon from one of America's oldest distilleries","Hop Valley Brewing":"Craft beer from Eugene and Springfield Oregon","Hopworks":"Portland brewery built around beer time with friends","Incline Cider":"Craft cider and a taproom in Tacoma","Kachka Spirits":"Small-batch spirits from Portland's Kachka including horseradish vodka","La Vieille Ferme":"Rhone wine from the Perrin family of Chateau de Beaucastel","Little Beast Brewing":"Family-owned Portland brewery making small batches since 2017","Lolo":"Sparkling hop water with no alcohol","Maloof":"Chosen-family winery making lively, low-intervention wine","New Deal Distillery":"Central Eastside Portland distillery since 2004","Nossa Familia Coffee":"Portland-roasted coffee bought direct from farms","PARTYBOMB":"Fruit-forward flavored malt beverages with low fizz","pFriem":"Hood River brewers who met at a kid's birthday party","Portal Tea":"Portland tea shop since 2003 with its own blends","Portland Cider":"Crisp Oregon-made cider from Portland Cider Company","Portland Cider Company":"Crisp Oregon-made cider from Portland Cider Company","Ransom Spirits":"Small-batch gin and whiskey from Sheridan Oregon","Rubato":"Wine made for feeling not just drinking","Ruse":"Artisanal brewery inspired by Portland's creative community","Ruse Brewing":"Artisanal brewery inspired by Portland's creative community","Sun Ranch":"Vodka for the bar well with a community focus","Swift Cider":"Fresh-pressed Portland cider with whole fruit and botanicals","Tiny Giants Brewing":"Portland taproom beers","Wandering Goat Coffee":"Organic coffee roasted in Eugene","Wilderton Non-Alcoholic Botanical Spirits":"Non-alcoholic aperitivos handcrafted from raw botanicals","Wilson Daniels":"Fine wine importer with offices in New York and California"} || {};
