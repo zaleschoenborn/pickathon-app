@@ -425,3 +425,45 @@ html body #root .pl2 .pl-more summary{cursor:pointer!important;min-height:44px!i
 .pl2 .pl-planln{display:grid!important;gap:0!important;margin:6px 0 0!important}
 .pl2 .pl-planln p{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 10px!important;margin:0!important}
 .pl2 .pl-planln .pl-pickd-q{min-width:6.5rem!important}
+
+/* Dec 3 21:49 (Zale): the Plan hub is a question flow */
+.pl2 .pl-flow{margin-top:22px!important;max-width:760px!important;background:#2f292b!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:18px!important}
+@media (min-width:900px){.pl2 .pl-flow{padding:28px 32px!important;margin-top:32px!important}}
+.pl2 .pl-fl-top{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:36px!important}
+html body #root .pl2 .pl-fl-n{font-size:.8125rem!important;color:var(--cream-dim)!important;letter-spacing:.04em!important}
+.pl2 .pl-fl-bar{display:flex!important;gap:4px!important;margin:8px 0 18px!important}
+.pl2 .pl-fl-bar i{flex:1!important;height:3px!important;border-radius:2px!important;background:var(--line-strong)!important}
+.pl2 .pl-fl-bar i.on{background:var(--gold)!important}
+html body #root .pl2 .pl-fl-h{font-size:1.625rem!important;line-height:1.1!important;margin:0 0 6px!important;outline:0!important}
+html body #root .pl2 .pl-fl-x{color:var(--cream-dim)!important;margin:0 0 16px!important;line-height:1.4!important}
+html body #root .pl2 .pl-fl-sub{margin:26px 0 10px!important}
+.pl2 .pl-asks.pl-asks1{grid-template-columns:1fr!important}
+@media (min-width:700px){.pl2 .pl-asks.pl-asks1{grid-template-columns:1fr 1fr!important}}
+html body #root#root#root#root#root#root .pl2 .pl-asks1 .pl-ask-c{min-height:84px!important}
+.pl2 .pl-cnt{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:#383234!important;border-radius:10px!important;padding:12px 14px!important;margin:0 0 10px!important}
+html body #root .pl2 .pl-cnt-t{font-weight:800!important;font-size:1.0625rem!important;margin:0!important}
+html body #root .pl2 .pl-cnt-x{font-size:.875rem!important;color:var(--cream-dim)!important;margin:2px 0 0!important}
+.pl2 .pl-cnt-s{display:flex!important;align-items:center!important;gap:10px!important;flex:none!important}
+html body #root#root#root#root#root#root .pl2 .pl-cnt-b{width:44px!important;height:44px!important;border-radius:50%!important;border:1.5px solid var(--line-strong)!important;background:transparent!important;color:var(--cream)!important;font-size:1.375rem!important;line-height:1!important;cursor:pointer!important;padding:0!important}
+html body #root#root#root#root#root#root .pl2 .pl-cnt-b:hover{border-color:var(--gold)!important}
+html body #root#root#root#root#root#root .pl2 .pl-cnt-b[disabled]{opacity:.35!important;cursor:default!important}
+html body #root .pl2 .pl-cnt-n{min-width:1.4em!important;text-align:center!important;font-size:1.25rem!important;font-weight:800!important}
+.pl2 .pl-sum{list-style:none!important;margin:6px 0 0!important;padding:0 14px!important;background:#383234!important;border-radius:10px!important}
+.pl2 .pl-sum li{display:flex!important;align-items:baseline!important;gap:4px 12px!important;flex-wrap:wrap!important;padding:10px 0!important;border-bottom:1px solid var(--line)!important}
+.pl2 .pl-sum li:last-child{border-bottom:0!important}
+html body #root .pl2 .pl-sum-k{min-width:6.5rem!important;font-size:.875rem!important;color:var(--cream-dim)!important}
+.pl2 .pl-sum b{flex:1!important}
+.pl2 .pl-cost{margin-top:18px!important}
+html body #root .pl2 .pl-cost-n{font-size:2.25rem!important;line-height:1!important;margin:4px 0 0!important}
+html body #root .pl2 .pl-cost-x{font-size:.875rem!important;color:var(--cream-dim)!important;margin:6px 0 0!important}
+.pl2 .pl-like{list-style:none!important;margin:0!important;padding:0!important;display:grid!important;gap:8px!important}
+@media (min-width:700px){.pl2 .pl-like{grid-template-columns:1fr 1fr!important}}
+html body #root#root#root#root#root#root .pl2 .pl-like-b{display:flex!important;flex-direction:column!important;gap:4px!important;width:100%!important;height:100%!important;text-align:left!important;background:#383234!important;border:1.5px solid transparent!important;border-radius:10px!important;padding:12px 14px!important;color:var(--cream)!important;text-transform:none!important;letter-spacing:0!important}
+html body #root#root#root#root#root#root .pl2 button.pl-like-b{cursor:pointer!important}
+html body #root#root#root#root#root#root .pl2 button.pl-like-b:hover{border-color:var(--gold)!important}
+html body #root#root#root#root#root#root .pl2 .pl-like-b .pl-like-t{font-family:var(--text)!important;font-weight:800!important;font-size:1rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream)!important}
+html body #root#root#root#root#root#root .pl2 .pl-like-b .pl-like-x{font-family:var(--text)!important;font-weight:400!important;font-size:.875rem!important;line-height:1.4!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream-dim)!important}
+.pl2 .pl-know{margin:26px 0 8px!important;max-width:760px!important}
+.pl2 .pl-know ul{list-style:none!important;margin:0!important;padding:0!important;display:flex!important;flex-wrap:wrap!important;gap:0 22px!important}
+.pl2 .pl-flow .pl-plan-b{margin-top:22px!important}
+html body #root#root#root#root#root#root .pl2 .pl-know .pl-tlink{font-family:var(--text)!important;font-size:1rem!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;min-height:44px!important}

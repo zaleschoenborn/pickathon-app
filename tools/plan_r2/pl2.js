@@ -124,7 +124,7 @@
     return { len: want.len, camp: camp, sleep: sl, veh: veh, go: veh ? 'drive' : want.go };
   }
   function persist(e) {
-    lsSet(LSP, want);
+    var p0 = lsGet(LSP) || {}; ['len', 'sleep', 'go'].forEach(function (k) { p0[k] = want[k]; }); lsSet(LSP, p0);   // keep the flow's own keys (party, day, flow)
     var on = orderNow(); if (on.real) return;   // a real ticket order is never changed from here
     var s = cleanO(on.raw); s.pass = e.len; s.sleep = e.camp ? SLEEP_OUT[e.sleep] : 'none'; s.go = e.go; if (s.pass !== 'd1') s.day = null; if (s.pass !== 'p4') s.wed = false;
     s.planOnly = true; lsSet(LS, s);
@@ -238,28 +238,129 @@
         '<span class="pl-door3-t"><span class="pl-d pl-door3-h">' + esc(d[1]) + '</span><span class="pl-door3-x">' + esc(d[2]) + '</span></span></button></li>';
     }).join('') + '</ul><p class="pl-tixln" id="pl-tixln">Which pass, and what it costs: ' + lnk('see Tickets →', 'route:tickets') + '</p>';
   }
-  function hubHTML() {
+
+  /* ---------- Dec 3 21:49 (Zale): Plan your trip is a question flow, like Tickets. Who is coming, which days, how you will stay
+     (this sets up everything after it), how you will get here with your gear, then Your plan: what it costs, getting in and out,
+     what it's like. Answers live in "pk27plan" (want + party + flow) and seed the planOnly order, so Tickets opens on the same picks. ---------- */
+  var fstep = -1;
+  var DAY_T = { dthu: 'Thursday', dfri: 'Friday', dsat: 'Saturday', dsun: 'Sunday' };
+  function party() { var on = orderNow(); if (on.real) return { adult: on.o.adult, teen: on.o.teen, kid: on.o.kid }; var p = (lsGet(LSP) || {}).party || {}; return { adult: p.adult == null ? 2 : p.adult, teen: p.teen || 0, kid: p.kid || 0 }; }
+  function flowDone() { var f = (lsGet(LSP) || {}).flow || {}; return f; }
+  function oneDay() { var on = orderNow(); if (on.real && on.o.pass === 'd1') return on.o.day; var d = (lsGet(LSP) || {}).day; return DAY_T[d] ? d : ''; }
+  function saveFlow(k, extra) {   // remember an answer, then reseed the planOnly order with the party and the day
+    var p = lsGet(LSP) || {}; p.flow = p.flow || {}; if (k) p.flow[k] = 1; for (var x in (extra || {})) p[x] = extra[x];
+    p.len = want.len; p.sleep = want.sleep; p.go = want.go; lsSet(LSP, p);
+    persist(effective());
+    var on = orderNow(); if (on.real) return;
+    var o = cleanO(on.raw), pt = party(); o.adult = pt.adult; o.teen = pt.teen; o.kid = pt.kid; if (o.pass === 'd1') o.day = oneDay() || null; o.planOnly = true; lsSet(LS, o);
+    try { window.dispatchEvent(new StorageEvent('storage', { key: LS })); } catch (x) {}
+    syncViews();
+  }
+  function syncViews() {   // the door pages skip the questions this flow already answered
+    var e = effective(), f = flowDone(); if (f.go || e.veh) setView('arrive', e.go); if (f.stay) setView('sleep', e.veh ? 'vehicle' : (e.camp ? 'woods' : 'hotel'));
+  }
+  function planReady() { var f = flowDone(); return orderNow().real || sharedVisit || (f.who && f.days && (f.stay || !effective().camp) && (f.go || effective().veh)); }
+  function firstOpen() { var f = flowDone(), e = effective(); if (!f.who) return 0; if (!f.days) return 1; if (e.camp && !f.stay) return 2; if (!e.veh && !f.go) return 3; return 4; }
+  function each(id) { var v = P(id); return v ? money(WF(v)) + ' each' : ''; }
+  function ch(fl, t, x, on, dis) { return '<button type="button" class="pl-ask-c' + (on ? ' mine' : '') + '" data-fl="' + fl + '"' + (dis ? ' disabled aria-disabled="true"' : '') + '><span class="pl-ask-t">' + esc(t) + '</span><span class="pl-ask-s">' + esc(x) + '</span>' + (on ? '<span class="pl-ask-m">Your pick</span>' : '') + '</button>'; }
+  function flowTop(i) {
+    return '<div class="pl-fl-top">' + (i > 0 ? '<button type="button" class="pl-tlink" data-fl="to:' + (i === 3 && effective().len !== 'p4' && effective().len !== 'p3' ? 1 : i - 1) + '">‹ Back</button>' : '<span></span>') + '<span class="pl-fl-n">' + (i + 1) + ' of 4</span></div>' +
+      '<div class="pl-fl-bar" aria-hidden="true">' + [0, 1, 2, 3].map(function (k) { return '<i' + (k <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+  }
+  function flowQ(i) {
+    var e = effective(), pt = party(), f = flowDone(), h = flowTop(i);
+    if (i === 0) {
+      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Who’s coming?</h2><p class="pl-fl-x">This sets your passes, and what the weekend looks like.</p>' +
+        [['adult', 'Adults', '18 and up'], ['teen', 'Teens', '13 to 17, half the 4-Day price'], ['kid', 'Kids', '12 and under, free with an adult']].map(function (r) {
+          return '<div class="pl-cnt"><div><p class="pl-cnt-t">' + r[1] + '</p><p class="pl-cnt-x">' + r[2] + '</p></div><div class="pl-cnt-s"><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':-1" aria-label="Fewer ' + r[1].toLowerCase() + '"' + (pt[r[0]] <= (r[0] === 'adult' ? 1 : 0) ? ' disabled' : '') + '>−</button><output class="pl-cnt-n" aria-live="polite">' + pt[r[0]] + '</output><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':1" aria-label="More ' + r[1].toLowerCase() + '"' + (pt[r[0]] >= 9 ? ' disabled' : '') + '>+</button></div></div>';
+        }).join('') + '<div class="pl-buy">' + '<button type="button" class="pk-cta pri pl-btn" data-fl="who">Next</button></div>';
+    }
+    if (i === 1) {
+      var d1 = e.len === 'd1' && f.days, dd = oneDay();
+      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Which days?</h2><p class="pl-fl-x">' + esc(COPY.newDates) + '.</p><div class="pl-asks pl-asks1">' +
+        ch('len:p4', '4 days', ['Camping included', each('p4')].filter(Boolean).join(' · '), f.days && e.len === 'p4') +
+        ch('len:p3', '3 days', ['Camping included', each('p3')].filter(Boolean).join(' · '), f.days && e.len === 'p3') +
+        ch('len:d2', 'Sat + Sun', ['No camping on day tickets', each('d2')].filter(Boolean).join(' · '), f.days && e.len === 'd2') +
+        ch('len:d1', 'One day', 'No camping on day tickets. Pick the day next.', d1) + '</div>' +
+        (e.len === 'd1' && want.askDay ? '<h3 class="pl-kick pl-fl-sub" id="pl-fl-dq">Which day?</h3><div class="pl-chips2" role="group" aria-labelledby="pl-fl-dq">' + ['dthu', 'dfri', 'dsat', 'dsun'].map(function (d) { return '<button type="button" class="pk-sqb pl-chip' + (dd === d ? ' on' : '') + '" data-fl="day:' + d + '">' + DAY_T[d] + '</button>'; }).join('') + '</div>' : '');
+    }
+    if (i === 2) {
+      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">How will you stay?</h2><p class="pl-fl-x">This sets up everything after it.</p><div class="pl-asks pl-asks1">' +
+        ch('sleep:tent', 'Tent in the woods', 'Included with your pass. Lush, Wild or Quiet Camp.', f.stay && e.sleep === 'tent') +
+        ch('sleep:car', 'Car camping', 'Sleep by your car at Willow or South Camp. A Vehicle Camping Pass.', f.stay && e.sleep === 'car') +
+        ch('sleep:rv', 'Van or RV', 'Willow or South Camp, power as an add-on. A Vehicle Camping Pass.', f.stay && e.sleep === 'rv') +
+        ch('sleep:none', 'Off site', 'Home or a hotel nearby. Come in each day.', f.stay && e.sleep === 'none') + '</div>';
+    }
+    var camp = e.camp;
+    return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">How will you get here?</h2><p class="pl-fl-x">' + (camp ? 'Every way in has a way for your gear.' : 'Come and go each day.') + '</p><div class="pl-asks pl-asks1">' +
+      ch('go:drive', 'Drive and park', camp ? 'Any vehicle, oversize too. Park for the weekend, ride the free shuttle in, and drop your gear: we take it into the woods.' : 'Park at the Welcome Lot and ride the free shuttle to the gate.', f.go && e.go === 'drive') +
+      ch('go:drop', 'Rideshare to the front gate', camp ? 'Bring your camp gear and drop it at the gear shuttle there.' : 'About 25 minutes from Portland.', f.go && e.go === 'drop') +
+      ch('go:bike', 'Bike in', camp ? 'Group rides from a couple of spots in Portland haul your gear. Park your bike at the front.' : 'A free Bicycle Pass. Park your bike at the front.', f.go && e.go === 'bike') +
+      ch('go:shuttle', 'MAX and the shuttle', camp ? 'From Lents Town Center. Your gear rides the bus with you.' : 'From Lents Town Center, with a Shuttle Pass.', f.go && e.go === 'shuttle') + '</div>';
+  }
+  function inOut(e) {
+    var c = e.camp && !e.veh, L = [];
+    if (e.veh) { L.push(['Drive to your camp', 'Your Vehicle Camping Pass sends you to the right gate. Park once: you stay until Monday.']); L.push(['Set up', 'No generators. Power is an add-on for vans and RVs.']); }
+    else if (e.go === 'drive') { L.push(['Park at the Welcome Lot', '19208 SE Foster Rd, Damascus. Don’t type “Pickathon” into your GPS. ' + (c ? 'A weekend parking pass.' : 'A parking pass for each day.')]);
+      if (c) L.push(['Drop your gear at the gear shuttle', 'At the Camphost Station in the lot, Wednesday to Saturday. We take it into the woods; meet it at the Gear Drop nearest your camp.']);
+      L.push(['Ride the free shuttle in', 'Or walk the trail, about a mile. The shuttle runs until 2 am.']); }
+    else if (e.go === 'drop') { L.push(['Rideshare to the front gate', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs; never get out on Hagen Rd.']);
+      if (c) L.push(['Drop your gear at the gear shuttle', 'Bring your camp gear with you. We take it into the woods; meet it at the Gear Drop nearest your camp.']); }
+    else if (e.go === 'bike') { L.push(c ? ['Join a group ride', 'Rides leave from a couple of spots in Portland, and we haul your gear. Times post with the 2027 schedule.'] : ['Ride the Springwater Corridor', 'About 11 miles from Reed College, mostly flat paths.']);
+      L.push(['Park your bike at the front', 'A free Bicycle Pass holds your spot in a secure, monitored corral.']); }
+    else { L.push(['Ride MAX to Lents Town Center', 'The shuttle stop is in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave, not on the platform.']);
+      L.push(['Ride the Pickathon Shuttle in', 'A Shuttle Pass for each rider over 12.' + (c ? ' Your gear rides the bus with you.' : '')]); }
+    if (c) L.push(['Going home', 'Drop your gear on Sunday. It meets you at the Farmhouse or the Welcome Lot, depending on how you leave. Off the farm by noon Monday.']);
+    else if (!e.veh && e.go === 'drive') L.push(['Going home', 'The free shuttle runs back to the lot until 2 am, so you can stay for the late sets.']);
+    return L;
+  }
+  function planHTML() {
+    var e = effective(), pt = party(), on = orderNow(), o = on.real ? on.o : cleanO(on.raw), t = totals(o);
+    var who = pt.adult + (pt.adult === 1 ? ' adult' : ' adults') + (pt.teen ? ', ' + pt.teen + (pt.teen === 1 ? ' teen' : ' teens') : '') + (pt.kid ? ', ' + pt.kid + (pt.kid === 1 ? ' kid' : ' kids') : '');
+    var days = e.len === 'd1' ? (DAY_T[oneDay()] || 'One day') : LEN_T[e.len];
+    var stay = { tent: 'Tent in the woods', car: 'Car camping', rv: 'Van or RV', none: 'Off site' }[e.sleep];
+    var go = e.veh ? 'Drive in' : { drive: 'Drive and park', drop: 'Rideshare to the front gate', bike: 'Bike in', shuttle: 'MAX and the shuttle' }[e.go];
+    var row = function (k, v, i) { return '<li><span class="pl-sum-k">' + k + '</span><b>' + esc(v) + '</b>' + (on.real ? '' : '<button type="button" class="pl-tlink" data-fl="to:' + i + '" aria-label="Change ' + k.toLowerCase() + '">Change</button>') + '</li>'; };
+    var steps = inOut(e), w = when();
+    var like = [['Bring very little', 'Food and drink cost about what eating in town does, from restaurants you love, some that only serve at Pickathon. Most people eat out more than they planned. Water is free.']];
+    like.push(['Your cup, your dish', 'Bring a past Pickathon cup or dish and use it all weekend, or buy a dish token once and take the dish home.']);
+    if (e.camp && !e.veh) like.push(['Camping', 'The camping guide helps you pick a spot and get organized. Quiet Camp is small, so expect a festival around you.', 'step:sleep']);
+    if (pt.kid || pt.teen) like.push(['Kids', '12 and under are free. Coyote is their neighborhood, with its own stage all weekend.', 'step:farm:kids']);
+    like.push(['What to pack', 'A short list, set for your plan.', 'step:pack']);
+    return '<div class="pl-fl-top"><span class="pl-fl-n">' + (on.real ? 'From your tickets' : (sharedVisit ? 'A friend sent you this plan' : '')) + '</span>' + (on.real ? '' : '<button type="button" class="pl-tlink" data-fl="restart">Start over</button>') + '</div>' +
+      '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Your plan</h2>' +
+      '<ul class="pl-sum">' + row('Coming', who, 0) + row('Days', days, 1) + (e.camp ? row('Staying', stay, 2) : '') + row('Getting here', go, e.veh ? 2 : 3) + '</ul>' +
+      (t.total ? '<section class="pl-cost" aria-label="What it costs"><p class="pl-kick">' + (on.real ? 'Your order' : 'What it costs today') + '</p><p class="pl-d pl-cost-n">' + money(t.total) + '</p><p class="pl-cost-x">Today’s prices with the 5% fee, by the same rule as Tickets' + (pt.kid ? '. Kids are free' : '') + '.</p></section>' : '') +
+      '<div class="pl-buy">' + (w === 'has' ? btn('Your tickets', 'route:mine') : btn(on.real ? 'Finish on Tickets' : 'Get these passes', 'route:tickets')) + '</div>' +
+      '<h3 class="pl-kick pl-fl-sub">Getting in and out</h3><ol class="pl-num-steps">' + steps.map(function (s2, i) { return '<li><span class="pl-ring pl-d">' + (i + 1) + '</span><div><p class="pl-st-t">' + esc(s2[0]) + '</p><p class="pl-st-x">' + esc(s2[1]) + '</p></div></li>'; }).join('') + '</ol>' +
+      '<p class="pl-tixln">' + lnk('Gate hours and every detail →', 'step:arrive') + '</p>' +
+      '<h3 class="pl-kick pl-fl-sub">What it’s like</h3><ul class="pl-like">' + like.map(function (l) { return '<li>' + (l[2] ? '<button type="button" class="pl-like-b" data-go="' + l[2] + '">' : '<div class="pl-like-b">') + '<span class="pl-like-t">' + esc(l[0]) + (l[2] ? ' →' : '') + '</span><span class="pl-like-x">' + esc(l[1]) + '</span>' + (l[2] ? '</button>' : '</div>') + '</li>'; }).join('') + '</ul>' +
+      '<div class="pl-plan-b"><button type="button" class="pk-cta sec pl-btn" id="pl-share">Send this plan to your group</button></div><p class="pl-next-p" id="pl-shared" role="status" hidden></p>';
+  }
+  function flowHTML() { if (fstep < 0) fstep = planReady() ? 4 : firstOpen(); return '<section class="pl-flow" id="pl-flow" aria-labelledby="pl-fl-q">' + (fstep >= 4 ? planHTML() : flowQ(fstep)) + '</section>'; }
+  function flowAct(a) {
+    var on = orderNow(), e, sp = a.split(':'), k = sp[0], v = sp[1];
+    if (k === 'to') { fstep = +v; }
+    else if (k === 'restart') { var p0 = lsGet(LSP) || {}; p0.flow = {}; lsSet(LSP, p0); sharedVisit = false; fstep = 0; }
+    else if (k === 'cnt') { var pt = party(); pt[v] = Math.max(v === 'adult' ? 1 : 0, Math.min(9, pt[v] + (+sp[2]))); var p1 = lsGet(LSP) || {}; p1.party = pt; lsSet(LSP, p1); saveFlow('', {}); }
+    else if (k === 'who') { saveFlow('who'); fstep = 1; }
+    else if (k === 'len') { want.len = v; want.askDay = v === 'd1'; if (v === 'd1') { saveFlow('', {}); } else { saveFlow('days'); e = effective(); fstep = e.camp ? 2 : 3; } }
+    else if (k === 'day') { want.askDay = false; saveFlow('days', { day: v }); fstep = 3; }
+    else if (k === 'sleep') { want.sleep = v; saveFlow('stay'); e = effective(); fstep = e.veh ? 4 : 3; if (e.veh) saveFlow('go'); }
+    else if (k === 'go') { want.go = v; saveFlow('go'); fstep = 4; }
+    update();
+    try { var q = root.querySelector('#pl-fl-q'); if (q && k !== 'cnt') { q.focus({ preventScroll: true }); var r = root.querySelector('#pl-flow').getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollBy(0, r.top - 80); } } catch (x) {}
+  }
+  function hubHTML() {   // Dec 3: the photo, then the question flow; the door pages stay one tap away for people who know the drill
     return '<div class="pl-in">' +
       '<div class="pl-hero"><img src="i/plan-hero-icecream.jpg" alt="Three friends laughing over ice cream at the Market" width="1800" height="1200" decoding="async">' +
         '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Aug 5 to 8, 2027 · Happy Valley, Oregon</p></div></div>' +
-      doorsHTML() +
-      '<section class="pl-paper pl-ask" id="pl-ask" aria-labelledby="pl-ask-q"><p class="pl-next-k" id="pl-ask-k">Start here</p><h2 class="pl-d pl-d-card" id="pl-ask-q">Are you camping?</h2>' +
-        '<p class="pl-ask-x">Tents in the woods are included with a 3-Day or 4-Day Pass.</p>' +
-        '<div class="pl-ask-b"><button type="button" class="pk-cta pri pl-btn" data-ask="camp">Yes, camping</button><button type="button" class="pk-cta sec pl-btn" data-ask="day">Just for the day</button></div></section>' +
-      '<section class="pl-paper pl-plan" id="pl-plan" aria-labelledby="pl-plan-k" hidden><p class="pl-next-k" id="pl-plan-k">Your plan</p>' +
-        '<div class="pl-picks">' +
-          sel('pl-len', 'How long', [['p4', '4 days'], ['p3', '3 days'], ['d2', 'Sat + Sun'], ['d1', 'One day']]) +
-          sel('pl-sleep', 'Sleeping', [['tent', 'Tent'], ['car', 'Car camp'], ['rv', 'RV'], ['none', 'Off site']]) +
-          sel('pl-go', 'Getting there', [['drive', 'Driving'], ['shuttle', 'Shuttle'], ['bike', 'Bike'], ['drop', 'Drop-off']]) +
-        '</div><p class="pl-src" id="pl-src"></p><p class="pl-why" id="pl-why" role="status" hidden></p>' +
-        '<div class="pl-plan-next"><p class="pl-next-k" id="pl-nk">Next</p><p class="pl-next-t pl-d" id="pl-nt"></p><p class="pl-next-p" id="pl-nn"></p><div class="pl-plan-b"><span id="pl-nb"></span>' +
-        '<button type="button" class="pk-cta sec pl-btn" id="pl-share">Send this plan to your group</button></div><p class="pl-next-p" id="pl-cd"></p><p class="pl-next-p" id="pl-shared" role="status" hidden></p></div></section>' +
-      '<ul class="pl-basics"><li><b>Aug 5–8, 2027</b><span>Gates open Wed, Aug 4</span></li><li><b>Happy Valley, OR</b><span>12 miles from Portland</span></li><li><b>Camping included</b><span>Tents in the woods, with any 3- or 4-Day Pass</span></li></ul>' +
-      qaHTML() +
-      '<h2 class="pl-d pl-qa-h pl-st-h" id="pl-st-h">Your trip, step by step</h2>' +
-      '<ol class="pl-steps" id="pl-steps"></ol><ol class="pl-steps" id="pl-steps2" hidden></ol>' +
-      '</div>';
+      flowHTML() +
+      '<nav class="pl-know" aria-label="Know the drill?"><p class="pl-kick">Know the drill?</p><ul>' +
+        [['Getting here and home', 'step:arrive'], ['Where you’ll sleep', 'step:sleep'], ['Life on the farm', 'step:farm'], ['What to bring', 'step:pack']].map(function (d) { return '<li><button type="button" class="pl-tlink" data-go="' + d[1] + '">' + esc(d[0]) + ' →</button></li>'; }).join('') +
+      '</ul></nav></div>';
   }
+
 
   /* ---------- step pages: chip back, marker, title, the fact people get wrong, one case at a time, shared facts, photos, next ---------- */
   var MAPS = 'https://www.google.com/maps/search/?api=1&query=19208+SE+Foster+Rd%2C+Damascus%2C+OR+97089';
@@ -284,11 +385,10 @@
           S('Ride the Springwater Corridor', 'About 11 miles from Reed College, mostly flat paths with some busier two-lane roads. Guided group rides with a gear truck post with the 2027 schedule. Questions: bike.pickathon@gmail.com.'),
           S('Lock up at the bike corral', 'A secure, monitored corral on site.'),
           camp ? S('Camping? Drop your gear in the South Lot', 'Bikes have their own gear drop and pile in the South Lot, apart from the Welcome Lot trucks.') : null].filter(Boolean);
-        if (c === 'drop' && camp) return [S('Camping? Get dropped at the Welcome Lot', 'Load your bags on the gear trucks at the Camphost Station, Wednesday to Saturday. Then walk the trail in or ride the free parking shuttle.'),
-          S('Or the South Lot, if you can carry it all', 'Rideshare to 16581 SE Hagen Rd at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
+        if (c === 'drop' && camp) return [S('Rideshare to the front gate', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
+          S('Drop your camp gear at the gear shuttle', 'Bring it with you. We take it into the woods; meet it at the Gear Drop nearest your camp.'),
           S('Never get out on Hagen Rd', 'The main road isn’t safe for drop-offs.')];
-        if (c === 'drop') return [S('Can you carry everything?', 'Get dropped at the South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
-          S('Need the gear trucks?', 'Get dropped at the Welcome Lot instead and load your bags at the Camphost Station.'),
+        if (c === 'drop') return [S('Rideshare to the front gate', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance, about 25 minutes from Portland. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
           S('Never get out on Hagen Rd', 'The main road isn’t safe for drop-offs.')];
         return [S('Land at PDX', 'The farm is about 20 minutes from the airport.'),
           S('Rideshare to the South Lot', 'About 25 minutes to 16581 SE Hagen Rd. Pick Take a ride on the last page for the rest.'),
@@ -315,8 +415,8 @@
           S('Come early for the best sites', 'Arrive Thursday, or add Wednesday Early Arrival to a 4-Day Pass.'),
           go === 'bike' ? S('Drop your gear in the South Lot', 'Bikes have their own gear drop and pile, apart from the Welcome Lot trucks. Camp hosts can help you pick a site.') :
           go === 'shuttle' ? S('Bring your gear on the shuttle bus', 'It rides with you from the Lents Town Center stop. Camp hosts can help you pick a site.') :
-          S('Let the trucks carry your gear', (go === 'drop' ? 'Get dropped at the Welcome Lot to use them. ' : '') + 'Label it and tie it down, then meet it at the Gear Drop nearest your site. Camp hosts can help you pick a site. Pack in containers you can carry from there.')];
-        if (c === 'quiet') return [S('Inside Lush Camp', 'Quiet Camp is for families and anyone who wants a full night’s sleep.'),
+          S('Let the gear shuttle carry your gear', (go === 'drop' ? 'Drop it at the gear shuttle at the front gate. ' : '') + 'Label it and tie it down, then meet it at the Gear Drop nearest your site. Camp hosts can help you pick a site. Pack in containers you can carry from there.')];
+        if (c === 'quiet') return [S('Inside Lush Camp', 'A quieter corner for families. It’s small, so expect a festival around you.'),
           S('Quiet hours until 9 am', 'They run overnight, every night of the festival.'),
           S('Same pass, same trucks', 'Included with any 3-Day or 4-Day Pass. Gear rides in like everywhere else.')];
         if (c === 'vehicle') return [S('Get a vehicle camping spot', 'The Welcome Lot is for parking only. No sleeping in the lot.'),
@@ -343,9 +443,9 @@
         if (c === 'kids') return [S('12 and under are free', 'With a ticketed adult. Teens 13 to 17 get a Teen Pass at half the 4-Day price.'),
           S('Coyote is their neighborhood', 'A festival within the festival for kids and their grownups, with its own stage all weekend.'),
           S('Pick a meeting spot', 'Choose one when you arrive, like a water station on the map.')];
-        if (c === 'food') return [S('Leave the cooler at home', 'Food and drink vendors serve all weekend. Bring a card or cash, and your ID for a drink.'),
+        if (c === 'food') return [S('Bring very little', 'Food and drink cost about what eating in town does, from restaurants you love, some that only serve at Pickathon. Bring a card or cash, and your ID for a drink.'),
           S('Water is free', 'Refill your bottle at stations all over the farm.'),
-          S('Real cups and plates', 'Pickathon dropped plastic in 2010 and single-use dishes in 2011. Steel cups are yours all weekend; dishes are washed on site.'),
+          S('Real cups and plates', 'Pickathon dropped plastic in 2010 and single-use dishes in 2011. Bring a past Pickathon cup or dish and use it all weekend, or buy a dish token once and take the dish home.'),
           S('Solar and compost', 'A solar array on the Galaxy Barn roof offsets all the barn’s festival power. Volunteers sort recycling and compost all weekend. Bike and transit riders get incentives.')];
         return [S('Write us two weeks ahead', 'info@pickathon.com, to arrange accommodations.'),
           S('What we provide', 'ADA parking and campsites and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.'),
@@ -393,8 +493,8 @@
   }
 
   var SUB = {
-    arrive: { drive: 'Welcome Lot, free shuttle to the gate', bike: 'Springwater Corridor, free Bicycle Pass', shuttle: 'MAX, then the Pickathon Shuttle', drop: 'Rideshare or a friend, South Lot' },
-    sleep: { woods: 'Included with a 3- or 4-Day Pass', quiet: 'Inside Lush Camp, quiet until 9 am', vehicle: 'Car, van or RV spot', hotel: 'Sleep nearby, come in each day', looking: 'See the ways to stay side by side' },
+    arrive: { drive: 'Welcome Lot, free shuttle to the gate', bike: 'Springwater Corridor, free Bicycle Pass', shuttle: 'MAX, then the Pickathon Shuttle', drop: 'Rideshare or a friend, to the front gate' },
+    sleep: { woods: 'Included with a 3- or 4-Day Pass', quiet: 'A small, quieter corner of Lush Camp', vehicle: 'Car, van or RV spot', hotel: 'Sleep nearby, come in each day', looking: 'See the ways to stay side by side' },
     farm: { kids: 'Free 12 and under', food: 'Free water, no cooler needed', access: 'ADA parking and campsites' },
     home: { camp: 'Gear trucks out Sunday and Monday', vehicle: 'Leave by noon Monday', day: 'Shuttle or the parking lot' }
   };
@@ -403,7 +503,7 @@
     var P = PAGES[step];
     if (step === 'arrive') {
       if (c === 'drive') return P.fact;
-      if (c === 'drop') return { k: 'Dropped off', t: '16581 SE Hagen Rd', s: 'The South Lot, at the Farmhouse entrance', x: 'Follow the “Pickathon Drop-Off” signs. Never get out on Hagen Rd.', b: mapBtn('16581 SE Hagen Rd, Damascus, OR 97089') };
+      if (c === 'drop') return { k: 'Dropped off', t: '16581 SE Hagen Rd', s: 'The South Lot, at the Farmhouse entrance', x: 'The front gate. Follow the “Pickathon Drop-Off” signs. Never get out on Hagen Rd.', b: mapBtn('16581 SE Hagen Rd, Damascus, OR 97089') };
       if (c === 'shuttle') return { k: 'The shuttle stop', t: '5716 SE 92nd Ave', s: 'In front of The ZED / Zoiglhaus, not on the platform', x: 'Don’t park there: cars get towed.', b: mapBtn('5716 SE 92nd Ave, Portland, OR') };
       return null;
     }
@@ -470,7 +570,7 @@
     var every = ['Walking shoes: the farm is dusty and hilly', 'Layers for hot days and cool nights', 'Sunscreen, a hat and sunglasses', 'A water bottle to refill free', 'A steel cup (sold on site, or bring yours)', 'ID (to pick up tickets and to buy a drink) and a card or cash', 'A battery pack: service is fine, but there are no public phones', 'A low chair or a blanket'];
     var ac = answeredCase('arrive'), sc = answeredCase('sleep'), veh = e.camp && e.veh && sc === 'vehicle';
     var vehL = ['No generators', 'Power is an add-on for vans and RVs: add it with your spot', 'Once you’re parked you stay until Monday, so pack everything before you park'];
-    var goL = !ac ? [] : ac === 'bike' ? ['Bikes have their own gear drop in the South Lot, apart from the Welcome Lot trucks'] : (ac === 'drive' && e.camp && !e.veh) ? ['Label your gear and tie it down: it rides the gear trucks to your camp'] : ac === 'shuttle' && e.camp ? ['Your gear rides the shuttle bus with you'] : ac === 'drop' ? ['Dropped at the South Lot? Pack only what you can carry in. Need the trucks? Get dropped at the Welcome Lot instead'] : [];
+    var goL = !ac ? [] : ac === 'bike' ? ['Bikes have their own gear drop in the South Lot, apart from the Welcome Lot trucks'] : (ac === 'drive' && e.camp && !e.veh) ? ['Label your gear and tie it down: it rides the gear trucks to your camp'] : ac === 'shuttle' && e.camp ? ['Your gear rides the shuttle bus with you'] : ac === 'drop' && e.camp ? ['Bring your camp gear in the rideshare and drop it at the gear shuttle at the front gate'] : [];
     var camp = ['Pack light: most of what you need is on site', 'Pack in containers you can carry from the Gear Drop to your site, anywhere from 10 yards to a third of a mile', 'A camp stove only with extreme care', 'A yoga mat for the morning classes'];
     return '<div class="pl-in pl-page">' + backChip('What to pack') +
       '<p class="pl-mark">Life on the farm</p><h1 class="pl-d pl-h1">What to pack</h1><p class="pl-lede">Everything else is on the farm. Skip the cooler: food and drink are on site all weekend.</p>' + planLine() +
@@ -524,6 +624,7 @@
   function update() {
     if (!root) return;
     if (stepNow) { var y = 0; try { y = window.scrollY; } catch (x) {} root.innerHTML = stepNow === 'pack' ? packHTML() : stepHTML(stepNow); guard(root); return; }
+    root.innerHTML = hubHTML(); guard(root); return;
     if (!$('#pl-steps', root)) return;
     var e = effective(), why = [];
     var L = $('#pl-len', root), SL = $('#pl-sleep', root), G = $('#pl-go', root);
@@ -556,8 +657,7 @@
     if (stepNow) markSeen(stepNow);
     el.classList.toggle('pl-onstep', !!stepNow);
     if (stepNow) { update(); return; }
-    el.innerHTML = hubHTML();
-    update();
+    fstep = -1; update();
   }
   function doFocus() {
     if (!focusReq || !root) return; var f = focusReq; focusReq = '';
@@ -711,6 +811,8 @@
     persist(effective()); update();
   });
   document.addEventListener('click', function (e) {
+    var fl = e.target.closest ? e.target.closest('[data-fl]') : null;
+    if (fl && root && root.contains(fl)) { e.preventDefault(); if (!fl.disabled) flowAct(fl.getAttribute('data-fl')); return; }
     var ak = e.target.closest ? e.target.closest('[data-ask],#pl-share') : null;
     if (ak && root && root.contains(ak)) {
       e.preventDefault();
