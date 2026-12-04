@@ -554,27 +554,23 @@
   /* the More sheet, draft 3 (Zale approved the look Nov 24; menu named "More", design_studio-108). Order settled Nov 24 (re design_studio #108):
      search with four one-tap answers; three photo doors with three quick links each; What's on (Shows, Stories); Schedule and My Pickathon; Sign in and social.
      Lineup is in both bars, so it is not repeated here. Words: Copy Review, info_about_words_nov24_draft1.csv. */
-  var DOORS = [
-    ['Plan your trip', 'Getting here, where to sleep and what to bring.', 'i/pk-welcomelot-13.jpg', 'route:info', [['Where to sleep', 'step:sleep'], ['Getting here', 'step:arrive'], ['What to pack', 'step:pack']]],
-    ['Get involved', 'Work a shift, build something, or partner with us.', 'i/hb-cherryhill-1.jpg', 'route:getinv', [['Work trade', 'route:getinv'], ['Build with us', 'route:build'], ['Partner with us', 'route:partners']]],
-    ['About', 'Where Pickathon came from, and who builds it.', 'i/33.jpg', 'route:aboutus', [['Our story', 'route:about'], ['The posters', 'route:past'], ['Press', 'route:press']]]
+  /* Dec 3: Zale found the sheet too busy (about 20 things at once). Now six plain rows that point at doors; the quick links, chips, photos and My Pickathon (the star) are gone.
+     Search stays on phones only (the desktop header has its own magnifier). On desktop the panel hangs under the More button instead of covering the page. */
+  var ROWS = [
+    ['Plan your trip', 'Getting here, where to sleep and what to bring.', 'route:info'],
+    ['Get involved', 'Work a shift, build something, or partner with us.', 'route:getinv'],
+    ['About', 'Where Pickathon came from, and who builds it.', 'route:aboutus'],
+    ['Shows', 'Pickathon Presents, all year.', 'route:presents'],
+    ['Stories', 'News from the farm.', 'route:stories'],
+    ['Schedule', '2026 for now.', 'route:schedule']
   ];
-  var WHATS = [['Shows', 'Pickathon Presents, all year', 'i/p9507.jpg', 'route:presents'], ['Stories', 'News from the farm', 'i/p596.jpg', 'route:stories']];
   function moreHTML() {
     var u = site().user;
     return '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">More</h2><button type="button" class="pl-x" data-close aria-label="Close">' + ic('x') + '</button></div>' +
-      '<form class="pl-search" role="search" id="pl-more-f"><label class="pl-search-l">' + ic('search', 'pl-ic-sm') + '<span class="pl-vh">Search Pickathon</span><input type="search" name="q" placeholder="What do you need?" enterkeyhint="search" autocomplete="off"></label></form>' +
-      '<div class="pl-chips pl-mchips">' + [['Parking', 'step:arrive:drive'], ['Camping', 'step:sleep'], ['Shuttle', 'step:arrive:shuttle'], ['Kids', 'step:farm:kids']].map(function (c) { return '<button type="button" class="pl-pill pl-pill-sm" data-go="' + c[1] + '">' + c[0] + '</button>'; }).join('') + '</div>' +
-      '<div class="pl-doors" role="navigation" aria-label="Info">' + DOORS.map(function (d) {
-        return '<div class="pl-door"><button type="button" class="pl-door-p" data-go="' + d[3] + '"><img src="' + d[2] + '" alt="" loading="lazy" decoding="async"><span class="pl-door-x"><span class="pl-door-t pk-feat-h">' + d[0] + '</span><span class="pl-door-l">' + esc(d[1]) + '</span></span></button>' +
-          '<div class="pl-door-q">' + d[4].map(function (q) { return '<button type="button" data-go="' + q[1] + '">' + q[0] + '</button>'; }).join('') + '</div></div>';
-      }).join('') + '</div>' +
-      '<p class="pl-mk" id="pl-mk">What’s on</p><div class="pl-whats" role="navigation" aria-labelledby="pl-mk">' + WHATS.map(function (w) {
-        return '<button type="button" class="pl-what" data-go="' + w[3] + '"><img src="' + w[2] + '" alt="" loading="lazy" decoding="async"><span class="pl-what-x"><span class="pl-what-t">' + w[0] + '</span><span class="pl-what-l">' + w[1] + '</span></span></button>';
-      }).join('') + '</div>' +
-      '<div class="pl-mrows" role="navigation" aria-label="More">' + [['Schedule', '2026 for now', 'route:schedule'], ['My Pickathon', 'Your stars, tickets and years', 'route:mine']].map(function (r) {
-        return '<button type="button" data-go="' + r[2] + '"><span class="pl-mr-t">' + r[0] + '</span><span class="pl-mr-x">' + r[1] + '</span></button>';
-      }).join('') + '</div>' +
+      '<form class="pl-search pl-search-ph" role="search" id="pl-more-f"><label class="pl-search-l">' + ic('search', 'pl-ic-sm') + '<span class="pl-vh">Search Pickathon</span><input type="search" name="q" placeholder="What do you need?" enterkeyhint="search" autocomplete="off"></label></form>' +
+      '<nav class="pl-mlist" aria-label="More">' + ROWS.map(function (r) {
+        return '<button type="button" data-go="' + r[2] + '"><span class="pl-ml-t">' + r[0] + '</span><span class="pl-ml-x">' + esc(r[1]) + '</span></button>';
+      }).join('') + '</nav>' +
       '<div class="pl-mfoot"><button type="button" class="pl-pill pl-pill-sm" data-go="' + (u ? 'route:account' : 'signin') + '">' + (u ? 'Your account' : 'Sign in') + '</button><nav aria-label="Follow Pickathon">' + follow('pl-mf') + '</nav></div>';
   }
   function tabBtns() { return $$('#root nav[aria-label="App"] button').filter(function (b) { return /^\s*More\s*$/.test(b.textContent); }); }
@@ -597,6 +593,11 @@
     scrim.innerHTML = '<div class="pl-sheet" role="dialog" aria-modal="true" aria-labelledby="pl-more-h">' + moreHTML() + '</div>';
     ['root', 'pk-co'].forEach(function (id) { var e = document.getElementById(id); if (e && !e.hasAttribute('inert')) { e.setAttribute('inert', ''); inerted.push(e); } });
     document.body.appendChild(scrim); guard(scrim); marks(); zoom(true);
+    var sh = scrim.firstChild;
+    if (window.innerWidth >= 900 && opener && opener.getBoundingClientRect && opener.closest && opener.closest('[data-more-wrap]')) {   // desktop: a panel under the button, page left visible
+      scrim.classList.add('pl-anchor'); var r = opener.getBoundingClientRect(), w = 380;
+      sh.style.top = Math.round(r.bottom + 10) + 'px'; sh.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, Math.round(r.left + r.width / 2 - w / 2))) + 'px';
+    }
     scrim.addEventListener('click', function (e) {
       if (e.target === scrim || (e.target.closest && e.target.closest('[data-close]'))) { closeMore(); return; }
       var b = e.target.closest ? e.target.closest('[data-go]') : null; if (b) { closeMore(true); go(b.getAttribute('data-go')); }

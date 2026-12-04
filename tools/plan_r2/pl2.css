@@ -381,3 +381,16 @@ html.pl2-zoom{-webkit-text-size-adjust:auto!important;text-size-adjust:auto!impo
 #root#root#root#root .pl2 .pl-crumb-b{text-transform:none!important;letter-spacing:0!important;font-size:inherit!important;font-family:var(--text)!important}
 #root .pl2 .pl-crumb-c{font-size:inherit!important}
 .pl2 .pl-crumb-c{margin-left:.35em}
+
+/* Dec 3: the short More list (six rows), and the desktop panel that hangs under the More button */
+.pl2 .pl-mlist{display:block!important;margin-top:8px!important;border-top:1px solid var(--line)!important}
+.pl2 .pl-mlist button{all:unset;box-sizing:border-box;display:block!important;width:100%!important;min-height:56px!important;padding:10px 4px!important;border-bottom:1px solid var(--line)!important;cursor:pointer}
+html body .pl2.pl-scrim .pl-sheet .pl-mlist button .pl-ml-t{display:block!important;font-family:var(--body,inherit)!important;font-size:17px!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream)!important}
+html body .pl2.pl-scrim .pl-sheet .pl-mlist button .pl-ml-x{display:block!important;margin-top:2px!important;font-size:14px!important;line-height:1.35!important;color:var(--cream-dim)!important}
+.pl2 .pl-mlist button:focus-visible{outline:2px solid var(--gold)!important;outline-offset:-2px!important}
+@media (hover:hover){.pl2 .pl-mlist button:hover .pl-ml-t{color:var(--gold)!important}}
+@media (min-width:900px){
+  .pl2 .pl-search-ph{display:none!important}
+  .pl2.pl-scrim.pl-anchor{background:transparent!important;display:block!important}
+  .pl2.pl-anchor .pl-sheet{position:fixed!important;width:380px!important;max-width:380px!important;border-radius:14px!important;padding:8px 20px 14px!important;box-shadow:0 12px 40px rgba(0,0,0,.5)!important;border:1px solid var(--line)!important}
+}
