@@ -263,3 +263,4 @@
 #arc .ar-ayi b{font:400 11px/1 var(--display)}
 @media(min-width:1000px){#arc .ar-acth h2{font-size:40px}}
 #arc .ar-yrs[hidden],#arc .ar-pick[hidden],#arc .ar-tabs[hidden]{display:none!important}
+#arc .ar-tabs+.ar-pick{padding-top:16px}

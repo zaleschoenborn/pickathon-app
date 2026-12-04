@@ -127,7 +127,24 @@
   }, true);
   // r120: "Whole career" opens the rest of the career dates on the story's rail
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.rlx'); if (!b) return; var r = b.closest('.tl-rail') || b.parentNode; r.querySelectorAll('.rl li[hidden]').forEach(function (li) { li.hidden = false; }); b.remove(); });
+
+  /* Dec 3 (Zale: "the movers aren't a different color"): risers must differ from the names. Read the real name color; if the caption color is too close, take the year color furthest from it that still reads on the paper */
+  function riseColor(p) {
+    try {
+      var rgb = function (c) { var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); if (m) return [+m[1], +m[2], +m[3]]; c = c.trim().replace('#', ''); if (c.length === 3) c = c.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16); }); };
+      var lum = function (a) { a = a.map(function (x) { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * a[0] + .7152 * a[1] + .0722 * a[2]; };
+      var ctr = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      var dist = function (a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); };
+      var n = p.querySelector('.po-names .pn:not(.rise)'); if (!n) return;
+      var nc = rgb(getComputedStyle(n).color), paper = rgb(getComputedStyle(p).getPropertyValue('--paper') || '#000'), cap = rgb(getComputedStyle(p).getPropertyValue('--cap') || '#F2CF62');
+      if (dist(cap, nc) > 150 && ctr(cap, paper) >= 3) return;
+      var best = null, bd = -1;
+      JSON.parse(p.getAttribute('data-rc') || '[]').forEach(function (c) { var v = rgb(c); if (ctr(v, paper) < 3) return; var d = dist(v, nc); if (d > bd) { bd = d; best = c; } });
+      if (best) p.style.setProperty('--rise', best);
+    } catch (e) {}
+  }
   document.querySelectorAll('.poster').forEach(function (p) {
+    riseColor(p);
     var track = p.querySelector('.po-track'), knob = p.querySelector('.po-knob'), cap = p.querySelector('.po-cap'); if (!track || !knob || !cap) return;
     var thenEl = p.querySelector('.po-names.then'), nowEl = p.querySelector('.po-names.now');
     var morph = document.createElement('div'); morph.className = 'po-names morph'; morph.hidden = true; nowEl.parentNode.insertBefore(morph, nowEl.nextSibling);

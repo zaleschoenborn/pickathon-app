@@ -1598,7 +1598,7 @@ a.hd-yr{text-decoration:none}
 .hero .hero-tx,.hero .segs,.hero .hero-top{z-index:3}
 .hero .hero-tx{position:absolute}
 /* poster: risers wear the year's caption color in Today (they were white like everyone else) */
-.poster .po-names.now .pn.rise,.poster .pm.rise{color:var(--cap,#F2CF62)!important;-webkit-text-fill-color:var(--cap,#F2CF62)!important}
+.poster .po-names.now .pn.rise,.poster .pm.rise{color:var(--rise,#F2CF62)!important;-webkit-text-fill-color:var(--rise,#F2CF62)!important}
 /* poster pill: a short press feel on the year side, the knob eases with a small overshoot */
 .poster .po-ctl .po-track .po-knob{transition:left .38s cubic-bezier(.3,1.25,.5,1),transform .12s ease!important}
 .poster .po-ctl .po-track:active .po-knob{transform:scale(.96)}

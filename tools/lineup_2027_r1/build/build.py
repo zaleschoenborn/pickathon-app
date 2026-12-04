@@ -570,16 +570,25 @@ def poster_block(P, badge, yr, then, now, total, joined=True, ranked=True):
     s = P['stripe']
     stripe = '<div class="stripe">%s</div>' % ''.join('<i style="background:%s"></i>' % c for c in s[:3])
     cc = P['light'] if P['light'].upper() != P['paper'].upper() else P['warm']
+    def _lum(h):
+        h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        c = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c]; return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    def _ctr(a, b): la, lb = sorted([_lum(a), _lum(b)], reverse=True); return (la + .05) / (lb + .05)
+    def _dist(a, b): a, b = a.lstrip('#'), b.lstrip('#'); return sum(abs(int(a[i:i + 2], 16) - int(b[i:i + 2], 16)) for i in (0, 2, 4))
+    # Dec 3 (Zale: "the movers aren't a different color"): risers take the year ink that reads on the paper and differs most from the names (2024's caption color was the names' cream)
+    _rc = [c for c in list(s_ for s_ in P['stripe'][:3]) + [P.get('band', ''), P.get('ink2', ''), P.get('warm', ''), '#F2CF62'] if c and c.startswith('#') and len(c) == 7 and _ctr(c, P['paper']) >= 3]
+    _cap0 = _CAP.get(str(yr), '#F2CF62')
+    rise_c = _cap0 if min(_dist(_cap0, P['ink']), _dist(_cap0, P['ink2'])) > 120 else (max(_rc, key=lambda c: min(_dist(c, P['ink']), _dist(c, P['ink2']))) if _rc else '#F2CF62')
     cloud = seam(yr, P) if joined else stripe
     dates = ('<p class="po-dates" style="color:%s">%s</p>' % (P.get('bandText', P['paper']), E(P['dates'].upper()))) if P.get('dates') else ''
-    html_ = ('<section class="poster JOIN" style="--paper:%s;--ink:%s;--ink2:%s;--band:%s;--cap:%s" data-yr="%s"%s>%s<div class="po-in">'
+    html_ = ('<section class="poster JOIN" style="--paper:%s;--ink:%s;--ink2:%s;--band:%s;--cap:%s;--rise:%s" data-rc="%s" data-yr="%s"%s>%s<div class="po-in">'
             '<div class="po-art"><img class="po-badge" src="%s" alt="Pickathon %s poster art">%s</div>%s'
             '<h2 class="po-cap" data-then="As we booked it, %s" data-now="If we booked it today%.0s">As we booked it, %s</h2>'
             '<div class="po-ctl"><button class="po-b on" data-m="then">%s</button><span class="po-track"><i class="po-knob" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><b class="po-yr" data-y0="%s">%s</b></i></span><button class="po-b" data-m="now">Today</button></div>'
             '<div class="po-names then">%s<div class="po-rest" hidden>%s</div></div><div class="po-names now" hidden>%s<div class="po-rest" hidden>%s</div></div>'
             '<button class="po-all" data-open="Show the top ten" data-shut="All %d bands">All %d bands</button>'
             '<p class="po-tap">Tap any name</p></div>%s</section>') % (
-            P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), yr, _pdata, cloud, badge, yr, dates, _pimg, yr, yr, yr, yr, yr, yr, yr,
+            P['paper'], P['ink'], P['ink2'], P['band'], _CAP.get(str(yr), '#F2CF62'), _CAP.get(str(yr), '#F2CF62'), E(json.dumps([c for c in P['stripe'][:3] + [P.get('band', ''), P.get('warm', ''), P.get('light', ''), '#F2CF62', '#FFFFFF'] if c])), yr, _pdata, cloud, badge, yr, dates, _pimg, yr, yr, yr, yr, yr, yr, yr,
             now_html(then[:10], then=True, pos=_pos), now_html(then[10:], True, then=True, pos=_pos), now_html(now[:10], rise=_rise), now_html(now[10:], True, rise=_rise), total, total, stripe)
     html_ = html_.replace('poster JOIN', 'poster joined' if joined else 'poster solo')
     if not ranked:
@@ -2181,7 +2190,7 @@ json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='u
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search a band or a year" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-tabs" role="tablist"><button type="button" role="tab" data-tab="acts" aria-selected="true">Acts</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-tabs" role="tablist"><button type="button" role="tab" data-tab="acts" aria-selected="true">Acts</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div><div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
