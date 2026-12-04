@@ -1,11 +1,10 @@
 // Plan your trip checks (Design: Plan Your Trip and About, Nov 17 2026).
 // node tools/plan_r2/checks/plan_check.js [width=390] [outdir=/tmp/plan_shots]
 // Serves this checkout with the Site QA kit's server and fonts, then walks each visitor state:
-//   looking   : no picks, no order                -> answers lead (Sleep, Arrive, At the farm, Before you buy), plan question below, packing last
-//   answered  : tapped "Yes, camping"              -> still answers first; plan card where the question was
-//   picked    : passes picked on Tickets, not paid -> answers first; plan card says "Finish your tickets" when the sale is open
-//   bought    : passes in hand (pkMyPasses true)   -> plan card on top, steps numbered 1-5 in time order
-//   shared    : opened from a friend's plan link   -> plan card on top with the link's three picks
+//   looking   : no picks, no order                -> three doors only (Dec 2): Getting here and home, Where you'll sleep, Life on the farm; doors chain arrive > sleep > farm > passes
+//   picked    : passes picked on Tickets, not paid -> still the three doors; the plan card stays hidden until passes are in hand
+//   bought    : passes in hand (pkMyPasses true)   -> plan card on top, then the three doors
+//   shared    : opened from a friend's plan link   -> plan card on top with the link's three picks, then the doors
 //   addon     : an add-on or patron order          -> no blank "How long", no "undefined"
 // Exit code 1 if any expectation fails. Screenshots: <outdir>/<state>-<width>.png (full page) for Zale's review.
 const path = require('path'), fs = require('fs');
@@ -31,7 +30,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('  FAIL ' + m); };
     if (tap) { await page.click(tap); await page.waitForTimeout(800); }
     const r = await page.evaluate(() => { const inn = document.querySelector('.pl2 .pl-in'); const g = (q) => { const e = document.querySelector(q); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; };
       return { lead: inn && inn.getAttribute('data-lead'), cards: [...document.querySelectorAll('.pl2 .pl-sc')].map((c) => ((c.querySelector('.pl-sc-n') || {}).textContent ? c.querySelector('.pl-sc-n').textContent + ' ' : '') + c.querySelector('.pl-sc-k').textContent),
-        len: (document.querySelector('#pl-len') || {}).value, next: g('#pl-nt'), undef: /undefined/.test(document.body.innerText), side: document.documentElement.scrollWidth > innerWidth }; });
+        len: (document.querySelector('#pl-len') || {}).value, doors: [...document.querySelectorAll('.pl2 .pl-door3-h')].filter((e) => e.offsetParent).map((e) => e.textContent), askShown: !!(document.querySelector('#pl-ask') && document.querySelector('#pl-ask').offsetParent), planShown: !!(document.querySelector('#pl-plan') && document.querySelector('#pl-plan').offsetParent), next: g('#pl-nt'), undef: /undefined/.test(document.body.innerText), side: document.documentElement.scrollWidth > innerWidth }; });
     console.log(name, JSON.stringify(r), errs.length ? 'ERR ' + errs.join(';') : '');
     if (errs.length) bad(name + ': script error');
     if (r.undef) bad(name + ': "undefined" on the page'); if (r.side) bad(name + ': sideways scroll');
@@ -42,16 +41,16 @@ let fails = 0; const bad = (m) => { fails++; console.log('  FAIL ' + m); };
   }
   const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   let [c, p, r] = await state('looking');
-  if (r.lead !== 'look' || !eq(r.cards, LOOK)) bad('looking: expected answers first ' + LOOK.join(', '));
-  const mark = () => p.evaluate(() => { const m = document.querySelector('.pl2 .pl-mark'), n = document.querySelector('.pl2 .pl-nx'); return (m ? m.textContent : '-') + ' -> ' + (n ? n.textContent.trim() : '-'); });
-  await p.click('.pl2 [data-go="step:sleep"]'); await p.waitForTimeout(1000); const chain = [await mark()];
+  if (r.lead !== 'look' || r.doors.length !== 3 || r.askShown || r.planShown) bad('looking: expected three doors only (Dec 2), no ask or plan card');
+  const mark = () => p.evaluate(() => { const m = document.querySelector('.pl2 .pl-h1'), n = document.querySelector('.pl2 .pl-nx'); return (m ? m.textContent : '-') + ' -> ' + (n ? n.textContent.trim() : '-'); });
+  await p.click('.pl2 .pl-door3[data-go="step:arrive"]'); await p.waitForTimeout(1000); const chain = [await mark()];
   for (let i = 0; i < 2; i++) { await p.click('.pl2 .pl-nx'); await p.waitForTimeout(1000); chain.push(await mark()); }
   console.log('  chain', chain.join(' | ')); if (!/passes and prices/.test(chain[2])) bad('looking: step chain should end at passes and prices');
   await c.close();
-  [c, p, r] = await state('answered', { tap: '.pl2 [data-ask="camp"]' }); if (r.lead !== 'look') bad('answered: answers should still lead'); await c.close();
+  // Dec 2: the camping question shows only with passes in hand or a friend's link, so no 'answered' state for someone still looking
   [c, p, r] = await state('picked', { order: ORDER('p3') }); if (r.lead !== 'look' || r.len !== 'p3') bad('picked: answers first, length from the picks'); await c.close();
-  [c, p, r] = await state('bought', { order: ORDER('p4'), has: true }); if (r.lead !== 'plan' || !eq(r.cards, PLAN)) bad('bought: plan on top, steps 1-6'); await c.close();
-  [c, p, r] = await state('shared', { hash: '#/plan?len=p4&sleep=tent&go=shuttle' }); if (r.lead !== 'plan' || r.len !== 'p4') bad('shared: plan on top with the link picks'); await c.close();
+  [c, p, r] = await state('bought', { order: ORDER('p4'), has: true }); if (r.lead !== 'plan' || !r.planShown || r.doors.length !== 3) bad('bought: plan card on top, then the three doors'); await c.close();
+  [c, p, r] = await state('shared', { hash: '#/plan?len=p4&sleep=tent&go=shuttle' }); if (r.lead !== 'plan' || r.len !== 'p4' || !r.planShown) bad('shared: plan on top with the link picks'); await c.close();
   [c, p, r] = await state('addon', { order: ORDER('none') }); if (!r.len) bad('addon: How long is blank'); await c.close();
   await br.close(); srv.close();
   console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);

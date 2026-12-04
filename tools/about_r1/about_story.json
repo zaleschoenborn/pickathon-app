@@ -13,7 +13,7 @@
       {
         "k": "Community",
         "t": "Built by the people who show up",
-        "x": "It began as a benefit for KBOO community radio. Volunteers still run much of it, and students and makers build the neighborhoods.",
+        "x": "Born in 1999 as a benefit for KBOO community radio, run by volunteers. Makers and students build it now.",
         "im": "i/hb-cherryhill-1.jpg",
         "alt": "The Cherry Hill neighborhood, built by students",
         "go": "page:community",
@@ -22,7 +22,7 @@
       {
         "k": "Sustainable",
         "t": "Leave the farm better",
-        "x": "Real plates and steel cups since 2011. Every structure is built for a second life: the 2017 Treeline stage now shelters veterans.",
+        "x": "No single-use plastic since 2010. Many builds get a second life, like Treeline, now a veterans village.",
         "im": "i/about/world-zero.jpg",
         "pos": "38% 30%",
         "alt": "Hands washing a reusable plate beside a steel cup",
@@ -32,7 +32,7 @@
       {
         "k": "Artists",
         "t": "Good for the people on stage",
-        "x": "Most artists play more than once, so nobody rushes. “A respect for humanity that is absent in the makeup of most festivals.” Will Oldham, in SPIN",
+        "x": "Most artists play more than once, on different stages. “This is the kind of festival that’s music for the sake of music.” Kevin Drew, in The Ringer",
         "im": "i/y24-roge.jpg",
         "alt": "Rogê playing in the middle of the Woods crowd",
         "go": "route:lineup",
@@ -41,36 +41,36 @@
     ]
   },
   "eras": {
-    "h": "Our story, in posters",
-    "x": "Four eras. Every year has its own poster.",
+    "h": "Our story, in four eras",
+    "x": "Twenty-six years of working out how a community can live at the heart of a festival. The people on stage are part of it too.",
     "go": "route:about",
     "r": [
       {
         "y": "1999–2005",
         "n": "Before the farm",
         "x": "A one-day benefit for KBOO, run by volunteers.",
-        "im": "i/y99-poster.webp",
+        "im": "i/about/era-y99.webp",
         "py": "1999"
       },
       {
         "y": "2006–2019",
         "n": "Finding our home",
         "x": "Pendarvis Farm becomes home, and students start building the stages.",
-        "im": "i/y06-poster.webp",
+        "im": "i/about/era-y06.webp",
         "py": "2006"
       },
       {
         "y": "2020–2023",
         "n": "Starting over as neighborhoods",
         "x": "No festival in 2020 or 2021, then back in 2022 as neighborhoods.",
-        "im": "i/y22-poster.webp",
+        "im": "i/about/era-y22.webp",
         "py": "2022"
       },
       {
         "y": "2024–now",
         "n": "Building to last",
         "x": "A 10-year permit, and Creative Neighborhoods starts building to last.",
-        "im": "i/about/y24-medallion.webp",
+        "im": "i/about/era-y24.webp",
         "py": "2024"
       }
     ],

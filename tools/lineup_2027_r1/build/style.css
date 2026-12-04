@@ -660,7 +660,7 @@ h2{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.14;le
 .segs i.on{background:rgba(255,255,255,.34);background-clip:content-box}
 .segs i b{position:absolute;left:0;top:21px;height:3px;width:0;background:#fff;border-radius:2px}
 .segs i.done b{width:100%}
-.segs i.on b{animation:segfill 4s linear forwards}
+.segs i.on b{animation:segfill 6.2s linear forwards}
 @keyframes segfill{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.segs i.on b{animation:none;width:100%}}
 .hd .yrchip{display:inline-flex;align-items:center;gap:8px;position:relative;height:46px;min-height:46px;padding:0 8px 0 12px;border:2px solid var(--gold,#D6B54A);border-radius:6px;cursor:pointer}
@@ -1499,3 +1499,119 @@ a.hd-yr{text-decoration:none}
 /* Dec 2 (Zale): "Explore 2018 →" after the artist's story */
 .xyr{padding:8px var(--pad,20px) 28px;display:flex;justify-content:center}
 .xyr-b{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#E9C96B;color:#2B2628;font:800 16px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+
+/* Dec 2 20:23 (Zale): the artist page rail carries the Archive's growth line, icons and markers */
+.liner.tl .tl-rail{border-left-color:#4a4345}
+.liner.tl .tl-rail>[style*="--rc"],.liner.tl .rl li[style*="--rc"]{position:relative}
+.liner.tl .tl-rail>[style*="--rc"]::after{content:"";position:absolute;left:calc(-23px - var(--rw) / 2);top:-1px;bottom:-15px;width:var(--rw);background:var(--rc);z-index:0;pointer-events:none}
+.liner.tl .tl-rail>.tl-pk[style*="--rc"]::after{bottom:-19px}
+.liner.tl .rl li[style*="--rc"]::after{content:"";position:absolute;left:calc(-23px - var(--rw) / 2);top:-1px;bottom:-9px;width:var(--rw);background:var(--rc);z-index:0;pointer-events:none}
+.liner.tl .rl{margin:0 0 16px}
+.liner.tl .rl li{font-size:15.5px;line-height:1.4;margin:0 0 9px;color:#ddd5c6}
+.liner.tl .rl li::before{z-index:1}
+.liner.tl .rl li b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 1px}
+.liner.tl .rl li.ic::before{display:none}
+.liner.tl .rl .rl-ic{position:absolute;left:-35px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg,#2a2526);color:var(--cream);display:flex;align-items:center;justify-content:center;z-index:2}
+.liner.tl .rl .rl-ic svg{width:17px;height:17px;display:block}
+.liner.tl .rl .rl-win{color:var(--gold)}
+.liner.tl .rl .rl-nom,.liner.tl .rl .rl-rank,.liner.tl .rl .rl-tv{color:#cfc7b8}
+.liner.tl .rl li.rec em{font-style:italic;font-weight:600;font-size:17px;color:var(--cream)}
+.liner.tl .rl li.rec small{font-size:13.5px;color:var(--mute)}
+.liner.tl .rl li.mk span{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.liner.tl .rl li.mk::before{width:11px;height:11px;margin-left:-6.5px;top:18px;border:2px solid var(--cream);background:var(--bg,#2a2526)}
+.liner.tl .rl li.mk-r::before{border-radius:2px;transform:rotate(45deg)}
+
+/* Dec 2 20:37 (Zale): the visits band after the story; socials and home town on the photo */
+.visits{margin:6px 18px 30px;padding:20px 0 0;border-top:1px solid #4a4345;max-width:760px}
+.visits h2{font:400 24px/1.05 var(--display);text-transform:uppercase;color:var(--cream);margin:0 0 14px;letter-spacing:.01em}
+.visits .vbs{display:flex;flex-wrap:wrap;gap:14px 12px}
+.visits .vb{display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;text-decoration:none;color:var(--cream)}
+.visits .vb img,.visits .vb .vb-n{width:58px;height:58px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--deep);font:400 18px var(--display);color:var(--gold)}
+.visits .vb b{font:400 17px/1 var(--display);letter-spacing:.02em}
+.visits .vb.on img,.visits .vb.on .vb-n{box-shadow:0 0 0 3px var(--gold)}
+.visits .vb.on b{color:var(--gold)}
+.visits .vb small{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:-3px}
+.visits a.vb:hover img{box-shadow:0 0 0 2px var(--cream)}
+.visits .vb-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-size:16px;font-weight:800;color:var(--gold);text-decoration:none}
+.hero-tx .hsoc{display:flex;gap:6px;margin-top:10px}
+.hero-tx .hsoc a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--cream);opacity:.85;border-radius:50%}
+.hero-tx .hsoc a:hover{opacity:1;background:rgba(0,0,0,.3)}
+.hero-tx .hsoc svg{width:19px;height:19px}
+.hero-tx .krow .hfrom::before{content:"\00b7";margin:0 .45em 0 -.2em}
+@media (min-width:900px){.visits{margin:14px 0 40px;padding-top:26px}.visits h2{font-size:30px}.visits .vb{width:78px}.visits .vb img,.visits .vb .vb-n{width:66px;height:66px}}
+.hero-tx .krow{flex-wrap:wrap;row-gap:4px}
+.hero-tx .krow .g{white-space:nowrap}
+
+.liner .tl-main .visits{margin-left:0;margin-right:0}
+
+/* Dec 2 22:17: the reel's crossfade layer sits exactly over the photo, under the shade, the words and the play ring */
+.hero .hero-x{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero > img:first-of-type + .hero-x ~ .hero-sc{z-index:1}
+
+/* Dec 2 22:17: the visits panel (beside the story on desktop, under it on a phone) */
+.fol.vside{border:0;border-top:1px solid #4a4345;border-radius:0;padding:18px 0 4px;margin:22px 0 8px}
+.fol.vside .kick{margin:0 0 12px}
+.fol.vside .vbs{display:flex;flex-wrap:wrap;gap:14px 10px}
+.fol.vside .vb{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;text-decoration:none;color:var(--cream)}
+.fol.vside .vb img,.fol.vside .vb .vb-n{width:54px;height:54px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--deep);font:400 17px var(--display);color:var(--gold)}
+.fol.vside .vb b{font:400 16px/1 var(--display);letter-spacing:.02em}
+.fol.vside .vb.on img,.fol.vside .vb.on .vb-n{box-shadow:0 0 0 3px var(--gold)}
+.fol.vside .vb.on b{color:var(--gold)}
+.fol.vside .vb small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);white-space:nowrap;margin-top:-2px}
+.fol.vside a.vb:hover img{box-shadow:0 0 0 2px var(--cream)}.fol.vside a.vb.on:hover img{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(242,207,98,.25)}
+.fol.vside.one .vbs{align-items:center}
+.fol.vside.one .vb small{display:none}
+.fol.vside .vb-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:16px;font-weight:800;color:var(--gold);text-decoration:none}
+.fol.vside .vlisten{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:16px 0 0;padding:10px 14px;border:1.5px solid var(--line2);border-radius:8px;background:transparent;color:var(--cream);font:700 15px/1.25 var(--text);text-align:left;cursor:pointer}
+.fol.vside .vlisten svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.fol.vside .vlisten:hover{border-color:var(--gold)}
+@media (min-width:900px){.liner.one.tl>.fol.vside{margin:40px 0 0;border-top:0;padding-top:0}}
+/* Dec 2 22:25 (Zale): the artist page's video cards take the site's 4:5 card shape, words on the photo, ring centered */
+.shelf.onesh .wk.vid{position:relative;width:176px}
+.shelf.onesh .wk.vid .gl{display:none}
+.shelf.onesh .wk.vid .vth{height:auto;aspect-ratio:4/5;border-radius:6px}
+.shelf.onesh .wk.vid .vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(20,16,18,.85) 100%);pointer-events:none}
+.shelf.onesh .wk.vid .vth img{object-position:50% 40%}
+.shelf.onesh .wk.vid>b{position:absolute;left:12px;right:12px;bottom:30px;margin:0;font:400 17px/1.08 var(--display);text-transform:uppercase;color:#fff;z-index:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.shelf.onesh .wk.vid>span:last-child{position:absolute;left:12px;right:12px;bottom:11px;margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);z-index:2}
+@media (min-width:900px){.shelf.onesh .wk.vid{width:200px}}
+/* YouTube's hqdefault thumbnails are letterboxed (black bars top and bottom): zoom past the bars in the 4:5 card */
+.shelf.onesh .wk.vid .vth img[src*="ytimg"]{transform:scale(1.34)}
+
+/* Dec 2 23:40 (Zale, Farm Music Guide reference): Begin here is a shelf of big photo cards; Keep wandering is 2-across 4:5 cards. Name, one line, no genre, all on the photo. */
+.bshelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -14px 0;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bshelf::-webkit-scrollbar{display:none}
+.bshelf .card.bh{flex:0 0 84%;max-width:360px;aspect-ratio:4/5;height:auto;width:auto;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:14px}
+.bshelf .card.bh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bshelf .card.bh::after,.mini.mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,0) 38%,rgba(20,16,17,.55) 64%,rgba(20,16,17,.9) 100%);pointer-events:none}
+.bh-tx{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:5px;color:#fff}
+.bh-tx .k{font-size:var(--lab);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bh-n{font-family:var(--display);font-size:32px;line-height:1.02;letter-spacing:.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.bh-l{font-size:15px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bh-tx .ctrk{font-size:var(--lab);color:var(--gold,#F2CF62)}
+.mini.mv{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:4/5;background:#1a1617}
+.mini.mv>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.mini.mv .mini-n{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;font-size:max(18px,var(--lab))}
+.mini.mv .mv-tx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;margin:0;display:flex;flex-direction:column;gap:3px}
+.mini.mv .mv-tx b{display:block;margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;letter-spacing:.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.mini.mv .mv-tx span{display:-webkit-box;margin:0;font-size:var(--lab);line-height:1.28;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.92);-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini.mvn .mv-tx{display:none}
+@media (min-width:700px){.bshelf .card.bh{flex-basis:44%}.bh-n{font-size:36px}.mini.mv .mv-tx b{font-size:24px}}
+@media (min-width:1000px){.bshelf{margin-left:0;margin-right:0;padding-left:0}.bshelf .card.bh{flex-basis:27%;max-width:none}}
+/* year reel: the photo layers sit under the scrim and the words (the crossfade layer was drawing over them) */
+.hero>img:first-of-type,.hero .hero-x{z-index:0}
+.hero .hero-sc{z-index:1}
+.hero .hero-tx,.hero .segs,.hero .hero-top{z-index:3}
+.hero .hero-tx{position:absolute}
+/* poster: risers wear the year's caption color in Today (they were white like everyone else) */
+.poster .po-names.now .pn.rise,.poster .pm.rise{color:var(--cap,#F2CF62)!important;-webkit-text-fill-color:var(--cap,#F2CF62)!important}
+/* poster pill: a short press feel on the year side, the knob eases with a small overshoot */
+.poster .po-ctl .po-track .po-knob{transition:left .38s cubic-bezier(.3,1.25,.5,1),transform .12s ease!important}
+.poster .po-ctl .po-track:active .po-knob{transform:scale(.96)}
+
+/* Dec 3 (Zale): See other years uses the Archive's round year icons */
+.years .yi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--cream);text-decoration:none}
+.years .yi img,.years .yi .yi-n{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid transparent;box-sizing:border-box}
+.years .yi .yi-n{display:grid;place-items:center;border-color:var(--line2);font:800 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase}
+.years .yi b{font:800 12px/1 var(--text);letter-spacing:.04em}
+.years .yi.on img{border-color:#D6B54A}.years .yi.on b{color:#D6B54A}

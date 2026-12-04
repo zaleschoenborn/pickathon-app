@@ -94,9 +94,10 @@ async function runCombo(browser, base, targets, size, mode, sink) {
         await page.waitForTimeout(1800);
         const B = await page.evaluate(IP.boxes); const pb = await page.screenshot({ type: 'png' });
         const found = await page.evaluate(IP.checks, { touch });
-        for (const R of RULES) { if (R.when && !R.when({ size, mode, target: t, touch })) return; try { (await page.evaluate(R.run)).forEach((x) => found.push({ c: R.id, m: x.m, s: x.s || '' })); } catch (e) {} }
+        for (const R of RULES) { if (R.when && !R.when({ size, mode, target: t, touch })) continue;   // was return: it ended the page check before sink.pass, so pages showed '0 screens checked' (fixed Dec 2)
+        try { (await page.evaluate(R.run)).forEach((x) => found.push({ c: R.id, m: x.m, s: x.s || '' })); } catch (e) {} }
         // layout shift / flicker between the two screenshots
-        let moved = 0, first = ''; for (const k in A.b) { const a = A.b[k], b = B.b[k]; if (!b || a[4] !== b[4]) return; if (Math.abs(a[0] - b[0]) > 3 || Math.abs(a[1] - b[1]) > 3 || Math.abs(a[3] - b[3]) > 3) { if (!moved) first = a[4]; moved++; } }
+        let moved = 0, first = ''; for (const k in A.b) { const a = A.b[k], b = B.b[k]; if (!b || a[4] !== b[4]) continue; if (Math.abs(a[0] - b[0]) > 3 || Math.abs(a[1] - b[1]) > 3 || Math.abs(a[3] - b[3]) > 3) { if (!moved) first = a[4]; moved++; } }
         const cls = (await page.evaluate((n) => (window.__pkLS || []).slice(n).reduce((s, e) => s + e.v, 0), ls0));
         const dp = diffPct(pa, pb), animating = await page.evaluate(() => { try { return document.getAnimations().filter((a) => a.playState === 'running').length + [...document.querySelectorAll('video,iframe')].filter((v) => v.checkVisibility()).length; } catch (e) { return 1; } });
         if (moved >= 3 || (cls > 0.02 && dp > 1)) found.push({ c: 'shift', m: 'layout moves after load: ' + moved + ' items shifted' + (cls ? ', shift score ' + cls.toFixed(3) : '') + (dp >= 0 ? ', ' + dp + '% of pixels changed' : ''), s: first });

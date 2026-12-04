@@ -381,14 +381,17 @@ def act_queue(n, y):
     yrs = sorted(int(yy) for (kk, yy) in CLIPY if kk == k); y = int(y)
     seen, out = set(), []
     for yy in [y] + [a for a in yrs if a > y] + [a for a in reversed(yrs) if a < y]:
-        for u, sg in (CLIPYL.get((k, str(yy))) or ([(CLIPY.get((k, str(yy))), '')] if CLIPY.get((k, str(yy))) else [])):   # Dec 2 (Zale): a card plays all of the act's songs
+        _L0 = (CLIPYL.get((k, str(yy))) or ([(CLIPY.get((k, str(yy))), '')] if CLIPY.get((k, str(yy))) else []))
+        _pf = ('youtu' in out[0].split('|')[0]) if out else (sum(1 for t in _L0 if t[0] and 'youtu' in t[0]) * 2 >= len(_L0))
+        _L0 = sorted(_L0, key=lambda t: 0 if (bool(t[0]) and ('youtu' in t[0]) == _pf) else 1)   # Dec 2: one service where it can, so the next song keeps its sound
+        for u, sg in _L0:   # Dec 2 (Zale): a card plays all of the act's songs
             if u and u not in seen: seen.add(u); out.append('%s|%s%s · Pickathon %s' % (u, n, (' · ' + sg) if sg and len(sg) < 60 else '', yy))
     return ';;'.join(out)
 def photo_play(url, n, q=''):
     """r36 (Zale, Nov 22): on a card with a song, the whole photo plays it; the ring is centered and only marks it.
     The name and 'Their story' open the artist page."""
     return ('<span class="pz" data-clip="%s"%s role="button" tabindex="0" aria-label="Play a song by %s">'
-            '<span class="ring sm"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span></span>') % (_h.escape(url, quote=True), (' data-q="%s"' % _h.escape(q, quote=True)) if q else '', E(n))
+            '<span class="ring sm"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span></span>') % (_h.escape(url, quote=True), (' data-q="%s" data-qt="%s"' % (_h.escape(q, quote=True), E(n + ' at Pickathon'))) if q else '', E(n))
 
 _STAR_SV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z" stroke-width="1.8"/></svg>'
 def star(n, yr):
@@ -932,13 +935,21 @@ def name_lines(n):
     lines.append(cur)
     return lines
 
+def _bio(n, y, k):
+    """Dec 2: one line under a name on the year page: Copy Review's year_line, else the first line of the card line."""
+    v = _YRL.get((_k0(n), str(y))) or _rline(n, y, k) or ''
+    return v.split('\n')[0].strip()
+
 def tile(a, y, P, photo):
     n = a['n']; k = a['k']; cd = CD.get((norm(n), y)); vid = (norm(n), y) in VID
     if photo:
-        h = card(n, '', k, '', img(photo, 560), fpos(photo), clip_for(n, y) or bool(cd), 'tt', noplay=True)   # Nov 25 (Zale): Begin here cards keep their text and link to the artist page; no play button, no play-on-tap
-        if cd:
-            h = h.replace('</span></span></a>', '</span><span class="ctrk">%s · CD</span></span></a>' % E(cd))
-        return h
+        # Dec 2 23:40 (Zale, Farm Music Guide reference): Begin here is a shelf of big photo cards; the class word, the name in the display face
+        # and Copy Review's one-line year line sit on the photo. No genre (it was unreadable). The whole card opens the artist page.
+        bio = _bio(n, y, k)
+        return ('<a class="card tt bh" data-g="%s" data-art="%s" data-an="%s" data-ay="%s" href="#"><img src="%s" alt="" style="object-position:%s">'
+                '<span class="bh-tx"><span class="k k-%s">%s</span><span class="bh-n">%s</span>%s%s</span></a>') % (
+                E(gall_n(n, '')), _aslug(n), E(n), y, img(photo, 760), fpos(photo), k, KLAB[k], E(n),
+                ('<span class="bh-l">%s</span>' % E(bio)) if bio else '', ('<span class="ctrk">%s · CD</span>' % E(cd)) if cd else '')
     lines = name_lines(n); L = max(len(x) for x in lines)
     fs = max(13.5, min(40, 150 / (0.76 * L)))
     if len(lines) > 3: fs = min(fs, 21)
@@ -985,6 +996,9 @@ _NCL = 0
 for _y, (_dn, _f) in sorted(_CLF.items()):
     for _r in csv.DictReader(open(_f, encoding='utf-8-sig')):
         if (_r.get('artist_line') or '').strip(): _ARL[(_k0(_r['act']), str(_r['year']))] = _r['artist_line'].strip(); _NCL += 1
+        # Dec 2 22:27 (Zale: the reels use the latest text we developed with Copy): the card lines' year_line is newer than the
+        # Nov 24 reel-archive year lines, so it carries the year reel's frame
+        if (_r.get('year_line') or '').strip(): _YRL[(_k0(_r['act']), str(_r['year']))] = _r['year_line'].strip()
 print('card lines: %d artist lines from %d year files' % (_NCL, len(_CLF)))
 print('reel lines: %d year-reel, %d artist-reel' % (len(_YRL), len(_ARL)))
 def _rline(n, y, k):  # r50: the reel frame carries Copy Review's three-line card line (then -> now) when one exists
@@ -1171,8 +1185,8 @@ def year_page(y):
     if len(_gall) >= 3 or len(_groups) > 1:
         h += '<section class="ypick">%s</section>' % pick_html(_groups)
     if ten:
-        h += ('<section class="topten">%s<h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p><div class="grid2%s">%s</div></section>') % (
-              lp, NUM.get(len(ten), str(len(ten))), y, '' if any(ph(a) for a in ten) else ' flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
+        h += ('<section class="topten">%s<h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p><div class="%s">%s</div></section>') % (
+              lp, NUM.get(len(ten), str(len(ten))), y, 'bshelf' if any(ph(a) for a in ten) else 'grid2 flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
     gs = gopts([x for x in music if x.get('g')])
     withph = [a for a in others if ph(a)]
     if len(withph) >= 6:
@@ -1181,10 +1195,11 @@ def year_page(y):
         for _i, a in enumerate(show):
             g = gp_a(a); gA = gall_a(a); _b0 = len(body)
             if ph(a):
-                body += '<a class="mini" data-g="%s" data-art="%s" data-an="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><b>%s</b><span>%s</span></a>' % (E(gA), _aslug(a['n']), E(a['n']), img(ph(a), 400, 70), fpos(ph(a), d and json.load(open(APP + 'focus.json')) if False else FOC), E(a['n']), E(g))
+                _bl = _bio(a['n'], y, a.get('k'))   # Dec 2 23:40 (Zale): Keep wandering looks like Begin here: 4:5 photo, name and one line on it, no genre
+                body += '<a class="mini mv" data-g="%s" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (E(gA), _aslug(a['n']), E(a['n']), y, img(ph(a), 480, 72), fpos(ph(a), FOC), E(a['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
             else:
-                body += '<a class="mini" data-g="%s" data-art="%s" data-an="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span><b>%s</b><span>%s</span></a>' % (E(gA), _aslug(a['n']), E(a['n']), P['paper'], P['ink'], E(a['n'].upper()), E(a['n']), E(g))
-            if _i >= 8: body = body[:_b0] + body[_b0:].replace('<a class="mini"', '<a class="mini xtra"', 1)
+                body += '<a class="mini mv mvn" data-g="%s" data-art="%s" data-an="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span><span class="mv-tx"><span>%s</span></span></a>' % (E(gA), _aslug(a['n']), E(a['n']), P['paper'], P['ink'], E(a['n'].upper()), E(_bio(a['n'], y, a.get('k'))))
+            if _i >= 8: body = body[:_b0] + body[_b0:].replace('<a class="mini ', '<a class="mini xtra ', 1)
         sel = '#y%s .mini' % y
         body = '<div class="grid2 minis">%s</div>' % body + ('<button class="btn line wide evy">See everyone · %d more</button>' % (len(others) - 8) if len(others) > 8 else '')
     else:
@@ -1201,8 +1216,11 @@ def year_page(y):
                 _pi = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(_fr[0][0], 400, 70), _fr[0][1])) if _fr else ('<span class="mini-n" style="background:%s;color:%s">%s</span>' % (P['paper'], P['ink'], E(_x['n'].upper())))
                 _nb += '<a class="mini nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" href="#">%s<b>%s</b><span>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), _pi, E(_x['n']), _lab)
         h += '<section class="rest nmrest"><h2 class="h-big">Comedy, stories and family</h2><div class="grid2 minis open">%s</div></section>' % _nb
-    h += ('<section class="years"><p class="kick">See other years</p><div class="swipe yrs"><a class="yr" data-go="s1" href="#">2027</a>%s</div></section>') % ''.join(
-         ('<span class="yr off">2020–21 · no festival</span>' if x == '2019' else '') + '<a class="yr%s" data-go="y%s" href="#">%s</a>' % (' on' if x == y else '', x, x) for x in YEARS)
+    def _yi(x):   # Dec 3 (Zale): same round year icons as the Archive picker
+        _f = 'ext/covers/_j/y%s-cover.jpg' % x[2:]
+        if not os.path.exists(ROOT + _f): return '<a class="yr%s" data-go="y%s" href="#">%s</a>' % (' on' if x == y else '', x, x)
+        return '<a class="yi%s" data-go="y%s" href="#" aria-label="Pickathon %s"><img loading="lazy" alt="" src="%s"><b>%s</b></a>' % (' on' if x == y else '', x, x, img(_f, 160), x)
+    h += ('<section class="years"><p class="kick">See other years</p><div class="swipe yrs"><a class="yi" data-go="s1" href="#"><span class="yi-n">Now</span><b>2027</b></a>%s</div></section>') % ''.join(_yi(x) for x in YEARS if x != '2019' or True)
     return h
 
 YP = {y: year_page(y) for y in YEARS}
@@ -1370,6 +1388,64 @@ def _follow(name, yr, slug=''):
     elif yrs:
         h += '<dl class="fol-f"><dt>Pickathon</dt><dd>%s</dd></dl>' % yrs[0]
     return h + '</aside>'
+def _poss(name):
+    return name + ("'" if name.endswith('s') else "'s")
+def year_queue(name, yr):
+    """Dec 2 22:17 (Zale: "listen to Shakey in the 2014 playlist"): that year's songs from our own clips, this act's first, then one song
+    from each other act on the bill (bill order), up to 40. Format: url|caption;;url|caption"""
+    def kk(n):
+        n2 = _CLIPALIAS.get(n, n); return ''.join(ch for ch in _ud.normalize('NFD', n2.lower()) if ch.isalnum())
+    out, seen = [], set()
+    for u, sg in (CLIPYL.get((kk(name), str(yr))) or []):
+        if u and u not in seen: seen.add(u); out.append('%s|%s%s \u00b7 Pickathon %s' % (u, name, (' \u00b7 ' + sg) if sg and len(sg) < 60 else '', yr))
+    if not out: return ''
+    for x in d['yearBill'].get(str(yr), []):
+        n = x.get('n') or ''
+        if not n or kk(n) == kk(name): continue
+        L = CLIPYL.get((kk(n), str(yr))) or []
+        _pf = 'y' if 'youtu' in out[-1].split('|')[0] else 'v'
+        L = sorted(L, key=lambda t: 0 if (('youtu' in t[0]) == (_pf == 'y')) else 1)   # same service as the song before: no forced mute between songs
+        if L and L[0][0] not in seen:
+            u, sg = L[0]; seen.add(u); out.append('%s|%s%s \u00b7 Pickathon %s' % (u, n, (' \u00b7 ' + sg) if sg and len(sg) < 60 else '', yr))
+        if len(out) >= 40: break
+    return ';;'.join(out) if len(out) > 1 else ''
+def _visits(name, yr, slug=''):
+    """Dec 2 20:37 / 22:17 (Zale): one panel for the act's Pickathons, beside the story on desktop and under it on a phone: the round
+    year badges the Archive and the timeline use; this page's year is the call to action to explore that Pickathon; the others open
+    the act's other years; then 'Listen to <act> in the <year> playlist' from our own clips."""
+    yrs = sorted({str(y_) for y_, _ in _KIN.get(name, [])} | {str(yr)})
+    yok = bool(yr and str(yr) in YEARS)
+    def bd(y_):
+        f = 'ext/covers/_j/y%s-cover.jpg' % y_[2:]
+        im = ('<img src="%s" alt="">' % img(f, 160)) if os.path.exists(ROOT + f) else '<span class="vb-n">%s</span>' % y_[2:]
+        if y_ == str(yr):
+            if yok: return '<a class="vb on" href="#" data-go="y%s" aria-label="Explore Pickathon %s">%s<b>%s</b><small>Explore %s &rarr;</small></a>' % (y_, y_, im, y_, y_)
+            return '<span class="vb on" aria-current="page">%s<b>%s</b></span>' % (im, y_)
+        return '<a class="vb" href="#" data-art="%s" data-an="%s" data-ay="%s" aria-label="%s at Pickathon %s">%s<b>%s</b></a>' % (slug, E(name), y_, E(name), y_, im, y_)
+    one = len(yrs) == 1
+    h = '<aside class="fol vside%s"><p class="kick">%s</p><div class="vbs">%s</div>' % (' one' if one else '', E(_poss(name)) + (' Pickathon' if one else ' Pickathons'), ''.join(bd(y_) for y_ in yrs))
+    if one and yok:
+        h += '<a class="vb-x" data-go="y%s" href="#">Explore Pickathon %s <span aria-hidden="true">&rarr;</span></a>' % (yr, yr)
+    q = year_queue(name, yr)
+    if q:
+        first = q.split(';;')[0].split('|')[0]
+        h += ('<button type="button" class="vlisten" data-qt="Pickathon %s playlist \u00b7 starting with %s" data-clip="%s" data-q="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+              '<path d="M10 8v8l6-4z" fill="currentColor"/></svg><span>Listen to %s in the Pickathon %s playlist</span></button>') % (yr, E(name), _h.escape(first, quote=True), _h.escape(q, quote=True), E(name), yr)
+    return h + '</aside>'
+def _hsoc(name):
+    """the act's own links as a slim icon row on the photo; nothing when there are none"""
+    a = _ART_BY_NAME.get(_slug(name)) or {}
+    links = []
+    if a.get('sp'): links.append(('https://open.spotify.com/artist/' + a['sp'], 'Spotify'))
+    order = ['Website', 'Instagram', 'Bandcamp', 'YouTube', 'TikTok', 'SoundCloud', 'X', 'Facebook']
+    seen = set(l for _, l in links)
+    for u, l in sorted(((u, _soc_label(u)) for u in (a.get('x') or []) if u.startswith('http')), key=lambda t: order.index(t[1]) if t[1] in order else 99):
+        if l not in seen: links.append((u, l)); seen.add(l)
+    if not links: return ''
+    return '<div class="hsoc">%s</div>' % ''.join('<a href="%s" target="_blank" rel="noopener" aria-label="%s" title="%s">%s</a>' % (_h.escape(u, quote=True), E(l), E(l), _SOC_ICON.get(l, _SOC_ICON['Website'])) for u, l in links[:6])
+def _from(name):
+    a = _ART_BY_NAME.get(_slug(name)) or {}
+    return a['ol'].split(' \u00b7 ')[0] if a.get('ol') else ''
 _RFRAMES = {}
 _rfs = sorted(_gl.glob(ROOT + 'ext/reel/artist_reel_frames_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
 if _rfs:
@@ -1409,25 +1485,146 @@ def _lrepeat(r, stok):
     lt = _ltok(r['label'])
     if not lt: return False
     return len(lt & stok) / len(lt) >= 0.5
+# Dec 2 18:18-18:24 (Zale: pull it from Artist Classification's timeline; records, year-end lists, awards, charts, TV; unchecked notes
+# allowed; redo every act): career_points.py picks the points from the research store and its checked export into
+# ledger/career_points.csv. Copy Review's liner points join them; one that says the same thing in the same year is dropped.
+# Each point carries a rank so the page keeps the best few in each stretch between visits.
+def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
+_ATL = {}
+_CPF = ROOT + 'ledger/career_points.csv'
+_CPOFF = {'award_won': '-10', 'award_nom': '-10', 'list': '-12', 'after': '-10', 'award': '-10', 'chart': '-12'}
+if os.path.exists(_CPF):
+    for _r in csv.DictReader(open(_CPF, encoding='utf-8')):
+        if not _r['month']:   # a year-only fact that names its month in the text ("Dec 27-31 2019") takes that month
+            _mm = _re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(?:\d{1,2}(?:\s*[\u2013-]\s*\d{1,2})?,?\s+)?' + _r['year'] + r'\b', _r['text'])
+            if _mm: _r['month'] = str(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].index(_mm.group(1)) + 1)
+        _d = _r['year'] + ('-%02d' % int(_r['month']) if _r['month'] else '')
+        _sk = _d if _r['month'] else _r['year'] + _CPOFF.get(_r['kind'], '-06')
+        _p = [_d, _sk, _r['text'], int(_r['rank']), _r['kind']]
+        for _nm_ in set(_r['names'].split(';')):
+            if _nk(_nm_): _ATL.setdefault(_nk(_nm_), []).append(_p)
+for _k, _rows in _LINER.items():
+    for _r in _rows:
+        _r['label'] = _re.sub(r'\s*<.*$', '', _r['label']).strip(' ,;')   # web markup left in a liner label (Polaris rows) is cut
+        if _r['kind'] == 'pickathon' or not _r['label'].strip() or 'pickathon' in _r['label'].lower() or _re.search(r'[_=]', _r['label']): continue
+        _have = _ATL.setdefault(_nk(_r['act']), [])
+        _lt = _ltok(_r['label'])
+        if any(_h[0][:4] == _r['date_point'][:4] and _lt and len(_lt & _ltok(_h[2])) / len(_lt) >= 0.5 for _h in _have): continue
+        _have.append([_r['date_point'].strip(), _lkey(_r), _r['label'].strip(), 3, 'liner'])
+# Dec 2 19:06 (Zale: "do not have duplicate comments"): two lines in one year that open on the same title tell the same news; the
+# stronger one stays (charts and wins over records over notes; a tie keeps the fuller line). Zale: the timeline starts when the career
+# does, so points before the first record (or the origin line) are dropped.
+_SMALL = {'of', 'the', 'a', 'an', 'and', 'to', 'in', 'on', 'for', 'my', 'i', 'or'}
+def _lead(t):
+    t = _re.sub(r'^(Released|Debut)\s+', '', t.strip())
+    w = []
+    for x in t.split():
+        c = _re.sub(r'[^\w&\']', '', x)
+        if not c: break
+        if c[0].isupper() or (w and c.lower() in _SMALL): w.append(c.lower())
+        else: break
+        if _re.search(r'[?!:(,.]$', x): break
+    while w and w[-1] in _SMALL: w.pop()
+    if len(w) < 2 or w[0] in ('he', 'she', 'they', 'his', 'her', 'their', 'the', 'won', 'nominated', 'on', 'played', 'taped', 'headlined', 'in', 'after', 'by'): return ''
+    return ' '.join(w)
+for _k in list(_ATL):
+    _cy = min((p[0][:4] for p in _ATL[_k] if p[4] in ('album', 'origin', 'record')), default='')   # career start, before any folding
+    _seen, _out = set(), []
+    for _p in sorted(_ATL[_k], key=lambda p: (p[1], p[3])):
+        if _p[2] in _seen: continue
+        _seen.add(_p[2]); _out.append(_p)
+    _keep = []
+    for _p in sorted(_out, key=lambda p: (p[3], -len(p[2]))):
+        _l = _lead(_p[2])
+        if _l and any(_q[0][:4] == _p[0][:4] and _lead(_q[2]) == _l for _q in _keep): continue
+        _keep.append(_p)
+    # one-word titles (Fondness, Purgatory): same year, same distinctive opening word -> keep the fuller line
+    def _w1(t):
+        m = _re.match(r"^(?:Released\s+)?([A-Z][\w']{4,})", t.strip())
+        return m.group(1).lower() if m and m.group(1).lower() not in ('played', 'austin', 'nominated', 'headlined', 'released', 'their', 'after', 'taped') else ''
+    _k2 = []
+    for _p in sorted(_keep, key=lambda p: -len(p[2])):
+        _w = _w1(_p[2])
+        if _w and any(_q[0][:4] == _p[0][:4] and _w1(_q[2]) == _w for _q in _k2): continue
+        _k2.append(_p)
+    _keep = _k2
+    _keep.sort(key=lambda p: (p[1], p[3]))
+    _ATL[_k] = [p for p in _keep if not _cy or p[0][:4] >= _cy]
+print('archive timeline: %d name keys with career points' % len(_ATL))
+# Dec 2 19:12 (Zale): the growth line: line_path.py writes ledger/act_lines.json from Artist Classification's six-month class path.
+_ALN = {}
+if os.path.exists(ROOT + 'ledger/act_lines.json'):
+    for _a, _v in json.load(open(ROOT + 'ledger/act_lines.json', encoding='utf-8')).items():
+        for _nm_ in _v['names']:
+            if _nk(_nm_): _ALN[_nk(_nm_)] = _v['pts']
+print('archive timeline: %d acts with a growth line' % len(_ALN))
+# Dec 2 20:23 (Zale: start the artist page): the story's rail carries the same career data, colors and icons as the Archive timeline.
+# The story tells the career; the rail shows it: the growth line beside the paragraphs (grey before the visit, the class color after,
+# wider as the rooms grow) and up to three dated points on each side of the visit that the story doesn't already say, with the class
+# and room-size markers among them. No "Whole career" and no extra link: "Their Pickathons" already moves between visits.
+_TLC = {'n': '#6E6668', 'd': '#7FD3EA', 's': '#A9D38C', 'l': '#F2CF62'}
+_TIW = [2.5, 4.5, 7, 10, 14]
+_TIER = ['clubs', 'halls', 'theaters', 'amphitheaters', 'arenas']
+_TLW = {'d': 'Deep cut', 's': 'Discovery', 'l': 'Legend'}
+_ICO = {
+    'rec': '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.1" fill="currentColor"/></svg>',
+    'win': '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.8" fill="currentColor"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    'nom': '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    'rank': '<svg viewBox="0 0 20 20"><path d="M4 16V12M10 16V8M16 16V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+    'tv': '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}
+def _tl_km(d):
+    m = _re.match(r'^(\d{4})(?:-(\d{2}))?', d or '')
+    return (int(m.group(1)) * 12 + (int(m.group(2)) - 1 if m.group(2) else 6)) if m else 0
+def _tl_at(L, t):
+    s = None
+    for w in L:
+        if _tl_km(w[0]) <= t: s = w
+        else: break
+    return s
+def _tl_rs(L, t):
+    s = _tl_at(L, t)
+    if not s: return ' style="--rc:#5A5254;--rw:2px"'
+    w = _TIW[s[3]] if s[3] is not None and s[3] >= 0 else 2
+    return ' style="--rc:%s;--rw:%.1fpx"' % (_TLC.get(s[2], '#6E6668'), w * 0.8)
+def _tl_kind(p):
+    k, t = (p[4] if len(p) > 4 else ''), p[2]
+    if k == 'album' or t.startswith('Released '): return 'rec'
+    if k in ('fest', 'festival'): return ''
+    if k == 'award_won' or _re.search(r'^Won\b|\bwon (the )?(best|album of the year|song of the year|artist of the year|emerging|a grammy)', t, _re.I): return 'win'
+    if k == 'award_nom' or _re.search(r'^Nominated\b|\bnominat', t, _re.I): return 'nom'
+    if k in ('chart', 'list') or _re.search(r'billboard|\bno\. ?\d|#\d|riaa|gold|platinum|year-end|best albums', t, _re.I): return 'rank'
+    if k == 'tv' or _re.search(r'tiny desk|tonight show|late night|late show|colbert|fallon|conan|kimmel|saturday night live|jools|austin city limits', t, _re.I): return 'tv'
+    if k in ('record', 'origin'): return 'rec'
+    return ''
+def _tl_dfmt(d):
+    m = _re.match(r'^(\d{4})(?:-(\d{2}))?', d or '')
+    return ((_LMON[int(m.group(2)) - 1] + ' ') if m and m.group(2) else '') + (m.group(1) if m else d)
+def _tl_pli(p, L):
+    k = _tl_kind(p)
+    m = _re.match(r'^Released (.+?)(?: on (.+))?$', p[2])
+    t = ('<em>%s</em>%s' % (E(m.group(1)), ('<small> · %s</small>' % E(m.group(2))) if m.group(2) else '')) if m else E(p[2])
+    ic = ('<span class="rl-ic rl-%s" aria-hidden="true">%s</span>' % (k, _ICO[k])) if k else ''
+    return '<li class="%s"%s>%s<b>%s</b>%s</li>' % ('ic' + (' rec' if m else '') if k else '', _tl_rs(L, _tl_km(p[1])), ic, E(_tl_dfmt(p[0])), t)
+def _tl_marks(L, lo, hi, first_tier):
+    """class changes and room-size steps between two dates (months), as dated list items"""
+    out, prev, pt = [], 'n', -1
+    for w in L:
+        t = _tl_km(w[0]); tier = w[3] if w[3] is not None else -1
+        if w[2] != prev and w[2] != 'n' and lo < t <= hi: out.append((t, '<li class="mk"%s><b>%s</b><span style="color:%s">%s</span></li>' % (_tl_rs(L, t), E(_tl_dfmt(w[0])), _TLC[w[2]], _TLW[w[2]])))
+        if tier > pt and tier >= 0 and lo < t <= hi and (pt >= 0 or first_tier): out.append((t + 0.1, '<li class="mk mk-r"%s><b>%s</b><span>%s %s</span></li>' % (_tl_rs(L, t), E(_tl_dfmt(w[0])), 'Playing' if pt < 0 else 'Now playing', _TIER[tier])))
+        prev = w[2]; pt = max(pt, tier)
+    return out
 def _liner_lists(name, yr, story=''):
-    pts = sorted(_LINER.get(_slug(name), []), key=_lkey)
-    vi = next((i for i, r in enumerate(pts) if r['kind'] == 'pickathon' and r['date_point'][:4] == str(yr)), None)
-    if vi is None or len(pts) < 2: return '', ''
-    stok = _ltok(story)
-    bf, af = pts[:vi], pts[vi + 1:]
-    def _show(lst, near_end):
-        sh, k = [], 0
-        seq = list(reversed(lst)) if near_end else lst
-        for r in seq:
-            ok = k < 3 and not _lrepeat(r, stok)
-            k += ok; sh.append(not ok)
-        return list(reversed(sh)) if near_end else sh
-    hb, ha = _show(bf, True), _show(af, False)
-    # r121b (Zale Dec 2, panel 4/4 could not tell what it does): no "Whole career"; a note the story already tells is simply not printed
-    b = ''.join(_lli(r, False) for r, h in zip(bf, hb) if not h)
-    a = ''.join(_lli(r, False) for r, h in zip(af, ha) if not h)
-    more = False
-    return (('<ol class="rl">%s</ol>' % b) if b else ''), (('<ol class="rl">%s</ol>' % a) if a else '') + ('<button type="button" class="rlx">Whole career</button>' if more else '')
+    k = _nk(name); P = _ATL.get(k) or []; L = _ALN.get(k) or []
+    fv = _tl_km('%s-08' % yr); stok = _ltok(story)
+    new = [p for p in P if not _lrepeat({'kind': 'x', 'label': p[2]}, stok)]
+    bf = sorted(sorted([p for p in new if _tl_km(p[1]) < fv], key=lambda p: (p[3], -_tl_km(p[1])))[:3], key=lambda p: _tl_km(p[1]))
+    af = sorted(sorted([p for p in new if _tl_km(p[1]) > fv], key=lambda p: (p[3], _tl_km(p[1])))[:3], key=lambda p: _tl_km(p[1]))
+    bi = [(_tl_km(p[1]), _tl_pli(p, L)) for p in bf] + _tl_marks(L, 0, fv - 1, True)
+    ai = [(_tl_km(p[1]), _tl_pli(p, L)) for p in af] + _tl_marks(L, fv - 1, 10 ** 6, False)
+    b = ''.join(h for t, h in sorted(bi, key=lambda x: x[0]))
+    a = ''.join(h for t, h in sorted(ai, key=lambda x: x[0]))
+    return (('<ol class="rl">%s</ol>' % b) if b else ''), (('<ol class="rl">%s</ol>' % a) if a else '')
 def _timeline(story, yr, sets, name=''):
     """r88 (Zale, Nov 24 07:46): the story runs down a thin line; where it reaches Pickathon a gold marker holds that year's sets as
     one-line chips, so before comes before and after comes after."""
@@ -1446,18 +1643,25 @@ def _timeline(story, yr, sets, name=''):
     node = '<div class="tl-pk"><span class="tl-dot" aria-hidden="true"></span><p class="tl-y">Pickathon %s</p>%s</div>' % (
         yr, ('<ul class="tl-s">%s</ul>' % ''.join(chips)) if chips else '')
     _lb, _la = _liner_lists(name, yr, story) if name else ('', '')
+    _L = _ALN.get(_nk(name)) or [] if name else []
+    _fv = _tl_km('%s-08' % yr)
+    _sb, _sv, _sa = _tl_rs(_L, _fv - 1), _tl_rs(_L, _fv), _tl_rs(_L, _fv + 1)
+    node = node.replace('<div class="tl-pk">', '<div class="tl-pk"%s>' % _sv, 1)
     out, placed = [], False
     for p in paras:
         ss = _sents(p)
         if not placed:
             for i, s in enumerate(ss):
                 if 'Pickathon' in s:
-                    before, after = ' '.join(ss[:i + 1]), ' '.join(ss[i + 1:])
-                    out.append('<p class="body">%s</p>' % E(before)); out.append(_lb); out.append(node)
-                    if after: out.append('<p class="body">%s</p>' % E(after))
+                    # Dec 2 20:37 (Zale: fix the order editorially): the earlier dated points come before the sentence that brings
+                    # them to Pickathon, then the visit, then that sentence and the rest
+                    before, after = ' '.join(ss[:i]), ' '.join(ss[i:])
+                    if before: out.append('<p class="body"%s>%s</p>' % (_sb, E(before)))
+                    out.append(_lb); out.append(node)
+                    if after: out.append('<p class="body"%s>%s</p>' % (_sa, E(after)))
                     placed = True; break
             if placed: continue
-        out.append('<p class="body">%s</p>' % E(p))
+        out.append('<p class="body"%s>%s</p>' % (_sa if placed else _sb, E(p)))
     if not placed:
         out.insert(1 if out else 0, node); out.insert(1 if len(out) > 1 else 0, _lb)
     out.append(_la)
@@ -1562,8 +1766,8 @@ def art_page(slug, ap, pid=None):
           ' areel' if _segs else '', (' data-slides="%s"' % html.escape(json.dumps(_sl), quote=True)) if _segs else '',
           img(_fr[0][0], 780) if _fr else img(ap['hero'], 780), _fr[0][1] if _fr else ap.get('hpos', '50% 40%'),
           ('<div class="segs">%s</div>' % _segs) if _segs else '', _ring, yr, star(name, yr),
-          k, KLAB.get(k, ''), ('<span class="g">%s</span>' % E(gp_n(name, GSHORT.get(g, g)))) if (gp_n(name) or g) else '', E(name),
-          ('<p class="hero-sub">%s</p>' % E(_line)) if _line else '')
+          k, KLAB.get(k, ''), (('<span class="g">%s</span>' % E(gp_n(name, GSHORT.get(g, g)))) if (gp_n(name) or g) else '') + (('<span class="g hfrom">%s</span>' % E(_from(name))) if _from(name) else ''), E(name),
+          (('<p class="hero-sub">%s</p>' % E(_line)) if _line else '') + _hsoc(name))
     # r73 (Zale, Nov 22 21:56): the same year strip turned upside down closes the bottom of the photo
     h += '<div class="hzn-foot" aria-hidden="true"></div>' if _hz else '<div class="acrown afoot" aria-hidden="true">%s</div>' % (seam(yr, _P2) if yr != '2027' else generic_seam('2027', P27))
     # r74 (Zale, Nov 22 22:03; picked "go to that year's page"): a small year block under the reel ties the act to its Pickathon:
@@ -1581,15 +1785,15 @@ def art_page(slug, ap, pid=None):
     story = [] if _st else [s for s in (ap.get('story') or []) if s.get('t')]
     if _st:
         h += '<section class="liner one tl"><div class="tl-main"><p class="kick">Liner notes</p>%s</div>%s</section>' % (
-            _timeline(_st['story'], yr, _st.get('sets') or '', name), _follow(name, yr, slug))
+            _timeline(_st['story'], yr, _st.get('sets') or '', name), _visits(name, yr, slug))
     if story:
         h += '<section class="liner"><p class="kick">Liner notes</p><p class="lead">%s</p>' % E(story[0]['t'])
         for s in story[1:]:
             if s.get('h'): h += '<h3>%s</h3>' % E(s['h'])
             h += '<p class="body">%s</p>' % E(s['t'])
         h += '</section>'
-    if yr and str(yr) in YEARS:   # Dec 2 (Zale): one way on to the visit's own year, wherever the visitor came from
-        h += '<div class="xyr"><a class="xyr-b" data-go="y%s" href="#">Explore %s <span aria-hidden="true">&rarr;</span></a></div>' % (yr, yr)
+    if yr and not _st:   # Dec 2 20:37 (Zale): the band of their Pickathons (inside the story column when there is a story)
+        h += _visits(name, yr, slug)
     gal = ap.get('gal') or []
     if gal:
         h += '<section class="shelf photos"><div class="sh-h"><div><p class="kick">Photos</p><h2>Pickathon %s</h2></div></div><div class="swipe">' % yr
@@ -1892,75 +2096,6 @@ for _L in list(_ARC['rows'].values()) + [g['items'] for g in _ARC['other']]:
     for _c in _L: _c['ys'] = _NY.get(_c['a']) or _NY.get(_ALIAS.get(_c['a'], '')) or [_c['y']]
 # Dec 2 (Zale): a searched act opens as a timeline: its Pickathon visits as big cards on the rail, the career points from Copy Review's
 # liner timeline between them. Loaded only when someone picks an act (lx/arc_tl.json), so the Archive itself stays light.
-# Dec 2 18:18-18:24 (Zale: pull it from Artist Classification's timeline; records, year-end lists, awards, charts, TV; unchecked notes
-# allowed; redo every act): career_points.py picks the points from the research store and its checked export into
-# ledger/career_points.csv. Copy Review's liner points join them; one that says the same thing in the same year is dropped.
-# Each point carries a rank so the page keeps the best few in each stretch between visits.
-def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
-_ATL = {}
-_CPF = ROOT + 'ledger/career_points.csv'
-_CPOFF = {'award_won': '-10', 'award_nom': '-10', 'list': '-12', 'after': '-10', 'award': '-10', 'chart': '-12'}
-if os.path.exists(_CPF):
-    for _r in csv.DictReader(open(_CPF, encoding='utf-8')):
-        _d = _r['year'] + ('-%02d' % int(_r['month']) if _r['month'] else '')
-        _sk = _d if _r['month'] else _r['year'] + _CPOFF.get(_r['kind'], '-06')
-        _p = [_d, _sk, _r['text'], int(_r['rank']), _r['kind']]
-        for _nm_ in set(_r['names'].split(';')):
-            if _nk(_nm_): _ATL.setdefault(_nk(_nm_), []).append(_p)
-for _k, _rows in _LINER.items():
-    for _r in _rows:
-        if _r['kind'] == 'pickathon' or not _r['label'].strip() or 'pickathon' in _r['label'].lower(): continue
-        _have = _ATL.setdefault(_nk(_r['act']), [])
-        _lt = _ltok(_r['label'])
-        if any(_h[0][:4] == _r['date_point'][:4] and _lt and len(_lt & _ltok(_h[2])) / len(_lt) >= 0.5 for _h in _have): continue
-        _have.append([_r['date_point'].strip(), _lkey(_r), _r['label'].strip(), 3, 'liner'])
-# Dec 2 19:06 (Zale: "do not have duplicate comments"): two lines in one year that open on the same title tell the same news; the
-# stronger one stays (charts and wins over records over notes; a tie keeps the fuller line). Zale: the timeline starts when the career
-# does, so points before the first record (or the origin line) are dropped.
-_SMALL = {'of', 'the', 'a', 'an', 'and', 'to', 'in', 'on', 'for', 'my', 'i', 'or'}
-def _lead(t):
-    t = _re.sub(r'^(Released|Debut)\s+', '', t.strip())
-    w = []
-    for x in t.split():
-        c = _re.sub(r'[^\w&\']', '', x)
-        if not c: break
-        if c[0].isupper() or (w and c.lower() in _SMALL): w.append(c.lower())
-        else: break
-        if _re.search(r'[?!:(,.]$', x): break
-    while w and w[-1] in _SMALL: w.pop()
-    if len(w) < 2 or w[0] in ('he', 'she', 'they', 'his', 'her', 'their', 'the', 'won', 'nominated', 'on', 'played', 'taped', 'headlined', 'in', 'after', 'by'): return ''
-    return ' '.join(w)
-for _k in list(_ATL):
-    _cy = min((p[0][:4] for p in _ATL[_k] if p[4] in ('album', 'origin', 'record')), default='')   # career start, before any folding
-    _seen, _out = set(), []
-    for _p in sorted(_ATL[_k], key=lambda p: (p[1], p[3])):
-        if _p[2] in _seen: continue
-        _seen.add(_p[2]); _out.append(_p)
-    _keep = []
-    for _p in sorted(_out, key=lambda p: (p[3], -len(p[2]))):
-        _l = _lead(_p[2])
-        if _l and any(_q[0][:4] == _p[0][:4] and _lead(_q[2]) == _l for _q in _keep): continue
-        _keep.append(_p)
-    # one-word titles (Fondness, Purgatory): same year, same distinctive opening word -> keep the fuller line
-    def _w1(t):
-        m = _re.match(r"^(?:Released\s+)?([A-Z][\w']{4,})", t.strip())
-        return m.group(1).lower() if m and m.group(1).lower() not in ('played', 'austin', 'nominated', 'headlined', 'released', 'their', 'after', 'taped') else ''
-    _k2 = []
-    for _p in sorted(_keep, key=lambda p: -len(p[2])):
-        _w = _w1(_p[2])
-        if _w and any(_q[0][:4] == _p[0][:4] and _w1(_q[2]) == _w for _q in _k2): continue
-        _k2.append(_p)
-    _keep = _k2
-    _keep.sort(key=lambda p: (p[1], p[3]))
-    _ATL[_k] = [p for p in _keep if not _cy or p[0][:4] >= _cy]
-print('archive timeline: %d name keys with career points' % len(_ATL))
-# Dec 2 19:12 (Zale): the growth line: line_path.py writes ledger/act_lines.json from Artist Classification's six-month class path.
-_ALN = {}
-if os.path.exists(ROOT + 'ledger/act_lines.json'):
-    for _a, _v in json.load(open(ROOT + 'ledger/act_lines.json', encoding='utf-8')).items():
-        for _nm_ in _v['names']:
-            if _nk(_nm_): _ALN[_nk(_nm_)] = _v['pts']
-print('archive timeline: %d acts with a growth line' % len(_ALN))
 json.dump({'p': _ATL, 'l': _ALN}, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 _ARC['visits'] = {}
 _BYN = {}
@@ -2009,7 +2144,7 @@ print('archive series:', [(s_['title'], len(s_['items'])) for s_ in _ARC['series
 json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))   # Dec 2: loaded only when the Series tab opens
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
-             '<input type="search" placeholder="Search for a band" aria-label="Search the Archive for a band" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
+             '<input type="search" placeholder="Search a band or a year" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
              '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-tabs" role="tablist"><button type="button" role="tab" data-tab="acts" aria-selected="true">Acts</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))

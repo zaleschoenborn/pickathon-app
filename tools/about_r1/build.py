@@ -42,3 +42,11 @@ s = put(s, 'script', 'pk-about1-data', 'window.__pkAboutStory = ' + json.dumps(s
 s = put(s, 'script', 'pk-about1', rd('ab.js'))
 open(IDX, 'w', encoding='utf-8').write(s)
 print('index.html', len(s))
+# Dec 2 (Zale, row design_trip_info-17): the page reads data.json aboutStory first. about_story.json stays the one file to edit;
+# each build copies it into data.json (key aboutStory) so the served data and the fallback never differ. data.json round-trips byte for byte.
+DJ = os.path.join(os.path.dirname(IDX), 'data.json')
+raw = open(DJ, encoding='utf-8').read(); dd = json.loads(raw)
+if dd.get('aboutStory') != story:
+    dd['aboutStory'] = story
+    open(DJ, 'w', encoding='utf-8').write(json.dumps(dd, ensure_ascii=False, separators=(',', ':')))
+    print('data.json aboutStory updated')

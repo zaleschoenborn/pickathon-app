@@ -227,7 +227,7 @@ def main():
     for p in out:   # a clause about Pickathon goes (the visit card already says it); a line that is only about Pickathon goes too
         p['text'] = re.sub(r',?\s*[^,.;]*\bPickathon\b[^,.;]*(?=[.;]|$)', '', p['text']).strip(' ,;')
         if p['text'] and not p['text'].endswith(('.', '!', '?')) and p['kind'] in ('after', 'before', 'record', 'turn', 'origin', 'award', 'press'): p['text'] += '.'
-    out = [p for p in out if (len(p['text']) >= 18 or p['kind'] == 'tv') and 'pickathon' not in p['text'].lower()]
+    out = [p for p in out if not re.search(r'[_=]|\b(TODO|tbd|n/a)\b', p['text']) and (len(p['text']) >= 18 or p['kind'] == 'tv') and 'pickathon' not in p['text'].lower()]
     out.sort(key=lambda p: (p['art_id'], p['year'], p['month'] or 6, p['rank']))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='') as f:
