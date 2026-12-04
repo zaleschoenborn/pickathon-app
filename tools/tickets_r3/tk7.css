@@ -227,3 +227,16 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 .t7-sheet .body{padding-bottom:28px}
 #tk7 .t7-bar.solo .r{grid-template-columns:1fr}
 @media(min-width:1000px){#tk7 .t7-bar.solo{display:none}}
+/* Dec 4 13:10 five steps, after the live flow Zale likes: price line, result card, one upgrade */
+@media(min-width:1000px){#tk7 .t7-rail ol{grid-template-columns:repeat(5,1fr)}}
+#tk7 .t7-pl{font-size:16px;color:var(--mut);margin:14px 0 12px;line-height:1.45}
+#tk7 .t7-pl b{display:block;color:var(--c);font-weight:800;font-size:16px}
+#tk7 .t7-card{border:2px solid var(--g);border-radius:10px;padding:14px 16px;margin-top:12px;display:grid;grid-template-columns:1fr auto;column-gap:12px}
+#tk7 .t7-card small{grid-column:1/-1;font:800 13px 'Bricolage Grotesque';letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#tk7 .t7-card h3{font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-weight:400!important;font-size:26px;line-height:1.05;margin:2px 0 0}
+#tk7 .t7-card p{grid-column:1;font-size:15px;color:var(--mut);margin:4px 0 0}
+#tk7 .t7-card .pr{grid-column:2;grid-row:2/4;align-self:end;text-align:right}
+#tk7 .t7-card .pr b{display:block;font:800 24px 'Bricolage Grotesque';color:var(--g2)}#tk7 .t7-card .pr span{font-size:14px;color:var(--mut)}
+#tk7 .t7-up{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:8px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-size:15px;text-align:left}
+#tk7 .t7-up b{color:var(--g2);font-weight:800;white-space:nowrap}
+#tk7 .t7-more{font:800 15px 'Bricolage Grotesque';color:var(--g2);min-height:44px;text-align:left;border:0!important;padding:0!important;background:none!important}
