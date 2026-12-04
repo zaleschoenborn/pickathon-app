@@ -288,19 +288,19 @@
     if (i === 0) {   // Dec 3 22:27 (Zale): simpler, more graphic, and it should feel like a deal: kids free, teens half price
       return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Who’s coming?</h2><div class="pl-who">' +
         [['adult', 'Adults', '18 and up', ''], ['teen', 'Teens', '13 to 17', 'Half price'], ['kid', 'Kids', '12 and under', 'Free']].map(function (r) {
-          return '<div class="pl-who-r"><div class="pl-who-l"><p class="pl-who-t">' + r[1] + (r[3] ? ' <span class="pl-deal">' + r[3] + '</span>' : '') + '</p><p class="pl-who-a">' + r[2] + '</p></div>' +
-            '<div class="pl-cnt-s"><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':-1" aria-label="Fewer ' + r[1].toLowerCase() + '"' + (pt[r[0]] <= (r[0] === 'adult' ? 1 : 0) ? ' disabled' : '') + '>−</button><output class="pl-cnt-n pl-d" aria-live="polite">' + pt[r[0]] + '</output><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':1" aria-label="More ' + r[1].toLowerCase() + '"' + (pt[r[0]] >= 9 ? ' disabled' : '') + '>+</button></div></div>';
+          return '<div class="pl-who-r"><div class="pl-who-l"><p class="pl-who-t">' + r[1] + '</p><p class="pl-who-a">' + r[2] + (r[3] ? ' <span class="pl-deal">' + r[3] + '</span>' : '') + '</p></div>' +
+            '<div class="pl-cnt-s"><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':-1" aria-label="Fewer ' + r[1].toLowerCase() + '"' + (pt[r[0]] <= (r[0] === 'adult' ? 1 : 0) ? ' disabled' : '') + '>−</button><output class="pl-cnt-n" aria-live="polite">' + pt[r[0]] + '</output><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':1" aria-label="More ' + r[1].toLowerCase() + '"' + (pt[r[0]] >= 9 ? ' disabled' : '') + '>+</button></div></div>';
         }).join('') + '</div><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-fl="who">Next</button></div>';
     }
     if (i === 1) {
       var d1 = e.len === 'd1' && f.days && !unsure(), dd = oneDay();
-      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Which days?</h2><p class="pl-fl-x">Adults pick the pass. ' + esc(COPY.newDates) + '.</p><div class="pl-asks pl-asks1">' +
+      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Which days?</h2><p class="pl-fl-x">Adults pick the pass.</p><div class="pl-asks pl-asks1">' +
         ch('len:p4', '4 days', ['Camping included', each('p4')].filter(Boolean).join(' · '), f.days && !unsure() && e.len === 'p4') +
         ch('len:p3', '3 days', ['Camping included', each('p3')].filter(Boolean).join(' · '), f.days && !unsure() && e.len === 'p3') +
         ch('len:d2', 'Sat + Sun', ['No camping on day tickets', each('d2')].filter(Boolean).join(' · '), f.days && !unsure() && e.len === 'd2') +
         ch('len:d1', 'One day', 'No camping on day tickets. Pick the day next.', d1) +
         ch('len:unsure', 'Not sure yet', 'Keep going. See what each choice costs, then decide.', f.days && unsure()) + '</div>' +
-        ((pt.teen || pt.kid) ? '<p class="pl-group">' + (pt.teen ? '<span><b>' + (pt.teen === 1 ? 'Your teen' : 'Your ' + pt.teen + ' teens') + '</b> come all 4 days at half price' + (fee('teen') ? ', ' + fee('teen') + ' each' : '') + '.</span>' : '') + (pt.kid ? '<span><b>' + (pt.kid === 1 ? 'Your kid comes' : 'Your ' + pt.kid + ' kids come') + '</b> free, the same days as you.</span>' : '') + '</p>' : '') +
+        ((pt.teen || pt.kid) ? '<p class="pl-group">' + (pt.teen ? '<span><b>' + (pt.teen === 1 ? 'Your teen comes' : 'Your ' + pt.teen + ' teens come') + '</b> all 4 days at half price' + (fee('teen') ? ', ' + fee('teen') + ' each' : '') + '.</span>' : '') + (pt.kid ? '<span><b>' + (pt.kid === 1 ? 'Your kid comes' : 'Your ' + pt.kid + ' kids come') + '</b> free, the same days as you.</span>' : '') + '</p>' : '') +
         (P('patron') && !orderNow().real ? '<button type="button" class="pl-add' + (patronOn() ? ' on' : '') + '" data-fl="patron" aria-pressed="' + patronOn() + '"><span class="pl-add-t">' + (patronOn() ? '✓ ' : '+ ') + 'Make one a Patron pass</span><span class="pl-add-x">' + money(WF(P('patron'))) + ', any age, one per person, in place of one adult pass.</span></button>' : '') +
         (e.len === 'd1' && want.askDay ? '<h3 class="pl-kick pl-fl-sub" id="pl-fl-dq">Which day?</h3><div class="pl-chips2" role="group" aria-labelledby="pl-fl-dq">' + ['dthu', 'dfri', 'dsat', 'dsun'].map(function (d) { return '<button type="button" class="pk-sqb pl-chip' + (dd === d ? ' on' : '') + '" data-fl="day:' + d + '">' + DAY_T[d] + '</button>'; }).join('') + '</div>' : '');
     }
