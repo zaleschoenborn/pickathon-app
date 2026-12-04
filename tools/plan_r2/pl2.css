@@ -467,3 +467,19 @@ html body #root#root#root#root#root#root .pl2 .pl-like-b .pl-like-x{font-family:
 .pl2 .pl-know ul{list-style:none!important;margin:0!important;padding:0!important;display:flex!important;flex-wrap:wrap!important;gap:0 22px!important}
 .pl2 .pl-flow .pl-plan-b{margin-top:22px!important}
 html body #root#root#root#root#root#root .pl2 .pl-know .pl-tlink{font-family:var(--text)!important;font-size:1rem!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;min-height:44px!important}
+/* Dec 3 22:11 (Zale): each choice shows its price; a tap shows how it works and the running total, so people can compare before Next */
+html body #root#root#root#root#root#root .pl2 .pl-ask-c .pl-ask-p{font-family:var(--text)!important;font-weight:700!important;font-size:.9375rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--gold)!important}
+html body #root#root#root#root#root#root .pl2 .pl-ask-c.mine{border-color:var(--gold)!important;background:#3d3530!important}
+.pl2 .pl-how{margin-top:16px!important;padding:16px!important;border-radius:10px!important;background:#383234!important;border-left:3px solid var(--gold)!important}
+.pl2 .pl-how .pl-num-steps{margin-top:10px!important}
+.pl2 .pl-how-t{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;margin:16px 0 0!important;padding-top:12px!important;border-top:1px solid var(--line)!important}
+html body #root .pl2 .pl-how-t span{font-size:.9375rem!important;color:var(--cream-dim)!important}
+html body #root .pl2 .pl-how-t b{font-size:1.5rem!important}
+html body #root .pl2 .pl-how-x{font-size:.8125rem!important;color:var(--cream-dim)!important;margin:8px 0 0!important}
+.pl2 .pl-adds{margin-top:22px!important;padding:16px!important;border-radius:10px!important;border:1px dashed var(--line-strong)!important}
+html body #root#root#root#root#root#root .pl2 .pl-add{display:flex!important;flex-direction:column!important;gap:4px!important;width:100%!important;text-align:left!important;margin:10px 0 0!important;padding:12px 14px!important;border-radius:10px!important;border:1.5px solid var(--line-strong)!important;background:#383234!important;color:var(--cream)!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer!important}
+html body #root#root#root#root#root#root .pl2 .pl-add.on{border-color:var(--gold)!important}
+html body #root#root#root#root#root#root .pl2 .pl-add .pl-add-t{font-family:var(--text)!important;font-weight:800!important;font-size:1rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream)!important}
+html body #root#root#root#root#root#root .pl2 .pl-add .pl-add-x{font-family:var(--text)!important;font-weight:400!important;font-size:.875rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream-dim)!important}
+html body #root .pl2 .pl-add-n{margin:12px 0 0!important;font-size:.9375rem!important;line-height:1.45!important;color:var(--cream-dim)!important}
+html body #root .pl2 .pl-add-n b{color:var(--cream)!important}

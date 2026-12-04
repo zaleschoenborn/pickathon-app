@@ -45,10 +45,12 @@ let fails = 0; const bad = (m) => { fails++; console.log('  FAIL ' + m); };
   let [c, p, r] = await state('looking'); let f = await fl(p); console.log('  flow', JSON.stringify(f));
   if (!/coming/i.test(f.q) || f.know !== 4) bad('looking: the flow opens on Who is coming, with four Know the drill links');
   await p.click('.pl2 [data-fl="who"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="len:p3"]'); await p.waitForTimeout(300);
-  await p.click('.pl2 [data-fl="sleep:tent"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="go:bike"]'); await p.waitForTimeout(400);
+  await p.click('.pl2 [data-fl="sleep:tent"]'); await p.waitForTimeout(300); if (!(await p.$('.pl2 .pl-how'))) bad('stay: a tap should show how it works before Next'); await p.click('.pl2 [data-fl="next2"]'); await p.waitForTimeout(300);
+  await p.click('.pl2 [data-fl="go:bike"]'); await p.waitForTimeout(300); const pr = await p.evaluate(() => [...document.querySelectorAll('.pl2 .pl-ask-p')].map((e) => e.textContent)); console.log('  get-here prices', JSON.stringify(pr)); if (pr.length !== 4) bad('get here: every choice shows its price');
+  await p.click('.pl2 [data-fl="go:drive"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="go:bike"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="next3"]'); await p.waitForTimeout(400);
   f = await fl(p); console.log('  plan', JSON.stringify(f)); if (!/your plan/i.test(f.q) || f.undef) bad('looking: four answers end on Your plan, nothing undefined');
   await p.click('.pl2 [data-fl="to:1"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="len:d1"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="day:dsat"]'); await p.waitForTimeout(300);
-  f = await fl(p); if (!/get here/i.test(f.q)) bad('one day: no camping, so the flow skips to How will you get here'); await p.click('.pl2 [data-fl="go:drive"]'); await p.waitForTimeout(300); f = await fl(p); if (f.undef) bad('one day plan shows undefined');
+  f = await fl(p); if (!/get here/i.test(f.q)) bad('one day: no camping, so the flow skips to How will you get here'); await p.click('.pl2 [data-fl="go:drive"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="next3"]'); await p.waitForTimeout(300); f = await fl(p); if (f.undef) bad('one day plan shows undefined');
   // the door pages still chain, and now skip the question the flow answered
   const mark = () => p.evaluate(() => { const m = document.querySelector('.pl2 .pl-h1'), n = document.querySelector('.pl2 .pl-nx'); return (m ? m.textContent : '-') + ' -> ' + (n ? n.textContent.trim() : '-'); });
   await p.click('.pl2 .pl-know [data-go="step:arrive"]'); await p.waitForTimeout(1000);

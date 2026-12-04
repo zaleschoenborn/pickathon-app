@@ -242,7 +242,9 @@
   /* ---------- Dec 3 21:49 (Zale): Plan your trip is a question flow, like Tickets. Who is coming, which days, how you will stay
      (this sets up everything after it), how you will get here with your gear, then Your plan: what it costs, getting in and out,
      what it's like. Answers live in "pk27plan" (want + party + flow) and seed the planOnly order, so Tickets opens on the same picks. ---------- */
-  var fstep = -1;
+  var fstep = -1, fpick2 = false, fpick3 = false;
+  function picked2(e, v) { var f = flowDone(); return (fpick2 || f.stay) && e.sleep === v; }
+  function picked3(e, v) { var f = flowDone(); return (fpick3 || f.go) && e.go === v; }
   var DAY_T = { dthu: 'Thursday', dfri: 'Friday', dsat: 'Saturday', dsun: 'Sunday' };
   function party() { var on = orderNow(); if (on.real) return { adult: on.o.adult, teen: on.o.teen, kid: on.o.kid }; var p = (lsGet(LSP) || {}).party || {}; return { adult: p.adult == null ? 2 : p.adult, teen: p.teen || 0, kid: p.kid || 0 }; }
   function flowDone() { var f = (lsGet(LSP) || {}).flow || {}; return f; }
@@ -262,7 +264,19 @@
   function planReady() { var f = flowDone(); return orderNow().real || sharedVisit || (f.who && f.days && (f.stay || !effective().camp) && (f.go || effective().veh)); }
   function firstOpen() { var f = flowDone(), e = effective(); if (!f.who) return 0; if (!f.days) return 1; if (e.camp && !f.stay) return 2; if (!e.veh && !f.go) return 3; return 4; }
   function each(id) { var v = P(id); return v ? money(WF(v)) + ' each' : ''; }
-  function ch(fl, t, x, on, dis) { return '<button type="button" class="pl-ask-c' + (on ? ' mine' : '') + '" data-fl="' + fl + '"' + (dis ? ' disabled aria-disabled="true"' : '') + '><span class="pl-ask-t">' + esc(t) + '</span><span class="pl-ask-s">' + esc(x) + '</span>' + (on ? '<span class="pl-ask-m">Your pick</span>' : '') + '</button>'; }
+  function ch(fl, t, x, on, dis, pr) { return '<button type="button" class="pl-ask-c' + (on ? ' mine' : '') + '" data-fl="' + fl + '"' + (dis ? ' disabled aria-disabled="true"' : '') + (on ? ' aria-pressed="true"' : '') + '><span class="pl-ask-t">' + esc(t) + '</span>' + (pr ? '<span class="pl-ask-p">' + esc(pr) + '</span>' : '') + '<span class="pl-ask-s">' + esc(x) + '</span>' + (on ? '<span class="pl-ask-m">Your pick</span>' : '') + '</button>'; }
+  function fee(id, q, unit) { var v = P(id); return v ? money(WF(v) * (q || 1)) + (unit || '') : ''; }
+  function parkPrice(e) { var d = oneDay(); if (e.camp) return fee('wpark', 1, ' for the weekend, a car'); if (e.len === 'd2') { var a = P('psat') + P('psun'); return a ? money(WF(P('psat')) + WF(P('psun'))) + ' for both days, a car' : ''; } return d ? fee(PARK[d], 1, ' for the day, a car') : ''; }
+  function goPrice(g, e, pt) { if (g === 'drive') return parkPrice(e); if (g === 'shuttle') { var n = pt.adult + pt.teen; return fee('shuttle', n, n > 1 ? ' for ' + n + ' riders' : ' a rider'); } return g === 'bike' ? 'Free Bicycle Pass' : 'No pass needed'; }
+  function stayPrice(v) { if (v === 'tent') return 'Included with your pass'; if (v === 'none') return 'No camping pass'; return fee(v === 'car' ? 'wcar' : 'wrv', 1, ' a vehicle'); }
+  function runTotal() { var on = orderNow(), t = totals(on.real ? on.o : cleanO(on.raw)); return t.total ? money(t.total) : ''; }
+  function howBox(title, steps, next) {   // what the tapped choice means, with the running total, before moving on
+    var tt = runTotal();
+    return '<section class="pl-how" aria-live="polite"><h3 class="pl-kick">' + esc(title) + '</h3><ol class="pl-num-steps">' + steps.map(function (s2, i) { return '<li><span class="pl-ring pl-d">' + (i + 1) + '</span><div><p class="pl-st-t">' + esc(s2[0]) + '</p><p class="pl-st-x">' + esc(s2[1]) + '</p></div></li>'; }).join('') + '</ol>' +
+      (tt ? '<p class="pl-how-t"><span>Your total with this</span><b class="pl-d">' + tt + '</b></p>' : '') +
+      '<div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-fl="' + next + '">Next</button></div><p class="pl-how-x">Tap another choice to compare.</p></section>';
+  }
+
   function flowTop(i) {
     return '<div class="pl-fl-top">' + (i > 0 ? '<button type="button" class="pl-tlink" data-fl="to:' + (i === 3 && effective().len !== 'p4' && effective().len !== 'p3' ? 1 : i - 1) + '">‹ Back</button>' : '<span></span>') + '<span class="pl-fl-n">' + (i + 1) + ' of 4</span></div>' +
       '<div class="pl-fl-bar" aria-hidden="true">' + [0, 1, 2, 3].map(function (k) { return '<i' + (k <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
@@ -271,7 +285,7 @@
     var e = effective(), pt = party(), f = flowDone(), h = flowTop(i);
     if (i === 0) {
       return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Who’s coming?</h2><p class="pl-fl-x">This sets your passes, and what the weekend looks like.</p>' +
-        [['adult', 'Adults', '18 and up'], ['teen', 'Teens', '13 to 17, half the 4-Day price'], ['kid', 'Kids', '12 and under, free with an adult']].map(function (r) {
+        [['adult', 'Adults', ['18 and up', fee('p3') ? '3-Day ' + fee('p3') : '', fee('p4') ? '4-Day ' + fee('p4') : ''].filter(Boolean).join(' · ')], ['teen', 'Teens', '13 to 17' + (fee('teen') ? ' · ' + fee('teen') + ', half the 4-Day' : ', half the 4-Day')], ['kid', 'Kids', '12 and under · Free with an adult']].map(function (r) {
           return '<div class="pl-cnt"><div><p class="pl-cnt-t">' + r[1] + '</p><p class="pl-cnt-x">' + r[2] + '</p></div><div class="pl-cnt-s"><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':-1" aria-label="Fewer ' + r[1].toLowerCase() + '"' + (pt[r[0]] <= (r[0] === 'adult' ? 1 : 0) ? ' disabled' : '') + '>−</button><output class="pl-cnt-n" aria-live="polite">' + pt[r[0]] + '</output><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':1" aria-label="More ' + r[1].toLowerCase() + '"' + (pt[r[0]] >= 9 ? ' disabled' : '') + '>+</button></div></div>';
         }).join('') + '<div class="pl-buy">' + '<button type="button" class="pk-cta pri pl-btn" data-fl="who">Next</button></div>';
     }
@@ -286,17 +300,19 @@
     }
     if (i === 2) {
       return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">How will you stay?</h2><p class="pl-fl-x">This sets up everything after it.</p><div class="pl-asks pl-asks1">' +
-        ch('sleep:tent', 'Tent in the woods', 'Included with your pass. Lush, Wild or Quiet Camp.', f.stay && e.sleep === 'tent') +
-        ch('sleep:car', 'Car camping', 'Sleep by your car at Willow or South Camp. A Vehicle Camping Pass.', f.stay && e.sleep === 'car') +
-        ch('sleep:rv', 'Van or RV', 'Willow or South Camp, power as an add-on. A Vehicle Camping Pass.', f.stay && e.sleep === 'rv') +
-        ch('sleep:none', 'Off site', 'Home or a hotel nearby. Come in each day.', f.stay && e.sleep === 'none') + '</div>';
+        ch('sleep:tent', 'Tent in the woods', 'Lush, Wild or Quiet Camp.', picked2(e, 'tent'), false, stayPrice('tent')) +
+        ch('sleep:car', 'Car camping', 'Sleep by your car at Willow or South Camp.', picked2(e, 'car'), false, stayPrice('car')) +
+        ch('sleep:rv', 'Van or RV', 'Willow or South Camp, power as an add-on.', picked2(e, 'rv'), false, stayPrice('rv')) +
+        ch('sleep:none', 'Off site', 'Home or a hotel nearby. Come in each day.', picked2(e, 'none'), false, stayPrice('none')) + '</div>' +
+        (fpick2 || f.stay ? howBox({ tent: 'How tent camping works', car: 'How car camping works', rv: 'How van and RV camping works', none: 'How staying off site works' }[e.sleep], PAGES.sleep.steps({ tent: 'woods', car: 'vehicle', rv: 'vehicle', none: 'hotel' }[e.sleep], e.camp, e.go), 'next2') : '');
     }
     var camp = e.camp;
     return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">How will you get here?</h2><p class="pl-fl-x">' + (camp ? 'Every way in has a way for your gear.' : 'Come and go each day.') + '</p><div class="pl-asks pl-asks1">' +
-      ch('go:drive', 'Drive and park', camp ? 'Any vehicle, oversize too. Park for the weekend, ride the free shuttle in, and drop your gear: we take it into the woods.' : 'Park at the Welcome Lot and ride the free shuttle to the gate.', f.go && e.go === 'drive') +
-      ch('go:drop', 'Rideshare to the Farmhouse', camp ? 'The hub for buses, rideshare and the gear shuttle. Drop your camp gear right there.' : 'The hub for buses and rideshare, about 25 minutes from Portland.', f.go && e.go === 'drop') +
-      ch('go:bike', 'Bike in', camp ? 'Group rides from a couple of spots in Portland haul your gear. Park your bike at the front.' : 'A free Bicycle Pass. Park your bike at the front.', f.go && e.go === 'bike') +
-      ch('go:shuttle', 'MAX and the shuttle', camp ? 'From Lents Town Center. Your gear rides the bus with you.' : 'From Lents Town Center, with a Shuttle Pass.', f.go && e.go === 'shuttle') + '</div>';
+      ch('go:drive', 'Drive and park', camp ? 'Any vehicle, oversize too. Weekend parking lets you come and go each night. Free shuttle in; drop your gear and we take it into the woods.' : 'Park at the Welcome Lot and ride the free shuttle to the gate.', picked3(e, 'drive'), false, goPrice('drive', e, pt)) +
+      ch('go:drop', 'Rideshare to the Farmhouse', camp ? 'The hub for buses, rideshare and the gear shuttle. Drop your camp gear right there.' : 'The hub for buses and rideshare, about 25 minutes from Portland.', picked3(e, 'drop'), false, goPrice('drop', e, pt)) +
+      ch('go:bike', 'Bike in', camp ? 'Group rides from a couple of spots in Portland haul your gear. Park your bike at the front.' : 'A free Bicycle Pass. Park your bike at the front.', picked3(e, 'bike'), false, goPrice('bike', e, pt)) +
+      ch('go:shuttle', 'MAX and the shuttle', camp ? 'From Lents Town Center. Your gear rides the bus with you.' : 'From Lents Town Center, with a Shuttle Pass.', picked3(e, 'shuttle'), false, goPrice('shuttle', e, pt)) + '</div>' +
+      (fpick3 || f.go ? howBox({ drive: 'How driving works', drop: 'How rideshare works', bike: 'How biking in works', shuttle: 'How MAX and the shuttle work' }[e.go], inOut(e), 'next3') : '');
   }
   function inOut(e) {
     var c = e.camp && !e.veh, L = [];
@@ -332,6 +348,9 @@
       '<ul class="pl-sum">' + row('Coming', who, 0) + row('Days', days, 1) + (e.camp ? row('Staying', stay, 2) : '') + row('Getting here', go, e.veh ? 2 : 3) + '</ul>' +
       (t.total ? '<section class="pl-cost" aria-label="What it costs"><p class="pl-kick">' + (on.real ? 'Your order' : 'What it costs today') + '</p><p class="pl-d pl-cost-n">' + money(t.total) + '</p><p class="pl-cost-x">Today’s prices with the 5% fee, by the same rule as Tickets' + (pt.kid ? '. Kids are free' : '') + '.</p></section>' : '') +
       '<div class="pl-buy">' + (w === 'has' ? btn('Your tickets', 'route:mine') : btn(on.real ? 'Finish on Tickets' : 'Get these passes', 'route:tickets')) + '</div>' +
+      (on.real ? '' : '<section class="pl-adds" aria-labelledby="pl-adds-h"><h3 class="pl-kick" id="pl-adds-h">Add-ons: buy before you come</h3>' +
+        (e.len === 'p4' && P('early') ? '<button type="button" class="pl-add' + (o.wed ? ' on' : '') + '" data-fl="wed" aria-pressed="' + !!o.wed + '"><span class="pl-add-t">' + (o.wed ? '✓ ' : '+ ') + 'Wednesday early arrival</span><span class="pl-add-x">' + money(WF(P('early'))) + ' each. Gates open Wed, Aug 4: first pick of camp sites.</span></button>' : '') +
+        '<p class="pl-add-n"><b>Most Curation dinners sell out well ahead of time.</b> Chef and artist dinners, each with its own ticket: add them on Tickets with your passes.</p></section>') +
       '<h3 class="pl-kick pl-fl-sub">Getting in and out</h3><ol class="pl-num-steps">' + steps.map(function (s2, i) { return '<li><span class="pl-ring pl-d">' + (i + 1) + '</span><div><p class="pl-st-t">' + esc(s2[0]) + '</p><p class="pl-st-x">' + esc(s2[1]) + '</p></div></li>'; }).join('') + '</ol>' +
       '<p class="pl-tixln">' + lnk('Gate hours and every detail →', 'step:arrive') + '</p>' +
       '<h3 class="pl-kick pl-fl-sub">What it’s like</h3><ul class="pl-like">' + like.map(function (l) { return '<li>' + (l[2] ? '<button type="button" class="pl-like-b" data-go="' + l[2] + '">' : '<div class="pl-like-b">') + '<span class="pl-like-t">' + esc(l[0]) + (l[2] ? ' →' : '') + '</span><span class="pl-like-x">' + esc(l[1]) + '</span>' + (l[2] ? '</button>' : '</div>') + '</li>'; }).join('') + '</ul>' +
@@ -344,12 +363,16 @@
     else if (k === 'restart') { var p0 = lsGet(LSP) || {}; p0.flow = {}; lsSet(LSP, p0); sharedVisit = false; fstep = 0; }
     else if (k === 'cnt') { var pt = party(); pt[v] = Math.max(v === 'adult' ? 1 : 0, Math.min(9, pt[v] + (+sp[2]))); var p1 = lsGet(LSP) || {}; p1.party = pt; lsSet(LSP, p1); saveFlow('', {}); }
     else if (k === 'who') { saveFlow('who'); fstep = 1; }
+    else if (k === 'wed') { var ow = orderNow(); if (!ow.real) { var rw = cleanO(ow.raw); rw.wed = !rw.wed; rw.planOnly = true; lsSet(LS, rw); try { window.dispatchEvent(new StorageEvent('storage', { key: LS })); } catch (x) {} } }
     else if (k === 'len') { want.len = v; want.askDay = v === 'd1'; if (v === 'd1') { saveFlow('', {}); } else { saveFlow('days'); e = effective(); fstep = e.camp ? 2 : 3; } }
     else if (k === 'day') { want.askDay = false; saveFlow('days', { day: v }); fstep = 3; }
-    else if (k === 'sleep') { want.sleep = v; saveFlow('stay'); e = effective(); fstep = e.veh ? 4 : 3; if (e.veh) saveFlow('go'); }
-    else if (k === 'go') { want.go = v; saveFlow('go'); fstep = 4; }
+    else if (k === 'sleep') { want.sleep = v; fpick2 = true; saveFlow(''); }
+    else if (k === 'next2') { saveFlow('stay'); e = effective(); fstep = e.veh ? 4 : 3; if (e.veh) saveFlow('go'); }
+    else if (k === 'go') { want.go = v; fpick3 = true; saveFlow(''); }
+    else if (k === 'next3') { saveFlow('go'); fstep = 4; }
     update();
-    try { var q = root.querySelector('#pl-fl-q'); if (q && k !== 'cnt') { q.focus({ preventScroll: true }); var r = root.querySelector('#pl-flow').getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollBy(0, r.top - 80); } } catch (x) {}
+    if (k === 'sleep' || k === 'go') { try { var hb = root.querySelector('.pl-how'); if (hb) { var hr = hb.getBoundingClientRect(); if (hr.top > window.innerHeight * 0.8) window.scrollBy({ top: hr.top - window.innerHeight * 0.45, behavior: 'smooth' }); } } catch (x) {} }
+    try { var q = root.querySelector('#pl-fl-q'); if (q && k !== 'cnt' && k !== 'sleep' && k !== 'go' && k !== 'wed') { q.focus({ preventScroll: true }); var r = root.querySelector('#pl-flow').getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollBy(0, r.top - 80); } } catch (x) {}
   }
   function hubHTML() {   // Dec 3: the photo, then the question flow; the door pages stay one tap away for people who know the drill
     return '<div class="pl-in">' +
