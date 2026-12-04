@@ -279,7 +279,7 @@
         if (c === 'shuttle') return [S('Ride MAX to Lents Town Center', 'The Green Line. From Union Station, ride toward Clackamas Town Center.'),
           S('Walk to the shuttle sign', 'Turn right on SE Foster Rd, then right on SE 92nd Ave. The stop is in front of The ZED / Zoiglhaus (5716 SE 92nd Ave), not on the platform. Don’t park there: cars get towed.'),
           S('Show your Shuttle Pass', 'One for each rider over 12. The shuttle drops you at the gate. There is no parking at the stop.'),
-          camp ? S('Camping? Pack light', 'Most of what you need is on the farm. See What to bring for the short list.') : null].filter(Boolean);
+          camp ? S('Camping? Bring your gear on the shuttle bus', 'Your gear rides with you. Most of what you need is on the farm; see What to bring for the short list.') : null].filter(Boolean);
         if (c === 'bike') return [S('Add a free Bicycle Pass', 'It saves room for one bike inside the grounds all weekend. It also works for the mile from the Welcome Lot to the gate.'),
           S('Ride the Springwater Corridor', 'About 11 miles from Reed College, mostly flat paths with some busier two-lane roads. Guided group rides with a gear truck post with the 2027 schedule. Questions: bike.pickathon@gmail.com.'),
           S('Lock up at the bike corral', 'A secure, monitored corral on site.'),
@@ -314,7 +314,7 @@
         if (c === 'woods') return [S('Pick Lush or Wild Camp', 'Lush Camp, east of the logging road: shaded, full of ferns, closest to the music. Wild Camp, west of it: the biggest trees on the farm, up on the ridge, more secluded.'),
           S('Come early for the best sites', 'Arrive Thursday, or add Wednesday Early Arrival to a 4-Day Pass.'),
           go === 'bike' ? S('Drop your gear in the South Lot', 'Bikes have their own gear drop and pile, apart from the Welcome Lot trucks. Camp hosts can help you pick a site.') :
-          go === 'shuttle' ? S('Pack light', 'Most of what you need is on the farm. Camp hosts can help you pick a site.') :
+          go === 'shuttle' ? S('Bring your gear on the shuttle bus', 'It rides with you from the Lents Town Center stop. Camp hosts can help you pick a site.') :
           S('Let the trucks carry your gear', (go === 'drop' ? 'Get dropped at the Welcome Lot to use them. ' : '') + 'Label it and tie it down, then meet it at the Gear Drop nearest your site. Camp hosts can help you pick a site. Pack in containers you can carry from there.')];
         if (c === 'quiet') return [S('Inside Lush Camp', 'Quiet Camp is for families and anyone who wants a full night’s sleep.'),
           S('Quiet hours until 9 am', 'They run overnight, every night of the festival.'),
@@ -470,7 +470,7 @@
     var every = ['Walking shoes: the farm is dusty and hilly', 'Layers for hot days and cool nights', 'Sunscreen, a hat and sunglasses', 'A water bottle to refill free', 'A steel cup (sold on site, or bring yours)', 'ID (to pick up tickets and to buy a drink) and a card or cash', 'A battery pack: service is fine, but there are no public phones', 'A low chair or a blanket'];
     var ac = answeredCase('arrive'), sc = answeredCase('sleep'), veh = e.camp && e.veh && sc === 'vehicle';
     var vehL = ['No generators', 'Power is an add-on for vans and RVs: add it with your spot', 'Once you’re parked you stay until Monday, so pack everything before you park'];
-    var goL = !ac ? [] : ac === 'bike' ? ['Bikes have their own gear drop in the South Lot, apart from the Welcome Lot trucks'] : (ac === 'drive' && e.camp && !e.veh) ? ['Label your gear and tie it down: it rides the gear trucks to your camp'] : ac === 'drop' ? ['Dropped at the South Lot? Pack only what you can carry in. Need the trucks? Get dropped at the Welcome Lot instead'] : [];
+    var goL = !ac ? [] : ac === 'bike' ? ['Bikes have their own gear drop in the South Lot, apart from the Welcome Lot trucks'] : (ac === 'drive' && e.camp && !e.veh) ? ['Label your gear and tie it down: it rides the gear trucks to your camp'] : ac === 'shuttle' && e.camp ? ['Your gear rides the shuttle bus with you'] : ac === 'drop' ? ['Dropped at the South Lot? Pack only what you can carry in. Need the trucks? Get dropped at the Welcome Lot instead'] : [];
     var camp = ['Pack light: most of what you need is on site', 'Pack in containers you can carry from the Gear Drop to your site, anywhere from 10 yards to a third of a mile', 'A camp stove only with extreme care', 'A yoga mat for the morning classes'];
     return '<div class="pl-in pl-page">' + backChip('What to pack') +
       '<p class="pl-mark">Life on the farm</p><h1 class="pl-d pl-h1">What to pack</h1><p class="pl-lede">Everything else is on the farm. Skip the cooler: food and drink are on site all weekend.</p>' + planLine() +
