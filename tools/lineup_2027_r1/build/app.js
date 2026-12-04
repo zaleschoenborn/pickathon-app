@@ -335,7 +335,7 @@
         main_.querySelectorAll('.topten, section.rest').forEach(function (s) { s.hidden = !s.querySelector('.card:not(.gone), .mini:not(.gone), .row:not(.gone)'); });
         main_.querySelectorAll('section.rest .minis').forEach(function (m) { m.classList.toggle('filt', !!(lu || p.length)); });
         var yh = main_.querySelector('.yp-h');   // Dec 3 (Zale): "Explore the DJ lineup" when you pick one
-        if (yh) yh.textContent = 'Explore the ' + ({ music: 'music ', dj: 'DJ ', comedy: 'comedy ', literary: 'stories ', family: 'family ' }[lu] || '') + 'lineup';
+        if (yh) yh.textContent = 'Explore the ' + ({ music: 'music ', dj: 'DJ ', comedy: 'comedy ', literary: 'stories ', podcasts: 'podcast ', family: 'family ', wellness: 'wellness ', craft: 'craft ', art: 'art ', food: 'food ', curation: 'Curation ', drinks: 'drinks ' }[lu] || '') + 'lineup';
         box.dispatchEvent(new CustomEvent('lxfilter', { bubbles: true }));
       }
     });

@@ -747,7 +747,30 @@ def _nmpromo():  # Dec 3: WordPress promo photos for comedy, stories and family 
         if os.path.exists(_pm):
             for _r in csv.DictReader(open(_pm, encoding='utf-8')): _NMP[(_r3.sub('[^a-z0-9]', '', _r['act'].lower()), _r['year'])] = 'ext/nm/' + _r['file'].split('/')[-1]
     return _NMP
-_NMG = [('dj', 'DJs', 'DJ'), ('comedy', 'Comedy', 'Comedy'), ('literary', 'Stories and words', 'Literary'), ('family', 'Life at Pickathon', 'Family')]
+_NMG = [('dj', 'DJs', 'DJ'), ('comedy', 'Comedy', 'Comedy'), ('literary', 'Stories and words', 'Literary'), ('podcasts', 'Podcasts', None), ('family', 'Family', 'Family'),
+        ('wellness', 'Wellness', None), ('craft', 'Craft', None), ('art', 'Art', None), ('food', 'Food', None), ('curation', 'Curation', None), ('drinks', 'Drinks', None)]
+# Dec 4 (Zale): every lineup a year had gets its own section, listings and bios read from WordPress (ext/nm/wp_listings.csv, a read-only pull)
+_WPL = None
+def _wpl():
+    global _WPL
+    if _WPL is None:
+        _WPL = {}
+        _f = ROOT + 'ext/nm/wp_listings.csv'
+        if os.path.exists(_f):
+            for _r in csv.DictReader(open(_f, encoding='utf-8')):
+                _st = _r['status'].lower()
+                if 'trash' in _st or 'pending' in _st: continue
+                if 'draft' in _st and _r['year'] not in ('2018', '2019', '2022'): continue   # Draft = archived (played) only in 2018, 2019, 2022
+                _WPL.setdefault((_r['year'], _r['lu']), []).append(_r)
+    return _WPL
+def _wpbio(name, y):   # the listing's own WordPress bio, first sentence, as the card line
+    for (_y, _lu), _rs in _wpl().items():
+        if _y != y: continue
+        for _r in _rs:
+            if _re.sub('[^a-z0-9]', '', _r['name'].lower()) == _re.sub('[^a-z0-9]', '', name.lower()) and _r['bio']:
+                _b = _r['bio'].strip(); _m = _re.match(r'(.{25,170}?[.!?])(\s|$)', _b)
+                return (_m.group(1) if _m else (_b[:150].rsplit(' ', 1)[0] + '\u2026')) if _b else ''
+    return ''
 def pick_html(groups):
     # Dec 2 (Zale, shape A): one picker box for Lineup, Archive and the year pages (pick.js / pick.css)
     q = 'What kind of music do you love?' if len(groups) == 1 else 'What do you love?'
@@ -1211,13 +1234,18 @@ def year_page(y):
         _c = (_x.get('c') or '').split(' \u00b7 ')[0]
         for _id, _lab, _cat in _NMG:
             if _c == _cat and _x['n'] not in [z['n'] for z in _nm.get(_id, [])]: _nm.setdefault(_id, []).append(_x)
+    for _id, _lab, _cat in _NMG:
+        if _cat is None:
+            for _r in _wpl().get((y, _id), []):
+                if _r['name'] not in [z['n'] for z in _nm.get(_id, [])]: _nm.setdefault(_id, []).append({'n': _r['name'], 'wp': _r})
     _groups = [{'id': 'music', 'label': 'Music', 'kinds': _gall, 'all': 'Every kind'}] + [{'id': _id, 'label': _lab, 'sub': '%d in %s' % (len(_nm[_id]), y)} for _id, _lab, _cat in _NMG if _nm.get(_id)]
     _ypk = ''
     if int(y) >= 2007 and (len(_gall) >= 3 or len(_groups) > 1):   # Dec 3 (Zale): no explore panel or picker before 2007 (music only, 12-21 bands)
         # Dec 3 (Zale picked B): the title is a panel in the year's poster paper, its color stripe on top, the year badge off the right edge, a count of each lineup
-        _W = {'music': ('band', 'bands'), 'dj': ('DJ', 'DJs'), 'comedy': ('comedian', 'comedians'), 'literary': ('storyteller', 'storytellers'), 'family': ('family act', 'family acts')}
+        _W = {'music': ('band', 'bands'), 'dj': ('DJ', 'DJs'), 'comedy': ('comedian', 'comedians'), 'literary': ('storyteller', 'storytellers'), 'family': ('family act', 'family acts'), 'podcasts': ('podcast', 'podcasts'), 'wellness': ('wellness guide', 'wellness guides'), 'craft': ('craft maker', 'craft makers'), 'art': ('artist', 'artists'), 'food': ('food vendor', 'food vendors'), 'curation': ('Curation chef', 'Curation chefs'), 'drinks': ('drink maker', 'drink makers')}
         _cn = [(len(music), 'music')] + [(len(_nm[_id]), _id) for _id, _lab, _cat in _NMG if _nm.get(_id)]
-        _cl = ' \u00b7 '.join('%d %s' % (k, _W[i][0 if k == 1 else 1]) for k, i in _cn if k)
+        _cn = [c for c in _cn if c[0]]; _top3 = [_cn[0]] + sorted(_cn[1:], key=lambda c: -c[0])[:2]   # Dec 4: bands, then the two biggest other lineups, then 'and N more'
+        _cl = ' \u00b7 '.join('%d %s' % (k, _W[i][0 if k == 1 else 1]) for k, i in _top3) + ((' and %d more lineup%s' % (len(_cn) - 3, '' if len(_cn) - 3 == 1 else 's')) if len(_cn) > 3 else '')
         _bdg = ('<img class="yp-bdg" alt="" src="%s">' % img(_yic, 360, fmt='PNG')) if os.path.exists(ROOT + _yic) else ''
         h += ('<section class="ypick yp-pan" style="--yp-p:%s;--yp-i:%s;--yp-s1:%s;--yp-s2:%s;--yp-s3:%s">%s<div class="yp-tx"><p class="yp-k">Pickathon %s</p>'
               '<h2 class="yp-h" data-y="%s">Explore the lineup</h2><p class="yp-c">%s</p></div>%s</section>') % (
@@ -1255,8 +1283,10 @@ def year_page(y):
                 if not _fr:
                     _pf = _nmpromo().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y))
                     if _pf: _fr = [(_pf, '50% 28%')]
+                if not _fr and _x.get('wp', {}).get('file') and os.path.exists(ROOT + _x['wp']['file']): _fr = [(_x['wp']['file'], '50% 30%')]
+                _bl = _wpbio(_x['n'], y)   # Dec 4 (Zale): the listing's existing bio is the card line
                 if _fr:
-                    _nb += '<a class="mini mv nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b></span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']))
+                    _nb += '<a class="mini mv nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
                 else:
                     _nb += '<a class="mini mv mvn nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, P['paper'], P['ink'], E(_x['n'].upper()))
             if _nb:
@@ -2177,11 +2207,24 @@ for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='ut
     _th = ('https://i.ytimg.com/vi/%s/mqdefault.jpg' % _yt) if _yt else _VTH.get(_u, '')
     _sg = _r['song'] if _r['song'] and _r['song'].lower() not in ('unknown',) else ''
     _ser.setdefault(_sn, {}).setdefault(_u, {'u': _r['video_url'], 'n': _r['subject_name'], 'a': _aslug(_r['subject_name']), 'y': _r['year'], 's': _sg, 't': _th, 'w': _VW.get(_u, 0)})
+# Dec 4 (Zale): series cards lead with the act's same-year catalog photo (not a zoomed video frame) and sort biggest act first within a year
+_SM = {}; _SP = {}
+for _yy, _bill in d['yearBill'].items():
+    for _a in _bill: _SM[(_n(_a['n']), _yy)] = _a.get('m') or 0
+for _yy, _m in d['yearPhotos'].items():
+    for _nn, _v in _m.items():
+        if _v.get('i'): _SP[(_n(_nn), _yy)] = _v['i']
+for _sn, _uu in _ser.items():
+    for _o in _uu.values():
+        _k = (_n(_o['n']), _o['y']); _o['m'] = round(_SM.get(_k, 0), 2)
+        if _k in _SP:
+            try: _o['p'] = 'tools/lineup_2027_r1/' + img(_SP[_k], 480); _o['po'] = fpos(_SP[_k])
+            except Exception: pass
 _ARC['series'] = []
 for _sn in _SER_MUSIC + sorted(_SER_LU):
     _it = list((_ser.get(_sn) or {}).values())
     if not _it: continue
-    _it.sort(key=lambda o: (-int(o['y']), o['n']))
+    _it.sort(key=lambda o: (-int(o['y']), -o.get('m', 0), o['n']))
     _ARC['series'].append({'id': 's-' + _re.sub('[^a-z0-9]+', '-', _sn.lower()).strip('-'), 'title': _sn, 'lu': _SER_LU.get(_sn, 'music'), 'items': _it})
 _mw = sorted([o for s_ in _ARC['series'] if s_['lu'] == 'music' and s_['title'] != 'A Concert A Day' for o in s_['items'] if o['w']], key=lambda o: -o['w'])[:30]
 if _mw: _ARC['series'].insert(0, {'id': 's-most-watched', 'title': 'Most watched', 'lu': 'music', 'items': _mw})

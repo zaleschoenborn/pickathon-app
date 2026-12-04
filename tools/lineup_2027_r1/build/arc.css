@@ -264,3 +264,48 @@
 @media(min-width:1000px){#arc .ar-acth h2{font-size:40px}}
 #arc .ar-yrs[hidden],#arc .ar-pick[hidden],#arc .ar-tabs[hidden]{display:none!important}
 #arc .ar-tabs+.ar-pick{padding-top:16px}
+/* Dec 4 (Zale): Archive cards are the year page's 4:5 card: name and one line on the photo, the year small beside the class word */
+#arc .ov{border-radius:12px}
+#arc .ov::after{background:linear-gradient(180deg,rgba(20,16,17,0) 34%,rgba(20,16,17,.6) 62%,rgba(20,16,17,.94) 100%)}
+#arc .ov .ring{top:38%}
+#arc .ov-b{padding:0 12px 12px;gap:4px}
+#arc .ov-k{gap:6px;align-items:center}
+
+#arc .ov-y{position:static;min-height:0;padding:0;font:700 13px/1 var(--text);letter-spacing:.1em;color:rgba(255,255,255,.85);text-shadow:none}
+#arc .ov-n{font:400 20px/1.05 var(--display);letter-spacing:.02em}
+#arc .ov-l{font:500 14px/1.28 var(--text);-webkit-line-clamp:3;color:rgba(255,255,255,.92)}
+#arc .ar-grid .ov-l{display:-webkit-box}
+#arc .ar-grid .ov-n{font-size:20px}
+#arc .ar-grid .ov-b{padding:0 12px 12px}
+#arc .ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){#arc .ar-grid,#arc .ar-grid.rcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){#arc .ar-grid,#arc .ar-grid.rcs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1300px){#arc .ar-grid,#arc .ar-grid.rcs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* series page: year chips and a section per summer */
+#arc .ar-sychips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px var(--pad) 4px}
+#arc .ar-sychips::-webkit-scrollbar{display:none}
+#arc .ar-syc{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:1.5px solid #5a5254;border-radius:999px;font:700 15px var(--text);color:#F3EEE3}
+#arc .ar-syc[data-sy=""]{padding:0 16px}
+#arc .ar-syc img{width:32px;height:32px;border-radius:50%}
+#arc .ar-syc.on{border-color:#D1B337;background:rgba(209,179,55,.14)}
+#arc .ar-sy{padding:22px var(--pad) 6px}
+#arc .ar-sy .ar-grid{padding:0}
+#arc .ar-syh{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-weight:400}
+#arc .ar-syh img{width:48px;height:48px;border-radius:50%}
+#arc .ar-syh b{font:400 30px/1 var(--display)}
+#arc .ar-syh span{font:600 14px var(--text);color:#bdb6aa}
+/* See all: the sticky bar with the picker and the progress count */
+#arc .ar-sb{position:sticky;top:0;z-index:20;background:var(--ground,#2B2628);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px var(--pad);margin:0 0 12px;border-bottom:1px solid #3d3739}
+#arc .ar-sb-pk{flex:1 1 300px;min-width:0}
+#arc .ar-sb-pk .ar-pick{padding:0}
+#arc .ar-sb-p{flex:1 1 220px;display:flex;flex-direction:column;gap:6px}
+#arc .ar-sb-n{font:600 14px var(--text);color:#F3EEE3}
+#arc .ar-sb-n b{color:#D1B337}#arc .ar-sb-n i{font-style:italic}
+#arc .ar-sb-t{display:block;height:4px;border-radius:2px;background:#4a4345;overflow:hidden}
+#arc .ar-sb-t i{display:block;height:100%;width:0;background:#D1B337;transition:width .2s}
+@media(min-width:900px){#arc .ar-sb-pk{flex:0 0 420px}}
+#arc .ar-grid .ov .ring{top:30%;width:44px;height:44px}
+#arc .ar-grid .ov-l{font-size:13px;-webkit-line-clamp:2}
+#arc .ar-grid .ov-n{font-size:18px}
+@media(min-width:700px){#arc .ar-grid .ov-l{font-size:14px;-webkit-line-clamp:3}#arc .ar-grid .ov-n{font-size:20px}#arc .ar-grid .ov .ring{top:36%}}
+#arc .ar-sy .rc-y{display:none}

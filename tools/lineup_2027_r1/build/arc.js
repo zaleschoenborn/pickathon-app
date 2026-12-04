@@ -9,18 +9,25 @@ var RING = '<span class="ring"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5
 function card(c) {
   var pz = c.c ? '<span class="pz" data-clip="' + esc(c.c) + '"' + (c.q ? ' data-q="' + esc(c.q) + '"' : '') + ' role="button" tabindex="0" aria-label="Play a song by ' + esc(c.n) + '">' + RING + '</span>' : '';
   return '<a class="ov' + (c.img ? '' : ' nop') + '" data-art="' + esc(c.a) + '" data-an="' + esc(c.n) + '" href="#">' + (c.img ? '<img loading="lazy" alt="" src="' + esc(c.img) + '" style="object-position:' + esc(c.pos.split(' ')[0]) + ' 30%">' : '') +
-    '<span class="ov-y" role="link" tabindex="0" data-yr="' + c.y + '" aria-label="Pickathon ' + c.y + '">' + c.y + '</span>' +
+
     '<button type="button" class="pk-star1 cstar" data-pkstar="past" data-id="' + esc(c.n) + '" data-x=\'{"y":"' + c.y + '"}\' aria-pressed="false" aria-label="Star ' + esc(c.n) + ', Pickathon ' + c.y + '">' + STAR + '</button>' + pz +
-    '<span class="ov-b"><span class="ov-k"><span class="k ' + c.kc + '">' + esc(c.k) + '</span><span class="ov-g">' + esc((c.g || []).filter(function (t) { return TAGS.indexOf(t) >= 0; })[0] || (c.g || [])[0] || '') + '</span></span><span class="ov-n">' + esc(c.n) + '</span><span class="ov-l">' + esc(c.l || '') + '</span></span></a>';
+    '<span class="ov-b"><span class="ov-k">' + (c.k ? '<span class="k ' + c.kc + '">' + esc(c.k) + '</span>' : '') + '</span><span class="ov-n">' + esc(c.n) + '</span><span class="ov-l">' + esc(c.l || '') + '</span></span></a>';
 }
 function fit(box) { return; /* names take one size per card type and up to two lines (panel round 1) */ $$('.ov-n:not([data-f])', box).forEach(function (n) { n.setAttribute('data-f', 1); var w = n.clientWidth; if (!w) { n.removeAttribute('data-f'); return; } var s = parseFloat(getComputedStyle(n).fontSize), lo = Math.max(16, Math.round(s * .7)); while (n.scrollWidth > w && s > lo) { s--; n.style.fontSize = s + 'px'; } if (n.scrollWidth > w) n.classList.add('two'); }); }   /* long names shrink a little, then take two lines; never cut */
 
 /* state: lineup group (''=everything) and a tag under it */
-var LU = '', TAGS = [], VIEW = '', YRS = [], ACT = '', TAB = 'acts';   // Dec 2 (Zale): picked summers, a searched act, Acts | Series
+var SY = {}; var LU = '', TAGS = [], VIEW = '', YRS = [], ACT = '', TAB = 'acts';   // Dec 2 (Zale): picked summers, a searched act, Acts | Series
 function inY(c) { return !YRS.length || (c.ys || [c.y]).some(function (y) { return YRS.indexOf(String(y)) > -1; }); }
 function th(c) { return !TAGS.length || TAGS.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); }
 var CLS = [['disc', 'Before they were big'], ['leg', 'Legends'], ['deep', 'Deep cuts']];
-function list(k) { var L = (A.rows[k] || []).filter(inY); return TAGS.length && LU === 'music' ? L.filter(th) : L; }
+function mix(L) {   // Dec 4 (Zale): biggest first, lightly mixed: never the same genre or the same year twice in a row (look at most 3 ahead)
+  L = L.slice();
+  for (var i = 1; i < L.length; i++) { var p = L[i - 1], g = function (c) { return (c.g || [])[0] || ''; };
+    if (g(L[i]) !== g(p) && L[i].y !== p.y) continue;
+    for (var j = i + 1; j < Math.min(L.length, i + 4); j++) if (g(L[j]) !== g(p) && L[j].y !== p.y) { L.splice(i, 0, L.splice(j, 1)[0]); break; } }
+  return L;
+}
+function list(k) { var L = (A.rows[k] || []).filter(inY); return mix(TAGS.length && LU === 'music' ? L.filter(th) : L); }
 function olist(g) { var L = g.items.filter(inY); return TAGS.length && LU === g.id ? L.filter(th) : L; }
 
 function chips() {
@@ -72,7 +79,7 @@ function srs() { return (A.series || []).filter(function (s) { return (!LU ? tru
   return { id: s.id, title: s.title, items: s.items.filter(function (o) { return !YRS.length || YRS.indexOf(String(o.y)) > -1; }) }; }).filter(function (s) { return s.items.length; }); }
 function rc(o, i, sid) {
   return '<button type="button" class="rc" data-rs="' + sid + '" data-ri="' + i + '" aria-label="Play ' + esc(o.n) + (o.s ? ', ' + esc(o.s) : '') + ', Pickathon ' + o.y + '"><span class="rc-t">' +
-    (o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '<span class="rc-y">' + o.y + '</span><span class="rc-b"><b>' + esc(o.n) + '</b>' + (o.s ? '<i>' + esc(o.s) + '</i>' : '') + '</span></span></button>';   // Dec 2 (Zale): words on the video, one fixed card size
+    (o.p ? '<img loading="lazy" alt="" src="' + esc(o.p) + '" style="object-position:' + esc((o.po || '50% 40%').split(' ')[0]) + ' 35%">' : o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '<span class="rc-y">' + o.y + '</span><span class="rc-b"><b>' + esc(o.n) + '</b>' + (o.s ? '<i>' + esc(o.s) + '</i>' : '') + '</span></span></button>';   // Dec 2 (Zale): words on the video, one fixed card size
 }
 function srow(s) {
   var N = 18;
@@ -273,24 +280,43 @@ function home() {
 }
 var SHOWN = 0, CUR = [];
 function one(id) {
+  pickHome();   /* lift the picker out before the view is redrawn */
   if (id === 'years') { $('.ar-one').innerHTML = '<a class="ar-back" href="#" data-view=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a><section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(A.titles.years) + ' <span class="ar-count">· ' + A.years.length + '</span></h2></div></div><div class="ar-ywall" role="list">' + years() + '</div></section>'; return; }   /* panel round 2: the year wall on phones too */
-  if (/^s-/.test(id)) { var S0 = srs().filter(function (s) { return s.id === id; })[0] || { title: '', items: [] };
+  if (/^s-/.test(id)) { var S0 = srs().filter(function (s) { return s.id === id; })[0] || { title: '', items: [] };   // Dec 4 (Zale): a series page = year chips, then each summer with its badge, biggest act first
+    var sy = []; S0.items.forEach(function (o) { if (sy.indexOf(String(o.y)) < 0) sy.push(String(o.y)); }); sy.sort().reverse();
+    var pick = SY[id] || '', idx = {}; S0.items.forEach(function (o, i) { idx[o.u] = i; });
+    var secs = sy.filter(function (y) { return !pick || pick === y; }).map(function (y) {
+      var seenA = {}, it = S0.items.filter(function (o) { if (String(o.y) !== y || seenA[o.n]) return false; seenA[o.n] = 1; return true; }).sort(function (p, q) { return (q.m || 0) - (p.m || 0); });   // one card per act; its tap plays on through the series
+      return '<section class="ar-sy"><h3 class="ar-syh"><img alt="" src="' + esc(badge(y)) + '"><b>' + y + '</b><span>' + it.length + (it.length === 1 ? ' act' : ' acts') + '</span></h3><div class="ar-grid rcs">' + it.map(function (o) { return rc(o, idx[o.u], id); }).join('') + '</div></section>'; }).join('');
     $('.ar-one').innerHTML = '<a class="ar-back" href="#" data-view=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a>' +
       '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(S0.title) + ' <span class="ar-count">· ' + S0.items.length + '</span></h2></div><button type="button" class="ar-play" data-playser="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button></div>' +
-      '<div class="ar-grid rcs">' + S0.items.map(function (o, i) { return rc(o, i, id); }).join('') + '</div></section>'; return; }
+      (sy.length > 1 ? '<div class="ar-sychips" role="group" aria-label="Pick a summer"><button type="button" class="ar-syc' + (pick ? '' : ' on') + '" data-sy="" data-sid="' + id + '" aria-pressed="' + !pick + '">Every year</button>' + sy.map(function (y) { return '<button type="button" class="ar-syc' + (pick === y ? ' on' : '') + '" data-sy="' + y + '" data-sid="' + id + '" aria-pressed="' + (pick === y) + '"><img alt="" src="' + esc(badge(y)) + '">' + y + '</button>'; }).join('') + '</div>' : '') +
+      '</section>' + secs; return; }
   var g = A.other.filter(function (x) { return x.id === id; })[0];
   CUR = g ? olist(g) : list(id); SHOWN = 0;
   var title = g ? g.label : (A.titles[id] || id);
   $('.ar-one').innerHTML = '<a class="ar-back" href="#" data-view=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a>' +
     '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(title) + ' <span class="ar-count">· ' + CUR.length + '</span></h2>' + (TAGS.length ? '<p>' + esc(TAGS.join(' + ')) + '</p>' : '') + '</div>' +
     (CUR.some(function (c) { return c.c; }) ? '<button type="button" class="ar-play" data-playrow="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button>' : '') +
-    '</div><div class="ar-grid"></div><div class="ar-more" hidden><button type="button">Show more</button></div></section>';
-  more();
+    '</div><div class="ar-sb"><div class="ar-sb-pk"></div><div class="ar-sb-p"><span class="ar-sb-n"><b class="ar-seen">0</b> of <i>' + CUR.length + '</i> ' + (LU && LU !== 'music' ? 'acts' : 'bands') + '</span><span class="ar-sb-t"><i class="ar-prog"></i></span></div></div><div class="ar-grid"></div><div class="ar-more" hidden><button type="button">Show more</button></div></section>';
+  var pk = $('.ar-pick'); if (pk) $('.ar-sb-pk').appendChild(pk);   // Dec 4 (Zale): See all keeps the picker and a progress count, like the 2027 page
+  more(); seen();
 }
+function pickHome() { var pk = $('.ar-pick'), tb = $('.ar-tabs'); if (pk && tb && pk.parentNode !== el) tb.insertAdjacentElement('afterend', pk); }
+var SEEN = 0;
+function seen() {
+  var g = $('.ar-grid'), b = $('.ar-seen'); if (!g || !b || !VIEW || /^s-|^years$/.test(VIEW)) return;
+  var cs = $$('.ov', g), h = window.innerHeight || 800, n = 0;
+  for (var i = 0; i < cs.length; i++) { if (cs[i].getBoundingClientRect().top < h - 40) n = i + 1; else break; }
+  SEEN = Math.max(n, 0); b.textContent = SEEN; var p = $('.ar-prog'); if (p) p.style.width = (CUR.length ? Math.min(100, 100 * SEEN / CUR.length) : 0) + '%';
+  if (SEEN >= SHOWN - 4 && SHOWN < CUR.length) more();
+}
+(function () { var tk = 0; var on = function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; seen(); }); };
+  window.addEventListener('scroll', on, { passive: true }); try { var sp = document.getElementById('pk-scroll-phone'); if (sp) sp.addEventListener('scroll', on, { passive: true }); } catch (e) {} })();
 function more() { var add = CUR.slice(SHOWN, SHOWN + 24); $('.ar-grid').insertAdjacentHTML('beforeend', add.map(card).join('')); SHOWN += add.length; $('.ar-more').hidden = SHOWN >= CUR.length; fit($('.ar-grid')); }
 function setView(v, push) {
-  VIEW = v || ''; if (VIEW) { el.setAttribute('data-view', VIEW); one(VIEW); } else el.removeAttribute('data-view');
-  if (push && VIEW !== 'years') { try { go('lineup', { keepArch: true, arch: { disc: 'disc', leg: 'leg', deep: 'deep' }[VIEW] || 'all' }); } catch (e) {} }
+  VIEW = v || ''; if (VIEW) { el.setAttribute('data-view', VIEW); one(VIEW); } else { el.removeAttribute('data-view'); pickHome(); }
+  if (push && VIEW !== 'years' && !/^s-/.test(VIEW)) { try { go('lineup', { keepArch: true, arch: { disc: 'disc', leg: 'leg', deep: 'deep' }[VIEW] || 'all' }); } catch (e) {} }
   try { var s = document.getElementById('pk-scroll-phone') || document.scrollingElement; if (s) s.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {}
 }
 function fromHash() { var m = /^#\/archive\/(discoveries|legends|deep-cuts)/.exec(location.hash); var v = m ? { discoveries: 'disc', legends: 'leg', 'deep-cuts': 'deep' }[m[1]] : ''; if (v !== VIEW) setView(v, false); }
@@ -325,6 +351,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-ypick]'))) { e.preventDefault(); e.stopPropagation(); var yv = b.getAttribute('data-ypick');
     try { go('past', { y: yv }); } catch (x) {} return; }   // Dec 2 22:17 (Zale): a year icon always opens that year's page
   if ((b = t.closest('[data-pq]'))) { e.preventDefault(); var pq = b.getAttribute('data-pq').split(';;').map(function (s) { var p = s.split('|'); return { u: p[0], c: p[1] || '' }; }); try { window.__pkRadio(pq, b.getAttribute('data-pqt') || ''); } catch (x) {} return; }
+  if ((b = t.closest('[data-sy]'))) { e.preventDefault(); SY[b.getAttribute('data-sid')] = b.getAttribute('data-sy'); one(b.getAttribute('data-sid')); return; }
   if ((b = t.closest('[data-playser],[data-rs]'))) { e.preventDefault(); e.stopPropagation(); var sid = b.getAttribute('data-playser') || b.getAttribute('data-rs'), st = +(b.getAttribute('data-ri') || 0);
     var S1 = srs().filter(function (s) { return s.id === sid; })[0]; if (!S1) return; var L1 = S1.items.slice(st).concat(S1.items.slice(0, st));
     try { window.__pkRadio(L1.map(function (o) { return { u: o.u, c: o.n + (o.s ? ' · ' + o.s : '') + ' · Pickathon ' + o.y }; }), S1.title); } catch (x) {} return; }
@@ -353,7 +380,7 @@ chips();
       if (!lu || lu === 'music') CLS.forEach(function (k) { n += (A.rows[k[0]] || []).filter(lu === 'music' ? f : function () { return true; }).length; });
       A.other.forEach(function (g) { if (!lu || lu === g.id) n += g.items.filter(lu === g.id ? f : function () { return true; }).length; });
       return n; },
-    apply: function (lu, p) { LU = lu; TAGS = p.slice(); if (VIEW) setView('', true); home(); }
+    apply: function (lu, p) { LU = lu; TAGS = p.slice(); var stay = VIEW && ((/^(disc|leg|deep)$/.test(VIEW) && (!LU || LU === 'music')) || A.other.some(function (g) { return g.id === VIEW && g.id === LU; })); if (stay) { home(); one(VIEW); return; } if (VIEW) setView('', true); home(); }   // Dec 4: picking in See all refilters in place
   });
 })();
 home(); fromHash();
