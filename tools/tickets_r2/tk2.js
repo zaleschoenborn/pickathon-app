@@ -1422,6 +1422,7 @@
     readTix(); GS = gFromOrder(); if (pre) { GS.on = Object.assign({}, pre.on); GS.pat = !!pre.pat; } GS.keep = (S.more || []).filter(function (g) { return !(S.pass === 'd1' && g.pass === 'd1'); });
     if (add) { var cg = cleanG(S); GS.keep = (S.more || []).slice(); if (gok(cg)) GS.keep.push(cg); GS.keep = GS.keep.slice(0, 5); GS.adult = 1; GS.teen = 0; GS.kid = 0; }   /* Nov 16: a second pass tile adds a pass type to the same order */ GS.step = step || 'days'; gSeen();
     if (pre && !gApply()) { GS = null; return; }
+    if (window.__pkTk7 && window.__pkTk7.take && window.__pkTk7.take(step, !!add)) { GS = null; return; }   /* Dec 4 (Zale): the six-step flow (pk-tk7) takes the steps when it is on */
     var sh = sheet('', 'Pick your days', { modal: true }); sh.classList.add('tk-gscrim'); gDraw(true);
     sh.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-g]') : null; if (!b || b.disabled) return;
@@ -1512,7 +1513,7 @@
     refresh: function () { lastKey = ''; sync(); },
     order: order, record: function () { return clean(S); }, jump: jump, addPass: addPass, discoveries: discoveries, set: function (o) { S = clean(Object.assign({}, S, o || {})); save(); update(); }, clear: function () { S = clean(null); save(); update(); },
     guide: guide, guidePlan: function (on, pat) { var o = GS; GS = { on: on || {}, pat: !!pat }; var p = gPlan(); GS = o; return p; },
-    gate: gate, lastBy: lastBy, sheet: sheet, closeSheet: closeSheet, guard: guard, sheetTop: sheetTop, ic: ic, esc: esc, money: money, where: where, days: DAYS
+    gate: gate, lastBy: lastBy, unit: function (id) { return WF(P(id)); }, sold: function (id) { return sold(id); }, parkIds: function () { return parkIds(S); }, xok: function (id) { return xok(id, S); }, proceed: function () { proceed(); }, when: function () { return when(); }, sheet: sheet, closeSheet: closeSheet, guard: guard, sheetTop: sheetTop, ic: ic, esc: esc, money: money, where: where, days: DAYS
   };
   document.addEventListener('change', function (e) { if (root && root.contains(e.target)) onChange(e); });
   document.addEventListener('click', function (e) { if (root && root.contains(e.target)) onClick(e); });
