@@ -495,3 +495,22 @@ html body #root .pl2 .pl-group b{color:var(--cream)!important}
 .pl2 .pl-asks1 .pl-ask-c[data-fl="len:unsure"]{grid-column:1/-1!important}
 html body #root .pl2 .pl-who-a{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin-top:6px!important}
 html body #root .pl2 .pl-who .pl-cnt-n{font-family:var(--text)!important;font-weight:800!important}
+/* Dec 3 22:39 (Zale): day picker like Home's (tk2 .tk-g-day look) */
+.pl2 .pl-dd{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:8px!important;margin:16px 0 14px!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b{height:104px!important;padding:0 2px!important;border-radius:6px!important;border:1.5px solid var(--line-strong)!important;background:none!important;color:var(--cream-dim)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;cursor:pointer!important;text-transform:none!important;letter-spacing:0!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b b{font-family:var(--display)!important;font-weight:400!important;font-size:26px!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:var(--cream)!important;line-height:1!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b span{font-family:var(--text)!important;font-size:12px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b em{font-family:var(--text)!important;font-style:normal!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important;line-height:1.1!important;text-align:center!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b[aria-pressed=true]{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--ink)!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b[aria-pressed=true] b{color:var(--ink)!important}
+html body #root#root#root#root#root#root .pl2 .pl-dd-b:focus-visible{outline:2px solid var(--cream)!important;outline-offset:2px!important}
+.pl2 .pl-that{padding:16px!important;border-radius:10px!important;background:#383234!important;text-align:center!important}
+html body #root .pl2 .pl-that-k{font-size:.8125rem!important;color:var(--cream-dim)!important;margin:0!important}
+html body #root .pl2 .pl-that-n{font-size:1.75rem!important;line-height:1.05!important;margin:4px 0 0!important}
+html body #root .pl2 .pl-that-m{font-size:.9375rem!important;color:var(--cream-dim)!important;margin:4px 0 0!important}
+html body #root .pl2 .pl-that-x{font-size:.875rem!important;color:var(--gold)!important;margin:6px 0 0!important;font-weight:700!important}
+.pl2 .pl-that-p{display:flex!important;justify-content:center!important;align-items:baseline!important;gap:8px!important;margin:10px 0 0!important}
+html body #root .pl2 .pl-that-p b{font-family:var(--text)!important;font-size:1.75rem!important;font-weight:800!important}
+html body #root .pl2 .pl-that-p span{font-size:.875rem!important;color:var(--cream-dim)!important}
+html body #root .pl2 .pl-hint{margin:4px 0 0!important;text-align:center!important}
+.pl2 .pl-dd-go{display:grid!important;gap:10px!important}
