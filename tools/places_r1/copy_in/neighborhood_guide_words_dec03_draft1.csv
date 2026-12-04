@@ -1,0 +1,117 @@
+key,text,chars,note
+guideEd.Music,"The music runs on stages built into the forest and the hillside, from the Paddock with Mt. Hood behind it to the Woods, Cherry Hill, the Galaxy Barn and the Farmhouse. Most artists play more than once, on different stages, so one day still gets you a good share of the bill. Sets run into the night, and the last ones start after midnight.",339,FH: most play more than once; Thu 00:00 and Fri 23:00 sets in draft9
+guideEd.DJs,"The DJs play under the trees at the Windmill, the Woods and the Courtyard, and in the Market square. Sets run from the early evening into the small hours, across disco, house, soul, funk, jazz and ambient. At the Windmill the booth sits among forest cubes built for dancing.",274,draft9 DJ styles; Windmill DJ cubes (FH build facts); 1 AM Windmill set
+guideEd.Art,"The art here is built by hand and set in the woods: a light show at the Refuge in the evenings, a pond of timber water lilies at the Courtyard, an installation on the path at Lush Camp. Architects, students and neighbors design the neighborhoods, and many are new each summer. Walk slowly and you find more of it between the stages than on them.",345,draft9 Art lineup; 'many new each summer' per Dec 1 ruling
+guideEd.Comedy,"Stand-up has its own seated barn. Six comics take the Lucky Barn stage across the weekend, in the evenings, in a modular shade structure of linked cells. Come for one set or stay for the run.",191,"6 stand-ups at Lucky Barn, Fri 19:30 and others; Kaleidoscope City (Holst + Tomcat)"
+guideEd.Family,"Coyote is a festival of its own for kids: a stage with bands and a Sunday puppet parade, crafts and music classes, a bog of frogs to climb through. Kids Camp, run by Cedarwood Waldorf School, takes drop-off for a few hours at a time. Kids 12 and under are free, and there is a shaded Feeding Nest for the youngest.",314,"Coyote, Cedarwood, Feeding Nest, Puppet Parade Sun 14:00; kids 12 and under free (site); Frog Bog; FACT NEEDED Kids Camp ages"
+guideEd.Wellness,"Mornings start slow: yoga, qigong, a guided hike and a run before the music begins. The Refuge holds the rest, with massage, sound baths, tarot and plant meditations, and outdoor cedar showers open from early morning to 10 at night. Some of it is booked, some you can walk into.",278,"draft9; FACT NEEDED which items are included or booked, hours; showers 6 AM to 10 PM Thu to Sun"
+guideEd.Food,"Food here is run by the people who make it: booths and trucks at the Market, the Paddock and the Lucky Barn, from Hawaiian and Thai to biscuits and barbecue, with sushi and noodles at the barn. Everything is served on reusable dishes. For a long dinner with a chef and an artist, Curation seats about a hundred guests and takes its own ticket.",343,"draft9 Food; reusable dishes (site); Curation 100 per seating, own ticket (site)"
+guideEd.Drinks,"Beer and cider, wine, spirits, kombucha, coffee and tea, poured at bars across the farm. Non-alcoholic choices sit beside them, including non-alcoholic beer and spirits. Everything pours into reusable cups.",206,"draft9 Beverages: beer, cider, wine, spirits, kombucha, coffee, tea, non-alcoholic beer and spirits; 'Oregon makers' NOT PROVEN, remove if Lineup cannot confirm; reusable cups (site)"
+guideEd.Craft,"The Market is a small town square of makers: jewelry, hats and knitwear, prints, bags, home goods and instruments, with a few vintage dealers and nonprofit tables among them. More booths line the Paddock. They are open all weekend.",231,"draft9 Craft: 20 at Market, 5 at Paddock; open all festival Thu to Sun"
+guideEd.Literary,"Sunday morning belongs to words. Authors read in the Woods at 10, storytellers follow at 11, and poets take the Windmill at 11. Fiction, essays, personal stories and spoken word, all outdoors.",192,"draft9 Literary: Sun 10:00 Woods readings, Sun 11:00 Woods storytelling, Sun 11:00 Windmill poetry"
+tile.Food.Latin & Mexican,"Republica's chef at Curation, and Poblano's truck at the Lucky Barn.",68,"Angel Medina, Poblano"
+tile.Food.Asian & island,"Hawaiian, Thai and Japanese at the Market, noodles and dumplings at the barn.",77,"Ate Oh Ate, Bombay Station, Obon Shokudo, Wrapped"
+tile.Food.Southern & BBQ,"Smoke & Brine at the Market, and a Cajun and Creole Curation brunch.",68,Smoke & Brine; Dominic Finz Sun 11:00
+tile.Food.Italian,Two Italian chefs cook at Curation.,35,"Cathy Whims, Isaiah Brown"
+tile.Food.Seafood,Fitts Seafood at the Market and Flying Fish at the Paddock.,59,
+tile.Food.Sandwiches & dogs,Sandwiches and hot dogs at the Market.,38,"Sandy O's, Cobra Dogs"
+tile.Food.Sweets & treats,Mini donuts from the Paddock truck.,35,Donut Drop
+tile.Food.Breakfast & bakery,"Biscuits and breakfast at the Market, a bakery and cafe at Curation.",68,Pine State Biscuits; Taylor Manning
+tile.Food.Juice & tonics,"Acai bowls, frozen lemonade and herbal tonics.",46,"Carioca Bowls, Junior Lemon, Herbal Junction"
+tile.Food.Farm fresh,"Sweet Leaf's organic, farm grown plates at the Market.",54,
+tile.Drinks.Beer & cider,Beer and cider poured at the bars and the Market.,49,
+tile.Drinks.Wine,Wine at the bars.,17,CONFIRM by the glass with Partners
+tile.Drinks.Spirits,Spirits at the bars and with Curation dinners.,46,"draft9: 8 spirits, 11 at Curation"
+tile.Drinks.Coffee & tea,"Espresso, tea and mate, and morning coffee at the Windmill.",59,Nossa Familia; Windmill card line
+tile.Drinks.Non-alcoholic,"Non-alcoholic beer, spirits, kombucha and soda.",47,"Athletic, Wilderton, Brew Dr"
+tile.Craft.Jewelry,Handmade jewelry at the Market and the Paddock.,47,
+tile.Craft.Apparel & hats,"Knitwear, hats and apparel from makers.",39,
+tile.Craft.Art & prints,Prints and art from collectives and makers.,43,
+tile.Craft.Home & goods,Home goods and instruments for kids.,36,"Cloudhouse, Merry Pop In Shop, Rabblebox"
+tile.Craft.Vintage & finds,"Vintage dealers selling western wear, books and oddities.",57,
+tile.Literary.Author readings,"Fiction, essays and narrative nonfiction in the Woods, Sunday at 10.",68,
+tile.Literary.Storytelling,"True stories and humor in the Woods, Sunday at 11.",50,
+tile.Literary.Poetry,"Spoken word and poetry at the Windmill, Sunday at 11.",53,
+tile.Art.Installation,"Art built into the grounds, like timber water lilies at the Courtyard.",70,
+tile.Art.Stage and pavilion,Stages and shade structures that are art in themselves.,55,"Synthesis, Starburst, Kaleidoscope City"
+tile.Art.Light show,A light show at the Refuge in the evenings.,43,"Jonas Hartley, Sculpturis"
+tile.Art.Play structure,"Captain Coyote's Frog Bog, a climbing bog for kids.",51,
+placeLine.Comedy.Lucky,"Stand-up in a seated barn, with the evening sets starting at 7:30. Six comics take the stage over the weekend.",110,
+placeLine.Literary.Woods,"Authors read at 10 on Sunday morning, and storytellers tell true stories at 11. All of it happens outdoors in the forest.",121,
+placeLine.Literary.Windmill,"Poets take the hillside on Sunday at 11, from spoken word to slam. A good slow start to the last day.",101,
+placeLine.Family.Coyote,"Bands, puppets and sing alongs on the kids' stage, with crafts and classes beside it. The Puppet Parade is Sunday afternoon.",124,
+placeLine.Family.Cedarwood,"Kids Camp is run by Cedarwood Waldorf School, with drop-off at noon on Thursday, Friday and Sunday. A youth string band and a teen program play here too.",153,FACT NEEDED ages and pickup
+placeLine.Wellness.Refuge,"Massage, sound baths, tarot and plant meditations, with outdoor cedar showers beside them. It opens early and the showers stay open until 10.",141,
+placeLine.Wellness.Windmill,A fun run at 7:30 and a guided hike at 8 get Saturday and Sunday going. Coffee is waiting after.,96,"hike Fri to Sun 8:00, run Sat and Sun 7:30"
+placeLine.Food.Market,"Booths all weekend around the town square, from Hawaiian and Thai to biscuits, barbecue and seafood. Sit down anywhere and eat.",127,
+placeLine.Food.Paddock,"Trucks near the big stage, serving mini donuts, seafood and frozen lemonade. Easy to grab between sets.",103,
+placeLine.Food.LuckyBarn,"Sushi, tacos, noodles and dumplings from trucks beside the barn. Eat before a set or between them.",98,
+placeLine.Food.Curation,"Chef and artist dinners by the creek, each about an hour and a half. Each needs its own ticket.",95,site: 1.5 hours
+placeLine.Craft.Market,"Makers all weekend, from jewelry and hats to prints and bags. Vintage dealers and nonprofit tables sit among them.",114,
+placeLine.Craft.Paddock,"A handful of maker booths beside the big stage, with jewelry, home goods and skincare. Open all weekend.",104,
+placeLine.DJs.Windmill,"DJ cubes and a lit walk through the forest, with dancing from evening into the night. Disco, house and soul lead.",113,
+placeLine.DJs.Woods,"DJs play in the forest stage after the bands, deep into the night. Funk, ambient and soul fill it.",98,
+placeLine.DJs.Courtyard,"An open air plaza with a bar, and a DJ playing from inside one of two big timber lilies. A drink and a dance outside.",117,
+placeLine.DJs.Market,"DJs in the town square, from Thursday evening on. Good for dancing before you eat.",82,CONFIRM times with Lineup
+placeLine.Art.Courtyard,"Two big water lilies of layered lumber, with a DJ playing from inside one. They are going to Blackbird Public Arts for construction education.",142,
+placeLine.Art.Refuge,"A light show glows here after dark, beside four Oregon landscapes in hand built cedar. The lumber is going to wood shop programs at Alliance Charter Academy.",157,
+hood.Woods.lead,"A stage built from the forest it stands in, with hand woven walls, where the quiet between songs is part of the show.",117,"FH build_facts; Sunday times draft9; last sets after midnight Fri 23:00 Acid King at Woods, confirm 'past midnight' with Lineup"
+hood.Woods.day,"Sunday starts here with authors reading at 10 and storytellers at 11. The bands take over later, and the last sets run past midnight.",133,"FH build_facts; Sunday times draft9; last sets after midnight Fri 23:00 Acid King at Woods, confirm 'past midnight' with Lineup"
+hood.Woods.keep,"The Woods stage is made from winter's downed wood on the farm. Mark Lakeman and the Branch Crew built it as a living stage, brought down and reinvented about every seven years. This year's build, The Freakin' Epicenter of Sound, is ripples of sound and a spider's web weave, and it closes out the current cycle. A new one is reborn in 2027. The wood stays on the farm.",368,"FH build_facts; Sunday times draft9; last sets after midnight Fri 23:00 Acid King at Woods, confirm 'past midnight' with Lineup"
+hood.Paddock.lead,"The big stage, where Mt. Hood sits behind the band and the field fills with people.",83,"FH; 'biggest sets after dark' NOT PROVEN, edit"
+hood.Paddock.day,Trucks and maker booths are open all weekend around the field. The sets on this stage carry on late into the night.,115,"FH; 'biggest sets after dark' NOT PROVEN, edit"
+hood.Paddock.keep,"The Paddock stage was drawn from skateparks and built as a kit of parts, made to move on after the festival. Scott Edwards Architecture and Bremik Construction designed it. Its parts are going to a flower market, Oasis seating and Q-Side Skatepark. Food trucks and maker booths line the field around it.",303,"FH; 'biggest sets after dark' NOT PROVEN, edit"
+hood.Cherry Hill.lead,"A stage of fishing nets hung from towers, catching the light behind the band.",77,day paragraph thin: only 'after dark' is from the card line
+hood.Cherry Hill.day,"Come after dark, when the nets glow. Sets run on into the night.",64,day paragraph thin: only 'after dark' is from the card line
+hood.Cherry Hill.keep,PSU School of Architecture students built Cherry Hill. Old fishing nets hang in cylinders from tall towers and catch the light behind the band. The nets are going to Ukraine through Net Your Problem.,199,day paragraph thin: only 'after dark' is from the card line
+hood.Grove.lead,"Weathered monuments in the firs, a gate and an altar among them, with music nearby.",83,
+hood.Grove.day,HELD: FACT NEEDED (Grove schedule and what plays here by time),62,
+hood.Grove.keep,"WORKS Architecture and Whitaker/Ellis built the Grove as weathered monuments in the woods, with a gate and an altar among them to explore. Everything built here went to Girls Build. Wander between the music and the art.",219,
+hood.Windmill.lead,"A hillside of coffee, music and dancing, where the morning run ends at the coffee line.",87,FH build_facts; run and hike Sat/Sun and Fri-Sun
+hood.Windmill.day,"A run at 7:30 and a hike at 8 start the day, with coffee after. Poets take the hill on Sunday at 11. By evening the DJ cubes are lit, and the dancing runs into the night.",170,FH build_facts; run and hike Sat/Sun and Fri-Sun
+hood.Windmill.keep,"Two teams built the Windmill. Waechter designed the DJ cubes and the lit walk through the forest. Sabin CDC's planter boxes became the stage, the booths and the bar. The kits of parts went to Sabin CDC's 17 properties. The Windmill is where a quiet morning turns into a long night.",281,FH build_facts; run and hike Sat/Sun and Fri-Sun
+hood.Galaxy Barn.lead,"A barn stage with a roadhouse feel, built for sets you hear close.",66,
+hood.Galaxy Barn.day,HELD: FACT NEEDED (some Wellness slots moved to the Courtyard Dec 3; wait for lineup-138),89,
+hood.Galaxy Barn.keep,Mike Dunn built the Galaxy Barn. It stays on the farm.,54,
+hood.Lucky.lead,"A seated barn for sets and stand-up, under shade built like living cells.",73,yoga Fri/Sat 7:30 Vinyasa; comics Fri 19:30; confirm Thu 16:00 yoga
+hood.Lucky.day,"Yoga starts the morning at 7:30. In the evening, comics take the stage, starting at 7:30, and the seated sets run beside them.",126,yoga Fri/Sat 7:30 Vinyasa; comics Fri 19:30; confirm Thu 16:00 yoga
+hood.Lucky.keep,"Holst Architecture and Tomcat Design and Build built the Lucky Barn's shade, Kaleidoscope City, from modular pieces that link, split and multiply like living cells. The shade modules are going to Parrott Creek's campus as outdoor spaces. Trucks outside serve sushi, tacos and noodles.",284,yoga Fri/Sat 7:30 Vinyasa; comics Fri 19:30; confirm Thu 16:00 yoga
+hood.Farmhouse.lead,"Where you come in: a stage you pass on the way, and a busking corner when it is empty.",86,"drop-offs from row -140, FACT CONFIRM"
+hood.Farmhouse.day,"The Farmhouse is the main entrance, with its own stage. Music runs through the weekend, and rideshare and shuttle drop-offs are here.",133,"drop-offs from row -140, FACT CONFIRM"
+hood.Farmhouse.keep,"Bora Architecture and Dream Big City turned skatepark parts into archways, story poles and a busking stage. They are going to a community skate and arts space. The Orchard Lounge shares the same parts.",201,"drop-offs from row -140, FACT CONFIRM"
+hood.Curation.lead,"A long dinner by the creek, a chef cooking beside an artist who plays.",70,"site facts; times from draft9 Sat 11, 16, 19:30, Fri 18:30, Sun 11"
+hood.Curation.day,"Seatings run through the weekend: Friday evening, Saturday midday, afternoon and night, and Sunday brunch. Each lasts about an hour and a half, and each needs its own ticket.",174,"site facts; times from draft9 Sat 11, 16, 19:30, Fri 18:30, Sun 11"
+hood.Curation.keep,"Curation pairs a Portland chef with a festival artist for a multi-course meal. Each seating holds about 100 guests, with community seating. Allison Bonifay and Kaya Lydamore designed this year's space. You need a festival pass and a Curation ticket.",249,"site facts; times from draft9 Sat 11, 16, 19:30, Fri 18:30, Sun 11"
+hood.The Refuge.lead,"Four Oregon landscapes in cedar, with showers, massage and tea, and nowhere to hurry.",85,"draft9 times Fri 9:00, Fri/Sat 11:00, Fri/Sat 13:00-14:00"
+hood.The Refuge.day,"Morning begins with a sound bath at 9 and plant meditations at 11. Tarot readings run in the early afternoon. Cedar showers stay open until 10 at night, and a light show glows after dark.",187,"draft9 times Fri 9:00, Fri/Sat 11:00, Fri/Sat 13:00-14:00"
+hood.The Refuge.keep,"Peter Mangano and Duke Stebbins built the Refuge as a walk through four Oregon landscapes, from a farmstead to a coast shower village, in hand built cedar. The lumber is going to wood shop and garden programs at Alliance Charter Academy. Massage therapists, sound baths and a tea apothecary share the space, and the pace is slow.",329,"draft9 times Fri 9:00, Fri/Sat 11:00, Fri/Sat 13:00-14:00"
+hood.Coyote.lead,"The kids' own festival, with a stage, a frog bog, crafts and a Sunday puppet parade.",84,draft9 Coyote times; frog mascot per FH
+hood.Coyote.day,"Family yoga at 8:30, a music class at 9:30 and crafts at 10 start the day. Bands play on the kids' stage through the day, and the youth bands go on at 6. The Puppet Parade is Sunday at 2.",187,draft9 Coyote times; frog mascot per FH
+hood.Coyote.keep,"Red Yarn and Cedarwood Waldorf designed Coyote around the 2026 frog mascot. It is a bog of frogs, cattails and nurse logs, built for kids. Kids 12 and under are free, and Kids Camp is nearby at Cedarwood.",204,draft9 Coyote times; frog mascot per FH
+hood.Courtyard.lead,"An open air plaza with a bar, where the DJ plays from inside a giant water lily.",80,last sentence wait for lineup-138
+hood.Courtyard.day,"DJs and a bar keep this plaza going into the night. Come for a drink, stay for a dance.",87,last sentence wait for lineup-138
+hood.Courtyard.keep,"Blackbird Public Arts built two big water lilies of layered lumber, with a DJ playing from inside one. The build is going to Blackbird for construction education. A bar sits beside them, and the plaza is open air.",213,last sentence wait for lineup-138
+hood.Market.lead,"The town square, with food, makers, DJs and a pavilion that changes every year.",79,FH; 'new design this year' per Dec 1
+hood.Market.day,"Booths open for the weekend, with food and makers around the square. DJs play here from Thursday evening on, and a new pavilion rises in the middle.",148,FH; 'new design this year' per Dec 1
+hood.Market.keep,"West of West and Holmes designed this year's Market, a circular pavilion of 120 timber frames inspired by Wizard Island. It is a new design this year. The materials went to Alliance Charter Academy for future projects. Maker booths and food all weekend surround it.",265,FH; 'new design this year' per Dec 1
+hood.Orchard.lead,"A lounge among the trees at the entrance, for sitting down before you go in.",76,
+hood.Orchard.day,HELD: FACT NEEDED,17,
+hood.Orchard.keep,"The Orchard Lounge shares the Dream Plaza parts with the Farmhouse, designed by Bora Architecture and Dream Big City. They are going to a community skate and arts space.",169,
+hood.Welcome Lot.lead,"Where the weekend starts: park, unload and board the shuttle.",61,"site: shuttle free, 1 mile; gear drop from FH card"
+hood.Welcome Lot.day,"Park here, a mile from the gate. A free shuttle runs to the gates all weekend, and you can leave your gear at the drop.",119,"site: shuttle free, 1 mile; gear drop from FH card"
+hood.Welcome Lot.keep,"Big-Marks and DRAWINGS built two wooden porches here, a front without a building, to mark arriving and leaving. The lumber is going to a greenhouse in Milwaukie and a gallery frame in North Portland.",199,"site: shuttle free, 1 mile; gear drop from FH card"
+hood.Lush Camp.lead,Quiet camping in the forest.,28,
+hood.Lush Camp.day,HELD: FACT NEEDED,17,
+hood.Lush Camp.keep,Mike Taluc made an installation here this year. Tent camping in the woods is free with every weekend ticket.,108,
+hood.Quail Trail.lead,"A wooded path with art along the way, on the walk to the Refuge.",64,
+hood.Quail Trail.day,HELD: FACT NEEDED,17,
+hood.Quail Trail.keep,Inflatabill built the art along the Quail Trail this year. It is the walk to the Refuge.,88,
+hood.South Camp.lead,"Car, van and RV camping across from the festival entrance, with power included.",79,site
+hood.South Camp.day,"HELD: FACT NEEDED (when it quiets, shuttle)",43,site
+hood.South Camp.keep,"South Camp is across from the festival entrance and includes power. It takes cars, vans and RVs.",96,site
+hood.Wild Camp.lead,Camping on the ridge.,21,"'big trees' removed, unsourced"
+hood.Wild Camp.day,HELD: FACT NEEDED,17,"'big trees' removed, unsourced"
+hood.Wild Camp.keep,Wild Camp sits up on the ridge. Tent camping is free with every weekend ticket.,79,"'big trees' removed, unsourced"
+hood.Willow Camp.lead,"Car, van and RV camping in grassy meadows and shade trees.",58,site
+hood.Willow Camp.day,HELD: FACT NEEDED,17,site
+hood.Willow Camp.keep,"Willow Camp is a half mile walk or shuttle from the gates. It takes cars, vans and RVs, with power add-ons for vans and RVs. No generators.",139,site

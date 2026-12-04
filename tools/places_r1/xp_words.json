@@ -1,1 +1,378 @@
-{"map": {"small": "20 neighborhoods · 12 experiences", "headline": "What do you want to experience?", "first": "Most of it built by hand, for one summer only.", "groups": {"Stages": "Stages", "Hangouts": "Hangouts", "Camping": "Camping"}, "architecture": "Built by hand each summer, then given away.", "buildKicker": "The {year} build", "moreTag": "↓ {n} more", "phoneFirst": "Pick one below to light up the map, or see all 20 neighborhoods.", "aboutKicker": "About {place}", "soonLine": "{What} at {place}, Thursday to Sunday, August 5 to 8. The full schedule comes with the 2027 lineup.", "vidHead": "Then and now", "vidMore": "Their stories:", "cnLine": "Most of each neighborhood is built new each summer by architects, builders and students, and much of it moves on to community projects after the festival.", "farmKick": "The Farm · Aug 5 to 8, 2027", "farmHead": "Built by hand, and new every summer.", "farmLine": "Each neighborhood keeps its own hours and its own mood. Start with what you love, or just wander.", "subStage": "Where the bands play, each stage its own sound.", "themeClosing": "Many of these builds go on to a second life in the community.", "kindSumTitle": {"Family": "Start with your kids", "Wellness": "Start with how you want to feel"}, "kindSumLines": {"Family": "Pick a tile to see who is on, where and when.", "Wellness": "Pick a tile to see what is on and where."}, "kindHead": {"Family": "What do your kids love?", "Wellness": "How do you want to feel?", "DJs": "What do you want to dance to?", "Camping": "How do you like to camp?", "Architecture": "What do you want to see?", "Art": "What do you want to see?"}, "kindDesc": {"Family": {"Kids' performances": "Bands, singers and puppets, made for kids and fun for parents.", "Making things": "Crafts, art and stories you can sit down and make.", "Kids Camp": "A school-run place to leave your kids for a few hours.", "Music classes": "Sing and dance along in a class led by a teacher.", "Outdoor adventure": "Foam archery, folk crafts and wilderness skills.", "Feeding Nest": "A shaded spot to nurse or feed a baby.", "Teens": "A volunteer program for teens."}, "Wellness": {"Yoga": "Morning classes in the barns, from deep stretch to flow.", "Movement": "Qigong, slow movement, a guided hike and a fun run.", "Sound bath": "Gongs, bowls and live strings at The Refuge.", "Massage & bodywork": "Bookable 45-minute sessions at The Refuge.", "Readings": "Tarot and astrology readings at The Refuge.", "Breath & meditation": "Plant and cacao meditations at The Refuge.", "Showers": "Private teak stalls outdoors, open 6 AM to 10 PM, Thursday to Sunday."}}}, "XPD": {"Architecture": "Every neighborhood is built by hand, and many are new each summer.", "Music": "New bands you have not heard yet, played in the woods, a short walk apart.", "DJs": "After dark the DJs take over and the Windmill glows.", "Family": "A festival of their own: a stage, forts and a Sunday puppet parade.", "Comedy": "Laugh with touring comics in a room small enough to heckle back.", "Literary": "Slow down and hear stories and poems read aloud under the trees.", "Wellness": "Yoga in a barn in the morning, a sound bath at the Refuge, a cedar shower after.", "Food": "Portland chefs paired with festival artists, with community seating in the forest.", "Craft": "Browse the makers' booths and take home something made by hand.", "Drinks": "Grab a local beer, a cocktail or a coffee, never far from the next set.", "Art": "Every neighborhood is built by hand, and many are new each summer.", "Camping": "Sleep in the woods, then walk to the music. Tents are free with your weekend ticket."}, "XPB": {"Music": {"woods": "Under a living roof of big-leaf maples", "paddock": "The biggest sets of the weekend, after sundown", "cherryhill": "Wild late sets on student-built stages", "grove": "Daytime sets in dappled fir shade", "windmill": "From morning coffee sets to punk rock", "galaxy": "Psych, punk and soul you feel in your chest", "lucky": "Seated sessions for songs that need quiet", "farmhouse": "Buskers greet you at the gate", "curation": "A band plays while the courses arrive"}, "DJs": {"market": "A pop-up dance floor among the food stalls", "windmill": "Afternoon records on the hillside", "woods": "The forest floor turns into a dance floor", "courtyard": "Dancing by the fire pit under open sky", "curation": "Records spun over dinner and brunch"}, "Family": {"coyote": "Puppet parades, kid bands and a talent show"}, "Comedy": {"lucky": "Touring stand-up in a seated barn"}, "Literary": {"woods": "Sunday stories told on the big forest stage", "windmill": "Poets and authors on the slope, coffee in hand"}, "Wellness": {"lucky": "Vinyasa and qigong before the first band", "courtyard": "Rise-and-shine yoga in the open air", "refuge": "Sound baths, tarot and a sober-friendly rest", "coyote": "Family yoga and square dancing for all ages", "trails": "Forest hikes up toward Scouters Mountain", "windmill": "The morning fun run starts on this slope"}, "Food": {"curation": "A chef's meal at a hidden table by the creek", "market": "Over twenty Oregon kitchens in one square", "windmill": "A bite under the firs between sets", "lucky": "A quick plate on the main path"}, "Craft": {"market": "A dozen makers' stalls on Craft Row", "paddock": "Secondhand finds at the Merry Pop In Shop"}, "Drinks": {"woods": "A bar that glows among the maples", "windmill": "A hillside beer, zero-proof too", "curation": "Wine and cocktails poured with each course", "grove": "A cold one in deep shade", "courtyard": "The Galaxy Bar, a few steps from the barn", "market": "The bar at the center of town"}, "Art": {"windmill": "Murals painted live, then a brush for you", "quailtrail": "The Grotto Gallery, tucked along the path"}, "Camping": {"wildcamp": "Off-grid camping at the top of the farm", "lushcamp": "Fern-shaded, with a quiet zone for families", "willowcamp": "Car and van camping beneath a giant willow", "southcamp": "Rigs parked right beside the gate"}}, "hook": {"woods": "A steep trail down into a bowl of giant maples", "paddock": "The one meadow that holds everyone at sunset", "cherryhill": "Sleeps all day, glows on the ridge all night", "grove": "Deep shade, and strange objects in the trees", "windmill": "A hillside lounge above the meadow", "galaxy": "A century-old barn, sweaty and loud", "lucky": "A barn with seats, built for listening", "farmhouse": "The front door, where wristbands go on", "curation": "Just off the farm: one chef, one band", "refuge": "A quiet pocket of forest to reset", "coyote": "A whole camp in the woods built for kids", "courtyard": "Fire pit, bar and open sky outside the barn", "market": "Where every path crosses, food in hand", "orchard": "Old apple trees that hush the outside world", "welcomelot": "Porches with no house behind them", "quailtrail": "An art-lined shortcut through the woods", "lushcamp": "Ferns, shade and a quiet camp", "wildcamp": "The biggest trees, the farthest tents", "willowcamp": "Field camping under one giant willow", "southcamp": "Park by the entrance and sleep in your rig"}, "desc": {"woods": "A steep trail drops into a natural bowl ringed by Douglas firs, under a roof of big-leaf maples. Shaded all day, it runs from morning until late at night, and its stage is rebuilt each year from the forest around it.", "paddock": "The only place on the farm big enough to hold everyone at once. It opens after the sun drops behind the tree line, and its edge is redrawn every year.", "cherryhill": "The dark sister of the Woods, asleep by day and glowing on the ridge at night. Portland State architecture students build it from borrowed materials, then send them back to work.", "grove": "A dense stand of Douglas firs that stays cool all day, where the stage weaves through the trunks and art hides in the shade.", "windmill": "A hillside lounge on the forest edge above the meadow, under tall firs and the farm's old windmill. Readings and coffee in the morning, punk and records by afternoon.", "galaxy": "A century-old barn where the line between band and crowd disappears. Psych, punk and soul you feel in your chest.", "lucky": "A barn with seats for sets that need a quieter room, with shade and a hundred seats outside for the wait.", "farmhouse": "The front door to the farm: rideshare, shuttle and bikes arrive here, wristbands go on, and the first music of the day greets you.", "curation": "A room just off the farm, beside the creek, where one chef and one band share a table with a hundred people, from Friday dinner to Sunday brunch.", "refuge": "A protected pocket of the farm for rest: yoga, sound baths, plant meditation, tarot, and a sober-friendly place to land. Cedar showers are tucked in the trees.", "coyote": "A camp of their own for kids, with kid bands, puppet parades, crafts and drop-off care. Kids 12 and under get in free.", "courtyard": "The open-air plaza outside the Galaxy Barn, with a fire pit, a bar and a screen showing the stage inside. Its lumber goes on to Oregon woodworkers.", "market": "The town square, where every path crosses: Oregon kitchens, a dozen makers, a bar, a seating shed and a pop-up dance floor, with art that wakes up at night.", "orchard": "A hallway of old apple trees from the front door down to the barns, where the outside world starts to fade.", "welcomelot": "The first stop for drivers: wristbands through the car window, gear drop-off, then a mile's walk through the woods or a shuttle to the gate.", "quailtrail": "A wooded path of art between the Woods and the heart of the farm.", "lushcamp": "The big central campground, shaded and full of ferns, close to the stages, with a quiet camp for families.", "wildcamp": "Rugged camping in the upper reaches of the property, among the biggest trees on the farm.", "willowcamp": "Field camping for cars, vans and RVs under a huge willow, a short shuttle or half-mile walk from the gates.", "southcamp": "Vehicle camping right beside the main entrance, for anyone who wants their rig close."}, "cn": {"paddock": "Scott Edwards Architecture built the 2026 stage from modular parts made for Portland’s Q-Side Skatepark.", "windmill": "Built in 2026 by architects, students and Sabin CDC as a kit of parts made to move on to Sabin’s work across Portland.", "farmhouse": "Bora Architecture & Interiors and Dream Big City built the 2026 pieces for Dream Plaza 2.0, a skate and arts space in Portland.", "orchard": "The 2026 story poles and archways, by Bora Architecture & Interiors and Dream Big City, were made for Dream Plaza 2.0.", "courtyard": "Designed by Matt Thomas and Chris Cardoza, built by Blackbird Public Arts, with the Guild of Oregon Woodworkers as downstream partner.", "cherryhill": "After the 2026 festival, the stage’s fishing nets were set to go, through Net Your Problem, to protect villages in Ukraine.", "refuge": "Built by Peter Mangano and Duke Stebbins; the 2026 wood was set to go to Alliance Charter Academy in Oregon City."}, "home": {"family": "Kids get their own festival in the woods, all weekend.", "camping": "Camping comes with 3-day and 4-day weekend tickets.", "lineupSoon": "Announced in January."}, "XPF": {"Family": "Kids 12 and under are free. Teens 13 to 17 are half price.", "Architecture": "Built by architects, students, builders and neighbors.", "Art": "Built by architects, students, builders and neighbors.", "Food": "Curation dinners are 1.5 hours, multi-course, for 100 guests. Each needs its own ticket.", "Camping": "Tents are free. To sleep in a car, van or RV, add a camping pass at Willow or South Camp."}}
+{
+ "map": {
+  "small": "20 neighborhoods · 12 experiences",
+  "headline": "What do you want to experience?",
+  "first": "Most of it built by hand, for one summer only.",
+  "groups": {
+   "Stages": "Stages",
+   "Hangouts": "Hangouts",
+   "Camping": "Camping"
+  },
+  "architecture": "Built by hand each summer, then given away.",
+  "buildKicker": "The {year} build",
+  "moreTag": "↓ {n} more",
+  "phoneFirst": "Pick one below to light up the map, or see all 20 neighborhoods.",
+  "aboutKicker": "About {place}",
+  "soonLine": "{What} at {place}, Thursday to Sunday, August 5 to 8. The full schedule comes with the 2027 lineup.",
+  "vidHead": "Then and now",
+  "vidMore": "Their stories:",
+  "cnLine": "Most of each neighborhood is built new each summer by architects, builders and students, and much of it moves on to community projects after the festival.",
+  "farmKick": "The Farm · Aug 5 to 8, 2027",
+  "farmHead": "Built by hand, and new every summer.",
+  "farmLine": "Each neighborhood keeps its own hours and its own mood. Start with what you love, or just wander.",
+  "subStage": "Where the bands play, each stage its own sound.",
+  "themeClosing": "Many of these builds go on to a second life in the community.",
+  "kindSumTitle": {
+   "Family": "Start with your kids",
+   "Wellness": "Start with how you want to feel"
+  },
+  "kindSumLines": {
+   "Family": "Pick a tile to see who is on, where and when.",
+   "Wellness": "Pick a tile to see what is on and where."
+  },
+  "kindHead": {
+   "Family": "What do your kids love?",
+   "Wellness": "How do you want to feel?",
+   "DJs": "What do you want to dance to?",
+   "Camping": "How do you like to camp?",
+   "Architecture": "What do you want to see?",
+   "Art": "What do you want to see?"
+  },
+  "kindDesc": {
+   "Family": {
+    "Kids' performances": "Bands, singers and puppets, made for kids and fun for parents.",
+    "Making things": "Crafts, art and stories you can sit down and make.",
+    "Kids Camp": "A school-run place to leave your kids for a few hours.",
+    "Music classes": "Sing and dance along in a class led by a teacher.",
+    "Outdoor adventure": "Foam archery, folk crafts and wilderness skills.",
+    "Feeding Nest": "A shaded spot to nurse or feed a baby.",
+    "Teens": "A volunteer program for teens."
+   },
+   "Wellness": {
+    "Yoga": "Morning classes in the barns, from deep stretch to flow.",
+    "Movement": "Qigong, slow movement, a guided hike and a fun run.",
+    "Sound bath": "Gongs, bowls and live strings at The Refuge.",
+    "Massage & bodywork": "Bookable 45-minute sessions at The Refuge.",
+    "Readings": "Tarot and astrology readings at The Refuge.",
+    "Breath & meditation": "Plant and cacao meditations at The Refuge.",
+    "Showers": "Private teak stalls outdoors, open 6 AM to 10 PM, Thursday to Sunday."
+   },
+   "Food": {
+    "Latin & Mexican": "Republica's chef at Curation, and Poblano's truck at the Lucky Barn.",
+    "Asian & island": "Hawaiian, Thai and Japanese at the Market, noodles and dumplings at the barn.",
+    "Southern & BBQ": "Smoke & Brine at the Market, and a Cajun and Creole Curation brunch.",
+    "Italian": "Two Italian chefs cook at Curation.",
+    "Seafood": "Fitts Seafood at the Market and Flying Fish at the Paddock.",
+    "Sandwiches & dogs": "Sandwiches and hot dogs at the Market.",
+    "Sweets & treats": "Mini donuts from the Paddock truck.",
+    "Breakfast & bakery": "Biscuits and breakfast at the Market, a bakery and cafe at Curation.",
+    "Juice & tonics": "Acai bowls, frozen lemonade and herbal tonics.",
+    "Farm fresh": "Sweet Leaf's organic, farm grown plates at the Market."
+   },
+   "Drinks": {
+    "Beer & cider": "Beer and cider poured at the bars and the Market.",
+    "Spirits": "Spirits at the bars and with Curation dinners.",
+    "Coffee & tea": "Espresso, tea and mate, and morning coffee at the Windmill.",
+    "Non-alcoholic": "Non-alcoholic beer, spirits, kombucha and soda."
+   },
+   "Craft": {
+    "Jewelry": "Handmade jewelry at the Market and the Paddock.",
+    "Art & prints": "Prints and art from collectives and makers.",
+    "Home & goods": "Home goods and instruments for kids.",
+    "Clothing & hats": "Knitwear, hats and apparel from makers."
+   },
+   "Literary": {
+    "Author readings": "Fiction, essays and narrative nonfiction in the Woods, Sunday at 10.",
+    "Storytelling": "True stories and humor in the Woods, Sunday at 11.",
+    "Poetry": "Spoken word and poetry at the Windmill, Sunday at 11."
+   },
+   "Architecture": {
+    "Installations": "Art built into the grounds, like timber water lilies at the Courtyard.",
+    "Stages": "Stages and shade structures that are art in themselves.",
+    "Pavilions & shelters": "Stages and shade structures that are art in themselves.",
+    "Play structures": "Captain Coyote's Frog Bog, a climbing bog for kids."
+   }
+  },
+  "guideEd": {
+   "Music": "The music runs on stages built into the forest and the hillside, from the Paddock with Mt. Hood behind it to the Woods, Cherry Hill, the Galaxy Barn and the Farmhouse. Most artists play more than once, on different stages, so one day still gets you a good share of the bill. Sets run into the night, and the last ones start after midnight.",
+   "DJs": "The DJs play under the trees at the Windmill, the Woods and the Courtyard, and in the Market square. Sets run from the early evening into the small hours, across disco, house, soul, funk, jazz and ambient. At the Windmill the booth sits among forest cubes built for dancing.",
+   "Architecture": "The art here is built by hand and set in the woods: a light show at the Refuge in the evenings, a pond of timber water lilies at the Courtyard, an installation on the path at Lush Camp. Architects, students and neighbors design the neighborhoods, and many are new each summer. Walk slowly and you find more of it between the stages than on them.",
+   "Family": "Coyote is a festival of its own for kids: a stage with bands and a Sunday puppet parade, crafts and music classes, a bog of frogs to climb through. Kids Camp, run by Cedarwood Waldorf School, takes drop-off for a few hours at a time. Kids 12 and under are free, and there is a shaded Feeding Nest for the youngest.",
+   "Wellness": "Mornings start slow: yoga, qigong, a guided hike and a run before the music begins. The Refuge holds the rest, with massage, sound baths, tarot and plant meditations, and outdoor cedar showers open from early morning to 10 at night. Some of it is booked, some you can walk into.",
+   "Food": "Food here is run by the people who make it: booths and trucks at the Market, the Paddock and the Lucky Barn, from Hawaiian and Thai to biscuits and barbecue, with sushi and noodles at the barn. Everything is served on reusable dishes. For a long dinner with a chef and an artist, Curation seats about a hundred guests and takes its own ticket.",
+   "Drinks": "Beer and cider, wine, spirits, kombucha, coffee and tea, poured at bars across the farm. Non-alcoholic choices sit beside them, including non-alcoholic beer and spirits. Everything pours into reusable cups.",
+   "Craft": "The Market is a small town square of makers: jewelry, hats and knitwear, prints, bags, home goods and instruments, with a few vintage dealers and nonprofit tables among them. More booths line the Paddock. They are open all weekend.",
+   "Literary": "Sunday morning belongs to words. Authors read in the Woods at 10, storytellers follow at 11, and poets take the Windmill at 11. Fiction, essays, personal stories and spoken word, all outdoors."
+  },
+  "placeLine": {
+   "Comedy": {
+    "lucky": "Stand-up in a seated barn, with the evening sets starting at 7:30. Six comics take the stage over the weekend."
+   },
+   "Literary": {
+    "woods": "Authors read at 10 on Sunday morning, and storytellers tell true stories at 11. All of it happens outdoors in the forest.",
+    "windmill": "Poets take the hillside on Sunday at 11, from spoken word to slam. A good slow start to the last day."
+   },
+   "Family": {
+    "coyote": "Bands, puppets and sing alongs on the kids' stage, with crafts and classes beside it. The Puppet Parade is Sunday afternoon."
+   },
+   "Wellness": {
+    "refuge": "Massage, sound baths, tarot and plant meditations, with outdoor cedar showers beside them. It opens early and the showers stay open until 10.",
+    "windmill": "A fun run at 7:30 and a guided hike at 8 get Saturday and Sunday going. Coffee is waiting after."
+   },
+   "Food": {
+    "market": "Booths all weekend around the town square, from Hawaiian and Thai to biscuits, barbecue and seafood. Sit down anywhere and eat.",
+    "paddock": "Trucks near the big stage, serving mini donuts, seafood and frozen lemonade. Easy to grab between sets.",
+    "lucky": "Sushi, tacos, noodles and dumplings from trucks beside the barn. Eat before a set or between them.",
+    "curation": "Chef and artist dinners by the creek, each about an hour and a half. Each needs its own ticket."
+   },
+   "Craft": {
+    "market": "Makers all weekend, from jewelry and hats to prints and bags. Vintage dealers and nonprofit tables sit among them.",
+    "paddock": "A handful of maker booths beside the big stage, with jewelry, home goods and skincare. Open all weekend."
+   },
+   "DJs": {
+    "windmill": "DJ cubes and a lit walk through the forest, with dancing from evening into the night. Disco, house and soul lead.",
+    "woods": "DJs play in the forest stage after the bands, deep into the night. Funk, ambient and soul fill it.",
+    "courtyard": "An open air plaza with a bar, and a DJ playing from inside one of two big timber lilies. A drink and a dance outside."
+   },
+   "Architecture": {
+    "courtyard": "Two big water lilies of layered lumber, with a DJ playing from inside one. They are going to Blackbird Public Arts for construction education.",
+    "refuge": "A light show glows here after dark, beside four Oregon landscapes in hand built cedar. The lumber is going to wood shop programs at Alliance Charter Academy."
+   }
+  },
+  "hoodWords": {
+   "woods": {
+    "lead": "A stage built from the forest it stands in, with hand woven walls, where the quiet between songs is part of the show.",
+    "day": "Sunday starts here with authors reading at 10 and storytellers at 11. The bands take over later, and the last sets run past midnight.",
+    "keep": "The Woods stage is made from winter's downed wood on the farm. Mark Lakeman and the Branch Crew built it as a living stage, brought down and reinvented about every seven years. This year's build, The Freakin' Epicenter of Sound, is ripples of sound and a spider's web weave, and it closes out the current cycle. A new one is reborn in 2027. The wood stays on the farm."
+   },
+   "paddock": {
+    "lead": "The big stage, where Mt. Hood sits behind the band and the field fills with people.",
+    "keep": "The Paddock stage was drawn from skateparks and built as a kit of parts, made to move on after the festival. Scott Edwards Architecture and Bremik Construction designed it. Its parts are going to a flower market, Oasis seating and Q-Side Skatepark. Food trucks and maker booths line the field around it."
+   },
+   "cherryhill": {
+    "lead": "A stage of fishing nets hung from towers, catching the light behind the band.",
+    "day": "Come after dark, when the nets glow. Sets run on into the night.",
+    "keep": "PSU School of Architecture students built Cherry Hill. Old fishing nets hang in cylinders from tall towers and catch the light behind the band. The nets are going to Ukraine through Net Your Problem."
+   },
+   "grove": {
+    "lead": "Weathered monuments in the firs, a gate and an altar among them, with music nearby.",
+    "keep": "WORKS Architecture and Whitaker/Ellis built the Grove as weathered monuments in the woods, with a gate and an altar among them to explore. Everything built here went to Girls Build. Wander between the music and the art."
+   },
+   "windmill": {
+    "lead": "A hillside of coffee, music and dancing, where the morning run ends at the coffee line.",
+    "day": "A run at 7:30 and a hike at 8 start the day, with coffee after. Poets take the hill on Sunday at 11. By evening the DJ cubes are lit, and the dancing runs into the night.",
+    "keep": "Two teams built the Windmill. Waechter designed the DJ cubes and the lit walk through the forest. Sabin CDC's planter boxes became the stage, the booths and the bar. The kits of parts went to Sabin CDC's 17 properties. The Windmill is where a quiet morning turns into a long night."
+   },
+   "galaxy": {
+    "lead": "A barn stage with a roadhouse feel, built for sets you hear close.",
+    "keep": "Mike Dunn built the Galaxy Barn. It stays on the farm."
+   },
+   "lucky": {
+    "day": "Yoga starts the morning at 7:30. In the evening, comics take the stage, starting at 7:30, and the seated sets run beside them.",
+    "keep": "Holst Architecture and Tomcat Design and Build built the Lucky Barn's shade, Kaleidoscope City, from modular pieces that link, split and multiply like living cells. The shade modules are going to Parrott Creek's campus as outdoor spaces. Trucks outside serve sushi, tacos and noodles."
+   },
+   "farmhouse": {
+    "lead": "Where you come in: a stage you pass on the way, and a busking corner when it is empty.",
+    "keep": "Bora Architecture and Dream Big City turned skatepark parts into archways, story poles and a busking stage. They are going to a community skate and arts space. The Orchard Lounge shares the same parts."
+   },
+   "curation": {
+    "lead": "A long dinner by the creek, a chef cooking beside an artist who plays.",
+    "day": "Seatings run through the weekend: Friday evening, Saturday midday, afternoon and night, and Sunday brunch. Each lasts about an hour and a half, and each needs its own ticket.",
+    "keep": "Curation pairs a Portland chef with a festival artist for a multi-course meal. Each seating holds about 100 guests, with community seating. Allison Bonifay and Kaya Lydamore designed this year's space. You need a festival pass and a Curation ticket."
+   },
+   "refuge": {
+    "lead": "Four Oregon landscapes in cedar, with showers, massage and tea, and nowhere to hurry.",
+    "day": "Morning begins with a sound bath at 9 and plant meditations at 11. Tarot readings run in the early afternoon. Cedar showers stay open until 10 at night, and a light show glows after dark.",
+    "keep": "Peter Mangano and Duke Stebbins built the Refuge as a walk through four Oregon landscapes, from a farmstead to a coast shower village, in hand built cedar. The lumber is going to wood shop and garden programs at Alliance Charter Academy. Massage therapists, sound baths and a tea apothecary share the space, and the pace is slow."
+   },
+   "coyote": {
+    "lead": "The kids' own festival, with a stage, a frog bog, crafts and a Sunday puppet parade.",
+    "day": "Family yoga at 8:30, a music class at 9:30 and crafts at 10 start the day. Bands play on the kids' stage through the day, and the youth bands go on at 6. The Puppet Parade is Sunday at 2.",
+    "keep": "Red Yarn and Cedarwood Waldorf designed Coyote around the 2026 frog mascot. It is a bog of frogs, cattails and nurse logs, built for kids. Kids 12 and under are free, and Kids Camp is nearby at Cedarwood."
+   },
+   "courtyard": {
+    "lead": "An open air plaza with a bar, where the DJ plays from inside a giant water lily.",
+    "day": "DJs and a bar keep this plaza going into the night. Come for a drink, stay for a dance.",
+    "keep": "Blackbird Public Arts built two big water lilies of layered lumber, with a DJ playing from inside one. The build is going to Blackbird for construction education. A bar sits beside them, and the plaza is open air."
+   },
+   "market": {
+    "lead": "The town square, with food, makers, DJs and a pavilion that changes every year.",
+    "keep": "West of West and Holmes designed this year's Market, a circular pavilion of 120 timber frames inspired by Wizard Island. It is a new design this year. The materials went to Alliance Charter Academy for future projects. Maker booths and food all weekend surround it."
+   },
+   "orchard": {
+    "lead": "A lounge among the trees at the entrance, for sitting down before you go in.",
+    "keep": "The Orchard Lounge shares the Dream Plaza parts with the Farmhouse, designed by Bora Architecture and Dream Big City. They are going to a community skate and arts space."
+   },
+   "welcomelot": {
+    "lead": "Where the weekend starts: park, unload and board the shuttle.",
+    "day": "Park here, a mile from the gate. A free shuttle runs to the gates all weekend, and you can leave your gear at the drop.",
+    "keep": "Big-Marks and DRAWINGS built two wooden porches here, a front without a building, to mark arriving and leaving. The lumber is going to a greenhouse in Milwaukie and a gallery frame in North Portland."
+   },
+   "lushcamp": {
+    "lead": "Quiet camping in the forest.",
+    "keep": "Mike Taluc made an installation here this year. Tent camping in the woods is free with every weekend ticket."
+   },
+   "quailtrail": {
+    "lead": "A wooded path with art along the way, on the walk to the Refuge.",
+    "keep": "Inflatabill built the art along the Quail Trail this year. It is the walk to the Refuge."
+   },
+   "southcamp": {
+    "lead": "Car, van and RV camping across from the festival entrance, with power included.",
+    "keep": "South Camp is across from the festival entrance and includes power. It takes cars, vans and RVs."
+   },
+   "wildcamp": {
+    "lead": "Camping on the ridge.",
+    "keep": "Wild Camp sits up on the ridge. Tent camping is free with every weekend ticket."
+   },
+   "willowcamp": {
+    "lead": "Car, van and RV camping in grassy meadows and shade trees.",
+    "keep": "Willow Camp is a half mile walk or shuttle from the gates. It takes cars, vans and RVs, with power add-ons for vans and RVs. No generators."
+   }
+  }
+ },
+ "XPD": {
+  "Architecture": "Every neighborhood is built by hand, and many are new each summer.",
+  "Music": "New bands you have not heard yet, played in the woods, a short walk apart.",
+  "DJs": "After dark the DJs take over and the Windmill glows.",
+  "Family": "A festival of their own: a stage, forts and a Sunday puppet parade.",
+  "Comedy": "Laugh with touring comics in a room small enough to heckle back.",
+  "Literary": "Slow down and hear stories and poems read aloud under the trees.",
+  "Wellness": "Yoga in a barn in the morning, a sound bath at the Refuge, a cedar shower after.",
+  "Food": "Portland chefs paired with festival artists, with community seating in the forest.",
+  "Craft": "Browse the makers' booths and take home something made by hand.",
+  "Drinks": "Grab a local beer, a cocktail or a coffee, never far from the next set.",
+  "Art": "Every neighborhood is built by hand, and many are new each summer.",
+  "Camping": "Sleep in the woods, then walk to the music. Tents are free with your weekend ticket."
+ },
+ "XPB": {
+  "Music": {
+   "woods": "Under a living roof of big-leaf maples",
+   "paddock": "The biggest sets of the weekend, after sundown",
+   "cherryhill": "Wild late sets on student-built stages",
+   "grove": "Daytime sets in dappled fir shade",
+   "windmill": "From morning coffee sets to punk rock",
+   "galaxy": "Psych, punk and soul you feel in your chest",
+   "lucky": "Seated sessions for songs that need quiet",
+   "farmhouse": "Buskers greet you at the gate",
+   "curation": "A band plays while the courses arrive"
+  },
+  "DJs": {
+   "market": "A pop-up dance floor among the food stalls",
+   "windmill": "Afternoon records on the hillside",
+   "woods": "The forest floor turns into a dance floor",
+   "courtyard": "Dancing by the fire pit under open sky",
+   "curation": "Records spun over dinner and brunch"
+  },
+  "Family": {
+   "coyote": "Puppet parades, kid bands and a talent show"
+  },
+  "Comedy": {
+   "lucky": "Touring stand-up in a seated barn"
+  },
+  "Literary": {
+   "woods": "Sunday stories told on the big forest stage",
+   "windmill": "Poets and authors on the slope, coffee in hand"
+  },
+  "Wellness": {
+   "lucky": "Vinyasa and qigong before the first band",
+   "courtyard": "Rise-and-shine yoga in the open air",
+   "refuge": "Sound baths, tarot and a sober-friendly rest",
+   "coyote": "Family yoga and square dancing for all ages",
+   "trails": "Forest hikes up toward Scouters Mountain",
+   "windmill": "The morning fun run starts on this slope"
+  },
+  "Food": {
+   "curation": "A chef's meal at a hidden table by the creek",
+   "market": "Over twenty Oregon kitchens in one square",
+   "windmill": "A bite under the firs between sets",
+   "lucky": "A quick plate on the main path"
+  },
+  "Craft": {
+   "market": "A dozen makers' stalls on Craft Row",
+   "paddock": "Secondhand finds at the Merry Pop In Shop"
+  },
+  "Drinks": {
+   "woods": "A bar that glows among the maples",
+   "windmill": "A hillside beer, zero-proof too",
+   "curation": "Wine and cocktails poured with each course",
+   "grove": "A cold one in deep shade",
+   "courtyard": "The Galaxy Bar, a few steps from the barn",
+   "market": "The bar at the center of town"
+  },
+  "Art": {
+   "windmill": "Murals painted live, then a brush for you",
+   "quailtrail": "The Grotto Gallery, tucked along the path"
+  },
+  "Camping": {
+   "wildcamp": "Off-grid camping at the top of the farm",
+   "lushcamp": "Fern-shaded, with a quiet zone for families",
+   "willowcamp": "Car and van camping beneath a giant willow",
+   "southcamp": "Rigs parked right beside the gate"
+  }
+ },
+ "hook": {
+  "woods": "A steep trail down into a bowl of giant maples",
+  "paddock": "The one meadow that holds everyone at sunset",
+  "cherryhill": "Sleeps all day, glows on the ridge all night",
+  "grove": "Deep shade, and strange objects in the trees",
+  "windmill": "A hillside lounge above the meadow",
+  "galaxy": "A century-old barn, sweaty and loud",
+  "lucky": "A barn with seats, built for listening",
+  "farmhouse": "The front door, where wristbands go on",
+  "curation": "Just off the farm: one chef, one band",
+  "refuge": "A quiet pocket of forest to reset",
+  "coyote": "A whole camp in the woods built for kids",
+  "courtyard": "Fire pit, bar and open sky outside the barn",
+  "market": "Where every path crosses, food in hand",
+  "orchard": "Old apple trees that hush the outside world",
+  "welcomelot": "Porches with no house behind them",
+  "quailtrail": "An art-lined shortcut through the woods",
+  "lushcamp": "Ferns, shade and a quiet camp",
+  "wildcamp": "The biggest trees, the farthest tents",
+  "willowcamp": "Field camping under one giant willow",
+  "southcamp": "Park by the entrance and sleep in your rig"
+ },
+ "desc": {
+  "woods": "A steep trail drops into a natural bowl ringed by Douglas firs, under a roof of big-leaf maples. Shaded all day, it runs from morning until late at night, and its stage is rebuilt each year from the forest around it.",
+  "paddock": "The only place on the farm big enough to hold everyone at once. It opens after the sun drops behind the tree line, and its edge is redrawn every year.",
+  "cherryhill": "The dark sister of the Woods, asleep by day and glowing on the ridge at night. Portland State architecture students build it from borrowed materials, then send them back to work.",
+  "grove": "A dense stand of Douglas firs that stays cool all day, where the stage weaves through the trunks and art hides in the shade.",
+  "windmill": "A hillside lounge on the forest edge above the meadow, under tall firs and the farm's old windmill. Readings and coffee in the morning, punk and records by afternoon.",
+  "galaxy": "A century-old barn where the line between band and crowd disappears. Psych, punk and soul you feel in your chest.",
+  "lucky": "A barn with seats for sets that need a quieter room, with shade and a hundred seats outside for the wait.",
+  "farmhouse": "The front door to the farm: rideshare, shuttle and bikes arrive here, wristbands go on, and the first music of the day greets you.",
+  "curation": "A room just off the farm, beside the creek, where one chef and one band share a table with a hundred people, from Friday dinner to Sunday brunch.",
+  "refuge": "A protected pocket of the farm for rest: yoga, sound baths, plant meditation, tarot, and a sober-friendly place to land. Cedar showers are tucked in the trees.",
+  "coyote": "A camp of their own for kids, with kid bands, puppet parades, crafts and drop-off care. Kids 12 and under get in free.",
+  "courtyard": "The open-air plaza outside the Galaxy Barn, with a fire pit, a bar and a screen showing the stage inside. Its lumber goes on to Oregon woodworkers.",
+  "market": "The town square, where every path crosses: Oregon kitchens, a dozen makers, a bar, a seating shed and a pop-up dance floor, with art that wakes up at night.",
+  "orchard": "A hallway of old apple trees from the front door down to the barns, where the outside world starts to fade.",
+  "welcomelot": "The first stop for drivers: wristbands through the car window, gear drop-off, then a mile's walk through the woods or a shuttle to the gate.",
+  "quailtrail": "A wooded path of art between the Woods and the heart of the farm.",
+  "lushcamp": "The big central campground, shaded and full of ferns, close to the stages, with a quiet camp for families.",
+  "wildcamp": "Rugged camping in the upper reaches of the property, among the biggest trees on the farm.",
+  "willowcamp": "Field camping for cars, vans and RVs under a huge willow, a short shuttle or half-mile walk from the gates.",
+  "southcamp": "Vehicle camping right beside the main entrance, for anyone who wants their rig close."
+ },
+ "cn": {
+  "paddock": "Scott Edwards Architecture built the 2026 stage from modular parts made for Portland’s Q-Side Skatepark.",
+  "windmill": "Built in 2026 by architects, students and Sabin CDC as a kit of parts made to move on to Sabin’s work across Portland.",
+  "farmhouse": "Bora Architecture & Interiors and Dream Big City built the 2026 pieces for Dream Plaza 2.0, a skate and arts space in Portland.",
+  "orchard": "The 2026 story poles and archways, by Bora Architecture & Interiors and Dream Big City, were made for Dream Plaza 2.0.",
+  "courtyard": "Designed by Matt Thomas and Chris Cardoza, built by Blackbird Public Arts, with the Guild of Oregon Woodworkers as downstream partner.",
+  "cherryhill": "After the 2026 festival, the stage’s fishing nets were set to go, through Net Your Problem, to protect villages in Ukraine.",
+  "refuge": "Built by Peter Mangano and Duke Stebbins; the 2026 wood was set to go to Alliance Charter Academy in Oregon City."
+ },
+ "home": {
+  "family": "Kids get their own festival in the woods, all weekend.",
+  "camping": "Camping comes with 3-day and 4-day weekend tickets.",
+  "lineupSoon": "Announced in January."
+ },
+ "XPF": {
+  "Family": "Kids 12 and under are free. Teens 13 to 17 are half price.",
+  "Architecture": "Built by architects, students, builders and neighbors.",
+  "Art": "Built by architects, students, builders and neighbors.",
+  "Food": "Curation dinners are 1.5 hours, multi-course, for 100 guests. Each needs its own ticket.",
+  "Camping": "Tents are free. To sleep in a car, van or RV, add a camping pass at Willow or South Camp."
+ }
+}

@@ -1,0 +1,47 @@
+brand,category,based_in,bio,website,logo_url,confidence
+10 Barrel Brewing,Beer,"Bend, OR","Craft brewery making beers and pub drinks in Bend, Oregon.",https://10barrel.com/,,high
+Alchemy Cider,"Portland, OR","Craft cidery making small-batch ciders in Portland, Oregon.",https://alchemy-cider.com/,,medium
+Aloha Juice Co.,Juice,"Clackamas, OR","Supplier of juices and cocktail ingredients for bars and restaurants in Clackamas, Oregon.",https://alohajuiceco.com/,,high
+Bale Breaker Brewing,Beer,"Yakima, WA","Family-owned brewery making farm-grown beers in Yakima, Washington.",https://balebreaker.com/,,high
+Bauman's Cider,Cider,"Gervais, OR","Farm-based cidery making hard ciders from estate-grown fruit in Gervais, Oregon.",https://www.baumanscider.com/,,high
+Bend Brewing,Beer,"Bend, OR","Brewpub making craft beers on the Deschutes River in Bend, Oregon.",https://www.bendbrewingco.com/,,high
+Bull Run Cider,Cider,"Forest Grove, OR","Cidery making hard ciders from locally grown fruit in Forest Grove, Oregon.",http://bullruncider.com/,,high
+Crux Fermentation Project,Beer,"Bend, OR","Craft brewery and taproom making experimental and classic beers in Bend, Oregon.",https://cruxfermentation.com/,,high
+Ecliptic Brewing,Beer,"Portland, OR","Craft brewery making beers and hosting taprooms in Portland, Oregon.",,,medium
+Ferment Brewing,Beer,"Hood River, OR","Craft brewery making farmhouse and wild-fermented beers in Hood River, Oregon.",https://fermentbrewing.com/,,high
+Finnriver Farm & Cidery,Cider,"Chimacum, WA","Organic farm and cidery making craft ciders in Chimacum, Washington.",https://www.finnriver.com/,,high
+Fort George Brewery,Beer,"Astoria, OR","Craft brewery and public house making beers in Astoria, Oregon.",https://fortgeorgebrewery.com/,,high
+Gigantic Brewing,Beer,"Portland, OR","Craft brewery making small-batch beers and hosting taprooms in Portland, Oregon.",https://www.giganticbrewing.com/,,high
+Hop Valley Brewing,Beer,"Eugene, OR","Brewery making craft beers with locations in Eugene and Springfield, Oregon.",,,high
+Hopworks Urban Brewery,Beer,"Portland, OR","Sustainable brewery making organic and local-ingredient beers in Portland, Oregon.",https://www.hopworksbeer.com/,,high
+Incline Cider,Cider,"Tacoma, WA","Cidery making craft hard ciders and operating a taproom in Tacoma, Washington.",https://www.inclinecider.com/,,high
+Little Beast Brewing,Beer,"Portland, OR","Brewery making mixed-culture and craft beers in Portland, Oregon.",https://www.littlebeastbrewing.com/,,high
+Swift Cider,Cider,"Portland, OR","Cidery making small-batch hard ciders with fresh-pressed juice in Portland, Oregon.",https://www.swiftcider.com/,,high
+Tiny Giants Brewing,Beer,"Portland, OR","Craft brewery and taproom making beers in Portland, Oregon.",https://www.tinygiantsbrewing.com/,,high
+pFriem Family Brewers,Beer,"Hood River, OR","Craft brewery making European-inspired and Northwest beers in Hood River, Oregon.",https://www.pfriembeer.com/,,high
+Ruse Brewing,Beer,"Portland, OR","Craft brewery making small-batch beers and operating taprooms in Portland, Oregon.",https://www.rusebrewing.com/,,high
+Portland Cider Company,Cider,"Clackamas, OR","Craft cidery making fruit-forward hard ciders in Clackamas, Oregon.",https://www.portlandcider.com/,,high
+Lolo Hops (hop water),Other,Oregon,"Beverage maker crafting non-alcoholic sparkling botanical hop drinks in Oregon.",https://drinklolo.com/,,high
+Division Winemaking Company,Wine,"Portland, OR","Urban winery making minimal-intervention wines from Northwest vineyards in Portland, Oregon.",https://www.divisionwineco.com/,,high
+Dominio IV,Wine,"Carlton, OR","Winery making small-lot Oregon wines and hosting farm tastings in Carlton, Oregon.",https://www.dominiowines.com/,,high
+Estelbrook,Wine,"White Salmon, WA","Farm and vineyard making sustainably farmed wines in White Salmon, Washington.",https://www.estelbrook.com/,,high
+Grapex / Lab Wines,Wine,"Richmond, CA","Wine importer and distributor operating in Richmond, California.",https://www.grapex.com/,,medium
+La Vieille Ferme,Wine,"Orange, France","Winery making approachable red, white, and rosé wines in France's Rhône Valley.",,,medium
+Maloof Wines,Wine,"Forest Grove, OR","Estate winery making wines from its vineyard in Forest Grove, Oregon.",https://www.maloofwines.com/,,high
+Rubato Wines,Wine,"Portland, OR","Winery and wine studio crafting small-batch wines in Portland, Oregon.",https://rubatowines.com/,,high
+Wilson Daniels,Wine,,"Luxury wine importer and marketer with offices in New York and California.",https://wilsondaniels.com/,,high
+360 Vodka,Spirits,"Weston, MO","Distillery making eco-minded vodkas in Weston, Missouri.",https://vodka360.com/,,medium
+Astral Tequila,Spirits,"Jalisco, Mexico","Tequila maker crafting 100% Blue Weber agave spirits in Jalisco, Mexico.",https://www.astraltequila.com/,,high
+Autora Mezcal,Spirits,"Portland, OR","Mezcal brand based in Portland, Oregon sourcing single-origin agave spirits from Oaxaca.",https://autoramezcal.com/,,high
+Brokers Gin,Spirits,England,"Gin maker distilling traditional London Dry gin in England.",https://brokersgin.com/,,high
+Bulleit Bourbon,Spirits,"Louisville, KY","Whiskey maker distilling bourbon and rye in Kentucky.",https://www.bulleit.com/,,high
+Five Farms Irish Cream,Spirits,"County Cork, Ireland","Irish cream liqueur producer crafting farm-to-table spirits in County Cork, Ireland.",https://fivefarmsirishcream.com/,,high
+New Deal Distillery,Spirits,"Portland, OR","Craft distillery making small-batch spirits and cocktails in Portland, Oregon.",https://newdealdistillery.com/,,high
+Ransom Spirits,Spirits,"Sheridan, OR","Craft distillery making small-batch gins, whiskeys, and spirits in Sheridan, Oregon.",https://ransomspirits.com/,,high
+Sun Ranch (Oregon),Spirits,"Sisters, OR","Distillery brand offering vodkas, gins, and spirits in Oregon.",https://www.sunranchspirits.com/,,medium
+Wandering Goat Coffee,Coffee,"Eugene, OR","Organic coffee roastery and cafe roasting sustainable coffees in Eugene, Oregon.",https://wanderinggoat.com/,,high
+Stumptown Coffee,Coffee,"Portland, OR","Specialty coffee roaster and cafe operator founded in Portland, Oregon.",https://www.stumptowncoffee.com/,,high
+Portal Tea,Tea,"Portland, OR","Tea shop and roastery offering loose-leaf teas and teaware in Portland, Oregon.",https://www.portaltea.co/,,high
+Ginger Cult,Other,"Portland, OR","Beverage maker crafting spicy, gluten-free ginger beers in Portland, Oregon.",https://www.gingercultgingerbeer.com/,,high
+Wyld (CBD/THC drinks),Hemp/THC,Oregon,"Cannabis and hemp edible and beverage brand offering gummies and sparkling drinks.",https://wyldcbd.com/,,high
+Portland Syrups,Syrup,"Portland, OR","Beverage mixer maker crafting lower-sugar cocktail, coffee, and soda syrups in Portland, Oregon.",https://beveragemixers.com/,,high
