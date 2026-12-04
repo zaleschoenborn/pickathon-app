@@ -613,8 +613,8 @@
   /* Dec 3: Zale found the sheet too busy (about 20 things at once). Now six plain rows that point at doors; the quick links, chips, photos and My Pickathon (the star) are gone.
      Search stays on phones only (the desktop header has its own magnifier). On desktop the panel hangs under the More button instead of covering the page. */
   var ROWS = [
+    ['Get involved', 'Crews, work trade, vendors, builds and partners.', 'route:getinv'],
     ['Plan your trip', 'Getting here, where to sleep and what to bring.', 'route:info'],
-    ['Get involved', 'Work a shift, build something, or partner with us.', 'route:getinv'],
     ['About', 'Where Pickathon came from, and who builds it.', 'route:aboutus'],
     ['Shows', 'Pickathon Presents, all year.', 'route:presents'],
     ['Stories', 'News from the farm.', 'route:stories'],
