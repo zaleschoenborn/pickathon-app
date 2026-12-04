@@ -762,6 +762,14 @@ def _wpl():
                 if 'trash' in _st or 'pending' in _st: continue
                 if 'draft' in _st and _r['year'] not in ('2018', '2019', '2022'): continue   # Draft = archived (played) only in 2018, 2019, 2022
                 _WPL.setdefault((_r['year'], _r['lu']), []).append(_r)
+        # Dec 4 (Zale): 2026 drinks, wellness, craft, food and art come from Lineup's live 2026 table (52 drink makers, not WordPress's 5); logos from pickathon.com/partners
+        _f2 = ROOT + 'ext/nm/lineup_2026.csv'
+        if os.path.exists(_f2):
+            _l26 = {}
+            for _r in csv.DictReader(open(_f2, encoding='utf-8')):
+                _l26.setdefault(_r['lu'], []).append({'year': '2026', 'lu': _r['lu'], 'name': _r['name'], 'status': '', 'file': _r['photo'] or _r['logo'], 'logo': '' if _r['photo'] else _r['logo'],
+                    'bio': _r['bio'] or ' \u00b7 '.join(x.strip() for x in (_r['kind'], _r['neighborhood']) if x and x.strip())})
+            for _lu, _rs in _l26.items(): _WPL[('2026', _lu)] = _rs
     return _WPL
 def _wpbio(name, y):   # the listing's own WordPress bio, first sentence, as the card line
     for (_y, _lu), _rs in _wpl().items():
@@ -769,7 +777,7 @@ def _wpbio(name, y):   # the listing's own WordPress bio, first sentence, as the
         for _r in _rs:
             if _re.sub('[^a-z0-9]', '', _r['name'].lower()) == _re.sub('[^a-z0-9]', '', name.lower()) and _r['bio']:
                 _b = _r['bio'].strip(); _m = _re.match(r'(.{25,170}?[.!?])(\s|$)', _b)
-                return (_m.group(1) if _m else (_b[:150].rsplit(' ', 1)[0] + '\u2026')) if _b else ''
+                return (_m.group(1) if _m else (_b if len(_b) <= 150 else _b[:150].rsplit(' ', 1)[0] + '\u2026')) if _b else ''
     return ''
 def pick_html(groups):
     # Dec 2 (Zale, shape A): one picker box for Lineup, Archive and the year pages (pick.js / pick.css)
@@ -1284,9 +1292,10 @@ def year_page(y):
                     _pf = _nmpromo().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y))
                     if _pf: _fr = [(_pf, '50% 28%')]
                 if not _fr and _x.get('wp', {}).get('file') and os.path.exists(ROOT + _x['wp']['file']): _fr = [(_x['wp']['file'], '50% 30%')]
+                _lg = bool(_x.get('wp', {}).get('logo')) and _fr and _fr[0][0] == _x['wp']['logo']
                 _bl = _wpbio(_x['n'], y)   # Dec 4 (Zale): the listing's existing bio is the card line
                 if _fr:
-                    _nb += '<a class="mini mv nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
+                    _nb += '<a class="mini mv nm%s" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (' lg' if _lg else '', _id, _aslug(_x['n']), E(_x['n']), y, img(_fr[0][0], 480, fmt='PNG') if _lg else img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
                 else:
                     _nb += '<a class="mini mv mvn nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, P['paper'], P['ink'], E(_x['n'].upper()))
             if _nb:

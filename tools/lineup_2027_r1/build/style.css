@@ -1651,3 +1651,8 @@ a.hd-yr{text-decoration:none}
 .bt-cd{font-weight:700;opacity:.8}
 .bshelf .card.bt>img.bt-bdg{inset:auto;right:-22px;top:-18px;width:132px;height:132px;object-fit:contain;opacity:1}
 .bshelf .card.bt .bt-n{max-width:100%}
+/* Dec 4 (Zale): a partner with no photo shows its logo whole on a light tile, name and kind below */
+.mini.mv.lg{background:#F3EEE3}
+.mini.mv.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:14% 14% 42%;box-sizing:border-box;background:#F3EEE3}
+.mini.mv.lg::after{display:none}
+.mini.mv.lg .mv-tx b,.mini.mv.lg .mv-tx span{color:#2B2628;text-shadow:none}
