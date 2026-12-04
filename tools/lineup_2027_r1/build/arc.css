@@ -309,3 +309,37 @@
 #arc .ar-grid .ov-n{font-size:18px}
 @media(min-width:700px){#arc .ar-grid .ov-l{font-size:14px;-webkit-line-clamp:3}#arc .ar-grid .ov-n{font-size:20px}#arc .ar-grid .ov .ring{top:36%}}
 #arc .ar-sy .rc-y{display:none}
+
+/* Dec 4 (Zale): the orienting line sits beside the picker on desktop and above it on a phone; the picker label is larger; the year strip and picker keep the heading's left edge on desktop */
+#arc .ar-pickrow{display:flex;flex-direction:column-reverse}
+#arc .ar-pickrow[hidden]{display:none!important}
+#arc .ar-intro{margin:12px var(--pad) 0;font:500 16px/1.45 var(--text);color:#CFC9BC}
+#arc .pk-q{font-size:15px}
+@media(min-width:1000px){#arc>.ar-yrs{margin-left:var(--pad);margin-right:var(--pad)}}
+#arc .ar-pickrow .ar-pick{padding-top:0}
+
+/* Dec 4 (Zale): Bands | Series reads as a switch (filled gold on the current one) under a "Show me" label; the picker names what it filters and says Change */
+#arc .ar-lbl{margin:22px var(--pad) 8px;font:800 13px var(--text);letter-spacing:.12em;text-transform:uppercase;color:#D6B54A}
+#arc .ar-lbl[hidden]{display:none}
+#arc .ar-tabs{border:2px solid #6b6558;border-radius:12px;padding:4px;gap:4px;background:#1b1718;margin-top:0}
+#arc .ar-tabs button{border-radius:8px;min-height:46px;font-size:17px;color:#d9d3c5;box-shadow:none}
+#arc .ar-tabs button[aria-selected=true]{background:#D6B54A;color:#1b1718;box-shadow:none}
+#arc .ar-pick .pk-q{font-size:14px;color:#cfc9bc}
+#arc .ar-pick .pk-a b{font-size:21px}
+#arc .pk-chg{margin-left:auto;margin-right:8px;font:800 14px var(--text);letter-spacing:.06em;color:#D6B54A}
+
+/* Dec 4 (Zale): switch and picker are one control group; phone stacks them with the instruction line between, desktop puts them side by side with the line below */
+#arc .ar-ctl{display:flex;flex-direction:column}
+#arc .ar-ctl[hidden]{display:none!important}
+#arc .ar-sw{order:1}
+#arc .ar-intro{order:2;margin:14px var(--pad) 0}
+#arc .ar-pickrow{order:3;display:block;margin:16px 0 0}
+#arc .ar-pickrow .ar-pick{padding-top:0}
+@media(min-width:1000px){
+  #arc .ar-ctl{display:grid;grid-template-columns:360px 520px;grid-template-areas:"sw pk" "in in";column-gap:28px;align-items:end;margin:0 var(--pad)}
+  #arc .ar-sw{grid-area:sw}
+  #arc .ar-pickrow{grid-area:pk;margin:0}
+  #arc .ar-pickrow .ar-pick{padding-left:0;padding-right:0}
+  #arc .ar-intro{grid-area:in;margin:20px 0 0;max-width:760px}
+  #arc .ar-sw .ar-lbl,#arc .ar-sw .ar-tabs{margin-left:0;margin-right:0}
+}

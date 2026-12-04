@@ -786,8 +786,16 @@ def _wpl():
                 if _r['merge_into']: continue
                 _b = (_bios.get(_r['name']) or {}).get('b', '') or _old.get(_re.sub('[^a-z0-9]', '', _r['name'].lower()), {}).get('bio', '')
                 _pic = _r['picture_file']
+                _islogo = _r['picture_type'] == 'logo'
+                if _pic and not _islogo and os.path.exists(APP + _pic):   # a "photo" that is a logo on a plain white page reads as a logo (Athletic, Brew Dr, Biotic)
+                    try:
+                        from PIL import Image as _Im
+                        _im = _Im.open(APP + _pic).convert('RGB'); _im.thumbnail((100, 100)); _w, _h = _im.size
+                        _bp = [_im.getpixel((x, y)) for x in range(_w) for y in (0, 1, _h - 2, _h - 1)] + [_im.getpixel((x, y)) for y in range(_h) for x in (0, 1, _w - 2, _w - 1)]
+                        _islogo = min(sum(q) / 3 for q in _bp) > 238 and max(max(q) - min(q) for q in _bp) < 12
+                    except Exception: pass
                 _dr.append({'year': '2026', 'lu': 'drinks', 'name': _r['name'], 'status': _r['status'], 'file': _pic if _pic and os.path.exists(APP + _pic) else '',
-                            'logo': _pic if _r['picture_type'] == 'logo' else '', 'line': _r['line'], 'bio': _b, 'kind': ' \u00b7 '.join(x for x in (_r['kind'], _r['styles'].replace(';', ',')) if x),
+                            'logo': _pic if _islogo else '', 'line': _r['line'], 'bio': _b, 'kind': ' \u00b7 '.join(x for x in (_r['kind'], _r['styles'].replace(';', ',')) if x),
                             'places': _r['bars'].replace(';', ' \u00b7'), 'web': _r['website']})
             _WPL[('2026', 'drinks')] = _dr
     return _WPL
@@ -1894,6 +1902,11 @@ def art_page(slug, ap, pid=None):
     if os.path.exists(ROOT + _yic): _lgi = '<img class="as-ic" src="%s" alt="Pickathon %s">' % (img(_yic, 240, fmt='PNG'), yr)
     h += ('<div class="aseal%s" style="--yp:%s;--yi:%s"><span class="as-l">%s</span>%s</div>') % (' ic' if os.path.exists(ROOT + _yic) else '',
           _P2['paper'], _P2['ink'], _lgi, '')  # r77b (Zale 22:52): no caption under the seal; it looked thin. The year is in the photo's corner
+    # Dec 4 (Zale, picked B): on a phone the seal leaves the photo's edge; a quiet block under the photo carries the year logo, 'Pickathon <year>' and the stage, and opens that year's page
+    if yr and yr in YEARS and yr != '2027':
+        h += ('<a class="ayl" href="#" data-go="y%s" style="--yp:%s;--yi:%s" aria-label="Open the Pickathon %s lineup"><span class="ayl-l">%s</span>'
+              '<span class="ayl-t"><b>Pickathon %s</b>%s</span><span class="ayl-x" aria-hidden="true">&rsaquo;</span></a>') % (
+              yr, _P2['paper'], _P2['ink'], yr, _lgi, yr, ('<span>%s</span>' % E(_stg)) if _stg else '')
     # r66 (Zale picked one continuous story, copy_review-54): intro, one story in a few paragraphs, then a small sets block; read from Copy Review's stories_<year> CSVs
     story = [] if _st else [s for s in (ap.get('story') or []) if s.get('t')]
     if _st:
@@ -2271,7 +2284,7 @@ json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='u
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search a band or a year" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-tabs" role="tablist"><button type="button" role="tab" data-tab="acts" aria-selected="true">Acts</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div><div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-ctl"><div class="ar-sw"><p class="ar-lbl" id="ar-lbl">Show me</p><div class="ar-tabs" role="tablist" aria-labelledby="ar-lbl"><button type="button" role="tab" data-tab="acts" aria-selected="true">Bands</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div></div><div class="ar-pickrow"><div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div></div><p class="ar-intro">Bands that played Pickathon, sorted by how they grew: Discoveries we caught early, Legends, and Deep cuts. Pick a summer or a sound, then tap a card to hear them.</p></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))

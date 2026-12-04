@@ -13,7 +13,7 @@ function pkPick(box, opt) {
   function e(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function grp(id) { for (var i = 0; i < G.length; i++) if (G[i].id === id) return G[i]; return null; }
   function label(l, p) {
-    if (!l) return 'Everything';
+    if (!l) return box.getAttribute('data-all') || 'Everything';
     var g = grp(l) || {}, nm = g.label || l;
     if (!p.length) return one ? (g.all || 'Every kind') : nm;
     var k = p.length < 3 ? p.join(' + ') : p[0] + ' + ' + (p.length - 1) + ' more';

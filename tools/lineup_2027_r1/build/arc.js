@@ -267,8 +267,16 @@ window.addEventListener('resize', function () { clearTimeout(TLR); TLR = setTime
 function home() {
   var h = '', T = A.titles;
   yearRow();
-  $('.ar-tabs').hidden = !!ACT; $('.ar-yrs').hidden = !!ACT; var _pk = $('.ar-pick'); if (_pk) _pk.hidden = !!ACT;
+  $('.ar-tabs').hidden = !!ACT; $('.ar-yrs').hidden = !!ACT; var _pk = $('.ar-pick'); if (_pk) _pk.hidden = !!ACT; var _pr = $('.ar-pickrow'); if (_pr) _pr.hidden = !!ACT;
   $$('.ar-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === TAB)); });
+  /* Dec 4 (Zale): the picker says what it filters and that it can be changed; the label above the switch shows with the tabs */
+  var _qq = $('.ar-pick .pk-q'); if (_qq) _qq.textContent = TAB === 'series' ? 'Which lineup?' : 'What kind of music?';
+  var _bx = $('.ar-pick .pk'), _all = TAB === 'series' ? 'Every lineup' : 'Every kind', _wd = $('.ar-pick .pk-a b');
+  if (_bx) _bx.setAttribute('data-all', _all); if (_wd && /^(Everything|Every kind|Every lineup)$/.test(_wd.textContent)) _wd.textContent = _all;
+  var _ct = $('.ar-ctl'); if (_ct) _ct.hidden = !!ACT;
+  var _pc = $('.ar-pick .pk-c'); if (_pc && !$('.ar-pick .pk-chg')) { var _ch = document.createElement('span'); _ch.className = 'pk-chg'; _ch.textContent = 'Change'; _pc.parentNode.insertBefore(_ch, _pc); }
+  var _lb = $('.ar-lbl'); if (_lb) _lb.hidden = !!ACT;
+  var _in = $('.ar-intro'); if (_in) _in.textContent = TAB === 'series' ? 'The programs that keep coming back to Pickathon: talks, comedy, stories and more. Pick a series to see every year it ran.' : 'Bands that played Pickathon, sorted by how they grew: Discoveries we caught early, Legends, and Deep cuts. Pick a summer or a sound, then tap a card to hear them.';   /* Dec 4 (Zale): the orienting line follows the tab; working words for Copy Review */
   if (ACT) { h = actView(); }
   else if (TAB === 'series') { if (!A.series) { serLoad(); h = '<p class="ar-none">Loading the series\u2026</p>'; } else { srs().forEach(function (s) { h += srow(s); }); if (!h) h = '<p class="ar-none">No series for this pick.</p>'; } }
   else {
@@ -302,7 +310,7 @@ function one(id) {
   var pk = $('.ar-pick'); if (pk) $('.ar-sb-pk').appendChild(pk);   // Dec 4 (Zale): See all keeps the picker and a progress count, like the 2027 page
   more(); seen();
 }
-function pickHome() { var pk = $('.ar-pick'), tb = $('.ar-tabs'); if (pk && tb && pk.parentNode !== el) tb.insertAdjacentElement('afterend', pk); }
+function pickHome() { var pk = $('.ar-pick'), pr = $('.ar-pickrow'); if (pk && pr && pk.parentNode !== pr) pr.insertBefore(pk, pr.firstChild); }
 var SEEN = 0;
 function seen() {
   var g = $('.ar-grid'), b = $('.ar-seen'); if (!g || !b || !VIEW || /^s-|^years$/.test(VIEW)) return;

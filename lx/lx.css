@@ -1059,6 +1059,22 @@ main[id^="a-"] .sale{display:none}
 @media (max-width:999px){main[id^="a-"] .hact .hero-tx{padding-bottom:62px}}
 @media (max-width:999px){.hact .ring.lg{top:34%}}
 .aseal{margin-bottom:-14px}
+/* Dec 4 (Zale, picked B): phone only. The seal leaves the photo's edge and the play button sits at the photo's center; the year block under the photo opens that year's page */
+.ayl{display:none}
+@media (max-width:999px){
+  main[id^="a-"] .hact{height:520px!important}
+  main[id^="a-"] .hact .hero-tx{padding-bottom:26px}
+  main[id^="a-"] .hact .ring.lg{top:36%!important}
+  /* Dec 4 (Zale): on phone the photo leads; the year's mountain strip stays on desktop only (the year block under the photo names the year) */
+  .hzn-art{display:none!important}
+  .aseal{display:none}
+  .ayl{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;margin:14px 18px 0;padding:12px 14px;background:rgba(255,255,255,.07);border-left:3px solid var(--acc);border-radius:4px;color:#F2EDE3;text-decoration:none;min-height:44px}
+  .ayl-l{display:grid;place-items:center;width:64px;height:64px}
+  .ayl-l img{max-width:64px;max-height:64px;object-fit:contain}
+  .ayl-t b{display:block;font-family:var(--display);font-size:20px;letter-spacing:.03em;line-height:1.1;font-weight:400}
+  .ayl-t span{display:block;font-size:14px;font-weight:600;margin-top:3px;opacity:.85}
+  .ayl-x{font-size:28px;line-height:1;color:var(--acc)}
+}
 /* r83 (Zale, Nov 23 23:26): on the year reel and artist hero the class word sits left and the genre right, one line, never wrapping (like the 2027 square cards) */
 .hero .krow,.ahero .krow{justify-content:space-between;white-space:nowrap;letter-spacing:.08em;min-width:0}
 .hero .krow .g::before,.ahero .krow .g::before{display:none}
@@ -1647,7 +1663,7 @@ a.hd-yr{text-decoration:none}
 .bshelf .card.bt .bt-n{max-width:100%}
 /* Dec 4 (Zale): a partner with no photo shows its logo whole on a light tile, name and kind below */
 .mini.mv.lg{background:#F3EEE3}
-.mini.mv.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:14% 14% 42%;box-sizing:border-box;background:#F3EEE3}
+.mini.mv.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:10% 14% 58%;box-sizing:border-box;background:#F3EEE3}
 .mini.mv.lg::after{display:none}
 .mini.mv.lg .mv-tx b,.mini.mv.lg .mv-tx span{color:#2B2628;text-shadow:none}
 /* Dec 4 (Zale): a listing's page */
