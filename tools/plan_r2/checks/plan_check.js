@@ -44,7 +44,10 @@ let fails = 0; const bad = (m) => { fails++; console.log('  FAIL ' + m); };
   if (r.lead !== 'look' || r.doors.length !== 3 || r.askShown || r.planShown) bad('looking: expected three doors only (Dec 2), no ask or plan card');
   const mark = () => p.evaluate(() => { const m = document.querySelector('.pl2 .pl-h1'), n = document.querySelector('.pl2 .pl-nx'); return (m ? m.textContent : '-') + ' -> ' + (n ? n.textContent.trim() : '-'); });
   await p.click('.pl2 .pl-door3[data-go="step:arrive"]'); await p.waitForTimeout(1000); const chain = [await mark()];
-  for (let i = 0; i < 2; i++) { await p.click('.pl2 .pl-nx'); await p.waitForTimeout(1000); chain.push(await mark()); }
+  const asks = () => p.evaluate(() => [...document.querySelectorAll('.pl2 .pl-ask-c')].length + ' choices, ' + document.querySelectorAll('.pl2 .pl-nx').length + ' next');
+  const q0 = await asks(); console.log('  question state', q0); if (!/^[3-4] choices, 0 next/.test(q0)) bad('arrive: the question shows 3 or 4 big choices and nothing else (Dec 3)');
+  for (let i = 0; i < 2; i++) { await p.click('.pl2 .pl-ask-c:not([disabled])'); await p.waitForTimeout(500); if (!(await p.$('.pl2 .pl-pickd'))) bad('step ' + i + ': a choice should show its answer'); await p.click('.pl2 .pl-nx'); await p.waitForTimeout(1000); chain.push(await mark()); }
+  await p.click('.pl2 .pl-ask-c:not([disabled])'); await p.waitForTimeout(500); chain[2] = await mark();
   console.log('  chain', chain.join(' | ')); if (!/passes and prices/.test(chain[2])) bad('looking: step chain should end at passes and prices');
   await c.close();
   // Dec 2: the camping question shows only with passes in hand or a friend's link, so no 'answered' state for someone still looking

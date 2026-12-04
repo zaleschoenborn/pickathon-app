@@ -255,3 +255,11 @@
 #arc .tl-rec .tl-t small{font-size:15px}
 #arc .tl-sum{font-size:30px}
 }
+/* Dec 3 (Zale): the open act: name up top with its year icons beside it; no picker, no Clear, no Play everything */
+#arc .ar-acth{align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;margin-top:6px}
+#arc .ar-ayis{display:flex;gap:8px;flex-wrap:wrap}
+#arc .ar-ayi{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:inherit;min-width:44px}
+#arc .ar-ayi img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#arc .ar-ayi b{font:400 11px/1 var(--display)}
+@media(min-width:1000px){#arc .ar-acth h2{font-size:40px}}
+#arc .ar-yrs[hidden],#arc .ar-pick[hidden],#arc .ar-tabs[hidden]{display:none!important}

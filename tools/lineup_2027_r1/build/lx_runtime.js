@@ -54,6 +54,9 @@
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }
+      // Dec 3 (Zale): the 2027 page's buttons did nothing: tickets go to Tickets, "Send me the lineup" opens the site's one sign-up sheet
+      if (t.closest('a.p7-b, a.tix-b')) { e.preventDefault(); try { go('tickets'); } catch (x) {} return; }
+      if (t.closest('a.p7-b2')) { e.preventDefault(); try { if (window.__pkHome2 && window.__pkHome2.remind) window.__pkHome2.remind(); else go('tickets'); } catch (x) {} return; }
       var rm = t.closest('a.btn.gold'); if (rm && /2027 lineup/i.test(rm.textContent)) { e.preventDefault(); try { if (window.__pkHome2 && window.__pkHome2.remind) window.__pkHome2.remind(); else go('tickets'); } catch (x) {} return; }
       var l = t.closest('a[href="#"]'); if (l) e.preventDefault();
     });
