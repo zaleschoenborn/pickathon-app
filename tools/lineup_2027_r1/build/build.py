@@ -770,7 +770,33 @@ def _wpl():
                 _l26.setdefault(_r['lu'], []).append({'year': '2026', 'lu': _r['lu'], 'name': _r['name'], 'status': '', 'file': _r['photo'] or _r['logo'], 'logo': '' if _r['photo'] else _r['logo'],
                     'bio': _r['bio'] or ' \u00b7 '.join(x.strip() for x in (_r['kind'], _r['neighborhood']) if x and x.strip())})
             for _lu, _rs in _l26.items(): _WPL[('2026', _lu)] = _rs
+        # Dec 4 (Zale): 2026 drinks follow Design: Neighborhoods' drinks file (61 drinks, bars, pictures in i/dr/, lines); duplicate names fold into one card with both sets of bars
+        _f3 = ROOT + 'ext/nm/drinks_2026_nb.csv'
+        if os.path.exists(_f3):
+            _bios = {}
+            try: _bios = json.load(open(ROOT + 'ext/nm/drink_bios_nb.json'))
+            except Exception: pass
+            _old = {_re.sub('[^a-z0-9]', '', _r['name'].lower()): _r for _r in _WPL.get(('2026', 'drinks'), [])}
+            _rows = list(csv.DictReader(open(_f3, encoding='utf-8'))); _by = {_r['name']: _r for _r in _rows}
+            for _r in _rows:
+                if _r['merge_into'] and _r['merge_into'] in _by:
+                    _t = _by[_r['merge_into']]; _t['bars'] = '; '.join(dict.fromkeys([b.strip() for b in (_t['bars'] + ';' + _r['bars']).split(';') if b.strip()]))
+            _dr = []
+            for _r in _rows:
+                if _r['merge_into']: continue
+                _b = (_bios.get(_r['name']) or {}).get('b', '') or _old.get(_re.sub('[^a-z0-9]', '', _r['name'].lower()), {}).get('bio', '')
+                _pic = _r['picture_file']
+                _dr.append({'year': '2026', 'lu': 'drinks', 'name': _r['name'], 'status': _r['status'], 'file': _pic if _pic and os.path.exists(APP + _pic) else '',
+                            'logo': _pic if _r['picture_type'] == 'logo' else '', 'line': _r['line'], 'bio': _b, 'kind': ' \u00b7 '.join(x for x in (_r['kind'], _r['styles'].replace(';', ',')) if x),
+                            'places': _r['bars'].replace(';', ' \u00b7'), 'web': _r['website']})
+            _WPL[('2026', 'drinks')] = _dr
     return _WPL
+def _wpfull(name, y):   # the whole WordPress bio, for the listing's page
+    for (_y, _lu), _rs in _wpl().items():
+        if _y != y: continue
+        for _r in _rs:
+            if _re.sub('[^a-z0-9]', '', _r['name'].lower()) == _re.sub('[^a-z0-9]', '', name.lower()) and _r.get('bio'): return _r['bio'].strip()
+    return ''
 def _wpbio(name, y):   # the listing's own WordPress bio, first sentence, as the card line
     for (_y, _lu), _rs in _wpl().items():
         if _y != y: continue
@@ -1291,13 +1317,16 @@ def year_page(y):
                 if not _fr:
                     _pf = _nmpromo().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y))
                     if _pf: _fr = [(_pf, '50% 28%')]
-                if not _fr and _x.get('wp', {}).get('file') and os.path.exists(ROOT + _x['wp']['file']): _fr = [(_x['wp']['file'], '50% 30%')]
+                if not _fr and _x.get('wp', {}).get('file') and (os.path.exists(ROOT + _x['wp']['file']) or os.path.exists(APP + _x['wp']['file'])): _fr = [(_x['wp']['file'], '50% 30%')]
                 _lg = bool(_x.get('wp', {}).get('logo')) and _fr and _fr[0][0] == _x['wp']['logo']
-                _bl = _wpbio(_x['n'], y)   # Dec 4 (Zale): the listing's existing bio is the card line
+                _wr = _x.get('wp', {})
+                _bl = _wr.get('line') or _wpbio(_x['n'], y)   # Dec 4 (Zale): the listing's existing bio is the card line (drinks: Neighborhoods' short line)
+                _fb = _wr.get('bio', '') or _wpfull(_x['n'], y)
+                _pg = ' data-nmb="%s" data-nmk="%s" data-nmp="%s" data-nmw="%s" data-nml="%s"' % (E(_fb), E(_wr.get('kind') or _lab), E(_wr.get('places', '')), E(_wr.get('web', '')), _lab)
                 if _fr:
-                    _nb += '<a class="mini mv nm%s" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (' lg' if _lg else '', _id, _aslug(_x['n']), E(_x['n']), y, img(_fr[0][0], 480, fmt='PNG') if _lg else img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
+                    _nb += '<a class="mini mv nm%s" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s"%s href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b>%s</span></a>' % (' lg' if _lg else '', _id, _aslug(_x['n']), E(_x['n']), y, _pg, img(_fr[0][0], 480, fmt='PNG') if _lg else img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']), ('<span>%s</span>' % E(_bl)) if _bl else '')
                 else:
-                    _nb += '<a class="mini mv mvn nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, P['paper'], P['ink'], E(_x['n'].upper()))
+                    _nb += '<a class="mini mv mvn nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s"%s href="#"><span class="mini-n" style="background:%s;color:%s">%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, _pg, P['paper'], P['ink'], E(_x['n'].upper()))
             if _nb:
                 h += '<section class="rest nmrest"><h2 class="h-big">%s</h2><div class="grid2 minis open">%s</div></section>' % (E(_lab), _nb)
     def _yi(x):   # Dec 3 (Zale): same round year icons as the Archive picker

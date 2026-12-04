@@ -1650,6 +1650,24 @@ a.hd-yr{text-decoration:none}
 .mini.mv.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:14% 14% 42%;box-sizing:border-box;background:#F3EEE3}
 .mini.mv.lg::after{display:none}
 .mini.mv.lg .mv-tx b,.mini.mv.lg .mv-tx span{color:#2B2628;text-shadow:none}
+/* Dec 4 (Zale): a listing's page */
+.nmp{position:fixed;inset:0;z-index:900;background:rgba(20,16,17,.72);display:flex;align-items:flex-end;justify-content:center}
+.nmp-in{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#2B2628;color:#F3EEE3;border-radius:16px 16px 0 0;scrollbar-width:none}
+.nmp-in::-webkit-scrollbar{display:none}
+@media(min-width:900px){.nmp{align-items:center}.nmp-in{border-radius:16px;max-height:86vh}}
+.nmp-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(20,16,17,.7);color:#fff;display:flex;align-items:center;justify-content:center}
+.nmp-x svg{width:20px;height:20px}
+.nmp-pic{aspect-ratio:4/5;max-height:62vh;width:100%;overflow:hidden;background:#1b1718}
+.nmp-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.nmp-pic.lg{background:#F3EEE3}.nmp-pic.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:16%;box-sizing:border-box}
+.nmp-n{display:flex;height:100%;align-items:center;justify-content:center;padding:20px;text-align:center;font:400 34px/1 var(--display);text-transform:uppercase}
+.nmp-tx{padding:20px 22px 30px}
+.nmp-k{margin:0 0 8px;font:700 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#D1B337}
+.nmp-tx h2{margin:0 0 8px;font:400 34px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.nmp-kind{margin:0 0 10px;font:600 16px/1.3 var(--text);color:#d9d2c5}
+.nmp-at{margin:0 0 14px;font:500 16px/1.35 var(--text)}.nmp-at b{color:#D1B337;font-weight:700;margin-right:4px}
+.nmp-b{margin:0 0 18px;font:400 17px/1.5 var(--text)}
+.nmp-w{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid #F3EEE3;border-radius:999px;color:#F3EEE3;font:700 15px var(--text);text-decoration:none}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

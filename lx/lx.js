@@ -33,7 +33,25 @@
     /* r121 (Dec 2): open the visit the visitor came from: the link's own year, else the year page they are on */
     var st = window.__pkSt, top = st && st.stack && st.stack[st.stack.length - 1], cy = top && top.r === 'past' ? String(top.y || '') : '';
     go('act', { n: IDX.names[k], y: ay || cy || (IDX.yr && IDX.yr[k]) || '' });   // the year it was built for, so the header and the page agree
+    return true;
   }
+  /* Dec 4 (Zale): every lineup listing has its own page: picture, name, kind, where it was, the bio and a link out */
+  function nmPage(a, yr) {
+    var sc = a.closest('.phone') || a.getRootNode().querySelector('.phone') || a.getRootNode(), old = sc.querySelector('.nmp'); if (old) old.remove();
+    var im = a.querySelector('img'), lg = a.classList.contains('lg'), d = a.dataset;
+    var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var p = document.createElement('section'); p.className = 'nmp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', d.an || '');
+    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<div class="nmp-pic' + (lg ? ' lg' : '') + '">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '" style="' + esc(im.getAttribute('style') || '') + '">' : '<span class="nmp-n">' + esc(d.an) + '</span>') + '</div>' +
+      '<div class="nmp-tx"><p class="nmp-k">' + esc(d.nml) + ' \u00b7 Pickathon ' + esc(yr) + '</p><h2>' + esc(d.an) + '</h2>' + (d.nmk && d.nmk !== d.nml ? '<p class="nmp-kind">' + esc(d.nmk) + '</p>' : '') +
+      (d.nmp ? '<p class="nmp-at"><b>Pouring at</b> ' + esc(d.nmp) + '</p>' : '') + (d.nmb ? '<p class="nmp-b">' + esc(d.nmb) + '</p>' : '') +
+      (d.nmw ? '<a class="nmp-w" href="' + esc(d.nmw) + '" target="_blank" rel="noopener">Visit their site</a>' : '') + '</div></div>';
+    sc.appendChild(p);
+    var close = function () { p.remove(); document.removeEventListener('keydown', key); }, key = function (e) { if (e.key === 'Escape') close(); };
+    p.addEventListener('click', function (e) { if (e.target === p || e.target.closest('.nmp-x')) close(); });
+    document.addEventListener('keydown', key); try { p.querySelector('.nmp-x').focus(); } catch (e) {}
+  }
+
   function back() {
     var st = window.__pkSt; if (st && st.stack && st.stack.length > 1) history.back(); else go('lineup', { keepArch: true, arch: 'all' });   /* Zale Nov 29: past years and artists live in the Archive */
   }
@@ -50,7 +68,7 @@
     if (root._lxw) return; root._lxw = 1;   // the root lives as long as its host: wire it once, not on every redraw
     root.addEventListener('click', function (e) {
       var t = e.target;
-      var a = t.closest('[data-art]'); if (a) { e.preventDefault(); openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
+      var a = t.closest('[data-nml], [data-art]'); if (a) { e.preventDefault(); if (a.hasAttribute('data-nml')) nmPage(a, a.getAttribute('data-ay') || ''); else openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }

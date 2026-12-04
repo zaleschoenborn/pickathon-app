@@ -19,12 +19,30 @@
     if (an) el.querySelectorAll('.hd-t:not(.hd-yr) b, .hero-tx h1').forEach(function (x) { x.textContent = an; });  // the page carries the name the poster printed
     window.scrollTo(0, 0); return true;
   }
+
+  /* Dec 4 (Zale): every lineup listing has its own page: picture, name, kind, where it was, the bio and a link out */
+  function nmPage(a, yr) {
+    var sc = a.closest('main, .screen') || document.body, old = sc.querySelector('.nmp'); if (old) old.remove();
+    var im = a.querySelector('img'), lg = a.classList.contains('lg'), d = a.dataset;
+    var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var p = document.createElement('section'); p.className = 'nmp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', d.an || '');
+    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<div class="nmp-pic' + (lg ? ' lg' : '') + '">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '" style="' + esc(im.getAttribute('style') || '') + '">' : '<span class="nmp-n">' + esc(d.an) + '</span>') + '</div>' +
+      '<div class="nmp-tx"><p class="nmp-k">' + esc(d.nml) + ' \u00b7 Pickathon ' + esc(yr) + '</p><h2>' + esc(d.an) + '</h2>' + (d.nmk && d.nmk !== d.nml ? '<p class="nmp-kind">' + esc(d.nmk) + '</p>' : '') +
+      (d.nmp ? '<p class="nmp-at"><b>Pouring at</b> ' + esc(d.nmp) + '</p>' : '') + (d.nmb ? '<p class="nmp-b">' + esc(d.nmb) + '</p>' : '') +
+      (d.nmw ? '<a class="nmp-w" href="' + esc(d.nmw) + '" target="_blank" rel="noopener">Visit their site</a>' : '') + '</div></div>';
+    sc.appendChild(p);
+    var close = function () { p.remove(); document.removeEventListener('keydown', key); }, key = function (e) { if (e.key === 'Escape') close(); };
+    p.addEventListener('click', function (e) { if (e.target === p || e.target.closest('.nmp-x')) close(); });
+    document.addEventListener('keydown', key); try { p.querySelector('.nmp-x').focus(); } catch (e) {}
+  }
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-clip]')) return;  // r36: on a card with a song the photo plays it; the name and 'Their story' open the artist page
     var a = e.target.closest('[data-art]');
     if (a) { var yr = a.dataset.ay || ''; if (!yr) { var mm = (a.closest('main') || {}).id || ''; var r = /^y(\d{4})$/.exec(mm); if (r) yr = r[1]; }
       if (!yr) { var cy = (a.closest('.card, .vcard, [data-y]') || a).querySelector('.cyr, .yt-y'); if (cy) { var r2 = /(\d{4})/.exec(cy.textContent); if (r2) yr = r2[1]; } }
-      if (openArt(a.dataset.art, a.dataset.an, yr)) { e.preventDefault(); return; } }
+      if (openArt(a.dataset.art, a.dataset.an, yr)) { e.preventDefault(); return; }
+      if (a.hasAttribute('data-nml')) { e.preventDefault(); nmPage(a, yr); return; } }
     var b = e.target.closest('.hd button[aria-label="Back"]'); if (b && hist.length) { var id = hist.pop(); show(id); e.preventDefault(); }
   });
   // r90c: a CD track opens in the visitor's chosen music service; the mock opens Spotify (Site Build routes it through the Listen setting)
