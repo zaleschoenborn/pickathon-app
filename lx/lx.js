@@ -425,7 +425,7 @@ function pkPick(box, opt) {
     docOn('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { shut(); btn.focus(); } });
   });
   // Dec 2 (Zale, shape A): the shared picker on year pages: what you love, then the kind of music
-  root.querySelectorAll('.ypick .pk').forEach(function (box) {
+  root.querySelectorAll('.ypick .pk, .yp-pick .pk').forEach(function (box) {
     var main_ = box.closest('main') || document;
     function items() { return main_.querySelectorAll('.topten .card, .rest .mini, .rest .row'); }
     function hit(c, lu, p) {
@@ -442,8 +442,8 @@ function pkPick(box, opt) {
         items().forEach(function (c) { c.classList.toggle('gone', !hit(c, lu, p)); });
         main_.querySelectorAll('.topten, section.rest').forEach(function (s) { s.hidden = !s.querySelector('.card:not(.gone), .mini:not(.gone), .row:not(.gone)'); });
         main_.querySelectorAll('section.rest .minis').forEach(function (m) { m.classList.toggle('filt', !!(lu || p.length)); });
-        var yh = box.closest('.ypick') && box.closest('.ypick').querySelector('.yp-h');   // Dec 3 (Zale): "Explore the DJ lineup" when you pick one
-        if (yh) yh.textContent = 'Explore the ' + ({ music: 'music', dj: 'DJ', comedy: 'comedy', literary: 'stories and words', family: 'family' }[lu] || yh.getAttribute('data-y')) + ' lineup';
+        var yh = main_.querySelector('.yp-h');   // Dec 3 (Zale): "Explore the DJ lineup" when you pick one
+        if (yh) yh.textContent = 'Explore the ' + ({ music: 'music ', dj: 'DJ ', comedy: 'comedy ', literary: 'stories ', family: 'family ' }[lu] || '') + 'lineup';
         box.dispatchEvent(new CustomEvent('lxfilter', { bubbles: true }));
       }
     });

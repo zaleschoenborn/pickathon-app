@@ -1615,6 +1615,25 @@ a.hd-yr{text-decoration:none}
 /* Dec 3 (Zale): the year page's explore title with the picker beside it (desktop) or under it (phone) */
 .ypick .yp-h{margin:0 0 12px}
 @media(min-width:900px){.ypick{display:flex;align-items:center;justify-content:space-between;gap:32px}.ypick .yp-h{margin:0;flex:1 1 auto}.ypick .pk{flex:0 0 420px}}
+/* Dec 3 (Zale picked B): the explore title is a panel in the year's poster paper */
+.ypick.yp-pan{position:relative;overflow:hidden;margin:28px 18px 0;padding:26px 22px 22px;background:var(--yp-p);color:var(--yp-i);border-radius:14px;display:block}
+.yp-pan::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--yp-s1) 0 33.3%,var(--yp-s2) 33.3% 66.6%,var(--yp-s3) 66.6%)}
+.yp-pan .yp-bdg{position:absolute;right:-26px;top:-14px;width:120px;height:120px;object-fit:contain;pointer-events:none}
+.yp-pan .yp-tx{position:relative;max-width:calc(100% - 92px)}
+.yp-pan .yp-k{margin:6px 0 8px;font:700 13px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--yp-i)}
+.yp-pan .yp-h{margin:0;font:400 38px/.95 var(--display);text-transform:uppercase;color:var(--yp-i);letter-spacing:.01em}
+.yp-pan .yp-c{margin:10px 0 18px;font:500 16px/1.35 var(--text);color:var(--yp-i)}
+.yp-pan .pk{position:relative;max-width:none;background:#2b2628;border-radius:8px}
+@media(min-width:900px){.ypick.yp-pan{display:flex;align-items:center;gap:32px;margin:28px 40px 0;padding:34px 260px 34px 40px}
+.yp-pan .yp-bdg{right:-30px;top:50%;transform:translateY(-50%);width:250px;height:250px}
+.yp-pan .yp-tx{flex:1 1 auto;max-width:none}.yp-pan .yp-h{font-size:56px}.yp-pan .yp-c{margin-bottom:0}.yp-pan .pk{flex:0 0 380px}}
+/* Dec 3 (Zale): title spreads across the panel; the picker sits on the Begin here line, right above the cards */
+@media(min-width:900px){.ypick.yp-pan{display:block;padding:34px 300px 34px 40px}.yp-pan .yp-h{font-size:64px}}
+.tt-row{display:flex;flex-direction:column;gap:14px}
+.yp-pick .pk{max-width:none}
+@media(min-width:900px){.tt-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:32px}.yp-pick{flex:0 0 400px;margin-bottom:14px}}
+.yp-pan .yp-pick{margin-top:4px}
+.yp-pan .yp-c:last-child{margin-bottom:0}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
