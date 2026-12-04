@@ -2387,3 +2387,6 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kst2.pkpl-p45 .pkpl-k4>span em{font-size:12px!important;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kst2.pkpl-p45 .pkpl-k4>span small{display:none!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-kst2.pkpl-p45 .pkpl-k4 .pkpl-p4e{width:34px;height:34px}
+
+/* Dec 4 (Zale): on desktop the section buttons dock flush under the place header (the sheet has 22px top padding, so sticky sat 22px low and text showed above it) */
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv{top:-22px!important;margin-top:0!important;padding-top:12px!important}
