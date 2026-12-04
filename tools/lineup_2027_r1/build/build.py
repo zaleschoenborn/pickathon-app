@@ -960,6 +960,17 @@ def tile(a, y, P, photo):
                 '<span class="bh-tx"><span class="k k-%s">%s</span><span class="bh-n">%s</span>%s%s</span></a>') % (
                 E(gall_n(n, '')), _aslug(n), E(n), y, img(photo, 760), fpos(photo), k, KLAB[k], E(n),
                 ('<span class="bh-l">%s</span>' % E(bio)) if bio else '', ('<span class="ctrk">%s · CD</span>' % E(cd)) if cd else '')
+    if P.get('_bt'):   # Dec 3 (Zale picked the poster-type card): no photo -> the name set big in the year's poster inks on its paper, same 4:5 as the photo cards
+        lines = name_lines(n); L = max(len(x) for x in lines)
+        fs = max(24, min(74, 250 / (0.68 * L), 220 / (len(lines) * 0.95)))
+        _stp = (list(P.get('stripe', [])) + [P['ink2'], P['band'], P['ink']])[:3]
+        _ic = 'ext/icons/y%s-icon.png' % y[2:]
+        bio = _bio(n, y, k)
+        return ('<a class="card tt bh bt" data-g="%s" data-art="%s" data-an="%s" data-ay="%s" href="#" style="--paper:%s;--ink:%s;--ink2:%s;--t1:%s;--t2:%s;--t3:%s">%s'
+                '<span class="bt-tx"><span class="bt-k">%s</span><span class="bt-n" style="font-size:%.0fpx">%s</span>%s%s</span></a>') % (
+                E(gall_n(n, '')), _aslug(n), E(n), y, P['paper'], P['ink'], P['ink2'], _stp[0], _stp[1], _stp[2],
+                ('<img class="bt-bdg" alt="" src="%s">' % img(_ic, 240, fmt='PNG')) if os.path.exists(ROOT + _ic) else '', KLAB[k], fs, '<br>'.join(E(x) for x in lines),
+                ('<span class="bt-l">%s</span>' % E(bio)) if bio else '', ('<span class="bt-l bt-cd">%s · %s CD</span>' % (E(cd), y)) if cd else '')
     lines = name_lines(n); L = max(len(x) for x in lines)
     fs = max(13.5, min(40, 150 / (0.76 * L)))
     if len(lines) > 3: fs = min(fs, 21)
@@ -1205,7 +1216,7 @@ def year_page(y):
         _ypk = pick_html(_groups) if ten else ''   # Dec 3 (Zale): the picker sits on the Begin here line, right above the cards
     if ten:
         h += ('<section class="topten">%s<div class="tt-row"><div class="tt-hd"><h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p></div>%s</div><div class="%s">%s</div></section>') % (
-              lp, NUM.get(len(ten), str(len(ten))), y, ('<div class="yp-pick">%s</div>' % _ypk) if _ypk else '', 'bshelf' if any(ph(a) for a in ten) else 'grid2 flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
+              lp, NUM.get(len(ten), str(len(ten))), y, ('<div class="yp-pick">%s</div>' % _ypk) if _ypk else '', 'bshelf', ''.join(tile(a, y, dict(P, _bt=1), ph(a)) for a in ten))
     gs = gopts([x for x in music if x.get('g')])
     withph = [a for a in others if ph(a)]
     if len(withph) >= 6:

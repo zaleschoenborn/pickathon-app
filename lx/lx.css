@@ -1634,6 +1634,17 @@ a.hd-yr{text-decoration:none}
 @media(min-width:900px){.tt-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:32px}.yp-pick{flex:0 0 400px;margin-bottom:14px}}
 .yp-pan .yp-pick{margin-top:4px}
 .yp-pan .yp-c:last-child{margin-bottom:0}
+/* Dec 3 (Zale): Begin here card with no photo = the year's poster type: name big in the poster inks on its paper, color stripe, faint badge */
+.bshelf .card.bt{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 18px 18px;box-sizing:border-box}
+.bshelf .card.bt::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--t1) 0 33.3%,var(--t2) 33.3% 66.6%,var(--t3) 66.6%);inset:0 0 auto 0}
+.bt-bdg{position:absolute;right:-28px;top:-20px;width:150px;height:150px;object-fit:contain;opacity:.9;pointer-events:none}
+.bt-tx{position:relative;display:flex;flex-direction:column;gap:8px}
+.bt-k{font:800 var(--lab)/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.bt-n{font-family:var(--display);line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
+.bt-l{font:500 var(--lab)/1.3 var(--text);color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bt-cd{font-weight:700;opacity:.8}
+.bshelf .card.bt>img.bt-bdg{inset:auto;right:-22px;top:-18px;width:132px;height:132px;object-fit:contain;opacity:1}
+.bshelf .card.bt .bt-n{max-width:100%}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
