@@ -104,8 +104,8 @@
   function nextStep(s) { var i = STEPS.indexOf(s) + 1, r = rec(); var n = STEPS[i]; if (n === 'stay' && !camps(r)) n = 'go'; return n; }
   function prevStep(s) { var i = STEPS.indexOf(s) - 1, r = rec(); var p = STEPS[i]; if (p === 'stay' && !camps(r)) p = 'who'; return p; }
   function bar(nextLabel, ok, nextTo) {
-    var n = count(), o = ord();
-    return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r"><button type="button" class="t7-ord" data-a="cart"><span><small>' + (n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
+    var n = count(), o = ord(), i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : '';
+    return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '">← Back</button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
       (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (ok ? '' : '<div class="t7-hint">Pick one to continue</div>') + '</div>';
   }
   function days() {
@@ -233,7 +233,7 @@
     var o = ord(), n = count(), w = K().when ? K().when() : 'sale';
     return '<aside class="t7-side" aria-label="Your order"><h2>Your order</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + (U.step === 'plan' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
   }
-  function prog() { var i = STEPS.indexOf(U.step), r = rec(); return '<div class="t7-prog"><div class="t7-seg">' + STEPS.map(function (s, k) { var skip = s === 'stay' && !camps(r); return k < i && !skip ? '<button type="button" class="on" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i></button>' : '<span class="' + (k <= i ? 'on' : '') + '"><i></i></span>'; }).join('') + '</div><b>STEP ' + (i + 1) + ' OF ' + STEPS.length + '</b></div>'; }
+  function prog() { var i = STEPS.indexOf(U.step), r = rec(), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ Home</button>') + '<div class="t7-seg">' + STEPS.map(function (s, k) { var skip = s === 'stay' && !camps(r); return k < i && !skip ? '<button type="button" class="on" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i></button>' : '<span class="' + (k <= i ? 'on' : '') + '"><i></i></span>'; }).join('') + '</div><b>STEP ' + (i + 1) + ' OF ' + STEPS.length + '</b></div>'; }
 
   /* ---------- panels (the More about layer) ---------- */
   var GEARIN = ['Park at the Welcome Lot and drop your gear at the <b>Camphost Station</b>, Wednesday to Saturday.', 'The trucks carry it into the woods. Meet it at the nearest of the <b>four Gear Drops</b> on the logging road (1 to 4 on the map).', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.'];

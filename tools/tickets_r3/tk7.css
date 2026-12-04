@@ -249,3 +249,14 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
  .t7-sheet .grab{display:none}.t7-sheet .swi{padding-top:14px}.t7-sheet .hero2{height:240px}
 }
 #tk7 .t7-home{display:flex;align-items:center;min-height:44px}
+/* Dec 4 15:40 Zale: Back comes back, like the live flow. Phone: "‹ Who" in the step row (the bar keeps the order + Next). Desktop: "← Back" beside Next. */
+#tk7 .t7-bar .t7-bk{display:none}
+#tk7 .t7-prog{display:flex;align-items:center;gap:12px}#tk7 .t7-prog .t7-seg{flex:1}
+@media(min-width:1000px){
+ #tk7 .t7-prog .t7-back{display:none}
+ #tk7 .t7-bar .r{display:flex;justify-content:flex-end;gap:12px}
+ #tk7 .t7-bar .t7-bk{display:block;min-width:120px;background:none;border:2px solid var(--line);color:var(--c)}
+ #tk7 .t7-bar .t7-bk:hover{border-color:var(--c)}
+ #tk7 .t7-bar.solo{display:block}#tk7 .t7-bar.solo .r{justify-content:flex-start}
+}
+@media(min-width:1000px){#tk7 .t7-prog{display:none}}
