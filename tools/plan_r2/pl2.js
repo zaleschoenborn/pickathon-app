@@ -612,13 +612,12 @@
      Lineup is in both bars, so it is not repeated here. Words: Copy Review, info_about_words_nov24_draft1.csv. */
   /* Dec 3: Zale found the sheet too busy (about 20 things at once). Now six plain rows that point at doors; the quick links, chips, photos and My Pickathon (the star) are gone.
      Search stays on phones only (the desktop header has its own magnifier). On desktop the panel hangs under the More button instead of covering the page. */
-  var ROWS = [
+  var ROWS = [   // Dec 3 21:49 (Zale): five rows; Schedule left the menu because it lives inside the Lineup
     ['Get involved', 'Crews, work trade, vendors, builds and partners.', 'route:getinv'],
     ['Plan your trip', 'Getting here, where to sleep and what to bring.', 'route:info'],
-    ['About', 'Where Pickathon came from, and who builds it.', 'route:aboutus'],
-    ['Shows', 'Pickathon Presents, all year.', 'route:presents'],
     ['Stories', 'News from the farm.', 'route:stories'],
-    ['Schedule', '2026 for now.', 'route:schedule']
+    ['Shows', 'Pickathon Presents, all year.', 'route:presents'],
+    ['About', 'Where Pickathon came from, and who builds it.', 'route:aboutus']
   ];
   function moreHTML() {
     var u = site().user;
