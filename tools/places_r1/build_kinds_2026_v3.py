@@ -5,6 +5,7 @@ Family and Wellness rows kept from v1. Raw names and Lineup's kind and style wor
 found; the site slug (a) is matched by exact name inside the same site lineup, never fuzzy.
 Usage: python3 build_kinds_2026_v2.py SUBJECTS_CSV SETS_CSV DATA_JSON OUT_JSON
 """
+import re
 import csv, json, sys, collections
 
 subj, sets, dataj, out = sys.argv[1:5]
@@ -37,7 +38,7 @@ for r in csv.DictReader(open(subj, encoding='utf-8-sig')):
         if z['timed'] in ('yes', 'True', 'true', '1') or z['start']:
             sl.append({'id': z['set_id'], 'd': (z['festival_day'] or '')[:3], 's': z['start'], 'e': z['end'], 'w': z['stage'], 't': z['slot_title'] or r['listing'], 'wp': z['wp_id']})
     rows.append({'l': g, 'n': r['listing'], 'art': r['art_id'], 'app': r['app_id'], 'k': r['kind'],
-                 'st': [s.strip() for s in r['styles'].split('|') if s.strip()], 'h': r['neighborhood'], 'spot': r['spot'],
+                 'st': [s.strip() for s in re.split(r'[|;]', r['styles']) if s.strip()], 'h': r['neighborhood'], 'spot': r['spot'],
                  'when': r['when'], 'wp': r['wp_post'], 'sl': [x for x in sl if x['s']], 'status': r['status'], 'a': a})
 for x in rows:
     if not x['a'] and PREV.get((x['l'], x['app'])):
