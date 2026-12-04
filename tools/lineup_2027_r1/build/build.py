@@ -738,7 +738,7 @@ def _nmpromo():  # Dec 3: WordPress promo photos for comedy, stories and family 
         if os.path.exists(_pm):
             for _r in csv.DictReader(open(_pm, encoding='utf-8')): _NMP[(_r3.sub('[^a-z0-9]', '', _r['act'].lower()), _r['year'])] = 'ext/nm/' + _r['file'].split('/')[-1]
     return _NMP
-_NMG = [('comedy', 'Comedy', 'Comedy'), ('literary', 'Stories and words', 'Literary'), ('family', 'Life at Pickathon', 'Family')]
+_NMG = [('dj', 'DJs', 'DJ'), ('comedy', 'Comedy', 'Comedy'), ('literary', 'Stories and words', 'Literary'), ('family', 'Life at Pickathon', 'Family')]
 def pick_html(groups):
     # Dec 2 (Zale, shape A): one picker box for Lineup, Archive and the year pages (pick.js / pick.css)
     q = 'What kind of music do you love?' if len(groups) == 1 else 'What do you love?'
@@ -1193,7 +1193,7 @@ def year_page(y):
             if _c == _cat and _x['n'] not in [z['n'] for z in _nm.get(_id, [])]: _nm.setdefault(_id, []).append(_x)
     _groups = [{'id': 'music', 'label': 'Music', 'kinds': _gall, 'all': 'Every kind'}] + [{'id': _id, 'label': _lab, 'sub': '%d in %s' % (len(_nm[_id]), y)} for _id, _lab, _cat in _NMG if _nm.get(_id)]
     if len(_gall) >= 3 or len(_groups) > 1:
-        h += '<section class="ypick">%s</section>' % pick_html(_groups)
+        h += '<section class="ypick"><h2 class="h-big yp-h" data-y="%s">Explore the %s lineup</h2>%s</section>' % (y, y, pick_html(_groups))   # Dec 3 (Zale): a real title; the picker sits beside it
     if ten:
         h += ('<section class="topten">%s<h2 class="h-big">Begin here</h2><p class="sub k2">%s ways into Pickathon %s.</p><div class="%s">%s</div></section>') % (
               lp, NUM.get(len(ten), str(len(ten))), y, 'bshelf' if any(ph(a) for a in ten) else 'grid2 flat', ''.join(tile(a, y, P, ph(a)) for a in ten))
@@ -1218,17 +1218,20 @@ def year_page(y):
         body = '<div class="rows">%s</div>' % ''.join('<a class="row" data-g="%s" data-art="%s" data-an="%s" href="#"><b>%s</b><span>%s</span></a>' % (E(gall_a(x)), _aslug(x['n']), E(x['n']), E(x['n']), E(' · '.join(t for t in (KLAB.get(x.get('k'), ''), gp_a(x)) if t))) for x in others)
     if others:
         h += '<section class="rest"><h2 class="h-big">Keep wandering</h2>%s</section>' % body
-    if _nm:  # Dec 2: comedy, stories and family acts of the year, each opens its own page
-        _nb = ''
+    if _nm:  # Dec 3 (Zale): each non-music lineup is its own section, same 4:5 card as music, the whole lineup shown
         for _id, _lab, _cat in _NMG:
+            _nb = ''
             for _x in _nm.get(_id, []):
                 _fr = _nmframes().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y)) or []
-                if not _fr:   # Dec 3 (Zale): no catalog frame, so the act's own promo photo from its WordPress listing (ext/nm/promo_map.csv)
+                if not _fr:
                     _pf = _nmpromo().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y))
                     if _pf: _fr = [(_pf, '50% 28%')]
-                _pi = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(_fr[0][0], 400, 70), _fr[0][1])) if _fr else ('<span class="mini-n" style="background:%s;color:%s">%s</span>' % (P['paper'], P['ink'], E(_x['n'].upper())))
-                _nb += '<a class="mini nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" href="#">%s<b>%s</b><span>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), _pi, E(_x['n']), _lab)
-        h += '<section class="rest nmrest"><h2 class="h-big">Comedy, stories and family</h2><div class="grid2 minis open">%s</div></section>' % _nb
+                if _fr:
+                    _nb += '<a class="mini mv nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="mv-tx"><b>%s</b></span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, img(_fr[0][0], 480, 72), _fr[0][1], E(_x['n']))
+                else:
+                    _nb += '<a class="mini mv mvn nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" data-ay="%s" href="#"><span class="mini-n" style="background:%s;color:%s">%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), y, P['paper'], P['ink'], E(_x['n'].upper()))
+            if _nb:
+                h += '<section class="rest nmrest"><h2 class="h-big">%s</h2><div class="grid2 minis open">%s</div></section>' % (E(_lab), _nb)
     def _yi(x):   # Dec 3 (Zale): same round year icons as the Archive picker
         _f = 'ext/covers/_j/y%s-cover.jpg' % x[2:]
         if not os.path.exists(ROOT + _f): return '<a class="yr%s" data-go="y%s" href="#">%s</a>' % (' on' if x == y else '', x, x)

@@ -104,7 +104,7 @@ function tlItem(e, x, last) {
       '<div class="tl-m"><a class="tl-bd" href="#" data-art="' + esc(ACT) + '" data-an="' + esc(x[0]) + '" data-ay="' + v[0] + '" aria-label="' + esc(x[0]) + ', Pickathon ' + v[0] + '">' + (bi ? '<img alt="" src="' + esc(bi) + '">' : '<span>' + String(v[0]).slice(2) + '</span>') + '</a></div>' +
       '<div class="tl-t"><a class="ov tl-c' + (v[1] ? '' : ' nop') + '" data-art="' + esc(ACT) + '" data-an="' + esc(x[0]) + '" data-ay="' + v[0] + '" href="#">' +
       (v[1] ? '<img loading="lazy" alt="" src="' + esc(v[1]) + '" style="object-position:' + esc(v[2].split(' ')[0]) + ' 30%">' : '') +
-      (v[5] ? '<span class="pz" data-q="' + esc(v[5]) + '" data-clip="' + esc(v[5].split('|')[0]) + '" role="button" tabindex="0" aria-label="Play ' + esc(x[0]) + ', Pickathon ' + v[0] + '">' + RING + '</span>' : '') +
+      (v[5] ? '<span class="pz" data-q="' + esc(tlQ(v[5])) + '" data-clip="' + esc(v[5].split('|')[0]) + '" role="button" tabindex="0" aria-label="Play ' + esc(x[0]) + ', Pickathon ' + v[0] + '">' + RING + '</span>' : '') +
       '<span class="ov-b">' + (v[3] && v[3] !== 'Neither' ? '<span class="ov-k"><span class="k ' + esc(v[4]) + '">' + esc(v[3]) + '</span></span>' : '') + '<span class="tl-py">Pickathon ' + v[0] + '</span><span class="ov-n">' + esc(x[0]) + '</span></span></a></div></li>';
   }
   if (e.r != null) return '<li class="tl-i tl-rm" data-k="' + e.k + '">' + d + '<div class="tl-m"><b></b></div><div class="tl-t"><span>' + (e.first ? 'Playing ' : 'Now playing ') + TIER[e.r] + '</span></div></li>';
@@ -170,6 +170,10 @@ function tlSummary(V, L) {
   if (ds) return a + ' A Discovery by ' + ds + '.';
   return '';
 }
+function tlQ(one) {   // Dec 3 (Zale): tapping any of an act's videos plays all of them, starting with that one
+  var all = ((A.visits || {})[ACT] || []).map(function (v) { return v[5]; }).filter(Boolean), i = all.indexOf(one);
+  return i < 0 ? one : all.slice(i).concat(all.slice(0, i)).join(';;');
+}
 function actView() {
   var x = A.names.filter(function (n) { return n[1] === ACT; })[0]; if (!x) { ACT = ''; return ''; }
   tlLoad();
@@ -197,9 +201,10 @@ function actView() {
   }
   var c1 = ev.slice(0, cut), c2 = ev.slice(cut), l1 = { y: '' }, l2 = { y: '' };
   var sum = tlSummary(V, L);
-  var h = '<section class="ar-act"><div class="ar-acth"><h2>' + esc(x[0]) + '</h2><button type="button" class="ar-clr" data-clr="a" aria-label="Clear the search">Clear</button></div>' +
+  var lit = x[2] || [], yi = A.years.filter(function (y) { return lit.indexOf(String(y.y)) > -1; }).map(function (y) {   // Dec 3 (Zale): the act's year icons sit beside its name; each opens that year
+    return '<a class="ar-ayi" href="#" data-yr="' + y.y + '" aria-label="Pickathon ' + y.y + '"><img alt="" src="' + esc(y.img) + '"><b>' + y.y + '</b></a>'; }).join('');
+  var h = '<section class="ar-act"><div class="ar-acth"><h2>' + esc(x[0]) + '</h2><div class="ar-ayis">' + yi + '</div></div>' +
     (sum ? '<p class="tl-sum">' + esc(sum) + '</p>' : '') +
-    (allq ? '<button type="button" class="ar-play ar-pall" data-pqt="' + esc(x[0] + ' at Pickathon') + '" data-pq="' + esc(allq) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play everything</button>' : '') +
     '<div class="tlw' + (c2.length ? ' two' : '') + '"><svg class="tl-svg" aria-hidden="true"></svg><ol class="tl">' + c1.map(function (e) { return tlItem(e, x, l1); }).join('') + '</ol>' +
     (c2.length ? '<ol class="tl">' + c2.map(function (e) { return tlItem(e, x, l2); }).join('') + '</ol>' : '') + '</div></section>';
   return h;
@@ -255,7 +260,7 @@ window.addEventListener('resize', function () { clearTimeout(TLR); TLR = setTime
 function home() {
   var h = '', T = A.titles;
   yearRow();
-  $('.ar-tabs').hidden = !!ACT;
+  $('.ar-tabs').hidden = !!ACT; $('.ar-yrs').hidden = !!ACT; var _pk = $('.ar-pick'); if (_pk) _pk.hidden = !!ACT;
   $$('.ar-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === TAB)); });
   if (ACT) { h = actView(); }
   else if (TAB === 'series') { if (!A.series) { serLoad(); h = '<p class="ar-none">Loading the series\u2026</p>'; } else { srs().forEach(function (s) { h += srow(s); }); if (!h) h = '<p class="ar-none">No series for this pick.</p>'; } }
@@ -296,7 +301,9 @@ var IN = $('.ar-sch input'), RES = $('.ar-res'), LIVE = $('.ar-sr');
 function yrs(L) { L = L || []; return L.length <= 3 ? L.join(', ') : L[0] + ' – ' + L[L.length - 1] + ' · ' + L.length + ' summers'; }
 function words(n) { return String(n || '').split(/[\s&,/+\-]+/).map(fold).filter(Boolean); }
 function search() {
-  var q = IN.value.trim(), f = fold(q); if (!f) { RES.hidden = true; RES.innerHTML = ''; IN.setAttribute('aria-expanded', 'false'); if (LIVE) LIVE.textContent = ''; return; }
+  var q = IN.value.trim(), f = fold(q); if (!f && ACT) { ACT = ''; home(); }
+  if (ACT && q === (((A.names.filter(function (n) { return n[1] === ACT; })[0] || [])[0]) || '')) return;
+  if (!f) { RES.hidden = true; RES.innerHTML = ''; IN.setAttribute('aria-expanded', 'false'); if (LIVE) LIVE.textContent = ''; return; }
   var out = [];
   // Dec 2 (Zale: search by artist or year): digits find a year ("2014", "14", "201"), 
   if (/^\d{2,4}$/.test(q)) { RES.innerHTML = '<p>Search is for bands. Tap a year icon above to open that summer.</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = ''; return; }   // Dec 3 (Zale): a year filter only repeats the year page's Begin here
@@ -312,7 +319,7 @@ docOn('click', function (e) { var p = e.composedPath ? e.composedPath() : []; if
 
 el.addEventListener('click', function (e) {
   var t = e.target, b;
-  if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); ACT = b.getAttribute('data-act'); YRS = []; RES.hidden = true; IN.value = ''; if (VIEW) setView('', true); home(); return; }
+  if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); ACT = b.getAttribute('data-act'); YRS = []; RES.hidden = true; IN.value = ((A.names.filter(function (n) { return n[1] === ACT; })[0] || [])[0]) || ''; if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-clr]'))) { e.preventDefault(); if (b.getAttribute('data-clr') === 'a') ACT = ''; else YRS = []; home(); if (VIEW) one(VIEW); return; }
   if ((b = t.closest('[data-tab]'))) { e.preventDefault(); TAB = b.getAttribute('data-tab'); if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-ypick]'))) { e.preventDefault(); e.stopPropagation(); var yv = b.getAttribute('data-ypick');

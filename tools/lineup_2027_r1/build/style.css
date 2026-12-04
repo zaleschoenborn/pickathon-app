@@ -1615,3 +1615,9 @@ a.hd-yr{text-decoration:none}
 .years .yi .yi-n{display:grid;place-items:center;border-color:var(--line2);font:800 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase}
 .years .yi b{font:800 12px/1 var(--text);letter-spacing:.04em}
 .years .yi.on img{border-color:#D6B54A}.years .yi.on b{color:#D6B54A}
+/* Dec 3: a card with no photo is a clean year-color tile, name centered, no photo gradient */
+.mini.mvn::after{display:none}
+.mini.mv.mvn .mini-n{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;line-height:1.1;overflow-wrap:anywhere}
+/* Dec 3 (Zale): the year page's explore title with the picker beside it (desktop) or under it (phone) */
+.ypick .yp-h{margin:0 0 12px}
+@media(min-width:900px){.ypick{display:flex;align-items:center;justify-content:space-between;gap:32px}.ypick .yp-h{margin:0;flex:1 1 auto}.ypick .pk{flex:0 0 420px}}

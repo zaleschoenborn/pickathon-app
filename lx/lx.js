@@ -54,6 +54,9 @@
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }
+      // Dec 3 (Zale): the 2027 page's buttons did nothing: tickets go to Tickets, "Send me the lineup" opens the site's one sign-up sheet
+      if (t.closest('a.p7-b, a.tix-b')) { e.preventDefault(); try { go('tickets'); } catch (x) {} return; }
+      if (t.closest('a.p7-b2')) { e.preventDefault(); try { if (window.__pkHome2 && window.__pkHome2.remind) window.__pkHome2.remind(); else go('tickets'); } catch (x) {} return; }
       var rm = t.closest('a.btn.gold'); if (rm && /2027 lineup/i.test(rm.textContent)) { e.preventDefault(); try { if (window.__pkHome2 && window.__pkHome2.remind) window.__pkHome2.remind(); else go('tickets'); } catch (x) {} return; }
       var l = t.closest('a[href="#"]'); if (l) e.preventDefault();
     });
@@ -339,7 +342,7 @@ function pkPick(box, opt) {
         s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
         s.color = t < 0.5 ? a.c : b.c; it.el.classList.toggle('rise', !!(it.b && it.b.rise && t > 0.35)); s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
       });
-      morph.style.height = mix(h0, h1, t) + 'px'; yearLabel(t); knob.style.transition = 'none'; knob.style.left = 'calc(3px + ' + t + ' * 50%)'; if (p._r119) p._r119(t);
+      morph.style.height = Math.max(h0, h1) + 'px';   /* Dec 3 (Zale): never shrink or grow during the move; the poster holds its tallest height */ yearLabel(t); knob.style.transition = 'none'; knob.style.left = 'calc(3px + ' + t + ' * 50%)'; if (p._r119) p._r119(t);
       cap.textContent = t > 0.5 ? cap.dataset.now : cap.dataset.then; cap.style.opacity = Math.min(1, Math.abs(t - 0.5) * 2.4); knob.setAttribute('aria-valuenow', t > 0.5 ? 1 : 0);
     }
     // Dec 2 (Zale): the poster keeps one height (the taller of its two views) so the photo beside it never jumps
@@ -439,6 +442,8 @@ function pkPick(box, opt) {
         items().forEach(function (c) { c.classList.toggle('gone', !hit(c, lu, p)); });
         main_.querySelectorAll('.topten, section.rest').forEach(function (s) { s.hidden = !s.querySelector('.card:not(.gone), .mini:not(.gone), .row:not(.gone)'); });
         main_.querySelectorAll('section.rest .minis').forEach(function (m) { m.classList.toggle('filt', !!(lu || p.length)); });
+        var yh = box.closest('.ypick') && box.closest('.ypick').querySelector('.yp-h');   // Dec 3 (Zale): "Explore the DJ lineup" when you pick one
+        if (yh) yh.textContent = 'Explore the ' + ({ music: 'music', dj: 'DJ', comedy: 'comedy', literary: 'stories and words', family: 'family' }[lu] || yh.getAttribute('data-y')) + ' lineup';
         box.dispatchEvent(new CustomEvent('lxfilter', { bubbles: true }));
       }
     });
