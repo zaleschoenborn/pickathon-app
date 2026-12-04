@@ -243,6 +243,8 @@
      (this sets up everything after it), how you will get here with your gear, then Your plan: what it costs, getting in and out,
      what it's like. Answers live in "pk27plan" (want + party + flow) and seed the planOnly order, so Tickets opens on the same picks. ---------- */
   var fstep = -1, fpick2 = false, fpick3 = false;
+  function unsure() { return !orderNow().real && !!(lsGet(LSP) || {}).unsure; }
+  function patronOn() { var on = orderNow(); return !!cleanO(on.raw).patron; }
   function picked2(e, v) { var f = flowDone(); return (fpick2 || f.stay) && e.sleep === v; }
   function picked3(e, v) { var f = flowDone(); return (fpick3 || f.go) && e.go === v; }
   var DAY_T = { dthu: 'Thursday', dfri: 'Friday', dsat: 'Saturday', dsun: 'Sunday' };
@@ -283,19 +285,23 @@
   }
   function flowQ(i) {
     var e = effective(), pt = party(), f = flowDone(), h = flowTop(i);
-    if (i === 0) {
-      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Who’s coming?</h2><p class="pl-fl-x">This sets your passes, and what the weekend looks like.</p>' +
-        [['adult', 'Adults', ['18 and up', fee('p3') ? '3-Day ' + fee('p3') : '', fee('p4') ? '4-Day ' + fee('p4') : ''].filter(Boolean).join(' · ')], ['teen', 'Teens', '13 to 17' + (fee('teen') ? ' · ' + fee('teen') + ', half the 4-Day' : ', half the 4-Day')], ['kid', 'Kids', '12 and under · Free with an adult']].map(function (r) {
-          return '<div class="pl-cnt"><div><p class="pl-cnt-t">' + r[1] + '</p><p class="pl-cnt-x">' + r[2] + '</p></div><div class="pl-cnt-s"><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':-1" aria-label="Fewer ' + r[1].toLowerCase() + '"' + (pt[r[0]] <= (r[0] === 'adult' ? 1 : 0) ? ' disabled' : '') + '>−</button><output class="pl-cnt-n" aria-live="polite">' + pt[r[0]] + '</output><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':1" aria-label="More ' + r[1].toLowerCase() + '"' + (pt[r[0]] >= 9 ? ' disabled' : '') + '>+</button></div></div>';
-        }).join('') + '<div class="pl-buy">' + '<button type="button" class="pk-cta pri pl-btn" data-fl="who">Next</button></div>';
+    if (i === 0) {   // Dec 3 22:27 (Zale): simpler, more graphic, and it should feel like a deal: kids free, teens half price
+      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Who’s coming?</h2><div class="pl-who">' +
+        [['adult', 'Adults', '18 and up', ''], ['teen', 'Teens', '13 to 17', 'Half price'], ['kid', 'Kids', '12 and under', 'Free']].map(function (r) {
+          return '<div class="pl-who-r"><div class="pl-who-l"><p class="pl-who-t">' + r[1] + (r[3] ? ' <span class="pl-deal">' + r[3] + '</span>' : '') + '</p><p class="pl-who-a">' + r[2] + '</p></div>' +
+            '<div class="pl-cnt-s"><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':-1" aria-label="Fewer ' + r[1].toLowerCase() + '"' + (pt[r[0]] <= (r[0] === 'adult' ? 1 : 0) ? ' disabled' : '') + '>−</button><output class="pl-cnt-n pl-d" aria-live="polite">' + pt[r[0]] + '</output><button type="button" class="pl-cnt-b" data-fl="cnt:' + r[0] + ':1" aria-label="More ' + r[1].toLowerCase() + '"' + (pt[r[0]] >= 9 ? ' disabled' : '') + '>+</button></div></div>';
+        }).join('') + '</div><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-fl="who">Next</button></div>';
     }
     if (i === 1) {
-      var d1 = e.len === 'd1' && f.days, dd = oneDay();
-      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Which days?</h2><p class="pl-fl-x">' + esc(COPY.newDates) + '.</p><div class="pl-asks pl-asks1">' +
-        ch('len:p4', '4 days', ['Camping included', each('p4')].filter(Boolean).join(' · '), f.days && e.len === 'p4') +
-        ch('len:p3', '3 days', ['Camping included', each('p3')].filter(Boolean).join(' · '), f.days && e.len === 'p3') +
-        ch('len:d2', 'Sat + Sun', ['No camping on day tickets', each('d2')].filter(Boolean).join(' · '), f.days && e.len === 'd2') +
-        ch('len:d1', 'One day', 'No camping on day tickets. Pick the day next.', d1) + '</div>' +
+      var d1 = e.len === 'd1' && f.days && !unsure(), dd = oneDay();
+      return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Which days?</h2><p class="pl-fl-x">Adults pick the pass. ' + esc(COPY.newDates) + '.</p><div class="pl-asks pl-asks1">' +
+        ch('len:p4', '4 days', ['Camping included', each('p4')].filter(Boolean).join(' · '), f.days && !unsure() && e.len === 'p4') +
+        ch('len:p3', '3 days', ['Camping included', each('p3')].filter(Boolean).join(' · '), f.days && !unsure() && e.len === 'p3') +
+        ch('len:d2', 'Sat + Sun', ['No camping on day tickets', each('d2')].filter(Boolean).join(' · '), f.days && !unsure() && e.len === 'd2') +
+        ch('len:d1', 'One day', 'No camping on day tickets. Pick the day next.', d1) +
+        ch('len:unsure', 'Not sure yet', 'Keep going. See what each choice costs, then decide.', f.days && unsure()) + '</div>' +
+        ((pt.teen || pt.kid) ? '<p class="pl-group">' + (pt.teen ? '<span><b>' + (pt.teen === 1 ? 'Your teen' : 'Your ' + pt.teen + ' teens') + '</b> come all 4 days at half price' + (fee('teen') ? ', ' + fee('teen') + ' each' : '') + '.</span>' : '') + (pt.kid ? '<span><b>' + (pt.kid === 1 ? 'Your kid comes' : 'Your ' + pt.kid + ' kids come') + '</b> free, the same days as you.</span>' : '') + '</p>' : '') +
+        (P('patron') && !orderNow().real ? '<button type="button" class="pl-add' + (patronOn() ? ' on' : '') + '" data-fl="patron" aria-pressed="' + patronOn() + '"><span class="pl-add-t">' + (patronOn() ? '✓ ' : '+ ') + 'Make one a Patron pass</span><span class="pl-add-x">' + money(WF(P('patron'))) + ', any age, one per person, in place of one adult pass.</span></button>' : '') +
         (e.len === 'd1' && want.askDay ? '<h3 class="pl-kick pl-fl-sub" id="pl-fl-dq">Which day?</h3><div class="pl-chips2" role="group" aria-labelledby="pl-fl-dq">' + ['dthu', 'dfri', 'dsat', 'dsun'].map(function (d) { return '<button type="button" class="pk-sqb pl-chip' + (dd === d ? ' on' : '') + '" data-fl="day:' + d + '">' + DAY_T[d] + '</button>'; }).join('') + '</div>' : '');
     }
     if (i === 2) {
@@ -333,7 +339,7 @@
   function planHTML() {
     var e = effective(), pt = party(), on = orderNow(), o = on.real ? on.o : cleanO(on.raw), t = totals(o);
     var who = pt.adult + (pt.adult === 1 ? ' adult' : ' adults') + (pt.teen ? ', ' + pt.teen + (pt.teen === 1 ? ' teen' : ' teens') : '') + (pt.kid ? ', ' + pt.kid + (pt.kid === 1 ? ' kid' : ' kids') : '');
-    var days = e.len === 'd1' ? (DAY_T[oneDay()] || 'One day') : LEN_T[e.len];
+    var days = unsure() ? 'Not sure yet' : (e.len === 'd1' ? (DAY_T[oneDay()] || 'One day') : LEN_T[e.len]);
     var stay = { tent: 'Tent in the woods', car: 'Car camping', rv: 'Van or RV', none: 'Off site' }[e.sleep];
     var go = e.veh ? 'Drive in' : { drive: 'Drive and park', drop: 'Rideshare to the Farmhouse', bike: 'Bike in', shuttle: 'MAX and the shuttle' }[e.go];
     var row = function (k, v, i) { return '<li><span class="pl-sum-k">' + k + '</span><b>' + esc(v) + '</b>' + (on.real ? '' : '<button type="button" class="pl-tlink" data-fl="to:' + i + '" aria-label="Change ' + k.toLowerCase() + '">Change</button>') + '</li>'; };
@@ -346,7 +352,8 @@
     return '<div class="pl-fl-top"><span class="pl-fl-n">' + (on.real ? 'From your tickets' : (sharedVisit ? 'A friend sent you this plan' : '')) + '</span>' + (on.real ? '' : '<button type="button" class="pl-tlink" data-fl="restart">Start over</button>') + '</div>' +
       '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Your plan</h2>' +
       '<ul class="pl-sum">' + row('Coming', who, 0) + row('Days', days, 1) + (e.camp ? row('Staying', stay, 2) : '') + row('Getting here', go, e.veh ? 2 : 3) + '</ul>' +
-      (t.total ? '<section class="pl-cost" aria-label="What it costs"><p class="pl-kick">' + (on.real ? 'Your order' : 'What it costs today') + '</p><p class="pl-d pl-cost-n">' + money(t.total) + '</p><p class="pl-cost-x">Today’s prices with the 5% fee, by the same rule as Tickets' + (pt.kid ? '. Kids are free' : '') + '.</p></section>' : '') +
+      (unsure() ? '<section class="pl-cost" aria-label="What it costs"><p class="pl-kick">What it costs today</p><p class="pl-d pl-cost-n">' + money(t.total) + '</p><p class="pl-cost-x">With 4-day passes. With 3-day passes, adults pay ' + money(WF(P('p3'))) + ' each instead. Teens stay half the 4-Day; kids are free. Pick your days on Tickets.</p></section>' : '') +
+      (t.total && !unsure() ? '<section class="pl-cost" aria-label="What it costs"><p class="pl-kick">' + (on.real ? 'Your order' : 'What it costs today') + '</p><p class="pl-d pl-cost-n">' + money(t.total) + '</p><p class="pl-cost-x">Today’s prices with the 5% fee, by the same rule as Tickets' + (pt.kid ? '. Kids are free' : '') + '.</p></section>' : '') +
       '<div class="pl-buy">' + (w === 'has' ? btn('Your tickets', 'route:mine') : btn(on.real ? 'Finish on Tickets' : 'Get these passes', 'route:tickets')) + '</div>' +
       (on.real ? '' : '<section class="pl-adds" aria-labelledby="pl-adds-h"><h3 class="pl-kick" id="pl-adds-h">Add-ons: buy before you come</h3>' +
         (e.len === 'p4' && P('early') ? '<button type="button" class="pl-add' + (o.wed ? ' on' : '') + '" data-fl="wed" aria-pressed="' + !!o.wed + '"><span class="pl-add-t">' + (o.wed ? '✓ ' : '+ ') + 'Wednesday early arrival</span><span class="pl-add-x">' + money(WF(P('early'))) + ' each. Gates open Wed, Aug 4: first pick of camp sites.</span></button>' : '') +
@@ -364,7 +371,9 @@
     else if (k === 'cnt') { var pt = party(); pt[v] = Math.max(v === 'adult' ? 1 : 0, Math.min(9, pt[v] + (+sp[2]))); var p1 = lsGet(LSP) || {}; p1.party = pt; lsSet(LSP, p1); saveFlow('', {}); }
     else if (k === 'who') { saveFlow('who'); fstep = 1; }
     else if (k === 'wed') { var ow = orderNow(); if (!ow.real) { var rw = cleanO(ow.raw); rw.wed = !rw.wed; rw.planOnly = true; lsSet(LS, rw); try { window.dispatchEvent(new StorageEvent('storage', { key: LS })); } catch (x) {} } }
-    else if (k === 'len') { want.len = v; want.askDay = v === 'd1'; if (v === 'd1') { saveFlow('', {}); } else { saveFlow('days'); e = effective(); fstep = e.camp ? 2 : 3; } }
+    else if (k === 'len' && v === 'unsure') { want.len = 'p4'; want.askDay = false; saveFlow('days', { unsure: 1 }); fstep = 2; }
+    else if (k === 'patron') { var op = orderNow(); if (!op.real) { var rp = cleanO(op.raw); rp.patron = !rp.patron; rp.planOnly = true; lsSet(LS, rp); try { window.dispatchEvent(new StorageEvent('storage', { key: LS })); } catch (x) {} } }
+    else if (k === 'len') { var pu = lsGet(LSP) || {}; delete pu.unsure; lsSet(LSP, pu); want.len = v; want.askDay = v === 'd1'; if (v === 'd1') { saveFlow('', {}); } else { saveFlow('days'); e = effective(); fstep = e.camp ? 2 : 3; } }
     else if (k === 'day') { want.askDay = false; saveFlow('days', { day: v }); fstep = 3; }
     else if (k === 'sleep') { want.sleep = v; fpick2 = true; saveFlow(''); }
     else if (k === 'next2') { saveFlow('stay'); e = effective(); fstep = e.veh ? 4 : 3; if (e.veh) saveFlow('go'); }
@@ -372,7 +381,7 @@
     else if (k === 'next3') { saveFlow('go'); fstep = 4; }
     update();
     if (k === 'sleep' || k === 'go') { try { var hb = root.querySelector('.pl-how'); if (hb) { var hr = hb.getBoundingClientRect(); if (hr.top > window.innerHeight * 0.8) window.scrollBy({ top: hr.top - window.innerHeight * 0.45, behavior: 'smooth' }); } } catch (x) {} }
-    try { var q = root.querySelector('#pl-fl-q'); if (q && k !== 'cnt' && k !== 'sleep' && k !== 'go' && k !== 'wed') { q.focus({ preventScroll: true }); var r = root.querySelector('#pl-flow').getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollBy(0, r.top - 80); } } catch (x) {}
+    try { var q = root.querySelector('#pl-fl-q'); if (q && k !== 'cnt' && k !== 'sleep' && k !== 'go' && k !== 'wed' && k !== 'patron') { q.focus({ preventScroll: true }); var r = root.querySelector('#pl-flow').getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) window.scrollBy(0, r.top - 80); } } catch (x) {}
   }
   function hubHTML() {   // Dec 3: the photo, then the question flow; the door pages stay one tap away for people who know the drill
     return '<div class="pl-in">' +

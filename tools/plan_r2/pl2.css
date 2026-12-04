@@ -483,3 +483,15 @@ html body #root#root#root#root#root#root .pl2 .pl-add .pl-add-t{font-family:var(
 html body #root#root#root#root#root#root .pl2 .pl-add .pl-add-x{font-family:var(--text)!important;font-weight:400!important;font-size:.875rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream-dim)!important}
 html body #root .pl2 .pl-add-n{margin:12px 0 0!important;font-size:.9375rem!important;line-height:1.45!important;color:var(--cream-dim)!important}
 html body #root .pl2 .pl-add-n b{color:var(--cream)!important}
+/* Dec 3 22:27 (Zale): Who's coming, simpler and graphic; the deal shows as a stamp */
+.pl2 .pl-who{display:grid!important;gap:10px!important;margin-top:6px!important}
+.pl2 .pl-who-r{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:16px!important;border-radius:12px!important;background:#383234!important}
+html body #root .pl2 .pl-who-t{font-family:var(--text)!important;font-weight:800!important;font-size:1.375rem!important;line-height:1.1!important;margin:0!important;display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+html body #root .pl2 .pl-who-a{font-size:.875rem!important;color:var(--cream-dim)!important;margin:4px 0 0!important}
+html body #root .pl2 .pl-deal{display:inline-block!important;font-family:var(--text)!important;font-size:.75rem!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--ink)!important;background:var(--gold)!important;border-radius:4px!important;padding:4px 8px!important;line-height:1!important;transform:rotate(-3deg)!important}
+html body #root .pl2 .pl-who .pl-cnt-n{font-size:2rem!important;min-width:1.2em!important}
+.pl2 .pl-group{display:grid!important;gap:6px!important;margin:16px 0 0!important;padding:12px 14px!important;border-radius:10px!important;background:#383234!important;font-size:.9375rem!important;line-height:1.4!important;color:var(--cream-dim)!important}
+html body #root .pl2 .pl-group b{color:var(--cream)!important}
+.pl2 .pl-asks1 .pl-ask-c[data-fl="len:unsure"]{grid-column:1/-1!important}
+html body #root .pl2 .pl-who-a{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin-top:6px!important}
+html body #root .pl2 .pl-who .pl-cnt-n{font-family:var(--text)!important;font-weight:800!important}
