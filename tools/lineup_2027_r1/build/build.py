@@ -728,6 +728,16 @@ def _nmframes():  # Dec 2: reel frames for the year page's comedy, stories and f
             for _r in csv.DictReader(open(_fs[-1], encoding='utf-8-sig')):
                 if os.path.exists(ROOT + _r['file']): _NMF.setdefault((_r2.sub('[^a-z0-9]', '', _r['act'].lower()), str(_r['year'])), []).append((_r['file'], _r['pos'] or '50% 45%'))
     return _NMF
+_NMP = None
+def _nmpromo():  # Dec 3: WordPress promo photos for comedy, stories and family acts the photo catalog cannot place
+    global _NMP
+    if _NMP is None:
+        import re as _r3
+        _NMP = {}
+        _pm = ROOT + 'ext/nm/promo_map.csv'
+        if os.path.exists(_pm):
+            for _r in csv.DictReader(open(_pm, encoding='utf-8')): _NMP[(_r3.sub('[^a-z0-9]', '', _r['act'].lower()), _r['year'])] = 'ext/nm/' + _r['file'].split('/')[-1]
+    return _NMP
 _NMG = [('comedy', 'Comedy', 'Comedy'), ('literary', 'Stories and words', 'Literary'), ('family', 'Life at Pickathon', 'Family')]
 def pick_html(groups):
     # Dec 2 (Zale, shape A): one picker box for Lineup, Archive and the year pages (pick.js / pick.css)
@@ -1213,6 +1223,9 @@ def year_page(y):
         for _id, _lab, _cat in _NMG:
             for _x in _nm.get(_id, []):
                 _fr = _nmframes().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y)) or []
+                if not _fr:   # Dec 3 (Zale): no catalog frame, so the act's own promo photo from its WordPress listing (ext/nm/promo_map.csv)
+                    _pf = _nmpromo().get((_re.sub('[^a-z0-9]', '', _x['n'].lower()), y))
+                    if _pf: _fr = [(_pf, '50% 28%')]
                 _pi = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(_fr[0][0], 400, 70), _fr[0][1])) if _fr else ('<span class="mini-n" style="background:%s;color:%s">%s</span>' % (P['paper'], P['ink'], E(_x['n'].upper())))
                 _nb += '<a class="mini nm" data-lu="%s" data-g="" data-art="%s" data-an="%s" href="#">%s<b>%s</b><span>%s</span></a>' % (_id, _aslug(_x['n']), E(_x['n']), _pi, E(_x['n']), _lab)
         h += '<section class="rest nmrest"><h2 class="h-big">Comedy, stories and family</h2><div class="grid2 minis open">%s</div></section>' % _nb
