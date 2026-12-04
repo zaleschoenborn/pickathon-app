@@ -10727,6 +10727,27 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     } catch (e) {}
   }
   setInterval(ordTick, 700);
+  /* Zale Dec 3 16:35 (design_home-91): one button from any pop-up (the Farm's) puts an add-on in the order and opens the same Tickets sheet.
+     pkTkAddonInfo(id) reads name, price (fee included), sold out and the rule from the same price and feed the Tickets page uses; the pop-up carries no price of its own.
+     pkTkAddon(id) adds it and opens the sheet: with no pass in the order it opens Pick your days (the add-on stays in the order); with a pass it opens the order. */
+  var ADDON = { willowcamp: ['wcar', 'Car camping · Willow Camp', 'camp'], southcamp: ['scar', 'Car camping · South Camp', 'camp'], wpark: ['wpark', 'Weekend parking', 'park'], opark: ['opark', 'Weekend parking', 'park'], shuttle: ['shuttle', 'Shuttle from the MAX', 'park'] };
+  Object.keys(SLEEPN).forEach(function (k) { ADDON[k] = [k, SLEEPN[k], 'camp']; });
+  XID.forEach(function (k) { ADDON[k] = [k, XN[k], MEALS.indexOf(k) >= 0 ? 'meal' : 'extra']; });
+  function addonInfo(id) {
+    var a = ADDON[id]; if (!a) return null; readTix();
+    var pid = a[0], sd = off(pid), needs = a[2] === 'meal' ? 'Add-on: needs a Weekend or Day pass for that day' : a[2] === 'camp' ? 'Add-on: needs a Weekend or Patron pass' : a[2] === 'park' ? 'Add-on: needs a pass' : '';
+    return { id: id, name: a[1], price: sd ? 0 : PS(pid), label: sd ? 'Sold out' : money(PS(pid)), sold: !!sd, needs: needs, kind: a[2] };
+  }
+  function addonGo(id) {
+    var a = ADDON[id], i = addonInfo(id); if (!a || !i || i.sold) return false;
+    var has = (S.pass && S.pass !== 'none' && gok(cleanG(S))) || (S.more || []).length, step = 'order';
+    if (a[2] === 'meal' || a[2] === 'extra') { S.x = Object.assign({}, S.x); S.x[id] = Math.max(1, S.x[id] || 0); }
+    else if (a[2] === 'camp') { S.sleep = a[0]; step = 'sleep'; }
+    else { S.go = id === 'shuttle' ? 'shuttle' : 'drive'; step = 'sleep'; }
+    S = clean(S); save(); update(); if (!has) step = 'days';
+    guide(step); return true;
+  }
+  window.pkTkAddonInfo = addonInfo; window.pkTkAddon = addonGo;
   window.__pkTk2 = {
     refresh: function () { lastKey = ''; sync(); },
     order: order, record: function () { return clean(S); }, jump: jump, addPass: addPass, discoveries: discoveries, set: function (o) { S = clean(Object.assign({}, S, o || {})); save(); update(); }, clear: function () { S = clean(null); save(); update(); },
