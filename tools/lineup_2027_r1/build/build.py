@@ -1204,7 +1204,7 @@ def year_page(y):
             if _c == _cat and _x['n'] not in [z['n'] for z in _nm.get(_id, [])]: _nm.setdefault(_id, []).append(_x)
     _groups = [{'id': 'music', 'label': 'Music', 'kinds': _gall, 'all': 'Every kind'}] + [{'id': _id, 'label': _lab, 'sub': '%d in %s' % (len(_nm[_id]), y)} for _id, _lab, _cat in _NMG if _nm.get(_id)]
     _ypk = ''
-    if len(_gall) >= 3 or len(_groups) > 1:
+    if int(y) >= 2007 and (len(_gall) >= 3 or len(_groups) > 1):   # Dec 3 (Zale): no explore panel or picker before 2007 (music only, 12-21 bands)
         # Dec 3 (Zale picked B): the title is a panel in the year's poster paper, its color stripe on top, the year badge off the right edge, a count of each lineup
         _W = {'music': ('band', 'bands'), 'dj': ('DJ', 'DJs'), 'comedy': ('comedian', 'comedians'), 'literary': ('storyteller', 'storytellers'), 'family': ('family act', 'family acts')}
         _cn = [(len(music), 'music')] + [(len(_nm[_id]), _id) for _id, _lab, _cat in _NMG if _nm.get(_id)]
