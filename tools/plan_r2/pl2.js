@@ -294,7 +294,7 @@
     var camp = e.camp;
     return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">How will you get here?</h2><p class="pl-fl-x">' + (camp ? 'Every way in has a way for your gear.' : 'Come and go each day.') + '</p><div class="pl-asks pl-asks1">' +
       ch('go:drive', 'Drive and park', camp ? 'Any vehicle, oversize too. Park for the weekend, ride the free shuttle in, and drop your gear: we take it into the woods.' : 'Park at the Welcome Lot and ride the free shuttle to the gate.', f.go && e.go === 'drive') +
-      ch('go:drop', 'Rideshare to the front gate', camp ? 'Bring your camp gear and drop it at the gear shuttle there.' : 'About 25 minutes from Portland.', f.go && e.go === 'drop') +
+      ch('go:drop', 'Rideshare to the Farmhouse', camp ? 'The hub for buses, rideshare and the gear shuttle. Drop your camp gear right there.' : 'The hub for buses and rideshare, about 25 minutes from Portland.', f.go && e.go === 'drop') +
       ch('go:bike', 'Bike in', camp ? 'Group rides from a couple of spots in Portland haul your gear. Park your bike at the front.' : 'A free Bicycle Pass. Park your bike at the front.', f.go && e.go === 'bike') +
       ch('go:shuttle', 'MAX and the shuttle', camp ? 'From Lents Town Center. Your gear rides the bus with you.' : 'From Lents Town Center, with a Shuttle Pass.', f.go && e.go === 'shuttle') + '</div>';
   }
@@ -302,14 +302,14 @@
     var c = e.camp && !e.veh, L = [];
     if (e.veh) { L.push(['Drive to your camp', 'Your Vehicle Camping Pass sends you to the right gate. Park once: you stay until Monday.']); L.push(['Set up', 'No generators. Power is an add-on for vans and RVs.']); }
     else if (e.go === 'drive') { L.push(['Park at the Welcome Lot', '19208 SE Foster Rd, Damascus. Don’t type “Pickathon” into your GPS. ' + (c ? 'A weekend parking pass.' : 'A parking pass for each day.')]);
-      if (c) L.push(['Drop your gear at the gear shuttle', 'At the Camphost Station in the lot, Wednesday to Saturday. We take it into the woods; meet it at the Gear Drop nearest your camp.']);
+      if (c) L.push(['Drop your gear at the gear shuttle', 'At the Camphost Station in the lot, Wednesday to Saturday. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.']);
       L.push(['Ride the free shuttle in', 'Or walk the trail, about a mile. The shuttle runs until 2 am.']); }
-    else if (e.go === 'drop') { L.push(['Rideshare to the front gate', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs; never get out on Hagen Rd.']);
-      if (c) L.push(['Drop your gear at the gear shuttle', 'Bring your camp gear with you. We take it into the woods; meet it at the Gear Drop nearest your camp.']); }
+    else if (e.go === 'drop') { L.push(['Rideshare to the Farmhouse', '16581 SE Hagen Rd, at the north end of the South Lot: the hub for buses, rideshare and the gear shuttle. Tell your driver to follow the “Pickathon Drop-Off” signs; never get out on Hagen Rd.']);
+      if (c) L.push(['Drop your gear at the gear shuttle', 'Bring your camp gear with you. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.']); }
     else if (e.go === 'bike') { L.push(c ? ['Join a group ride', 'Rides leave from a couple of spots in Portland, and we haul your gear. Times post with the 2027 schedule.'] : ['Ride the Springwater Corridor', 'About 11 miles from Reed College, mostly flat paths.']);
       L.push(['Park your bike at the front', 'A free Bicycle Pass holds your spot in a secure, monitored corral.']); }
     else { L.push(['Ride MAX to Lents Town Center', 'The shuttle stop is in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave, not on the platform.']);
-      L.push(['Ride the Pickathon Shuttle in', 'A Shuttle Pass for each rider over 12.' + (c ? ' Your gear rides the bus with you.' : '')]); }
+      L.push(['Ride the Pickathon Shuttle in', 'It drops you at the Farmhouse entrance. A Shuttle Pass for each rider over 12.' + (c ? ' Your gear rides the bus with you; drop it at the gear shuttle there.' : '')]); }
     if (c) L.push(['Going home', 'Drop your gear on Sunday. It meets you at the Farmhouse or the Welcome Lot, depending on how you leave. Off the farm by noon Monday.']);
     else if (!e.veh && e.go === 'drive') L.push(['Going home', 'The free shuttle runs back to the lot until 2 am, so you can stay for the late sets.']);
     return L;
@@ -319,7 +319,7 @@
     var who = pt.adult + (pt.adult === 1 ? ' adult' : ' adults') + (pt.teen ? ', ' + pt.teen + (pt.teen === 1 ? ' teen' : ' teens') : '') + (pt.kid ? ', ' + pt.kid + (pt.kid === 1 ? ' kid' : ' kids') : '');
     var days = e.len === 'd1' ? (DAY_T[oneDay()] || 'One day') : LEN_T[e.len];
     var stay = { tent: 'Tent in the woods', car: 'Car camping', rv: 'Van or RV', none: 'Off site' }[e.sleep];
-    var go = e.veh ? 'Drive in' : { drive: 'Drive and park', drop: 'Rideshare to the front gate', bike: 'Bike in', shuttle: 'MAX and the shuttle' }[e.go];
+    var go = e.veh ? 'Drive in' : { drive: 'Drive and park', drop: 'Rideshare to the Farmhouse', bike: 'Bike in', shuttle: 'MAX and the shuttle' }[e.go];
     var row = function (k, v, i) { return '<li><span class="pl-sum-k">' + k + '</span><b>' + esc(v) + '</b>' + (on.real ? '' : '<button type="button" class="pl-tlink" data-fl="to:' + i + '" aria-label="Change ' + k.toLowerCase() + '">Change</button>') + '</li>'; };
     var steps = inOut(e), w = when();
     var like = [['Bring very little', 'Food and drink cost about what eating in town does, from restaurants you love, some that only serve at Pickathon. Most people eat out more than they planned. Water is free.']];
@@ -375,20 +375,20 @@
       steps: function (c, camp, go) {
         if (c === 'drive') return [S('Drive to the Welcome Lot', 'Use the address above. Carpool if you can; space is limited.'),
           S('Show your parking pass', 'Every car needs one: day, weekend or oversize. Leave and come back as often as you like.'),
-          camp ? S('Load your gear on the trucks', 'At the Camphost Station in the lot, Wednesday to Saturday. Meet your bags at the Gear Drop nearest your camp.') : S('Walk or ride in', 'A one-mile trail to the gate, or the free parking shuttle, running until 2 am.'),
+          camp ? S('Load your gear on the trucks', 'At the Camphost Station in the lot, Wednesday to Saturday. Meet your bags at the nearest of the four Gear Drops along the logging road.') : S('Walk or ride in', 'A one-mile trail to the gate, or the free parking shuttle, running until 2 am.'),
           camp ? S('Walk the trail in', 'About a mile to the gate, or ride the free parking shuttle.') : null].filter(Boolean);
         if (c === 'shuttle') return [S('Ride MAX to Lents Town Center', 'The Green Line. From Union Station, ride toward Clackamas Town Center.'),
           S('Walk to the shuttle sign', 'Turn right on SE Foster Rd, then right on SE 92nd Ave. The stop is in front of The ZED / Zoiglhaus (5716 SE 92nd Ave), not on the platform. Don’t park there: cars get towed.'),
-          S('Show your Shuttle Pass', 'One for each rider over 12. The shuttle drops you at the gate. There is no parking at the stop.'),
+          S('Show your Shuttle Pass', 'One for each rider over 12. The shuttle drops you at the Farmhouse entrance. There is no parking at the stop.'),
           camp ? S('Camping? Bring your gear on the shuttle bus', 'Your gear rides with you. Most of what you need is on the farm; see What to bring for the short list.') : null].filter(Boolean);
         if (c === 'bike') return [S('Add a free Bicycle Pass', 'It saves room for one bike inside the grounds all weekend. It also works for the mile from the Welcome Lot to the gate.'),
           S('Ride the Springwater Corridor', 'About 11 miles from Reed College, mostly flat paths with some busier two-lane roads. Guided group rides with a gear truck post with the 2027 schedule. Questions: bike.pickathon@gmail.com.'),
           S('Lock up at the bike corral', 'A secure, monitored corral on site.'),
           camp ? S('Camping? Drop your gear in the South Lot', 'Bikes have their own gear drop and pile in the South Lot, apart from the Welcome Lot trucks.') : null].filter(Boolean);
-        if (c === 'drop' && camp) return [S('Rideshare to the front gate', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
-          S('Drop your camp gear at the gear shuttle', 'Bring it with you. We take it into the woods; meet it at the Gear Drop nearest your camp.'),
+        if (c === 'drop' && camp) return [S('Rideshare to the Farmhouse', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
+          S('Drop your camp gear at the gear shuttle', 'Bring it with you. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.'),
           S('Never get out on Hagen Rd', 'The main road isn’t safe for drop-offs.')];
-        if (c === 'drop') return [S('Rideshare to the front gate', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance, about 25 minutes from Portland. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
+        if (c === 'drop') return [S('Rideshare to the Farmhouse', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance, about 25 minutes from Portland. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
           S('Never get out on Hagen Rd', 'The main road isn’t safe for drop-offs.')];
         return [S('Land at PDX', 'The farm is about 20 minutes from the airport.'),
           S('Rideshare to the South Lot', 'About 25 minutes to 16581 SE Hagen Rd. Pick Take a ride on the last page for the rest.'),
@@ -415,7 +415,7 @@
           S('Come early for the best sites', 'Arrive Thursday, or add Wednesday Early Arrival to a 4-Day Pass.'),
           go === 'bike' ? S('Drop your gear in the South Lot', 'Bikes have their own gear drop and pile, apart from the Welcome Lot trucks. Camp hosts can help you pick a site.') :
           go === 'shuttle' ? S('Bring your gear on the shuttle bus', 'It rides with you from the Lents Town Center stop. Camp hosts can help you pick a site.') :
-          S('Let the gear shuttle carry your gear', (go === 'drop' ? 'Drop it at the gear shuttle at the front gate. ' : '') + 'Label it and tie it down, then meet it at the Gear Drop nearest your site. Camp hosts can help you pick a site. Pack in containers you can carry from there.')];
+          S('Let the gear shuttle carry your gear', (go === 'drop' ? 'Drop it at the gear shuttle at the Farmhouse entrance. ' : '') + 'Label it and tie it down, then meet it at the nearest of the four Gear Drops along the logging road. Camp hosts can help you pick a site. Pack in containers you can carry from there.')];
         if (c === 'quiet') return [S('Inside Lush Camp', 'A quieter corner for families. It’s small, so expect a festival around you.'),
           S('Quiet hours until 9 am', 'They run overnight, every night of the festival.'),
           S('Same pass, same trucks', 'Included with any 3-Day or 4-Day Pass. Gear rides in like everywhere else.')];
@@ -493,7 +493,7 @@
   }
 
   var SUB = {
-    arrive: { drive: 'Welcome Lot, free shuttle to the gate', bike: 'Springwater Corridor, free Bicycle Pass', shuttle: 'MAX, then the Pickathon Shuttle', drop: 'Rideshare or a friend, to the front gate' },
+    arrive: { drive: 'Welcome Lot, free shuttle to the gate', bike: 'Springwater Corridor, free Bicycle Pass', shuttle: 'MAX, then the Pickathon Shuttle', drop: 'Rideshare or a friend, to the Farmhouse entrance' },
     sleep: { woods: 'Included with a 3- or 4-Day Pass', quiet: 'A small, quieter corner of Lush Camp', vehicle: 'Car, van or RV spot', hotel: 'Sleep nearby, come in each day', looking: 'See the ways to stay side by side' },
     farm: { kids: 'Free 12 and under', food: 'Free water, no cooler needed', access: 'ADA parking and campsites' },
     home: { camp: 'Gear trucks out Sunday and Monday', vehicle: 'Leave by noon Monday', day: 'Shuttle or the parking lot' }
@@ -503,7 +503,7 @@
     var P = PAGES[step];
     if (step === 'arrive') {
       if (c === 'drive') return P.fact;
-      if (c === 'drop') return { k: 'Dropped off', t: '16581 SE Hagen Rd', s: 'The South Lot, at the Farmhouse entrance', x: 'The front gate. Follow the “Pickathon Drop-Off” signs. Never get out on Hagen Rd.', b: mapBtn('16581 SE Hagen Rd, Damascus, OR 97089') };
+      if (c === 'drop') return { k: 'Dropped off', t: '16581 SE Hagen Rd', s: 'The South Lot, at the Farmhouse entrance', x: 'The north end of the South Lot: the hub for buses, rideshare and the gear shuttle. Follow the “Pickathon Drop-Off” signs; never get out on Hagen Rd.', b: mapBtn('16581 SE Hagen Rd, Damascus, OR 97089') };
       if (c === 'shuttle') return { k: 'The shuttle stop', t: '5716 SE 92nd Ave', s: 'In front of The ZED / Zoiglhaus, not on the platform', x: 'Don’t park there: cars get towed.', b: mapBtn('5716 SE 92nd Ave, Portland, OR') };
       return null;
     }
@@ -570,7 +570,7 @@
     var every = ['Walking shoes: the farm is dusty and hilly', 'Layers for hot days and cool nights', 'Sunscreen, a hat and sunglasses', 'A water bottle to refill free', 'A steel cup (sold on site, or bring yours)', 'ID (to pick up tickets and to buy a drink) and a card or cash', 'A battery pack: service is fine, but there are no public phones', 'A low chair or a blanket'];
     var ac = answeredCase('arrive'), sc = answeredCase('sleep'), veh = e.camp && e.veh && sc === 'vehicle';
     var vehL = ['No generators', 'Power is an add-on for vans and RVs: add it with your spot', 'Once you’re parked you stay until Monday, so pack everything before you park'];
-    var goL = !ac ? [] : ac === 'bike' ? ['Bikes have their own gear drop in the South Lot, apart from the Welcome Lot trucks'] : (ac === 'drive' && e.camp && !e.veh) ? ['Label your gear and tie it down: it rides the gear trucks to your camp'] : ac === 'shuttle' && e.camp ? ['Your gear rides the shuttle bus with you'] : ac === 'drop' && e.camp ? ['Bring your camp gear in the rideshare and drop it at the gear shuttle at the front gate'] : [];
+    var goL = !ac ? [] : ac === 'bike' ? ['Bikes have their own gear drop in the South Lot, apart from the Welcome Lot trucks'] : (ac === 'drive' && e.camp && !e.veh) ? ['Label your gear and tie it down: it rides the gear trucks to your camp'] : ac === 'shuttle' && e.camp ? ['Your gear rides the shuttle bus with you'] : ac === 'drop' && e.camp ? ['Bring your camp gear in the rideshare and drop it at the gear shuttle at the Farmhouse entrance'] : [];
     var camp = ['Pack light: most of what you need is on site', 'Pack in containers you can carry from the Gear Drop to your site, anywhere from 10 yards to a third of a mile', 'A camp stove only with extreme care', 'A yoga mat for the morning classes'];
     return '<div class="pl-in pl-page">' + backChip('What to pack') +
       '<p class="pl-mark">Life on the farm</p><h1 class="pl-d pl-h1">What to pack</h1><p class="pl-lede">Everything else is on the farm. Skip the cooler: food and drink are on site all weekend.</p>' + planLine() +
