@@ -308,7 +308,6 @@
 #arc .ar-grid .ov-l{font-size:13px;-webkit-line-clamp:2}
 #arc .ar-grid .ov-n{font-size:18px}
 @media(min-width:700px){#arc .ar-grid .ov-l{font-size:14px;-webkit-line-clamp:3}#arc .ar-grid .ov-n{font-size:20px}#arc .ar-grid .ov .ring{top:36%}}
-#arc .ar-sy .rc-y{display:none}
 
 /* Dec 4 (Zale): the orienting line sits beside the picker on desktop and above it on a phone; the picker label is larger; the year strip and picker keep the heading's left edge on desktop */
 #arc .ar-pickrow{display:flex;flex-direction:column-reverse}
@@ -343,3 +342,80 @@
   #arc .ar-intro{grid-area:in;margin:20px 0 0;max-width:760px}
   #arc .ar-sw .ar-lbl,#arc .ar-sw .ar-tabs{margin-left:0;margin-right:0}
 }
+
+/* Dec 4 (Zale): the Bands | Series switch is two wide tiles with an icon; desktop shows a one-line explanation */
+#arc .ar-tabs{gap:10px;padding:0;border:0;background:none}
+#arc .ar-tabs button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid #6b6558;border-radius:14px;background:#1b1718;color:#d9d3c5;min-height:56px;padding:8px 14px}
+#arc .ar-tabs button[aria-selected=true]{background:#D6B54A;border-color:#D6B54A;color:#1b1718}
+#arc .ar-tabs svg{width:28px;height:28px;flex:none}
+#arc .ar-tabs .tt{display:block}#arc .ar-tabs .tt b{display:block;font:800 17px var(--text);letter-spacing:.02em}
+#arc .ar-tabs .ts{display:none;font:500 15px/1.25 var(--text);margin-top:3px;opacity:.85}
+@media(max-width:420px){#arc .ar-tabs svg{display:none}#arc .ar-tabs button{justify-content:center;text-align:center}}
+/* series: filter chips and the card grid */
+#arc .ar-sk{display:flex;flex-wrap:wrap;gap:8px;margin:18px var(--pad) 0}
+#arc .ar-sk[hidden]{display:none!important}
+#arc .ar-sc-c{min-height:44px;padding:0 18px;border:2px solid #6b6558;border-radius:99px;background:none;color:#d9d3c5;font:800 16px var(--text);cursor:pointer}
+#arc .ar-sc-c[aria-pressed=true]{background:#F3EEE3;border-color:#F3EEE3;color:#1b1718}
+#arc .ar-sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px var(--pad) 0}
+#arc .ar-sc{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:#F3EEE3;text-decoration:none;background:#1b1718}
+#arc .ar-sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arc .ar-sc-g{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.88))}
+#arc .ar-sc-k{position:absolute;left:12px;top:12px;padding:3px 8px;border-radius:5px;background:rgba(27,23,24,.78);color:#D6B54A;font:800 11px var(--text);letter-spacing:.12em;text-transform:uppercase}
+#arc .ar-sc b{position:absolute;left:12px;right:12px;bottom:34px;font:400 20px/1.05 var(--display)!important;text-transform:uppercase}
+#arc .ar-sc i{position:absolute;left:12px;bottom:12px;font:500 13px var(--text);font-style:normal;opacity:.9}
+@media(min-width:1000px){
+  #arc .ar-ctl{grid-template-columns:600px 480px!important;grid-template-areas:"sw pk" "sk sk" "in in"!important}
+  #arc .ar-sw{grid-area:sw}
+  #arc .ar-sw .ar-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #arc .ar-tabs button{padding:16px 20px;min-height:84px}
+  #arc .ar-tabs svg{width:40px;height:40px}
+  #arc .ar-tabs .tt b{font-size:23px}
+  #arc .ar-tabs .ts{display:block}
+  #arc .ar-sk{grid-area:sk;margin:20px 0 0}
+  #arc .ar-sgrid{grid-template-columns:repeat(4,1fr);gap:16px;margin:24px var(--pad) 0}
+  #arc .ar-sc b{font-size:24px!important}
+}
+#arc .ar-sc-p{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:64px;height:64px;display:block}
+#arc .ar-sc-p .ring{position:static;transform:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+#arc .ar-intro{order:3}
+
+#arc .ar-pickrow-s[hidden]{display:none!important}
+#arc .ar-sgrid{grid-template-columns:1fr}
+#arc .ar-sc{aspect-ratio:16/9}
+#arc .ar-sc-p{top:44%;width:56px;height:56px}#arc .ar-sc-p .ring{width:56px;height:56px}
+@media(min-width:1000px){#arc .ar-sgrid{grid-template-columns:repeat(3,1fr)!important}#arc .ar-ctl{grid-template-areas:"sw pk" "in in"!important}}
+
+/* Dec 4 (Zale): the switch reads as two buttons, one clearly chosen (gold, check) and one clearly tappable (outlined, light text); the picker matches their height */
+#arc .ar-tabs button{background:transparent;border:2px solid #a8a194;color:#F3EEE3;position:relative}
+#arc .ar-tabs button:hover{border-color:#F3EEE3}
+#arc .ar-tabs button[aria-selected=true]{background:#D6B54A;border-color:#D6B54A;color:#1b1718}
+#arc .ar-tabs button[aria-selected=true]::after{content:"";position:absolute;right:14px;top:50%;width:11px;height:19px;margin-top:-13px;border:solid #1b1718;border-width:0 3.5px 3.5px 0;transform:rotate(45deg) scale(.8)}
+#arc .ar-tabs button{min-height:72px}
+#arc .ar-pickrow .pk-b{min-height:72px;box-sizing:border-box}
+@media(min-width:1000px){#arc .ar-tabs button{min-height:84px}#arc .ar-pickrow .pk-b{min-height:84px}#arc .ar-ctl{align-items:stretch!important}}
+
+/* Dec 4 (Zale): See all keeps a way back to the Archive in the sticky bar */
+#arc .ar-sb-back{order:1;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border:2px solid #6b6558;border-radius:99px;color:#F3EEE3;text-decoration:none;font:800 14px var(--text);letter-spacing:.1em;text-transform:uppercase;flex:0 0 auto}
+#arc .ar-sb-back svg{width:20px;height:20px}
+#arc .ar-sb-pk{order:0;flex:1 1 100%}
+#arc .ar-sb-p{order:2;flex:1 1 140px}
+@media(min-width:900px){#arc .ar-sb-back{order:0}#arc .ar-sb-pk{order:1;flex:0 0 420px}#arc .ar-sb-p{order:2;flex:1 1 220px}}
+@media(min-width:1000px){#arc .ar-ctl{align-items:end!important}#arc .ar-tabs button,#arc .ar-pickrow .pk-b{min-height:104px}}
+
+/* Dec 4 (Zale): the series page keeps Archive and its year chips pinned too */
+#arc .ar-sb-s{flex-wrap:nowrap;gap:10px;overflow:hidden}
+#arc .ar-sb-s .ar-sychips{display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;gap:8px;margin:0;padding:0;scrollbar-width:none}
+#arc .ar-sb-s .ar-sychips::-webkit-scrollbar{display:none}
+#arc .ar-sb-s .ar-sb-back{order:0}
+@media(min-width:900px){#arc .ar-sb{top:88px}}
+
+/* Dec 4 (Zale): series page = title, then per year a badge line and a grid of 4:5 cards (year top right, series and stage under the name) */
+#arc .ar-sy .ar-grid.rcs .rc{width:auto}
+#arc .ar-syh img{display:block}
+#arc .ar-syh u{text-decoration:none;font:700 16px var(--text);color:#D6B54A}
+#arc .ar-sy.cap .ar-grid.rcs .rc:nth-child(n+5){display:none}
+@media(min-width:700px){#arc .ar-sy.cap .ar-grid.rcs .rc:nth-child(n+5){display:block}#arc .ar-sy.cap .ar-grid.rcs .rc:nth-child(n+6){display:none}}
+#arc .ar-all{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border:1.5px solid #5a5254;border-radius:999px;font:700 15px var(--text);color:#F3EEE3}
+#arc .ar-sy .rc-y{left:auto;right:12px;top:10px;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#arc .ar-sy .rc-b{height:84px}
+#arc .ar-sy .rc-b i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#D6B54A;font-weight:600}

@@ -2257,7 +2257,10 @@ for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='ut
     _yt = (_re.search(r'[?&]v=([\w-]{11})', _u) or [None, None])[1]
     _th = ('https://i.ytimg.com/vi/%s/mqdefault.jpg' % _yt) if _yt else _VTH.get(_u, '')
     _sg = _r['song'] if _r['song'] and _r['song'].lower() not in ('unknown',) else ''
-    _ser.setdefault(_sn, {}).setdefault(_u, {'u': _r['video_url'], 'n': _r['subject_name'], 'a': _aslug(_r['subject_name']), 'y': _r['year'], 's': _sg, 't': _th, 'w': _VW.get(_u, 0)})
+    _pl = _r['place_as_named'].strip()
+    _pl = {'Live & Breathing (Pumphouse)': 'Pumphouse', 'Woods': 'Woods Stage', 'Treeline': 'Treeline Stage', 'Starlight': 'Starlight Stage', 'Mt. Hood': 'Mt. Hood Stage', 'Mt Hood': 'Mt. Hood Stage', 'Mountain View': 'Mountain View Stage'}.get(_pl, _pl)
+    for _sx in (' Sessions', ' Series'): _pl = _pl[:-len(_sx)] if _pl.endswith(_sx) else _pl
+    _ser.setdefault(_sn, {}).setdefault(_u, {'pl': _pl, 'ak': (_r['art_id'].split(';')[0].strip(), _r['year'], _r['ply_id']), 'u': _r['video_url'], 'n': _r['subject_name'], 'a': _aslug(_r['subject_name']), 'y': _r['year'], 's': _sg, 't': _th, 'w': _VW.get(_u, 0)})
 # Dec 4 (Zale): series cards lead with the act's same-year catalog photo (not a zoomed video frame) and sort biggest act first within a year
 _SM = {}; _SP = {}
 for _yy, _bill in d['yearBill'].items():
@@ -2271,6 +2274,23 @@ for _sn, _uu in _ser.items():
         if _k in _SP:
             try: _o['p'] = 'tools/lineup_2027_r1/' + img(_SP[_k], 480); _o['po'] = fpos(_SP[_k])
             except Exception: pass
+# Dec 4 (Zale): where a card names a place, its photo must be from that act, year and place: stage-checked catalog frame, else the video's own still
+_SPK = {(_r['art_id'], _r['year'], _r['ply_id']): _r['file'] for _r in csv.DictReader(open(ROOT + 'series_stage_picks.csv', encoding='utf-8'))} if os.path.exists(ROOT + 'series_stage_picks.csv') else {}
+for _sn, _uu in _ser.items():
+    for _o in _uu.values():
+        if _o['ak'] in _SPK: _o['p'] = 'tools/lineup_2027_r1/img/' + _SPK[_o['ak']]; _o['po'] = '50% 40%'
+        elif _o['pl'] and _o.get('t') and _sn != 'A Concert A Day': _o.pop('p', None); _o.pop('po', None)
+        _o.pop('ak', None)
+# Dec 4: catalog picks for series videos whose act-year had no site photo (series_photo_picks.csv: name, year, file, focal, PHO id)
+_PK = {(_n(_r['name']), _r['year']): _r for _r in csv.DictReader(open(ROOT + 'series_photo_picks.csv', encoding='utf-8'))} if os.path.exists(ROOT + 'series_photo_picks.csv') else {}
+for _sn, _uu in _ser.items():
+    for _o in _uu.values():
+        _k = (_n(_o['n']), _o['y'])
+        if not _o.get('p') and _k in _PK: _o['p'] = _PK[_k]['file']; _o['po'] = _PK[_k]['po']
+_VT = json.load(open(ROOT + 'series_vimeo_thumbs.json')) if os.path.exists(ROOT + 'series_vimeo_thumbs.json') else {}   # Vimeo thumbnails pulled in Zale's browser (oEmbed), keyed by clip url
+for _sn, _uu in _ser.items():
+    for _o in _uu.values():
+        if not _o.get('p') and not _o.get('t') and _o['u'] in _VT: _o['t'] = _VT[_o['u']]
 _ARC['series'] = []
 for _sn in _SER_MUSIC + sorted(_SER_LU):
     _it = list((_ser.get(_sn) or {}).values())
@@ -2284,7 +2304,7 @@ json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='u
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search a band or a year" aria-label="Search the Archive for a band or a year" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-ctl"><div class="ar-sw"><p class="ar-lbl" id="ar-lbl">Show me</p><div class="ar-tabs" role="tablist" aria-labelledby="ar-lbl"><button type="button" role="tab" data-tab="acts" aria-selected="true">Bands</button><button type="button" role="tab" data-tab="series" aria-selected="false">Series</button></div></div><div class="ar-pickrow"><div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div></div><p class="ar-intro">Bands that played Pickathon, sorted by how they grew: Discoveries we caught early, Legends, and Deep cuts. Pick a summer or a sound, then tap a card to hear them.</p></div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-ctl"><div class="ar-sw"><p class="ar-lbl" id="ar-lbl">Show me</p><div class="ar-tabs" role="tablist" aria-labelledby="ar-lbl"><button type="button" role="tab" data-tab="acts" aria-selected="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="14" y="5" width="12" height="20" rx="6"/><path d="M8 19a12 12 0 0 0 24 0M20 31v5M14 36h12"/></svg><span class="tt"><b>Bands</b><span class="ts">Every act, back to 1999</span></span></button><button type="button" role="tab" data-tab="series" aria-selected="false"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="4"/><path d="M16 14v12l10-6z" fill="currentColor"/></svg><span class="tt"><b>Series</b><span class="ts">Sessions, comedy and more that return</span></span></button></div></div><div class="ar-pickrow"><div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div></div><div class="ar-pickrow ar-pickrow-s" hidden><div class="ar-pick ar-pick-s">' + pick_html([{'id': 'music', 'label': 'Music', 'kinds': [], 'all': 'Every series'}, {'id': 'comedy', 'label': 'Comedy', 'kinds': [], 'all': 'Every series'}, {'id': 'words', 'label': 'Words', 'kinds': [], 'all': 'Every series'}, {'id': 'life', 'label': 'Family', 'kinds': [], 'all': 'Every series'}]) + '</div></div><p class="ar-intro">Every band that has played Pickathon, back to 1999. Pick a summer or a sound, then tap a card to hear them.</p></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
