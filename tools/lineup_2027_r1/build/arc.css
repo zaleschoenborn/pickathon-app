@@ -421,3 +421,8 @@
 #arc .ar-sy .rc-b i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#D6B54A;font-weight:600}
 #arc .ar-sd{font:500 17px/1.4 var(--text);color:#d9d2c8;max-width:560px;margin:10px 0 0}
 #arc .ar-sm{font:600 13px var(--text);color:#a79f9a;margin:8px 0 0}
+/* Dec 4 (Zale): a single series page shows just the back button above the title; the year badge lines are its year list */
+#arc[data-view^="s-"] .ar-sch,#arc[data-view^="s-"] .ar-yrs,#arc[data-view^="s-"] .ar-ctl,#arc[data-view^="s-"] .ar-pickrow,#arc[data-view^="s-"] .ar-intro,#arc[data-view^="s-"] .ar-lbl,#arc[data-view^="s-"] .ar-show,#arc[data-view^="s-"] .ar-tabs{display:none!important}
+/* Dec 4 (Zale): the Archive says what it is, right under the headline (working words for Copy Review) */
+#arc .ar-lede{margin:10px 0 0;max-width:640px;font:500 16px/1.5 var(--text);color:#D9D2C3}
+#arc[data-view^="s-"] .ar-lede{display:none}
