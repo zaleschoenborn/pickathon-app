@@ -21,6 +21,10 @@ def put(s, tag, id_, body, after):
 _hh = json.load(open(os.path.join(ROOT, 'tools/home_r2/hoods_home.json'), encoding='utf-8'))
 _hh['shapes'].update(json.load(open(os.path.join(D, 'shape_fixes.json'), encoding='utf-8')))   # Farm-only outline fixes (Zale Dec 2: Wild Camp's outline follows the Back 40 Loop trail all the way around the NW corner); Home's own file is untouched
 HH = json.dumps(_hh, ensure_ascii=False, separators=(',', ':'))
+# Dec 4 (Zale: 'this is a wart'): Home's Lush Camp shape starts with a stray square off the farm's west edge; drop it for the Farm (row to design_home)
+_hh=json.loads(HH); _ls=_hh.get('shapes',{}).get('lushcamp','')
+if _ls.startswith('M603,2247'): _hh['shapes']['lushcamp']=_ls[_ls.index('Z')+1:]
+HH=json.dumps(_hh)
 J = lambda f: json.dumps(json.load(open(os.path.join(D, f), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
 
 # Dec 2 (Zale): the Music guide reads the Lineup page's bill (data.json yearBill, which the runtime copy drops): name and poster tier only, in the bill's own order, re-read on every build
