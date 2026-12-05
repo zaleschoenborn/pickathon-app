@@ -21,12 +21,10 @@ def put(s, tag, id_, body, after):
 _hh = json.load(open(os.path.join(ROOT, 'tools/home_r2/hoods_home.json'), encoding='utf-8'))
 _hh['shapes'].update(json.load(open(os.path.join(D, 'shape_fixes.json'), encoding='utf-8')))   # Farm-only outline fixes (Zale Dec 2: Wild Camp's outline follows the Back 40 Loop trail all the way around the NW corner); Home's own file is untouched
 HH = json.dumps(_hh, ensure_ascii=False, separators=(',', ':'))
-# Dec 4 (Zale: 'this is a wart'): Home's Lush Camp shape starts with a stray square off the farm's west edge; drop it for the Farm (row to design_home)
-_hh=json.loads(HH); _ls=_hh.get('shapes',{}).get('lushcamp','')
-if _ls.startswith('M603,2247'): _hh['shapes']['lushcamp']=_ls[_ls.index('Z')+1:]
-_gv=_hh['shapes'].get('grove','')
-_gold='M1305,2358 1295,2362 1292,2380 1282,2394 1221,2425 1190,2427 1188,2439 1175,2448 1175,2469 1171,2473 1158,2473 1154,2469 1154,2461 1148,2462 '
-if _gv.startswith(_gold): _hh['shapes']['grove']='M1305,2358 1292,2380 1280,2394 1240,2414 1204,2432 1176,2446 1152,2460 1148,2462 '+_gv[len(_gold):]   # Dec 4 (Zale: the edge doesn't match the line): Grove's north edge follows the map's dashed boundary
+# Dec 4 (Zale: scrub the map edges): outlines retraced against the base map (shapes_fix_dec04.json); Home keeps its own file (design_neighborhoods-159)
+_hh=json.loads(HH); _fx=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shapes_fix_dec04.json')))
+for _k,_v in _fx.items():
+    if not _k.startswith('_') and _k in _hh.get('shapes',{}): _hh['shapes'][_k]=_v
 HH=json.dumps(_hh)
 J = lambda f: json.dumps(json.load(open(os.path.join(D, f), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
 
