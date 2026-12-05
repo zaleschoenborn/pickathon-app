@@ -2353,6 +2353,8 @@ grid.addEventListener('keydown',e=>{const y=e.target.closest('[data-yr]');if(y&&
 #arc .ar-sy .rc-y{left:auto;right:12px;top:10px;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 #arc .ar-sy .rc-b{height:84px}
 #arc .ar-sy .rc-b i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#D6B54A;font-weight:600}
+#arc .ar-sd{font:500 17px/1.4 var(--text);color:#d9d2c8;max-width:560px;margin:10px 0 0}
+#arc .ar-sm{font:600 13px var(--text);color:#a79f9a;margin:8px 0 0}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -2566,6 +2568,8 @@ function rc(o, i, sid) {
   return '<button type="button" class="rc" data-rs="' + sid + '" data-ri="' + i + '" aria-label="Play ' + esc(o.n) + (o.s ? ', ' + esc(o.s) : '') + ', Pickathon ' + o.y + '"><span class="rc-t">' +
     (o.p ? '<img loading="lazy" alt="" src="' + esc(o.p) + '" style="object-position:' + esc((o.po || '50% 40%').split(' ')[0]) + ' 35%">' : o.t ? '<img loading="lazy" alt="" src="' + esc(o.t) + '">' : '') + RING + '<span class="rc-y">' + o.y + '</span><span class="rc-b"><b>' + esc(o.n) + '</b>' + ((o.ln || o.s) ? '<i>' + esc(o.ln || o.s) + '</i>' : '') + '</span></span></button>';   // Dec 2 (Zale): words on the video, one fixed card size
 }
+/* Dec 4: placeholder descriptions for Copy Review to replace (shelf taglines are theirs) */
+var SDESC = { 's-a-concert-a-day': 'Whole sets from the stages, start to finish, filmed at the festival. In 2020 we cut more of them into Flickathon.', 's-slab-sessions': 'Songs filmed at the Slab during the festival.', 's-pumphouse-sessions': 'Songs filmed at the Pumphouse during the festival.', 's-edge-sessions': 'Songs filmed at the Edge during the festival.', 's-luna-sessions': 'Songs filmed at Luna during the festival.', 's-kexp-at-pickathon': 'KEXP sessions recorded at Pickathon.' };
 var SKIND = { music: 'Music', comedy: 'Comedy', words: 'Words', life: 'Family' };
 function scards(L) {   /* Dec 4 (Zale): a series card shows a still from one of its videos (the biggest act's), never a stage photo */
   var used = {};
@@ -2800,7 +2804,7 @@ function one(id) {
       return '<section class="ar-sy' + (it.length > 10 ? ' cap' : '') + '"><h3 class="ar-syh"><img alt="" src="' + esc(badge(y)) + '"><b>' + y + '</b><u>' + esc(S0.title) + '</u><span>' + it.length + (it.length === 1 ? ' set' : ' sets') + '</span></h3><div class="ar-grid rcs">' + it.map(function (o) { return rc(o, idx[o.u], id); }).join('') + '</div>' + (it.length > 10 ? '<button type="button" class="ar-all" data-all="1">See all ' + y + ' \u00b7 ' + it.length + '</button>' : '') + '</section>'; }).join('');
     var CH = (false && sy.length > 1 ? '<div class="ar-sychips" role="group" aria-label="Pick a summer"><button type="button" class="ar-syc' + (pick ? '' : ' on') + '" data-sy="" data-sid="' + id + '" aria-pressed="' + !pick + '">Every year</button>' + sy.map(function (y) { return '<button type="button" class="ar-syc' + (pick === y ? ' on' : '') + '" data-sy="' + y + '" data-sid="' + id + '" aria-pressed="' + (pick === y) + '"><img alt="" src="' + esc(badge(y)) + '">' + y + '</button>'; }).join('') + '</div>' : '');
     $('.ar-one').innerHTML = '<div class="ar-sb ar-sb-s"><a class="ar-sb-back" href="#" data-view="" aria-label="Back to the Archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a>' + CH + '</div>' +
-      '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(S0.title) + ' <span class="ar-count">\u00b7 ' + S0.items.length + '</span></h2></div><button type="button" class="ar-play" data-playser="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button></div></section>' + secs; return; }
+      '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(S0.title) + ' <span class="ar-count">\u00b7 ' + S0.items.length + '</span></h2>' + (SDESC[id] ? '<p class="ar-sd">' + esc(SDESC[id]) + '</p>' : '') + (sy.length ? '<p class="ar-sm">' + S0.items.length + ' sets \u00b7 ' + (sy.length > 1 ? sy[sy.length - 1] + ' to ' + sy[0] : sy[0]) + '</p>' : '') + '</div><button type="button" class="ar-play" data-playser="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button></div></section>' + secs; return; }
   var g = A.other.filter(function (x) { return x.id === id; })[0];
   CUR = g ? olist(g) : list(id); SHOWN = 0;
   var title = g ? g.label : (A.titles[id] || id);

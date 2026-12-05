@@ -419,3 +419,5 @@
 #arc .ar-sy .rc-y{left:auto;right:12px;top:10px;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 #arc .ar-sy .rc-b{height:84px}
 #arc .ar-sy .rc-b i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#D6B54A;font-weight:600}
+#arc .ar-sd{font:500 17px/1.4 var(--text);color:#d9d2c8;max-width:560px;margin:10px 0 0}
+#arc .ar-sm{font:600 13px var(--text);color:#a79f9a;margin:8px 0 0}
