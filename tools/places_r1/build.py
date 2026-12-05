@@ -23,6 +23,8 @@ _hh['shapes'].update(json.load(open(os.path.join(D, 'shape_fixes.json'), encodin
 HH = json.dumps(_hh, ensure_ascii=False, separators=(',', ':'))
 # Dec 4 (Zale: scrub the map edges): outlines retraced against the base map (shapes_fix_dec04.json); Home keeps its own file (design_neighborhoods-159)
 _hh=json.loads(HH); _fx=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shapes_fix_dec04.json')))
+for _k,_v in (_fx.get('_pts') or {}).items():
+    if _k in _hh['pts']: _hh['pts'][_k]=_v
 for _k,_v in _fx.items():
     if not _k.startswith('_') and _k in _hh.get('shapes',{}): _hh['shapes'][_k]=_v
 HH=json.dumps(_hh)
