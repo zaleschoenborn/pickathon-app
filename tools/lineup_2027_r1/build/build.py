@@ -2279,7 +2279,7 @@ _SPK = {(_r['art_id'], _r['year'], _r['ply_id']): _r['file'] for _r in csv.DictR
 for _sn, _uu in _ser.items():
     for _o in _uu.values():
         if _o['ak'] in _SPK: _o['p'] = 'tools/lineup_2027_r1/img/' + _SPK[_o['ak']]; _o['po'] = '50% 40%'
-        elif _o['pl'] and _o.get('t') and _sn != 'A Concert A Day': _o.pop('p', None); _o.pop('po', None)
+        elif _o.get('t') and _sn not in ('A Concert A Day', 'Most watched'): _o.pop('p', None); _o.pop('po', None)   # Dec 4 (Zale: not the right photos, some low quality): a session series shows its own video's frame, never a festival still of the act
         _o.pop('ak', None)
 # Dec 4: catalog picks for series videos whose act-year had no site photo (series_photo_picks.csv: name, year, file, focal, PHO id)
 _PK = {(_n(_r['name']), _r['year']): _r for _r in csv.DictReader(open(ROOT + 'series_photo_picks.csv', encoding='utf-8'))} if os.path.exists(ROOT + 'series_photo_picks.csv') else {}

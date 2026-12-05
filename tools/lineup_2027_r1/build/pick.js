@@ -21,6 +21,15 @@ function pkPick(box, opt) {
   }
   function draw() {
     var g = grp(tlu) || G[0], h = '', tp = '';
+    if (opt.flat) {   // Dec 4 (Zale: the series sheet was empty): one list of plain choices, one at a time, and the count says what it counts
+      var top0 = box.querySelector('.pk-top'); if (top0) top0.innerHTML = '';
+      h += '<p class="pk-h">' + e(opt.q || 'What kind?') + '</p><div class="pk-g">';
+      h += '<button type="button" class="pk-t pk-w' + (!tlu ? ' on' : '') + '" data-fl="">' + e(box.getAttribute('data-all') || 'Everything') + '</button>';
+      G.forEach(function (x) { h += '<button type="button" class="pk-t' + (x.id === tlu ? ' on' : '') + '" data-fl="' + e(x.id) + '">' + e(x.label) + '</button>'; });
+      h += '</div>'; body.innerHTML = h;
+      var nf = opt.count(tlu, []); go.textContent = 'Show ' + nf + (nf === 1 ? ' ' + (opt.one || 'item') : ' ' + (opt.many || 'items')); go.disabled = !nf;
+      var cf = box.querySelector('.pk-clear'); if (cf) cf.hidden = true; return;
+    }
     if (!one) {   // the tabs stay put at the top of the sheet; only the kinds scroll
       tp += '<div class="pk-tabs" role="tablist">';
       G.forEach(function (x) { tp += '<button type="button" role="tab" class="pk-tab' + (x.id === tlu ? ' on' : '') + '" aria-selected="' + (x.id === tlu) + '" data-pl="' + e(x.id) + '">' + e(x.label) + '</button>'; });
@@ -63,7 +72,7 @@ function pkPick(box, opt) {
   function open() {
     var hd = edge(6), bb = edge(innerHeight - 6);
     var top = hd && hd.top <= 2 ? hd.bottom : 0, bot = bb && bb.bottom >= innerHeight - 2 ? innerHeight - bb.top : 0;
-    tlu = lu || (G[0] && G[0].id) || ''; tpicks = picks.slice();
+    tlu = lu || (opt.flat ? '' : (G[0] && G[0].id) || ''); tpicks = picks.slice();
     sh.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
     pin.style.bottom = bot + 'px'; pin.style.maxHeight = (innerHeight - top - bot - 8) + 'px';
     draw();
@@ -79,6 +88,7 @@ function pkPick(box, opt) {
     if (t.classList.contains('pk-dim') || t.closest('.pk-x')) { shut(); return; }
     if (t.closest('.pk-go')) { commit(tlu, tpicks); return; }
     if (t.closest('.pk-clear')) { tpicks = []; commit(one ? G[0].id : '', []); return; }
+    if (opt.flat) { var fb = t.closest('[data-fl]'); if (fb) { tlu = fb.getAttribute('data-fl'); draw(); } return; }
     var tb = t.closest('.pk-tab'); if (tb) { tlu = tb.getAttribute('data-pl'); tpicks = []; draw(); return; }
     var b = t.closest('.pk-t'); if (!b) return;
     var k = b.getAttribute('data-pk'), i = tpicks.indexOf(k);
