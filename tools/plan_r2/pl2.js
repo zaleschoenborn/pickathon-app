@@ -419,7 +419,7 @@
   function tkOrder() { try { return window.__pkTk2 && window.__pkTk2.order ? window.__pkTk2.order() : null; } catch (x) { return null; } }
   function tkTotal() { var t = tkOrder(); if (t && t.totalNum) return t.totalNum; var r = ord(); return r ? totals(cleanO(r)).total : 0; }
   function hasCuration() { var t = tkOrder(); return !!(t && t.items && t.items.some(function (i) { return /curation/i.test(i.name || ''); })); }
-  function tix(step) { var t7 = window.__pkTk7, on = t7 && t7.on; on = typeof on === 'function' ? (function () { try { return t7.on(); } catch (x) { return false; } })() : !!on; return on ? 'hash:#/tickets/' + step + '?trip=1' : 'route:tickets'; }   // trip-mode step pages once design_home's are live, else Tickets
+  function tix(step, focus) { var t7 = window.__pkTk7, on = t7 && t7.on; on = typeof on === 'function' ? (function () { try { return t7.on(); } catch (x) { return false; } })() : !!on; return on ? 'hash:#/tickets/' + step + '?trip=1' + (focus ? '&focus=' + focus : '') : 'route:tickets'; }   // focus=curation opens the seatings (design_home re #32 b)   // trip-mode step pages once design_home's are live, else Tickets
   function wkLine(g) {
     var who = g.adult + (g.adult === 1 ? ' adult' : ' adults') + (g.teen ? ', ' + g.teen + (g.teen === 1 ? ' teen' : ' teens') : '') + (g.kid ? ', ' + g.kid + (g.kid === 1 ? ' kid' : ' kids') : '');
     var days = g.pass === 'd1' ? (DAY_T[g.day] || 'One day') : g.pass === 'd2' ? 'Sat + Sun' : g.pass === 'p3' ? 'Fri to Sun' : (g.wed ? 'Wed to Sun' : 'Thu to Sun');
@@ -463,7 +463,7 @@
       { id: 'farm', t: 'Life on the farm', img: 'i/pk-market-05.jpg', alt: 'Food stalls and people in the sun at the Market', more: ['Food, water, kids and access', 'step:farm'], q: [
         ['What’s there to eat?', function () { return 'Food and drink on the farm all weekend, from restaurants and kitchens, some of which cook only for Pickathon. <b>Water is free.</b>'; }],
         ['Cups and dishes?', function () { return 'Bring a past Pickathon cup or dish and use it all weekend, or buy a <b>dish token</b> once and take the dish home.'; }],
-        ['What is Curation?', function () { return (hasCuration() ? YOU + 'You have a seat booked. ' : '') + 'Chef-led meals on the farm. Each one has its own ticket. ' + (hasCuration() ? '' : GL('Add a seat', tix('extras'))); }],
+        ['What is Curation?', function () { return (hasCuration() ? YOU + 'You have a seat booked. ' : '') + 'Chef-led meals on the farm. Each one has its own ticket. ' + (hasCuration() ? '' : GL('Add a seat', tix('extras', 'curation'))); }],
         ['Where do I start?', function () { return 'Open the farm map and pick a stage to settle on. Most acts play more than once, often on different stages, so a clash rarely means missing someone. ' + GL('Open the farm map', 'route:hoods'); }]] },
       { id: 'home', t: 'Going home', img: 'i/pk-welcomelot-10.jpg', alt: 'People boarding the yellow shuttle bus at the Welcome Lot', more: ['Going home, step by step', 'step:home'], q: [
         ['When do I have to leave?', function () { return 'Everyone is <b>off the farm by noon Monday</b>. You can leave any time, but you can’t drive back in after the gates close.'; }],
