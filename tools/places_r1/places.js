@@ -125,7 +125,9 @@
   (function () { var lead = ['Music', 'Architecture'].filter(function (k) { return XO.indexOf(k) >= 0; }); XO = lead.concat(XO.filter(function (k) { return lead.indexOf(k) < 0; })); if (XO.indexOf('Architecture') >= 0) XO = XO.filter(function (k) { return k !== 'Art'; }); })();   /* Zale, Dec 1 16:05: one visitor guide called Art (the builds plus standalone pieces); the data keeps both lists */   /* Zale, Nov 22: Music first, then Architecture (independent review: first-timers reach for Music) */
   var XFIX = { Music: ['woods', 'paddock', 'cherryhill', 'grove', 'windmill', 'galaxy', 'lucky', 'farmhouse', 'curation'], DJs: ['market', 'courtyard', 'windmill', 'woods', 'curation'], Literary: ['woods', 'windmill'], Wellness: ['lucky', 'courtyard', 'refuge', 'coyote', 'windmill'] };   /* Zale's Nov 19 rulings over Home's first lists: no Literary or DJs at Lucky; Literary at the Woods; Wellness at Coyote is movement and play */
   var XPC = {}, XAC = {};
-  function xpPlaces(e) {
+  var XOUT9 = { Wellness: ['coyote'] };   /* Dec 6 11:40 (Zale): nothing wellness is scheduled at Coyote; it leaves the Wellness guide */
+  function xpPlaces(e) { return xpPlaces0(e).filter(function (k) { return (XOUT9[e] || []).indexOf(k) < 0; }); }
+  function xpPlaces0(e) {
     if (XPC[e]) return XPC[e]; var D = data(), L;
     if (e === 'Architecture') { var AP = XFIX.Art || Object.keys((XH.XPB || {}).Art || {}); L = ids().filter(function (k) { return D.hoods[k].k !== 'camp' || AP.indexOf(k) >= 0; }); }   /* Art guide: every build, plus camps with a standalone piece */
     else if (e === 'Camping') L = ['wildcamp', 'lushcamp', 'willowcamp', 'southcamp'];
