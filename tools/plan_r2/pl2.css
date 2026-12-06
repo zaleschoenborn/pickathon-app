@@ -584,3 +584,8 @@ html body .pl2 .pl-mbuild:focus-visible{outline:2px solid var(--cream);outline-o
 html body #root#root#root#root#root#root#root#root .pl2 :focus-visible:not([tabindex="-1"]):not(h1):not(h2):not(h3),html body .pl2.pl-scrim.pl-scrim :focus-visible:not([tabindex="-1"]):not(h2){outline:2px solid #F2EDE3!important;outline-offset:2px!important}
 html body #root#root#root#root#root#root#root#root .pl2 h1:focus,html body #root#root#root#root#root#root#root#root .pl2 h2:focus,html body #root#root#root#root#root#root#root#root .pl2 [tabindex="-1"]:focus{outline:none!important}
 html body .pl2.pl-scrim.pl-scrim .pl-mbuild:focus-visible{box-shadow:0 0 0 4px #15110F!important}
+/* Dec 6 (design_studio-131, Ben's button voice, Zale 08:30): actions are round pills, sentence case, 700, no tracking; choices (the question chips) are square 4px */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pk-cta.pl-btn.pl-btn,html body .pl2.pl-scrim.pl-scrim .pk-cta.pl-btn{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:15px!important}
+@media (min-width:768px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pk-cta.pl-btn.pl-btn{font-size:16px!important}}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pl-q-b,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pl-rail-b{border-radius:4px!important}
+
