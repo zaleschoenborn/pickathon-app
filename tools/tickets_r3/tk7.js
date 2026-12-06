@@ -250,10 +250,10 @@
   function planStep() {
     var r = rec(), o = ord(), lines = lineObjs(), w = K().when ? K().when() : 'sale';
     var cta = U.door === 'trip' && w === 'sale' ? 'Buy these tickets' : w === 'sale' ? 'Checkout' : 'Save my order';
-    return hero(false, IMG.plan, U.door === 'trip' ? 'Your trip, priced out' : 'Ready to buy', 'Your plan') + '<div class="t7-q"><p class="t7-saved"><i aria-hidden="true">✓</i>Saved to your plan in Plan your trip.</p>' +
+    return hero(false, IMG.plan, U.door === 'trip' ? 'Your trip, priced out' : 'Ready to buy', 'Your plan') + '<div class="t7-q"><p class="t7-saved"><i aria-hidden="true">✓</i>' + (U.door === 'trip' ? 'This is an estimate. Nothing is bought until you tap Buy these tickets.' : 'Saved to your plan in Plan your trip.') + '</p>' +
       '<div class="t7-obox">' + lines.map(function (l) { return '<div class="t7-ol"><span>' + esc(l.n) + (l.q > 1 ? ' ×' + l.q : '') + '</span><span>' + (l.amt ? money(l.amt) : 'Free') + '</span></div>'; }).join('') +
       '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div><button type="button" class="t7-btn t7-pri" style="width:100%;margin-top:12px" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + cta + ' →</button>' +
-      '<button type="button" class="t7-link" data-a="cart" style="text-align:center;width:100%">Change your order</button><p class="t7-fine">All sales final. Send a pass to a friend any time from My Pickathon.</p></div>' +
+      '<button type="button" class="t7-link" data-a="cart" style="text-align:center;width:100%">Change your order</button><p class="t7-fine">' + (U.door === 'trip' ? 'Prices include the 5% fee and can change between sale rounds.' : 'All sales final. Send a pass to a friend any time from My Pickathon.') + '</p></div>' +
       '<h2 class="t7-h">Your weekend</h2>' + planSecs(r) + '</div>' + bar('', true, 'none');
   }
 
@@ -352,8 +352,10 @@
 
   /* ---------- draw, navigation ---------- */
   var root = null;
-  function go(s, noPush) { if (s === 'stay') s = 'go'; if (STEPS.indexOf(s) < 0) return; U.step = s; if (s !== 'days') U.seen = true; keep(); if (!noPush) try { history.pushState({ tk7: s }, '', addr(s)); } catch (e) {} draw(); try { if (root && root.classList.contains('t7-layer')) root.scrollTop = 0; else window.scrollTo(0, 0); } catch (e) {} }
-  window.addEventListener('popstate', function (e) { if (!root) return; if (e.state && e.state.tk7) { closeSheet(); go(e.state.tk7, true); } else if (root.classList.contains('t7-layer')) exit(); });
+  function go(s, noPush) { if (s === 'stay') s = 'go'; if (STEPS.indexOf(s) < 0) return; U.step = s; if (s !== 'days') U.seen = true; keep(); closeSheet();
+    if (root && !root.classList.contains('t7-layer')) { if (!noPush && location.hash !== addr(s)) { try { location.hash = addr(s); } catch (e) {} } draw(); try { window.scrollTo(0, 0); } catch (e) {} return; }
+    if (!noPush) try { history.pushState({ tk7: s }, '', location.href); } catch (e) {} draw(); try { if (root) root.scrollTop = 0; } catch (e) {} }
+  window.addEventListener('popstate', function (e) { if (!root || !root.classList.contains('t7-layer')) return; if (e.state && e.state.tk7) { closeSheet(); go(e.state.tk7, true); } else if (root.classList.contains('t7-layer')) exit(); });
   function stepHTML() { if (U.step === 'stay') U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
     if (!root || !K()) return;
@@ -414,13 +416,18 @@
     document.documentElement.classList.add('tk7-on');
     var el = document.getElementById('tk7');
     if (!el) { el = document.createElement('div'); el.id = 'tk7'; el.setAttribute('data-pk-own', '1'); t2.parentNode.insertBefore(el, t2); el.addEventListener('click', onClick); }
-    var want = fromAddr(); U.door = tripAddr() ? 'trip' : (want ? '' : U.door);
+    var raw = /^#\/?tickets\/([a-z-]+)/.exec(location.hash || ''), want = raw ? (U2S[raw[1]] || 'days') : '';
+    if (raw) U.door = tripAddr() ? 'trip' : '';
     if (want && want !== 'days' && !rec().pass && !count()) want = 'days';   /* nothing picked yet: start at the days */
+    if (want && location.hash !== addr(want)) {
+      var fixTo = addr(want), seen = location.hash, fix = function () { if (location.hash === seen || location.hash === fixTo) { if (location.hash !== fixTo) try { history.replaceState(history.state, '', fixTo); } catch (e) {} } };
+      fix(); setTimeout(fix, 60); setTimeout(fix, 400);   /* the router writes its own copy of the address just after us */
+    }   /* one address per page: #/tickets/meals, /order, an empty order's /travel all settle on the page shown */
     if (el !== root || (want && want !== U.step)) {
-      root = el;
+      var moved = el === root;
+      root = el; closeSheet();
       if (want) U.step = want; else if (window.__pkTixKeep && rec().pass) U.step = 'who';
       if (U.step !== 'days') U.seen = true; if (!U.on) U.on = onFromRec(rec()); keep();
-      try { history.replaceState({ tk7: U.step }, '', addr(U.step)); } catch (e) {}
       draw(); try { window.scrollTo(0, 0); } catch (e) {}
     }
   }
@@ -437,7 +444,7 @@
     var s = { days: 'days', who: 'who', travel: 'go', order: 'plan' }[step] || 'who';
     if (add) { U.on = {}; U.pat = false; s = 'days'; } else U.on = onFromRec(rec());
     U.seen = true; U.open = {}; keep();
-    U.step = s; keep();
+    U.step = s; U.door = ''; keep();
     try { location.hash = addr(s); return true; } catch (e) {}
     var el = document.getElementById('tk7');
     if (!el) { el = document.createElement('div'); el.id = 'tk7'; el.className = 't7-layer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Get tickets'); document.body.appendChild(el); el.addEventListener('click', onClick); }
@@ -446,6 +453,6 @@
     U.step = s; keep(); draw(); el.scrollTop = 0; return true;
   }
   function exit() { closeSheet(); if (root && !root.classList.contains('t7-layer')) { try { location.hash = '#/'; } catch (e) {} return; } if (root && root.classList.contains('t7-layer')) { root.remove(); root = null; document.documentElement.classList.remove('t7-lock'); try { if (window.__pkTk2) window.__pkTk2.refresh(); } catch (e) {} } }
-  window.__pkTk7 = { mount: mount, go: go, draw: draw, take: take, exit: exit, state: function () { return U; } };
+  window.__pkTk7 = { on: function () { return !off(); }, mount: mount, go: go, draw: draw, take: take, exit: exit, state: function () { return U; } };
   setTimeout(function () { try { mount(); } catch (e) {} }, 0);
 })();
