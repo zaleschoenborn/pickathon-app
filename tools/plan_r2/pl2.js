@@ -463,7 +463,7 @@
         ['What’s there to eat?', function () { return 'Food and drink cost about what eating in town does, from restaurants you love; some of these kitchens cook only for Pickathon. <b>Water is free.</b>'; }],
         ['Cups and dishes?', function () { return 'Bring a past Pickathon cup or dish and use it all weekend, or buy a <b>dish token</b> once and take the dish home.'; }],
         ['What is Curation?', function () { return (hasCuration() ? YOU + 'You have a seat booked. ' : '') + 'Chef-led meals on the farm. Each one has its own ticket. <b>Most sell out well ahead of time.</b> ' + (hasCuration() ? '' : GL('Add a seat', tix('extras'))); }],
-        ['Where do I start?', function () { return 'Every act plays twice, on two different stages, so a clash rarely means missing someone. ' + GL('Open the farm map', 'route:hoods'); }]] },
+        ['Where do I start?', function () { return 'Most acts play more than once, often on different stages, so a clash rarely means missing someone. ' + GL('Open the farm map', 'route:hoods'); }]] },
       { id: 'home', t: 'Going home', img: 'i/pk-welcomelot-10.jpg', alt: 'People boarding the yellow shuttle bus at the Welcome Lot', more: ['Going home, step by step', 'step:home'], q: [
         ['When do I have to leave?', function () { return 'Everyone is <b>off the farm by noon Monday</b>. You can leave any time, but you can’t drive back in after the gates close.'; }],
         ['What about my gear?', function () { return g.veh ? YOU + 'Pack up at your car and drive out by noon Monday.' : (sv && tc ? you : '') + 'Drop it at the gear shuttle: trucks run Sunday 8 am to 7 pm and Monday 8 am to noon. It meets you at the ' + (sv && tc && g.go === 'drive' ? '<b>Welcome Lot</b>, where your car is.' : sv && tc && g.go ? '<b>Farmhouse entrance</b>, where you’ll head out.' : 'Welcome Lot or the Farmhouse, depending on how you leave.'); }],
@@ -596,7 +596,7 @@
       buy: {},
       shared: ['How the days run', 'The 2027 set times post closer to the festival.', [
         ['Day', 'Shows start in the shaded woods while the sun is hot.'], ['Night', 'The crowds move to the open meadows under the stars.'],
-        ['Twice', 'Most bands play twice, on two different stages, so one day still gets you a big slice of the lineup.'],
+        ['More than once', 'Most acts play more than once, often on different stages, so one day still gets you a big slice of the lineup.'],
         ['On the map', 'First aid, info booths, restrooms, showers and water stations are all marked. Trails are lit at night.']]],
       next: 'home'
     },
