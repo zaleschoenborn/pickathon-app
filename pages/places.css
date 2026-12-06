@@ -2441,3 +2441,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* design panel round 2: band names never cut; very long ones step down */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-vn b{-webkit-line-clamp:3}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-vn b.pkpl-vnl{font-size:15px!important}
+
+/* Dec 5 user test: names open their place; places show a pointer on desktop */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-nm{pointer-events:auto!important;cursor:pointer}
+body.pkpl-wide #pkpl .pkpl-sh{cursor:pointer}
