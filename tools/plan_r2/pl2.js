@@ -427,7 +427,15 @@
     var go = g.veh ? '' : { drive: 'Driving', drop: 'Rideshare', bike: 'Biking', shuttle: 'MAX and the shuttle' }[g.go] || '';
     return [who, days, stay, go].filter(Boolean).join(' · ');
   }
-  function vehFrom() { try { var i = window.pkTkAddonInfo && window.pkTkAddonInfo('willowcamp'); if (i && i.label && !i.sold) return i.label; } catch (x) {} return fee('wcar'); }
+  function vehInfo(id) { try { return window.pkTkAddonInfo && window.pkTkAddonInfo(id); } catch (x) { return null; } }
+  /* Dec 6 (design_studio-123 audit): a sold-out camp never shows a price; the live feed wins over the data.json fallback */
+  function vehLine() {
+    var w = vehInfo('willowcamp'), s = vehInfo('southcamp');
+    if (w && !w.sold && w.label) return ', from <b>' + w.label + '</b> at Willow Camp';
+    if (w && w.sold && s && !s.sold && s.label) return '. Willow Camp is <b>sold out</b>; South Camp from <b>' + s.label + '</b>';
+    if (w && w.sold && (!s || s.sold)) return '. Vehicle camping is <b>sold out</b>';
+    var f = fee('wcar'); return f ? ', from <b>' + f + '</b> at Willow Camp' : '';
+  }
   function GL(t, r) { return '<button type="button" class="pl-glink" data-go="' + r + '">' + t + ' →</button>'; }
   var YOU = '<span class="pl-you">For your plan</span> ';
   function GUIDE() {
@@ -447,7 +455,7 @@
         ['What happens to my gear?', function () { return g.veh ? YOU + 'It stays with you, at your car.' : 'The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance and drops it at the nearest of <b>four Gear Drops</b> along the logging road.'; }],
         ['Need accessible parking?', function () { return 'ADA parking and drop-off are set up ahead: write <a href="mailto:info@pickathon.com">info@pickathon.com</a> two weeks out and show your placard. ADA guests have their own gear pile.'; }]] },
       { id: 'camp', t: 'Your camp', img: 'i/pk-lushcamp-05.jpg', alt: 'Tents among ferns and tall trees in Lush Camp', more: ['Every way to stay', 'step:sleep'], q: [
-        ['Where do I sleep?', function () { return sv ? YOU + (!g.camp ? 'You’re staying off the farm. ' + GL('Hotels and rentals nearby', 'step:sleep:hotel') : g.veh ? 'By your vehicle at camp, with your Vehicle Camping Pass. Park once and stay until Monday.' : '<b>A tent in the woods</b>, included with your pass. Lush Camp is shaded and full of ferns; Wild Camp has towering Douglas firs up on the ridge. Camp hosts help you pick a site.') : '<b>Tent camping in the woods is included</b> with a 3- or 4-Day Pass. Car, van and RV spots are at Willow and South Camp with a Vehicle Camping Pass' + (vehFrom() ? ', from <b>' + vehFrom() + '</b> at Willow Camp' : '') + '. ' + GL('Choose where you’ll sleep', tix('travel')); }],
+        ['Where do I sleep?', function () { return sv ? YOU + (!g.camp ? 'You’re staying off the farm. ' + GL('Hotels and rentals nearby', 'step:sleep:hotel') : g.veh ? 'By your vehicle at camp, with your Vehicle Camping Pass. Park once and stay until Monday.' : '<b>A tent in the woods</b>, included with your pass. Lush Camp is shaded and full of ferns; Wild Camp has towering Douglas firs up on the ridge. Camp hosts help you pick a site.') : '<b>Tent camping in the woods is included</b> with a 3- or 4-Day Pass. Car, van and RV spots are at Willow and South Camp with a Vehicle Camping Pass' + vehLine() + '. ' + GL('Choose where you’ll sleep', tix('travel')); }],
         ['How do I get a good spot?', function () { return sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>, so you get first pick.' : 'Come Thursday, or add <b>Wednesday early arrival</b> to a 4-Day Pass' + (fee('early') ? ' (' + fee('early') + ' each)' : '') + ' for first pick.' + (sv && g.pass === 'p4' ? ' ' + GL('Add Wednesday', tix('extras')) : ''); }],
         ['Is there a quiet place?', function () { return 'Quiet Camp is a small corner of Lush Camp for families. It’s small, so expect a festival around you.'; }],
         ['Not camping?', function () { return 'Stay at home or nearby and come in each day. ' + GL('Hotels and rentals nearby', 'step:sleep:hotel'); }]] },
