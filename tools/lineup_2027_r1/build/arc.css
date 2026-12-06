@@ -444,3 +444,5 @@
 #arc .ar-yrs button b,#arc .ar-yrs button span,#arc .ar-yr b{font-size:14px}
 #arc .rc-b i{font-size:14px}
 #arc[data-view^="s-"] .rc-y{display:none}
+/* Dec 6: wide screens show every year in two even rows so each year is a 44px+ target (tablet sideways, desktop) */
+@media(min-width:1000px){#arc .ar-yrs{display:grid;grid-template-columns:repeat(14,1fr);row-gap:14px;column-gap:6px;justify-content:stretch}#arc .yb{width:auto;min-width:44px;min-height:44px}#arc .yb img{width:52px;max-width:52px;height:52px}#arc .yb b{font-size:14px}}
