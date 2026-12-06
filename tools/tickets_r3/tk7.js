@@ -13,9 +13,9 @@
     stay: 'i/xc/campwild.webp', go: 'farmmap/h/farmhouse0.webp', extras: 'i/xc/kidsmusic.webp', plan: 'farmmap/h/willowcamp0.webp',
     tent: 'farmmap/h/lushcamp0.webp', willow: 'farmmap/h/willowcamp0.webp', south: 'farmmap/h/southcamp2.webp', welcome: 'farmmap/h/welcomelot0.webp', farmhouse: 'farmmap/h/farmhouse0.webp', curation: 'i/xc/dinner.webp' };
   var K = function () { return window.__pkTk2; };
-  var U = { step: 'days', open: {}, on: null, pat: false, seen: false };
+  var U = { step: 'days', open: {}, on: null, pat: false, seen: false, g: [] };
   try { var u0 = JSON.parse(sessionStorage.getItem(SS) || 'null'); if (u0) U = Object.assign(U, u0); } catch (e) {}
-  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen })); } catch (e) {} }
+  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g })); } catch (e) {} }
   function off() { try { return localStorage.getItem(OFF) === 'off'; } catch (e) { return false; } }
   function esc(s) { return K().esc(s); }
   function money(n) { var s = K().money(n); return /\.\d$/.test(s) ? s + '0' : s; }
@@ -32,17 +32,29 @@
     else if (r.pass === 'd2') ['dsat', 'dsun'].forEach(function (d) { on[d] = 1; });
     else if (r.pass === 'd1' && r.day) on[r.day] = 1;
     else if (r.pass === 'pat') DK.forEach(function (d) { on[d] = 1; });
-    (r.more || []).forEach(function (g) { if (g.pass === 'd1' && g.day) on[g.day] = 1; });
+    mainMore(r).forEach(function (g) { if (g.pass === 'd1' && g.day) on[g.day] = 1; });
     if (r.wed) on.w = 1; return on;
   }
+  /* Dec 5 (Zale): "someone's coming on different days" is a switch on Who, not a jump back. Each extra group has its own days and counts,
+     priced by the same engine, and is written after the main group's own passes in S.more. */
+  function gPasses(g) {
+    var p = K().guidePlan(g.on || {}, false); if (!p || !p.k) return [];
+    var a = Math.max(1, g.adult || 1), t = g.teen || 0, k = g.kid || 0;
+    if (p.k === 'days') return p.days.map(function (d) { return { pass: 'd1', day: d, adult: a + t, teen: 0, kid: k }; });
+    if (p.k === 'd2') return [{ pass: 'd2', adult: a + t, teen: 0, kid: k }];
+    return [{ pass: p.k, adult: a, teen: t, kid: k, wed: p.k === 'p4' && !!(g.on || {}).w }];
+  }
+  function groupPasses() { return (U.g || []).reduce(function (acc, g) { return acc.concat(gPasses(g)); }, []); }
+  function mainMore(r) { var m = r.more || [], n = groupPasses().length; return n && m.length >= n ? m.slice(0, m.length - n) : m; }
+  function writeGroups() { var r = rec(); keep(); set({ more: mainMore(r).concat(groupPasses()) }); }
   function plan() { if (!U.on) U.on = onFromRec(rec()); return K().guidePlan(U.on, U.pat); }
   function kindOf(r) { return r.pass === 'p4' || r.pass === 'p3' ? 'wk' : r.pass === 'pat' ? 'pat' : r.pass === 'd2' || r.pass === 'd1' ? 'day' : ''; }
-  function camps(r) { var k = kindOf(r); return k === 'wk' || k === 'pat'; }
+  function camps(r) { var k = kindOf(r); return k === 'wk' || k === 'pat' || (r.more || []).some(function (g) { return /^(p3|p4|pat)$/.test(g.pass); }); }
   function applyDays() {
     var p = plan(), r = rec(); if (!p || !p.k) return false;
     var o = { adult: Math.max(1, r.adult || 1), teen: r.teen || 0, kid: r.kid || 0, more: [] };
-    if (p.k === 'days') { var ds = p.days.slice(), last = ds.pop(); o.more = ds.map(function (d) { return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 }; }); o.pass = 'd1'; o.day = last; o.wed = false; }
-    else { o.pass = p.k; o.day = null; o.wed = p.k === 'p4' && !!U.on.w; }
+    if (p.k === 'days') { var ds = p.days.slice(), last = ds.pop(); o.more = ds.map(function (d) { return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 }; }).concat(groupPasses()); o.pass = 'd1'; o.day = last; o.wed = false; }
+    else { o.pass = p.k; o.day = null; o.wed = p.k === 'p4' && !!U.on.w; o.more = groupPasses(); }
     if (!(o.pass === 'p4' || o.pass === 'p3' || o.pass === 'pat') && /^(wcar|scar|wvan|svan|wrv|srv)$/.test(r.sleep)) o.sleep = 'tent';
     K().set(o); return true;
   }
@@ -135,7 +147,19 @@
     return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' && r.more && r.more.length ? 'day tickets' : 'the ' + passName(r)) + '.</p>' + rows +
       '<p class="t7-note">At least one adult. Teens and kids check in with an adult.</p>' + nudge +
       '<p class="t7-sum">Your group: <span>' + people + ' · ' + ord().totalS + '</span></p>' +
-      '<button type="button" class="t7-link" data-a="addgroup">Someone coming on different days? Add them next</button></div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
+      (pat ? '' : splitUI()) + '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
+  }
+  function splitUI() {
+    var G = U.g || [], sw = '<button type="button" class="t7-sw" role="switch" aria-checked="' + (G.length ? 'false' : 'true') + '" data-a="split"><span class="k" aria-hidden="true"></span><span>Everyone comes the same days</span></button>';
+    if (!G.length) return sw;
+    return sw + G.map(function (g, i) {
+      var p = K().guidePlan(g.on || {}, false), wk = p && (p.k === 'p3' || p.k === 'p4');
+      var chips = DK.map(function (d) { var on = !!(g.on || {})[d]; return '<button type="button" class="t7-gdc' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-a="gday" data-i="' + i + '" data-id="' + d + '">' + { w: 'Wed', dthu: 'Thu', dfri: 'Fri', dsat: 'Sat', dsun: 'Sun' }[d] + '</button>'; }).join('');
+      var res = p && p.k ? '<p class="t7-gres"><b>' + esc(p.name) + '</b> · ' + money(p.each) + ' each</p>' : '<p class="t7-gres mut">Tap the days they’re here.</p>';
+      var gr = function (t, sub, f, n, lo) { return '<div class="t7-pp' + (n ? ' on' : '') + '"><div><h3>' + t + '</h3><p>' + sub + '</p></div>' + '<div class="t7-st" role="group" aria-label="' + t + '"><button type="button" data-a="gn:' + f + '" data-i="' + i + '" data-d="-1"' + (n <= lo ? ' disabled' : '') + ' aria-label="Fewer">−</button><span class="n num">' + n + '</span><button type="button" data-a="gn:' + f + '" data-i="' + i + '" data-d="1"' + (n >= 12 ? ' disabled' : '') + ' aria-label="More">+</button></div></div>'; };
+      return '<div class="t7-grp"><div class="gh"><b>Coming on other days</b><button type="button" class="t7-glink" data-a="gdel" data-i="' + i + '">Remove</button></div><div class="t7-gd">' + chips + '</div>' + res +
+        gr(wk ? 'Adults' : '13 and up', wk ? '18 and up' : 'Day tickets', 'adult', g.adult || 1, 1) + (wk ? gr('Teens', '13 to 17', 'teen', g.teen || 0, 0) : '') + gr('Kids', '12 and under · free', 'kid', g.kid || 0, 0) + '</div>';
+    }).join('') + (G.length < 3 ? '<button type="button" class="t7-glink add" data-a="gadd">+ Another group on other days</button>' : '');
   }
   function row(img, t, p, f, n, lo) { return '<div class="t7-pp' + (n ? ' on' : '') + '"><div><h3>' + t + '</h3><p>' + p + '</p></div>' + st('n:' + f, n, lo, 12, t) + '</div>'; }
 
@@ -303,6 +327,7 @@
   function stepHTML() { if (U.step === 'stay') U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
     if (!root || !K()) return;
+    if ((U.g || []).length) { var gp = groupPasses(), mm = rec().more || []; if (gp.length && mm.length < gp.length) { U.g = []; keep(); } }
     var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><button type="button" class="t7-home" data-a="exit" aria-label="Back to Pickathon. Your order is kept."><img src="logo27-gold.png" alt="" class="t7-logo"></button><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
     root.innerHTML = top + '<div class="t7-page">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
     if (sheetEl && U.cart) cartSheet();
@@ -321,7 +346,12 @@
     if (a === 'goto') { go(id); return; }
     if (a === 'exit') { exit(); return; }
     if (a === 'resume') { U.seen = true; go('plan'); return; }
-    if (a === 'restart') { K().clear(); U.on = {}; U.pat = false; U.seen = true; keep(); draw(); return; }
+    if (a === 'restart') { K().clear(); U.on = {}; U.pat = false; U.g = []; U.seen = true; keep(); draw(); return; }
+    if (a === 'split') { U.g = (U.g || []).length ? [] : [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); return; }
+    if (a === 'gadd') { U.g = (U.g || []).concat([{ on: {}, adult: 1, teen: 0, kid: 0 }]).slice(0, 3); keep(); draw(); return; }
+    if (a === 'gdel') { U.g.splice(+b.getAttribute('data-i'), 1); writeGroups(); return; }
+    if (a === 'gday') { var gi = U.g[+b.getAttribute('data-i')]; if (gi) { gi.on = gi.on || {}; if (gi.on[id]) delete gi.on[id]; else gi.on[id] = 1; if (gi.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { gi.on[d] = 1; }); writeGroups(); } return; }
+    var gm = /^gn:(\w+)$/.exec(a); if (gm) { var gg = U.g[+b.getAttribute('data-i')]; if (gg) { gg[gm[1]] = Math.max(gm[1] === 'adult' ? 1 : 0, Math.min(12, (gg[gm[1]] || 0) + (+b.getAttribute('data-d')))); writeGroups(); } return; }
     if (a === 'addgroup') { if (K().addPass) { try { K().addPass(); } catch (err) {} } U.on = {}; U.pat = false; go('days'); return; }
     if (a === 'sleep') { set({ sleep: id }); return; }
     if (a === 'sleepnone') { set({ sleep: 'none' }); go(nextStep('stay')); return; }
