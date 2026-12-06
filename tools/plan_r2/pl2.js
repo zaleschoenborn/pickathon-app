@@ -474,7 +474,7 @@
   function guideHTML() {
     var g = gctx(), G = GUIDE(), c = g.has ? tkTotal() : 0;
     var wk = '<section class="pl-wk" aria-labelledby="pl-wk-k"><p class="pl-kick" id="pl-wk-k">' + (g.bought ? 'Your tickets' : 'Your plan') + '</p>' + (g.has ?
-      '<p class="pl-wk-v">' + esc(wkLine(g)) + '</p>' + (c ? '<p class="pl-wk-c">' + (g.bought ? 'Your order' : 'About') + ' <b>' + money(c) + '</b>' + (g.bought ? '' : feedLive() ? ' at today’s prices' : '. Prices may change.') + '</p>' : '') +
+      '<p class="pl-wk-v">' + esc(wkLine(g)) + '</p>' + (c ? '<p class="pl-wk-c">' + (g.bought ? 'Your order' : 'About') + ' <b>' + money(c) + '</b>' + (g.bought ? '' : feedLive() ? ' at today’s prices' : '. Prices may have changed.') + '</p>' : '') +
         '<div class="pl-buy">' + (g.bought ? btn('Your tickets', 'route:mine') : '<button type="button" class="pk-cta pri pl-btn" data-go="' + tix('plan') + '">See it or change it</button>') + '</div>' :
       (when() === 'sale' ? '<p class="pl-wk-s">Tickets are running out.</p>' : '') + '<p class="pl-wk-v">Tell us who’s coming. We’ll price your weekend and fit every answer below to it.</p><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-go="' + tix('days') + '">Price my trip</button></div>') + '</section>';
     var rail = '<nav class="pl-rail" aria-label="Chapters">' + G.map(function (x, i) { return '<button type="button" class="pl-rail-b" data-ch="' + x.id + '">' + (i + 1) + ' · ' + esc(x.t) + '</button>'; }).join('') + '</nav>';
