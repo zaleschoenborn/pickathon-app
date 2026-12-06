@@ -13,9 +13,9 @@
     stay: 'i/xc/campwild.webp', go: 'farmmap/h/farmhouse0.webp', extras: 'i/xc/kidsmusic.webp', plan: 'farmmap/h/willowcamp0.webp',
     tent: 'farmmap/h/lushcamp0.webp', willow: 'farmmap/h/willowcamp0.webp', south: 'farmmap/h/southcamp2.webp', welcome: 'farmmap/h/welcomelot0.webp', farmhouse: 'farmmap/h/farmhouse0.webp', curation: 'i/xc/dinner.webp' };
   var K = function () { return window.__pkTk2; };
-  var U = { step: 'days', open: {}, on: null, pat: false, seen: false };
+  var U = { step: 'days', open: {}, on: null, pat: false, seen: false, g: [], gn: 0 };
   try { var u0 = JSON.parse(sessionStorage.getItem(SS) || 'null'); if (u0) U = Object.assign(U, u0); } catch (e) {}
-  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen })); } catch (e) {} }
+  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g, gn: U.gn })); } catch (e) {} }
   function off() { try { return localStorage.getItem(OFF) === 'off'; } catch (e) { return false; } }
   function esc(s) { return K().esc(s); }
   function money(n) { var s = K().money(n); return /\.\d$/.test(s) ? s + '0' : s; }
@@ -32,20 +32,33 @@
     else if (r.pass === 'd2') ['dsat', 'dsun'].forEach(function (d) { on[d] = 1; });
     else if (r.pass === 'd1' && r.day) on[r.day] = 1;
     else if (r.pass === 'pat') DK.forEach(function (d) { on[d] = 1; });
-    (r.more || []).forEach(function (g) { if (g.pass === 'd1' && g.day) on[g.day] = 1; });
+    mainMore(r).forEach(function (g) { if (g.pass === 'd1' && g.day) on[g.day] = 1; });
     if (r.wed) on.w = 1; return on;
   }
+  /* Dec 5 (Zale): "someone's coming on different days" is a switch on Who, not a jump back. Each extra group has its own days and counts,
+     priced by the same engine, and is written after the main group's own passes in S.more. */
+  function gPasses(g) {
+    var p = K().guidePlan(g.on || {}, false); if (!p || !p.k) return [];
+    var a = Math.max(1, g.adult || 1), t = g.teen || 0, k = g.kid || 0;
+    if (p.k === 'days') return p.days.map(function (d) { return { pass: 'd1', day: d, adult: a + t, teen: 0, kid: k }; });
+    if (p.k === 'd2') return [{ pass: 'd2', adult: a + t, teen: 0, kid: k }];
+    return [{ pass: p.k, adult: a, teen: t, kid: k, wed: p.k === 'p4' && !!(g.on || {}).w }];
+  }
+  function groupPasses() { return (U.g || []).reduce(function (acc, g) { return acc.concat(gPasses(g)); }, []); }
+  function mainMore(r) { var m = r.more || [], n = U.gn || 0; return n && m.length >= n ? m.slice(0, m.length - n) : m; }
+  function writeGroups() { var r = rec(), main = mainMore(r), gp = groupPasses(); U.gn = gp.length; keep(); set({ more: main.concat(gp) }); }
   function plan() { if (!U.on) U.on = onFromRec(rec()); return K().guidePlan(U.on, U.pat); }
   function kindOf(r) { return r.pass === 'p4' || r.pass === 'p3' ? 'wk' : r.pass === 'pat' ? 'pat' : r.pass === 'd2' || r.pass === 'd1' ? 'day' : ''; }
-  function camps(r) { var k = kindOf(r); return k === 'wk' || k === 'pat'; }
+  function camps(r) { var k = kindOf(r); return k === 'wk' || k === 'pat' || (r.more || []).some(function (g) { return /^(p3|p4|pat)$/.test(g.pass); }); }
   function applyDays() {
     var p = plan(), r = rec(); if (!p || !p.k) return false;
     var o = { adult: Math.max(1, r.adult || 1), teen: r.teen || 0, kid: r.kid || 0, more: [] };
-    if (p.k === 'days') { var ds = p.days.slice(), last = ds.pop(); o.more = ds.map(function (d) { return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 }; }); o.pass = 'd1'; o.day = last; o.wed = false; }
-    else { o.pass = p.k; o.day = null; o.wed = p.k === 'p4' && !!U.on.w; }
+    if (p.k === 'days') { var ds = p.days.slice(), last = ds.pop(); var gp0 = groupPasses(); U.gn = gp0.length; keep(); o.more = ds.map(function (d) { return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 }; }).concat(gp0); o.pass = 'd1'; o.day = last; o.wed = false; }
+    else { o.pass = p.k; o.day = null; o.wed = p.k === 'p4' && !!U.on.w; var gp1 = groupPasses(); U.gn = gp1.length; keep(); o.more = gp1; }
     if (!(o.pass === 'p4' || o.pass === 'p3' || o.pass === 'pat') && /^(wcar|scar|wvan|svan|wrv|srv)$/.test(r.sleep)) o.sleep = 'tent';
     K().set(o); return true;
   }
+  function labOn(on) { var a = DK.filter(function (d) { return on[d]; }).map(function (d) { return { w: 'Wed', dthu: 'Thu', dfri: 'Fri', dsat: 'Sat', dsun: 'Sun' }[d]; }); return !a.length ? '' : a.length > 2 ? a[0] + ' to ' + a[a.length - 1] : a.join(' and '); }
   function daysLabel(r) {
     var on = U.on || onFromRec(r), a = DK.filter(function (d) { return on[d]; }).map(function (d) { return { w: 'Wed', dthu: 'Thu', dfri: 'Fri', dsat: 'Sat', dsun: 'Sun' }[d]; });
     return !a.length ? '' : a.length > 2 ? a[0] + ' to ' + a[a.length - 1] : a.join(' and ');
@@ -56,7 +69,7 @@
   function st(act, n, lo, hi, lab) { return '<div class="t7-st" role="group" aria-label="' + esc(lab || '') + '"><button type="button" data-a="' + act + '" data-d="-1"' + (n <= (lo || 0) ? ' disabled' : '') + ' aria-label="Fewer">−</button><span class="n num" aria-live="polite">' + n + '</span><button type="button" data-a="' + act + '" data-d="1"' + (n >= (hi || 12) ? ' disabled' : '') + ' aria-label="More">+</button></div>'; }
   function pk(on) { return '<span class="t7-pk' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '✓' : '') + '</span>'; }
   function facts(a) { return '<ul class="t7-facts">' + a.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ul>'; }
-  var MK = { tent: ['tent', 'What tent camping is like'], willow: ['willow', 'See Willow Camp'], south: ['south', 'See South Camp'], drive: ['park', 'Where to park'], shuttle: ['shuttle', 'Where it picks up'], cur: ['curation', 'What a seating is like'] };
+  var MK = { bike: ['bike', 'How biking in works'], drop: ['drop', 'How drop-off works'], none: ['none', 'Places to stay nearby'], tent: ['tent', 'What tent camping is like'], willow: ['willow', 'See Willow Camp'], south: ['south', 'See South Camp'], drive: ['park', 'Where to park'], shuttle: ['shuttle', 'Where it picks up'], cur: ['curation', 'What a seating is like'] };
   function acc(id, on, t, p, pr, body, soldOut) {
     var open = U.open[U.step] === id, mk = MK[id];
     return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">SOLD OUT</span>' : pr) + '</span></button>' + (mk ? '<button type="button" class="t7-mlink" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
@@ -65,8 +78,8 @@
   function more(key, label) { return '<button type="button" class="t7-more" data-a="panel" data-id="' + key + '">More about ' + label + ' →</button>'; }
 
   /* ---------- order lines, editable ---------- */
-  var PASSID = /^(p4|p3|d2|dthu|dfri|dsat|dsun)$/, VEHID = /^(wcar|scar|wvan|svan|wrv|srv)$/, PARKID = /^(wpark|opark|pthu|pfri|psat|psun|dpark)$/;
-  function groupOf(l) { return PASSID.test(l.id) || /^(teen|child|patron|early)$/.test(l.id) ? 'Passes' : VEHID.test(l.id) || /p$/.test(l.id) ? 'Camping' : PARKID.test(l.id) || l.id === 'shuttle' || l.id === 'bike' ? 'Getting there' : 'Extras'; }
+  var PWRID = /^(w|s)(car|van|rv)p$/, PASSID = /^(p4|p3|d2|dthu|dfri|dsat|dsun)$/, VEHID = /^(wcar|scar|wvan|svan|wrv|srv)$/, PARKID = /^(wpark|opark|pthu|pfri|psat|psun|dpark)$/;
+  function groupOf(l) { return PASSID.test(l.id) || /^(teen|child|patron|early)$/.test(l.id) ? 'Passes' : VEHID.test(l.id) || PWRID.test(l.id) ? 'Camping' : PARKID.test(l.id) || l.id === 'shuttle' || l.id === 'bike' ? 'Getting there' : 'Extras'; }
   function lineCtl(l, r) {
     if (PASSID.test(l.id) && (r.pass === l.id || (r.pass === 'd1' && r.day === l.id))) return st('n:adult', r.adult, 1, 12, l.n);
     if (l.id === 'patron') return st('n:adult', r.adult, 1, 12, l.n);
@@ -92,9 +105,27 @@
   function count() { return lineObjs().reduce(function (a, l) { return a + (l.q || 1); }, 0); }
   function removeLine(id) {
     var r = rec(), o = {};
-    if (PASSID.test(id) || id === 'patron') { K().clear(); U.on = {}; U.pat = false; go('days'); return; }
+    if (PASSID.test(id) || id === 'patron') {
+      var hit = function (g) { return id === 'patron' ? g.pass === 'pat' : g.pass === id || (g.pass === 'd1' && g.day === id); };
+      U.undo = JSON.stringify({ r: r, g: U.g || [], gn: U.gn || 0 });
+      var mainAll = [{ pass: r.pass, day: r.day, adult: r.adult, teen: r.teen, kid: r.kid, wed: r.wed }].concat(mainMore(r)).filter(function (g) { return g.pass && !hit(g); });
+      var G2 = [];
+      (U.g || []).forEach(function (g) {   // a group keeps only the days whose tickets are still in the order
+        var on = Object.assign({}, g.on || {}), ps = gPasses(g);
+        if (!ps.some(hit)) { G2.push(g); return; }
+        if (id === 'p4' || id === 'p3' || id === 'd2' || id === 'patron') return;   // the group's whole pass went
+        delete on[id]; delete on.w; var ng = Object.assign({}, g, { on: on }); if (gPasses(ng).length) G2.push(ng);
+      });
+      if (!mainAll.length && G2.length) {   // nothing left of the main group: the first other-days group moves up
+        var up = G2.shift(); mainAll = gPasses(up);
+      }
+      U.g = G2; U.gn = 0; U.on = null; U.pat = false;
+      if (!mainAll.length) { keep(); K().clear(); K().set({ sleep: r.sleep, go: r.go, x: r.x, car: r.car }); go('days'); return; }
+      var gp = groupPasses(); U.gn = gp.length; keep();
+      var f = mainAll[0]; set({ pass: f.pass, day: f.day || null, adult: f.adult, teen: f.teen || 0, kid: f.kid || 0, wed: !!f.wed, more: mainAll.slice(1).concat(gp) }); return;
+    }
     if (id === 'teen') o.teen = 0; else if (id === 'child') o.kid = 0; else if (id === 'early') { o.wed = false; if (U.on) delete U.on.w; }
-    else if (VEHID.test(id) || /p$/.test(id)) { if (/p$/.test(id) && !VEHID.test(id)) o.pwr = false; else o.sleep = 'tent'; }
+    else if (VEHID.test(id) || PWRID.test(id)) { if (PWRID.test(id)) o.pwr = false; else o.sleep = 'tent'; }
     else if (PARKID.test(id) || id === 'shuttle' || id === 'bike') o.go = 'later';
     else { var x = Object.assign({}, r.x || {}); delete x[id]; o.x = x; }
     set(o);
@@ -106,7 +137,7 @@
   function bar(nextLabel, ok, nextTo) {
     var n = count(), o = ord(), i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : '';
     return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '">← Back</button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
-      (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (ok ? '' : '<div class="t7-hint">Pick one to continue</div>') + '</div>';
+      (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (U.undo ? '<div class="t7-hint">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></div>' : ok ? '' : '<div class="t7-hint">' + ({ go: 'Pick how you’ll get there', days: 'Tap your days to continue' }[U.step] || 'Pick one to continue') + '</div>') + '</div>';
   }
   function days() {
     var r = rec(), p = plan(), on = U.on, o = ord();
@@ -130,12 +161,24 @@
     var rows = pat ? row(IMG.who, 'People', 'Any age · <em>' + money(each) + '</em> each', 'adult', r.adult, 1)
       : day ? row(IMG.who, '13 and up', 'Day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
       : row(IMG.who, 'Adults', '18 and up · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.teen, 'Teens', '13 to 17 · <em>' + money(unit('teen')) + '</em> each, half price', 'teen', r.teen, 0) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0);
-    var people = [r.adult + (pat ? ' ' + (r.adult === 1 ? 'person' : 'people') : day ? ' 13 and up' : (r.adult === 1 ? ' adult' : ' adults')), !pat && !day && r.teen ? r.teen + (r.teen === 1 ? ' teen' : ' teens') : '', !pat && r.kid ? r.kid + (r.kid === 1 ? ' kid' : ' kids') : ''].filter(Boolean).join(', ');
-    var nudge = day && unit('p4') > each ? '<div class="t7-nudge">Make it all 4 days for <b>' + money(unit('p4') - each) + ' more</b> each: tent camping is included and teens go half price.</div>' : '';
-    return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' && r.more && r.more.length ? 'day tickets' : 'the ' + passName(r)) + '.</p>' + rows +
+    var people = [r.adult + (pat ? ' ' + (r.adult === 1 ? 'person' : 'people') : day ? (r.adult === 1 ? ' person' : ' people') + ' 13 and up' : (r.adult === 1 ? ' adult' : ' adults')), !pat && !day && r.teen ? r.teen + (r.teen === 1 ? ' teen' : ' teens') : '', !pat && r.kid ? r.kid + (r.kid === 1 ? ' kid' : ' kids') : ''].filter(Boolean).join(', ');
+    var nudge = day && unit('p4') > each ? '<button type="button" class="t7-nudge" data-a="go4">Make it all 4 days for <b>' + money(unit('p4') - each) + ' more</b> each: tent camping is included and teens go half price. <u>Switch to 4 days</u></button>' : '';
+    return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">' + (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass) ? 'You picked <b>' + esc(labOn(U.on)) + '</b>. The ' + passName(r) + ' costs less and covers <b>' + esc(labOn(onFromRec(r))) + '</b>, so everyone gets it.' : 'You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' ? 'day tickets' : 'the ' + passName(r)) + '.') + '</p>' + rows +
       '<p class="t7-note">At least one adult. Teens and kids check in with an adult.</p>' + nudge +
-      '<p class="t7-sum">Your group: <span>' + people + ' · ' + ord().totalS + '</span></p>' +
-      '<button type="button" class="t7-link" data-a="addgroup">Someone coming on different days? Add them next</button></div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
+      '<p class="t7-sum">Your group: <span>' + people + ((U.g || []).length ? ', plus ' + (U.g || []).reduce(function (a, g) { return a + (g.adult || 1) + (g.teen || 0) + (g.kid || 0); }, 0) + ' on other days' : '') + ' · ' + ord().totalS + '</span></p>' +
+      (pat ? '' : splitUI()) + '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
+  }
+  function splitUI() {
+    var G = U.g || [], sw = '<button type="button" class="t7-sw" role="switch" aria-checked="' + (G.length ? 'false' : 'true') + '" data-a="split"><span class="k" aria-hidden="true"></span><span>Everyone comes the same days</span></button>';
+    if (!G.length) return sw;
+    return sw + G.map(function (g, i) {
+      var p = K().guidePlan(g.on || {}, false), wk = p && (p.k === 'p3' || p.k === 'p4');
+      var chips = DK.map(function (d) { var on = !!(g.on || {})[d]; return '<button type="button" class="t7-gdc' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-a="gday" data-i="' + i + '" data-id="' + d + '">' + { w: 'Wed', dthu: 'Thu', dfri: 'Fri', dsat: 'Sat', dsun: 'Sun' }[d] + '</button>'; }).join('');
+      var res = p && p.k ? '<p class="t7-gres"><b>' + esc(p.name) + '</b> · ' + money(p.each) + ' each</p>' : '<p class="t7-gres mut">Tap the days they’re here.</p>';
+      var gr = function (t, sub, f, n, lo) { return '<div class="t7-pp' + (n ? ' on' : '') + '"><div><h3>' + t + '</h3><p>' + sub + '</p></div>' + '<div class="t7-st" role="group" aria-label="' + t + '"><button type="button" data-a="gn:' + f + '" data-i="' + i + '" data-d="-1"' + (n <= lo ? ' disabled' : '') + ' aria-label="Fewer">−</button><span class="n num">' + n + '</span><button type="button" data-a="gn:' + f + '" data-i="' + i + '" data-d="1"' + (n >= 12 ? ' disabled' : '') + ' aria-label="More">+</button></div></div>'; };
+      return '<div class="t7-grp"><div class="gh"><b>Coming on other days</b><button type="button" class="t7-glink" data-a="gdel" data-i="' + i + '">Remove</button></div><div class="t7-gd">' + chips + '</div>' + res +
+        gr(wk ? 'Adults' : '13 and up', wk ? '18 and up' : 'Day tickets', 'adult', g.adult || 1, 1) + (wk ? gr('Teens', '13 to 17', 'teen', g.teen || 0, 0) : '') + gr('Kids', '12 and under · free', 'kid', g.kid || 0, 0) + '</div>';
+    }).join('') + (G.length < 3 ? '<button type="button" class="t7-glink add" data-a="gadd">+ Another group on other days</button>' : '');
   }
   function row(img, t, p, f, n, lo) { return '<div class="t7-pp' + (n ? ' on' : '') + '"><div><h3>' + t + '</h3><p>' + p + '</p></div>' + st('n:' + f, n, lo, 12, t) + '</div>'; }
 
@@ -158,24 +201,24 @@
       acc('tent', r.sleep === 'tent', 'Tent camping', 'In the forest', 'Included', body('tent')) +
       acc('willow', cur === 'willow', 'Willow Camp', 'Roomy vehicle camping · walk or shuttle', from('willow'), body('willow'), VEH.willow.every(sold)) +
       acc('south', cur === 'south', 'South Camp', 'Across from the main entrance', from('south'), body('south'), VEH.south.every(sold)) +
-      acc('none', r.sleep === 'none', 'Off the farm', 'Your own place to stay', '', '') +
+      acc('none', r.sleep === 'none', 'Hotel or rental nearby', 'Sleep in a bed and come in each day', '', '') +
       '<button type="button" class="t7-quiet" data-a="panel" data-id="ada">Need accessible camping or parking? <u>ADA sites and help</u></button>';
   }
   function getThere() {
     var r = rec(), veh = VEHID.test(r.sleep), day = kindOf(r) === 'day', riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0);
     var parks = K().parkIds ? K().parkIds() : ['wpark'], pPrice = parks.reduce(function (a, id) { return a + unit(id); }, 0);
     var driveBody = veh ? '<p class="t7-why">Your car parks at your ' + (campOf(r.sleep) === 'willow' ? 'Willow' : 'South') + ' Camp site, so it needs no parking pass.</p>' + facts(['Pack everything before you park: once you’re in, you stay until Monday'])
-      : '<p class="t7-why">Park at the Welcome Lot, then ride the free shuttle or walk the trail to the gate.</p>' + facts([day ? 'One pass per car, per day' : 'One pass per car, good all weekend', 'The free shuttle runs until about 2 am']) +
+      : '<p class="t7-why">Park at the Welcome Lot, then ride the free shuttle or walk the trail to the gate.</p>' + facts([day ? (r.pass === 'd2' ? 'One pass per car, good Saturday and Sunday' : 'One pass per car, per day') : 'One pass per car, good all weekend', 'The free shuttle runs until about 2 am']) +
         '<div class="t7-cnt"><span>Cars</span>' + st('n:car', r.car, 1, 12, 'Cars') + '</div><div class="t7-cnt"><span>Oversized vehicle</span><button type="button" class="t7-chip' + (r.big ? ' on' : '') + '" style="flex:none;padding:0 14px" data-a="big">' + (r.big ? 'Yes' : 'No') + '</button></div>';
     var shBody = '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. Round trip, unlimited rides.</p>' + facts(['One pass per rider over 12', 'Your camp gear rides on the bus with you']) + '<div class="t7-cnt"><span>Riders</span><b class="num">' + riders + '</b></div>';
     var g = r.go;
     return hero(false, '', day ? 'Day tickets · you come and go each day' : 'Everyone arrives at the Farmhouse', 'How are you getting there?') + '<div class="t7-q">' +
-      acc('drive', g === 'drive', 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : money(pPrice) + ' a car', driveBody) +
-      acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', 'From Lents Town Center', money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
-      acc('bike', g === 'bike', 'Bike', 'About 11 miles on the Springwater Corridor', 'Free', '<p class="t7-why">Ride in and lock up at the free, secure bike parking. Bikes have their own gear drop.</p>') +
+      acc('drive', g === 'drive' || veh, 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : money(pPrice) + ' a car', driveBody) +
+      (veh ? '<p class="t7-note">Your vehicle camping site means you drive in and park at camp.</p>' : acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', 'From the airport, a train or a hotel. No car needed', money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
+      acc('bike', g === 'bike', 'Bike', 'About 11 miles on the Springwater Corridor', 'Free', '<p class="t7-why">A free Bicycle Pass holds your spot in a secure, monitored corral at the front.</p>') +
       acc('drop', g === 'drop', 'Drop-off or rideshare', 'At the Farmhouse entrance', 'Free', '<p class="t7-why">Tell your driver to follow the “Pickathon Drop-Off” signs to the Farmhouse.</p>') +
-      acc('later', g === 'later' && U.open.go === 'later', 'Not sure yet', 'Decide later. Your plan will remind you.', '', '') +
-      (camps(r) ? stay() : '') + '</div>' + bar('Next: extras', !!g && (g !== 'later' || U.open.go === 'later' || veh));
+      acc('later', g === 'later' && U.open.go === 'later', 'Not sure yet', 'Decide later. Your plan will remind you.', '', '')) +
+      (camps(r) ? stay() : '<h2 class="t7-h">Where will you sleep?</h2><p class="t7-note">Camping comes with 3-Day and 4-Day passes. Day tickets are for coming in each day. <button type="button" class="t7-glink" data-a="goto" data-id="days">Change your days</button></p>') + '</div>' + bar('Next: extras', !!g && (g !== 'later' || U.open.go === 'later' || veh));
   }
   var MEALS = [['cfri', 'Friday dinner', 'Aug 6'], ['csatb', 'Saturday brunch', 'Aug 7'], ['csath', 'Saturday happy hour', 'Aug 7'], ['csatd', 'Saturday dinner', 'Aug 7'], ['csunb', 'Sunday brunch', 'Aug 8']];
   function xrow(id, t, sub) { var r = rec(), q = (r.x || {})[id] || 0, so = sold(id); return '<div class="t7-cnt"><span><b>' + t + '</b>' + (sub ? ' <span class="nw">· ' + sub + '</span>' : '') + '</span>' + (so ? '<span class="t7-tag">SOLD OUT</span>' : st('x:' + id, q, 0, 12, t)) + '</div>'; }
@@ -218,7 +261,7 @@
   function ans(s, r) {
     if (s === 'days') return daysLabel(r) + (r.pass ? ', ' + passName(r) : '');
     if (s === 'who') return [r.adult + (r.adult === 1 ? ' adult' : ' adults'), r.teen ? r.teen + ' teen' + (r.teen > 1 ? 's' : '') : '', r.kid ? r.kid + ' kid' + (r.kid > 1 ? 's' : '') : ''].filter(Boolean).join(', ');
-    if (s === 'stay') return !camps(r) ? 'Day tickets: no camping' : r.sleep === 'tent' ? 'Tent camping' : r.sleep === 'none' ? 'Off the farm' : (campOf(r.sleep) === 'willow' ? 'Willow Camp, ' : 'South Camp, ') + VN[VEH[campOf(r.sleep)].indexOf(r.sleep)].toLowerCase() + ' site';
+    if (s === 'stay') return !camps(r) ? 'Day tickets: no camping' : r.sleep === 'tent' ? 'Tent camping' : r.sleep === 'none' ? 'Hotel or rental nearby' : (campOf(r.sleep) === 'willow' ? 'Willow Camp, ' : 'South Camp, ') + VN[VEH[campOf(r.sleep)].indexOf(r.sleep)].toLowerCase() + ' site';
     if (s === 'go') return [{ drive: 'Drive', shuttle: 'MAX + shuttle', bike: 'Bike', drop: 'Drop-off', later: 'Not sure yet' }[r.go] || '', camps(r) ? ans('stay', r) : ''].filter(Boolean).join(' · ');
     if (s === 'extras') { var n = Object.keys(r.x || {}).length; return n ? n + ' extra' + (n > 1 ? 's' : '') : 'None'; }
     return '';
@@ -231,7 +274,7 @@
   }
   function side() {
     var o = ord(), n = count(), w = K().when ? K().when() : 'sale';
-    return '<aside class="t7-side" aria-label="Your order"><h2>Your order</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + (U.step === 'plan' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
+    return '<aside class="t7-side" aria-label="Your order"><h2>Your order</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + ('<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
   }
   function prog() { var i = STEPS.indexOf(U.step), r = rec(), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ Home</button>') + '<div class="t7-seg">' + STEPS.map(function (s, k) { var skip = s === 'stay' && !camps(r); return k < i && !skip ? '<button type="button" class="on" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i></button>' : '<span class="' + (k <= i ? 'on' : '') + '"><i></i></span>'; }).join('') + '</div><b>STEP ' + (i + 1) + ' OF ' + STEPS.length + '</b></div>'; }
 
@@ -254,14 +297,25 @@
       secs: [['Where', 'The Welcome Lot', ['19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.', 'One pass per car. Vehicle campers park at their camp instead.', 'Parking only: no sleeping in the lot.']], ['To the gate', 'Getting to the gate', ['A free shuttle runs to the gate until about 2 am, so you can stay for the late sets.', 'Or walk the trail.']], ['Gear', 'Camping? Your gear', GEARIN.slice(0, 2)]],
       map: 'i/tk7/map_welcome.webp', mapnote: 'The Welcome Lot and the front gate.', act: 'drive' },
     shuttle: { sib: 'go', eb: 'No car needed', t: 'MAX + Pickathon Shuttle', img: IMG.farmhouse, lead: 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse, the front gate. Round trip, unlimited rides all weekend.',
-      secs: [['How it works', 'How it works', ['One pass per rider over 12.', 'There is no parking at the stop.', 'Camping? Your gear rides on the bus with you.']], ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.']]],
+      secs: [['How it works', 'How it works', ['One pass per rider over 12.', 'There is no parking at the stop.', 'Camping? Your gear rides on the bus with you.']],
+        ['No car', 'Flying or coming by train', ['Fly into PDX and you never need a car. Ride the MAX Red Line to Gateway Transit Center and change to the Green Line to Lents Town Center/SE Foster.', 'Coming by Amtrak? From Union Station, ride MAX east to Gateway Transit Center and change to the Green Line.', 'The shuttle stop is in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave, not on the platform.', 'MAX routes change; check <a href="https://trimet.org" target="_blank" rel="noopener">trimet.org</a> for 2027 service.']], ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.']]],
       map: 'i/tk7/map_farmhouse.webp', mapnote: 'The shuttle drops you at the Farmhouse, the front gate.', act: 'shuttle' },
+    bike: { sib: 'go', eb: 'A free Bicycle Pass', t: 'Bike in', cta: 'Choose biking in', img: IMG.farmhouse, lead: 'A free Bicycle Pass holds your spot in a secure, monitored corral at the front.',
+      secs: [['Getting here', 'Getting here', ['Ride the Springwater Corridor: about 11 miles from Reed College, mostly flat paths.', 'Park your bike at the front, in the corral.']], ['Your gear', 'Camping? Ride with the group', ['Group rides leave from a couple of spots in Portland, and we haul your gear. Times post with the 2027 schedule.']]],
+      map: 'i/tk7/map_farmhouse.webp', mapnote: 'The front gate at the Farmhouse.', act: 'bike' },
+    drop: { sib: 'go', eb: 'Rideshare or a ride', t: 'Drop-off at the Farmhouse', cta: 'Choose drop-off', img: IMG.farmhouse, lead: '16581 SE Hagen Rd, at the north end of the South Lot: the hub for buses, rideshare and the gear shuttle. About 25 minutes from Portland.',
+      secs: [['Getting dropped off', 'Getting dropped off', ['Tell your driver to follow the “Pickathon Drop-Off” signs.', 'Never get out on Hagen Rd. The main road isn’t safe for drop-offs.']], ['Your gear', 'Camping gear', ['Bring your camp gear with you and drop it at the gear shuttle there. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.', 'Going home: drop your gear on Sunday. It meets you at the Farmhouse or the Welcome Lot, depending on how you leave. Off the farm by noon Monday.']]],
+      map: 'i/tk7/map_farmhouse.webp', mapnote: 'Drop-off is at the Farmhouse, the front gate.', act: 'drop' },
+    none: { sib: 'camp', eb: 'Stay nearby', t: 'Hotel or rental nearby', cta: 'I’ll stay nearby', img: IMG.welcome, lead: 'Sleep in a bed nearby and come in each day. Our hotel partners are a short drive from the farm.',
+      secs: [['Where to stay', 'Our hotel partners', ['The Monarch Hotel, Clackamas: <span class="nw">800-492-8700</span>', 'Courtyard by Marriott Portland Southeast: <span class="nw">503-652-2900</span>', 'Sunnyside Inn & Suites: <span class="nw">503-652-1500</span>', 'More places: <a href="https://www.mthoodterritory.com/lodging" target="_blank" rel="noopener">Mt. Hood Territory lodging</a> and <a href="https://www.travelportland.com/places-to-stay/" target="_blank" rel="noopener">Travel Portland: places to stay</a>']],
+        ['Coming and going', 'Coming in each day', ['Drive: park at the Welcome Lot, 19208 SE Foster Rd, Damascus, and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.', 'No car needed: stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Or rideshare to the Farmhouse.', '<a href="#/plan/sleep/hotel" data-a="trip">Where to stay, in Plan your trip →</a>']]],
+      map: 'i/tk7/map_welcome.webp', mapnote: 'The Welcome Lot, where you park each day, and the front gate.', act: 'none' },
     curation: { eb: 'A chef and an artist', t: 'Curation', img: IMG.curation, lead: 'A chef and an artist, one seating at a hidden spot on the farm. A DJ on vinyl as you arrive, a multi-course meal, then the artist.',
       secs: [['The seating', 'What to expect', ['About an hour and a half, multi-course, 100 guests.', 'Drinks with and without alcohol.', 'Each seating has its own ticket, on top of your pass.']]], act: 'close' },
     ada: { eb: 'Accessibility', t: 'Accessible camping and parking', img: IMG.farmhouse, lead: 'ADA parking and campsites and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.',
       secs: [['Arrange', 'Arrange what you need', ['Email info@pickathon.com two weeks ahead to arrange more.', 'First aid, info booths, restrooms, showers and water stations are all marked. Trails are lit at night.']]], act: 'close' }
   };
-  var SIBS = { camp: [['tent', 'Tent camping'], ['willow', 'Willow Camp'], ['south', 'South Camp']], go: [['park', 'Parking'], ['shuttle', 'Shuttle']] };
+  var SIBS = { camp: [['tent', 'Tent'], ['willow', 'Willow'], ['south', 'South'], ['none', 'Nearby']], go: [['park', 'Parking'], ['shuttle', 'Shuttle'], ['bike', 'Bike'], ['drop', 'Drop-off']] };
   var scrim = null, sheetEl = null, opener = null;
   function closeSheet() { document.documentElement.classList.remove('t7-sh'); if (scrim) scrim.remove(); if (sheetEl) sheetEl.remove(); scrim = sheetEl = null; document.removeEventListener('keydown', escKey); if (opener && opener.focus) try { opener.focus(); } catch (e) {} }
   function escKey(e) { if (e.key === 'Escape') closeSheet(); }
@@ -281,18 +335,18 @@
       (o.map ? '<div class="sec" id="t7smap"><h3>Where you’ll be</h3><div class="map"><img src="' + o.map + '" alt="Map: ' + esc(o.t) + '"><small>' + o.mapnote + '</small></div></div>' : '') + '</div>';
     var foot;
     if (o.veh) {
-      var ids = VEH[o.veh], curId = ids.indexOf(r.sleep) >= 0 ? r.sleep : ids.filter(function (i) { return !sold(i); })[0], have = ids.indexOf(r.sleep) >= 0;
+      var ids = VEH[o.veh], curId = U.pveh && ids.indexOf(U.pveh) >= 0 ? U.pveh : ids.indexOf(r.sleep) >= 0 ? r.sleep : ids.filter(function (i) { return !sold(i); })[0], have = r.sleep === curId;
       foot = '<div class="foot"><div class="lab">Pick your vehicle</div><div class="t7-chips">' + ids.map(function (id, i) { var so = sold(id); return '<button type="button" class="t7-chip' + (id === curId ? ' on' : '') + '" data-a="pveh" data-id="' + id + '"' + (so ? ' disabled' : '') + '>' + VN[i] + '<span class="num">' + (so ? 'Sold out' : money(unit(id))) + '</span></button>'; }).join('') + '</div>' +
         (have ? '<div class="have">In your order: ' + r.sites + ' ' + VN[ids.indexOf(r.sleep)].toLowerCase() + ' site' + (r.sites > 1 ? 's' : '') + '</div>' : '') +
         '<div class="two">' + st('psites', U.psites || (have ? r.sites : 1), 1, 6, 'Sites') + '<button type="button" class="t7-btn t7-pri" data-a="padd" data-id="' + curId + '">' + (have ? 'Update' : 'Add') + ' · ' + money(unit(curId) * (U.psites || (have ? r.sites : 1))) + '</button></div></div>';
     } else if (o.act === 'close') foot = '<div class="foot"><button type="button" class="t7-btn t7-sec" style="width:100%" data-a="close">Close</button></div>';
-    else foot = '<div class="foot"><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Close</button><button type="button" class="t7-btn t7-pri" data-a="pchoose" data-id="' + o.act + '">Choose ' + esc(o.t.toLowerCase()) + '</button></div></div>';
+    else foot = '<div class="foot"><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Close</button><button type="button" class="t7-btn t7-pri" data-a="pchoose" data-id="' + o.act + '">' + esc(o.cta || 'Choose ' + o.t.toLowerCase()) + '</button></div></div>';
     U.pkey = key;
     openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button>' + sib + '<div class="body">' + body + '</div>' + foot);
   }
   function cartSheet() {
     var o = ord(), w = K().when ? K().when() : 'sale';
-    openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="in"><h2 style="margin-top:12px">Your order</h2></div><div class="body"><div class="in">' + (count() ? linesHTML(true) : '<p>Nothing yet. Tap your days to start.</p>') +
+    openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="in"><h2 style="margin-top:12px">Your order</h2>' + (U.undo ? '<p class="t7-undo">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></p>' : '') + '</div><div class="body"><div class="in">' + (count() ? linesHTML(true) : '<p>Nothing yet. Tap your days to start.</p>') +
       '</div></div><div class="foot"><div class="ttl"><span>Total, fee included</span><b>' + o.totalS + '</b></div><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Done</button><button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button></div></div>', true);
   }
 
@@ -303,6 +357,7 @@
   function stepHTML() { if (U.step === 'stay') U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
     if (!root || !K()) return;
+    if (U.gn && (rec().more || []).length < U.gn) { U.g = []; U.gn = 0; keep(); }
     var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><button type="button" class="t7-home" data-a="exit" aria-label="Back to Pickathon. Your order is kept."><img src="logo27-gold.png" alt="" class="t7-logo"></button><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
     root.innerHTML = top + '<div class="t7-page">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
     if (sheetEl && U.cart) cartSheet();
@@ -310,8 +365,8 @@
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('[data-a]') : null; if (!b) return;
     var a = b.getAttribute('data-a'), id = b.getAttribute('data-id'), r = rec();
-    if (a === 'day') { U.on = U.on || {}; if (U.on[id]) delete U.on[id]; else U.on[id] = 1; if (U.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { U.on[d] = 1; }); keep(); if (plan() && plan().k) applyDays(); draw(); return; }
-    if (a === 'pat') { U.pat = !U.pat; U.on = U.pat ? { w: 1, dthu: 1, dfri: 1, dsat: 1, dsun: 1 } : {}; keep(); if (U.pat) applyDays(); draw(); return; }
+    if (a === 'day') { U.on = U.on || {}; if (U.on[id]) { delete U.on[id]; if (id !== 'w') delete U.on.w; } else U.on[id] = 1; if (U.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { U.on[d] = 1; }); keep(); if (plan() && plan().k) applyDays(); draw(); return; }
+    if (a === 'pat') { U.pat = !U.pat; U.on = U.pat ? { w: 1, dthu: 1, dfri: 1, dsat: 1, dsun: 1 } : {}; keep(); if (U.pat) applyDays(); else if (r.pass === 'pat') K().set({ pass: null, wed: false }); draw(); return; }
     if (a === 'acc') {
       var was = U.open[U.step] === id; U.open[U.step] = was ? '' : id; keep();
       if (!was && (id === 'tent' || id === 'none')) { set({ sleep: id }); return; }
@@ -321,9 +376,17 @@
     if (a === 'goto') { go(id); return; }
     if (a === 'exit') { exit(); return; }
     if (a === 'resume') { U.seen = true; go('plan'); return; }
-    if (a === 'restart') { K().clear(); U.on = {}; U.pat = false; U.seen = true; keep(); draw(); return; }
+    if (a === 'restart') { K().clear(); U.on = {}; U.pat = false; U.g = []; U.seen = true; keep(); draw(); return; }
+    if (a === 'undo') { try { var uo = JSON.parse(U.undo); U.undo = null; U.g = uo.g || []; U.gn = uo.gn || 0; U.on = null; keep(); K().clear(); K().set(uo.r); draw(); if (U.cart) cartSheet(); } catch (err) {} return; }
+    if (U.undo && a !== 'cart' && a !== 'close') { U.undo = null; }
+    if (a === 'go4') { U.on = { dthu: 1, dfri: 1, dsat: 1, dsun: 1 }; U.pat = false; keep(); applyDays(); draw(); return; }
+    if (a === 'split') { U.g = (U.g || []).length ? [] : [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); return; }
+    if (a === 'gadd') { U.g = (U.g || []).concat([{ on: {}, adult: 1, teen: 0, kid: 0 }]).slice(0, 3); keep(); draw(); return; }
+    if (a === 'gdel') { U.g.splice(+b.getAttribute('data-i'), 1); writeGroups(); return; }
+    if (a === 'gday') { var gi = U.g[+b.getAttribute('data-i')]; if (gi) { gi.on = gi.on || {}; if (gi.on[id]) { delete gi.on[id]; if (id !== 'w') delete gi.on.w; } else gi.on[id] = 1; if (gi.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { gi.on[d] = 1; }); writeGroups(); } return; }
+    var gm = /^gn:(\w+)$/.exec(a); if (gm) { var gg = U.g[+b.getAttribute('data-i')]; if (gg) { gg[gm[1]] = Math.max(gm[1] === 'adult' ? 1 : 0, Math.min(12, (gg[gm[1]] || 0) + (+b.getAttribute('data-d')))); writeGroups(); } return; }
     if (a === 'addgroup') { if (K().addPass) { try { K().addPass(); } catch (err) {} } U.on = {}; U.pat = false; go('days'); return; }
-    if (a === 'sleep') { set({ sleep: id }); return; }
+    if (a === 'sleep') { set(VEHID.test(id) && id !== r.sleep ? { sleep: id, sites: 1 } : { sleep: id }); return; }
     if (a === 'sleepnone') { set({ sleep: 'none' }); go(nextStep('stay')); return; }
     if (a === 'pwr') { set({ pwr: !r.pwr }); return; }
     if (a === 'big') { set({ big: !r.big }); return; }
@@ -331,12 +394,13 @@
     if (a === 'close') { U.cart = false; U.psites = 0; closeSheet(); return; }
     if (a === 'checkout') { closeSheet(); K().proceed(); return; }
     if (a === 'rm') { removeLine(id); if (U.cart) cartSheet(); return; }
-    if (a === 'panel') { U.psites = 0; panel(id); return; }
+    if (a === 'panel') { U.psites = 0; U.pveh = null; panel(id); return; }
     if (a === 'jump') { var t = sheetEl && sheetEl.querySelector('#t7' + id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    if (a === 'pveh') { sheetEl.querySelectorAll('[data-a="pveh"]').forEach(function (c) { c.classList.toggle('on', c === b); }); var add = sheetEl.querySelector('[data-a="padd"]'); if (add) { add.setAttribute('data-id', id); add.textContent = (r.sleep === id ? 'Update' : 'Add') + ' · ' + money(unit(id) * (U.psites || 1)); } return; }
+    if (a === 'pveh') { U.pveh = id; sheetEl.querySelectorAll('[data-a="pveh"]').forEach(function (c) { c.classList.toggle('on', c === b); }); var add = sheetEl.querySelector('[data-a="padd"]'); if (add) { add.setAttribute('data-id', id); add.textContent = (r.sleep === id ? 'Update' : 'Add') + ' · ' + money(unit(id) * (U.psites || 1)); } return; }
     if (a === 'psites') { var cur = U.psites || 1; U.psites = Math.max(1, Math.min(6, cur + (+b.getAttribute('data-d')))); panel(U.pkey); return; }
-    if (a === 'padd') { set({ sleep: id, sites: U.psites || r.sites || 1 }); U.open.go = campOf(id); keep(); U.psites = 0; closeSheet(); draw(); return; }
-    if (a === 'pchoose') { closeSheet(); if (id === 'tent') set({ sleep: 'tent' }); else if (id === 'drive' || id === 'shuttle') { U.open.go = id; keep(); set({ go: id }); } return; }
+    if (a === 'padd') { set({ sleep: id, sites: U.psites || (r.sleep === id ? r.sites : 1) }); U.open.go = campOf(id); keep(); U.psites = 0; closeSheet(); draw(); return; }
+    if (a === 'trip') { e.preventDefault(); var hr = b.getAttribute('href'); closeSheet(); exit(); setTimeout(function () { location.hash = hr; }, 0); return; }
+    if (a === 'pchoose') { closeSheet(); if (id === 'tent' || id === 'none') { U.open.go = id; keep(); set({ sleep: id }); } else if (/^(drive|shuttle|bike|drop)$/.test(id)) { U.open.go = id; keep(); set({ go: id }); } return; }
     var m = /^(n|x):(\w+)$/.exec(a);
     if (m) { var d = +b.getAttribute('data-d'), o = {};
       if (m[1] === 'n') { var lim = { adult: [1, 12], teen: [0, 12], kid: [0, 12], sites: [1, 6], car: [1, 12] }[m[2]] || [0, 12]; o[m[2]] = Math.max(lim[0], Math.min(lim[1], (r[m[2]] || 0) + d)); }
