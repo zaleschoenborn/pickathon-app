@@ -2248,15 +2248,19 @@ for _v in d['videos']:
     if _u: _VTH[_u] = _v.get('th') or ''; _VW[_u] = _v.get('v') or 0
 _ser = {}
 _VST = {_q['vid']: _q['status'] for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}   # Dec 5 (Zale: be discerning): the live Video Ledger status (primary / good / unchecked / not usable)
+_VL = {_q['vid']: _q for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}
+_VSW = {_k: _VL[_q['same_as_vid']]['video_url'] for _k, _q in _VL.items() if _q['status'] == 'good' and _q.get('same_as_vid') in _VL and _VL[_q['same_as_vid']]['status'] == 'primary' and _VL[_q['same_as_vid']]['video_url'] and _VL[_q['same_as_vid']]['video_url'] != _q['video_url']}
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
     if _VST.get(_r['vid']) == 'not usable': continue
+    _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
+    if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw
     if _r['do_not_use'] == 'Yes' or _r['approved'] == 'no' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
     _sn = _r['series_name']
     if _sn not in _SER_MUSIC and _sn not in _SER_LU: continue
     if _sn == 'A Concert A Day' and _r['video_kind'] != 'full set': continue
     if _sn != 'A Concert A Day' and _r['video_kind'] in ('full set', 'interview', 'podcast', 'audio track', ''): continue
     _u = _r['video_url'].split('&')[0]
-    _yt = (_re.search(r'[?&]v=([\w-]{11})', _u) or [None, None])[1]
+    _yt = (_re.search(r'[?&]v=([\w-]{11})', _r.get('_thu') or _u) or [None, None])[1]
     _th = ('https://i.ytimg.com/vi/%s/mqdefault.jpg' % _yt) if _yt else _VTH.get(_u, '')
     _sg = _r['song'] if _r['song'] and _r['song'].lower() not in ('unknown',) else ''
     _pl = _r['place_as_named'].strip()

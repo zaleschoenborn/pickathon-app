@@ -16,7 +16,7 @@ function card(c) {
 function fit(box) { return; /* names take one size per card type and up to two lines (panel round 1) */ $$('.ov-n:not([data-f])', box).forEach(function (n) { n.setAttribute('data-f', 1); var w = n.clientWidth; if (!w) { n.removeAttribute('data-f'); return; } var s = parseFloat(getComputedStyle(n).fontSize), lo = Math.max(16, Math.round(s * .7)); while (n.scrollWidth > w && s > lo) { s--; n.style.fontSize = s + 'px'; } if (n.scrollWidth > w) n.classList.add('two'); }); }   /* long names shrink a little, then take two lines; never cut */
 
 /* state: lineup group (''=everything) and a tag under it */
-var SLU = ''; var SY = {}; var LU = '', TAGS = [], VIEW = '', YRS = [], ACT = '', TAB = (window.__arcTab || 'acts');   // Dec 2 (Zale): picked summers, a searched act, Acts | Series
+var BSTASH = null; var SLU = ''; var SY = {}; var LU = '', TAGS = [], VIEW = '', YRS = [], ACT = '', TAB = (window.__arcTab || 'acts');   // Dec 2 (Zale): picked summers, a searched act, Acts | Series
 function inY(c) { return !YRS.length || (c.ys || [c.y]).some(function (y) { return YRS.indexOf(String(y)) > -1; }); }
 function th(c) { return !TAGS.length || TAGS.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); }
 var CLS = [['disc', 'Before they were big'], ['leg', 'Legends'], ['deep', 'Deep cuts']];
@@ -300,6 +300,10 @@ function home() {
   $$('.ar-pick').forEach(function (pp) { var _pc = pp.querySelector('.pk-c'); if (_pc && !pp.querySelector('.pk-chg')) { var _ch = document.createElement('span'); _ch.className = 'pk-chg'; _ch.textContent = 'Change'; _pc.parentNode.insertBefore(_ch, _pc); } });
     var _lb = $('.ar-lbl'); if (_lb) _lb.hidden = !!ACT;
   var _in = $('.ar-intro'); if (_in) _in.textContent = TAB === 'series' ? 'We have filmed Pickathon for years: whole sets from the stages, sessions at the Slab, the Pumphouse, the Edge and Luna, KEXP recordings at the farm, and comedy and spoken word. Most run year after year. Pick one to see every summer it ran.' : '';   /* Dec 5 panel: the Archive lede already says this */   /* Dec 4 (Zale): the orienting line follows the tab; working words for Copy Review */
+  /* Dec 6 (speed): keep the built Bands rows when you leave for Series and put them back on return if nothing was filtered (1.1 s redraw on a phone) */
+  var _hm = $('.ar-home'), _nk = (!ACT && TAB !== 'series') ? JSON.stringify([LU, TAGS, YRS, SY]) : '', _f0 = _hm && _hm.firstElementChild;
+  if (_f0 && _f0.classList.contains('ar-bands') && _f0.getAttribute('data-k') !== _nk) { BSTASH = { k: _f0.getAttribute('data-k'), n: _f0 }; _hm.removeChild(_f0); }
+  if (_nk && BSTASH && BSTASH.k === _nk) { _hm.textContent = ''; _hm.appendChild(BSTASH.n); BSTASH = null; arrows(); return; }
   if (ACT) { h = actView(); }
   else if (TAB === 'series') { if (!A.series) { serLoad(); h = '<p class="ar-none">Loading the series\u2026</p>'; } else { var _L0 = srs().filter(function (s) { return s.id !== 's-most-watched' || SLU === ''; }); var _M = _L0.filter(function (s) { return s.lu === 'music'; }), _N = _L0.filter(function (s) { return s.lu !== 'music'; }), _L = []; if (SLU) _L = _L0; else { var _i = 0; while (_M.length || _N.length) { _i++; if (_N.length && (_i % 3 === 0 || !_M.length)) _L.push(_N.shift()); else _L.push(_M.shift()); } }   /* Dec 4 (Zale): music and non-music mixed, one non-music card in every third place */
     h = _L.length ? scards(_L) : '<p class="ar-none">No series for this pick.</p>'; } }
@@ -307,6 +311,7 @@ function home() {
     if (!LU || LU === 'music') { CLS.forEach(function (c) { var L = list(c[0]); if (!L.length) return; h += row(c[0], T[c[0]] || c[1], '', L, { play: true, all: true }); }); if (!h) h += '<p class="ar-none">Nothing for this pick yet.</p>'; }
     A.other.forEach(function (g) { if (LU && LU !== g.id) return; var L = olist(g); if (L.length) h += row(g.id, g.label, '', L, { play: true, all: true }); });
   }
+  if (_nk) h = '<div class="ar-bands" data-k="' + esc(_nk) + '">' + h + '</div>';
   $('.ar-home').innerHTML = h; fit($('.ar-home')); arrows();
   if (ACT) { tlDraw(); setTimeout(tlDraw, 60); setTimeout(tlDraw, 600); }
 }
@@ -380,7 +385,7 @@ el.addEventListener('click', function (e) {
   var t = e.target, b;
   if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); ACT = b.getAttribute('data-act'); YRS = []; RES.hidden = true; IN.value = ((A.names.filter(function (n) { return n[1] === ACT; })[0] || [])[0]) || ''; if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-clr]'))) { e.preventDefault(); if (b.getAttribute('data-clr') === 'a') ACT = ''; else YRS = []; home(); if (VIEW) one(VIEW); return; }
-  if ((b = t.closest('[data-tab]'))) { e.preventDefault(); TAB = window.__arcTab = b.getAttribute('data-tab'); if (VIEW) setView('', true); home(); return; }
+  if ((b = t.closest('[data-tab]'))) { e.preventDefault(); TAB = window.__arcTab = b.getAttribute('data-tab'); if (VIEW) setView('', !/^s-/.test(VIEW)); home(); return; }   /* Dec 6 (speed): a series page never changed the address, so leaving it needs no full re-render */
   if ((b = t.closest('[data-ypick]'))) { e.preventDefault(); e.stopPropagation(); var yv = b.getAttribute('data-ypick');
     try { go('past', { y: yv }); } catch (x) {} return; }   // Dec 2 22:17 (Zale): a year icon always opens that year's page
   if ((b = t.closest('[data-pq]'))) { e.preventDefault(); var pq = b.getAttribute('data-pq').split(';;').map(function (s) { var p = s.split('|'); return { u: p[0], c: p[1] || '' }; }); try { window.__pkRadio(pq, b.getAttribute('data-pqt') || ''); } catch (x) {} return; }
@@ -391,7 +396,7 @@ el.addEventListener('click', function (e) {
     try { window.__pkRadio(L1.map(function (o) { return { u: o.u, c: o.n + (o.s ? ' · ' + o.s : '') + ' · Pickathon ' + o.y }; }), S1.title); } catch (x) {} return; }
   if ((b = t.closest('[data-lu]'))) { e.preventDefault(); var v = b.getAttribute('data-lu'); LU = LU === v ? '' : v; TAGS = []; chips(); if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-tag]'))) { e.preventDefault(); var tg = b.getAttribute('data-tag'); TAGS = TAGS[0] === tg ? [] : [tg]; chips(); home(); if (VIEW) one(VIEW); return; }
-  if ((b = t.closest('a[data-view]'))) { e.preventDefault(); e.stopPropagation(); setView(b.getAttribute('data-view'), true); return; }
+  if ((b = t.closest('a[data-view]'))) { e.preventDefault(); e.stopPropagation(); var _nv = b.getAttribute('data-view'); setView(_nv, !(/^s-/.test(VIEW) && !_nv)); if (!_nv && TAB === 'series') home(); return; }   /* Dec 6 (speed): back from a series page to the series list redraws only the list */
   if ((b = t.closest('.ar-more button'))) { e.preventDefault(); more(); return; }
   if ((b = t.closest('[data-arr]'))) { var tr = $('.ar-track', b.closest('.ar-row')); tr.scrollBy({ left: (+b.getAttribute('data-arr')) * tr.clientWidth * .85, behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' }); return; }
   if ((b = t.closest('[data-playrow]'))) { e.preventDefault(); var id = b.getAttribute('data-playrow'), g = A.other.filter(function (x) { return x.id === id; })[0], L = (g ? olist(g) : list(id)).filter(function (c) { return c.c; });
