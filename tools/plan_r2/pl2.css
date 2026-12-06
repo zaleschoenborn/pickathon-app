@@ -531,7 +531,7 @@ html body #root#root#root#root#root#root .pl2 .pl-rail-b:hover{border-color:var(
 @media (max-width:600px){.pl2 .pl-ch-ph{aspect-ratio:4/3!important}}
 .pl2 .pl-ch-ph img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
 .pl2 .pl-ch-t{position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:40px 16px 14px!important;background:linear-gradient(to top,rgba(24,20,21,.88),rgba(24,20,21,0))!important}
-html body #root .pl2 .pl-ch-t span{display:block!important;font-size:.75rem!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--gold)!important}
+html body #root .pl2 .pl-ch-t span{display:block!important;font-size:.8125rem!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--gold)!important}
 html body #root .pl2 .pl-ch-t h2{font-size:1.75rem!important;line-height:1.05!important;margin:4px 0 0!important;color:var(--cream)!important}
 .pl2 .pl-qs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:14px!important}
 .pl2 .pl-q{display:contents!important}
@@ -555,7 +555,7 @@ html body #root#root#root#root#root#root .pl2 .pl-rail-b{min-height:44px!importa
 html body #root#root#root#root#root#root .pl2 .pl-rail-b[aria-current=true]{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--ink)!important}
 html body #root .pl2 .pl-ch .pl-a{margin:12px 0 0!important}
 html body #root .pl2 .pl-a-x{display:block!important;margin-top:6px!important;font-size:.8125rem!important;color:var(--cream-dim)!important}
-html body #root .pl2 .pl-you{display:block!important;margin:0 0 4px!important;padding:0!important;background:none!important;color:var(--gold)!important;font-size:.75rem!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+html body #root .pl2 .pl-you{display:block!important;margin:0 0 4px!important;padding:0!important;background:none!important;color:var(--gold)!important;font-size:.8125rem!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important}
 html body #root .pl2 .pl-you::before{content:"●"!important;margin-right:6px!important;font-size:.6rem!important;vertical-align:1px!important}
 @media (min-width:900px){.pl2 .pl-ch-ph{aspect-ratio:21/8!important}}
 html body #root .pl2 .pl-ch h2:focus{outline:0!important}

@@ -594,7 +594,7 @@
     },
     home: {
       n: 6, t: 'Going home', line: 'Breaking camp and getting your gear out.',
-      fact: { k: 'Monday', t: 'Off the farm by noon', s: 'Last year’s time. 2027 hours post in early summer.', x: 'Drop your gear on Sunday or early Monday so it rides out ahead of you.', b: '' },
+      fact: { k: 'Monday', t: 'Off the farm by noon', s: 'Same as 2026.', x: 'Drop your gear on Sunday or early Monday so it rides out ahead of you.', b: '' },
       q: 'How are you leaving?',
       cases: [['camp', 'Tent camping'], ['vehicle', 'Vehicle camping'], ['day', 'Day trip or shuttle']],
       steps: function (c) {
