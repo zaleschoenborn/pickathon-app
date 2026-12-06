@@ -37,7 +37,44 @@ try:
     BILL = json.dumps({'y': _Y, 'b': [[r.get('n', ''), r.get('t') or 4] for r in _B]}, ensure_ascii=False)
 except Exception as _e:
     BILL = 'null'
-js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/null', J('xp_home.json')).replace('/*@XP_MINE*/null', J('xp_manifest.json')).replace('/*@XP_WORDS*/null', J('xp_words.json')).replace('/*@BY_WORDS*/null', J('by_words.json')).replace('/*@NOWEBP*/null', J('no_webp_ids.json')).replace('/*@PHONE*/null', J('phone_copies.json')).replace('/*@MAP_ICONS*/null', J('map_icons.json')).replace('/*@NAME_BOXES*/null', J('name_boxes.json')).replace('/*@NAME_PATHS*/null', J('name_paths.json')).replace('/*@AMEN_ICONS*/null', J('amen_icons.json')).replace('/*@CARDS*/null', J('cards.json')).replace('/*@BUILD_CARDS*/null', J('build_cards.json')).replace('/*@KINDS26*/null', J('kinds_2026.json')).replace('/*@DRBIO*/null', J('drink_bios_dec03.json')).replace('/*@DRLOGO*/null', J('drink_logos_dec03.json')).replace('/*@DRLINE*/null', J('drink_lines_dec04.json')).replace('/*@GUIDE_ED_Z*/null', J('guide_ed_zale_dec04.json')).replace('/*@PKJS*/', open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../lineup_2027_r1/build/pick.js')).read()).replace('/*@PKCSS*/null', json.dumps((lambda s: s[s.find('.pk-b{'):s.find('}', s.find('.pk-only{'))+1])(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../lx/lx.css')).read()))).replace('/*@BILL*/null', BILL)
+# Dec 6 (Zale 09:52: "This is not a photo from Paddock, make sure issues like this don't exist"): a band photo (i/yNNb-*) on a
+# place card stays only when the site's photo records say it was taken AT that place (their "s" stage, which comes from the
+# photo catalog, never the schedule). Unknown stage = dropped. Paddock photos only from 2022 on (its older stages were other places).
+import re as _re
+def _stages():
+    st = {}
+    def w(o):
+        if isinstance(o, dict):
+            i, s = o.get('i'), o.get('s')
+            if isinstance(i, str) and isinstance(s, str) and i.startswith(('i/', 'm/')): st.setdefault('i/' + i[2:], set()).add(s)
+            for v in o.values(): w(v)
+        elif isinstance(o, list):
+            for v in o: w(v)
+    for f in ['data.json', 'photo_picks_2022_2024.json']:
+        try: w(json.load(open(os.path.join(ROOT, f), encoding='utf-8')))
+        except Exception: pass
+    return st
+_ST = _stages()
+_PL = {'woods': ['Woods'], 'paddock': ['Paddock'], 'cherryhill': ['Cherry Hill'], 'galaxy': ['Galaxy Barn', 'Galaxy'], 'lucky': ['Lucky Barn'], 'grove': ['Grove'], 'windmill': ['Windmill'], 'coyote': ['Coyote', 'Coyote Stage'], 'farmhouse': ['Farmhouse']}
+_C = json.load(open(os.path.join(D, 'cards.json'), encoding='utf-8')); _drop = []
+for _e, _by in _C.items():
+    if not isinstance(_by, dict): continue
+    for _k, _L in list(_by.items()):
+        if not isinstance(_L, list): continue
+        def _ok(c):
+            if not isinstance(c, dict): return True
+            i = c.get('i') or ''
+            if _e != 'Music' and not _re.match(r'^i/(y\d\d[a-z]?-|r3-yr)', i): return True   # every Music act card, and any band photo elsewhere
+            s = _ST.get(i)
+            if not s or not (s & set(_PL.get(_k, []))): return False
+            if _k == 'paddock' and int(c.get('y') or 0) < 2022: return False
+            return True
+        _keep = [c for c in _L if _ok(c)]
+        _drop += ['%s/%s %s (%s)' % (_e, _k, c.get('i'), '/'.join(sorted(_ST.get(c.get('i'), ['no stage'])))) for c in _L if isinstance(c, dict) and c not in _keep]
+        _by[_k] = _keep
+CARDS = json.dumps(_C, ensure_ascii=False, separators=(',', ':'))
+if _drop: print('place cards dropped (photo not taken at that place):', len(_drop)); [print('  ' + x) for x in _drop]
+js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/null', J('xp_home.json')).replace('/*@XP_MINE*/null', J('xp_manifest.json')).replace('/*@XP_WORDS*/null', J('xp_words.json')).replace('/*@BY_WORDS*/null', J('by_words.json')).replace('/*@NOWEBP*/null', J('no_webp_ids.json')).replace('/*@PHONE*/null', J('phone_copies.json')).replace('/*@MAP_ICONS*/null', J('map_icons.json')).replace('/*@NAME_BOXES*/null', J('name_boxes.json')).replace('/*@NAME_PATHS*/null', J('name_paths.json')).replace('/*@AMEN_ICONS*/null', J('amen_icons.json')).replace('/*@CARDS*/null', CARDS).replace('/*@BUILD_CARDS*/null', J('build_cards.json')).replace('/*@KINDS26*/null', J('kinds_2026.json')).replace('/*@DRBIO*/null', J('drink_bios_dec03.json')).replace('/*@DRLOGO*/null', J('drink_logos_dec03.json')).replace('/*@DRLINE*/null', J('drink_lines_dec04.json')).replace('/*@GUIDE_ED_Z*/null', J('guide_ed_zale_dec04.json')).replace('/*@PKJS*/', open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../lineup_2027_r1/build/pick.js')).read()).replace('/*@PKCSS*/null', json.dumps((lambda s: s[s.find('.pk-b{'):s.find('}', s.find('.pk-only{'))+1])(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../lx/lx.css')).read()))).replace('/*@BILL*/null', BILL)
 os.makedirs(os.path.join(ROOT, 'pages'), exist_ok=True)
 open(os.path.join(ROOT, 'pages', 'places.js'), 'w', encoding='utf-8').write(js)
 open(os.path.join(ROOT, 'pages', 'places.css'), 'w', encoding='utf-8').write(rd('places.css'))
