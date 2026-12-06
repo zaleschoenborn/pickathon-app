@@ -254,7 +254,10 @@ def absorb():
             sys.exit('cannot line up %s with index.html (%d blocks there): a tool added or removed a whole block; edit src/ by hand' % (', '.join(run), len(cand)))
         for x, j in zip([x for x in run if last[x]] if len(cand) != len(run) else run, cand):
             if ('__split__' + x) in last: sys.exit('%s is split between index.html and a page file; edit src/blocks/%s instead' % (x, x))
-            wr(os.path.join(BLK, x), found[j]); n += 1; print('  absorbed', x)
+            new = found[j]
+            if new.count('\n') < 3 and len(new) > 2000 and rd(os.path.join(BLK, x)).count('\n') > 10:
+                sys.exit('%s was changed inside the minified index.html; make the same change in src/blocks/%s (readable), then build' % (x, x))
+            wr(os.path.join(BLK, x), new); n += 1; print('  absorbed', x)
         prev = nxt
     print('absorbed %d changed block(s) into src/blocks; now run: python3 tools/site_src.py build' % n)
 
