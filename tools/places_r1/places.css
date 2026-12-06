@@ -2500,3 +2500,5 @@ html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root
 @media (max-height:560px){html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-phx{height:max(150px,calc(100dvh - 200px))!important;min-height:0!important;aspect-ratio:auto!important}}   /* Dec 6 (founder review): on a sideways phone the whole photo fits on screen under the title */
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use.pkpl-iout{opacity:.6}   /* Dec 6: icons outside the lit places sit back */
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-icon use.pkpl-icov{display:none}
