@@ -47,6 +47,23 @@
 #pk-co .co-opt b{display:block;font-size:1rem;color:var(--cream);font-weight:750}
 #pk-co .co-opt input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--cream)}
 #pk-co .co-opt:has(input:checked){border-color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--cream);background:#443C3F}
+#pk-co .co-free{font-size:.9375rem;line-height:1.45;color:var(--cream-dim)}
+#pk-co .co-exit{font-size:1rem}
+#pk-co .co-exit span{font-size:1.375rem;line-height:1;font-weight:500;margin-right:2px}
+#pk-co .co-stripe-addr{min-height:200px}
+#pk-co .co-check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:.9375rem;cursor:pointer}
+#pk-co .co-check input{width:20px;height:20px;margin:0;accent-color:var(--cream)}
+#pk-co .co-sched{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:var(--t-sm);line-height:1.45;color:var(--cream-dim)}
+#pk-co .co-sched b{display:block;color:var(--cream);font-size:.9375rem}
+#pk-co .co-code{margin-top:6px}
+#pk-co .co-form>section:first-child{margin-top:0!important}
+#pk-co .co-code>.tk-tlink{min-height:44px;font-size:.9375rem}
+#pk-co .co-codebox{margin-top:6px}
+#pk-co .co-coderow{display:flex;gap:8px}
+#pk-co .co-coderow input{flex:1;text-transform:uppercase}
+#pk-co .co-coderow .tk-pill{flex:none;min-height:3rem}
+#pk-co .co-codemsg{font-size:var(--t-sm);color:var(--cream-dim);margin-top:4px;line-height:1.4}
+#pk-co .co-codemsg:empty{display:none}
 #pk-co .co-terms{margin-top:8px;font-size:var(--t-sm);line-height:1.45;color:var(--cream-dim);padding:10px 12px;border:1px solid var(--line);border-radius:8px}
 #pk-co .tk-fine{margin-top:12px;max-width:none}
 /* you're in */
