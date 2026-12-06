@@ -434,7 +434,7 @@
     var g = gctx(), sv = g.has, you = sv ? YOU : '', tc = g.camp && !g.veh;
     var park = fee('wpark'), sh = fee('shuttle');
     return [
-      { id: 'before', t: 'Before you go', img: 'i/pk-paddock-c11.jpg', alt: 'A crowd with hands up at the Paddock stage at night', more: ['The full packing list', 'step:pack'], q: [
+      { id: 'before', t: 'Before you go', img: 'i/pk-coyote-15.jpg', alt: 'Kids watching a band from the wooden fort at Coyote', more: ['The full packing list', 'step:pack'], q: [
         ['When is it?', function () { return (sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>: gates 5 to 10 pm. ' : '') + '<b>Aug 5 to 8, 2027.</b> Gates open 9 am to 11 pm, Thursday to Sunday.' + (sv && g.wed ? '' : ' Wednesday early arrival is an add-on, 5 to 10 pm.') + ' <span class="pl-a-x">Last year’s hours; 2027 hours post in early summer.</span>'; }],
         ['Can I bring my kids?', function () { return sv && (g.kid || g.teen) ? you + (g.kid ? 'Your ' + (g.kid === 1 ? 'kid comes' : g.kid + ' kids come') + ' <b>free</b>. ' : '') + (g.teen ? 'Your ' + (g.teen === 1 ? 'teen is' : g.teen + ' teens are') + ' <b>half the 4-Day price</b>. ' : '') + 'Coyote is the kids’ neighborhood, with its own stage all weekend.' : 'Yes. <b>Kids 12 and under are free</b>, and teens 13 to 17 are half the 4-Day price. Coyote is their neighborhood, with its own stage all weekend. ' + GL('Add your crew', tix('who')); }],
         ['Just one day?', function () { return 'Day tickets cover Saturday + Sunday, or any one day. Ages 13 and up, no camping. ' + GL('Price a day', tix('days')); }],
@@ -456,7 +456,7 @@
         ['Cups and dishes?', function () { return 'Bring a past Pickathon cup or dish and use it all weekend, or buy a <b>dish token</b> once and take the dish home.'; }],
         ['What is Curation?', function () { return (hasCuration() ? YOU + 'You have a seat booked. ' : '') + 'A chef and an artist, one seating at a hidden spot on the farm, each seat its own ticket. <b>Most seatings sell out well ahead of time.</b> ' + (hasCuration() ? '' : GL('Add a seat', tix('extras'))); }],
         ['Where do I start?', function () { return 'Every act plays twice, on two different stages, so a clash rarely means missing someone. ' + GL('Open the farm map', 'route:hoods'); }]] },
-      { id: 'home', t: 'Going home', img: 'i/pk-farmhouse-02.jpg', alt: 'People with packs at the Farmhouse entrance', more: ['Going home, step by step', 'step:home'], q: [
+      { id: 'home', t: 'Going home', img: 'i/pk-welcomelot-10.jpg', alt: 'People boarding the yellow shuttle bus at the Welcome Lot', more: ['Going home, step by step', 'step:home'], q: [
         ['When do I have to leave?', function () { return 'Everyone is <b>off the farm by noon Monday</b>. You can leave any time, but you can’t drive back in after the gates close.'; }],
         ['What about my gear?', function () { return g.veh ? YOU + 'Pack up at your car and drive out by noon Monday.' : (sv && tc ? you : '') + 'Drop it at the gear shuttle: trucks run Sunday 8 am to 7 pm and Monday 8 am to noon. It meets you at the ' + (sv && tc && g.go === 'drive' ? '<b>Welcome Lot</b>, where your car is.' : sv && tc && g.go ? '<b>Farmhouse entrance</b>, where you’ll head out.' : 'Welcome Lot or the Farmhouse, depending on how you leave.'); }],
         ['Can I stay for the late sets?', function () { return 'Yes. The free shuttle runs back to the lot until 2 am.'; }]] }
@@ -487,7 +487,7 @@
   }
   function hubHTML() {   // Dec 5 (Zale): the photo, Your weekend, then the five-chapter journey guide
     return '<div class="pl-in pl-guide">' +
-      '<div class="pl-hero"><img src="i/plan-hero-icecream.jpg" alt="Three friends laughing over ice cream at the Market" width="1800" height="1200" decoding="async">' +
+      '<div class="pl-hero"><img src="i/pk-woods-01.jpg" alt="Kids on their parents’ shoulders in the crowd at the Woods stage, under tall trees" width="1400" height="933" decoding="async">' +
         '<div class="pl-hero-t"><h1 class="pl-d pl-h1">Plan your trip</h1><p class="pl-hero-x">Aug 5 to 8, 2027 · Happy Valley, Oregon</p></div></div>' +
       '<p class="pl-why">Discoveries before they’re big, legends up close, and neighborhoods built by architects in the woods.</p>' +
       guideHTML() + '</div>';
