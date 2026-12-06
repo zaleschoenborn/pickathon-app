@@ -365,7 +365,7 @@
     var like = [['Bring very little', 'Food and drink cost about what eating in town does, from restaurants you love, some that only serve at Pickathon. Most people eat out more than they planned. Water is free.']];
     like.push(['Your cup, your dish', 'Bring a past Pickathon cup or dish and use it all weekend, or buy a dish token once and take the dish home.']);
     if (e.camp && !e.veh) like.push(['Camping', 'The camping guide helps you pick a spot and get organized. Quiet Camp is small, so expect a festival around you.', 'step:sleep']);
-    if (pt.kid || pt.teen) like.push(['Kids', '12 and under are free. Coyote is their neighborhood, with its own stage all weekend.', 'step:farm:kids']);
+    if (pt.kid || pt.teen) like.push(['Kids', '12 and under are free. Coyote is the kids’ neighborhood.', 'step:farm:kids']);
     like.push(['What to pack', 'A short list, set for your plan.', 'step:pack']);
     return '<div class="pl-fl-top"><span class="pl-fl-n">' + (on.real ? 'From your tickets' : (sharedVisit ? 'A friend sent you this plan' : '')) + '</span>' + (on.real ? '' : '<button type="button" class="pl-tlink" data-fl="restart">Start over</button>') + '</div>' +
       '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">Your plan</h2>' +
@@ -427,13 +427,14 @@
     var go = g.veh ? '' : { drive: 'Driving', drop: 'Rideshare', bike: 'Biking', shuttle: 'MAX and the shuttle' }[g.go] || '';
     return [who, days, stay, go].filter(Boolean).join(' · ');
   }
+  function feedLive() { try { var f = window.pkFeedItem && window.pkFeedItem('p3'); return !!(f && f.price && typeof f.price.amount === 'number'); } catch (x) { return false; } }
   function vehInfo(id) { try { return window.pkTkAddonInfo && window.pkTkAddonInfo(id); } catch (x) { return null; } }
   /* Dec 6 (design_studio-123 audit): a sold-out camp never shows a price; the live feed wins over the data.json fallback */
   function vehLine() {
     var w = vehInfo('willowcamp'), s = vehInfo('southcamp');
     if (w && !w.sold && w.label) return ', from <b>' + w.label + '</b> at Willow Camp';
-    if (w && w.sold && s && !s.sold && s.label) return '. Willow Camp is <b>sold out</b>; South Camp from <b>' + s.label + '</b>';
-    if (w && w.sold && (!s || s.sold)) return '. Vehicle camping is <b>sold out</b>';
+    /* Zale's standing rule (copy_review dec6b): South Camp van and RV is never printed as sold out */
+    if (w && w.sold) return '. Willow Camp is <b>sold out</b>' + (s && !s.sold && s.label ? '; South Camp from <b>' + s.label + '</b>' : '');
     var f = fee('wcar'); return f ? ', from <b>' + f + '</b> at Willow Camp' : '';
   }
   function GL(t, r) { return '<button type="button" class="pl-glink" data-go="' + r + '">' + t + ' →</button>'; }
@@ -442,28 +443,28 @@
     var g = gctx(), sv = g.has, you = sv ? YOU : '', tc = g.camp && !g.veh;
     var park = fee('wpark'), sh = fee('shuttle');
     return [
-      { id: 'before', t: 'Before you go', img: 'i/pk-coyote-15.jpg', alt: 'Kids watching a band from the wooden fort at Coyote', more: ['The full packing list', 'step:pack'], q: [
+      { id: 'before', t: 'Before you go', img: 'i/pk-coyote-15.jpg', alt: 'Kids watching a band from the wooden fort at Coyote', more: ['Everything before you go', 'step:pack'], q: [
         ['When is it?', function () { return (sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>: gates 5 to 10 pm. ' : '') + '<b>Aug 5 to 8, 2027.</b> Gates open 9 am to 11 pm, Thursday to Sunday.' + (sv && g.wed ? '' : ' Wednesday early arrival is an add-on, 5 to 10 pm.') + ''; }],
-        ['Can I bring my kids?', function () { return sv && (g.kid || g.teen) ? you + (g.kid ? 'Your ' + (g.kid === 1 ? 'kid comes' : g.kid + ' kids come') + ' <b>free</b>. ' : '') + (g.teen ? (g.teen === 1 ? 'Your teen gets' : 'Your ' + g.teen + ' teens each get') + ' a <b>Teen Pass at half the 4-Day price</b>. It’s good all four days and still costs less than a 3-Day. ' : '') + 'Coyote is the kids’ neighborhood, with its own stage all weekend.' : 'Yes. <b>Kids 12 and under are free</b>, and teens 13 to 17 get a Teen Pass at half the 4-Day price, good all four days. Coyote is their neighborhood, with its own stage all weekend. ' + GL('Add your crew', tix('who')); }],
-        ['Just one day?', function () { return 'Day tickets cover Saturday + Sunday, or any one day. Ages 13 and up, no camping. ' + GL('Price a day', tix('days')); }],
+        ['Can I bring my kids?', function () { return sv && (g.kid || g.teen) ? you + (g.kid ? 'Your ' + (g.kid === 1 ? 'kid comes' : g.kid + ' kids come') + ' <b>free</b>. ' : '') + (g.teen ? (g.teen === 1 ? 'Your teen gets' : 'Your ' + g.teen + ' teens each get') + ' a <b>Teen Pass at half the 4-Day price</b>. It’s good all four days and still costs less than a 3-Day. ' : '') + 'Coyote is the kids’ neighborhood.' : 'Yes. <b>Kids 12 and under are free</b>, and teens 13 to 17 get a Teen Pass at half the 4-Day price, good all four days. Coyote is the kids’ neighborhood. ' + GL('Add your crew', tix('who')); }],
+        ['Just one day?', function () { return 'A day ticket is for any one day, or Saturday and Sunday together. Ages 13 and up, no camping. ' + GL('Price a day', tix('days')); }],
         ['What does it cost?', function () { var c = sv ? tkTotal() : 0; return sv && c ? you + 'Your plan comes to <b>' + money(c) + '</b> at today’s prices, fee included. ' + GL(g.bought ? 'Your tickets' : 'See it or change it', g.bought ? 'route:mine' : tix('plan')) : 'A 3-Day Pass with camping is <b>' + (fee('p3') || '') + '</b>, a 4-Day <b>' + (fee('p4') || '') + '</b>, fee included. Kids are free. ' + GL('Price my trip', tix('days')); }],
         ['What should I pack?', function () { return (sv && tc ? you : '') + (tc ? 'Your tent, packed light, in containers you can carry. ' : '') + 'A water bottle, layers for hot days and cool nights, a low chair. Food and drink are on the farm all weekend. <b>No fires, pets, generators or outside alcohol.</b>'; }]] },
       { id: 'here', t: 'Getting here', img: 'i/pk-welcomelot-13.jpg', alt: 'Campers arriving with packs at the front gate', more: ['Every way in, step by step', 'step:arrive'], q: [
         ['I’m driving', function () { return g.veh ? YOU + 'Drive straight to your camp: <b>your car parks at camp</b> with your Vehicle Camping Pass. Park once and stay until Monday.' : (sv && g.go === 'drive' ? you : '') + 'Park at the <b>Welcome Lot</b>, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). ' + (park ? 'A parking pass is <b>' + park + ' a car</b>' + (tc ? ' for the weekend: come and go each night' : '') + '. ' : '') + 'A free shuttle runs to the Farmhouse entrance until about 2 am, or walk the trail, about a mile.' + (tc ? ' Drop your gear at the gear shuttle and we take it into the woods.' : ''); }],
-        ['No car?', function () { return (sv && (g.go === 'shuttle' || g.go === 'drop') ? you : '') + 'From the airport, a train or a hotel, ride <b>MAX to Lents Town Center</b>, then the Pickathon Shuttle to the Farmhouse entrance' + (sh ? ', ' + sh + ' a rider over 12' : '') + ', your gear on the bus with you. Or take a rideshare to the Farmhouse, about 25 minutes from Portland.'; }],
-        ['Can I bike?', function () { return (sv && g.go === 'bike' ? you : '') + 'Yes. <b>Group rides</b> leave from a couple of spots in Portland and we haul your gear. A free Bicycle Pass holds your spot in the corral out front.'; }],
+        ['No car?', function () { return (sv && (g.go === 'shuttle' || g.go === 'drop') ? you : '') + 'From the airport, a train or a hotel, ride <b>MAX to Lents Town Center</b>, then the Pickathon Shuttle to the Farmhouse entrance' + (sh ? ', ' + sh + ' a rider over 12' : '') + ', your gear on the bus with you. Or take a rideshare to the Farmhouse.'; }],
+        ['Can I bike?', function () { return (sv && g.go === 'bike' ? you : '') + 'Yes. <b>Group rides</b> leave from Portland, and your gear rides the gear shuttle. A free Bicycle Pass holds your spot in the corral out front.'; }],
         ['What happens to my gear?', function () { return g.veh ? YOU + 'It stays with you, at your car.' : 'The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance and drops it at the nearest of <b>four Gear Drops</b> along the logging road.'; }],
-        ['Need accessible parking?', function () { return 'ADA parking and drop-off are set up ahead: write <a href="mailto:info@pickathon.com">info@pickathon.com</a> two weeks out and show your placard. ADA guests have their own gear pile.'; }]] },
+        ['Need accessible parking?', function () { return 'ADA parking and drop-off are set up ahead: write <a href="mailto:info@pickathon.com">info@pickathon.com</a> two weeks out and show your placard.'; }]] },
       { id: 'camp', t: 'Your camp', img: 'i/pk-lushcamp-05.jpg', alt: 'Tents among ferns and tall trees in Lush Camp', more: ['Every way to stay', 'step:sleep'], q: [
         ['Where do I sleep?', function () { return sv ? YOU + (!g.camp ? 'You’re staying off the farm. ' + GL('Hotels and rentals nearby', 'step:sleep:hotel') : g.veh ? 'By your vehicle at camp, with your Vehicle Camping Pass. Park once and stay until Monday.' : '<b>A tent in the woods</b>, included with your pass. Lush Camp is shaded and full of ferns; Wild Camp has towering Douglas firs up on the ridge. Camp hosts help you pick a site.') : '<b>Tent camping in the woods is included</b> with a 3- or 4-Day Pass. Car, van and RV spots are at Willow and South Camp with a Vehicle Camping Pass' + vehLine() + '. ' + GL('Choose where you’ll sleep', tix('travel')); }],
-        ['How do I get a good spot?', function () { return sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>, so you get first pick.' : 'Come Thursday, or add <b>Wednesday early arrival</b> to a 4-Day Pass' + (fee('early') ? ' (' + fee('early') + ' each)' : '') + ' for first pick.' + (sv && g.pass === 'p4' ? ' ' + GL('Add Wednesday', tix('extras')) : ''); }],
+        ['How do I get a good spot?', function () { return sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>, so you get first pick of camp.' : 'Come Thursday, or add <b>Wednesday early arrival</b> to a 4-Day Pass' + (fee('early') ? ' (' + fee('early') + ' a person)' : '') + ' and get first pick of camp.' + (sv && g.pass === 'p4' ? ' ' + GL('Add Wednesday', tix('extras')) : ''); }],
         ['Is there a quiet place?', function () { return 'Quiet Camp is a small corner of Lush Camp for families. It’s small, so expect a festival around you.'; }],
         ['Not camping?', function () { return 'Stay at home or nearby and come in each day. ' + GL('Hotels and rentals nearby', 'step:sleep:hotel'); }]] },
       { id: 'farm', t: 'Life on the farm', img: 'i/pk-market-05.jpg', alt: 'Food stalls and people in the sun at the Market', more: ['Food, water, kids and access', 'step:farm'], q: [
-        ['What’s there to eat?', function () { return 'Food and drink cost about what eating in town does, from restaurants you love; some of these kitchens cook only for Pickathon. <b>Water is free.</b>'; }],
+        ['What’s there to eat?', function () { return 'Food and drink on the farm all weekend, from restaurants and kitchens, some of which cook only for Pickathon. <b>Water is free.</b>'; }],
         ['Cups and dishes?', function () { return 'Bring a past Pickathon cup or dish and use it all weekend, or buy a <b>dish token</b> once and take the dish home.'; }],
-        ['What is Curation?', function () { return (hasCuration() ? YOU + 'You have a seat booked. ' : '') + 'Chef-led meals on the farm. Each one has its own ticket. <b>Most sell out well ahead of time.</b> ' + (hasCuration() ? '' : GL('Add a seat', tix('extras'))); }],
-        ['Where do I start?', function () { return 'Most acts play more than once, often on different stages, so a clash rarely means missing someone. ' + GL('Open the farm map', 'route:hoods'); }]] },
+        ['What is Curation?', function () { return (hasCuration() ? YOU + 'You have a seat booked. ' : '') + 'Chef-led meals on the farm. Each one has its own ticket. ' + (hasCuration() ? '' : GL('Add a seat', tix('extras'))); }],
+        ['Where do I start?', function () { return 'Open the farm map and pick a stage to settle on. Most acts play more than once, often on different stages, so a clash rarely means missing someone. ' + GL('Open the farm map', 'route:hoods'); }]] },
       { id: 'home', t: 'Going home', img: 'i/pk-welcomelot-10.jpg', alt: 'People boarding the yellow shuttle bus at the Welcome Lot', more: ['Going home, step by step', 'step:home'], q: [
         ['When do I have to leave?', function () { return 'Everyone is <b>off the farm by noon Monday</b>. You can leave any time, but you can’t drive back in after the gates close.'; }],
         ['What about my gear?', function () { return g.veh ? YOU + 'Pack up at your car and drive out by noon Monday.' : (sv && tc ? you : '') + 'Drop it at the gear shuttle: trucks run Sunday 8 am to 7 pm and Monday 8 am to noon. It meets you at the ' + (sv && tc && g.go === 'drive' ? '<b>Welcome Lot</b>, where your car is.' : sv && tc && g.go ? '<b>Farmhouse entrance</b>, where you’ll head out.' : 'Welcome Lot or the Farmhouse, depending on how you leave.'); }],
@@ -473,7 +474,7 @@
   function guideHTML() {
     var g = gctx(), G = GUIDE(), c = g.has ? tkTotal() : 0;
     var wk = '<section class="pl-wk" aria-labelledby="pl-wk-k"><p class="pl-kick" id="pl-wk-k">' + (g.bought ? 'Your tickets' : 'Your plan') + '</p>' + (g.has ?
-      '<p class="pl-wk-v">' + esc(wkLine(g)) + '</p>' + (c ? '<p class="pl-wk-c">' + (g.bought ? 'Your order' : 'About') + ' <b>' + money(c) + '</b>' + (g.bought ? '' : ' at today’s prices') + '</p>' : '') +
+      '<p class="pl-wk-v">' + esc(wkLine(g)) + '</p>' + (c ? '<p class="pl-wk-c">' + (g.bought ? 'Your order' : 'About') + ' <b>' + money(c) + '</b>' + (g.bought ? '' : feedLive() ? ' at today’s prices' : '. Prices may change.') + '</p>' : '') +
         '<div class="pl-buy">' + (g.bought ? btn('Your tickets', 'route:mine') : '<button type="button" class="pk-cta pri pl-btn" data-go="' + tix('plan') + '">See it or change it</button>') + '</div>' :
       (when() === 'sale' ? '<p class="pl-wk-s">Tickets are running out.</p>' : '') + '<p class="pl-wk-v">Tell us who’s coming. We’ll price your weekend and fit every answer below to it.</p><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-go="' + tix('days') + '">Price my trip</button></div>') + '</section>';
     var rail = '<nav class="pl-rail" aria-label="Chapters">' + G.map(function (x, i) { return '<button type="button" class="pl-rail-b" data-ch="' + x.id + '">' + (i + 1) + ' · ' + esc(x.t) + '</button>'; }).join('') + '</nav>';
@@ -529,7 +530,7 @@
         if (c === 'drop' && camp) return [S('Rideshare to the Farmhouse', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
           S('Drop your camp gear at the gear shuttle', 'Bring it with you. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.'),
           S('Never get out on Hagen Rd', 'The main road isn’t safe for drop-offs.')];
-        if (c === 'drop') return [S('Rideshare to the Farmhouse', 'South Lot, 16581 SE Hagen Rd, at the Farmhouse entrance, about 25 minutes from Portland. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
+        if (c === 'drop') return [S('Rideshare to the Farmhouse', 'To the Farmhouse entrance. Tell your driver to follow the “Pickathon Drop-Off” signs.'),
           S('Never get out on Hagen Rd', 'The main road isn’t safe for drop-offs.')];
         return [S('Land at PDX', 'The farm is about 20 minutes from the airport.'),
           S('Rideshare to the South Lot', 'About 25 minutes to 16581 SE Hagen Rd. Pick Take a ride on the last page for the rest.'),
@@ -582,9 +583,9 @@
       go: [['step:pack', 'What to bring', 'Packing list and the rules'], ['route:hoods', 'Find your way', 'Every neighborhood, one map']],
       steps: function (c) {
         if (c === 'kids') return [S('12 and under are free', 'With a ticketed adult. Teens 13 to 17 get a Teen Pass at half the 4-Day price.'),
-          S('Coyote is their neighborhood', 'A festival within the festival for kids and their grownups, with its own stage all weekend.'),
+          S('Coyote is their neighborhood', 'A festival within the festival for kids and their grownups.'),
           S('Pick a meeting spot', 'Choose one when you arrive, like a water station on the map.')];
-        if (c === 'food') return [S('Bring very little', 'Food and drink cost about what eating in town does, from restaurants you love, some that only serve at Pickathon. Bring a card or cash, and your ID for a drink.'),
+        if (c === 'food') return [S('Bring very little', 'Food and drink on the farm all weekend, from restaurants and kitchens, some of which cook only for Pickathon. Bring a card or cash, and your ID for a drink.'),
           S('Water is free', 'Refill your bottle at stations all over the farm.'),
           S('Real cups and plates', 'Pickathon dropped plastic in 2010 and single-use dishes in 2011. Bring a past Pickathon cup or dish and use it all weekend, or buy a dish token once and take the dish home.'),
           S('Solar and compost', 'A solar array on the Galaxy Barn roof offsets all the barn’s festival power. Volunteers sort recycling and compost all weekend. Bike and transit riders get incentives.')];
