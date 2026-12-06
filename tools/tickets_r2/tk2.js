@@ -75,7 +75,7 @@
 
   /* ---------- the sale: rounds, dates and prices, all from pkTix ---------- */
   var T = null;
-  function readTix() { var s = site(); T = window.pkTix(s.today, s.season || 'off'); return T; }
+  function readTix() { var s = site(), k = s.today + '|' + (s.season || 'off'), t = Date.now(); if (T && readTix.k === k && readTix.src === window.PK_TICKETS && t - readTix.t < 30000) return T; T = window.pkTix(s.today, s.season || 'off'); readTix.k = k; readTix.src = window.PK_TICKETS; readTix.t = t; return T; }   /* Dec 6 (speed): the feed was re-read with slow date formatting several times per tap; reuse it for 30 s or until the feed object changes */
   function when() { var s = site(); if ((s.season || 'off') !== 'off' || T.open) return 'sale'; return T.next ? 'pre' : 'closed'; }   /* Nov 15 evening: pkTix already applies the clock and the WordPress switch */
   function P(id) { var f = window.pkFeedItem && window.pkFeedItem(id); if (f && f.price && typeof f.price.amount === 'number') return f.price.amount / 100; var r = T.prices[id]; return r ? Math.ceil(r[T.col]) : 0; }   // the site's one price rule: the live feed if it answered, else the settings block, whole dollars
   function WF(n) { return window.pkWithFee ? window.pkWithFee(n) : Math.round(n * (1 + FEE) * 100) / 100; }   // A12: every price shown includes the fee (the head block's one rule)

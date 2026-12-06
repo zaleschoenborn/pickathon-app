@@ -1719,6 +1719,8 @@ html.pk-tmon #root header + *{margin-top:44px}
   function onPop(A, ev) {
     var S = ev.state || {}; if (S.co) return;
     var st = A.state.stack, top = st[st.length - 1];
+    /* Dec 6 (Zale: as fast as possible): moving between ticket steps only redraws the ticket steps; the whole-site render it used to trigger cost ~0.8 s per step on a mid-range phone */
+    try { var RT = fromHash(window.location.hash, A.state.data); if (top && top.r === 'tickets' && RT && RT.r === 'tickets' && RT.x && RT.x.step && window.__pkTk7 && window.__pkTk7.on() && document.getElementById('tk7')) { var NT = Object.assign({ r: 'tickets' }, RT.x); st[st.length - 1] = NT; try { history.replaceState(hstate(st.length, NT), '', base() + window.location.hash); } catch (x0) {} window.__pkTk7.mount(); return; } } catch (xT) {}
     if (!S.e) {   // an address typed by hand (or an entry from before this build): go there as a new page
       var R = fromHash(window.location.hash, A.state.data); if (!R) return;
       A._routing = 1; try { A.go(R.r, R.x, false, true); } finally { A._routing = 0; }
@@ -9655,6 +9657,8 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-tag{font:700 14px 'Bricolage Grotesque'!important;letter-spacing:0!important;text-transform:none!important;color:#F2EDE3!important;border:2px solid #6A6163!important}
 #tk7 .t7-hp{display:block;margin:14px 0 0;font-size:16px}
 #tk7 [tabindex="-1"]:focus,#tk7 h1:focus,#tk7 h2:focus{outline:none!important}
+/* Dec 6 (Zale: tablet, rotation, desktop): on wide screens the Back / Next row stays in view at the bottom of the step column, like the phone bar, instead of waiting below the fold */
+@media (min-width:1000px){#tk7 .t7-mid>.t7-bar{position:sticky!important;bottom:0;z-index:5;background:linear-gradient(to bottom,rgba(43,38,40,0),#2B2628 18px)!important;padding:26px 0 16px!important;margin-top:8px!important}}
 
 </style>
 <script id="pk-tk2">
@@ -9736,7 +9740,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
 
   /* ---------- the sale: rounds, dates and prices, all from pkTix ---------- */
   var T = null;
-  function readTix() { var s = site(); T = window.pkTix(s.today, s.season || 'off'); return T; }
+  function readTix() { var s = site(), k = s.today + '|' + (s.season || 'off'), t = Date.now(); if (T && readTix.k === k && readTix.src === window.PK_TICKETS && t - readTix.t < 30000) return T; T = window.pkTix(s.today, s.season || 'off'); readTix.k = k; readTix.src = window.PK_TICKETS; readTix.t = t; return T; }   /* Dec 6 (speed): the feed was re-read with slow date formatting several times per tap; reuse it for 30 s or until the feed object changes */
   function when() { var s = site(); if ((s.season || 'off') !== 'off' || T.open) return 'sale'; return T.next ? 'pre' : 'closed'; }   /* Nov 15 evening: pkTix already applies the clock and the WordPress switch */
   function P(id) { var f = window.pkFeedItem && window.pkFeedItem(id); if (f && f.price && typeof f.price.amount === 'number') return f.price.amount / 100; var r = T.prices[id]; return r ? Math.ceil(r[T.col]) : 0; }   // the site's one price rule: the live feed if it answered, else the settings block, whole dollars
   function WF(n) { return window.pkWithFee ? window.pkWithFee(n) : Math.round(n * (1 + FEE) * 100) / 100; }   // A12: every price shown includes the fee (the head block's one rule)
@@ -13946,7 +13950,7 @@ window.pkClimbRank = function (C, dd) {
 
   /* ---------- the sale: one reading of pkTix, the same price rule as Tickets ---------- */
   var T = null;
-  function readTix() { var s = site(); T = window.pkTix(s.today, s.season || 'off'); return T; }
+  function readTix() { var s = site(), k = s.today + '|' + (s.season || 'off'), t = Date.now(); if (T && readTix.k === k && readTix.src === window.PK_TICKETS && t - readTix.t < 30000) return T; T = window.pkTix(s.today, s.season || 'off'); readTix.k = k; readTix.src = window.PK_TICKETS; readTix.t = t; return T; }   /* Dec 6 (speed): the feed was re-read with slow date formatting several times per tap; reuse it for 30 s or until the feed object changes */
   function P(id) { var f = window.pkFeedItem && window.pkFeedItem(id); if (f && f.price && typeof f.price.amount === 'number') return f.price.amount / 100; var r = T.prices[id]; return r ? Math.ceil(r[T.col]) : 0; }   // live feed if it answered, else the settings block, whole dollars (tk2.js P)
   function ordinal(k) { var v = k % 100; return k + (v > 10 && v < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th')); }
   function pacific(t) { return String(t || '').replace(/\s*PT$/, ' Pacific'); }

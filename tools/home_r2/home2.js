@@ -49,7 +49,7 @@ window.pkClimbRank = function (C, dd) {
 
   /* ---------- the sale: one reading of pkTix, the same price rule as Tickets ---------- */
   var T = null;
-  function readTix() { var s = site(); T = window.pkTix(s.today, s.season || 'off'); return T; }
+  function readTix() { var s = site(), k = s.today + '|' + (s.season || 'off'), t = Date.now(); if (T && readTix.k === k && readTix.src === window.PK_TICKETS && t - readTix.t < 30000) return T; T = window.pkTix(s.today, s.season || 'off'); readTix.k = k; readTix.src = window.PK_TICKETS; readTix.t = t; return T; }   /* Dec 6 (speed): the feed was re-read with slow date formatting several times per tap; reuse it for 30 s or until the feed object changes */
   function P(id) { var f = window.pkFeedItem && window.pkFeedItem(id); if (f && f.price && typeof f.price.amount === 'number') return f.price.amount / 100; var r = T.prices[id]; return r ? Math.ceil(r[T.col]) : 0; }   // live feed if it answered, else the settings block, whole dollars (tk2.js P)
   function ordinal(k) { var v = k % 100; return k + (v > 10 && v < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th')); }
   function pacific(t) { return String(t || '').replace(/\s*PT$/, ' Pacific'); }
