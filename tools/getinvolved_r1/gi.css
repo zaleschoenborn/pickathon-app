@@ -68,3 +68,6 @@
 @container (min-width:440px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:40px!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t.gi-tl{font-size:36px!important}}
 @container (min-width:600px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:46px!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t.gi-tl{font-size:40px!important}#root #gi1 .gi-card{height:560px}}
 #gi1 .gi-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#root #gi1 .gi-kick{margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#F2CF62}
+@media (min-width:768px){#root #gi1 .gi-kick{font-size:15px}}@media (min-width:1200px){#root #gi1 .gi-kick{font-size:16px}}
+#root #gi1 .gi-note{margin:6px 0 0;font-size:16px;font-weight:400;color:#F2EDE3;user-select:text}

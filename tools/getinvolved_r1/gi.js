@@ -15,7 +15,7 @@
   function html(S) {
     var H = S.hero || {}, P = want ? pickOf(S, want) : null, o = '';
     o += '<section class="gi-hero"><img src="' + esc(H.im) + '" alt="' + esc(H.alt) + '" style="object-position:' + esc(H.pos || '50% 50%') + '" fetchpriority="high" decoding="async">' +
-      '<div class="gi-hx"><h1 class="gi-h1">' + esc(H.h1) + '</h1>' + (H.line ? '<p class="gi-line">' + esc(H.line) + '</p>' : '') + '</div></section>';
+      '<div class="gi-hx">' + (H.kick ? '<p class="gi-kick">' + esc(H.kick) + '</p>' : '') + '<h1 class="gi-h1">' + esc(H.h1) + '</h1>' + (H.line ? '<p class="gi-line">' + esc(H.line) + '</p>' : '') + '</div></section>';
     o += '<section class="gi-ask" aria-labelledby="gi-q">';
     if (!P) {
       var row = function (p) {
@@ -34,7 +34,7 @@
         '<article class="gi-card" aria-labelledby="gi-at"><img src="' + esc(P.im) + '" alt="' + esc(P.alt) + '" style="object-position:' + esc(P.pos || '50% 50%') + '" decoding="async">' +
         '<div class="gi-tx"><span class="gi-lab">' + esc(P.label) + '</span><h3 id="gi-at" tabindex="-1" class="gi-t' + ((P.ct || P.title).length > 22 ? ' gi-tl' : '') + '">' + esc(P.ct || P.title) + '</h3>' +
         (P.line ? '<p class="gi-l">' + esc(P.line) + '</p>' : '') + (P.proof ? '<p class="gi-pf">' + esc(P.proof) + '</p>' : '') +
-        '<button type="button" class="pk-cta ' + (P.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(P.to) + '">' + esc(P.button) + ARR + '</button></div></article>';
+        '<button type="button" class="pk-cta ' + (P.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(P.to) + '">' + esc(P.button) + ARR + '</button>' + (P.note ? '<p class="gi-note">' + esc(P.note) + '</p>' : '') + '</div></article>';
     }
     o += '</section>';
     o += '<div class="gi-links">' + (S.links || []).map(function (l) { return '<button type="button" class="gi-lk gi-go" data-gi-go="' + esc(l.to) + '">' + esc(l.t) + '</button>'; }).join('') + '</div>';
@@ -43,6 +43,7 @@
   function go(to) {
     var a = app(), c = to.indexOf(':'), k = to.slice(0, c), v = to.slice(c + 1);
     if (k === 'hash') { window.location.hash = v; return; }
+    if (k === 'mail') { window.location.href = 'mailto:' + v; return; }
     if (!a) return;
     if (k === 'route') { a.go(v); return; }
     if (k === 'page') { a.go('page', { p: v }); return; }
