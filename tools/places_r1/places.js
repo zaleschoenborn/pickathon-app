@@ -1197,7 +1197,11 @@
     var SA = (SART9[k] || []).map(function (z) { return { i: z[0], p: z[1], c: z[2] }; });   /* Dec 6 (Zale 10:07): a stage's photos lead with the art and the performer together, from 2025 or 2026, taken at that stage */
     var D = data(), A = D.artists || {}, b = bcOf(k), out = [], seen = {}, add = function (i, p, c) { if (i && !seen[i] && !/\/clip\//.test(i) && out.length < 8) { seen[i] = 1; out.push({ i: i, p: p || '50% 30%', c: c || '' }); } };
     var y0 = Object.keys(h.by || {}).sort().pop(), build = function () { if (b.spread) add(b.spread, b.spread_p, (b.spread_y || y0 || '') + (b.pq ? ': ' + b.pq : '')); else if (h.hi) add(h.hi, h.hip, ''); };
-    if (from === 'art') { if (APICK[k]) add(APICK[k], apos(k), b.pq || ''); (AFAV[k] || []).forEach(function (u) { var yy = (u.match(/20(2[2-6])/) || [])[0]; add(u, aposF(u), ((D3[k] || {}).n || '') + (yy ? ' \u00b7 ' + yy : '')); }); build(); (b.builds || []).forEach(function (x) { add(x.i, '', x.h); }); (cardsOf('Architecture', k) || []).forEach(function (c) { add(c.i, c.p, c.t + (c.y ? ' \u00b7 ' + c.y : '')); }); xpPhotos('Architecture', k).forEach(function (z) { add(z.i, z.p, (b.pq || '')); }); (b.years || []).forEach(function (r) { add(r[2], r[3], r[0] + (r[1] ? ': ' + r[1] : '')); }); return out; }
+    if (from === 'art') { var hn = ((D.hoods || {})[k] || {}).n || '', YC = {}, usedY = {}; (b.years || []).forEach(function (r) { if (r[1]) YC[r[0]] = r[1]; }); var ly = ((b.years || [])[0] || [])[0]; if (ly && !YC[ly] && b.pq) YC[ly] = b.pq; var cap = function (y) { return (YC[y] || hn) + (y ? ' · ' + y : ''); }, yOf = function (u) { u = String(u || ''); var m = u.match(/20(1\d|2[0-6])/) || u.match(/\/(?:y|r3-yr)(\d\d)[a-z0-9]*-/); return m ? (m[0].length === 4 ? m[0] : '20' + m[1]) : ''; }, put = function (u, p) { var y = yOf(u); if (y) usedY[y] = 1; add(u, p, cap(y)); };
+      if (APICK[k]) put(APICK[k], apos(k)); (AFAV[k] || []).slice(0, 1).forEach(function (u) { put(u, aposF(u)); });
+      (b.years || []).forEach(function (r) { if (r[2] && !usedY[r[0]]) { usedY[r[0]] = 1; add(r[2], r[3], cap(r[0])); } });   /* Dec 6 (Zale 10:33): one hero per year, each labeled with that year's build concept, the best-looking year first */
+      (AFAV[k] || []).slice(1).forEach(function (u) { var y = yOf(u); if (!y || !usedY[y]) put(u, aposF(u)); });
+      build(); (b.builds || []).forEach(function (x) { add(x.i, '', x.h); }); (cardsOf('Architecture', k) || []).forEach(function (c) { add(c.i, c.p, c.t + (c.y ? ' · ' + c.y : '')); }); return out; }
     if (from === 'guide' && XE) { if (XE === 'Music') SA.forEach(function (z) { add(z.i, z.p, z.c); }); (cardsOf(XE, k) || []).forEach(function (c) { add(c.i, c.p, c.t + (c.y ? ' · ' + c.y : '')); }); (((XM.xp || {})[XE] || {})[k] || []).forEach(function (z) { add(z.f, z.p, XN(XE)); }); if (out.length < 3) pAt(k, XE).forEach(function (r) { var a = A[r.a]; if (a && a.i) add(a.i, '', r.n); }); if (out.length < 3) build(); return out; }   /* lineup press photos weren't taken at the place: only to fill a thin reel */
     if (h.k === 'stage') { SA.forEach(function (z) { add(z.i, z.p, z.c); }); photos(k).slice(0, 2).forEach(function (z) { add(z.i, z.p, ''); }); } else build();   /* the stage's lead pick opens it */   /* Dec 3 (Zale): a stage opens inside, on the map page's best shot; the build outside the barn is not the place */
     if (h.k === 'camp') { photos(k).forEach(function (z) { add(z.i, z.p, ''); }); return out; }
@@ -1327,6 +1331,7 @@
   var VN = { woods: ['Woods', 'Woods Stage'], cherryhill: ['Cherry Hill'], grove: ['Grove'], windmill: ['Windmill'], paddock: ['Paddock', 'Paddock Stage'], galaxy: ['Galaxy Barn'], lucky: ['Lucky Barn'], curation: ['Curation'], farmhouse: ['Farmhouse'] };
   var MAG = null;
   function mag(a) { if (!MAG) { MAG = {}; var B = data().yearBill || {}; Object.keys(B).forEach(function (y) { (B[y] || []).forEach(function (r) { var n = (r.n || '').toLowerCase(); if (r.m && (!MAG[n] || r.m > MAG[n])) MAG[n] = r.m; }); }); } return MAG[(a || '').toLowerCase()] || 3; }
+  var FV9 = (function (L) { return (L || []).map(function (r) { return { id: r[0], a: r[1], s: r[2], y: r[3], vn: r[4], th: r[5] || undefined, vh: r[6] || undefined, vm: /^vm/.test(r[0]) ? r[0].slice(2) : undefined, m: r[7], g: r[8], k: 0 }; }); })(/*@FARMVID*/null);   /* Dec 6 (Zale 10:41): songs from the live Video Ledger (make_farm_videos.py): good or primary songs only, no fragments, films or full sets */
   function vidPool(k, e) {   /* every song video for this experience at this place; music when the experience has none (Zale, Nov 19) */
     var V = data().videos || [], song = function (v) { return !v.f && !/full set/i.test(v.s || ''); }, f = null, x = e;
     if (e === 'Comedy' && k === 'lucky') f = function (v) { return v.vn === 'Laugh'; };
@@ -1334,7 +1339,7 @@
     else if ((e === 'Food' || e === 'Music') && k === 'curation') f = function (v) { return v.cur; };
     var ok = function (v) { return !VDROP[v.id] && !/DO NOT RELEASE|RAW (LIVE )?CUT|\bROUGH\b/i.test(v.s || ''); };   /* Dec 5 (design panel): never a raw, rough or do-not-release cut */
     var L = f ? V.filter(function (v) { return f(v) && song(v) && ok(v); }) : [], at = null;
-    if (!L.length && VN[k]) { x = 'Music'; var VY = { paddock: 2022 }, VX = { cherryhill: ['Treeline'] };   /* Zale, Dec 6 08:23: the Paddock is the Paddock from 2022 on (its old stages were different places); Treeline joins Cherry Hill only when Cherry Hill has fewer than five songs of its own */
+    if (!L.length && VN[k]) { x = 'Music'; if (FV9.length) V = FV9; var VY = { paddock: 2022 }, VX = { cherryhill: ['Treeline'] };   /* Zale, Dec 6 08:23: the Paddock is the Paddock from 2022 on (its old stages were different places); Treeline joins Cherry Hill only when Cherry Hill has fewer than five songs of its own */
       at = function (v) { return VN[k].indexOf(v.vn) >= 0 && (!VY[k] || +v.y >= VY[k]) && !v.nonact && !v.cur && ok(v); }; L = V.filter(function (v) { return at(v) && song(v); });
       if (L.length < 5 && VX[k]) { var at0 = at; at = function (v) { return at0(v) || (VX[k].indexOf(v.vn) >= 0 && !v.nonact && !v.cur && ok(v)); }; L = V.filter(function (v) { return at(v) && song(v); }); } }
     var yrs = {}; L.forEach(function (v) { yrs[v.y] = 1; });
@@ -1342,14 +1347,16 @@
     return { L: L, x: x };
   }
   function vidPick(L, n) {   /* five: one per band, at most two a year, weighted to bigger acts and the catalog's best, fresh each visit */
-    var by = {}; L.forEach(function (v) { var w = Math.pow(mag(v.a), 2) * (v.k ? 1.6 : 1); if (!by[v.a] || w * Math.random() > by[v.a].w * Math.random()) by[v.a] = { v: v, w: w }; });
+    var by = {}; L.forEach(function (v) { var w = Math.pow(v.m || mag(v.a), 2) * (v.k ? 1.6 : 1); if (!by[v.a] || w * Math.random() > by[v.a].w * Math.random()) by[v.a] = { v: v, w: w }; });
     var C = Object.keys(by).map(function (a) { return by[a]; }), out = [], yc = {}, sk = [];
     var ymax = C.reduce(function (m, c) { return Math.max(m, +c.v.y || 0); }, 0), nowC = C.filter(function (c) { return +c.v.y >= Math.max(2022, ymax - 3); });   /* Dec 6: "Then and now" keeps the now: up to 2 picks from the newest years first, then the rest by weight, so old stage names on the same ground never crowd out today */
     for (var q = 0; q < 2 && nowC.length && out.length < n; q++) { var Tn = nowC.reduce(function (t, c) { return t + c.w; }, 0), rn = Math.random() * Tn, jn = 0; while (jn < nowC.length - 1 && (rn -= nowC[jn].w) > 0) jn++; var cn = nowC.splice(jn, 1)[0]; C.splice(C.indexOf(cn), 1); yc[cn.v.y] = (yc[cn.v.y] || 0) + 1; out.push(cn.v); }
     while (out.length < n && C.length) { var T = C.reduce(function (t, c) { return t + c.w; }, 0), r = Math.random() * T, i = 0; while (i < C.length - 1 && (r -= C[i].w) > 0) i++;
       var c = C.splice(i, 1)[0]; if ((yc[c.v.y] || 0) >= 2) { sk.push(c); continue; } yc[c.v.y] = (yc[c.v.y] || 0) + 1; out.push(c.v); }
     while (out.length < n && sk.length) out.push(sk.shift().v);   /* few years on record: fill the rest anyway */
-    return out.sort(function (a, b) { return mag(b.a) - mag(a.a); });
+    out.sort(function (a, b) { return (b.m || mag(b.a)) - (a.m || mag(a.a)); });
+    var sd = [out.shift()]; while (out.length) { var lst = sd[sd.length - 1], j = out.findIndex(function (v) { return (!v.g || v.g !== lst.g) && v.y !== lst.y; }); if (j < 0) j = out.findIndex(function (v) { return !v.g || v.g !== lst.g; }); sd.push(out.splice(j < 0 ? 0 : j, 1)[0]); }
+    return sd;   /* Dec 6 (Zale): biggest name first, then sudoku: no two neighbors share a style or a year */
   }
   function tileName(n) { n = String(n || ''); if (n.length <= 24) return n; var c = n.indexOf(': '); if (c > 3) return n.slice(0, c); var h = n.search(/ (hosted|presented) by /i); return h > 3 ? n.slice(0, h) : n; }   /* Dec 5 (user test): a long listing name shows the part before its colon on a tile; the line under it says the rest */
   function tixFoot() { return '<div class="pkpl-tixf"><p><b>Pickathon \u00b7 Aug 5\u20138, 2027</b><span>Tent camping comes with every 3\u2011day and 4\u2011day pass</span></p><button type="button" class="pk-cta pri" data-pk="tix" data-go="tickets">Get tickets</button></div>'; }   /* Dec 5 (Zale, marketing review): every guide and place ends with one plain next step */
