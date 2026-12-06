@@ -9600,6 +9600,31 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 /* Dec 6: sitewide phone text floor 12.5px (design_neighborhoods-170) */
 #tk7 .t7-seg em{font-size:12.5px}#tk7 .t7-cal .so{font-size:12.5px;letter-spacing:.02em}
 #tk7 .t7-cal .so{white-space:nowrap;letter-spacing:0;font-weight:800;display:block;margin:0 -4px}
+/* Dec 6 (Zale picked A): one rule for every choice card: price top right, no radio circle, a picked card fills gold like the day tiles */
+#tk7 .t7-pk{display:none!important}
+#tk7 .t7-ah{position:relative!important;display:block!important;padding:18px 20px 14px!important;text-align:left}
+#tk7 .t7-ah>span:nth-of-type(2){display:block;width:auto!important}
+#tk7 .t7-ah h3{padding-right:150px;margin:0 0 4px!important;line-height:1.2}
+#tk7 .t7-ah .pr{position:absolute!important;top:18px;right:20px;text-align:right;font-size:17px!important;white-space:nowrap}
+#tk7 .t7-ah p{margin:0!important;max-width:none!important}
+#tk7 .t7-acc .t7-mlink{margin-left:20px!important;padding-left:0!important}
+#tk7 .t7-acc.on{border-color:#D6B54A!important;overflow:hidden}
+#tk7 .t7-acc.on>.t7-ah,#tk7 .t7-acc.on>.t7-mlink{background:#D6B54A!important}
+#tk7 .t7-acc>.t7-mlink{display:block;width:100%;margin:0!important;padding:0 20px 14px!important;text-align:left;box-sizing:border-box}
+#tk7 .t7-acc.on>.t7-ah+.t7-ab,#tk7 .t7-acc.on>.t7-mlink+.t7-ab{padding-top:16px}
+#tk7 .t7-acc.on>.t7-ah h3,#tk7 .t7-acc.on>.t7-ah p,#tk7 .t7-acc.on>.t7-ah .pr,#tk7 .t7-acc.on>.t7-mlink{color:#2B2628!important}
+#tk7 .t7-acc>.t7-mlink{margin-top:-8px!important}
+#tk7 .t7-acc.on .t7-mlink{text-decoration:underline;text-underline-offset:3px}
+/* Dec 6 (Zale): on Extras, where several can be picked, a picked card keeps a gold outline and shows what you picked in gold; the full fill is for one-choice steps */
+#tk7 .t7-multi .t7-acc.on>.t7-ah,#tk7 .t7-multi .t7-acc.on>.t7-mlink{background:transparent!important}
+#tk7 .t7-multi .t7-acc.on{border-width:2px!important}
+#tk7 .t7-multi .t7-acc.on>.t7-ah h3{color:#F2EDE3!important}
+#tk7 .t7-multi .t7-acc.on>.t7-ah p{color:#D9D3C7!important}
+#tk7 .t7-multi .t7-acc.on>.t7-ah .pr,#tk7 .t7-multi .t7-acc.on>.t7-mlink{color:#D6B54A!important}
+#tk7 .t7-multi .t7-acc.on>.t7-mlink{text-decoration:none}
+/* Dec 6: on a short step the phone order bar sat mid-screen; the step now fills the screen so the bar stays flush to the bottom (Zale's ruling), still sticky on long steps */
+@media (max-width:820px){#tk7:not(.t7-layer){min-height:100%;display:flex;flex-direction:column}#tk7:not(.t7-layer)>.t7-page{flex:1 0 auto;display:flex;flex-direction:column}#tk7:not(.t7-layer) .t7-page>.t7-mid{flex:1 0 auto;display:flex;flex-direction:column}#tk7:not(.t7-layer) .t7-mid>.t7-bar{margin-top:auto}}
+#tk7 .t7-multi .t7-acc.on>.t7-mlink+.t7-ab{padding-top:4px}
 
 </style>
 <script id="pk-tk2">
@@ -11330,7 +11355,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     return hero(false, '', U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'A four-day music festival · Aug 5–8 · Happy Valley, Oregon', 'When are you coming?') +
       '<div class="t7-q">' + (back ? '<div class="t7-wb"><b>' + (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') + '</b><p>' + esc(o.summary || '') + ' · ' + o.totalS + '</p><div class="t7-two"><button type="button" class="t7-btn t7-pri" data-a="resume">' + (U.door === 'trip' ? 'See your plan' : 'Finish your order') + ' →</button><button type="button" class="t7-btn t7-sec" data-a="restart">Start over</button></div></div>' : '') +
       
-      '<p class="t7-pl">Tap your days. We’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + soldNote(on, gone) + (p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '') + res + up +
+      '<p class="t7-pl">Most acts play more than once, often on different stages. Tap your days and we’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + soldNote(on, gone) + (p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '') + res + up +
       (sold('patron') ? '<p class="t7-alt">Patron Pass · sold out</p>' : '<button type="button" class="t7-alt' + (U.pat ? ' on' : '') + '" data-a="pat">' + (U.pat ? 'Patron Pass picked. <u>Undo</u>' : 'Or Patron, Wednesday to Sunday, any age: <u>' + money(unit('patron')) + '</u>') + '</button>') +
 '</div>' + bar('Next: who’s coming', !!(p && p.k));
   }
@@ -11403,14 +11428,15 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function xrow(id, t, sub) { var r = rec(), q = (r.x || {})[id] || 0, so = sold(id); return '<div class="t7-cnt"><span><b>' + t + '</b>' + (sub ? ' <span class="nw">· ' + sub + '</span>' : '') + '</span>' + (so ? '<span class="t7-tag">SOLD OUT</span>' : st('x:' + id, q, 0, 12, t)) + '</div>'; }
   function extras() {
     var r = rec(), x = r.x || {}, has = function (ids) { return ids.some(function (i) { return x[i]; }); };
+    var got = function (ids, one, many, def) { var q = 0, amt = 0; ids.forEach(function (i) { var n = +x[i] || 0; q += n; amt += n * (unit(i) || 0); }); return q ? (one ? q + ' ' + (q === 1 ? one : many) + ' · ' : '') + money(amt) : def; };   /* Dec 6 (Zale): a picked card on Extras shows what you picked */
     var meals = MEALS.filter(function (m) { return K().xok ? K().xok(m[0]) : true; });
     var cur = '<p class="t7-why">A chef and an artist, one seating at a hidden spot on the farm. Multi-course, about an hour and a half, 100 guests.</p>' + facts(['Its own ticket, one per seat', 'Only the days your group is here']) + '<div class="t7-lab">Seatings on your days</div>' + (meals.length ? meals.map(function (m) { return xrow(m[0], m[1], m[2]); }).join('') : '<p class="t7-note">No seatings on your days.</p>');
     var dish = '<p class="t7-why">The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.</p>' + xrow('cup', 'Souvenir cup', money(unit('cup'))) + xrow('plate', 'Souvenir plate', money(unit('plate'))) + xrow('coozie', 'Cup coozie', money(unit('coozie')));
     var give = '<p class="t7-why">Chip in for the tools, and for the students who help build the neighborhoods each summer.</p>' + xrow('tools', 'Fund the Tools', money(unit('tools'))) + xrow('student', 'Sponsor a Student', money(unit('student')));
-    return hero(false, IMG.extras, 'All optional', 'Add to your weekend') + '<div class="t7-q">' +
-      acc('cur', has(MEALS.map(function (m) { return m[0]; })), 'Curation', 'A chef’s meal on the farm', money(unit('cfri')) + ' a seat', cur) +
-      acc('dish', has(['cup', 'plate', 'coozie']), 'Your own cup and plate', 'The farm runs on reusable dishes', 'from ' + money(unit('coozie')), dish) +
-      acc('give', has(['tools', 'student']), 'Give back', 'Help build next year’s neighborhoods', 'from ' + money(unit('tools')), give) +
+    return hero(false, IMG.extras, 'All optional', 'Add to your weekend') + '<div class="t7-q t7-multi">' +
+      acc('cur', has(MEALS.map(function (m) { return m[0]; })), 'Curation', 'A chef’s meal on the farm', got(MEALS.map(function (m) { return m[0]; }), 'seat', 'seats', money(unit('cfri')) + ' a seat'), cur) +
+      acc('dish', has(['cup', 'plate', 'coozie']), 'Your own cup and plate', 'The farm runs on reusable dishes', got(['cup', 'plate', 'coozie'], 'item', 'items', 'from ' + money(unit('coozie'))), dish) +
+      acc('give', has(['tools', 'student']), 'Give back', 'Help build next year’s neighborhoods', got(['tools', 'student'], '', '', 'from ' + money(unit('tools'))), give) +
       '</div>' + bar('Next: your plan', true);
   }
   function planSecs(r) {

@@ -181,7 +181,7 @@
     return hero(false, '', U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'A four-day music festival · Aug 5–8 · Happy Valley, Oregon', 'When are you coming?') +
       '<div class="t7-q">' + (back ? '<div class="t7-wb"><b>' + (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') + '</b><p>' + esc(o.summary || '') + ' · ' + o.totalS + '</p><div class="t7-two"><button type="button" class="t7-btn t7-pri" data-a="resume">' + (U.door === 'trip' ? 'See your plan' : 'Finish your order') + ' →</button><button type="button" class="t7-btn t7-sec" data-a="restart">Start over</button></div></div>' : '') +
       
-      '<p class="t7-pl">Tap your days. We’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + soldNote(on, gone) + (p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '') + res + up +
+      '<p class="t7-pl">Most acts play more than once, often on different stages. Tap your days and we’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + soldNote(on, gone) + (p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '') + res + up +
       (sold('patron') ? '<p class="t7-alt">Patron Pass · sold out</p>' : '<button type="button" class="t7-alt' + (U.pat ? ' on' : '') + '" data-a="pat">' + (U.pat ? 'Patron Pass picked. <u>Undo</u>' : 'Or Patron, Wednesday to Sunday, any age: <u>' + money(unit('patron')) + '</u>') + '</button>') +
 '</div>' + bar('Next: who’s coming', !!(p && p.k));
   }
@@ -254,14 +254,15 @@
   function xrow(id, t, sub) { var r = rec(), q = (r.x || {})[id] || 0, so = sold(id); return '<div class="t7-cnt"><span><b>' + t + '</b>' + (sub ? ' <span class="nw">· ' + sub + '</span>' : '') + '</span>' + (so ? '<span class="t7-tag">SOLD OUT</span>' : st('x:' + id, q, 0, 12, t)) + '</div>'; }
   function extras() {
     var r = rec(), x = r.x || {}, has = function (ids) { return ids.some(function (i) { return x[i]; }); };
+    var got = function (ids, one, many, def) { var q = 0, amt = 0; ids.forEach(function (i) { var n = +x[i] || 0; q += n; amt += n * (unit(i) || 0); }); return q ? (one ? q + ' ' + (q === 1 ? one : many) + ' · ' : '') + money(amt) : def; };   /* Dec 6 (Zale): a picked card on Extras shows what you picked */
     var meals = MEALS.filter(function (m) { return K().xok ? K().xok(m[0]) : true; });
     var cur = '<p class="t7-why">A chef and an artist, one seating at a hidden spot on the farm. Multi-course, about an hour and a half, 100 guests.</p>' + facts(['Its own ticket, one per seat', 'Only the days your group is here']) + '<div class="t7-lab">Seatings on your days</div>' + (meals.length ? meals.map(function (m) { return xrow(m[0], m[1], m[2]); }).join('') : '<p class="t7-note">No seatings on your days.</p>');
     var dish = '<p class="t7-why">The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.</p>' + xrow('cup', 'Souvenir cup', money(unit('cup'))) + xrow('plate', 'Souvenir plate', money(unit('plate'))) + xrow('coozie', 'Cup coozie', money(unit('coozie')));
     var give = '<p class="t7-why">Chip in for the tools, and for the students who help build the neighborhoods each summer.</p>' + xrow('tools', 'Fund the Tools', money(unit('tools'))) + xrow('student', 'Sponsor a Student', money(unit('student')));
-    return hero(false, IMG.extras, 'All optional', 'Add to your weekend') + '<div class="t7-q">' +
-      acc('cur', has(MEALS.map(function (m) { return m[0]; })), 'Curation', 'A chef’s meal on the farm', money(unit('cfri')) + ' a seat', cur) +
-      acc('dish', has(['cup', 'plate', 'coozie']), 'Your own cup and plate', 'The farm runs on reusable dishes', 'from ' + money(unit('coozie')), dish) +
-      acc('give', has(['tools', 'student']), 'Give back', 'Help build next year’s neighborhoods', 'from ' + money(unit('tools')), give) +
+    return hero(false, IMG.extras, 'All optional', 'Add to your weekend') + '<div class="t7-q t7-multi">' +
+      acc('cur', has(MEALS.map(function (m) { return m[0]; })), 'Curation', 'A chef’s meal on the farm', got(MEALS.map(function (m) { return m[0]; }), 'seat', 'seats', money(unit('cfri')) + ' a seat'), cur) +
+      acc('dish', has(['cup', 'plate', 'coozie']), 'Your own cup and plate', 'The farm runs on reusable dishes', got(['cup', 'plate', 'coozie'], 'item', 'items', 'from ' + money(unit('coozie'))), dish) +
+      acc('give', has(['tools', 'student']), 'Give back', 'Help build next year’s neighborhoods', got(['tools', 'student'], '', '', 'from ' + money(unit('tools'))), give) +
       '</div>' + bar('Next: your plan', true);
   }
   function planSecs(r) {
