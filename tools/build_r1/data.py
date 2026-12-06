@@ -9,10 +9,10 @@ d = json.loads(open(P, encoding='utf-8').read())
 
 d['buildPage'] = {
   "_edit": "Build with Pickathon page (route build). Every word on the page is here; the deadline lines come from buildCopy, the builds from hoods (nx, by, pb, hr) and privateBuilds. {firms} is filled from the 2026 architecture credits; {year} from buildCopy.year.",
-  "hero": {"k": "Build with Pickathon", "t": "Our stages don’t get torn down. They get given away.", "x": "Leading architects design them. Thousands enjoy them for a weekend. Then they go to work for schools, nonprofits and towns.", "im": "i/bhero-paddock-2025.jpg", "tour": "Tour the builds", "cta": "Build with us"},
+  "hero": {"k": "Creative Neighborhoods · Build with Pickathon", "t": "Our stages don’t get torn down. They get given away.", "x": "Through Creative Neighborhoods, our nonprofit, leading architects design them. Thousands enjoy them for a weekend. Then they go to work for schools, nonprofits and towns.", "im": "i/bhero-paddock-2025.jpg", "tour": "Tour the builds", "cta": "Build with us"},
   "join": {
     "_edit": "The one card under the hero (Zale, Dec 2): a two-way switch, optional chips, name and email. Posts the Creative Neighborhoods Lead Capture Google Form (buildForm); the way in and the picks go in the extra field.",
-    "k": "", "t": "Two ways in.",
+    "k": "", "t": "Two ways in.", "proof": "{n} builds from the last {y} festivals went on to a second life in the community.", "proofL": "See where they went",
     "modes": [
       {"id": "need", "t": "Commission a build", "x": "It debuts here, then goes to work for you.", "door": "Wants something built", "qs": [["kind", "Who are you?", [["biz", "A business"], ["np", "A nonprofit or community group"], ["pub", "A school or public agency"]]], ["fund", "Is there a budget?", [["ready", "Yes, it’s in place"], ["time", "We can raise it over time"], ["help", "We’d need help funding it"]]]], "note": "Tell us what you have in mind", "foot": "{year} proposals due Dec 15"},
       {"id": "part", "t": "Be part of it", "x": "Design, build, give, donate or sponsor.", "door": "Wants to be part of it", "qs": [["how", "How would you like to be involved? Pick any.", [["design", "Design or engineer"], ["build", "Build or make"], ["materials", "Give materials"], ["donate", "Donate to Creative Neighborhoods"], ["sponsor", "Sponsor a neighborhood"], ["crew", "Join a build crew"]], 1]], "note": "Tell us what you’re interested in", "foot": "Creative Neighborhoods is Pickathon’s nonprofit, a 501(c)(3)."}],

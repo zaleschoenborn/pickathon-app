@@ -145,9 +145,14 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 .bd1 .bd-jc{padding:22px 18px 24px;border:1px solid #2A3125;border-radius:14px;background:#1A2017}
 .bd1 .bd-jc .bd-h2{margin-bottom:16px}
 .bd1 .bd-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bd1 .bd-swb{display:flex;flex-direction:column;gap:6px;min-height:44px;padding:12px 12px 13px;border:2px solid #4A5243;border-radius:10px;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
-.bd1 .bd-swb[aria-checked="true"]{background:#F2CF62;border-color:#F2CF62;color:#12160F}
-.bd1 .bd-swb:focus-visible,.bd1 .bd-jchip:focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
+.bd1 .bd-swb{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:72px;padding:12px 38px 13px 14px;border:2px solid #6A6163;border-radius:14px;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
+.bd1 .bd-swb[aria-selected="true"]{background:#D6B54A;border-color:#D6B54A;color:#1A1612}
+.bd1 .bd-swb:hover{border-color:#B9B3A6}.bd1 .bd-swb[aria-selected="true"]:hover{border-color:#D6B54A}
+.bd1 .bd-swck{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.bd1 .bd-jproof{margin:-6px 0 16px;font-size:.9375rem;line-height:1.45;color:#CFC9BC}
+.bd1 .bd-jpl{display:inline;min-height:0;padding:12px 0;margin:-12px 0;border:0;background:none;color:#F2CF62;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:599px){.bd1 .bd-swx{display:none}}
+.bd1 .bd-swb:focus-visible,.bd1 .bd-jchip:focus-visible,.bd1 .bd-jpl:focus-visible,.bd1 .bd-jsend:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px}
 .bd1 .bd-swt{font-size:1rem;font-weight:800;line-height:1.15}
 .bd1 .bd-swx{font-size:.8125rem;line-height:1.35;opacity:.82}
 .bd1 .bd-jq{margin:20px 0 0;font-weight:700;font-size:1rem}
@@ -160,10 +165,10 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 .bd1 .bd-jnote{margin-top:20px}
 .bd1 .bd-jl>span{font-weight:400;color:#B9B3A6}
 .bd1 .bd-jl textarea{min-height:76px;padding:12px 14px;border-radius:6px;border:1px solid #727D6B;background:#12160F;color:#F2EDE3;font:inherit;font-size:16px;font-weight:400;resize:vertical}
-.bd1 .bd-jl textarea:focus{outline:3px solid #F2CF62;outline-offset:1px}
+
 .bd1 .bd-jl input{height:50px;padding:0 14px;border-radius:6px;border:1px solid #727D6B;background:#12160F;color:#F2EDE3;font:inherit;font-size:16px;font-weight:400}
-.bd1 .bd-jl input:focus{outline:3px solid #F2CF62;outline-offset:1px}
-.bd1 .bd-jerr{margin:12px 0 0;color:#F2CF62;font-weight:700}
+.bd1 .bd-jl input:focus-visible,.bd1 .bd-jl textarea:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px}
+.bd1 .bd-jerr{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:#F2EDE3;font-weight:700}
 .bd1 .bd-jgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
 .bd1 .bd-jgo .bd-jsend{min-width:160px}
 .bd1 .bd-jfoot{font-size:.8125rem;line-height:1.4;color:#B9B3A6}
@@ -174,8 +179,16 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 @media (min-width:900px){
   .bd1 .bd-jc{padding:36px 40px 38px}
   .bd1 .bd-sw{gap:16px}
-  .bd1 .bd-swb{padding:20px 22px}
+  .bd1 .bd-swb{min-height:104px;padding:20px 48px 20px 22px}
+  .bd1 .bd-swck{right:18px}
   .bd1 .bd-swt{font-size:1.375rem}
   .bd1 .bd-swx{font-size:.9375rem}
   .bd1 .bd-jfs{grid-template-columns:1fr 1fr}
 }
+
+.bd1 .bd-jl input.bd-jbad{border:2px solid #F2EDE3}
+/* Dec 6: sitewide tab and button rules shrink these; pin the sizes */
+#root .bd1 .bd-swb .bd-swt{font-size:1rem!important;font-weight:800!important;line-height:1.15!important;letter-spacing:0!important;text-transform:none!important}
+#root .bd1 .bd-swb .bd-swx{font-size:.8125rem!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+#root .bd1 .bd-jproof,#root .bd1 .bd-jproof .bd-jpl{font-size:.9375rem!important;line-height:1.45!important;letter-spacing:0!important;text-transform:none!important}
+@media (min-width:900px){#root .bd1 .bd-swb .bd-swt{font-size:1.375rem!important}#root .bd1 .bd-swb .bd-swx{font-size:.9375rem!important}}

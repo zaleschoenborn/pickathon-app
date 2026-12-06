@@ -17957,9 +17957,14 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 .bd1 .bd-jc{padding:22px 18px 24px;border:1px solid #2A3125;border-radius:14px;background:#1A2017}
 .bd1 .bd-jc .bd-h2{margin-bottom:16px}
 .bd1 .bd-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bd1 .bd-swb{display:flex;flex-direction:column;gap:6px;min-height:44px;padding:12px 12px 13px;border:2px solid #4A5243;border-radius:10px;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
-.bd1 .bd-swb[aria-checked="true"]{background:#F2CF62;border-color:#F2CF62;color:#12160F}
-.bd1 .bd-swb:focus-visible,.bd1 .bd-jchip:focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
+.bd1 .bd-swb{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:72px;padding:12px 38px 13px 14px;border:2px solid #6A6163;border-radius:14px;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
+.bd1 .bd-swb[aria-selected="true"]{background:#D6B54A;border-color:#D6B54A;color:#1A1612}
+.bd1 .bd-swb:hover{border-color:#B9B3A6}.bd1 .bd-swb[aria-selected="true"]:hover{border-color:#D6B54A}
+.bd1 .bd-swck{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.bd1 .bd-jproof{margin:-6px 0 16px;font-size:.9375rem;line-height:1.45;color:#CFC9BC}
+.bd1 .bd-jpl{display:inline;min-height:0;padding:12px 0;margin:-12px 0;border:0;background:none;color:#F2CF62;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:599px){.bd1 .bd-swx{display:none}}
+.bd1 .bd-swb:focus-visible,.bd1 .bd-jchip:focus-visible,.bd1 .bd-jpl:focus-visible,.bd1 .bd-jsend:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px}
 .bd1 .bd-swt{font-size:1rem;font-weight:800;line-height:1.15}
 .bd1 .bd-swx{font-size:.8125rem;line-height:1.35;opacity:.82}
 .bd1 .bd-jq{margin:20px 0 0;font-weight:700;font-size:1rem}
@@ -17972,10 +17977,10 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 .bd1 .bd-jnote{margin-top:20px}
 .bd1 .bd-jl>span{font-weight:400;color:#B9B3A6}
 .bd1 .bd-jl textarea{min-height:76px;padding:12px 14px;border-radius:6px;border:1px solid #727D6B;background:#12160F;color:#F2EDE3;font:inherit;font-size:16px;font-weight:400;resize:vertical}
-.bd1 .bd-jl textarea:focus{outline:3px solid #F2CF62;outline-offset:1px}
+
 .bd1 .bd-jl input{height:50px;padding:0 14px;border-radius:6px;border:1px solid #727D6B;background:#12160F;color:#F2EDE3;font:inherit;font-size:16px;font-weight:400}
-.bd1 .bd-jl input:focus{outline:3px solid #F2CF62;outline-offset:1px}
-.bd1 .bd-jerr{margin:12px 0 0;color:#F2CF62;font-weight:700}
+.bd1 .bd-jl input:focus-visible,.bd1 .bd-jl textarea:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px}
+.bd1 .bd-jerr{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:#F2EDE3;font-weight:700}
 .bd1 .bd-jgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
 .bd1 .bd-jgo .bd-jsend{min-width:160px}
 .bd1 .bd-jfoot{font-size:.8125rem;line-height:1.4;color:#B9B3A6}
@@ -17986,11 +17991,19 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 @media (min-width:900px){
   .bd1 .bd-jc{padding:36px 40px 38px}
   .bd1 .bd-sw{gap:16px}
-  .bd1 .bd-swb{padding:20px 22px}
+  .bd1 .bd-swb{min-height:104px;padding:20px 48px 20px 22px}
+  .bd1 .bd-swck{right:18px}
   .bd1 .bd-swt{font-size:1.375rem}
   .bd1 .bd-swx{font-size:.9375rem}
   .bd1 .bd-jfs{grid-template-columns:1fr 1fr}
 }
+
+.bd1 .bd-jl input.bd-jbad{border:2px solid #F2EDE3}
+/* Dec 6: sitewide tab and button rules shrink these; pin the sizes */
+#root .bd1 .bd-swb .bd-swt{font-size:1rem!important;font-weight:800!important;line-height:1.15!important;letter-spacing:0!important;text-transform:none!important}
+#root .bd1 .bd-swb .bd-swx{font-size:.8125rem!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important}
+#root .bd1 .bd-jproof,#root .bd1 .bd-jproof .bd-jpl{font-size:.9375rem!important;line-height:1.45!important;letter-spacing:0!important;text-transform:none!important}
+@media (min-width:900px){#root .bd1 .bd-swb .bd-swt{font-size:1.375rem!important}#root .bd1 .bd-swb .bd-swx{font-size:.9375rem!important}}
 </style>
 <script id="pk-build1">
 /* pk-build1: Build with Pickathon, round 1 (Nov 13 2026). Route 'build'. Spec: photo-catalog/design_specs/build_page.md (Zale, Nov 8).
@@ -18086,19 +18099,23 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
   function modeOf(Q) { return Q.modes.filter(function (m) { return m.id === J.mode; })[0] || Q.modes[0]; }
   function joinHTML(d) {
     var Q = d.buildPage.join, M = modeOf(Q), live = !!(d.buildForm || {}).live;
-    var sw = '<div class="bd-sw" role="radiogroup" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
-      return '<button type="button" role="radio" class="bd-swb" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span></button>'; }).join('') + '</div>';
-    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
+    /* the sitewide two-way switch (shared_picker_and_switch_dec4): tablist, gold fill and a check mark when picked */
+    var ck = '<svg class="bd-swck" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var sw = '<div class="bd-sw" role="tablist" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
+      return '<button type="button" role="tab" class="bd-swb" aria-selected="' + (m.id === M.id) + '" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span>' + (m.id === M.id ? ck : '') + '</button>'; }).join('') + '</div>';
+    var bs = builds(d, d.buildPage), yrs = {}; bs.forEach(function (b) { yrs[b.y] = 1; });
+    var proof = Q.proof && bs.length ? '<p class="bd-jproof">' + esc(Q.proof.replace('{n}', bs.length).replace('{y}', Object.keys(yrs).length)) + ' <button type="button" class="bd-jpl" data-bd-went="1">' + esc(Q.proofL) + '</button></p>' : '';
+    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>' + proof;
     if (J.sent) return head + sw + '<div class="bd-jdone" tabindex="-1"><p class="bd-jdt">' + esc(Q.done) + '</p><p class="bd-jdx">' + esc(Q.doneX.replace('{email}', J.a.email || '')) + '</p>' + (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>') + '</div>';
     var qs = M.qs.map(function (q, n) {
       var got = J.ans[q[0]] || [];
       return '<p class="bd-jq" id="bd-jq' + n + '">' + esc(q[1]) + '</p><div class="bd-jchips" role="group" aria-labelledby="bd-jq' + n + '">' +
         q[2].map(function (o) { return '<button type="button" class="bd-jchip" aria-pressed="' + (got.indexOf(o[0]) >= 0) + '" data-bd-q="' + q[0] + '" data-bd-pick="' + esc(o[0]) + '"' + (q[3] ? ' data-bd-multi="1"' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }).join('');
-    var fld = function (k, lab, type, ac) { return '<label class="bd-jl">' + esc(lab) + '<input type="' + type + '" autocomplete="' + ac + '" data-bd-f="' + k + '" value="' + esc(J.a[k] || '') + '" required></label>'; };
+    var fld = function (k, lab, type, ac) { return '<label class="bd-jl">' + esc(lab) + '<input type="' + type + '" autocomplete="' + ac + '" data-bd-f="' + k + '" value="' + esc(J.a[k] || '') + '"' + (J.err && !String(J.a[k] || '').trim() ? ' class="bd-jbad" aria-invalid="true"' : '') + ' required></label>'; };
     return head + sw + qs +
       '<label class="bd-jl bd-jnote">' + esc(M.note) + ' <span>' + esc(Q.opt) + '</span><textarea rows="2" data-bd-f="note">' + esc(J.a.note || '') + '</textarea></label>' +
       '<div class="bd-jfs">' + fld('name', Q.name, 'text', 'name') + fld('email', Q.email, 'email', 'email') + '</div>' +
-      (J.err ? '<p class="bd-jerr" role="alert">' + esc(J.err) + '</p>' : '') +
+      (J.err ? '<p class="bd-jerr" role="alert"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5M12 16.6v.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' + esc(J.err) + '</p>' : '') +
       '<div class="bd-jgo"><button type="button" class="pk-cta pri bd-cta bd-jsend" data-bd-send="1">' + esc(Q.send) + '</button><span class="bd-jfoot">' + esc(fill(M.foot, d)) + '</span></div>' +
       (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>');
   }
@@ -18184,6 +18201,7 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
     if (!root || !root.contains(t)) return;
     var b;
     if ((b = t.closest('[data-bd-join]'))) { e.preventDefault(); toJoin(); return; }
+    if ((b = t.closest('[data-bd-went]'))) { e.preventDefault(); var wn = root.querySelector('#bd-went'); if (wn) wn.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if ((b = t.closest('[data-bd-mode]'))) { var m = b.getAttribute('data-bd-mode'); if (m !== J.mode || J.sent) { J.mode = m; J.ans = {}; J.ctx = ''; J.sent = false; J.err = ''; joinDraw(); var nb = root.querySelector('[data-bd-mode="' + m + '"]'); if (nb) nb.focus(); } return; }
     if ((b = t.closest('[data-bd-pick]'))) { var qk = b.getAttribute('data-bd-q'), v = b.getAttribute('data-bd-pick'), arr = J.ans[qk] || [], k = arr.indexOf(v);
       if (b.hasAttribute('data-bd-multi')) { if (k >= 0) arr.splice(k, 1); else arr.push(v); } else { arr = k >= 0 ? [] : [v]; }

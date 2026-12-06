@@ -91,19 +91,23 @@
   function modeOf(Q) { return Q.modes.filter(function (m) { return m.id === J.mode; })[0] || Q.modes[0]; }
   function joinHTML(d) {
     var Q = d.buildPage.join, M = modeOf(Q), live = !!(d.buildForm || {}).live;
-    var sw = '<div class="bd-sw" role="radiogroup" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
-      return '<button type="button" role="radio" class="bd-swb" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span></button>'; }).join('') + '</div>';
-    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>';
+    /* the sitewide two-way switch (shared_picker_and_switch_dec4): tablist, gold fill and a check mark when picked */
+    var ck = '<svg class="bd-swck" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var sw = '<div class="bd-sw" role="tablist" aria-label="' + esc(Q.t) + '">' + Q.modes.map(function (m) {
+      return '<button type="button" role="tab" class="bd-swb" aria-selected="' + (m.id === M.id) + '" aria-checked="' + (m.id === M.id) + '" data-bd-mode="' + m.id + '"><span class="bd-swt">' + esc(m.t) + '</span><span class="bd-swx">' + esc(m.x) + '</span>' + (m.id === M.id ? ck : '') + '</button>'; }).join('') + '</div>';
+    var bs = builds(d, d.buildPage), yrs = {}; bs.forEach(function (b) { yrs[b.y] = 1; });
+    var proof = Q.proof && bs.length ? '<p class="bd-jproof">' + esc(Q.proof.replace('{n}', bs.length).replace('{y}', Object.keys(yrs).length)) + ' <button type="button" class="bd-jpl" data-bd-went="1">' + esc(Q.proofL) + '</button></p>' : '';
+    var head = (Q.k ? '<p class="bd-k">' + esc(Q.k) + '</p>' : '') + '<h2 class="pl-d bd-h2" id="bd-jh">' + esc(Q.t) + '</h2>' + proof;
     if (J.sent) return head + sw + '<div class="bd-jdone" tabindex="-1"><p class="bd-jdt">' + esc(Q.done) + '</p><p class="bd-jdx">' + esc(Q.doneX.replace('{email}', J.a.email || '')) + '</p>' + (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>') + '</div>';
     var qs = M.qs.map(function (q, n) {
       var got = J.ans[q[0]] || [];
       return '<p class="bd-jq" id="bd-jq' + n + '">' + esc(q[1]) + '</p><div class="bd-jchips" role="group" aria-labelledby="bd-jq' + n + '">' +
         q[2].map(function (o) { return '<button type="button" class="bd-jchip" aria-pressed="' + (got.indexOf(o[0]) >= 0) + '" data-bd-q="' + q[0] + '" data-bd-pick="' + esc(o[0]) + '"' + (q[3] ? ' data-bd-multi="1"' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }).join('');
-    var fld = function (k, lab, type, ac) { return '<label class="bd-jl">' + esc(lab) + '<input type="' + type + '" autocomplete="' + ac + '" data-bd-f="' + k + '" value="' + esc(J.a[k] || '') + '" required></label>'; };
+    var fld = function (k, lab, type, ac) { return '<label class="bd-jl">' + esc(lab) + '<input type="' + type + '" autocomplete="' + ac + '" data-bd-f="' + k + '" value="' + esc(J.a[k] || '') + '"' + (J.err && !String(J.a[k] || '').trim() ? ' class="bd-jbad" aria-invalid="true"' : '') + ' required></label>'; };
     return head + sw + qs +
       '<label class="bd-jl bd-jnote">' + esc(M.note) + ' <span>' + esc(Q.opt) + '</span><textarea rows="2" data-bd-f="note">' + esc(J.a.note || '') + '</textarea></label>' +
       '<div class="bd-jfs">' + fld('name', Q.name, 'text', 'name') + fld('email', Q.email, 'email', 'email') + '</div>' +
-      (J.err ? '<p class="bd-jerr" role="alert">' + esc(J.err) + '</p>' : '') +
+      (J.err ? '<p class="bd-jerr" role="alert"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5M12 16.6v.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' + esc(J.err) + '</p>' : '') +
       '<div class="bd-jgo"><button type="button" class="pk-cta pri bd-cta bd-jsend" data-bd-send="1">' + esc(Q.send) + '</button><span class="bd-jfoot">' + esc(fill(M.foot, d)) + '</span></div>' +
       (live ? '' : '<p class="bd-jtest">' + esc(Q.test) + '</p>');
   }
@@ -189,6 +193,7 @@
     if (!root || !root.contains(t)) return;
     var b;
     if ((b = t.closest('[data-bd-join]'))) { e.preventDefault(); toJoin(); return; }
+    if ((b = t.closest('[data-bd-went]'))) { e.preventDefault(); var wn = root.querySelector('#bd-went'); if (wn) wn.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if ((b = t.closest('[data-bd-mode]'))) { var m = b.getAttribute('data-bd-mode'); if (m !== J.mode || J.sent) { J.mode = m; J.ans = {}; J.ctx = ''; J.sent = false; J.err = ''; joinDraw(); var nb = root.querySelector('[data-bd-mode="' + m + '"]'); if (nb) nb.focus(); } return; }
     if ((b = t.closest('[data-bd-pick]'))) { var qk = b.getAttribute('data-bd-q'), v = b.getAttribute('data-bd-pick'), arr = J.ans[qk] || [], k = arr.indexOf(v);
       if (b.hasAttribute('data-bd-multi')) { if (k >= 0) arr.splice(k, 1); else arr.push(v); } else { arr = k >= 0 ? [] : [v]; }
