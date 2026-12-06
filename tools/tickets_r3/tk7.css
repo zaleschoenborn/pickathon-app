@@ -318,3 +318,28 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 /* Dec 6: sitewide phone text floor 12.5px (design_neighborhoods-170) */
 #tk7 .t7-seg em{font-size:12.5px}#tk7 .t7-cal .so{font-size:12.5px;letter-spacing:.02em}
 #tk7 .t7-cal .so{white-space:nowrap;letter-spacing:0;font-weight:800;display:block;margin:0 -4px}
+/* Dec 6 (Zale picked A): one rule for every choice card: price top right, no radio circle, a picked card fills gold like the day tiles */
+#tk7 .t7-pk{display:none!important}
+#tk7 .t7-ah{position:relative!important;display:block!important;padding:18px 20px 14px!important;text-align:left}
+#tk7 .t7-ah>span:nth-of-type(2){display:block;width:auto!important}
+#tk7 .t7-ah h3{padding-right:150px;margin:0 0 4px!important;line-height:1.2}
+#tk7 .t7-ah .pr{position:absolute!important;top:18px;right:20px;text-align:right;font-size:17px!important;white-space:nowrap}
+#tk7 .t7-ah p{margin:0!important;max-width:none!important}
+#tk7 .t7-acc .t7-mlink{margin-left:20px!important;padding-left:0!important}
+#tk7 .t7-acc.on{border-color:#D6B54A!important;overflow:hidden}
+#tk7 .t7-acc.on>.t7-ah,#tk7 .t7-acc.on>.t7-mlink{background:#D6B54A!important}
+#tk7 .t7-acc>.t7-mlink{display:block;width:100%;margin:0!important;padding:0 20px 14px!important;text-align:left;box-sizing:border-box}
+#tk7 .t7-acc.on>.t7-ah+.t7-ab,#tk7 .t7-acc.on>.t7-mlink+.t7-ab{padding-top:16px}
+#tk7 .t7-acc.on>.t7-ah h3,#tk7 .t7-acc.on>.t7-ah p,#tk7 .t7-acc.on>.t7-ah .pr,#tk7 .t7-acc.on>.t7-mlink{color:#2B2628!important}
+#tk7 .t7-acc>.t7-mlink{margin-top:-8px!important}
+#tk7 .t7-acc.on .t7-mlink{text-decoration:underline;text-underline-offset:3px}
+/* Dec 6 (Zale): on Extras, where several can be picked, a picked card keeps a gold outline and shows what you picked in gold; the full fill is for one-choice steps */
+#tk7 .t7-multi .t7-acc.on>.t7-ah,#tk7 .t7-multi .t7-acc.on>.t7-mlink{background:transparent!important}
+#tk7 .t7-multi .t7-acc.on{border-width:2px!important}
+#tk7 .t7-multi .t7-acc.on>.t7-ah h3{color:#F2EDE3!important}
+#tk7 .t7-multi .t7-acc.on>.t7-ah p{color:#D9D3C7!important}
+#tk7 .t7-multi .t7-acc.on>.t7-ah .pr,#tk7 .t7-multi .t7-acc.on>.t7-mlink{color:#D6B54A!important}
+#tk7 .t7-multi .t7-acc.on>.t7-mlink{text-decoration:none}
+/* Dec 6: on a short step the phone order bar sat mid-screen; the step now fills the screen so the bar stays flush to the bottom (Zale's ruling), still sticky on long steps */
+@media (max-width:820px){#tk7:not(.t7-layer){min-height:100%;display:flex;flex-direction:column}#tk7:not(.t7-layer)>.t7-page{flex:1 0 auto;display:flex;flex-direction:column}#tk7:not(.t7-layer) .t7-page>.t7-mid{flex:1 0 auto;display:flex;flex-direction:column}#tk7:not(.t7-layer) .t7-mid>.t7-bar{margin-top:auto}}
+#tk7 .t7-multi .t7-acc.on>.t7-mlink+.t7-ab{padding-top:4px}
