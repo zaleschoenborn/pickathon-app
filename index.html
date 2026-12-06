@@ -9557,6 +9557,7 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 }
 #tk7 .t7-pri[data-a="next"]:not(:disabled),#tk7 .t7-pri[data-a="checkout"]:not(:disabled),#tk7 .t7-pri[data-a="padd"]:not(:disabled),#tk7 .t7-pri[data-a="pchoose"]:not(:disabled),.t7-sheet .t7-pri[data-a="next"]:not(:disabled),.t7-sheet .t7-pri[data-a="checkout"]:not(:disabled),.t7-sheet .t7-pri[data-a="padd"]:not(:disabled),.t7-sheet .t7-pri[data-a="pchoose"]:not(:disabled){background:#D6B54A;border-color:#D6B54A;color:#221e1f}
 #tk7 .t7-pri[data-a="next"]:not(:disabled):hover,#tk7 .t7-pri[data-a="checkout"]:not(:disabled):hover,#tk7 .t7-pri[data-a="padd"]:not(:disabled):hover,#tk7 .t7-pri[data-a="pchoose"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="next"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="checkout"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="padd"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="pchoose"]:not(:disabled):hover{background:#F2CF62;border-color:#F2CF62}
+.t7-sheet .nw{white-space:nowrap}
 
 </style>
 <script id="pk-tk2">
@@ -11172,7 +11173,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function st(act, n, lo, hi, lab) { return '<div class="t7-st" role="group" aria-label="' + esc(lab || '') + '"><button type="button" data-a="' + act + '" data-d="-1"' + (n <= (lo || 0) ? ' disabled' : '') + ' aria-label="Fewer">−</button><span class="n num" aria-live="polite">' + n + '</span><button type="button" data-a="' + act + '" data-d="1"' + (n >= (hi || 12) ? ' disabled' : '') + ' aria-label="More">+</button></div>'; }
   function pk(on) { return '<span class="t7-pk' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '✓' : '') + '</span>'; }
   function facts(a) { return '<ul class="t7-facts">' + a.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ul>'; }
-  var MK = { bike: ['bike', 'How biking in works'], drop: ['drop', 'How drop-off works'], none: ['none', 'Staying off the farm'], tent: ['tent', 'What tent camping is like'], willow: ['willow', 'See Willow Camp'], south: ['south', 'See South Camp'], drive: ['park', 'Where to park'], shuttle: ['shuttle', 'Where it picks up'], cur: ['curation', 'What a seating is like'] };
+  var MK = { bike: ['bike', 'How biking in works'], drop: ['drop', 'How drop-off works'], none: ['none', 'Places to stay nearby'], tent: ['tent', 'What tent camping is like'], willow: ['willow', 'See Willow Camp'], south: ['south', 'See South Camp'], drive: ['park', 'Where to park'], shuttle: ['shuttle', 'Where it picks up'], cur: ['curation', 'What a seating is like'] };
   function acc(id, on, t, p, pr, body, soldOut) {
     var open = U.open[U.step] === id, mk = MK[id];
     return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">SOLD OUT</span>' : pr) + '</span></button>' + (mk ? '<button type="button" class="t7-mlink" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
@@ -11286,7 +11287,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
       acc('tent', r.sleep === 'tent', 'Tent camping', 'In the forest', 'Included', body('tent')) +
       acc('willow', cur === 'willow', 'Willow Camp', 'Roomy vehicle camping · walk or shuttle', from('willow'), body('willow'), VEH.willow.every(sold)) +
       acc('south', cur === 'south', 'South Camp', 'Across from the main entrance', from('south'), body('south'), VEH.south.every(sold)) +
-      acc('none', r.sleep === 'none', 'Off the farm', 'Your own place to stay', '', '') +
+      acc('none', r.sleep === 'none', 'Hotel or rental nearby', 'Sleep in a bed and come in each day', '', '') +
       '<button type="button" class="t7-quiet" data-a="panel" data-id="ada">Need accessible camping or parking? <u>ADA sites and help</u></button>';
   }
   function getThere() {
@@ -11299,7 +11300,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     var g = r.go;
     return hero(false, '', day ? 'Day tickets · you come and go each day' : 'Everyone arrives at the Farmhouse', 'How are you getting there?') + '<div class="t7-q">' +
       acc('drive', g === 'drive', 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : money(pPrice) + ' a car', driveBody) +
-      acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', 'From Lents Town Center', money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
+      acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', 'From the airport, a train or a hotel. No car needed', money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
       acc('bike', g === 'bike', 'Bike', 'About 11 miles on the Springwater Corridor', 'Free', '<p class="t7-why">Ride in and lock up at the free, secure bike parking. Bikes have their own gear drop.</p>') +
       acc('drop', g === 'drop', 'Drop-off or rideshare', 'At the Farmhouse entrance', 'Free', '<p class="t7-why">Tell your driver to follow the “Pickathon Drop-Off” signs to the Farmhouse.</p>') +
       acc('later', g === 'later' && U.open.go === 'later', 'Not sure yet', 'Decide later. Your plan will remind you.', '', '') +
@@ -11346,7 +11347,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function ans(s, r) {
     if (s === 'days') return daysLabel(r) + (r.pass ? ', ' + passName(r) : '');
     if (s === 'who') return [r.adult + (r.adult === 1 ? ' adult' : ' adults'), r.teen ? r.teen + ' teen' + (r.teen > 1 ? 's' : '') : '', r.kid ? r.kid + ' kid' + (r.kid > 1 ? 's' : '') : ''].filter(Boolean).join(', ');
-    if (s === 'stay') return !camps(r) ? 'Day tickets: no camping' : r.sleep === 'tent' ? 'Tent camping' : r.sleep === 'none' ? 'Off the farm' : (campOf(r.sleep) === 'willow' ? 'Willow Camp, ' : 'South Camp, ') + VN[VEH[campOf(r.sleep)].indexOf(r.sleep)].toLowerCase() + ' site';
+    if (s === 'stay') return !camps(r) ? 'Day tickets: no camping' : r.sleep === 'tent' ? 'Tent camping' : r.sleep === 'none' ? 'Hotel or rental nearby' : (campOf(r.sleep) === 'willow' ? 'Willow Camp, ' : 'South Camp, ') + VN[VEH[campOf(r.sleep)].indexOf(r.sleep)].toLowerCase() + ' site';
     if (s === 'go') return [{ drive: 'Drive', shuttle: 'MAX + shuttle', bike: 'Bike', drop: 'Drop-off', later: 'Not sure yet' }[r.go] || '', camps(r) ? ans('stay', r) : ''].filter(Boolean).join(' · ');
     if (s === 'extras') { var n = Object.keys(r.x || {}).length; return n ? n + ' extra' + (n > 1 ? 's' : '') : 'None'; }
     return '';
@@ -11382,7 +11383,8 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
       secs: [['Where', 'The Welcome Lot', ['19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.', 'One pass per car. Vehicle campers park at their camp instead.', 'Parking only: no sleeping in the lot.']], ['To the gate', 'Getting to the gate', ['A free shuttle runs to the gate until about 2 am, so you can stay for the late sets.', 'Or walk the trail.']], ['Gear', 'Camping? Your gear', GEARIN.slice(0, 2)]],
       map: 'i/tk7/map_welcome.webp', mapnote: 'The Welcome Lot and the front gate.', act: 'drive' },
     shuttle: { sib: 'go', eb: 'No car needed', t: 'MAX + Pickathon Shuttle', img: IMG.farmhouse, lead: 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse, the front gate. Round trip, unlimited rides all weekend.',
-      secs: [['How it works', 'How it works', ['One pass per rider over 12.', 'There is no parking at the stop.', 'Camping? Your gear rides on the bus with you.']], ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.']]],
+      secs: [['How it works', 'How it works', ['One pass per rider over 12.', 'There is no parking at the stop.', 'Camping? Your gear rides on the bus with you.']],
+        ['No car', 'Flying or coming by train', ['Fly into PDX and you never need a car. Ride the MAX Red Line to Gateway Transit Center and change to the Green Line to Lents Town Center/SE Foster.', 'Coming by Amtrak? From Union Station, ride MAX east to Gateway Transit Center and change to the Green Line.', 'The shuttle stop is in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave, not on the platform.', 'MAX routes change; check <a href="https://trimet.org" target="_blank" rel="noopener">trimet.org</a> for 2027 service.']], ['Hours', 'When it runs', ['Runs until about 2 am, Thursday to Sunday. Exact 2027 hours come with the guide.']]],
       map: 'i/tk7/map_farmhouse.webp', mapnote: 'The shuttle drops you at the Farmhouse, the front gate.', act: 'shuttle' },
     bike: { sib: 'go', eb: 'A free Bicycle Pass', t: 'Bike in', cta: 'Choose biking in', img: IMG.farmhouse, lead: 'A free Bicycle Pass holds your spot in a secure, monitored corral at the front.',
       secs: [['Getting here', 'Getting here', ['Ride the Springwater Corridor: about 11 miles from Reed College, mostly flat paths.', 'Park your bike at the front, in the corral.']], ['Your gear', 'Camping? Ride with the group', ['Group rides leave from a couple of spots in Portland, and we haul your gear. Times post with the 2027 schedule.']]],
@@ -11390,15 +11392,16 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     drop: { sib: 'go', eb: 'Rideshare or a ride', t: 'Drop-off at the Farmhouse', cta: 'Choose drop-off', img: IMG.farmhouse, lead: '16581 SE Hagen Rd, at the north end of the South Lot: the hub for buses, rideshare and the gear shuttle. About 25 minutes from Portland.',
       secs: [['Getting dropped off', 'Getting dropped off', ['Tell your driver to follow the “Pickathon Drop-Off” signs.', 'Never get out on Hagen Rd. The main road isn’t safe for drop-offs.']], ['Your gear', 'Camping gear', ['Bring your camp gear with you and drop it at the gear shuttle there. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.', 'Going home: drop your gear on Sunday. It meets you at the Farmhouse or the Welcome Lot, depending on how you leave. Off the farm by noon Monday.']]],
       map: 'i/tk7/map_farmhouse.webp', mapnote: 'Drop-off is at the Farmhouse, the front gate.', act: 'drop' },
-    none: { sib: 'camp', eb: 'Your own place to stay', t: 'Off the farm', cta: 'Choose off the farm', img: IMG.welcome, lead: 'Stay at home or a hotel nearby and come in each day. Nothing to haul in.',
-      secs: [['Coming and going', 'Coming and going each day', ['Drive: park at the Welcome Lot, 19208 SE Foster Rd, Damascus, and ride the free shuttle in. Weekend parking lets you come and go each night.', 'The shuttle runs back to the lot until 2 am, so you can stay for the late sets.', 'No car? Ride MAX to Lents Town Center and take the Pickathon Shuttle in, or get dropped off at the Farmhouse.']]],
-      map: 'i/tk7/map_welcome.webp', mapnote: 'The Welcome Lot and the front gate.', act: 'none' },
+    none: { sib: 'camp', eb: 'Stay nearby', t: 'Hotel or rental nearby', cta: 'I’ll stay nearby', img: IMG.welcome, lead: 'Sleep in a bed nearby and come in each day. Our hotel partners are a short drive from the farm.',
+      secs: [['Where to stay', 'Our hotel partners', ['The Monarch Hotel, Clackamas: <span class="nw">800-492-8700</span>', 'Courtyard by Marriott Portland Southeast: <span class="nw">503-652-2900</span>', 'Sunnyside Inn & Suites: <span class="nw">503-652-1500</span>', 'More places: <a href="https://www.mthoodterritory.com/lodging" target="_blank" rel="noopener">Mt. Hood Territory lodging</a> and <a href="https://www.travelportland.com/places-to-stay/" target="_blank" rel="noopener">Travel Portland: places to stay</a>']],
+        ['Coming and going', 'Coming in each day', ['Drive: park at the Welcome Lot, 19208 SE Foster Rd, Damascus, and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.', 'No car needed: stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Or rideshare to the Farmhouse.', '<a href="#/plan/sleep/hotel" data-a="trip">Where to stay, in Plan your trip →</a>']]],
+      map: 'i/tk7/map_welcome.webp', mapnote: 'The Welcome Lot, where you park each day, and the front gate.', act: 'none' },
     curation: { eb: 'A chef and an artist', t: 'Curation', img: IMG.curation, lead: 'A chef and an artist, one seating at a hidden spot on the farm. A DJ on vinyl as you arrive, a multi-course meal, then the artist.',
       secs: [['The seating', 'What to expect', ['About an hour and a half, multi-course, 100 guests.', 'Drinks with and without alcohol.', 'Each seating has its own ticket, on top of your pass.']]], act: 'close' },
     ada: { eb: 'Accessibility', t: 'Accessible camping and parking', img: IMG.farmhouse, lead: 'ADA parking and campsites and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.',
       secs: [['Arrange', 'Arrange what you need', ['Email info@pickathon.com two weeks ahead to arrange more.', 'First aid, info booths, restrooms, showers and water stations are all marked. Trails are lit at night.']]], act: 'close' }
   };
-  var SIBS = { camp: [['tent', 'Tent'], ['willow', 'Willow'], ['south', 'South'], ['none', 'Off the farm']], go: [['park', 'Parking'], ['shuttle', 'Shuttle'], ['bike', 'Bike'], ['drop', 'Drop-off']] };
+  var SIBS = { camp: [['tent', 'Tent'], ['willow', 'Willow'], ['south', 'South'], ['none', 'Nearby']], go: [['park', 'Parking'], ['shuttle', 'Shuttle'], ['bike', 'Bike'], ['drop', 'Drop-off']] };
   var scrim = null, sheetEl = null, opener = null;
   function closeSheet() { document.documentElement.classList.remove('t7-sh'); if (scrim) scrim.remove(); if (sheetEl) sheetEl.remove(); scrim = sheetEl = null; document.removeEventListener('keydown', escKey); if (opener && opener.focus) try { opener.focus(); } catch (e) {} }
   function escKey(e) { if (e.key === 'Escape') closeSheet(); }
@@ -11479,6 +11482,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     if (a === 'pveh') { sheetEl.querySelectorAll('[data-a="pveh"]').forEach(function (c) { c.classList.toggle('on', c === b); }); var add = sheetEl.querySelector('[data-a="padd"]'); if (add) { add.setAttribute('data-id', id); add.textContent = (r.sleep === id ? 'Update' : 'Add') + ' · ' + money(unit(id) * (U.psites || 1)); } return; }
     if (a === 'psites') { var cur = U.psites || 1; U.psites = Math.max(1, Math.min(6, cur + (+b.getAttribute('data-d')))); panel(U.pkey); return; }
     if (a === 'padd') { set({ sleep: id, sites: U.psites || r.sites || 1 }); U.open.go = campOf(id); keep(); U.psites = 0; closeSheet(); draw(); return; }
+    if (a === 'trip') { e.preventDefault(); var hr = b.getAttribute('href'); closeSheet(); exit(); setTimeout(function () { location.hash = hr; }, 0); return; }
     if (a === 'pchoose') { closeSheet(); if (id === 'tent' || id === 'none') { U.open.go = id; keep(); set({ sleep: id }); } else if (/^(drive|shuttle|bike|drop)$/.test(id)) { U.open.go = id; keep(); set({ go: id }); } return; }
     var m = /^(n|x):(\w+)$/.exec(a);
     if (m) { var d = +b.getAttribute('data-d'), o = {};
