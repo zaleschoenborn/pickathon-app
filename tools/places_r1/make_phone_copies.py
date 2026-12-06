@@ -34,5 +34,9 @@ for f in src:
         done.append(f[2:]); before += a; after += b
     else:
         os.remove(out)
+import glob
+for w in glob.glob('pf/farm27/*.webp'):   # hand-made phone copies of the Farm's own webp picks (guide_picks.py), kept as they are
+    rel = w[3:]
+    if os.path.exists('i/' + rel) and rel not in done: done.append(rel)
 json.dump(sorted(done), open(os.path.join(D, 'phone_copies.json'), 'w'), separators=(',', ':'))
 print('%d of %d photos get a phone copy: %.1f MB -> %.1f MB' % (len(done), len(src), before / 1e6, after / 1e6))
