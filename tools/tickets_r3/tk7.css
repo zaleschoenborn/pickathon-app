@@ -315,3 +315,6 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-fam p{margin:0;font-size:15px;line-height:1.45;color:#D9D3C7}#tk7 .t7-fam p+p{margin-top:8px}#tk7 .t7-fam b{color:#F2EDE3}
 #tk7 .t7-dd+.t7-note,#tk7 .t7-dd+.t7-alert{margin-top:14px}
 #tk7 .t7-prog>b{display:none}
+/* Dec 6: sitewide phone text floor 12.5px (design_neighborhoods-170) */
+#tk7 .t7-seg em{font-size:12.5px}#tk7 .t7-cal .so{font-size:12.5px;letter-spacing:.02em}
+#tk7 .t7-cal .so{white-space:nowrap;letter-spacing:0;font-weight:800;display:block;margin:0 -4px}

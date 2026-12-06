@@ -50,7 +50,7 @@
   function famNote(r, pat, day) {   /* Dec 6 (Zale): the info answers the group you just built */
     var k = !pat && r.kid, t = !pat && !day && r.teen; if (!k && !t) return '';
     var L = [];
-    if (k) L.push('<b>' + (r.kid === 1 ? 'Your kid comes' : 'Your ' + r.kid + ' kids come') + ' free</b> with a ticketed adult. Coyote is their neighborhood, with its own stage all weekend.');
+    if (k) L.push('<b>' + (r.kid === 1 ? 'Your kid comes' : 'Your ' + r.kid + ' kids come') + ' free</b> with a ticketed adult. Coyote is the kids’ neighborhood.');
     if (t) L.push('<b>' + (r.teen === 1 ? 'Your teen gets' : 'Your teens get') + ' a Teen Pass</b> at half the 4-Day price' + (r.pass === 'p3' && unit('teen') < unit('p3') ? '. It’s good all four days and still costs less than a 3-Day Pass.' : '.'));
     if (camps(r) && !day) L.push('Camping with kids? Quiet Camp, inside Lush, is a quieter corner for families. You’ll see it on the next step.');
     return '<div class="t7-fam">' + L.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>';
@@ -180,7 +180,7 @@
     return hero(false, '', U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'A four-day music festival · Aug 5–8 · Happy Valley, Oregon', 'When are you coming?') +
       '<div class="t7-q">' + (back ? '<div class="t7-wb"><b>' + (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') + '</b><p>' + esc(o.summary || '') + ' · ' + o.totalS + '</p><div class="t7-two"><button type="button" class="t7-btn t7-pri" data-a="resume">' + (U.door === 'trip' ? 'See your plan' : 'Finish your order') + ' →</button><button type="button" class="t7-btn t7-sec" data-a="restart">Start over</button></div></div>' : '') +
       
-      '<p class="t7-pl">Every act plays twice. Tap your days and we’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + soldNote(on, gone) + (p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '') + res + up +
+      '<p class="t7-pl">Tap your days. We’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + soldNote(on, gone) + (p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '') + res + up +
       (sold('patron') ? '<p class="t7-alt">Patron Pass · sold out</p>' : '<button type="button" class="t7-alt' + (U.pat ? ' on' : '') + '" data-a="pat">' + (U.pat ? 'Patron Pass picked. <u>Undo</u>' : 'Or Patron, Wednesday to Sunday, any age: <u>' + money(unit('patron')) + '</u>') + '</button>') +
 '</div>' + bar('Next: who’s coming', !!(p && p.k));
   }
@@ -273,7 +273,7 @@
     set2.push('Water is free at the stations. Food and drink are on the farm all weekend.');
     var bring = ['Water bottles, layers for hot days and cool nights, a low chair.', 'No fires, pets, generators or outside alcohol.']; if (camp && !veh) bring.unshift('Your tent, packed light, in containers you can carry from the Gear Drop.'); if (veh) bring.unshift('Everything for the weekend, packed before you park.');
     var home = veh ? ['Pack up and drive out. Everyone is off the farm by noon Monday.'] : camp ? [(g === 'bike' ? 'Leave your gear in the bikes’ own pile.' : 'Leave your gear at your Gear Drop in the pile marked TO WELCOME LOT.') + ' Trucks run Sunday 8 am to 7 pm and Monday 8 am to noon.', 'Everyone is off the farm by noon Monday.'] : g === 'drive' ? ['The free parking shuttle runs to the Welcome Lot until about 2 am.'] : g === 'shuttle' ? ['The Pickathon Shuttle runs back to Lents Town Center until about 2 am.'] : ['Leave any time.'];
-    var fam = kids ? ['Kids 12 and under come free with a ticketed adult. Coyote is their neighborhood, with its own stage all weekend.', 'Pick a meeting spot when you arrive, like a water station on the map.'] : [];
+    var fam = kids ? ['Kids 12 and under come free with a ticketed adult. Coyote is the kids’ neighborhood.', 'Pick a meeting spot when you arrive, like a water station on the map.'] : [];
     if (kids && camp && !veh) fam.push('Quiet Camp, inside Lush, is quiet until 9 am. It’s small, so expect a festival around you.');
     var S2 = function (h, a) { return '<div class="t7-sec2"><h3>' + h + '</h3><ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; };
     return S2('Getting in', gin) + S2('Settling in', set2) + (fam.length ? S2('With kids', fam) : '') + S2('What to bring', bring) + S2('Going home', home);
