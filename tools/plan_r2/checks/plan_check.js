@@ -40,32 +40,27 @@ let fails = 0; const bad = (m) => { fails++; console.log('  FAIL ' + m); };
     return [ctx, page, r];
   }
   const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  // Dec 3 21:49 (Zale): the hub is a question flow (who, days, stay, get here, then Your plan). A real order or a friend's link opens on Your plan.
-  const fl = (pg) => pg.evaluate(() => { const f = document.querySelector('.pl2 #pl-flow'); const q = document.querySelector('.pl2 #pl-fl-q'); return { q: q ? q.textContent : '', cost: (document.querySelector('.pl2 .pl-cost-n') || {}).textContent || '', know: document.querySelectorAll('.pl2 .pl-know button').length, undef: /undefined|NaN/.test(f ? f.innerText : '') }; });
-  let [c, p, r] = await state('looking'); let f = await fl(p); console.log('  flow', JSON.stringify(f));
-  if (!/coming/i.test(f.q) || f.know !== 4) bad('looking: the flow opens on Who is coming, with four Know the drill links');
-  await p.click('.pl2 [data-fl="who"]'); await p.waitForTimeout(300); for (const d of ['dfri', 'dsat', 'dsun']) { await p.click('.pl2 [data-fl="dd:' + d + '"]'); await p.waitForTimeout(150); }
-  const that = await p.evaluate(() => (document.querySelector('.pl2 .pl-that-n') || {}).textContent || ''); console.log('  Fri to Sun is', that); if (!/3-Day/.test(that)) bad('day picker: Fri, Sat, Sun should name the 3-Day Pass');
-  await p.click('.pl2 [data-fl="days"]'); await p.waitForTimeout(300);
-  await p.click('.pl2 [data-fl="sleep:tent"]'); await p.waitForTimeout(300); if (!(await p.$('.pl2 .pl-how'))) bad('stay: a tap should show how it works before Next'); await p.click('.pl2 [data-fl="next2"]'); await p.waitForTimeout(300);
-  await p.click('.pl2 [data-fl="go:bike"]'); await p.waitForTimeout(300); const pr = await p.evaluate(() => [...document.querySelectorAll('.pl2 .pl-ask-p')].map((e) => e.textContent)); console.log('  get-here prices', JSON.stringify(pr)); if (pr.length !== 4) bad('get here: every choice shows its price');
-  await p.click('.pl2 [data-fl="go:drive"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="go:bike"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="next3"]'); await p.waitForTimeout(400);
-  f = await fl(p); console.log('  plan', JSON.stringify(f)); if (!/your plan/i.test(f.q) || f.undef) bad('looking: four answers end on Your plan, nothing undefined');
-  await p.click('.pl2 [data-fl="to:1"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="dd:dfri"]'); await p.waitForTimeout(150); await p.click('.pl2 [data-fl="dd:dsun"]'); await p.waitForTimeout(150); await p.click('.pl2 [data-fl="days"]'); await p.waitForTimeout(300);
-  f = await fl(p); if (!/get here/i.test(f.q)) bad('one day: no camping, so the flow skips to How will you get here'); await p.click('.pl2 [data-fl="go:drive"]'); await p.waitForTimeout(300); await p.click('.pl2 [data-fl="next3"]'); await p.waitForTimeout(300); f = await fl(p); if (f.undef) bad('one day plan shows undefined');
-  // the door pages still chain, and now skip the question the flow answered
+  // Dec 5 (Zale): the hub is a journey guide: Your weekend, five chapters with question chips that open in place
+  const gd = (pg) => pg.evaluate(() => ({ ch: document.querySelectorAll('.pl2 .pl-ch').length, qs: document.querySelectorAll('.pl2 .pl-q-b').length, imgs: [...document.querySelectorAll('.pl2 .pl-ch-ph img')].filter((i) => i.naturalWidth > 0).length, wk: (document.querySelector('.pl2 .pl-wk-v') || {}).textContent || '', cost: (document.querySelector('.pl2 .pl-wk-c b') || {}).textContent || '', undef: /undefined|NaN/.test((document.querySelector('.pl2 .pl-guide') || {}).innerText || '') }));
+  let [c, p, r] = await state('looking'); let f = await gd(p); console.log('  guide', JSON.stringify(f));
+  if (f.ch !== 5 || f.qs < 15 || f.undef) bad('looking: five chapters with their questions, nothing undefined');
+  if (!(await p.$('.pl2 .pl-wk [data-go="route:tickets"]'))) bad('looking: Your weekend offers Price my trip');
+  await p.click('.pl2 .pl-q-b[data-q="here:1"]'); await p.waitForTimeout(200);
+  const ans = await p.evaluate(() => { const a = document.querySelector('#pl-a-here'); return a && !a.hidden ? a.textContent : ''; }); if (!/MAX/.test(ans)) bad('a question chip opens its answer in place');
+  await p.click('.pl2 .pl-q-b[data-q="here:1"]'); await p.waitForTimeout(200); if (await p.evaluate(() => !document.querySelector('#pl-a-here').hidden)) bad('a second tap closes the answer');
   const mark = () => p.evaluate(() => { const m = document.querySelector('.pl2 .pl-h1'), n = document.querySelector('.pl2 .pl-nx'); return (m ? m.textContent : '-') + ' -> ' + (n ? n.textContent.trim() : '-'); });
-  await p.click('.pl2 .pl-know [data-go="step:arrive"]'); await p.waitForTimeout(1000);
-  const ans = await p.evaluate(() => (document.querySelector('.pl2 #pl-pickd') || {}).textContent || ''); console.log('  arrive opens on', ans); if (!/park/i.test(ans)) bad('arrive: should open on the answer from the flow (Drive and park)');
+  await p.click('.pl2 #pl-ch-here .pl-ch-more [data-go="step:arrive"]'); await p.waitForTimeout(1000);
   const chain = [await mark()];
   for (let i = 0; i < 2; i++) { const q = await p.$('.pl2 .pl-ask-c:not([disabled])'); if (q) { await q.click(); await p.waitForTimeout(500); } await p.click('.pl2 .pl-nx'); await p.waitForTimeout(1000); chain.push(await mark()); }
-  const q2 = await p.$('.pl2 .pl-ask-c:not([disabled])'); if (q2) { await q2.click(); await p.waitForTimeout(500); } chain[2] = await mark();
-  console.log('  chain', chain.join(' | ')); if (!/passes and prices|your plan/i.test(chain[2])) bad('door chain should end at passes and prices');
+  console.log('  chain', chain.join(' | '));
   await c.close();
-  [c, p, r] = await state('picked', { order: ORDER('p3') }); f = await fl(p); if (!/your plan/i.test(f.q) || !f.cost) bad('picked: a ticket order opens on Your plan with its cost'); await c.close();
-  [c, p, r] = await state('bought', { order: ORDER('p4'), has: true }); f = await fl(p); if (!/your plan/i.test(f.q)) bad('bought: Your plan from the tickets'); await c.close();
-  [c, p, r] = await state('shared', { hash: '#/plan?len=p4&sleep=tent&go=shuttle' }); f = await fl(p); if (!/your plan/i.test(f.q)) bad('shared: a friend\'s link opens on Your plan'); await c.close();
-  [c, p, r] = await state('addon', { order: ORDER('none') }); f = await fl(p); if (f.undef) bad('addon: undefined on the page'); await c.close();
+  [c, p, r] = await state('picked', { order: ORDER('p3') }); f = await gd(p); console.log('  picked weekend:', f.wk); if (!/adult/.test(f.wk) || f.undef) bad('picked: Your weekend shows the order'); await c.close();
+  [c, p, r] = await state('rv', { order: JSON.stringify({ pass: 'p4', adult: 2, teen: 1, kid: 0, sleep: 'wrv', go: 'drive', planOnly: true }) }); f = await gd(p); console.log('  rv weekend:', f.wk, f.cost); if (!/2 adults, 1 teen/.test(f.wk) || !/RV/.test(f.wk) || !/Thu to Sun/.test(f.wk)) bad('rv: the weekend line comes from the order (panel round 1)');
+  await p.click('.pl2 .pl-q-b[data-q="here:0"]'); await p.waitForTimeout(200); if (!/parks at camp/.test(await p.evaluate(() => document.querySelector('#pl-a-here').textContent))) bad('rv: driving answer says your car parks at camp'); await c.close();
+  [c, p, r] = await state('oneday', { order: JSON.stringify({ pass: 'd1', day: 'dsat', adult: 1, teen: 0, kid: 0, sleep: 'tent', go: 'shuttle', planOnly: true }) }); f = await gd(p); console.log('  one day weekend:', f.wk, f.cost); if (!/Saturday/.test(f.wk) || !/Day trip/.test(f.wk) || !f.cost) bad('one day: line says Saturday, day trip, with a cost'); await c.close();
+  [c, p, r] = await state('bought', { order: ORDER('p4'), has: true }); f = await gd(p); if (!/adult/.test(f.wk)) bad('bought: Your weekend from the tickets'); await c.close();
+  [c, p, r] = await state('shared', { hash: '#/plan?len=p4&sleep=tent&go=shuttle' }); f = await gd(p); if (f.undef || f.ch !== 5) bad('shared: guide draws'); await c.close();
+  [c, p, r] = await state('addon', { order: ORDER('none') }); f = await gd(p); if (f.undef) bad('addon: undefined on the page'); await c.close();
   await br.close(); srv.close();
   console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);
 })();
