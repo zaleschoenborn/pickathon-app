@@ -22,7 +22,7 @@
 .pk-w{grid-column:1/-1}
 .pk-go{margin-top:12px;width:100%;height:52px;border:0;border-radius:10px;background:#E9C96B;color:#2B2628;font:700 16px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .pk-go:disabled{opacity:.45}
-@media(min-width:700px){.pk-in{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px;border:1px solid #555;max-height:84vh}.pk-g{grid-template-columns:1fr 1fr 1fr}.pk-grab{display:none}}
+@media(min-width:700px){.pk-in{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto!important;top:50%;transform:translate(-50%,-50%);border-radius:18px;border:1px solid #555;max-height:84vh}.pk-g{grid-template-columns:1fr 1fr 1fr}.pk-grab{display:none}}
 
 /* Dec 2 (Zale): tabs, pinned Show, the sheet between the header and the bottom bar */
 .pk-in{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:12px}
