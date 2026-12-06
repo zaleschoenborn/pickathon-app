@@ -11,14 +11,15 @@
 #gi1 .gi-hx{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:48px 20px 20px}
 #root #gi1 .gi-h1{margin:0;font-weight:800;font-size:38px;line-height:1.02;color:#F2EDE3}
 #root #gi1 .gi-line{margin:8px 0 0;font-weight:400;font-size:20px;line-height:1.3;color:#F2EDE3}
-#gi1 .gi-card{position:relative;height:500px;margin-top:16px;border-radius:6px;overflow:hidden;background:#1C191A}
+#gi1 .gi-ask{container-type:inline-size}
+#gi1 .gi-card{position:relative;height:600px;margin-top:16px;border-radius:6px;overflow:hidden;background:#1C191A}
 #gi1 .gi-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #gi1 .gi-tx{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;padding:56px 20px 20px;background:linear-gradient(rgba(21,17,15,0),rgba(21,17,15,.92) 38%)}
 #root #gi1 .gi-lab{font-size:19px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#F2EDE3}
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{margin:0!important;font-family:'Bricolage Grotesque',sans-serif!important;font-size:34px!important;font-weight:800!important;line-height:1.05!important;color:#F2EDE3!important;text-transform:none!important;letter-spacing:0!important}
 
 #root #gi1 .gi-l{margin:0 0 2px;font-size:24px;font-weight:400;line-height:1.25;color:#F2EDE3}
-#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:50px!important;height:50px;margin:0!important;padding:0 16px!important;border-radius:6px!important;font-family:'Bricolage Grotesque',sans-serif!important;font-weight:800!important;font-size:14px!important;letter-spacing:1px!important;text-transform:uppercase;box-shadow:none!important}
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:50px!important;height:50px;margin:0!important;padding:0 16px!important;border-radius:999px!important;font-family:'Bricolage Grotesque',sans-serif!important;font-weight:700!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;gap:8px;box-shadow:none!important}
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn.pri{background:rgba(214,181,74,.18)!important;color:#F2CF62!important;border:2px solid #D6B54A!important}
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn.sec{background:rgba(21,17,15,.26)!important;color:#F2EDE3!important;border:2px solid rgba(242,237,227,.88)!important}
 #gi1 .gi-ask{padding:24px 20px 8px;scroll-margin-top:72px}
@@ -26,22 +27,20 @@
 #root #gi1 .gi-q.gi-qsm{font-size:16px;font-weight:700;color:rgba(242,237,227,.78);margin-bottom:6px}
 #gi1 .gi-rows{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px}
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-gh{margin:18px 0 10px!important;font-family:'Bricolage Grotesque',sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:1px!important;text-transform:uppercase!important;color:#F2CF62!important;line-height:1.3!important}
-#root #gi1 .gi-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:2px solid #6A6163;border-radius:6px;background:#1C191A;color:#F2EDE3}
+#root #gi1 .gi-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:2px solid #6A6163;border-radius:4px;background:#1C191A;color:#F2EDE3}
 #root #gi1 .gi-row:hover{border-color:#F2EDE3}
 #gi1 .gi-rt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 #root #gi1 .gi-rh{font-size:19px;font-weight:800;line-height:1.2}
 #root #gi1 .gi-rs{font-size:15px;font-weight:400;line-height:1.3;color:rgba(242,237,227,.82)}
 #root #gi1 .gi-soon .gi-rs{color:#F2CF62}
 #gi1 .gi-chev{flex:none;color:#D6B54A}
-#gi1 .gi-you{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:48px;padding:0 4px 0 16px;border-radius:6px;background:#D6B54A;color:#2B2628}
-#root #gi1 .gi-yl{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-#root #gi1 .gi-yv{font-size:18px;font-weight:800;flex:1}
-#root #gi1 .gi-chg{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:#2B2628}
-#root #gi1 .gi-you .gi-chg:focus-visible{outline:2px solid #2B2628;outline-offset:-4px}
+#gi1 .gi-you{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;min-height:56px;padding:8px 4px 8px 16px;border:2px solid #D6B54A;border-radius:4px;background:transparent;color:#F2EDE3}
+#root #gi1 .gi-yl{grid-column:1;font-size:14px;font-weight:700;color:#F2CF62}
+#root #gi1 .gi-yv{grid-column:1;font-size:20px;font-weight:800;line-height:1.2}
+#root #gi1 .gi-chg{grid-column:2;grid-row:1/span 2;display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:#F2CF62}
 #root #gi1 .gi-pf{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.3;color:#F2CF62}
 #gi1 .gi-links{display:flex;flex-direction:column;padding:16px 20px 0}
 #root #gi1 .gi-lk{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#D6B54A}
-@media (max-width:399px){#root #gi1 .gi-yl{display:none}}
 @media (min-width:768px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-gh{font-size:15px!important}}
 @media (min-width:1200px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-gh{font-size:16px!important}}
 @media (min-width:600px){#gi1 .gi-hero{height:380px}#gi1 .gi-ask{padding:32px 32px 8px}#gi1 .gi-hx{padding:48px 32px 32px}#gi1 .gi-links{padding:0 32px}}
@@ -57,7 +56,15 @@
   #root #gi1 .gi-l{font-size:26px}#root #gi1 .gi-pf{font-size:17px}
   #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:40px!important}
   #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{min-height:56px!important;height:56px;font-size:16px!important}
+  #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-btn .gi-arr{width:18px;height:18px}
   #gi1 .gi-links{max-width:760px;margin:0 auto;padding:16px 56px 0;flex-direction:row;flex-wrap:wrap;gap:0 32px}
 }
 
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn:focus-visible{outline:2px solid #F2EDE3!important;outline-offset:2px!important;box-shadow:0 0 0 4px #15110F!important}
+
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:36px!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t.gi-tl{font-size:32px!important}
+#root #gi1 .gi-l{font-size:27px!important}#root #gi1 .gi-lab{font-size:19px!important}
+@container (max-width:339px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:28px!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t.gi-tl{font-size:24px!important}#root #gi1 .gi-l{font-size:19px!important}#root #gi1 .gi-lab{font-size:15px!important}}
+@container (min-width:440px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:40px!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t.gi-tl{font-size:36px!important}}
+@container (min-width:600px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:46px!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t.gi-tl{font-size:40px!important}#root #gi1 .gi-card{height:560px}}
+#gi1 .gi-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

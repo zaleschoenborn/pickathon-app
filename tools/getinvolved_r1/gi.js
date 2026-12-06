@@ -9,6 +9,7 @@
   function app() { return window.comp || window.__pkApp || null; }
   function site() { var a = app(); return (a && a.state) || window.__pkSt || {}; }
   var CHEV = '<svg class="gi-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARR = '<svg class="gi-arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var want = '';
   function pickOf(S, id) { return (S.picks || []).filter(function (p) { return p.id === id; })[0] || null; }
   function html(S) {
@@ -27,13 +28,13 @@
         o += (g.t ? '<h3 class="gi-gh" id="gi-g' + gi + '">' + esc(g.t) + '</h3>' : '') + '<ul class="gi-rows"' + (g.t ? ' aria-labelledby="gi-g' + gi + '"' : '') + '>' + L.map(row).join('') + '</ul>';
       });
     } else {
-      o += '<h2 class="gi-q gi-qsm" id="gi-q">' + esc(S.q) + '</h2>' +
-        '<div class="gi-you"><span class="gi-yl" aria-hidden="false">' + esc(S.you || 'You picked') + '</span><span class="gi-yv">' + esc(P.title) + '</span>' +
-        '<button type="button" class="gi-go gi-chg" data-gi-want="">' + esc(S.change || 'Change') + '</button></div>' +
+      o += '<h2 class="gi-sr" id="gi-q">' + esc(S.q) + '</h2>' +
+        '<div class="gi-you"><span class="gi-yl">' + esc(S.q) + '</span><span class="gi-yv">' + esc(P.title) + '</span>' +
+        '<button type="button" class="gi-go gi-chg" data-gi-want="">' + esc(S.change || 'Change') + ' ›</button></div>' +
         '<article class="gi-card" aria-labelledby="gi-at"><img src="' + esc(P.im) + '" alt="' + esc(P.alt) + '" style="object-position:' + esc(P.pos || '50% 50%') + '" decoding="async">' +
-        '<div class="gi-tx"><span class="gi-lab">' + esc(P.label) + '</span><h3 class="gi-t" id="gi-at" tabindex="-1">' + esc(P.ct || P.title) + '</h3>' +
+        '<div class="gi-tx"><span class="gi-lab">' + esc(P.label) + '</span><h3 id="gi-at" tabindex="-1" class="gi-t' + ((P.ct || P.title).length > 22 ? ' gi-tl' : '') + '">' + esc(P.ct || P.title) + '</h3>' +
         (P.line ? '<p class="gi-l">' + esc(P.line) + '</p>' : '') + (P.proof ? '<p class="gi-pf">' + esc(P.proof) + '</p>' : '') +
-        '<button type="button" class="pk-cta ' + (P.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(P.to) + '">' + esc(P.button) + '</button></div></article>';
+        '<button type="button" class="pk-cta ' + (P.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(P.to) + '">' + esc(P.button) + ARR + '</button></div></article>';
     }
     o += '</section>';
     o += '<div class="gi-links">' + (S.links || []).map(function (l) { return '<button type="button" class="gi-lk gi-go" data-gi-go="' + esc(l.to) + '">' + esc(l.t) + '</button>'; }).join('') + '</div>';
