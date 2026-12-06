@@ -2423,3 +2423,17 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Dec 5 (Zale): video tiles carry the band name lower left and the year upper right, like the Archive and year cards */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-vyr{position:absolute;top:9px;right:11px;z-index:2;font:400 21px/1 "Pickathon 2014",system-ui,sans-serif!important;letter-spacing:.04em;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.65);pointer-events:none}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-vt::before{content:"";position:absolute;inset:0 0 auto 0;height:34%;z-index:1;background:linear-gradient(to bottom,rgba(21,17,15,.45),rgba(21,17,15,0));pointer-events:none}
+/* Dec 5 design panel, round 1 */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gsw > .pkpl-gtt{margin-left:0!important;margin-right:0!important}
+@media (max-width:390px){ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gtab button{gap:6px!important} }
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vr > .pkpl-vw{width:41vw;max-width:210px}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vr > .pkpl-vw{width:calc((100% - 56px) / 2);max-width:none}   /* two whole tiles and a 36px peek, so the row arrow sits over the peek, not a tile */
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vr > .pkpl-vt.pkpl-vall{width:calc((100% - 56px) / 2)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-pr0{top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-width:2px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-pr0 i{border-width:7px 0 7px 11px;margin-left:3px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-vt::before{height:30%;background:linear-gradient(to bottom,rgba(21,17,15,.6),rgba(21,17,15,0))}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw .pkpl-vyr{top:10px;right:12px;font-size:22px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vids{scroll-margin-top:150px}
+
+/* the webp thumbnail carries the same letterbox bars as hqdefault.jpg */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-vw img[src*="/hqdefault.webp"]{object-fit:cover;scale:1.34}
