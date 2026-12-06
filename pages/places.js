@@ -1390,7 +1390,7 @@ function pkPick(box, opt) {
     el._cs = CS.length ? CS : null; el._c0 = c0; CI = 0; el.innerHTML = html; (function () { var tt = $('.pkpl-hi .pkpl-tt', el), a1 = $('.pkpl-what .pkpl-ab1', el) || $('.pkpl-yr .pkpl-ab1', el); if (tt && a1 && tt.textContent.trim() === a1.textContent.trim()) a1.remove(); })();   /* never the same line twice (Architecture shows the hook on the photo) */ var cr9 = $('.pkpl-cred', el), cw9 = $('.pkpl-credw', el); if (cr9 && cw9) cw9.appendChild(cr9);   /* Nov 22 review: who built it comes after what's here */
     TOP.i = c0; heroArm(el); document.body.classList.toggle('pkpl-xpup', !!$('.pkpl-up', el));   /* our link up replaces the app's Back to map */
   }
-  var VN = { woods: ['Woods', 'Woods Stage'], cherryhill: ['Cherry Hill'], grove: ['Grove'], windmill: ['Windmill'], paddock: ['Paddock'], galaxy: ['Galaxy Barn'], lucky: ['Lucky Barn'], curation: ['Curation'], farmhouse: ['Farmhouse'] };
+  var VN = { woods: ['Woods', 'Woods Stage'], cherryhill: ['Cherry Hill'], grove: ['Grove'], windmill: ['Windmill'], paddock: ['Paddock', 'Paddock Stage'], galaxy: ['Galaxy Barn'], lucky: ['Lucky Barn'], curation: ['Curation'], farmhouse: ['Farmhouse'] };
   var MAG = null;
   function mag(a) { if (!MAG) { MAG = {}; var B = data().yearBill || {}; Object.keys(B).forEach(function (y) { (B[y] || []).forEach(function (r) { var n = (r.n || '').toLowerCase(); if (r.m && (!MAG[n] || r.m > MAG[n])) MAG[n] = r.m; }); }); } return MAG[(a || '').toLowerCase()] || 3; }
   function vidPool(k, e) {   /* every song video for this experience at this place; music when the experience has none (Zale, Nov 19) */
@@ -1414,7 +1414,7 @@ function pkPick(box, opt) {
   function vidU(v) { return v.vm ? 'https://vimeo.com/' + v.vm + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + v.id; }
   function vids(k, XE) {   /* "Watch at <place>": five as a playlist, then a door to all of them */
     var P = vidPool(k, XE || 'Music'); if (!P.L.length) return '';
-    var inCards = {}; cardSet(k, XE).forEach(function (z) { var v = z.c && z.c.v; if (v) inCards[(v.id || v.vm || v) + ''] = 1; }); var key = k + '|' + P.x, L = VPK[key] || (VPK[key] = vidPick(P.L.filter(function (v) { return !inCards[(v.id || v.vm) + '']; }), 10)),   /* Nov 28 (Zale): the videos below never repeat the ones already in the cards above */ h = data().hoods[k], nm = h.n;
+    var inCards = {}; cardSet(k, XE).forEach(function (z) { var v = z.c && z.c.v; if (v) inCards[(v.id || v.vm || v) + ''] = 1; }); var key = k + '|' + P.x, L = VPK[key] || (VPK[key] = (function () { var F = P.L.filter(function (v) { return !inCards[(v.id || v.vm) + '']; }); return vidPick(F.length >= 5 ? F : P.L, 10); })())   /* Dec 5 (Zale): at least five when the place has five; card videos come back only to make up five */,   /* Nov 28 (Zale): the videos below never repeat the ones already in the cards above */ h = data().hoods[k], nm = h.n;
     var lab = M0W.vidHead ? M0W.vidHead.replace('{place}', nm) : P.x === 'Music' ? 'Watch at ' + nm : 'Watch ' + P.x.toLowerCase() + ' at ' + nm;   /* Copy owns the heading (xpWords.map.vidHead) */
     return '<section class="pkpl-vids" aria-label="' + esc(lab) + '"><h2 class="pkpl-vh">' + esc(lab) + '</h2><div class="pkpl-vr">' + L.map(function (v, i) {
       var th = v.th || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg');
