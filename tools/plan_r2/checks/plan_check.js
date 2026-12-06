@@ -44,7 +44,7 @@ let fails = 0; const bad = (m) => { fails++; console.log('  FAIL ' + m); };
   const gd = (pg) => pg.evaluate(() => ({ ch: document.querySelectorAll('.pl2 .pl-ch').length, qs: document.querySelectorAll('.pl2 .pl-q-b').length, imgs: [...document.querySelectorAll('.pl2 .pl-ch-ph img')].filter((i) => i.naturalWidth > 0).length, wk: (document.querySelector('.pl2 .pl-wk-v') || {}).textContent || '', cost: (document.querySelector('.pl2 .pl-wk-c b') || {}).textContent || '', undef: /undefined|NaN/.test((document.querySelector('.pl2 .pl-guide') || {}).innerText || '') }));
   let [c, p, r] = await state('looking'); let f = await gd(p); console.log('  guide', JSON.stringify(f));
   if (f.ch !== 5 || f.qs < 15 || f.undef) bad('looking: five chapters with their questions, nothing undefined');
-  if (!(await p.$('.pl2 .pl-wk [data-go="route:tickets"]'))) bad('looking: Your weekend offers Price my trip');
+  if (!(await p.$('.pl2 .pl-wk [data-go="route:tickets"], .pl2 .pl-wk [data-go="hash:#/tickets/days?trip=1"]'))) bad('looking: Your weekend offers Price my trip');
   await p.click('.pl2 .pl-q-b[data-q="here:1"]'); await p.waitForTimeout(200);
   const ans = await p.evaluate(() => { const a = document.querySelector('#pl-a-here'); return a && !a.hidden ? a.textContent : ''; }); if (!/MAX/.test(ans)) bad('a question chip opens its answer in place');
   await p.click('.pl2 .pl-q-b[data-q="here:1"]'); await p.waitForTimeout(200); if (await p.evaluate(() => !document.querySelector('#pl-a-here').hidden)) bad('a second tap closes the answer');
