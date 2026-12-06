@@ -34,7 +34,10 @@ for r in csv.DictReader(open(idx, encoding='utf-8')):
     elif vm and ('vm' + vm.group(1)) in site and site['vm' + vm.group(1)].get('th'):
         s = site['vm' + vm.group(1)]; vid, th, vh = 'vm' + vm.group(1), s['th'], s.get('vh', '')
     else: drop('vimeo with no thumbnail'); continue
-    if vid in seen: drop('same video twice'); continue
+    if re.fullmatch(r'\s*(unknown|full set)\s*', r['song'], re.I): drop('song unknown or full set'); continue
+    sk = (r['subject_name'].strip().lower(), re.sub(r'\W+', '', r['song'].lower()))
+    if vid in seen or sk in seen: drop('same video or song twice'); continue
+    seen.add(sk)
     seen.add(vid)
     m, g = M.get((r['year'], r['subject_name'].strip().lower()), (0, ''))
     out.append([vid, r['subject_name'], r['song'], int(r['year'] or 0), pn, th, vh, round(m, 2), g])
