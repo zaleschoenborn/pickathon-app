@@ -18332,97 +18332,157 @@ function tick(){var now=Date.now();sets().forEach(function(p){try{step(p,now)}ca
 window.__pkAboutStory = {"_edit":"About story page (route aboutus, #/about-us), draft 4 (Nov 24 2026; shape approved by Zale Nov 24). Words: Copy Review info_about_words_nov24_draft1.csv; facts: Festival History Nov 24 (ZERO 2011, TWICE 'more than once', BUILT 2017 Treeline to the Clackamas County Veterans Village). go: route:x, route:x:key=value, page:x, plan:step:case, scroll:id. Site Build: move this object into data.json as aboutStory; ab.js reads data.json first and this copy only as a fallback.","hero":{"im":"i/pk-woods-12.jpg","alt":"A crowd in the Woods lifting a guitar overhead","t":"A festival built by its community.","x":"It started in 1999 as a benefit for KBOO community radio, run by volunteers. People still build it."},"stands":{"h":"What Pickathon stands for","_src":"Zale, Nov 24 15:30: About holds only what no other page covers. Experiences live on Home and The Farm, discovery on Home and the Lineup, press quotes on Home. The three commitments are Zale's Nov 23 direction (a community festival; sustainable for everyone; good for artists, mutual benefit). Facts: KBOO 1999 (Festival History 9), dishes 2011 and Treeline 2017 to the veterans village (Festival History 8), more than once (Festival History), Will Oldham quote (Press source of truth, SPIN 2025). Words are drafts for Copy Review.","r":[{"k":"Community","t":"Built by the people who show up","x":"Born in 1999 as a benefit for KBOO community radio, run by volunteers. Makers and students build it now.","im":"i/hb-cherryhill-1.jpg","alt":"The Cherry Hill neighborhood, built by students","go":"page:community","b":"Get involved"},{"k":"Sustainable","t":"Leave the farm better","x":"No single-use plastic since 2010. Many builds get a second life, like Treeline, now a veterans village.","im":"i/about/world-zero.jpg","pos":"38% 30%","alt":"Hands washing a reusable plate beside a steel cup","go":"page:commitment-to-sustainability","b":"How we do it"},{"k":"Artists","t":"Good for the people on stage","x":"Most artists play more than once, on different stages. “This is the kind of festival that’s music for the sake of music.” Kevin Drew, in The Ringer","im":"i/y24-roge.jpg","alt":"Rogê playing in the middle of the Woods crowd","go":"route:lineup","b":"The 2027 lineup"}]},"eras":{"h":"Our story, in four eras","x":"Twenty-six years of working out how a community can live at the heart of a festival. The people on stage are part of it too.","go":"route:about","r":[{"y":"1999–2005","n":"Before the farm","x":"A one-day benefit for KBOO, run by volunteers.","im":"i/about/era-y99.webp","py":"1999"},{"y":"2006–2019","n":"Finding our home","x":"Pendarvis Farm becomes home, and students start building the stages.","im":"i/about/era-y06.webp","py":"2006"},{"y":"2020–2023","n":"Starting over as neighborhoods","x":"No festival in 2020 or 2021, then back in 2022 as neighborhoods.","im":"i/about/era-y22.webp","py":"2022"},{"y":"2024–now","n":"Building to last","x":"A 10-year permit, and Creative Neighborhoods starts building to last.","im":"i/about/era-y24.webp","py":"2024"}],"strip":["2003","2009","2013","2016","2019","2026"],"all":["See every poster, 1999 to now","route:past"],"strip_note":"Strip shows Artwork's year icons (Dropbox _catalogs/artwork/<year>/yNN-icon-1024.png, Nov 24), saved as i/about/yNN-icon.webp"},"more":{"h":"More about Pickathon","r":[["Press","What others have written, year by year","route:press"],["Neighbors","Festival dates, traffic and how to reach us","page:neighbors"],["The podcast","The story, the artists and the farm","page:pickathon-podcast-guide"]]},"join":{"h":"Be part of it","x":"Work a shift, build a neighborhood, or bring your business.","b":["Get involved","page:community"]}};
 </script>
 <style id="pk-gi1-css">
-/* pk-gi1-css: the Get involved door, build 1 (Nov 24 2026). Scoped under #gi1. Sitewide tokens: ground #2B2628, card #1C191A, deep #15110F, gold #D6B54A, cream #F2EDE3. Brand font Bricolage Grotesque. */
+/* pk-gi1-css: the Get involved door, build 2 (Dec 6 2026: question first). Scoped under #gi1. Sitewide tokens: ground #2B2628, card #1C191A, deep #15110F, gold #D6B54A, cream #F2EDE3. Brand font Bricolage Grotesque. */
 #gi1{font-family:'Bricolage Grotesque',sans-serif;color:#F2EDE3;padding-bottom:40px}
 #gi1 button{font-family:inherit}
 #root #gi1 .gi-go{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#root #gi1 .gi-go:focus-visible{outline:2px solid #D6B54A;outline-offset:3px}
-#root #gi1 .gi-crumb{display:flex;align-items:center;min-height:44px;padding:0 20px;font-size:15px;font-weight:700;color:#D6B54A}
-#gi1 .gi-hero{position:relative;height:300px;overflow:hidden;background:#15110F}
+#root #gi1 .gi-go:focus-visible,#root #gi1 .gi-t:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px}
+#root #gi1 .gi-card .gi-go:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px;box-shadow:0 0 0 4px #15110F!important}
+#root #gi1 .gi-t:focus:not(:focus-visible){outline:0}
+#gi1 .gi-hero{position:relative;height:360px;overflow:hidden;background:#15110F}
 #gi1 .gi-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #gi1 .gi-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(21,17,15,0),rgba(21,17,15,.92) 45%)}
 #gi1 .gi-hx{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:48px 20px 20px}
 #root #gi1 .gi-h1{margin:0;font-weight:800;font-size:38px;line-height:1.02;color:#F2EDE3}
 #root #gi1 .gi-line{margin:8px 0 0;font-weight:400;font-size:20px;line-height:1.3;color:#F2EDE3}
-#gi1 .gi-cards{list-style:none;margin:0;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-#gi1 .gi-card{position:relative;height:440px;border-radius:6px;overflow:hidden;background:#1C191A}
+#gi1 .gi-card{position:relative;height:460px;margin-top:16px;border-radius:6px;overflow:hidden;background:#1C191A}
 #gi1 .gi-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #gi1 .gi-tx{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;padding:56px 20px 20px;background:linear-gradient(rgba(21,17,15,0),rgba(21,17,15,.92) 38%)}
 #root #gi1 .gi-lab{font-size:19px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#F2EDE3}
-#root #gi1 .gi-t{margin:0;font-size:36px;font-weight:800;line-height:1.05;color:#F2EDE3}
-#root #gi1 .gi-t.gi-tl{font-size:32px}
-#root #gi1 .gi-l{margin:0 0 6px;font-size:27px;font-weight:400;line-height:1.25;color:#F2EDE3}
-#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:50px!important;height:50px;margin:0!important;padding:0 16px!important;border-radius:6px!important;font-family:'Bricolage Grotesque',sans-serif!important;font-weight:800!important;font-size:14px!important;letter-spacing:1px!important;text-transform:uppercase;box-shadow:none!important}
-#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn.pri{background:rgba(214,181,74,.18)!important;color:#F2CF62!important;border:2px solid #D6B54A!important}
-#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn.sec{background:rgba(21,17,15,.26)!important;color:#F2EDE3!important;border:2px solid rgba(242,237,227,.88)!important}
-#gi1 .gi-links{display:flex;flex-direction:column;padding:0 20px}
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{margin:0!important;font-family:'Bricolage Grotesque',sans-serif!important;font-size:34px!important;font-weight:800!important;line-height:1.05!important;color:#F2EDE3!important;text-transform:none!important;letter-spacing:0!important}
+
+#root #gi1 .gi-l{margin:0 0 2px;font-size:24px;font-weight:400;line-height:1.25;color:#F2EDE3}
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:50px!important;height:50px;margin:0!important;padding:0 16px!important;border-radius:6px!important;font-family:'Bricolage Grotesque',sans-serif!important;font-weight:800!important;font-size:14px!important;letter-spacing:1px!important;text-transform:uppercase;box-shadow:none!important}
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn.pri{background:rgba(214,181,74,.18)!important;color:#F2CF62!important;border:2px solid #D6B54A!important}
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn.sec{background:rgba(21,17,15,.26)!important;color:#F2EDE3!important;border:2px solid rgba(242,237,227,.88)!important}
+#gi1 .gi-ask{padding:24px 20px 8px;scroll-margin-top:72px}
+#root #gi1 .gi-q{margin:0 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;line-height:1.15;color:#F2EDE3;text-transform:none;letter-spacing:0}
+#root #gi1 .gi-q.gi-qsm{font-size:16px;font-weight:700;color:rgba(242,237,227,.78);margin-bottom:6px}
+#gi1 .gi-rows{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px}
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-gh{margin:18px 0 10px!important;font-family:'Bricolage Grotesque',sans-serif!important;font-size:14px!important;font-weight:700!important;letter-spacing:1px!important;text-transform:uppercase!important;color:#F2CF62!important;line-height:1.3!important}
+#root #gi1 .gi-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;border:2px solid #6A6163;border-radius:6px;background:#1C191A;color:#F2EDE3}
+#root #gi1 .gi-row:hover{border-color:#F2EDE3}
+#gi1 .gi-rt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+#root #gi1 .gi-rh{font-size:19px;font-weight:800;line-height:1.2}
+#root #gi1 .gi-rs{font-size:15px;font-weight:400;line-height:1.3;color:rgba(242,237,227,.82)}
+#root #gi1 .gi-soon .gi-rs{color:#F2CF62}
+#gi1 .gi-chev{flex:none;color:#D6B54A}
+#gi1 .gi-you{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:48px;padding:0 4px 0 16px;border-radius:6px;background:#D6B54A;color:#2B2628}
+#root #gi1 .gi-yl{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+#root #gi1 .gi-yv{font-size:18px;font-weight:800;flex:1}
+#root #gi1 .gi-chg{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:#2B2628}
+#root #gi1 .gi-you .gi-chg:focus-visible{outline:2px solid #2B2628;outline-offset:-4px}
+#root #gi1 .gi-pf{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.3;color:#F2CF62}
+#gi1 .gi-links{display:flex;flex-direction:column;padding:16px 20px 0}
 #root #gi1 .gi-lk{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:#D6B54A}
-@media (min-width:600px){#gi1 .gi-hero{height:360px}#gi1 .gi-cards{padding:32px}#root #gi1 .gi-crumb{padding:0 32px}#gi1 .gi-hx{padding:48px 32px 32px}#gi1 .gi-links{padding:0 32px}}
+@media (max-width:399px){#root #gi1 .gi-yl{display:none}}
+@media (min-width:768px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-gh{font-size:15px!important}}
+@media (min-width:1200px){#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-gh{font-size:16px!important}}
+@media (min-width:600px){#gi1 .gi-hero{height:380px}#gi1 .gi-ask{padding:32px 32px 8px}#gi1 .gi-hx{padding:48px 32px 32px}#gi1 .gi-links{padding:0 32px}}
 @media (min-width:1200px){
-  #root #gi1 .gi-crumb{padding:0 56px;font-size:16px}
   #gi1 .gi-hero{height:420px}
   #gi1 .gi-hx{padding:48px 56px 56px}
   #root #gi1 .gi-h1{font-size:64px}
   #root #gi1 .gi-line{font-size:24px}
-  #gi1 .gi-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:40px 56px}
-  #gi1 .gi-card{height:480px}
-  #root #gi1 .gi-t{font-size:40px}
-  #root #gi1 .gi-t.gi-tl{font-size:36px}
-  #root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{min-height:56px!important;height:56px;font-size:16px!important}
-  #gi1 .gi-links{padding:0 56px;flex-direction:row;gap:32px}
+  #gi1 .gi-ask{max-width:760px;margin:0 auto;padding:48px 56px 8px}
+  #root #gi1 .gi-q{font-size:32px;margin-bottom:16px}
+  #root #gi1 .gi-rh{font-size:20px}#root #gi1 .gi-rs{font-size:16px}
+  #gi1 .gi-card{height:520px}
+  #root #gi1 .gi-l{font-size:26px}#root #gi1 .gi-pf{font-size:17px}
+  #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .gi-t{font-size:40px!important}
+  #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #gi1 .pk-cta.gi-btn{min-height:56px!important;height:56px;font-size:16px!important}
+  #gi1 .gi-links{max-width:760px;margin:0 auto;padding:16px 56px 0;flex-direction:row;flex-wrap:wrap;gap:0 32px}
 }
 </style>
 <script id="pk-gi1-data">
-window.__pkGetInvolved = {"_edit":"Get involved door (route getinv, address #/get-involved), build 1, Nov 24 2026, design_other_pages. Spec: photo-catalog/design_specs/get_involved_card_draft3.md. Site Build: move this object into data.json as getInvolved; gi.js reads data.json first and this copy only as a fallback. WORDS: Copy Review's door line (copy_review-103) is in; the four card lines are EMPTY until row design_other_pages-10 is answered (empty line = card shows label, title, button). state closed|open: when Work trade or Vendors opens in spring, edit that card here (label, button, line, to).","hero":{"im":"i/getinvolved/getinvolved-hero.jpg","alt":"A timber structure glowing at night in the Market, people gathered around it","h1":"Be part of the farm","line":"Work a shift, build something, or partner with us.","pos":"50% 85%"},"cards":[{"id":"worktrade","state":"closed","label":"Closed until spring","title":"Work trade","line":"","button":"Tell me when it opens","to":"page:volunteer","im":"i/getinvolved/worktrade.jpg","alt":"A safety-crew volunteer at the farm","pos":"50% 0%"},{"id":"vendors","state":"closed","label":"Closed until spring","title":"Vendors","line":"","button":"Tell me when it opens","to":"story:44005","im":"i/getinvolved/vendors.jpg","alt":"A Market vendor with a customer","pos":"50% 0%"},{"id":"build","state":"open","label":"For organizations","title":"Build with us","line":"","button":"Start a project","to":"route:build","im":"i/getinvolved/build.jpg","alt":"Timber poles of the Paddock structure","pos":"55% 30%"},{"id":"partner","state":"open","label":"For businesses","title":"Partner with us","line":"","button":"Learn more","to":"route:partners","im":"i/getinvolved/partner.jpg","alt":"A partner's stall at the Market","pos":"50% 0%"}],"links":[{"t":"Questions? Write to us","to":"page:contact-pickathon"},{"t":"Live near the farm? Neighbors.","to":"page:neighbors"}]};
+window.__pkGetInvolved = {"_edit":"Get involved door, build 2 (Dec 6 2026, design_other_pages). Question first, like Plan (design_trip_info-29); Creative Neighborhoods first (Zale, Dec 3 22:00). Spec: photo-catalog/design_specs/get_involved_card_draft4.md. WORDS ARE WORKING LINES until Copy Review answers row design_other_pages-10. picks: one row per answer; state closed|open; when Work trade or Vendors opens in spring, edit that pick here (state, label, line, button, to). to: route:<name> | hash:<#/...> | page:<slug> | story:<id>. Deep link: #/get-involved?want=<pick id>.","hero":{"im":"i/getinvolved/crew.jpg","alt":"Volunteers in hard hats raising a timber tower for the Paddock stage","h1":"Built by the people who come","line":"Every stage is raised by volunteers and builders, then given away to schools, nonprofits and towns.","pos":"50% 8%"},"q":"What do you want to do?","you":"You picked","change":"Change","picks":[{"id":"built","state":"open","title":"Get something built","sub":"A stage or gathering place, for your group","label":"Creative Neighborhoods","line":"It debuts at Pickathon, then goes to work for you.","proof":"Architects design it. Thousands use it first.","button":"Start a project","to":"hash:#/build?door=need","im":"i/getinvolved/built.jpg","alt":"The Paddock's timber towers lit purple behind a band at night","pos":"50% 55%","group":"cn"},{"id":"help","state":"open","title":"Help build it","sub":"Design, build, give materials, join a crew","label":"Creative Neighborhoods","line":"Tell us what you do, and we'll match you to a build.","proof":"Pickathon builds have won AIA awards.","button":"Count me in","to":"hash:#/build?door=part","im":"i/getinvolved/help.jpg","alt":"Three build-crew volunteers in safety vests smiling at the Paddock build","pos":"50% 22%","group":"cn"},{"id":"back","state":"open","title":"Back a build","sub":"Sponsor a neighborhood or give","label":"Creative Neighborhoods","line":"Sponsor a neighborhood, or give to Creative Neighborhoods.","proof":"Creative Neighborhoods is Pickathon's nonprofit, a 501(c)(3).","button":"Sponsor or give","to":"hash:#/build?door=part","im":"i/getinvolved/back.jpg","alt":"A 2026 timber structure of curved wooden slats in late sun","pos":"36% 50%","group":"cn"},{"id":"work","state":"closed","title":"Work a shift","sub":"Work trade: work the festival, earn your pass","label":"Opens in spring","line":"Work the festival and earn your pass.","proof":"","button":"Tell me when it opens","to":"page:volunteer","im":"i/getinvolved/worktrade.jpg","alt":"A safety-crew volunteer at the farm","pos":"50% 0%","group":"soon"},{"id":"sell","state":"closed","title":"Sell at the farm","sub":"Vendors: food, drink and makers","label":"Opens in spring","line":"Food, drink and makers for the Market and the neighborhoods.","proof":"","button":"Tell me when it opens","to":"url:https://pickathon.com/subscribe/","im":"i/getinvolved/vendors.jpg","alt":"A Market vendor with a customer","pos":"50% 0%","group":"soon"}],"links":[{"t":"See where the builds went","to":"hash:#/built/"},{"t":"Live near the farm? Neighbors.","to":"page:neighbors"},{"t":"Questions? Write to us","to":"page:contact-pickathon"}],"groups":[{"id":"cn","t":"Creative Neighborhoods"},{"id":"soon","t":"Opens in spring"}]};
 </script>
 <script id="pk-gi1">
-/* pk-gi1: the Get involved door, build 1 (Nov 24 2026). Route 'getinv', address #/get-involved.
-   Source: tools/getinvolved_r1/gi.js, spliced into index.html by tools/getinvolved_r1/build.py (<script id="pk-gi1">, <style id="pk-gi1-css">).
-   Draws into <div id="gi1" data-pk-own>. Words, photos and card state come from data.json getInvolved; until Site Build moves it there,
-   build.py embeds tools/getinvolved_r1/getinvolved.json as window.__pkGetInvolved. */
+/* pk-gi1: the Get involved door, build 2 (Dec 6 2026). Route 'getinv', address #/get-involved (deep link #/get-involved?want=<pick id>).
+   Question first, like Plan: "What do you want to do?" -> the list folds to "You picked · Change" and one answer card shows (photo, one line,
+   one proof line, one button). Creative Neighborhoods' three ways lead; Work trade and Vendors say when they open (never disabled, never "Apply").
+   Source: tools/getinvolved_r1/gi.js, spliced into index.html by tools/getinvolved_r1/build.py. Data: data.json getInvolved, else the embedded
+   window.__pkGetInvolved (tools/getinvolved_r1/getinvolved.json). Draws into <div id="gi1" data-pk-own>. */
 (function () {
   'use strict';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function app() { return window.comp || window.__pkApp || null; }
   function site() { var a = app(); return (a && a.state) || window.__pkSt || {}; }
+  var CHEV = '<svg class="gi-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var want = '';
+  function pickOf(S, id) { return (S.picks || []).filter(function (p) { return p.id === id; })[0] || null; }
   function html(S) {
-    var H = S.hero || {}, o = '';
-    o += '<button type="button" class="gi-crumb gi-go" data-gi-go="route:info">‹ Info · Get involved</button>';
+    var H = S.hero || {}, P = want ? pickOf(S, want) : null, o = '';
     o += '<section class="gi-hero"><img src="' + esc(H.im) + '" alt="' + esc(H.alt) + '" style="object-position:' + esc(H.pos || '50% 50%') + '" fetchpriority="high" decoding="async">' +
       '<div class="gi-hx"><h1 class="gi-h1">' + esc(H.h1) + '</h1>' + (H.line ? '<p class="gi-line">' + esc(H.line) + '</p>' : '') + '</div></section>';
-    o += '<ul class="gi-cards">' + (S.cards || []).map(function (c, i) {
-      return '<li class="gi-card"><img src="' + esc(c.im) + '" alt="' + esc(c.alt) + '" style="object-position:' + esc(c.pos || '50% 50%') + '"' + (i > 1 ? ' loading="lazy"' : '') + ' decoding="async">' +
-        '<div class="gi-tx"><span class="gi-lab">' + esc(c.label) + '</span><h2 class="gi-t' + (String(c.title).length > 22 ? ' gi-tl' : '') + '">' + esc(c.title) + '</h2>' +
-        (c.line ? '<p class="gi-l">' + esc(c.line) + '</p>' : '') +
-        '<button type="button" class="pk-cta ' + (c.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(c.to) + '">' + esc(c.button) + '</button></div></li>';
-    }).join('') + '</ul>';
+    o += '<section class="gi-ask" aria-labelledby="gi-q">';
+    if (!P) {
+      var row = function (p) {
+        return '<li><button type="button" class="gi-go gi-row' + (p.state === 'closed' ? ' gi-soon' : '') + '" data-gi-want="' + esc(p.id) + '">' +
+          '<span class="gi-rt"><span class="gi-rh">' + esc(p.title) + '</span><span class="gi-rs">' + esc(p.sub) + '</span></span>' + CHEV + '</button></li>';
+      };
+      o += '<h2 class="gi-q" id="gi-q">' + esc(S.q) + '</h2>';
+      (S.groups || [{ id: '', t: '' }]).forEach(function (g, gi) {
+        var L = (S.picks || []).filter(function (p) { return !g.id || p.group === g.id; }); if (!L.length) return;
+        o += (g.t ? '<h3 class="gi-gh" id="gi-g' + gi + '">' + esc(g.t) + '</h3>' : '') + '<ul class="gi-rows"' + (g.t ? ' aria-labelledby="gi-g' + gi + '"' : '') + '>' + L.map(row).join('') + '</ul>';
+      });
+    } else {
+      o += '<h2 class="gi-q gi-qsm" id="gi-q">' + esc(S.q) + '</h2>' +
+        '<div class="gi-you"><span class="gi-yl" aria-hidden="false">' + esc(S.you || 'You picked') + '</span><span class="gi-yv">' + esc(P.title) + '</span>' +
+        '<button type="button" class="gi-go gi-chg" data-gi-want="">' + esc(S.change || 'Change') + '</button></div>' +
+        '<article class="gi-card" aria-labelledby="gi-at"><img src="' + esc(P.im) + '" alt="' + esc(P.alt) + '" style="object-position:' + esc(P.pos || '50% 50%') + '" decoding="async">' +
+        '<div class="gi-tx"><span class="gi-lab">' + esc(P.label) + '</span><h3 class="gi-t" id="gi-at" tabindex="-1">' + esc(P.title) + '</h3>' +
+        (P.line ? '<p class="gi-l">' + esc(P.line) + '</p>' : '') + (P.proof ? '<p class="gi-pf">' + esc(P.proof) + '</p>' : '') +
+        '<button type="button" class="pk-cta ' + (P.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(P.to) + '">' + esc(P.button) + '</button></div></article>';
+    }
+    o += '</section>';
     o += '<div class="gi-links">' + (S.links || []).map(function (l) { return '<button type="button" class="gi-lk gi-go" data-gi-go="' + esc(l.to) + '">' + esc(l.t) + '</button>'; }).join('') + '</div>';
     return o;
   }
   function go(to) {
-    var a = app(); if (!a) return; var c = to.indexOf(':'), k = to.slice(0, c), v = to.slice(c + 1);
-    if (k === 'route') { if (v === 'info') { var st0 = site().stack || [], pv = st0[st0.length - 2]; if (pv && pv.r === 'info' && !pv.step) a.back(); else a.reset('info'); } else a.go(v); return; }
+    var a = app(), c = to.indexOf(':'), k = to.slice(0, c), v = to.slice(c + 1);
+    if (k === 'hash') { window.location.hash = v; return; }
+    if (!a) return;
+    if (k === 'route') { a.go(v); return; }
     if (k === 'page') { a.go('page', { p: v }); return; }
     if (k === 'story') { a.go('story', { s: +v }); return; }
     if (k === 'url') { window.open(v, '_blank', 'noopener'); return; }
   }
   function data() { return (site().data || {}).getInvolved || window.__pkGetInvolved || null; }
-  var root = null, lastKey = '';
+  var root = null, lastKey = '', lastHash = '';
+  function fromHash(S) {
+    var h = String(window.location.hash || ''); if (h === lastHash) return; lastHash = h;
+    var m = h.match(/^#\/get-involved\?(?:.*&)?want=([a-z]+)/); want = m && pickOf(S, m[1]) ? m[1] : '';
+  }
+  function draw(focusCard) {
+    var S = data(); if (!root || !S) return;
+    root.innerHTML = html(S); lastKey = JSON.stringify(S).length + '|' + want;
+    if (focusCard) {
+      var t = root.querySelector(want ? '#gi-at' : '.gi-row'), box = root.querySelector('.gi-ask');
+      if (box && box.scrollIntoView) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (t) setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }, 60);
+    }
+  }
   function sync() {
-    var el = document.getElementById('gi1'); if (!el) { root = null; return; }
+    var el = document.getElementById('gi1'); if (!el) { root = null; lastHash = ''; return; }
     var S = data(); if (!S) return;
-    var k = JSON.stringify(S).length + '|' + ((S.hero || {}).h1 || '');
-    if (el !== root || !el.firstChild || k !== lastKey) { root = el; lastKey = k; el.innerHTML = html(S); }
+    fromHash(S);
+    var k = JSON.stringify(S).length + '|' + want;
+    if (el !== root || !el.firstChild || k !== lastKey) { root = el; draw(false); }
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-gi-go]') : null; if (!b || !root || !root.contains(b)) return;
+    if (!root || !e.target.closest) return;
+    var w = e.target.closest('[data-gi-want]');
+    if (w && root.contains(w)) { e.preventDefault(); want = w.getAttribute('data-gi-want'); draw(true); return; }
+    var b = e.target.closest('[data-gi-go]'); if (!b || !root.contains(b)) return;
     e.preventDefault(); go(b.getAttribute('data-gi-go'));
   });
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); try { sync(); } catch (e) { if (window.console) console.error('pk-gi1', e); } return r; };
+  window.addEventListener('hashchange', function () { try { sync(); } catch (e) {} });
   function boot(n) { var a = app(); if (!a || !a.state || !a.state.data) { if (n < 200) setTimeout(function () { boot(n + 1); }, 50); return; } try { sync(); } catch (e) {} }
   boot(0);
-  window.__pkGi1 = { refresh: function () { lastKey = ''; sync(); } };
+  window.__pkGi1 = { refresh: function () { lastKey = ''; sync(); }, pick: function (id) { want = id || ''; draw(true); } };
 })();
 </script>
 <style id="pk-brw-css">
