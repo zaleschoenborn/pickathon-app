@@ -862,14 +862,15 @@
     ['Shows', 'Pickathon Presents, all year.', 'route:presents'],
     ['About', 'Where Pickathon came from, and who builds it.', 'route:aboutus']
   ];
+  function hdrBuild() { try { var n = document.querySelector('#root nav[aria-label="Main"]'); return !!(n && n.offsetParent && /Build with us/i.test(n.textContent)); } catch (e) { return false; } }   // the desktop header carries it (design_studio-127): no second card
   function moreHTML() {
     var u = site().user;
     return '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">More</h2><button type="button" class="pl-x" data-close aria-label="Close">' + ic('x') + '</button></div>' +
       '<form class="pl-search pl-search-ph" role="search" id="pl-more-f"><label class="pl-search-l">' + ic('search', 'pl-ic-sm') + '<span class="pl-vh">Search Pickathon</span><input type="search" name="q" placeholder="What do you need?" enterkeyhint="search" autocomplete="off"></label></form>' +
       /* Dec 3 22:00 (Zale, two pickers; design_other_pages-19): "Build with us" is a big photo card at the top of More, above the rows.
          Creative Neighborhoods is the funnel; the label is for first-timers, the page leads with the name. Line = the Build page's headline with Copy Review's "Many" (re design_trip_info #39). */
-      '<button type="button" class="pl-mbuild" data-go="route:build"><img src="i/bcard-cherryhill.jpg" alt="Cherry Hill lit pink and blue at night, people walking under its tall timber ring" loading="lazy" decoding="async">' +
-        '<span class="pl-mb-c"><span class="pl-mb-k">Creative Neighborhoods</span><span class="pl-mb-t">Build with us <span aria-hidden="true">→</span></span><span class="pl-mb-x">Many of our stages don’t get torn down. They get given away.</span></span></button>' +
+      (hdrBuild() ? '' : '<button type="button" class="pl-mbuild" data-go="route:build"><img src="i/bcard-cherryhill.jpg" alt="Cherry Hill lit pink and blue at night, people walking under its tall timber ring" loading="lazy" decoding="async">' +
+        '<span class="pl-mb-c"><span class="pl-mb-k">Creative Neighborhoods</span><span class="pl-mb-t">Build with us <span aria-hidden="true">→</span></span><span class="pl-mb-x">Many of our stages don’t get torn down. They get given away.</span></span></button>') +
       '<nav class="pl-mlist" aria-label="More">' + ROWS.map(function (r) {
         return '<button type="button" data-go="' + r[2] + '"><span class="pl-ml-t">' + r[0] + '</span><span class="pl-ml-x">' + esc(r[1]) + '</span></button>';
       }).join('') + '</nav>' +
