@@ -1475,6 +1475,7 @@
     try {
       var t = totals(S), G = groups(S), has = G.length > 0 || t.lines.some(function (l) { return l.id !== 'tent'; });
       var n = G.reduce(function (a, g) { return a + (g.adult || 0) + (g.teen || 0) + (g.kid || 0); }, 0) || (has ? 1 : 0);
+      if (has && window.__pkTk7 && window.__pkTk7.on() && window.__pkTk7.count) n = window.__pkTk7.count() || n;   /* Dec 6 (visitor panel): the badge counts what the order bar counts */
       var brw = document.documentElement.classList.contains('pk-brw');
       var nav = document.querySelector('#root nav[aria-label="App"]'), tab = nav && nav.querySelector('button'), dot = tab && tab.querySelector('.tk-tabn');
       if (has && tab && !brw) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.style.position = 'relative'; tab.appendChild(dot); } if (dot.textContent !== String(n)) dot.textContent = String(n); tab.setAttribute('aria-label', 'Tickets, your order has ' + plural(n, 'ticket')); }
