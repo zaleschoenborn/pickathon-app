@@ -314,3 +314,4 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-fam{margin:14px 0;padding:12px 14px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.14)}
 #tk7 .t7-fam p{margin:0;font-size:15px;line-height:1.45;color:#D9D3C7}#tk7 .t7-fam p+p{margin-top:8px}#tk7 .t7-fam b{color:#F2EDE3}
 #tk7 .t7-dd+.t7-note,#tk7 .t7-dd+.t7-alert{margin-top:14px}
+#tk7 .t7-prog>b{display:none}

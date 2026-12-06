@@ -9596,6 +9596,7 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-fam{margin:14px 0;padding:12px 14px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.14)}
 #tk7 .t7-fam p{margin:0;font-size:15px;line-height:1.45;color:#D9D3C7}#tk7 .t7-fam p+p{margin-top:8px}#tk7 .t7-fam b{color:#F2EDE3}
 #tk7 .t7-dd+.t7-note,#tk7 .t7-dd+.t7-alert{margin-top:14px}
+#tk7 .t7-prog>b{display:none}
 
 </style>
 <script id="pk-tk2">
@@ -11386,7 +11387,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     var shBody = '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. Round trip, unlimited rides.</p>' + facts(['One pass per rider over 12', 'Your camp gear rides on the bus with you']) + '<div class="t7-cnt"><span>Riders</span><b class="num">' + riders + '</b></div>';
     var g = r.go;
     return hero(false, '', day ? 'Day tickets · you come and go each day' : 'The front gate is at the Farmhouse', 'How are you getting there?') + '<div class="t7-q">' +
-      acc('drive', g === 'drive' || veh, 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : pPrice ? money(pPrice) + ' a car' : 'from ' + money(Math.min.apply(null, ['wpark', 'pthu', 'pfri', 'psat', 'psun'].map(unit).filter(Boolean))) + ' a car', driveBody) +
+      acc('drive', g === 'drive' || veh, 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : pPrice ? money(pPrice) + ' a car' : money(Math.min.apply(null, ['pthu', 'pfri', 'psat', 'psun'].map(unit).filter(Boolean))) + ' a day · ' + money(unit('wpark')) + ' weekend', driveBody) +
       (veh ? '<p class="t7-note">Your vehicle camping site means you drive in and park at camp.</p>' : acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', sold('shuttle') ? 'Shuttle passes are sold out. Drive, bike or get dropped off.' : 'From the airport, a train or a hotel. No car needed' + (r.kid ? '. Kids 12 and under ride free' : ''), money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
       acc('bike', g === 'bike', 'Bike', 'About 11 miles on the Springwater Corridor', 'Free', '<p class="t7-why">A free Bicycle Pass holds your spot in a secure, monitored corral at the front.</p>') +
       acc('drop', g === 'drop', 'Drop-off or rideshare', 'At the Farmhouse entrance', 'Free', '<p class="t7-why">Tell your driver to follow the “Pickathon Drop-Off” signs to the Farmhouse.</p>') +
