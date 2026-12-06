@@ -1335,7 +1335,7 @@
     return out.sort(function (a, b) { return mag(b.a) - mag(a.a); });
   }
   function tileName(n) { n = String(n || ''); if (n.length <= 24) return n; var c = n.indexOf(': '); if (c > 3) return n.slice(0, c); var h = n.search(/ (hosted|presented) by /i); return h > 3 ? n.slice(0, h) : n; }   /* Dec 5 (user test): a long listing name shows the part before its colon on a tile; the line under it says the rest */
-  function tixFoot() { return '<div class="pkpl-tixf"><p><b>Pickathon \u00b7 Aug 5\u20138, 2027</b><span>Tent camping comes with every 3-day and 4-day pass</span></p><button type="button" class="pk-cta pri" data-pk="tix" data-go="tickets">Get tickets</button></div>'; }   /* Dec 5 (Zale, marketing review): every guide and place ends with one plain next step */
+  function tixFoot() { return '<div class="pkpl-tixf"><p><b>Pickathon \u00b7 Aug 5\u20138, 2027</b><span>Tent camping comes with every 3\u2011day and 4\u2011day pass</span></p><button type="button" class="pk-cta pri" data-pk="tix" data-go="tickets">Get tickets</button></div>'; }   /* Dec 5 (Zale, marketing review): every guide and place ends with one plain next step */
   var VPK = {};
   window.pkVidImgBad = function (im) {   /* Dec 5 (design panel): no webp thumbnail -> the jpg, marked so the sitewide photo swap leaves it; still nothing -> drop the tile */
     var id = im.getAttribute('data-yt');
