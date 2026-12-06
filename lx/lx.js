@@ -120,8 +120,8 @@ function pkPick(box, opt) {
     if (opt.flat) {   // Dec 4 (Zale: the series sheet was empty): one list of plain choices, one at a time, and the count says what it counts
       var top0 = box.querySelector('.pk-top'); if (top0) top0.innerHTML = '';
       h += '<p class="pk-h">' + e(opt.q || 'What kind?') + '</p><div class="pk-g">';
-      h += '<button type="button" class="pk-t pk-w' + (!tlu ? ' on' : '') + '" data-fl="">' + e(box.getAttribute('data-all') || 'Everything') + '</button>';
-      G.forEach(function (x) { h += '<button type="button" class="pk-t' + (x.id === tlu ? ' on' : '') + '" data-fl="' + e(x.id) + '">' + e(x.label) + '</button>'; });
+      h += '<button type="button" class="pk-t pk-w' + (!tlu ? ' on' : '') + '" data-fl="" aria-pressed="' + !tlu + '">' + e(box.getAttribute('data-all') || 'Everything') + '</button>';
+      G.forEach(function (x) { h += '<button type="button" class="pk-t' + (x.id === tlu ? ' on' : '') + '" data-fl="' + e(x.id) + '" aria-pressed="' + (x.id === tlu) + '">' + e(x.label) + '</button>'; });
       h += '</div>'; body.innerHTML = h;
       var nf = opt.count(tlu, []); go.textContent = 'Show ' + nf + (nf === 1 ? ' ' + (opt.one || 'item') : ' ' + (opt.many || 'items')); go.disabled = !nf;
       var cf = box.querySelector('.pk-clear'); if (cf) cf.hidden = true; return;
@@ -171,9 +171,9 @@ function pkPick(box, opt) {
     tlu = lu || (opt.flat ? '' : (G[0] && G[0].id) || ''); tpicks = picks.slice();
     sh.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
     pin.style.bottom = bot + 'px'; pin.style.maxHeight = (innerHeight - top - bot - 8) + 'px';
-    draw();
+    draw(); pin.setAttribute('aria-modal', 'true'); try { var f = body.querySelector('.pk-t.on') || body.querySelector('button') || pin.querySelector('.pk-x'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
   }
-  function shut() { sh.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  function shut() { sh.hidden = true; btn.setAttribute('aria-expanded', 'false'); try { btn.focus({ preventScroll: true }); } catch (e) {} }
   function commit(l, p) {
     lu = l; picks = p.slice(); word.textContent = label(lu, picks);
     box.classList.toggle('set', !!(lu && !one) || picks.length > 0); opt.apply(lu, picks); shut();
