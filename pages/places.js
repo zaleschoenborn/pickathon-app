@@ -1426,7 +1426,7 @@ function pkPick(box, opt) {
     if (id && !im.__r) { im.__r = 1; var u = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; im.__pvs = u; im.setAttribute('src', u); return; }
     var w = im.closest('.pkpl-vw'); if (w) w.remove();
   };
-  var VDROP = { '5QAwB6BnWmA': 1, 'vjine6_px8w': 1, '8pHW1XNb8bg': 1, '-0UlRDMDjxM': 1, 'Wuq8tf5CBeg': 1, 'jr_Tqq6uncQ': 1, 'hfg38OerAkM': 1, 'I5OcCwrXvaE': 1, 'Q5MZE9rDm6Q': 1, 'vm862212422': 1, 'vm754382912': 1 };   /* Zale, Dec 5 23:24: raw-titled Vimeo uploads (GA-20 2023, Rosali 2022) out until Video Catalog clears them */   /* Dec 5 design panel: frames too dark, soft, cut off or off the subject for a place row (until Video Catalog tags wide frames) */
+  var VDROP = { '5QAwB6BnWmA': 1, 'vjine6_px8w': 1, '8pHW1XNb8bg': 1, '-0UlRDMDjxM': 1, 'Wuq8tf5CBeg': 1, 'jr_Tqq6uncQ': 1, 'hfg38OerAkM': 1, 'I5OcCwrXvaE': 1, 'Q5MZE9rDm6Q': 1 };   /* Zale, Dec 5 23:35: raw-titled clips stay unless the video ledger marks them to pull */   /* Dec 5 design panel: frames too dark, soft, cut off or off the subject for a place row (until Video Catalog tags wide frames) */
   function vidU(v) { return v.vm ? 'https://vimeo.com/' + v.vm + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + v.id; }
   function vids(k, XE) {   /* "Watch at <place>": five as a playlist, then a door to all of them */
     var P = vidPool(k, XE || 'Music'); if (!P.L.length) return '';
