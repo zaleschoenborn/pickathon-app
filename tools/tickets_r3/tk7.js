@@ -136,7 +136,7 @@
   function prevStep(s) { var i = STEPS.indexOf(s) - 1, r = rec(); var p = STEPS[i]; if (p === 'stay' && !camps(r)) p = 'who'; return p; }
   function bar(nextLabel, ok, nextTo) {
     var n = count(), o = ord(), i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : '';
-    return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '">← Back</button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
+    return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '">← Back</button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (U.door === 'trip' ? 'TRIP ESTIMATE' : n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
       (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (U.undo ? '<div class="t7-hint">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></div>' : ok ? '' : '<div class="t7-hint">' + ({ go: 'Pick how you’ll get there', days: 'Tap your days to continue' }[U.step] || 'Pick one to continue') + '</div>') + '</div>';
   }
   function days() {
@@ -249,8 +249,8 @@
   }
   function planStep() {
     var r = rec(), o = ord(), lines = lineObjs(), w = K().when ? K().when() : 'sale';
-    var cta = w === 'sale' ? 'Checkout' : 'Save my order';
-    return hero(false, IMG.plan, 'Ready to buy', 'Your plan') + '<div class="t7-q"><p class="t7-saved"><i aria-hidden="true">✓</i>Saved to your plan in Plan your trip.</p>' +
+    var cta = U.door === 'trip' && w === 'sale' ? 'Buy these tickets' : w === 'sale' ? 'Checkout' : 'Save my order';
+    return hero(false, IMG.plan, U.door === 'trip' ? 'Your trip, priced out' : 'Ready to buy', 'Your plan') + '<div class="t7-q"><p class="t7-saved"><i aria-hidden="true">✓</i>Saved to your plan in Plan your trip.</p>' +
       '<div class="t7-obox">' + lines.map(function (l) { return '<div class="t7-ol"><span>' + esc(l.n) + (l.q > 1 ? ' ×' + l.q : '') + '</span><span>' + (l.amt ? money(l.amt) : 'Free') + '</span></div>'; }).join('') +
       '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div><button type="button" class="t7-btn t7-pri" style="width:100%;margin-top:12px" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + cta + ' →</button>' +
       '<button type="button" class="t7-link" data-a="cart" style="text-align:center;width:100%">Change your order</button><p class="t7-fine">All sales final. Send a pass to a friend any time from My Pickathon.</p></div>' +
@@ -268,13 +268,13 @@
   }
   function rail() {
     var r = rec(), i = STEPS.indexOf(U.step);
-    return '<nav class="t7-rail" aria-label="Ticket steps"><div class="eb">GET TICKETS</div><ol>' + STEPS.map(function (s, k) {
+    return '<nav class="t7-rail" aria-label="Ticket steps"><div class="eb">' + (U.door === 'trip' ? 'PLAN YOUR TRIP' : 'GET TICKETS') + '</div><ol>' + STEPS.map(function (s, k) {
       var c = k < i ? 'done' : k === i ? 'now' : ''; return '<li class="' + c + '"' + (k === i ? ' aria-current="step"' : '') + '><b>' + (k + 1) + '. ' + NAMES[s] + '</b>' + (k < i ? '<small>' + esc(ans(s, r)) + '</small><button type="button" data-a="goto" data-id="' + s + '">Change</button>' : '') + '</li>';
     }).join('') + '</ol></nav>';
   }
   function side() {
     var o = ord(), n = count(), w = K().when ? K().when() : 'sale';
-    return '<aside class="t7-side" aria-label="Your order"><h2>Your order</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + ('<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
+    return '<aside class="t7-side" aria-label="Your order"><h2>' + (U.door === 'trip' ? 'Your estimate' : 'Your order') + '</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + ('<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout') : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
   }
   function prog() { var i = STEPS.indexOf(U.step), r = rec(), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ Home</button>') + '<div class="t7-seg">' + STEPS.map(function (s, k) { var skip = s === 'stay' && !camps(r); return k < i && !skip ? '<button type="button" class="on" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i></button>' : '<span class="' + (k <= i ? 'on' : '') + '"><i></i></span>'; }).join('') + '</div><b>STEP ' + (i + 1) + ' OF ' + STEPS.length + '</b></div>'; }
 
@@ -346,13 +346,13 @@
   }
   function cartSheet() {
     var o = ord(), w = K().when ? K().when() : 'sale';
-    openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="in"><h2 style="margin-top:12px">Your order</h2>' + (U.undo ? '<p class="t7-undo">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></p>' : '') + '</div><div class="body"><div class="in">' + (count() ? linesHTML(true) : '<p>Nothing yet. Tap your days to start.</p>') +
-      '</div></div><div class="foot"><div class="ttl"><span>Total, fee included</span><b>' + o.totalS + '</b></div><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Done</button><button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button></div></div>', true);
+    openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="in"><h2 style="margin-top:12px">' + (U.door === 'trip' ? 'Your estimate' : 'Your order') + '</h2>' + (U.undo ? '<p class="t7-undo">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></p>' : '') + '</div><div class="body"><div class="in">' + (count() ? linesHTML(true) : '<p>Nothing yet. Tap your days to start.</p>') +
+      '</div></div><div class="foot"><div class="ttl"><span>Total, fee included</span><b>' + o.totalS + '</b></div><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Done</button><button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout') : 'Save my order') + ' →</button></div></div>', true);
   }
 
   /* ---------- draw, navigation ---------- */
   var root = null;
-  function go(s, noPush) { if (s === 'stay') s = 'go'; if (STEPS.indexOf(s) < 0) return; U.step = s; if (s !== 'days') U.seen = true; keep(); if (!noPush) try { history.pushState({ tk7: s }, '', location.href); } catch (e) {} draw(); try { if (root && root.classList.contains('t7-layer')) root.scrollTop = 0; else window.scrollTo(0, 0); } catch (e) {} }
+  function go(s, noPush) { if (s === 'stay') s = 'go'; if (STEPS.indexOf(s) < 0) return; U.step = s; if (s !== 'days') U.seen = true; keep(); if (!noPush) try { history.pushState({ tk7: s }, '', addr(s)); } catch (e) {} draw(); try { if (root && root.classList.contains('t7-layer')) root.scrollTop = 0; else window.scrollTo(0, 0); } catch (e) {} }
   window.addEventListener('popstate', function (e) { if (!root) return; if (e.state && e.state.tk7) { closeSheet(); go(e.state.tk7, true); } else if (root.classList.contains('t7-layer')) exit(); });
   function stepHTML() { if (U.step === 'stay') U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
@@ -414,28 +414,38 @@
     document.documentElement.classList.add('tk7-on');
     var el = document.getElementById('tk7');
     if (!el) { el = document.createElement('div'); el.id = 'tk7'; el.setAttribute('data-pk-own', '1'); t2.parentNode.insertBefore(el, t2); el.addEventListener('click', onClick); }
-    if (el !== root) {
+    var want = fromAddr(); U.door = tripAddr() ? 'trip' : (want ? '' : U.door);
+    if (want && want !== 'days' && !rec().pass && !count()) want = 'days';   /* nothing picked yet: start at the days */
+    if (el !== root || (want && want !== U.step)) {
       root = el;
-      if (window.__pkTixKeep && rec().pass) { U.step = 'who'; U.seen = true; U.on = onFromRec(rec()); keep(); }   /* Home's day picker hands over: start at Who */
-      try { history.replaceState({ tk7: U.step }, '', location.href); } catch (e) {}
-      draw();
+      if (want) U.step = want; else if (window.__pkTixKeep && rec().pass) U.step = 'who';
+      if (U.step !== 'days') U.seen = true; if (!U.on) U.on = onFromRec(rec()); keep();
+      try { history.replaceState({ tk7: U.step }, '', addr(U.step)); } catch (e) {}
+      draw(); try { window.scrollTo(0, 0); } catch (e) {}
     }
   }
   var r0 = window.__render;
   if (typeof r0 === 'function') window.__render = function () { var out = r0.apply(this, arguments); try { mount(); } catch (err) { if (window.console) console.error('tk7', err); } return out; };
   /* Home's day picker (and any other door into pk-tk2's step sheet) hands the steps to this flow, as a full-screen layer over the page */
+  /* Dec 5 (Zale): the steps are real pages. #/tickets/<step> is the address; ?trip=1 is the Plan your trip door (estimate, then "Buy these tickets"). */
+  var S2U = { days: 'days', who: 'who', go: 'travel', extras: 'extras', plan: 'plan' }, U2S = { days: 'days', passes: 'days', who: 'who', travel: 'go', camping: 'go', parking: 'go', extras: 'extras', meals: 'extras', addons: 'extras', plan: 'plan', order: 'plan' };
+  function fromAddr() { var m = /^#\/?tickets\/([a-z-]+)/.exec(location.hash || ''); return m ? U2S[m[1]] || '' : ''; }
+  function tripAddr() { return /[?&]trip=1/.test(location.hash || ''); }
+  function addr(s) { return '#/tickets/' + (S2U[s] || 'days') + (U.door === 'trip' ? '?trip=1' : ''); }
   function take(step, add) {
     if (off() || !K()) return false;
     var s = { days: 'days', who: 'who', travel: 'go', order: 'plan' }[step] || 'who';
     if (add) { U.on = {}; U.pat = false; s = 'days'; } else U.on = onFromRec(rec());
     U.seen = true; U.open = {}; keep();
+    U.step = s; keep();
+    try { location.hash = addr(s); return true; } catch (e) {}
     var el = document.getElementById('tk7');
     if (!el) { el = document.createElement('div'); el.id = 'tk7'; el.className = 't7-layer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Get tickets'); document.body.appendChild(el); el.addEventListener('click', onClick); }
     root = el; document.documentElement.classList.add('t7-lock');
     try { history.pushState({ tk7: s }, '', location.href); } catch (e) {}
     U.step = s; keep(); draw(); el.scrollTop = 0; return true;
   }
-  function exit() { closeSheet(); if (root && root.classList.contains('t7-layer')) { root.remove(); root = null; document.documentElement.classList.remove('t7-lock'); try { if (window.__pkTk2) window.__pkTk2.refresh(); } catch (e) {} } }
+  function exit() { closeSheet(); if (root && !root.classList.contains('t7-layer')) { try { location.hash = '#/'; } catch (e) {} return; } if (root && root.classList.contains('t7-layer')) { root.remove(); root = null; document.documentElement.classList.remove('t7-lock'); try { if (window.__pkTk2) window.__pkTk2.refresh(); } catch (e) {} } }
   window.__pkTk7 = { mount: mount, go: go, draw: draw, take: take, exit: exit, state: function () { return U; } };
   setTimeout(function () { try { mount(); } catch (e) {} }, 0);
 })();

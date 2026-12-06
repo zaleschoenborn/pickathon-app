@@ -292,3 +292,4 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-hint .t7-glink{min-height:44px;font-size:15px}
 #tk7 .t7-rail li button{min-height:44px!important;min-width:64px}
 .t7-sheet .t7-undo{font-size:15px;margin:4px 0 0;color:#d6cfc4}.t7-sheet .t7-glink{font:800 15px 'Bricolage Grotesque';color:#F2CF62;min-height:44px;background:none;border:0;padding:0}
+#tk7 .t7-ah h3,#tk7 .t7-xrow h3{text-transform:none!important;letter-spacing:normal!important;font-family:"Bricolage Grotesque",sans-serif!important}
