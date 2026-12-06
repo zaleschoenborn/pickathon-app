@@ -9558,6 +9558,13 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-pri[data-a="next"]:not(:disabled),#tk7 .t7-pri[data-a="checkout"]:not(:disabled),#tk7 .t7-pri[data-a="padd"]:not(:disabled),#tk7 .t7-pri[data-a="pchoose"]:not(:disabled),.t7-sheet .t7-pri[data-a="next"]:not(:disabled),.t7-sheet .t7-pri[data-a="checkout"]:not(:disabled),.t7-sheet .t7-pri[data-a="padd"]:not(:disabled),.t7-sheet .t7-pri[data-a="pchoose"]:not(:disabled){background:#D6B54A;border-color:#D6B54A;color:#221e1f}
 #tk7 .t7-pri[data-a="next"]:not(:disabled):hover,#tk7 .t7-pri[data-a="checkout"]:not(:disabled):hover,#tk7 .t7-pri[data-a="padd"]:not(:disabled):hover,#tk7 .t7-pri[data-a="pchoose"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="next"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="checkout"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="padd"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="pchoose"]:not(:disabled):hover{background:#F2CF62;border-color:#F2CF62}
 .t7-sheet .nw{white-space:nowrap}
+/* Dec 5 review fixes: 14px floor, 44px targets, the 4-day nudge is a button */
+#tk7 .t7-nudge{display:block;width:100%;text-align:left;font:500 15px 'Bricolage Grotesque';color:var(--c);cursor:pointer}
+#tk7 .t7-nudge u{color:var(--g2);font-weight:800;white-space:nowrap}
+#tk7 .t7-mlink{min-height:44px}
+#tk7 .t7-card small,#tk7 .t7-lns h4,.t7-sheet .t7-lns h4,#tk7 .t7-ord small,#tk7 .t7-ord .k{font-size:14px!important}
+#tk7 .t7-rail a,#tk7 .t7-rail button{min-height:44px}
+#tk7 .t7-hint .t7-glink{min-height:44px;font-size:15px}
 
 </style>
 <script id="pk-tk2">
@@ -11118,9 +11125,9 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     stay: 'i/xc/campwild.webp', go: 'farmmap/h/farmhouse0.webp', extras: 'i/xc/kidsmusic.webp', plan: 'farmmap/h/willowcamp0.webp',
     tent: 'farmmap/h/lushcamp0.webp', willow: 'farmmap/h/willowcamp0.webp', south: 'farmmap/h/southcamp2.webp', welcome: 'farmmap/h/welcomelot0.webp', farmhouse: 'farmmap/h/farmhouse0.webp', curation: 'i/xc/dinner.webp' };
   var K = function () { return window.__pkTk2; };
-  var U = { step: 'days', open: {}, on: null, pat: false, seen: false, g: [] };
+  var U = { step: 'days', open: {}, on: null, pat: false, seen: false, g: [], gn: 0 };
   try { var u0 = JSON.parse(sessionStorage.getItem(SS) || 'null'); if (u0) U = Object.assign(U, u0); } catch (e) {}
-  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g })); } catch (e) {} }
+  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g, gn: U.gn })); } catch (e) {} }
   function off() { try { return localStorage.getItem(OFF) === 'off'; } catch (e) { return false; } }
   function esc(s) { return K().esc(s); }
   function money(n) { var s = K().money(n); return /\.\d$/.test(s) ? s + '0' : s; }
@@ -11150,16 +11157,16 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     return [{ pass: p.k, adult: a, teen: t, kid: k, wed: p.k === 'p4' && !!(g.on || {}).w }];
   }
   function groupPasses() { return (U.g || []).reduce(function (acc, g) { return acc.concat(gPasses(g)); }, []); }
-  function mainMore(r) { var m = r.more || [], n = groupPasses().length; return n && m.length >= n ? m.slice(0, m.length - n) : m; }
-  function writeGroups() { var r = rec(); keep(); set({ more: mainMore(r).concat(groupPasses()) }); }
+  function mainMore(r) { var m = r.more || [], n = U.gn || 0; return n && m.length >= n ? m.slice(0, m.length - n) : m; }
+  function writeGroups() { var r = rec(), main = mainMore(r), gp = groupPasses(); U.gn = gp.length; keep(); set({ more: main.concat(gp) }); }
   function plan() { if (!U.on) U.on = onFromRec(rec()); return K().guidePlan(U.on, U.pat); }
   function kindOf(r) { return r.pass === 'p4' || r.pass === 'p3' ? 'wk' : r.pass === 'pat' ? 'pat' : r.pass === 'd2' || r.pass === 'd1' ? 'day' : ''; }
   function camps(r) { var k = kindOf(r); return k === 'wk' || k === 'pat' || (r.more || []).some(function (g) { return /^(p3|p4|pat)$/.test(g.pass); }); }
   function applyDays() {
     var p = plan(), r = rec(); if (!p || !p.k) return false;
     var o = { adult: Math.max(1, r.adult || 1), teen: r.teen || 0, kid: r.kid || 0, more: [] };
-    if (p.k === 'days') { var ds = p.days.slice(), last = ds.pop(); o.more = ds.map(function (d) { return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 }; }).concat(groupPasses()); o.pass = 'd1'; o.day = last; o.wed = false; }
-    else { o.pass = p.k; o.day = null; o.wed = p.k === 'p4' && !!U.on.w; o.more = groupPasses(); }
+    if (p.k === 'days') { var ds = p.days.slice(), last = ds.pop(); var gp0 = groupPasses(); U.gn = gp0.length; keep(); o.more = ds.map(function (d) { return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 }; }).concat(gp0); o.pass = 'd1'; o.day = last; o.wed = false; }
+    else { o.pass = p.k; o.day = null; o.wed = p.k === 'p4' && !!U.on.w; var gp1 = groupPasses(); U.gn = gp1.length; keep(); o.more = gp1; }
     if (!(o.pass === 'p4' || o.pass === 'p3' || o.pass === 'pat') && /^(wcar|scar|wvan|svan|wrv|srv)$/.test(r.sleep)) o.sleep = 'tent';
     K().set(o); return true;
   }
@@ -11182,8 +11189,8 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function more(key, label) { return '<button type="button" class="t7-more" data-a="panel" data-id="' + key + '">More about ' + label + ' →</button>'; }
 
   /* ---------- order lines, editable ---------- */
-  var PASSID = /^(p4|p3|d2|dthu|dfri|dsat|dsun)$/, VEHID = /^(wcar|scar|wvan|svan|wrv|srv)$/, PARKID = /^(wpark|opark|pthu|pfri|psat|psun|dpark)$/;
-  function groupOf(l) { return PASSID.test(l.id) || /^(teen|child|patron|early)$/.test(l.id) ? 'Passes' : VEHID.test(l.id) || /p$/.test(l.id) ? 'Camping' : PARKID.test(l.id) || l.id === 'shuttle' || l.id === 'bike' ? 'Getting there' : 'Extras'; }
+  var PWRID = /^(w|s)(car|van|rv)p$/, PASSID = /^(p4|p3|d2|dthu|dfri|dsat|dsun)$/, VEHID = /^(wcar|scar|wvan|svan|wrv|srv)$/, PARKID = /^(wpark|opark|pthu|pfri|psat|psun|dpark)$/;
+  function groupOf(l) { return PASSID.test(l.id) || /^(teen|child|patron|early)$/.test(l.id) ? 'Passes' : VEHID.test(l.id) || PWRID.test(l.id) ? 'Camping' : PARKID.test(l.id) || l.id === 'shuttle' || l.id === 'bike' ? 'Getting there' : 'Extras'; }
   function lineCtl(l, r) {
     if (PASSID.test(l.id) && (r.pass === l.id || (r.pass === 'd1' && r.day === l.id))) return st('n:adult', r.adult, 1, 12, l.n);
     if (l.id === 'patron') return st('n:adult', r.adult, 1, 12, l.n);
@@ -11209,9 +11216,16 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function count() { return lineObjs().reduce(function (a, l) { return a + (l.q || 1); }, 0); }
   function removeLine(id) {
     var r = rec(), o = {};
-    if (PASSID.test(id) || id === 'patron') { K().clear(); U.on = {}; U.pat = false; go('days'); return; }
+    if (PASSID.test(id) || id === 'patron') {
+      var all = [{ pass: r.pass, day: r.day, adult: r.adult, teen: r.teen, kid: r.kid, wed: r.wed }].concat(r.more || []);
+      var hit = function (g) { return id === 'patron' ? g.pass === 'pat' : g.pass === id || (g.pass === 'd1' && g.day === id); };
+      var left = all.filter(function (g) { return g.pass && !hit(g); });
+      U.undo = JSON.stringify(r); U.g = []; U.gn = 0; U.on = null; U.pat = false; keep();
+      if (!left.length) { K().clear(); K().set({ sleep: r.sleep, go: r.go, x: r.x, car: r.car }); go('days'); return; }
+      var f = left[0]; set({ pass: f.pass, day: f.day || null, adult: f.adult, teen: f.teen || 0, kid: f.kid || 0, wed: !!f.wed, more: left.slice(1) }); return;
+    }
     if (id === 'teen') o.teen = 0; else if (id === 'child') o.kid = 0; else if (id === 'early') { o.wed = false; if (U.on) delete U.on.w; }
-    else if (VEHID.test(id) || /p$/.test(id)) { if (/p$/.test(id) && !VEHID.test(id)) o.pwr = false; else o.sleep = 'tent'; }
+    else if (VEHID.test(id) || PWRID.test(id)) { if (PWRID.test(id)) o.pwr = false; else o.sleep = 'tent'; }
     else if (PARKID.test(id) || id === 'shuttle' || id === 'bike') o.go = 'later';
     else { var x = Object.assign({}, r.x || {}); delete x[id]; o.x = x; }
     set(o);
@@ -11223,7 +11237,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function bar(nextLabel, ok, nextTo) {
     var n = count(), o = ord(), i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : '';
     return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '">← Back</button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
-      (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (ok ? '' : '<div class="t7-hint">Pick one to continue</div>') + '</div>';
+      (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (U.undo ? '<div class="t7-hint">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></div>' : ok ? '' : '<div class="t7-hint">' + ({ go: 'Pick how you’ll get there', days: 'Tap your days to continue' }[U.step] || 'Pick one to continue') + '</div>') + '</div>';
   }
   function days() {
     var r = rec(), p = plan(), on = U.on, o = ord();
@@ -11247,11 +11261,11 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     var rows = pat ? row(IMG.who, 'People', 'Any age · <em>' + money(each) + '</em> each', 'adult', r.adult, 1)
       : day ? row(IMG.who, '13 and up', 'Day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
       : row(IMG.who, 'Adults', '18 and up · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.teen, 'Teens', '13 to 17 · <em>' + money(unit('teen')) + '</em> each, half price', 'teen', r.teen, 0) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0);
-    var people = [r.adult + (pat ? ' ' + (r.adult === 1 ? 'person' : 'people') : day ? ' 13 and up' : (r.adult === 1 ? ' adult' : ' adults')), !pat && !day && r.teen ? r.teen + (r.teen === 1 ? ' teen' : ' teens') : '', !pat && r.kid ? r.kid + (r.kid === 1 ? ' kid' : ' kids') : ''].filter(Boolean).join(', ');
-    var nudge = day && unit('p4') > each ? '<div class="t7-nudge">Make it all 4 days for <b>' + money(unit('p4') - each) + ' more</b> each: tent camping is included and teens go half price.</div>' : '';
-    return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' && r.more && r.more.length ? 'day tickets' : 'the ' + passName(r)) + '.</p>' + rows +
+    var people = [r.adult + (pat ? ' ' + (r.adult === 1 ? 'person' : 'people') : day ? (r.adult === 1 ? ' person' : ' people') + ' 13 and up' : (r.adult === 1 ? ' adult' : ' adults')), !pat && !day && r.teen ? r.teen + (r.teen === 1 ? ' teen' : ' teens') : '', !pat && r.kid ? r.kid + (r.kid === 1 ? ' kid' : ' kids') : ''].filter(Boolean).join(', ');
+    var nudge = day && unit('p4') > each ? '<button type="button" class="t7-nudge" data-a="go4">Make it all 4 days for <b>' + money(unit('p4') - each) + ' more</b> each: tent camping is included and teens go half price. <u>Switch to 4 days</u></button>' : '';
+    return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' ? 'day tickets' : 'the ' + passName(r)) + '.</p>' + rows +
       '<p class="t7-note">At least one adult. Teens and kids check in with an adult.</p>' + nudge +
-      '<p class="t7-sum">Your group: <span>' + people + ' · ' + ord().totalS + '</span></p>' +
+      '<p class="t7-sum">Your group: <span>' + people + ((U.g || []).length ? ', plus ' + (U.g || []).reduce(function (a, g) { return a + (g.adult || 1) + (g.teen || 0) + (g.kid || 0); }, 0) + ' on other days' : '') + ' · ' + ord().totalS + '</span></p>' +
       (pat ? '' : splitUI()) + '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
   }
   function splitUI() {
@@ -11294,17 +11308,17 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     var r = rec(), veh = VEHID.test(r.sleep), day = kindOf(r) === 'day', riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0);
     var parks = K().parkIds ? K().parkIds() : ['wpark'], pPrice = parks.reduce(function (a, id) { return a + unit(id); }, 0);
     var driveBody = veh ? '<p class="t7-why">Your car parks at your ' + (campOf(r.sleep) === 'willow' ? 'Willow' : 'South') + ' Camp site, so it needs no parking pass.</p>' + facts(['Pack everything before you park: once you’re in, you stay until Monday'])
-      : '<p class="t7-why">Park at the Welcome Lot, then ride the free shuttle or walk the trail to the gate.</p>' + facts([day ? 'One pass per car, per day' : 'One pass per car, good all weekend', 'The free shuttle runs until about 2 am']) +
+      : '<p class="t7-why">Park at the Welcome Lot, then ride the free shuttle or walk the trail to the gate.</p>' + facts([day ? (r.pass === 'd2' ? 'One pass per car, good Saturday and Sunday' : 'One pass per car, per day') : 'One pass per car, good all weekend', 'The free shuttle runs until about 2 am']) +
         '<div class="t7-cnt"><span>Cars</span>' + st('n:car', r.car, 1, 12, 'Cars') + '</div><div class="t7-cnt"><span>Oversized vehicle</span><button type="button" class="t7-chip' + (r.big ? ' on' : '') + '" style="flex:none;padding:0 14px" data-a="big">' + (r.big ? 'Yes' : 'No') + '</button></div>';
     var shBody = '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. Round trip, unlimited rides.</p>' + facts(['One pass per rider over 12', 'Your camp gear rides on the bus with you']) + '<div class="t7-cnt"><span>Riders</span><b class="num">' + riders + '</b></div>';
     var g = r.go;
     return hero(false, '', day ? 'Day tickets · you come and go each day' : 'Everyone arrives at the Farmhouse', 'How are you getting there?') + '<div class="t7-q">' +
-      acc('drive', g === 'drive', 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : money(pPrice) + ' a car', driveBody) +
-      acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', 'From the airport, a train or a hotel. No car needed', money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
-      acc('bike', g === 'bike', 'Bike', 'About 11 miles on the Springwater Corridor', 'Free', '<p class="t7-why">Ride in and lock up at the free, secure bike parking. Bikes have their own gear drop.</p>') +
+      acc('drive', g === 'drive' || veh, 'Drive', veh ? 'Your car parks at camp' : 'Park at the Welcome Lot', veh ? 'Included' : money(pPrice) + ' a car', driveBody) +
+      (veh ? '<p class="t7-note">Your vehicle camping site means you drive in and park at camp.</p>' : acc('shuttle', g === 'shuttle', 'MAX + Pickathon Shuttle', 'From the airport, a train or a hotel. No car needed', money(unit('shuttle')) + ' a rider', shBody, sold('shuttle')) +
+      acc('bike', g === 'bike', 'Bike', 'About 11 miles on the Springwater Corridor', 'Free', '<p class="t7-why">A free Bicycle Pass holds your spot in a secure, monitored corral at the front.</p>') +
       acc('drop', g === 'drop', 'Drop-off or rideshare', 'At the Farmhouse entrance', 'Free', '<p class="t7-why">Tell your driver to follow the “Pickathon Drop-Off” signs to the Farmhouse.</p>') +
-      acc('later', g === 'later' && U.open.go === 'later', 'Not sure yet', 'Decide later. Your plan will remind you.', '', '') +
-      (camps(r) ? stay() : '') + '</div>' + bar('Next: extras', !!g && (g !== 'later' || U.open.go === 'later' || veh));
+      acc('later', g === 'later' && U.open.go === 'later', 'Not sure yet', 'Decide later. Your plan will remind you.', '', '')) +
+      (camps(r) ? stay() : '<h2 class="t7-h">Where will you sleep?</h2><p class="t7-note">Camping comes with 3-Day and 4-Day passes. Day tickets are for coming in each day. <button type="button" class="t7-glink" data-a="goto" data-id="days">Change your days</button></p>') + '</div>' + bar('Next: extras', !!g && (g !== 'later' || U.open.go === 'later' || veh));
   }
   var MEALS = [['cfri', 'Friday dinner', 'Aug 6'], ['csatb', 'Saturday brunch', 'Aug 7'], ['csath', 'Saturday happy hour', 'Aug 7'], ['csatd', 'Saturday dinner', 'Aug 7'], ['csunb', 'Sunday brunch', 'Aug 8']];
   function xrow(id, t, sub) { var r = rec(), q = (r.x || {})[id] || 0, so = sold(id); return '<div class="t7-cnt"><span><b>' + t + '</b>' + (sub ? ' <span class="nw">· ' + sub + '</span>' : '') + '</span>' + (so ? '<span class="t7-tag">SOLD OUT</span>' : st('x:' + id, q, 0, 12, t)) + '</div>'; }
@@ -11360,7 +11374,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   }
   function side() {
     var o = ord(), n = count(), w = K().when ? K().when() : 'sale';
-    return '<aside class="t7-side" aria-label="Your order"><h2>Your order</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + (U.step === 'plan' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
+    return '<aside class="t7-side" aria-label="Your order"><h2>Your order</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + ('<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
   }
   function prog() { var i = STEPS.indexOf(U.step), r = rec(), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ Home</button>') + '<div class="t7-seg">' + STEPS.map(function (s, k) { var skip = s === 'stay' && !camps(r); return k < i && !skip ? '<button type="button" class="on" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i></button>' : '<span class="' + (k <= i ? 'on' : '') + '"><i></i></span>'; }).join('') + '</div><b>STEP ' + (i + 1) + ' OF ' + STEPS.length + '</b></div>'; }
 
@@ -11421,7 +11435,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
       (o.map ? '<div class="sec" id="t7smap"><h3>Where you’ll be</h3><div class="map"><img src="' + o.map + '" alt="Map: ' + esc(o.t) + '"><small>' + o.mapnote + '</small></div></div>' : '') + '</div>';
     var foot;
     if (o.veh) {
-      var ids = VEH[o.veh], curId = ids.indexOf(r.sleep) >= 0 ? r.sleep : ids.filter(function (i) { return !sold(i); })[0], have = ids.indexOf(r.sleep) >= 0;
+      var ids = VEH[o.veh], curId = U.pveh && ids.indexOf(U.pveh) >= 0 ? U.pveh : ids.indexOf(r.sleep) >= 0 ? r.sleep : ids.filter(function (i) { return !sold(i); })[0], have = r.sleep === curId;
       foot = '<div class="foot"><div class="lab">Pick your vehicle</div><div class="t7-chips">' + ids.map(function (id, i) { var so = sold(id); return '<button type="button" class="t7-chip' + (id === curId ? ' on' : '') + '" data-a="pveh" data-id="' + id + '"' + (so ? ' disabled' : '') + '>' + VN[i] + '<span class="num">' + (so ? 'Sold out' : money(unit(id))) + '</span></button>'; }).join('') + '</div>' +
         (have ? '<div class="have">In your order: ' + r.sites + ' ' + VN[ids.indexOf(r.sleep)].toLowerCase() + ' site' + (r.sites > 1 ? 's' : '') + '</div>' : '') +
         '<div class="two">' + st('psites', U.psites || (have ? r.sites : 1), 1, 6, 'Sites') + '<button type="button" class="t7-btn t7-pri" data-a="padd" data-id="' + curId + '">' + (have ? 'Update' : 'Add') + ' · ' + money(unit(curId) * (U.psites || (have ? r.sites : 1))) + '</button></div></div>';
@@ -11443,7 +11457,7 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function stepHTML() { if (U.step === 'stay') U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
     if (!root || !K()) return;
-    if ((U.g || []).length) { var gp = groupPasses(), mm = rec().more || []; if (gp.length && mm.length < gp.length) { U.g = []; keep(); } }
+    if (U.gn && (rec().more || []).length < U.gn) { U.g = []; U.gn = 0; keep(); }
     var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><button type="button" class="t7-home" data-a="exit" aria-label="Back to Pickathon. Your order is kept."><img src="logo27-gold.png" alt="" class="t7-logo"></button><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
     root.innerHTML = top + '<div class="t7-page">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
     if (sheetEl && U.cart) cartSheet();
@@ -11451,8 +11465,8 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('[data-a]') : null; if (!b) return;
     var a = b.getAttribute('data-a'), id = b.getAttribute('data-id'), r = rec();
-    if (a === 'day') { U.on = U.on || {}; if (U.on[id]) delete U.on[id]; else U.on[id] = 1; if (U.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { U.on[d] = 1; }); keep(); if (plan() && plan().k) applyDays(); draw(); return; }
-    if (a === 'pat') { U.pat = !U.pat; U.on = U.pat ? { w: 1, dthu: 1, dfri: 1, dsat: 1, dsun: 1 } : {}; keep(); if (U.pat) applyDays(); draw(); return; }
+    if (a === 'day') { U.on = U.on || {}; if (U.on[id]) { delete U.on[id]; if (id !== 'w') delete U.on.w; } else U.on[id] = 1; if (U.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { U.on[d] = 1; }); keep(); if (plan() && plan().k) applyDays(); draw(); return; }
+    if (a === 'pat') { U.pat = !U.pat; U.on = U.pat ? { w: 1, dthu: 1, dfri: 1, dsat: 1, dsun: 1 } : {}; keep(); if (U.pat) applyDays(); else if (r.pass === 'pat') K().set({ pass: null, wed: false }); draw(); return; }
     if (a === 'acc') {
       var was = U.open[U.step] === id; U.open[U.step] = was ? '' : id; keep();
       if (!was && (id === 'tent' || id === 'none')) { set({ sleep: id }); return; }
@@ -11463,13 +11477,16 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     if (a === 'exit') { exit(); return; }
     if (a === 'resume') { U.seen = true; go('plan'); return; }
     if (a === 'restart') { K().clear(); U.on = {}; U.pat = false; U.g = []; U.seen = true; keep(); draw(); return; }
+    if (a === 'undo') { try { var uo = JSON.parse(U.undo); U.undo = null; K().clear(); K().set(uo); U.on = null; keep(); draw(); if (U.cart) cartSheet(); } catch (err) {} return; }
+    if (U.undo && a !== 'cart' && a !== 'close') { U.undo = null; }
+    if (a === 'go4') { U.on = { dthu: 1, dfri: 1, dsat: 1, dsun: 1 }; U.pat = false; keep(); applyDays(); draw(); return; }
     if (a === 'split') { U.g = (U.g || []).length ? [] : [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); return; }
     if (a === 'gadd') { U.g = (U.g || []).concat([{ on: {}, adult: 1, teen: 0, kid: 0 }]).slice(0, 3); keep(); draw(); return; }
     if (a === 'gdel') { U.g.splice(+b.getAttribute('data-i'), 1); writeGroups(); return; }
     if (a === 'gday') { var gi = U.g[+b.getAttribute('data-i')]; if (gi) { gi.on = gi.on || {}; if (gi.on[id]) delete gi.on[id]; else gi.on[id] = 1; if (gi.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { gi.on[d] = 1; }); writeGroups(); } return; }
     var gm = /^gn:(\w+)$/.exec(a); if (gm) { var gg = U.g[+b.getAttribute('data-i')]; if (gg) { gg[gm[1]] = Math.max(gm[1] === 'adult' ? 1 : 0, Math.min(12, (gg[gm[1]] || 0) + (+b.getAttribute('data-d')))); writeGroups(); } return; }
     if (a === 'addgroup') { if (K().addPass) { try { K().addPass(); } catch (err) {} } U.on = {}; U.pat = false; go('days'); return; }
-    if (a === 'sleep') { set({ sleep: id }); return; }
+    if (a === 'sleep') { set(VEHID.test(id) && id !== r.sleep ? { sleep: id, sites: 1 } : { sleep: id }); return; }
     if (a === 'sleepnone') { set({ sleep: 'none' }); go(nextStep('stay')); return; }
     if (a === 'pwr') { set({ pwr: !r.pwr }); return; }
     if (a === 'big') { set({ big: !r.big }); return; }
@@ -11477,11 +11494,11 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
     if (a === 'close') { U.cart = false; U.psites = 0; closeSheet(); return; }
     if (a === 'checkout') { closeSheet(); K().proceed(); return; }
     if (a === 'rm') { removeLine(id); if (U.cart) cartSheet(); return; }
-    if (a === 'panel') { U.psites = 0; panel(id); return; }
+    if (a === 'panel') { U.psites = 0; U.pveh = null; panel(id); return; }
     if (a === 'jump') { var t = sheetEl && sheetEl.querySelector('#t7' + id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    if (a === 'pveh') { sheetEl.querySelectorAll('[data-a="pveh"]').forEach(function (c) { c.classList.toggle('on', c === b); }); var add = sheetEl.querySelector('[data-a="padd"]'); if (add) { add.setAttribute('data-id', id); add.textContent = (r.sleep === id ? 'Update' : 'Add') + ' · ' + money(unit(id) * (U.psites || 1)); } return; }
+    if (a === 'pveh') { U.pveh = id; sheetEl.querySelectorAll('[data-a="pveh"]').forEach(function (c) { c.classList.toggle('on', c === b); }); var add = sheetEl.querySelector('[data-a="padd"]'); if (add) { add.setAttribute('data-id', id); add.textContent = (r.sleep === id ? 'Update' : 'Add') + ' · ' + money(unit(id) * (U.psites || 1)); } return; }
     if (a === 'psites') { var cur = U.psites || 1; U.psites = Math.max(1, Math.min(6, cur + (+b.getAttribute('data-d')))); panel(U.pkey); return; }
-    if (a === 'padd') { set({ sleep: id, sites: U.psites || r.sites || 1 }); U.open.go = campOf(id); keep(); U.psites = 0; closeSheet(); draw(); return; }
+    if (a === 'padd') { set({ sleep: id, sites: U.psites || (r.sleep === id ? r.sites : 1) }); U.open.go = campOf(id); keep(); U.psites = 0; closeSheet(); draw(); return; }
     if (a === 'trip') { e.preventDefault(); var hr = b.getAttribute('href'); closeSheet(); exit(); setTimeout(function () { location.hash = hr; }, 0); return; }
     if (a === 'pchoose') { closeSheet(); if (id === 'tent' || id === 'none') { U.open.go = id; keep(); set({ sleep: id }); } else if (/^(drive|shuttle|bike|drop)$/.test(id)) { U.open.go = id; keep(); set({ go: id }); } return; }
     var m = /^(n|x):(\w+)$/.exec(a);

@@ -283,3 +283,10 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-pri[data-a="next"]:not(:disabled),#tk7 .t7-pri[data-a="checkout"]:not(:disabled),#tk7 .t7-pri[data-a="padd"]:not(:disabled),#tk7 .t7-pri[data-a="pchoose"]:not(:disabled),.t7-sheet .t7-pri[data-a="next"]:not(:disabled),.t7-sheet .t7-pri[data-a="checkout"]:not(:disabled),.t7-sheet .t7-pri[data-a="padd"]:not(:disabled),.t7-sheet .t7-pri[data-a="pchoose"]:not(:disabled){background:#D6B54A;border-color:#D6B54A;color:#221e1f}
 #tk7 .t7-pri[data-a="next"]:not(:disabled):hover,#tk7 .t7-pri[data-a="checkout"]:not(:disabled):hover,#tk7 .t7-pri[data-a="padd"]:not(:disabled):hover,#tk7 .t7-pri[data-a="pchoose"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="next"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="checkout"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="padd"]:not(:disabled):hover,.t7-sheet .t7-pri[data-a="pchoose"]:not(:disabled):hover{background:#F2CF62;border-color:#F2CF62}
 .t7-sheet .nw{white-space:nowrap}
+/* Dec 5 review fixes: 14px floor, 44px targets, the 4-day nudge is a button */
+#tk7 .t7-nudge{display:block;width:100%;text-align:left;font:500 15px 'Bricolage Grotesque';color:var(--c);cursor:pointer}
+#tk7 .t7-nudge u{color:var(--g2);font-weight:800;white-space:nowrap}
+#tk7 .t7-mlink{min-height:44px}
+#tk7 .t7-card small,#tk7 .t7-lns h4,.t7-sheet .t7-lns h4,#tk7 .t7-ord small,#tk7 .t7-ord .k{font-size:14px!important}
+#tk7 .t7-rail a,#tk7 .t7-rail button{min-height:44px}
+#tk7 .t7-hint .t7-glink{min-height:44px;font-size:15px}
