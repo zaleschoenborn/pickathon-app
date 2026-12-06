@@ -308,7 +308,7 @@
   var scrim = null, opener = null, inerted = [];
   var shPushed = false;   /* Nov 29: browser Back (and the phone's back swipe) closes an open ticket sheet instead of leaving the page */
   function closeSheet(keepFocus, fromPop, keepHist) {
-    if (!scrim) return; scrim.remove(); scrim = null; document.documentElement.classList.remove('tk-lock');
+    if (!scrim) return; scrim.remove(); scrim = null; document.documentElement.classList.remove('tk-lock', 'tk-gs');
     if (shPushed && !fromPop && !keepHist) { shPushed = false; try { var hs = history.state || {}; if (hs.tks) { if (keepFocus) { var h2 = Object.assign({}, hs); delete h2.tks; history.replaceState(h2, '', window.location.href); } else history.back(); } } catch (e) {} } else if (fromPop) shPushed = false;   /* X or Escape steps Back; a close made by the flow (next sheet, checkout) only clears the mark, so it never races Checkout's own entry */
     inerted.forEach(function (e) { e.removeAttribute('inert'); }); inerted = [];
     if (!keepFocus && opener && opener.focus && document.contains(opener)) { try { opener.focus(); } catch (e) {} }
@@ -1423,7 +1423,7 @@
     if (add) { var cg = cleanG(S); GS.keep = (S.more || []).slice(); if (gok(cg)) GS.keep.push(cg); GS.keep = GS.keep.slice(0, 5); GS.adult = 1; GS.teen = 0; GS.kid = 0; }   /* Nov 16: a second pass tile adds a pass type to the same order */ GS.step = step || 'days'; gSeen();
     if (pre && !gApply()) { GS = null; return; }
     if (window.__pkTk7 && window.__pkTk7.take && window.__pkTk7.take(step, !!add)) { GS = null; return; }   /* Dec 4 (Zale): the six-step flow (pk-tk7) takes the steps when it is on */
-    var sh = sheet('', 'Pick your days', { modal: true }); sh.classList.add('tk-gscrim'); gDraw(true);
+    var sh = sheet('', 'Pick your days', { modal: true }); sh.classList.add('tk-gscrim'); document.documentElement.classList.add('tk-gs'); gDraw(true);
     sh.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-g]') : null; if (!b || b.disabled) return;
       var a = b.getAttribute('data-g'), d = b.getAttribute('data-d'), v = b.getAttribute('data-v'), k = b.getAttribute('data-k');
@@ -1475,7 +1475,8 @@
     try {
       var t = totals(S), G = groups(S), has = G.length > 0 || t.lines.some(function (l) { return l.id !== 'tent'; });
       var n = G.reduce(function (a, g) { return a + (g.adult || 0) + (g.teen || 0) + (g.kid || 0); }, 0) || (has ? 1 : 0);
-      if (has && window.__pkTk7 && window.__pkTk7.on() && window.__pkTk7.count) n = window.__pkTk7.count() || n;   /* Dec 6 (visitor panel): the badge counts what the order bar counts */
+      if (has && window.__pkTk7 && window.__pkTk7.on() && window.__pkTk7.count) n = window.__pkTk7.count() || n;
+      var de0 = document.documentElement, tb0 = document.querySelector('#tk2 #tk-bar'); de0.classList.toggle('tk-barup', !!(tb0 && !tb0.hidden)); de0.classList.toggle('tk-co', !!document.getElementById('pk-co'));   /* Dec 6 (design_neighborhoods-171): classes instead of body:has(), which restyled the whole page on every change */   /* Dec 6 (visitor panel): the badge counts what the order bar counts */
       var brw = document.documentElement.classList.contains('pk-brw');
       var nav = document.querySelector('#root nav[aria-label="App"]'), tab = nav && nav.querySelector('button'), dot = tab && tab.querySelector('.tk-tabn');
       if (has && tab && !brw) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.style.position = 'relative'; tab.appendChild(dot); } if (dot.textContent !== String(n)) dot.textContent = String(n); tab.setAttribute('aria-label', 'Tickets, your order has ' + plural(n, 'ticket')); }
