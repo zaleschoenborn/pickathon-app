@@ -16018,6 +16018,15 @@ html body #root#root#root#root#root#root#root .pl2 .pl-ch-t span,html body #root
 html body #root#root#root#root#root#root#root .pl2 .pl-you::before{font-size:10px!important}
 @media (min-width:768px){html body #root#root#root#root#root#root#root .pl2 .pl-ch-t span,html body #root#root#root#root#root#root#root .pl2 .pl-you,html body #root#root#root#root#root#root#root .pl2 .pl-kick,html body #root#root#root#root#root#root#root .pl2 .pl-rail-b,html body #root#root#root#root#root#root#root .pl2 .pl-faddr{font-size:15px!important}}
 @media (min-width:1200px){html body #root#root#root#root#root#root#root .pl2 .pl-ch-t span,html body #root#root#root#root#root#root#root .pl2 .pl-you,html body #root#root#root#root#root#root#root .pl2 .pl-kick,html body #root#root#root#root#root#root#root .pl2 .pl-rail-b,html body #root#root#root#root#root#root#root .pl2 .pl-faddr,html body #root#root#root#root#root#root#root .pl2 .pl-a,html body #root#root#root#root#root#root#root .pl2 .pl-q-b,html body #root#root#root#root#root#root#root .pl2 .pl-wk-c,html body #root#root#root#root#root#root#root .pl2 .pl-ask{font-size:16px!important}}
+/* Dec 6: the "Build with us" photo card at the top of More (Zale Dec 3 22:00, design_other_pages-19) */
+html body .pl2 .pl-mbuild{position:relative;display:flex;align-items:flex-end;width:100%;min-height:200px;margin:0 0 12px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#15110F;text-align:left;cursor:pointer;color:var(--cream)}
+html body .pl2 .pl-mbuild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+html body .pl2 .pl-mbuild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 20%,rgba(21,17,15,.9) 100%)}
+html body .pl2 .pl-mb-c{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;padding:72px 16px 14px}
+html body .pl2 .pl-mb-k{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+html body .pl2 .pl-mb-t{font-size:24px;line-height:1.15;font-weight:800}
+html body .pl2 .pl-mb-x{font-size:15px;line-height:1.35}
+html body .pl2 .pl-mbuild:focus-visible{outline:2px solid var(--cream);outline-offset:2px;box-shadow:0 0 0 4px #15110F}
 </style>
 <script id="pk-plan2">
 /* pk-plan2: Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026).
@@ -16888,6 +16897,10 @@ html body #root#root#root#root#root#root#root .pl2 .pl-you::before{font-size:10p
     var u = site().user;
     return '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">More</h2><button type="button" class="pl-x" data-close aria-label="Close">' + ic('x') + '</button></div>' +
       '<form class="pl-search pl-search-ph" role="search" id="pl-more-f"><label class="pl-search-l">' + ic('search', 'pl-ic-sm') + '<span class="pl-vh">Search Pickathon</span><input type="search" name="q" placeholder="What do you need?" enterkeyhint="search" autocomplete="off"></label></form>' +
+      /* Dec 3 22:00 (Zale, two pickers; design_other_pages-19): "Build with us" is a big photo card at the top of More, above the rows.
+         Creative Neighborhoods is the funnel; the label is for first-timers, the page leads with the name. Line = the Build page's own headline. */
+      '<button type="button" class="pl-mbuild" data-go="route:build"><img src="i/bcard-cherryhill.jpg" alt="Cherry Hill lit pink and blue at night, people walking under its tall timber ring" loading="lazy" decoding="async">' +
+        '<span class="pl-mb-c"><span class="pl-mb-k">Creative Neighborhoods</span><span class="pl-mb-t">Build with us <span aria-hidden="true">→</span></span><span class="pl-mb-x">Our stages don’t get torn down. They get given away.</span></span></button>' +
       '<nav class="pl-mlist" aria-label="More">' + ROWS.map(function (r) {
         return '<button type="button" data-go="' + r[2] + '"><span class="pl-ml-t">' + r[0] + '</span><span class="pl-ml-x">' + esc(r[1]) + '</span></button>';
       }).join('') + '</nav>' +
