@@ -2247,7 +2247,9 @@ for _v in d['videos']:
     _u = _vurl(_v).split('&')[0] if _vurl(_v) else ''
     if _u: _VTH[_u] = _v.get('th') or ''; _VW[_u] = _v.get('v') or 0
 _ser = {}
+_VST = {_q['vid']: _q['status'] for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig'))} if os.path.exists(ROOT + 'ledger/video_status_live.csv') else {}   # Dec 5 (Zale: be discerning): the live Video Ledger status (primary / good / unchecked / not usable)
 for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='utf-8-sig')):
+    if _VST.get(_r['vid']) == 'not usable': continue
     if _r['do_not_use'] == 'Yes' or _r['approved'] == 'no' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
     _sn = _r['series_name']
     if _sn not in _SER_MUSIC and _sn not in _SER_LU: continue
@@ -2293,7 +2295,7 @@ for _sn, _uu in _ser.items():
         if not _o.get('p') and not _o.get('t') and _o['u'] in _VT: _o['t'] = _VT[_o['u']]
 _ARC['series'] = []
 for _sn in _SER_MUSIC + sorted(_SER_LU):
-    _it = [o for o in (_ser.get(_sn) or {}).values() if o.get('n') and o['n'] != 'Unknown' and not _re.fullmatch(r'[0-9A-Z]{12,}', o['n'])]   # Dec 5 panel: hide raw-title and Unknown cards until Video Catalog fixes them
+    _it = [o for o in (_ser.get(_sn) or {}).values() if o.get('n') and o['n'] != 'Unknown' and not _re.fullmatch(r'(?=.*[0-9])[0-9A-Za-z]{12,}', o['n'])]   # Dec 5 panel: hide raw-title and Unknown cards until Video Catalog fixes them
     if not _it: continue
     _it.sort(key=lambda o: (-int(o['y']), -o.get('m', 0), o['n']))
     _ARC['series'].append({'id': 's-' + _re.sub('[^a-z0-9]+', '-', _sn.lower()).strip('-'), 'title': _sn, 'lu': _SER_LU.get(_sn, 'music'), 'items': _it})
