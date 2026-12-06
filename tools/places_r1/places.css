@@ -2406,3 +2406,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Dec 5 (Zale): the place stamps sit above the resting forest tint, so every stamp is solid ink (Galaxy's stamp now rides above its barn, half outside the shape) */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-world > .pkpl-stv{z-index:2}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-world > .pkpl-svg{z-index:1}
+/* Dec 5 (Zale): the guide's three-way switch runs the full content width (the star moved to the header) with three equal buttons */
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gtab{margin-right:16px!important}
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gtab button{flex:1 1 0;min-width:0;white-space:nowrap}
