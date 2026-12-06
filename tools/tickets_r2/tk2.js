@@ -1078,8 +1078,8 @@
     guide(sec === 'camping' || sec === 'parking' ? 'sleep' : sec === 'meals' || sec === 'extras' ? 'order' : 'days');
   }
   var DLRX = /^#\/?tickets\/(camping|parking|meals|extras|addons|passes)\b/, hash0 = window.location.hash || '', deep0 = DLRX.test(hash0);   // the site's router rewrites the address to #/tickets, so the section is read as the page loads
-  function deepLink(h) { var m = DLRX.exec(h || window.location.hash || ''), n = 0; if (!m) return;
-    (function wait() { if (root && root.firstChild && document.getElementById('tk-main')) { setTimeout(function () { jump(m[1]); }, 150); return; } if (++n < 60) setTimeout(wait, 150); })(); }   // the page may still be drawing on a slow phone
+  function deepLink(h) { var m = DLRX.exec(h || window.location.hash || ''), n = 0, t7 = function () { return window.__pkTk7 && window.__pkTk7.on && window.__pkTk7.on(); }; if (!m || t7()) return;   // Dec 5: the new steps own #/tickets/<step>; this only runs when they are switched off
+    (function wait() { if (t7()) return; if (root && root.firstChild && document.getElementById('tk-main')) { setTimeout(function () { if (!t7()) jump(m[1]); }, 150); return; } if (++n < 60) setTimeout(wait, 150); })(); }   // the page may still be drawing on a slow phone
   /* "New to Pickathon?" (Zale, Nov 13): many buyers search straight to Tickets and see nothing else, so the page carries Home's idea in one
      sheet: the ranked Discoveries (the same pool and order as Home's Who's up next), three facts a first-timer buys on, and back to the passes. */
   function shortLine(t) { t = String(t || '').trim(); if (t.length <= 118) return t; var S1 = t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || []; for (var i = 0; i < S1.length; i++) if (S1[i].trim().length <= 118) return S1[i].trim(); return ''; }
@@ -1475,6 +1475,7 @@
     try {
       var t = totals(S), G = groups(S), has = G.length > 0 || t.lines.some(function (l) { return l.id !== 'tent'; });
       var n = G.reduce(function (a, g) { return a + (g.adult || 0) + (g.teen || 0) + (g.kid || 0); }, 0) || (has ? 1 : 0);
+      if (has && window.__pkTk7 && window.__pkTk7.on() && window.__pkTk7.count) n = window.__pkTk7.count() || n;   /* Dec 6 (visitor panel): the badge counts what the order bar counts */
       var brw = document.documentElement.classList.contains('pk-brw');
       var nav = document.querySelector('#root nav[aria-label="App"]'), tab = nav && nav.querySelector('button'), dot = tab && tab.querySelector('.tk-tabn');
       if (has && tab && !brw) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.style.position = 'relative'; tab.appendChild(dot); } if (dot.textContent !== String(n)) dot.textContent = String(n); tab.setAttribute('aria-label', 'Tickets, your order has ' + plural(n, 'ticket')); }
@@ -1533,7 +1534,7 @@
       if (back === 'checkout' && (window.PK_TICKETS || {}).checkoutPreview && window.__pkCheckout && window.__pkCheckout.resume) window.__pkCheckout.resume();   // the preview sheet only comes back for staff
     } catch (e) { booting = false; }
   }
-  window.addEventListener('hashchange', function () { var h0 = window.location.hash || ''; if (/^#\/?tickets\//.test(h0) || /^#tickets\b/.test(h0)) { var a = app(); try { var top = a.state.stack[a.state.stack.length - 1]; if (top.r !== 'tickets' && top.r !== 'home') a.go('tickets'); } catch (e) {} deepLink(h0); } });   /* Nov 29: read the address before the router rewrites it, and never push a second Tickets page (merged page is route home) */
+  window.addEventListener('hashchange', function () { var h0 = window.location.hash || ''; if (window.__pkTk7 && window.__pkTk7.on && window.__pkTk7.on()) return;   /* Dec 5: the new steps route #/tickets/<step> themselves */ if (/^#\/?tickets\//.test(h0) || /^#tickets\b/.test(h0)) { var a = app(); try { var top = a.state.stack[a.state.stack.length - 1]; if (top.r !== 'tickets' && top.r !== 'home') a.go('tickets'); } catch (e) {} deepLink(h0); } });   /* Nov 29: read the address before the router rewrites it, and never push a second Tickets page (merged page is route home) */
   try { sync(); } catch (e) {}
   boot(0);
 })();

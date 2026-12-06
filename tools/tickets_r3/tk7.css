@@ -292,3 +292,26 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 .t7-hint .t7-glink{min-height:44px;font-size:15px}
 #tk7 .t7-rail li button{min-height:44px!important;min-width:64px}
 .t7-sheet .t7-undo{font-size:15px;margin:4px 0 0;color:#d6cfc4}.t7-sheet .t7-glink{font:800 15px 'Bricolage Grotesque';color:#F2CF62;min-height:44px;background:none;border:0;padding:0}
+#tk7 .t7-ah h3,#tk7 .t7-xrow h3{text-transform:none!important;letter-spacing:normal!important;font-family:"Bricolage Grotesque",sans-serif!important}
+/* Dec 5: sold-out day (Ben's wireframe): struck date, red tag, can't be tapped */
+#tk7 .t7-cal.sold{background:#EEEBE4!important;color:#9A958B!important;border-color:#DDD8CE!important;cursor:not-allowed}
+#tk7 .t7-cal.sold .dn{text-decoration:line-through}
+#tk7 .t7-cal .so{color:#A3301F;font-weight:800;letter-spacing:.06em;font-size:10px}
+#tk7 .t7-alert{margin:12px 0;padding:12px 14px;border:1.5px solid rgba(214,181,74,.55);border-left:5px solid #D6B54A;border-radius:6px;background:rgba(214,181,74,.10);color:#F2EDE3}
+#tk7 .t7-alert b{display:block;font-size:15px;color:#F2EDE3}#tk7 .t7-alert p{margin:4px 0 0;font-size:14px;line-height:1.4;color:#D9D3C7!important}
+#tk7 .t7-cal.sold{background:transparent!important;color:#7D786F!important;border-color:#4A4640!important}
+#tk7 .t7-cal .so{color:#E07A5F}
+/* Dec 6: labeled step bar (Ben's wireframe; panel round 3): the bar gets its own row with step names, done steps are links */
+#tk7 .t7-prog{flex-wrap:wrap;row-gap:2px}
+#tk7 .t7-prog .t7-seg{order:3;flex:1 1 100%;gap:6px}
+#tk7 .t7-seg>*{flex-direction:column;align-items:stretch;justify-content:center;gap:6px;min-height:44px;background:none;border:0;color:inherit}
+#tk7 .t7-seg em{font:600 12px/1 'Bricolage Grotesque',sans-serif;font-style:normal;color:var(--mut);text-align:left;white-space:nowrap}
+#tk7 .t7-seg>.now em{color:#F2EDE3;font-weight:800}
+#tk7 .t7-seg>.dn em{text-decoration:underline;text-underline-offset:3px;color:#D9D3C7}
+#tk7 .t7-prog>b{margin-left:auto}
+#tk7 .t7-seg>* i{flex:none!important;height:4px!important;width:100%}#tk7 .t7-seg button:hover i,#tk7 .t7-seg button:focus-visible i{height:6px!important}
+/* Dec 6: tailored note for families on People (Zale: info answers the group you built) */
+#tk7 .t7-fam{margin:14px 0;padding:12px 14px;border-radius:8px;background:rgba(242,237,227,.06);border:1px solid rgba(242,237,227,.14)}
+#tk7 .t7-fam p{margin:0;font-size:15px;line-height:1.45;color:#D9D3C7}#tk7 .t7-fam p+p{margin-top:8px}#tk7 .t7-fam b{color:#F2EDE3}
+#tk7 .t7-dd+.t7-note,#tk7 .t7-dd+.t7-alert{margin-top:14px}
+#tk7 .t7-prog>b{display:none}
