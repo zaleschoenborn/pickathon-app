@@ -496,11 +496,14 @@
   function settle() { M.pins.style.transform = ''; M.el.classList.remove('pkpl-pinch'); placePins(); M.laid = [M.s, M.tx, M.ty]; tiles(); edgeTags(); if (V2) placePins(); }
   function clampTags(host, cr) {   /* Nov 29 (design review, rounds 1-2): every tag stays whole on screen, below the round buttons, clear of the sheet's fade, and never on another tag. Works from drawn boxes, so CSS transforms on edge tags are counted */
     var o = M.el.getBoundingClientRect(), fb = $('.pkpl-fb', M.el), fbB = fb && fb.offsetParent ? fb.getBoundingClientRect().bottom - o.top + 6 : 0, lo = cr.y + cr.h - 34, x0 = cr.x + 8, x1 = cr.x + cr.w - 8, y0 = Math.max(cr.y + 8, fbB), placed = [];
+    var obst = [];   /* Dec 5 (founder review): pointers keep their own lane, never on a stamp or a place name */
+    if (PAL27) { Object.keys(STV).forEach(function (q) { var c = STV[q], rr = 38 * M.s + 2, cx = M.tx + c[0] * M.s, cy = M.ty + c[1] * M.s; obst.push({ l: cx - rr, t: cy - rr, w: 2 * rr, h: 2 * rr }); });
+      $$('.pkpl-nm', M.pins).forEach(function (nm) { if (nm.hidden || !nm.offsetWidth || nm.getAttribute('data-n') === 'quailtrail') return; var b = nm.getBoundingClientRect(); obst.push({ l: b.left - o.left, t: b.top - o.top, w: b.width, h: b.height }); }); }
     $$('.pkpl-edgetag', host).sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; }).forEach(function (t) {
       var b = t.getBoundingClientRect(), r = { l: b.left - o.left, t: b.top - o.top, w: b.width, h: b.height }, l0 = r.l, t0 = r.t;
       r.l = Math.max(x0, Math.min(x1 - r.w, r.l)); r.t = Math.max(y0, Math.min(lo - r.h, r.t));
-      var hit = function () { return placed.some(function (p) { return r.l < p.l + p.w + 8 && p.l < r.l + r.w + 8 && r.t < p.t + p.h + 6 && p.t < r.t + r.h + 6; }); }, n = 0;
-      while (hit() && n < 16) { r.l += 40; if (r.l + r.w > x1) { r.l = x0; r.t += r.h + 8; } n++; }
+      var hit = function () { return placed.concat(obst).some(function (p) { return r.l < p.l + p.w + 8 && p.l < r.l + r.w + 8 && r.t < p.t + p.h + 6 && p.t < r.t + r.h + 6; }); }, n = 0;
+      while (hit() && n < 24) { r.l += 40; if (r.l + r.w > x1) { r.l = x0; r.t += r.h + 8; } n++; }
       if (hit() || r.t + r.h > lo || r.t < y0) { t.remove(); return; }
       t.style.left = (parseFloat(t.style.left) || 0) + (r.l - l0) + 'px'; t.style.top = (parseFloat(t.style.top) || 0) + (r.t - t0) + 'px'; placed.push(r); }); }
   function edgeTags() {   /* review Nov 22 #4, Zale chose edge tags: a lit place outside the view gets a small tag at that edge; tap it to slide there */
@@ -1138,9 +1141,10 @@
 
   /* Zale, Dec 1 (three panels and a visitor test, draft 3): the phone card before the lineup. Picture first, then what this place is (new every summer, built by makers, given a second life), every experience here as a photo tile (a tap switches the card to that experience, same as arriving from its guide), then the build, where it went next, build with us, past years, and the visit last. */
   function bcOf(k) { return (BC || {})[k] || {}; }
+  function credLine(c) { c = String(c || '').trim(); if (!c) return ''; var m = /^(\d{4}):\s*(.+)$/.exec(c); if (m) return 'Built ' + m[1] + ' by ' + m[2]; return /^(built|designed|made|art)\b/i.test(c) || /\bby\b/i.test(c) ? c : 'Built by ' + c; }   /* Dec 5 (founder review): a credit always says what it credits */
   function nbTop(k, h, XE) {
     var b = bcOf(k), by = h.by || {}, y = Object.keys(by).sort().pop();
-    var cred = b.nocred ? '' : b.cred || (h.bu && y ? 'Built ' + y + ' by ' + h.bu : '');
+    var cred = b.nocred ? '' : credLine(b.cred) || (h.bu && y ? 'Built ' + y + ' by ' + h.bu : '');
     var X = (XH ? xpAt(k) : []).filter(function (e) { return e !== 'Architecture'; });
     if (XE && X.indexOf(XE) > 0) X = [XE].concat(X.filter(function (e) { return e !== XE; }));
     var CSn = CARDS ? cardSet(k, XE) : [], one = X.length === 1 && cardsOf(X[0], k).length > 1;   /* a place with one experience (the Refuge): its kinds are the tiles, each opens its photo */
@@ -1335,7 +1339,7 @@
     if (id && !im.__r) { im.__r = 1; var u = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; im.__pvs = u; im.setAttribute('src', u); return; }
     var w = im.closest('.pkpl-vw'); if (w) w.remove();
   };
-  var VDROP = { '5QAwB6BnWmA': 1, 'vjine6_px8w': 1, '8pHW1XNb8bg': 1, '-0UlRDMDjxM': 1, 'Wuq8tf5CBeg': 1, 'jr_Tqq6uncQ': 1, 'hfg38OerAkM': 1, 'I5OcCwrXvaE': 1, 'Q5MZE9rDm6Q': 1 };   /* Zale, Dec 5 23:35: raw-titled clips stay unless the video ledger marks them to pull */   /* Dec 5 design panel: frames too dark, soft, cut off or off the subject for a place row (until Video Catalog tags wide frames) */
+  var VDROP = { '5QAwB6BnWmA': 1, 'vjine6_px8w': 1, '8pHW1XNb8bg': 1, '-0UlRDMDjxM': 1, 'Wuq8tf5CBeg': 1, 'jr_Tqq6uncQ': 1, 'hfg38OerAkM': 1, 'I5OcCwrXvaE': 1, 'Q5MZE9rDm6Q': 1, 'KAgzVTULAKU': 1 };   /* Zale, Dec 5 23:35: raw-titled clips stay unless the video ledger marks them to pull */   /* Dec 5 design panel: frames too dark, soft, cut off or off the subject for a place row (until Video Catalog tags wide frames) */
   function vidU(v) { return v.vm ? 'https://vimeo.com/' + v.vm + (v.vh ? '/' + v.vh : '') : 'https://www.youtube.com/watch?v=' + v.id; }
   function vids(k, XE) {   /* "Watch at <place>": five as a playlist, then a door to all of them */
     var P = vidPool(k, XE || 'Music'); if (!P.L.length) return '';
