@@ -31,7 +31,7 @@
         '<div class="gi-you"><span class="gi-yl" aria-hidden="false">' + esc(S.you || 'You picked') + '</span><span class="gi-yv">' + esc(P.title) + '</span>' +
         '<button type="button" class="gi-go gi-chg" data-gi-want="">' + esc(S.change || 'Change') + '</button></div>' +
         '<article class="gi-card" aria-labelledby="gi-at"><img src="' + esc(P.im) + '" alt="' + esc(P.alt) + '" style="object-position:' + esc(P.pos || '50% 50%') + '" decoding="async">' +
-        '<div class="gi-tx"><span class="gi-lab">' + esc(P.label) + '</span><h3 class="gi-t" id="gi-at" tabindex="-1">' + esc(P.title) + '</h3>' +
+        '<div class="gi-tx"><span class="gi-lab">' + esc(P.label) + '</span><h3 class="gi-t" id="gi-at" tabindex="-1">' + esc(P.ct || P.title) + '</h3>' +
         (P.line ? '<p class="gi-l">' + esc(P.line) + '</p>' : '') + (P.proof ? '<p class="gi-pf">' + esc(P.proof) + '</p>' : '') +
         '<button type="button" class="pk-cta ' + (P.state === 'open' ? 'pri' : 'sec') + ' gi-btn gi-go" data-gi-go="' + esc(P.to) + '">' + esc(P.button) + '</button></div></article>';
     }
