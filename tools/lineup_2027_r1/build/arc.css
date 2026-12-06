@@ -443,3 +443,4 @@
 #arc .ar-sc-k{font-size:13px;padding:4px 9px}
 #arc .ar-yrs button b,#arc .ar-yrs button span,#arc .ar-yr b{font-size:14px}
 #arc .rc-b i{font-size:14px}
+#arc[data-view^="s-"] .rc-y{display:none}

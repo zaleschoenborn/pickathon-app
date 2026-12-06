@@ -75,9 +75,9 @@ function pkPick(box, opt) {
     tlu = lu || (opt.flat ? '' : (G[0] && G[0].id) || ''); tpicks = picks.slice();
     sh.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
     pin.style.bottom = bot + 'px'; pin.style.maxHeight = (innerHeight - top - bot - 8) + 'px';
-    draw();
+    draw(); pin.setAttribute('aria-modal', 'true'); try { var f = body.querySelector('.pk-t.on') || body.querySelector('button') || pin.querySelector('.pk-x'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
   }
-  function shut() { sh.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  function shut() { sh.hidden = true; btn.setAttribute('aria-expanded', 'false'); try { btn.focus({ preventScroll: true }); } catch (e) {} }
   function commit(l, p) {
     lu = l; picks = p.slice(); word.textContent = label(lu, picks);
     box.classList.toggle('set', !!(lu && !one) || picks.length > 0); opt.apply(lu, picks); shut();
