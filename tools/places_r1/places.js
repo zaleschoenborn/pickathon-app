@@ -1143,7 +1143,7 @@
 
   /* Zale, Dec 1 (three panels and a visitor test, draft 3): the phone card before the lineup. Picture first, then what this place is (new every summer, built by makers, given a second life), every experience here as a photo tile (a tap switches the card to that experience, same as arriving from its guide), then the build, where it went next, build with us, past years, and the visit last. */
   function bcOf(k) { return (BC || {})[k] || {}; }
-  function credLine(c) { c = String(c || '').trim(); if (!c) return ''; var m = /^(\d{4}):\s*(.+)$/.exec(c); if (m) return 'Built ' + m[1] + ' by ' + m[2]; return /^(built|designed|made|art)\b/i.test(c) || /\bby\b/i.test(c) ? c : 'Built by ' + c; }   /* Dec 5 (founder review): a credit always says what it credits */
+  function credLine(c) { c = String(c || '').trim().replace(/ \+ /g, ' and '); if (!c) return ''; var m = /^(\d{4}):\s*(.+)$/.exec(c); if (m) return 'Built ' + m[1] + ' by ' + m[2]; c = c.replace(/ \+ /g, ' and '); return /^(built|designed|made|art)\b/i.test(c) || /\bby\b/i.test(c) ? c : 'Built by ' + c; }   /* Dec 5 (founder review): a credit always says what it credits */
   function nbTop(k, h, XE) {
     var b = bcOf(k), by = h.by || {}, y = Object.keys(by).sort().pop();
     var cred = b.nocred ? '' : credLine(b.cred) || (h.bu && y ? 'Built ' + y + ' by ' + h.bu : '');
@@ -1242,7 +1242,7 @@
       (t.plan ? '<button type="button" class="pk-cta sec pkpl-ifp" data-ifgo="' + esc(t.plan) + '">More in Plan your trip</button>' : '') + '</div></div>'; }
   function pageHTML(k, h, XE, FROMG, stepOK, L, j) {
     var D = data(), b = bcOf(k), y0 = Object.keys(h.by || {}).sort().pop(), from = TOP.from || 'map';
-    var R = pReel(k, h, XE, from), cred = b.nocred ? '' : b.cred || (h.bu && y0 ? 'Built ' + y0 + ' by ' + h.bu : '');
+    var R = pReel(k, h, XE, from), cred = b.nocred ? '' : credLine(b.cred) || (h.bu && y0 ? 'Built ' + y0 + ' by ' + h.bu : '');
     var kindW = ({ stage: 'Stage neighborhood', around: 'Hangout neighborhood', camp: 'Camping neighborhood' })[h.k || 'around'];
     var kick = stepOK ? XN(XE) + ' · ' + (j + 1) + ' of ' + L.length + ' places' : kindW;
     var gl = XE && XE !== 'Architecture' ? (((((BC || {})[k] || {}).xp || {})[XE] || {}).line || ((XH.XPB || {})[XE] || {})[k] || '') : '';
@@ -1335,7 +1335,7 @@
     return out.sort(function (a, b) { return mag(b.a) - mag(a.a); });
   }
   function tileName(n) { n = String(n || ''); if (n.length <= 24) return n; var c = n.indexOf(': '); if (c > 3) return n.slice(0, c); var h = n.search(/ (hosted|presented) by /i); return h > 3 ? n.slice(0, h) : n; }   /* Dec 5 (user test): a long listing name shows the part before its colon on a tile; the line under it says the rest */
-  function tixFoot() { return '<div class="pkpl-tixf"><p><b>Pickathon 2027 \u00b7 Aug 5 to 8</b><span>Tent camping comes with a 4-day pass</span></p><button type="button" class="pk-cta pri" data-pk="tix" data-go="tickets">Get tickets</button></div>'; }   /* Dec 5 (Zale, marketing review): every guide and place ends with one plain next step */
+  function tixFoot() { return '<div class="pkpl-tixf"><p><b>Pickathon \u00b7 Aug 5\u20138, 2027</b><span>Tent camping comes with every 3-day and 4-day pass</span></p><button type="button" class="pk-cta pri" data-pk="tix" data-go="tickets">Get tickets</button></div>'; }   /* Dec 5 (Zale, marketing review): every guide and place ends with one plain next step */
   var VPK = {};
   window.pkVidImgBad = function (im) {   /* Dec 5 (design panel): no webp thumbnail -> the jpg, marked so the sitewide photo swap leaves it; still nothing -> drop the tile */
     var id = im.getAttribute('data-yt');
@@ -1351,7 +1351,7 @@
     return '<section class="pkpl-vids" aria-label="' + esc(lab) + '"><h2 class="pkpl-vh">' + esc(lab) + '</h2><div class="pkpl-vr">' + L.map(function (v, i) {
       var th = v.vm ? (v.th ? v.th + '#pk' : '') : ('https://i.ytimg.com/vi_webp/' + v.id + '/hqdefault.webp');   /* Vimeo: the '#pk' keeps the sitewide swap's exact-URL lookup from replacing the frame */   /* Dec 5 (Zale, design panel): the video's own frame, filmed at this place (the webp path is outside the sitewide photo swap, which keys on i.ytimg.com/vi/) */
       return '<div class="pkpl-vw"><button type="button" class="pkpl-vt" data-pk="vid" data-vk="' + esc(key) + '" data-i="' + i + '" aria-label="Play ' + esc(v.a) + ', Pickathon ' + v.y + '"><img src="' + esc(th) + '" alt="" loading="lazy" data-yt="' + esc(v.vm ? '' : v.id) + '" onload="if(this.naturalWidth&&this.naturalWidth<200)pkVidImgBad(this)" onerror="pkVidImgBad(this)"><span class="pkpl-pr0" aria-hidden="true"><i></i></span></button><button type="button" class="pkpl-vn" data-pk="act" data-n="' + esc(v.a) + '" data-y="' + esc(String(v.y)) + '"><b' + (v.a.length > 24 ? ' class="pkpl-vnl"' : '') + '>' + esc(v.a) + '</b></button><span class="pkpl-vyr" aria-hidden="true">' + v.y + '</span></div>';   /* Zale, Nov 22: no extra text; the picture plays, the name opens the artist page */
-    }).join('') + (P.L.length > L.length ? '<button type="button" class="pkpl-vt pkpl-vall" data-pk="vall" data-h="' + k + '"><span><b>All ' + P.L.length + ' videos</b><small>at ' + esc(nm) + '</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + '<button type="button" class="pkpl-vt pkpl-vnow" data-pk="tix"><span><small>This summer</small><b>Aug 5 to 8, 2027</b><em>Get tickets \u203a</em></span></button></div>' + '</section>';
+    }).join('') + (P.L.length > L.length ? '<button type="button" class="pkpl-vt pkpl-vall" data-pk="vall" data-h="' + k + '"><span><b>All ' + P.L.length + ' videos</b><small>at ' + esc(nm) + '</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' : '') + '<button type="button" class="pkpl-vt pkpl-vnow" data-pk="tix"' + ((h.hi || h.i) ? ' style="background-image:linear-gradient(to top,rgba(21,17,15,.95) 10%,rgba(21,17,15,.55) 60%,rgba(21,17,15,.35)),url(' + esc(h.hi || h.i) + ');background-size:cover;background-position:' + esc(h.hip || '50% 50%') + '"' : '') + '><span><small>Next up</small><b>Aug 5\u20138, 2027</b><em>Get tickets \u203a</em></span></button></div>' + '</section>';
   }
   function storyIs(h, has) {   /* one story of the place (Zale, Nov 19): this year's headline, the place's one-liner, then this year's story and the place in one read; credits at the end */
     var by = h.by || {}, y = Object.keys(by).sort().pop(), st = y && by[y] && by[y].t ? by[y] : null;
