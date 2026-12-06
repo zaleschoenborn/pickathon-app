@@ -210,7 +210,7 @@
 
   /* the questions people ask most, answered on the page in one line each; a tap opens the step with the detail (Zale, Nov 24 15:47: core info first, simple). Facts only from the site's own pages. */
   var QA = [
-    ['Where do I park?', 'At the Welcome Lot, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). A free shuttle runs to the gate until 2 AM.', 'step:arrive:drive'],
+    ['Where do I park?', 'At the Welcome Lot, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). A free shuttle runs to the Farmhouse entrance until about 2 am.', 'step:arrive:drive'],
     ['Is there a shuttle from Portland?', 'Yes. The Pickathon Shuttle runs round trip from the Lents Town Center MAX stop, with a Shuttle Pass.', 'step:arrive:shuttle'],
     ['Can I camp?', 'Tent camping in the woods comes with any 3- or 4-Day Pass. Car, van and RV spots need a Vehicle Camping Pass.', 'step:sleep:woods'],
     ['Are kids free?', 'Kids 12 and under get in free with a ticketed adult, and Coyote is a neighborhood built for them.', 'step:farm:kids'],
@@ -332,7 +332,7 @@
     }
     var camp = e.camp;
     return h + '<h2 class="pl-d pl-fl-h" id="pl-fl-q" tabindex="-1">How will you get here?</h2><p class="pl-fl-x">' + (camp ? 'Every way in has a way for your gear.' : 'Come and go each day.') + '</p><div class="pl-asks pl-asks1">' +
-      ch('go:drive', 'Drive and park', camp ? 'Any vehicle, oversize too. Weekend parking lets you come and go each night. Free shuttle in; drop your gear and we take it into the woods.' : 'Park at the Welcome Lot and ride the free shuttle to the gate.', picked3(e, 'drive'), false, goPrice('drive', e, pt)) +
+      ch('go:drive', 'Drive and park', camp ? 'Any vehicle, oversize too. Weekend parking lets you come and go each night. Free shuttle in; drop your gear and we take it into the woods.' : 'Park at the Welcome Lot and ride the free shuttle to the Farmhouse entrance.', picked3(e, 'drive'), false, goPrice('drive', e, pt)) +
       ch('go:drop', 'Rideshare to the Farmhouse', camp ? 'The hub for buses, rideshare and the gear shuttle. Drop your camp gear right there.' : 'The hub for buses and rideshare, about 25 minutes from Portland.', picked3(e, 'drop'), false, goPrice('drop', e, pt)) +
       ch('go:bike', 'Bike in', camp ? 'Group rides from a couple of spots in Portland haul your gear. Park your bike at the front.' : 'A free Bicycle Pass. Park your bike at the front.', picked3(e, 'bike'), false, goPrice('bike', e, pt)) +
       ch('go:shuttle', 'MAX and the shuttle', camp ? 'From Lents Town Center. Your gear rides the bus with you.' : 'From Lents Town Center, with a Shuttle Pass.', picked3(e, 'shuttle'), false, goPrice('shuttle', e, pt)) + '</div>' +
@@ -343,7 +343,7 @@
     if (e.veh) { L.push(['Drive to your camp', 'Your Vehicle Camping Pass sends you to the right gate. Park once: you stay until Monday.']); L.push(['Set up', 'No generators. Power is an add-on for vans and RVs.']); }
     else if (e.go === 'drive') { L.push(['Park at the Welcome Lot', '19208 SE Foster Rd, Damascus. Don’t type “Pickathon” into your GPS. ' + (c ? 'A weekend parking pass.' : 'A parking pass for each day.')]);
       if (c) L.push(['Drop your gear at the gear shuttle', 'At the Camphost Station in the lot, Wednesday to Saturday. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.']);
-      L.push(['Ride the free shuttle in', 'Or walk the trail, about a mile. The shuttle runs until 2 am.']); }
+      L.push(['Ride the free shuttle in', 'Or walk the trail, about a mile. The shuttle runs until about 2 am.']); }
     else if (e.go === 'drop') { L.push(['Rideshare to the Farmhouse', '16581 SE Hagen Rd, at the north end of the South Lot: the hub for buses, rideshare and the gear shuttle. Tell your driver to follow the “Pickathon Drop-Off” signs; never get out on Hagen Rd.']);
       if (c) L.push(['Drop your gear at the gear shuttle', 'Bring your camp gear with you. We take it into the woods; meet it at the nearest of the four Gear Drops along the logging road.']); }
     else if (e.go === 'bike') { L.push(c ? ['Join a group ride', 'Rides leave from a couple of spots in Portland, and we haul your gear. Times post with the 2027 schedule.'] : ['Ride the Springwater Corridor', 'About 11 miles from Reed College, mostly flat paths.']);
@@ -351,7 +351,7 @@
     else { L.push(['Ride MAX to Lents Town Center', 'The shuttle stop is in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave, not on the platform.']);
       L.push(['Ride the Pickathon Shuttle in', 'It drops you at the Farmhouse entrance. A Shuttle Pass for each rider over 12.' + (c ? ' Your gear rides the bus with you; drop it at the gear shuttle there.' : '')]); }
     if (c) L.push(['Going home', 'Drop your gear on Sunday. It meets you at the Farmhouse or the Welcome Lot, depending on how you leave. Off the farm by noon Monday.']);
-    else if (!e.veh && e.go === 'drive') L.push(['Going home', 'The free shuttle runs back to the lot until 2 am, so you can stay for the late sets.']);
+    else if (!e.veh && e.go === 'drive') L.push(['Going home', 'The free shuttle runs back to the lot until about 2 am, so you can stay for the late sets.']);
     return L;
   }
   function planHTML() {
@@ -435,13 +435,13 @@
     var park = fee('wpark'), sh = fee('shuttle');
     return [
       { id: 'before', t: 'Before you go', img: 'i/pk-coyote-15.jpg', alt: 'Kids watching a band from the wooden fort at Coyote', more: ['The full packing list', 'step:pack'], q: [
-        ['When is it?', function () { return (sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>: gates 5 to 10 pm. ' : '') + '<b>Aug 5 to 8, 2027.</b> Gates open 9 am to 11 pm, Thursday to Sunday.' + (sv && g.wed ? '' : ' Wednesday early arrival is an add-on, 5 to 10 pm.') + ' <span class="pl-a-x">Last year’s hours; 2027 hours post in early summer.</span>'; }],
+        ['When is it?', function () { return (sv && g.wed ? YOU + 'You’re in on <b>Wednesday</b>: gates 5 to 10 pm. ' : '') + '<b>Aug 5 to 8, 2027.</b> Gates open 9 am to 11 pm, Thursday to Sunday.' + (sv && g.wed ? '' : ' Wednesday early arrival is an add-on, 5 to 10 pm.') + ''; }],
         ['Can I bring my kids?', function () { return sv && (g.kid || g.teen) ? you + (g.kid ? 'Your ' + (g.kid === 1 ? 'kid comes' : g.kid + ' kids come') + ' <b>free</b>. ' : '') + (g.teen ? (g.teen === 1 ? 'Your teen gets' : 'Your ' + g.teen + ' teens each get') + ' a <b>Teen Pass at half the 4-Day price</b>. It’s good all four days and still costs less than a 3-Day. ' : '') + 'Coyote is the kids’ neighborhood, with its own stage all weekend.' : 'Yes. <b>Kids 12 and under are free</b>, and teens 13 to 17 get a Teen Pass at half the 4-Day price, good all four days. Coyote is their neighborhood, with its own stage all weekend. ' + GL('Add your crew', tix('who')); }],
         ['Just one day?', function () { return 'Day tickets cover Saturday + Sunday, or any one day. Ages 13 and up, no camping. ' + GL('Price a day', tix('days')); }],
         ['What does it cost?', function () { var c = sv ? tkTotal() : 0; return sv && c ? you + 'Your plan comes to <b>' + money(c) + '</b> at today’s prices, fee included. ' + GL(g.bought ? 'Your tickets' : 'See it or change it', g.bought ? 'route:mine' : tix('plan')) : 'A 3-Day Pass with camping is <b>' + (fee('p3') || '') + '</b>, a 4-Day <b>' + (fee('p4') || '') + '</b>, fee included. Kids are free. ' + GL('Price my trip', tix('days')); }],
         ['What should I pack?', function () { return (sv && tc ? you : '') + (tc ? 'Your tent, packed light, in containers you can carry. ' : '') + 'A water bottle, layers for hot days and cool nights, a low chair. Food and drink are on the farm all weekend. <b>No fires, pets, generators or outside alcohol.</b>'; }]] },
       { id: 'here', t: 'Getting here', img: 'i/pk-welcomelot-13.jpg', alt: 'Campers arriving with packs at the front gate', more: ['Every way in, step by step', 'step:arrive'], q: [
-        ['I’m driving', function () { return g.veh ? YOU + 'Drive straight to your camp: <b>your car parks at camp</b> with your Vehicle Camping Pass. Park once and stay until Monday.' : (sv && g.go === 'drive' ? you : '') + 'Park at the <b>Welcome Lot</b>, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). ' + (park ? 'A parking pass is <b>' + park + ' a car</b>' + (tc ? ' for the weekend: come and go each night' : '') + '. ' : '') + 'A free shuttle runs to the gate until 2 am, or walk the trail, about a mile.' + (tc ? ' Drop your gear at the gear shuttle and we take it into the woods.' : ''); }],
+        ['I’m driving', function () { return g.veh ? YOU + 'Drive straight to your camp: <b>your car parks at camp</b> with your Vehicle Camping Pass. Park once and stay until Monday.' : (sv && g.go === 'drive' ? you : '') + 'Park at the <b>Welcome Lot</b>, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). ' + (park ? 'A parking pass is <b>' + park + ' a car</b>' + (tc ? ' for the weekend: come and go each night' : '') + '. ' : '') + 'A free shuttle runs to the Farmhouse entrance until about 2 am, or walk the trail, about a mile.' + (tc ? ' Drop your gear at the gear shuttle and we take it into the woods.' : ''); }],
         ['No car?', function () { return (sv && (g.go === 'shuttle' || g.go === 'drop') ? you : '') + 'From the airport, a train or a hotel, ride <b>MAX to Lents Town Center</b>, then the Pickathon Shuttle to the Farmhouse entrance' + (sh ? ', ' + sh + ' a rider over 12' : '') + ', your gear on the bus with you. Or take a rideshare to the Farmhouse, about 25 minutes from Portland.'; }],
         ['Can I bike?', function () { return (sv && g.go === 'bike' ? you : '') + 'Yes. <b>Group rides</b> leave from a couple of spots in Portland and we haul your gear. A free Bicycle Pass holds your spot in the corral out front.'; }],
         ['What happens to my gear?', function () { return g.veh ? YOU + 'It stays with you, at your car.' : 'The gear shuttle picks it up at the Welcome Lot or the Farmhouse entrance and drops it at the nearest of <b>four Gear Drops</b> along the logging road.'; }],
@@ -459,7 +459,7 @@
       { id: 'home', t: 'Going home', img: 'i/pk-welcomelot-10.jpg', alt: 'People boarding the yellow shuttle bus at the Welcome Lot', more: ['Going home, step by step', 'step:home'], q: [
         ['When do I have to leave?', function () { return 'Everyone is <b>off the farm by noon Monday</b>. You can leave any time, but you can’t drive back in after the gates close.'; }],
         ['What about my gear?', function () { return g.veh ? YOU + 'Pack up at your car and drive out by noon Monday.' : (sv && tc ? you : '') + 'Drop it at the gear shuttle: trucks run Sunday 8 am to 7 pm and Monday 8 am to noon. It meets you at the ' + (sv && tc && g.go === 'drive' ? '<b>Welcome Lot</b>, where your car is.' : sv && tc && g.go ? '<b>Farmhouse entrance</b>, where you’ll head out.' : 'Welcome Lot or the Farmhouse, depending on how you leave.'); }],
-        ['Can I stay for the late sets?', function () { return 'Yes. The free shuttle runs back to the lot until 2 am.'; }]] }
+        ['Can I stay for the late sets?', function () { return 'Yes. The free shuttle runs back to the lot until about 2 am.'; }]] }
     ];
   }
   function guideHTML() {
@@ -508,8 +508,8 @@
       steps: function (c, camp, go) {
         if (c === 'drive') return [S('Drive to the Welcome Lot', 'Use the address above. Carpool if you can; space is limited.'),
           S('Show your parking pass', 'Every car needs one: day, weekend or oversize. Leave and come back as often as you like.'),
-          camp ? S('Load your gear on the trucks', 'At the Camphost Station in the lot, Wednesday to Saturday. Meet your bags at the nearest of the four Gear Drops along the logging road.') : S('Walk or ride in', 'A one-mile trail to the gate, or the free parking shuttle, running until 2 am.'),
-          camp ? S('Walk the trail in', 'About a mile to the gate, or ride the free parking shuttle.') : null].filter(Boolean);
+          camp ? S('Load your gear on the trucks', 'At the Camphost Station in the lot, Wednesday to Saturday. Meet your bags at the nearest of the four Gear Drops along the logging road.') : S('Walk or ride in', 'A one-mile trail in, or the free parking shuttle to the Farmhouse entrance, running until about 2 am.'),
+          camp ? S('Walk the trail in', 'About a mile in, or ride the free parking shuttle to the Farmhouse entrance.') : null].filter(Boolean);
         if (c === 'shuttle') return [S('Ride MAX to Lents Town Center', 'The Green Line. From Union Station, ride toward Clackamas Town Center.'),
           S('Walk to the shuttle sign', 'Turn right on SE Foster Rd, then right on SE 92nd Ave. The stop is in front of The ZED / Zoiglhaus (5716 SE 92nd Ave), not on the platform. Don’t park there: cars get towed.'),
           S('Show your Shuttle Pass', 'One for each rider over 12. The shuttle drops you at the Farmhouse entrance. There is no parking at the stop.'),
@@ -528,7 +528,7 @@
           S('Or ride MAX and the shuttle', 'Red Line to Gateway Transit Center, then the Green Line to Lents Town Center. Pick Public transit for the rest.')];
       },
       buy: { drive: 'Get a parking pass', shuttle: 'Get shuttle passes', bike: 'Add a Bicycle Pass' },
-      shared: ['Gate hours', 'Last year’s hours. 2027 hours post in early summer.', [
+      shared: ['Gate hours', 'Same days and hours as 2026.', [
         ['Wed', 'Early Arrival add-on: gates 5 pm to 10 pm'], ['Thu–Sun', 'Gates 9 am to 11 pm. You can leave any time, but you can’t drive in after the gates close.'],
         ['Mon', 'Everyone off the farm by noon'], ['Gear trucks out', 'Sun 8 am to 7 pm, Mon 8 am to noon. Drop gear 30 minutes before the end, in the pile marked TO WELCOME LOT. Bikes and ADA guests have their own pile.'],
         ['Shuttle', 'Thu–Sun 8 am to 2 am, Mon 8 am to 1 pm, about every 45 to 60 minutes'], ['ADA', 'ADA parking and drop-off are set up ahead: write info@pickathon.com two weeks out and show your placard.']]],
@@ -557,7 +557,7 @@
           S('South Camp', 'Right across from the main entrance. Van and RV spots include power. These sell out first.'),
           S('Park once', 'No generators, and once you’re parked you stay until Monday. Your pass sends you to the right gate.')];
         return [S('Book a room nearby', 'The Monarch Hotel, Clackamas (800-492-8700). Courtyard by Marriott Portland Southeast (503-652-2900). Sunnyside Inn & Suites (503-652-1500). Mt. Hood Territory and Travel Portland list more.'),
-          S('Drive in each day', 'Park at the Welcome Lot. The free parking shuttle runs to the gate until 2 am, so you can stay for the late sets.'),
+          S('Drive in each day', 'Park at the Welcome Lot. The free parking shuttle runs to the Farmhouse entrance until about 2 am, so you can stay for the late sets.'),
           S('Or leave the car', 'Rideshare to the South Lot, or ride MAX and the Pickathon Shuttle. See Arrive.')];
       },
       buy: { vehicle: 'Vehicle camping passes' },
@@ -604,10 +604,10 @@
         if (c === 'vehicle') return [S('Pack up at your spot', 'Vehicles stay parked until Monday. No driving in and out.'),
           S('Leave by noon Monday', 'Everyone is off the farm by noon. Your pass sends you out the gate you came in.')];
         return [S('Catch the shuttle back', 'The Pickathon Shuttle to the Lents Town Center MAX runs Thursday to Sunday 8 am to 2 am, and Monday 8 am to 1 pm.'),
-          S('Driving?', 'The free parking shuttle runs to the Welcome Lot until 2 am, so you can stay for the late sets.')];
+          S('Driving?', 'The free parking shuttle runs to the Welcome Lot until about 2 am, so you can stay for the late sets.')];
       },
       buy: {},
-      shared: ['Going-home hours', 'Last year’s hours. 2027 hours post in early summer.', [
+      shared: ['Going-home hours', 'Same days and hours as 2026.', [
         ['Gear trucks', 'Sun 8 am to 7 pm, Mon 8 am to noon'], ['Shuttle to MAX', 'Mon 8 am to 1 pm'], ['Off the farm', 'Everyone by noon Monday']]],
       next: ''
     }
@@ -626,7 +626,7 @@
   }
 
   var SUB = {
-    arrive: { drive: 'Welcome Lot, free shuttle to the gate', bike: 'Springwater Corridor, free Bicycle Pass', shuttle: 'MAX, then the Pickathon Shuttle', drop: 'Rideshare or a friend, to the Farmhouse entrance' },
+    arrive: { drive: 'Welcome Lot, free shuttle in', bike: 'Springwater Corridor, free Bicycle Pass', shuttle: 'MAX, then the Pickathon Shuttle', drop: 'Rideshare or a friend, to the Farmhouse entrance' },
     sleep: { woods: 'Included with a 3- or 4-Day Pass', quiet: 'A small, quieter corner of Lush Camp', vehicle: 'Car, van or RV spot', hotel: 'Sleep nearby, come in each day', looking: 'See the ways to stay side by side' },
     farm: { kids: 'Free 12 and under', food: 'Free water, no cooler needed', access: 'ADA parking and campsites' },
     home: { camp: 'Gear trucks out Sunday and Monday', vehicle: 'Leave by noon Monday', day: 'Shuttle or the parking lot' }
