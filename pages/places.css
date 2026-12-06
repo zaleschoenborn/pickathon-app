@@ -2403,3 +2403,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbys b:nth-last-child(2){bottom:40px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbyc em{position:absolute;left:14px;bottom:14px;z-index:1;font:800 12px/1 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-nbyc::after{background:linear-gradient(transparent 40%,rgba(21,17,15,.92))!important}
+/* Dec 5 (Zale): the place stamps sit above the resting forest tint, so every stamp is solid ink (Galaxy's stamp now rides above its barn, half outside the shape) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-world > .pkpl-stv{z-index:2}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-world > .pkpl-svg{z-index:1}

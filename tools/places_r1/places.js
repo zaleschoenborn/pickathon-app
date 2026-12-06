@@ -434,7 +434,7 @@
     var el = document.createElement('div'); el.className = 'pkpl-map'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Farm map');
     var shapes = ids().map(function (k) { return '<path class="pkpl-sh" data-h="' + k + '" d="' + HH.shapes[k] + '"/>'; }).join('');
     el.innerHTML =
-      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' + (PAL27 ? '<div class="pkpl-stv" aria-hidden="true">' + Object.keys(STV).map(function (k) { var c = STV[k]; return '<img src="i/y27sv/' + k + '.svg" alt="" draggable="false" decoding="async" style="left:' + (c[0] - 38) + 'px;top:' + (c[1] - 38) + 'px">'; }).join('') + '</div>' : '') +
+      '<div class="pkpl-world"><img class="pkpl-base" src="farmmap/' + (PAL27 ? 'map5.webp?v=6' : 'map2.webp?v=3') + '" alt="" draggable="false" decoding="async" fetchpriority="high"><div class="pkpl-tiles"></div>' + (PAL27 ? '<div class="pkpl-stv" aria-hidden="true">' + Object.keys(STV).map(function (k) { var c = STV[k]; return '<img src="i/y27sv/' + k + '.svg" alt="" draggable="false" decoding="async" style="left:' + (c[0] - 38) + 'px;top:' + (c[1] - 38) + 'px">'; }).join('') + '</div>' : '') +
       '<svg class="pkpl-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
       '<defs><filter id="pkpl-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' + Object.keys(AMI || {}).map(function (k) { return '<symbol id="pkpl-i-' + k + '" viewBox="0 0 24 24"><rect class="pkpl-ip" x=".75" y=".75" width="22.5" height="22.5" rx="5"/><g class="pkpl-ig" transform="translate(2.4 2.4) scale(.8)">' + AMI[k] + '</g></symbol>'; }).join('') + '</defs>' +
       '<g class="pkpl-ics">' + (MI || []).map(amUse).join('') + '</g>' +
@@ -560,7 +560,7 @@
       var im = document.createElement('img'); im.alt = ''; im.draggable = false; im.decoding = 'async';
       im.style.cssText = 'left:' + (c * TS) + 'px;top:' + (r * TS) + 'px;width:' + ((c === 4 ? 802 : 1024) / TF + 0.4) + 'px;height:' + ((r === 8 ? 952 : 1024) / TF + 0.4) + 'px';   /* a hair of overlap so no seam shows between tiles */
       im.onload = function () { this.classList.add('on'); M.done[this._k] = 1; tok(); }; im._k = k;
-      im.src = 'farmmap/' + (PAL27 ? 't5/' : 't2/') + k + (PAL27 ? '.webp?v=5' : '.webp?v=3'); M.tiles.appendChild(im);
+      im.src = 'farmmap/' + (PAL27 ? 't5/' : 't2/') + k + (PAL27 ? '.webp?v=6' : '.webp?v=3'); M.tiles.appendChild(im);
     }
     M.need = need; tok();
   }
@@ -1542,7 +1542,7 @@
     var b = box(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, bw = Math.max(b[2] - b[0], b[3] - b[1]) * 2.6, bh = bw * 0.55;
     var vb = (cx - bw / 2) + ' ' + (cy - bh / 2) + ' ' + bw + ' ' + bh;
     var d = document.createElement('section'); d.id = 'pkpl-back'; d._key = key; d.className = 'pkpl-back';
-    d.innerHTML = '<button type="button" aria-label="Back to the map' + (xe ? ': ' + esc(xe) + ' at Pickathon' : '') + '"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="farmmap/' + (PAL27 ? 'map5.webp?v=5' : 'map2.webp?v=3') + '" x="0" y="0" width="' + W + '" height="' + H + '"/><path d="' + HH.shapes[k] + '" fill="rgba(255,236,170,.12)" stroke="#FFE7A3" stroke-width="' + (bw / 160) + '" stroke-linejoin="round"/></svg>' +
+    d.innerHTML = '<button type="button" aria-label="Back to the map' + (xe ? ': ' + esc(xe) + ' at Pickathon' : '') + '"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="farmmap/' + (PAL27 ? 'map5.webp?v=6' : 'map2.webp?v=3') + '" x="0" y="0" width="' + W + '" height="' + H + '"/><path d="' + HH.shapes[k] + '" fill="rgba(255,236,170,.12)" stroke="#FFE7A3" stroke-width="' + (bw / 160) + '" stroke-linejoin="round"/></svg>' +
       '<span class="pkpl-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>' + (xe ? 'Back to ' + esc(xe) + ' at Pickathon' : 'Back to the map') + '</span></button>';
     d.querySelector('button').addEventListener('click', function () { if (M && xe) M.xp = xe; go('hoods'); });
     var lk = w.querySelector('.pk-hd-links'); if (lk) { var l2 = lk.cloneNode(true); l2.className = 'pk-hd-links pkpl-walk'; l2.querySelectorAll('button').forEach(function (x, i) { var src = lk.querySelectorAll('button')[i]; x.addEventListener('click', function () { src.click(); }); }); d.appendChild(l2); }
