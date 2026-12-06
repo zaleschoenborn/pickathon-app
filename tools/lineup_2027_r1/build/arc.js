@@ -16,7 +16,7 @@ function card(c) {
 function fit(box) { return; /* names take one size per card type and up to two lines (panel round 1) */ $$('.ov-n:not([data-f])', box).forEach(function (n) { n.setAttribute('data-f', 1); var w = n.clientWidth; if (!w) { n.removeAttribute('data-f'); return; } var s = parseFloat(getComputedStyle(n).fontSize), lo = Math.max(16, Math.round(s * .7)); while (n.scrollWidth > w && s > lo) { s--; n.style.fontSize = s + 'px'; } if (n.scrollWidth > w) n.classList.add('two'); }); }   /* long names shrink a little, then take two lines; never cut */
 
 /* state: lineup group (''=everything) and a tag under it */
-var SLU = ''; var SY = {}; var LU = '', TAGS = [], VIEW = '', YRS = [], ACT = '', TAB = 'acts';   // Dec 2 (Zale): picked summers, a searched act, Acts | Series
+var SLU = ''; var SY = {}; var LU = '', TAGS = [], VIEW = '', YRS = [], ACT = '', TAB = (window.__arcTab || 'acts');   // Dec 2 (Zale): picked summers, a searched act, Acts | Series
 function inY(c) { return !YRS.length || (c.ys || [c.y]).some(function (y) { return YRS.indexOf(String(y)) > -1; }); }
 function th(c) { return !TAGS.length || TAGS.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); }
 var CLS = [['disc', 'Before they were big'], ['leg', 'Legends'], ['deep', 'Deep cuts']];
@@ -93,7 +93,7 @@ function scards(L) {   /* Dec 4 (Zale): a series card shows a still from one of 
     return '<a class="ar-sc" href="#" data-view="' + s.id + '"><img loading="lazy" alt="" src="' + esc(big) + '" onerror="if(this.src!==\'' + esc(src) + '\')this.src=\'' + esc(src) + '\'"><span class="ar-sc-g"></span><span class="ar-sc-k">' + esc(SKIND[s.lu] || '') + '</span><span class="ar-sc-p" role="button" tabindex="0" data-playser="' + s.id + '" aria-label="Play ' + esc(s.title) + '">' + RING + '</span><b>' + esc(s.title) + '</b><i>' + yr + ' \u00b7 ' + s.items.length + ' clips</i></a>'; }).join('') + '</div>';
 }
 function schips() {
-  var box = $('.ar-sk'); if (!box) return; var K = [['', 'All'], ['music', 'Music'], ['comedy', 'Comedy'], ['words', 'Words'], ['life', 'Family']];
+  var box = $('.ar-sk'); if (!box) return; var K = [['', 'All'], ['music', 'Music'], ['comedy', 'Comedy'], ['words', 'Words']];
   box.innerHTML = K.map(function (k) { return '<button type="button" class="ar-sc-c" data-slu="' + k[0] + '" aria-pressed="' + (SLU === k[0]) + '">' + k[1] + '</button>'; }).join('');
 }
 function srow(s) {
@@ -283,7 +283,7 @@ function home() {
   var h = '', T = A.titles;
   yearRow();
   $('.ar-tabs').hidden = !!ACT; $('.ar-yrs').hidden = !!ACT; $$('.ar-pickrow').forEach(function (r) { r.hidden = !!ACT || (r.classList.contains('ar-pickrow-s') !== (TAB === 'series')); }); $$('.ar-pick').forEach(function (r) { r.hidden = !!ACT; });
-  $$('.ar-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === TAB)); });
+  el.setAttribute('data-atab', TAB); $$('.ar-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === TAB)); });
   /* Dec 4 (Zale): the picker says what it filters and that it can be changed; the label above the switch shows with the tabs */
   var _qq = $('.ar-pick:not(.ar-pick-s) .pk-q'); if (_qq) _qq.textContent = 'What kind of music?';
   var _bx = $('.ar-pick:not(.ar-pick-s) .pk'), _wd = $('.ar-pick:not(.ar-pick-s) .pk-a b');
@@ -293,7 +293,7 @@ function home() {
   var _ct = $('.ar-ctl'); if (_ct) _ct.hidden = !!ACT;
   $$('.ar-pick').forEach(function (pp) { var _pc = pp.querySelector('.pk-c'); if (_pc && !pp.querySelector('.pk-chg')) { var _ch = document.createElement('span'); _ch.className = 'pk-chg'; _ch.textContent = 'Change'; _pc.parentNode.insertBefore(_ch, _pc); } });
     var _lb = $('.ar-lbl'); if (_lb) _lb.hidden = !!ACT;
-  var _in = $('.ar-intro'); if (_in) _in.textContent = TAB === 'series' ? 'We have filmed Pickathon for years: whole sets from the stages, sessions at the Slab, the Pumphouse, the Edge and Luna, KEXP recordings at the farm, and comedy, readings and family shows. Each series runs year after year. Pick one to see every summer it ran.' : 'Every band that has played Pickathon, back to 1999. Pick a summer or a sound, then tap a card to hear them.';   /* Dec 4 (Zale): the orienting line follows the tab; working words for Copy Review */
+  var _in = $('.ar-intro'); if (_in) _in.textContent = TAB === 'series' ? 'We have filmed Pickathon for years: whole sets from the stages, sessions at the Slab, the Pumphouse, the Edge and Luna, KEXP recordings at the farm, and comedy and readings. Most run year after year. Pick one to see every summer it ran.' : '';   /* Dec 5 panel: the Archive lede already says this */   /* Dec 4 (Zale): the orienting line follows the tab; working words for Copy Review */
   if (ACT) { h = actView(); }
   else if (TAB === 'series') { if (!A.series) { serLoad(); h = '<p class="ar-none">Loading the series\u2026</p>'; } else { var _L0 = srs().filter(function (s) { return s.id !== 's-most-watched' || SLU === ''; }); var _M = _L0.filter(function (s) { return s.lu === 'music'; }), _N = _L0.filter(function (s) { return s.lu !== 'music'; }), _L = []; if (SLU) _L = _L0; else { var _i = 0; while (_M.length || _N.length) { _i++; if (_N.length && (_i % 3 === 0 || !_M.length)) _L.push(_N.shift()); else _L.push(_M.shift()); } }   /* Dec 4 (Zale): music and non-music mixed, one non-music card in every third place */
     h = _L.length ? scards(_L) : '<p class="ar-none">No series for this pick.</p>'; } }
@@ -310,14 +310,15 @@ function one(id) {
   if (id === 'years') { $('.ar-one').innerHTML = '<a class="ar-back" href="#" data-view=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Archive</a><section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(A.titles.years) + ' <span class="ar-count">· ' + A.years.length + '</span></h2></div></div><div class="ar-ywall" role="list">' + years() + '</div></section>'; return; }   /* panel round 2: the year wall on phones too */
   if (/^s-/.test(id)) { var S0 = srs().filter(function (s) { return s.id === id; })[0] || { title: '', items: [] };   // Dec 4 (Zale): a series page = year chips, then each summer with its badge, biggest act first
     var sy = []; S0.items.forEach(function (o) { if (sy.indexOf(String(o.y)) < 0) sy.push(String(o.y)); }); sy.sort().reverse();
-    if (id !== 's-most-watched') S0.items.forEach(function (o) { var w = S0.title.toLowerCase(); o.ln = S0.title + (o.pl && w.indexOf(o.pl.toLowerCase()) < 0 ? ' \u00b7 ' + o.pl : ''); });
+    if (id !== 's-most-watched') S0.items.forEach(function (o) { var w = S0.title.toLowerCase(); o.ln = (o.pl && w.indexOf(o.pl.toLowerCase()) < 0 ? o.pl : ''); });   /* Dec 5 panel: the series name is the page title, not every card */
+    var NSET = (function () { var u = {}; S0.items.forEach(function (o) { u[o.y + '|' + o.n] = 1; }); return Object.keys(u).length; })();
     var pick = SY[id] || '', idx = {}; S0.items.forEach(function (o, i) { idx[o.u] = i; });
     var secs = sy.filter(function (y) { return !pick || pick === y; }).map(function (y) {
       var seenA = {}, it = S0.items.filter(function (o) { if (String(o.y) !== y || seenA[o.n]) return false; seenA[o.n] = 1; return true; }).sort(function (p, q) { return (q.m || 0) - (p.m || 0); });   // one card per act; its tap plays on through the series
       return '<section class="ar-sy' + (it.length > 10 ? ' cap' : '') + '"><h3 class="ar-syh"><img alt="" src="' + esc(badge(y)) + '"><b>' + y + '</b><u>' + esc(S0.title) + '</u><span>' + it.length + (it.length === 1 ? ' set' : ' sets') + '</span></h3><div class="ar-grid rcs">' + it.map(function (o) { return rc(o, idx[o.u], id); }).join('') + '</div>' + (it.length > 10 ? '<button type="button" class="ar-all" data-all="1">See all ' + y + ' \u00b7 ' + it.length + '</button>' : '') + '</section>'; }).join('');
     var CH = (false && sy.length > 1 ? '<div class="ar-sychips" role="group" aria-label="Pick a summer"><button type="button" class="ar-syc' + (pick ? '' : ' on') + '" data-sy="" data-sid="' + id + '" aria-pressed="' + !pick + '">Every year</button>' + sy.map(function (y) { return '<button type="button" class="ar-syc' + (pick === y ? ' on' : '') + '" data-sy="' + y + '" data-sid="' + id + '" aria-pressed="' + (pick === y) + '"><img alt="" src="' + esc(badge(y)) + '">' + y + '</button>'; }).join('') + '</div>' : '');
     $('.ar-one').innerHTML = '<div class="ar-sb ar-sb-s"><a class="ar-sb-back" href="#" data-view="" aria-label="Back to all series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All series</a>' + CH + '</div>' +
-      '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(S0.title) + ' <span class="ar-count">\u00b7 ' + S0.items.length + '</span></h2>' + (SDESC[id] ? '<p class="ar-sd">' + esc(SDESC[id]) + '</p>' : '') + (sy.length ? '<p class="ar-sm">' + S0.items.length + ' sets \u00b7 ' + (sy.length > 1 ? sy[sy.length - 1] + ' to ' + sy[0] : sy[0]) + '</p>' : '') + '</div><button type="button" class="ar-play" data-playser="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button></div></section>' + secs; return; }
+      '<section class="ar-row"><div class="ar-rh"><div class="ar-rt"><h2>' + esc(S0.title) + ' <span class="ar-count">\u00b7 ' + S0.items.length + '</span></h2>' + (SDESC[id] ? '<p class="ar-sd">' + esc(SDESC[id]) + '</p>' : '') + (sy.length ? '<p class="ar-sm">' + NSET + ' sets \u00b7 ' + S0.items.length + ' videos \u00b7 ' + (sy.length > 1 ? sy[sy.length - 1] + ' to ' + sy[0] : sy[0]) + '</p>' : '') + '</div><button type="button" class="ar-play" data-playser="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play all</button></div></section>' + secs; return; }
   var g = A.other.filter(function (x) { return x.id === id; })[0];
   CUR = g ? olist(g) : list(id); SHOWN = 0;
   var title = g ? g.label : (A.titles[id] || id);
@@ -353,12 +354,12 @@ var IN = $('.ar-sch input'), RES = $('.ar-res'), LIVE = $('.ar-sr');
 function yrs(L) { L = L || []; return L.length <= 3 ? L.join(', ') : L[0] + ' – ' + L[L.length - 1] + ' · ' + L.length + ' summers'; }
 function words(n) { return String(n || '').split(/[\s&,/+\-]+/).map(fold).filter(Boolean); }
 function search() {
-  var q = IN.value.trim(), f = fold(q); if (!f && ACT) { ACT = ''; home(); }
+  RES.classList.remove('ar-hint'); var q = IN.value.trim(), f = fold(q); if (!f && ACT) { ACT = ''; home(); }
   if (ACT && q === (((A.names.filter(function (n) { return n[1] === ACT; })[0] || [])[0]) || '')) return;
   if (!f) { RES.hidden = true; RES.innerHTML = ''; IN.setAttribute('aria-expanded', 'false'); if (LIVE) LIVE.textContent = ''; return; }
   var out = [];
   // Dec 2 (Zale: search by artist or year): digits find a year ("2014", "14", "201"), 
-  if (/^\d{2,4}$/.test(q)) { RES.innerHTML = '<p>Search is for bands. Pick a summer from the years above.</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = ''; return; }   // Dec 3 (Zale): a year filter only repeats the year page's Begin here
+  if (/^\d{2,4}$/.test(q)) { RES.innerHTML = '<p>Search is for bands. To see a summer, tap its year below.</p>'; RES.classList.add('ar-hint'); RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = ''; return; }   // Dec 3 (Zale): a year filter only repeats the year page's Begin here
   var hit = [], pre = [];
   A.names.forEach(function (x) { var k = fold(x[0]), k2 = k.replace(/^the/, ''); if (k.indexOf(f) === 0 || k2.indexOf(f) === 0) pre.push(x); else if (words(x[0]).some(function (w) { return w.indexOf(f) === 0; })) hit.push(x); });   /* names and word starts only (panel: 'sha' found Aldous Harding) */
   pre.concat(hit).slice(0, 8).forEach(function (x) { out.push('<a href="#" data-act="' + esc(x[1]) + '"><span>' + esc(x[0]) + '</span><i>' + esc(yrs(x[2])) + '</i></a>'); });
@@ -373,7 +374,7 @@ el.addEventListener('click', function (e) {
   var t = e.target, b;
   if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); ACT = b.getAttribute('data-act'); YRS = []; RES.hidden = true; IN.value = ((A.names.filter(function (n) { return n[1] === ACT; })[0] || [])[0]) || ''; if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-clr]'))) { e.preventDefault(); if (b.getAttribute('data-clr') === 'a') ACT = ''; else YRS = []; home(); if (VIEW) one(VIEW); return; }
-  if ((b = t.closest('[data-tab]'))) { e.preventDefault(); TAB = b.getAttribute('data-tab'); if (VIEW) setView('', true); home(); return; }
+  if ((b = t.closest('[data-tab]'))) { e.preventDefault(); TAB = window.__arcTab = b.getAttribute('data-tab'); if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-ypick]'))) { e.preventDefault(); e.stopPropagation(); var yv = b.getAttribute('data-ypick');
     try { go('past', { y: yv }); } catch (x) {} return; }   // Dec 2 22:17 (Zale): a year icon always opens that year's page
   if ((b = t.closest('[data-pq]'))) { e.preventDefault(); var pq = b.getAttribute('data-pq').split(';;').map(function (s) { var p = s.split('|'); return { u: p[0], c: p[1] || '' }; }); try { window.__pkRadio(pq, b.getAttribute('data-pqt') || ''); } catch (x) {} return; }
@@ -401,7 +402,7 @@ window.__arcSync = fromHash;
 if (!window.__arcPop) { window.__arcPop = 1; window.addEventListener('popstate', function () { setTimeout(function () { try { window.__arcSync && window.__arcSync(); } catch (e) {} }, 60); }); }
 
 chips();
-(function () { var b2 = $('.ar-pick-s .pk'); if (b2 && typeof pkPick === 'function') pkPick(b2, { flat: true, q: 'What kind of series?', one: 'series', many: 'series', count: function (lu) { return (A.series || []).filter(function (s) { return !lu || s.lu === lu; }).length; }, apply: function (lu) { SLU = lu; if (VIEW) setView('', true); home(); } }); })();
+(function () { var b2 = $('.ar-pick-s .pk'); if (b2 && typeof pkPick === 'function') pkPick(b2, { flat: true, q: 'What kind of series?', one: 'series', many: 'series', count: function (lu) { return (A.series || []).filter(function (s) { return !lu ? true : (s.lu === lu && s.id !== 's-most-watched'); }).length; }, apply: function (lu) { SLU = lu; if (VIEW) setView('', true); home(); } }); })();
 (function () { var bx = $('.ar-pick:not(.ar-pick-s) .pk'); if (!bx || typeof pkPick !== 'function') return;
   pkPick(bx, {
     count: function (lu, p) { var n = 0, f = function (c) { return !p.length || p.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); };

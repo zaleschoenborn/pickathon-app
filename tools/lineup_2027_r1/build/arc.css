@@ -426,3 +426,16 @@
 /* Dec 4 (Zale): the Archive says what it is, right under the headline (working words for Copy Review) */
 #arc .ar-lede{margin:10px 0 0;max-width:640px;font:500 16px/1.5 var(--text);color:#D9D2C3}
 #arc[data-view^="s-"] .ar-lede{display:none}
+/* Dec 5 panel round 2 */
+#arc[data-atab="series"] .ar-sch,#arc[data-atab="series"] .ar-yrs,#arc[data-atab="series"] .ar-show,#arc[data-atab="series"] .ar-res{display:none!important}
+#arc .ar-intro:empty{display:none}
+#arc .ar-res.ar-hint{position:static!important;inset:auto!important;box-shadow:none!important;margin:8px 0 0;border:0;background:none;padding:0;width:auto;max-height:none}
+#arc .ar-res.ar-hint p{margin:0;font:600 15px/1.4 var(--text);color:#DDD5C6}
+#arc .ar-sb-back,#arc .ar-play{min-height:46px}
+#arc .ar-pick-s .pk-t.on{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#arc .ar-pick-s .pk-t.on::after{content:"";width:18px;height:10px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translateY(-3px);flex:none}
+#arc .pk-x{min-width:44px;min-height:44px}
+#arc .ar-pick-s .pk-body{min-height:0!important;flex:0 1 auto!important}
+/* Dec 5 panel: a series card opens its page; the small ring in the corner plays */
+#arc .ar-sc .ar-sc-p{left:auto!important;right:10px;top:10px!important;transform:none!important;width:44px!important;height:44px!important}
+#arc .ar-sc .ar-sc-p .ring{width:44px!important;height:44px!important}
