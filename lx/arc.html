@@ -446,6 +446,10 @@
 #arc[data-view^="s-"] .rc-y{display:none}
 /* Dec 6: wide screens show every year in two even rows so each year is a 44px+ target (tablet sideways, desktop) */
 @media(min-width:1000px){#arc .ar-yrs{display:grid;grid-template-columns:repeat(14,1fr);row-gap:14px;column-gap:6px;justify-content:stretch}#arc .yb{width:auto;min-width:44px;min-height:44px}#arc .yb img{width:52px;max-width:52px;height:52px}#arc .yb b{font-size:14px}}
+/* Dec 6 panel: the switch and picker shrink to fit between 1000 and 1200 wide (the picker ran off a 1024 tablet) */
+@media(min-width:1000px){#arc .ar-ctl{grid-template-columns:minmax(0,600px) minmax(280px,480px)!important}#arc .ar-pickrow,#arc .ar-pick,#arc .ar-pick .pk{min-width:0;max-width:100%}}
+/* Dec 6 panel: year rows line up with the search box and intro */
+@media(min-width:1000px){#arc .ar-yrs{justify-items:start}}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
