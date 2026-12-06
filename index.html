@@ -18312,13 +18312,17 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
 
   /* story pages call pkBuildStart('', buildType): the Build page, "I want something built", that type picked */
   window.pkBuildStart = function (kind, builds) { window.location.hash = '#/build?door=need' + (builds ? '&pick=' + encodeURIComponent(builds) : ''); };
-  /* deep links: #/build?door=need (something built) or door=part|help|back|hello (be part of it), optional &pick= */
+  /* deep links: #/build?door=need (something built) or door=part|help|back|hello (be part of it); door=give|sponsor|crew or &how=a,b pre-pick chips; optional &pick= */
   var doorDone = '';
   function deepLink() {
-    var h = String(window.location.hash || ''), m = h.match(/^#\/build\?(?:.*&)?door=(need|part|help|back|hello)/);
+    var h = String(window.location.hash || ''), m = h.match(/^#\/build\?(?:.*&)?door=(need|part|help|back|hello|give|sponsor|crew)/);
     if (!m) { doorDone = ''; return; } if (doorDone === h) return; doorDone = h;
     var pk = h.match(/[?&]pick=([^&]+)/);
     J.mode = m[1] === 'need' ? 'need' : 'part'; J.ans = {}; J.ctx = pk ? decodeURIComponent(pk[1]) : ''; J.sent = false; J.err = '';
+    /* door=give|sponsor|crew (or &how=a,b) pre-pick chips on "Be part of it" */
+    var pre = { give: ['donate'], sponsor: ['sponsor'], crew: ['crew'] }[m[1]] || [], hw = h.match(/[?&]how=([^&]+)/);
+    if (hw) pre = decodeURIComponent(hw[1]).split(',');
+    if (J.mode === 'part' && pre.length) { J.ans.how = pre.filter(function (v) { return /^(design|build|materials|donate|sponsor|crew)$/.test(v); }); J.ctx = ''; }
     joinDraw(); setTimeout(toJoin, 80);
   }
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-bd-f')) { J.a[t.getAttribute('data-bd-f')] = t.value; if (J.err) { J.err = ''; var x = root && root.querySelector('.bd-jerr'); if (x) x.remove(); } } });
