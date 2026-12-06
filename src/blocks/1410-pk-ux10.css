@@ -1,0 +1,7 @@
+/* Nov 10 (Zale): the collapsed "who moved up" shows the biggest movers with their class change, so the dots make sense before you open them */
+#root#root .pk-tn .pk-tn-mvs{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:8px}
+#root#root .pk-tn .pk-tn-mv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:9px 12px;border-radius:8px;background:rgba(242,237,227,.07)}
+#root#root .pk-tn .pk-tn-mv b{font:800 16px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}
+#root#root .pk-tn .pk-tn-ch{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 'Inter',system-ui,sans-serif;color:#E6E0D3;white-space:nowrap}
+#root#root .pk-tn .pk-tn-ch i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#root#root .pk-tn .pk-tn-ch em{font-style:normal;color:#F2CF62;margin:0 2px}

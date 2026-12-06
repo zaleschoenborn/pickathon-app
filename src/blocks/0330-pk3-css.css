@@ -1,0 +1,61 @@
+
+/* Home poster v3 (Zale, Nov 13): the locked card. Desktop 1160x500, phone 358x416, both scaled to fit. */
+@font-face{font-family:PkBebas;src:url(fonts/bebas-neue-latin-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:PkOswald;font-weight:600;src:url(fonts/oswald-latin-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:PkAlfa;src:url(fonts/alfa-slab-one-latin-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:PkRubik;font-weight:800;src:url(fonts/rubik-latin-800.woff2) format('woff2');font-display:swap}
+@font-face{font-family:PkBowlby;src:url(fonts/bowlby-one-latin-400.woff2) format('woff2');font-display:swap}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes pk3pop{0%{transform:scale(.94)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes pk3rule{0%{width:0}100%{width:64px}}
+
+
+
+
+
+
+
+
+
+

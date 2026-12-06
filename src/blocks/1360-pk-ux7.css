@@ -1,0 +1,3 @@
+/* Nov 10: Listen lives in the phone header, so it stays put while scrolling, and steps aside whenever a full-screen layer (photo tour, video, checkout) is open */
+
+html.pk-ovl #root button.pk-tly{opacity:0!important;pointer-events:none!important;visibility:hidden!important}

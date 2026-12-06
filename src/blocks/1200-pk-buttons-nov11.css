@@ -1,0 +1,81 @@
+/*pk-buttons-nov11 (Nov 11, QA defect M9; Zale: buttons outside Home are too loud and don't match Home's pills).
+ONE button system sitewide, the same as Home's .h2-pill (build_notes.md, Pills). Three kinds only:
+  OUTLINE  everything else: thin cream line, no fill (dark see-through fill when it sits on a photo)
+  CREAM    the loop action ("Another year", "Another performance at Woods") and a pressed selector chip
+  GOLD     the one money or reminder action on a screen (class pk-money), and the watch pill with the small play glyph
+Shape: fully round pills, 44px on phone and tablet, 38px on desktop (1200+), sentence case, 15px (14px desktop) bold.
+Selectors (filters, day and year chips, tabs that pick) keep the arrow cursor; the pointing finger stays on buttons that do something.
+Home (#pkh2), Tickets and Checkout are left alone: they were built to this kit already.
+Specificity: the shared pill uses seven #root ids, which outrank every older override in this file (the deepest older rule has six); the kind rules (fills, cream, gold, pressed) use twelve so they always beat the shared pill. No html:root chains.*/
+
+/* ---------- 1. the shared pill: every kind starts here ---------- */
+#root#root#root#root#root#root#root :is(.pk-cta,.pk-bkb,.pk-backb,.pk-act-back,.pk-tn-go,.pk-tn-chip,.pk-sha,.pk-sxy-more,.pk-sqb,.pk-tly,.pk-sxy-db,.pk-sxy-kb,.pk-cl-an,.pk-seg3>button):not(#pkh2 *):not(#pkpl *):not(#pkpl-top *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
+#root#root#root#root#root#root#root main:not([aria-label$=" tickets"]) :is(button[style*="background: #F2B33D"],button[style*="border: 1px solid #727D6B"][style*="999px"],button[style*="border: 1px solid #4A5544"][style*="999px"],button[style*="border: 1px solid #F2B33D"],a[style*="border: 1px solid #F2B33D"],button[style^="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px"],a[style^="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px"],button[style^="min-height: 40px; padding: 0 14px; 
+#root#root#root#root#root#root#root :is(.pk-cta,.pk-bkb,.pk-backb,.pk-act-back,.pk-tn-go,.pk-tn-chip,.pk-sha,.pk-sxy-more,.pk-sqb,.pk-tly,.pk-sxy-db,.pk-sxy-kb,.pk-cl-an,.pk-seg3>button):not(#pkh2 *):not(#pkpl *):not(#pkpl-top *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) *{
+  font-size:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important;text-shadow:none!important}
+/* the old square kit stretched single buttons to full width; a pill sizes to its words */
+#root#root#root#root#root#root#root :is(.pk-cta,.pk-bkb,.pk-backb,.pk-act-back,.pk-sqb):not(#pkh2 *):not(.pk-nbbs>*):not(main[aria-label$=" tickets"] *){width:fit-content!important;flex:0 0 auto!important}
+/* hover: the line comes up to full cream, the same as Home */
+#root#root#root#root#root#root#root :is(.pk-cta,.pk-bkb,.pk-backb,.pk-act-back,.pk-tn-go,.pk-tn-chip,.pk-sha,.pk-sxy-more,.pk-sqb,.pk-tly,.pk-sxy-db,.pk-sxy-kb):not(#pkh2 *):not(main[aria-label$=" tickets"] *):hover{border-color:#F2EDE3!important}
+
+/* ---------- 2. OUTLINE over a photo or floating over the page: dark see-through fill ---------- */
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-tly,.pk-tn-go,.pk-tn-chip,.pk-hd-arr,.pk-star,.pk-ah-star){
+  background:rgba(18,22,15,.45)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;border:1.5px solid rgba(242,237,227,.6)!important;color:#F2EDE3!important;box-shadow:none!important}
+#root#root#root#root#root#root#root#root#root#root#root#root .pk-tly *{color:inherit!important}
+
+
+/* ---------- 3. round icon buttons (Back, Close, card arrows, stars): circles in the outline kind ---------- */
+
+#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-arr{background:rgba(18,22,15,.45)!important;border-color:rgba(242,237,227,.6)!important}
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-star,.pk-ah-star){border-radius:999px!important;text-transform:none!important}
+#root#root#root#root#root#root#root#root#root#root#root#root .pk-ah-star{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;font-size:22px!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+
+/* the Listen button with no words (phone and tablet): a circle */
+
+
+
+/* ---------- 4. CREAM: the loop action ---------- */
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-cta.sec:has(> .pk-hd-spin),.pk-bkb.sec[data-keep]:has(> span[aria-hidden="true"]:first-child),.pk-cl-an):not(#pkh2 *){
+  background:#F2EDE3!important;border-color:#F2EDE3!important;color:#2B2628!important}
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-cta.sec:has(> .pk-hd-spin),.pk-bkb.sec[data-keep]:has(> span[aria-hidden="true"]:first-child),.pk-cl-an):not(#pkh2 *):hover{background:#DDD6C8!important;border-color:#DDD6C8!important}
+/* Zale: on the phone neighborhood page "Another performance at Woods" is the full-width button under the video */
+@media (max-width:600px) and (orientation:portrait){#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-vid > .pk-cta.sec:has(> .pk-hd-spin){width:100%!important}}
+
+/* ---------- 5. GOLD: the money or reminder action, and the watch pill ---------- */
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-money,.pk-awb,.pk-story .pk-st-w):not(#pkh2 *):not(main[aria-label$=" tickets"] *){
+  background:#F2CF62!important;border-color:#F2CF62!important;color:#2B2628!important}
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-money,.pk-awb,.pk-story .pk-st-w):not(#pkh2 *):not(main[aria-label$=" tickets"] *):hover{background:#D6B54A!important;border-color:#D6B54A!important}
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-money,.pk-awb,.pk-story .pk-st-w):not(#pkh2 *) *{color:inherit!important}
+/* the watch pill carries Home's small play glyph */
+#root#root#root#root#root#root#root#root#root#root#root#root .pk-awb::before{content:""!important;display:block!important;flex:none!important;width:0!important;height:0!important;margin:0 1px 0 0!important;border-style:solid!important;border-width:6px 0 6px 10px!important;border-color:transparent transparent transparent currentColor!important;background:none!important}
+/* m6: no big play circle on phone and tablet; the watch pill under the photo plays it */
+@media (max-width:1199px){#root#root#root#root#root#root#root#root#root#root#root#root .pk-ah .pk-ah-play{display:none!important}}
+
+/* ---------- 6. selector chips: outline pill, pressed = cream, arrow cursor ---------- */
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-sxy-db,.pk-sxy-kb,#lpchips button,.pk-ypd button.pkp-mono,main button[aria-pressed][style*="border-radius: 999px"],.pk-sqb.out,.pk-bkb.pk-yhp,.pk-bkb[aria-haspopup]){cursor:default!important}
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-sxy-db,.pk-sxy-kb,.pk-sqb,main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"],main button[aria-pressed][style*="border-radius: 999px"]):is([aria-pressed="true"],.on):not(#pkh2 *){
+  background:#F2EDE3!important;border-color:#F2EDE3!important;color:#2B2628!important}
+#root#root#root#root#root#root#root#root#root#root#root#root :is(.pk-sxy-db,.pk-sxy-kb,.pk-sqb):is([aria-pressed="true"],.on) *{color:inherit!important}
+
+/* picked items you can remove ("Big Thief ✕"): a pressed chip */
+#root#root#root#root#root#root#root#root#root#root#root#root main button[aria-label^="Remove"][style*="#F2B33D"]{background:#F2EDE3!important;border-color:#F2EDE3!important;color:#2B2628!important;min-height:44px!important;border-radius:999px!important;text-transform:none!important}
+/* Mine "Share your Pickathon" tabs are two-line selectors: same line and fill rules, rounded to match */
+#root#root#root#root#root#root#root#root#root#root#root#root #pk-share-hub button[aria-pressed][style*="min-height: 64px"]{display:block!important;box-sizing:border-box!important;border:1.5px solid rgba(242,237,227,.55)!important;background:transparent!important;color:#F2EDE3!important;font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:.01em!important;box-shadow:none!important;min-height:64px!important;padding:10px 16px!important;border-radius:22px!important;text-align:left!important;white-space:normal!important;cursor:default!important}
+#root#root#root#root#root#root#root#root#root#root#root#root #pk-share-hub button[aria-pressed="true"][style*="min-height: 64px"]{background:#F2EDE3!important;border-color:#F2EDE3!important;color:#2B2628!important}
+#root#root#root#root#root#root#root#root#root#root#root#root #pk-share-hub button[aria-pressed][style*="min-height: 64px"] *{color:inherit!important}
+
+/* a button that waits for a choice first ("Tap the years you came first"): the outline pill, dashed and quiet */
+#root#root#root#root#root#root#root#root#root#root#root#root main button[aria-disabled="true"][style*="999px"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:0 18px!important;border-radius:999px!important;border:1.5px dashed rgba(242,237,227,.4)!important;background:transparent!important;color:#B9B3A6!important;font-size:15px!important;font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;cursor:default!important}
+
+
+
+/* "Back to 2027" in the thin "You're in 2019" strip (drawn on <body>, outside #root): it already draws a small outline pill with ::before inside a 44px tap box; it only loses the old uppercase */
+html body .pk-tm button.pk-tm-bk{text-transform:none!important;font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif!important;font-size:13px!important;font-weight:700!important;letter-spacing:.01em!important}
+
+/* ---------- 7. desktop: 38px pills, 14px words ---------- */
+@media (min-width:1200px){
+#root#root#root#root#root#root#root :is(.pk-cta,.pk-bkb,.pk-backb,.pk-act-back,.pk-tn-go,.pk-tn-chip,.pk-sha,.pk-sxy-more,.pk-sqb,.pk-tly,.pk-sxy-db,.pk-sxy-kb,.pk-cl-an,.pk-seg3>button):not(#pkh2 *):not(#pkpl *):not(#pkpl-top *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
+#root#root#root#root#root#root#root main:not([aria-label$=" tickets"]) :is(button[style*="background: #F2B33D"],button[style*="border: 1px solid #727D6B"][style*="999px"],button[style*="border: 1px solid #4A5544"][style*="999px"],button[style*="border: 1px solid #F2B33D"],a[style*="border: 1px solid #F2B33D"],button[style^="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px"],a[style^="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px"],button[style^="min-height: 40px; padding: 0 14px; 
+
+#root#root#root#root#root#root#root#root#root#root#root#root main button[aria-disabled="true"][style*="999px"]{min-height:38px!important;font-size:14px!important}
+}

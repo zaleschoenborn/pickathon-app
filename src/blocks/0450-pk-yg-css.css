@@ -1,0 +1,73 @@
+
+/* pk-yg: each year's own dark ground on its year page and its artist pages (Zale, Nov 9 08:10: option B "year ground color"). The header, tab bar and footer stay the site's. */
+html.pk-yg,html.pk-yg body,html.pk-yg #root,html.pk-yg #root .pkp{background:var(--yg)!important}
+html.pk-yg #root main [style*="background: #2B2628"],html.pk-yg #root main [style*="background:#2B2628"],html.pk-yg #root section.pk-act,html.pk-yg #root section.pk-act>div{background-color:var(--yg)!important}
+html.pk-yg #root .pk-ah{position:relative}
+html.pk-yg #root .pk-ah-y{display:inline-flex;align-items:center;gap:.22em}
+html.pk-yg #root .pk-yg-badge{height:1.25em;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45));pointer-events:none}
+/* the year's poster masthead (ink on paper, no color bar) and the artist page date stamp: designer's option A, Zale Nov 9 08:40 */
+html.pk-yg #root .pk-yb{background:var(--yp) radial-gradient(var(--yih) 1px,transparent 1.3px) 0 0/5px 5px!important;border-radius:6px!important;box-shadow:inset 0 0 0 6px var(--yp),inset 0 0 0 8px var(--yi)!important}
+html.pk-yg body #root section.pk-yb .pk-yb-in .pk-yb-t h1.pk-yb-h{color:var(--yi)!important;-webkit-text-fill-color:var(--yi)!important}
+html.pk-yg body #root section.pk-yb .pk-yb-in .pk-yb-t p.pk-yb-d{color:var(--yi2)!important;-webkit-text-fill-color:var(--yi2)!important}
+html.pk-yg #root .pk-yb-stripe,html.pk-yg #root .pk-yreel-y{display:none!important}
+html.pk-yg #root#root .pk-ah-y{background:var(--yp)!important;color:var(--yi)!important;border:2px solid var(--yi)!important;box-shadow:inset 0 0 0 2px var(--yp),inset 0 0 0 3px var(--yi)!important;padding:4px 12px 4px 6px!important;border-radius:3px!important;transform:rotate(-3deg);font-family:'Bricolage Grotesque',sans-serif!important;font-stretch:75%;font-variation-settings:'wdth' 75;font-weight:800!important;text-shadow:none!important;font-size:clamp(20px,2.4vw,30px)!important;line-height:1!important;-webkit-text-fill-color:var(--yi)!important}
+html.pk-yg #root .pk-ah-y .pk-yg-badge{height:1.5em;filter:none}
+/* record-sleeve year page (Zale, Nov 15): cover, reel on an offset block, typographic bill, story card in the year band color */
+html.pk-yg #root#root#root section.pk-yb{background:var(--yp)!important;border-radius:0!important;box-shadow:none!important;position:relative;overflow:hidden;margin:0 -20px!important}
+html.pk-yg #root#root#root .pk-yb .pk-yb-in{display:block!important;position:relative;min-height:238px;padding:26px 20px 18px!important;text-align:left!important}
+html.pk-yg #root#root#root .pk-yb .pk-yb-badge{position:absolute!important;right:-34px!important;top:6px!important;width:170px!important;height:auto!important;max-width:none!important;opacity:1;pointer-events:none}
+html.pk-yg #root#root#root .pk-yb .pk-yb-t{position:relative;z-index:1;text-align:left!important;align-items:flex-start!important}
+html.pk-yg #root#root#root .pk-yb h1.pk-yb-h{margin:0!important;line-height:1!important;font-size:0!important;text-align:left!important}
+html.pk-yg #root#root#root .pk-yb .pk-yb-k{display:block;font:800 12px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--yi2);margin:0 0 6px}
+html.pk-yg #root#root#root .pk-yb .pk-yb-y{display:block;font-family:"Pickathon 2014","Work Sans",sans-serif;font-weight:400;font-size:clamp(84px,25vw,112px);line-height:.9;letter-spacing:0;color:var(--yi);-webkit-text-fill-color:var(--yi);text-shadow:3px 3px 0 var(--yp),-3px -3px 0 var(--yp),3px -3px 0 var(--yp),-3px 3px 0 var(--yp),0 4px 0 var(--yp),0 -4px 0 var(--yp)}
+html.pk-yg #root#root#root .pk-yb p.pk-yb-d{margin:30px 0 0!important;font:800 13px/1.4 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;max-width:170px;text-align:left}
+html.pk-yg #root#root#root .pk-yb .pk-share1{position:absolute;right:20px;bottom:10px;z-index:2}
+html.pk-yg #root#root#root .pk-yb .pk-yb-stripe{display:flex!important;height:5px}
+html.pk-yg #root#root#root #pk-yh-reel{position:relative;margin:22px 8px 8px 4px}
+html.pk-yg #root#root#root #pk-yh-reel:before{content:"";position:absolute;left:12px;top:-10px;right:-14px;bottom:10px;background:var(--yb-warm,var(--yi2));z-index:0;pointer-events:none}
+html.pk-yg #root#root#root #pk-yh-reel .pk-yreel-f{position:relative;z-index:1;outline:2px solid var(--yi);outline-offset:-2px}
+html.pk-yg #root#root#root .pk-sl{margin:26px -20px 0;color:var(--yi)}
+html.pk-yg #root#root#root .pk-sl-st{display:flex;height:14px}html.pk-yg #root#root#root .pk-sl-st span{flex:1 1 0}
+html.pk-yg #root#root#root .pk-sl-in{padding:26px 20px 6px}
+html.pk-yg #root#root#root .pk-sl-k{margin:0;font:800 12px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--yi2)}
+html.pk-yg #root#root#root h2.pk-sl-h{margin:10px 0 0;font-family:"Pickathon 2014","Work Sans",sans-serif;font-weight:400;font-size:34px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--yi)}
+html.pk-yg #root#root#root .pk-sl-r{height:2px;background:var(--yi);margin:14px 0 0}
+html.pk-yg #root#root#root .pk-sl-b{text-align:center;padding:20px 0 4px}
+html.pk-yg #root#root#root .pk-sl-b button,html.pk-yg #root#root#root .pk-sl-4 button{display:inline;background:none;border:0;padding:0;cursor:pointer;color:inherit;font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-weight:400!important;letter-spacing:.02em;text-transform:uppercase;text-align:center;min-height:0}
+html.pk-yg #root#root#root .pk-sl-1{margin:0 0 12px}html.pk-yg #root#root#root .pk-sl-1 button{font-size:27px;line-height:1.14;margin:0 7px;color:var(--yi)}
+html.pk-yg #root#root#root .pk-sl-2{margin:0 0 12px}html.pk-yg #root#root#root .pk-sl-2 button{font-size:20px;line-height:1.3;margin:0 7px;color:var(--yi2)}
+html.pk-yg #root#root#root .pk-sl-3{line-height:1.8}html.pk-yg #root#root#root .pk-sl-3 button{font:700 13.5px/1.8 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;margin:0;color:var(--yi)}
+html.pk-yg #root#root#root .pk-sl-3 button:after{content:" \00b7 ";margin:0 5px;opacity:.7}html.pk-yg #root#root#root .pk-sl-3 button:last-child:after{content:""}
+html.pk-yg #root#root#root .pk-sl-m{display:flex;align-items:center;justify-content:space-between;width:100%;height:50px;margin:16px 0 0;padding:0 20px;border:1.5px solid var(--yi);border-radius:6px;background:transparent;color:var(--yi);font:800 13px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+html.pk-yg #root#root#root .pk-sl-4{display:none;text-align:center;padding:16px 0 0}html.pk-yg #root#root#root .pk-sl-4[data-open="true"]{display:block}
+html.pk-yg #root#root#root .pk-sl-hint{margin:12px 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--yi)}
+html.pk-yg #root#root#root .pk-yb-on .pk-story{background:var(--yb-band,#1F1C1D)!important;color:var(--yb-paper,#F2EDE3)!important;border:0!important;border-radius:0!important}
+html.pk-yg #root#root#root .pk-yb-on .pk-st-k{color:var(--yb-paper)!important;opacity:.85}html.pk-yg #root#root#root .pk-yb-on .pk-st-h,html.pk-yg #root#root#root .pk-yb-on h2.pk-st-h{color:var(--yb-paper)!important;font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-weight:400!important;text-transform:uppercase}
+html.pk-yg #root#root#root .pk-yb-on .pk-story p.pk-st-p,html.pk-yg #root#root#root .pk-yb-on .pk-story .pk-st-p:first-letter{color:var(--yb-paper)!important}
+html.pk-yg #root#root#root .pk-yb-on .pk-sttog{border-color:var(--yb-paper)!important;color:var(--yb-paper)!important}
+@media (min-width:900px){html.pk-yg #root#root#root .pk-yb .pk-yb-in{max-width:1100px;margin:0 auto;min-height:300px;padding:40px 24px 24px!important}html.pk-yg #root#root#root .pk-yb .pk-yb-badge{right:0!important;width:320px!important}html.pk-yg #root#root#root .pk-yb .pk-yb-y{font-size:140px}html.pk-yg #root#root#root .pk-sl-in{max-width:900px;margin:0 auto}html.pk-yg #root#root#root .pk-sl-1 button{font-size:40px}html.pk-yg #root#root#root .pk-sl-2 button{font-size:28px}html.pk-yg #root#root#root .pk-sl-3 button{font-size:15px!important}html.pk-yg #root#root#root #pk-yh-reel{max-width:720px;margin-left:auto;margin-right:auto}}
+@media (min-width:900px){html.pk-yg #root#root#root#root#root#root .pk-yb .pk-yb-t .pk-share1{position:static!important;inset:auto!important;transform:none!important;margin:10px 0 0!important}html.pk-yg #root#root#root#root#root#root .pk-yb p.pk-yb-d{padding-right:0!important}}
+html.pk-yg #root#root#root#root#root#root #pk-yh-reel .pk-rvo{width:76px!important;height:76px!important;min-width:76px!important;max-width:none!important;aspect-ratio:1/1!important;flex:none!important;border-radius:50%!important}
+/* liner notes (Zale, Nov 15): the artist story is a printed insert in the year's paper and ink, three panels split by rules */
+html.pk-yg #root#root#root .pk-as{background:var(--yp)!important;color:var(--yi)!important;border-radius:0!important;margin:22px 0 0!important;padding:0!important;border:0!important;position:relative;box-shadow:6px 6px 0 var(--yi2)}
+html.pk-yg #root#root#root .pk-as:before{content:"Liner notes";display:block;padding:12px 20px 10px;font:800 11px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--yp);background:var(--yi)}
+html.pk-yg #root#root#root .pk-as-b{padding:18px 20px 16px;border-top:2px solid var(--yi)}html.pk-yg #root#root#root .pk-as:before+.pk-as-b{border-top:0}
+html.pk-yg #root#root#root .pk-as-b:first-of-type{border-top:0}
+html.pk-yg #root#root#root .pk-as-b h2.pk-as-h{margin:0 0 8px!important;font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-weight:400!important;font-size:22px!important;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;color:var(--yi2)!important;-webkit-text-fill-color:var(--yi2)!important}
+html.pk-yg #root#root#root .pk-as-b h2.pk-as-h:empty{display:none}
+html.pk-yg #root#root#root .pk-as-b p{margin:0 0 10px;color:var(--yi)!important;-webkit-text-fill-color:var(--yi)!important;font-size:17px;line-height:1.5}
+html.pk-yg #root#root#root .pk-as-b:first-of-type p:first-of-type:first-letter{font-family:"Pickathon 2014","Work Sans",sans-serif;float:left;font-size:2.7em;line-height:.85;padding:3px 8px 0 0;color:var(--yi2)}
+html.pk-yg #root#root#root .pk-as-more{display:block;width:calc(100% - 40px);margin:0 20px 18px;height:50px;border:1.5px solid var(--yi)!important;border-radius:6px;background:transparent!important;color:var(--yi)!important;font:800 13px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+@media (min-width:900px){html.pk-yg #root#root#root .pk-as{max-width:760px}html.pk-yg #root#root#root .pk-as-b p{font-size:18px}}
+/* sleeve cover, review pass (Zale, Nov 15): whole badge visible, share on the date row, no dead space so the reel sits in the first screen */
+html.pk-yg #root#root#root .pk-yb .pk-yb-in{min-height:0!important;padding:20px 20px 14px!important}
+html.pk-yg #root#root#root .pk-yb .pk-yb-badge{right:14px!important;top:14px!important;width:clamp(104px,31vw,128px)!important;height:128px!important;object-fit:contain;object-position:right top}
+html.pk-yg #root#root#root .pk-yb .pk-yb-y{font-size:clamp(64px,20.5vw,84px)!important}
+html.pk-yg #root#root#root .pk-yb .pk-yb-t{display:block!important}
+html.pk-yg #root#root#root .pk-yb p.pk-yb-d{margin:54px 0 0!important;white-space:normal!important;max-width:none!important;padding-right:58px;min-height:44px;display:flex;align-items:center;font-size:11px!important;letter-spacing:.06em!important;line-height:1.35!important;text-wrap:balance}
+html.pk-yg #root#root#root .pk-yb .pk-share1{right:0!important;bottom:0!important;top:auto!important;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--yi)!important;border-radius:6px;background:var(--yp)!important;color:var(--yi)!important}
+html.pk-yg #root#root#root .pk-yb .pk-share1 span{display:none}
+html.pk-yg #root#root#root #pk-yh-reel{margin:26px 12px 14px 0!important}
+html.pk-yg #root#root#root #pk-yh-reel:before{left:14px!important;top:-12px!important;right:-12px!important;bottom:12px!important}
+html.pk-yg #root#root#root #pk-yh-reel .pk-yreel-f{border-radius:0!important;outline:2.5px solid var(--yi)!important;box-shadow:none}
+@media (min-width:900px){html.pk-yg #root#root#root .pk-yb .pk-yb-in{padding:36px 24px 22px!important}html.pk-yg #root#root#root .pk-yb .pk-yb-badge{width:210px!important;height:210px!important;right:24px!important;top:20px!important}html.pk-yg #root#root#root .pk-yb .pk-yb-y{font-size:150px!important}html.pk-yg #root#root#root .pk-yb p.pk-yb-d{margin-top:40px!important}html.pk-yg #root#root#root .pk-yb p.pk-yb-d{font-size:14px!important}html.pk-yg #root#root#root #pk-yh-reel{margin:30px auto 16px!important}}

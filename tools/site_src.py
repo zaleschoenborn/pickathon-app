@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Pickathon site source and build (Site Build, Dec 6 2026; Zale: "full split").
+
+The site you edit lives in src/. index.html is MADE by this script and is what visitors download. Never edit index.html by hand:
+the next build overwrites it, and `check` refuses to stamp a build when index.html no longer matches src/.
+
+  src/shell.html          the page: markup, templates and one tag per code or style block, in load order.
+                          A block's tag keeps its attributes; its body is a marker:  <style id="pk-tk2-css">/*@src blocks/0412-pk-tk2-css.css*/</style>
+  src/blocks/NNNN-<name>.js|.css|.json   one file per block (NNNN is the load order when the files were first split; the shell decides the real order)
+  src/pages.json          which blocks load only when their page opens (see "Pages" below)
+
+Commands (run from the repo root):
+  python3 tools/site_src.py extract [--from FILE]   split FILE (default index.html) into src/. Use it once, or to bring a branch that still edits
+                                                    index.html onto the new layout: extract its index.html, then `git diff src/` shows the change
+                                                    in the right block file.
+  python3 tools/site_src.py build [--no-min]        make index.html (+ pages/<group>.js|.css) from src/. Minified unless --no-min.
+  python3 tools/site_src.py check                   exit 1 if index.html is not what src/ builds (someone edited index.html by hand).
+  python3 tools/site_src.py roundtrip               extract + build --no-min + byte compare (proves nothing is lost).
+  python3 tools/site_src.py absorb                  after an older tool (tools/*/build.py, splice.py) wrote a block into index.html:
+                                                    copy each changed block back into src/blocks, then build.
+stamp_build.py runs `build` first, so the normal deploy step is unchanged:  python3 tools/stamp_build.py NNNN
+
+Pages: src/pages.json maps a group name to {"routes": [...route names...], "blocks": [...block file names...]}. Those blocks leave index.html
+and are written to pages/<group>.js and pages/<group>.css; the core loader (src/blocks/*-pk-pages-loader.js) fetches them the first time one of
+the routes opens and re-renders. Add a block to a group only after checking nothing outside the group calls it (see tools/site_src_deps.py).
+"""
+import hashlib, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'src'); BLK = os.path.join(SRC, 'blocks'); SHELL = os.path.join(SRC, 'shell.html')
+PAGES_JSON = os.path.join(SRC, 'pages.json'); IDX = os.path.join(ROOT, 'index.html'); STAMP = os.path.join(SRC, '.built')
+BLOCK_RE = re.compile(r'<(script|style)(\s[^>]*)?>(.*?)</\1>', re.S | re.I)
+MARK_RE = re.compile(r'/\*@src (blocks/[^*]+?)\*/')
+ESBUILD = os.environ.get('PK_ESBUILD', '/tmp/node_modules/esbuild')
+
+
+def rd(p): return open(p, encoding='utf-8', newline='').read()
+def wr(p, s):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8', newline='') as f: f.write(s)
+
+
+def slug(attrs, body, n):
+    m = re.search(r'\bid="([^"]+)"', attrs or '')
+    if m: name = m.group(1)
+    else:
+        name = ''
+        c = re.match(r'\s*/\*+\s*(pk-[\w-]{2,30}|[a-z]{2,4}-[\w-]{2,24})\b', body)      # "/*pk-acct: ..." -> pk-acct
+        if c: name = c.group(1)
+        else:
+            c = re.match(r'\s*/\*+\s*(.{3,160}?)(\*/|[.:(]|$)', body, re.S)            # "/* Map warm-up (Nov 15, speed)..." -> map-warm-up
+            if c:
+                w = re.findall(r'[A-Za-z][A-Za-z0-9]+', c.group(1))
+                w = [x for x in w if not re.match(r'^(Nov|Dec|Oct|Zale|the|a|an|and|of|on|for|to|in|is|it)$', x)][:4]
+                name = '-'.join(w).lower()
+        if not name:
+            g = re.search(r'window\.(\w{3,30})\s*=(?!=)', body) or re.search(r'\bid=\\?["\']([\w-]{3,30})', body) or re.search(r'(#[\w-]{3,24}|\.[a-z][\w-]{2,24})\s*[{,]', body)
+            name = (('w-' if g and g.re.pattern.startswith('window') else '') + g.group(1).lstrip('#.')) if g else 'block'
+    return '%04d-%s' % (n, re.sub(r'[^A-Za-z0-9_-]+', '-', name).strip('-')[:40] or 'block')
+
+
+def ext(tag, attrs):
+    if tag.lower() == 'style': return '.css'
+    t = re.search(r'\btype="([^"]+)"', attrs or '')
+    if t and 'json' in t.group(1): return '.json'
+    if t and t.group(1) not in ('text/javascript', 'module'): return '.txt'
+    return '.js'
+
+
+def extract(src_file=IDX):
+    s = rd(src_file)
+    if os.path.isdir(BLK):
+        for f in os.listdir(BLK): os.remove(os.path.join(BLK, f))
+    out, pos, n = [], 0, 0
+    for m in BLOCK_RE.finditer(s):
+        tag, attrs, body = m.group(1), m.group(2) or '', m.group(3)
+        if tag.lower() == 'script' and re.search(r'\bsrc=', attrs): continue
+        if not body.strip(): continue
+        n += 1
+        name = slug(attrs, body, n * 10) + ext(tag, attrs)
+        wr(os.path.join(BLK, name), body)
+        out.append(s[pos:m.start(3)]); out.append('/*@src blocks/%s*/' % name); pos = m.end(3)
+    out.append(s[pos:])
+    wr(SHELL, ''.join(out))
+    if not os.path.exists(PAGES_JSON): wr(PAGES_JSON, '{}\n')
+    print('extracted %d blocks from %s into src/' % (n, os.path.relpath(src_file, ROOT)))
+
+
+def _top_split(t, sep=','):
+    out, depth, cur = [], 0, ''
+    for ch in t:
+        if ch in '([': depth += 1
+        elif ch in ')]': depth -= 1
+        if ch == sep and depth == 0: out.append(cur); cur = ''
+        else: cur += ch
+    out.append(cur); return [x.strip() for x in out if x.strip()]
+
+
+def _scoped(selector_list, scope):
+    """True only when EVERY selector in the list can match nothing unless a scope element exists: a scope token (.tk2, #tk7, or a prefix
+    ending in '-' such as .t7-) must appear outside :not()/:is()/:where() parentheses. Anything unsure stays in index.html."""
+    for sel in _top_split(selector_list):
+        bare = sel
+        for _ in range(6): bare = re.sub(r'\([^()]*\)', '', bare)
+        toks = re.findall(r'[#.][A-Za-z_][\w-]*', bare)
+        if not any(t in scope or any(p.endswith('-') and t.startswith(p) for p in scope) for t in toks): return False
+    return True
+
+
+def split_css(code, scope):
+    """-> (css that stays in index.html, css that moves to the page file). Rule by rule; @media/@supports are split inside;
+    @keyframes, @font-face and anything unusual stay in index.html."""
+    import tinycss2
+    keep, move = [], []
+    for r in tinycss2.parse_stylesheet(code, skip_whitespace=False, skip_comments=True):
+        if r.type == 'qualified-rule':
+            (move if _scoped(tinycss2.serialize(r.prelude), scope) else keep).append(r.serialize())
+        elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content is not None:
+            k, m = split_css(tinycss2.serialize(r.content), scope)
+            head = '@' + r.at_keyword + tinycss2.serialize(r.prelude)
+            if k.strip(): keep.append(head + '{' + k + '}')
+            if m.strip(): move.append(head + '{' + m + '}')
+        elif r.type in ('whitespace', 'comment'): continue
+        else: keep.append(r.serialize())
+    return '\n'.join(keep), '\n'.join(move)
+
+
+def minify(code, kind):
+    """esbuild, one block at a time (each block stays its own <script>, so one block's error never stops the next)."""
+    js = r"""const e=require(%s);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const r=e.transformSync(s,%s);process.stdout.write(r.code)}catch(x){process.stderr.write(String(x.message||x));process.exit(3)}})"""
+    opts = {'css': "{loader:'css',minify:true}", 'js': "{minify:true,target:'es2018',charset:'utf8',legalComments:'none'}"}[kind]
+    p = subprocess.run(['node', '-e', js % (json.dumps(ESBUILD), opts)], input=code.encode(), capture_output=True)
+    if p.returncode: raise RuntimeError(p.stderr.decode()[:400])
+    return p.stdout.decode()
+
+
+def build(minified=True):
+    shell = rd(SHELL); pages = json.loads(rd(PAGES_JSON) or '{}') if os.path.exists(PAGES_JSON) else {}
+    lazy = {}                                            # block file -> group
+    for g, v in pages.items():
+        if g.startswith('_'): continue
+        for b in v.get('blocks', []): lazy[b] = g
+    bundles = {g: {'js': [], 'css': []} for g in pages if not g.startswith('_')}
+    cache = {}
+    if minified:
+        try: cache = json.loads(rd(os.path.join(SRC, '.mincache.json')))
+        except Exception: cache = {}
+    def body(name):
+        code = rd(os.path.join(BLK, name)); kind = 'css' if name.endswith('.css') else ('js' if name.endswith('.js') else None)
+        if not minified or not kind: return code
+        h = hashlib.sha1(code.encode()).hexdigest()
+        if h not in cache:
+            try: cache[h] = minify(code, kind)
+            except RuntimeError as e:
+                print('  minify skipped for %s: %s' % (name, e)); cache[h] = code
+        out = cache[h]
+        if kind == 'js': out = re.sub(r'</(script)', r'<\\/\1', out, flags=re.I)
+        return out
+    def mini(code, kind):
+        if not minified or not code.strip(): return code
+        h = hashlib.sha1((kind + code).encode()).hexdigest()
+        if h not in cache:
+            try: cache[h] = minify(code, kind)
+            except RuntimeError as e: print('  minify skipped: %s' % e); cache[h] = code
+        return cache[h]
+    def blockrepl(m):
+        tag_open, name, tag_close = m.group(1), m.group(2), m.group(3)
+        if name in lazy:
+            g = lazy[name]; scope = pages[g].get('scope')
+            if name.endswith('.css') and scope:          # styles move rule by rule: only rules that need this page's own elements
+                keep, move = split_css(rd(os.path.join(BLK, name)), set(scope))
+                bundles[g]['css'].append((name, mini(move, 'css')))
+                if not keep.strip(): return ''
+                written[name] = mini(keep, 'css'); written['__split__' + name] = 1
+                return tag_open + written[name] + tag_close
+            k = 'css' if name.endswith('.css') else 'js'
+            bundles[g][k].append((name, body(name)))
+            return ''                                    # the whole tag leaves index.html
+        out = body(name); written[name] = out
+        return tag_open + out + tag_close
+    written = {}
+    seen = set(re.findall(r'/\*@src blocks/([^*]+?)\*/', shell))
+    missing = [b for b in lazy if b not in seen]
+    if missing: sys.exit('pages.json names blocks that are not in src/shell.html: ' + ', '.join(missing))
+    html = re.sub(r'(<(?:script|style)(?:\s[^>]*)?>)/\*@src blocks/([^*]+?)\*/(</(?:script|style)>)', blockrepl, shell)
+    if '/*@src ' in html: sys.exit('a /*@src*/ marker is outside a <script> or <style> tag in src/shell.html')
+    # per-page bundles: the loader runs each block as its own classic <script> (script.text = code), so it behaves exactly like the
+    # inline tag it came from: same global scope, same order, and one block's error never stops the next.
+    for g, b in bundles.items():
+        js = 'window.__pkPageRun(%s,[%s]);' % (json.dumps(g), ',\n'.join('[%s,%s]' % (json.dumps(n), json.dumps(c, ensure_ascii=False)) for n, c in b['js']))
+        wr(os.path.join(ROOT, 'pages', g + '.js'), js)
+        wr(os.path.join(ROOT, 'pages', g + '.css'), '\n'.join(c for n, c in b['css']))
+    meta = {g: {k: v for k, v in pages[g].items() if k in ('routes', 'when', 'hide')} for g in bundles}
+    for g, b in bundles.items():
+        meta[g]['css'] = 'pages/%s.css' % g if b['css'] else None
+        meta[g]['js'] = 'pages/%s.js' % g if b['js'] else None
+        if not b['css']: os.path.exists(os.path.join(ROOT, 'pages', g + '.css')) and os.remove(os.path.join(ROOT, 'pages', g + '.css'))
+        if not b['js']: os.path.exists(os.path.join(ROOT, 'pages', g + '.js')) and os.remove(os.path.join(ROOT, 'pages', g + '.js'))
+    if bundles:
+        tag = '<script id="pk-pages-loader">'
+        if html.count(tag) != 1: sys.exit('pages.json has groups but the loader tag <script id="pk-pages-loader"> is missing from src/shell.html')
+        html = html.replace(tag, '<script>window.__pkPagesG=%s</script>' % json.dumps(meta, separators=(',', ':')) + tag)
+    # pages made by other builds (tools/places_r1/build.py writes pages/places.*): minify them in place, once (marked /*pk-min*/)
+    if minified:
+        for f in ('places.js', 'places.css'):
+            fp = os.path.join(ROOT, 'pages', f)
+            if os.path.exists(fp):
+                code = rd(fp)
+                if not code.startswith('/*pk-min*/'):
+                    try: wr(fp, '/*pk-min*/' + minify(code, 'css' if f.endswith('.css') else 'js'))
+                    except RuntimeError as e: print('  minify skipped for pages/%s: %s' % (f, e))
+    wr(IDX, html)
+    if minified: wr(os.path.join(SRC, '.mincache.json'), json.dumps(cache))
+    wr(STAMP, hashlib.sha1(html.encode()).hexdigest() + '\n')
+    wr(os.path.join(SRC, '.lastbuild.json'), json.dumps(written))
+    print('built index.html (%d KB%s)%s' % (len(html.encode()) // 1024, ', minified' if minified else '',
+          ''.join(' + pages/%s (%d KB js, %d KB css)' % (g, sum(len(c) for _, c in b['js']) // 1024, sum(len(c) for _, c in b['css']) // 1024) for g, b in bundles.items())))
+
+
+def check():
+    if not os.path.exists(STAMP): sys.exit('no build record: run python3 tools/site_src.py build')
+    h = hashlib.sha1(rd(IDX).encode()).hexdigest()
+    if h != rd(STAMP).strip():
+        sys.exit('index.html was edited by hand (it no longer matches the last build from src/). Move the change into src/ '
+                 '(python3 tools/site_src.py extract --from index.html shows it as a diff in src/), then build.')
+    print('index.html matches src/')
+
+
+def absorb():
+    """An older tool (tools/*/build.py, splice.py) wrote a block straight into index.html: copy each changed block back into its src/ file."""
+    try: last = json.loads(rd(os.path.join(SRC, '.lastbuild.json')))
+    except Exception: sys.exit('no record of the last build: run build first')
+    shell = rd(SHELL); names = [n for n in re.findall(r'/\*@src blocks/([^*]+?)\*/', shell) if n in last]
+    html = rd(IDX); found = []
+    for m in BLOCK_RE.finditer(html):
+        tag, attrs, body = m.group(1), m.group(2) or '', m.group(3)
+        if tag.lower() == 'script' and re.search(r'\bsrc=', attrs): continue
+        if body.startswith('window.__pkPagesG='): continue
+        found.append(body)
+    # match every block the last build wrote to its place in index.html; a block whose text changed sits alone between two matched neighbours
+    pos, at = 0, {}
+    for name in names:
+        for j in range(pos, len(found)):
+            if found[j] == last[name] and last[name]: at[name] = j; pos = j + 1; break
+    n = 0; prev = -1; i = 0
+    while i < len(names):
+        if names[i] in at: prev = at[names[i]]; i += 1; continue
+        run = []
+        while i < len(names) and names[i] not in at: run.append(names[i]); i += 1      # changed blocks next to each other
+        nxt = at[names[i]] if i < len(names) else len(found)
+        cand = [j for j in range(prev + 1, nxt) if found[j].strip()]
+        want = [x for x in run if last[x] or cand]
+        if len(cand) != len([x for x in run if last[x]]) and len(cand) != len(run):
+            sys.exit('cannot line up %s with index.html (%d blocks there): a tool added or removed a whole block; edit src/ by hand' % (', '.join(run), len(cand)))
+        for x, j in zip([x for x in run if last[x]] if len(cand) != len(run) else run, cand):
+            if ('__split__' + x) in last: sys.exit('%s is split between index.html and a page file; edit src/blocks/%s instead' % (x, x))
+            wr(os.path.join(BLK, x), found[j]); n += 1; print('  absorbed', x)
+        prev = nxt
+    print('absorbed %d changed block(s) into src/blocks; now run: python3 tools/site_src.py build' % n)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a: sys.exit(__doc__)
+    if a[0] == 'extract': extract(os.path.abspath(a[a.index('--from') + 1]) if '--from' in a else IDX)
+    elif a[0] == 'build': build('--no-min' not in a)
+    elif a[0] == 'check': check()
+    elif a[0] == 'absorb': absorb()
+    elif a[0] == 'roundtrip':
+        orig = rd(IDX); extract(); build(False)
+        same = rd(IDX) == orig
+        if not same: wr(IDX, orig)
+        print('ROUNDTRIP', 'IDENTICAL' if same else 'DIFFERENT (index.html restored)'); sys.exit(0 if same else 1)
+    else: sys.exit(__doc__)

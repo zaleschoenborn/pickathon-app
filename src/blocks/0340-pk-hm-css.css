@@ -1,0 +1,27 @@
+
+/* Neighborhood page: "Where it is" map (Zale, Nov 9 08:30: a way to move between neighborhoods from the map on each neighborhood page). Design Studio */
+#root .pk-hm{margin:18px 0 6px;max-width:760px}
+#root .pk-hm-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 10px}
+#root .pk-hm-h p{margin:0;font:800 12px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9FCB8A}
+#root .pk-hm-h span{display:block;margin-top:4px;font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;color:#CFC9BC}
+#root#root#root .pk-hm-full{flex:none;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid #D6B54A!important;background:transparent!important;color:#F2CF62!important;font:800 13px 'Bricolage Grotesque',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+#root .pk-hm-m{isolation:isolate;position:relative;height:230px;border-radius:14px;overflow:hidden;background:#12160F;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+@media (min-width:700px){#root .pk-hm-m{height:300px}}
+#root .pk-hm-m.drag{cursor:grabbing}
+#root .pk-hm-m::after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+#root .pk-hm-l{position:absolute;left:0;top:0;background:url(farmmap/map.webp?v=36) 0 0/100% 100% no-repeat;transform-origin:0 0}
+#root .pk-hm-lit{position:absolute;max-width:none;pointer-events:none;filter:drop-shadow(0 0 2px #fff4c2) drop-shadow(0 0 14px rgba(255,205,90,.9)) brightness(1.12) saturate(1.2)}
+#root .pk-hm.anim .pk-hm-l,#root .pk-hm.anim .pk-hm-s{transition:transform .5s cubic-bezier(.45,0,.25,1),left .5s cubic-bezier(.45,0,.25,1),top .5s cubic-bezier(.45,0,.25,1)}
+#root#root#root#root#root .pk-hm-s{position:absolute;width:44px;height:44px;min-height:0!important;margin:-22px 0 0 -22px;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;cursor:pointer;z-index:2}
+#root .pk-hm-s i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:center/100% no-repeat;box-shadow:0 0 0 2px rgba(242,237,227,.9);filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+#root .pk-hm-s b{position:absolute;left:50%;top:40px;transform:translateX(-50%);white-space:nowrap;padding:2px 7px;border-radius:4px;background:rgba(31,28,29,.9);color:#F2EDE3;font:800 11px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+#root .pk-hm-s.here{cursor:default;z-index:5}
+#root .pk-hm-s.here i{width:44px;height:44px;margin:-22px 0 0 -22px;box-shadow:0 0 0 3px #F2CF62,0 0 0 6px rgba(31,28,29,.55),0 0 30px 14px rgba(242,207,98,.8);filter:none}
+#root .pk-hm-s.here b{top:48px;background:#F2CF62;color:#1F1C1D;font-size:12px}
+#root#root .pk-hm-s:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}
+#root .pk-hm-zm{position:absolute;right:8px;top:8px;z-index:9;display:flex;gap:6px}
+#root .pk-hm-s.nz b,#root .pk-hm-s.lh b,#root .pk-hm.own .pk-hm-s:not(.here) b{opacity:0}
+#root#root#root#root#root .pk-hm-zm button{width:44px;height:44px;min-height:44px!important;padding:0;border-radius:8px!important;border:1.5px solid rgba(242,237,227,.5)!important;background:rgba(31,28,29,.88)!important;color:#F2EDE3;display:grid;place-items:center;cursor:pointer}
+#root .pk-hm-zm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#root#root .pk-hm-zm button:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){#root .pk-hm.anim .pk-hm-l,#root .pk-hm.anim .pk-hm-s{transition:none}}

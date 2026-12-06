@@ -1,0 +1,71 @@
+/* pk-pages: per-page code and styles load when their page opens (Site Build, Dec 6 2026; Zale: "full split").
+   Which blocks live outside index.html is set in src/pages.json; tools/site_src.py build writes pages/<group>.js|.css and the group list (window.__pkPagesG, a small tag just before this one).
+   A group loads the first time (1) its route opens, or (2) its "when" selector appears on the page (a sheet or panel another page opens),
+   or (3) quietly once the first screen has finished downloading (styles applied, code only fetched), so a later tap finds it ready.
+   While a group is loading, its "hide" selector is kept invisible, so nothing ever shows half-styled.
+   Group code runs exactly like the inline <script> it came from: one classic script per block, same global scope, same order. */
+(function () {
+  'use strict';
+  var G = window.__pkPagesG;
+  if (!G) return;
+  var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', st = {}, warm = {};
+  var hide = document.createElement('style'); hide.id = 'pk-pages-hide'; document.head.appendChild(hide);
+  function paintHide() {
+    var s = []; Object.keys(G).forEach(function (k) { if (st[k] === 1 && G[k].hide) s.push(G[k].hide); });
+    hide.textContent = s.length ? s.join(',') + '{visibility:hidden!important}' : '';
+  }
+  window.__pkPageRun = function (g, list) {
+    (list || []).forEach(function (x) {
+      var s = document.createElement('script'); s.text = x[1] + '\n//# sourceURL=pages/' + g + '/' + x[0];
+      document.head.appendChild(s);
+    });
+  };
+  function link(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; document.head.appendChild(l); return l; }
+  function load(k) {
+    if (st[k]) return; st[k] = 1; paintHide();
+    var g = G[k];
+    function fail() { st[k] = 0; paintHide(); }
+    function js() {
+      if (!g.js) return done();
+      var s = document.createElement('script'); s.src = g.js + V; s.onload = done; s.onerror = fail; document.head.appendChild(s);
+    }
+    function done() {
+      st[k] = 2; paintHide();
+      if (g.js) { try { if (typeof window.__render === 'function') window.__render(); } catch (e) { if (window.console) console.error('pk-pages ' + k, e); } }
+    }
+    if (g.css) { var l = link('stylesheet', g.css + V); l.onload = js; l.onerror = fail; } else js();
+  }
+  window.__pkPagesLoad = load;
+  function route() {
+    try { var A = window.comp || window.__pkApp, s = A && A.state, t = s && s.stack && s.stack[s.stack.length - 1]; return (t && t.r) || 'home'; } catch (e) { return ''; }
+  }
+  function check() {
+    var r = route();
+    Object.keys(G).forEach(function (k) {
+      if (st[k]) return; var g = G[k];
+      if ((g.routes || []).indexOf(r) >= 0) return load(k);
+      if (g.when) { try { if (document.querySelector(g.when)) load(k); } catch (e) {} }
+    });
+  }
+  /* after every app render (this hook is the outermost one, so it runs once every page script has drawn) */
+  var r0 = window.__render;
+  if (typeof r0 === 'function') window.__render = function () { var o = r0.apply(this, arguments); try { check(); } catch (e) {} return o; };
+  /* some page states are set outside a render (the year colors put html.pk-yg on a timer): watch only the <html> and <body> class names */
+  try { var mo = new MutationObserver(check); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  window.addEventListener('hashchange', function () { setTimeout(check, 0); });
+  check();
+  /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), apply every style group and fetch every code
+     group, so the next page opens without a wait. Skipped in data-saver mode. */
+  function quiet() {
+    var q = navigator.connection; if (q && q.saveData) return;
+    var n = -1, still = 0, t0 = Date.now(), tk = setInterval(function () {
+      var c = performance.getEntriesByType('resource').length; still = c === n ? still + 1 : 0; n = c;
+      if (still < 3 && Date.now() - t0 < 25000) return;
+      clearInterval(tk);
+      (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () {
+        Object.keys(G).forEach(function (k) { var g = G[k]; if (!g.js) load(k); else if (!warm[k] && !st[k]) { warm[k] = 1; if (g.css) link('prefetch', g.css + V, 'style'); link('prefetch', g.js + V, 'script'); } });
+      });
+    }, 1000);
+  }
+  if (document.readyState === 'complete') quiet(); else window.addEventListener('load', quiet);
+})();

@@ -1,0 +1,102 @@
+
+/* pk-r3c (Round 3 batch C, Nov 12): Share, the status line, and the year wall (B8). Source: tools/round3_c/r3c.css */
+/* Share: the site's small in-text chip (14px, 44px tall, outline), in the color of the page it sits on */
+#root#root#root button.pk-share1{display:inline-flex!important;align-items:center;gap:7px;width:auto!important;min-width:0!important;max-width:max-content!important;min-height:44px!important;height:44px!important;margin:12px 0 0!important;padding:0 16px 0 13px!important;border-radius:999px!important;border:1.5px solid currentColor!important;background:transparent!important;color:inherit!important;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;box-shadow:none!important;cursor:pointer;opacity:.92}
+#root#root#root button.pk-share1:hover{opacity:1}
+#root#root#root button.pk-share1:focus-visible{outline:3px solid #F2CF62!important;outline-offset:2px}
+#root .pk-share1 svg{width:17px;height:17px;flex:none}
+/* the year banner keeps its height: Share sits at its right edge in the year's ink, the label hidden on phones */
+#root .pk-yb-in{position:relative}
+#root#root#root .pk-yb-t button.pk-share1{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0!important;color:var(--yi,#2B2628)!important}
+#root .pk-hd-hi button.pk-share1{color:#F2EDE3!important}
+#root .pk-ah-btns button.pk-share1,#root .pk-alb~button.pk-share1{margin:0!important;align-self:center}
+@media (max-width:999px){#root#root#root .pk-yb-t button.pk-share1{top:auto;bottom:6px;right:6px;transform:none;width:44px!important;min-width:44px!important;max-width:44px!important;padding:0!important;justify-content:center}#root .pk-yb-t button.pk-share1 span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (min-width:1000px){html:root:root #root#root .pk-yb .pk-yb-t{padding-right:150px!important}}
+.pk-r3-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:1300;max-width:min(520px,calc(100vw - 32px));transform:translate(-50%,12px);padding:12px 18px;border-radius:10px;background:#F2EDE3;color:#2B2628;font:700 14px/1.35 'Bricolage Grotesque',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;overflow-wrap:anywhere}
+.pk-r3-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1200px){.pk-r3-toast{bottom:32px}}
+@media (prefers-reduced-motion:reduce){.pk-r3-toast{transition:none}}
+
+/* ---------- the year wall ---------- */
+.pkw-scrim{position:fixed;inset:0;z-index:1200;background:rgba(10,8,9,.62);opacity:0;transition:opacity .16s}
+.pkw-scrim.in{opacity:1}
+.pkw{position:fixed;z-index:1201;box-sizing:border-box;background:#1C191A;color:#F2EDE3;font-family:'Bricolage Grotesque',system-ui,sans-serif;opacity:0;transition:opacity .16s,transform .16s;overflow:hidden}
+.pkw.in{opacity:1}
+.pkw *{box-sizing:border-box}
+/* phone and tablet: a bottom sheet over the tabs */
+.pkw-sh{left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:760px;max-height:calc(100dvh - 24px);padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;transform:translateY(24px);box-shadow:0 -16px 40px rgba(0,0,0,.45)}
+.pkw-sh.in{transform:none}
+/* desktop: a panel dropped from the year strip, the page dimmed below */
+.pkw-dk{top:var(--ywtop,140px);left:50%;width:860px;max-width:calc(100vw - 48px);padding:26px 32px 24px;border-radius:0 0 14px 14px;transform:translate(-50%,-10px);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.pkw-dk.in{transform:translate(-50%,0)}
+html.pkw-on .pkw-scrim{top:0}
+@media (prefers-reduced-motion:reduce){.pkw,.pkw-scrim{transition:none}.pkw-sh,.pkw-dk.in,.pkw-dk{transform:none}.pkw-dk{transform:translateX(-50%)}}
+.pkw-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.pkw .pkw-k{margin:0 0 4px;font:800 12px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#CFC9BC}
+.pkw .pkw-h{margin:0;font:400 26px/1 "Pickathon 2014","Work Sans",sans-serif!important;letter-spacing:.04em;text-transform:none;color:#F2EDE3}
+.pkw-dk .pkw-h{font-size:32px!important}
+.pkw button.pkw-x{flex:none;display:grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;margin:-4px -2px 0 0;border-radius:999px;border:1.5px solid rgba(242,237,227,.55);background:transparent;color:#F2EDE3;cursor:pointer}
+.pkw-x svg{width:18px;height:18px}
+.pkw button:focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
+.pkw .pkw-lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font:600 14px/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:#E6E0D3}
+.pkw-lg span{display:inline-flex;align-items:center;gap:7px}
+
+
+
+
+
+
+
+
+
+/* 2027 Lineup before the names post: Not out yet, one Remind me, then every past summer as a wall of logo tiles (newest first) */
+.pkl-lu{max-width:1200px;margin:6px 0 40px}
+
+
+
+
+
+
+
+
+
+@media (min-width:1200px){.pkl-lu{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start}}
+
+/* Zale Nov 15: the 2027 Lineup page is one wide column: the 2027 block, then the poster of every past lineup (the old wall of year art now lives in the All past lineups sheet) */
+
+
+
+#root#root#root#root .pkl-lu .pk-cl-btns>*{position:static;display:inline-flex;align-items:center;justify-content:center;min-height:50px!important;height:auto!important;padding:0 1.25rem!important;margin:0!important;border-radius:6px!important;font:800 14px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;white-space:nowrap;width:auto!important;box-shadow:none!important}
+#root#root#root#root .pkl-lu .pk-cl-btns .pk-cl-ex{border:2px solid #D6B54A!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important}
+#root#root#root#root .pkl-lu .pk-cl-btns .pk-cl-an{border:2px solid rgba(242,237,227,.6)!important;background:transparent!important;color:#F2EDE3!important}
+#root .pkl-lu .pk-cl-btns{display:flex;gap:10px;margin-top:12px}
+@media (max-width:599px){#root#root#root#root .pkl-lu .pk-cl-btns>*{flex:1 1 0;min-width:0;font-size:12px!important;letter-spacing:.04em!important;padding:0 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}}
+
+
+
+@media (min-width:1200px){#root#root .pkl-lu{display:block}}
+/* the year tile (Lineup wall and this sheet): the year's own paper, its logo, the year in Pickathon 2014 type in its ink. No stripe, no photo, no corner badge. */
+.pkl-t{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;aspect-ratio:4/5;min-width:0;min-height:44px;width:100%;padding:0 0 8px;margin:0;border:0;border-radius:8px;overflow:hidden;background:var(--p);color:var(--i);cursor:pointer;font:inherit;text-transform:none;letter-spacing:0;transition:transform .12s}
+.pkl-t img{display:block;width:72%;aspect-ratio:1;margin-top:10%;object-fit:contain;pointer-events:none}
+.pkl-t.nl{justify-content:flex-end}
+.pkl-t .pkl-y{display:block;font:400 clamp(26px,8.2vw,40px)/1 "Pickathon 2014","Work Sans",sans-serif!important;letter-spacing:-.01em;color:var(--i)}
+.pkl-t.is-cur{box-shadow:0 0 0 3px #F2CF62}
+.pkl-t .pkl-m{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--i)}
+.pkl-t .pkl-m.old{background:transparent;box-shadow:inset 0 0 0 2.4px var(--i)}
+.pkw .pkw-lg .pkl-lm{display:inline-block;width:11px;height:11px;border-radius:50%;background:#F2CF62}
+.pkw .pkw-lg .pkl-lm.old{background:transparent;box-shadow:inset 0 0 0 2.4px #F2CF62}
+.pkl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:700px){.pkl-g{grid-template-columns:repeat(5,minmax(0,1fr))}.pkl-t .pkl-y{font-size:40px}}
+@media (min-width:1200px){.pkl-t .pkl-y{font-size:44px}}
+@media (hover:hover){.pkl-t:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.pkl-t{transition:none}.pkl-t:hover{transform:none}}
+.pkl-t:focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
+.pkw .pkw-ln{margin:10px 0 0;font:500 16px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:#CFC9BC}
+.pkw .pkw-f{margin:14px 0 4px;font:500 14px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:#CFC9BC}
+.pkw{display:flex;flex-direction:column}
+.pkw-hd{flex:none}
+.pkl-gs{flex:1 1 auto;min-height:0;margin-top:16px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pkl-gs::-webkit-scrollbar{display:none}
+.pkw-sh{top:96px;max-height:none}
+.pkw-dk{max-height:calc(100vh - var(--ywtop,140px) - 24px)}
+

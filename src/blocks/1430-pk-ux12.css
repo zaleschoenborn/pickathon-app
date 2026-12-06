@@ -1,0 +1,6 @@
+/* Nov 10 (Zale + designer): the neighborhood preview is the photo first: one slim bar at the bottom (seal, name, kind) with a small Explore pill at its right, and a short shade */
+#root#root#root#root .pk-cy-f .pk-nh-ct{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:10px;padding:0 14px 12px!important;gap:0 10px}
+#root#root#root#root .pk-cy-f .pk-nh-ct>.pk-cy-hd{grid-column:1;grid-row:1}
+#root#root#root#root .pk-cy-f .pk-nh-ct>.pk-nh-ck{grid-column:1;grid-row:2;margin:2px 0 0!important;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+#root#root#root#root .pk-cy-f .pk-cy-hd img{width:28px;height:28px}
+#root#root#root#root .pk-cy-f .pk-nh-cn{font-size:18px!important}

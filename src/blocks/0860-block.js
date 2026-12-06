@@ -1,0 +1,2 @@
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pk-act-nb');if(!b)return;var w=b.closest('.pk-act-vw'),g=w&&w.querySelector('.pk-act-vg');if(!g)return;g.scrollBy({left:(+b.getAttribute('data-d'))*g.clientWidth*0.85,behavior:'smooth'})});
+setInterval(function(){document.querySelectorAll('.pk-act-vw').forEach(function(w){var g=w.querySelector('.pk-act-vg');if(!g)return;if(g.scrollWidth>g.clientWidth+4)w.setAttribute('data-ov','1');else w.removeAttribute('data-ov')})},800)})();

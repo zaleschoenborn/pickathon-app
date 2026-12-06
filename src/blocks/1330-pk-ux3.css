@@ -1,0 +1,9 @@
+
+/* Nov 10: neighborhood preview = seal + name, kind underneath, a real Explore button; closing buttons side by side on phone; Listen sits in the header on phone */
+#root .pk-cy-f .pk-cy-hd{display:flex;align-items:center;gap:12px;min-width:0}
+#root .pk-cy-f .pk-cy-hd img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:contain;background:rgba(18,22,15,.55)}
+#root .pk-cy-f .pk-cy-hd .pk-nh-cn{min-width:0}
+#root#root .pk-cy-f .pk-nh-ck{margin-top:6px;text-transform:none;letter-spacing:.04em;font-size:13px}
+#root#root#root#root .pk-cy-f .pk-nh-ct{top:auto!important;bottom:0!important;padding-bottom:14px}
+
+

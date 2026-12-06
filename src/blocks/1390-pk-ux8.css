@@ -1,0 +1,2 @@
+/* Nov 10 (Zale: it's not graphic up top): on phone See all goes under the cards, so the header, the cards and the way on all fit one screen */
+@media (max-width:699px){#root#root#root #pk-nh-bands{display:flex;flex-direction:column}#root#root#root #pk-nh-bands .pk-nh-head{display:contents}#root#root#root #pk-nh-bands .pk-nh-head>div:first-child{order:0}#root #pk-nh-bands article.pk-nh-c{height:344px!important}}

@@ -1,0 +1,1604 @@
+
+/* pk-home2: Home round 2 and the Tickets button (Nov 11 2026). Source: tools/home_r2/home2.css, spliced into index.html by tools/home_r2/build.py.
+   Scoped to three islands the app's renderer leaves alone: #pkh2 (the Home page), #pk-tl2 (the phone and tablet ticket line) and #pk-tb2 (the desktop header pill).
+   Phone first. Tablet (600 to 1199) is phone-style in a held column. Desktop from 1200, the same switch the site uses for its own chrome.
+   Rules (build_notes.md): type in rem, nothing under 12px; pills 44px phone and tablet, 36px desktop; outline goes somewhere, cream is the loop,
+   gold is the one money or reminder action; printed things square with an ink keyline; photos square; 200ms color and opacity only; no scroll bars. */
+.pkh2,.pk-tl2w,.pk-tb2w{--ground:#2B2628;--deep:#221E20;--raise:#383133;--line:#5A5254;--line-strong:#8E8386;--cream:#F2EDE3;--cream-dim:#CFC9BC;--mute:#A9A294;
+  --ink:#2B2628;--ink-dim:#5B5154;--paper:#F2EDE3;--gold:#F2CF62;--gold-deep:#D6B54A;--plum:#86526B;
+  --display:"Pickathon 2014","Bricolage Grotesque",Impact,sans-serif;--text:"Bricolage Grotesque",Inter,system-ui,sans-serif;
+  --t-min:.75rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.125rem;--d-card:1.375rem;--d-sec:1.75rem;--d-hero:2.25rem;--gutter:16px;--pill:2.75rem}
+@media (min-width:600px) and (max-width:1199px){.pkh2,.pk-tl2w{--gutter:32px}}
+@media (min-width:1200px){.pkh2,.pk-tb2w{--gutter:40px;--pill:2.25rem}}
+
+/* ---------- the Tickets button, phone and tablet: a 44px line under the header ---------- */
+.pk-tl2w{display:block;flex:none;position:relative;z-index:15}
+.pk-tl2w[data-off]{display:none}
+.pk-tl2w.on-home{margin-bottom:-44px}                      /* on Home it floats over the page, so screen 1 keeps its full height */
+.pk-tl2w.is-tucked{visibility:hidden}                       /* Home: hidden while screen 1 (which has the price and the button) is in view */
+#root .pk-tl2{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:4px var(--gutter);background:var(--deep);border:0;border-bottom:2px dotted var(--line-strong);
+  color:var(--cream);font:600 .875rem/1.25 var(--text);text-align:left;text-decoration:none;cursor:pointer;border-radius:0;box-sizing:border-box}
+#root .pk-tl2 b{font-weight:750}
+#root .pk-tl2 .pk-tl2-t{min-width:0}
+#root .pk-tl2 .pk-tl2-d{color:var(--cream-dim)}
+#root .pk-tl2 .pk-tl2-x{display:none}
+@media (min-width:430px){#root .pk-tl2 .pk-tl2-x{display:inline}}
+#root .pk-tl2 .pk-tl2-go{margin-left:auto;color:var(--gold);font-weight:750;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+#root .pk-tl2 svg{width:1.125rem;height:1.125rem;fill:currentColor;flex:none}
+#root .pk-tl2:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media (min-width:1200px){.pk-tl2w{display:none}}
+
+/* ---------- the Tickets button, desktop: an outline pill at the right of the header ---------- */
+.pk-tb2w{display:inline-flex;flex:none;margin-left:8px;transition:opacity .2s linear}
+.pk-tb2w[data-off]{display:none}
+.pk-tb2w.is-tucked{opacity:0;pointer-events:none}
+#root .pk-tb2{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1.25rem;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;
+  color:var(--cream);font:650 .9375rem/1 var(--text);letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;transition:border-color .2s linear,background-color .2s linear}
+#root .pk-tb2:hover{border-color:var(--cream)}
+#root .pk-tb2:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- Home ---------- */
+.pkh2{display:block;width:100%;color:var(--cream);font:400 1rem/1.4 var(--text);-webkit-font-smoothing:antialiased;text-align:left;--scr:calc(100svh - 125px);--tl:44px;background:var(--ground)}
+.pkh2 *,.pkh2 *::before,.pkh2 *::after{box-sizing:border-box}
+.pkh2 *{scrollbar-width:none}.pkh2 *::-webkit-scrollbar{display:none}
+.pkh2 h1,.pkh2 h2,.pkh2 h3,.pkh2 p,.pkh2 ul,.pkh2 ol,.pkh2 blockquote,.pkh2 figure{margin:0;padding:0}
+.pkh2 ul,.pkh2 ol{list-style:none}
+.pkh2 img{display:block;max-width:100%;height:auto}
+.pkh2 a{color:inherit}
+.pkh2 button{font:inherit;color:inherit}
+.pkh2 [hidden]{display:none!important}
+.pkh2 .h2-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+
+#pkh2#pkh2 p,#pkh2#pkh2 li{max-width:none;font-size:inherit;line-height:inherit;color:inherit;margin:0}
+/* display face: the site sets h1 and h2 with !important, so these do too */
+#pkh2#pkh2 .h2-d{font-family:var(--display)!important;font-weight:400!important;letter-spacing:.02em!important;line-height:1.08!important;text-transform:uppercase!important;text-wrap:balance;color:inherit;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important}
+
+#pkh2#pkh2 .h2-sec{font-size:var(--d-sec)!important}
+
+.pkh2 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+
+/* pills: one family. outline = goes somewhere; cream = the loop; gold = the one money or reminder action; watch = small gold pill with the play glyph */
+#pkh2 .h2-pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--pill);padding:0 1.125rem;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--cream);
+  font:650 .9375rem/1 var(--text);letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s linear,color .2s linear,border-color .2s linear}
+#pkh2 .h2-pill:hover{border-color:var(--cream)}
+#pkh2 .h2-pill:active{background:rgba(242,237,227,.14)}
+
+
+#pkh2 .h2-gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:750}
+#pkh2 .h2-gold:hover,#pkh2 .h2-gold:active{background:var(--gold-deep);border-color:var(--gold-deep)}
+#pkh2 .h2-big{min-height:3rem;padding:0 1.5rem;font-size:1.0625rem}
+
+
+
+
+
+
+@media (prefers-reduced-motion:reduce){.pkh2 *,.pk-tb2w,#root .pk-tb2{transition:none!important}}
+
+/* printed things */
+
+
+
+
+
+
+/* sections: one screen each. --scr is the visible screen under the header and above the tabs (set on load and resize). */
+.pkh2 .h2-s{min-height:var(--scr);display:flex;flex-direction:column;padding:12px var(--gutter);gap:8px;position:relative}
+.pkh2 .h2-s + .h2-s{border-top:1px solid #1c191a}
+.pkh2 .h2-s.h2-s6,.pkh2 .h2-s.h2-s3,.pkh2 .h2-s.h2-s4{padding-top:calc(var(--tl) + 12px)}   /* the ticket line floats over the top of these */
+.pkh2 .h2-sub{font-size:var(--t-md);color:var(--cream-dim);line-height:1.35}
+.pkh2 .h2-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* 1 PROMISE */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width:379px){#pkh2#pkh2 .h2-sec{font-size:1.5rem!important}}
+
+/* 3 PLACE */
+
+
+
+
+#pkh2 .h2-em{width:36px;height:36px;padding:0;background:none;border:0;border-radius:50%;cursor:pointer;position:relative;flex:none}
+#pkh2 .h2-em::after{content:"";position:absolute;inset:-4px -1px}
+#pkh2 .h2-em img{width:100%;height:100%;border-radius:50%;opacity:.8;transition:opacity .2s linear}
+#pkh2 .h2-em:hover img{opacity:1}
+#pkh2 .h2-em[aria-pressed=true]{box-shadow:0 0 0 2px var(--cream)}
+#pkh2 .h2-em[aria-pressed=true] img{opacity:1}
+.pkh2 .h2-s3sub{font-size:var(--t-sm);margin-top:4px}
+
+/* 4 ACT */
+.pkh2 .h2-s4{gap:14px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Nov 15 review: one slim press line under the hero; the same quote is no longer repeated at the end of Home */
+
+
+
+
+/* Zale Nov 16: generous, readable card text. Phone 18px body, desktop 22px; names and emblems large and the same size in both sections */
+/* Home panel round 1 (Zale Nov 22): the lineup button read as disabled (gold tint over dark). Clear fill, gold outline, cream text */
+#root#root#root #pkh2 .pk-bkb.pk-cl-ex{background:transparent!important;color:#F2EDE3!important}
+/* Round 1: closing headline a notch larger, one quiet link (Plan your trip); the Photo tour link left Home (the tour pill stays on the neighborhood pages) */
+#root#root#root #pkh2 .h2-s4x .h2-sec{font-size:clamp(32px,9vw,36px)!important}
+@media (min-width:900px){#root#root#root #pkh2 .h2-s4x .h2-sec{font-size:48px!important}}
+/* Round 2 (panel): closing text sat in a 14px black glow that read muddy; tighter shadow, cream date line, and a 44px tap height on the one link */
+#root#root#root #pkh2 .h2-s4 .h2-s4k,#root#root#root #pkh2 .h2-s4 .h2-s4l,#root#root#root #pkh2 .h2-s4 .h2-s4l *{text-shadow:0 1px 3px rgba(0,0,0,.7)!important}
+#root#root#root #pkh2 .h2-s4 .h2-s4k{color:#F2EDE3!important}
+#root#root#root #pkh2 .h2-s4q button{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+#root#root#root #pkh2 .h2-s4 .h2-pill,#root#root#root #pkh2 .h2-s4 .h2-pill *,#root#root#root #pkh2 .h2-s4q button,#root#root#root #pkh2 .h2-s4q button *{text-shadow:none!important}
+#root#root#root #pkh2 .h2-s5 .h2-sub,#root#root#root #pkh2 .h2-s3c .h2-sub{font-size:20px!important;line-height:1.35!important}
+#root#root#root #pkh2 .h2-cc-bl,#root#root#root #pkh2 .h2-hct-g{font-size:19px!important;line-height:1.3!important}
+#root#root#root #pkh2 .h2-cc-c{font-size:16px!important;line-height:1.3!important}
+#pkh2#pkh2 .h2-ccw .h2-cc-t>*{text-wrap:pretty!important;max-width:none}   /* lines use the full card width (no balanced, clumped lines) */
+/* the class is the headline of the kicker: a gold badge, the genre beside it */
+#pkh2 .h2-ccw .h2-cc-k{display:flex;align-items:center;gap:10px}
+#pkh2 .h2-ccw .h2-cc-cls{display:inline-block;color:#D6B54A;font:800 13px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#pkh2 .h2-ccw .h2-cc-gen{font:800 13px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+#pkh2 .h2-ccw .h2-cc-k .h2-cc-y{margin-left:auto}
+/* Zale Nov 16: no line under the neighborhood title; the card carries the programming types from the latest lineup instead */
+#root#root#root #pkh2 .h2-s3c .h2-sub{display:none!important}
+@media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo{padding-top:6px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3{padding-bottom:10px!important}}
+@media (max-width:820px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc .h2-cc-bl{-webkit-line-clamp:4!important;line-clamp:4}}
+  @media (min-width:821px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc .h2-cc-bl{-webkit-line-clamp:4!important;line-clamp:4}}
+@media (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo>.h2-xrow{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%)!important}}
+@media (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo{padding-top:2px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3{padding-bottom:6px!important}}
+/* Zale Nov 16: a text-size floor for Home. Sub lines under section titles match the card body (desktop 24, tablet 21, phone 20); every label, button and small line is at least 14 on phone, 15 on tablet, 16 on desktop. Sitewide later; Home first. */
+#root#root#root#root #pkh2 .h2-sub{font-size:20px!important;line-height:1.35!important}
+#root#root#root#root #pkh2 .h2-cc-cls,#root#root#root#root #pkh2 .h2-cc-gen,#root#root#root#root #pkh2 .h2-pill,#root#root#root#root #pkh2 .h2-oh-btn,#root#root#root#root #pkh2 .pk-bkb,#root#root#root#root #pkh2 .pk-cl-an,#root#root#root#root #pkh2 .h2-hct-gl,#root#root#root#root #pkh2 .h2-hct-gn,#root#root#root#root #pkh2 .h2-hct-gs,#root#root#root#root #pkh2 .h2-hct-pr,#root#root#root#root #pkh2 small,#root#root#root#root #pkh2 cite{font-size:14px!important}
+@media (min-width:600px){#root#root#root#root #pkh2 .h2-sub{font-size:21px!important}#root#root#root#root #pkh2 .h2-cc-cls,#root#root#root#root #pkh2 .h2-cc-gen,#root#root#root#root #pkh2 .h2-pill,#root#root#root#root #pkh2 .h2-oh-btn,#root#root#root#root #pkh2 .pk-bkb,#root#root#root#root #pkh2 .pk-cl-an,#root#root#root#root #pkh2 .h2-hct-gl,#root#root#root#root #pkh2 .h2-hct-gn,#root#root#root#root #pkh2 .h2-hct-gs,#root#root#root#root #pkh2 .h2-hct-pr,#root#root#root#root #pkh2 small,#root#root#root#root #pkh2 cite{font-size:15px!important}}
+@media (min-width:1200px){#root#root#root#root #pkh2 .h2-sub{font-size:24px!important}#root#root#root#root #pkh2 .h2-cc-cls,#root#root#root#root #pkh2 .h2-cc-gen,#root#root#root#root #pkh2 .h2-pill,#root#root#root#root #pkh2 .h2-oh-btn,#root#root#root#root #pkh2 .pk-bkb,#root#root#root#root #pkh2 .pk-cl-an,#root#root#root#root #pkh2 .h2-hct-gl,#root#root#root#root #pkh2 .h2-hct-gn,#root#root#root#root #pkh2 .h2-hct-gs,#root#root#root#root #pkh2 .h2-hct-pr,#root#root#root#root #pkh2 small,#root#root#root#root #pkh2 cite{font-size:16px!important}}
+/* sentences and sub lines (pk-krtk is shared with them): 16 phone, 17 tablet, 18 desktop; section subs 20/21/24 */
+#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *){font-size:16px!important}
+#root#root #pkh2 .h2-xcmb{display:inline-flex;align-items:center;min-height:44px}   /* Dec 1 (design_studio-111 item 3): 44px tap height */
+#root#root #pkh2 .h2-xwh{font-size:14px}   /* Dec 1: label floor */
+@media (min-width:1200px){#root#root#root #pkh2 .h2-xb2{font-size:20px!important;line-height:1.3}}   /* Dec 1 (design panel r2 ruling): step 2 card lines 16 phone, 20 desktop; 27 would need 5 lines */
+@media (min-width:600px){#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *){font-size:17px!important}}
+@media (min-width:1200px){#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *){font-size:18px!important}}
+#root#root#root#root #pkh2 .h2-sub.h2-sub{font-size:20px!important}
+@media (min-width:600px){#root#root#root#root #pkh2 .h2-sub.h2-sub{font-size:21px!important}}
+@media (min-width:1200px){#root#root#root#root #pkh2 .h2-sub.h2-sub{font-size:24px!important}}
+#pkh2#pkh2 .h2-ccw .h2-hct-pr{display:block;margin-top:8px;font:800 14px/1.3 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+@media (min-width:1200px){#pkh2#pkh2 .h2-ccw .h2-hct-pr{font-size:17px;margin-top:10px}}
+@media (min-width:1200px){#pkh2 .h2-ccw .h2-cc-cls,#pkh2 .h2-ccw .h2-cc-gen{font-size:16px}}
+#root#root#root #pkh2 .h2-ccw .h2-cc-n{font-size:30px!important;line-height:1!important}
+#root#root#root #pkh2 .h2-ccw .h2-cc-k{font-size:13px!important}
+#pkh2#pkh2 .h2-cc-ph img.h2-hct-em{width:48px!important;height:48px!important}
+@media (min-width:600px){#root#root#root #pkh2 .h2-ccw .h2-cc-n{font-size:40px!important}#root#root#root #pkh2 .h2-cc-bl,#root#root#root #pkh2 .h2-hct-g{font-size:20px!important}#pkh2#pkh2 .h2-cc-ph img.h2-hct-em{width:60px!important;height:60px!important}}
+@media (min-width:1200px){
+  #root#root#root #pkh2 .h2-s5 .h2-sub,#root#root#root #pkh2 .h2-s3c .h2-sub{font-size:20px!important}
+  #root#root#root #pkh2 .h2-ccw .h2-cc-n{font-size:56px!important}
+  #root#root#root #pkh2 .h2-ccw .h2-cc-k{font-size:16px!important;letter-spacing:.12em}
+  #root#root#root #pkh2 .h2-cc-bl,#root#root#root #pkh2 .h2-hct-g{font-size:24px!important;line-height:1.3!important}
+  #root#root#root #pkh2 .h2-cc-c{font-size:20px!important}
+  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em{width:84px!important;height:84px!important}
+  #pkh2#pkh2 .h2-hct-nm{gap:16px}
+  #pkh2#pkh2 .h2-s5 .h2-cc-t,#pkh2#pkh2 .h2-hc .h2-cc-t{padding:28px 32px 30px 32px}
+  #pkh2#pkh2 .h2-ccw .h2-cc-bl,#pkh2#pkh2 .h2-ccw .h2-cc-c,#pkh2#pkh2 .h2-ccw .h2-cc-n,#pkh2#pkh2 .h2-ccw .h2-hct-nm,#pkh2#pkh2 .h2-ccw .h2-hct-g{max-width:calc(100% - 380px)}
+  #pkh2#pkh2 .h2-ccw .h2-cc-y{font-size:20px}
+}
+
+/* Zale Nov 15: on phone and tablet the year sits big in the card's top right corner, clear of the name and blurb; desktop keeps it in the kicker row */
+.pkh2 .h2-cc-yt{display:none}
+@media (max-width:1199px){
+  #pkh2 .h2-s5 .h2-cc-y{display:none}
+  #pkh2 .h2-s5 .h2-cc-yt{display:block;position:absolute;z-index:2;top:12px;right:14px;font:400 32px/1 'Pickathon 2014','Bricolage Grotesque',sans-serif!important;color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
+}
+
+/* Zale Nov 15 (late): each Home section is title and one line on the left, one Another button top right; the way in sits on the card, lower right.
+   Discovery cards carry the act's short blurb again, now that the cards hold still. */
+.pkh2 .h2-cc-bl{display:block;font-size:.9375rem;line-height:1.35;color:var(--cream);max-width:46em}
+
+
+
+@media (max-width:1199px){#root#root #pkh2 .h2-hc .h2-hct-go{display:none!important}#pkh2#pkh2 .h2-s5 .h2-cc-t,#pkh2#pkh2 .h2-hc .h2-cc-t{padding-bottom:16px}#pkh2 .h2-two>*{flex:1 1 0!important;min-width:0}}   /* Zale Nov 15: on phone and tablet the way in is the left button of the pair under the card */
+@media (min-width:1200px){
+  
+  #pkh2#pkh2 .h2-s5 .h2-cc-t,#pkh2#pkh2 .h2-hc .h2-cc-t{padding:22px 26px 24px 26px}
+  #pkh2#pkh2 .h2-ccw .h2-cc-bl,#pkh2#pkh2 .h2-ccw .h2-cc-c,#pkh2#pkh2 .h2-ccw .h2-cc-n,#pkh2#pkh2 .h2-ccw .h2-hct-nm,#pkh2#pkh2 .h2-ccw .h2-hct-g{max-width:calc(100% - 340px)}
+  #root#root#root #pkh2#pkh2 .h2-s3c .h2-s3sub{max-width:none!important;width:auto!important;font-size:24px!important;line-height:1.35!important}
+  #pkh2#pkh2 .h2-s5>.h2-s5head>div:first-child,#pkh2#pkh2 .h2-s3c>.h2-s5head>div:first-child{flex:1 1 auto;min-width:0}
+  #pkh2#pkh2 .h2-cc-nav{flex:none}
+  #pkh2#pkh2 .h2-ccw .h2-cc-n{font-size:2.75rem!important;line-height:1!important}
+  #pkh2#pkh2 .h2-ccw .h2-cc-k{font-size:.9375rem}
+  #pkh2#pkh2 .h2-ccw .h2-cc-bl,#pkh2#pkh2 .h2-ccw .h2-hct-g{font-size:1.125rem;line-height:1.4}
+  #pkh2#pkh2 .h2-ccw .h2-cc-c{font-size:1rem}
+  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em{width:64px;height:64px}
+}
+
+/* the poster's pair (desktop: top right; phone: under it) and its in-poster Explore button on phone */
+
+
+
+
+
+
+@media (max-width:599px){#root#root#root #pkh2 .h2-s2 .pk-cl-btns>*{font-size:12px!important;letter-spacing:.04em!important;padding:0 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}}
+
+/* Zale Nov 15, final: one pattern for all three Home sections. One big card at a time, Another <thing> beside the gold See all / Explore all
+   (top right on desktop, under the card on phone and tablet), the same pair the poster uses. No peeks, no arrows, no swipe. */
+#pkh2#pkh2 .h2-ccw .h2-cc-r{padding:0!important;scroll-padding:0!important;gap:24px!important;overflow-x:hidden!important;touch-action:pan-y}
+#pkh2#pkh2 .h2-ccw .h2-cc{flex-basis:100%!important;transform:none!important;opacity:1!important}
+#pkh2#pkh2 .h2-arw{display:none!important}
+#pkh2#pkh2 .h2-ccw .h2-cc-r{margin:0!important}   /* the card sits on the same margins as the heading and the buttons */
+@media (min-width:600px){#root#root#root #pkh2 .h2-two>*{font:800 14px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}}
+#pkh2#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-hct-go,#pkh2#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-ring{opacity:1}
+
+/* Zale Nov 18: Before they were big and the neighborhoods are swipe carousels again. The card in front is centered, a sliver of each neighbor shows so
+   people know to swipe. No Another button: See all N Discoveries / See all neighborhoods sits under the row (phone, tablet) or top right (desktop). In a
+   neighborhood card Explore > sits on the name row, right side. Replaces the Nov 15 "no peeks, no swipe" block above. (design/home-carousel) */
+@media (max-width:1199px){
+  #root#root#root #pkh2 .h2-ccw .h2-cc-r{overflow-x:auto!important;touch-action:pan-x pan-y!important;scroll-snap-type:x mandatory!important;gap:10px!important;margin:0 calc(-1 * var(--gutter,16px))!important;padding:0 28px!important;scroll-padding:0 28px!important;scrollbar-width:none}
+  #root#root#root #pkh2 .h2-ccw .h2-cc{flex:0 0 100%!important;scroll-snap-align:center;scroll-snap-stop:always}
+  #root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid){opacity:.55!important}
+  #root#root#root #pkh2 .h2-ccw .h2-cc{transition:opacity .25s}
+  #root#root#root #pkh2 .h2-two .pk-cl-an,#root#root#root #pkh2 .h2-cc-nav .h2-anb,#root#root#root #pkh2 .h2-cc-nav .h2-ib{display:none!important}
+  #root#root#root #pkh2 .h2-hct-nx{display:inline-flex;align-items:center;gap:4px;margin-left:auto;flex:none;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#F2CF62}
+  #root#root#root #pkh2 .h2-hct-nx svg{width:13px;height:13px;fill:currentColor}
+}
+@media (min-width:1200px){
+  /* Zale Nov 18, desktop: the same tall cards as the phone, the front one centered, neighbors peeking; arrows step one card; See all top right */
+  #root#root#root #pkh2 .h2-ccw{position:relative}
+  #root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc-r{overflow-x:auto!important;touch-action:pan-x pan-y!important;scroll-snap-type:x mandatory!important;gap:20px!important;margin:0 calc(50% - 50vw)!important;padding:0 calc(50vw - 190px)!important;scroll-padding:0 calc(50vw - 190px)!important;scrollbar-width:none;width:auto!important;max-width:none!important}
+  #root#root#root #pkh2 .h2-ccw .h2-cc{flex:0 0 380px!important;scroll-snap-align:center;scroll-snap-stop:always;transition:opacity .25s}
+  #root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid){opacity:.5!important}
+  #root#root#root #pkh2 .h2-hc .h2-hct-go{display:none!important}
+  #root#root#root #pkh2 .h2-ccw .h2-cc-bl,#root#root#root #pkh2 .h2-ccw .h2-cc-c,#root#root#root #pkh2 .h2-ccw .h2-cc-n,#root#root#root #pkh2 .h2-ccw .h2-hct-nm,#root#root#root #pkh2 .h2-ccw .h2-hct-g{max-width:none!important}
+  #root#root#root #pkh2 .h2-ccw .h2-cc-t{padding-right:20px!important}
+  #root#root#root #pkh2 .h2-hct-nx{display:inline-flex!important;align-items:center;gap:4px;margin-left:auto;flex:none;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#F2CF62}
+  #root#root#root #pkh2 .h2-hct-nx svg{width:13px;height:13px;fill:currentColor}
+  #root#root#root #pkh2 .h2-arw{display:grid!important;top:50%}
+  #root#root#root #pkh2 .h2-s5 .h2-arl{left:calc(50% - 250px)}#root#root#root #pkh2 .h2-s5 .h2-arr{right:calc(50% - 250px)}
+  #root#root#root #pkh2 .h2-arr svg{transform:none}#root#root#root #pkh2 .h2-arl svg{transform:scaleX(-1)}
+  /* neighborhoods: carousel on the left, What happens here tiles on the right */
+  #root#root#root #pkh2 .h2-s3c .h2-ccw{display:flex;gap:40px;align-items:stretch}
+  #root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{flex:1 1 auto!important;min-width:0;overflow-x:auto!important;touch-action:pan-x pan-y!important;scroll-snap-type:x mandatory!important;gap:20px!important;margin:0!important;padding:0 calc(50% - 190px)!important;scroll-padding:0 calc(50% - 190px)!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  #root#root#root #pkh2 .h2-s3c .h2-arl{left:calc((100% - 400px) / 2 - 250px)}#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc(400px + (100% - 400px) / 2 - 250px)}
+  /* Nov 18 22:45: Summer camp for the soul: words, then the experience's description, then Where (only the places that have it) */
+  #root#root#root #pkh2 .h2-xp{display:flex;flex:0 0 440px;flex-direction:column;justify-content:center;gap:18px}
+  #root#root#root #pkh2 .h2-xp-h{margin:0;font:800 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A}
+  #root#root#root #pkh2 .h2-xp-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-size:30px!important;font-weight:400!important;line-height:1!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;height:auto!important;min-height:44px;letter-spacing:.01em!important;text-transform:uppercase!important;cursor:pointer;transition:color .2s,opacity .2s;opacity:.55}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on){color:var(--cream)!important}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on):hover{color:#F2CF62!important;opacity:1}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on{color:#D6B54A!important;opacity:1;text-shadow:0 0 22px rgba(214,181,74,.35)}
+  #root#root#root #pkh2 .h2-xp-d{margin:4px 0 0;font:500 21px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream);min-height:3.6em}
+  #root#root#root #pkh2 .h2-xp-w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  #root#root#root #pkh2 .h2-xp-wl{width:100%;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A}
+  #root#root#root #pkh2 .h2-xp-e{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);cursor:pointer}
+  #root#root#root #pkh2 .h2-xp-e img{width:36px;height:36px}
+  #root#root#root #pkh2 .h2-xp-e span{font:600 16px/1.1 'Bricolage Grotesque',system-ui,sans-serif}
+  #root#root#root #pkh2 .h2-xp-e:hover span{color:#F2CF62}
+}
+#root#root#root #pkh2 .h2-xp-c{display:inline-flex!important;align-items:center;gap:8px}
+#root#root#root #pkh2 .h2-xp-ic{width:22px;height:22px;flex:none}
+/* Nov 18 23:20: Where row = one-color place icons, the center card's place glows */
+#root#root#root #pkh2 .h2-xp-e img{opacity:.6;transition:opacity .2s,filter .2s}
+#root#root#root #pkh2 .h2-xp-e span{opacity:.75;transition:opacity .2s,color .2s}
+#root#root#root #pkh2 .h2-xp-e.on img{opacity:1;filter:drop-shadow(0 0 7px rgba(242,207,98,.55))}
+#root#root#root #pkh2 .h2-xp-e.on span{opacity:1;color:#F2CF62}
+#root#root#root #pkh2 .h2-hct-b{font-size:19px!important;line-height:1.35!important;color:var(--cream)!important;font-weight:500!important}
+@media (min-width:1200px){#root#root#root #pkh2 .h2-hct-b{font-size:20px!important}}
+html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit!important}
+@media (min-width:1200px){#root#root#root #pkh2 .h2-xp-ic{width:24px;height:24px;stroke-width:1.6}}
+@media (max-width:1199px){
+  #root#root#root #pkh2 .h2-s3c .h2-ccw{display:flex;flex-direction:column}
+  #root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{flex:1 1 auto;min-height:0}
+  #root#root#root #pkh2 .h2-xp{order:-1;display:block;margin:0 calc(-1 * var(--gutter,16px)) 12px}
+  #root#root#root #pkh2 .h2-xp-ch{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #root#root#root #pkh2 .h2-xp-ch::-webkit-scrollbar{display:none}
+  #root#root#root #pkh2 .h2-xp-h,#root#root#root #pkh2 .h2-xp-w{display:none!important}
+  #root#root#root #pkh2 .h2-xp-d{margin:10px var(--gutter,16px) 0;font:500 16px/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream);white-space:normal}
+  #root#root#root #pkh2 .h2-xp-ch{display:flex;flex-wrap:nowrap;gap:8px;padding:0 var(--gutter,16px)}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{flex:none;min-height:44px;padding:0 14px!important;border:1px solid rgba(242,237,227,.35)!important;border-radius:6px!important;background:transparent!important;color:var(--cream)!important;font:700 16px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on{background:#D6B54A!important;border-color:#D6B54A!important;color:#1d1a16!important}
+}
+@media (min-width:1200px) and (max-height:860px){
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{font-size:26px!important;min-height:40px}
+  #root#root#root #pkh2 .h2-xp-d{font-size:18px;min-height:0}
+  #root#root#root #pkh2 .h2-xp{gap:12px;justify-content:flex-start;padding-top:4px}
+}
+@media (min-width:1200px){
+  #root#root#root#root #pkh2 .h2-ccw .h2-cc-n{font-size:36px!important;line-height:1.02!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:440px!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50% - 220px)!important;scroll-padding:0 calc(50% - 220px)!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc((100% - 400px) / 2 - 280px)}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc(400px + (100% - 400px) / 2 - 280px)}
+  #root#root#root#root #pkh2 .h2-ccw .h2-hct-nm{gap:12px!important}
+  #root#root#root#root #pkh2 .h2-ccw .h2-cc-ph img.h2-hct-em{width:56px!important;height:56px!important}
+  #root#root#root#root #pkh2 .h2-cc-nav .h2-s5top{border-color:#D6B54A!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important}
+}
+#pkh2 .h2-two{flex:none;margin:0}
+#root#root#root #pkh2 .h2-two .pk-cl-an{border:2px solid rgba(242,237,227,.6)!important;background:transparent!important;color:var(--cream)!important;border-radius:6px!important;min-height:50px!important;margin:0!important}
+#root#root#root #pkh2 .h2-two .pk-cl-ex{min-height:50px!important}
+@media (max-width:599px){#root#root#root #pkh2 .h2-two>*{font-size:12px!important;letter-spacing:.04em!important;padding:0 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}}
+
+@media (max-width:1199px){#pkh2 .h2-s5 .h2-two,#pkh2 .h2-s3c .h2-two{order:2}#pkh2 .h2-s5 .h2-ccw{order:1}}
+@media (min-width:600px) and (max-width:1199px){#pkh2 .h2-two{width:100%;max-width:640px;margin:0 auto}}
+@media (min-width:1200px){
+  #pkh2 .h2-two{display:none!important}
+  #pkh2 .h2-cc-nav{display:flex!important;gap:10px}
+  #root#root#root #pkh2 .h2-cc-nav .h2-s5top.h2-anb{border-color:rgba(242,237,227,.6)!important;background:transparent!important;color:var(--cream)!important}
+  #root#root #pkh2 .h2-cc-nav .h2-s5top.h2-anb:hover{border-color:var(--cream)!important}
+  #root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top.h2-anb{border-color:rgba(242,237,227,.6)!important;background:transparent!important;color:var(--cream)!important}
+}
+
+/* neighborhood cards (Zale Nov 15): the emblem beside the name, and an Explore button inside the photo, the place's equivalent of the video's play button */
+.pkh2 .h2-hct-nm{display:flex;align-items:center;gap:10px}
+#pkh2#pkh2 .h2-cc-ph img.h2-hct-em{position:static;inset:auto;width:44px;height:44px;max-width:none;flex:none;border-radius:50%;object-fit:contain;opacity:1}
+#root #pkh2 .h2-hc .h2-hct-go{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:2px solid #D6B54A;border-radius:6px;background:rgba(20,16,18,.72);color:#F2CF62;box-shadow:0 2px 12px rgba(0,0,0,.45);font:800 12px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;top:auto;right:14px;bottom:16px;width:auto;height:auto;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#pkh2 .h2-hc .h2-cc-t{padding-right:118px}   /* the name and title stay clear of Explore in the lower right */
+#pkh2 .h2-hc .h2-hct-go svg{width:13px;height:13px;fill:currentColor}
+#pkh2 .h2-hc .h2-hct-gn{display:none}
+@media (min-width:1200px){#pkh2 .h2-hc .h2-hct-gs{display:none}#pkh2 .h2-hc .h2-cc-t{padding-right:330px}}
+@media (max-width:1199px){#pkh2#pkh2 .h2-hc .h2-cc-t{padding-right:16px}}   /* phone and tablet: Explore <name> sits under the name and title, never over them */
+#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-hct-go,#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-ring{opacity:0;transition:opacity .25s}   /* only the card in front shows its button */
+#pkh2 .h2-hc .h2-cc-ph:hover .h2-hct-go{background:rgba(214,181,74,.3);color:#fff}
+@media (min-width:1200px){
+  #root #pkh2 .h2-hc .h2-hct-go{top:auto;right:24px;bottom:22px;min-height:50px;padding:0 20px;font-size:14px}
+  #pkh2 .h2-hc .h2-hct-gn{display:inline}
+  #pkh2 .h2-hc .h2-cc-t{padding-right:300px}
+  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em{width:56px;height:56px}
+}
+
+/* Nov 15 (Zale): the card in front is as big as the screen allows; the neighbors sit slightly back (smaller, dimmer) and only peek */
+.pkh2 .h2-ccw .h2-cc{transition:transform .35s ease,opacity .35s ease;transform:scale(.9);opacity:.45}
+.pkh2 .h2-ccw .h2-cc.is-prev{transform-origin:100% 50%}.pkh2 .h2-ccw .h2-cc.is-next{transform-origin:0 50%}   /* they shrink away from the card in front, so the peek stays visible */
+.pkh2 .h2-ccw .h2-cc.is-mid{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.pkh2 .h2-ccw .h2-cc{transition:none}}
+@media (max-width:1199px){
+  #pkh2#pkh2 .h2-ccw .h2-cc-r{padding:0 30px;scroll-padding:0 30px;gap:8px}
+  #pkh2#pkh2 .h2-ccw .h2-cc{flex-basis:100%;max-width:none}
+}
+@media (min-width:600px) and (max-width:1199px){#pkh2#pkh2 .h2-ccw .h2-cc-r{padding:0 52px;scroll-padding:0 52px;gap:10px}}
+@media (min-width:1200px){
+  #pkh2#pkh2 .h2-s5>.h2-s5head,#pkh2#pkh2 .h2-s3c>.h2-s5head{width:100%!important;max-width:min(1160px,calc(100vw - 180px))!important;margin-left:auto;margin-right:auto}
+}
+
+/* Nov 15: peek carousels. Desktop: one wide card in front, neighbors peeking, arrows on the card's edges. Phone and tablet swipe. */
+.pkh2 .h2-ccw{position:relative;flex:1 1 0;min-height:0;display:flex}
+.pkh2 .h2-ccw>.h2-cc-r{flex:1 1 auto}
+.pkh2 .h2-arw{display:none}
+.pkh2 .h2-hci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.pkh2 .h2-hci.is-on{opacity:1}
+.pkh2 .h2-hct{pointer-events:none}
+.pkh2 .h2-hct-g{color:var(--gold);font-weight:700;font-size:1rem;line-height:1.2}
+.pkh2 .h2-hct-go{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:.875rem;color:var(--cream)}
+.pkh2 .h2-hct-go svg{width:14px;height:14px;fill:currentColor}
+.pkh2 .h2-hc .h2-cc-k{color:var(--cream-dim)}
+#pkh2.h2-simple .h2-s3c{display:flex;flex-direction:column;gap:12px}
+@media (max-width:1199px){.pkh2 .h2-s3c .h2-s5head{order:0}.pkh2 .h2-s3c .h2-ccw{order:1}
+  #pkh2 .h2-hc .h2-cc-t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+  
+}
+
+/* the poster section is only as tall as the poster and its buttons, on every size: no dead band under it */
+#pkh2#pkh2 .h2-s.h2-s2{height:auto!important;min-height:0!important}
+@media (min-width:600px){#pkh2#pkh2 .h2-s.h2-s2{padding-bottom:28px}}
+@media (min-width:1200px){
+  #pkh2#pkh2 .h2-ccw{width:100%!important;max-width:min(1160px,calc(100vw - 180px))!important;margin:0 auto}
+  .pkh2 .h2-ccw .h2-cc-r{padding:0 6%;scroll-padding:0 6%;gap:14px;margin:0}
+  .pkh2 .h2-ccw .h2-cc{flex-basis:100%}   /* the row's side padding (18% each) is what the neighbors peek through */
+  .pkh2 .h2-cc:not(:hover) .h2-cc-ph img{transition:filter .3s}
+  #root #pkh2 .h2-arw{display:grid;place-items:center;position:absolute;top:50%;z-index:4;width:52px;height:52px;margin-top:-26px;padding:0;border:2px solid rgba(242,237,227,.7);border-radius:50%;background:rgba(20,16,18,.55);color:var(--cream);cursor:pointer}
+  #root #pkh2 .h2-arw:hover{background:rgba(20,16,18,.8);border-color:var(--cream)}
+  #pkh2 .h2-arw svg{width:22px;height:22px;fill:currentColor}
+  #pkh2 .h2-arl{left:-70px}#pkh2 .h2-arl svg{transform:scaleX(-1)}
+  #pkh2 .h2-arr{right:-70px}   /* outside the cards, never on a photo or video */
+  .pkh2 .h2-s3c{height:var(--scr);padding-top:28px;padding-bottom:28px}
+  #pkh2#pkh2 .h2-s3c>.h2-s5head,#pkh2#pkh2 .h2-s3c>.h2-ccw{align-self:center;grid-column:auto}
+  
+  #root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:50px!important;padding:0 1.5rem!important;margin:0!important;border:2px solid #D6B54A!important;border-radius:6px!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important;font:800 14px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}
+  #pkh2 .h2-s3c .h2-cc-nav{display:flex}
+  #pkh2#pkh2 .h2-hct-go{right:24px;bottom:22px;font-size:.9375rem}
+  #pkh2#pkh2 .h2-ccw .h2-cc-ph img.h2-cc-up{object-position:50% 24%!important}   /* the wide desktop frame keeps faces in: the tall crops carry the face in the upper third */
+}}
+
+/* the simpler Home (Zale Nov 15): the neighborhood section is one photo, one line, one button */
+#pkh2.h2-simple .h2-s3 .h2-hmv{flex:1 1 0;height:auto!important;min-height:180px}
+#pkh2#pkh2#pkh2.h2-simple .h2-s3 .h2-hood{flex:1 1 100%!important;grid-column:1/-1!important}
+#pkh2.h2-simple .h2-s3 .h2-nbt{margin:0;flex:none}
+@media (max-width:599px){#root#root#root #pkh2.h2-simple .h2-nbt>*{font-size:12px!important;letter-spacing:.04em!important;padding:0 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}}   /* the long label takes two lines on a phone and never clips */
+#root#root#root #pkh2.h2-simple .h2-nbt .pk-cl-an{border:2px solid rgba(242,237,227,.6)!important;background:transparent!important;color:var(--cream)!important;border-radius:6px!important;min-height:50px!important;margin:0!important}   /* same look as the poster's Another year */
+#root#root#root #pkh2.h2-simple .h2-nbt .pk-cl-ex{min-height:50px!important}
+@media (min-width:1200px){#pkh2#pkh2.h2-simple .h2-s3 .h2-nbt{grid-column:3;grid-row:1;align-self:end;justify-self:end;width:560px;max-width:none}#root#root#root #pkh2.h2-simple .h2-nbt>*{font-size:14px!important;letter-spacing:.06em!important;padding:0 12px!important}#pkh2#pkh2.h2-simple .h2-s3 .h2-s3head{grid-column:1/3}}
+@media (max-width:599px){
+  #pkh2#pkh2 .h2-s3 .h2-hood{flex:1 1 0!important;min-width:0}   /* the photo gives way so the whole map box stays on screen (it ran 25 px off the right edge) */
+  #pkh2#pkh2 .h2-s.h2-s2{height:auto!important;min-height:0!important;padding-bottom:20px}   /* no dead band under the poster's buttons */
+}
+
+
+
+
+
+/* phone and tablet: the desktop wrappers flatten, children follow the mockup's order */
+
+/* tablet: phone-style, content held to a readable column */
+@media (min-width:600px) and (max-width:1199px){
+  .pkh2 .h2-s{align-items:center;justify-content:center;gap:16px;padding-top:24px;padding-bottom:24px}
+  .pkh2 .h2-s>*{width:100%;max-width:640px}
+  .pkh2 .h2-s.h2-s6,.pkh2 .h2-s.h2-s3,.pkh2 .h2-s.h2-s4{padding-top:calc(var(--tl) + 24px)}
+  
+  
+  
+  #pkh2#pkh2 .h2-sec{font-size:2.25rem!important}
+  #pkh2 .h2-em{width:44px;height:44px}
+  .pkh2 .h2-s4{justify-content:flex-start}
+  
+}
+
+
+/* desktop */
+@media (min-width:1200px){
+  .pkh2{--tl:0px}
+  .pkh2 .h2-s{padding:40px max(var(--gutter),calc((100vw - 1160px)/2));display:grid;gap:0 64px;align-items:center}
+  #pkh2#pkh2 .h2-sec{font-size:2.5rem!important}
+  
+  
+  
+  
+  
+  
+  
+  
+  #pkh2 .h2-em{width:40px;height:40px}
+  .pkh2 .h2-s4{padding:0;display:flex;align-items:center;justify-content:center;gap:0}
+  
+  
+  
+  
+  
+  
+  
+}
+
+/* the Remind me sheet (drawn with the Tickets kit's sheet, so it sits inside .tk2) */
+.tk2 .pkh2-rm p{font-size:1rem;line-height:1.4;margin:0}
+.tk2 .pkh2-rmn{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;justify-content:space-between}
+.tk2 .pkh2-rmn p{font-size:.875rem;color:var(--cream-dim)}
+
+/* the site's own blanket rules that reach inside #pkh2 (found by measuring): pressed buttons turn gold and get 44px boxes; "section h2 + p" sets the lead size */
+#root#root#root#root #pkh2 .h2-em{min-height:0!important;min-width:0!important;border:0!important;border-radius:50%!important;background:none!important;color:inherit!important;padding:0!important}
+#root#root#root#root #pkh2 .h2-em[aria-pressed=true]{background:none!important;box-shadow:0 0 0 2px var(--cream)!important}
+#root#root #pkh2 .h2-sub{font-size:var(--t-md)!important;line-height:1.35!important;color:var(--cream-dim)!important}
+#root#root #pkh2 .h2-s3sub{font-size:var(--t-sm)!important}
+@media (min-width:600px){#root#root #pkh2 .h2-s3sub{font-size:var(--t-lg)!important}}
+
+/* tablet: children of the flattened wrappers get the same held column as direct children; screen 4's photo runs edge to edge */
+@media (min-width:600px) and (max-width:1199px){
+  .pkh2 .h2-s3head,.pkh2 .h2-s3 .h2-row{width:100%;max-width:640px}
+  
+}
+/* phone: a slightly wider neighborhood photo keeps screen 3 inside one screen with the test bar open */
+@media (max-width:599px){.pkh2 .h2-s3{gap:6px}}
+
+/* phone and tablet (QA M2): the fit set by fitPh() in home2.js; the neighborhood photo takes the height left. */
+
+/* Round 3 E1-E3 (Nov 12): the Home blend. hero, Before they were big (.h2-s5), neighborhoods (.h2-s3), everyone who broke out (.h2-s6), tickets (.h2-s4).
+   Before they were big: one Discovery card at a time. Card anatomy (BRIEF card rules): the photo with the small gold pill (it plays), then the kicker row
+   (kind on the left, the year on the right), the name with no arrow, the fact. The words open the archive at that artist. */
+.pkh2 .h2-s.h2-s5{padding-top:calc(var(--tl) + 12px)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* neighborhoods: the emblems are the picker, 44px targets, the chosen one with a quiet static glow */
+#pkh2 .h2-em{width:44px;height:44px}
+#root#root#root#root #pkh2 .h2-em[aria-pressed=true]{box-shadow:0 0 0 2px var(--cream),0 0 16px 5px rgba(242,207,98,.85)!important;transform:scale(1.1)}
+#pkh2 .h2-em[aria-pressed=true] img{filter:drop-shadow(0 0 10px rgba(242,207,98,.95)) drop-shadow(0 0 3px #fff)}   /* Zale Nov 15: the picked emblem glows gold, same as the picked icon on the map */
+@media (max-width:599px){
+  .pkh2 .h2-s.h2-s5{gap:8px}
+  
+     /* nine stage emblems: five and four, not eight and an orphan */
+  #pkh2 .h2-em::after{inset:0}
+  
+}
+/* Gate 1 fix 4 (D2): 360-wide phones. The card photo is 16:9 and at most 180px (the fit can still shrink it), the fact is two lines,
+   and the two buttons sit side by side, equal width, 8px apart, so the whole screen clears the tab bar. */
+
+@media (max-width:1199px){.pkh2 .h2-s5head{order:0}}
+@media (min-width:600px) and (max-width:1199px){
+  .pkh2 .h2-s5head{width:100%;max-width:640px}
+  .pkh2 .h2-s.h2-s5{padding-top:calc(var(--tl) + 24px)}
+  
+  
+}
+@media (min-width:1200px){
+  .pkh2 .h2-s5{grid-template-columns:5fr 7fr;grid-template-rows:1fr auto auto 1fr}
+  .pkh2 .h2-s5head{grid-column:1;grid-row:2;display:grid;gap:14px}
+  
+  
+  
+  
+  
+  
+  
+  
+  #pkh2 .h2-em{width:44px;height:44px}
+}
+/* a tablet held sideways (1000-1199 wide, landscape) is short: the neighborhoods and Before they were big take the desktop's two columns, so each fits its screen */
+@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape){
+  .pkh2 .h2-s.h2-s5{display:grid;align-items:center;gap:0 40px;padding:calc(var(--tl) + 16px) 32px 16px}
+  .pkh2 .h2-s.h2-s5>*{max-width:none}
+  .pkh2 .h2-s5{grid-template-columns:5fr 7fr;grid-template-rows:1fr auto auto 1fr}
+  .pkh2 .h2-s5head{grid-column:1;grid-row:2;display:grid;gap:12px;width:auto}
+  
+  
+  
+}
+
+/* ---------- Round 3.5 (Zale, Nov 11 23:30) ---------- */
+/* HERO: a slow, calm crossfade through data.homeHero (home2.js heroStep). Every frame sits under the same two local scrims, so the headline (top)
+   and the tour, caption and pause (bottom) read on any photo. Reduced motion: no fade and no rotation, the first frame stays. */
+
+
+
+
+
+/* the Tour: buttons.md's one rounded button (an oval), the old Home's "Photo tour" back on the hero */
+
+
+
+
+
+
+
+
+
+
+
+
+/* 4 PROOF: Everyone who broke out here. One screen at every size: heading, six photos, then the wall of names fills what is left and fades out. */
+.pkh2 .h2-s.h2-s6{display:flex;flex-direction:column;height:var(--scr);min-height:0;gap:10px;overflow:hidden}
+.pkh2 .h2-s6sub{margin-top:4px}
+.pkh2 .h2-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none}
+.pkh2 .h2-face{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;padding:0;margin:0;border:0;background:#1c191a;cursor:pointer;text-align:left;color:#fff}
+.pkh2 .h2-face img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%;transition:transform .4s ease}
+.pkh2 .h2-face:hover img{transform:scale(1.03)}
+.pkh2 .h2-face-t{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 7px;display:grid;gap:3px;background:linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.9) 55%)}
+#pkh2#pkh2 .h2-face-n{font-size:.8125rem!important;line-height:1.05!important;color:#fff}
+.pkh2 .h2-face-y{font-size:.75rem;font-weight:800;letter-spacing:.04em;line-height:1}
+.pkh2 .h2-wall{flex:1 1 0;min-height:0;overflow:hidden;text-align:center;line-height:1.28;text-wrap:balance;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 44px),transparent);mask-image:linear-gradient(#000 calc(100% - 44px),transparent)}
+.pkh2 .h2-wn{display:inline-block;margin:0 .32em;white-space:nowrap;font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--cream)}
+.pkh2 .h2-wn i{font:800 .62em/1 var(--text);font-style:normal;letter-spacing:.02em;vertical-align:.55em;margin-left:.22em}
+.pkh2 .h2-wn.w1{font-size:1rem}.pkh2 .h2-wn.w2{font-size:.8125rem}.pkh2 .h2-wn.w3{font-size:.75rem;color:var(--cream-dim)}
+.pkh2 .h2-wn.w3 i{font-size:.7em}
+.pkh2 .h2-s6row{flex:none}
+.pkh2 .h2-s6cta{display:contents}
+@media (min-width:600px){
+  .pkh2 .h2-faces{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .pkh2 .h2-wn.w1{font-size:1.125rem}.pkh2 .h2-wn.w2{font-size:.9375rem}.pkh2 .h2-wn.w3{font-size:.8125rem}
+}
+@media (min-width:600px) and (max-width:1199px){.pkh2 .h2-s.h2-s6{justify-content:flex-start}.pkh2 .h2-s6head,.pkh2 .h2-faces,.pkh2 .h2-wall,.pkh2 .h2-s6row{width:100%;max-width:640px}}
+@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape){.pkh2 .h2-s6head,.pkh2 .h2-faces,.pkh2 .h2-wall,.pkh2 .h2-s6row{max-width:900px}}
+@media (min-width:1200px){
+  .pkh2 .h2-s.h2-s6{display:flex;padding-top:32px;padding-bottom:32px;gap:16px}
+  .pkh2 .h2-s6head{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+  .pkh2 .h2-faces{gap:8px}
+  #pkh2#pkh2 .h2-face-n{font-size:1.0625rem!important}.pkh2 .h2-face-y{font-size:.8125rem}.pkh2 .h2-face-t{padding:30px 10px 10px}
+  .pkh2 .h2-wn.w1{font-size:1.375rem}.pkh2 .h2-wn.w2{font-size:1.0625rem}.pkh2 .h2-wn.w3{font-size:.875rem}
+}
+
+/* BUTTONS (design_specs/buttons.md, Zale Nov 8): 6px corners, one height, Bricolage 800 13px caps .08em. Primary = a gold tint with a gold border
+   (one per screen); secondary = cream outline. The gold "Watch from Pickathon YYYY" pill and the Tour oval keep their round shapes. */
+#root #pkh2 .h2-pill:not(.h2-watch){min-height:48px;padding:0 1.25rem;border-radius:6px;border:1.5px solid rgba(242,237,227,.6);background:transparent;color:var(--cream);
+  font:800 .8125rem/1 var(--text);letter-spacing:.08em;text-transform:uppercase}
+#root #pkh2 .h2-pill:not(.h2-watch):hover{border-color:var(--cream);background:rgba(242,237,227,.06)}
+
+#root #pkh2 .h2-pill.h2-gold{background:rgba(214,181,74,.22);border-color:var(--gold-deep);color:var(--cream)}
+#root #pkh2 .h2-pill.h2-gold:hover{background:rgba(214,181,74,.34);border-color:var(--gold)}
+
+
+#root #pkh2 .h2-pill.h2-big{min-height:48px;font-size:.8125rem;padding:0 1.5rem}
+#pkh2 .h2-row>.h2-pill,#pkh2 .h2-s6cta>.h2-pill{flex:1 1 0;min-width:0;padding:0 .625rem}
+@media (min-width:600px){#pkh2 .h2-row>.h2-pill,#pkh2 .h2-s6cta>.h2-pill{flex:0 1 236px}}
+#pkh2 .h2-s3 .h2-row>.h2-pill{flex:0 1 auto;padding:0 1.25rem}
+@media (min-width:1200px){.pkh2 .h2-s.h2-s6{align-items:stretch}.pkh2 .h2-s6row{flex-wrap:nowrap}}
+
+/* 3 PLACE, Round 3.5 hybrid (neighborhood panel, Nov 11): photo that says what the place is + a still farm map that shows where it is + the emblem picker.
+   Phone and portrait tablet: heading, photo and map side by side, emblems, one button. Desktop and landscape tablet: photo, map, emblem column. */
+.pkh2 .h2-s.h2-s3{display:flex;flex-direction:column;gap:8px}
+.pkh2 .h2-hmv{display:flex;gap:6px;height:var(--h2-hp,clamp(150px,30svh,300px));min-height:0;flex:none}
+.pkh2 .h2-hood{position:relative;display:block;flex:1 1 auto;min-width:0;height:100%;padding:0;margin:0;border:0;background:#1c191a;overflow:hidden;cursor:pointer;text-align:left;color:var(--cream)}
+.pkh2 .h2-hood .h2-hp{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1s ease-in-out}
+.pkh2 .h2-hood .h2-hp.is-on{opacity:1}
+.pkh2 .h2-hood::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.86));pointer-events:none}
+.pkh2 .h2-hood-o{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;display:grid;gap:2px}
+.pkh2 .h2-hood-k{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);line-height:1.2}
+#pkh2#pkh2 .h2-hood-n{font-size:1.375rem!important;line-height:1.02!important;color:var(--cream)}
+.pkh2 .h2-hood-tag{font-size:.9375rem;font-weight:700;color:var(--gold);line-height:1.2}
+.pkh2 .h2-hood-go{position:absolute;z-index:2;top:8px;right:8px;width:36px;height:36px;display:grid;place-items:center;border-radius:6px;border:1.5px solid rgba(242,237,227,.6);background:rgba(20,16,18,.45);color:var(--cream)}
+.pkh2 .h2-hood-go span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pkh2 .h2-hood-go svg{width:18px;height:18px;fill:currentColor}
+.pkh2 .h2-hmap{position:relative;flex:0 0 clamp(80px,27%,150px);height:100%;padding:0;margin:0;border:0;background:#1c191a;overflow:hidden;cursor:pointer}
+.pkh2 .h2-msvg{display:block;width:100%;height:100%}
+#pkh2#pkh2 .h2-mt path{fill:none!important;stroke:none!important}
+@media (max-width:599px){#pkh2#pkh2 .h2-s3 .h2-hmap{flex:0 0 44%!important;min-width:0}}   /* Zale Nov 14: a wider map on phones so the pick reads (was 27%, max 150 px) */   /* the simplified map shows each zone's own color; the old kind tints are off (Zale, Nov 14) */
+.pkh2 .h2-mic.on{filter:drop-shadow(0 0 14px rgba(242,207,98,.95)) drop-shadow(0 0 4px #fff)}
+.pkh2 .h2-mt path{fill-opacity:.4;stroke:none}
+.pkh2 .h2-mt .k-stage{fill:#F2CF62}.pkh2 .h2-mt .k-around{fill:#F0896B}.pkh2 .h2-mt .k-camp{fill:#7FB6E6}
+.pkh2 .h2-msel{fill:rgba(242,207,98,.32);stroke:#F2CF62;stroke-linejoin:round}
+.pkh2 .h2-mhalo{fill:none;stroke:rgba(242,207,98,.38);stroke-linejoin:round}
+.pkh2 .h2-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:.08em;background:#F2CF62}
+
+.pkh2 .h2-s3row{flex:none}
+@media (prefers-reduced-motion:reduce){.pkh2 .h2-hood .h2-hp{transition:none}}
+@media (max-width:599px) and (max-height:720px){.pkh2 .h2-s3sub{display:none}}   /* the panel's fit rule: short phones drop the intro line */
+@media (min-width:600px) and (max-width:1199px){.pkh2 .h2-s.h2-s3{justify-content:flex-start}.pkh2 .h2-hmv{height:var(--h2-hp,clamp(220px,32svh,380px))}#pkh2#pkh2 .h2-hood-n{font-size:1.75rem!important}}
+/* desktop and the tablet held sideways: photo | map | emblems, the button at the foot of the emblem column */
+@media (min-width:1200px),(min-width:1000px) and (orientation:landscape){
+  .pkh2 .h2-s.h2-s3{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2.3fr) minmax(0,3.3fr);grid-template-rows:auto minmax(0,1fr) auto;gap:20px 24px;align-items:stretch;height:var(--scr);padding-top:calc(var(--tl) + 28px);padding-bottom:28px}
+  .pkh2 .h2-s.h2-s3>*{max-width:none;width:auto}
+  .pkh2 .h2-s3head{grid-column:1/-1;grid-row:1;display:flex;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+  .pkh2 .h2-hmv{display:contents}
+  .pkh2 .h2-hood{grid-column:1;grid-row:2/4;height:auto}
+  .pkh2 .h2-hmap{grid-column:2;grid-row:2/4;height:auto}
+  
+  .pkh2 .h2-s3row{grid-column:3;grid-row:3;align-self:end}
+  .pkh2 .h2-hood-o{left:22px;right:22px;bottom:20px;gap:4px}
+  #pkh2#pkh2 .h2-hood-n{font-size:2rem!important}.pkh2 .h2-hood-tag{font-size:1.125rem}.pkh2 .h2-hood-k{font-size:.8125rem}
+  .pkh2 .h2-hood-go{top:auto;bottom:20px;right:22px;width:auto;height:auto;border:0;background:none;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:.9375rem}
+  .pkh2 .h2-hood-go span{position:static;width:auto;height:auto;clip:auto}
+  
+  
+}
+@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape){.pkh2 .h2-s.h2-s3{padding-left:32px;padding-right:32px;gap:14px 18px}#pkh2#pkh2 .h2-hood-n{font-size:1.625rem!important}}
+/* small phones (under 380 wide): the hero photo gives up height first, and the dates never break mid-range */
+
+
+/* phone: the hybrid needs the room for its photo and map; the heading sets on two lines and the picker packs tighter */
+@media (max-width:599px){
+  #pkh2#pkh2 .h2-s3 .h2-sec{font-size:1.625rem!important}
+  
+  
+  
+  .pkh2 .h2-s.h2-s3{gap:8px}
+}
+@media (max-width:599px) and (max-height:760px){.pkh2 .h2-s3sub{display:none}}
+@media (max-width:379px){#pkh2#pkh2 .h2-s3 .h2-sec{font-size:1.375rem!important}}
+@media (max-width:379px){.pkh2 .h2-s4{gap:10px}}
+
+/* LISTEN (Round 3.5, Zale Nov 11 22:57): a labeled button ("♫ LISTEN"), not a bare note. buttons.md secondary style (6px corners, cream outline,
+   Bricolage 800 13px caps). Phone and tablet: in the header row left of Search (dates move left beside the logo to make room). Desktop: bottom right,
+   as before. It opens the Listen panel (pick a Pickathon year and playlist, then it opens in your Spotify, Apple Music or other app).
+   Still hidden on the map and neighborhood pages (the app's own rule). */
+
+
+
+
+
+
+@media (max-width:999px){
+  
+  html:root:root:root #root header button[aria-label="Pickathon home"] > span.pkp-mono{margin:0!important;text-align:left!important;max-width:none!important}
+  
+}
+@media (max-width:389px){html:root:root:root #root header button[aria-label="Pickathon home"] > img{height:38px!important}}
+   /* it sits in the header now: it stays put while the page scrolls */
+/* real phones with the browser's bars showing (iPhone 14 Safari is 390x664): every screen still fits. The photos give up height first,
+   then the repeats go (the act screen's included-strip repeats the hero; the neighborhood group names repeat the photo's kind line). */
+
+
+
+
+/* short phones: the headline gets the photo; the place caption steps aside so nothing sits on the words */
+
+/* COOKIE BANNER on phones (funnel risk 1, Zale 23:15: it must not cover a button on first visit): a compact strip, and Home's screens shrink by its height
+   while it shows (home2.js vars), so it never sits on a button. */
+@media (max-width:599px){
+  html:root:root #root [role=dialog][aria-label="Cookie choices"]{flex-wrap:nowrap!important;gap:10px!important;padding:8px 12px!important;align-items:center!important}
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] p{flex:1 1 auto!important;font-size:12px!important;line-height:1.3!important}
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] p a{padding:6px 0!important;margin:-6px 0!important}
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] > div{flex-direction:row!important;gap:6px!important}
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] button{min-height:36px!important;padding:0 12px!important;font-size:12px!important}
+}
+
+
+   /* while the cookie strip shows, the hero photo gives way so the ticket button stays clear */
+
+/* the wall's quiet second beat (Zale 23:34): a text link to a past poster re-ordered by today (the 2019 year page's poster climb) */
+#pkh2 .h2-s6lnk{display:inline-flex;align-items:center;min-height:32px;margin:2px 0 0;padding:0;border:0;background:none;color:var(--cream);font:700 .875rem/1.2 var(--text);text-decoration:underline;text-decoration-color:rgba(242,207,98,.7);text-underline-offset:4px;cursor:pointer}
+#pkh2 .h2-s6lnk:hover{text-decoration-color:var(--gold)}
+#root#root#root #pkh2 .h2-s6lnk{min-height:32px!important;width:auto!important}
+@media (min-width:1200px){#pkh2 .h2-s6lnk{margin:0 0 0 auto;font-size:.9375rem}}
+/* the tablet held sideways (1024x768): the act screen takes the desktop layout (photo behind, words left, ticket stub right) so it fits */
+@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape){
+  #pkh2 .h2-s.h2-s4{padding:calc(var(--tl) + 16px) 0 16px;display:flex;align-items:center;justify-content:center;gap:0}
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+/* 4 PROOF, the poster climb back on Home (Zale 23:38). pk-climb draws into .pk-cl-mount; Home places it and adds the before/after strip (.h2-ba). */
+.pkh2 .h2-s.h2-s2{padding-top:calc(var(--tl) + 10px);padding-bottom:12px}
+.pkh2 .h2-s2 .pk-cl-mount{width:100%}
+#pkh2 .h2-s2 .pk-cl-hd .pk-nh-k{display:none}
+.pkh2 .h2-s2in{position:relative;width:100%}
+/* the line under the time bar repeats the strip: kept for screen readers only */
+#root#root #pkh2 .h2-s2 .pk-cl-tl{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important;padding:0!important}
+/* buttons.md: Another year = secondary (cream outline, 6px corners); Replay = the small icon-and-word kind */
+#root#root #pkh2 .h2-s2 .pk-cl-an{display:inline-flex;align-items:center;justify-content:center;min-height:48px!important;padding:0 1.25rem!important;border-radius:6px!important;border:1.5px solid rgba(242,237,227,.6)!important;background:transparent!important;color:var(--cream)!important;
+  font:800 .8125rem/1 var(--text)!important;letter-spacing:.08em!important;text-transform:uppercase!important;box-shadow:none;cursor:pointer}
+#root#root #pkh2 .h2-s2 .pk-cl-rpl{min-height:36px!important;padding:0 .75rem!important;border-radius:6px!important;border:1.5px solid rgba(242,237,227,.45)!important;background:transparent!important;color:var(--cream)!important;font:800 .75rem/1 var(--text)!important;letter-spacing:.06em!important;text-transform:uppercase!important;box-shadow:none}
+/* BEFORE / AFTER strip: two labeled states in that year's paper and ink, the line between fills as the names move */
+.pkh2 .h2-ba{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 .75rem/1.15 var(--text);letter-spacing:.08em;text-transform:uppercase}
+.pkh2 .h2-ba-a,.pkh2 .h2-ba-b{flex:none;padding:7px 9px;border-radius:3px;opacity:.45;transition:opacity .35s linear,box-shadow .35s linear}
+.pkh2 .h2-ba-a{background:var(--ba-p,#F0EEEA);color:var(--ba-i,#2B2628)}
+.pkh2 .h2-ba-b{background:var(--ba-i,#454661);color:var(--ba-p,#F0EEEA);box-shadow:inset 0 0 0 1.5px var(--ba-p,#F0EEEA)}
+.pkh2 .h2-ba.is-a .h2-ba-a,.pkh2 .h2-ba.is-b .h2-ba-b{opacity:1}
+.pkh2 .h2-ba.is-b .h2-ba-b{box-shadow:inset 0 0 0 1.5px var(--ba-p,#F0EEEA),0 0 0 3px rgba(242,207,98,.55)}
+.pkh2 .h2-ba-t{position:relative;flex:1;height:2px;background:rgba(242,237,227,.22)}
+.pkh2 .h2-ba-t i{position:absolute;left:0;top:-1px;height:4px;width:0;background:var(--gold);border-radius:2px}
+.pkh2 .h2-ba-t::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid rgba(242,237,227,.5);border-right:0}
+@media (prefers-reduced-motion:reduce){.pkh2 .h2-ba{display:none}}   /* pk-climb shows the two orders side by side instead */
+#pkh2#pkh2 .h2-ba{display:none!important}   /* Zale, Nov 12: the poster is a still top 10 while its motion is on hold, so there is no then/now strip. Remove this line when the motion goes live. */
+@media (max-width:379px){.pkh2 .h2-ba{font-size:.6875rem;letter-spacing:.05em}.pkh2 .h2-ba-a,.pkh2 .h2-ba-b{padding:6px 7px}}
+@media (min-width:600px) and (max-width:1199px){.pkh2 .h2-s.h2-s2{padding-top:calc(var(--tl) + 20px);justify-content:flex-start}.pkh2 .h2-s2>.h2-s2in{max-width:none}.pkh2 .h2-ba{max-width:640px;margin:0 auto 12px;font-size:.8125rem}}
+@media (max-width:1199px){#pkh2 .h2-s2 .pk-cl-pw{transform-origin:top center!important;transform:scale(var(--h2-ps,1))!important;margin-bottom:var(--h2-pmb,0px)!important}}
+@media (max-width:599px){#root#root #pkh2 .h2-s2 .pk-cl-an{width:auto!important;padding:0 .875rem!important}}
+/* desktop and the sideways tablet: heading, Another year, time bar and Replay on the left; the strip and the poster on the right */
+@media (min-width:1200px),(min-width:1000px) and (orientation:landscape){
+  .pkh2 .h2-s.h2-s2{display:block;padding:calc(var(--tl) + 24px) max(24px,calc((100vw - 1160px)/2)) 20px}
+  .pkh2 .h2-s2in{max-width:1160px;margin:0 auto}
+  #pkh2 .h2-s2 .pk-cl-mount{display:grid!important;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:48px;max-width:1160px;margin:0 auto;min-height:calc(var(--scr) - var(--tl) - 44px - 46px)}
+  #pkh2#pkh2 .h2-s2 .pk-cl-hd{grid-column:1;grid-row:2;display:block;max-width:none;margin:0}
+  #pkh2#pkh2 .h2-s2 .pk-cl-an{margin-top:18px}
+  #pkh2#pkh2 .h2-s2 .pk-cl-tb{grid-column:1;grid-row:3;width:100%;max-width:none;margin:22px 0 0}
+  #pkh2#pkh2 .h2-s2 .pk-cl-cmp{grid-column:1;grid-row:3/5}
+  #pkh2#pkh2 .h2-s2 .pk-cl-pw{grid-column:2;grid-row:1/-1;justify-self:start;align-self:start;transform-origin:top left!important;transform:scale(var(--h2-ps,1))!important;margin:0 0 var(--h2-pmb,0px) var(--h2-pml,0px)!important}
+  #pkh2 .h2-s2 .pk-cl-mount>.pk-sr{position:absolute}
+  .pkh2 .h2-ba{margin:0 0 14px calc((100% - 48px) * .4 + 48px);font-size:.8125rem}
+}
+
+/* Gate 1 fix 8 (D6): Home keeps its look but matches specs/buttons.md sizes: 50px phone/tablet, 56px desktop, 2px borders.
+   (The Tour oval and the header LISTEN keep their own sizes; LISTEN is a 44px compact float.) */
+#root #pkh2 .h2-pill:not(.h2-watch),#root #pkh2 .h2-pill.h2-big{min-height:50px;border-width:2px}
+#root#root#root #pkh2 .h2-s2 .pk-cl-an,#root#root#root #pkh2 .h2-s2 .pk-cl-rpl{min-height:50px!important;border-width:2px!important}
+@media (min-width:1025px){#root #pkh2 .h2-pill:not(.h2-watch),#root #pkh2 .h2-pill.h2-big{min-height:56px}#root#root#root #pkh2 .h2-s2 .pk-cl-an,#root#root#root #pkh2 .h2-s2 .pk-cl-rpl{min-height:56px!important}}
+
+/* Gate 1 fix 11 (D10): phone hybrid. Photo and map side by side 62/38 with an 8px gap, 220px tall (the fit can still shrink it); the map shows the
+   whole farm with the pick lit (static glow, no pulse). The nine stage emblems sit five over four. */
+@media (max-width:599px){
+  .pkh2 .h2-hmv{gap:8px;height:var(--h2-hp,220px)}
+  .pkh2 .h2-hood{flex:0 0 calc((100% - 8px) * .62)}
+  .pkh2 .h2-hmap{flex:1 1 0;min-width:0;background:#1c191a}
+  .pkh2 .h2-mhalo{stroke:rgba(242,207,98,.5)}
+  
+  
+}
+
+
+/* Gate 1 fix 12 (D11): the poster screen. Desktop: the left column starts at the top with the poster (heading, time bar, then the rest), 32px in.
+   Sideways tablet (1024x768 draws the phone poster in two columns): heading and subtitle, then the scrubber with REPLAY, then ANOTHER YEAR, all on the left. */
+@media (min-width:1200px),(min-width:1000px) and (orientation:landscape){
+  #pkh2 .h2-s2 .pk-cl-mount{grid-template-rows:auto auto auto 1fr!important;align-items:start}
+  #pkh2#pkh2 .h2-s2 .pk-cl-hd{grid-row:1;padding-top:32px}
+  #pkh2#pkh2 .h2-s2 .pk-cl-tb{grid-row:2}
+  #pkh2#pkh2 .h2-s2 .pk-cl-cmp{grid-row:2/4}
+  #pkh2#pkh2 .h2-s2 .pk-cl-pic{grid-column:1;grid-row:2;margin:20px 0 0}
+  #pkh2 .h2-s2 .pk-cl-pi{position:relative;width:100%;height:clamp(180px,26vh,260px);border-radius:6px;overflow:hidden;background:#1c191a}
+  #pkh2 .h2-s2 .pk-cl-pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #pkh2 .h2-s2 .pk-cl-pc{position:relative;margin:10px 0 0;min-height:2.6em;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#EFE9DA;text-wrap:balance}
+  #pkh2 .h2-s2 .pk-cl-pc span{position:absolute;left:0;right:0;top:0}
+  #pkh2#pkh2 .h2-s2 .pk-cl-below{grid-column:1;grid-row:3;max-width:none;margin:14px 0 0}
+  #pkh2#pkh2 .h2-s2 .pk-cl-below .pk-cl-an{width:auto!important;max-width:none;margin:14px 0 0}
+}
+
+/* Gate 1 (user panel P1): on sale day the buy buttons use the strong gold primary of Checkout (solid #F2CF62, ink text); Remind me keeps the quiet tint */
+#root #pkh2 .h2-pill.h2-gold.h2-sale{background:#F2CF62;border-color:#F2CF62;color:#2B2628}
+#root #pkh2 .h2-pill.h2-gold.h2-sale:hover{background:#D6B54A;border-color:#D6B54A}
+#root .pk-tl2.is-sale .pk-tl2-go{display:inline-flex;align-items:center;gap:2px;min-height:34px;padding:0 10px 0 12px;border-radius:6px;background:#F2CF62;color:#2B2628}
+#root .pk-tl2.is-sale .pk-tl2-go svg{fill:currentColor;stroke:currentColor}
+#root .pk-tb2.is-sale{background:#F2CF62;border-color:#F2CF62;color:#2B2628}
+#root .pk-tb2.is-sale:hover{background:#D6B54A;border-color:#D6B54A}
+
+/* Gate 1 fix 16 (D14): phone/tablet hero, a top scrim so the headline reads over the bright frames (green lotus, the Windmill crowd-surf) */
+
+
+/* Gate 1 loop 2 C: at <=380 the two Before-they-were-big labels fit their boxes with room to spare (12px, .03em, 8px padding, one line) */
+
+
+/* ---------- Home 3 (Zale, Nov 12 07:39): restore and simplify ----------
+   1. The first screen is the build 5174 hero: the shuffled gallery full-bleed, the 5174 gradient, the headline over the photo, one line,
+      the sale line, one button, Photo tour top right. One idea, one button. Sizes are 5174's measured values. */
+.pkh2 .h2-s.h2-s0{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:var(--scr);min-height:420px;padding:0;gap:0;overflow:hidden;background:#12160F}
+.pkh2 .h2-oh-ph{position:absolute;inset:0;z-index:0;overflow:hidden}
+.pkh2 .h2-oh-ph .h2-hf{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;opacity:0;transform:scale(1.04);
+  transition:opacity .9s ease-in-out,transform 6.5s linear;will-change:opacity,transform}
+.pkh2 .h2-oh-ph .h2-hf.is-on{opacity:1;transform:scale(1)}
+.pkh2 .h2-oh-g{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(rgba(18,22,15,.55) 0%,rgba(18,22,15,.1) 22%,rgba(18,22,15,.38) 40%,rgba(18,22,15,.78) 60%,rgba(24,21,22,.92) 82%,#2B2628 100%)}
+
+
+
+
+
+.pkh2 .h2-oh-in{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:40px 16px 24px}
+#pkh2#pkh2 .h2-oh-h1{font-size:clamp(1.75rem,9.2vw,4rem)!important;line-height:1.05!important;letter-spacing:-.01em!important;max-width:880px!important;color:#F2EDE3;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+#pkh2#pkh2 .h2-oh-what{margin-top:14px;max-width:560px;font-size:1rem;line-height:1.5;font-weight:600;color:#E8E2D5;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.pkh2 .h2-oh-what b{font-weight:600;white-space:nowrap}
+#pkh2#pkh2 .h2-oh-sea{margin-top:16px;font-size:1rem;line-height:1.5;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#E8E2D5;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+/* the one button: Alert me = the gold primary (buttons.md kind 1); Get tickets on sale = solid strong gold */
+#root #pkh2 .h2-oh-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:50px;margin-top:14px;padding:0 16px;border-radius:6px;
+  border:2px solid #D6B54A;background:rgba(214,181,74,.18);color:#F2CF62;font:800 .8125rem/1.15 var(--text);letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);transition:background-color .2s linear,border-color .2s linear}
+#root #pkh2 .h2-oh-btn:hover{background:rgba(214,181,74,.3);border-color:#F2CF62}
+#root #pkh2 .h2-oh-btn.is-sale{background:#F2CF62;border-color:#F2CF62;color:#2B2628}
+#root #pkh2 .h2-oh-btn.is-sale:hover{background:#D6B54A;border-color:#D6B54A}
+@media (max-width:379px){#pkh2#pkh2 .h2-oh-h1{font-size:1.875rem!important}.pkh2 .h2-oh-in{padding-bottom:18px}#pkh2#pkh2 .h2-oh-sea{font-size:.9375rem;letter-spacing:.03em}}
+@media (max-height:700px) and (max-width:599px){.pkh2 .h2-oh-in{padding-top:24px;padding-bottom:16px}#pkh2#pkh2 .h2-oh-sea{margin-top:10px}}
+@media (min-width:600px) and (max-width:1199px){.pkh2 .h2-oh-in{padding:56px 32px 40px}#pkh2#pkh2 .h2-oh-h1{font-size:clamp(2.5rem,6.4vw,3.5rem)!important}#pkh2#pkh2 .h2-oh-what{font-size:1.125rem;max-width:640px}}
+@media (min-width:1200px){.pkh2 .h2-oh-in{align-self:stretch;padding:72px 24px 56px;margin:0 max(80px,calc((100% - 1280px)/2));max-width:1280px;width:auto}#pkh2#pkh2 .h2-oh-h1{font-size:4rem!important;line-height:.86!important}
+  #pkh2#pkh2 .h2-oh-what{font-size:1.1825rem;max-width:none}#pkh2#pkh2 .h2-oh-sea{font-size:1.1825rem}#root #pkh2 .h2-oh-btn{min-height:56px;width:auto;min-width:320px;display:inline-flex}
+  }
+@media (prefers-reduced-motion:reduce){.pkh2 .h2-oh-ph .h2-hf{transition:none!important;transform:none!important}}
+
+/* 3. Neighborhoods, simplified: one big photo (kind, name, gold title on it; the whole photo opens Places) beside the still farm map, the twenty emblems
+   as ONE swipe row grouped Stage, Gathering, Camping, and one button. One phone screen at 360x740, 390x844, 430x932. */
+@media (max-width:1199px){
+  .pkh2 .h2-s.h2-s3{height:var(--scr);min-height:0;gap:10px;padding-bottom:14px}
+  .pkh2 .h2-s3 .h2-hmv{flex:1 1 0;height:auto!important;min-height:150px;gap:8px}
+  .pkh2 .h2-s3 .h2-hood{flex:0 0 calc((100% - 8px) * .62);height:100%}
+  .pkh2 .h2-s3 .h2-hmap{flex:1 1 0;min-width:0;height:100%}
+}
+.pkh2 .h2-strip{display:flex;align-items:flex-end;gap:14px;flex:none;overflow-x:auto;overflow-y:hidden;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 2px;
+  scroll-snap-type:x proximity;scroll-padding:0 var(--gutter);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent)}
+.pkh2 .h2-strip::-webkit-scrollbar{display:none}
+.pkh2 .h2-strip::after{content:"";flex:0 0 1px}
+.pkh2 .h2-sg{flex:none;display:flex;flex-direction:column;gap:4px;scroll-snap-align:start}
+#pkh2#pkh2 .h2-sg-k{display:flex;align-items:center;gap:6px;font-size:.75rem;line-height:1;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-left:2px}
+#pkh2#pkh2 .h2-sg.is-on .h2-sg-k{color:var(--cream)}
+.pkh2 .h2-sg .h2-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#F2CF62}
+.pkh2 .h2-sg[data-g=around] .h2-dot{background:#F0896B}.pkh2 .h2-sg[data-g=camp] .h2-dot{background:#7FB6E6}
+.pkh2 .h2-sg-r{display:flex;gap:6px;padding:4px 2px}
+#pkh2 .h2-strip .h2-em{width:48px;height:48px}
+#pkh2 .h2-strip .h2-em::after{inset:0}
+#pkh2 .h2-strip .h2-em img{width:48px;height:48px}
+@media (min-width:1200px){
+  .pkh2 .h2-s.h2-s3{grid-template-columns:minmax(0,7fr) minmax(0,3fr) auto;grid-template-rows:auto minmax(0,1fr) auto}
+  .pkh2 .h2-hood{grid-column:1;grid-row:2}
+  .pkh2 .h2-hmap{grid-column:2/4;grid-row:2}
+  .pkh2 .h2-strip::after{display:none}
+  .pkh2 .h2-strip{grid-column:1/-1;grid-row:3;align-self:end;justify-content:space-between;margin:0;padding:0 0 2px;gap:16px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .pkh2 .h2-s3head{grid-column:1/3}
+  .pkh2 .h2-s3row{grid-column:3;grid-row:1;align-self:end;justify-content:flex-end}
+  #pkh2 .h2-strip .h2-em,#pkh2 .h2-strip .h2-em img{width:48px;height:48px}
+}
+@media (min-width:600px) and (max-width:1199px){.pkh2 .h2-strip{width:100%;max-width:640px;margin:0 auto;padding:0 0 2px;scroll-padding:0;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+
+/* 2. Before they were big as a carousel again (Zale Nov 12 ~08:20; build 5174's shape): ranked cards, the photo full-bleed, the transparent
+   play ring centered when there is a clip (buttons.md #5, no gold pill), kind left and first year right, name, fact, the clip in the caption.
+   Phone and tablet swipe (one card and a peek); desktop has the two icon buttons. See all Discoveries is a secondary rectangle under it. */
+.pkh2 .h2-s.h2-s5{display:flex;flex-direction:column;gap:12px}
+.pkh2 .h2-s5head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.pkh2 .h2-cc-nav{display:none;gap:8px;flex:none}
+#root #pkh2 .h2-ib{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid #6A6163;border-radius:4px;background:transparent;color:var(--cream);cursor:pointer}
+#root #pkh2 .h2-ib:hover{border-color:var(--cream)}
+#pkh2 .h2-ib svg{width:20px;height:20px;fill:currentColor}
+#pkh2 .h2-ib[data-h2=cprev] svg{transform:scaleX(-1)}
+.pkh2 .h2-cc-r{flex:1 1 0;min-height:300px;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);
+  scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pkh2 .h2-cc-r::-webkit-scrollbar{display:none}
+.pkh2 .h2-cc-r::after{content:"";flex:0 0 1px}
+.pkh2 .h2-cc{position:relative;flex:0 0 min(78%,330px);height:auto;align-self:stretch;min-height:300px;scroll-snap-align:center;border-radius:6px;overflow:hidden;background:#1c191a;isolation:isolate}
+.pkh2 .h2-cc-ph{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;z-index:0}
+.pkh2 .h2-cc-ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%}
+.pkh2 .h2-cc-ph img.h2-cc-up{object-position:50% 50%!important}
+.pkh2 .h2-cc-ph::after{content:"";position:absolute;inset:38% 0 0 0;background:linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.62) 34%,rgba(20,16,18,.94));pointer-events:none}
+.pkh2 .h2-ring{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);display:grid;place-items:center;width:64px;height:64px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.92);background:rgba(18,22,15,.35);transition:background-color .2s linear}
+.pkh2 .h2-ring svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.pkh2 .h2-cc-ph:hover .h2-ring{background:rgba(18,22,15,.55)}
+.pkh2 .h2-cc-t{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;gap:4px;padding:14px 16px 16px;margin:0;border:0;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.pkh2 .h2-cc-k{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9FCB8A;line-height:1.2}
+.pkh2 .h2-cc-y{color:var(--cream);font-size:1rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#pkh2#pkh2 .h2-cc-n{font-size:1.75rem!important;line-height:1.02!important;color:var(--cream)}
+
+.pkh2 .h2-cc-c{font-size:.8125rem;line-height:1.3;color:var(--cream-dim);font-weight:600}
+.pkh2 .h2-cc-t:focus-visible,.pkh2 .h2-cc-ph:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+
+
+/* Zale, Nov 13: the subline stays on short phones (it carries the 'they were small' idea now that the cards have no blurb) */
+@media (min-width:600px) and (max-width:1199px){.pkh2 .h2-cc-r{max-width:none}.pkh2 .h2-cc{flex-basis:min(46%,380px)}}
+@media (min-width:1200px){
+  .pkh2 .h2-s.h2-s5{height:var(--scr);padding-top:28px;padding-bottom:28px}
+  .pkh2 .h2-s5head,.pkh2 .h2-cc-r{width:100%;max-width:1160px;margin-left:auto;margin-right:auto}
+  .pkh2 .h2-cc-nav{display:flex}
+  .pkh2 .h2-cc-r{padding:0;scroll-padding:0;gap:16px}
+  .pkh2 .h2-cc{flex-basis:calc((100% - 32px) / 3)}
+  #pkh2#pkh2 .h2-cc-n{font-size:2rem!important}.pkh2 .h2-cc-t{padding:18px 20px 20px}
+  .pkh2 .h2-ring{width:72px;height:72px}.pkh2 .h2-ring svg{width:28px;height:28px}
+  
+     /* Zale Nov 15: on desktop See all sits top right, on the line where the heading ends, like the neighborhood buttons */
+  #pkh2 .h2-cc-nav{align-items:center;gap:10px}
+  #root#root#root #pkh2 .h2-cc-nav .h2-s5top{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:50px!important;padding:0 1.5rem!important;margin:0!important;border:2px solid #D6B54A!important;border-radius:6px!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important;font:800 14px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}   /* the gold of Explore <neighborhood> */
+  #root#root #pkh2 .h2-cc-nav .h2-s5top:hover{background:rgba(214,181,74,.3)!important}
+  #pkh2#pkh2 .h2-cc-nav .h2-ib{display:none!important}   /* Zale Nov 15: no arrows on desktop; See all is the one action */
+}
+.pkh2 .h2-s5top{display:none}
+@media (prefers-reduced-motion:reduce){.pkh2 .h2-cc-r{scroll-behavior:auto}}
+
+/* Nov 13 (Zale, picked): Listen is icon only in the header, a round 44px button like Search; the word stays in the label for screen readers */
+
+
+
+
+
+
+
+
+/* Zale Nov 19 00:17: press = its own rotating section after Summer camp; the closing section is one photo with everything on it */
+#root#root#root #pkh2 .h2-s7{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;padding:48px var(--gutter) 40px!important;text-align:center}
+/* Zale Nov 19 14:38: press is a short band, not a full screen; no dots */
+#root#root#root#root #pkh2 .h2-s7{height:auto!important;min-height:0!important;max-height:none!important;padding:32px var(--gutter) 32px!important}
+#root#root#root#root #pkh2 .h2-s7 .h2-pqd{display:none!important}
+#root#root#root#root #pkh2 .h2-s7 .h2-pq{align-items:center}
+#root#root#root #pkh2 .h2-pq{display:grid;max-width:980px;margin:0 auto}
+#root#root#root #pkh2 .h2-pqi{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease-in-out,visibility 0s linear 1.4s}
+#root#root#root #pkh2 .h2-pqi.is-on{opacity:1;visibility:visible;transition:opacity 1.4s ease-in-out,visibility 0s}
+#root#root#root #pkh2 .h2-pqi blockquote{margin:0;font:700 clamp(26px,7.2vw,46px)/1.16 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em;color:var(--cream);text-wrap:balance}
+#root#root#root #pkh2 .h2-pqi figcaption{margin-top:18px;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D6B54A}
+#root#root#root #pkh2 .h2-pqd{display:flex;justify-content:center;gap:2px;margin-top:18px}
+#root#root#root #pkh2 .h2-pqb{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;cursor:pointer}
+#root#root#root #pkh2 .h2-pqb i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(242,237,227,.35)}
+#root#root#root #pkh2 .h2-pqb.on i{background:#D6B54A}
+/* Home step 3 (Nov 28, Home + Tickets merge): the Tickets day picker lives in #tk2 inside Home; show only its first step */
+#root#root#root #pkh2 .tk2-home>*:not(#tk-entry){display:none!important}
+#root#root#root #pkh2 .tk2-home{display:block;padding:0;margin:0}
+#root#root#root #pkh2 .tk2-home .tk-e3-hook,#root#root#root #pkh2 .tk2-home .tk-e3-know,#root#root#root #pkh2 .tk2-home .tk-e3-more,#root#root#root #pkh2 .tk2-home .tk-e-days>h1{display:none!important}
+#root#root#root #pkh2 .tk2-home .tk-e3-in,#root#root#root #pkh2 .tk2-home .tk-e3-buy,#root#root#root #pkh2 .tk2-home #tk-entry{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none}
+#root#root#root #pkh2 .h2-s6{padding-top:0}
+#root#root#root#root #pkh2 .h2-s.h2-s6{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;display:block!important;content-visibility:visible!important}   /* review r1: the picker grows (Patron card); step 3 must grow with it */
+#root#root#root#root #pkh2 .h2-xcs .h2-xb2{font-size:16px!important;line-height:1.35!important}
+@media (min-width:600px){#root#root#root#root #pkh2 .h2-xcs .h2-xb2{font-size:17px!important}}   /* review r1: card sentences at the text floor */
+@media (min-width:1100px){#root#root#root#root#root #pkh2 .h2-s.h2-s6{padding-top:24px!important}}   /* review r2: space between the big 3 and the date line on desktop */
+#root#root#root#root #pkh2 .tk2-home :is(.pk-krtk,.tk-g-that li,.tk-g-that span):not(.tk-g-thatk):not(.tk-g-thatn):not(button *):not(.tk-d){font-size:16px!important}
+@media (min-width:600px){#root#root#root#root #pkh2 .tk2-home :is(.pk-krtk,.tk-g-that li,.tk-g-that span):not(.tk-g-thatk):not(.tk-g-thatn):not(button *):not(.tk-d){font-size:17px!important}}
+@media (min-width:1200px){#root#root#root#root #pkh2 .tk2-home :is(.pk-krtk,.tk-g-that li,.tk-g-that span):not(.tk-g-thatk):not(.tk-g-thatn):not(button *):not(.tk-d){font-size:18px!important}}   /* review r3: sentences in the ticket block keep the text floor; the pass name and button labels keep their own sizes */
+#root#root#root#root #pkh2 .tk2.tk2-home{min-height:0!important;height:auto!important;flex:none!important;background:transparent}
+#root#root#root #pkh2 .h2-s6l{margin:0 0 14px;color:var(--cream)}
+#root#root#root #pkh2 .h2-s4x{position:relative;display:block;padding:0!important;min-height:min(92svh,780px);overflow:hidden;background:#141210}
+#root#root#root #pkh2 .h2-s4x .h2-s4bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 72%;filter:brightness(.7)}
+#root#root#root #pkh2 .h2-s4x::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,11,.1) 0%,rgba(14,12,11,.3) 35%,rgba(14,12,11,.9) 100%);pointer-events:none}
+#root#root#root #pkh2 .h2-s4o{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(92svh,780px);padding:40px var(--gutter) 32px;max-width:720px}
+/* Zale Nov 19 14:42: the closing photo fits one screen above the tab bar; the people show; the words sit higher and tighter */
+#root#root#root#root #pkh2 .h2-s4x{min-height:0!important;height:calc(100svh - 150px)!important;max-height:760px}
+#root#root#root#root #pkh2 .h2-s4o{min-height:0!important;height:100%;justify-content:flex-end;padding:24px var(--gutter) 22px!important;gap:0}
+#root#root#root#root #pkh2 .h2-s4x .h2-s4bg{filter:brightness(.95)!important;object-position:50% 38%!important}
+#root#root#root#root #pkh2 .h2-s4x::after{background:linear-gradient(180deg,rgba(14,12,11,0) 0%,rgba(14,12,11,0) 38%,rgba(14,12,11,.78) 66%,rgba(14,12,11,.92) 100%)!important}
+@media (min-width:1200px){#root#root#root#root #pkh2 .h2-s4x{height:calc(100svh - 72px)!important;max-height:820px}#root#root#root#root #pkh2 .h2-s4o{padding:40px max(calc((100% - 1160px) / 2),40px) 40px!important;max-width:none!important}#root#root#root#root #pkh2 .h2-s4x .h2-s4bg{object-position:50% 45%!important}}
+#root#root#root #pkh2 .h2-s4k{margin:0 0 10px;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D6B54A}
+#root#root#root #pkh2 .h2-s4x h2{position:static!important;margin:0;color:var(--cream);max-width:14ch;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+#root#root#root #pkh2 .h2-s4l{margin:20px 0 0;border-top:1px solid rgba(242,237,227,.28)}
+#root#root#root #pkh2 .h2-s4l div{display:grid;grid-template-columns:8.2em 1fr;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(242,237,227,.28)}
+#root#root#root #pkh2 .h2-s4l dt{font:800 14px/1.3 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A}
+#root#root#root #pkh2 .h2-s4l dd{margin:0;font:500 17px/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream)}
+#root#root#root #pkh2 .h2-s4b{display:flex;gap:10px;margin-top:20px}
+#root#root#root #pkh2 .h2-s4b>*{flex:1 1 0;min-width:0}
+#root#root#root #pkh2 .h2-s4b .h2-pill,#root#root#root #pkh2 .h2-s4b button{width:100%}
+#root#root#root #pkh2 .h2-s4q{display:flex;gap:24px;margin:14px 0 0}
+#root#root#root #pkh2 .h2-s4q button{min-height:44px;padding:0;border:0;background:none;font:700 16px/1 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream);cursor:pointer}
+#root#root#root #pkh2 .h2-s4q button:hover{color:#F2CF62}
+@media (max-width:820px){#root#root#root #pkh2 .h2-s4q{justify-content:space-between;gap:10px}#root#root#root #pkh2 .h2-s4q button{white-space:nowrap;font-size:15px;text-decoration:underline;text-decoration-color:rgba(214,181,74,.65);text-decoration-thickness:1px;text-underline-offset:6px}#root#root#root #pkh2 .h2-s4q button span{display:none}}
+@media (min-width:1200px){
+  #root#root#root#root #pkh2 .h2-s7{padding:44px var(--gutter) 44px!important}
+  #root#root#root #pkh2 .h2-s4o{padding:64px var(--gutter) 64px;max-width:760px}
+  #root#root#root #pkh2 .h2-s4l dd{font-size:19px}
+  #root#root#root #pkh2 .h2-s4b{max-width:560px}
+}
+
+/* Zale Nov 19 10:18: peek cards are the buttons; arrows never sit on the center card. Desktop only: small arrows in the outer margins, shown on hover. */
+@media (hover:hover) and (min-width:1100px){
+  #root#root#root#root #pkh2 .h2-arw{width:44px!important;height:44px!important;margin-top:-22px!important;opacity:0;transition:opacity .25s;border-color:rgba(242,237,227,.5)!important;background:rgba(20,16,18,.4)!important}
+  #root#root#root#root #pkh2 .h2-ccw:hover .h2-arw,#root#root#root#root #pkh2 .h2-arw:focus-visible{opacity:1}
+  /* Zale Nov 19 10:26: arrows out on the barely-showing edge cards; every fully visible card is pickable */
+  #root#root#root#root #pkh2 .h2-s5 .h2-arl{left:calc((100% - 100vw) / 2 + 28px)!important}#root#root#root#root #pkh2 .h2-s5 .h2-arr{right:calc((100% - 100vw) / 2 + 28px)!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-arl{left:6px!important}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc(440px + 46px)!important}
+}
+  /* Zale Nov 19 11:52: Summer camp hero = section title, then one photo with the pull-in line and the experience row */
+  #root#root#root #pkh2 .h2-s3h{display:flex!important;flex-direction:column!important;gap:14px;height:var(--scr,100svh);min-height:600px;padding-top:28px!important;padding-bottom:20px!important}
+  #root#root#root #pkh2 .h2-s3h>.h2-s5head{flex:none;width:100%}
+  
+  
+  
+  
+  
+  /* the experience row: our standard 6px button, gold outline off, gold fill on */
+  /* Zale Nov 22 15:24 (desktop): the band row stops at the page margins (same 1160 as the heading) and fades out at both edges; Summer camp slides one neighborhood at a time with the next and the previous showing faded at the sides */
+  @media (min-width:1200px){
+  #root#root#root#root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc-r{width:100%!important;max-width:1160px!important;margin:0 auto!important;padding:0 calc(50% - 190px)!important;scroll-padding:0 calc(50% - 190px)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%)}
+  #root#root#root#root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-arl{left:calc(50% - 580px + 6px)!important}
+  #root#root#root#root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-arr{right:auto!important;left:calc(50% + 580px - 50px)!important}
+  }
+  /* Zale Nov 22 15:48: tablets: the photo row sits inside the same margins as the buttons, the neighbors fade out at both edges, and the row loops both ways. A neighborhood on its own fills the whole frame (tablet and desktop). */
+  @media (min-width:600px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]{margin:0 !important;gap:14px!important;padding:0 9%!important;scroll-padding:0 9%!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc{flex:0 0 100%!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;transform:none!important;opacity:.55!important;transition:opacity .6s ease!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc.is-mid{opacity:1!important}}
+  @media (min-width:600px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"].h2-one{padding:0!important;scroll-padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"].h2-one>article.h2-cc{opacity:1!important}}
+  /* Zale Nov 22 14:53: photos never shrink for words: the section grows by what the camping line adds to the heading (--xfx, measured in xfxFit) */
+  /* Zale Nov 23 13:40: desktop panel card for the chosen experience */
+  @media (min-width:1000px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd{display:flex!important;flex-direction:column;gap:8px;margin:0 0 4px;padding:16px 16px 6px;border:1px solid rgba(214,181,74,.45);border-radius:10px;background:rgba(242,237,227,.06)}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci{grid-row:1/3;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(214,181,74,.16);color:#F2CF62}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg{width:26px;height:26px;stroke-width:1.7}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b{font:800 22px/1.1 'Bricolage Grotesque',system-ui,sans-serif;color:#F2EDE3}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i{font:800 12px/1.2 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#D6B54A}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpd{color:#F2EDE3!important;font:500 16px/1.4 'Bricolage Grotesque',system-ui,sans-serif!important;min-height:0}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpw2{align-self:flex-start;width:auto!important;min-height:44px;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#F2CF62!important;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;text-align:left}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpw2:hover{color:#fff!important}}
+  @media (max-width:419px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-k{letter-spacing:0!important}}   /* Zale Nov 23: the longest eyebrow ('Architecture · Stage neighborhood') stays on one line on a 360px phone */
+  @media (min-width:1000px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcb{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpbb{align-self:auto!important;width:auto!important;min-height:36px!important;padding:0 14px!important;margin:2px 0}}
+  @media (min-width:1000px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background .2s}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:focus-visible{border-color:#F2CF62;background:rgba(242,237,227,.1)}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch{grid-template-columns:auto 1fr auto!important;display:grid!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca{grid-row:1/3;grid-column:3;align-self:center;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid #F2CF62;color:#F2CF62}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca svg{width:22px;height:22px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xca{background:#F2CF62;color:#14110f}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i{font-size:13px!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:700!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd{display:block;padding-bottom:12px}}
+  @media (min-width:1000px) and (max-height:820px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpd,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd{padding-bottom:6px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpbb,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin>.h2-xcb .h2-xpbb{min-height:32px!important;margin:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin{gap:8px!important}}
+  @media (min-width:1000px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i .h2-xca{color:#F2CF62!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i .h2-xca svg,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i .h2-xca svg *{stroke:currentColor!important;color:inherit!important;stroke-width:2.6!important;width:22px!important;height:22px!important}}
+  /* Zale Nov 23: the Music cards play a clip filmed there: play ring in the middle, act and year top right, See all link under the blurb on phone/tablet */
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcs{position:absolute;left:0;right:0;top:0;height:150px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,.3) 60%,rgba(10,8,6,0) 100%)}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl{position:absolute;top:20px;left:22px;z-index:5;max-width:80%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;pointer-events:none}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b{font:800 27px/1.05 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.005em;color:#fff;text-wrap:balance;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i{font:800 20px/1 'Bricolage Grotesque',system-ui,sans-serif;font-style:normal;letter-spacing:.06em;color:#F2CF62;text-shadow:0 1px 10px rgba(0,0,0,.45)}   /* Zale Nov 23 15:32: bigger, up in the left corner; year in gold under it */
+  /* Zale Nov 23 15:39: desktop type is much bigger on the hood cards (artist name, year, eyebrow, place name, blurb, Explore); the photo sits lower so the face lands between the name and the play ring */
+  @media (min-width:1200px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl{top:26px;left:30px;gap:4px;max-width:86%}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b{font-size:46px;line-height:1.02}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b.lg{font-size:35px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i{font-size:30px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcs{height:210px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hci{object-position:50% 0%!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-k{font-size:19px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-n{font-size:54px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc img.h2-hct-em{width:76px!important;height:76px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-b,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-g{font-size:27px!important;line-height:1.3!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-nx,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-go{font-size:19px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-nx svg{width:16px!important;height:16px!important}
+  }
+  @media (min-width:1200px) and (max-height:820px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b{font-size:38px}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b.lg{font-size:30px}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i{font-size:25px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-n{font-size:44px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc img.h2-hct-em{width:62px!important;height:62px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-b,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-g{font-size:23px!important}
+  }
+  @media (min-width:1000px) and (max-width:1199px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl{top:22px;left:24px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b{font-size:36px}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b.lg{font-size:28px}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i{font-size:24px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hci{object-position:50% 0%!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-k{font-size:16px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-n{font-size:40px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-b,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-g{font-size:22px!important}
+  }
+  /* Zale Nov 23 15:49: left panel type steps up; the 'Found in N' link ends in a round arrow with no outline that fills on hover */
+  @media (min-width:1200px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk{font-size:32px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch b{font-size:36px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci svg{width:50px!important;height:50px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch i{font-size:17px!important;gap:10px;white-space:nowrap}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd{font-size:20px!important;line-height:1.36!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span{font-size:20px!important}
+  }
+  @media (min-width:1000px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xca{width:30px!important;height:30px!important;border-radius:50%!important;background:rgba(242,207,98,.2)!important;color:#F2CF62;place-items:center;transition:background .2s,color .2s,transform .2s}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xca svg{width:16px!important;height:16px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xca,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:focus-visible .h2-xca{background:#F2CF62!important;color:#14110f!important;transform:translateX(3px)}
+  }
+  @media (min-width:1200px) and (max-height:820px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk{font-size:26px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch b{font-size:30px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci svg{width:40px!important;height:40px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch i{font-size:17px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd{font-size:18px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span{font-size:17px!important}
+  }
+  /* Zale Nov 23 16:20: chips 23px; Build with us sits above the line under the description; the heading takes one line; the line moves to the chips */
+  @media (min-width:1200px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk{font-size:35px!important;line-height:1.02!important;margin:0 0 10px!important;white-space:nowrap}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd{max-width:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcb{margin:0 0 8px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx{padding-top:12px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch i{font-size:16px!important;letter-spacing:0!important;gap:8px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span{font-size:23px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb{min-height:49px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb svg{width:23px!important;height:23px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 button.h2-xcd{border-bottom:0!important;padding-bottom:4px!important;margin-bottom:0!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcb{margin:0 0 6px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx{border-top:1px solid rgba(214,181,74,.45)!important;padding-top:12px!important;margin:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd{padding-top:10px!important;margin:0 0 8px!important;text-wrap:pretty!important}
+  }
+  @media (min-width:1200px) and (max-height:820px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk{font-size:27px!important;line-height:1!important;margin:0 0 6px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch b{font-size:30px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd{font-size:18px!important;line-height:1.28!important;padding-top:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span{font-size:20px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb{min-height:40px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb svg{width:20px!important;height:20px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcb{margin:0 0 8px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx{padding-top:10px}
+  }
+  @media (min-width:1200px) and (max-height:740px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb{min-height:36px!important;height:36px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx{gap:6px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk{font-size:25px!important;margin:0 0 4px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd{font-size:17px!important;padding-top:6px!important}}
+
+  /* Nov 24: Summer camp card row (Tickets pattern) */
+  #pkh2#pkh2 .h2-xcs{display:block!important;height:auto!important;min-height:0!important;padding-top:28px!important;padding-bottom:36px!important}
+  #pkh2#pkh2 .h2-xcs>*{box-sizing:border-box}
+  @media (min-width:1000px){#pkh2#pkh2 .h2-xcs>*{width:100%;max-width:1160px;margin-left:auto!important;margin-right:auto!important}}
+  #pkh2#pkh2 .h2-xcs .h2-cc-nav,#pkh2#pkh2 .h2-xcs .h2-xfacts,#pkh2#pkh2 .h2-xcs .h2-btl{display:none!important}
+  #pkh2#pkh2 .h2-xcs .h2-s5head{display:block!important;min-height:0!important}
+  /* Zale Nov 28: step 2 is set up like step 1: same page background behind the number band, and a lead line saying it is more than a music festival */
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt-s3{background:transparent!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-btl{display:block!important;margin:0 0 18px!important}
+  /* Zale Nov 28: steps 1 and 2 read the same way: the lead line sits right under the numbered heading as a second beat, then space, then the cards; the per-experience line is dropped (too busy) */
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xcl{display:none!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xchips{display:none!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-btl{margin-bottom:28px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm{font-size:clamp(28px,7.6vw,40px)!important;line-height:1.02!important;display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;white-space:nowrap} html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm>span{flex:none!important;width:auto!important;text-align:left!important} html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm.h2-xtw{font-size:clamp(24px,6.4vw,33px)!important} html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm svg{width:.8em;height:.8em;flex:none;color:#D6B54A} html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xcc{flex:0 0 var(--mw)!important;width:var(--mw)!important;max-width:none!important;height:var(--mh)!important;min-height:0!important} html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xcb2{height:100%!important} html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xb2{min-height:5.4em!important;display:block!important} #pkh2 .h2-xwx{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:800} #pkh2 .h2-xwx svg{width:22px;height:22px;flex:none} #pkh2 .h2-xwx i{font-style:normal;font-weight:600;opacity:.75;letter-spacing:.06em} #pkh2 .h2-xwx i:before{content:"\00b7";margin:0 7px 0 1px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xchips{margin-bottom:16px!important}
+  @media (min-width:1000px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt-s5,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt-s3{padding-bottom:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs{padding-top:22px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-s5head,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-s5head{display:flex!important;align-items:center!important;justify-content:space-between!important;padding-top:0!important;padding-bottom:0!important;margin:0 0 40px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-btl,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-btl{font-size:32px!important;line-height:1.2!important;margin:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xchips{margin-top:0!important;margin-bottom:20px!important}}
+  #pkh2#pkh2 .h2-xchips{display:flex;flex-wrap:nowrap;gap:6px;margin:8px 0 0}
+  #pkh2#pkh2 .h2-xchips .h2-xb{flex:0 0 auto;width:auto;height:40px;min-height:40px!important;padding:0 7px!important;gap:5px!important;font-size:13.5px!important}
+  #pkh2#pkh2 .h2-xchips .h2-xb svg{width:16px!important;height:16px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xchips .h2-xb span{font-size:14px!important;line-height:1!important;letter-spacing:0!important}
+  #pkh2#pkh2 .h2-xchips .h2-xb i,#pkh2#pkh2 .h2-xchips .h2-xb em{width:16px;height:16px}
+  @media (max-width:1199px){#pkh2#pkh2 .h2-xchips{overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--gutter,16px));padding-right:var(--gutter,16px)}#pkh2#pkh2 .h2-xchips::-webkit-scrollbar{display:none}}
+  #pkh2#pkh2 .h2-xcl{margin:12px 0 14px!important;font:700 clamp(17px,1.5vw,22px)/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:#F2EDE3;max-width:46ch;text-wrap:pretty}
+  #pkh2#pkh2 .h2-xcw{position:relative;margin:0;max-width:none!important;width:100%!important}
+  #pkh2#pkh2 .h2-xchips{max-width:none!important;width:100%!important}
+  #pkh2#pkh2 .h2-xcr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 6px;-webkit-overflow-scrolling:touch}
+  #pkh2#pkh2 .h2-xcr::-webkit-scrollbar{display:none}
+  #pkh2#pkh2 .h2-xcc{flex:0 0 min(31.5%,460px);scroll-snap-align:start;min-width:0}
+  #pkh2#pkh2 .h2-xcb2{position:relative;display:block;width:100%;height:clamp(340px,calc(100vh - 430px),560px);padding:0;border:0;border-radius:16px;overflow:hidden;background:#17140f;cursor:pointer;text-align:left;color:#F2EDE3;font:inherit}
+  #pkh2#pkh2 .h2-xci2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #pkh2#pkh2 .h2-xsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(8,6,4,.55) 62%,rgba(8,6,4,.9) 82%,rgba(8,6,4,.94) 100%)}
+  #pkh2#pkh2 .h2-xwh{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px;font:800 13px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  #pkh2#pkh2 .h2-xwh img{width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.35)}
+  #pkh2#pkh2 .h2-xwh i{font-style:normal;color:#D6B54A;margin-left:-2px}
+  #pkh2#pkh2 .h2-xrg{position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45)}
+  #pkh2#pkh2 .h2-xrg:after{content:'';position:absolute;left:25px;top:19px;border-left:19px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+  #pkh2#pkh2 .h2-xlo{position:absolute;left:18px;right:18px;bottom:26px;display:block}
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xt,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xt *{font-family:'Pickathon 2014','Bricolage Grotesque',Impact,sans-serif!important;font-weight:400!important;letter-spacing:.02em!important}
+  #pkh2#pkh2 .h2-pastw{margin:10px 0 0;display:flex}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pastl{background:none!important;border:0!important;padding:0!important;min-height:44px;display:inline-flex;align-items:center;color:#D6B54A!important;font:700 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+  @media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pastl{font-size:18px!important}}
+  #pkh2#pkh2 .h2-xt.h2-xtl{font-size:clamp(17px,1.3vw,21px);line-height:1.08}
+  #pkh2#pkh2 .h2-xt>span:first-child{min-width:0}
+  #pkh2#pkh2 .h2-xy{flex:none;color:#D6B54A;font:inherit;font-weight:inherit}
+  @media (max-width:999px){#pkh2#pkh2 .h2-xy{font-size:20px}#pkh2#pkh2#pkh2 .h2-xt,#pkh2#pkh2#pkh2 .h2-xt.h2-xtl{font-size:20px;line-height:1.06;height:3.18em}}
+  #pkh2#pkh2 .h2-xt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:clamp(22px,1.9vw,30px);line-height:1.04;height:2.08em;overflow:hidden;margin:0 0 10px;text-wrap:balance;color:#F2EDE3;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  #pkh2#pkh2 .h2-xb2{display:block;margin-top:12px;font:500 clamp(15px,1.15vw,17px)/1.35 'Bricolage Grotesque',system-ui,sans-serif;color:#F2EDE3;text-wrap:pretty;height:5.4em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+  #pkh2#pkh2 .h2-xca2{display:flex!important;position:absolute;top:50%;margin-top:-22px}
+  #pkh2#pkh2 .h2-xcpv{left:-14px}#pkh2#pkh2 .h2-xcnx{right:-14px}
+  #pkh2#pkh2 .h2-xcd2{display:flex;gap:7px;margin:14px 0 4px}
+  #pkh2#pkh2 .h2-xcd2 i{width:7px;height:7px;border-radius:4px;background:rgba(242,237,227,.3);transition:width .2s}
+  #pkh2#pkh2 .h2-xcd2 i.on{width:26px;background:#D6B54A}
+  #pkh2#pkh2 .h2-xcm{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 0}
+  #pkh2#pkh2 .h2-xcmb{background:none;border:0;padding:8px 0;color:#D6B54A;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  @media (max-width:374px){#pkh2#pkh2#pkh2 .h2-xb2{font-size:14px;height:6.75em;-webkit-line-clamp:5}}
+  @media (max-width:999px){#pkh2#pkh2 .h2-xcc{flex-basis:78%}#pkh2#pkh2 .h2-xcb2{height:clamp(400px,calc(100svh - 440px),540px)}#pkh2#pkh2 .h2-xca2{display:none!important}}
+    /* names line up: every Before blurb reserves four lines */
+  @media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-bl{min-height:calc(4 * 1.28 * 27px)}}
+  /* Before they were big (desktop): same step up */
+  @media (min-width:1200px){
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-k .h2-cc-cls,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-k .h2-cc-gen{font-size:19px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-k .h2-cc-y{font-size:24px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-d,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-bl{font-size:27px!important;line-height:1.28!important}
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcs[hidden],html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl[hidden]{display:none}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border-radius:50%;background:rgba(18,22,15,.45);border:2px solid rgba(255,255,255,.92);z-index:5;cursor:pointer}   /* the same transparent ring as everywhere else (Zale Nov 23 15:32) */
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl::after{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl[hidden]
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl svg{display:none}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall{display:none}
+  @media (max-width:999px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall{display:flex;align-items:center;justify-content:space-between;position:absolute;left:20px;right:20px;bottom:0;z-index:5;min-height:52px;padding:0;background:none;border:0;border-top:1px solid rgba(242,207,98,.45);color:#F2CF62;cursor:pointer;font:800 13px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall svg,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall svg *{fill:#F2CF62!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall svg{width:16px!important;height:16px!important;flex:none}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall{white-space:nowrap}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct{padding-bottom:62px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpw3{display:none!important}}
+  @media (max-width:599px){#root#root#root#root#root#root #pkh2 .h2-hc{height:max(495px, calc(var(--scr) - 192px - var(--xfx,0px)))!important}}   /* the card, with its See all link, ends above the tab bar; never under the 495px floor */
+  /* Zale Nov 23 14:08: plain words, no box: big icon and name, a gold 'Found in N neighborhoods ->' line, the sentence, a hairline above the chips */
+  @media (min-width:1000px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd{border:0!important;background:none!important;padding:2px 0 16px!important;border-radius:0!important;border-bottom:1px solid rgba(214,181,74,.45)!important;margin:0 0 6px!important;gap:10px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:focus-visible{background:none!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch{grid-template-columns:auto 1fr!important;column-gap:14px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci{background:none!important;width:44px!important;height:44px!important;color:#F2CF62}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg{width:40px!important;height:40px!important;stroke-width:1.5!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b{font:800 30px/1.05 'Bricolage Grotesque',system-ui,sans-serif!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i{display:inline-flex!important;align-items:center;gap:8px;color:#F2CF62!important;font-size:15px!important;font-weight:800!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca{display:inline-grid!important;grid-row:auto!important;grid-column:auto!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:none!important;transition:transform .2s}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca svg{width:20px!important;height:20px!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xca{background:none!important;color:#fff!important;transform:translateX(4px)}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xch i{color:#fff!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd{padding-bottom:0!important;font-size:17px!important;line-height:1.4!important}}
+  @media (min-width:1000px) and (max-height:820px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd{padding:0 0 10px!important;gap:6px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b{font-size:24px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg{width:34px!important;height:34px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd{font-size:15px!important}}
+  @media (min-width:1000px) and (max-height:820px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd{gap:5px;margin:0;padding:11px 14px 4px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci{width:38px;height:38px}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg{width:22px;height:22px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b{font-size:19px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpd{font-size:14px!important;line-height:1.3!important}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpw2{min-height:34px}}
+  #root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo{height:calc(max(var(--scr), 700px) + var(--xfx,0px))!important}   /* Zale Nov 22 23:14 (third time): the photo never shrinks with the phone's visible screen: this section is at least 700px + the heading growth tall (photo about 495px on every phone), and scrolls past one screen on short ones. Floor lives here, never remove it for 'one screen per section'. */
+  @media (min-width:1200px){#root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo{height:calc(100svh - 72px + var(--xfx,0px))!important}}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts b{display:block;font:800 11px/1.2 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A;margin:0 0 3px}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts b i{font-style:normal;color:#F2EDE3}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts span{display:block}
+  @media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts{display:none!important}}
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts{margin:8px 0 0!important;font:500 15px/1.45 'Bricolage Grotesque',system-ui,sans-serif!important;color:#CFC9BC!important;max-width:34em}
+  @media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts{font-size:16px!important}}
+  #pkh2 .h2-xrow{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #pkh2 .h2-xrow::-webkit-scrollbar{display:none}
+  #pkh2 .h2-xb{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid rgba(214,181,74,.7);border-radius:6px;background:rgba(21,17,15,.55);color:var(--cream);font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+  #pkh2 .h2-xb svg{width:20px;height:20px;flex:none;color:#F2CF62}
+  #pkh2 .h2-xb:hover{border-color:#F2CF62;background:rgba(214,181,74,.2)}
+  #root#root#root#root #pkh2 .h2-xb.on{background:#D6B54A!important;border-color:#D6B54A!important;color:#2B2628!important}
+  #root#root#root#root #pkh2 .h2-xb.on svg{color:#2B2628!important}
+  /* the cards: row, one line, carousel, place strip */
+  #root#root#root #pkh2 .h2-s3c{display:flex!important;flex-direction:column!important;gap:12px}
+  #pkh2 .h2-xrow2{flex:none;margin:0 calc(-1 * var(--gutter,16px));padding:2px var(--gutter,16px)}
+  #pkh2 .h2-xl{flex:none;margin:0;font:500 17px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream);min-height:2.8em}
+  #pkh2 .h2-xl b{font-weight:800;color:var(--cream)}
+  #pkh2 .h2-xlb{display:inline;padding:0;border:0;background:none;color:#F2CF62;font:800 inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+  #pkh2 .h2-xlb:hover{text-decoration:underline}
+  @media (max-width:1199px){#root#root#root #pkh2 .h2-s3c>.h2-two{display:none!important}}
+  #pkh2 .h2-xstrip{flex:none;display:flex;gap:2px;overflow-x:auto;margin:0 calc(-1 * var(--gutter,16px));padding:4px var(--gutter,16px) 2px;scrollbar-width:none}
+  #pkh2 .h2-xstrip::-webkit-scrollbar{display:none}
+  #pkh2 .h2-xs{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:600 13px/1.15 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;cursor:pointer;opacity:.55;transition:opacity .2s}
+  #pkh2 .h2-xs img{width:34px;height:34px}
+  #pkh2 .h2-xs:hover{opacity:.85}
+  #pkh2 .h2-xs.on{opacity:1;color:var(--cream)}
+  #pkh2 .h2-xstrip{transition:opacity .35s ease}
+  #pkh2 .h2-xstrip>.h2-xs:first-child{margin-left:auto}#pkh2 .h2-xstrip>.h2-xs:last-child{margin-right:auto}
+  #pkh2 .h2-xstrip.cov{opacity:0;pointer-events:none}
+  /* Zale Nov 19 16:09: desktop panel styled like the Places map panel; skinnier, so the photo gets wider */
+  /* Home fresh-eyes pass, Zale Nov 19 17:24: tablet full width, overlay wash, closing crop, quiet side cards, no 'swipe' on desktop */
+  
+  
+  @media (min-width:1200px){#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) .h2-cc-t{opacity:0!important;transition:opacity .3s ease}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc.is-mid .h2-cc-t{transition:opacity .3s ease .15s}#root#root#root#root#root#root#root#root #pkh2 .h2-s4x .h2-s4bg{object-position:50% 68%!important}}
+  @media (min-width:600px) and (max-width:1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-ph,#root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-g{width:100%!important;max-width:none!important;left:0!important;right:0!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c>*,#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-xov{max-width:none!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c>.h2-ccw,#root#root#root#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head,#root#root#root#root#root#root#root#root #pkh2 .h2-s3c>.h2-xrow2,#root#root#root#root#root#root#root#root #pkh2 .h2-s3c>.h2-xstrip{width:auto!important;align-self:stretch!important;margin-left:0!important;margin-right:0!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-xov{width:auto!important}}
+  @media (max-width:1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-s.h2-s4x .h2-s4bg{top:-15%!important;bottom:auto!important;height:64%!important;object-position:50% 50%!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%)!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s.h2-s4x::after{background:none!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s4x .h2-s4o *{text-shadow:0 2px 14px rgba(0,0,0,.85)}}
+  @media (min-width:600px) and (max-width:1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-xrow2{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin:0 auto!important;max-width:none;padding-left:0!important;padding-right:0!important}#root#root#root#root#root#root#root#root #pkh2 .h2-xrow2 .h2-xb{width:100%!important;justify-content:center!important;padding:0 6px!important;gap:6px!important;letter-spacing:0!important}}
+  @media (min-width:1000px) and (max-width:1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-xrow2{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+  /* Zale Nov 22 15:44: tablet chips are an even grid (4 across in portrait, 6 across when wide); no edge fade on a grid; the third row of chips grows the section so the photo keeps its height */
+  @media (min-width:600px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo>.h2-xrow{-webkit-mask-image:none!important;mask-image:none!important}}
+  @media (min-width:600px) and (max-width:999px){#root#root#root#root#root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo{height:calc(max(var(--scr), 700px) + var(--xfx,0px) + 52px)!important}}
+  @media (min-width:900px) and (max-width:1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-xstrip{padding-right:130px!important}}
+  /* Zale Nov 19 18:37: wide tablets (landscape iPad) and short desktops */
+  @media (min-width:900px) and (max-width:1199px) and (orientation:landscape) and (min-height:700px){
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c{--cw:min(calc((100svh - 467px) * 2.3),1000px)}
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50vw - var(--cw) / 2)!important;scroll-padding:0 calc(50vw - var(--cw) / 2)!important;gap:12px!important}
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex:0 0 var(--cw)!important;flex-basis:var(--cw)!important;width:var(--cw)!important}
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) .h2-cc-t{opacity:0}
+  }
+  @media (min-width:1200px) and (max-height:759px){
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c{min-height:0!important;padding-top:12px!important;padding-bottom:10px!important;gap:8px!important}
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{height:calc(100svh - 234px)!important;min-height:300px}
+  }
+/* Home step 2 day line (design_home-88); Zale Dec 2 20:14: Music third (top three or four), so a stranger is oriented: art, food, music, then the rest of the day */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday{margin:10px 0 0!important;font:500 16px/1.45 'Bricolage Grotesque',system-ui,sans-serif!important;color:rgba(242,237,227,.86)!important;max-width:60ch;padding-bottom:12px}@media (min-width:1200px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday{font-size:18px!important;margin-top:12px!important}}
+/* Home tight review, Dec 1: the Early Bird bar runs the full width on tablets */
+@media (min-width:600px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-ann{max-width:none!important;width:100%!important}}
+/* Home tight review, Dec 1: short landscape phones: Before-they-were-big grows to fit its card row instead of spilling into section 2 */
+@media (orientation:landscape) and (max-height:500px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-ccw{height:calc(100svh - 70px)!important;min-height:280px!important;flex:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-cc-r,html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-cc{min-height:0!important;height:100%!important}}
+
+  /* Zale Nov 19 18:48: the city line lives in the first-view photo */
+  
+    /* Zale Nov 20: phone top line is one line so the first-view panel fits (it was ~30px too tall and clipped the top). Desktop keeps the full line. */
+  
+  
+  
+  
+#pkh2 .h2-xpan{display:none}
+  @media (min-width:1200px){
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{display:grid!important;grid-template-columns:clamp(290px,21vw,320px) minmax(0,1fr);gap:18px;align-self:stretch!important;width:auto!important;max-width:none!important}
+  #pkh2 .h2-xpan{display:block;position:relative;min-height:0;overflow:hidden;border-radius:12px;background:#14110f}
+  #pkh2 .h2-xpbg{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;object-fit:contain;object-position:50% 100%;opacity:.6;filter:saturate(.75) brightness(.9)}
+  #pkh2 .h2-xpan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14110f 0%,#14110f 34%,rgba(20,17,15,.78) 52%,rgba(20,17,15,.5) 72%,rgba(20,17,15,.62) 100%);pointer-events:none}
+  #pkh2 .h2-xpin{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;height:100%;padding:24px 22px 16px;box-sizing:border-box}
+  
+  
+  
+  
+  #root#root#root#root #pkh2 .h2-xpd{margin:0;font:700 16px/1.36 'Bricolage Grotesque',system-ui,sans-serif;color:#F2CF62!important}
+  #pkh2 .h2-xpd .h2-xlb{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+  #root#root#root#root #pkh2 .h2-xpbb{align-self:stretch;min-height:44px;padding:0 12px;border:2px solid #D6B54A;border-radius:6px;background:rgba(214,181,74,.16);color:#F2CF62;font:800 14px/1.1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;cursor:pointer}
+  
+  
+  #pkh2 .h2-xpbb:hover{background:rgba(214,181,74,.32);color:#fff}
+  #root#root#root#root #pkh2 .h2-xpw{display:flex;justify-content:space-between;white-space:nowrap;margin:2px 0 0;padding-top:12px;border-top:1px solid rgba(242,207,98,.35);font:800 12px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#D6B54A}
+  #pkh2 .h2-xpw span{color:rgba(242,237,227,.6)}
+  
+  #pkh2 .h2-xpe{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:4px 2px;border:0;border-radius:8px;background:none;color:var(--cream);text-align:center;cursor:pointer;opacity:.6;transition:opacity .2s,background .2s}
+  #pkh2 .h2-xpe img{width:32px;height:32px}
+  #pkh2 .h2-xpe .h2-xsf{display:none}
+  #pkh2 .h2-xpe b{font:700 12.5px/1.15 'Bricolage Grotesque',system-ui,sans-serif;text-wrap:wrap}
+  
+  
+  
+  
+  #pkh2 .h2-xpe:hover{opacity:1}
+  #pkh2 .h2-xpe{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+  #pkh2 .h2-xpe.on{opacity:1;background:rgba(20,17,15,.7)}
+  #pkh2 .h2-xpe.on .h2-xso{display:none}
+  #pkh2 .h2-xpe.on .h2-xsf{display:block}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{grid-column:2;grid-row:1;height:100%;min-width:0;position:relative;padding:0 6%!important;scroll-padding:0 6%!important;gap:12px!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex:0 0 88%!important;flex-basis:88%!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(clamp(290px,21vw,320px) + 18px + 8px)!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:10px!important}
+  /* Zale Nov 19 17:14: the photo read lopsided (36px empty gap left of the stage, none on the right). One small gap, and the two arrows mirror each other */
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{column-gap:12px!important;gap:12px!important}
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(clamp(290px,21vw,320px) + 12px + 10px)!important}
+  #root#root#root#root #pkh2 .h2-s3c>.h2-xstrip{display:none!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{transition:transform .45s ease,opacity .45s ease!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid){transform:scale(.86)!important;opacity:.55!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid):hover{opacity:.85!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 5%!important;scroll-padding:0 5%!important;gap:0!important}
+  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex:0 0 90%!important;flex-basis:90%!important}
+  }
+  @media (min-width:1200px) and (max-height:820px){#root#root#root#root #pkh2 .h2-xpd{font-size:14px!important;line-height:1.32!important}}
+  @media (min-width:1200px) and (max-height:820px){#pkh2 .h2-xpin{padding:18px 18px 12px;gap:9px}#pkh2 .h2-xpd{font-size:15px}#pkh2 .h2-xpe img{width:28px;height:28px}#pkh2 .h2-xpbb{min-height:42px}}
+  #pkh2 .h2-xs .h2-xsf{display:none}
+  #pkh2 .h2-xs.on .h2-xso{display:none}
+  #pkh2 .h2-xs.on .h2-xsf{display:block}
+  #root#root#root #pkh2 .h2-s3c .h2-xp{display:none!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-s3sub{display:block!important;margin-top:4px}
+  #root#root#root #pkh2 .h2-s3c>.h2-s5head{display:flex!important}
+  #root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-cc-nav{display:none}
+  @media (min-width:1200px){
+  #root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-cc-nav{display:flex}
+  #root#root#root#root #pkh2 .h2-s3c{height:calc(100svh - 72px)!important;min-height:680px;padding-top:28px!important;padding-bottom:18px!important;gap:12px}
+  #root#root#root#root #pkh2 .h2-s3c>.h2-s5head{width:100%;max-width:min(1160px,calc(100vw - 180px));margin:0 auto}
+  #pkh2 .h2-xrow2{flex-wrap:nowrap!important;gap:6px!important;justify-content:center}
+  #pkh2 .h2-xrow2 .h2-xb{padding:0 10px;gap:6px;font-size:13px;min-height:44px}
+  #pkh2 .h2-xrow2 .h2-xb svg{width:16px;height:16px}
+  }
+  /* Zale Nov 19 12:03: the hero is the first card of the whole-farm stage */
+  #pkh2 .h2-xh{position:relative;overflow:hidden;border-radius:12px;background:#15110f}
+  #pkh2 .h2-xhbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  #pkh2 .h2-xh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 0%,rgba(21,17,15,0) 45%,rgba(21,17,15,.85) 80%,rgba(21,17,15,.95) 100%)}
+  #pkh2 .h2-xho{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:90px 22px 22px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,rgba(21,17,15,0) 0,rgba(21,17,15,.8) 70px,rgba(21,17,15,.94) 130px)}
+  
+  #pkh2 .h2-xhs{margin:0;font:600 16px/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:#F2CF62}
+  #pkh2 .h2-xhs b{font-weight:800}
+  /* Zale Nov 19 12:56: the first view is one clean overlay over the buttons, the stage and the strip */
+  #root#root#root #pkh2 .h2-s3c{position:relative}
+  #pkh2 .h2-xov{position:absolute;z-index:5;left:var(--gutter,16px);right:var(--gutter,16px);top:var(--xovt,96px);bottom:14px;overflow:hidden;border-radius:12px;background:#15110f;transition:opacity .5s ease}
+  #pkh2 .h2-xov.gone{opacity:0;pointer-events:none}
+  #root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-xrow2,#root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-ccw,#root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-xstrip{visibility:hidden}
+  #root#root#root #pkh2 .h2-s3c>.h2-xrow2,#root#root#root #pkh2 .h2-s3c>.h2-ccw,#root#root#root #pkh2 .h2-s3c>.h2-xstrip{transition:opacity .5s ease}
+  #root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-xrow2,#root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-ccw,#root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-xstrip{opacity:0}
+  #pkh2 .h2-xovi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+  #pkh2 .h2-xovi.on{opacity:1}
+  
+  
+  
+  
+  #pkh2 .h2-xovt{cursor:pointer}
+  /* Zale Nov 19 13:28: the first view teaches: a visible next arrow on its right edge; desktop buttons as a big grid like the phone */
+  
+  
+  
+  
+  @media (max-width:1199px) and (max-height:700px){#root#root#root#root #pkh2 .h2-s3c .h2-s3sub{display:none!important}}
+  
+  
+  @media (min-width:1200px){
+  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head{width:auto!important;max-width:none!important;padding:0!important}
+  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head{display:flex!important;justify-content:space-between!important;align-items:flex-end!important}
+  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head>div:first-child{flex:1 1 auto!important;text-align:left!important;margin:0!important}
+  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head h2,#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-s3sub{text-align:left!important;margin-left:0!important}
+  
+  
+  
+  
+  
+  
+  
+  }
+  
+  
+  
+  
+  @media (min-width:1200px){
+  #pkh2 .h2-xov{left:max(calc((100% - 1280px) / 2),40px);right:max(calc((100% - 1280px) / 2),40px);bottom:18px}
+  
+  
+  
+  
+  
+  
+  }
+  #pkh2 .h2-xhk{display:flex;align-items:center;gap:12px;margin:0;color:#F2CF62}
+  #pkh2 .h2-xhk svg{width:30px;height:30px;flex:none}
+  #root#root#root#root #pkh2 .h2-xhk .h2-d{font-size:40px!important;line-height:1!important;color:var(--cream)!important;text-transform:uppercase}
+  @media (max-width:1199px){#root#root#root#root#root #pkh2 .h2-xhk .h2-d.lg{font-size:30px!important}}
+  #pkh2 .h2-xhd{margin:0;font:500 17px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream);max-width:34em}
+  #pkh2 .h2-xh .h2-xlb{font-size:inherit}
+  #pkh2 .h2-xhw{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px 4px;margin:2px -6px 0;padding-top:12px;border-top:1px solid rgba(242,207,98,.35)}
+  #pkh2 .h2-xhe{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:600 13px/1.15 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;cursor:pointer;min-width:0}
+  #pkh2 .h2-xhe img{width:34px;height:34px}
+  #pkh2 .h2-xhe:hover span{color:#F2CF62}
+  @media (max-width:1199px){#pkh2 .h2-xh .h2-xho{gap:9px;padding:80px 16px 16px}#pkh2 .h2-xhw[style*="--c:5"] .h2-xhe img{width:28px;height:28px}#pkh2 .h2-xhw[style*="--c:5"] .h2-xhe{font-size:12px;letter-spacing:-.2px}}
+  @media (min-width:1200px){#pkh2 .h2-xhw{display:flex;flex-wrap:wrap;gap:10px 4px;margin:4px 0 0;max-width:660px}#pkh2 .h2-xhe{width:78px}}
+  @media (min-width:1200px){#root#root#root#root #pkh2 .h2-xhk .h2-d{font-size:52px!important}#pkh2 .h2-xhk svg{width:38px;height:38px}#pkh2 .h2-xhd{font-size:19px}}
+  @media (min-width:1200px){#pkh2 .h2-xho{padding:0 32px 28px}
+  #pkh2 .h2-xstrip{justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:thin;scrollbar-color:rgba(214,181,74,.5) transparent;padding-bottom:6px!important}
+  #pkh2 .h2-xstrip::-webkit-scrollbar{display:block;height:4px}#pkh2 .h2-xstrip::-webkit-scrollbar-thumb{background:rgba(214,181,74,.5);border-radius:2px}
+  #pkh2 .h2-xstrip>.h2-xs:first-child{margin-left:auto}#pkh2 .h2-xstrip>.h2-xs:last-child{margin-right:auto}}
+  #root#root#root #pkh2 .h2-s3c>.h2-xrow2,#root#root#root #pkh2 .h2-s3c>.h2-xl{order:0!important}
+  #root#root#root #pkh2 .h2-s3c>.h2-ccw{order:1!important}
+  #root#root#root #pkh2 .h2-s3c>.h2-xstrip{order:2!important}
+  #root#root#root #pkh2 .h2-s3c>.h2-two{order:3!important}
+  @media (min-width:1200px){
+  #root#root#root #pkh2 .h2-s3h{height:calc(100svh - 72px)!important;min-height:640px;padding-top:36px!important;padding-bottom:28px!important;gap:18px}
+  #pkh2 .h2-xb{padding:0 12px;gap:7px;font-size:14px}
+  #pkh2 .h2-xb svg{width:18px;height:18px}
+  #pkh2 .h2-s3h>.h2-s5head{width:100%;max-width:min(1160px,calc(100vw - 180px))!important;margin:0 auto}
+  
+  
+  #pkh2 .h2-xrow{flex-wrap:wrap;overflow:visible;padding:0}
+  
+  #pkh2 .h2-xrow2{justify-content:center;margin:0 auto;max-width:1160px}
+  #pkh2 .h2-xl{text-align:center;max-width:760px;margin:0 auto;min-height:0;font-size:19px}
+  #pkh2 .h2-xstrip{justify-content:center;flex-wrap:nowrap;margin:0 auto;max-width:1160px;padding:2px 0 0}
+  #pkh2 .h2-xs{width:76px}
+  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{display:block!important;position:relative;flex:1 1 auto!important;min-height:0;height:auto!important;max-width:none!important}
+  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:760px!important}
+  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{height:100%;padding:0 calc(50% - 380px)!important;scroll-padding:0 calc(50% - 380px)!important;gap:16px!important}
+  #root#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc((100% - 760px) / 4 - 22px)!important}#root#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc((100% - 760px) / 4 - 22px)!important}
+  }
+  /* Zale Nov 19 11:44: the experience buttons look the same on the hero and after a pick; the picked one is a filled gold circle and is centered in the phone row */
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;flex:none;width:76px;min-height:44px!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;opacity:1!important;text-shadow:none!important;color:var(--cream)!important;font:700 14px/1.1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}
+  #pkh2 .h2-xpi{display:grid;place-items:center;width:50px;height:50px;border:1.5px solid rgba(242,207,98,.65);border-radius:50%;background:rgba(21,17,15,.5);color:#F2CF62;transition:background .2s,border-color .2s,color .2s}
+  #root#root#root #pkh2 .h2-xpi svg{width:24px;height:24px}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:hover .h2-xpi{border-color:#F2CF62;background:rgba(214,181,74,.22)}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on .h2-xpi{background:#D6B54A;border-color:#D6B54A;color:#1d1a16}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c .h2-xpi svg{color:#F2CF62!important;stroke:#F2CF62!important}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on .h2-xpi svg{color:#1d1a16!important;stroke:#1d1a16!important}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on{color:#F2CF62!important;background:none!important;border:0!important}
+  @media (max-width:1199px){
+  #root#root#root #pkh2 .h2-xp-ch{display:flex;gap:4px;padding:2px var(--gutter,16px) 4px;scroll-snap-type:x proximity}
+  #root#root#root #pkh2 .h2-xp-c{scroll-snap-align:center}
+  }
+  @media (min-width:1200px){
+  #root#root#root #pkh2 .h2-xp-ch{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px 4px!important;align-items:start}
+  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{width:auto;font-size:15px!important}
+  }
+  /* Zale Nov 19 10:56: the experience detail card (desktop panel) and the phone intro card + dots */
+  
+  @media (min-width:1200px){
+  #root#root#root#root #pkh2 .h2-xp{gap:16px;justify-content:flex-start;padding-top:2px}
+  #pkh2 .h2-xp-card{display:flex;flex-direction:column;gap:14px;padding:22px 24px 20px;border:1px solid rgba(242,237,227,.16);border-radius:14px;background:linear-gradient(160deg,rgba(242,237,227,.08),rgba(242,237,227,.02))}
+  #pkh2 .h2-xp-t{display:flex;align-items:center;gap:10px;margin:0;font:800 15px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#F2CF62}
+  #pkh2 .h2-xp-t svg{width:26px;height:26px;flex:none;padding:6px;box-sizing:content-box;border:1.5px solid rgba(242,207,98,.55);border-radius:50%;background:rgba(214,181,74,.14)}
+  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-d{margin:0;min-height:0;font-size:19px;line-height:1.42}
+  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-w{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-top:14px;border-top:1px solid rgba(242,207,98,.3)}
+  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-wl{grid-column:1 / -1}
+  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-bw{grid-column:1 / -1;justify-self:start}
+  }
+  @media (max-width:1199px){
+  #pkh2 .h2-xp-card{display:none!important}
+  
+  
+  
+  
+  
+  
+  #pkh2 .h2-xdn{font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;color:#F2CF62}
+  #pkh2 .h2-xi{position:relative;overflow:hidden;border-radius:12px;background:#15110f}
+  #pkh2 .h2-xi-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #pkh2 .h2-xi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,15,0) 0%,rgba(21,17,15,.28) 100%)}
+  #pkh2 .h2-xi-p{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:84px 18px 18px;background:linear-gradient(180deg,rgba(21,17,15,0) 0,rgba(21,17,15,.82) 64px,#15110f 120px)}
+  #pkh2 .h2-xi-k{display:flex;align-items:center;gap:12px;margin:0;color:#F2CF62}
+  #pkh2 .h2-xi-k svg{width:24px;height:24px;flex:none;padding:9px;box-sizing:content-box;border:1.5px solid rgba(242,207,98,.6);border-radius:50%;background:rgba(21,17,15,.55)}
+  #root#root#root#root#root #pkh2 .h2-xi-n.lg{font-size:29px!important}
+  #root#root#root#root #pkh2 .h2-xi-n{font-size:38px!important;line-height:1!important;color:var(--cream)!important;text-transform:uppercase;letter-spacing:.01em}
+  #pkh2 .h2-xi-d{margin:0;font:500 17px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream)}
+  #pkh2 .h2-xi-wl{display:flex;align-items:center;justify-content:space-between;margin:4px 0 0;padding-top:12px;border-top:1px solid rgba(242,207,98,.35);font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#D6B54A}
+  #pkh2 .h2-xi-sw{color:rgba(242,237,227,.75);letter-spacing:.06em}
+  #pkh2 .h2-xi-w{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px}
+  #pkh2 .h2-xi-e{flex:0 0 calc((100% - (var(--c) - 1) * 8px) / var(--c) - .5px);min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px;padding:0;border:0;background:none;color:var(--cream);font:600 14px/1.15 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;cursor:pointer}
+  #pkh2 .h2-xi-e img{width:40px;height:40px;flex:none}
+  #pkh2 .h2-xi-w.c4{margin:0 -8px;gap:10px 2px}
+  #pkh2 .h2-xi-w.c5{margin:0 -12px;gap:6px 0}
+  #pkh2 .h2-xi.arch .h2-xi-p{gap:10px;padding-top:56px}
+  #pkh2 .h2-xi.arch .h2-xi-wl{margin-top:0;padding-top:10px}
+  #pkh2 .h2-xi.arch .h2-xi-b{min-height:46px}
+  #pkh2 .h2-xi-w.c5 .h2-xi-e{flex-basis:calc(20% - .5px);min-height:52px;gap:4px;font-size:13px;letter-spacing:-.2px}
+  #pkh2 .h2-xi-w.c5 .h2-xi-e img{width:32px;height:32px}
+  #pkh2 .h2-xi-w.c4 .h2-xi-e{flex-basis:calc((100% - 6px) / 4 - .5px);letter-spacing:-.2px}
+  
+  #pkh2 .h2-xi-b{align-self:stretch;min-height:50px;padding:0 22px;border:2px solid #D6B54A;border-radius:6px;background:rgba(214,181,74,.18);color:#F2CF62;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  }
+  @media (min-width:1200px){
+  /* Zale Nov 19 10:52: the peeking edge cards need a visible button: arrows always on (soft), brighter on hover; wider peeks */
+  #root#root#root#root #pkh2 .h2-s5 .h2-arw,#root#root#root#root #pkh2 .h2-s3c .h2-arw{opacity:.8!important;width:44px;height:44px;background:rgba(20,16,18,.62);border:2px solid rgba(242,237,227,.7);transition:opacity .2s,background .2s}
+  #root#root#root#root #pkh2 .h2-s5 .h2-arw:hover,#root#root#root#root #pkh2 .h2-s3c .h2-arw:hover{opacity:1!important;background:rgba(214,181,74,.35);border-color:#F2CF62}
+  #pkh2 .h2-xp-bw{align-self:flex-start;min-height:50px;padding:0 22px;border:2px solid #D6B54A;border-radius:6px;background:rgba(214,181,74,.18);color:#F2CF62;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  #pkh2 .h2-xp-bw:hover{background:rgba(214,181,74,.32);color:#fff}
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:580px!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50% - 290px)!important;scroll-padding:0 calc(50% - 290px)!important;gap:12px!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(400px + 36px + 8px)!important}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:8px!important}
+  
+  /* Zale Nov 19 10:44: Summer camp on desktop: the choose-your-own-adventure panel on the left, one big hero photo on the right with the neighbors peeking */
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw{flex-direction:row!important;gap:36px!important;height:min(600px,calc(var(--scr,100vh) - 220px))!important;align-self:center}
+  #root#root#root#root #pkh2 .h2-s3c .h2-xp{order:-1;flex:0 0 400px!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:640px!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50% - 320px)!important;scroll-padding:0 calc(50% - 320px)!important;gap:16px!important}
+  #root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(400px + 36px + 4px)!important}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:4px!important}
+  }
+@media (hover:hover) and (min-width:1100px){
+  #root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc:not(.is-mid){opacity:.85!important;transition:opacity .25s}
+  #root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc:not(.is-mid):hover{opacity:1!important}
+  #root#root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid),#root#root#root#root #pkh2 .h2-ccw .h2-hc:not(.is-mid){cursor:pointer}
+}
+@media (hover:none),(max-width:1099px){#root#root#root#root #pkh2 .h2-arw{display:none!important}}
+
+/* Zale Nov 22 15:55: from 1000px wide, Summer camp uses the desktop layout (left panel plus one photo). Copies of the min-width:1200 Summer camp rules; the rest of the page stays tablet-style. Section height follows the screen under the bottom tabs. */
+@media (min-width:1000px) and (max-width:1199px){.h2-xsl{display:none!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-ccw{width:100%!important;max-width:1280px!important;align-self:center!important;box-sizing:border-box}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-s5head{width:100%!important;max-width:1280px!important;align-self:center!important;box-sizing:border-box!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin-left:0!important;margin-right:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-s5head #h2-h3{text-align:left!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c .h2-s5head-x{padding-top:14px!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xrow2{display:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s3c .h2-ccw{grid-template-columns:clamp(330px,24vw,360px) minmax(0,1fr)!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpan{background:#14110f!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpan::after{display:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin{padding:24px 22px!important;display:flex!important;flex-direction:column!important;height:100%!important;box-sizing:border-box!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpk{margin:0 0 14px!important;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#D6B54A!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important;margin:0 0 22px!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx .h2-xb{height:46px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;justify-content:flex-start!important;padding:0 12px!important;gap:9px!important;font-size:15px!important;white-space:nowrap!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpd{border-top:1px solid rgba(214,181,74,.45)!important;padding-top:18px!important;margin:0 0 12px!important;font-size:19px!important;line-height:1.35!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpw2{margin-top:auto!important;align-self:flex-start;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;font:800 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D6B54A}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpk{font-family:'Pickathon 2014','Bricolage Grotesque',Impact,sans-serif!important;font-size:34px!important;line-height:1.08!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:var(--cream,#F2EDE3)!important;margin:2px 0 18px!important;font-weight:400!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin > *{flex-shrink:0!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpd{color:#D6B54A!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpw2{font-size:16px!important;letter-spacing:.08em!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx .h2-xb{font-size:16px!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-xrow{width:100%!important;max-width:1280px!important;align-self:center!important;box-sizing:border-box!important;display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:6px!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;overflow:visible!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-xrow>.h2-xb{flex:1 1 auto!important;justify-content:center!important;padding-left:8px!important;padding-right:8px!important;min-width:0!important;white-space:nowrap!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]{gap:14px!important;padding:0 9%!important;scroll-padding:0 9%!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc{flex:0 0 100%!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;transform:none!important;opacity:.55!important;filter:none!important;transition:opacity .6s ease!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc.is-mid{opacity:1!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc .h2-hct{opacity:1!important;visibility:visible!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo .h2-ccw>.h2-arw{display:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo .h2-ccw::before, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo .h2-ccw::after{display:none!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo{padding-top:6px!important}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2 .h2-s3c .h2-sub{font-size:20px!important}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2#pkh2 .h2-s3c .h2-s3sub{max-width:none!important;width:auto!important;font-size:24px!important;line-height:1.35!important}#pkh2#pkh2 .h2-s3c>.h2-s5head>div:first-child{flex:1 1 auto;min-width:0}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2 .h2-s3c .h2-ccw{display:flex;gap:40px;align-items:stretch}#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{flex:1 1 auto!important;min-width:0;overflow-x:auto!important;touch-action:pan-x pan-y!important;scroll-snap-type:x mandatory!important;gap:20px!important;margin:0!important;padding:0 calc(50% - 190px)!important;scroll-padding:0 calc(50% - 190px)!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc((100% - 400px) / 2 - 250px)}#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc(400px + (100% - 400px) / 2 - 250px)}#root#root#root #pkh2 .h2-xp{display:flex;flex:0 0 440px;flex-direction:column;justify-content:center;gap:18px}#root#root#root #pkh2 .h2-xp-h{margin:0;font:800 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A}#root#root#root #pkh2 .h2-xp-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-size:30px!important;font-weight:400!important;line-height:1!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;height:auto!important;min-height:44px;letter-spacing:.01em!important;text-transform:uppercase!important;cursor:pointer;transition:color .2s,opacity .2s;opacity:.55}html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on){color:var(--cream)!important}html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on):hover{color:#F2CF62!important;opacity:1}html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on{color:#D6B54A!important;opacity:1;text-shadow:0 0 22px rgba(214,181,74,.35)}#root#root#root #pkh2 .h2-xp-d{margin:4px 0 0;font:500 21px/1.4 'Bricolage Grotesque',system-ui,sans-serif;color:var(--cream);min-height:3.6em}#root#root#root #pkh2 .h2-xp-w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}#root#root#root #pkh2 .h2-xp-wl{width:100%;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A}#root#root#root #pkh2 .h2-xp-e{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);cursor:pointer}#root#root#root #pkh2 .h2-xp-e img{width:36px;height:36px}#root#root#root #pkh2 .h2-xp-e span{font:600 16px/1.1 'Bricolage Grotesque',system-ui,sans-serif}#root#root#root #pkh2 .h2-xp-e:hover span{color:#F2CF62}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2 .h2-xp-ic{width:24px;height:24px;stroke-width:1.6}}
+@media (min-width:1000px) and (max-width:1199px) and (max-height:860px){html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{font-size:26px!important;min-height:40px}#root#root#root #pkh2 .h2-xp-d{font-size:18px;min-height:0}#root#root#root #pkh2 .h2-xp{gap:12px;justify-content:flex-start;padding-top:4px}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:440px!important}#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50% - 220px)!important;scroll-padding:0 calc(50% - 220px)!important}#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc((100% - 400px) / 2 - 280px)}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc(400px + (100% - 400px) / 2 - 280px)}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top.h2-anb{border-color:rgba(242,237,227,.6)!important;background:transparent!important;color:var(--cream)!important}}
+@media (min-width:1000px) and (max-width:1199px){#pkh2#pkh2 .h2-s3c>.h2-s5head{width:100%!important;max-width:min(1160px,calc(100vw - 180px))!important;margin-left:auto;margin-right:auto}}
+@media (min-width:1000px) and (max-width:1199px){.pkh2 .h2-s3c{height:var(--scr);padding-top:28px;padding-bottom:28px}#pkh2#pkh2 .h2-s3c>.h2-s5head, #pkh2#pkh2 .h2-s3c>.h2-ccw{align-self:center;grid-column:auto}#root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:50px!important;padding:0 1.5rem!important;margin:0!important;border:2px solid #D6B54A!important;border-radius:6px!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important;font:800 14px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase}#pkh2 .h2-s3c .h2-cc-nav{display:flex}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo{height:calc(100svh - 72px + var(--xfx,0px))!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts{display:none!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts{font-size:16px!important}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) .h2-cc-t{opacity:0!important;transition:opacity .3s ease}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc.is-mid .h2-cc-t{transition:opacity .3s ease .15s}}
+@media (min-width:1000px) and (max-width:1199px) and (max-height:759px){#root#root#root#root#root#root#root#root #pkh2 .h2-s3c{min-height:0!important;padding-top:12px!important;padding-bottom:10px!important;gap:8px!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{height:calc(100svh - 234px)!important;min-height:300px}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{display:grid!important;grid-template-columns:clamp(290px,21vw,320px) minmax(0,1fr);gap:18px;align-self:stretch!important;width:auto!important;max-width:none!important}#pkh2 .h2-xpan{display:block;position:relative;min-height:0;overflow:hidden;border-radius:12px;background:#14110f}#pkh2 .h2-xpbg{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;object-fit:contain;object-position:50% 100%;opacity:.6;filter:saturate(.75) brightness(.9)}#pkh2 .h2-xpan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14110f 0%,#14110f 34%,rgba(20,17,15,.78) 52%,rgba(20,17,15,.5) 72%,rgba(20,17,15,.62) 100%);pointer-events:none}#pkh2 .h2-xpin{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;height:100%;padding:24px 22px 16px;box-sizing:border-box}#root#root#root#root #pkh2 .h2-xpd{margin:0;font:700 16px/1.36 'Bricolage Grotesque',system-ui,sans-serif;color:#F2CF62!important}#pkh2 .h2-xpd .h2-xlb{color:var(--cream);text-decoration:underline;text-underline-offset:3px}#root#root#root#root #pkh2 .h2-xpbb{align-self:stretch;min-height:44px;padding:0 12px;border:2px solid #D6B54A;border-radius:6px;background:rgba(214,181,74,.16);color:#F2CF62;font:800 14px/1.1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;cursor:pointer}#pkh2 .h2-xpbb:hover{background:rgba(214,181,74,.32);color:#fff}#root#root#root#root #pkh2 .h2-xpw{display:flex;justify-content:space-between;white-space:nowrap;margin:2px 0 0;padding-top:12px;border-top:1px solid rgba(242,207,98,.35);font:800 12px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#D6B54A}#pkh2 .h2-xpw span{color:rgba(242,237,227,.6)}#pkh2 .h2-xpe{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;padding:4px 2px;border:0;border-radius:8px;background:none;color:var(--cream);text-align:center;cursor:pointer;opacity:.6;transition:opacity .2s,background .2s}#pkh2 .h2-xpe img{width:32px;height:32px}#pkh2 .h2-xpe .h2-xsf{display:none}#pkh2 .h2-xpe b{font:700 12.5px/1.15 'Bricolage Grotesque',system-ui,sans-serif;text-wrap:wrap}#pkh2 .h2-xpe:hover{opacity:1}#pkh2 .h2-xpe{text-shadow:0 1px 6px rgba(0,0,0,.9)}#pkh2 .h2-xpe.on{opacity:1;background:rgba(20,17,15,.7)}#pkh2 .h2-xpe.on .h2-xso{display:none}#pkh2 .h2-xpe.on .h2-xsf{display:block}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{grid-column:2;grid-row:1;height:100%;min-width:0;position:relative;padding:0 6%!important;scroll-padding:0 6%!important;gap:12px!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex:0 0 88%!important;flex-basis:88%!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(clamp(290px,21vw,320px) + 18px + 8px)!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:10px!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{column-gap:12px!important;gap:12px!important}#root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(clamp(290px,21vw,320px) + 12px + 10px)!important}#root#root#root#root #pkh2 .h2-s3c>.h2-xstrip{display:none!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{transition:transform .45s ease,opacity .45s ease!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid){transform:scale(.86)!important;opacity:.55!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid):hover{opacity:.85!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 5%!important;scroll-padding:0 5%!important;gap:0!important}#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex:0 0 90%!important;flex-basis:90%!important}}
+@media (min-width:1000px) and (max-width:1199px) and (max-height:820px){#root#root#root#root #pkh2 .h2-xpd{font-size:14px!important;line-height:1.32!important}}
+@media (min-width:1000px) and (max-width:1199px) and (max-height:820px){#pkh2 .h2-xpin{padding:18px 18px 12px;gap:9px}#pkh2 .h2-xpd{font-size:15px}#pkh2 .h2-xpe img{width:28px;height:28px}#pkh2 .h2-xpbb{min-height:42px}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-cc-nav{display:flex}#root#root#root#root #pkh2 .h2-s3c{height:calc(100svh - 72px)!important;min-height:680px;padding-top:28px!important;padding-bottom:18px!important;gap:12px}#root#root#root#root #pkh2 .h2-s3c>.h2-s5head{width:100%;max-width:min(1160px,calc(100vw - 180px));margin:0 auto}#pkh2 .h2-xrow2{flex-wrap:nowrap!important;gap:6px!important;justify-content:center}#pkh2 .h2-xrow2 .h2-xb{padding:0 10px;gap:6px;font-size:13px;min-height:44px}#pkh2 .h2-xrow2 .h2-xb svg{width:16px;height:16px}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head{width:auto!important;max-width:none!important;padding:0!important}#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head{display:flex!important;justify-content:space-between!important;align-items:flex-end!important}#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head>div:first-child{flex:1 1 auto!important;text-align:left!important;margin:0!important}#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head h2, #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-s3sub{text-align:left!important;margin-left:0!important}}
+@media (min-width:1000px) and (max-width:1199px){#pkh2 .h2-xov{left:max(calc((100% - 1280px) / 2),40px);right:max(calc((100% - 1280px) / 2),40px);bottom:18px}}
+@media (min-width:1000px) and (max-width:1199px){#pkh2 .h2-xstrip{justify-content:flex-start!important;overflow-x:auto!important;scrollbar-width:thin;scrollbar-color:rgba(214,181,74,.5) transparent;padding-bottom:6px!important}#pkh2 .h2-xstrip::-webkit-scrollbar{display:block;height:4px}#pkh2 .h2-xstrip::-webkit-scrollbar-thumb{background:rgba(214,181,74,.5);border-radius:2px}#pkh2 .h2-xstrip>.h2-xs:first-child{margin-left:auto}#pkh2 .h2-xstrip>.h2-xs:last-child{margin-right:auto}}
+@media (min-width:1000px) and (max-width:1199px){#pkh2 .h2-xrow{flex-wrap:wrap;overflow:visible;padding:0}#pkh2 .h2-xrow2{justify-content:center;margin:0 auto;max-width:1160px}#pkh2 .h2-xstrip{justify-content:center;flex-wrap:nowrap;margin:0 auto;max-width:1160px;padding:2px 0 0}#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw{display:block!important;position:relative;flex:1 1 auto!important;min-height:0;height:auto!important;max-width:none!important}#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:760px!important}#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{height:100%;padding:0 calc(50% - 380px)!important;scroll-padding:0 calc(50% - 380px)!important;gap:16px!important}#root#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc((100% - 760px) / 4 - 22px)!important}#root#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:calc((100% - 760px) / 4 - 22px)!important}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root #pkh2 .h2-xp-ch{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px 4px!important;align-items:start}html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c{width:auto;font-size:15px!important}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root #pkh2 .h2-xp{gap:16px;justify-content:flex-start;padding-top:2px}#pkh2 .h2-xp-card{display:flex;flex-direction:column;gap:14px;padding:22px 24px 20px;border:1px solid rgba(242,237,227,.16);border-radius:14px;background:linear-gradient(160deg,rgba(242,237,227,.08),rgba(242,237,227,.02))}#pkh2 .h2-xp-t{display:flex;align-items:center;gap:10px;margin:0;font:800 15px/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#F2CF62}#pkh2 .h2-xp-t svg{width:26px;height:26px;flex:none;padding:6px;box-sizing:content-box;border:1.5px solid rgba(242,207,98,.55);border-radius:50%;background:rgba(214,181,74,.14)}#root#root#root#root #pkh2 .h2-xp-card .h2-xp-d{margin:0;min-height:0;font-size:19px;line-height:1.42}#root#root#root#root #pkh2 .h2-xp-card .h2-xp-w{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-top:14px;border-top:1px solid rgba(242,207,98,.3)}#root#root#root#root #pkh2 .h2-xp-card .h2-xp-wl{grid-column:1 / -1}#root#root#root#root #pkh2 .h2-xp-card .h2-xp-bw{grid-column:1 / -1;justify-self:start}}
+@media (min-width:1000px) and (max-width:1199px){#root#root#root#root #pkh2 .h2-s3c .h2-arw{opacity:.8!important;width:44px;height:44px;background:rgba(20,16,18,.62);border:2px solid rgba(242,237,227,.7);transition:opacity .2s,background .2s}#root#root#root#root #pkh2 .h2-s3c .h2-arw:hover{opacity:1!important;background:rgba(214,181,74,.35);border-color:#F2CF62}#pkh2 .h2-xp-bw{align-self:flex-start;min-height:50px;padding:0 22px;border:2px solid #D6B54A;border-radius:6px;background:rgba(214,181,74,.18);color:#F2CF62;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}#pkh2 .h2-xp-bw:hover{background:rgba(214,181,74,.32);color:#fff}#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:580px!important}#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50% - 290px)!important;scroll-padding:0 calc(50% - 290px)!important;gap:12px!important}#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(400px + 36px + 8px)!important}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:8px!important}#root#root#root#root #pkh2 .h2-s3c .h2-ccw{flex-direction:row!important;gap:36px!important;height:min(600px,calc(var(--scr,100vh) - 220px))!important;align-self:center}#root#root#root#root #pkh2 .h2-s3c .h2-xp{order:-1;flex:0 0 400px!important}#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc{flex-basis:640px!important}#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r{padding:0 calc(50% - 320px)!important;scroll-padding:0 calc(50% - 320px)!important;gap:16px!important}#root#root#root#root #pkh2 .h2-s3c .h2-arl{left:calc(400px + 36px + 4px)!important}#root#root#root#root #pkh2 .h2-s3c .h2-arr{right:4px!important}}
+@media (min-width:1000px) and (max-width:1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo{height:auto!important;min-height:max(var(--scr),720px)!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c .h2-cc-nav{display:flex!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c .h2-arw{display:none!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx .h2-xb{padding:0 8px!important;gap:6px!important;letter-spacing:0!important}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts{display:none!important}}}

@@ -1,0 +1,10 @@
+
+div:has(> #pk-scroll-phone) > header { display: none !important }
+#pk-scroll-phone { overflow: hidden !important; position: relative }
+#pk-scroll-phone > :not(#pk-farmmap):not(style):not([aria-label="Cookie choices"]):not([aria-label="Listen"]) { display: none !important }
+#pk-scroll-phone > #pk-farmmap { position: absolute !important; top: env(safe-area-inset-top, 0px); right: 0; bottom: 0; left: 0; height: auto !important }
+#pk-scroll-desk > :not(#pk-farmmap):not(style):not([aria-label="Cookie choices"]):not([aria-label="Listen"]) { display: none !important }
+#pk-scroll-desk > #pk-farmmap { height: calc(100vh - 89px) !important }
+#pk-farmmap > iframe { height: 100% !important }
+html.pk-mhold #pk-farmmap, html.pk-mhold #pk-farmmap > iframe { pointer-events: none !important }
+div[aria-label="Preview controls"] { display: none !important }

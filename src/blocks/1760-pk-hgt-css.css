@@ -1,0 +1,7 @@
+
+/* Zale, Dec 1 17:10: in a phone or tablet browser, once Home's hero has scrolled away, the header's dates give way to a small Get tickets (no bar). Back at the top, the dates return. */
+.pk-hgt-b{display:none}
+html.pk-brw.pk-hgt .pk-mast{display:none!important}
+html.pk-brw.pk-hgt .pk-hgt-b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;height:44px;padding:0 14px;margin-left:10px;border:0;border-radius:6px;background:#D6B54A;color:#2B2628;font:800 13px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+@media (max-width:374px){html.pk-brw.pk-hgt .pk-hgt-b{padding:0 9px;margin-left:6px;letter-spacing:.05em;font-size:12.5px}}
+@media (min-width:1200px){html.pk-brw.pk-hgt .pk-mast{display:revert!important}html.pk-brw.pk-hgt .pk-hgt-b{display:none!important}}
