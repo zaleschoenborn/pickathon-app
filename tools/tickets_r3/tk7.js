@@ -58,6 +58,7 @@
     if (!(o.pass === 'p4' || o.pass === 'p3' || o.pass === 'pat') && /^(wcar|scar|wvan|svan|wrv|srv)$/.test(r.sleep)) o.sleep = 'tent';
     K().set(o); return true;
   }
+  function labOn(on) { var a = DK.filter(function (d) { return on[d]; }).map(function (d) { return { w: 'Wed', dthu: 'Thu', dfri: 'Fri', dsat: 'Sat', dsun: 'Sun' }[d]; }); return !a.length ? '' : a.length > 2 ? a[0] + ' to ' + a[a.length - 1] : a.join(' and '); }
   function daysLabel(r) {
     var on = U.on || onFromRec(r), a = DK.filter(function (d) { return on[d]; }).map(function (d) { return { w: 'Wed', dthu: 'Thu', dfri: 'Fri', dsat: 'Sat', dsun: 'Sun' }[d]; });
     return !a.length ? '' : a.length > 2 ? a[0] + ' to ' + a[a.length - 1] : a.join(' and ');
@@ -105,12 +106,23 @@
   function removeLine(id) {
     var r = rec(), o = {};
     if (PASSID.test(id) || id === 'patron') {
-      var all = [{ pass: r.pass, day: r.day, adult: r.adult, teen: r.teen, kid: r.kid, wed: r.wed }].concat(r.more || []);
       var hit = function (g) { return id === 'patron' ? g.pass === 'pat' : g.pass === id || (g.pass === 'd1' && g.day === id); };
-      var left = all.filter(function (g) { return g.pass && !hit(g); });
-      U.undo = JSON.stringify(r); U.g = []; U.gn = 0; U.on = null; U.pat = false; keep();
-      if (!left.length) { K().clear(); K().set({ sleep: r.sleep, go: r.go, x: r.x, car: r.car }); go('days'); return; }
-      var f = left[0]; set({ pass: f.pass, day: f.day || null, adult: f.adult, teen: f.teen || 0, kid: f.kid || 0, wed: !!f.wed, more: left.slice(1) }); return;
+      U.undo = JSON.stringify({ r: r, g: U.g || [], gn: U.gn || 0 });
+      var mainAll = [{ pass: r.pass, day: r.day, adult: r.adult, teen: r.teen, kid: r.kid, wed: r.wed }].concat(mainMore(r)).filter(function (g) { return g.pass && !hit(g); });
+      var G2 = [];
+      (U.g || []).forEach(function (g) {   // a group keeps only the days whose tickets are still in the order
+        var on = Object.assign({}, g.on || {}), ps = gPasses(g);
+        if (!ps.some(hit)) { G2.push(g); return; }
+        if (id === 'p4' || id === 'p3' || id === 'd2' || id === 'patron') return;   // the group's whole pass went
+        delete on[id]; delete on.w; var ng = Object.assign({}, g, { on: on }); if (gPasses(ng).length) G2.push(ng);
+      });
+      if (!mainAll.length && G2.length) {   // nothing left of the main group: the first other-days group moves up
+        var up = G2.shift(); mainAll = gPasses(up);
+      }
+      U.g = G2; U.gn = 0; U.on = null; U.pat = false;
+      if (!mainAll.length) { keep(); K().clear(); K().set({ sleep: r.sleep, go: r.go, x: r.x, car: r.car }); go('days'); return; }
+      var gp = groupPasses(); U.gn = gp.length; keep();
+      var f = mainAll[0]; set({ pass: f.pass, day: f.day || null, adult: f.adult, teen: f.teen || 0, kid: f.kid || 0, wed: !!f.wed, more: mainAll.slice(1).concat(gp) }); return;
     }
     if (id === 'teen') o.teen = 0; else if (id === 'child') o.kid = 0; else if (id === 'early') { o.wed = false; if (U.on) delete U.on.w; }
     else if (VEHID.test(id) || PWRID.test(id)) { if (PWRID.test(id)) o.pwr = false; else o.sleep = 'tent'; }
@@ -151,7 +163,7 @@
       : row(IMG.who, 'Adults', '18 and up · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.teen, 'Teens', '13 to 17 · <em>' + money(unit('teen')) + '</em> each, half price', 'teen', r.teen, 0) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0);
     var people = [r.adult + (pat ? ' ' + (r.adult === 1 ? 'person' : 'people') : day ? (r.adult === 1 ? ' person' : ' people') + ' 13 and up' : (r.adult === 1 ? ' adult' : ' adults')), !pat && !day && r.teen ? r.teen + (r.teen === 1 ? ' teen' : ' teens') : '', !pat && r.kid ? r.kid + (r.kid === 1 ? ' kid' : ' kids') : ''].filter(Boolean).join(', ');
     var nudge = day && unit('p4') > each ? '<button type="button" class="t7-nudge" data-a="go4">Make it all 4 days for <b>' + money(unit('p4') - each) + ' more</b> each: tent camping is included and teens go half price. <u>Switch to 4 days</u></button>' : '';
-    return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' ? 'day tickets' : 'the ' + passName(r)) + '.</p>' + rows +
+    return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">' + (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass) ? 'You picked <b>' + esc(labOn(U.on)) + '</b>. The ' + passName(r) + ' costs less and covers <b>' + esc(labOn(onFromRec(r))) + '</b>, so everyone gets it.' : 'You picked <b>' + esc(dl) + '</b>, so everyone gets ' + (r.pass === 'd1' ? 'day tickets' : 'the ' + passName(r)) + '.') + '</p>' + rows +
       '<p class="t7-note">At least one adult. Teens and kids check in with an adult.</p>' + nudge +
       '<p class="t7-sum">Your group: <span>' + people + ((U.g || []).length ? ', plus ' + (U.g || []).reduce(function (a, g) { return a + (g.adult || 1) + (g.teen || 0) + (g.kid || 0); }, 0) + ' on other days' : '') + ' · ' + ord().totalS + '</span></p>' +
       (pat ? '' : splitUI()) + '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
@@ -334,7 +346,7 @@
   }
   function cartSheet() {
     var o = ord(), w = K().when ? K().when() : 'sale';
-    openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="in"><h2 style="margin-top:12px">Your order</h2></div><div class="body"><div class="in">' + (count() ? linesHTML(true) : '<p>Nothing yet. Tap your days to start.</p>') +
+    openSheet('<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="in"><h2 style="margin-top:12px">Your order</h2>' + (U.undo ? '<p class="t7-undo">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></p>' : '') + '</div><div class="body"><div class="in">' + (count() ? linesHTML(true) : '<p>Nothing yet. Tap your days to start.</p>') +
       '</div></div><div class="foot"><div class="ttl"><span>Total, fee included</span><b>' + o.totalS + '</b></div><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Done</button><button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? 'Checkout' : 'Save my order') + ' →</button></div></div>', true);
   }
 
@@ -365,13 +377,13 @@
     if (a === 'exit') { exit(); return; }
     if (a === 'resume') { U.seen = true; go('plan'); return; }
     if (a === 'restart') { K().clear(); U.on = {}; U.pat = false; U.g = []; U.seen = true; keep(); draw(); return; }
-    if (a === 'undo') { try { var uo = JSON.parse(U.undo); U.undo = null; K().clear(); K().set(uo); U.on = null; keep(); draw(); if (U.cart) cartSheet(); } catch (err) {} return; }
+    if (a === 'undo') { try { var uo = JSON.parse(U.undo); U.undo = null; U.g = uo.g || []; U.gn = uo.gn || 0; U.on = null; keep(); K().clear(); K().set(uo.r); draw(); if (U.cart) cartSheet(); } catch (err) {} return; }
     if (U.undo && a !== 'cart' && a !== 'close') { U.undo = null; }
     if (a === 'go4') { U.on = { dthu: 1, dfri: 1, dsat: 1, dsun: 1 }; U.pat = false; keep(); applyDays(); draw(); return; }
     if (a === 'split') { U.g = (U.g || []).length ? [] : [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); return; }
     if (a === 'gadd') { U.g = (U.g || []).concat([{ on: {}, adult: 1, teen: 0, kid: 0 }]).slice(0, 3); keep(); draw(); return; }
     if (a === 'gdel') { U.g.splice(+b.getAttribute('data-i'), 1); writeGroups(); return; }
-    if (a === 'gday') { var gi = U.g[+b.getAttribute('data-i')]; if (gi) { gi.on = gi.on || {}; if (gi.on[id]) delete gi.on[id]; else gi.on[id] = 1; if (gi.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { gi.on[d] = 1; }); writeGroups(); } return; }
+    if (a === 'gday') { var gi = U.g[+b.getAttribute('data-i')]; if (gi) { gi.on = gi.on || {}; if (gi.on[id]) { delete gi.on[id]; if (id !== 'w') delete gi.on.w; } else gi.on[id] = 1; if (gi.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { gi.on[d] = 1; }); writeGroups(); } return; }
     var gm = /^gn:(\w+)$/.exec(a); if (gm) { var gg = U.g[+b.getAttribute('data-i')]; if (gg) { gg[gm[1]] = Math.max(gm[1] === 'adult' ? 1 : 0, Math.min(12, (gg[gm[1]] || 0) + (+b.getAttribute('data-d')))); writeGroups(); } return; }
     if (a === 'addgroup') { if (K().addPass) { try { K().addPass(); } catch (err) {} } U.on = {}; U.pat = false; go('days'); return; }
     if (a === 'sleep') { set(VEHID.test(id) && id !== r.sleep ? { sleep: id, sites: 1 } : { sleep: id }); return; }

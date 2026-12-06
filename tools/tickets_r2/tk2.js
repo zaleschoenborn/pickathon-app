@@ -196,7 +196,7 @@
     return o;
   }
   function groups(s) { var g = (s.more || []).slice(); if (gok(s)) g.push(s); return g; }   // every pass group with someone on it
-  function pbase(s) { return s.pass && s.pass !== 'none' && gkey(s) ? s : (s.more || [])[0] || null; }   // the pass that decides which parking fits
+  function pbase(s) { var R = { pat: 5, p4: 4, p3: 3, d2: 2, d1: 1 }, all = (s.pass && s.pass !== 'none' && gkey(s) ? [s] : []).concat((s.more || []).filter(function (g) { return gkey(g); })); return all.reduce(function (a, g) { return !a || (R[g.pass] || 0) > (R[a.pass] || 0) ? g : a; }, null); }   // Dec 5: the longest pass anyone in the order holds decides which parking fits (a day-ticket buyer with a friend on a 3-Day needs weekend parking)   // the pass that decides which parking fits
   function load() { var s = null; try { s = JSON.parse(window.localStorage.getItem(LS) || 'null'); } catch (e) {} return clean(s); }
   function save() { try { var o = clean(S); o.at = Date.now(); window.localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
   function key(s) { return gkey(s); }
