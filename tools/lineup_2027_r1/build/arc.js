@@ -377,7 +377,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-ypick]'))) { e.preventDefault(); e.stopPropagation(); var yv = b.getAttribute('data-ypick');
     try { go('past', { y: yv }); } catch (x) {} return; }   // Dec 2 22:17 (Zale): a year icon always opens that year's page
   if ((b = t.closest('[data-pq]'))) { e.preventDefault(); var pq = b.getAttribute('data-pq').split(';;').map(function (s) { var p = s.split('|'); return { u: p[0], c: p[1] || '' }; }); try { window.__pkRadio(pq, b.getAttribute('data-pqt') || ''); } catch (x) {} return; }
-  if ((b = t.closest('[data-all]'))) { e.preventDefault(); var sc = b.closest('.ar-sy'); sc.classList.remove('cap'); b.remove(); return; }
+  if ((b = t.closest('.ar-sy [data-all]'))) { e.preventDefault(); var sc = b.closest('.ar-sy'); sc.classList.remove('cap'); b.remove(); return; }
   if ((b = t.closest('[data-sy]'))) { e.preventDefault(); SY[b.getAttribute('data-sid')] = b.getAttribute('data-sy'); one(b.getAttribute('data-sid')); return; }
   if ((b = t.closest('[data-playser],[data-rs]'))) { e.preventDefault(); e.stopPropagation(); var sid = b.getAttribute('data-playser') || b.getAttribute('data-rs'), st = +(b.getAttribute('data-ri') || 0);
     var S1 = srs().filter(function (s) { return s.id === sid; })[0]; if (!S1) return; var L1 = S1.items.slice(st).concat(S1.items.slice(0, st));
