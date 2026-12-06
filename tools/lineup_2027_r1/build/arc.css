@@ -439,3 +439,7 @@
 /* Dec 5 panel: a series card opens its page; the small ring in the corner plays */
 #arc .ar-sc .ar-sc-p{left:auto!important;right:10px;top:10px!important;transform:none!important;width:44px!important;height:44px!important}
 #arc .ar-sc .ar-sc-p .ring{width:44px!important;height:44px!important}
+#arc .ar-pick-s .pk-t.pk-w.on{flex-direction:row;text-align:left}
+#arc .ar-sc-k{font-size:13px;padding:4px 9px}
+#arc .ar-yrs button b,#arc .ar-yrs button span,#arc .ar-yr b{font-size:14px}
+#arc .rc-b i{font-size:14px}
