@@ -18427,6 +18427,7 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
         q[2].map(function (o) { return '<button type="button" class="bd-jchip" aria-pressed="' + (got.indexOf(o[0]) >= 0) + '" data-bd-q="' + q[0] + '" data-bd-pick="' + esc(o[0]) + '"' + (q[3] ? ' data-bd-multi="1"' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }).join('');
     var fld = function (k, lab, type, ac) { return '<label class="bd-jl">' + esc(lab) + '<input type="' + type + '" autocomplete="' + ac + '" data-bd-f="' + k + '" value="' + esc(J.a[k] || '') + '"' + (J.err && !String(J.a[k] || '').trim() ? ' class="bd-jbad" aria-invalid="true"' : '') + ' required></label>'; };
     return head + sw + qs +
+      '<input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" data-bd-f="website" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
       '<label class="bd-jl bd-jnote">' + esc(M.note) + ' <span>' + esc(Q.opt) + '</span><textarea rows="2" data-bd-f="note">' + esc(J.a.note || '') + '</textarea></label>' +
       '<div class="bd-jfs">' + fld('name', Q.name, 'text', 'name') + fld('email', Q.email, 'email', 'email') + '</div>' +
       (J.err ? '<p class="bd-jerr" role="alert"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6.5M12 16.6v.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' + esc(J.err) + '</p>' : '') +
@@ -18449,9 +18450,16 @@ html.bd1-lock,html.bd1-lock body{overflow:hidden}
     M.qs.forEach(function (q) { var got = J.ans[q[0]] || []; lines.push(q[1].replace(/ Pick any\.$/, '') + ' ' + (q[2].filter(function (o) { return got.indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; }).join(', ') || 'not answered')); });
     if (J.ctx) lines.push('Came from the build story button, build type: ' + J.ctx);
     lines.push('Source: pickathon.com Build page'); var extra = lines.join('\n');
-    var E = G.entries || {}, fd = new URLSearchParams();
-    fd.append(E.name, nm); fd.append(E.org, ''); fd.append(E.web, ''); fd.append(E.email, em); fd.append(E.phone, ''); fd.append(E.vision, b.note || ''); fd.append(E.extra, extra);
-    if (G.live && G.action) { try { fetch(G.action, { method: 'POST', mode: 'no-cors', body: fd }).catch(function () {}); } catch (e) {} }
+    if (Q.leads) {
+      /* Dec 6: our own lead store (Sheet + summary email to sponsorship@), one field per answer */
+      var pk = function (k) { var q = M.qs.filter(function (x) { return x[0] === k; })[0]; if (!q) return ''; var got = J.ans[k] || []; return q[2].filter(function (o) { return got.indexOf(o[0]) >= 0; }).map(function (o) { return o[1]; }).join(', '); };
+      var lp = new URLSearchParams({ way: M.t, who: pk('kind'), budget: pk('fund'), wants: pk('how'), note: b.note || '', name: nm, email: em, build: J.ctx || '', from: 'pickathon.com ' + (String(window.location.hash || '#/build').split('?')[0]), website: b.website || '' });
+      try { fetch(Q.leads, { method: 'POST', mode: 'no-cors', body: lp }).catch(function () {}); } catch (e) {}
+    } else {
+      var E = G.entries || {}, fd = new URLSearchParams();
+      fd.append(E.name, nm); fd.append(E.org, ''); fd.append(E.web, ''); fd.append(E.email, em); fd.append(E.phone, ''); fd.append(E.vision, b.note || ''); fd.append(E.extra, extra);
+      if (G.live && G.action) { try { fetch(G.action, { method: 'POST', mode: 'no-cors', body: fd }).catch(function () {}); } catch (e) {} }
+    }
     window.__pkBuildLast = extra; J.sent = true; J.err = ''; joinDraw('done');
   }
   function toJoin() { var c = root && root.querySelector('#bd-join'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
