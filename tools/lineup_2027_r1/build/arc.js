@@ -348,7 +348,7 @@ function setView(v, push) {
 function fromHash() { var m = /^#\/archive\/(discoveries|legends|deep-cuts)/.exec(location.hash); var v = m ? { discoveries: 'disc', legends: 'leg', 'deep-cuts': 'deep' }[m[1]] : ''; if (v !== VIEW) setView(v, false); }
 function arrows() { $$('.ar-row').forEach(function (r) { var t = $('.ar-track', r), b = $$('.ar-arr button', r); if (!t || b.length < 2) return; b[0].disabled = t.scrollLeft < 8; b[1].disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; }); }
 
-/* search: bands and years */
+/* search: bands only (Dec 5, Zale: no year search) */
 var IN = $('.ar-sch input'), RES = $('.ar-res'), LIVE = $('.ar-sr');
 function yrs(L) { L = L || []; return L.length <= 3 ? L.join(', ') : L[0] + ' – ' + L[L.length - 1] + ' · ' + L.length + ' summers'; }
 function words(n) { return String(n || '').split(/[\s&,/+\-]+/).map(fold).filter(Boolean); }
@@ -358,11 +358,11 @@ function search() {
   if (!f) { RES.hidden = true; RES.innerHTML = ''; IN.setAttribute('aria-expanded', 'false'); if (LIVE) LIVE.textContent = ''; return; }
   var out = [];
   // Dec 2 (Zale: search by artist or year): digits find a year ("2014", "14", "201"), 
-  if (/^\d{2,4}$/.test(q)) { RES.innerHTML = '<p>Search is for bands. Tap a year icon above to open that summer.</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = ''; return; }   // Dec 3 (Zale): a year filter only repeats the year page's Begin here
+  if (/^\d{2,4}$/.test(q)) { RES.innerHTML = '<p>Search is for bands. Pick a summer from the years above.</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = ''; return; }   // Dec 3 (Zale): a year filter only repeats the year page's Begin here
   var hit = [], pre = [];
   A.names.forEach(function (x) { var k = fold(x[0]), k2 = k.replace(/^the/, ''); if (k.indexOf(f) === 0 || k2.indexOf(f) === 0) pre.push(x); else if (words(x[0]).some(function (w) { return w.indexOf(f) === 0; })) hit.push(x); });   /* names and word starts only (panel: 'sha' found Aldous Harding) */
   pre.concat(hit).slice(0, 8).forEach(function (x) { out.push('<a href="#" data-act="' + esc(x[1]) + '"><span>' + esc(x[0]) + '</span><i>' + esc(yrs(x[2])) + '</i></a>'); });
-  RES.innerHTML = out.length ? out.join('') : '<p>' + (/^\d+$/.test(q) ? 'No Pickathon that year.' : 'No band by that name in the Archive.') + '</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = out.length ? out.length + (out.length === 1 ? ' match' : ' matches') : 'No matches';
+  RES.innerHTML = out.length ? out.join('') : '<p>' + 'No band by that name in the Archive.' + '</p>'; RES.hidden = false; IN.setAttribute('aria-expanded', 'true'); if (LIVE) LIVE.textContent = out.length ? out.length + (out.length === 1 ? ' match' : ' matches') : 'No matches';
 }
 IN.addEventListener('input', search);
 IN.addEventListener('keydown', function (e) { if (e.key === 'Escape') { RES.hidden = true; IN.setAttribute('aria-expanded', 'false'); return; } var L = $$('a', RES); if (!L.length) return; var i = L.indexOf(root.activeElement); if (e.key === 'ArrowDown') { e.preventDefault(); (L[i + 1] || L[0]).focus(); } if (e.key === 'Enter' && i < 0) { e.preventDefault(); L[0].click(); } });
