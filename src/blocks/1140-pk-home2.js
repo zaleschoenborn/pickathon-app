@@ -762,7 +762,29 @@ window.pkClimbRank = function (C, dd) {
       $$('.h2-xp-c', a).forEach(function (c) { var on = c.getAttribute('data-xp') === XPF; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); xpCenter(a, true);
       xpWhere(a); ROT = xpList(XPF); XPS = 1; drawHoods(); }); }
 
-  function markMid(r) { if (!r || !r.children.length) return; var m = ccMid(r); if (r.getAttribute('data-h2') === 'hcards') { xpStripOn(r); xpRowOn(); } for (var k = 0; k < r.children.length; k++) { var c = r.children[k]; c.classList.toggle('is-mid', k === m.i); c.classList.toggle('is-prev', k < m.i); c.classList.toggle('is-next', k > m.i); } }
+  /* Silent preview on the centered "before they're big" card (Zale, Dec 7 00:40, design_lineup_artist-155): only the centered card moves,
+     muted, behind its then-and-now line; side cards stay photos; tap plays the song with sound as before. Reduced motion or data saver: photo.
+     Clips: Video Catalog's previews (same song the card plays), served from v/pv/. Only the centered clip loads. */
+  var PV = { 'Geese|2024': 'v/pv/VID-002033.mp4', 'Big Thief|2017': 'v/pv/VID-005088.mp4', 'Leon Bridges|2015': 'v/pv/VID-005892.mp4', 'Billy Strings|2015': 'v/pv/VID-006271.mp4', 'Tyler Childers|2019': 'v/pv/VID-003672.mp4' };
+  var PVT = 0, PVIO = null, PVON = true;
+  function pvOK() { try { if (reduced()) return false; var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {} return true; }
+  function pvOff(r) { r.querySelectorAll('video.h2-cc-pv').forEach(function (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} var c = v.closest('.h2-cc'); if (c) c.classList.remove('h2-cc-live'); v.remove(); }); r.querySelectorAll('.h2-cc-mute').forEach(function (b) { b.remove(); }); }
+  function pvOn(r, i) {
+    clearTimeout(PVT); PVT = setTimeout(function () {
+      var L = (r.closest('.h2-s5') || {})._L || [], c = r.children[i]; if (!c || !pvOK()) { pvOff(r); return; }
+      var ph = c.querySelector('.h2-cc-ph'), bi = ph && +ph.getAttribute('data-i'), a = L[bi], src = a && PV[a.n + '|' + a.y];
+      if (c.querySelector('video.h2-cc-pv')) return; pvOff(r); if (!src || !ph) return;
+      if (!PVIO && window.IntersectionObserver) { PVIO = new IntersectionObserver(function (es) { es.forEach(function (e) { PVON = e.isIntersecting; var v = r.querySelector('video.h2-cc-pv'); if (v) { try { if (PVON) v.play(); else v.pause(); } catch (x) {} } }); }, { threshold: 0.35 }); PVIO.observe(r); }
+      var im = ph.querySelector('img'), v = document.createElement('video');
+      v.className = 'h2-cc-pv'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+      if (im) { v.poster = im.currentSrc || im.src; try { v.style.objectPosition = getComputedStyle(im).objectPosition; } catch (e) {} }
+      v.src = src; v.addEventListener('playing', function () { c.classList.add('h2-cc-live'); }); v.addEventListener('error', function () { pvOff(r); });
+      ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
+      var m = document.createElement('span'); m.className = 'h2-cc-mute'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'; ph.appendChild(m);
+      { try { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {} }
+    }, 450);
+  }
+  function markMid(r) { if (!r || !r.children.length) return; var m = ccMid(r); if (r.getAttribute('data-h2') === 'cards') pvOn(r, m.i); if (r.getAttribute('data-h2') === 'hcards') { xpStripOn(r); xpRowOn(); } for (var k = 0; k < r.children.length; k++) { var c = r.children[k]; c.classList.toggle('is-mid', k === m.i); c.classList.toggle('is-prev', k < m.i); c.classList.toggle('is-next', k > m.i); } }
   function midWatch(r) { if (r._mw) return; r._mw = 1; var raf = 0; r.addEventListener('scroll', function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; if (r.getAttribute('data-h2') === 'hcards') xpLock(r); markMid(r); }); }, { passive: true }); }
   /* Zale Nov 16: Another crossfades to a new pick (a shuffled deck, no repeats until all are seen); no sliding, works the same in Safari */
   function anotherFade(r) {
