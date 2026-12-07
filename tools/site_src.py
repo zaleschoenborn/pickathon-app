@@ -182,7 +182,8 @@ def _split_is(sel):
 
 
 def speed_css(code):
-    """Build-time selector rewrites that never change what matches or which rule wins (see _split_is)."""
+    """NOT USED (Dec 6: measured only ~3% faster style matching, not worth the extra build step). Kept for reference.
+    Build-time selector rewrites that never change what matches or which rule wins (see _split_is)."""
     import tinycss2
     out, n = [], 0
     rules = tinycss2.parse_stylesheet(code, skip_whitespace=False, skip_comments=True)
@@ -226,10 +227,10 @@ def build(minified=True):
     def body(name):
         code = rd(os.path.join(BLK, name)); kind = 'css' if name.endswith('.css') else ('js' if name.endswith('.js') else None)
         if not minified or not kind: return code
-        h = hashlib.sha1(('v2' + code).encode()).hexdigest()
+        h = hashlib.sha1(('v3' + code).encode()).hexdigest()
         if h not in cache:
-            if kind == 'css': code = speed_css(code)[0]
-            try: cache[h] = minify(code, kind)
+            try:
+                cache[h] = minify(code, kind)
             except RuntimeError as e:
                 print('  minify skipped for %s: %s' % (name, e)); cache[h] = code
         out = cache[h]
@@ -237,10 +238,10 @@ def build(minified=True):
         return out
     def mini(code, kind):
         if not minified or not code.strip(): return code
-        h = hashlib.sha1(('v2' + kind + code).encode()).hexdigest()
+        h = hashlib.sha1(('v3' + kind + code).encode()).hexdigest()
         if h not in cache:
-            if kind == 'css': code = speed_css(code)[0]
-            try: cache[h] = minify(code, kind)
+            try:
+                cache[h] = minify(code, kind)
             except RuntimeError as e: print('  minify skipped: %s' % e); cache[h] = code
         return cache[h]
     def blockrepl(m):
