@@ -102,3 +102,8 @@
 .co-twb b{font-weight:700}
 .co-tf{display:grid;gap:8px}.co-tf3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
 .co-tf input{height:48px;border-radius:8px;border:2px solid rgba(242,237,227,.35);background:#211D1F;color:#F2EDE3;padding:0 14px;font:500 16px "Bricolage Grotesque",sans-serif;width:100%;box-sizing:border-box}
+/* Zale, Dec 7: the order in checkout is the same dark card as "Your order" on every ticket step; only You're in stays a cream paper ticket */
+#pk-co .co-recv.co-recv-dark{background:#2B2628;color:#F2EDE3;border:1.5px solid #6A6163;outline:0;border-radius:10px;padding:18px 18px 16px}
+#pk-co .co-recv-dark .tk-dim{color:#CFC7B8}
+#pk-co .co-recv-dark hr,#pk-co .co-recv-dark .tk-rule{border-color:#5A5254}
+#pk-co .co-recv-dark li.fee,#pk-co .co-recv-dark li.fee span{color:#CFC7B8!important;opacity:1!important}
