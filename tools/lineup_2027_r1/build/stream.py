@@ -41,7 +41,8 @@ PREVIEW_HELD = {'VID-004331', 'VID-001571', 'VID-001574'}  # Zale Dec 7 round 10
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
 # Hero card lines that replace the Archive line (Zale Dec 7 01:07, interim until Copy Review row -154). One place, easy to swap.
-HERO_LINES = {'geese|2024': 'Brooklyn clubs in 2024. Then two nights headlining Forest Hills Stadium and a Best New Artist Grammy nomination.'}
+HERO_LINES = {'geese|2024': 'Two records in when they played Pickathon in 2024. Then a Brit Award and four Grammy nominations, Best New Artist among them.'}
+# ^ Copy Review's corrected line (Dec 7) says "played the Woods"; our Geese hero is the Slab 2024 session, so it reads "played Pickathon" (noted for Copy Review)
 CHANNELS = [('disc', 'Discoveries', 'They played here early. Look where they went.', ('khruangbin', '2019')),
             ('leg', 'Legends', 'Artists who shaped the music, up close at the farm.', ('tinariwen', '2015')),
             ('deep', 'Deep cuts', 'Musicians’ musicians, worth the search.', ('sudanarchives', '2019'))]
@@ -430,6 +431,22 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if len(first) > 120: st['season hook over 120 characters (line used): %s %s' % (m.group(1), m.group(2))] += 1; continue
         stories[(m.group(1).strip(), m.group(2))] = (first, rest)
     COPYGAP = []
+    # Copy Review's Watch copy, batch 1 (Dec 7): series lines and per-season hooks + Read more for the channels and the stage shows.
+    # It wins over the older season lines and stories; those stay the fallback for shows batch 1 does not cover (sessions: batch 2).
+    # A row whose basis says HOLD, or whose lint is not clean, shows no hook (listed in stats 'copy held').
+    WC = {}; WSL = {}; HELD = []; WCHK = []
+    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec07_draft\d+\.csv', f))
+    if bfs:
+        for r in csv.DictReader(open(IN + bfs[-1], encoding='utf-8-sig')):
+            sh_, y_ = r['show'].strip(), r['season'].strip()
+            if not y_:
+                if r['series_line'].strip(): WSL[sh_] = r['series_line'].strip()
+                continue
+            WC.setdefault(sh_, {})
+            if re.search(r'\bhold\b', r['basis'], re.I) or r['lint'].strip():
+                HELD.append((sh_, y_, r['basis'], r['lint'])); WC[sh_][y_] = None; continue
+            if re.search(r'\bcheck\b', r['basis'], re.I) and not re.search(r'\bchecked\b', r['basis'], re.I): WCHK.append((sh_, y_, r['basis']))
+            if r['hook'].strip(): WC[sh_][y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
 
     # ---------- shows ----------
     def pic_of(slug, y, hi=False):
@@ -482,13 +499,17 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 cand = [e for e in E if e[5] and not e[5].startswith(('y:', 'http'))]
                 if cand: c = cand[0]; im, po = c[5], c[6] or '50% 40%'
         o['im'] = im; o['po'] = po or '50% 40%'
-        o['ln'] = lines.get((sn, 'all')) or ''
+        o['ln'] = WSL.get(sn) or lines.get((sn, 'all')) or ''
         if not o['ln'] and E: COPYGAP.append((sn, 'show line'))
         o['own'] = 1 if sn in OWN else 0
         o['sub'] = dict(ORIG).get(sn) or dict(MORE).get(sn) or ''
         sea = {}
         for y in yrs:
             hk = stories.get((sn, y)); s0 = {}
+            if sn in WC:   # batch 1 covers this show: its rows win; a held or missing row shows nothing
+                if WC[sn].get(y): sea[y] = WC[sn][y]
+                elif y not in WC[sn] and E: COPYGAP.append((sn, y))
+                continue
             if hk: s0 = {'h': hk[0], 'r': hk[1]}
             elif lines.get((sn, y)): s0 = {'h': lines[(sn, y)]}
             if s0: sea[y] = s0
@@ -603,7 +624,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             L = sorted(sea[y].items(), key=lambda kv: (-MAG.get((kv[0], y), 0), slug_name.get(kv[0], kv[0]).lower()))
             cs[y] = [v[1] for _, v in L]
         CHCOUNT[t] = [(y, len(v)) for y, v in cs.items()]
-        CH.append({'id': cid, 't': t, 'sub': sub, 'im': im, 'po': po, 'sea': cs})
+        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
+        for y in cs:
+            if not (WC.get(t) or {}).get(y): COPYGAP.append((t, y))
 
     # ---------- before the Grammy ----------
     GR = []
@@ -759,7 +782,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
-             'channel seasons': dict(CHCOUNT), 'channel heroes': CHHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+             'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
     return data, stats
 
 

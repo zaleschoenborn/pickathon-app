@@ -198,7 +198,7 @@ function drawSeason() {
   var sea = (s.sea || {})[y], dix = nm ? [] : ix.filter(function (i) { return E[i][4] === 'D'; });
   /* round 11 (E): Copy Review's season hook (one sentence, 120 characters or fewer) under the chips, Read more opens the rest in a panel;
      else the season line; else nothing. (B: the Discoveries pill is gone.) */
-  var hook = sea ? '<div class="sx-hook"><p>' + esc(sea.h) + '</p>' + (sea.r ? '<button type="button" class="sx-more" aria-expanded="false">Read more</button><div class="sx-rest" hidden><p>' + esc(sea.r) + '</p></div>' : '') + '</div>' : '';
+  var hook = hookHtml(sea);
   box.innerHTML = hook + '<ol class="sx-eps">' + ix.map(function (i, p) {
     var e = E[i];
     var pv = (D.pe || {})[i] && TILEPV;
@@ -227,9 +227,9 @@ function vChan(id, y) {
     + '<div class="sx-season"></div></div>';
 }
 function drawChan() {
-  var ix = chanEps(CHC.id, CHC.y), box = $('.sx-season');
+  var ix = chanEps(CHC.id, CHC.y), box = $('.sx-season'), sea = (chanOf(CHC.id).hk || {})[CHC.y];
   $$('.sx-chip').forEach(function (b) { var on = b.getAttribute('data-y') === CHC.y; b.setAttribute('aria-selected', on); b.textContent = on ? yl(b.getAttribute('data-y')) : b.getAttribute('data-y'); });
-  box.innerHTML = '<ol class="sx-eps">' + ix.map(function (i) {
+  box.innerHTML = hookHtml(sea) + '<ol class="sx-eps">' + ix.map(function (i) {
     var e = E[i], st = SH[e[7]].k === 'none' ? '' : SH[e[7]].t;
     return '<li class="sx-erw"><button type="button" class="sx-er" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';
@@ -264,6 +264,7 @@ function goEp(i) {
   play(ix.slice(p), SH[sh].t + ' · ' + yl(y));
 }
 
+function hookHtml(sea) { return sea ? '<div class="sx-hook"><p>' + esc(sea.h) + '</p>' + (sea.r ? '<button type="button" class="sx-more" aria-expanded="false">Read more</button><div class="sx-rest" hidden><p>' + esc(sea.r) + '</p></div>' : '') + '</div>' : ''; }
 /* ---------------- ARTIST: EVERY EPISODE ---------------- */
 function artEps(ai) { var o = []; E.forEach(function (e, i) { if (e[8] === ai && !NONMUSIC(e[7])) o.push(i); }); return o; }
 /* round 11 (Zale 14:16, "Bring back timeline"): the artist screen is the Archive's act timeline (arc.js, Dec 2 design: dates big left of

@@ -2376,7 +2376,7 @@ if STREAM_HOME:
     with open(ROOT + 'stream/watch_embed_fallbacks.csv', 'w', newline='', encoding='utf-8') as _ef:
         _ew = csv.writer(_ef); _ew.writerow(['vid', 'subject', 'year', 'show', 'video_url', 'embed_check', 'result'])
         for _x in _SS['embed']: _ew.writerow(_x)
-    for _k in ('copy gaps', 'show hero gaps', 'show clip gaps', 'channel seasons', 'show heroes', 'channel heroes'): print('streaming home %s:' % _k, _SS[_k])
+    for _k in ('copy gaps', 'show hero gaps', 'show clip gaps', 'channel seasons', 'show heroes', 'channel heroes', 'copy held', 'copy check before print', 'copy batch1'): print('streaming home %s:' % _k, _SS[_k])
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")
