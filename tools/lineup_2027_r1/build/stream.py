@@ -46,7 +46,7 @@ TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestr
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
 HERO_CLIP_OK = set()
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
-PILLAR = {'VID-001833'}  # hero videos shot 4:3: their full-size YouTube still has black side bars, so the hero zooms them away  # hero preview clips that passed the eye check (see the hero wiring below)
+PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
 # Hero card lines that replace the Archive line (Zale Dec 7 01:07, interim until Copy Review row -154). One place, easy to swap.
 HERO_LINES = {'geese|2024': 'Brooklyn clubs in 2024. Then two nights headlining Forest Hills Stadium and a Best New Artist Grammy nomination.'}
 CHANNELS = [('disc', 'Discoveries', 'They played here early. Look where they went.', ('khruangbin', '2019')),

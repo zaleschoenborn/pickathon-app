@@ -118,9 +118,7 @@ for sn in shows:
             i,src,crop,path=stage_pic(e,sn)
         else:
             i,src,crop=picture(e); path=e[5]
-            if i is not None and 'still' in src and sn in S.SESS:
-                fx=face_x(i)
-                if fx is not None: crop='%d,45'%fx
+
             if path and not path.startswith(('y:','http','tools/')): path='tools/lineup_2027_r1/img/'+path
         if i is None: continue
         t=tall(i,crop); fl=quality(t)
@@ -155,9 +153,15 @@ for sn,k,top,pick in rows:
     report.append('%s: %s'%(sn,('%s %s (mag %s, %s, %s)'%(pick[2],pick[3],pick[0],pick[4],pick[7])) if pick else 'keeps current cover'))
     y+=rh
 sh.save('/tmp/stream_build/round7/cover_candidates_final.jpg',quality=84)
-CROP_FIX={'Starlight Stage':'28,55'}   # eye-checked: the poster's tall crop (100,50) missed the band
+CROP_FIX={'Starlight Stage':'28,55','Pumphouse Sessions':'46,50'}   # set by eye; Pumphouse: the poster's 100,50 put the singer out of frame
+CSRC=[]   # eye-checked: the poster's tall crop (100,50) missed the band
 with open(B+'stream/show_covers.csv','w',newline='',encoding='utf-8') as f:
     w=csv.writer(f); w.writerow(['show','vid','act','year','magnitude','source','img','crop_tall','crop_wide','note'])
     for sn,k,top,pick in rows:
+        if not pick: continue
+        csrc='set by eye' if sn in CROP_FIX else ('Video Catalog tall crop (poster file)' if 'still' in pick[4] and pick[10] else 'centered (no crop given)' if 'still' in pick[4] else 'Photo Catalog crop (poster file)' if 'set photo' in pick[4] else 'old Archive crop (act-year photo)')
+        CSRC.append((sn,pick[2],csrc,CROP_FIX.get(sn,pick[10]) or '50,50'))
         if pick: w.writerow([sn,pick[7],pick[2],pick[3],pick[0],pick[4],pick[9],CROP_FIX.get(sn,pick[10]),pick[11],'auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)' + (' (override)' if sn in OVR else '')])
 print(sh.size); print('\n'.join(report))
+
+print('CROPS'); [print(' | '.join(x)) for x in CSRC]

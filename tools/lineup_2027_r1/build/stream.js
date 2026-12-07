@@ -9,7 +9,7 @@ function fold(s) { try { return String(s || '').normalize('NFD').replace(/[̀-ͯ
 var CW = { D: 'Discovery', L: 'Legend', C: 'Deep cut' }, E = D.e, SH = D.sh, AR = D.ar;
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
 function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
-function iurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + '/sddefault.jpg' : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
+function iurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + '/maxresdefault.jpg' : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
 function band(e) { return e[1] || (e[8] >= 0 ? AR[e[8]][0] : ''); }
 function yl(y) { return 'Pickathon ' + y; }
 function cap(e) { return [band(e), e[2], yl(e[3])].filter(Boolean).join(' · '); }
@@ -35,7 +35,7 @@ function play(ix, label) {
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function pic(im, po, lazy, cls) {
   var yt = im && im.slice(0, 2) === 'y:';   /* YouTube stills are 4:3 with the video letterboxed: the yt class zooms the bars away */
-  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2)) + '/hqdefault.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
+  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2)) + '/mqdefault.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
 }
 /* the episode picture: photo, else a designed tile with the show's name */
 function thumb(e) {
@@ -105,8 +105,9 @@ var HERO = (function () {
 })();
 /* the hero photo with its poster crops: tall crop on phones, wide from 700 px; a YouTube still loads at full size */
 function heroPic(h) {
-  var yt = h.im.slice(0, 2) === 'y:', src = yt ? 'https://i.ytimg.com/vi/' + h.im.slice(2) + '/maxresdefault.jpg' : iurl(h.im);
-  return '<img class="sx-hpic' + (yt ? ' yt' : '') + (h.pb ? ' pb' : '') + '" fetchpriority="high" alt="" src="' + esc(src) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(h.im.slice(2)) + '/hqdefault.jpg"' : '') + ' style="--pt:' + esc(h.pt) + ';--pw:' + esc(h.po) + '">';
+  /* Zale Dec 7 12:08: never zoom. A 16:9 video's 1280 still has no bars; a 4:3 video (pb) uses its 640x480 still, which fills the frame */
+  var yt = h.im.slice(0, 2) === 'y:', src = yt ? 'https://i.ytimg.com/vi/' + h.im.slice(2) + (h.pb ? '/sddefault.jpg' : '/maxresdefault.jpg') : iurl(h.im);
+  return '<img class="sx-hpic' + (yt ? ' yt' : '') + (h.pb ? ' pb' : '') + '" fetchpriority="high" alt="" src="' + esc(src) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(h.im.slice(2)) + (h.pb ? '/hqdefault.jpg"' : '/mqdefault.jpg"') : '') + ' style="--pt:' + esc(h.pt) + ';--pw:' + esc(h.po) + '">';
 }
 function hHero() {
   var h = HERO; if (!h) return '';
@@ -322,5 +323,7 @@ bleed(); docOn('resize', function () { bleed(); }); window.addEventListener('res
 /* a picture that fails: a YouTube still tries its 480 version once; anything else (or a second failure) becomes the designed tile */
 function dropPic(t) { var ph = t.parentNode; if (ph && ph.tagName === 'PICTURE') { var pp = ph.parentNode; ph.remove(); ph = pp; } else t.remove(); if (ph && ph.classList) ph.classList.add('sx-tt'); }
 el.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagName !== 'IMG') return; if (t.getAttribute('data-fb') && t.src !== t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); return; } dropPic(t); }, true);
+/* YouTube answers a missing 1280 still with a 120x90 grey placeholder: treat it as a failure and take the bar-free 320 still */
+el.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.naturalWidth === 120 && t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); } }, true);
 function sweepPics() { $$('img').forEach(function (t) { if (t.complete && t.naturalWidth === 0 && t.getAttribute('src') && !t.getAttribute('data-fb')) dropPic(t); }); }   /* pictures that failed before the listener saw them */
 setTimeout(sweepPics, 1500);
