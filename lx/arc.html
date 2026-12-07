@@ -211,6 +211,7 @@
 @media (min-width:700px){#arc .sx-hpic{object-position:var(--pw)}}
 #arc .sx-hero-b>img.sx-hpic.yt{top:0;height:100%}
 #arc .sx-hero-b>img.sx-hpic.pb{transform:scale(1.34)}
+#arc .sx-ph:not(.sx-tt)>.sx-wm{display:none}
 </style><script type="text/plain" data-lxrun>/* Streaming home (design/streaming-home-dec7; Zale approved the mockups Dec 7 2026). Replaces the Archive screen (#arc).
    A series is a show, a festival year a season, a song an episode. Runs inside the Lineup shadow root: root, docOn, go.
    Data: stream.py (short keys; see its docstring). The old Archive code (arc.js) stays in the build behind STREAM_HOME. */
@@ -253,7 +254,7 @@ function pic(im, po, lazy, cls) {
 /* the episode picture: photo, else a designed tile with the show's name */
 function thumb(e) {
   var im = e[5];
-  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + '">' + (im ? pic(im, e[6]) : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + '">' + (im ? pic(im, e[6]) : '') + '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>' + RING + '</span>';
 }
 /* a style filter (Styles sheet): channels and the style row use it */
 var STY = '';
@@ -402,7 +403,7 @@ function styleRow() {
 var CUR = null;   /* {sh, y} */
 function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); }); return o; }
 function years(sh) { var s = {}; E.forEach(function (e) { if (e[7] === sh) s[e[3]] = 1; }); return Object.keys(s).sort().reverse(); }
-function kicker(s) { var n = seasonsTxt(s); return s.own ? 'Pickathon original · ' + n : s.k === 'stage' ? 'Stage · ' + n : 'Session · ' + n; }
+function kicker(s) { var n = seasonsTxt(s); return s.k === 'ses' ? 'Session · ' + n : s.k === 'stage' ? 'Stage · ' + n : 'Pickathon original · ' + n; }   /* panel Dec 7: sessions read Session, as in the home row */
 function backBar(lab) { return '<div class="sx-bk"><button type="button" class="sx-btn sx-back" aria-label="Back to ' + esc(lab) + '">' + ICON.back + '<span>' + esc(lab) + '</span></button></div>'; }
 function vShow(sh, y) {
   var s = SH[sh], ys = years(sh); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CUR = { sh: sh, y: y };
@@ -545,5 +546,9 @@ watchHero();
 function bleed() { var w = document.documentElement.clientWidth; $$('.sx-rail').forEach(function (rl) { var p = rl.parentElement; if (!p || !p.offsetWidth) return; rl.style.setProperty('--bleed', (w >= 1024 ? Math.max(0, Math.floor(w - p.getBoundingClientRect().right)) : 0) + 'px'); }); }
 bleed(); docOn('resize', function () { bleed(); }); window.addEventListener('resize', bleed); setTimeout(bleed, 300);
 /* a YouTube still that has no 640 version falls back to the 480 one */
-el.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.getAttribute('data-fb') && t.src !== t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); } }, true);
+/* a picture that fails: a YouTube still tries its 480 version once; anything else (or a second failure) becomes the designed tile */
+function dropPic(t) { var ph = t.parentNode; if (ph && ph.tagName === 'PICTURE') { var pp = ph.parentNode; ph.remove(); ph = pp; } else t.remove(); if (ph && ph.classList) ph.classList.add('sx-tt'); }
+el.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagName !== 'IMG') return; if (t.getAttribute('data-fb') && t.src !== t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); return; } dropPic(t); }, true);
+function sweepPics() { $$('img').forEach(function (t) { if (t.complete && t.naturalWidth === 0 && t.getAttribute('src') && !t.getAttribute('data-fb')) dropPic(t); }); }   /* pictures that failed before the listener saw them */
+setTimeout(sweepPics, 1500);
 </script></main>
