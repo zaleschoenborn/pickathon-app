@@ -100,14 +100,14 @@ class Component extends DCLogic {
         el.querySelector('p').textContent = msg;
         if (btn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pk-cta sec'; b.textContent = btn; b.style.cssText = 'min-height:50px;padding:0 22px;border-radius:6px;border:1px solid #F2EDE3;background:transparent;color:#F2EDE3;font:800 14px system-ui,sans-serif;text-transform:uppercase;cursor:pointer'; b.onclick = function () { load(0, true); }; el.appendChild(b); }
       }
-      return { slow: function () { tm = setTimeout(function () { card('Loading Pickathon…'); }, 1200); },
-               fail: function (n) { clearTimeout(tm); card(navigator.onLine === false ? 'You’re offline. Pickathon will load when you’re back online.' : 'Couldn’t load Pickathon. Trying again…', 'Try again'); },
+      return { slow: function () { if (document.getElementById('pk-splash')) return; /* the loading screen (block 0001) already shows */ tm = setTimeout(function () { card('Loading Pickathon…'); }, 1200); },
+               fail: function (n) { clearTimeout(tm); if (window.__pkSplashOff) window.__pkSplashOff(true); card(navigator.onLine === false ? 'You’re offline. Pickathon will load when you’re back online.' : 'Couldn’t load Pickathon. Trying again…', 'Try again'); },
                done: function () { clearTimeout(tm); if (el) { el.remove(); el = null; } } };
     })();
     var tries = 0, retryT = null;
     function load(n, now) {
       clearTimeout(retryT); if (!n) boot.slow();
-      fetch('data.rt.json' /*PK_DATA*/).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); var F = window.__pkPF; if (!F) return r.json(); return r.text().then(function (t) { /* phones: swap listed photos for their phone copies (block 0705) */ return JSON.parse(t.replace(/"(i\/[^"]+?\.jpe?g)"/g, function (m, u) { return F[u] ? '"' + F[u] + '"' : m; })); }); }).then(function (d) { if (!d || typeof d !== 'object') throw new Error('data empty'); boot.done(); got(d); })
+      fetch('data.rt.json' /*PK_DATA*/).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); if (window.__pkLoad) window.__pkLoad(80); var F = window.__pkPF; if (!F) return r.json(); return r.text().then(function (t) { /* phones: swap listed photos for their phone copies (block 0705) */ return JSON.parse(t.replace(/"(i\/[^"]+?\.jpe?g)"/g, function (m, u) { return F[u] ? '"' + F[u] + '"' : m; })); }); }).then(function (d) { if (!d || typeof d !== 'object') throw new Error('data empty'); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff(); })
         .catch(function (e) { if (window.console) console.error('pk-data', e); tries++; boot.fail(tries); retryT = setTimeout(function () { load(tries); }, Math.min(30000, 2000 * Math.pow(2, Math.min(tries - 1, 4)))); });
     }
     window.addEventListener('online', function () { if (!self.state.data) load(tries, true); });
