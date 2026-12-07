@@ -44,7 +44,8 @@ TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestr
             'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
-HERO_CLIP_OK = {'VID-001833', 'VID-002596', 'VID-001103', 'VID-002592'}  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
+HERO_CLIP_OK = {'VID-001833', 'VID-002596', 'VID-001103', 'VID-002592'}
+HERO_CLIP_DESKTOP_ONLY = {'VID-001833'}  # Zale Dec 7 round 10: on phones (tall hero) Geese shows its wider still, no clip  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
 # Hero card lines that replace the Archive line (Zale Dec 7 01:07, interim until Copy Review row -154). One place, easy to swap.
@@ -602,7 +603,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # the graded hero clips (Video Catalog, round 9): hero_<VID>.mp4; a hero plays one only when Zale has passed it (HERO_CLIP_OK)
     for h in heroes:
         hv = h.get('vid', '')
-        if hv in HERO_CLIP_OK and os.path.exists(PVD + 'hero_%s.mp4' % hv): h['pv'] = 'hero_' + hv; npv += 1
+        if hv in HERO_CLIP_OK and os.path.exists(PVD + 'hero_%s.mp4' % hv):
+            h['pv'] = 'hero_' + hv; npv += 1
+            if hv in HERO_CLIP_DESKTOP_ONLY: h['pvd'] = 1
         elif hv in HERO_CLIP_OK: st['approved hero clip missing on disk ' + hv] += 1
         elif h.get('pv', '').startswith('VID') and hv not in HERO_CLIP_OK: h.pop('pv', None)
     st['previews wired'] = npv
