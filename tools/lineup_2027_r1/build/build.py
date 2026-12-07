@@ -1,5 +1,5 @@
 import shutil
-import json, base64, io, os, html
+import json, base64, io, os, html, re, csv
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -8,6 +8,20 @@ APP = os.environ.get('PK_APP', REPO)
 if not APP.endswith('/'): APP += '/'
 LOGOS = os.path.abspath(ROOT + '../art/logos_nov20') + '/'   # Artwork's final year logos (site_ready_nov20), used until Site Build puts them in i/
 d = json.load(open(APP + 'data.json'))
+# Dec 6 (video_catalog-57): drop site clips the live Video Ledger marks not usable (fragments, raw cuts), unless the same video id has a usable row
+def _vidkey(u):
+    u = str(u or ''); m = re.search(r'(?:v=|youtu\.be/)([A-Za-z0-9_-]{11})', u) or re.search(r'vimeo\.com/(\d+)', u)
+    return m.group(1) if m else ''
+_NOTUSE = set()
+if os.path.exists(ROOT + 'ledger/video_status_live.csv'):
+    _ok, _bad = set(), set()
+    for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig')):
+        _k = _vidkey(_q.get('video_url'))
+        if _k: (_bad if _q.get('status') == 'not usable' else _ok).add(_k)
+    _NOTUSE = _bad - _ok
+    _n0 = len(d['videos'])
+    d['videos'] = [v for v in d['videos'] if str(v.get('vm') or v.get('id') or '') not in _NOTUSE]
+    print('ledger: dropped %d site clips the Video Ledger marks not usable' % (_n0 - len(d['videos'])))
 d['yearLogo']['2024'] = 'i/y24-logo.webp'  # Artwork site_ready_nov20
 # 2026 reel override (Nov 20): planned order, hashes from Video Catalog (Projects: requests_from_video_catalog.md)
 _bill26 = {x['n']: x for x in d['yearBill']['2026']}
@@ -307,6 +321,7 @@ for _v in sorted(d['videos'], key=lambda v: -(v.get('v') or 0)):
 # sessions (Pickathon YouTube, Vimeo with hash, KEXP, Live and Breathing) come first; full sets, podcasts, interviews, outside clips,
 # password clips and flagged clips are left out when build/ledger_clips.json is written. data.json clips fill in behind it.
 _LC = json.load(open(ROOT + 'ledger_clips.json', encoding='utf-8'))
+_LC = [_o for _o in _LC if _vidkey(_o.get('url')) not in _NOTUSE]   # Dec 6 (video_catalog-57)
 def _partner(o):  # r36 (Zale, Nov 22): our own clips first, then partners (KEXP, Live & Breathing, Slab, Edge ...)
     t = (o.get('tail') or '') + ' ' + (o.get('title') or '')
     return 1 if ('KEXP' in t or 'Live & Breathing' in t or 'Live and Breathing' in t) else 0
@@ -2223,6 +2238,7 @@ for _L in list(_ARC['rows'].values()) + [g['items'] for g in _ARC['other']]:
 # Dec 2 (Zale): a searched act opens as a timeline: its Pickathon visits as big cards on the rail, the career points from Copy Review's
 # liner timeline between them. Loaded only when someone picks an act (lx/arc_tl.json), so the Archive itself stays light.
 json.dump({'p': _ATL, 'l': _ALN}, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_VSRC = {}
 _ARC['visits'] = {}
 _BYN = {}
 for _yy, _L in d['yearBill'].items():
@@ -2233,6 +2249,7 @@ for _nm, _s, _ys in _ARC['names']:
         _a = _BYN.get(_canon(_nm), {}).get(_yy) or {}
         _p = (d['yearPhotos'].get(_yy, {}).get(_a.get('n', _nm)) or {}).get('i') or ''
         if not _p or _p.startswith('http') or not (os.path.exists(APP + _p) or os.path.exists(ROOT + _p)): _p = ARCHF.get((_canon(_nm), _yy), '')
+        if _p: _VSRC[(_s, _yy)] = _p   # Dec 7: the streaming home makes a large copy for its heroes
         _kk = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(_nm, _nm).lower()) if ch.isalnum())
         _q = ';;'.join('%s|%s%s · Pickathon %s' % (u_, _nm, (' · ' + sg_) if sg_ and len(sg_) < 60 else '', _yy) for u_, sg_ in (CLIPYL.get((_kk, _yy)) or []))
         _cat = (_a.get('c') or '').split(' \u00b7 ')[0]
@@ -2254,11 +2271,11 @@ for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='ut
     if _VST.get(_r['vid']) == 'not usable': continue
     _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
     if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw
-    if _r['do_not_use'] == 'Yes' or _r['approved'] == 'no' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
+    if _r.get('do_not_use') == 'Yes' or _r.get('approved') == 'no' or _r.get('status') == 'not usable' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
     _sn = _r['series_name']
     if _sn not in _SER_MUSIC and _sn not in _SER_LU: continue
-    if _sn == 'A Concert A Day' and _r['video_kind'] != 'full set': continue
-    if _sn != 'A Concert A Day' and _r['video_kind'] in ('full set', 'interview', 'podcast', 'audio track', ''): continue
+    if _sn == 'A Concert A Day' and (_r.get('video_kind') or _r.get('form') or '') != 'full set': continue
+    if _sn != 'A Concert A Day' and (_r.get('video_kind') or _r.get('form') or '') in ('full set', 'interview', 'podcast', 'audio track', ''): continue
     _u = _r['video_url'].split('&')[0]
     _yt = (_re.search(r'[?&]v=([\w-]{11})', _r.get('_thu') or _u) or [None, None])[1]
     _th = ('https://i.ytimg.com/vi/%s/mqdefault.jpg' % _yt) if _yt else _VTH.get(_u, '')
@@ -2310,10 +2327,28 @@ json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='u
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1><p class="ar-lede">Every band that has played Pickathon since 1999, and the sets and sessions we filmed along the way. Look at the bands one at a time, or follow a series back through the years. Pick a summer, a sound or a series, and you’ll find names you know and a few you’ll wish you had caught sooner.</p></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search a band" aria-label="Search the Archive for a band" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
-             '<div class="ar-yrs" role="group" aria-label="Pick one or more summers"></div><p class="ar-show" hidden></p>' + '<div class="ar-ctl"><div class="ar-sw"><p class="ar-lbl" id="ar-lbl">Show me</p><div class="ar-tabs" role="tablist" aria-labelledby="ar-lbl"><button type="button" role="tab" data-tab="acts" aria-selected="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="14" y="5" width="12" height="20" rx="6"/><path d="M8 19a12 12 0 0 0 24 0M20 31v5M14 36h12"/></svg><span class="tt"><b>Bands</b><span class="ts">Every act, back to 1999</span></span></button><button type="button" role="tab" data-tab="series" aria-selected="false"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="4"/><path d="M16 14v12l10-6z" fill="currentColor"/></svg><span class="tt"><b>Series</b><span class="ts">Sessions, comedy and more that return</span></span></button></div></div><div class="ar-pickrow"><div class="ar-pick">' + pick_html([{'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'} for g in _ARC['groups']]) + '</div></div><div class="ar-pickrow ar-pickrow-s" hidden><div class="ar-pick ar-pick-s">' + pick_html([{'id': 'music', 'label': 'Music', 'kinds': [], 'all': 'Every series'}, {'id': 'comedy', 'label': 'Comedy', 'kinds': [], 'all': 'Every series'}, {'id': 'words', 'label': 'Words', 'kinds': [], 'all': 'Every series'}]) + '</div></div><p class="ar-intro">Every band that has played Pickathon, back to 1999. Pick a summer or a sound, then tap a card to hear them.</p></div><div class="ar-home"></div><div class="ar-one"></div>'
+             '<p class="ar-yl">Tap a year to see its whole lineup.</p><div class="ar-yrs" role="group" aria-label="Every Pickathon lineup by year"></div><p class="ar-show" hidden></p>' + '<div class="ar-ctl"><div class="ar-pickrow"><div class="ar-pick">' + pick_html([dict({'id': g['id'], 'label': g['label'], 'kinds': (g.get('tags') or []) if g['id'] == 'music' else [], 'all': 'Every kind'}, **({'one': 'band', 'many': 'bands', 'q2': '2. Which styles of music?'} if g['id'] == 'music' else {})) for g in _ARC['groups']] + [{'id': 'series', 'label': 'Series we filmed', 'kinds': ['Music', 'Comedy', 'Words'], 'all': 'Every series', 'one': 'series', 'many': 'series', 'q2': '2. Which kinds of series?'}]) + '</div></div>' + '<p class="ar-intro">Every band that has played Pickathon, back to 1999. Pick a summer or a sound, then tap a card to hear them.</p></div><div class="ar-home"></div><div class="ar-one"></div>'
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
+# ---------- STREAMING HOME (design/streaming-home-dec7; Zale approved the mockups Dec 7) ----------
+# The #arc screen draws the streaming home (shows, seasons, episodes) instead of the old Archive markup. The old Archive above is still
+# built; set STREAM_HOME = False to put it back (one line, nothing else changes).
+STREAM_HOME = True
+if STREAM_HOME:
+    import importlib.util as _ilu
+    _sm = _ilu.spec_from_file_location('stream', ROOT + 'stream.py'); _stream = _ilu.module_from_spec(_sm); _sm.loader.exec_module(_stream)
+    def _sbig(_s, _yy):
+        _p = _VSRC.get((_s, _yy))
+        try: return img(_p, 1600, 80).split('/')[-1] if _p else None
+        except Exception: return None
+    _SD, _SS = _stream.build(_ARC, ROOT + 'class_table_nov30_v196.csv', big=_sbig, has_page=set(ARTISTS))
+    _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
+                 % (open(ROOT + 'stream.css').read(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj)))
+    print('streaming home: %d episodes, photo buckets %s, %d shows, data %d KB, screen %d KB' % (_SS['episodes'], _SS['photo buckets'], len(_SS['shows']) - 1, len(_sj.encode()) // 1024, len(_arc_html.encode()) // 1024))
+    print('streaming home skips:', _SS['skips'])
+    print('streaming home Before the Grammy:', _SS['grammy cards'])
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")

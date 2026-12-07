@@ -37,3 +37,12 @@
 .pk-tab{min-height:44px;padding:0 12px;border:2px solid #555;border-radius:22px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 .pk-tab.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
 .pk-only{margin-top:4px}
+
+/* Dec 6 (Zale): two steps in one sheet; every choice visible as wrapping tiles, three across, no sideways scrolling */
+.pk-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:6px}
+.pk-g3 .pk-t{min-height:52px;padding:8px 6px;text-align:center;align-items:center;font:700 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;border-radius:8px;hyphens:auto}
+.pk-g3 .pk-t.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
+.pk-h{font-size:17px}
+.pk-h2{margin-top:16px}
+.pk-body>.pk-h:first-child{padding-right:44px}
+@media(max-width:359px){.pk-g3 .pk-t{font-size:13px}}

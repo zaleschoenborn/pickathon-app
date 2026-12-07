@@ -84,6 +84,10 @@ exports.discover = async (browser, base, log) => {
   add({ kind: 'view', id: 'info', r: 'info', p: {} });
   ['arrive', 'sleep', 'farm', 'home', 'pack'].forEach((st) => add({ kind: 'plan-step', id: 'plan:' + st, r: 'info', p: { step: st } }));
   add({ kind: 'view', id: 'aboutus', r: 'aboutus', p: {} });
+  // design/streaming-home-dec7: the Watch home (archive route), one show page and the artist every-episode view are always checked
+  add({ kind: 'view', id: 'watch', r: 'lineup', p: { keepArch: true, arch: 'all' } });
+  add({ kind: 'view', id: 'watch:show', r: 'lineup', p: { keepArch: true, arch: 'all' }, click: { shadow: '#arc .sx-show[data-show="0"] .sx-tb' } });
+  add({ kind: 'view', id: 'watch:artist', r: 'lineup', p: { keepArch: true, arch: 'all' }, click: { shadowType: ['#arc .sx-sf input', 'billy strings'], shadow: '#arc .sx-ar[data-a]' } });
   add({ kind: 'view', id: 'about', r: 'about', p: {} });
   const list = [...out.values()];
   log && log('found ' + list.length + ' pages/states: ' + Object.entries(list.reduce((a, t) => ((a[t.kind] = (a[t.kind] || 0) + 1), a), {})).map(([k, v]) => k + ' ' + v).join(', '));

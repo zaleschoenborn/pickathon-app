@@ -450,3 +450,22 @@
 @media(min-width:1000px){#arc .ar-ctl{grid-template-columns:minmax(0,600px) minmax(280px,480px)!important}#arc .ar-pickrow,#arc .ar-pick,#arc .ar-pick .pk{min-width:0;max-width:100%}}
 /* Dec 6 panel: year rows line up with the search box and intro */
 @media(min-width:1000px){#arc .ar-yrs{justify-items:start}}
+/* Dec 6 (Zale): phone and tablet year shelf: one plain line, bigger years in two rows (the five newest, then 2019 to 2014),
+   an "All N years" tile opens the rest; desktop keeps every year in two rows in year order */
+#arc .ar-yl{margin:14px var(--pad) 0;font:600 16px/1.3 var(--text);color:#F3EEE3}
+#arc .ar-yl[hidden]{display:none}
+@media(max-width:999px){
+#arc .ar-yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 6px;overflow:visible;-webkit-mask-image:none;padding:10px var(--pad) 4px}
+#arc .yb{width:auto;min-width:0}
+#arc .yb img{width:100%;max-width:58px;height:auto;aspect-ratio:1}
+#arc .yb b{font-size:14px}
+#arc .yb.yx{display:none}
+#arc .ar-yrs.yall .yb.yx{display:flex}
+#arc .yb-all .yb-n{width:100%;max-width:58px;aspect-ratio:1;border-radius:50%;border:2px solid #D6B54A;color:#D6B54A;display:flex;align-items:center;justify-content:center;font:800 15px/1 var(--text);box-sizing:border-box}
+#arc .yb-all b{color:#D6B54A}
+}
+@media(min-width:1000px){#arc .yb-all{display:none!important}#arc .ar-yrs .yb{order:var(--o)}}
+/* Dec 6: no Bands|Series switch any more, so the picker starts at the left on desktop; "Fewer" fits its circle at 360 */
+@media(min-width:1000px){#arc .ar-ctl{grid-template-columns:520px 1fr!important;grid-template-areas:"pk ." "in in"!important}}
+#arc .ar-yrs.yall .yb-all .yb-n{font-size:12px}
+@media(min-width:1000px){#arc .ar-ctl{margin-top:28px}}

@@ -1,5 +1,5 @@
-// Pickathon service worker. Build 20261207-5636
-const V='pk-20261207-5636',M='pkmedia-3',KEEP=["ssindex-b6158b1d.json"],SHELL=['./','index.html','data.rt.json','focus.json','focus-tall.json','focus-hero.json','focus.js?v=5636','manifest.json','icon-192.png','apple-touch-icon.png','fonts/pickathon-2014.woff2','lx/lx.js?v=5636','lx/lx.css','lx/fonts.css','lx/index.json','fonts/bricolage-grotesque-latin-wght-normal.woff2','farmmap/index.html?embed=1','farmmap/lab-phone.html?embed=1'];
+// Pickathon service worker. Build 20261207-5637
+const V='pk-20261207-5637',M='pkmedia-3',KEEP=["ssindex-b6158b1d.json"],SHELL=['./','index.html','data.rt.json','focus.json','focus-tall.json','focus-hero.json','focus.js?v=5637','manifest.json','icon-192.png','apple-touch-icon.png','fonts/pickathon-2014.woff2','lx/lx.js?v=5637','lx/lx.css','lx/fonts.css','lx/index.json','fonts/bricolage-grotesque-latin-wght-normal.woff2','farmmap/index.html?embed=1','farmmap/lab-phone.html?embed=1'];
 const MP='pkmap-1';
 const fl=new Map();/* one network request per URL at a time (icons are asked for twice by the page) */
 const once=(k,f)=>{let p=fl.get(k);if(!p){p=f().finally(()=>fl.delete(k));fl.set(k,p)}return p.then(x=>x.clone())};
@@ -11,6 +11,8 @@ const idleExtra=()=>new Promise(r=>setTimeout(r,25000)).then(()=>self.clients.ma
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting();if(e.data==='ver'&&e.ports&&e.ports[0])e.ports[0].postMessage(V);if(e.data==='pack'&&!xtra)idleExtra().catch(()=>{})});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('pk-')&&x!==V)||(x.startsWith('pkmedia')&&x!==M)).map(x=>caches.delete(x)))).then(()=>caches.open(M)).then(h=>h.keys().then(ks=>Promise.all(ks.filter(q=>{const p=new URL(q.url).pathname.split('/').pop();return /pack|ssindex/.test(p)&&KEEP.indexOf(p)<0}).map(q=>h.delete(q))))).then(()=>self.clients.claim()).then(()=>{mapPack('core')}))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.open(M).then(h=>h.match(r).then(m=>m||fetch(r).then(x=>{h.put(r,x.clone());return x}))));return}if(u.origin!==location.origin)return;if(/\/(sw|version)\.(js|json)$/.test(u.pathname))return;
+ /* Site Build Dec 7 (Watch previews): video is fetched in byte ranges, and the once() merge below would hand two ranges of the same clip one response. Video and any range request go straight to the network. */
+ if(r.headers.has('range')||/\.(mp4|webm|m4v|mov)$/i.test(u.pathname))return;
  if(/\/farmmap\/(t\d?|l|h|ic)\/|\/farmmap\/map(_calm|\d)?\.webp$/.test(u.pathname)){const hero=/\/farmmap\/h\//.test(u.pathname);const ver=/[?&]v=/.test(u.search);e.respondWith(caches.open(MP).then(c=>c.match(r).then(m=>{
   /* versioned (?v=) files never change under the same URL: a cache hit is final, no network */
   if(m&&(ver||!hero))return m;

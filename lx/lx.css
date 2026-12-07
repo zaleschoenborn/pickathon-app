@@ -1724,6 +1724,15 @@ a.hd-yr{text-decoration:none}
 .pk-tab.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
 .pk-only{margin-top:4px}
 
+/* Dec 6 (Zale): two steps in one sheet; every choice visible as wrapping tiles, three across, no sideways scrolling */
+.pk-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:6px}
+.pk-g3 .pk-t{min-height:52px;padding:8px 6px;text-align:center;align-items:center;font:700 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;border-radius:8px;hyphens:auto}
+.pk-g3 .pk-t.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
+.pk-h{font-size:17px}
+.pk-h2{margin-top:16px}
+.pk-body>.pk-h:first-child{padding-right:44px}
+@media(max-width:359px){.pk-g3 .pk-t{font-size:13px}}
+
 main[id^="a-"] .hact{height:clamp(700px,calc(100vh - 100px),820px)}
 main[id^="a-"] .hact .hero-tx{padding-bottom:74px}
 main[id^="a-"] .hact .ring.lg,.hact .ring.lg{left:50%;top:42%;transform:translate(-50%,-50%)}
