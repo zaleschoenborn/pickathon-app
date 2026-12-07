@@ -771,7 +771,8 @@ window.pkClimbRank = function (C, dd) {
      muted, behind its then-and-now line; side cards stay photos; tap plays the song with sound as before. Reduced motion or data saver: photo.
      Clips: Video Catalog's previews (same song the card plays), served from v/pv/. Only the centered clip loads. */
   /* Video Catalog's Home loops (video_catalog-67/-68, Dec 7): 3 s, 4:5, cut from the same video the card plays (Leon and Tyler from 40% so they differ from Watch) */
-  var PV = { 'Billy Strings|2015': 'VID-000965', 'Kamasi Washington|2015': 'VID-001010', 'Leon Bridges|2015': 'VID-001015', 'Big Thief|2017': 'VID-001227', 'Caamp|2019': 'VID-001448', 'Khruangbin|2019': 'VID-001477', 'The Marías|2019': 'VID-001483', 'Tyler Childers|2019': 'VID-001527', 'Thee Sacred Souls|2022': 'VID-001709', 'Geese|2024': 'VID-001833', 'Gregory Alan Isakov|2014': 'VID-002524', 'Lake Street Dive|2012': 'VID-002547', 'Black Pumas|2018': 'VID-004434', 'Mac DeMarco|2014': 'VID-006402' };
+  /* Zale Dec 7 06:45: a card moves only if its loop is as tight and sharp as its photo. Passed: these six. Waiting on recuts (video_catalog, design_home-128): Black Pumas, Khruangbin, Big Thief, Billy Strings, Leon Bridges, Kamasi Washington, Thee Sacred Souls, Gregory Alan Isakov. */
+  var PV = { 'Tyler Childers|2019': 'VID-001527', 'The Marías|2019': 'VID-001483', 'Lake Street Dive|2012': 'VID-002547', 'Mac DeMarco|2014': 'VID-006402', 'Caamp|2019': 'VID-001448', 'Geese|2024': 'VID-001833' };
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
   var VU2 = {};
   var PVT = 0, PVIO = null, PVON = true;
@@ -785,7 +786,7 @@ window.pkClimbRank = function (C, dd) {
       if (!PVIO && window.IntersectionObserver) { PVIO = new IntersectionObserver(function (es) { es.forEach(function (e) { PVON = e.isIntersecting; var v = r.querySelector('video.h2-cc-pv'); if (v) { try { if (PVON) v.play(); else v.pause(); } catch (x) {} } }); }, { threshold: 0.35 }); PVIO.observe(r); }
       var im = ph.querySelector('img'), v = document.createElement('video');
       v.className = 'h2-cc-pv'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
-      if (im) { v.poster = 'v/pv/' + pv + '.jpg'; }
+      if (im) { v.poster = im.currentSrc || im.src;   /* the card's own photo stays the picture until the loop is really playing (Zale Dec 7 06:33) */ }
       v.src = src; v.addEventListener('playing', function () { c.classList.add('h2-cc-live'); }); v.addEventListener('error', function () { pvOff(r); });
       ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
       var m = document.createElement('span'); m.className = 'h2-cc-mute'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'; ph.appendChild(m);
