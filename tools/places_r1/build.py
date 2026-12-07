@@ -9,7 +9,6 @@
 import os, re, sys, json
 D = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(D)); IDX = os.path.join(ROOT, 'index.html')
 rd = lambda p: open(os.path.join(D, p), encoding='utf-8').read()
-s = open(IDX, encoding='utf-8').read()
 def put(s, tag, id_, body, after):
     if ('</' + tag) in body.lower(): sys.exit('source must not contain a closing %s tag' % tag)
     new = '<%s id="%s">\n%s\n</%s>' % (tag, id_, body.strip('\n'), tag)
@@ -88,10 +87,8 @@ js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/nul
 os.makedirs(os.path.join(ROOT, 'pages'), exist_ok=True)
 open(os.path.join(ROOT, 'pages', 'places.js'), 'w', encoding='utf-8').write(js)
 open(os.path.join(ROOT, 'pages', 'places.css'), 'w', encoding='utf-8').write(rd('places.css'))
-# drop the old inline blocks, then put the stub in their place
-for tag, id_ in (('style', 'pk-places-css'), ('script', 'pk-places')):
-    s = re.sub(r'<%s id="%s">.*?</%s>\n?' % (tag, id_, tag), '', s, count=1, flags=re.S)
-s = put(s, 'style', 'pk-places-ld', rd('stub.css'), r'<script id="pk-home2">.*?</script>')
-s = put(s, 'script', 'pk-places-stub', rd('stub.js'), r'<style id="pk-places-ld">.*?</style>')
-open(IDX, 'w', encoding='utf-8').write(s)
-print('index.html', len(s), 'pages/places.js', len(js))
+# The two small stubs that stay on the main page live in src/ (Site Build's source split, Dec 6): this tool writes them there and
+# never touches index.html. Next step is always `python3 tools/site_src.py build` (it inlines the stubs and minifies pages/places.*).
+for name, body in (('1150-pk-places-ld.css', rd('stub.css')), ('1160-pk-places-stub.js', rd('stub.js'))):
+    open(os.path.join(ROOT, 'src', 'blocks', name), 'w', encoding='utf-8').write(body.strip('\n') + '\n')
+print('pages/places.js', len(js), '+ stubs in src/blocks; now run: python3 tools/site_src.py build')

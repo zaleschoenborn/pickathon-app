@@ -1,4 +1,3 @@
-
 /* pk-places-stub: Places loads on demand (speed step 2, Nov 22 2026). Source: tools/places_r1/stub.js.
    The map and neighborhood pages (about 110 KB compressed of code and styles) now live in pages/places.js and pages/places.css.
    They load the first time a page that draws the map renders (the page shows nothing for that moment, never half-styled), or as a quiet
