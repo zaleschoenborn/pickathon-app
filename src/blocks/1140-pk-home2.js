@@ -993,7 +993,10 @@ window.pkClimbRank = function (C, dd) {
     if (a === 'cardarch') { toArchive(null); return; }
     if (a === 'barch' || a === 'bph') { var sl = $('.h2-s5', root), ba = sl && sl._L && sl._L[+b.getAttribute('data-i')]; if (!ba) return;
       if (a === 'barch' || !ba.vu) { toArchive(ba.n); return; }
-      try { if (/open\.spotify\.com/.test(ba.vu) && window.__pkOpenMusic) { window.__pkOpenMusic(ba.vu); return; } if (window.__pkPlayVid) { var cc = clipCap(ba); window.__pkPlayVid(ba.vu, ba.n + (cc && cc !== 'Listen' ? ' · ' + cc : '') + ' · Pickathon ' + ba.y); } } catch (x) {} return; }
+      try { if (/open\.spotify\.com/.test(ba.vu) && window.__pkOpenMusic) { window.__pkOpenMusic(ba.vu); return; } /* Zale, Dec 7: playing a card plays this row's own mix, starting at that card, not other clips from the same year */
+        var bi = +b.getAttribute('data-i'), BL = sl._L.slice(bi).concat(sl._L.slice(0, bi)).filter(function (z) { return z && z.vu && !/open\.spotify\.com/.test(z.vu); });
+        if (window.__pkRadio && BL.length) { window.__pkRadio(BL.map(function (z) { var cc = clipCap(z); return { u: z.vu, a: z.n, y: z.y, s: cc && cc !== 'Listen' ? cc : '' }; }), 'Before they were big', 1); }
+        else if (window.__pkPlayVid) { var cc = clipCap(ba); window.__pkPlayVid(ba.vu, ba.n + (cc && cc !== 'Listen' ? ' · ' + cc : '') + ' · Pickathon ' + ba.y); } } catch (x) {} return; }
     if (a === 'hood' || a === 'hgo') { if (cur) { try { var mnH = homeSc(); window.__pkHomeY = { y: mnH ? mnH.scrollTop : 0, t: Date.now() }; } catch (x) {} go('hood', { h: cur }); } return; }   /* Back from the neighborhood's page returns to this spot on Home, not the top */
     if (a === 'hnext') { hoodNext(); return; }
     if (a === 'hplay') { var pc = b.closest('article'), pk = b.getAttribute('data-h'), PL = xpSet(pk), px = PL[(pc && pc._n) || 0]; if (px && px.vu && window.__pkPlayVid) { try { window.__pkPlayVid(px.vu, px.a + ' \u00b7 Pickathon ' + px.y); } catch (x) {} } return; }
