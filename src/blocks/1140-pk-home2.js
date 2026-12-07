@@ -473,6 +473,7 @@ window.pkClimbRank = function (C, dd) {
         '<span class="h2-cc-yt" aria-hidden="true">' + esc(a.y) + '</span>' +
         '</article>';   /* Zale Nov 21: the hidden Explore all Discoveries link on each card is gone; the card's photo plays and its words open the artist */   /* Zale Nov 15: the way to all of them sits on the card, lower right, like Explore <neighborhood> */
     }).join('');
+    L.forEach(function (z) { var o = z && VU2[z.n + '|' + z.y]; if (o) z.vu = o; });
     guard(box); s._L = L; box._K = K; box._N = A.length;
     /* Zale Nov 21: reason 1's button points forward, to who's next: the 2027 lineup (Remind me first, past summers below it) */
     $$('.h2-two [data-h2="alldisc"], .h2-cc-nav [data-h2="alldisc"]', root).forEach(function (b) { b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'See the ' + YEAR + ' lineup'; });
@@ -765,19 +766,22 @@ window.pkClimbRank = function (C, dd) {
   /* Silent preview on the centered "before they're big" card (Zale, Dec 7 00:40, design_lineup_artist-155): only the centered card moves,
      muted, behind its then-and-now line; side cards stay photos; tap plays the song with sound as before. Reduced motion or data saver: photo.
      Clips: Video Catalog's previews (same song the card plays), served from v/pv/. Only the centered clip loads. */
-  var PV = { 'Geese|2024': 'v/pv/VID-002033.mp4', 'Big Thief|2017': 'v/pv/VID-005088.mp4', 'Leon Bridges|2015': 'v/pv/VID-005892.mp4', 'Billy Strings|2015': 'v/pv/VID-006271.mp4', 'Tyler Childers|2019': 'v/pv/VID-003672.mp4' };
+  /* Video Catalog's Home loops (video_catalog-67/-68, Dec 7): 3 s, 4:5, cut from the same video the card plays (Leon and Tyler from 40% so they differ from Watch) */
+  var PV = { 'Billy Strings|2015': 'VID-000965', 'Kamasi Washington|2015': 'VID-001010', 'Leon Bridges|2015': 'VID-001015', 'Big Thief|2017': 'VID-001227', 'Caamp|2019': 'VID-001448', 'Khruangbin|2019': 'VID-001477', 'The Marías|2019': 'VID-001483', 'Tyler Childers|2019': 'VID-001527', 'Thee Sacred Souls|2022': 'VID-001709', 'Geese|2024': 'VID-001833', 'Gregory Alan Isakov|2014': 'VID-002524', 'Lake Street Dive|2012': 'VID-002547', 'The War on Drugs|2012': 'VID-000612', 'Sturgill Simpson|2013': 'VID-006638' };
+  /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
+  var VU2 = { 'The War on Drugs|2012': 'https://vimeo.com/69774656#t=682s', 'Sturgill Simpson|2013': 'https://vimeo.com/82343332#t=2400s' };
   var PVT = 0, PVIO = null, PVON = true;
   function pvOK() { try { if (reduced()) return false; var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {} return true; }
   function pvOff(r) { r.querySelectorAll('video.h2-cc-pv').forEach(function (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} var c = v.closest('.h2-cc'); if (c) c.classList.remove('h2-cc-live'); v.remove(); }); r.querySelectorAll('.h2-cc-mute').forEach(function (b) { b.remove(); }); }
   function pvOn(r, i) {
     clearTimeout(PVT); PVT = setTimeout(function () {
       var L = (r.closest('.h2-s5') || {})._L || [], c = r.children[i]; if (!c || !pvOK()) { pvOff(r); return; }
-      var ph = c.querySelector('.h2-cc-ph'), bi = ph && +ph.getAttribute('data-i'), a = L[bi], src = a && PV[a.n + '|' + a.y];
+      var ph = c.querySelector('.h2-cc-ph'), bi = ph && +ph.getAttribute('data-i'), a = L[bi], pv = a && PV[a.n + '|' + a.y], src = pv ? 'v/pv/' + pv + '.mp4' : '';
       if (c.querySelector('video.h2-cc-pv')) return; pvOff(r); if (!src || !ph) return;
       if (!PVIO && window.IntersectionObserver) { PVIO = new IntersectionObserver(function (es) { es.forEach(function (e) { PVON = e.isIntersecting; var v = r.querySelector('video.h2-cc-pv'); if (v) { try { if (PVON) v.play(); else v.pause(); } catch (x) {} } }); }, { threshold: 0.35 }); PVIO.observe(r); }
       var im = ph.querySelector('img'), v = document.createElement('video');
       v.className = 'h2-cc-pv'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
-      if (im) { v.poster = im.currentSrc || im.src; try { v.style.objectPosition = getComputedStyle(im).objectPosition; } catch (e) {} }
+      if (im) { v.poster = 'v/pv/' + pv + '.jpg'; }
       v.src = src; v.addEventListener('playing', function () { c.classList.add('h2-cc-live'); }); v.addEventListener('error', function () { pvOff(r); });
       ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
       var m = document.createElement('span'); m.className = 'h2-cc-mute'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'; ph.appendChild(m);
