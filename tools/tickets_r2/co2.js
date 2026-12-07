@@ -17,7 +17,9 @@
    get(id)               -> order      after a reload or a sleeping phone; status 'held' | 'expired' | 'completed' | 'gone'
    recover(id)           -> order      the hold ended: a new order made from the old one (recoveredOrderId = id), with a fresh expiresAt
    complete(id, request) -> result     pay
-     request  { buyer: { email, first, last }, paymentMethodId: null, plan: false }                              paymentMethodId comes from Stripe (elements.submit, then createPaymentMethod)
+     request  { buyer: { email, first, last, address }, paymentMethodId: null, plan: false, code: '', subscribe: false }   paymentMethodId comes from Stripe (elements.submit, then createPaymentMethod);
+              first, last and address { line1, line2, city, state, postal_code, country } come from Stripe's Address Element (#pk-stripe-address)
+     result   on a wallet whose address is incomplete: { ok: false, address: true }; a sold-out pass while holding: start() resolves { soldOut: true }
      result   { ok: true, orderNumber: 'PK27-48213' }  or  { ok: false, declined: true }                         a failed payment charges nothing and keeps the hold
    A rejected Promise means the call itself failed (network, server); the page says so and offers to try again.
    There is no call to add time to a hold: the ticket system has none. */
@@ -35,6 +37,29 @@ if (!window.pkOrders) window.pkOrders = (function () {
     recover: function (id) { return later(held(id), 120); },
     complete: function (id, request) { return later({ ok: true, preview: true }, 900).then(function (r) { wr(null); return r; }); }
   };
+})();
+
+/* TEST MODE (Zale, Dec 6 18:20: "go all the way through our order... and pretend we have tickets in My Pickathon").
+   pickathon.app/?test=1 turns it on for this browser; ?test=0 turns it off. While on: Checkout opens these screens instead of the
+   WordPress pay page, nothing is held, charged or sent, a strip says TEST MODE on every page, and "paying" puts the passes in
+   My Pickathon on this device only (localStorage pk27mine, the same record gifts use). Never on for the public. */
+(function () {
+  var m = (location.search + location.hash).match(/[?&]test=([01])/);
+  try { if (m) { if (m[1] === '1') localStorage.setItem('pk27test', '1'); else localStorage.removeItem('pk27test'); } } catch (e) {}
+  var on = false; try { on = localStorage.getItem('pk27test') === '1'; } catch (e) {}
+  window.pkTestMode = on; if (!on) return;
+  window.PK_TICKETS = window.PK_TICKETS || {}; window.PK_TICKETS.checkoutPreview = true;
+  function strip() { if (document.getElementById('pk-test-strip')) return; var d = document.createElement('div'); d.id = 'pk-test-strip'; d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483000;background:#F2EDE3;color:#2B2628;font:800 11px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.08em;padding:4px 10px;text-align:center;pointer-events:auto';   /* a thin strip at the very top, so it never covers the order bar or Next */
+    d.innerHTML = 'TEST MODE · NOTHING IS CHARGED · <a href="?test=0" style="color:#2B2628">TURN OFF</a>'; document.body.appendChild(d); }
+  if (document.body) strip(); else document.addEventListener('DOMContentLoaded', strip);
+  // My Pickathon shows what test mode bought: one ticket per pass, ready to give or gift (design_my_pickathon's __pkAcct.sample('test'))
+  window.pkTestAcct = function () { var m = []; try { m = JSON.parse(localStorage.getItem('pk27mine') || '[]'); } catch (e) {} var t = [];
+    m.forEach(function (x) { for (var i = 0; i < (x.qty || 1); i++) t.push([x.name.replace(/, (adult|teen)$/i, ''), i ? 'Guest ' + i : 'You', 'ready', 1]); });
+    return t.length ? { tickets: t, plan: null } : null; };
+  var shown = false;
+  function mine() { if (shown || !/^#\/mine/.test(location.hash) || !window.__pkAcct || !window.pkTestAcct()) return; shown = true; try { window.__pkAcct.sample('test'); } catch (e) {} }
+  window.addEventListener('hashchange', function () { shown = false; setTimeout(mine, 300); }); window.addEventListener('load', function () { setTimeout(mine, 800); });
 })();
 
 (function () {
@@ -55,6 +80,8 @@ if (!window.pkOrders) window.pkOrders = (function () {
     o.lines = (o.lines || []).map(function (l) { return { label: l.label || (l.q + ' × ' + l.n), price: l.price || l.t || '' }; });
     o.feeS = o.feeS || o.fee || ''; o.totalS = o.totalS || o.total || ''; o.feeRate = o.feeRate || (window.pkFeeRate ? window.pkFeeRate() : 0.05);
     if (window.PK_PAY_LATER === false) o.hasPlan = false;
+    o.free = typeof o.totalNum === 'number' ? o.totalNum === 0 : /^\$?0(\.00)?$/.test(String(o.totalS).trim());   // kids-only and comp orders: no card, no address
+    if (o.free) o.hasPlan = false;
     return o;
   }
   function linesHTML() {
@@ -65,8 +92,8 @@ if (!window.pkOrders) window.pkOrders = (function () {
   function field(id, label, small, ac, type, msg, wide) {
     return '<div class="co-f' + (wide ? ' co-f-w' : '') + '" id="co-f-' + id + '"><label for="co-' + id + '">' + label + (small ? ' <small>' + small + '</small>' : '') + '</label><input id="co-' + id + '" name="' + id + '" type="' + (type || 'text') + '" autocomplete="' + ac + '"' + (type === 'email' ? ' inputmode="email" autocapitalize="off" spellcheck="false"' : '') + ' required aria-required="true" aria-describedby="co-e-' + id + '" value="' + esc(S.v[id] || '') + '"><p class="co-f-e" id="co-e-' + id + '" hidden>' + ic('info', 'tk-ic-sm') + '<span>' + msg + '</span></p></div>';
   }
-  var FIELDS = [['email', 'Enter your email so we can send your passes', /^[^@\s]+@[^@\s]+\.[^@\s]+$/], ['first', 'Enter your first name', /\S/], ['last', 'Enter your last name', /\S/]];
-  function header(done) { return '<header class="co-hdr">' + (done ? '<span></span>' : '<button type="button" class="co-back" data-a="back">' + ic('chev', 'tk-ic-sm') + 'Your order</button>') + '<img src="logo27-gold.png" alt="Pickathon 2027" width="84" height="44"><p class="co-sec">' + ic('lock', 'tk-ic-sm') + '<span>Secure</span></p></header>'; }
+  var FIELDS = [['email', 'Enter your email so we can send your passes', /^[^@\s]+@[^@\s]+\.[^@\s]+$/]];   // name and billing address come from Stripe's Address Element
+  function header(done) { return '<header class="co-hdr">' + (done ? '<span></span>' : '<button type="button" class="co-back co-exit" data-a="back"><span aria-hidden="true">\u00d7</span> Exit</button>') + '<img src="logo27-gold.png" alt="Pickathon 2027" width="84" height="44"><p class="co-sec">' + (done ? '' : ic('lock', 'tk-ic-sm') + '<span>Secure</span>') + '</p></header>'; }
   function payHTML() {
     var h = header(false);
     h += '<div class="co-hold" id="co-hold">' + ic('clock') + '<span><span id="co-hl">Passes held for </span><b id="co-t" role="timer" aria-live="off"></b></span></div>';
@@ -74,20 +101,29 @@ if (!window.pkOrders) window.pkOrders = (function () {
     h += '<p class="tk-vh" role="status" aria-live="polite" id="co-live"></p>';
     h += '<div class="co-main" role="main"><h1 class="tk-vh" id="co-h1" tabindex="-1">Checkout</h1>';
     h += '<div class="co-alert co-errsum" id="co-errsum" hidden role="alert" tabindex="-1"></div>';
-    h += '<section class="co-order" aria-labelledby="co-h-o"><div class="tk-paper co-recv"><div class="co-recv-top"><h2 class="tk-d tk-d-card" id="co-h-o">Your order</h2><button type="button" class="tk-pill tk-pill-sm" data-a="back">Change</button></div><hr class="tk-rule2" style="margin:8px 0 2px"><ul class="tk-olines">' + linesHTML() + '</ul><p class="tk-otot"><span>Total <small class="tk-dim">fee included</small></span><b class="tk-num">' + esc(O.totalS) + '</b></p></div></section>';
+    h += '<section class="co-order" aria-labelledby="co-h-o"><div class="tk-paper co-recv"><div class="co-recv-top"><h2 class="tk-d tk-d-card" id="co-h-o">Your order</h2><button type="button" class="tk-pill tk-pill-sm" data-a="back">Change</button></div><hr class="tk-rule2" style="margin:8px 0 2px"><ul class="tk-olines">' + linesHTML() + '</ul><p class="tk-otot"><span>Total <small class="tk-dim">fee included</small></span><b class="tk-num">' + esc(O.totalS) + '</b></p></div>' + '<div class="co-code"><button type="button" class="tk-tlink" data-a="code" aria-expanded="' + (S.codeOpen ? 'true' : 'false') + '" aria-controls="co-codebox">Have a code?</button><div class="co-codebox" id="co-codebox"' + (S.codeOpen ? '' : ' hidden') + '><div class="co-f"><label for="co-code">Discount code</label><div class="co-coderow"><input id="co-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="tk-pill" data-a="apply">Apply</button></div><p class="co-codemsg" id="co-codemsg" role="status"></p></div></div></div>' + '</section>';
     h += '<form class="co-form" id="co-form" novalidate>';
-    h += '<section aria-labelledby="co-h-d"><h2 class="tk-d tk-d-label co-h2" id="co-h-d">Your details <i>All three are required</i></h2><div class="co-fields">' + field('email', 'Email', 'for your passes and receipt', 'email', 'email', FIELDS[0][1], true) + field('first', 'First name', '', 'given-name', 'text', FIELDS[1][1]) + field('last', 'Last name', '', 'family-name', 'text', FIELDS[2][1]) + '</div></section>';
     if (O.hasPlan) h += '<section aria-labelledby="co-h-w" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-w">When to pay</h2><div class="co-plan" role="radiogroup" aria-labelledby="co-h-w"><label class="co-opt"><input type="radio" name="plan" value="0"' + (S.plan !== '1' ? ' checked' : '') + '><span><b>Pay in full today</b>' + esc(O.totalS) + ' now</span></label><label class="co-opt"><input type="radio" name="plan" value="1"' + (S.plan === '1' ? ' checked' : '') + '><span><b>Pay over time</b>' + esc(O.plan) + '</span></label></div></section>';
-    h += '<section aria-labelledby="co-h-p" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-p">Pay</h2>';
+    if (O.hasPlan) h += '<div class="co-sched" id="co-sched"' + (S.plan === '1' ? '' : ' hidden') + '><b>Your payment dates</b>The ticket system lists each date and amount here before you pay. The first payment is today, on the card you enter below.</div>';
+    h += '<section aria-labelledby="co-h-p"' + (O.hasPlan ? ' style="margin-top:22px"' : '') + '><h2 class="tk-d tk-d-label co-h2" id="co-h-p">' + (O.free ? 'Nothing to pay' : 'Fastest: Apple Pay or Google Pay') + '</h2>';
     h += '<div class="co-alert" id="co-declined" hidden role="alert" tabindex="-1" style="margin-bottom:12px"><b>That payment did not go through. Nothing was charged.</b>Your passes are still held. Try another card or a wallet.</div>';
-    h += '<p class="co-prev">Preview checkout. Nothing is charged and nothing you type here is sent anywhere.</p>';
-    h += '<div class="co-stripe co-stripe-wallet" id="pk-stripe-express" data-stripe="express-checkout"><span><b>Apple Pay · Google Pay · Link</b>Stripe’s own wallet buttons load here, only the ones this device supports.</span></div>';
-    h += '<p class="co-or" id="co-or">or pay by card</p>';
-    h += '<div class="co-stripe co-stripe-card" id="pk-stripe-payment" data-stripe="payment-element"><span><b>Stripe card field</b>Card number, expiry, security code and ZIP.<br>Loaded from Stripe. Card details never touch pickathon.com.<br>Stripe shows its own errors inside this field.</span></div>';
+    h += '<p class="co-prev">' + (window.pkTestMode ? 'Test mode: the card and address below are filled with test details. Nothing is charged; your passes go to My Pickathon on this device.' : 'Preview checkout. Nothing is charged and nothing you type here is sent anywhere.') + '</p>';
+    if (O.free) h += '<p class="co-free">Your order comes to $0, so there\u2019s no card to enter. Confirm and your passes go to My Pickathon.</p>';
+    else if (window.pkTestMode) h += '<div class="co-tw" id="pk-stripe-express"><button type="button" class="co-twb" data-a="testwallet"><b>Apple</b> Pay</button><button type="button" class="co-twb" data-a="testwallet"><b>Google</b> Pay</button></div>';   // test mode stand-ins for Stripe's wallet buttons
+    else h += '<div class="co-stripe co-stripe-wallet" id="pk-stripe-express" data-stripe="express-checkout"><span><b>Apple Pay · Google Pay</b>Stripe’s own wallet buttons load here, only the ones this device supports.</span></div>';
+    if (!O.free) h += '<p class="co-or" id="co-or">or pay by card</p>';
+    h += '</section>';
+    h += '<section aria-labelledby="co-h-d" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-d">Your email</h2><div class="co-fields">' + field('email', 'Email', 'for your passes and receipt', 'email', 'email', FIELDS[0][1], true) + '</div>' +
+      '<label class="co-check"><input type="checkbox" name="subscribe" value="1"' + (S.v.subscribe ? ' checked' : '') + '><span>Email me Pickathon news</span></label></section>';
+    if (!O.free) h += '<section aria-labelledby="co-h-a" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-a">Billing address <i>As your bank has it</i></h2>' +
+      '<div class="co-alert" id="co-walletaddr" hidden role="alert" tabindex="-1" style="margin-bottom:12px"><b>Your wallet didn\u2019t share a full billing address.</b>Nothing was charged. Finish it here, then pay by card or try your wallet again.</div>' +
+      (window.pkTestMode ? '<div class="co-tf"><input aria-label="Full name" value="Pat Picker"><input aria-label="Street address" value="16581 SE Hagen Rd"><span class="co-tf3"><input aria-label="City" value="Happy Valley"><input aria-label="State" value="OR"><input aria-label="ZIP" value="97086"></span></div>' : '') +
+      '<div class="co-stripe co-stripe-addr" id="pk-stripe-address" data-stripe="address-element"' + (window.pkTestMode ? ' hidden' : '') + '><span><b>Stripe address form</b>Name, then start typing your street and pick it from the list.<br>Apartment or suite, city, state and ZIP fill in.</span></div></section>';
+    if (!O.free) h += '<section aria-labelledby="co-h-c" style="margin-top:22px"><h2 class="tk-d tk-d-label co-h2" id="co-h-c">Card</h2>' + (window.pkTestMode ? '<div class="co-tf"><input aria-label="Card number" value="4242 4242 4242 4242" inputmode="numeric"><span class="co-tf3"><input aria-label="Expiry" value="12 / 30"><input aria-label="Security code" value="123"><input aria-label="ZIP" value="97086"></span></div>' : '') + '<div class="co-stripe co-stripe-card" id="pk-stripe-payment" data-stripe="payment-element"' + (window.pkTestMode ? ' hidden' : '') + '><span><b>Stripe card field</b>Card number, expiry and security code.<br>Loaded from Stripe. Card details never touch pickathon.com.<br>Stripe shows its own errors inside this field.</span></div></section>';
     h += '<button class="tk-pill tk-pill-gold co-pay" type="submit" id="co-pay"></button>';
     h += '<p class="tk-fine"><b>All sales final.</b> Send a pass to a friend any time from My Pickathon. By paying you agree to the <button type="button" class="tk-tlink" data-a="terms" aria-expanded="false" aria-controls="co-terms">ticket terms</button><span id="co-planterms-l"' + (O.hasPlan && S.plan === '1' ? '' : ' hidden') + '> and the payment plan terms</span>.</p>';
     h += '<div class="co-terms" id="co-terms" hidden><p>' + esc(TERMS) + '</p>' + (O.hasPlan ? '<p style="margin-top:8px">' + esc(PLANTERMS) + '</p>' : '') + '</div>';
-    h += '</section></form></div>';
+    h += '</form></div>';
     return h;
   }
   function doneHTML() {
@@ -103,7 +139,7 @@ if (!window.pkOrders) window.pkOrders = (function () {
     h += '<div class="co-done-n"><button type="button" class="tk-pill tk-pill-cream" data-a="trip">Plan your trip</button><button type="button" class="tk-pill" data-a="mine">My passes</button><button type="button" class="tk-pill" data-a="mine">Send a pass to a friend</button></div></div>';
     return h;
   }
-  function payLabel() { return S.busy ? 'Paying…' : (S.plan === '1' && O.hasPlan ? 'Start my payment plan' : 'Pay ' + O.totalS); }
+  function payLabel() { return S.busy ? (O.free ? 'Confirming\u2026' : 'Paying\u2026') : O.free ? 'Confirm my passes' : (S.plan === '1' && O.hasPlan ? 'Start my payment plan' : 'Pay ' + O.totalS); }
   function title(t) { try { document.title = t; } catch (e) {} }
   function render() {
     root.innerHTML = S.stage === 'done' ? doneHTML() : payHTML(); K.guard(root);
@@ -127,6 +163,7 @@ if (!window.pkOrders) window.pkOrders = (function () {
   function cents(n) { return K.money(n / 100); }
   function setHold(r, say) {
     if (!S || !root || S.stage !== 'pay') return;
+    if (r && r.soldOut) { holdFailed(true); return; }
     if (!r || !r.id || !r.expiresAt) { holdFailed(); return; }
     S.orderId = r.id; S.exp = Date.parse(r.expiresAt); S.failed = false; S.expired = false; $('#co-holdfail').hidden = true;
     if (r.lines && r.lines.length) {   // the ticket system's own lines and total win over the page's
@@ -138,7 +175,7 @@ if (!window.pkOrders) window.pkOrders = (function () {
     if (say && left() > 0) $('#co-live').textContent = 'Your passes are held again for ' + Math.round(left() / 60) + ' minutes.';
     if (left() <= 0) expired();
   }
-  function holdFailed() { if (!S || !root || S.stage !== 'pay') return; S.failed = true; S.exp = 0; tick(); var f = $('#co-holdfail'); f.hidden = false; try { f.focus(); } catch (e) {} }
+  function holdFailed(soldOut) { if (!S || !root || S.stage !== 'pay') return; S.failed = true; S.exp = 0; tick(); var f = $('#co-holdfail'); if (soldOut === true) f.innerHTML = '<b>Part of your order just sold out. Nothing was charged.</b>Change your order to see what\u2019s still open. <button type="button" class="tk-pill tk-pill-sm" data-a="back" style="margin-top:8px">Change my order</button>'; f.hidden = false; try { f.focus(); } catch (e) {} }
   function startHold(from, say) { S.failed = false; S.exp = 0; tick(); var p; try { p = from ? window.pkOrders.recover(from) : window.pkOrders.start(request(null)); } catch (e) { p = Promise.reject(e); } Promise.resolve(p).then(function (r) { setHold(r, say); }, holdFailed); }
   function expired() {   // nothing typed is cleared
     S.expired = true; keep();
@@ -155,8 +192,14 @@ if (!window.pkOrders) window.pkOrders = (function () {
     return !bad.length;
   }
   function declined() { S.busy = false; var p = $('#co-pay'); p.removeAttribute('aria-busy'); p.textContent = payLabel(); var d = $('#co-declined'); d.hidden = false; title('Payment not taken · Checkout'); try { d.scrollIntoView({ block: 'center' }); d.focus(); } catch (e) {} }
+  function walletAddr() { S.busy = false; var p = $('#co-pay'); p.removeAttribute('aria-busy'); p.textContent = payLabel(); var d = $('#co-walletaddr'); d.hidden = false; title('Finish your address · Checkout'); try { d.scrollIntoView({ block: 'center' }); d.focus(); } catch (e) {} }
   function done(num) {
     S.busy = false; S.stage = 'done'; S.num = num || ''; clearInterval(timer); timer = null; forget(true);
+    if (window.pkTestMode) try {   // test mode: the passes land in My Pickathon on this device
+      var mine = JSON.parse(localStorage.getItem('pk27mine') || '[]');
+      (O.items || []).forEach(function (it) { if (it.qty && it.unit !== 0 && !/^(cup|plate|coozie|tools|student)$/.test(it.id)) mine.push({ name: it.name, qty: it.qty, test: true }); });
+      localStorage.setItem('pk27mine', JSON.stringify(mine));
+    } catch (e) {}
     render(); root.scrollTop = 0; try { $('#co-h1').focus(); } catch (e) {}
     try { if (K.clear && O.record) K.clear(); } catch (e) {}
     var a = app(); try { if (a) a.setState({ paid: true }); } catch (e) {}
@@ -167,9 +210,9 @@ if (!window.pkOrders) window.pkOrders = (function () {
     if (!S.orderId || !S.exp) { holdFailed(); return; }
     if (left() <= 0) { expired(); return; }
     S.busy = true; var p = $('#co-pay'); p.setAttribute('aria-busy', 'true'); p.textContent = payLabel(); $('#co-live').textContent = 'Paying. Do not close this page.';
-    var req = { buyer: { email: String(S.v.email).trim(), first: String(S.v.first).trim(), last: String(S.v.last).trim() }, paymentMethodId: null, plan: S.plan === '1' && !!O.hasPlan };
+    var req = { buyer: { email: String(S.v.email).trim(), first: '', last: '', address: null }, paymentMethodId: null, plan: S.plan === '1' && !!O.hasPlan, code: String(($('#co-code') || {}).value || '').trim(), subscribe: !!S.v.subscribe };
     var pr; try { pr = window.pkOrders.complete(S.orderId, req); } catch (x) { pr = Promise.reject(x); }
-    Promise.resolve(pr).then(function (r) { if (!S || !root) return; if (r && r.ok) done(r.orderNumber); else declined(); }, function () { if (S && root) declined(); });
+    Promise.resolve(pr).then(function (r) { if (!S || !root) return; if (r && r.ok) done(r.orderNumber); else if (r && r.address) walletAddr(); else declined(); }, function () { if (S && root) declined(); });
   }
   function close(restore, viaPop) {
     if (!root) return;
@@ -191,11 +234,14 @@ if (!window.pkOrders) window.pkOrders = (function () {
     var f = b.getAttribute('data-f'); if (f) { e.preventDefault(); var t = $('#co-' + f); if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); } return; }
     var a = b.getAttribute('data-a');
     if (a === 'back') { if (!S.busy) close(true); return; }
+    if (a === 'testwallet') { var em = $('#co-email'); if (em && !em.value) em.value = 'you@example.com'; var fm = root.querySelector('form'); if (fm) { if (fm.requestSubmit) fm.requestSubmit(); else submit({ preventDefault: function () {} }); } return; }   // test mode: a wallet pays at once
     if (a === 'retry') { startHold('', false); return; }
+    if (a === 'code') { S.codeOpen = !S.codeOpen; $('#co-codebox').hidden = !S.codeOpen; b.setAttribute('aria-expanded', S.codeOpen ? 'true' : 'false'); if (S.codeOpen) try { $('#co-code').focus(); } catch (x) {} return; }
+    if (a === 'apply') { var cv = String(($('#co-code') || {}).value || '').trim(); $('#co-codemsg').textContent = !cv ? 'Enter a code first.' : 'Preview: the ticket system checks codes when checkout goes live. Your total updates here if it applies.'; return; }
     if (a === 'terms') { var tm = $('#co-terms'), o = tm.hidden; tm.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); return; }
     if (a === 'mine' || a === 'trip') { var ap = app(); close(false, true); if (ap) { try { if (a === 'trip') ap.go('info'); else ap.reset('mine'); } catch (x) {} } }
   }
-  function change(e) { if (!S) return; if (e.target.name === 'plan') { S.plan = e.target.value; keep(); $('#co-pay').textContent = payLabel(); var l = $('#co-planterms-l'); if (l) l.hidden = S.plan !== '1'; } }
+  function change(e) { if (!S) return; if (e.target.name === 'subscribe') { S.v.subscribe = e.target.checked; keep(); return; } if (e.target.name === 'plan') { S.plan = e.target.value; keep(); $('#co-pay').textContent = payLabel(); var l = $('#co-planterms-l'); if (l) l.hidden = S.plan !== '1'; var sc = $('#co-sched'); if (sc) sc.hidden = S.plan !== '1'; } }
   function input(e) { if (S && e.target && e.target.name && S.stage === 'pay') { read(); var f = $('#co-f-' + e.target.name); if (f && f.classList.contains('is-err')) { var r = FIELDS.filter(function (x) { return x[0] === e.target.name; })[0]; if (r && r[2].test(e.target.value.trim())) { f.classList.remove('is-err'); $('#co-e-' + r[0]).hidden = true; e.target.setAttribute('aria-invalid', 'false'); } } } }
   function open(order, resume) {
     if (K.gate && K.gate()) { if (K.refresh) K.refresh(); return false; }   // no checkout on prices the ticket system did not send
@@ -226,6 +272,11 @@ if (!window.pkOrders) window.pkOrders = (function () {
     show: function (stage) {   // staff and test hook: 'error' (declined), 'late' (two minutes left), 'expired', 'done'
       if (!S || !root) return;
       if (stage === 'error') { declined(); return; }
+      if (stage === 'wallet') { walletAddr(); return; }
+      if (stage === 'soldout') { holdFailed(true); return; }
+      if (stage === 'plan' && O.hasPlan) { var pi = root.querySelector('input[name=plan][value="1"]'); if (pi) { pi.checked = true; change({ target: pi }); } return; }
+      if (stage === 'free') { O.free = true; O.hasPlan = false; O.totalS = K.money(0); O.totalNum = 0; render(); return; }
+      if (stage === 'code') { S.codeOpen = true; render(); return; }
       if (stage === 'late') { S.exp = Date.now() + (LATE - 2) * 1000; tick(); return; }
       if (stage === 'expired') { S.exp = Date.now() - 1000; tick(); return; }
       if (stage === 'done') { read(); if (!S.v.email) S.v.email = 'you@example.com'; done(''); }
