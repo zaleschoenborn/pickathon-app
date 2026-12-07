@@ -211,7 +211,7 @@
       '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
   }
   function splitUI(dl) {
-    var G = U.g || [], r0 = rec(), day = kindOf(r0) === 'day', who0 = day ? 'Everyone 13 and up' : (r0.adult === 2 ? 'Both adults' : 'All ' + r0.adult + ' adults'), sw = '<button type="button" class="t7-sw t7-sw-q" role="switch" aria-checked="' + (G.length ? 'false' : 'true') + '" data-a="split"><span class="k" aria-hidden="true"></span><span>' + (G.length ? 'Some come on other days' : who0 + ' come ' + esc(dl || 'the same days')) + '</span></button>';
+    var G = U.g || [], r0 = rec(), day = kindOf(r0) === 'day', who0 = day ? 'Everyone 13 and up' : (r0.adult === 2 ? 'Both adults' : 'All ' + r0.adult + ' adults'), sw = '<button type="button" class="t7-sw t7-sw-q" role="switch" aria-checked="' + (G.length ? 'false' : 'true') + '" data-a="split"><span class="k" aria-hidden="true"></span><span>' + (G.length ? 'Some adults come on other days' : who0 + ' come ' + esc(dl || 'the same days')) + '</span></button>';
     if (!G.length) return sw;
     return sw + G.map(function (g, i) {
       var p = K().guidePlan(g.on || {}, false), wk = p && (p.k === 'p3' || p.k === 'p4');
@@ -451,9 +451,13 @@
     if (a === 'undo') { try { var uo = JSON.parse(U.undo); U.undo = null; U.g = uo.g || []; U.gn = uo.gn || 0; U.on = null; keep(); K().clear(); K().set(uo.r); draw(); if (U.cart) cartSheet(); } catch (err) {} return; }
     if (U.undo && a !== 'cart' && a !== 'close') { U.undo = null; }
     if (a === 'go4') { U.on = { dthu: 1, dfri: 1, dsat: 1, dsun: 1 }; U.pat = false; keep(); applyDays(); draw(); return; }
-    if (a === 'split') { U.g = (U.g || []).length ? [] : [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); return; }
+    /* Zale Dec 7: splitting moves one of YOUR adults to other days (same ticket, different days), it doesn't add a person; joining moves them back */
+    if (a === 'split') { var r1 = rec(), back = (U.g || []).reduce(function (t, g) { return t + (g.adult || 0); }, 0);
+      if ((U.g || []).length) { U.g = []; writeGroups(); set({ adult: Math.min(12, (r1.adult || 0) + back) }); }
+      else if ((r1.adult || 0) >= 2) { U.g = [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); set({ adult: r1.adult - 1 }); }
+      return; }
     if (a === 'gadd') { U.g = (U.g || []).concat([{ on: {}, adult: 1, teen: 0, kid: 0 }]).slice(0, 3); keep(); draw(); return; }
-    if (a === 'gdel') { U.g.splice(+b.getAttribute('data-i'), 1); writeGroups(); return; }
+    if (a === 'gdel') { var gx = U.g.splice(+b.getAttribute('data-i'), 1)[0] || {}; writeGroups(); if (gx.adult) set({ adult: Math.min(12, (rec().adult || 0) + gx.adult) }); return; }   /* their adults come back to the main group */
     if (a === 'gday') { var gi = U.g[+b.getAttribute('data-i')]; if (gi) { gi.on = gi.on || {}; if (gi.on[id]) { delete gi.on[id]; if (id !== 'w') delete gi.on.w; } else gi.on[id] = 1; if (gi.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { gi.on[d] = 1; }); writeGroups(); } return; }
     var gm = /^gn:(\w+)$/.exec(a); if (gm) { var gg = U.g[+b.getAttribute('data-i')]; if (gg) { gg[gm[1]] = Math.max(gm[1] === 'adult' ? 1 : 0, Math.min(12, (gg[gm[1]] || 0) + (+b.getAttribute('data-d')))); writeGroups(); } return; }
     if (a === 'addgroup') { if (K().addPass) { try { K().addPass(); } catch (err) {} } U.on = {}; U.pat = false; go('days'); return; }
