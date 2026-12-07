@@ -66,6 +66,15 @@ function yearRow() {
     return '<button type="button" class="yb' + (on ? ' on' : '') + (lit ? (l ? ' lit' : ' dim') : '') + (y.off ? ' off' : '') + '" data-ypick="' + y.y + '"' + (y.off || (lit && !l) ? ' disabled' : '') +
       ' aria-pressed="' + on + '" aria-label="Pickathon ' + y.y + '"><img loading="lazy" alt="" src="' + esc(y.img) + '"><b>' + String(y.y) + '</b></button>';
   }).join('');
+  /* Dec 6 (Zale): on a phone the years are bigger, in two rows: the five newest, then the middle years (2019 to 2014),
+     and an "All N years" tile that opens the rest; desktop keeps every year in two rows */
+  if (!lit) { var _yr = $('.ar-yrs'), _bs = [].slice.call(_yr.querySelectorAll('.yb')), _top = [], _mid = [], _rest = [];
+    _bs.forEach(function (b, i) { b.style.setProperty('--o', i); var v = +b.getAttribute('data-ypick'); if (b.classList.contains('off')) _rest.push(b); else if (v >= 2022 && _top.length < 5) _top.push(b); else if (v <= 2019 && v >= 2014) _mid.push(b); else _rest.push(b); });
+    _yr.innerHTML = ''; _top.forEach(function (b) { _yr.appendChild(b); });
+    var _al = document.createElement('button'); _al.type = 'button'; _al.className = 'yb yb-all'; _al.setAttribute('aria-expanded', String(!!window.__arcYall));
+    _al.innerHTML = '<span class="yb-n">' + (window.__arcYall ? 'Fewer' : 'All ' + A.years.filter(function (y) { return !y.off; }).length) + '</span><b>' + (window.__arcYall ? 'years' : 'years') + '</b>';
+    _yr.appendChild(_al); _mid.forEach(function (b) { _yr.appendChild(b); }); _rest.forEach(function (b) { b.classList.add('yx'); _yr.appendChild(b); });
+    _yr.classList.toggle('yall', !!window.__arcYall); }
   var sh = $('.ar-show');
   if (ACT) { sh.hidden = true; }
   else if (YRS.length) { var ys = YRS.slice().sort(); sh.hidden = false;
@@ -75,7 +84,7 @@ function yearRow() {
 }
 var SW = false;
 function serLoad() { if (A.series || SW) return; SW = true; try { fetch('lx/arc_series.json').then(function (r) { return r.json(); }).then(function (j) { A.series = j; if (TAB === 'series' || VIEW) home(); }).catch(function () { A.series = []; }); } catch (e) { A.series = []; } }
-function srs() { return (A.series || []).filter(function (s) { return (!SLU ? true : s.lu === SLU); }).map(function (s) {
+var SLUS = []; function srs() { return (A.series || []).filter(function (s) { return SLUS.length ? (SLUS.indexOf(s.lu) > -1 && s.id !== 's-most-watched') : (!SLU ? true : s.lu === SLU); }).map(function (s) {
   return { id: s.id, title: s.title, lu: s.lu, items: s.items.filter(function (o) { return !YRS.length || YRS.indexOf(String(o.y)) > -1; }) }; }).filter(function (s) { return s.items.length; }); }
 function clean(o) {   /* Dec 5 panel: a song line, never a raw video title */
   var s = String(o.s || '').replace(/\s*[\(\[][^\)\]]*(live|kexp|pickathon|session|@)[^\)\]]*[\)\]]?\s*/ig, ' ').replace(/@\s*pickathon.*$/i, '').trim();
@@ -288,12 +297,12 @@ window.addEventListener('resize', function () { clearTimeout(TLR); TLR = setTime
 function home() {
   var h = '', T = A.titles;
   yearRow();
-  $('.ar-tabs').hidden = !!ACT; $('.ar-yrs').hidden = !!ACT; $$('.ar-pickrow').forEach(function (r) { r.hidden = !!ACT || (r.classList.contains('ar-pickrow-s') !== (TAB === 'series')); }); $$('.ar-pick').forEach(function (r) { r.hidden = !!ACT; });
+  var _tb = $('.ar-tabs'); if (_tb) _tb.hidden = !!ACT; $('.ar-yrs').hidden = !!ACT; var _yl = $('.ar-yl'); if (_yl) _yl.hidden = !!ACT; $$('.ar-pickrow').forEach(function (r) { r.hidden = !!ACT; }); $$('.ar-pick').forEach(function (r) { r.hidden = !!ACT; });
   el.setAttribute('data-atab', TAB); $$('.ar-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === TAB)); });
   /* Dec 4 (Zale): the picker says what it filters and that it can be changed; the label above the switch shows with the tabs */
-  var _qq = $('.ar-pick:not(.ar-pick-s) .pk-q'); if (_qq) _qq.textContent = 'What kind of music?';
+  var _qq = $('.ar-pick:not(.ar-pick-s) .pk-q'); if (_qq) _qq.textContent = 'What do you want to see?';   /* Dec 6 (Zale): one picker, no Show me switch */
   var _bx = $('.ar-pick:not(.ar-pick-s) .pk'), _wd = $('.ar-pick:not(.ar-pick-s) .pk-a b');
-  if (_bx) _bx.setAttribute('data-all', 'Every kind'); if (_wd && /^(Everything|Every kind)$/.test(_wd.textContent)) _wd.textContent = 'Every kind';
+  if (_bx) _bx.setAttribute('data-all', 'Everything'); if (_wd && !(_bx && _bx.classList.contains('set'))) _wd.textContent = TAB === 'series' ? 'Series we filmed' : 'Everything';
   var _q2 = $('.ar-pick-s .pk-q'); if (_q2) _q2.textContent = 'What kind of series?';
   var _b2 = $('.ar-pick-s .pk'), _w2 = $('.ar-pick-s .pk-a b'); if (_b2) _b2.setAttribute('data-all', 'Every series'); if (_w2 && /^(Everything|Every series)$/.test(_w2.textContent)) _w2.textContent = 'Every series';
   var _ct = $('.ar-ctl'); if (_ct) _ct.hidden = !!ACT;
@@ -386,6 +395,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); ACT = b.getAttribute('data-act'); YRS = []; RES.hidden = true; IN.value = ((A.names.filter(function (n) { return n[1] === ACT; })[0] || [])[0]) || ''; if (VIEW) setView('', true); home(); return; }
   if ((b = t.closest('[data-clr]'))) { e.preventDefault(); if (b.getAttribute('data-clr') === 'a') ACT = ''; else YRS = []; home(); if (VIEW) one(VIEW); return; }
   if ((b = t.closest('[data-tab]'))) { e.preventDefault(); TAB = window.__arcTab = b.getAttribute('data-tab'); if (VIEW) setView('', !/^s-/.test(VIEW)); home(); return; }   /* Dec 6 (speed): a series page never changed the address, so leaving it needs no full re-render */
+  if ((b = t.closest('.yb-all'))) { e.preventDefault(); e.stopPropagation(); window.__arcYall = !window.__arcYall; yearRow(); return; }
   if ((b = t.closest('[data-ypick]'))) { e.preventDefault(); e.stopPropagation(); var yv = b.getAttribute('data-ypick');
     try { go('past', { y: yv }); } catch (x) {} return; }   // Dec 2 22:17 (Zale): a year icon always opens that year's page
   if ((b = t.closest('[data-pq]'))) { e.preventDefault(); var pq = b.getAttribute('data-pq').split(';;').map(function (s) { var p = s.split('|'); return { u: p[0], c: p[1] || '' }; }); try { window.__pkRadio(pq, b.getAttribute('data-pqt') || ''); } catch (x) {} return; }
@@ -417,10 +427,13 @@ chips();
 (function () { var bx = $('.ar-pick:not(.ar-pick-s) .pk'); if (!bx || typeof pkPick !== 'function') return;
   pkPick(bx, {
     count: function (lu, p) { var n = 0, f = function (c) { return !p.length || p.some(function (t) { return (c.g || []).indexOf(t) >= 0; }); };
+      if (lu === 'series') { if (!A.series) { serLoad(); return 18; } var _k = p.map(function (x) { return x.toLowerCase(); }); return A.series.filter(function (s) { return _k.length ? (_k.indexOf(s.lu) > -1 && s.id !== 's-most-watched') : true; }).length; }
       if (!lu || lu === 'music') CLS.forEach(function (k) { n += (A.rows[k[0]] || []).filter(lu === 'music' ? f : function () { return true; }).length; });
       A.other.forEach(function (g) { if (!lu || lu === g.id) n += g.items.filter(lu === g.id ? f : function () { return true; }).length; });
       return n; },
-    apply: function (lu, p) { LU = lu; TAGS = p.slice(); var stay = VIEW && ((/^(disc|leg|deep)$/.test(VIEW) && (!LU || LU === 'music')) || A.other.some(function (g) { return g.id === VIEW && g.id === LU; })); if (stay) { home(); one(VIEW); return; } if (VIEW) setView('', true); home(); }   // Dec 4: picking in See all refilters in place
+    apply: function (lu, p) { if (lu === 'series') { TAB = window.__arcTab = 'series'; SLUS = p.map(function (x) { return x.toLowerCase(); }); SLU = ''; LU = ''; TAGS = []; if (VIEW) setView('', !/^s-/.test(VIEW)); serLoad(); home(); return; }
+      if (TAB === 'series') { TAB = window.__arcTab = 'acts'; if (VIEW && /^s-/.test(VIEW)) setView('', false); }
+      LU = lu; TAGS = p.slice(); var stay = VIEW && ((/^(disc|leg|deep)$/.test(VIEW) && (!LU || LU === 'music')) || A.other.some(function (g) { return g.id === VIEW && g.id === LU; })); if (stay) { home(); one(VIEW); return; } if (VIEW) setView('', true); home(); }   // Dec 4: picking in See all refilters in place
   });
 })();
 home(); fromHash();

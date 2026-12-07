@@ -30,25 +30,27 @@ function pkPick(box, opt) {
       var nf = opt.count(tlu, []); go.textContent = 'Show ' + nf + (nf === 1 ? ' ' + (opt.one || 'item') : ' ' + (opt.many || 'items')); go.disabled = !nf;
       var cf = box.querySelector('.pk-clear'); if (cf) cf.hidden = true; return;
     }
-    if (!one) {   // the tabs stay put at the top of the sheet; only the kinds scroll
-      tp += '<div class="pk-tabs" role="tablist">';
-      G.forEach(function (x) { tp += '<button type="button" role="tab" class="pk-tab' + (x.id === tlu ? ' on' : '') + '" aria-selected="' + (x.id === tlu) + '" data-pl="' + e(x.id) + '">' + e(x.label) + '</button>'; });
-      tp += '</div>';
+    /* Dec 6 (Zale: "I should be able to make my choices, it should tell me how many, and I click once"; "I can click multiple styles,
+       I'd like to see them all"): two steps in one sheet. 1. what to see, as wrapping tiles (no sideways tabs); 2. the styles of that
+       choice, every one visible three across, tap as many as you like; the count below names what it counts. */
+    var top_ = box.querySelector('.pk-top'); if (top_) top_.innerHTML = '';
+    if (!one) {
+      h += '<p class="pk-h">' + e(opt.q1 || '1. What do you want to see?') + '</p><div class="pk-g pk-g3 pk-lus" role="radiogroup">';
+      G.forEach(function (x) { h += '<button type="button" role="radio" class="pk-t pk-tab' + (x.id === tlu ? ' on' : '') + '" aria-checked="' + (x.id === tlu) + '" data-pl="' + e(x.id) + '">' + e(x.label) + '</button>'; });
+      h += '</div>';
     }
-    var top_ = box.querySelector('.pk-top'); if (top_) top_.innerHTML = tp;
     if (g.kinds && g.kinds.length) {
-      h += '<p class="pk-h">' + e(g.q || 'What kind of music do you love?') + '</p><p class="pk-s">Pick as many as you like.</p><div class="pk-g">';
-      h += '<button type="button" class="pk-t pk-w' + (!tpicks.length ? ' on' : '') + '" data-pk="">' + e(g.all || 'Every kind') + '</button>';
-      g.kinds.forEach(function (k) { h += '<button type="button" class="pk-t' + (tpicks.indexOf(k) > -1 ? ' on' : '') + '" data-pk="' + e(k) + '">' + e(k) + '</button>'; });
+      h += '<p class="pk-h' + (one ? '' : ' pk-h2') + '">' + e(one ? (g.q || 'What kind of music do you love?') : (g.q2 || '2. Which styles?')) + '</p><p class="pk-s">Tap as many as you like. Nothing lit means every one.</p><div class="pk-g pk-g3">';
+      g.kinds.forEach(function (k) { h += '<button type="button" class="pk-t' + (tpicks.indexOf(k) > -1 ? ' on' : '') + '" data-pk="' + e(k) + '" aria-pressed="' + (tpicks.indexOf(k) > -1) + '">' + e(k) + '</button>'; });
       h += '</div>';
     } else if (g.sub) {
       h += '<p class="pk-s pk-only">' + e(g.sub) + '</p>';
     }
     body.innerHTML = h;
     var n = opt.count(tlu, tpicks);
-    go.textContent = 'Show ' + n + (n === 1 ? ' act' : ' acts');
+    go.textContent = 'Show ' + n.toLocaleString() + ' ' + (n === 1 ? (g.one || 'act') : (g.many || 'acts'));
     go.disabled = !n;
-    var cl = box.querySelector('.pk-clear'); if (cl) cl.hidden = !(lu && !one) && !picks.length && !tpicks.length;
+    var cl = box.querySelector('.pk-clear'); if (cl) cl.hidden = !tpicks.length && !(lu && !one && tlu !== (G[0] && G[0].id));
   }
   // the sheet sits between the app's own header and bottom bar (they are fixed outside this page), so nothing hides under them
   function edge(y) {
@@ -89,11 +91,11 @@ function pkPick(box, opt) {
     if (t.closest('.pk-go')) { commit(tlu, tpicks); return; }
     if (t.closest('.pk-clear')) { tpicks = []; commit(one ? G[0].id : '', []); return; }
     if (opt.flat) { var fb = t.closest('[data-fl]'); if (fb) { tlu = fb.getAttribute('data-fl'); draw(); } return; }
-    var tb = t.closest('.pk-tab'); if (tb) { tlu = tb.getAttribute('data-pl'); tpicks = []; draw(); return; }
+    var tb = t.closest('.pk-tab'); if (tb) { tlu = tb.getAttribute('data-pl'); tpicks = []; var _s0 = body.scrollTop; draw(); body.scrollTop = _s0; return; }
     var b = t.closest('.pk-t'); if (!b) return;
     var k = b.getAttribute('data-pk'), i = tpicks.indexOf(k);
     if (!k) tpicks = []; else if (i > -1) tpicks.splice(i, 1); else tpicks.push(k);
-    draw();
+    var _st = body.scrollTop; draw(); body.scrollTop = _st;
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !sh.hidden) shut(); });
   word.textContent = label(lu, picks);
