@@ -415,7 +415,11 @@ window.pkClimbRank = function (C, dd) {
       var v = vidOf(a.vu), r = vidRec(v), full = !!(r && r.f), watch = !!a.vu && !full && /^(Watch|Listen)/.test(a.vt || '');
       var up = UPT[a.n]; return { n: a.n, cl: a.ctl || '', kind: a.kind || 'Discovery', y: String(a.yr || ''), line: shortLine(a.line), img: up ? 'i/' + up + '.jpg' : img, ss: up ? 'i/' + up + '-s.jpg 720w, i/' + up + '.jpg 1080w' : '', vu: watch ? a.vu : '', vt: watch ? a.vt : '', m: a.m, k: 'disc', c: a.cf };
     }).filter(function (a) { return a.img; });
-    BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0]; BL = BL.slice(0, 15); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
+    BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0];
+    /* Zale Dec 7 01:19-01:25 (video_catalog-68): no full sets on Home, so The War on Drugs and Sturgill Simpson leave this row; Black Pumas 2018 and Mac DeMarco 2014 come in with Pickathon's own song videos (the same songs as their silent loops) */
+    var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1 }, INH = { 'Black Pumas': 'https://vimeo.com/304960454', 'Mac DeMarco': 'https://vimeo.com/118218120' }, inl = [];
+    BL = BL.filter(function (a) { if (OUTH[a.n]) return false; if (INH[a.n]) { a.vu = INH[a.n]; a.vt = 'Watch from Pickathon ' + a.y; inl.push(a); return false; } return true; });
+    BL = BL.slice(0, 15 - inl.length).concat(inl); BL.sort(window.pkRankCmp || function () { return 0; }); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
   /* Who's up next, Nov 13: tall card photos re-exported from the Dropbox originals (2:3, subject-cropped, 1080 and 720 wide; source list in
      Dropbox _claude_work/upnext_nov13/map.json). Acts not listed keep their old photo until a better frame is picked. */
@@ -457,7 +461,7 @@ window.pkClimbRank = function (C, dd) {
     var A = sudoku(L.slice(0, NCARD)), K = Math.min(2, A.length), seq = [];
     /* Zale, Nov 15: the row opens on names a stranger already knows (Home only; the archive keeps the ranking) */
     /* Zale Nov 22: the row opens on a random one of seven curated acts (Khruangbin always in the draw); the rest keep their ranked order */
-    (function () { var OPEN7 = window.__pkBtbOpen = ['Sturgill Simpson', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'The War on Drugs', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
+    (function () { var OPEN7 = window.__pkBtbOpen = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
     L = A;   /* data-i indexes this order */
     for (var q = A.length - K; q < A.length; q++) seq.push([q, 1]);
     A.forEach(function (x, q) { seq.push([q, 0]); });
@@ -767,9 +771,9 @@ window.pkClimbRank = function (C, dd) {
      muted, behind its then-and-now line; side cards stay photos; tap plays the song with sound as before. Reduced motion or data saver: photo.
      Clips: Video Catalog's previews (same song the card plays), served from v/pv/. Only the centered clip loads. */
   /* Video Catalog's Home loops (video_catalog-67/-68, Dec 7): 3 s, 4:5, cut from the same video the card plays (Leon and Tyler from 40% so they differ from Watch) */
-  var PV = { 'Billy Strings|2015': 'VID-000965', 'Kamasi Washington|2015': 'VID-001010', 'Leon Bridges|2015': 'VID-001015', 'Big Thief|2017': 'VID-001227', 'Caamp|2019': 'VID-001448', 'Khruangbin|2019': 'VID-001477', 'The Marías|2019': 'VID-001483', 'Tyler Childers|2019': 'VID-001527', 'Thee Sacred Souls|2022': 'VID-001709', 'Geese|2024': 'VID-001833', 'Gregory Alan Isakov|2014': 'VID-002524', 'Lake Street Dive|2012': 'VID-002547', 'The War on Drugs|2012': 'VID-000612', 'Sturgill Simpson|2013': 'VID-006638' };
+  var PV = { 'Billy Strings|2015': 'VID-000965', 'Kamasi Washington|2015': 'VID-001010', 'Leon Bridges|2015': 'VID-001015', 'Big Thief|2017': 'VID-001227', 'Caamp|2019': 'VID-001448', 'Khruangbin|2019': 'VID-001477', 'The Marías|2019': 'VID-001483', 'Tyler Childers|2019': 'VID-001527', 'Thee Sacred Souls|2022': 'VID-001709', 'Geese|2024': 'VID-001833', 'Gregory Alan Isakov|2014': 'VID-002524', 'Lake Street Dive|2012': 'VID-002547', 'Black Pumas|2018': 'VID-004434', 'Mac DeMarco|2014': 'VID-006402' };
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
-  var VU2 = { 'The War on Drugs|2012': 'https://vimeo.com/69774656#t=682s', 'Sturgill Simpson|2013': 'https://vimeo.com/82343332#t=2400s' };
+  var VU2 = {};
   var PVT = 0, PVIO = null, PVON = true;
   function pvOK() { try { if (reduced()) return false; var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {} return true; }
   function pvOff(r) { r.querySelectorAll('video.h2-cc-pv').forEach(function (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} var c = v.closest('.h2-cc'); if (c) c.classList.remove('h2-cc-live'); v.remove(); }); r.querySelectorAll('.h2-cc-mute').forEach(function (b) { b.remove(); }); }
