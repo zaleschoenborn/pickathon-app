@@ -413,3 +413,9 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 }
 @media(max-width:999px){#tk7 .t7-prog{position:sticky;top:0;z-index:6;background:#2B2628;padding:6px 0}}
 @media(min-width:1000px){#tk7 .t7-rail .t7-rb,#tk7 .t7-rail .t7-rb b,#tk7 .t7-rail .t7-rb small{text-transform:none!important;letter-spacing:normal!important}#tk7 .t7-rail .t7-rb small{font:400 14px 'Bricolage Grotesque'!important;color:var(--mut)}}
+
+/* Same-days switch, quiet (Zale Dec 7 00:49): under the Adults row, small, cream-gray when on, no gold */
+#tk7 .t7-sw.t7-sw-q{min-height:44px;margin:-4px 0 10px;padding:0 4px;font:600 15px 'Bricolage Grotesque';color:var(--mut,#CFC7B8)}
+#tk7 .t7-sw.t7-sw-q .k{width:36px;height:22px;border-radius:11px;background:#4a4345}
+#tk7 .t7-sw.t7-sw-q .k:after{top:3px;left:3px;width:16px;height:16px}
+#tk7 .t7-sw.t7-sw-q[aria-checked="true"] .k{background:#CFC7B8}#tk7 .t7-sw.t7-sw-q[aria-checked="true"] .k:after{transform:translateX(14px);background:#2B2628}

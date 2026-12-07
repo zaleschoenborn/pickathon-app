@@ -198,18 +198,20 @@
     if (rec().pass === 'none') { var r0 = rec(); return hero(false, IMG.who, 'Adding to your pass', 'How many of you?') + '<div class="t7-q"><p class="t7-pass">Camping and parking go by vehicle. This count only matters if you ride the shuttle.</p>' + row(IMG.who, 'People', 'Each with their own pass', 'adult', r0.adult, 1) + '</div>' + bar('Next: travel', r0.adult > 0); }
     var r = rec(), k = kindOf(r), dl = daysLabel(r), wk = k === 'wk', pat = k === 'pat', day = k === 'day';
     var each = r.pass === 'pat' ? unit('patron') : r.pass === 'd1' ? (lineObjs().filter(function (l) { return PASSID.test(l.id); })[0] || {}).amt / Math.max(1, r.adult) : unit(r.pass);
+    /* Zale Dec 7: the same-days switch is useful but was loud at the bottom; it now sits under the adults it is about, quiet, and names the days */
+    var SPL = pat || (r.adult < 2 && !(U.g || []).length) ? '' : splitUI(dl);
     var rows = pat ? row(IMG.who, 'People', 'Any age · <em>' + money(each) + '</em> each', 'adult', r.adult, 1)
-      : day ? row(IMG.who, '13 and up', 'Day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
-      : row(IMG.who, 'Adults', '18 and up · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + row(IMG.teen, 'Teens', '13 to 17 · <em>' + money(unit('teen')) + '</em> each', 'teen', r.teen, 0) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0);
+      : day ? row(IMG.who, '13 and up', 'Day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + SPL + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
+      : row(IMG.who, 'Adults', '18 and up · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) + SPL + row(IMG.teen, 'Teens', '13 to 17 · <em>' + money(unit('teen')) + '</em> each', 'teen', r.teen, 0) + row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0);
     var people = [r.adult + (pat ? ' ' + (r.adult === 1 ? 'person' : 'people') : day ? (r.adult === 1 ? ' person' : ' people') + ' 13 and up' : (r.adult === 1 ? ' adult' : ' adults')), !pat && !day && r.teen ? r.teen + (r.teen === 1 ? ' teen' : ' teens') : '', !pat && r.kid ? r.kid + (r.kid === 1 ? ' kid' : ' kids') : ''].filter(Boolean).join(', ');
     var nudge = day && unit('p4') > each ? '<button type="button" class="t7-nudge" data-a="go4">All four days is <b>' + money(unit('p4') - each) + ' more</b> each, and your tent site in the forest comes with it. <u>Switch to 4 days</u></button>' : '';
     return hero(false, IMG.who, (dl ? dl + ' · ' : '') + passName(r), 'Who’s coming?') + '<div class="t7-q"><p class="t7-pass">' + (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass) ? 'You picked <b>' + esc(labOn(U.on)) + '</b>. Day tickets for those days cost more than the ' + passName(r) + ', so you get the ' + passName(r) + ': <b>' + esc(labOn(onFromRec(r))) + '</b>.' : 'You picked <b>' + esc(dl) + '</b>, so ' + (r.teen && /^(p3|p4)$/.test(r.pass) ? 'adults get the ' + passName(r) + ' and teens get the Teen Pass' : 'everyone gets ' + (r.pass === 'd1' ? 'day tickets' : 'the ' + passName(r))) + '.') + '</p>' + rows +
       '<p class="t7-note">At least one adult on every order.</p>' + famNote(r, pat, day) + nudge +
       '<p class="t7-sum">Your group: <span>' + people + ((U.g || []).length ? ', plus ' + (U.g || []).reduce(function (a, g) { return a + (g.adult || 1) + (g.teen || 0) + (g.kid || 0); }, 0) + ' on other days' : '') + ' · ' + ord().totalS + '</span></p>' +
-      (pat || (r.adult < 2 && !(U.g || []).length) ? '' : splitUI()) + '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
+      '</div>' + bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0);
   }
-  function splitUI() {
-    var G = U.g || [], day = kindOf(rec()) === 'day', sw = '<button type="button" class="t7-sw" role="switch" aria-checked="' + (G.length ? 'false' : 'true') + '" data-a="split"><span class="k" aria-hidden="true"></span><span>' + (day ? 'Everyone comes the same days' : 'All adults come the same days') + '</span></button>';
+  function splitUI(dl) {
+    var G = U.g || [], r0 = rec(), day = kindOf(r0) === 'day', who0 = day ? 'Everyone 13 and up' : (r0.adult === 2 ? 'Both adults' : 'All ' + r0.adult + ' adults'), sw = '<button type="button" class="t7-sw t7-sw-q" role="switch" aria-checked="' + (G.length ? 'false' : 'true') + '" data-a="split"><span class="k" aria-hidden="true"></span><span>' + (G.length ? 'Some come on other days' : who0 + ' come ' + esc(dl || 'the same days')) + '</span></button>';
     if (!G.length) return sw;
     return sw + G.map(function (g, i) {
       var p = K().guidePlan(g.on || {}, false), wk = p && (p.k === 'p3' || p.k === 'p4');
