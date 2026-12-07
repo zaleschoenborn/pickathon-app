@@ -2353,6 +2353,7 @@ if STREAM_HOME:
     print('streaming home Before the Grammy:', _SS['grammy cards'])
     print('streaming home poster levels (episodes):', _SS['poster levels (episodes)'])
     print('streaming home poster levels (tiles):', _SS['poster levels (tiles)'])
+    for _sw in _SS['swaps']: print('streaming home swap:', ' | '.join(_sw))
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")

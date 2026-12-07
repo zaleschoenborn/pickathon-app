@@ -227,6 +227,24 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
+    # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
+    # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
+    IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
+    HOME_V = set(); HOME_K = set(); HOME_ACTS = set()
+    hf = IN + 'home_sets.csv'
+    if os.path.exists(hf):
+        for r in csv.DictReader(open(hf, encoding='utf-8-sig')):
+            v = r['vid']; HOME_V.add(v); HOME_V.update(TWINS.get(v, [])); HOME_ACTS.add(fold(r['act']))
+            x = IDX.get(v)
+            if x:
+                if x['set_id']: HOME_K.add(('set', x['set_id']))
+                if x['ply_id']: HOME_K.add(('ply', x['art_id'].split(';')[0].strip(), x['year'], x['ply_id']))
+    def is_home(vid):
+        if vid in HOME_V or any(t in HOME_V for t in TWINS.get(vid, [])): return True
+        x = IDX.get(vid)
+        if not x: return False
+        return ('set', x['set_id']) in HOME_K or ('ply', x['art_id'].split(';')[0].strip(), x['year'], x['ply_id']) in HOME_K
+    SWAPS = []
     spk = {}
     spf = HERE + 'series_stage_picks.csv'
     if os.path.exists(spf):
@@ -356,6 +374,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if sn in SESS:   # the best poster of the newest season: first episode with a set photo, else first with a video still (Zale Dec 7 07:02)
             for want in (1, 3):
                 for e in sorted([e for e in E if e[3] == yrs[0]], key=lambda e: e[10]) + sorted([e for e in E if e[3] != yrs[0]], key=lambda e: (-int(e[3]), e[10])):
+                    if is_home(e[11]): continue
                     pim, pw, ptl, lev = poster(e[11], True, 1200)
                     if lev == want: o['hi'], o['ph'] = pim, pw; im, _w, po, _l = poster(e[11], True, 640); o['pe'] = e[11]; break
                 if im: break
@@ -364,7 +383,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         elif sn in TILE_FILE: im, po = TILE_FILE[sn]
         elif sn in TILE_ACT and pic_of(*TILE_ACT[sn]): im, po = pic_of(*TILE_ACT[sn]), pos_of(*TILE_ACT[sn]); o['hi'] = pic_of(TILE_ACT[sn][0], TILE_ACT[sn][1], True)
         else:
-            st_pk = [f for (a_, y_, p_), (f, stg) in spk.items() if PLACE.get(stg, stg) == sn]
+            st_pk = [f for (a_, y_, p_), (f, stg) in spk.items() if PLACE.get(stg, stg) == sn and ('ply', a_, y_, p_) not in HOME_K]
             if st_pk: im, po = sorted(st_pk)[-1], '50% 40%'
             else:
                 cand = [e for e in E if e[5] and not e[5].startswith(('y:', 'http'))]
@@ -402,7 +421,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         place = {'Woods': 'Woods Stage', 'Treeline': 'Treeline Stage', 'On The Farm': 'On The Farm Sessions', 'Lucky Barn': 'Lucky Barn'}.get(place, place)
         song = music_song(src, n)
         if r['form'] == 'full set' or src['form'] == 'full set': song = song or 'Full set'
-        heroes.append({'u': src['video_url'], 'n': n, 's': song, 'y': y, 'p': place, 'k': (v[3] if v and v[3] in KC else ''),
+        heroes.append({'vid': r['vid'], 'u': src['video_url'], 'n': n, 's': song, 'y': y, 'p': place, 'k': (v[3] if v and v[3] in KC else ''),
                        'l': (rowd.get(slug) or {}).get('l', '') if (rowd.get(slug) or {}).get('y') == y else (rowd.get(slug) or {}).get('l', ''),
                        'im': pic_of(slug, y, True), 'po': pos_of(slug, y), 'sl': slug})
 
@@ -421,14 +440,29 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     def ch_pic(sy):
         return pic_of(*sy), pos_of(*sy)
     CH = []
+    KCODE = {'disc': 'D', 'leg': 'L', 'deep': 'C'}
+    def best_of(cands):
+        best = None
+        for e in cands:
+            pim, pw, ptl, lev = poster(e[11], e[9] in SESS)
+            if lev in (1, 2, 3) and (best is None or lev < best[3]): best = (pim, pw, ptl, lev, e)
+        return best
     for cid, t, sub, sy in CHANNELS:
         im, po = ch_pic(sy)
-        best = None   # the poster rule: the best poster among that act-year's episodes
-        for e in eps:
-            if e[8] == sy[0] and e[3] == sy[1]:
-                pim, pw, ptl, lev = poster(e[11], e[9] in SESS)
-                if lev in (1, 2, 3) and (best is None or lev < best[3]): best = (pim, pw, ptl, lev)
+        own = [e for e in eps if e[8] == sy[0] and e[3] == sy[1]]
+        best = best_of([e for e in own if not is_home(e[11])])   # the poster rule: the best poster among that act-year's episodes, Home sets left out
+        if (not best or best[3] == 3) and any(is_home(e[11]) for e in own):   # Home holds this act-year's set: look further, a photo first
+            # (a) another set of the same act, any year; (b) a different act of the same class that is not on Home, set photos first
+            b0 = best
+            best = best_of([e for e in eps if e[8] == sy[0] and e[9] not in NONMUSIC and not is_home(e[11])])
+            why = 'another set of the same act'
+            if not best or best[3] == 3:
+                cl = [e for e in eps if e[4] == KCODE[cid] and e[9] not in NONMUSIC and not is_home(e[11]) and fold(slug_name.get(e[8], '')) not in HOME_ACTS]
+                best = best_of([e for e in cl if poster(e[11], e[9] in SESS)[3] == 1]) or best_of(cl) or b0; why = 'a %s act not on Home, with a set photo' % {'disc': 'Discovery', 'leg': 'Legend', 'deep': 'Deep cut'}[cid]
+            old = next((e[11] for e in own if is_home(e[11])), '')
+            if best: SWAPS.append(('channel tile ' + t, old, best[4][11], why + ': %s %s' % (slug_name.get(best[4][8], ''), best[4][3])))
         if best: im, po = best[0], best[1]
+        elif any(is_home(e[11]) for e in own): im, po = '', ''
         tlev[('channel tile', {1: 'set_photo', 2: 'act_year', 3: 'video_still'}.get(best[3] if best else 0, 'Archive photo (no poster)'))] += 1
         CH.append({'id': cid, 't': t, 'sub': sub, 'im': im, 'po': po})
 
@@ -437,6 +471,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     sess_rank = {sn: i for i, sn in enumerate(SESS + STAGES)}
     # the acts come from stream/grammy_after.csv (checked = yes only); add a row there to add an act, no code change
     gfile = IN + 'grammy_after.csv'
+    gyear = {fold(r['act']): r['grammy_year'] for r in csv.DictReader(open(gfile, encoding='utf-8-sig'))} if os.path.exists(gfile) else {}
+    SH_NAME = lambda e: e[9] if e[9] != '_' else 'no listed place'
     glist = [(r['act'], r['pickathon_year']) for r in csv.DictReader(open(gfile, encoding='utf-8-sig')) if r.get('checked', '').strip().lower() == 'yes'] if os.path.exists(gfile) else []
     for nm, fy in glist:
         n, slug = names.get(fold(nm)) or (nm, '')
@@ -444,7 +480,14 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         cand = [i for i, e in enumerate(eps) if e[8] == slug and e[3] == fy and e[2] and e[9] not in NONMUSIC]
         if not cand: st['grammy: no usable song ' + nm + ' ' + fy] += 1; continue
         cand.sort(key=lambda i: (0 if eps[i][5] and not eps[i][5].startswith(('y:', 'http')) else 1, 0 if eps[i][9] != '_' else 1, sess_rank.get(eps[i][9], 99)))
-        GR.append(cand[0])
+        free = [i for i in cand if not is_home(eps[i][11])]
+        if not free:   # (a) another set of the same act before the win year
+            gy = gyear.get(fold(nm), '9999')
+            free = [i for i, e in enumerate(eps) if e[8] == slug and e[3] < gy and e[2] and e[9] not in NONMUSIC and not is_home(e[11])]
+            free.sort(key=lambda i: (eps[i][3], 0 if eps[i][5] and not eps[i][5].startswith(('y:', 'http')) else 1))
+        if not free: st['grammy: only a Home set, left out ' + nm] += 1; SWAPS.append(('Before the Grammy ' + nm, eps[cand[0]][11], '', 'no other set before the win: card left out')); continue
+        if is_home(eps[cand[0]][11]): SWAPS.append(('Before the Grammy ' + nm, eps[cand[0]][11], eps[free[0]][11], 'another set of the same act: %s %s %s' % (SH_NAME(eps[free[0]]), eps[free[0]][3], eps[free[0]][2])))
+        GR.append(free[0])
 
     # ---------- artists (search and every-episode view) ----------
     AR = {}
@@ -480,6 +523,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if v not in HERO_CLIP_OK: st['hero clip held (photo stays) ' + r['subject']] += 1; continue
             for h in heroes:
                 if fold(h['n']) == fold(r['subject']) and h['y'] == r['year']: h['pv'] = v; npv += 1
+        elif slot.startswith('show') and is_home(v):
+            SWAPS.append(('show tile preview ' + (r['show'] or ''), v, '', 'a Home set: clip not used, the tile stays a photo')); continue
         elif slot.startswith('show'):
             sn = (r['show'] or slot.split(':', 1)[-1]).strip(); src = rowby.get(v)
             for o in SH:
@@ -501,6 +546,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if i is None: st['row preview with no episode shown: %s %s %s' % (v, r['subject'], r['show'])] += 1; continue
             PE[i] = v; npv += 1
     st['previews wired'] = npv
+    for h in heroes:
+        hv = h.get('vid', '')
+        if hv and is_home(hv): SWAPS.append(('hero ' + h['n'] + ' ' + h['y'], hv, '', 'a Home set: Zale picks the replacement from hero_candidates.jpg (kept until then)'))
     # pack: short urls, artist index instead of slug, no repeated band name
     aix = {a[1]: i for i, a in enumerate(ART)}
     def short(u):
@@ -512,12 +560,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         ai = aix.get(e[8], -1)
         if ai >= 0 and e[1] == ART[ai][0]: e[1] = ''
         e[:] = [short(e[0]), e[1], e[2], e[3], e[4], e[5], e[6], e[7], ai]
-    for h in heroes: h['ai'] = aix.get(h.pop('sl'), -1)
+    for h in heroes: h['ai'] = aix.get(h.pop('sl'), -1); h.pop('vid', None)
     for o in SH:
         if 'pv' in o: o['pv']['u'] = short(o['pv']['u'])
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
-    stats = {'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
+    stats = {'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART)}
     return data, stats
 
