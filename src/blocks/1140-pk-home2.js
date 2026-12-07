@@ -417,9 +417,12 @@ window.pkClimbRank = function (C, dd) {
     }).filter(function (a) { return a.img; });
     BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0];
     /* Zale Dec 7 01:19-01:25 (video_catalog-68): no full sets on Home, so The War on Drugs and Sturgill Simpson leave this row; Black Pumas 2018 and Mac DeMarco 2014 come in with Pickathon's own song videos (the same songs as their silent loops) */
-    var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1 }, INH = { 'Black Pumas': 'https://vimeo.com/304960454', 'Mac DeMarco': 'https://vimeo.com/118218120' }, inl = [];
+    var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1 }, INH = { 'Black Pumas': 'https://vimeo.com/304960454', 'Mac DeMarco': 'https://www.youtube.com/watch?v=a6hq2Lmye6Y' }, inl = [];
     BL = BL.filter(function (a) { if (OUTH[a.n]) return false; if (INH[a.n]) { a.vu = INH[a.n]; a.vt = 'Watch from Pickathon ' + a.y; inl.push(a); return false; } return true; });
-    BL = BL.slice(0, 15 - inl.length).concat(inl); BL.sort(window.pkRankCmp || function () { return 0; }); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
+    BL = BL.slice(0, 15 - inl.length).concat(inl);
+    /* Zale Dec 7 06:49: stage video over sessions on Home (Video Ledger): Tyler Childers "House Fire" Woods, The Marías "Superclean" Starlight, Big Thief "Real Love" Treeline, Mac DeMarco "Freaking Out the Neighborhood" Woods. No stage song exists for Thee Sacred Souls 2022, Lake Street Dive 2012 or Geese 2024 (only sessions or full sets), so those keep their session song. */
+    var STG = { 'Tyler Childers': 'https://www.youtube.com/watch?v=n0ZVgj7xXs0', 'The Marías': 'https://www.youtube.com/watch?v=mNn-2v_QwqA', 'Big Thief': 'https://www.youtube.com/watch?v=jTjc9Z0SzDU' };
+    BL.forEach(function (a) { if (STG[a.n]) { a.vu = STG[a.n]; a.vt = 'Watch from Pickathon ' + a.y; } }); BL.sort(window.pkRankCmp || function () { return 0; }); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
   /* Who's up next, Nov 13: tall card photos re-exported from the Dropbox originals (2:3, subject-cropped, 1080 and 720 wide; source list in
      Dropbox _claude_work/upnext_nov13/map.json). Acts not listed keep their old photo until a better frame is picked. */
@@ -772,7 +775,8 @@ window.pkClimbRank = function (C, dd) {
      Clips: Video Catalog's previews (same song the card plays), served from v/pv/. Only the centered clip loads. */
   /* Video Catalog's Home loops (video_catalog-67/-68, Dec 7): 3 s, 4:5, cut from the same video the card plays (Leon and Tyler from 40% so they differ from Watch) */
   /* Zale Dec 7 06:45: a card moves only if its loop is as tight and sharp as its photo. Passed: these six. Waiting on recuts (video_catalog, design_home-128): Black Pumas, Khruangbin, Big Thief, Billy Strings, Leon Bridges, Kamasi Washington, Thee Sacred Souls, Gregory Alan Isakov. */
-  var PV = { 'Tyler Childers|2019': 'VID-001527', 'The Marías|2019': 'VID-001483', 'Lake Street Dive|2012': 'VID-002547', 'Mac DeMarco|2014': 'VID-006402', 'Caamp|2019': 'VID-001448', 'Geese|2024': 'VID-001833' };
+  /* Loops only where cut from the card's own (stage) video and as good as the photo: re-cut list in design_home-130 */
+  var PV = { 'Caamp|2019': 'VID-001448', 'Geese|2024': 'VID-001833' };
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
   var VU2 = {};
   var PVT = 0, PVIO = null, PVON = true;
