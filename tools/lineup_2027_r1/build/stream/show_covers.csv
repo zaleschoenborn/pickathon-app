@@ -1,11 +1,11 @@
 show,vid,act,year,magnitude,source,img,crop_tall,crop_wide,note
 Slab Sessions,VID-003839,Khruangbin,2019,6.5,1280 still (YouTube),y:VAe5SvE62XE,"56,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 Live and Breathing,VID-000828,Gregory Alan Isakov,2014,7.1,1280 still (YouTube),y:TfwbguyBQJw,"94,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
-KEXP at Pickathon,VID-000753,Sturgill Simpson,2013,10.0,1280 still (YouTube),y:4aYB2VFDK40,"46,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
+KEXP at Pickathon,VID-000743,Sharon Van Etten,2013,6.5,picked by eye,y:4aYB2VFDK40,"46,50",,Zale picked by eye (round 9); picture from watch_picture_overrides.csv
 Pumphouse Sessions,VID-004373,Shakey Graves,2018,5.3,1280 still (YouTube),y:-7okE-jOUfU,"46,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 On The Farm Sessions,VID-002281,Nathaniel Rateliff & The Night Sweats,2019,8.0,1280 still (YouTube),y:b0vx-SLeBVY,"74,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 Edge Sessions,VID-003554,Thee Sacred Souls,2022,7.1,1280 still (YouTube),y:Q-NxgP_vDwE,"78,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
-Old Growth Sessions,VID-004443,Colter Wall,2018,6.5,1280 still (YouTube),y:guWeziT4rnc,"21,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
+Old Growth Sessions,VID-003883,Altın Gün,2019,5.0,picked by eye,y:guWeziT4rnc,"21,50",,Zale picked by eye (round 9); picture from watch_picture_overrides.csv
 Luna Sessions,VID-005087,Jalen Ngonda,2017,5.9,1280 still (YouTube),y:Xj6kIjFaPD4,"40,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 Logging Road Sessions,VID-005884,Kevin Morby,2015,4.8,1280 still (YouTube),y:SmrCO4C9-Q8,"48,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 Seriously?,VID-001165,Rapper Not Rapper,2016,3.0,1280 still (YouTube),y:UK8Fl2LrvFg,"9,50",,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
@@ -22,4 +22,4 @@ Mt Hood Stage,VID-001210,Wolf Parade,2016,5.3,set photo (this stage),tools/lineu
 Windmill,VID-001730,Yasmin Williams,2022,3.8,set photo (this stage),tools/lineup_2027_r1/posters/wp_853251390568.jpg,"39,50",50% 35%,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 Laugh,VID-003325,Amy Miller,2016,0,1280 still (YouTube),y:Ip5vbJWT5ec,,,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
 Spoken,VID-003058,James Gendron,2015,0,1280 still (YouTube),y:J7d0WdJx9nw,,,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7) (override)"
-Imagine,VID-002941,Ray Christian,2017,0,1280 still (YouTube),y:GQiUrNXni6Y,,,"auto-pick by magnitude, unique on the Watch home (Zale Dec 7 round 7)"
+Imagine,VID-004954,Tod Kelly,2017,0,picked by eye,y:GQiUrNXni6Y,,,Zale picked by eye (round 9); picture from watch_picture_overrides.csv

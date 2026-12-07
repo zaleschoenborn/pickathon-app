@@ -54,6 +54,9 @@ def picture(e):
     if im.startswith('http'):
         return fetch(im),'1280 still (Vimeo)',pr.get('video_still_crop_tall','')
     path=REPO+im if im.startswith('tools/') else REPO+'tools/lineup_2027_r1/img/'+im
+    if 'stills/' in im:
+        i=Image.open(path).convert('RGB') if os.path.exists(path) else None
+        return i,'1280 still (Vimeo, stored)',pr.get('video_still_crop_tall','')
     i=Image.open(path).convert('RGB') if os.path.exists(path) else None
     src='hand-picked photo'
     if 'posters/' in im: return i,'set photo',pr.get('set_photo_crop_tall') or pr.get('set_photo_crop','')
@@ -99,9 +102,9 @@ def stage_pic(e,sn):
         p=REPO+'tools/lineup_2027_r1/img/'+SPK[k][0]
         if os.path.exists(p): return Image.open(p).convert('RGB'),'stage-checked pick','50,40','tools/lineup_2027_r1/img/'+SPK[k][0]
     return None,'','',''
-RANK={'set photo (this stage)':0,'stage-checked pick':0,'set photo':0,'hand-picked photo':1,'1280 still (YouTube)':2,'1280 still (Vimeo)':2,'480 still (YouTube)':3}
+RANK={'1280 still (Vimeo, stored)':2,'set photo (this stage)':0,'stage-checked pick':0,'set photo':0,'hand-picked photo':1,'1280 still (YouTube)':2,'1280 still (Vimeo)':2,'480 still (YouTube)':3}
 shows=[s for s in ST['raw shows'] if s!='_']
-OVR={'Spoken':'VID-003058','My Pickathon':None}   # Zale Dec 7 round 7: Gendron the reader; My Pickathon keeps its orchard photo
+OVR={'Spoken':'VID-003058','My Pickathon':None,'KEXP at Pickathon':'VID-000743','Old Growth Sessions':'VID-003883','Imagine':'VID-004954'}   # round 9 by-eye picks too   # Zale Dec 7 round 7: Gendron the reader; My Pickathon keeps its orchard photo
 SNAMES={s['t']:s['k'] for s in D['sh']}
 rows=[]
 for sn in shows:

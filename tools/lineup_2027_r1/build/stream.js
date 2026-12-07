@@ -69,7 +69,7 @@ function startPv(box) {
   if (NOPV || !box || !box.isConnected) return;
   if (NOW && NOW !== box) stopPv(NOW);
   var v = ensureVid(box);
-  if (!v.getAttribute('src')) v.src = PVD + box.getAttribute('data-pv') + '.mp4';
+  if (!v.getAttribute('src')) { var k = box.getAttribute('data-pv'); v.src = (k.indexOf('hero_') === 0 ? 'tools/lineup_2027_r1/previews/' + k : PVD + k) + '.mp4'; }   /* hero_<VID>: the graded hero clips (Dec 7 round 9) */
   v.muted = true; NOW = box; box.classList.add('is-pv');
   try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
 }

@@ -44,7 +44,7 @@ TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestr
             'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
-HERO_CLIP_OK = set()
+HERO_CLIP_OK = {'VID-001833', 'VID-002596', 'VID-001103', 'VID-002592'}  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
 # Hero card lines that replace the Archive line (Zale Dec 7 01:07, interim until Copy Review row -154). One place, easy to swap.
@@ -219,8 +219,28 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             try: return imgfn(path, w) or ''
             except Exception: return ''
         return path if os.path.exists(PREPO + path) or path.startswith(('i/', 'ext/')) else ''
+    # Watch picture picks (Zale by eye, round 9; stream/watch_picture_overrides.csv, also in Dropbox for Video Catalog to merge into the Ledger)
+    WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
+    # Video Catalog's stored Vimeo stills (video_still_file, 1280x720): web copies in tools/lineup_2027_r1/stills/, only the ones Watch uses,
+    # from the staged pack (PK_STILLS_IN) when the repo does not have them yet; used instead of i.vimeocdn.com
+    SDIR = 'tools/lineup_2027_r1/stills/'
+    SIN = os.environ.get('PK_STILLS_IN', '/tmp/sbw/stills/stills/')
+    def stillfile(r):
+        f = (r.get('video_still_file') or '').split('/')[-1]
+        if not f: return ''
+        if not os.path.exists(PREPO + SDIR + f):
+            if not os.path.exists(SIN + f) or not os.path.getsize(SIN + f): return ''
+            from PIL import Image as _I
+            os.makedirs(PREPO + SDIR, exist_ok=True); _im = _I.open(SIN + f).convert('RGB')
+            if _im.width > 960: _im = _im.resize((960, round(_im.height * 960 / _im.width)), _I.LANCZOS)
+            _im.save(PREPO + SDIR + f, quality=80, optimize=True, progressive=True)
+        USED_ST.add(f); return SDIR + f
+    USED_ST = set()
     def poster(vid, session, w=640):
         """(im, wide crop, tall crop, level) from the poster file for this vid or its same_as twins; level 0 = no row"""
+        if vid in WOVR:
+            o_ = WOVR[vid]; f_ = local(o_['file'], w)
+            if f_: return f_, o_['pos_wide'] or '50% 50%', o_['pos_tall'] or o_['pos_wide'] or '50% 50%', 1
         rows_ = [POST[v] for v in [vid] + TWINS.get(vid, []) if v in POST]
         if not rows_: return '', '', '', 0
         # video_catalog-69/-72 (Dec 7): poster_pick = set_photo | video_still | none yet. A set photo only where it was checked to be
@@ -235,7 +255,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             vs = r['video_still'] or ''
             m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', vs)
             if m: return 'y:' + m.group(1), '50% 50%', crop(r['video_still_crop_tall']), 3
-            if vs.startswith('http'): return vs, '50% 50%', crop(r['video_still_crop_tall']), 3
+            if vs.startswith('http'):
+                sf = stillfile(r)
+                if sf: return local(sf, w) or vs, '50% 50%', crop(r['video_still_crop_tall']), 3
+                return vs, '50% 50%', crop(r['video_still_crop_tall']), 3
         return '', '', '', 4
     TWINS = defaultdict(list)
     for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
@@ -330,7 +353,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             v0 = visit.get((slug, r['year'])) if slug and not sess and show not in NONMUSIC else None
             pim, pw, ptl, lev = poster(r['vid'], sess)
             tu = r['thumb_url'] or vthumb.get(u, '')
-            if v0 and v0[1]:
+            if r['vid'] in WOVR and lev == 1:
+                im, po, b, lev = pim, pw, 'b', 'picked by eye'
+            elif v0 and v0[1]:
                 im, po, b, lev = v0[1].split('/')[-1], v0[2], 'b', 'hand-picked'
             elif lev in (1, 3):
                 im, po, b = pim, pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
@@ -384,6 +409,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         # tile picture
         im = po = ''
         cv = COVERS.get(sn)
+        if cv and cv['vid'] in WOVR:   # a cover whose video has a by-eye pick uses it
+            cv = dict(cv); o_ = WOVR[cv['vid']]; cv.update({'img': o_['file'], 'crop_tall': o_['pos_tall'], 'crop_wide': o_['pos_wide'], 'source': 'picked by eye'})
         if cv:   # stream/show_covers.csv (Zale Dec 7 round 7): highest-magnitude act with a strong picture, unique on the Watch home; stages: a photo taken at that stage
             pth = cv['img']
             if pth.startswith(('y:', 'http')): im = o['hi'] = pth
@@ -572,6 +599,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                         if e[9] == r['show'] and e[3] == r['year'] and fold(e[1]) == fold(pr[0]) and (not pr[1] or fold(e[2])[:8] == fold(pr[1])[:8]) and j not in PE: i = j; break
             if i is None: st['row preview with no episode shown: %s %s %s' % (v, r['subject'], r['show'])] += 1; continue
             PE[i] = v; npv += 1
+    # the graded hero clips (Video Catalog, round 9): hero_<VID>.mp4; a hero plays one only when Zale has passed it (HERO_CLIP_OK)
+    for h in heroes:
+        hv = h.get('vid', '')
+        if hv in HERO_CLIP_OK and os.path.exists(PVD + 'hero_%s.mp4' % hv): h['pv'] = 'hero_' + hv; npv += 1
+        elif hv in HERO_CLIP_OK: st['approved hero clip missing on disk ' + hv] += 1
+        elif h.get('pv', '').startswith('VID') and hv not in HERO_CLIP_OK: h.pop('pv', None)
     st['previews wired'] = npv
     for h in heroes:
         hv = h.get('vid', '')
@@ -593,7 +626,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if 'pv' in o: o['pv']['u'] = short(o['pv']['u'])
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
-    stats = {'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
+    stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART)}
     return data, stats
 
