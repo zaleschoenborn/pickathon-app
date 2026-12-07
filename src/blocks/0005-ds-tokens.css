@@ -54,6 +54,14 @@
   --ds-btn-h-compact: 44px;
   --ds-border: 2px;
 
+  /* stacking order, top to bottom (Zale, Dec 6 23:59; design_studio-136): popups and the video player, sheets, the mini player, the cookie banner, the install banner, header and bottom bar */
+  --ds-z-bars: 100;            /* header and phone bottom bar */
+  --ds-z-install: 200;         /* app/install strip */
+  --ds-z-cookie: 300;          /* cookie choices banner */
+  --ds-z-mini: 400;            /* mini player */
+  --ds-z-sheet: 500;           /* bottom sheets, More, filter and ticket sheets, and their dimmer */
+  --ds-z-popup: 600;           /* popups, the full video player, and their dimmer */
+
   /* motion: none that moves on its own; only state changes */
   --ds-ease: 150ms ease-out;
 }
