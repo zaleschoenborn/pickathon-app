@@ -52,7 +52,8 @@ function styled(ai) { return !STY || (ai >= 0 && AR[ai][8].indexOf(STY) >= 0); }
    (preload none, src set on first play). No clips with reduced motion or Save-Data: posters only. */
 var PVD = 'tools/lineup_2027_r1/previews/preview_';
 var NOPV = (function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData); } catch (x) { return false; } })();
-var HOVER = (function () { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (x) { return false; } })();
+var HOVER0 = (function () { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (x) { return false; } })();
+var HOVER = HOVER0, TILEPV = HOVER0 && !NOPV;   /* tile previews only with a hover pointer */
 var NOW = null, HOV = null, hT = null, focT = null;
 function ensureVid(box) {
   var m = box.classList.contains('sx-media') ? box : box.querySelector('.sx-media'), v = m.querySelector('video.sx-pv');
@@ -86,24 +87,9 @@ function watchHero() { var h = heroBox(); if (h && IO && !NOPV) { ensureVid(h); 
 function centered(b) { var r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight;
   if (b.classList.contains('sx-erw')) return Math.abs(r.top + r.height / 2 - H / 2) < H * .3 && r.bottom > 60;
   return Math.abs(r.left + r.width / 2 - W / 2) < r.width * .6 && r.bottom > 60 && r.top < H - 40; }
-function pickFocus() {
-  if (HOVER || NOPV) return;
-  var h = heroBox(); if (h && h._vis) { resumeHero(); return; }
-  if (VIEW === 'show') {   /* the episode whose picture sits nearest the middle of the screen */
-    var bst = null, bdd = 1e9, H0 = innerHeight;
-    $$('.sx-view .sx-erw.sx-pvbox').forEach(function (b) { var r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - H0 / 2); if (r.bottom > 60 && d < H0 * .3 && d < bdd) { bdd = d; bst = b; } });
-    if (bst) { if (NOW !== bst) startPv(bst); } else if (NOW && NOW.classList.contains('sx-tile')) stopPv(NOW);
-    return;
-  }
-  if (VIEW) return;
-  var best = null, bd = 1e9, W = innerWidth, H = innerHeight;
-  $$('.sx-home .sx-tile.sx-pvbox').forEach(function (b) {
-    var r = b.getBoundingClientRect(); if (r.bottom < 60 || r.top > H - 40 || r.width === 0) return;
-    var dx = Math.abs(r.left + r.width / 2 - W / 2); if (dx > r.width * .6) return;
-    var d = dx + Math.abs(r.top + r.height / 2 - H / 2); if (d < bd) { bd = d; best = b; }
-  });
-  if (best) { if (NOW !== best) startPv(best); } else if (NOW && NOW.classList.contains('sx-tile')) stopPv(NOW);
-}
+/* Zale Dec 7 (streaming-service standard): on phones and touch screens only the hero may play (an approved clip);
+   tiles never preview there. With a hover pointer a tile previews after the pointer rests on it about 0.8 s. */
+function pickFocus() { if (NOPV) return; resumeHero(); }
 function onScroll() {
   if (NOPV) return;
   if (NOW && NOW.classList.contains('sx-tile') && !HOVER && !centered(NOW)) { stopPv(NOW); }
@@ -141,12 +127,13 @@ function sndBtn(kind, i, label) { return '<button type="button" class="sx-snd" d
 /* a show tile: the photo; a show with a clip previews it silently when it is in focus (phone) or under the pointer (desktop) */
 function tileWrap(cls, i, inner, under) {
   var s = SH[i];
-  return '<div class="' + cls + ' sx-tile' + (s.pv ? ' sx-pvbox' : '') + '"' + (s.pv ? ' data-pv="' + s.pv.v + '"' : '') + ' data-show="' + i + '"><button type="button" class="sx-tb" aria-label="' + esc(s.t) + '">' + inner + '</button>'
-    + (s.pv ? sndBtn('sh', i, s.pv.c) : '') + (under ? '<span class="sx-show-u">' + esc(under) + '</span>' : '') + '</div>';
+  var tp = s.pv && TILEPV;
+  return '<div class="' + cls + ' sx-tile' + (tp ? ' sx-pvbox' : '') + '"' + (tp ? ' data-pv="' + s.pv.v + '"' : '') + ' data-show="' + i + '"><button type="button" class="sx-tb" aria-label="' + esc(s.t) + '">' + inner + '</button>'
+    + (tp ? sndBtn('sh', i, s.pv.c) : '') + (under ? '<span class="sx-show-u">' + esc(under) + '</span>' : '') + '</div>';
 }
 function showTile(i, sub, under) {
   var s = SH[i];
-  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t"><span class="sx-d sx-show-n">' + esc(s.t) + '</span>' + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', under ? sub : '');
+  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t"><span class="sx-d sx-show-n">' + esc(s.t) + '</span>' + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv && TILEPV ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', under ? sub : '');
 }
 function rowHead(t, sub, right) { return '<div class="sx-rh"><div><h2 class="sx-d sx-h2">' + esc(t) + '</h2>' + (sub ? '<p class="sx-sub">' + esc(sub) + '</p>' : '') + '</div>' + (right || '') + '</div>'; }
 function rail(items) { return '<div class="sx-rail">' + items.join('') + '</div>'; }
@@ -163,7 +150,7 @@ function hHome() {
   var ses = idx('ses'), org = idx('orig'), stg = idx('stage'), mor = idx('more'), gl = list(D.gr);
   return hHero() + hChannels()
     + '<section class="sx-sec">' + rowHead('Sessions', 'Small filmings around the farm.', D.sty.length ? '<button type="button" class="sx-btn sx-sty-b" aria-haspopup="dialog">' + ICON.filt + '<span>Styles</span></button>' : '') + rail(ses.map(function (i) { return showTile(i, seasonsTxt(SH[i])); })) + '</section>'
-    + '<section class="sx-sec">' + rowHead('Pickathon originals') + rail(org.map(function (i) { var s = SH[i]; return tileWrap('sx-og', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-og-n">' + esc(s.t) + '</span>' + (s.pv ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', s.sub); })) + '</section>'
+    + '<section class="sx-sec">' + rowHead('Pickathon originals') + rail(org.map(function (i) { var s = SH[i]; return tileWrap('sx-og', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-og-n">' + esc(s.t) + '</span>' + (s.pv && TILEPV ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', s.sub); })) + '</section>'
     + (D.gr.length ? '<section class="sx-sec">' + rowHead('Before the Grammy', 'They played the farm. Then they won a Grammy.') + rail(D.gr.map(function (i, p) { return epCard(i, gl, p); })) + '</section>' : '')
     + '<section class="sx-sec">' + rowHead('Stages') + rail(stg.map(function (i) { return showTile(i, seasonsTxt(SH[i])); })) + '</section>'
     + '<section class="sx-sec">' + rowHead('More from the farm') + rail(mor.map(function (i) { return showTile(i, SH[i].sub, true); })) + '</section>'
@@ -193,7 +180,7 @@ function kicker(s) { var n = seasonsTxt(s); return s.k === 'ses' ? 'Session · '
 function backBar(lab) { return '<div class="sx-bk"><button type="button" class="sx-btn sx-back" aria-label="Back to ' + esc(lab) + '">' + ICON.back + '<span>' + esc(lab) + '</span></button></div>'; }
 function vShow(sh, y) {
   var s = SH[sh], ys = years(sh); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CUR = { sh: sh, y: y };
-  var pv = s.pv && !NOPV;
+  var pv = s.pv && s.hpv && !NOPV;   /* the show-page hero plays only an approved clip (SHOW_CLIP_OK) */
   return backBar('Home') + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.pv.v + '"' : '') + '>' + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : pv ? pic(PVD + s.pv.v + '.jpg', '50% 50%', false) : '') + (pv ? sndBtn('sh', sh, s.pv.c) : '') + '<span class="sx-shade"></span><div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + esc(s.t) + '</h1></div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
@@ -208,7 +195,7 @@ function drawSeason() {
   var disc = dix.length ? '<button type="button" class="sx-btn sx-qd" data-li="' + list(dix) + '" data-p="0" data-lab="Discoveries · ' + yl(y) + '">' + ICON.play + '<span>Play ' + plural(dix.length, 'Discover' + (dix.length === 1 ? 'y' : 'ie')).replace('Discoverys', 'Discoveries') + ' · ' + yl(y) + '</span></button>' : '';
   box.innerHTML = hook + disc + '<ol class="sx-eps">' + ix.map(function (i, p) {
     var e = E[i];
-    var pv = (D.pe || {})[i] && !NOPV;
+    var pv = (D.pe || {})[i] && TILEPV;
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e)) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
@@ -325,7 +312,7 @@ el.addEventListener('click', function (e) {
 docOn('keydown', function (e) { if (e.key === 'Escape' && $('.sx-sheet')) closeStyles(); });
 el.addEventListener('scroll', onScroll, true); docOn('scroll', onScroll, true);
 el.addEventListener('timeupdate', function (e) { var v = e.target; if (!v.classList || !v.classList.contains('sx-pv') || !v.duration) return; var g = v.parentNode.querySelector('.sx-pg i'); if (g) g.style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; }, true);
-el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var b = e.target.closest && e.target.closest('.sx-tile.sx-pvbox'); if (!b || b === HOV) return; HOV = b; clearTimeout(hT); hT = setTimeout(function () { if (HOV === b) startPv(b); }, 250); });
+el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var b = e.target.closest && e.target.closest('.sx-tile.sx-pvbox'); if (!b || b === HOV) return; HOV = b; clearTimeout(hT); hT = setTimeout(function () { if (HOV === b) startPv(b); }, 800); });
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */

@@ -45,6 +45,7 @@ TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestr
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
 HERO_CLIP_OK = set()
+SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: their full-size YouTube still has black side bars, so the hero zooms them away  # hero preview clips that passed the eye check (see the hero wiring below)
 # Hero card lines that replace the Archive line (Zale Dec 7 01:07, interim until Copy Review row -154). One place, easy to swap.
 HERO_LINES = {'geese|2024': 'Brooklyn clubs in 2024. Then two nights headlining Forest Hills Stadium and a Best New Artist Grammy nomination.'}
@@ -201,7 +202,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         f = MAN.get(dp)
         if not f: return ''
         if not os.path.exists(PREPO + PDIR + f):
-            if not os.path.exists(PIN + f): return ''
+            if not os.path.exists(PIN + f) or os.path.getsize(PIN + f) == 0: return ''   # an empty export (one, Dec 7) is skipped
             import shutil; os.makedirs(PREPO + PDIR, exist_ok=True); shutil.copy(PIN + f, PREPO + PDIR + f)
         USED.add(f); return PDIR + f
     POST = {r['vid']: r for r in _pst}
@@ -374,6 +375,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if r['slot'].startswith('show'): _pvshow[(r['show'] or r['slot'].split(':', 1)[-1]).strip()] = r['vid']
     SH = []
     tlev = Counter()
+    COVERS = {r['show']: r for r in csv.DictReader(open(IN + 'show_covers.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'show_covers.csv') else {}
     for sn, kind in shows.items():
         E = [e for e in eps if e[9] == sn]
         yrs = sorted({e[3] for e in E}, reverse=True)
@@ -381,7 +383,15 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if kind == 'none': SH.append(o); continue
         # tile picture
         im = po = ''
-        if sn in SESS:   # the best poster of the newest season: first episode with a set photo, else first with a video still (Zale Dec 7 07:02)
+        cv = COVERS.get(sn)
+        if cv:   # stream/show_covers.csv (Zale Dec 7 round 7): highest-magnitude act with a strong picture, unique on the Watch home; stages: a photo taken at that stage
+            pth = cv['img']
+            if pth.startswith(('y:', 'http')): im = o['hi'] = pth
+            else: im, o['hi'] = local(pth, 640), local(pth, 1200)
+            po, o['ph'], o['pe'] = crop(cv['crop_tall'], '50% 40%'), crop(cv['crop_wide'], '50% 40%'), cv['vid']
+            tlev[(kind + ' tile', 'cover file: ' + cv['source'])] += 1
+        if cv and im: pass
+        elif sn in SESS:   # the best poster of the newest season: first episode with a set photo, else first with a video still (Zale Dec 7 07:02)
             for want in (1, 3):
                 for e in sorted([e for e in E if e[3] == yrs[0]], key=lambda e: e[10]) + sorted([e for e in E if e[3] != yrs[0]], key=lambda e: (-int(e[3]), e[10])):
                     if avoid(e[11]): continue
@@ -549,6 +559,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                     nm0 = sn in NONMUSIC
                     a0 = (nonmusic_lines(src, sn, known) or (n0, ''))[0] if nm0 else n0
                     sg = '' if nm0 else music_song(src, n0)
+                    if v in SHOW_CLIP_OK: o['hpv'] = 1
                     o['pv'] = {'v': v, 'u': src['video_url'], 'c': ' \u00b7 '.join(x for x in (a0 if a0 not in (sn,) else '', sg, 'Pickathon ' + src['year'], sn if nm0 else '') if x)}
                     npv += 1
         elif slot.startswith('row'):
@@ -565,6 +576,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     for h in heroes:
         hv = h.get('vid', '')
         if hv and avoid(hv): SWAPS.append(('hero ' + h['n'] + ' ' + h['y'], hv, '', 'a Home set: Zale picks the replacement from hero_candidates.jpg (kept until then)'))
+    RAW_EPS = [list(e) for e in eps] if os.environ.get('PK_STREAM_DEBUG') else []   # dev sheets (cover candidates) read the unpacked episodes
     # pack: short urls, artist index instead of slug, no repeated band name
     aix = {a[1]: i for i, a in enumerate(ART)}
     def short(u):
@@ -581,7 +593,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if 'pv' in o: o['pv']['u'] = short(o['pv']['u'])
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
-    stats = {'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
+    stats = {'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART)}
     return data, stats
 
