@@ -69,15 +69,27 @@ function pkPick(box, opt) {
     var r = sh.getBoundingClientRect();
     if (Math.abs(r.top) > 1 || Math.abs(r.height - innerHeight) > 1) { sh.style.transform = 'translate(' + (-r.left) + 'px,' + (-r.top) + 'px)'; sh.style.width = innerWidth + 'px'; sh.style.height = innerHeight + 'px'; }
   }
+  /* Stacking (design_studio-136, Site Build Dec 7): a sheet can never rise above the container that holds it, and the picker
+     sits in sticky bars (z 20), so the cookie banner (z 60) covered the sheet's last rows. While the sheet is open, every
+     ancestor that makes its own layer is lifted to the sheet layer (the section around the Lineup screens is kept out of
+     content-visibility for the same reason: block 0180, class lx-sec); closing puts each back exactly as it was. */
+  var lifted = [];
+  function lift() {
+    for (var x = sh.parentElement || (sh.getRootNode() || {}).host; x && x !== document.body; x = x.parentElement || ((x.getRootNode && x.getRootNode()) || {}).host) {
+      var cs = getComputedStyle(x);
+      if (cs.position !== 'static' && cs.zIndex !== 'auto') { lifted.push([x, 'zIndex', x.style.zIndex]); x.style.zIndex = 'var(--ds-z-sheet, 500)'; }
+    }
+  }
+  function drop() { lifted.forEach(function (a) { a[0].style[a[1]] = a[2]; }); lifted = []; }
   function open() {
     var hd = edge(6), bb = edge(innerHeight - 6);
     var top = hd && hd.top <= 2 ? hd.bottom : 0, bot = bb && bb.bottom >= innerHeight - 2 ? innerHeight - bb.top : 0;
     tlu = lu || (opt.flat ? '' : (G[0] && G[0].id) || ''); tpicks = picks.slice();
-    sh.hidden = false; btn.setAttribute('aria-expanded', 'true'); place();
+    sh.hidden = false; btn.setAttribute('aria-expanded', 'true'); drop(); lift(); place();
     pin.style.bottom = bot + 'px'; pin.style.maxHeight = (innerHeight - top - bot - 8) + 'px';
     draw(); pin.setAttribute('aria-modal', 'true'); try { var f = body.querySelector('.pk-t.on') || body.querySelector('button') || pin.querySelector('.pk-x'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
   }
-  function shut() { sh.hidden = true; btn.setAttribute('aria-expanded', 'false'); try { btn.focus({ preventScroll: true }); } catch (e) {} }
+  function shut() { sh.hidden = true; drop(); btn.setAttribute('aria-expanded', 'false'); try { btn.focus({ preventScroll: true }); } catch (e) {} }
   function commit(l, p) {
     lu = l; picks = p.slice(); word.textContent = label(lu, picks);
     box.classList.toggle('set', !!(lu && !one) || picks.length > 0); opt.apply(lu, picks); shut();
