@@ -376,3 +376,39 @@ html.t7-sh #tk7 .t7-exit{visibility:hidden}
 #tk7 [tabindex="-1"]:focus,#tk7 h1:focus,#tk7 h2:focus{outline:none!important}
 /* Dec 6 (Zale: tablet, rotation, desktop): on wide screens the Back / Next row stays in view at the bottom of the step column, like the phone bar, instead of waiting below the fold */
 @media (min-width:1000px){#tk7 .t7-mid>.t7-bar{position:sticky!important;bottom:0;z-index:5;background:linear-gradient(to bottom,rgba(43,38,40,0),#2B2628 18px)!important;padding:26px 0 16px!important;margin-top:8px!important}}
+
+/* Days, desktop (Zale, Dec 6): question left, answer right. Before a pick the right column is a same-year photo; after, the pass, Add a day, Patron and Next */
+@media(min-width:1000px){
+ #tk7 .t7-m1{display:none!important}
+ #tk7 .t7-dside{border:0;padding:0;background:none}
+ #tk7 .t7-dside .ph{aspect-ratio:4/5;max-height:430px;width:100%;background-size:cover;background-position:center;border-radius:14px}
+ #tk7 .t7-dpr{font:700 15px/1.45 'Bricolage Grotesque';margin:14px 0 6px}
+ #tk7 .t7-dside .t7-card,#tk7 .t7-dside .t7-wb{margin-top:0}
+ #tk7 .t7-dside .t7-up{width:100%}
+ #tk7 .t7-dside .t7-dnext{width:100%;margin-top:16px}
+ #tk7 .t7-side p.t7-dtot{margin:10px 0 0;text-align:center;font-size:14px!important;opacity:.8}
+}
+
+/* Choices look choosable (Zale, Dec 6 18:16): a circle for pick-one lists, a + box for add-ons; the whole row is the button */
+#tk7 .t7-pk{display:grid!important;position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:50%;border:2px solid #F2EDE3;background:transparent;color:#2B2628;font:800 14px 'Bricolage Grotesque'}
+#tk7 .t7-multi .t7-pk{border-radius:6px}#tk7 .t7-multi .t7-pk:not(.on)::before{content:'+';color:#F2EDE3;font-size:18px;line-height:1}
+#tk7 .t7-acc.on .t7-pk{background:#2B2628;border-color:#2B2628;color:#D6B54A}
+#tk7 .t7-ah{padding-left:58px!important;cursor:pointer}
+#tk7 .t7-acc .t7-mlink{margin-left:0!important;padding-left:58px!important;display:block;width:100%;text-align:left}
+#tk7 .t7-acc:not(.on):not(.sold):hover{border-color:#F2EDE3}
+#tk7 .t7-gear{border-left:3px solid #D6B54A;padding:4px 0 4px 14px;margin:14px 0 4px}#tk7 .t7-gear>b{font-size:15px}#tk7 .t7-gear p b{font-size:inherit}#tk7 .t7-gear p{margin:4px 0 0;font-size:15px}
+@media(min-width:1000px){#tk7 .t7-rail ol{grid-template-columns:repeat(6,1fr)!important}}
+
+/* The step bar stays put while you scroll, on every size (Zale, Dec 6 18:35) */
+@media(min-width:1000px){
+ #tk7:not(.t7-layer) .t7-rail{position:sticky;top:88px;z-index:6;background:#2B2628;padding:10px 0 8px;margin:-10px 0 0}
+ #tk7.t7-layer .t7-rail{position:sticky;top:64px;z-index:6;background:#2B2628;padding:10px 0 8px}
+ #tk7 .t7-rail .eb{display:none}
+ #tk7 .t7-rail li{padding-top:8px}
+ #tk7 .t7-rail .t7-rb{display:block;text-align:left;width:100%;min-height:0!important;padding:0;background:none;border:0;cursor:pointer;color:inherit}
+ #tk7 .t7-rail .t7-rb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+ #tk7 .t7-rail .t7-rb:hover small{text-decoration:underline;color:var(--g2)}
+ #tk7 .t7-side{top:170px!important}
+}
+@media(max-width:999px){#tk7 .t7-prog{position:sticky;top:0;z-index:6;background:#2B2628;padding:6px 0}}
+@media(min-width:1000px){#tk7 .t7-rail .t7-rb,#tk7 .t7-rail .t7-rb b,#tk7 .t7-rail .t7-rb small{text-transform:none!important;letter-spacing:normal!important}#tk7 .t7-rail .t7-rb small{font:400 14px 'Bricolage Grotesque'!important;color:var(--mut)}}

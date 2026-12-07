@@ -451,7 +451,7 @@
     sample: function (k) {
       if (k === 'out') { ME = null; QI = 0; OPEN = false; XF = {}; paint(); return; }
       if (k === 'gift') { location.hash = '#/mine?gift=' + pack({ f: 'Fern', to: 'Jules', em: 'jules@example.com', p: '3-Day Pass', note: 'Happy birthday. Third year in a row, and this time you’re camping with us.', k: myFive().map(slim) }); GIN.st = ''; later(); return; }
-      OPEN = false; var s = SAMPLE[k]; XF = s && s.xf ? JSON.parse(JSON.stringify(s.xf)) : {}; ME = { email: 'fern@example.com', order: s ? { num: 'PKT-1001', date: 'Nov 19', plan: s.plan, tickets: s.tickets.map(function (t, i) { return { id: 't' + i, type: t[0], holder: t[1], status: t[2], qr: t[3] ? 'sample' : null }; }) } : null };
+      OPEN = false; var s = k === 'test' && window.pkTestAcct ? window.pkTestAcct() : SAMPLE[k];   /* Test mode (design_home-123, Dec 6): passes bought in the pretend checkout */ XF = s && s.xf ? JSON.parse(JSON.stringify(s.xf)) : {}; ME = { email: 'fern@example.com', order: s ? { num: 'PKT-1001', date: 'Nov 19', plan: s.plan, tickets: s.tickets.map(function (t, i) { return { id: 't' + i, type: t[0], holder: t[1], status: t[2], qr: t[3] ? 'sample' : null }; }) } : null };
       QI = 0; paint();
     },
     signIn: function () { openSheet('email'); }, signOut: function () { openSheet('out'); }, repaint: paint,
