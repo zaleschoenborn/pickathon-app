@@ -1,0 +1,322 @@
+/* Streaming home (design/streaming-home-dec7; Zale approved the mockups Dec 7 2026). Replaces the Archive screen (#arc).
+   A series is a show, a festival year a season, a song an episode. Runs inside the Lineup shadow root: root, docOn, go.
+   Data: stream.py (short keys; see its docstring). The old Archive code (arc.js) stays in the build behind STREAM_HOME. */
+var D = __STREAM__;
+var el = root.getElementById('arc'); if (!el) return;
+var $ = function (s, p) { return (p || el).querySelector(s); }, $$ = function (s, p) { return [].slice.call((p || el).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function fold(s) { try { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); } }
+var CW = { D: 'Discovery', L: 'Legend', C: 'Deep cut' }, E = D.e, SH = D.sh, AR = D.ar;
+var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
+function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
+function iurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + '/mqdefault.jpg' : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
+function band(e) { return e[1] || (e[8] >= 0 ? AR[e[8]][0] : ''); }
+function yl(y) { return 'Pickathon ' + y; }
+function cap(e) { return [band(e), e[2], yl(e[3])].filter(Boolean).join(' · '); }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+var RING = '<span class="sx-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.2 6.6v10.8l8.6-5.4z" fill="#fff"/></svg></span>';
+var ICON = {
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  filt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  shuf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c3 0 4.5 10 8 10H21M3 17h3.5c1.4 0 2.4-2 3.3-4M17.5 4 21 7l-3.5 3M17.5 14l3.5 3-3.5 3M21 7h-6.5c-1.4 0-2.4 2-3.3 4"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+/* lists that a tap can play from: id -> [episode index, ...] */
+var LISTS = {}, LN = 0;
+function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
+function play(ix, label) {
+  var L = ix.map(function (i) { return { u: vurl(E[i][0]), c: cap(E[i]) }; });
+  if (!L.length) return;
+  if (NOW) stopPv(NOW);
+  try { if (window.__pkRadio) window.__pkRadio(L, label || ''); else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
+}
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pic(im, po, lazy, cls) {
+  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (po ? ' style="object-position:' + esc(po) + '"' : '') + (cls ? ' class="' + cls + '"' : '') + '>' : '';
+}
+/* the episode picture: photo, else a designed tile with the show's name */
+function thumb(e) {
+  var im = e[5];
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + '">' + (im ? pic(im, e[6]) : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+}
+/* a style filter (Styles sheet): channels and the style row use it */
+var STY = '';
+function styled(ai) { return !STY || (ai >= 0 && AR[ai][8].indexOf(STY) >= 0); }
+
+/* ---------------- SILENT PREVIEWS (Video Catalog clips, Dec 7) ----------------
+   One clip plays at a time, muted and looping. The home hero (and a show page's hero) plays while it is in view; a show tile plays when
+   it sits in the middle of the screen after scrolling stops (phone) or under the pointer (desktop). Nothing loads until it is needed
+   (preload none, src set on first play). No clips with reduced motion or Save-Data: posters only. */
+var PVD = 'tools/lineup_2027_r1/previews/preview_';
+var NOPV = (function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData); } catch (x) { return false; } })();
+var HOVER = (function () { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (x) { return false; } })();
+var NOW = null, HOV = null, hT = null, focT = null;
+function ensureVid(box) {
+  var m = box.classList.contains('sx-media') ? box : box.querySelector('.sx-media'), v = m.querySelector('video.sx-pv');
+  if (v) return v;
+  v = document.createElement('video'); v.className = 'sx-pv'; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true; v.setAttribute('playsinline', '');
+  v.loop = true; v.preload = 'none'; v.setAttribute('preload', 'none'); v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', ''); v.setAttribute('tabindex', '-1');
+  v.addEventListener('playing', function () { v.classList.add('on'); });
+  m.insertBefore(v, m.querySelector('.sx-shade') || null);
+  return v;
+}
+function startPv(box) {
+  if (NOPV || !box || !box.isConnected) return;
+  if (NOW && NOW !== box) stopPv(NOW);
+  var v = ensureVid(box);
+  if (!v.getAttribute('src')) v.src = PVD + box.getAttribute('data-pv') + '.mp4';
+  v.muted = true; NOW = box; box.classList.add('is-pv');
+  try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
+}
+function stopPv(box) {
+  if (!box) return; var v = box.querySelector('video.sx-pv');
+  if (v) { try { v.pause(); } catch (x) {} if (box.classList.contains('sx-tile')) v.classList.remove('on'); }
+  box.classList.remove('is-pv'); if (NOW === box) NOW = null;
+}
+function heroBox() { return VIEW === 'show' ? $('.sx-view .sx-sh-hero.sx-pvbox') : VIEW ? null : $('.sx-home .sx-hero.sx-pvbox'); }
+function resumeHero() { var h = heroBox(); if (h && h._vis && (!NOW || NOW === h)) startPv(h); }
+var IO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+  es.forEach(function (en) { var b = en.target; b._vis = en.isIntersecting && en.intersectionRatio >= .5; if (b._vis) { if (b === heroBox() && (!NOW || NOW === b)) startPv(b); } else if (NOW === b) stopPv(b); });
+}, { threshold: [0, .5, 1] }) : null;
+function watchHero() { var h = heroBox(); if (h && IO && !NOPV) { ensureVid(h); setTimeout(function () { if (h.isConnected) IO.observe(h); }, 350); } }   /* a moment's wait: a screen drawn twice on arrival loads one clip, not two */
+function centered(b) { var r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  if (b.classList.contains('sx-erw')) return Math.abs(r.top + r.height / 2 - H / 2) < H * .3 && r.bottom > 60;
+  return Math.abs(r.left + r.width / 2 - W / 2) < r.width * .6 && r.bottom > 60 && r.top < H - 40; }
+function pickFocus() {
+  if (HOVER || NOPV) return;
+  var h = heroBox(); if (h && h._vis) { resumeHero(); return; }
+  if (VIEW === 'show') {   /* the episode whose picture sits nearest the middle of the screen */
+    var bst = null, bdd = 1e9, H0 = innerHeight;
+    $$('.sx-view .sx-erw.sx-pvbox').forEach(function (b) { var r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - H0 / 2); if (r.bottom > 60 && d < H0 * .3 && d < bdd) { bdd = d; bst = b; } });
+    if (bst) { if (NOW !== bst) startPv(bst); } else if (NOW && NOW.classList.contains('sx-tile')) stopPv(NOW);
+    return;
+  }
+  if (VIEW) return;
+  var best = null, bd = 1e9, W = innerWidth, H = innerHeight;
+  $$('.sx-home .sx-tile.sx-pvbox').forEach(function (b) {
+    var r = b.getBoundingClientRect(); if (r.bottom < 60 || r.top > H - 40 || r.width === 0) return;
+    var dx = Math.abs(r.left + r.width / 2 - W / 2); if (dx > r.width * .6) return;
+    var d = dx + Math.abs(r.top + r.height / 2 - H / 2); if (d < bd) { bd = d; best = b; }
+  });
+  if (best) { if (NOW !== best) startPv(best); } else if (NOW && NOW.classList.contains('sx-tile')) stopPv(NOW);
+}
+function onScroll() {
+  if (NOPV) return;
+  if (NOW && NOW.classList.contains('sx-tile') && !HOVER && !centered(NOW)) { stopPv(NOW); }
+  clearTimeout(focT); focT = setTimeout(pickFocus, 600);
+}
+
+/* ---------------- HOME ---------------- */
+/* one hero per visit, in turn (Geese and Big Thief first); a redraw in the same visit keeps it */
+var HERO = (function () {
+  if (window.__sxHero != null && D.h[window.__sxHero]) return D.h[window.__sxHero];
+  var i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % D.h.length; localStorage.setItem('pk-sx-hero', i); } catch (x) { i = 0; }
+  window.__sxHero = i; return D.h[i] || D.h[0];
+})();
+function hHero() {
+  var h = HERO; if (!h) return '';
+  var pv = h.pv && !NOPV;
+  return '<section class="sx-hero' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + h.pv + '"' : '') + '><button type="button" class="sx-hero-b sx-media" data-hero aria-label="Play ' + esc(h.n + (h.s ? ', ' + h.s : '') + ', ' + yl(h.y)) + '">' + (h.st ? '<picture class="sx-still" style="--pw:' + h.st.wp + ';--pb:' + h.st.bp + ';--pt:' + h.st.tp + '"><source media="(max-width: 699px)" srcset="' + iurl(h.st.t) + '"><img fetchpriority="high" alt="" src="' + iurl(h.st.w) + '"></picture>' : pv ? pic(PVD + h.pv + '.jpg', '50% 50%', false) : pic(h.im, h.po, false)) + '<span class="sx-shade"></span>' + RING + '</button>' + (pv ? sndBtn('hero', 0, h.n) : '')
+    + '<div class="sx-hero-t"><p class="sx-kick">' + esc(h.p) + ' · ' + yl(h.y) + '</p><h2 class="sx-d sx-hero-n">' + esc(h.n) + '</h2>'
+    + '<p class="sx-hero-s">' + (h.s ? '<b>' + esc(h.s) + '</b>' : '') + (h.k ? (h.s ? ' · ' : '') + '<span>' + esc(h.k) + '</span>' : '') + '</p>'
+    + (h.l ? '<p class="sx-hero-l">' + esc(h.l) + '</p>' : '') + '</div></section>';
+}
+function hChannels() {
+  return '<section class="sx-sec sx-wait"><h2 class="sx-d sx-h1">Wait, they all played here?</h2><p class="sx-lede">' + esc(D.w.join(', ')) + '. All of them played the farm first.</p>'
+    + '<div class="sx-chs">' + D.ch.map(function (c) {
+      return '<button type="button" class="sx-ch" data-ch="' + c.id + '" aria-label="Play ' + esc(c.t) + ': ' + esc(c.sub) + '"><span class="sx-ph">' + pic(c.im, c.po) + RING + '</span><span class="sx-ch-t"><span class="sx-d sx-ch-n">' + esc(c.t) + '</span><span class="sx-ch-s">' + esc(c.sub) + '</span></span></button>';
+    }).join('') + '</div><div class="sx-styrow"></div></section>';
+}
+var SND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+function sndBtn(kind, i, label) { return '<button type="button" class="sx-snd" data-snd="' + kind + '" data-i="' + i + '" aria-label="Play with sound: ' + esc(label) + '">' + SND + '</button>'; }
+/* a show tile: the photo; a show with a clip previews it silently when it is in focus (phone) or under the pointer (desktop) */
+function tileWrap(cls, i, inner, under) {
+  var s = SH[i];
+  return '<div class="' + cls + ' sx-tile' + (s.pv ? ' sx-pvbox' : '') + '"' + (s.pv ? ' data-pv="' + s.pv.v + '"' : '') + ' data-show="' + i + '"><button type="button" class="sx-tb" aria-label="' + esc(s.t) + '">' + inner + '</button>'
+    + (s.pv ? sndBtn('sh', i, s.pv.c) : '') + (under ? '<span class="sx-show-u">' + esc(under) + '</span>' : '') + '</div>';
+}
+function showTile(i, sub, under) {
+  var s = SH[i];
+  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t"><span class="sx-d sx-show-n">' + esc(s.t) + '</span>' + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', under ? sub : '');
+}
+function rowHead(t, sub, right) { return '<div class="sx-rh"><div><h2 class="sx-d sx-h2">' + esc(t) + '</h2>' + (sub ? '<p class="sx-sub">' + esc(sub) + '</p>' : '') + '</div>' + (right || '') + '</div>'; }
+function rail(items) { return '<div class="sx-rail">' + items.join('') + '</div>'; }
+function idx(kind) { var o = []; SH.forEach(function (s, i) { if (s.k === kind) o.push(i); }); return o; }
+function seasonsTxt(s) { return plural(s.n, 'season'); }
+/* a landscape episode card: class word, band big, song small, place and year */
+function epCard(i, lid, p) {
+  var e = E[i], nm = NONMUSIC(e[7]);
+  return '<button type="button" class="sx-ec" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e)
+    + '<span class="sx-ec-t">' + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-ec-a">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-ec-s">' + esc(e[2]) + '</span>' : '')
+    + '<span class="sx-ec-m">' + esc((SH[e[7]].k === 'none' ? '' : SH[e[7]].t + ' · ') + yl(e[3])) + '</span></span></button>';
+}
+function hHome() {
+  var ses = idx('ses'), org = idx('orig'), stg = idx('stage'), mor = idx('more'), gl = list(D.gr);
+  return hHero() + hChannels()
+    + '<section class="sx-sec">' + rowHead('Sessions', 'Small filmings around the farm.', D.sty.length ? '<button type="button" class="sx-btn sx-sty-b" aria-haspopup="dialog">' + ICON.filt + '<span>Styles</span></button>' : '') + rail(ses.map(function (i) { return showTile(i, seasonsTxt(SH[i])); })) + '</section>'
+    + '<section class="sx-sec">' + rowHead('Pickathon originals') + rail(org.map(function (i) { var s = SH[i]; return tileWrap('sx-og', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-og-n">' + esc(s.t) + '</span>' + (s.pv ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', s.sub); })) + '</section>'
+    + (D.gr.length ? '<section class="sx-sec">' + rowHead('Before the Grammy', 'They played the farm. Then they won a Grammy.') + rail(D.gr.map(function (i, p) { return epCard(i, gl, p); })) + '</section>' : '')
+    + '<section class="sx-sec">' + rowHead('Stages') + rail(stg.map(function (i) { return showTile(i, seasonsTxt(SH[i])); })) + '</section>'
+    + '<section class="sx-sec">' + rowHead('More from the farm') + rail(mor.map(function (i) { return showTile(i, SH[i].sub, true); })) + '</section>'
+    + '<div class="sx-end"></div>';
+}
+function channelList(id) {
+  var code = id === 'disc' ? 'D' : id === 'leg' ? 'L' : 'C', by = {};
+  E.forEach(function (e, i) { if (e[4] === code && !NONMUSIC(e[7]) && styled(e[8])) (by[e[8] >= 0 ? e[8] : 'x' + i] = by[e[8] >= 0 ? e[8] : 'x' + i] || []).push(i); });
+  return shuffle(Object.keys(by).map(function (k) { var L = by[k]; return L[Math.floor(Math.random() * L.length)]; })).slice(0, 60);   /* one song per act, mixed shows and years */
+}
+function styleRow() {
+  var box = $('.sx-styrow'); if (!box) return;
+  if (!STY) { box.innerHTML = ''; return; }
+  var by = {};
+  E.forEach(function (e, i) { if (e[8] >= 0 && !NONMUSIC(e[7]) && e[5] && styled(e[8]) && !by[e[8]]) by[e[8]] = i; });
+  var ix = shuffle(Object.keys(by).map(function (k) { return by[k]; })).slice(0, 24), lid = list(ix);
+  box.innerHTML = '<div class="sx-rh sx-rh-in"><div><h2 class="sx-d sx-h2">' + esc(STY) + '</h2><p class="sx-sub">The channels above play only ' + esc(STY.toLowerCase()) + ' now.</p></div><button type="button" class="sx-btn sx-sty-x">Show all styles</button></div>'
+    + rail(ix.map(function (i, p) { return epCard(i, lid, p); }));
+}
+
+/* ---------------- SHOW PAGE ---------------- */
+var CUR = null;   /* {sh, y} */
+function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); }); return o; }
+function years(sh) { var s = {}; E.forEach(function (e) { if (e[7] === sh) s[e[3]] = 1; }); return Object.keys(s).sort().reverse(); }
+function kicker(s) { var n = seasonsTxt(s); return s.own ? 'Pickathon original · ' + n : s.k === 'stage' ? 'Stage · ' + n : 'Session · ' + n; }
+function backBar(lab) { return '<div class="sx-bk"><button type="button" class="sx-btn sx-back" aria-label="Back to ' + esc(lab) + '">' + ICON.back + '<span>' + esc(lab) + '</span></button></div>'; }
+function vShow(sh, y) {
+  var s = SH[sh], ys = years(sh); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CUR = { sh: sh, y: y };
+  var pv = s.pv && !NOPV;
+  return backBar('Home') + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.pv.v + '"' : '') + '>' + (pv ? pic(PVD + s.pv.v + '.jpg', '50% 50%', false) : s.im ? pic(s.hi || s.im, s.po, false) : '') + (pv ? sndBtn('sh', sh, s.pv.c) : '') + '<span class="sx-shade"></span><div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + esc(s.t) + '</h1></div></section>'
+    + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
+    + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
+    + '<div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div>'
+    + '<div class="sx-season"></div></div>';
+}
+function drawSeason() {
+  var sh = CUR.sh, y = CUR.y, s = SH[sh], ix = showEps(sh, y), lid = list(ix), nm = NONMUSIC(sh), box = $('.sx-season');
+  $$('.sx-chip').forEach(function (b) { var on = b.getAttribute('data-y') === y; b.setAttribute('aria-selected', on); b.textContent = on ? yl(b.getAttribute('data-y')) : b.getAttribute('data-y'); });
+  var sea = (s.sea || {})[y], dix = nm ? [] : ix.filter(function (i) { return E[i][4] === 'D'; });
+  var hook = sea ? '<div class="sx-hook"><p>' + esc(sea.h) + (sea.r ? ' <span class="sx-rest" hidden>' + esc(sea.r) + '</span>' : '') + '</p>' + (sea.r ? '<button type="button" class="sx-more" aria-expanded="false">Read more</button>' : '') + '</div>' : '';
+  var disc = dix.length ? '<button type="button" class="sx-btn sx-qd" data-li="' + list(dix) + '" data-p="0" data-lab="Discoveries · ' + yl(y) + '">' + ICON.play + '<span>Play ' + plural(dix.length, 'Discover' + (dix.length === 1 ? 'y' : 'ie')).replace('Discoverys', 'Discoveries') + ' · ' + yl(y) + '</span></button>' : '';
+  box.innerHTML = hook + disc + '<ol class="sx-eps">' + ix.map(function (i, p) {
+    var e = E[i];
+    var pv = (D.pe || {})[i] && !NOPV;
+    return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e)) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
+      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
+  }).join('') + '</ol>';
+  box.setAttribute('data-n', ix.length);
+}
+
+/* ---------------- ARTIST: EVERY EPISODE ---------------- */
+function artEps(ai) { var o = []; E.forEach(function (e, i) { if (e[8] === ai && !NONMUSIC(e[7])) o.push(i); }); return o; }
+function vArtist(ai) {
+  var a = AR[ai], ix = artEps(ai), shows = {}, by = {};
+  ix.forEach(function (i) { shows[E[i][7]] = 1; (by[E[i][3]] = by[E[i][3]] || []).push(i); });
+  var ys = Object.keys(by).sort().reverse(), all = [];
+  ys.forEach(function (y) { all = all.concat(by[y]); });
+  var lid = list(all), p = 0, nsh = Object.keys(shows).filter(function (k) { return SH[k].k !== 'none'; }).length;
+  return backBar('Home') + '<section class="sx-sh-hero sx-ar-hero">' + pic(a[3], a[4], false) + '<span class="sx-shade"></span><div class="sx-sh-t">'
+    + (a[5] ? '<p class="sx-kick sx-ls">' + esc(a[5]) + ' · ' + yl(a[6]) + '</p>' : '') + '<h1 class="sx-d sx-sh-n">' + esc(a[0]) + '</h1></div></section>'
+    + '<div class="sx-body">' + (a[2] ? '<p class="sx-line">' + esc(a[2]) + '</p>' : '')
+    + (a[7] ? '<p class="sx-about"><a href="#" class="sx-link" data-act="' + ai + '">More about ' + esc(a[0]) + ICON.arrow + '</a></p>' : '')
+    + '<h2 class="sx-d sx-h2 sx-ev">Every episode</h2><p class="sx-sub">' + plural(ix.length, 'song') + (nsh ? ' in ' + plural(nsh, 'show') : '') + '</p>'
+    + ys.map(function (y) {
+      return '<h3 class="sx-yh">' + yl(y) + '</h3><ul class="sx-rows">' + by[y].map(function (i) {
+        var e = E[i], st = SH[e[7]].k === 'none' ? '' : SH[e[7]].t;
+        return '<li><button type="button" class="sx-rw" data-li="' + lid + '" data-p="' + (p++) + '" aria-label="Play ' + esc(cap(e)) + '">' + RING.replace('sx-ring', 'sx-ring sx-ring-o') + '<span class="sx-rw-t"><span class="sx-rw-a">' + esc(e[2] || (st ? 'A song from ' + st : 'A song from ' + yl(y))) + '</span>' + (st ? '<span class="sx-rw-m">' + esc(st) + '</span>' : '') + '</span></button></li>';
+      }).join('') + '</ul>';
+    }).join('') + '</div>';
+}
+
+/* ---------------- SEARCH ---------------- */
+function vSearch() { return '<div class="sx-body sx-res" aria-live="polite"></div>'; }
+function drawSearch(q) {
+  var box = $('.sx-res'); if (!box) return;
+  var f = fold(q);
+  if (!f) { box.innerHTML = '<p class="sx-sub sx-hint">Type an artist’s name. Every song we filmed of them opens in one tap.</p>'; return; }
+  var hit = [];
+  AR.forEach(function (a, i) { var n = fold(a[0]), w = (' ' + a[0].toLowerCase()).indexOf(' ' + q.toLowerCase().trim()); var at = n.indexOf(f); if (at < 0 && fold(a[0].replace(/^the\s+/i, '')).indexOf(f) < 0) return; hit.push([at === 0 ? 0 : w >= 0 ? 1 : 2, a[0].length, i]); });
+  hit.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  hit = hit.slice(0, 8);
+  if (!hit.length) { box.innerHTML = '<p class="sx-sub sx-hint">No artist by that name in the films yet.</p>'; return; }
+  var top = hit[0][2], tix = artEps(top).slice().sort(function (a, b) { return E[b][3] - E[a][3]; }), lid = list(tix);
+  function mark(n) { var k = n.toLowerCase().indexOf(q.toLowerCase().trim()); return k < 0 ? esc(n) : esc(n.slice(0, k)) + '<mark>' + esc(n.slice(k, k + q.trim().length)) + '</mark>' + esc(n.slice(k + q.trim().length)); }
+  box.innerHTML = '<h2 class="sx-lab">Artists</h2><ul class="sx-rows">' + hit.map(function (h) {
+    var a = AR[h[2]], n = artEps(h[2]), sh = {}; n.forEach(function (i) { if (SH[E[i][7]].k !== 'none') sh[E[i][7]] = 1; });
+    return '<li><button type="button" class="sx-ar" data-a="' + h[2] + '"><span class="sx-av">' + pic(a[3], a[4]) + '</span><span class="sx-ar-t"><span class="sx-ar-n">' + mark(a[0]) + '</span>'
+      + (a[5] ? '<span class="sx-ar-m">' + esc(a[5]) + ' · ' + yl(a[6]) + '</span>' : '') + '<span class="sx-ar-m">' + plural(n.length, 'episode') + (Object.keys(sh).length ? ' in ' + plural(Object.keys(sh).length, 'show') : '') + '</span></span>' + ICON.arrow + '</button></li>';
+  }).join('') + '</ul><h2 class="sx-lab">Episodes</h2><ul class="sx-rows">' + tix.slice(0, 6).map(function (i, p) {
+    var e = E[i], st = SH[e[7]].k === 'none' ? '' : SH[e[7]].t;
+    return '<li><button type="button" class="sx-rw" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + RING.replace('sx-ring', 'sx-ring sx-ring-o') + '<span class="sx-rw-t"><span class="sx-rw-a">' + esc(e[2] || band(e)) + '</span><span class="sx-rw-m">' + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';
+  }).join('') + '</ul>';
+}
+
+/* ---------------- STYLES SHEET ---------------- */
+function openStyles() {
+  var o = document.createElement('div'); o.className = 'sx-sheet'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Styles');
+  o.innerHTML = '<div class="sx-sheet-in"><div class="sx-rh sx-rh-in"><h2 class="sx-d sx-h2">Styles</h2><button type="button" class="sx-btn sx-sheet-x" aria-label="Close styles">Close</button></div><p class="sx-sub">Pick a style. The three channels play only that style, and a row of its songs opens under them.</p><div class="sx-stys">'
+    + ['All styles'].concat(D.sty).map(function (t, i) { var on = i ? STY === t : !STY; return '<button type="button" class="sx-styt" data-sty="' + (i ? esc(t) : '') + '" aria-pressed="' + on + '">' + esc(t) + '</button>'; }).join('') + '</div></div>';
+  el.appendChild(o); var f = o.querySelector('[aria-pressed=true]') || o.querySelector('.sx-styt'); try { f.focus(); } catch (x) {}
+}
+function closeStyles() { var o = $('.sx-sheet'); if (o) o.remove(); var b = $('.sx-sty-b'); if (b) try { b.focus(); } catch (x) {} }
+function setStyle(t) {
+  STY = t || ''; closeStyles(); styleRow();
+  var b = $('.sx-sty-b span'); if (b) b.textContent = STY || 'Styles';
+  if (STY) { var r = $('.sx-styrow'); if (r) r.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+}
+
+/* ---------------- frame, views, taps ---------------- */
+var _old = el.querySelector('.sx'); if (_old) _old.remove();
+el.insertAdjacentHTML('beforeend', '<div class="sx"><div class="sx-top" role="search"><label class="sx-sf">' + ICON.search + '<input type="search" placeholder="Find an artist" aria-label="Find an artist" autocomplete="off" enterkeyhint="search"></label><button type="button" class="sx-btn sx-cancel" hidden>Cancel</button></div>'
+  + '<div class="sx-home">' + hHome() + '</div><div class="sx-view" hidden></div></div>');
+var HOMEY = 0, VIEW = '';
+function scroller() { var e = root.host; while (e && e !== document.body) { var o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; e = e.parentElement; } return null; }
+function getY() { var s = scroller(); return s ? s.scrollTop : (window.pageYOffset || 0); }
+function toY(y) { try { var s = scroller(); if (s) s.scrollTop = y; else window.scrollTo(0, y); } catch (x) {} }
+function open(kind, html, after) {
+  if (!VIEW) HOMEY = getY();
+  if (NOW) stopPv(NOW);
+  VIEW = kind; var v = $('.sx-view'); v.innerHTML = html; v.hidden = false; $('.sx-home').hidden = true; el.setAttribute('data-view', kind);
+  if (after) after();
+  if (kind !== 'search') toY(0);
+  watchHero();
+}
+function home() {
+  if (NOW) stopPv(NOW);
+  var sh0 = $('.sx-view .sx-sh-hero'); if (sh0 && IO) IO.unobserve(sh0);
+  VIEW = ''; var v = $('.sx-view'); v.hidden = true; v.innerHTML = ''; $('.sx-home').hidden = false; el.removeAttribute('data-view'); CUR = null;
+  var i = $('.sx-sf input'); i.value = ''; $('.sx-cancel').hidden = true; toY(HOMEY);
+}
+var inp = $('.sx-sf input');
+inp.addEventListener('focus', function () { $('.sx-cancel').hidden = false; if (VIEW !== 'search') { open('search', vSearch()); drawSearch(inp.value); } });
+inp.addEventListener('input', function () { if (VIEW !== 'search') open('search', vSearch()); drawSearch(inp.value); });
+inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.blur(); home(); } if (e.key === 'Enter') { var b = $('.sx-res .sx-ar'); if (b) b.click(); } });
+el.addEventListener('click', function (e) {
+  var t = e.target, b;
+  if ((b = t.closest('.sx-cancel'))) { e.preventDefault(); inp.blur(); home(); return; }
+  if ((b = t.closest('.sx-back'))) { e.preventDefault(); home(); return; }
+  if ((b = t.closest('[data-snd]')) && b.getAttribute('data-snd') !== 'ep') { e.preventDefault(); e.stopPropagation(); if (NOW) stopPv(NOW);
+    var L1 = b.getAttribute('data-snd') === 'hero' ? { u: HERO.u, c: [HERO.n, HERO.s, yl(HERO.y)].filter(Boolean).join(' \u00b7 ') } : { u: vurl(SH[+b.getAttribute('data-i')].pv.u), c: SH[+b.getAttribute('data-i')].pv.c };
+    try { window.__pkRadio([L1], b.getAttribute('data-snd') === 'hero' ? '' : SH[+b.getAttribute('data-i')].t); } catch (x) {} return; }
+  if ((b = t.closest('[data-hero]'))) { e.preventDefault(); var h = HERO; if (NOW) stopPv(NOW); try { window.__pkRadio([{ u: h.u, c: [h.n, h.s, yl(h.y)].filter(Boolean).join(' · ') }], ''); } catch (x) {} return; }
+  if ((b = t.closest('[data-ch]'))) { e.preventDefault(); var id = b.getAttribute('data-ch'); play(channelList(id), (D.ch.filter(function (c) { return c.id === id; })[0] || {}).t + (STY ? ' · ' + STY : '')); return; }
+  if ((b = t.closest('[data-show]'))) { e.preventDefault(); open('show', vShow(+b.getAttribute('data-show')), drawSeason); return; }
+  if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); CUR.y = b.getAttribute('data-y'); drawSeason(); return; }
+  if ((b = t.closest('.sx-play'))) { e.preventDefault(); play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y)); return; }
+  if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
+  if ((b = t.closest('.sx-more'))) { e.preventDefault(); var r = $('.sx-rest'); if (r) { r.hidden = !r.hidden; b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? 'Read more' : 'Read less'; } return; }
+  if ((b = t.closest('[data-li]'))) { e.preventDefault(); var L = LISTS[b.getAttribute('data-li')] || [], p = +b.getAttribute('data-p') || 0;
+    play(L.slice(p), b.getAttribute('data-lab') || (CUR ? SH[CUR.sh].t + ' · ' + yl(CUR.y) : '')); return; }   /* up next: the rest of the season, row or channel */
+  if ((b = t.closest('.sx-ar[data-a]'))) { e.preventDefault(); inp.blur(); $('.sx-cancel').hidden = true; open('artist', vArtist(+b.getAttribute('data-a'))); return; }
+  if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); var a = AR[+b.getAttribute('data-act')]; try { go('act', { n: a[0], y: a[6] || '' }); } catch (x) {} return; }
+  if ((b = t.closest('.sx-sty-b'))) { e.preventDefault(); openStyles(); return; }
+  if ((b = t.closest('.sx-styt'))) { e.preventDefault(); setStyle(b.getAttribute('data-sty')); return; }
+  if ((b = t.closest('.sx-sty-x'))) { e.preventDefault(); setStyle(''); return; }
+  if ((b = t.closest('.sx-sheet-x')) || t.classList.contains('sx-sheet')) { e.preventDefault(); closeStyles(); return; }
+});
+docOn('keydown', function (e) { if (e.key === 'Escape' && $('.sx-sheet')) closeStyles(); });
+el.addEventListener('scroll', onScroll, true); docOn('scroll', onScroll, true);
+el.addEventListener('timeupdate', function (e) { var v = e.target; if (!v.classList || !v.classList.contains('sx-pv') || !v.duration) return; var g = v.parentNode.querySelector('.sx-pg i'); if (g) g.style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; }, true);
+el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var b = e.target.closest && e.target.closest('.sx-tile.sx-pvbox'); if (!b || b === HOV) return; HOV = b; clearTimeout(hT); hT = setTimeout(function () { if (HOV === b) startPv(b); }, 250); });
+el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
+watchHero();

@@ -2238,6 +2238,7 @@ for _L in list(_ARC['rows'].values()) + [g['items'] for g in _ARC['other']]:
 # Dec 2 (Zale): a searched act opens as a timeline: its Pickathon visits as big cards on the rail, the career points from Copy Review's
 # liner timeline between them. Loaded only when someone picks an act (lx/arc_tl.json), so the Archive itself stays light.
 json.dump({'p': _ATL, 'l': _ALN}, open(REPO + 'lx/arc_tl.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_VSRC = {}
 _ARC['visits'] = {}
 _BYN = {}
 for _yy, _L in d['yearBill'].items():
@@ -2248,6 +2249,7 @@ for _nm, _s, _ys in _ARC['names']:
         _a = _BYN.get(_canon(_nm), {}).get(_yy) or {}
         _p = (d['yearPhotos'].get(_yy, {}).get(_a.get('n', _nm)) or {}).get('i') or ''
         if not _p or _p.startswith('http') or not (os.path.exists(APP + _p) or os.path.exists(ROOT + _p)): _p = ARCHF.get((_canon(_nm), _yy), '')
+        if _p: _VSRC[(_s, _yy)] = _p   # Dec 7: the streaming home makes a large copy for its heroes
         _kk = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(_nm, _nm).lower()) if ch.isalnum())
         _q = ';;'.join('%s|%s%s · Pickathon %s' % (u_, _nm, (' · ' + sg_) if sg_ and len(sg_) < 60 else '', _yy) for u_, sg_ in (CLIPYL.get((_kk, _yy)) or []))
         _cat = (_a.get('c') or '').split(' \u00b7 ')[0]
@@ -2329,6 +2331,24 @@ _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class=
              '<style>%s</style><script type="text/plain" data-lxrun>%s</script></main>') % (open(ROOT + 'arc.css').read() + open(ROOT + 'pick.css').read(),
              (open(ROOT + 'pick.js').read() + open(ROOT + 'arc.js').read()).replace('__ARC__', json.dumps(_ARC, ensure_ascii=False).replace('</', '<\\/')))
 print('archive: %d Discoveries, %d Legends, %d Deep cuts, %d years, %d searchable names, %d KB' % (len(_ARC['rows']['disc']), len(_ARC['rows']['leg']), len(_ARC['rows']['deep']), len(_ARC['years']), len(_ARC['names']), len(_arc_html) // 1024))
+# ---------- STREAMING HOME (design/streaming-home-dec7; Zale approved the mockups Dec 7) ----------
+# The #arc screen draws the streaming home (shows, seasons, episodes) instead of the old Archive markup. The old Archive above is still
+# built; set STREAM_HOME = False to put it back (one line, nothing else changes).
+STREAM_HOME = True
+if STREAM_HOME:
+    import importlib.util as _ilu
+    _sm = _ilu.spec_from_file_location('stream', ROOT + 'stream.py'); _stream = _ilu.module_from_spec(_sm); _sm.loader.exec_module(_stream)
+    def _sbig(_s, _yy):
+        _p = _VSRC.get((_s, _yy))
+        try: return img(_p, 1600, 80).split('/')[-1] if _p else None
+        except Exception: return None
+    _SD, _SS = _stream.build(_ARC, ROOT + 'class_table_nov30_v196.csv', big=_sbig, has_page=set(ARTISTS))
+    _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
+                 % (open(ROOT + 'stream.css').read(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj)))
+    print('streaming home: %d episodes, photo buckets %s, %d shows, data %d KB, screen %d KB' % (_SS['episodes'], _SS['photo buckets'], len(_SS['shows']) - 1, len(_sj.encode()) // 1024, len(_arc_html.encode()) // 1024))
+    print('streaming home skips:', _SS['skips'])
+    print('streaming home Before the Grammy:', _SS['grammy cards'])
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")

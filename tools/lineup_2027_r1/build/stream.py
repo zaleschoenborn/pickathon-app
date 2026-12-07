@@ -1,0 +1,449 @@
+"""Streaming home data (design/streaming-home-dec7, Zale approved the mockups Dec 7 2026).
+
+A series is a SHOW, a festival year is a SEASON, a song is an EPISODE, the artists are the cast.
+build(ARC, ...) reads the live Video Ledger index (stream/video_find_index.csv, Dec 7, with episode_no), the poster crops,
+the preview heroes, season lines and season stories, and the Archive's own data (ARC: rows, names, visits, groups)
+and returns a small dict (short keys) that stream.js draws. Nothing here types class data: class words come from ARC visits.
+
+Episode array e = [u, a, s, y, k, im, po, sh, sl]
+  u video url, a primary line (band / bit / person), s secondary (song / 'with X' / piece), y year,
+  k class code ('' | 'D' Discovery | 'L' Legend | 'C' Deep cut), im picture ('' designed tile; 'x.jpg' = tools/lineup_2027_r1/img/x.jpg;
+  'y:ID' = YouTube still; anything else a path or url), po object-position ('' = 50% 50%), sh show index, sl artist slug.
+"""
+import csv, json, os, re, random, unicodedata
+from collections import defaultdict, Counter, OrderedDict
+
+HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
+IN = HERE + 'stream/'
+
+SESS = ['Slab Sessions', 'Live and Breathing', 'KEXP at Pickathon', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
+        'Old Growth Sessions', 'Luna Sessions', 'Logging Road Sessions']
+ORIG = [('Seriously?', 'Bands doing deadpan comedy bits.'), ('My Pickathon', 'Portraits of the people who make the weekend.'),
+        ('Curation Series', 'Chef-led meals on the farm.')]
+STAGES = ['Galaxy Barn', 'Woods Stage', 'Lucky Barn', 'Paddock', 'Cherry Hill', 'Grove', 'Treeline Stage', 'Starlight Stage', 'Mt Hood Stage', 'Windmill']
+MORE = [('Laugh', 'Stand-up'), ('Spoken', 'Readings and stories from Pickathon’s literary program.'), ('Imagine', 'Storytelling')]
+NONMUSIC = {'Seriously?', 'My Pickathon', 'Curation Series', 'Laugh', 'Spoken', 'Imagine'}
+OWN = NONMUSIC | {s for s in SESS if s != 'KEXP at Pickathon'}   # kicker reads PICKATHON ORIGINAL
+PLACE = {'Woods': 'Woods Stage', 'Lucky': 'Lucky Barn', 'Treeline Stage & Lounge': 'Treeline Stage', 'Tree Line Stage': 'Treeline Stage'}
+# plain lines for shows with no Copy Review line (series+year 'all'); written here, marked nowhere on the page
+PLAIN = {'Luna Sessions': 'Songs filmed at Luna, out among the trees.', 'Old Growth Sessions': 'Songs filmed in the old growth forest.',
+         'Logging Road Sessions': 'Songs filmed along the logging road.', 'Seriously?': 'Bands doing deadpan comedy bits, filmed around the farm.',
+         'My Pickathon': 'Portraits of the people who make the weekend: crew, volunteers, vendors and campers.',
+         'Curation Series': 'Chef-led meals on the farm, each with a band at the table.', 'Laugh': 'Stand-up sets filmed at Pickathon, one comedian an episode.',
+         'Spoken': 'Readings and stories from Pickathon’s literary program.', 'Imagine': 'Storytelling at Pickathon, one storyteller an episode.',
+         'Galaxy Barn': 'Songs filmed in the Galaxy Barn.', 'Woods Stage': 'Songs filmed on the Woods Stage, under the firs.', 'Lucky Barn': 'Songs filmed in the Lucky Barn.',
+         'Paddock': 'Songs filmed at the Paddock.', 'Cherry Hill': 'Songs filmed on Cherry Hill.', 'Grove': 'Songs filmed in the Grove.',
+         'Treeline Stage': 'Songs filmed on the Treeline Stage.', 'Starlight Stage': 'Songs filmed on the Starlight Stage.', 'Mt Hood Stage': 'Songs filmed on the Mt Hood Stage.',
+         'Windmill': 'Songs filmed at the Windmill.'}
+# tile photos the approved mockup used (site images that are already served), by show
+TILE_SITE = {'Galaxy Barn': ('i/pk-galaxy-01.jpg', '40% 50%'), 'Woods Stage': ('i/xp-music-woods-2.jpg', '50% 40%'), 'Lucky Barn': ('i/xp-music-lucky-1.jpg', '60% 50%'),
+             'Paddock': ('i/pk-paddock-01.jpg', '50% 50%'), 'Cherry Hill': ('i/xp-music-cherryhill-1.jpg', '50% 50%'), 'Grove': ('i/xp-music-grove-1.jpg', '40% 50%'),
+             'My Pickathon': ('i/hb-orchard-1.jpg', '50% 50%'), 'Curation Series': ('i/xp2-food-curation-1.jpg', '50% 50%'), 'Imagine': ('i/xp2-literary-woods-1.jpg', '50% 40%')}
+# act-year whose local photo leads a show tile (the mockup's picks)
+TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestreetdive', '2012'), 'KEXP at Pickathon': ('sharonvanetten', '2013'),
+            'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
+            'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
+TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
+CHANNELS = [('disc', 'Discoveries', 'They played here early. Look where they went.', ('khruangbin', '2019')),
+            ('leg', 'Legends', 'Artists who shaped the music, up close at the farm.', ('tinariwen', '2015')),
+            ('deep', 'Deep cuts', 'Musicians’ musicians, worth the search.', ('sudanarchives', '2019'))]
+GRAMMY_UNCHECKED = ['Abigail Washburn', 'Anaïs Mitchell', 'Billy Strings', 'Cedric Burnside', 'Cory Henry', 'Leon Bridges', 'Lost Bayou Ramblers', 'Lucy Dacus',
+          'Punch Brothers', 'Sturgill Simpson', 'The War on Drugs', 'Thundercat', 'Tyler Childers']
+WAIT_NAMES = ['Billy Strings', 'Leon Bridges', 'Big Thief', 'Khruangbin', 'Tyler Childers', 'Black Pumas']
+KC = {'Discovery': 'D', 'Legend': 'L', 'Deep cut': 'C'}
+
+
+def fold(s):
+    s = unicodedata.normalize('NFKD', str(s or '').replace('ı', 'i')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]', '', s.replace('&', 'and'))
+
+
+def _junk_song(s, names):
+    if not s: return True
+    l = s.lower().strip()
+    if l.startswith('n/a') or l in ('unknown', 'full set', 'seriously?', 'seriously', 'laugh', 'spoken', 'imagine', 'imagine storytelling', 'song', 'live'): return True
+    if re.search(r'\bsessions?\b|\bstage\b|\bchannel\b', l): return True
+    if re.match(r'(episode|ep\.?)\s*\d', l) or re.search(r's\d\de\d', l) or 'pickathon' in l or 'curation' in l: return True
+    if fold(s) in names or any(n and fold(s).startswith(n) for n in names): return True
+    return False
+
+
+def _cut(s):
+    s = re.split(r'\s+@|\s+\(live|\s+-\s+live\b|\s+\|\s+', s, flags=re.I)[0]
+    return s.strip().strip('-– ').strip()
+
+
+def music_song(r, canon):
+    names = {fold(r['subject_name']), fold(canon)}
+    s = _cut((r['song'] or '').strip())
+    if not _junk_song(s, names): return s
+    t = r['video_title'] or ''
+    parts = [p.strip() for p in re.split(r'\s+-\s+', t)]
+    for j, p in enumerate(parts[:-1]):
+        if any(n and fold(p).startswith(n) for n in names):
+            rest = _cut(parts[j + 1])
+            if not _junk_song(rest, names) and not re.search(r'(stage|barn|session|woods|grove|channel|series)\b', rest, re.I) and len(rest) < 70:
+                return rest
+            break
+    return ''
+
+
+BITS = re.compile(r'rapper|not metal|tea ?time|easy, use|flip ?cup|portaparty|cool kicks|rock talk|sun tats|two georges|king of the hill|breaking point|sound ?guy|serious guide|pickathon go|nap monitor|backstage barry|karaoke|juggalos|heart of the heartless|tentsite|sunscreen|porta potty', re.I)
+RAW = re.compile(r'broadcast|example|recut|re-cut|sizzle|trailer|teaser|\braw\b|final[ _]cut|sample|_', re.I)
+
+
+def _strip_series(t, sn):
+    t = re.sub(r'^\s*(Seriously\??|My Pickathon|Spoken( Series)?|Imagine|Laugh)\s*(\(S\d+E\d+\)|[*#]?\s*\d+\b)?\s*[-:]?\s*', '', t, flags=re.I)
+    t = re.sub(r'\s*(@|\bat\b)\s*pickathon.*$', '', t, flags=re.I)
+    t = re.sub(r'\s*-?\s*\b(Seriously\??|My Pickathon|Laugh|Spoken|Imagine)( Storytelling| Series)*\s*$', '', t, flags=re.I)
+    return t.strip().strip('-').strip()
+
+
+def nonmusic_lines(r, sn, known):
+    """(primary, secondary) for a non-music episode, or None to leave it out (raw camera files, trailers, duplicates)."""
+    t = (r['video_title'] or '').strip()
+    if sn == 'Curation Series':
+        m = re.search(r'S0(\d)E0(\d)\s*(?:feat\.\s*)?[-\s]+(.*)$', t)
+        if not m or re.search(r'trailer|teaser|sizzle|sample', t, re.I): return None
+        x = re.sub(r'\s*@\s*pickathon.*$', '', m.group(3), flags=re.I)
+        x = re.sub(r'(\s+v\d+|-RS-Cut.*|_FINAL.*|-?Edit.*|-SAMPLE.*)$', '', x, flags=re.I).replace('_', ' ')
+        x = re.sub(r'\s+', ' ', x.replace(' - ', ', ')).strip(' -')
+        x = re.sub(r'^Ed Sablan-', 'Ed Sablan, ', x).replace('Han Ly Wang Revel', 'Han Ly Wang, Revel')
+        if not x or len(x) < 4 or re.fullmatch(r'[\w ]{0,12}', x) and ' ' not in x: return None
+        x = x.replace('Chef John Gorham with Jalen N\'Gonda', 'Chef John Gorham with Jalen Ngonda')
+        if ' with ' in x:
+            a, b = x.split(' with ', 1); return a, 'with ' + b
+        return x, ''
+    if 'pickathon' not in t.lower() or RAW.search(t): return None
+    body = _strip_series(t, sn)
+    if not body: return None
+    if sn == 'Seriously?':
+        if re.match(r'in the crowd at pickathon', t, re.I): body = t.split(' - ', 1)[1].title() if ' - ' in t else ''
+        if not body: return None
+        band = ''
+        m = re.search(r'\s+(?:w/|w-|with|feat\.)\s*(.+)$', body)
+        if m: band, body = m.group(1).strip(), body[:m.start()].strip()
+        parts = [p.strip() for p in body.split(' - ') if p.strip()]
+        if r['art_id'] and not _junk_song(r['song'], {fold(r['subject_name'])}) and fold(r['subject_name']) != 'seriously':
+            parts, band = [r['song']], band or r['subject_name']
+        if len(parts) >= 2:
+            if re.match(r'episode', parts[1], re.I): parts = [parts[0] + ' ' + re.sub(r'(?i)episode\s*0?', '', parts[1])]
+            elif parts[0].lower().startswith('serious guide'): parts = [parts[1]]
+            elif BITS.search(parts[0]) and not BITS.search(parts[1]): band, parts = band or parts[1], [parts[0]]
+            elif BITS.search(parts[1]): band, parts = band or parts[0], [parts[1]]
+            elif fold(parts[0]) in known and fold(parts[1]) not in known: band, parts = band or parts[0], parts[1:]
+            elif fold(parts[1]) in known: band, parts = band or parts[1], [parts[0]] + parts[2:]
+        prim = parts[0] if parts else body
+        prim = re.sub(r'Rapper[-./ ]+Not Rapper', 'Rapper Not Rapper', prim, flags=re.I)
+        if band and fold(band) in ('aaronross', 'aaronrossandjordanpaladino'): band = ''   # the host, not a band
+        return prim, ('with ' + band) if band else ''
+    if sn == 'My Pickathon':
+        body = body.strip(' -')
+        m = re.match(r'^(.*?)\s*\((.*)\)\s*$', body)
+        if m: return m.group(1).strip(), m.group(2).replace(' - ', ', ').strip()
+        parts = [p.strip() for p in body.split(' - ') if p.strip()]
+        body = parts[0] if parts else body
+        if ', ' in body: a, b = body.split(', ', 1); return a.strip(), b.strip()
+        return body, ''
+    # Laugh, Spoken, Imagine: the person first, the piece second
+    if re.search(r'spoken word', t, re.I): return None
+    parts = [p.strip() for p in body.split(' - ') if p.strip()]
+    who = r['subject_name'] if r['art_id'] and fold(r['subject_name']) not in ('spoken', 'laugh', 'imagine') else (parts[0] if parts else '')
+    piece = ''
+    rest = [p for p in parts if fold(p) != fold(who)]
+    if rest and not re.search(r'spoken word|^part \d|^\d+$', rest[0], re.I): piece = rest[0]
+    if not who or not who[0].isupper(): return None
+    return who, piece
+
+
+def build(ARC, class_table=None, big=None, has_page=None, seed=None):
+    """ARC: the Archive data dict. big(slug, year) -> a large local picture path for a hero, or None.
+    has_page: set of artist slugs with a page under lx/a/. Returns (data, stats)."""
+    big = big or (lambda s, y: None)
+    has_page = has_page or set()
+    names = {fold(n): (n, s) for n, s, ys in ARC['names']}
+    slug_name = {s: n for n, s, ys in ARC['names']}
+    art2slug = {}
+    if class_table and os.path.exists(class_table):
+        for r in csv.DictReader(open(class_table, encoding='utf-8')):
+            if r.get('art_id') and fold(r['act']) in names: art2slug.setdefault(r['art_id'], names[fold(r['act'])][1])
+    visit = {}
+    for s, L in ARC['visits'].items():
+        for v in L: visit[(s, v[0])] = v
+    # rows: card line, styles, first class year, per act
+    rowd = {}
+    for k, L in ARC['rows'].items():
+        for c in L:
+            o = rowd.setdefault((names.get(fold(c['n'])) or (None, c['a']))[1], {'l': '', 'g': set(), 'y': '9999', 'k': ''})
+            o['g'] |= {g for g in c.get('g') or [] if g}
+            if c['y'] < o['y']: o['y'], o['k'], o['l'] = c['y'], c['k'], c.get('l') or ''
+    tall = {r['vid']: r['video_still_crop_tall'] for r in csv.DictReader(open(IN + 'video_posters_v1.csv', encoding='utf-8-sig')) if r['video_still_crop_tall']}
+    spk = {}
+    spf = HERE + 'series_stage_picks.csv'
+    if os.path.exists(spf):
+        for r in csv.DictReader(open(spf, encoding='utf-8')): spk[(r['art_id'], r['year'], r['ply_id'])] = (r['file'], r['stage'])
+    known = set(names)
+
+    rows = list(csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')))
+    st = Counter()
+    shows = OrderedDict()
+    for sn in SESS: shows[sn] = 'ses'
+    for sn, _ in ORIG: shows[sn] = 'orig'
+    for sn in STAGES: shows[sn] = 'stage'
+    for sn, _ in MORE: shows[sn] = 'more'
+    shows['_'] = 'none'   # songs with no listed series or stage: artist view and channels only
+    SHI = {sn: i for i, sn in enumerate(shows)}
+    raw = defaultdict(list)
+    for r in rows:
+        if r['status'] not in ('primary', 'good'): continue
+        if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
+        if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
+        sn = r['series_name']; form = r['form']
+        place = PLACE.get(r['place_that_year'], r['place_that_year'])
+        if sn in NONMUSIC:
+            if form not in ('song', 'film'): st['skip form %s on %s' % (form, sn)] += 1; continue
+            if not r['year'].isdigit(): st['skip no year (%s)' % sn] += 1; continue
+            show = sn
+        else:
+            if form != 'song': continue
+            if not r['year'].isdigit(): st['skip music no year'] += 1; continue
+            if sn in SESS: show = sn
+            elif not sn and place in STAGES: show = place
+            elif not sn: show = '_'
+            else: continue
+        raw[show].append(r)
+    eps = []
+    tiles = Counter()
+    for show, L in raw.items():
+        nm = show in NONMUSIC
+        L.sort(key=lambda r: (r['year'], int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid']))
+        seen = set()
+        for r in L:
+            u = r['video_url'].strip()
+            slug = art2slug.get(r['art_id'].split(';')[0].strip()) or (names.get(fold(r['subject_name'])) or (None, None))[1] or ''
+            canon = slug_name.get(slug) or r['subject_name']
+            if nm:
+                pr = nonmusic_lines(r, show, known)
+                if not pr or re.fullmatch(r'\*?\d+[a-z]?', pr[0].strip()): st['skip raw or trailer (%s)' % show] += 1; continue
+                a, s = pr; k = ''
+                key = (r['year'], fold(a), fold(re.sub(r'^with (the )?', '', s, flags=re.I))[:8])
+                # an act named in a Seriously? bit keeps its slug for search
+                if show == 'Seriously?' and s.startswith('with '):
+                    slug = (names.get(fold(s[5:])) or (None, ''))[1] or slug
+            else:
+                a, s = canon, music_song(r, canon)
+                key = (r['year'], slug or fold(canon), fold(s)) if s else (r['year'], u)   # a song filmed twice (two uploads) shows once
+                v = visit.get((slug, r['year']))
+                k = KC.get(v[3], '') if v else ''
+            if key in seen or (r['year'], u) in seen: st['skip duplicate (%s)' % ('non-music' if nm else 'music')] += 1; continue
+            seen.add(key); seen.add((r['year'], u))
+            # picture: stage-checked pick > Archive act-year photo > video still > designed tile
+            im, po, b = '', '', 'd'
+            sp = spk.get((r['art_id'].split(';')[0].strip(), r['year'], r['ply_id'])) if r['ply_id'] else None
+            v = visit.get((slug, r['year'])) if slug else None
+            if sp:
+                im, po, b = sp[0], '50% 40%', 'b'
+            elif v and v[1]:
+                im, po, b = v[1].split('/')[-1], v[2], 'b'
+            elif r['thumb_url']:
+                tu = r['thumb_url']; m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu)
+                im = ('y:' + m.group(1)) if m else tu
+                c = tall.get(r['vid'], '')
+                po = ('%s%% %s%%' % tuple(c.split(',')[:2])) if re.fullmatch(r'\d+,\d+', c) else ''
+                b = 'c'
+            tiles[b] += 1
+            eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid']])
+    # Seriously?: a bare bit is a copy when the same season has it with its band
+    DUPS = ('Seriously?', 'Spoken', 'Imagine')   # and a bare reading is a copy when the same person has it with its title
+    withb = {(e[9], e[3], fold(e[1])) for e in eps if e[9] in DUPS and e[2]}
+    n0 = len(eps); eps = [e for e in eps if not (e[9] in DUPS and not e[2] and (e[9], e[3], fold(e[1])) in withb)]
+    st['skip duplicate (non-music)'] += n0 - len(eps)
+    # order: show, season, episode_no
+    eps.sort(key=lambda e: (e[7], e[3], e[10]))
+    vid_ix = {e[11]: i for i, e in enumerate(eps)}
+
+    # ---------- season lines and stories ----------
+    lines = {}
+    for r in csv.DictReader(open(IN + 'season_lines_dec06_draft1.csv', encoding='utf-8-sig')):
+        lines[(r['series'], r['year'])] = r['line']
+    stories = {}
+    txt = open(IN + 'season_stories_dec06_draft2.md', encoding='utf-8').read()
+    for m in re.finditer(r'^## (.+?), (\d{4})\n(.*?)(?=^## |\Z)', txt, re.S | re.M):
+        h = re.search(r'HOOK:\s*(.+)', m.group(3)); rs = re.search(r'REST:\s*(.+)', m.group(3))
+        if h: stories[(m.group(1).strip(), m.group(2))] = (h.group(1).strip(), rs.group(1).strip() if rs else '')
+
+    # ---------- shows ----------
+    def pic_of(slug, y, hi=False):
+        bg = big(slug, y) if hi else None
+        if bg: return bg
+        v = visit.get((slug, y))
+        return v[1].split('/')[-1] if v and v[1] else ''
+
+    def pos_of(slug, y):
+        v = visit.get((slug, y)); return v[2] if v else '50% 40%'
+    SH = []
+    for sn, kind in shows.items():
+        E = [e for e in eps if e[9] == sn]
+        yrs = sorted({e[3] for e in E}, reverse=True)
+        o = {'t': sn, 'k': kind, 'n': len(yrs)}
+        if kind == 'none': SH.append(o); continue
+        # tile picture
+        im = po = ''
+        if sn in TILE_SITE: im, po = TILE_SITE[sn]
+        elif sn in TILE_FILE: im, po = TILE_FILE[sn]
+        elif sn in TILE_ACT and pic_of(*TILE_ACT[sn]): im, po = pic_of(*TILE_ACT[sn]), pos_of(*TILE_ACT[sn]); o['hi'] = pic_of(TILE_ACT[sn][0], TILE_ACT[sn][1], True)
+        else:
+            st_pk = [f for (a_, y_, p_), (f, stg) in spk.items() if PLACE.get(stg, stg) == sn]
+            if st_pk: im, po = sorted(st_pk)[-1], '50% 40%'
+            else:
+                cand = [e for e in E if e[5] and not e[5].startswith(('y:', 'http'))]
+                if cand: c = cand[0]; im, po = c[5], c[6] or '50% 40%'
+        o['im'] = im; o['po'] = po or '50% 40%'
+        o['ln'] = lines.get((sn, 'all')) or PLAIN.get(sn, '')
+        o['own'] = 1 if sn in OWN else 0
+        o['sub'] = dict(ORIG).get(sn) or dict(MORE).get(sn) or ''
+        sea = {}
+        for y in yrs:
+            hk = stories.get((sn, y)); s0 = {}
+            if hk: s0 = {'h': hk[0], 'r': hk[1]}
+            elif lines.get((sn, y)): s0 = {'h': lines[(sn, y)]}
+            if s0: sea[y] = s0
+        if sea: o['sea'] = sea
+        if not E: st['show with no episodes: ' + sn] += 1; continue
+        if not im: st['show tile with no photo: ' + sn] += 1
+        SH.append(o)
+    keep = {o['t'] for o in SH}
+    eps = [e for e in eps if e[9] in keep]
+    shi = {o['t']: i for i, o in enumerate(SH)}
+    for e in eps: e[7] = shi[e[9]]
+    vid_ix = {e[11]: i for i, e in enumerate(eps)}
+
+    # ---------- hero ----------
+    heroes = []
+    for r in csv.DictReader(open(IN + 'preview_heroes_dec7_draft1.csv', encoding='utf-8-sig')):
+        if r['slot'] != 'hero': continue
+        src = next((x for x in rows if x['vid'] == r['vid']), None)
+        if not src: st['hero vid missing ' + r['vid']] += 1; continue
+        n, slug = names.get(fold(r['act'])) or (r['act'], '')
+        y = r['year']; v = visit.get((slug, y))
+        place = PLACE.get(src['place_that_year'], src['place_that_year']) or r['place']
+        if src['series_name'] and src['series_name'] not in ('',): place = src['series_name']
+        place = {'Woods': 'Woods Stage', 'Treeline': 'Treeline Stage', 'On The Farm': 'On The Farm Sessions', 'Lucky Barn': 'Lucky Barn'}.get(place, place)
+        song = music_song(src, n)
+        if r['form'] == 'full set' or src['form'] == 'full set': song = song or 'Full set'
+        heroes.append({'u': src['video_url'], 'n': n, 's': song, 'y': y, 'p': place, 'k': (v[3] if v and v[3] in KC else ''),
+                       'l': (rowd.get(slug) or {}).get('l', '') if (rowd.get(slug) or {}).get('y') == y else (rowd.get(slug) or {}).get('l', ''),
+                       'im': pic_of(slug, y, True), 'po': pos_of(slug, y), 'sl': slug})
+
+    # Photo Catalog's eye-checked hero stills (Dec 7): wide for tablet and desktop, tall (native portrait) for phones only
+    STILLS = {'geese|2024': {'w': 'hero_PHO-0029142_1600.jpg', 'wp': '50% 45%', 'bp': '40% 45%', 't': 'hero_PHO-0029130_1000.jpg', 'tp': '50% 40%'}}
+    for h in heroes:
+        sx = STILLS.get('%s|%s' % (fold(h['n']), h['y']))
+        if sx and all(os.path.exists(HERE + '../img/' + sx[k]) for k in ('w', 't')): h['st'] = sx
+    # Zale Dec 7 00:31: the rotation starts with the newer heroes so the home doesn't read old
+    FIRST = ['geese', 'bigthief']
+    heroes.sort(key=lambda h: FIRST.index(fold(h['n'])) if fold(h['n']) in FIRST else 9)
+
+    # ---------- channels ----------
+    def ch_pic(sy):
+        return pic_of(*sy), pos_of(*sy)
+    CH = []
+    for cid, t, sub, sy in CHANNELS:
+        im, po = ch_pic(sy)
+        CH.append({'id': cid, 't': t, 'sub': sub, 'im': im, 'po': po})
+
+    # ---------- before the Grammy ----------
+    GR = []
+    sess_rank = {sn: i for i, sn in enumerate(SESS + STAGES)}
+    # the acts come from stream/grammy_after.csv (checked = yes only); add a row there to add an act, no code change
+    gfile = IN + 'grammy_after.csv'
+    glist = [(r['act'], r['pickathon_year']) for r in csv.DictReader(open(gfile, encoding='utf-8-sig')) if r.get('checked', '').strip().lower() == 'yes'] if os.path.exists(gfile) else []
+    for nm, fy in glist:
+        n, slug = names.get(fold(nm)) or (nm, '')
+        if not slug: st['grammy: no artist ' + nm] += 1; continue
+        cand = [i for i, e in enumerate(eps) if e[8] == slug and e[3] == fy and e[2] and e[9] not in NONMUSIC]
+        if not cand: st['grammy: no usable song ' + nm + ' ' + fy] += 1; continue
+        cand.sort(key=lambda i: (0 if eps[i][5] and not eps[i][5].startswith(('y:', 'http')) else 1, 0 if eps[i][9] != '_' else 1, sess_rank.get(eps[i][9], 99)))
+        GR.append(cand[0])
+
+    # ---------- artists (search and every-episode view) ----------
+    AR = {}
+    for i, e in enumerate(eps):
+        if e[8] and e[9] not in NONMUSIC: AR.setdefault(e[8], []).append(i)
+    ART = []
+    for slug, ix in sorted(AR.items(), key=lambda kv: slug_name.get(kv[0], kv[0]).lower()):
+        rd = rowd.get(slug) or {}
+        fy = rd.get('y') if rd.get('y', '9999') != '9999' else ''
+        hy = fy if fy and pic_of(slug, fy) else next((v[0] for v in reversed(ARC['visits'].get(slug, [])) if v[1]), '')
+        ART.append([slug_name.get(slug, slug), slug, rd.get('l', ''), pic_of(slug, hy) if hy else '', pos_of(slug, hy) if hy else '',
+                    rd.get('k', ''), fy, 1 if slug in has_page else 0, sorted(rd.get('g') or [])])
+    styles = [t for t in (ARC['groups'][0]['tags'] if ARC.get('groups') else []) if any(t in a[8] for a in ART)]
+
+    gr_names = [slug_name.get(eps[i][8], eps[i][1]) for i in GR]
+    # ---------- silent previews (Video Catalog cut them Dec 7; files in tools/lineup_2027_r1/previews/) ----------
+    PVD = HERE + '../previews/'
+    pvl = list(csv.DictReader(open(IN + 'previews_list_dec7.csv', encoding='utf-8-sig'))) if os.path.exists(IN + 'previews_list_dec7.csv') else []
+    rowby = {r['vid']: r for r in rows}
+    def has_clip(v): return os.path.exists(PVD + 'preview_%s.mp4' % v) and os.path.exists(PVD + 'preview_%s.jpg' % v)
+    npv = 0
+    PE = {}   # episode index -> preview vid (row tiles on show pages)
+    vid_now = {e[11]: i for i, e in enumerate(eps)}
+    urlix = {}
+    for i, e in enumerate(eps): urlix.setdefault(e[0], i)
+    for r in pvl:
+        v = r['vid']; slot = r['slot'].strip()
+        if not has_clip(v): st['preview missing on disk ' + v + ' ' + r['subject']] += 1; continue
+        if slot.startswith('hero'):
+            for h in heroes:
+                if fold(h['n']) == fold(r['subject']) and h['y'] == r['year']: h['pv'] = v; npv += 1
+        elif slot.startswith('show'):
+            sn = (r['show'] or slot.split(':', 1)[-1]).strip(); src = rowby.get(v)
+            for o in SH:
+                if o['t'] == sn and src:
+                    n0 = (names.get(fold(src['subject_name'])) or (src['subject_name'], ''))[0]
+                    nm0 = sn in NONMUSIC
+                    a0 = (nonmusic_lines(src, sn, known) or (n0, ''))[0] if nm0 else n0
+                    sg = '' if nm0 else music_song(src, n0)
+                    o['pv'] = {'v': v, 'u': src['video_url'], 'c': ' \u00b7 '.join(x for x in (a0 if a0 not in (sn,) else '', sg, 'Pickathon ' + src['year'], sn if nm0 else '') if x)}
+                    npv += 1
+        elif slot.startswith('row'):
+            i = vid_now.get(v)
+            if i is None and rowby.get(v): i = urlix.get(rowby[v]['video_url'].strip())
+            if i is None and rowby.get(v) and r['show'] in NONMUSIC:   # its copy was dropped as a duplicate: hang the clip on the copy we kept
+                pr = nonmusic_lines(rowby[v], r['show'], known)
+                if pr:
+                    for j, e in enumerate(eps):
+                        if e[9] == r['show'] and e[3] == r['year'] and fold(e[1]) == fold(pr[0]) and (not pr[1] or fold(e[2])[:8] == fold(pr[1])[:8]) and j not in PE: i = j; break
+            if i is None: st['row preview with no episode shown: %s %s %s' % (v, r['subject'], r['show'])] += 1; continue
+            PE[i] = v; npv += 1
+    st['previews wired'] = npv
+    # pack: short urls, artist index instead of slug, no repeated band name
+    aix = {a[1]: i for i, a in enumerate(ART)}
+    def short(u):
+        m = re.match(r'https?://(?:www\.)?youtube\.com/watch\?v=([\w-]{11})(.*)$', u) or re.match(r'https?://youtu\.be/([\w-]{11})(.*)$', u)
+        if m: return 'Y' + m.group(1) + m.group(2)
+        m = re.match(r'https?://vimeo\.com/(.*)$', u)
+        return ('V' + m.group(1)) if m else u
+    for e in eps:
+        ai = aix.get(e[8], -1)
+        if ai >= 0 and e[1] == ART[ai][0]: e[1] = ''
+        e[:] = [short(e[0]), e[1], e[2], e[3], e[4], e[5], e[6], e[7], ai]
+    for h in heroes: h['ai'] = aix.get(h.pop('sl'), -1)
+    for o in SH:
+        if 'pv' in o: o['pv']['u'] = short(o['pv']['u'])
+    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
+            'w': [n for n in WAIT_NAMES if fold(n) in names]}
+    stats = {'episodes': len(eps), 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
+             'grammy cards': gr_names, 'artists': len(ART)}
+    return data, stats
+
+
+if __name__ == '__main__':
+    import sys
+    t = open(sys.argv[1] if len(sys.argv) > 1 else HERE + '../../../lx/arc.html', encoding='utf-8').read()
+    A, _ = json.JSONDecoder().raw_decode(t[t.index('var A = ') + 8:])
+    d, s = build(A, HERE + 'class_table_nov30_v196.csv')
+    print(json.dumps(s, indent=1, ensure_ascii=False))
+    j = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+    print('KB', len(j.encode()) // 1024)
+    json.dump(d, open('/tmp/sbw/stream_data.json', 'w'), ensure_ascii=False, indent=0)
