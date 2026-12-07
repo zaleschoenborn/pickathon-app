@@ -1,5 +1,5 @@
 import shutil
-import json, base64, io, os, html
+import json, base64, io, os, html, re, csv
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -8,6 +8,20 @@ APP = os.environ.get('PK_APP', REPO)
 if not APP.endswith('/'): APP += '/'
 LOGOS = os.path.abspath(ROOT + '../art/logos_nov20') + '/'   # Artwork's final year logos (site_ready_nov20), used until Site Build puts them in i/
 d = json.load(open(APP + 'data.json'))
+# Dec 6 (video_catalog-57): drop site clips the live Video Ledger marks not usable (fragments, raw cuts), unless the same video id has a usable row
+def _vidkey(u):
+    u = str(u or ''); m = re.search(r'(?:v=|youtu\.be/)([A-Za-z0-9_-]{11})', u) or re.search(r'vimeo\.com/(\d+)', u)
+    return m.group(1) if m else ''
+_NOTUSE = set()
+if os.path.exists(ROOT + 'ledger/video_status_live.csv'):
+    _ok, _bad = set(), set()
+    for _q in csv.DictReader(open(ROOT + 'ledger/video_status_live.csv', encoding='utf-8-sig')):
+        _k = _vidkey(_q.get('video_url'))
+        if _k: (_bad if _q.get('status') == 'not usable' else _ok).add(_k)
+    _NOTUSE = _bad - _ok
+    _n0 = len(d['videos'])
+    d['videos'] = [v for v in d['videos'] if str(v.get('vm') or v.get('id') or '') not in _NOTUSE]
+    print('ledger: dropped %d site clips the Video Ledger marks not usable' % (_n0 - len(d['videos'])))
 d['yearLogo']['2024'] = 'i/y24-logo.webp'  # Artwork site_ready_nov20
 # 2026 reel override (Nov 20): planned order, hashes from Video Catalog (Projects: requests_from_video_catalog.md)
 _bill26 = {x['n']: x for x in d['yearBill']['2026']}
@@ -307,6 +321,7 @@ for _v in sorted(d['videos'], key=lambda v: -(v.get('v') or 0)):
 # sessions (Pickathon YouTube, Vimeo with hash, KEXP, Live and Breathing) come first; full sets, podcasts, interviews, outside clips,
 # password clips and flagged clips are left out when build/ledger_clips.json is written. data.json clips fill in behind it.
 _LC = json.load(open(ROOT + 'ledger_clips.json', encoding='utf-8'))
+_LC = [_o for _o in _LC if _vidkey(_o.get('url')) not in _NOTUSE]   # Dec 6 (video_catalog-57)
 def _partner(o):  # r36 (Zale, Nov 22): our own clips first, then partners (KEXP, Live & Breathing, Slab, Edge ...)
     t = (o.get('tail') or '') + ' ' + (o.get('title') or '')
     return 1 if ('KEXP' in t or 'Live & Breathing' in t or 'Live and Breathing' in t) else 0
@@ -2254,11 +2269,11 @@ for _r in csv.DictReader(open(ROOT + 'ledger/video_find_index.csv', encoding='ut
     if _VST.get(_r['vid']) == 'not usable': continue
     _sw = _VSW.get(_r['vid'])   # Dec 6 (video_catalog-49/-50): a YouTube copy whose same-as twin is the primary (Vimeo) copy plays the twin
     if _sw: _r = dict(_r); _r['_thu'] = _r['video_url']; _r['video_url'] = _sw
-    if _r['do_not_use'] == 'Yes' or _r['approved'] == 'no' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
+    if _r.get('do_not_use') == 'Yes' or _r.get('approved') == 'no' or _r.get('status') == 'not usable' or _r['platform_privacy'] not in ('public', 'unlisted') or not _r['year'].isdigit(): continue
     _sn = _r['series_name']
     if _sn not in _SER_MUSIC and _sn not in _SER_LU: continue
-    if _sn == 'A Concert A Day' and _r['video_kind'] != 'full set': continue
-    if _sn != 'A Concert A Day' and _r['video_kind'] in ('full set', 'interview', 'podcast', 'audio track', ''): continue
+    if _sn == 'A Concert A Day' and (_r.get('video_kind') or _r.get('form') or '') != 'full set': continue
+    if _sn != 'A Concert A Day' and (_r.get('video_kind') or _r.get('form') or '') in ('full set', 'interview', 'podcast', 'audio track', ''): continue
     _u = _r['video_url'].split('&')[0]
     _yt = (_re.search(r'[?&]v=([\w-]{11})', _r.get('_thu') or _u) or [None, None])[1]
     _th = ('https://i.ytimg.com/vi/%s/mqdefault.jpg' % _yt) if _yt else _VTH.get(_u, '')
