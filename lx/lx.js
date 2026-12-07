@@ -562,26 +562,30 @@ function pkPick(box, opt) {
           e.style.removeProperty('font-size');
           e.style.setProperty('white-space', 'normal', 'important'); e.style.setProperty('max-width', '100%', 'important');
           e.style.setProperty('overflow-wrap', 'normal', 'important'); e.style.setProperty('text-wrap-mode', 'wrap', 'important'); e.style.setProperty('text-wrap-style', 'balance', 'important');
-          base.push(parseFloat(getComputedStyle(e).fontSize));
         });
-        var f = 1, ok = false, MAXH = Math.max(300, Math.min(window.innerHeight * (window.innerWidth >= 1000 ? 0.46 : 0.62), 480));
-        for (var k = 0; k < 30 && !ok; k++) {
-          ns.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * f).toFixed(1) + 'px', 'important'); });
-          ok = true;
-          for (var i = 0; i < ns.length; i++) { var e = ns[i]; if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width > W + 1 || pnLines(e) > 2) { ok = false; break; } }
-          if (ok && pc.getBoundingClientRect().height > MAXH) ok = false;   // r116: the top ten stay within the view (Zale: scale all down to fit the view)
-          if (!ok) f *= 0.95;
-        }
+        ns.forEach(function (e) { base.push(parseFloat(getComputedStyle(e).fontSize)); });   // read after all writes: one style pass, not one per name
+        var MAXH = Math.max(300, Math.min(window.innerHeight * (window.innerWidth >= 1000 ? 0.46 : 0.62), 480));
+        // Same answer as stepping down 5% at a time (f = 0.95^k, smallest k that fits, 30 tries max), found by halving: ~5 measures instead of up to 30.
+        function fits(k) { var f = Math.pow(0.95, k); ns.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * f).toFixed(1) + 'px', 'important'); });
+          for (var i = 0; i < ns.length; i++) { var e = ns[i]; if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().width > W + 1 || pnLines(e) > 2) return false; }
+          return !(pc.getBoundingClientRect().height > MAXH); }
+        var lo = 0, hi = 30, f;
+        if (fits(0)) hi = 0; else { while (hi - lo > 1) { var m = (lo + hi) >> 1; if (fits(m)) hi = m; else lo = m; } }
+        f = Math.pow(0.95, hi); ns.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * f).toFixed(1) + 'px', 'important'); });
         pc._h0 = base.length ? base[0] * f : 0;
       });
       var po = pn.closest('.poster'), H = pn.querySelector('.pcloud:not(.rest)'); if (po && H && H._h0) po.style.setProperty('--pH', H._h0.toFixed(1) + 'px');
     });
   }
   function fitWatch(root) {
-    fitPoster(root);
+    /* Site Build Dec 6 (speed): refit only when a name box really changed width, or fonts were still loading; the watcher's first call
+       (same widths) and an already-loaded font used to refit the whole poster twice more on every year switch. */
+    function widths() { return Array.prototype.map.call(root.querySelectorAll('.po-names'), function (n) { return n.clientWidth; }).join(','); }
+    function refit() { fitPoster(root); root._fw = widths(); }
+    refit();
     /* the shadow root outlives each page: watch this page's name boxes, so a view shown later (the 'today' poster) fits too; names were running off the frame */
-    if (window.ResizeObserver) { if (root._fro) root._fro.disconnect(); root._fro = new ResizeObserver(function () { fitPoster(root); }); root.querySelectorAll('.po-names').forEach(function (n) { root._fro.observe(n); }); }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPoster(root); });
+    if (window.ResizeObserver) { if (root._fro) root._fro.disconnect(); root._fro = new ResizeObserver(function () { if (widths() !== root._fw) refit(); }); root.querySelectorAll('.po-names').forEach(function (n) { root._fro.observe(n); }); }
+    if (document.fonts && document.fonts.ready && document.fonts.status !== 'loaded') document.fonts.ready.then(refit);
   }
   /* r111 (Site Build, Nov 24): the 2027 page's own inline script (Wait, they played here? cards, music filter, year grid, Send/tickets scroll) never ran inside the shadow root, so the archive after the poster was empty. Run it here with the root as its document. */
   function runInline(root, html) {
