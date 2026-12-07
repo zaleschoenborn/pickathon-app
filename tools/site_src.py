@@ -32,6 +32,15 @@ PAGES_JSON = os.path.join(SRC, 'pages.json'); IDX = os.path.join(ROOT, 'index.ht
 BLOCK_RE = re.compile(r'<(script|style)(\s[^>]*)?>(.*?)</\1>', re.S | re.I)
 MARK_RE = re.compile(r'/\*@src (blocks/[^*]+?)\*/')
 ESBUILD = os.environ.get('PK_ESBUILD', '/tmp/node_modules/esbuild')
+ESBUILD_VERSION = '0.25.12'   # pinned: other versions minify differently (e.g. '@media (' vs '@media('), so every page would look changed
+
+
+def _esbuild_ok():
+    try: v = json.load(open(os.path.join(ESBUILD, 'package.json')))['version']
+    except Exception: v = None
+    if v != ESBUILD_VERSION:
+        sys.exit('esbuild %s needed at %s (found %s). Install: npm install esbuild@%s --prefix %s'
+                 % (ESBUILD_VERSION, ESBUILD, v or 'none', ESBUILD_VERSION, os.path.dirname(os.path.dirname(ESBUILD))))
 
 
 def rd(p): return open(p, encoding='utf-8', newline='').read()
@@ -299,6 +308,7 @@ def minify(code, kind):
 
 
 def build(minified=True):
+    if minified: _esbuild_ok()
     shell = rd(SHELL); pages = json.loads(rd(PAGES_JSON) or '{}') if os.path.exists(PAGES_JSON) else {}
     # refuse half-finished merges: a conflict marker in any source file would ship as page text
     for f in [SHELL] + [os.path.join(BLK, n) for n in sorted(os.listdir(BLK))]:
