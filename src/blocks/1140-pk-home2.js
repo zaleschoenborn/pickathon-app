@@ -949,7 +949,7 @@ window.pkClimbRank = function (C, dd) {
       try { var HY = window.__pkHomeY; window.__pkHomeY = null; if (HY && window.__pkBackAt && Date.now() - window.__pkBackAt < 2500) { var putY = function () { var m3 = homeSc(el); if (m3) m3.scrollTop = HY.y; }; putY(); setTimeout(putY, 80); setTimeout(putY, 350); } } catch (x) {} guard(el); el._cta = '';
       lazyTk(el);   /* step 3 hosts the Tickets day picker (#tk2), mounted when it comes near */
       if (SIMPLE) { var xp0 = '__mix'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setTimeout(pqTick, 7000); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; drawBand(); if (WALL) drawWall();
-      tucked = true; watchS1(); vars(); heroStart();
+      tucked = true; watchS1(); vars(); vars._just = 1; heroStart();
     }
     drawCTA();
     if (el.querySelector('.tk2-home')) setTimeout(function () { try { window.sessionStorage.removeItem('pk27where'); } catch (x) {} }, 0);   /* the ticket steps run over Home: a reload stays on Home */
@@ -1013,7 +1013,7 @@ window.pkClimbRank = function (C, dd) {
   /* Listen (Round 3.5, Zale: "I had no idea that little button was for listening"): the labeled button sits in the phone and tablet header row.
      It is a fixed float, so it follows the header's top (the test bar pushes the header down until the launch switch). Style: home2.css. */
   function hdTop() { var h = document.querySelector('#root header'), t = h ? Math.max(0, Math.round(h.getBoundingClientRect().top)) : 0; if (t !== hdTop._t) { hdTop._t = t; document.documentElement.style.setProperty('--pk-hd-top', t + 'px'); } }
-  function syncAll() { try { hdTop(); } catch (e) {} try { drawHome(); } catch (e) { if (window.console) console.error('pk-home2', e); } try { drawButtons(); } catch (e) { if (window.console) console.error('pk-home2 tix', e); } try { vars(); watchMain(); } catch (e) {} }
+  function syncAll() { vars._just = 0; try { hdTop(); } catch (e) {} try { drawHome(); } catch (e) { if (window.console) console.error('pk-home2', e); } try { drawButtons(); } catch (e) { if (window.console) console.error('pk-home2 tix', e); } try { if (!vars._just) vars(); watchMain(); } catch (e) {} }   /* speed (Dec 6): Home's first draw already measured; a second pass forced another full style recalculation */
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); syncAll(); return r; };
   document.addEventListener('click', onClick);
