@@ -2342,13 +2342,41 @@ if STREAM_HOME:
         _p = _VSRC.get((_s, _yy))
         try: return img(_p, 1600, 80).split('/')[-1] if _p else None
         except Exception: return None
-    _SD, _SS = _stream.build(_ARC, ROOT + 'class_table_nov30_v196.csv', big=_sbig, has_page=set(ARTISTS))
+    def _simg(_p, _w):   # poster files (site i/, build ext/, posters/ copies of Dropbox photos) as web-size copies in img/
+        return img(_p, _w, 78).split('/')[-1]
+    # round 11 (Zale 14:16): Watch's artist screen is the Archive's act timeline. The code and its CSS are arc.js / arc.css's own,
+    # copied in here (one source): the timeline functions run in a closure over the Watch data's visits (D.tv) and the act picked.
+    def _stream_tl_js():
+        _a = open(ROOT + 'arc.js').read()
+        _c = _a[_a.index('var TL = null, TLL = {}, TLW = false;'):_a.index('var TLR = 0;')]
+        assert 'function actView()' in _c and 'function tlDraw()' in _c
+        return ('var TLV = (function (A) {\n  if (!A) return null;\n  var ACT = \'\', RING = \'<span class="ring"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span>\';\n'
+                '  function home() { if (window.__sxTlRedraw) window.__sxTlRedraw(); }\n' + _c +
+                '  return { view: function (s) { ACT = s; return actView(); }, draw: function () { if (ACT) tlDraw(); } };\n})(D.tv);\n'
+                'window.addEventListener(\'resize\', function () { clearTimeout(window.__sxTlR); window.__sxTlR = setTimeout(function () { if (VIEW === \'artist\' && TLV) TLV.draw(); }, 120); });\n')
+    def _stream_tl_css():
+        _L = open(ROOT + 'arc.css').read().split('\n')
+        _keep = _L[46:67] + _L[177:183] + _L[198:264] + _L[267:276]   # the 4:5 card (.ov), the open act, the timeline, the Dec 4 card tune
+        return '\n/* the act timeline, from arc.css (round 11) */\n' + '\n'.join(x.replace('#arc ', '#arc .sx-tlv ') for x in _keep if '.ar-yrs' not in x and '.ar-grid' not in x) + '\n'
+    _SD, _SS = _stream.build(_ARC, _CT, big=_sbig, has_page=set(ARTISTS), imgfn=_simg)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
-                 % (open(ROOT + 'stream.css').read(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj)))
+                 % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))
     print('streaming home: %d episodes, photo buckets %s, %d shows, data %d KB, screen %d KB' % (_SS['episodes'], _SS['photo buckets'], len(_SS['shows']) - 1, len(_sj.encode()) // 1024, len(_arc_html.encode()) // 1024))
     print('streaming home skips:', _SS['skips'])
     print('streaming home Before the Grammy:', _SS['grammy cards'])
+    print('streaming home poster levels (episodes):', _SS['poster levels (episodes)'])
+    print('streaming home poster levels (tiles):', _SS['poster levels (tiles)'])
+    print('streaming home heroes:', _SS['heroes'])
+    print('streaming home poster web copies used: %d' % len(_SS['posters used']))
+    open(ROOT + 'stream/posters_used.txt', 'w').write('\n'.join(_SS['posters used']) + '\n')
+    open('/tmp/sbw/stills_used.txt', 'w').write('\n'.join(_SS['stills used']) + '\n')
+    for _sw in _SS['swaps']: print('streaming home swap:', ' | '.join(_sw))
+    # round 11: blocked embeds (and what plays instead), copy gaps, show heroes and clips, channel seasons
+    with open(ROOT + 'stream/watch_embed_fallbacks.csv', 'w', newline='', encoding='utf-8') as _ef:
+        _ew = csv.writer(_ef); _ew.writerow(['vid', 'subject', 'year', 'show', 'video_url', 'embed_check', 'result'])
+        for _x in _SS['embed']: _ew.writerow(_x)
+    for _k in ('copy gaps', 'show hero gaps', 'show clip gaps', 'channel seasons', 'show heroes'): print('streaming home %s:' % _k, _SS[_k])
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")
