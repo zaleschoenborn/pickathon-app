@@ -394,8 +394,8 @@ window.pkClimbRank = function (C, dd) {
     if (BL && BLd === D) return BL;
     var pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
     var PV = (D && D.preview) || {};
-    /* Zale Nov 22: Home picks its own clips for this row so an Archive rebuild cannot change it (Video Catalog, Nov 21 ledger). Lake Street Dive 2012: Pumphouse session (Live and Breathing), not the 2013 Galaxy Barn clip. Courtney Barnett is a Discovery at her first year, 2014 (class table v165; the Archive files her as a Legend 2024 because of legend_flag), with her 2014 Galaxy Barn clip. */
-    pool = pool.map(function (a) { return a && a.n === 'Lake Street Dive' ? Object.assign({}, a, { vu: 'https://www.youtube.com/watch?v=HNNUgAVQjnQ', vt: 'Watch from Pickathon 2012', yr: 2012 }) : a; });
+    /* Zale Nov 22: Home picks its own clips for this row so an Archive rebuild cannot change it (Video Catalog, Nov 21 ledger). Lake Street Dive: Zale Dec 7 07:00 picked the 2013 Galaxy Barn song "Just Ask" over the 2012 Pumphouse session (no 2012 stage song exists); the card keeps first year 2012 and the caption says 2013. Courtney Barnett is a Discovery at her first year, 2014 (class table v165; the Archive files her as a Legend 2024 because of legend_flag), with her 2014 Galaxy Barn clip. */
+    pool = pool.map(function (a) { return a && a.n === 'Lake Street Dive' ? Object.assign({}, a, { vu: 'https://www.youtube.com/watch?v=T6smVgHVCcU', vt: 'Watch from Pickathon 2013', yr: 2012 }) : a; });
     if (!pool.some(function (a) { return a && a.n === 'Courtney Barnett' && a.ctk === 'disc'; })) {
       pool = pool.filter(function (a) { return !(a && a.n === 'Courtney Barnett'); });
       pool.push({ n: 'Courtney Barnett', cat: 'music', ctk: 'disc', dc: false, leg: false, kind: 'Discovery \u00b7 Indie', yr: 2014, m: 5.7, cf: 'high', ctl: '', line: 'Clubs in 2014. Then four ARIA Awards, a Grammy nomination and amphitheaters.', vu: 'https://www.youtube.com/watch?v=Dq7nrBvuuf8', vt: 'Watch from Pickathon 2014', img: 'i/up-courtneybarnett.jpg' });
@@ -420,7 +420,7 @@ window.pkClimbRank = function (C, dd) {
     var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1 }, INH = { 'Black Pumas': 'https://vimeo.com/304960454', 'Mac DeMarco': 'https://www.youtube.com/watch?v=a6hq2Lmye6Y' }, inl = [];
     BL = BL.filter(function (a) { if (OUTH[a.n]) return false; if (INH[a.n]) { a.vu = INH[a.n]; a.vt = 'Watch from Pickathon ' + a.y; inl.push(a); return false; } return true; });
     BL = BL.slice(0, 15 - inl.length).concat(inl);
-    /* Zale Dec 7 06:49: stage video over sessions on Home (Video Ledger): Tyler Childers "House Fire" Woods, The Marías "Superclean" Starlight, Big Thief "Real Love" Treeline, Mac DeMarco "Freaking Out the Neighborhood" Woods. No stage song exists for Thee Sacred Souls 2022, Lake Street Dive 2012 or Geese 2024 (only sessions or full sets), so those keep their session song. */
+    /* Zale Dec 7 06:49: stage video over sessions on Home (Video Ledger): Tyler Childers "House Fire" Woods, The Marías "Superclean" Starlight, Big Thief "Real Love" Treeline, Mac DeMarco "Freaking Out the Neighborhood" Woods. No stage song exists for Thee Sacred Souls 2022, or Geese 2024 (only sessions or full sets), so those keep their session song. */
     var STG = { 'Tyler Childers': 'https://www.youtube.com/watch?v=n0ZVgj7xXs0', 'The Marías': 'https://www.youtube.com/watch?v=mNn-2v_QwqA', 'Big Thief': 'https://www.youtube.com/watch?v=jTjc9Z0SzDU' };
     BL.forEach(function (a) { if (STG[a.n]) { a.vu = STG[a.n]; a.vt = 'Watch from Pickathon ' + a.y; } }); BL.sort(window.pkRankCmp || function () { return 0; }); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
@@ -776,7 +776,7 @@ window.pkClimbRank = function (C, dd) {
   /* Video Catalog's Home loops (video_catalog-67/-68, Dec 7): 3 s, 4:5, cut from the same video the card plays (Leon and Tyler from 40% so they differ from Watch) */
   /* Zale Dec 7 06:45: a card moves only if its loop is as tight and sharp as its photo. Passed: these six. Waiting on recuts (video_catalog, design_home-128): Black Pumas, Khruangbin, Big Thief, Billy Strings, Leon Bridges, Kamasi Washington, Thee Sacred Souls, Gregory Alan Isakov. */
   /* Loops only where cut from the card's own (stage) video and as good as the photo: re-cut list in design_home-130 */
-  var PV = { 'Caamp|2019': 'VID-001448', 'Geese|2024': 'VID-001833' };
+  var PV = { 'Caamp|2019': 'VID-001448', 'Geese|2024': 'VID-001833', 'Lake Street Dive|2012': 'VID-002547' };
   /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
   var VU2 = {};
   var PVT = 0, PVIO = null, PVON = true;
