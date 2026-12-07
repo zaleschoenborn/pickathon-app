@@ -29,7 +29,7 @@ site; open the page with the browser's cache disabled while you work, or bump th
 ## Build, check, deploy
 
 ```sh
-npm install esbuild@0.24.2 --prefix /tmp          # once; the build minifies with it (PK_ESBUILD overrides the path)
+npm install esbuild@0.25.12 --prefix /tmp         # once; the build minifies with it and refuses any other version
 pip install tinycss2 pillow                       # once
 
 python3 tools/site_src.py build                   # src/ -> index.html and pages/*  (minified)

@@ -34,7 +34,7 @@ separate repository) over its public endpoints.
 
 ## How the app runs
 
-- `src/blocks/0710-years-package.js` holds the core: a small component (`DCLogic`) with `state`, a `renderVals()` that
+- `src/blocks/0710-years-package.js` holds the core: a small component (`Component`, built on `DCLogic`) with `state`, a `renderVals()` that
   turns state into the values the templates need, and `window.__render()`, which renders the templates (`{{...}}`
   bindings, `<sc-if>`, `<sc-for>`) and morphs the result into `#root`. `setState()` always re-renders.
 - Routes are entries on `state.stack` (`{r: 'tickets'}`); `src/blocks/0390-pk-route-js.js` maps them to web addresses

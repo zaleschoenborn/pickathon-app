@@ -33,6 +33,12 @@ this page wins.
 - Stacking uses the six tokens, top to bottom: `--ds-z-popup`, `--ds-z-sheet`, `--ds-z-mini`, `--ds-z-cookie`,
   `--ds-z-install`, `--ds-z-bars`. Nothing else uses a z-index above 100.
 - Speed budget: a tap to any page costs under 150 ms of styling on a phone at 4x slower CPU (`node tools/style_cost.js`).
+- Write, then measure. Code that runs after a render makes all its style and DOM changes first, then reads sizes
+  (`getBoundingClientRect`, `offsetWidth`, `getComputedStyle`) once, in the next frame if it can wait. Alternating the two
+  makes a phone restyle the whole page each time; `focus.js` and the poster fit work this way.
+- No layout work on timers. A script that sets sizes belongs in CSS; if it can't, it runs on load and resize and writes a
+  value only when it changes.
+- Shared helpers before copies: a band-name key is `window.__pkNK(name)` (cached); don't paste another normalizer.
 
 ## Branches, commits, deploys
 
