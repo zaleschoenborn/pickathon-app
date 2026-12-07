@@ -300,6 +300,9 @@ def minify(code, kind):
 
 def build(minified=True):
     shell = rd(SHELL); pages = json.loads(rd(PAGES_JSON) or '{}') if os.path.exists(PAGES_JSON) else {}
+    # refuse half-finished merges: a conflict marker in any source file would ship as page text
+    for f in [SHELL] + [os.path.join(BLK, n) for n in sorted(os.listdir(BLK))]:
+        if re.search(r'^(<<<<<<< |=======$|>>>>>>> )', rd(f), re.M): sys.exit('merge conflict marker in ' + os.path.relpath(f, ROOT) + ': finish the merge first')
     lazy = {}                                            # block file -> group
     for g, v in pages.items():
         if g.startswith('_'): continue

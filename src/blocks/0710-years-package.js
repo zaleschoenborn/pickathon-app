@@ -105,7 +105,7 @@ class Component extends DCLogic {
     var tries = 0, retryT = null;
     function load(n, now) {
       clearTimeout(retryT); if (!n) boot.slow();
-      fetch('data.rt.json' /*PK_DATA*/).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); return r.json(); }).then(function (d) { if (!d || typeof d !== 'object') throw new Error('data empty'); boot.done(); got(d); })
+      fetch('data.rt.json' /*PK_DATA*/).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); var F = window.__pkPF; if (!F) return r.json(); return r.text().then(function (t) { /* phones: swap listed photos for their phone copies (block 0705) */ return JSON.parse(t.replace(/"(i\/[^"]+?\.jpe?g)"/g, function (m, u) { return F[u] ? '"' + F[u] + '"' : m; })); }); }).then(function (d) { if (!d || typeof d !== 'object') throw new Error('data empty'); boot.done(); got(d); })
         .catch(function (e) { if (window.console) console.error('pk-data', e); tries++; boot.fail(tries); retryT = setTimeout(function () { load(tries); }, Math.min(30000, 2000 * Math.pow(2, Math.min(tries - 1, 4)))); });
     }
     window.addEventListener('online', function () { if (!self.state.data) load(tries, true); });
