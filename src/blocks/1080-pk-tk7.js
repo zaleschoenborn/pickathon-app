@@ -454,7 +454,7 @@
     /* Zale Dec 7: splitting moves one of YOUR adults to other days (same ticket, different days), it doesn't add a person; joining moves them back */
     if (a === 'split') { var r1 = rec(), back = (U.g || []).reduce(function (t, g) { return t + (g.adult || 0); }, 0);
       if ((U.g || []).length) { U.g = []; writeGroups(); set({ adult: Math.min(12, (r1.adult || 0) + back) }); }
-      else if ((r1.adult || 0) >= 2) { U.g = [{ on: {}, adult: 1, teen: 0, kid: 0 }]; writeGroups(); set({ adult: r1.adult - 1 }); }
+      else if ((r1.adult || 0) >= 2) { U.g = [{ on: Object.assign({}, onFromRec(r1) || {}), adult: 1, teen: 0, kid: 0 }]; writeGroups(); set({ adult: r1.adult - 1 }); }
       return; }
     if (a === 'gadd') { U.g = (U.g || []).concat([{ on: {}, adult: 1, teen: 0, kid: 0 }]).slice(0, 3); keep(); draw(); return; }
     if (a === 'gdel') { var gx = U.g.splice(+b.getAttribute('data-i'), 1)[0] || {}; writeGroups(); if (gx.adult) set({ adult: Math.min(12, (rec().adult || 0) + gx.adult) }); return; }   /* their adults come back to the main group */
