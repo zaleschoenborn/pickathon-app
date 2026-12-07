@@ -568,7 +568,12 @@ function pkPick(box, opt) {
   function fitPoster(root) {
     root.querySelectorAll('.po-names').forEach(function (pn) {
       var W = pn.clientWidth; if (!W) return;
+      var MAXH0 = Math.max(300, Math.min(window.innerHeight * (window.innerWidth >= 1000 ? 0.46 : 0.62), 480));
       pn.querySelectorAll('.pcloud:not(.rest)').forEach(function (pc) {
+        /* Site Build Dec 7 (speed): a year switch called this 4-9 times (paint, resize watcher, fonts, the then/now morph), each one
+           a full search. Same width, height limit, font state and names as the last fit = same answer: keep it and skip the search. */
+        var fk = W + '|' + MAXH0 + '|' + (document.fonts ? document.fonts.status : '') + '|' + pc.textContent;
+        if (pc._fk === fk && pc._h0) return;
         var ns = pc.querySelectorAll('.pn'), base = [];
         ns.forEach(function (e) {
           e.style.removeProperty('font-size');
@@ -584,7 +589,7 @@ function pkPick(box, opt) {
         var lo = 0, hi = 30, f;
         if (fits(0)) hi = 0; else { while (hi - lo > 1) { var m = (lo + hi) >> 1; if (fits(m)) hi = m; else lo = m; } }
         f = Math.pow(0.95, hi); ns.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * f).toFixed(1) + 'px', 'important'); });
-        pc._h0 = base.length ? base[0] * f : 0;
+        pc._h0 = base.length ? base[0] * f : 0; pc._fk = fk;
       });
       var po = pn.closest('.poster'), H = pn.querySelector('.pcloud:not(.rest)'); if (po && H && H._h0) po.style.setProperty('--pH', H._h0.toFixed(1) + 'px');
     });
