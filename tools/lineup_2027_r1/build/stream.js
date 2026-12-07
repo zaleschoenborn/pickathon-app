@@ -217,7 +217,10 @@ function chanEps(id, y) { return ((chanOf(id).sea || {})[y] || []).filter(functi
 function chanYears(id) { return Object.keys(chanOf(id).sea || {}).filter(function (y) { return chanEps(id, y).length; }).sort().reverse(); }
 function vChan(id, y) {
   var c = chanOf(id), ys = chanYears(id); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CHC = { id: id, t: c.t, y: y };
-  return backBar(backLab()) + '<section class="sx-sh-hero sx-media sx-chh">' + pic(c.im, c.po, false) + '<span class="sx-shade"></span><div class="sx-sh-t"><p class="sx-kick sx-ls">Channel · ' + plural(ys.length, 'season') + (STY ? ' · ' + esc(STY) : '') + '</p><h1 class="sx-d sx-sh-n">' + esc(c.t) + '</h1></div></section>'
+  /* round 12: like a show hero, the channel names its hero act, the year and the song; its play opens that episode's own show and season */
+  var he = c.he != null ? E[c.he] : null;
+  var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
+  return backBar(backLab()) + '<section class="sx-sh-hero sx-media sx-chh">' + (he ? '<button type="button" class="sx-sh-b" data-she="' + c.he + '" aria-label="Play ' + esc(cap(he)) + '">' + pic(c.him || c.im, c.hpo || c.po, false) + '<span class="sx-shade"></span>' + RING + '</button>' : pic(c.im, c.po, false) + '<span class="sx-shade"></span>') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">Channel · ' + plural(ys.length, 'season') + (STY ? ' · ' + esc(STY) : '') + '</p><h1 class="sx-d sx-sh-n">' + esc(c.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body"><p class="sx-line">' + esc(c.sub) + '</p>'
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
     + '<div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div>'

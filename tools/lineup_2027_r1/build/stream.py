@@ -359,6 +359,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         raw[show].append(r)
     eps = []
     tiles = Counter()
+    PICB = {}   # picture bucket per vid: 'b' a photo (by eye, hand-picked, set photo), 'c' a video still, 'd' designed
     for show, L in raw.items():
         nm = show in NONMUSIC
         L.sort(key=lambda r: (r['year'], int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid']))
@@ -400,7 +401,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
             else: lev = 'designed'
             plev[('session' if sess else 'other', lev)] += 1
-            tiles[b] += 1
+            tiles[b] += 1; PICB[r['vid']] = b
             eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid']])
     # Seriously?: a bare bit is a copy when the same season has it with its band
     DUPS = ('Seriously?', 'Spoken', 'Imagine')   # and a bare reading is a copy when the same person has it with its title
@@ -557,6 +558,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     def ch_pic(sy):
         return pic_of(*sy), pos_of(*sy)
     CH = []
+    CHHERO = []
     CHCOUNT = OrderedDict()
     MAG = {}   # today's magnitude per act-year, read from the live class table at build time (orders a channel season; not stored)
     if class_table and os.path.exists(class_table):
@@ -642,6 +644,25 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     styles = [t for t in (ARC['groups'][0]['tags'] if ARC.get('groups') else []) if any(t in a[8] for a in ART)]
 
     gr_names = [slug_name.get(eps[i][8], eps[i][1]) for i in GR]
+    # ---------- channel heroes (round 12, Zale Dec 7 15:05) ----------
+    # Like a show hero: the channel's highest-magnitude act (today's magnitude, live class table) whose episode has a strong wide
+    # picture (a photo, not a video still), and no act already on the front page (heroes, show covers, Before the Grammy, Home sets).
+    front = {fold(h['n']) for h in heroes} | {fold(slug_name.get(eps[i][8], eps[i][1])) for i in GR}
+    for o in SH:
+        if o.get('he') is not None: front.add(fold(slug_name.get(eps[o['he']][8], eps[o['he']][1])))
+    for c in CH:
+        best_ = None
+        for y, L in c['sea'].items():
+            for i in L:
+                e = eps[i]; nm = slug_name.get(e[8], e[1])
+                if fold(nm) in front or avoid(e[11]) or PICB.get(e[11]) != 'b' or not e[5] or e[5].startswith(('y:', 'http')) or e[9] == '_': continue
+                k = (-MAG.get((e[8], y), 0), -int(y), i)
+                if best_ is None or k < best_[0]: best_ = (k, i)
+        if best_:
+            i = best_[1]; e = eps[i]; c['he'] = i; front.add(fold(slug_name.get(e[8], e[1])))
+            c['him'] = e[5]; c['hpo'] = e[6] or '50% 40%'
+            CHHERO.append((c['t'], slug_name.get(e[8], e[1]), e[3], e[2], e[11], MAG.get((e[8], e[3]), 0)))
+        else: CHHERO.append((c['t'], '', '', '', '', 0))
     # ---------- silent previews (Video Catalog cut them Dec 7; files in tools/lineup_2027_r1/previews/) ----------
     PVD = HERE + '../previews/'
     pvl = list(csv.DictReader(open(IN + 'previews_list_dec7.csv', encoding='utf-8-sig'))) if os.path.exists(IN + 'previews_list_dec7.csv') else []
@@ -738,7 +759,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
-             'channel seasons': dict(CHCOUNT), 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+             'channel seasons': dict(CHCOUNT), 'channel heroes': CHHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
     return data, stats
 
 
