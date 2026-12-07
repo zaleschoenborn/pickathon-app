@@ -141,7 +141,7 @@ window.pkClimbRank = function (C, dd) {
   }
 
   /* ---------- Home ---------- */
-  var root = null, built = '', cur = null, io = null, D = null, cardsBox = null, cardsRz = 0;
+  var KEEP = null, root = null, built = '', cur = null, io = null, D = null, cardsBox = null, cardsRz = 0;
   function data() { return site().data || null; }
   function hoodIds(d) { return Object.keys(d.hoods || {}).filter(function (k) { return !d.hoods[k].vip && KIND[d.hoods[k].k]; }); }
   function hoodImg(d, k) { var L = (window.pkNBHM || {})[k] || []; return L[0] || d.hoods[k].i || ''; }   /* the curated Home photo for that neighborhood (NBHM in the app), else its lead photo */
@@ -941,15 +941,28 @@ window.pkClimbRank = function (C, dd) {
   }
   function drawHome() {
     var el = document.getElementById('pkh2');
-    if (!el) { if (root) { root = null; if (io) { io.disconnect(); io = null; } tucked = false; } return; }
+    if (!el) { if (root) { if (root.firstChild) KEEP = { node: root, built: built }; root = null; if (io) { io.disconnect(); io = null; } tucked = false; } return; }   /* speed (Dec 6): keep the built Home when you leave it */
     D = data(); if (!D) return;
-    if (el !== root || !el.firstChild || built !== (D.year + '|' + hoodIds(D).length)) {
-      root = el; built = D.year + '|' + hoodIds(D).length;
+    var key0 = D.year + '|' + hoodIds(D).length;
+    if (root && el !== root && !root.isConnected && root.firstChild) { KEEP = { node: root, built: built }; root = null; if (io) { io.disconnect(); io = null; } }   /* the renderer swapped in a new island (Home to Tickets): keep the old one's insides */
+    if (el !== root && !el.firstChild && KEEP && KEEP.built === key0 && KEEP.node !== el && KEEP.node.firstChild) {
+      /* Speed (Zale, Dec 6: "the real improvements"): coming back to Home moves the Home you left back in, instead of building it again
+         (skeleton, photos, Summer camp, band and wall cost ~200 ms of style and layout per visit on a mid-range phone). Clicks are delegated
+         to document and the timers check root, so moved nodes keep working. */
+      var kn = KEEP.node; KEEP = null;
+      while (kn.firstChild) el.appendChild(kn.firstChild);
+      ['_hcT', '_pqT', '_lit', '_ps', '_fade', '_rotBusy', '_pickAt', '_cta', '_v'].forEach(function (k) { if (kn[k] !== undefined) el[k] = kn[k]; });
+      el.classList.add('pkh2'); el.classList.toggle('h2-simple', SIMPLE); if (kn.classList.contains('h2-ck')) el.classList.add('h2-ck');
+      for (var si = 0; si < kn.style.length; si++) { var sp = kn.style[si]; if (sp.indexOf('--') === 0) el.style.setProperty(sp, kn.style.getPropertyValue(sp)); }
+      root = el; built = key0; tucked = true; watchS1(); vars._just = 1; requestAnimationFrame(function () { if (root === el) vars(); }); heroStart();   /* sizes came back with the nodes; re-check them in the next frame */
+    }
+    if (el !== root || !el.firstChild || built !== key0) {
+      KEEP = null; root = el; built = key0;
       el.classList.add('pkh2'); el.classList.toggle('h2-simple', SIMPLE); el.innerHTML = skeleton(D);
       try { var HY = window.__pkHomeY; window.__pkHomeY = null; if (HY && window.__pkBackAt && Date.now() - window.__pkBackAt < 2500) { var putY = function () { var m3 = homeSc(el); if (m3) m3.scrollTop = HY.y; }; putY(); setTimeout(putY, 80); setTimeout(putY, 350); } } catch (x) {} guard(el); el._cta = '';
       lazyTk(el);   /* step 3 hosts the Tickets day picker (#tk2), mounted when it comes near */
       if (SIMPLE) { var xp0 = '__mix'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setTimeout(pqTick, 7000); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; drawBand(); if (WALL) drawWall();
-      tucked = true; watchS1(); vars(); heroStart();
+      tucked = true; watchS1(); vars(); vars._just = 1; heroStart();
     }
     drawCTA();
     if (el.querySelector('.tk2-home')) setTimeout(function () { try { window.sessionStorage.removeItem('pk27where'); } catch (x) {} }, 0);   /* the ticket steps run over Home: a reload stays on Home */
@@ -1013,7 +1026,7 @@ window.pkClimbRank = function (C, dd) {
   /* Listen (Round 3.5, Zale: "I had no idea that little button was for listening"): the labeled button sits in the phone and tablet header row.
      It is a fixed float, so it follows the header's top (the test bar pushes the header down until the launch switch). Style: home2.css. */
   function hdTop() { var h = document.querySelector('#root header'), t = h ? Math.max(0, Math.round(h.getBoundingClientRect().top)) : 0; if (t !== hdTop._t) { hdTop._t = t; document.documentElement.style.setProperty('--pk-hd-top', t + 'px'); } }
-  function syncAll() { try { hdTop(); } catch (e) {} try { drawHome(); } catch (e) { if (window.console) console.error('pk-home2', e); } try { drawButtons(); } catch (e) { if (window.console) console.error('pk-home2 tix', e); } try { vars(); watchMain(); } catch (e) {} }
+  function syncAll() { vars._just = 0; if (!hdTop._q) hdTop._q = requestAnimationFrame(function () { hdTop._q = 0; try { hdTop(); } catch (e) {} });   /* speed (Dec 6): the header offset is read in the next frame, not mid-render (the last value stays set meanwhile) */ try { drawHome(); } catch (e) { if (window.console) console.error('pk-home2', e); } try { drawButtons(); } catch (e) { if (window.console) console.error('pk-home2 tix', e); } try { if (!vars._just) vars(); watchMain(); } catch (e) {} }   /* speed (Dec 6): Home's first draw already measured; a second pass forced another full style recalculation */
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); syncAll(); return r; };
   document.addEventListener('click', onClick);

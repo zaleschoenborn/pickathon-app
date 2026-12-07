@@ -292,7 +292,8 @@ html body .pk-ydeepw .pk-ydl{display:none!important}
 }
 /* Zale 07:23: phone tour frames had a tall empty gap; flex-basis:100% on the name filled the whole caption column */
 @media(max-width:1199px){html body .pk-rs figcaption>b{flex:0 0 auto!important;width:100%}html body .pk-yrp:not(.pk-yfull) .pk-rs figcaption{flex:0 0 auto!important;justify-content:flex-start!important;gap:6px!important}}
-html:root:root:root body *:not(h1):not(h2):not(.pp-h1):not(.pp-h2):not(.pk-feat-h):not(.pkp-head):not(svg *):not(.pk-icon):not(h1 *):not(h2 *):not(.pp-h1 *):not(.pp-h2 *):not(.pk-feat-h *):not(.pkp-head *){font-family:"Bricolage Grotesque",system-ui,sans-serif!important}
+/* Speed (Design: Home for Site Build, Dec 6): same elements as the old seven-part rule, one ancestor check instead of seven; :root padding keeps it above the old specificity (0,12,14). */
+html:root:root:root:root:root:root:root:root:root:root:root body *:not(h1,h2,.pp-h1,.pp-h2,.pk-feat-h,.pkp-head,.pk-icon):not(:is(h1,h2,.pp-h1,.pp-h2,.pk-feat-h,.pkp-head,svg) *){font-family:"Bricolage Grotesque",system-ui,sans-serif!important}
 @media(max-width:1199px){.pkq.pkq main h2{font-size:clamp(26px,8.7vw,36px)!important;text-wrap:pretty!important;max-width:none!important}}
 html:root:root main .pk-bkb,html:root:root main .pk-cta.pk-hcta,html:root:root main section[aria-label="Welcome"] button{min-height:50px!important;border-radius:6px!important;font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:13px!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important;line-height:1.15!important}
 html:root:root main .pk-bkb,html:root:root main .pk-cta.pk-hcta{border-width:2px!important;border-style:solid!important}
