@@ -1,7 +1,7 @@
 /* pk-pages: per-page code and styles load when their page opens (Site Build, Dec 6 2026; Zale: "full split").
    Which blocks live outside index.html is set in src/pages.json; tools/site_src.py build writes pages/<group>.js|.css and the group list (window.__pkPagesG, a small tag just before this one).
    A group loads the first time (1) its route opens, or (2) its "when" selector appears on the page (a sheet or panel another page opens),
-   or (3) quietly once the first screen has finished downloading (styles applied, code only fetched), so a later tap finds it ready.
+   or (3) is fetched quietly into the cache once the first screen has finished downloading (not applied), so a later tap finds it ready.
    While a group is loading, its "hide" selector is kept invisible, so nothing ever shows half-styled.
    Group code runs exactly like the inline <script> it came from: one classic script per block, same global scope, same order. */
 (function () {
@@ -54,8 +54,8 @@
   try { var mo = new MutationObserver(check); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   window.addEventListener('hashchange', function () { setTimeout(check, 0); });
   check();
-  /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), apply every style group and fetch every code
-     group, so the next page opens without a wait. Skipped in data-saver mode. */
+  /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), fetch every group into the cache, so the
+     next page opens without a wait. Skipped in data-saver mode. */
   function quiet() {
     var q = navigator.connection; if (q && q.saveData) return;
     var n = -1, still = 0, t0 = Date.now(), tk = setInterval(function () {
@@ -63,7 +63,8 @@
       if (still < 3 && Date.now() - t0 < 25000) return;
       clearInterval(tk);
       (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () {
-        Object.keys(G).forEach(function (k) { var g = G[k]; if (!g.js) load(k); else if (!warm[k] && !st[k]) { warm[k] = 1; if (g.css) link('prefetch', g.css + V, 'style'); link('prefetch', g.js + V, 'script'); } });
+        /* fetch only (into the cache): a style group switched on is matched against every element on every change, so it is applied when its page opens, never before */
+        Object.keys(G).forEach(function (k) { var g = G[k]; if (!warm[k] && !st[k]) { warm[k] = 1; if (g.css) link('prefetch', g.css + V, 'style'); if (g.js) link('prefetch', g.js + V, 'script'); } });
       });
     }, 1000);
   }

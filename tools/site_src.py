@@ -112,7 +112,9 @@ def split_css(code, scope):
     @keyframes, @font-face and anything unusual stay in index.html."""
     import tinycss2
     keep, move = [], []
-    for r in tinycss2.parse_stylesheet(code, skip_whitespace=False, skip_comments=True):
+    rules = tinycss2.parse_stylesheet(code, skip_whitespace=False, skip_comments=True)
+    if any(r.type == 'error' for r in rules): return code, ''         # can't read it fully: everything stays in index.html
+    for r in rules:
         if r.type == 'qualified-rule':
             (move if _scoped(tinycss2.serialize(r.prelude), scope) else keep).append(r.serialize())
         elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content is not None:
@@ -123,6 +125,82 @@ def split_css(code, scope):
         elif r.type in ('whitespace', 'comment'): continue
         else: keep.append(r.serialize())
     return '\n'.join(keep), '\n'.join(move)
+
+
+def _spec(simple):
+    """(ids, classes, types) of a selector without combinators; :not()/:is() count their most specific argument."""
+    t = simple; ids = cls = typ = 0
+    for m in re.finditer(r':(not|is|matches|where|has)\(((?:[^()]|\([^()]*\))*)\)', t):
+        if m.group(1) != 'where':
+            best = max((_spec_full(x) for x in _top_split(m.group(2))), default=(0, 0, 0))
+            ids += best[0]; cls += best[1]; typ += best[2]
+    t = re.sub(r':(not|is|matches|where|has)\(((?:[^()]|\([^()]*\))*)\)', '', t)
+    ids += len(re.findall(r'#[\w-]+', t)); cls += len(re.findall(r'\.[\w-]+|\[[^\]]*\]', t))
+    t2 = re.sub(r'\[[^\]]*\]', '', t)
+    cls += len(re.findall(r'(?<!:):(?!:)[\w-]+', t2)); typ += len(re.findall(r'::[\w-]+', t2))
+    typ += 1 if re.match(r'^[a-zA-Z][\w-]*', t2) else 0
+    return (ids, cls, typ)
+
+
+def _spec_full(sel):
+    tot = [0, 0, 0]
+    sel = re.sub(r'\[[^\]]*\]', '[a]', sel)          # attribute values may hold spaces; each [..] counts as one class-level part
+    for part in re.split(r'\s*[>+~]\s*|\s+(?![^()]*\))', sel.strip()):
+        if part:
+            x = _spec(part); tot = [tot[0] + x[0], tot[1] + x[1], tot[2] + x[2]]
+    return tuple(tot)
+
+
+def _split_is(sel):
+    """Speed rewrite (Dec 6): one ':is(a, b, c)' inside a selector becomes three selectors, each with one argument in its place.
+    It matches the same elements and keeps the same priority (each copy is padded with :not(.pkz-n)/:not(pkz) up to the :is's own
+    specificity, the most specific argument). Why: with the list in one :is, Chrome can't use its ancestor filter, so a rule like
+    '#root :is(.pk-cta, ...) *' walks up from every element on the page; split, it rejects elements outside those buttons at once.
+    Only when the :is sits in a compound (no combinator right before a nested one), its arguments have no combinators, and there is just one :is."""
+    if len(re.findall(r':(?:is|matches)\(', sel)) != 1 or ':where(' in sel: return None
+    m = re.search(r':(?:is|matches)\(([^()]*)\)', sel)
+    if not m: return None
+    args = [x.strip() for x in m.group(1).split(',')]
+    if len(args) < 2 or any(not x for x in args): return None
+    cx = [x for x in args if re.search(r'[\s>+~]', re.sub(r'\[[^\]]*\]', '[a]', x))]; args = [x for x in args if x not in cx]   # complex arguments stay together in one :is()
+    if not args: return None
+    before = sel[:m.start()]
+    if before and not re.search(r'(^|[\s>+~(])$|[\w\])-]$', before): return None
+    specs = [_spec(x) for x in args]; cxs = [_spec_full(x) for x in cx]; top = max(specs + cxs)
+    # every copy must reach exactly the :is's specificity by padding: possible only when no part of it is above the top
+    if any(sp[0] > top[0] or sp[1] > top[1] or sp[2] > top[2] for sp in specs + cxs): return None
+    out = []
+    if cx:
+        sp = max(cxs); pad = ':not(#pkz-n)' * (top[0] - sp[0]) + ':not(.pkz-n)' * (top[1] - sp[1]) + ':not(pkz)' * (top[2] - sp[2])
+        out.append(before + ':is(' + ', '.join(cx) + ')' + pad + sel[m.end():])
+    for x, sp in zip(args, specs):
+        pad = ':not(#pkz-n)' * (top[0] - sp[0]) + ':not(.pkz-n)' * (top[1] - sp[1]) + ':not(pkz)' * (top[2] - sp[2])
+        # a type selector must come first in a compound: put it at the front when the :is starts a compound, else keep it wrapped
+        if re.match(r'^[a-zA-Z]', x) and before and not re.search(r'(^|[\s>+~])$', before): x = ':is(' + x + ')'
+        out.append(before + x + pad + sel[m.end():])
+    return out
+
+
+def speed_css(code):
+    """Build-time selector rewrites that never change what matches or which rule wins (see _split_is)."""
+    import tinycss2
+    out, n = [], 0
+    rules = tinycss2.parse_stylesheet(code, skip_whitespace=False, skip_comments=True)
+    if any(r.type == 'error' for r in rules): return code, 0          # a block the parser can't fully read is left exactly as written
+    for r in rules:
+        if r.type == 'qualified-rule':
+            sels = _top_split(tinycss2.serialize(r.prelude)); new = []
+            for x in sels:
+                sp = _split_is(x)
+                if sp: new += sp; n += 1
+                else: new.append(x)
+            out.append(','.join(new) + '{' + tinycss2.serialize(r.content) + '}' if new != sels else r.serialize())
+        elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content is not None:
+            inner, k = speed_css(tinycss2.serialize(r.content)); n += k
+            out.append('@' + r.at_keyword + tinycss2.serialize(r.prelude) + '{' + inner + '}')
+        elif r.type in ('whitespace', 'comment'): continue
+        else: out.append(r.serialize())
+    return '\n'.join(out), n
 
 
 def minify(code, kind):
@@ -148,8 +226,9 @@ def build(minified=True):
     def body(name):
         code = rd(os.path.join(BLK, name)); kind = 'css' if name.endswith('.css') else ('js' if name.endswith('.js') else None)
         if not minified or not kind: return code
-        h = hashlib.sha1(code.encode()).hexdigest()
+        h = hashlib.sha1(('v2' + code).encode()).hexdigest()
         if h not in cache:
+            if kind == 'css': code = speed_css(code)[0]
             try: cache[h] = minify(code, kind)
             except RuntimeError as e:
                 print('  minify skipped for %s: %s' % (name, e)); cache[h] = code
@@ -158,8 +237,9 @@ def build(minified=True):
         return out
     def mini(code, kind):
         if not minified or not code.strip(): return code
-        h = hashlib.sha1((kind + code).encode()).hexdigest()
+        h = hashlib.sha1(('v2' + kind + code).encode()).hexdigest()
         if h not in cache:
+            if kind == 'css': code = speed_css(code)[0]
             try: cache[h] = minify(code, kind)
             except RuntimeError as e: print('  minify skipped: %s' % e); cache[h] = code
         return cache[h]
