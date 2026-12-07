@@ -1184,12 +1184,20 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   /* ---------- keeping in step with the app ---------- */
   function where(v) { try { if (v) window.sessionStorage.setItem(SSW, v); else window.sessionStorage.removeItem(SSW); } catch (e) {} }
   function stateKey() { var F = window.pkFeed || {}, lo = ''; try { lo = JSON.stringify(window.pkLastOrder() || '') + JSON.stringify(window.pkMyPasses() || ''); } catch (e) {} return [when(), T.show.id, T.col, T.show.isToday ? 1 : 0, T.plans ? 1 : 0, F.state, F.at, T.sameAgain ? 1 : 0, site().user ? 1 : 0, site().data ? 1 : 0, lo, textsOn() ? 1 : 0].join('|'); }
+  var VC = {};   /* speed (Dec 6): the tab bar and header heights only change with the window size, so reuse the last measure and re-check in the next frame instead of forcing a style pass mid-render */
   function vars() {
+    if (!root || !root.firstChild) return;
+    var vk = window.innerWidth + 'x' + window.innerHeight, c = VC[vk];
+    if (c) { root.style.setProperty('--tk-tabs', c[0]); root.style.setProperty('--tk-hdr', c[1]); if (!vars._q) vars._q = requestAnimationFrame(function () { vars._q = 0; varsNow(); }); return; }
+    varsNow();
+  }
+  function varsNow() {
     if (!root || !root.firstChild) return;
     var n = $('#root nav[aria-label="App"]'), hd = $('#root header'), inn = root;   /* Nov 16: was root.firstChild, which became the entry section, so the order bar lost the tab-bar offset and covered the tabs */
     inn.style.setProperty('--tk-tabs', (n ? n.offsetHeight : 0) + 'px');
     var hh = 96; try { if (hd && /sticky|fixed/.test(getComputedStyle(hd).position)) hh = hd.getBoundingClientRect().bottom; else hh = 0; } catch (e) {}
     inn.style.setProperty('--tk-hdr', Math.max(0, Math.round(hh)) + 'px');
+    VC[window.innerWidth + 'x' + window.innerHeight] = [inn.style.getPropertyValue('--tk-tabs'), inn.style.getPropertyValue('--tk-hdr')];
   }
   /* QC Round 3.5: before prices show, ask whether a newer build is out (version.json); if one is and no order is in progress the page
      reloads on the same address, so a returning buyer never sees an old price. The prices wait at most 1.5 s for the answer. */
