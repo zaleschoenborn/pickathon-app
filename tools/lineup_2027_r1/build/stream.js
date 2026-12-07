@@ -117,10 +117,15 @@ var HERO = (function () {
   var i = 0; try { var k = localStorage.getItem('pk-sx-hero'); i = k == null ? 0 : (+k + 1) % D.h.length; localStorage.setItem('pk-sx-hero', i); } catch (x) { i = 0; }
   window.__sxHero = i; return D.h[i] || D.h[0];
 })();
+/* the hero photo with its poster crops: tall crop on phones, wide from 700 px; a YouTube still loads at full size */
+function heroPic(h) {
+  var yt = h.im.slice(0, 2) === 'y:', src = yt ? 'https://i.ytimg.com/vi/' + h.im.slice(2) + '/maxresdefault.jpg' : iurl(h.im);
+  return '<img class="sx-hpic' + (yt ? ' yt' : '') + (h.pb ? ' pb' : '') + '" fetchpriority="high" alt="" src="' + esc(src) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(h.im.slice(2)) + '/hqdefault.jpg"' : '') + ' style="--pt:' + esc(h.pt) + ';--pw:' + esc(h.po) + '">';
+}
 function hHero() {
   var h = HERO; if (!h) return '';
   var pv = h.pv && !NOPV;
-  return '<section class="sx-hero' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + h.pv + '"' : '') + '><button type="button" class="sx-hero-b sx-media" data-hero aria-label="Play ' + esc(h.n + (h.s ? ', ' + h.s : '') + ', ' + yl(h.y)) + '">' + (h.st ? '<picture class="sx-still" style="--pw:' + h.st.wp + ';--pb:' + h.st.bp + ';--pt:' + h.st.tp + '"><source media="(max-width: 699px)" srcset="' + iurl(h.st.t) + '"><img fetchpriority="high" alt="" src="' + iurl(h.st.w) + '"></picture>' : pv ? pic(PVD + h.pv + '.jpg', '50% 50%', false) : pic(h.im, h.po, false)) + '<span class="sx-shade"></span>' + RING + '</button>' + (pv ? sndBtn('hero', 0, h.n) : '')
+  return '<section class="sx-hero' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + h.pv + '"' : '') + '><button type="button" class="sx-hero-b sx-media" data-hero aria-label="Play ' + esc(h.n + (h.s ? ', ' + h.s : '') + ', ' + yl(h.y)) + '">' + (!h.st && h.pt ? heroPic(h) : h.st ? '<picture class="sx-still" style="--pw:' + h.st.wp + ';--pb:' + h.st.bp + ';--pt:' + h.st.tp + '"><source media="(max-width: 699px)" srcset="' + iurl(h.st.t) + '"><img fetchpriority="high" alt="" src="' + iurl(h.st.w) + '"></picture>' : pv ? pic(PVD + h.pv + '.jpg', '50% 50%', false) : pic(h.im, h.po, false)) + '<span class="sx-shade"></span>' + RING + '</button>' + (pv ? sndBtn('hero', 0, h.n) : '')
     + '<div class="sx-hero-t"><p class="sx-kick">' + esc(h.p) + ' · ' + yl(h.y) + '</p><h2 class="sx-d sx-hero-n">' + esc(h.n) + '</h2>'
     + '<p class="sx-hero-s">' + (h.s ? '<b>' + esc(h.s) + '</b>' : '') + (h.k ? (h.s ? ' · ' : '') + '<span>' + esc(h.k) + '</span>' : '') + '</p>'
     + (h.l ? '<p class="sx-hero-l">' + esc(h.l) + '</p>' : '') + '</div></section>';
