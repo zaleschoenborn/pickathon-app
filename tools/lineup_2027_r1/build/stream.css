@@ -205,3 +205,5 @@
 @media (min-width:1024px){.phone:has(> #arc){overflow-x:visible}}
 /* phone turned sideways: the hero leaves room to see the page continue */
 @media (orientation:landscape) and (max-height:520px){#arc .sx-hero{height:max(240px,calc(100vh - 140px))}#arc .sx-hero-b .sx-ring{top:34%;width:56px;height:56px;margin:-28px 0 0 -28px}#arc .sx-hero-b .sx-ring svg{width:26px;height:26px}#arc .sx-hero-t{bottom:14px;max-width:70%}#arc .sx-hero-n{font-size:34px;margin:4px 0}#arc .sx-hero-l{display:none}#arc .sx-sh-hero{height:max(220px,calc(100vh - 160px))}}
+/* YouTube stills: 4:3 frames with the 16:9 video letterboxed inside; zoom the black bars out of every tile */
+#arc .sx-ph>img.yt,#arc .sx-media>img.yt,#arc .sx-av>img.yt{top:-17%;bottom:auto;height:134%}

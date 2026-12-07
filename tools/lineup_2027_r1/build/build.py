@@ -2342,13 +2342,17 @@ if STREAM_HOME:
         _p = _VSRC.get((_s, _yy))
         try: return img(_p, 1600, 80).split('/')[-1] if _p else None
         except Exception: return None
-    _SD, _SS = _stream.build(_ARC, ROOT + 'class_table_nov30_v196.csv', big=_sbig, has_page=set(ARTISTS))
+    def _simg(_p, _w):   # poster files (site i/, build ext/, posters/ copies of Dropbox photos) as web-size copies in img/
+        return img(_p, _w, 78).split('/')[-1]
+    _SD, _SS = _stream.build(_ARC, ROOT + 'class_table_nov30_v196.csv', big=_sbig, has_page=set(ARTISTS), imgfn=_simg)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj)))
     print('streaming home: %d episodes, photo buckets %s, %d shows, data %d KB, screen %d KB' % (_SS['episodes'], _SS['photo buckets'], len(_SS['shows']) - 1, len(_sj.encode()) // 1024, len(_arc_html.encode()) // 1024))
     print('streaming home skips:', _SS['skips'])
     print('streaming home Before the Grammy:', _SS['grammy cards'])
+    print('streaming home poster levels (episodes):', _SS['poster levels (episodes)'])
+    print('streaming home poster levels (tiles):', _SS['poster levels (tiles)'])
 page = page.replace('<nav class="tabs">', _arc_html + '<nav class="tabs">', 1)
 page = page.replace('<button data-s="s3">', _ASEL + '<button data-s="s3">', 1).replace('<nav class="tabs">', ''.join(ARTISTS.values()) + year_wall('').replace('class="ywall"', 'class="ywall ywall-g"', 1) + '<nav class="tabs">', 1).replace('</body>', _ASCRIPT + _PLAYER + '</body>')
 # name variants and collab billings that point at a page we have (Zale, Nov 20: "those names obviously map to an artist")
