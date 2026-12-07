@@ -106,7 +106,6 @@ wp_4f3a2e0c7e26.jpg
 wp_51612b82517f.jpg
 wp_51fa6db2d24a.jpg
 wp_5340ccbab5e8.jpg
-wp_54011e446f23.jpg
 wp_544b9e48a499.jpg
 wp_55037b332d7d.jpg
 wp_555aea9abf01.jpg
@@ -308,4 +307,3 @@ wp_fd4af6772d2c.jpg
 wp_fedde28bc4f5.jpg
 wp_ff9bda510761.jpg
 wp_ffc03afd0bda.jpg
-wp_fffc78bf89ce.jpg

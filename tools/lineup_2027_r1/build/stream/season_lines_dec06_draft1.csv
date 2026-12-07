@@ -1,6 +1,6 @@
 series,year,line,chars,basis,check_before_print
 Live and Breathing,all,"Early sets from Billy Strings, Shakey Graves and Lake Street Dive, filmed in the Pumphouse, 2010 to 2015.",105,"Ledger seasons 2010-2015, place_that_year Pumphouse",
-Live and Breathing,2010,"Anaïs Mitchell, ten years before Hadestown won her a Grammy, with Megafaun and a young Sallie Ford.",99,Ledger; awd Grammy 2020,"awd category reads 'Grammy Award': confirm Best Musical Theater Album, Hadestown"
+Live and Breathing,2010,"Anaïs Mitchell, ten years before Hadestown won her a Grammy, with Megafaun and a young Sallie Ford.",99,Ledger; awd Grammy 2020,"checked Dec 6 by Artist Classification (store v6, Store_corrections_dec06_v1)"
 Live and Breathing,2011,"Ray Wylie Hubbard, Damien Jurado, Pokey LaFarge and Charlie Parr, filmed in the Pumphouse.",90,Ledger,
 Live and Breathing,2012,"Shovels & Rope a year before their Americana award, with Bombino, Abigail Washburn and Hot 8 Brass Band.",104,Ledger; awd Americana 2013 Emerging Act,"Hot 8 Grammy row is a credit, not used"
 Live and Breathing,2013,"Shakey Graves two years before his Americana award, beside The Lone Bellow and Lake Street Dive.",96,Ledger; awd Americana 2015 Emerging Act,
@@ -18,14 +18,14 @@ A Concert A Day,2015,"Kevin Morby, Joseph and Rodrigo Amarante, full sets from t
 A Concert A Day,2016,"Margo Price, Jeff Tweedy and Julia Holter, full sets from the Galaxy Barn and the Treeline Stage.",97,Ledger,Tweedy Grammy rows are credits; not used
 A Concert A Day,2017,"Tank and the Bangas, Charles Bradley and Dinosaur Jr., full sets from the Treeline Stage and the Woods.",103,Ledger,
 A Concert A Day,2018,"Charley Crockett before his Americana award, plus Broken Social Scene, DakhaBrakha and the Blind Boys of Alabama.",113,Ledger; awd Americana 2021 Emerging Act,
-A Concert A Day,2019,"Tyler Childers before his Grammy, with Khruangbin, Lucius and Phil Lesh.",72,Ledger; awd Grammy 2026 Best Country Song,confirm Grammy year and category before print
+A Concert A Day,2019,"Tyler Childers before his Grammy, with Khruangbin, Lucius and Phil Lesh.",72,Ledger; awd Grammy 2026 Best Country Song,"checked Dec 6 by Artist Classification (store v6, Store_corrections_dec06_v1)"
 Slab Sessions,all,"Geese, L'Rain and MJ Lenderman, filmed on the Slab.",51,"Ledger 2015-2025, place Slab",
 Slab Sessions,2016,Kevin Morby and Futurebirds on the Slab.,40,Ledger,
 Slab Sessions,2022,"L'Rain, Emma Jean Thackray and Cedric Burnside, the year he won a Grammy.",73,Ledger; awd Grammy 2022 Best Traditional Blues Album,
 Slab Sessions,2023,"MJ Lenderman two years before his Americana award, with W.I.T.C.H.",66,Ledger; awd Americana 2025 Emerging Act,
 Slab Sessions,2024,"Geese, Water From Your Eyes and Adi Oasis, filmed on the Slab.",62,Ledger,
 Edge Sessions,all,"Nubya Garcia, Hurray for the Riff Raff and Cory Henry, filmed at the Edge.",74,"Ledger 2015-2026, place Edge",
-Edge Sessions,2016,"Cory Henry, Hurray for the Riff Raff and Kacy & Clayton at the Edge.",68,Ledger,Cory Henry Grammy 2025 row needs a check before any Grammy mention
+Edge Sessions,2016,"Cory Henry, Hurray for the Riff Raff and Kacy & Clayton at the Edge.",68,Ledger,"checked Dec 6 by Artist Classification (store v6, Store_corrections_dec06_v1)"
 Edge Sessions,2022,"Nubya Garcia, Thee Sacred Souls and S.G. Goodman, a year before her Americana award.",84,Ledger; awd Americana 2023 Emerging Act,
 Pumphouse Sessions,all,"Billy Strings, Aldous Harding and Lomelda, filmed in the Pumphouse.",67,"Ledger 2015-2026, place Pumphouse",
 Pumphouse Sessions,2017,"Billy Strings, Aldous Harding and Dori Freeman in the Pumphouse.",64,Ledger,
