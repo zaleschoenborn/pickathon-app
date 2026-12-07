@@ -394,8 +394,8 @@ window.pkClimbRank = function (C, dd) {
     if (BL && BLd === D) return BL;
     var pool = []; try { pool = window.__pkArchPool ? window.__pkArchPool() : []; } catch (e) { pool = []; }
     var PV = (D && D.preview) || {};
-    /* Zale Nov 22: Home picks its own clips for this row so an Archive rebuild cannot change it (Video Catalog, Nov 21 ledger). Lake Street Dive 2012: Pumphouse session (Live and Breathing), not the 2013 Galaxy Barn clip. Courtney Barnett is a Discovery at her first year, 2014 (class table v165; the Archive files her as a Legend 2024 because of legend_flag), with her 2014 Galaxy Barn clip. */
-    pool = pool.map(function (a) { return a && a.n === 'Lake Street Dive' ? Object.assign({}, a, { vu: 'https://www.youtube.com/watch?v=HNNUgAVQjnQ', vt: 'Watch from Pickathon 2012', yr: 2012 }) : a; });
+    /* Zale Nov 22: Home picks its own clips for this row so an Archive rebuild cannot change it (Video Catalog, Nov 21 ledger). Lake Street Dive: Zale Dec 7 07:00 then 07:05 chose the 2013 Woods song "What About Me" (VID-003374) so the video matches the card's Woods 2013 photo; no 2012 stage song exists; the card keeps first year 2012 and the caption says 2013. Courtney Barnett is a Discovery at her first year, 2014 (class table v165; the Archive files her as a Legend 2024 because of legend_flag), with her 2014 Galaxy Barn clip. */
+    pool = pool.map(function (a) { return a && a.n === 'Lake Street Dive' ? Object.assign({}, a, { vu: 'https://www.youtube.com/watch?v=wJ84ISrZ8GM', vt: 'Watch from Pickathon 2013', yr: 2012 }) : a; });
     if (!pool.some(function (a) { return a && a.n === 'Courtney Barnett' && a.ctk === 'disc'; })) {
       pool = pool.filter(function (a) { return !(a && a.n === 'Courtney Barnett'); });
       pool.push({ n: 'Courtney Barnett', cat: 'music', ctk: 'disc', dc: false, leg: false, kind: 'Discovery \u00b7 Indie', yr: 2014, m: 5.7, cf: 'high', ctl: '', line: 'Clubs in 2014. Then four ARIA Awards, a Grammy nomination and amphitheaters.', vu: 'https://www.youtube.com/watch?v=Dq7nrBvuuf8', vt: 'Watch from Pickathon 2014', img: 'i/up-courtneybarnett.jpg' });
@@ -415,7 +415,14 @@ window.pkClimbRank = function (C, dd) {
       var v = vidOf(a.vu), r = vidRec(v), full = !!(r && r.f), watch = !!a.vu && !full && /^(Watch|Listen)/.test(a.vt || '');
       var up = UPT[a.n]; return { n: a.n, cl: a.ctl || '', kind: a.kind || 'Discovery', y: String(a.yr || ''), line: shortLine(a.line), img: up ? 'i/' + up + '.jpg' : img, ss: up ? 'i/' + up + '-s.jpg 720w, i/' + up + '.jpg 1080w' : '', vu: watch ? a.vu : '', vt: watch ? a.vt : '', m: a.m, k: 'disc', c: a.cf };
     }).filter(function (a) { return a.img; });
-    BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0]; BL = BL.slice(0, 15); if (gz && BL.indexOf(gz) < 0) BL.push(gz); BLd = D; return BL;   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
+    BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0];
+    /* Zale Dec 7 07:30: Thee Sacred Souls leave Home (Archive keeps their Edge session); Goth Babe 2022 comes in with "Encinitas" from the Woods stage (VID-001604). */ /* Zale Dec 7 01:19-01:25 (video_catalog-68): no full sets on Home, so The War on Drugs and Sturgill Simpson leave this row; Black Pumas 2018 and Mac DeMarco 2014 come in with Pickathon's own song videos (the same songs as their silent loops) */
+    var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1, 'Thee Sacred Souls': 1 }, INH = { 'Black Pumas': 'https://vimeo.com/304960454', 'Mac DeMarco': 'https://www.youtube.com/watch?v=a6hq2Lmye6Y', 'Goth Babe': 'https://www.youtube.com/watch?v=5TuoDz3fLPo' }, inl = [];
+    BL = BL.filter(function (a) { if (OUTH[a.n]) return false; if (INH[a.n]) { a.vu = INH[a.n]; a.vt = 'Watch from Pickathon ' + a.y; inl.push(a); return false; } return true; });
+    BL = BL.slice(0, 15 - inl.length).concat(inl);
+    /* Zale Dec 7 06:49: stage video over sessions on Home (Video Ledger): Tyler Childers "House Fire" Woods, The Marías "Superclean" Starlight, Big Thief "Real Love" Treeline, Mac DeMarco "Freaking Out the Neighborhood" Woods. No stage song exists for Thee Sacred Souls 2022, or Geese 2024 (only sessions or full sets), so those keep their session song. */
+    var STG = { 'Tyler Childers': 'https://www.youtube.com/watch?v=n0ZVgj7xXs0', 'The Marías': 'https://www.youtube.com/watch?v=mNn-2v_QwqA', 'Big Thief': 'https://www.youtube.com/watch?v=jTjc9Z0SzDU', 'Kamasi Washington': 'https://www.youtube.com/watch?v=z4fsm1Q8ZzU' }; /* Zale Dec 7 07:10: song follows the card photo's set; Kamasi's photo is the 2015 Mountain View stage, so "Final Thought" (VID-002602) there, not the Galaxy Barn song. Thee Sacred Souls and Geese stay mismatched for now (their photo stages exist only as full sets). */
+    BL.forEach(function (a) { if (STG[a.n]) { a.vu = STG[a.n]; a.vt = 'Watch from Pickathon ' + a.y; } }); BL.sort(window.pkRankCmp || function () { return 0; }); if (gz && BL.indexOf(gz) < 0) BL.push(gz); if (gz) { gz.vu = 'https://www.youtube.com/watch?v=od1xwGypfYY'; gz.vt = 'Watch from Pickathon 2024'; } BLd = D; return BL;   /* Zale Dec 7 07:20: Home hits hardest and differs from the Archive: Geese play their full 2024 Woods set (VID-002033; 07:25 Zale picked it over the rougher Galaxy Barn film), which matches the card's Woods photo; Watch and the Archive pick something else for Geese. */   /* Zale Dec 2 20:09: Geese always in this row (rank stays the class table's; Home-only include, like Ty Segall and Dr. Dog) */   /* Zale Nov 23 14:37: 15 cards is plenty to scroll, then they go on to the 2027 lineup or the Archive; the rest are kept for the Music neighborhood cards (Home never repeats them there) */
   }
   /* Who's up next, Nov 13: tall card photos re-exported from the Dropbox originals (2:3, subject-cropped, 1080 and 720 wide; source list in
      Dropbox _claude_work/upnext_nov13/map.json). Acts not listed keep their old photo until a better frame is picked. */
@@ -457,7 +464,7 @@ window.pkClimbRank = function (C, dd) {
     var A = sudoku(L.slice(0, NCARD)), K = Math.min(2, A.length), seq = [];
     /* Zale, Nov 15: the row opens on names a stranger already knows (Home only; the archive keeps the ranking) */
     /* Zale Nov 22: the row opens on a random one of seven curated acts (Khruangbin always in the draw); the rest keep their ranked order */
-    (function () { var OPEN7 = window.__pkBtbOpen = ['Sturgill Simpson', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'The War on Drugs', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
+    (function () { var OPEN7 = window.__pkBtbOpen = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
     L = A;   /* data-i indexes this order */
     for (var q = A.length - K; q < A.length; q++) seq.push([q, 1]);
     A.forEach(function (x, q) { seq.push([q, 0]); });
@@ -473,6 +480,7 @@ window.pkClimbRank = function (C, dd) {
         '<span class="h2-cc-yt" aria-hidden="true">' + esc(a.y) + '</span>' +
         '</article>';   /* Zale Nov 21: the hidden Explore all Discoveries link on each card is gone; the card's photo plays and its words open the artist */   /* Zale Nov 15: the way to all of them sits on the card, lower right, like Explore <neighborhood> */
     }).join('');
+    L.forEach(function (z) { var o = z && VU2[z.n + '|' + z.y]; if (o) z.vu = o; });
     guard(box); s._L = L; box._K = K; box._N = A.length;
     /* Zale Nov 21: reason 1's button points forward, to who's next: the 2027 lineup (Remind me first, past summers below it) */
     $$('.h2-two [data-h2="alldisc"], .h2-cc-nav [data-h2="alldisc"]', root).forEach(function (b) { b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'See the ' + YEAR + ' lineup'; });
@@ -762,7 +770,34 @@ window.pkClimbRank = function (C, dd) {
       $$('.h2-xp-c', a).forEach(function (c) { var on = c.getAttribute('data-xp') === XPF; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); xpCenter(a, true);
       xpWhere(a); ROT = xpList(XPF); XPS = 1; drawHoods(); }); }
 
-  function markMid(r) { if (!r || !r.children.length) return; var m = ccMid(r); if (r.getAttribute('data-h2') === 'hcards') { xpStripOn(r); xpRowOn(); } for (var k = 0; k < r.children.length; k++) { var c = r.children[k]; c.classList.toggle('is-mid', k === m.i); c.classList.toggle('is-prev', k < m.i); c.classList.toggle('is-next', k > m.i); } }
+  /* Silent preview on the centered "before they're big" card (Zale, Dec 7 00:40, design_lineup_artist-155): only the centered card moves,
+     muted, behind its then-and-now line; side cards stay photos; tap plays the song with sound as before. Reduced motion or data saver: photo.
+     Clips: Video Catalog's previews (same song the card plays), served from v/pv/. Only the centered clip loads. */
+  /* Video Catalog's Home loops (video_catalog-67/-68, Dec 7): 3 s, 4:5, cut from the same video the card plays (Leon and Tyler from 40% so they differ from Watch) */
+  /* Zale Dec 7 06:45: a card moves only if its loop is as tight and sharp as its photo. Passed: these six. Waiting on recuts (video_catalog, design_home-128): Black Pumas, Khruangbin, Big Thief, Billy Strings, Leon Bridges, Kamasi Washington, Thee Sacred Souls, Gregory Alan Isakov. */
+  /* Loops only where cut from the card's own (stage) video and as good as the photo: re-cut list in design_home-130 */
+  var PV = { 'Caamp|2019': 'VID-001448' };
+  /* Zale Dec 7 01:19 (video_catalog-68): these two cards play Pickathon's own full sets, opened at the loop's moment, so loop and song match */
+  var VU2 = {};
+  var PVT = 0, PVIO = null, PVON = true;
+  function pvOK() { try { if (reduced()) return false; var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {} return true; }
+  function pvOff(r) { r.querySelectorAll('video.h2-cc-pv').forEach(function (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} var c = v.closest('.h2-cc'); if (c) c.classList.remove('h2-cc-live'); v.remove(); }); r.querySelectorAll('.h2-cc-mute').forEach(function (b) { b.remove(); }); }
+  function pvOn(r, i) {
+    clearTimeout(PVT); PVT = setTimeout(function () {
+      var L = (r.closest('.h2-s5') || {})._L || [], c = r.children[i]; if (!c || !pvOK()) { pvOff(r); return; }
+      var ph = c.querySelector('.h2-cc-ph'), bi = ph && +ph.getAttribute('data-i'), a = L[bi], pv = a && PV[a.n + '|' + a.y], src = pv ? 'v/pv/' + pv + '.mp4' : '';
+      if (c.querySelector('video.h2-cc-pv')) return; pvOff(r); if (!src || !ph) return;
+      if (!PVIO && window.IntersectionObserver) { PVIO = new IntersectionObserver(function (es) { es.forEach(function (e) { PVON = e.isIntersecting; var v = r.querySelector('video.h2-cc-pv'); if (v) { try { if (PVON) v.play(); else v.pause(); } catch (x) {} } }); }, { threshold: 0.35 }); PVIO.observe(r); }
+      var im = ph.querySelector('img'), v = document.createElement('video');
+      v.className = 'h2-cc-pv'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+      if (im) { v.poster = im.currentSrc || im.src;   /* the card's own photo stays the picture until the loop is really playing (Zale Dec 7 06:33) */ }
+      v.src = src; v.addEventListener('playing', function () { c.classList.add('h2-cc-live'); }); v.addEventListener('error', function () { pvOff(r); });
+      ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
+      var m = document.createElement('span'); m.className = 'h2-cc-mute'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'; ph.appendChild(m);
+      { try { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {} }
+    }, 450);
+  }
+  function markMid(r) { if (!r || !r.children.length) return; var m = ccMid(r); if (r.getAttribute('data-h2') === 'cards') pvOn(r, m.i); if (r.getAttribute('data-h2') === 'hcards') { xpStripOn(r); xpRowOn(); } for (var k = 0; k < r.children.length; k++) { var c = r.children[k]; c.classList.toggle('is-mid', k === m.i); c.classList.toggle('is-prev', k < m.i); c.classList.toggle('is-next', k > m.i); } }
   function midWatch(r) { if (r._mw) return; r._mw = 1; var raf = 0; r.addEventListener('scroll', function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; if (r.getAttribute('data-h2') === 'hcards') xpLock(r); markMid(r); }); }, { passive: true }); }
   /* Zale Nov 16: Another crossfades to a new pick (a shuffled deck, no repeats until all are seen); no sliding, works the same in Safari */
   function anotherFade(r) {
