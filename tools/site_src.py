@@ -204,6 +204,68 @@ def speed_css(code):
     return '\n'.join(out), n
 
 
+# ---- The fence (Dec 6, design_studio-133): old style rules never reach a page that has moved onto the design-system layer ----
+# A moved page's content sits inside an element with class "ds-page". Every rule in every OLD style block gets ':where(:not(.ds-page *))'
+# on its subject, so it stops at that border. :where() adds no specificity, so which old rule wins over which is unchanged, and pages not yet
+# moved (and the header and footer, which sit outside .ds-page) look exactly as before. New blocks are not fenced: file names with -ds- or -pg-
+# (the layer, and a moved page's own block). Rules whose subject is html, :root or body are left alone (they can't be inside a page).
+FENCE = ':where(:not(.ds-page *))'
+# OFF until the first page moves (measured Dec 6: fencing all 6,000 old rules made style matching 24% slower). When a page moves, set
+# "_fence": {"rules": "src/fence_rules.txt"} in src/pages.json: only the old rules listed there (found by running the moved page and
+# recording which old rules match inside .ds-page) get the fence.
+def _fence_on():
+    try: return bool(json.loads(rd(PAGES_JSON)).get('_fence', {}).get('all'))
+    except Exception: return False
+def fenced_block(name): return _fence_on() and name.endswith('.css') and not re.search(r'-(ds|pg)-', name)
+
+def _subject_insert_at(sel):
+    """index in sel where the fence goes: the end of the last compound, before any pseudo-element. None for html/:root/body subjects."""
+    depth = 0; q = None; start = 0
+    for i, ch in enumerate(sel):
+        if q:
+            if ch == q: q = None
+            continue
+        if ch in '"\'': q = ch
+        elif ch in '([': depth += 1
+        elif ch in ')]': depth -= 1
+        elif depth == 0 and (ch in ' >+~'): start = i + 1
+    comp = sel[start:]
+    if not comp or re.fullmatch(r'(html|body|:root)([:.#\[][^\s]*)?', comp) and not re.search(r'::|:(before|after)\b', comp):
+        return None
+    depth = 0; q = None
+    for j in range(len(comp)):
+        ch = comp[j]
+        if q:
+            if ch == q: q = None
+            continue
+        if ch in '"\'': q = ch
+        elif ch in '([': depth += 1
+        elif ch in ')]': depth -= 1
+        elif depth == 0 and ch == ':' and (comp[j:j + 2] == '::' or re.match(r':(before|after|first-line|first-letter)\b', comp[j:])):
+            return start + j
+    return len(sel)
+
+def fence_css(code):
+    """-> (fenced css, rules fenced). A block the parser can't fully read comes back unchanged with count -1."""
+    import tinycss2
+    rules = tinycss2.parse_stylesheet(code, skip_whitespace=False, skip_comments=True)
+    if any(r.type == 'error' for r in rules): return code, -1
+    out, n = [], 0
+    for r in rules:
+        if r.type == 'qualified-rule':
+            sels = []
+            for x in _top_split(tinycss2.serialize(r.prelude)):
+                at = _subject_insert_at(x)
+                sels.append(x if at is None else x[:at] + FENCE + x[at:])
+            n += 1; out.append(','.join(sels) + '{' + tinycss2.serialize(r.content) + '}')
+        elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports', 'layer', 'container') and r.content is not None:
+            inner, k = fence_css(tinycss2.serialize(r.content)); n += max(k, 0)
+            out.append('@' + r.at_keyword + tinycss2.serialize(r.prelude) + '{' + inner + '}')
+        elif r.type in ('whitespace', 'comment'): continue
+        else: out.append(r.serialize())
+    return ''.join(out), n
+
+
 def minify(code, kind):
     """esbuild, one block at a time (each block stays its own <script>, so one block's error never stops the next)."""
     js = r"""const e=require(%s);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const r=e.transformSync(s,%s);process.stdout.write(r.code)}catch(x){process.stderr.write(String(x.message||x));process.exit(3)}})"""
@@ -234,8 +296,18 @@ def build(minified=True):
             except RuntimeError as e:
                 print('  minify skipped for %s: %s' % (name, e)); cache[h] = code
         out = cache[h]
+        if kind == 'css' and fenced_block(name): out = fenced(out, name)
         if kind == 'js': out = re.sub(r'</(script)', r'<\\/\1', out, flags=re.I)
         return out
+    unfenced = []
+    def fenced(css, name):
+        if not css.strip(): return css
+        h = hashlib.sha1(('fence1' + css).encode()).hexdigest()
+        if h not in cache:
+            out, n = fence_css(css); cache[h] = out
+            if n < 0: cache[h + ':err'] = 1
+        if (h + ':err') in cache and name not in unfenced: unfenced.append(name)
+        return cache[h]
     def mini(code, kind):
         if not minified or not code.strip(): return code
         h = hashlib.sha1(('v3' + kind + code).encode()).hexdigest()
@@ -250,9 +322,9 @@ def build(minified=True):
             g = lazy[name]; scope = pages[g].get('scope')
             if name.endswith('.css') and scope:          # styles move rule by rule: only rules that need this page's own elements
                 keep, move = split_css(rd(os.path.join(BLK, name)), set(scope))
-                bundles[g]['css'].append((name, mini(move, 'css')))
+                bundles[g]['css'].append((name, fenced(mini(move, 'css'), name) if fenced_block(name) else mini(move, 'css')))
                 if not keep.strip(): return ''
-                written[name] = mini(keep, 'css'); written['__split__' + name] = 1
+                written[name] = fenced(mini(keep, 'css'), name) if fenced_block(name) else mini(keep, 'css'); written['__split__' + name] = 1
                 return tag_open + written[name] + tag_close
             k = 'css' if name.endswith('.css') else 'js'
             bundles[g][k].append((name, body(name)))
@@ -294,6 +366,7 @@ def build(minified=True):
     if minified: wr(os.path.join(SRC, '.mincache.json'), json.dumps(cache))
     wr(STAMP, hashlib.sha1(html.encode()).hexdigest() + '\n')
     wr(os.path.join(SRC, '.lastbuild.json'), json.dumps(written))
+    if unfenced: print('  NOT FENCED (the style parser cannot read them fully; old rules there still reach moved pages): ' + ', '.join(unfenced))
     print('built index.html (%d KB%s)%s' % (len(html.encode()) // 1024, ', minified' if minified else '',
           ''.join(' + pages/%s (%d KB js, %d KB css)' % (g, sum(len(c) for _, c in b['js']) // 1024, sum(len(c) for _, c in b['css']) // 1024) for g, b in bundles.items())))
 
