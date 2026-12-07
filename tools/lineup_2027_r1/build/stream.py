@@ -44,6 +44,8 @@ TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestr
             'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
+# Hero card lines that replace the Archive line (Zale Dec 7 01:07, interim until Copy Review row -154). One place, easy to swap.
+HERO_LINES = {'geese|2024': 'Brooklyn clubs in 2024. Then two nights headlining Forest Hills Stadium and a Best New Artist Grammy nomination.'}
 CHANNELS = [('disc', 'Discoveries', 'They played here early. Look where they went.', ('khruangbin', '2019')),
             ('leg', 'Legends', 'Artists who shaped the music, up close at the farm.', ('tinariwen', '2015')),
             ('deep', 'Deep cuts', 'Musicians’ musicians, worth the search.', ('sudanarchives', '2019'))]
@@ -177,7 +179,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None):
             o = rowd.setdefault((names.get(fold(c['n'])) or (None, c['a']))[1], {'l': '', 'g': set(), 'y': '9999', 'k': ''})
             o['g'] |= {g for g in c.get('g') or [] if g}
             if c['y'] < o['y']: o['y'], o['k'], o['l'] = c['y'], c['k'], c.get('l') or ''
-    tall = {r['vid']: r['video_still_crop_tall'] for r in csv.DictReader(open(IN + 'video_posters_v1.csv', encoding='utf-8-sig')) if r['video_still_crop_tall']}
+    _pst = list(csv.DictReader(open(IN + 'video_posters_v1.csv', encoding='utf-8-sig')))
+    tall = {r['vid']: r['video_still_crop_tall'] for r in _pst if r['video_still_crop_tall']}
+    still = {r['vid']: r['video_still'] for r in _pst if r['video_still'].startswith('http')}
+    vthumb = json.load(open(HERE + 'series_vimeo_thumbs.json')) if os.path.exists(HERE + 'series_vimeo_thumbs.json') else {}
     spk = {}
     spf = HERE + 'series_stage_picks.csv'
     if os.path.exists(spf):
@@ -241,12 +246,21 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None):
             im, po, b = '', '', 'd'
             sp = spk.get((r['art_id'].split(';')[0].strip(), r['year'], r['ply_id'])) if r['ply_id'] else None
             v = visit.get((slug, r['year'])) if slug else None
+            tu = r['thumb_url'] or still.get(r['vid'], '') or vthumb.get(u, '')
+            if show in SESS:   # Zale Dec 4 (wins over the Dec 7 brief): a session episode shows its own video's frame, never a festival still
+                if tu:
+                    m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu); c = tall.get(r['vid'], '')
+                    im, b = (('y:' + m.group(1)) if m else tu), 'c'
+                    po = ('%s%% %s%%' % tuple(c.split(',')[:2])) if re.fullmatch(r'\d+,\d+', c) else ''
+                tiles[b] += 1
+                eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid']])
+                continue
             if sp:
                 im, po, b = sp[0], '50% 40%', 'b'
             elif v and v[1]:
                 im, po, b = v[1].split('/')[-1], v[2], 'b'
-            elif r['thumb_url']:
-                tu = r['thumb_url']; m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu)
+            elif tu:
+                m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu)
                 im = ('y:' + m.group(1)) if m else tu
                 c = tall.get(r['vid'], '')
                 po = ('%s%% %s%%' % tuple(c.split(',')[:2])) if re.fullmatch(r'\d+,\d+', c) else ''
@@ -281,6 +295,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None):
 
     def pos_of(slug, y):
         v = visit.get((slug, y)); return v[2] if v else '50% 40%'
+    _pvshow = {}
+    if os.path.exists(IN + 'previews_list_dec7.csv'):
+        for r in csv.DictReader(open(IN + 'previews_list_dec7.csv', encoding='utf-8-sig')):
+            if r['slot'].startswith('show'): _pvshow[(r['show'] or r['slot'].split(':', 1)[-1]).strip()] = r['vid']
     SH = []
     for sn, kind in shows.items():
         E = [e for e in eps if e[9] == sn]
@@ -289,7 +307,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None):
         if kind == 'none': SH.append(o); continue
         # tile picture
         im = po = ''
-        if sn in TILE_SITE: im, po = TILE_SITE[sn]
+        if sn in SESS and os.path.exists(HERE + '../previews/preview_%s.jpg' % (_pvshow.get(sn) or 'x')):
+            im, po = 'tools/lineup_2027_r1/previews/preview_%s.jpg' % _pvshow[sn], '50% 50%'
+        elif sn in TILE_SITE: im, po = TILE_SITE[sn]
         elif sn in TILE_FILE: im, po = TILE_FILE[sn]
         elif sn in TILE_ACT and pic_of(*TILE_ACT[sn]): im, po = pic_of(*TILE_ACT[sn]), pos_of(*TILE_ACT[sn]); o['hi'] = pic_of(TILE_ACT[sn][0], TILE_ACT[sn][1], True)
         else:
@@ -335,6 +355,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None):
                        'l': (rowd.get(slug) or {}).get('l', '') if (rowd.get(slug) or {}).get('y') == y else (rowd.get(slug) or {}).get('l', ''),
                        'im': pic_of(slug, y, True), 'po': pos_of(slug, y), 'sl': slug})
 
+    for h in heroes:
+        if HERO_LINES.get('%s|%s' % (fold(h['n']), h['y'])): h['l'] = HERO_LINES['%s|%s' % (fold(h['n']), h['y'])]
     # Photo Catalog's eye-checked hero stills (Dec 7): wide for tablet and desktop, tall (native portrait) for phones only
     STILLS = {'geese|2024': {'w': 'hero_PHO-0029142_1600.jpg', 'wp': '50% 45%', 'bp': '40% 45%', 't': 'hero_PHO-0029130_1000.jpg', 'tp': '50% 40%'}}
     for h in heroes:

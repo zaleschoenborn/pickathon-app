@@ -175,6 +175,7 @@ function styleRow() {
   var ix = shuffle(Object.keys(by).map(function (k) { return by[k]; })).slice(0, 24), lid = list(ix);
   box.innerHTML = '<div class="sx-rh sx-rh-in"><div><h2 class="sx-d sx-h2">' + esc(STY) + '</h2><p class="sx-sub">The channels above play only ' + esc(STY.toLowerCase()) + ' now.</p></div><button type="button" class="sx-btn sx-sty-x">Show all styles</button></div>'
     + rail(ix.map(function (i, p) { return epCard(i, lid, p); }));
+  bleed();
 }
 
 /* ---------------- SHOW PAGE ---------------- */
@@ -279,13 +280,13 @@ function open(kind, html, after) {
   VIEW = kind; var v = $('.sx-view'); v.innerHTML = html; v.hidden = false; $('.sx-home').hidden = true; el.setAttribute('data-view', kind);
   if (after) after();
   if (kind !== 'search') toY(0);
-  watchHero();
+  watchHero(); bleed();
 }
 function home() {
   if (NOW) stopPv(NOW);
   var sh0 = $('.sx-view .sx-sh-hero'); if (sh0 && IO) IO.unobserve(sh0);
   VIEW = ''; var v = $('.sx-view'); v.hidden = true; v.innerHTML = ''; $('.sx-home').hidden = false; el.removeAttribute('data-view'); CUR = null;
-  var i = $('.sx-sf input'); i.value = ''; $('.sx-cancel').hidden = true; toY(HOMEY);
+  var i = $('.sx-sf input'); i.value = ''; $('.sx-cancel').hidden = true; toY(HOMEY); bleed();
 }
 var inp = $('.sx-sf input');
 inp.addEventListener('focus', function () { $('.sx-cancel').hidden = false; if (VIEW !== 'search') { open('search', vSearch()); drawSearch(inp.value); } });
@@ -320,3 +321,6 @@ el.addEventListener('timeupdate', function (e) { var v = e.target; if (!v.classL
 el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var b = e.target.closest && e.target.closest('.sx-tile.sx-pvbox'); if (!b || b === HOV) return; HOV = b; clearTimeout(hT); hT = setTimeout(function () { if (HOV === b) startPv(b); }, 250); });
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
+/* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
+function bleed() { var w = document.documentElement.clientWidth; $$('.sx-rail').forEach(function (rl) { var p = rl.parentElement; if (!p || !p.offsetWidth) return; rl.style.setProperty('--bleed', (w >= 1024 ? Math.max(0, Math.floor(w - p.getBoundingClientRect().right)) : 0) + 'px'); }); }
+bleed(); docOn('resize', function () { bleed(); }); window.addEventListener('resize', bleed); setTimeout(bleed, 300);

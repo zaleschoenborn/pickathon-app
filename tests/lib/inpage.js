@@ -67,6 +67,8 @@ exports.goto = async (t) => {
   if (t.click) {
     const want = t.click; let el = null;
     if (want.css) el = [...document.querySelectorAll(want.css)].find((e) => e.checkVisibility());
+    if (want.shadowType) { for (let k = 0; k < 30; k++) { const h = document.querySelector('#lx-host'); const i = h && h.shadowRoot && h.shadowRoot.querySelector(want.shadowType[0]); if (i) { i.focus(); i.value = want.shadowType[1]; i.dispatchEvent(new Event('input', { bubbles: true })); break; } await new Promise((r) => setTimeout(r, 100)); } }
+    if (want.shadow) { for (let k = 0; k < 30 && !el; k++) { const h = document.querySelector('#lx-host'); const sr = h && h.shadowRoot; el = sr && [...sr.querySelectorAll(want.shadow)].find((e) => e.checkVisibility()); if (!el) await new Promise((r) => setTimeout(r, 100)); } }   // Watch (Dec 7): its screen draws inside the #lx-host shadow root
     if (!el && want.text) { const re = new RegExp(want.text, 'i'); el = [...document.querySelectorAll('button,[role=button],a,summary')].find((e) => e.checkVisibility() && re.test((e.getAttribute('aria-label') || '') + ' ' + e.textContent)); }
     if (!el) return 'no-control';
     el.scrollIntoView({ block: 'center' }); el.click();
