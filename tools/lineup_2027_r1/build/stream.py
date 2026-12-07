@@ -487,7 +487,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     gfile = IN + 'grammy_after.csv'
     gyear = {fold(r['act']): r['grammy_year'] for r in csv.DictReader(open(gfile, encoding='utf-8-sig'))} if os.path.exists(gfile) else {}
     SH_NAME = lambda e: e[9] if e[9] != '_' else 'no listed place'
-    glist = [(r['act'], r['pickathon_year']) for r in csv.DictReader(open(gfile, encoding='utf-8-sig')) if r.get('checked', '').strip().lower() == 'yes'] if os.path.exists(gfile) else []
+    glist = [(r['act'], r['pickathon_year']) for r in csv.DictReader(open(gfile, encoding='utf-8-sig')) if r.get('checked', '').strip().lower() == 'yes' and not r.get('held', '').strip().lower().startswith('yes')] if os.path.exists(gfile) else []
     for nm, fy in glist:
         n, slug = names.get(fold(nm)) or (nm, '')
         if not slug: st['grammy: no artist ' + nm] += 1; continue
