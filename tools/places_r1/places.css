@@ -2567,3 +2567,15 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 .pkpl-litg,.pkpl-hovg{fill:none;stroke:#FFE7A3;stroke-width:13;stroke-opacity:.2;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
 .pkpl-hovg{stroke-opacity:.16}
 .pkpl-moving .pkpl-litg,.pkpl-moving .pkpl-hovg{display:none}
+
+/* Dec 8 (Zale: the guide panel is cut off on a laptop-height window, buttons under the tiles not visible): on wide screens the photo and the tiles shrink with the window height so photo, tiles and Schedule / The build / Around fit in one frame */
+@media (min-width:700px){
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-phx{height:clamp(130px,calc(100vh - 330px - clamp(120px,24vh,225px)),360px)}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pxt .pkpl-k4{height:clamp(120px,24vh,225px)!important;width:calc(clamp(120px,24vh,225px)*.8)!important;aspect-ratio:auto!important;flex:none!important}
+}
+/* Dec 8 lite mode (?lite=1 once, remembered): no promoted giant map layer and no icon glow, for laptops whose graphics chip drops the map art when zoomed out */
+body.pkpl-lite .pkpl-world,body.pkpl-lite .pkpl-pins{will-change:auto}
+body.pkpl-lite .pkpl-icon use{filter:none}
+
+/* Dec 8 (Zale): long tile names fit the tile; the picked tile is centered by script */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pxt .pkpl-k4[data-e="Sustainability"] span b{font-size:12px!important;letter-spacing:0!important}
