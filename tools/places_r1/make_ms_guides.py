@@ -30,8 +30,8 @@ for p in rd('sustainability_partner_attachments_draft1.csv'):
     if p['year'] >= '2023' and p['partner_as_found'] not in P[p['practice']]: P[p['practice']].append(p['partner_as_found'])
 # the six tags (Zale Dec 7 13:20-13:25); lines are stand-ins for Copy Review, proofs wait on Festival History (-198)
 S = [  # tag, name as found, visitor name, where, stand-in line, proof
-    ('Shade & sun', 'Nature-first design', 'Shade by day, open sky by night', 'Woods|Grove',
-     'Afternoon sets sit under the trees; the open stages fill after the sun goes down. Cool without power.', ''),
+    ('Shade & sun', 'Nature-first design', 'Shade by day, open sky by night', 'Woods|Grove|Cherry Hill|Paddock',
+     'The bigger stages wait for the shade: Cherry Hill opens at 5 PM, once it is shaded, and the Paddock starts at 6 PM and goes late.', ''),
     ('Cups & dishes', 'Reusable cups', 'Steel cups at every bar', '@Drinks',
      'Buy a steel cup once and use it all weekend, then take it home.', 'Billboard 2014'),
     ('Cups & dishes', 'Reusable dishes and utensils', 'Real plates and forks', '@Food',
