@@ -28,6 +28,7 @@ var ICON = {
 /* lists that a tap can play from: id -> [episode index, ...] */
 var LISTS = {}, LN = 0;
 function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
+function seaCtx() { var chan = VIEW === 'chan', sea = chan ? (chanOf(CHC.id).hk || {})[CHC.y] : (CUR && SH[CUR.sh] ? (SH[CUR.sh].sea || {})[CUR.y] : null); return sea && sea.h ? { desc: sea.h + (sea.r ? ' ' + sea.r : '') } : null; }
 function toL(ix) { return ix.map(function (i) { return { u: vurl(E[i][0]), c: cap(E[i]) }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
@@ -38,14 +39,14 @@ function seasonYr() {
     if (chan) { CHC.y = y; ix = chanEps(CHC.id, y); lab = CHC.t + ' · ' + yl(y); drawChan(); }
     else { CUR.y = y; ix = showEps(CUR.sh, y); lab = SH[CUR.sh].t + ' · ' + yl(y); drawSeason(); }
     window.__sxQ = { sh: lab, y: y, ix: ix };
-    return { list: toL(ix), label: lab, yr: seasonYr() };
+    return { list: toL(ix), label: lab, yr: seasonYr(), ctx: seaCtx() };
   } };
 }
 function play(ix, label, yrOK) {
   var L = toL(ix);
   if (!L.length) return;
   if (NOW) stopPv(NOW);
-  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
+  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
 }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function pic(im, po, lazy, cls) {
