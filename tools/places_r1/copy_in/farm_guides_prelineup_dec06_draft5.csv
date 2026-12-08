@@ -1,0 +1,28 @@
+﻿guide,key,place_or_kind,text,chars,basis
+Farm,farmHead,,Built new every summer.,23,"Neighborhoods' theme, kept"
+Farm,farmLine,,"Each summer architects and artists redesign the neighborhoods, and many go on to a second life after. Everything here is from past summers; 2027's is being drawn now.",166,true without the Mountains of Sound claim
+Farm,closing,,"From past festivals. The 2027 neighborhoods, lineup and times arrive through the spring.",88,"theirs, kept"
+Art,guide_line,,"Many neighborhoods are works of art you can walk into, made by award-winning architects and artists.",100,"Zale Dec 1: keep it generic; Dec 6: only the Treeline Stage won AIA awards (2015, 2017). ""Many"", never ""every""."
+Art,design,Synthesis · Paddock,A stage built like a skatepark. Its next stop is a real one in Old Town Portland.,81,their facts
+Art,design,Mountains of Sound · Market,"Walk inside Wizard Island: a ring of 120 timber frames, with a DJ in the middle of the crowd at night.",102,2026 post; new design under the same name (Zale)
+Art,design,Net-Woven Ocean Stage · Cherry Hill,"Old fishing nets hung from towers, catching the light behind the band.",70,photo held by Photo Catalog
+Art,design,Coming Home · The Refuge,"A walk across Oregon in one neighborhood: farmstead, mountain forest, high desert, then a coast of showers.",107,
+Art,design,Water Lilies · Courtyard,"Two giant lilies of stacked lumber, with a DJ playing inside one.",65,
+Art,design,Kaleidoscope City · Lucky,"Shade that links, splits and multiplies like living cells.",58,
+Art,design,Unknown Relics · Grove,"Weathered monuments in the woods: a gate, an altar, a mystery.",62,photo held
+Art,design,"One Neighborhood, Many Hands · Windmill","A street plaza in a kit: tables, planters and painted furniture, made by many hands.",84,
+Art,design,Captain Coyote's Frog Bog · Coyote,"Frogs, cattails and nurse logs, built for kids to climb.",56,
+Art,standalone_row,,Also on the farm,16,
+Drinks,guide_line,,"A cold local beer, a real cocktail or a coffee, never far from the next set.",76,
+Drinks,kinds_line,,Beer · Wine · Spirits · Cider · Kombucha & soda · Hop water · Non-alcoholic beer · Tea & mate · Coffee,102,"theirs, kept"
+Drinks,bar,Woods,The bar in the trees,20,
+Drinks,bar,Windmill,"Coffee, then cocktails",22,
+Drinks,bar,Curation,"Natural wine and botanicals, poured for the menu",48,
+Drinks,bar,Grove,A cold one in the shade,23,
+Drinks,bar,Courtyard,Beside the Galaxy Barn,22,
+Drinks,bar,Market,Pale ales and ambers by the stalls,34,
+Family,guide_line,,"Kids 12 and under come free, and Coyote is a whole neighborhood built for them, a short walk from every stage.",110,
+Family,also_here,Coyote,"Also at Coyote: drop-off childcare, a teen program and a quiet nest for feeding little ones.",92,
+Family,what_happens,Coyote,"Every day from morning on: music classes, puppets, kid bands, craft tables, story time and a square dance.",106,
+Camping,guide_line,,Pitch a tent under the firs and wake up a short walk from the music.,68,"theirs, kept"
+Camping,captions,,Keep Hammock hours and Camp songs: they name what the photos show.,66,withdraws my draft1 change

@@ -15,8 +15,8 @@
 .pkpl-sh{fill:transparent;stroke:none;cursor:default}
 .pkpl-veil{fill:rgba(12,14,10,.34);pointer-events:none}
 /* the picked place: a soft static glow on its own ground, nothing on top (addendum 2). No pulsing. */
-.pkpl-lit{fill:rgba(255,236,170,.08);stroke:#FFE7A3;stroke-width:5;stroke-linejoin:round;filter:url(#pkpl-glow);pointer-events:none;vector-effect:non-scaling-stroke}
-.pkpl-hov{fill:rgba(255,236,170,.14);stroke:rgba(255,231,163,.9);stroke-width:3;stroke-linejoin:round;filter:url(#pkpl-glow);pointer-events:none;vector-effect:non-scaling-stroke}
+.pkpl-lit{fill:rgba(255,236,170,.08);stroke:#FFE7A3;stroke-width:5;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+.pkpl-hov{fill:rgba(255,236,170,.14);stroke:rgba(255,231,163,.9);stroke-width:3;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
 .pkpl-pins,.pkpl-am{position:absolute;inset:0;pointer-events:none}
 .pkpl-em{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:4px;border:0;border-radius:50%;background:transparent;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pkpl-em img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;border-radius:50%;background:rgba(21,17,15,.84);padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
@@ -692,7 +692,7 @@ html body.pkpl-v2 #root #pkpl .pkpl-ab{margin:0 0 14px!important}
 html body.pkpl-v2 #root #pkpl .pkpl-ab button{min-height:44px;padding:0 16px;font-size:13px;letter-spacing:.12em}
 
 /* MOCK: 2027 palette test: the fill takes the hue, the painted art keeps its light and texture */
-#pkpl .pkpl-p27 path{mix-blend-mode:multiply;opacity:.9;pointer-events:none}   /* the new tiles leave each neighborhood a pale ground, so the fill multiplies under the trees, trails and icons */
+#pkpl .pkpl-p27 path{opacity:.55;pointer-events:none}   /* Dec 8 (Zale's video: zoomed out, guide open and closed, the map washes flat and the photo goes blank): multiply blending over the 2041x3810 layer was a likely GPU cost; plain 55% fill looks the same in side-by-side checks */   /* the new tiles leave each neighborhood a pale ground, so the fill multiplies under the trees, trails and icons */
 /* Nov 21: desktop neighborhood page in the new layout: no experience bar across the map; the column's back link returns to the experience and its buttons */
 html body.pkpl-v2.pkpl-hood #root #pkpl .pkpl-xb{display:none!important}
 @media (max-width:380px){html body.pkpl-v2p #root #pkpl .pkpl-psk{letter-spacing:.04em}}
@@ -2556,5 +2556,14 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pik2 img{width:30px;height:30px;flex:0 0 30px}
 
 /* Dec 7 (Zale): vector trails over the lit outline */
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-trl{fill:none;stroke:#F2EDE3;stroke-linecap:butt;pointer-events:none;vector-effect:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-trl{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vector-effect:none}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-stgo path{pointer-events:none}
+
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root #pkpl-top .pkpl-pxtop{padding-top:14px}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-phx .pkpl-phl b .pkpl-wl{display:block;margin-top:6px;max-width:34ch;font:400 15px/1.4 system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:#EFE6D2;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+
+/* Dec 7 23:07 (Zale: map washes out and goes black after opening and closing guides while zoomed out): the glow was an SVG filter over the whole 2041x3810 layer, which can exhaust a laptop GPU; it is now a plain wider, softer outline drawn underneath, no filter */
+.pkpl-litg,.pkpl-hovg{fill:none;stroke:#FFE7A3;stroke-width:13;stroke-opacity:.2;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+.pkpl-hovg{stroke-opacity:.16}
+.pkpl-moving .pkpl-litg,.pkpl-moving .pkpl-hovg{display:none}
