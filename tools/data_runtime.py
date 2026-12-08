@@ -10,7 +10,8 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DROP = ['actPages', 'yearRatings', 'climbSrc', 'billTN', 'lnt', 'yln', 'storyFacts', 'actYearLines', 'archLx', 'playlistStart', 'arcSpine',
         'pastSched', 'yearBill', 'yearStory', 'deepcuts', 'arc', 'actSets', 'yearPhotos', 'press', 'climb', 'yearReel']   # hoodProg kept: Places Find and the Info 'now at' card read it (design_neighborhoods-45)
-LATER = ['stories', 'videos', 'archCT']   # Home's first screen draws none of these. Home's "Before they were big" cards (below the first screen) are built from videos and archCT; they draw when data.rt2.json arrives, because the app then swaps in a new data object (0710) and every data-keyed cache rebuilds (Zale Dec 7: 'do it for them')
+LATER = ['stories', 'videos', 'archCT', 'pages', 'hoodProg', 'hoodsched', 'showdown', 'buildPage', 'aboutStory', 'faq']   # Dec 8 (Site Build, build 5656): the last seven are read by no part of Home (measured, phone and desktop); about 49 KB gz off the first download. Pages that start elsewhere get both files before drawing.
+#   # Home's first screen draws none of these. Home's "Before they were big" cards (below the first screen) are built from videos and archCT; they draw when data.rt2.json arrives, because the app then swaps in a new data object (0710) and every data-keyed cache rebuilds (Zale Dec 7: 'do it for them')
 def strip_src(o):
     # Zale ruling Nov 17 (Data Model -19): research source links never ship. Removes every 'src' key from the public copy only.
     # data.json keeps them, so the research trail stays in the master.
@@ -25,6 +26,8 @@ def main():
     # Speed, stage one of the refactor (Site Build, Dec 7): keys Home never draws ship in a second file, data.rt2.json, which the page
     # fetches right after the first page has drawn (block 0710). Visitors who open another page first get both before the first draw.
     later = {k: d.pop(k) for k in LATER if k in d}
+    # Home starts drawing before data.rt2.json arrives: tell the page each late key's empty shape, so readers see [] or {} until it lands (block 0710)
+    d['_later'] = {k: ('a' if isinstance(v, list) else 'o') for k, v in later.items()}
     # Long artist bios (bf, about a third of the first file) wait too: Home draws none of them. Readers fall back to the short
     # bio (b) until they arrive; 0710's pkMore folds them back into the artists. load_all() below does the same for the tools.
     later['artistBios'] = {k: a.pop('bf') for k, a in d.get('artists', {}).items() if 'bf' in a}
