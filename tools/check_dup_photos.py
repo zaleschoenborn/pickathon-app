@@ -48,7 +48,7 @@ for g, places in C.items():
             fs = ([c['i']] if c.get('i') else []) + [x[0] if isinstance(x, list) else x for x in (c.get('x') or [])]
             sets.append(('Farm guide %s, %s card' % (g, pl), 'design_neighborhoods + photo_catalog', fs)); guide += [(pl, f) for f in fs]
     sets.append(('Farm guide %s (across places)' % g, 'design_neighborhoods + photo_catalog', guide))
-D = json.load(open(os.path.join(ROOT, 'data.rt.json'), encoding='utf-8'))
+sys.path.insert(0, os.path.join(ROOT, 'tools')); from data_runtime import load_all; D = load_all(ROOT)
 def walk(o, trail):
     if isinstance(o, dict):
         for k, v in o.items(): walk(v, trail + [str(k)])

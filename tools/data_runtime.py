@@ -10,6 +10,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DROP = ['actPages', 'yearRatings', 'climbSrc', 'billTN', 'lnt', 'yln', 'storyFacts', 'actYearLines', 'archLx', 'playlistStart', 'arcSpine',
         'pastSched', 'yearBill', 'yearStory', 'deepcuts', 'arc', 'actSets', 'yearPhotos', 'press', 'climb', 'yearReel']   # hoodProg kept: Places Find and the Info 'now at' card read it (design_neighborhoods-45)
+LATER = ['stories', 'videos', 'archCT']   # Home draws none of these (checked Dec 7: Home's first screen identical without them)
 def strip_src(o):
     # Zale ruling Nov 17 (Data Model -19): research source links never ship. Removes every 'src' key from the public copy only.
     # data.json keeps them, so the research trail stays in the master.
@@ -21,7 +22,18 @@ def main():
     gone = [k for k in DROP if k in d]
     for k in gone: del d[k]
     d = strip_src(d)
+    # Speed, stage one of the refactor (Site Build, Dec 7): keys Home never draws ship in a second file, data.rt2.json, which the page
+    # fetches right after the first page has drawn (block 0710). Visitors who open another page first get both before the first draw.
+    later = {k: d.pop(k) for k in LATER if k in d}
     out = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(ROOT, 'data.rt.json'), 'w', encoding='utf-8').write(out)
-    print('data.rt.json', len(out), 'bytes; dropped', len(gone), 'of', len(DROP), 'listed keys', [k for k in DROP if k not in gone] or '')
+    out2 = json.dumps(later, ensure_ascii=False, separators=(',', ':'))
+    open(os.path.join(ROOT, 'data.rt2.json'), 'w', encoding='utf-8').write(out2)
+    print('data.rt.json', len(out), 'bytes; data.rt2.json', len(out2), 'bytes', sorted(later), '; dropped', len(gone), 'of', len(DROP), 'listed keys', [k for k in DROP if k not in gone] or '')
+def load_all(root=ROOT):
+    """What visitors end up with: data.rt.json plus data.rt2.json. Build checks read through this."""
+    d = json.load(open(os.path.join(root, 'data.rt.json'), encoding='utf-8'))
+    p2 = os.path.join(root, 'data.rt2.json')
+    if os.path.exists(p2): d.update(json.load(open(p2, encoding='utf-8')))
+    return d
 if __name__ == '__main__': main()

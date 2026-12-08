@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 W, Q, KEEP = 960, 74, 0.75
 shown = json.load(open('tests/out/img_shown.json'))
 farm = set(json.load(open('tools/places_r1/phone_copies.json')))
-data = open('data.rt.json', encoding='utf-8').read()
+data = open('data.rt.json', encoding='utf-8').read() + (open('data.rt2.json', encoding='utf-8').read() if os.path.exists('data.rt2.json') else '')
 out, before, after = {}, 0, 0
 for rel, views in sorted(shown.items()):
     pv = [v for v in views if v['vp'] == 'phone']

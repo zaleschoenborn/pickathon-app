@@ -7,7 +7,7 @@
 const { chromium } = require(process.env.PW || '/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), port = process.argv[2] && /^\d+$/.test(process.argv[2]) ? process.argv[2] : '8765', quick = process.argv.includes('--quick');
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.rt.json'), 'utf8'));
+const data = Object.assign(JSON.parse(fs.readFileSync(path.join(ROOT, 'data.rt.json'), 'utf8')), fs.existsSync(path.join(ROOT, 'data.rt2.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data.rt2.json'), 'utf8')) : {});
 const slug = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/['’‘`".]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const years = []; for (let y = 1999; y <= 2026; y++) if (y !== 2020) years.push(String(y));
 let routes = ['#/', '#/lineup', '#/archive', '#/watch', '#/hoods', '#/neighborhoods', '#/stories', '#/tickets', '#/plan', '#/about', '#/getinv', '#/build', '#/partners', '#/presents', '#/built/']

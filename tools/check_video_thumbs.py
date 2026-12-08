@@ -14,7 +14,7 @@ def code(u, method='HEAD'):
     except Exception: return 0
 blk = ''.join(open(os.path.join(ROOT, 'src/blocks', f), encoding='utf-8').read() for f in os.listdir(os.path.join(ROOT, 'src/blocks')) if 'pkNo720' in open(os.path.join(ROOT, 'src/blocks', f), encoding='utf-8').read())
 m = re.search(r'window\.pkNo720\s*=\s*(\{[^}]*\})', blk); NO720 = set(json.loads(m.group(1))) if m else set()
-V = json.load(open(os.path.join(ROOT, 'data.rt.json'), encoding='utf-8')).get('videos', [])
+sys.path.insert(0, os.path.join(ROOT, 'tools')); from data_runtime import load_all; V = load_all(ROOT).get('videos', [])
 def one(v):
     r = {'id': v.get('id'), 'act': v.get('a'), 'year': v.get('y'), 'kind': 'vimeo' if v.get('vm') else 'youtube', 'problem': ''}
     if v.get('vm'):

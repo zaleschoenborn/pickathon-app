@@ -105,9 +105,19 @@ class Component extends DCLogic {
                done: function () { clearTimeout(tm); if (el) { el.remove(); el = null; } } };
     })();
     var tries = 0, retryT = null;
+    function getData(url) {   /* one data file; on phones, listed photos are swapped for their phone copies (block 0705) */
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); var F = window.__pkPF; if (!F) return r.json();
+        return r.text().then(function (t) { return JSON.parse(t.replace(/"(i\/[^"]+?\.jpe?g)"/g, function (m, u) { return F[u] ? '"' + F[u] + '"' : m; })); }); });
+    }
     function load(n, now) {
       clearTimeout(retryT); if (!n) boot.slow();
-      fetch('data.rt.json' /*PK_DATA*/).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); if (window.__pkLoad) window.__pkLoad(80); var F = window.__pkPF; if (!F) return r.json(); return r.text().then(function (t) { /* phones: swap listed photos for their phone copies (block 0705) */ return JSON.parse(t.replace(/"(i\/[^"]+?\.jpe?g)"/g, function (m, u) { return F[u] ? '"' + F[u] + '"' : m; })); }); }).then(function (d) { if (!d || typeof d !== 'object') throw new Error('data empty'); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff(); })
+      /* Speed, refactor stage one (Site Build, Dec 7): the site data comes in two files (tools/data_runtime.py). data.rt.json has what Home
+         draws; data.rt2.json (stories, the full video list, the archive table) comes right after Home has drawn. A visit that starts on any
+         other page waits for both before its first draw, so no page ever draws without its data. */
+      var onHome = !/^#\/?[^\/?#]/.test(location.hash || '');
+      var core = getData('data.rt.json' /*PK_DATA*/), more = onHome ? null : getData('data.rt2.json');
+      Promise.all([core, more]).then(function (r) { var d = r[0]; if (!d || typeof d !== 'object') throw new Error('data empty'); if (r[1]) Object.assign(d, r[1]); else { d.stories = []; d.videos = []; d.archCT = []; }   /* empty until data.rt2.json arrives (shapes as in data.json) */ if (window.__pkLoad) window.__pkLoad(80); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff();
+          if (!r[1]) getData('data.rt2.json').then(function (d2) { var D = self.state.data; if (!D || !d2) return; Object.assign(D, d2); self.setState({ data: D, dataMore: true }); }).catch(function (e) { if (window.console) console.error('pk-data-2', e); }); })
         .catch(function (e) { if (window.console) console.error('pk-data', e); tries++; boot.fail(tries); retryT = setTimeout(function () { load(tries); }, Math.min(30000, 2000 * Math.pow(2, Math.min(tries - 1, 4)))); });
     }
     window.addEventListener('online', function () { if (!self.state.data) load(tries, true); });
@@ -730,7 +740,7 @@ window.__pkMapH = mapH; window.__pkGoFarm = goFarm;   // pk-home2: the Home neig
         artists: feat.filter(function (k) { return d.artists[k]; }).map(function (k) { var a = d.artists[k]; return Object.assign(aStar(k), { here: TAGOF(d.artists[k].n) || hereOf(k), hasHere: !!(TAGOF(d.artists[k].n) || hereOf(k)), hasSp: a.l === 'music' || a.l === 'djs', sp: topSongs(k), spLabel: 'Top songs by ' + a.n + ' on ' + svcN, name: a.n, img: a.i || '', when: noSched ? (a.ol || luName[a.l] || 'Music') : (SEA === 'off' ? '2026 · ' : '') + (byArtist[k] || []).map(function (s) { return dayN[s.d] + ' ' + stage[s.st].n; }).join(' · '), open: openA(k) }); }),
         builds: ['lucky', 'cherryhill', 'grove'].map(function (k) { var h = d.hoods[k]; return { hood: h.n, title: h.b, next: h.nx, img: h.i, open: mapH(k) }; }),
         lineupLink: 'All ' + ((d.lineups.filter(function (l) { return l.id === 'music'; })[0] || { m: [] }).m.filter(function (k) { var a = d.artists[k]; return a && !(!a.i && /, /.test(a.n)); }).length) + ' music acts →',
-        story: sCard(stories.filter(function (s) { return s.ty !== 'Tickets & merch'; })[0] || stories[0]),
+        story: !stories.length ? { t: '', x: '', i: '', meta: '', open: function () {}, tags: [] } : sCard(stories.filter(function (s) { return s.ty !== 'Tickets & merch'; })[0] || stories[0]),
         storyBox: 'width: 100%; padding: 0; display: flex; flex-wrap: wrap; border: 1px solid #2A3125; background: #1A2017; border-radius: 18px; overflow: hidden; color: #F2EDE3; font: inherit; text-align: left; cursor: pointer',
         storyImg: 'display: block; ' + (phone ? 'width: 100%; aspect-ratio: 16 / 9;' : 'width: 44%; min-height: 280px;') + ' object-fit: cover; background: #24301F',
         mosaic: 'display: grid; grid-template-columns: repeat(' + (phone ? 2 : 4) + ', minmax(0, 1fr)); grid-auto-rows: ' + (phone ? '150px' : '220px') + '; gap: ' + (phone ? '8px' : '12px'),

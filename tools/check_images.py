@@ -33,7 +33,7 @@ KNOWN = {'my-pickathon.png': 'name of the share card file the app makes, not a f
 
 def main():
     refs = []
-    d = json.load(open(os.path.join(ROOT, 'data.rt.json'), encoding='utf-8')); walk(d, ['data'], refs)
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); from data_runtime import load_all; d = load_all(ROOT); walk(d, ['data'], refs)
     for base in ['src/blocks', 'pages']:
         p = os.path.join(ROOT, base)
         for f in sorted(os.listdir(p)) if os.path.isdir(p) else []:
