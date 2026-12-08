@@ -8,12 +8,24 @@
   function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); }
   function rerender() { try { if (window.__pkSet) window.__pkSet({}); } catch (e) {} }
   var YRS = /^(199\d|20(0\d|1\d|2[2-6]))$/, IDXDEAD = 0;   /* the years that have a page (2020-21 had no festival); checked against the index once it arrives */
-  fetch(BASE + 'index.json').then(function (r) { return r.json(); }).then(function (j) { IDX = j; rerender(); }).catch(function () { IDXDEAD = 1; rerender(); });
-  fetchText(BASE + 'lx.css').then(function (c) { CSS = c; }).catch(function () {});
+  /* Dec 8 (Site Build, speed): the index (30 KB) and the style sheet (30 KB) are fetched when a Lineup, year or artist screen is asked for (__lxKey below),
+     or quietly once Home has drawn, never during the first download. Home does not use them. */
+  var STARTED = 0;
+  function start() {
+    if (STARTED) return; STARTED = 1;
+    fetch(BASE + 'index.json').then(function (r) { return r.json(); }).then(function (j) { IDX = j; rerender(); }).catch(function () { IDXDEAD = 1; rerender(); });
+    fetchText(BASE + 'lx.css').then(function (c) { CSS = c; }).catch(function () {});
+  }
+  if (/^#\/(lineup|archive|\d{4})/.test(location.hash)) start();
+  else {
+    var later = function () { setTimeout(function () { (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 2000); })(start); }, 1500); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  }
   if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's1' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* which screen the current route shows, or '' to leave the route to the older page */
   window.__lxKey = function (R, cur, st) {
+    if (R === 'lineup' || R === 'past' || R === 'act') start();
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */

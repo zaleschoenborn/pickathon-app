@@ -925,7 +925,7 @@
   var footKey = '';
   function footHTML() {
     return '<footer class="pl-foot"><div class="pl-foot-in">' +
-      '<div class="pl-foot-id"><button type="button" class="pl-foot-logo" data-go="route:home" aria-label="Pickathon home"><img src="footer-logo.png" alt="" width="97" height="40" loading="lazy" decoding="async"></button>' +
+      '<div class="pl-foot-id"><button type="button" class="pl-foot-logo" data-go="route:home" aria-label="Pickathon home"><img src="footer-logo-s.webp" alt="" width="97" height="40" loading="lazy" decoding="async"></button>' +
       '<p class="pl-faddr">' + FEST.place + '<br>' + FEST.long + ' · <a href="mailto:' + FEST.mail + '">' + FEST.mail + '</a></p></div>' +
       '<nav class="pl-flinks" aria-label="About Pickathon">' + [['About', 'route:aboutus'], ['Build with Pickathon', 'route:build']].map(function (n) { return '<button type="button" data-go="' + n[1] + '">' + n[0] + '</button>'; }).join('') + '</nav>' +
       '<nav class="pl-fsoc" aria-label="Follow Pickathon">' + follow('') + '</nav>' +
