@@ -251,3 +251,20 @@
 #arc .sx-hook .sx-rest{margin-bottom:12px}
 
 @media (min-width:700px){#arc .sx-sh-b .sx-ring{top:38%}}
+
+/* round 16 (Zale Dec 7 22:20): season episodes are 4:5 poster tiles, two across on phones, three on tablets, four on desktop, five on wide screens;
+   air between the season text and the first row; the page is wider so the tiles are bigger */
+#arc .sx .sx-eps{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+#arc .sx-hook{margin-bottom:6px}
+#arc .sx-eps .sx-er{display:block;padding:0;text-align:left}
+#arc .sx-eps .sx-er .sx-ph{display:block;position:relative;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden}
+#arc .sx-eps .sx-er .sx-ring{width:52px;height:52px;margin:-26px 0 0 -26px}
+#arc .sx-eps .sx-er .sx-ring svg{width:26px;height:26px}
+#arc .sx-eps .sx-tn{font-size:17px;bottom:9px;left:10px;right:10px}
+#arc .sx-eps .sx-ty{font-size:17px;top:8px;right:10px}
+#arc .sx-eps .sx-er-t{padding-top:9px}
+#arc .sx-eps .sx-er-a{display:none}
+#arc .sx-eps .sx-er-s{font-size:16px;font-weight:600;margin-top:0}
+@media (min-width:700px){#arc .sx .sx-eps{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}#arc .sx-body{max-width:1360px}}
+@media (min-width:1024px){#arc .sx .sx-eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}#arc .sx-eps .sx-er .sx-ph{width:100%}#arc .sx-eps .sx-tn{font-size:20px}#arc .sx-eps .sx-ty{font-size:20px}}
+@media (min-width:1500px){#arc .sx .sx-eps{grid-template-columns:repeat(5,minmax(0,1fr))}}

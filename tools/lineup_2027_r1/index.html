@@ -2216,6 +2216,23 @@ grid.addEventListener('keydown',e=>{const y=e.target.closest('[data-yr]');if(y&&
 
 @media (min-width:700px){#arc .sx-sh-b .sx-ring{top:38%}}
 
+/* round 16 (Zale Dec 7 22:20): season episodes are 4:5 poster tiles, two across on phones, three on tablets, four on desktop, five on wide screens;
+   air between the season text and the first row; the page is wider so the tiles are bigger */
+#arc .sx .sx-eps{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+#arc .sx-hook{margin-bottom:6px}
+#arc .sx-eps .sx-er{display:block;padding:0;text-align:left}
+#arc .sx-eps .sx-er .sx-ph{display:block;position:relative;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden}
+#arc .sx-eps .sx-er .sx-ring{width:52px;height:52px;margin:-26px 0 0 -26px}
+#arc .sx-eps .sx-er .sx-ring svg{width:26px;height:26px}
+#arc .sx-eps .sx-tn{font-size:17px;bottom:9px;left:10px;right:10px}
+#arc .sx-eps .sx-ty{font-size:17px;top:8px;right:10px}
+#arc .sx-eps .sx-er-t{padding-top:9px}
+#arc .sx-eps .sx-er-a{display:none}
+#arc .sx-eps .sx-er-s{font-size:16px;font-weight:600;margin-top:0}
+@media (min-width:700px){#arc .sx .sx-eps{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}#arc .sx-body{max-width:1360px}}
+@media (min-width:1024px){#arc .sx .sx-eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}#arc .sx-eps .sx-er .sx-ph{width:100%}#arc .sx-eps .sx-tn{font-size:20px}#arc .sx-eps .sx-ty{font-size:20px}}
+@media (min-width:1500px){#arc .sx .sx-eps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 /* the act timeline, from arc.css (round 11) */
 #arc .sx-tlv .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
 #arc .sx-tlv .ov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -2527,7 +2544,23 @@ function drawSeason() {
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e, 1).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e, 1)) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + (e[9] ? esc(e[9]) + ' · ' : '') + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
-  box.setAttribute('data-n', ix.length); hookFit();
+  box.setAttribute('data-n', ix.length); hookFit(); swapHero(ix);
+}
+/* round 16 (Zale Dec 7 22:20): each season has its own headliner. The hero swaps to that season's top act with a picture (the show's cover act
+   when it played that year) and plays that act's silent clip when it has one. Same photo-and-name look as before. */
+function swapHero(ix) {
+  var box = $('.sx-sh-hero'); if (!box || VIEW !== 'show' || !CUR) return;
+  var s = SH[CUR.sh], pick = -1, b = box.querySelector('.sx-sh-b');
+  if (s.he != null && E[s.he][3] === CUR.y) pick = s.he;
+  else for (var k = 0; k < ix.length; k++) if (E[ix[k]][5]) { pick = ix[k]; break; }
+  if (pick < 0 || !b || +b.getAttribute('data-she') === pick) return;
+  var e = E[pick], pe = (D.pe || {})[pick];
+  stopPv(box); box.querySelectorAll('video.sx-pv').forEach(function (v) { v.parentNode.removeChild(v); });
+  b.setAttribute('data-she', pick); b.setAttribute('aria-label', 'Play ' + cap(e));
+  var im = b.querySelector('img'); if (im) { var d = document.createElement('div'); d.innerHTML = pic(e[5], e[6], false); im.parentNode.replaceChild(d.firstChild, im); }
+  var a = box.querySelector('.sx-sh-a'); if (a) a.innerHTML = '<b>' + esc(band(e)) + '</b><span>' + esc([yl(e[3]), e[2]].filter(Boolean).join(' · ')) + '</span>';
+  if (pe && !NOPV) { box.classList.add('sx-pvbox'); box.setAttribute('data-pv', pe); startPv(box); if (IO) IO.observe(box); }
+  else { box.classList.remove('sx-pvbox'); box.removeAttribute('data-pv'); }
 }
 
 /* ---------------- CHANNEL PAGE (round 11, C) ----------------
