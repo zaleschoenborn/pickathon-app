@@ -236,6 +236,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             except Exception: return ''
         return path if os.path.exists(PREPO + path) or path.startswith(('i/', 'ext/')) else ''
     # Watch picture picks (Zale by eye, round 9; stream/watch_picture_overrides.csv, also in Dropbox for Video Catalog to merge into the Ledger)
+    WRONGP = {r['vid'] for r in csv.DictReader(open(IN + 'watch_wrong_place_dec8.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_wrong_place_dec8.csv') else set()
     WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
     # Video Catalog's stored Vimeo stills (video_still_file, 1280x720): web copies in tools/lineup_2027_r1/stills/, only the ones Watch uses,
     # from the staged pack (PK_STILLS_IN) when the repo does not have them yet; used instead of i.vimeocdn.com
@@ -280,6 +281,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
+    PROV = []
     # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
     # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
     IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
@@ -438,7 +440,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             tu = r['thumb_url'] or vthumb.get(u, '')
             if r['vid'] in WOVR and lev == 1:
                 im, po, b, lev = pim, pw, 'b', 'picked by eye'
-            elif v0 and v0[1]:
+            elif v0 and v0[1] and r['vid'] not in WRONGP:   # Dec 8 audit: the act-year photo is from a different place than this clip
                 im, po, b, lev = v0[1].split('/')[-1], v0[2], 'b', 'hand-picked'
             elif lev in (1, 3):
                 im, po, b = pim, pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
@@ -447,6 +449,11 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
             else: lev = 'designed'
             plev[('session' if sess else 'other', lev)] += 1
+            try:   # audit trail (Dec 8): which picture each tile uses and where it came from
+                _pr = POST.get(r['vid'], {})
+                _src = (v0[1] if (v0 and v0[1] and lev == 'hand-picked') else (_pr.get('set_photo') if lev == 'set_photo' else (_pr.get('video_still') or tu)))
+                PROV.append([r['vid'], show, r['year'], a, s, (_pr.get('place_that_year') or r.get('place_that_year') or ''), lev, _src, _pr.get('set_photo_pho_id', ''), pim and pim[:60]])
+            except Exception: pass
             tiles[b] += 1; PICB[r['vid']] = b
             eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid'], r.get('_pl', '')])
     # Seriously?: a bare bit is a copy when the same season has it with its band
@@ -860,6 +867,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
              'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'tile heroes': TILEHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+    try:
+        import csv as _c; _w = _c.writer((os.makedirs('/tmp/sbw', exist_ok=True) or open('/tmp/sbw/prov.csv', 'w', newline='', encoding='utf-8'))); _w.writerow(['vid','show','year','act','song','clip_place','level','source','pho_id','picfile']); _w.writerows(PROV)
+    except Exception: pass
     return data, stats
 
 
