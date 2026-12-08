@@ -2076,7 +2076,7 @@ grid.addEventListener('keydown',e=>{const y=e.target.closest('[data-yr]');if(y&&
 #arc .sx-rest{color:rgba(243,238,227,.82)}
 #arc .sx .sx-more{min-height:44px;font-size:15px;font-weight:600;color:var(--gd);padding:0 2px}
 #arc .sx .sx-qd{margin-top:14px;border-color:rgba(243,238,227,.4);white-space:normal;text-align:left;padding:8px 18px;line-height:1.25}
-#arc .sx-eps{margin-top:12px}
+#arc .sx .sx-eps{margin-top:22px}
 #arc .sx-er{display:flex;gap:14px;align-items:flex-start;width:100%;padding:10px 0}
 #arc .sx-er .sx-ph{width:132px;aspect-ratio:5/3;flex:none}
 #arc .sx-er .sx-ring{width:40px;height:40px;margin:-20px 0 0 -20px}
@@ -2191,7 +2191,7 @@ grid.addEventListener('keydown',e=>{const y=e.target.closest('[data-yr]');if(y&&
 /* round 11 (A): the show hero names its act; the whole picture is the play button */
 #arc .sx .sx-sh-b{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
 #arc .sx-sh-b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#arc .sx-sh-b .sx-ring{top:38%;width:64px;height:64px;margin:-32px 0 0 -32px;border-width:2px}
+#arc .sx-sh-b .sx-ring{top:30%;width:64px;height:64px;margin:-32px 0 0 -32px;border-width:2px}
 #arc .sx-sh-b .sx-ring svg{width:30px;height:30px}
 #arc .sx-sh-t{pointer-events:none}
 #arc .sx-sh-a{margin-top:8px;font-size:16px;line-height:1.3;color:rgba(243,238,227,.92)}
@@ -2213,6 +2213,8 @@ grid.addEventListener('keydown',e=>{const y=e.target.closest('[data-yr]');if(y&&
 @media (min-width:900px){#arc .sx-tlv .tl-bd{width:50px!important;height:50px!important}}
 #arc .sx-lab2 .sx-ring{top:44%}
 #arc .sx-hook .sx-rest{margin-bottom:12px}
+
+@media (min-width:700px){#arc .sx-sh-b .sx-ring{top:38%}}
 
 /* the act timeline, from arc.css (round 11) */
 #arc .sx-tlv .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
