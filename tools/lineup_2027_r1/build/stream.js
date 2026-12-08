@@ -32,7 +32,7 @@ function play(ix, label) {
   var L = ix.map(function (i) { return { u: vurl(E[i][0]), c: cap(E[i]) }; });
   if (!L.length) return;
   if (NOW) stopPv(NOW);
-  try { if (window.__pkRadio) window.__pkRadio(L, label || ''); else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
+  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
 }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function pic(im, po, lazy, cls) {
@@ -278,8 +278,9 @@ function goEp(i) {
   var ix = showEps(sh, y), p = ix.indexOf(i);
   $$('.sx-erw.is-now').forEach(function (r) { r.classList.remove('is-now'); });
   var row = $('.sx-season .sx-er[data-p="' + p + '"]'); if (row) row.parentNode.classList.add('is-now');
-  window.__sxQ = { sh: SH[sh].t, y: y, ix: ix.slice(p) };   /* tests read the queue */
-  play(ix.slice(p), SH[sh].t + ' · ' + yl(y));
+  var rot = ix.slice(p).concat(ix.slice(0, p));
+  window.__sxQ = { sh: SH[sh].t, y: y, ix: rot };   /* tests read the queue */
+  play(rot, SH[sh].t + ' · ' + yl(y));
 }
 
 /* round 15 (Zale Dec 7 17:34): a season's words read as one short paragraph, up to four lines with no click; "More" shows only when
@@ -400,7 +401,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
   if ((b = t.closest('.sx-more'))) { e.preventDefault(); var r = $('.sx-hk'); if (r) { var op = r.classList.toggle('is-open'); b.setAttribute('aria-expanded', op); b.textContent = op ? 'Less' : 'More'; } return; }
   if ((b = t.closest('[data-li]'))) { e.preventDefault(); var L = LISTS[b.getAttribute('data-li')] || [], p = +b.getAttribute('data-p') || 0;
-    play(L.slice(p), b.getAttribute('data-lab') || (CUR ? SH[CUR.sh].t + ' · ' + yl(CUR.y) : '')); return; }   /* up next: the rest of the season, row or channel */
+    play(L.slice(p).concat(L.slice(0, p)), b.getAttribute('data-lab') || (CUR ? SH[CUR.sh].t + ' · ' + yl(CUR.y) : '')); return; }   /* up next: the rest of the season, row or channel */
   if ((b = t.closest('.sx-ar[data-a]'))) { e.preventDefault(); inp.blur(); $('.sx-cancel').hidden = true; STACK.push(snap()); open('artist', vArtist(+b.getAttribute('data-a')), tlAfter); return; }
   if ((b = t.closest('[data-act]'))) { e.preventDefault(); e.stopPropagation(); var a = AR[+b.getAttribute('data-act')]; try { go('act', { n: a[0], y: a[6] || '' }); } catch (x) {} return; }
   if ((b = t.closest('.sx-sty-b'))) { e.preventDefault(); openStyles(); return; }
