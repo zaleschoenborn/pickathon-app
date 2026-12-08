@@ -1579,6 +1579,7 @@
     document.body.classList.toggle('pkpl-on', !!isle);
     document.body.classList.toggle('pkpl-hood', !!isle && t.r === 'hood');
     if (isle && t.r === 'hood' && M) { var xr7 = $('.pkpl-xb', M.el); if (xr7) xr7.style.bottom = ''; }   /* the map sheet lifts the row; on a neighborhood page it goes back to just above the nav */
+    try { if (/[?&]lite=1/.test(location.search)) localStorage.setItem('pkLite', '1'); if (/[?&]lite=0/.test(location.search)) localStorage.removeItem('pkLite'); document.body.classList.toggle('pkpl-lite', localStorage.getItem('pkLite') === '1'); } catch (e) {}   /* Dec 8: lite map mode for laptops that drop the map art */
     document.body.classList.toggle('pkpl-wide', !!isle && wide());
     document.body.classList.toggle('pkpl-panel', !!isle && wide() && PANEL); if (PANEL) document.documentElement.style.setProperty('--pkpl-pw', lw() + 'px');
     document.body.classList.toggle('pkpl-touch', !!isle && wide() && PANEL && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches));   /* Nov 28: a sideways tablet gets the phone's round buttons, no header or tabs */
