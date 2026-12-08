@@ -9,21 +9,17 @@ const ROOT = path.resolve(__dirname, '../..'), F = path.join(ROOT, 'src/blocks/0
 const DRY = process.argv.includes('--dry');
 let src = fs.readFileSync(F, 'utf8');
 const MODS = [
-  { k: 'lineup', file: '1981-rv-lineup.js', page: 'Lineup', test: /^R === 'lineup'$/ },
-  { k: 'artist', file: '1982-rv-artist.js', page: 'Artist (2027 lineup act)', test: /^R === 'artist'$/ },
-  { k: 'past', file: '1983-rv-past.js', page: 'Year pages (Pickathon YYYY)', test: /^d && d\.past && R === 'past'$/, pre: [/^var yrProof = /] },
-  { k: 'watch', file: '1984-rv-watch.js', page: 'Watch', test: /^d && R === 'watch'$/ },
-  { k: 'schedule', file: '1985-rv-schedule.js', page: 'Schedule', test: /^R === 'schedule'$/ },
-  { k: 'mine', file: '1986-rv-mine.js', page: 'My Pickathon', test: /^R === 'mine'$/ },
-  { k: 'tickets', file: '1987-rv-tickets.js', page: 'Tickets', test: /^R === 'tickets'$/ },
-  { k: 'hood', file: '1988-rv-hood.js', page: 'Neighborhood page', test: /^R === 'hood'$/ },
-  { k: 'build', file: '1989-rv-build.js', page: 'Build with Pickathon', test: /^R === 'build'$/ },
-  { k: 'info', file: '1980-rv-info.js', page: 'Plan your trip (info)', test: /^R === 'info'$/ },
+  // Dec 8, step 3: the Neighborhood page. Its values come from two guards in renderVals (one top-level, one inside `if (d.partners)`) that share
+  // locals, so both move into one function, called where the second one used to run (right after the first, nothing in between touches out.hood).
+  { k: 'hood', file: '1988-rv-hood.js', page: 'Neighborhood page', test: /^R === 'hood'( && out\.hood)?$/, merge: true, guard: "R === 'hood'" },
 ];
 const ast = espree.parse(src, { ecmaVersion: 2022, range: true, loc: true });
 const sm = es.analyze(ast, { ecmaVersion: 2022 });
 let rv; (function w(n) { if (!n || typeof n !== 'object' || rv) return; if (n.type === 'MethodDefinition' && n.key.name === 'renderVals') { rv = n.value; return; } for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(w); else if (v && v.type) w(v); } })(ast);
-const fsc = sm.acquire(rv), body = rv.body.body;
+const fsc0 = sm.acquire(rv), body = rv.body.body;
+// renderVals' own variables, plus let/const declared in its nested blocks (not in nested functions)
+const fsc = { variables: fsc0.variables.slice() };
+(function blk(sc) { sc.childScopes.forEach(c => { if (c.type !== 'function' && c.type !== 'class') { fsc.variables.push(...c.variables); blk(c); } }); })(fsc0);
 const T = n => src.slice(n.range[0], n.range[1]);
 // find statements anywhere in renderVals' own block structure (not inside nested functions) whose text matches a pre pattern
 function findPre(re) { const hits = []; (function w(n, inFn) { if (!n || typeof n !== 'object') return; if (/Function/.test(n.type) && n !== rv) return; if (n.type === 'VariableDeclaration' && re.test(T(n))) hits.push(n); for (const k in n) { const v = n[k]; if (k === 'parent') continue; if (Array.isArray(v)) v.forEach(x => w(x)); else if (v && v.type) w(v); } })(rv.body); return hits; }
@@ -37,8 +33,31 @@ function bad(n) { const out = []; (function w(x, fnDepth, arrow) { if (!x || typ
   for (const k in x) { const v = x[k]; if (Array.isArray(v)) v.forEach(y => w(y, 0, arrow)); else if (v && v.type) w(v, 0, arrow); } })(n, 0, false); return out; }
 const edits = [], report = [];
 for (const M of MODS) {
-  const sts = body.filter(s => s.type === 'IfStatement' && M.test.test(T(s.test)) && !s.alternate);
+  const sts = []; (function w(n) { if (!n || typeof n !== 'object') return; if (/Function/.test(n.type) && n !== rv) return;
+    if (n.type === 'IfStatement' && !n.alternate && n.consequent.type === 'BlockStatement' && M.test.test(T(n.test))) { sts.push(n); }
+    for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(w); else if (v && v.type) w(v); } })(rv.body);
   if (!sts.length) { report.push(M.k + ': guard not found, skipped'); continue; }
+  if (M.merge && sts.length > 1) { const last = sts[sts.length - 1], K = M.k, parts = sts.slice(); const probs = parts.flatMap(bad); if (probs.length) { report.push(K + ': NOT MOVED: ' + probs.join(', ')); continue; }
+    const need = new Set(), wrote = new Set(); fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p)));
+      v.references.forEach(r => { if (!parts.some(p => inside(r.identifier.range, p))) return; if (declIn) return; need.add(v.name); if (r.isWrite()) wrote.add(v.name); }); });
+    const leak = []; fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p))); if (!declIn) return; const declOut = v.defs.some(d => !parts.some(p => inside(d.name.range, p)));
+      const readOut = v.references.some(r => !parts.some(p => inside(r.identifier.range, p))); if (readOut && !declOut) leak.push(v.name); });
+    const late = []; fsc.variables.forEach(v => { if (!need.has(v.name)) return; if (v.references.some(r => r.isWrite() && r.identifier.range[0] > last.range[1])) late.push(v.name); });
+    if (wrote.size || leak.length || late.length) { report.push(K + ': NOT MOVED: writes ' + [...wrote] + ' / read outside ' + leak + ' / reassigned later ' + late); continue; }
+    const names = [...need].sort(); const inner = parts.map(T).join('\n    ');
+    M.code = `/* rv-${M.k}: the values the ${M.page} template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3).
+   Moved unchanged from renderVals() in 0710-years-package.js, which calls this through RVX('${K}', C) with the core's locals in C.
+   Loads with its page group (src/pages.json); until it has loaded, the page renders empty and the loader re-renders when it arrives.
+   To add a local: pass it in the RVX call in 0710 and read it here. */
+(window.__pkRV = window.__pkRV || {})['${K}'] = function (C) {
+    'use strict';
+    var ${names.map(n => n + ' = C.' + n).join(', ')};
+    ${inner}
+};
+`;
+    parts.forEach(p => edits.push({ r: p.range, t: p === last ? `if (${M.guard}) RVX('${K}', { ${names.map(n => n + ': ' + n).join(', ')} });` : '/* ' + K + ': moved to 19NN-rv-' + K + '.js, runs at the last guard */' }));
+    report.push(`${K}: ${parts.reduce((a, p) => a + p.range[1] - p.range[0], 0)} bytes in ${parts.length} guards, ${names.length} locals -> ${M.file}`);
+    if (!DRY && M.code) fs.writeFileSync(path.join(ROOT, 'src/blocks', M.file), M.code); continue; }
   sts.forEach((st, si) => { const K = si ? M.k + (si + 1) : M.k; const pre = si ? [] : (M.pre || []).flatMap(re => findPre(re));
   const parts = pre.concat(st.consequent.body.length ? [st.consequent] : []);
   const probs = parts.flatMap(bad); if (probs.length) { report.push(K + ': NOT MOVED: ' + probs.join(', ')); return; }
@@ -74,7 +93,7 @@ for (const M of MODS) {
 }
 // helper in the core, placed right after `var out = {...};`
 const outDecl = body.find(s => s.type === 'VariableDeclaration' && s.declarations[0].id.name === 'out');
-edits.push({ r: [outDecl.range[1], outDecl.range[1]], t: "\n    var RVX = function (k, C) { var f = window.__pkRV && window.__pkRV[k]; if (!f) { out.rvWait = k; return; } C.out = out; f(C); };   /* page sections live in 19NN-rv-<page>.js and load with their page (code split, Dec 8) */" });
+if (!/var RVX = function/.test(src)) edits.push({ r: [outDecl.range[1], outDecl.range[1]], t: "\n    var RVX = function (k, C) { var f = window.__pkRV && window.__pkRV[k]; if (!f) { out.rvWait = k; return; } C.out = out; f(C); };   /* page sections live in 19NN-rv-<page>.js and load with their page (code split, Dec 8) */" });
 edits.sort((a, b) => b.r[0] - a.r[0]); for (const e of edits) src = src.slice(0, e.r[0]) + e.t + src.slice(e.r[1]);
 console.log(report.join('\n'));
 if (!DRY) fs.writeFileSync(F, src);

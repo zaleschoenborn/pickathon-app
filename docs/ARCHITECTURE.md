@@ -39,10 +39,15 @@ separate repository) over its public endpoints.
   bindings, `<sc-if>`, `<sc-for>`) and morphs the result into `#root`. `setState()` always re-renders.
 - **Per-page values (code split, Dec 8 2026).** `renderVals()` keeps the shared setup and Home. Each other page's section lives in
   its own block, `src/blocks/19NN-rv-<page>.js` (Lineup, Artist, year pages, Watch, Schedule, My Pickathon, Tickets, Build,
-  Plan), registered as `window.__pkRV[<page>]`. The core calls it through `RVX('<page>', { the locals it reads })` only while that
+  Plan, Neighborhood), registered as `window.__pkRV[<page>]`. The core calls it through `RVX('<page>', { the locals it reads })` only while that
   page is open, and the block loads with its page group. Until it has loaded the page renders empty and the loader re-renders when
-  it arrives. The Neighborhood page section is still in the core (it shares a local with a later block). `tools/rv_split/split.js`
-  made the move and shows how each section's locals were found.
+  it arrives. The Neighborhood page (`1988-rv-hood.js`) came from two guards in the core that shared locals, so
+  `tools/rv_split/split.js` moves them together as one function (`merge: true`). The script shows how each section's locals were found
+  and refuses to move code that returns, uses `this`, or writes a core local. What is still in the core: shared setup, Home and the
+  Hoods list, the slideshow (`out.ss`), and a mixed block inside `if (d.partners)` (listen bar, archive cards, artist `out.act`) that
+  is the next candidate.
+- **Data (Dec 8 build 5656).** `data.rt.json` is what Home reads; `data.rt2.json` holds the late keys (`LATER` in `tools/data_runtime.py`,
+  with a `_later` map of each key's empty shape) and is fetched after the load event or on the first page change.
 - **Shared pieces (`0135-pk-shared.js`).** What Home, the router and the stars need before the Tickets, Plan and My Pickathon code
   has loaded: Home's summer camp card data (`pkXc`), the old info page redirects (`pkTripRedirect`), stars on things to do
   (`__pkXS`), the gift and join link a visitor arrived with (`__pkHQ0`), and a More-tab handler that loads Plan's code and then
