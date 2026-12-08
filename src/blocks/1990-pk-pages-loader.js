@@ -27,13 +27,23 @@
     function fail() { st[k] = 0; paintHide(); }
     function js() {
       if (!g.js) return done();
-      var s = document.createElement('script'); s.src = g.js + V; s.onload = done; s.onerror = fail; document.head.appendChild(s);
+      runJs(k).then(done, fail);
     }
     function done() {
       st[k] = 2; paintHide();
       if (g.js) { try { if (typeof window.__render === 'function') window.__render(); } catch (e) { if (window.console) console.error('pk-pages ' + k, e); } }
     }
     if (g.css) { var l = link('stylesheet', g.css + V); l.onload = js; l.onerror = fail; } else js();
+  }
+  /* a group's code runs once: when its page opens, or earlier in idle time (Zale, Dec 7: "load in the background so the next page doesn't
+     glitch"). Code only: styles wait until the page opens, because a style group switched on is matched against every element. */
+  var ran = {};
+  function runJs(k) {
+    if (ran[k]) return ran[k];
+    var g = G[k];
+    return (ran[k] = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = g.js + V; s.onload = ok; s.onerror = function () { ran[k] = null; no(); }; document.head.appendChild(s);
+    }));
   }
   window.__pkPagesLoad = load;
   function route() {
@@ -64,7 +74,10 @@
       clearInterval(tk);
       (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () {
         /* fetch only (into the cache): a style group switched on is matched against every element on every change, so it is applied when its page opens, never before */
-        Object.keys(G).forEach(function (k) { var g = G[k]; if (!warm[k] && !st[k]) { warm[k] = 1; if (g.css) link('prefetch', g.css + V, 'style'); if (g.js) link('prefetch', g.js + V, 'script'); } });
+        Object.keys(G).forEach(function (k) { var g = G[k]; if (!warm[k] && !st[k]) { warm[k] = 1; if (g.css) link('prefetch', g.css + V, 'style'); if (g.js && !g.idle) link('prefetch', g.js + V, 'script'); } });
+        /* groups marked idle: run their code now, one per idle moment, so the first tap on their page has nothing left to set up */
+        var q = Object.keys(G).filter(function (k) { return G[k].idle && G[k].js && !st[k]; });
+        (function next() { var k = q.shift(); if (!k) return; (window.requestIdleCallback || function (f) { setTimeout(f, 50); })(function () { runJs(k).then(next, next); }, { timeout: 4000 }); })();
       });
     }, 1000);
   }

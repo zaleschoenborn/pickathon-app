@@ -381,7 +381,7 @@ def build(minified=True):
         js = 'window.__pkPageRun(%s,[%s]);' % (json.dumps(g), ',\n'.join('[%s,%s]' % (json.dumps(n), json.dumps(c, ensure_ascii=False)) for n, c in b['js']))
         wr(os.path.join(ROOT, 'pages', g + '.js'), js)
         wr(os.path.join(ROOT, 'pages', g + '.css'), '\n'.join(c for n, c in b['css']))
-    meta = {g: {k: v for k, v in pages[g].items() if k in ('routes', 'when', 'hide')} for g in bundles}
+    meta = {g: {k: v for k, v in pages[g].items() if k in ('routes', 'when', 'hide', 'idle')} for g in bundles}
     for g, b in bundles.items():
         meta[g]['css'] = 'pages/%s.css' % g if b['css'] else None
         meta[g]['js'] = 'pages/%s.js' % g if b['js'] else None
