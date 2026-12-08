@@ -16,9 +16,10 @@
   /* called by the data loader (block 0710) right after the first full draw, or when loading fails so its error card shows */
   /* ...then waits until the page's own content fills the screen (the footer has been pushed below it), at most 6 s more,
      so a visitor never sees the footer alone while the first section is still being drawn */
-  window.__pkSplashOff = function (now) { if (now) return finish(); set(90); var t1 = Date.now();
-    var w = setInterval(function () { var f = d.querySelector('footer'), top = f ? f.getBoundingClientRect().top : 1e9;
-      if (top > innerHeight * 0.8 || Date.now() - t1 > 6000) { clearInterval(w); requestAnimationFrame(function () { requestAnimationFrame(finish); }); } }, 100); };
+  window.__pkSplashOff = function (now) { if (now) return finish(); set(90); var t1 = Date.now(), w = 0;
+    var chk = function () { var f = d.querySelector('footer'), top = f ? f.getBoundingClientRect().top : 1e9;
+      if (top > innerHeight * 0.8 || Date.now() - t1 > 6000) { clearInterval(w); requestAnimationFrame(finish); return 1; } };
+    if (!chk()) w = setInterval(chk, 50); };   /* checks at once (no 100 ms wait) and one frame later, not two */
   d.addEventListener('DOMContentLoaded', function () { set(55); });
   /* while the page is still downloading, the line creeps slowly toward half way (the parser is waiting, so this costs nothing) */
   var cr = setInterval(function () { var w = parseFloat(bar.style.width) || 0; if (done || w >= 50) { clearInterval(cr); return; } set(w + 2); }, 400);
