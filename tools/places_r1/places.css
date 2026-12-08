@@ -2556,7 +2556,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pik2 img{width:30px;height:30px;flex:0 0 30px}
 
 /* Dec 7 (Zale): vector trails over the lit outline */
-html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-trl{fill:none;stroke:#F2EDE3;stroke-linecap:butt;pointer-events:none;vector-effect:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-trl{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vector-effect:none}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pkpl-stgo path{pointer-events:none}
 
 
