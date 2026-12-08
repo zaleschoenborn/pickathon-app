@@ -41,11 +41,14 @@ separate repository) over its public endpoints.
   its own block, `src/blocks/19NN-rv-<page>.js` (Lineup, Artist, year pages, Watch, Schedule, My Pickathon, Tickets, Build,
   Plan, Neighborhood), registered as `window.__pkRV[<page>]`. The core calls it through `RVX('<page>', { the locals it reads })` only while that
   page is open, and the block loads with its page group. Until it has loaded the page renders empty and the loader re-renders when
-  it arrives. The Neighborhood page (`1988-rv-hood.js`) came from two guards in the core that shared locals, so
-  `tools/rv_split/split.js` moves them together as one function (`merge: true`). The script shows how each section's locals were found
-  and refuses to move code that returns, uses `this`, or writes a core local. What is still in the core: shared setup, Home and the
-  Hoods list, the slideshow (`out.ss`), and a mixed block inside `if (d.partners)` (listen bar, archive cards, artist `out.act`) that
-  is the next candidate.
+  it arrives. The Neighborhood page (`1988-rv-hood.js`) came from two guards that shared locals, so
+  `tools/rv_split/split.js` moves linked sections together as one function. Build 5658 moved four more: Home and Hoods
+  (`0708-rv-home.js`) and the Home year strip (`0709-rv-home-year.js`), both always loaded and placed before the core; the Lineup
+  archive cards and the Past artist ("act") values (`1981-rv-lineup-arch.js`, `1982-rv-act.js`) in the music group, which now also
+  opens on the `act` route. A route a block doesn't serve gets no value for its keys (the templates read missing keys as empty).
+  The script works out each section's locals from the parse and refuses code that returns, uses `this`, writes a core local or reads
+  one the core reassigns later (`allowLate` lists a reviewed exception). What is left in the core is shared setup (state, helpers,
+  slideshow, listen bar, partners) at about 300 KB.
 - **Data (Dec 8 build 5656).** `data.rt.json` is what Home reads; `data.rt2.json` holds the late keys (`LATER` in `tools/data_runtime.py`,
   with a `_later` map of each key's empty shape) and is fetched after the load event or on the first page change.
 - **Shared pieces (`0135-pk-shared.js`).** What Home, the router and the stars need before the Tickets, Plan and My Pickathon code

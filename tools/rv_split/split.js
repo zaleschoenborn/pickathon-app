@@ -9,9 +9,12 @@ const ROOT = path.resolve(__dirname, '../..'), F = path.join(ROOT, 'src/blocks/0
 const DRY = process.argv.includes('--dry');
 let src = fs.readFileSync(F, 'utf8');
 const MODS = [
-  // Dec 8, step 3: the Neighborhood page. Its values come from two guards in renderVals (one top-level, one inside `if (d.partners)`) that share
-  // locals, so both move into one function, called where the second one used to run (right after the first, nothing in between touches out.hood).
-  { k: 'hood', file: '1988-rv-hood.js', page: 'Neighborhood page', test: /^R === 'hood'( && out\.hood)?$/, merge: true, guard: "R === 'hood'" },
+  // Dec 8, step 4 (build 5658). Each entry moves one or more renderVals statements into a block. `pick` = statements chosen by their first words
+  // (moved together, called where the last one stood); otherwise `test` picks `if` guards. `guard` is the condition the core checks before calling.
+  { k: 'home', file: '0708-rv-home.js', page: 'Home and Hoods', test: /^R === 'home' \|\| R === 'hoods'$/, allowLate: ['TIX'] /* TIX is only reassigned inside `if (R === 'account')`, a different render */ },
+  { k: 'homeYear', file: '0709-rv-home-year.js', page: 'Home year strip', test: /^out\.home && R === 'home'$/ },
+  { k: 'lineupArch', file: '1981-rv-lineup-arch.js', page: 'Lineup archive cards', pick: ['out.luTease = (function', 'out.arch = (function', 'out.ly = (function'], guard: "R === 'lineup'" },
+  { k: 'act', file: '1982-rv-act.js', page: 'Past artist (act)', pick: ['out.act = (function', '(function () { var A = out.act;'], guard: "R === 'act'" },
 ];
 const ast = espree.parse(src, { ecmaVersion: 2022, range: true, loc: true });
 const sm = es.analyze(ast, { ecmaVersion: 2022 });
@@ -33,11 +36,14 @@ function bad(n) { const out = []; (function w(x, fnDepth, arrow) { if (!x || typ
   for (const k in x) { const v = x[k]; if (Array.isArray(v)) v.forEach(y => w(y, 0, arrow)); else if (v && v.type) w(v, 0, arrow); } })(n, 0, false); return out; }
 const edits = [], report = [];
 for (const M of MODS) {
-  const sts = []; (function w(n) { if (!n || typeof n !== 'object') return; if (/Function/.test(n.type) && n !== rv) return;
+  const sts = []; if (M.pick) { M.merge = true; (function w(n) { if (!n || typeof n !== 'object') return; if (/Function/.test(n.type) && n !== rv) return;
+    if (/Statement$/.test(n.type) && n.type !== 'BlockStatement' && M.pick.some(pf => T(n).startsWith(pf))) { sts.push(n); return; }
+    for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(w); else if (v && v.type) w(v); } })(rv.body); if (sts.length !== M.pick.length) { report.push(M.k + ': expected ' + M.pick.length + ' statements, found ' + sts.length); continue; } }
+  else (function w(n) { if (!n || typeof n !== 'object') return; if (/Function/.test(n.type) && n !== rv) return;
     if (n.type === 'IfStatement' && !n.alternate && n.consequent.type === 'BlockStatement' && M.test.test(T(n.test))) { sts.push(n); }
     for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(w); else if (v && v.type) w(v); } })(rv.body);
   if (!sts.length) { report.push(M.k + ': guard not found, skipped'); continue; }
-  if (M.merge && sts.length > 1) { const last = sts[sts.length - 1], K = M.k, parts = sts.slice(); const probs = parts.flatMap(bad); if (probs.length) { report.push(K + ': NOT MOVED: ' + probs.join(', ')); continue; }
+  if (M.merge && sts.length >= 1) { const last = sts[sts.length - 1], K = M.k, parts = sts.slice(); const probs = parts.flatMap(bad); if (probs.length) { report.push(K + ': NOT MOVED: ' + probs.join(', ')); continue; }
     const need = new Set(), wrote = new Set(); fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p)));
       v.references.forEach(r => { if (!parts.some(p => inside(r.identifier.range, p))) return; if (declIn) return; need.add(v.name); if (r.isWrite()) wrote.add(v.name); }); });
     const leak = []; fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p))); if (!declIn) return; const declOut = v.defs.some(d => !parts.some(p => inside(d.name.range, p)));
@@ -70,7 +76,7 @@ for (const M of MODS) {
   const leak = []; fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p))); if (!declIn) return; const declOut = v.defs.some(d => !parts.some(p => inside(d.name.range, p)));
     const readOut = v.references.some(r => !parts.some(p => inside(r.identifier.range, p))); if (readOut && !declOut) leak.push(v.name); });
   // a local the section reads that the core assigns again later would be seen stale by the section's closures: refuse
-  const late = []; fsc.variables.forEach(v => { if (!need.has(v.name)) return; if (v.references.some(r => r.isWrite() && r.identifier.range[0] > st.range[1])) late.push(v.name); });
+  const late = []; fsc.variables.forEach(v => { if (!need.has(v.name) || (M.allowLate || []).includes(v.name)) return; if (v.references.some(r => r.isWrite() && r.identifier.range[0] > st.range[1])) late.push(v.name); });
   if (wrote.size || leak.length || late.length) { report.push(K + ': NOT MOVED: writes ' + [...wrote] + ' / read outside ' + leak + ' / reassigned later ' + late); return; }
   const names = [...need].sort();
   const inner = st.consequent.body.map(T).join('\n    ');

@@ -9,6 +9,6 @@
   "getinv": {"routes": ["getinv"], "scope": ["#gi1", ".gi1", ".gi-"], "when": "#gi1", "hide": "#gi1", "blocks": ["1710-pk-gi1-css.css", "1720-pk-gi1-data.js", "1730-pk-gi1.js"]},
   "acct": {"routes": ["mine", "schedule", "tickets", "checkout", "info"], "when": "#pk-acct,#pk-past,#pk-sheet", "blocks": ["0970-pk-acct.js", "1985-rv-schedule.js", "1986-rv-mine.js"], "idle": true},
   "plan-js": {"routes": ["info"], "when": "#pl2,#pl2-foot", "blocks": ["1510-pk-plan2.js", "1980-rv-info.js"], "hide": "#root #pl2-foot:empty+footer"},
-  "music": {"routes": ["lineup", "artist", "past", "watch"], "hide": "#pk-scroll-phone>*,#pk-scroll-desk>*", "blocks": ["1981-rv-lineup.js", "1982-rv-artist.js", "1983-rv-past.js", "1984-rv-watch.js"], "idle": true},
+  "music": {"routes": ["lineup", "artist", "act", "past", "watch"], "hide": "#pk-scroll-phone>*,#pk-scroll-desk>*", "blocks": ["1981-rv-lineup.js", "1981-rv-lineup-arch.js", "1982-rv-act.js", "1982-rv-artist.js", "1983-rv-past.js", "1984-rv-watch.js"], "idle": true},
   "hood": {"routes": ["hood"], "when": ".pk-hd-hero", "hide": ".pk-hd-hero", "blocks": ["1988-rv-hood.js"], "idle": true}
 }
