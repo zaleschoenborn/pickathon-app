@@ -198,12 +198,12 @@ function drawSeason() {
   var sea = (s.sea || {})[y], dix = nm ? [] : ix.filter(function (i) { return E[i][4] === 'D'; });
   /* round 11 (E): Copy Review's season hook (one sentence, 120 characters or fewer) under the chips, Read more opens the rest in a panel;
      else the season line; else nothing. (B: the Discoveries pill is gone.) */
-  var hook = sea ? '<div class="sx-hook"><p>' + esc(sea.h) + '</p>' + (sea.r ? '<button type="button" class="sx-more" aria-expanded="false">Read more</button><div class="sx-rest" hidden><p>' + esc(sea.r) + '</p></div>' : '') + '</div>' : '';
+  var hook = hookHtml(sea);
   box.innerHTML = hook + '<ol class="sx-eps">' + ix.map(function (i, p) {
     var e = E[i];
     var pv = (D.pe || {})[i] && TILEPV;
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e, 1).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e, 1)) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
-      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
+      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + (e[9] ? esc(e[9]) + ' · ' : '') + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
   box.setAttribute('data-n', ix.length);
 }
@@ -217,17 +217,20 @@ function chanEps(id, y) { return ((chanOf(id).sea || {})[y] || []).filter(functi
 function chanYears(id) { return Object.keys(chanOf(id).sea || {}).filter(function (y) { return chanEps(id, y).length; }).sort().reverse(); }
 function vChan(id, y) {
   var c = chanOf(id), ys = chanYears(id); y = y && ys.indexOf(y) >= 0 ? y : ys[0]; CHC = { id: id, t: c.t, y: y };
-  return backBar(backLab()) + '<section class="sx-sh-hero sx-media sx-chh">' + pic(c.im, c.po, false) + '<span class="sx-shade"></span><div class="sx-sh-t"><p class="sx-kick sx-ls">Channel · ' + plural(ys.length, 'season') + (STY ? ' · ' + esc(STY) : '') + '</p><h1 class="sx-d sx-sh-n">' + esc(c.t) + '</h1></div></section>'
+  /* round 12: like a show hero, the channel names its hero act, the year and the song; its play opens that episode's own show and season */
+  var he = c.he != null ? E[c.he] : null;
+  var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
+  return backBar(backLab()) + '<section class="sx-sh-hero sx-media sx-chh">' + (he ? '<button type="button" class="sx-sh-b" data-she="' + c.he + '" aria-label="Play ' + esc(cap(he)) + '">' + pic(c.him || c.im, c.hpo || c.po, false) + '<span class="sx-shade"></span>' + RING + '</button>' : pic(c.im, c.po, false) + '<span class="sx-shade"></span>') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">Channel · ' + plural(ys.length, 'season') + (STY ? ' · ' + esc(STY) : '') + '</p><h1 class="sx-d sx-sh-n">' + esc(c.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body"><p class="sx-line">' + esc(c.sub) + '</p>'
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
     + '<div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div>'
     + '<div class="sx-season"></div></div>';
 }
 function drawChan() {
-  var ix = chanEps(CHC.id, CHC.y), box = $('.sx-season');
+  var ix = chanEps(CHC.id, CHC.y), box = $('.sx-season'), sea = (chanOf(CHC.id).hk || {})[CHC.y];
   $$('.sx-chip').forEach(function (b) { var on = b.getAttribute('data-y') === CHC.y; b.setAttribute('aria-selected', on); b.textContent = on ? yl(b.getAttribute('data-y')) : b.getAttribute('data-y'); });
-  box.innerHTML = '<ol class="sx-eps">' + ix.map(function (i) {
-    var e = E[i], st = SH[e[7]].k === 'none' ? '' : SH[e[7]].t;
+  box.innerHTML = hookHtml(sea) + '<ol class="sx-eps">' + ix.map(function (i) {
+    var e = E[i], st = e[9] || (SH[e[7]].k === 'none' ? '' : SH[e[7]].t);   /* a stage episode names its own place-year (round 14) */
     return '<li class="sx-erw"><button type="button" class="sx-er" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';
   }).join('') + '</ol>';
@@ -261,6 +264,7 @@ function goEp(i) {
   play(ix.slice(p), SH[sh].t + ' · ' + yl(y));
 }
 
+function hookHtml(sea) { return sea ? '<div class="sx-hook"><p>' + esc(sea.h) + '</p>' + (sea.r ? '<button type="button" class="sx-more" aria-expanded="false">Read more</button><div class="sx-rest" hidden><p>' + esc(sea.r) + '</p></div>' : '') + '</div>' : ''; }
 /* ---------------- ARTIST: EVERY EPISODE ---------------- */
 function artEps(ai) { var o = []; E.forEach(function (e, i) { if (e[8] === ai && !NONMUSIC(e[7])) o.push(i); }); return o; }
 /* round 11 (Zale 14:16, "Bring back timeline"): the artist screen is the Archive's act timeline (arc.js, Dec 2 design: dates big left of
