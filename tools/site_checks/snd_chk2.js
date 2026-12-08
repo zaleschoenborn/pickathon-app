@@ -1,0 +1,15 @@
+const serve=require('/home/claude/zaleschoenborn/pickathon-app/tests/lib/serve.js');const{chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const[srv,base]=await serve(process.argv[2]);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+await c.addInitScript(()=>{try{localStorage.setItem('pk-ck','no')}catch(e){}});
+const p=await c.newPage();await p.goto(base+'/#/watch');await p.waitForTimeout(6000);
+const L=[{u:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',n:'A',t:'a'},{u:'https://vimeo.com/76979871',n:'B',t:'b'},{u:'https://www.youtube.com/watch?v=9bZkp7q19f0',n:'C',t:'c'}];
+const st=async(tag)=>{const r=await p.evaluate(()=>{const s=document.querySelector('.pk-vo-snd');const o=document.querySelector('.pk-vo');return{open:!!o,tapBtn:s?(s.hidden?'hidden':'SHOWN'):'none',frames:document.querySelectorAll('.pk-vo iframe').length}});console.log(tag,JSON.stringify(r))};
+const t0=Date.now();await p.evaluate(L=>window.__pkRadio(L,'t','x',2019,null),L);await p.waitForSelector('.pk-vo iframe',{timeout:8000});console.log('first iframe in DOM ms',Date.now()-t0);
+await p.waitForTimeout(1500);await st('1 open');
+await p.evaluate(()=>{const s=document.querySelector('.pk-vo-snd');s&&s.click()});await p.waitForTimeout(800);await st('2 after Tap for sound');
+const rep=async(m,o)=>p.evaluate(([m,o])=>{const f=document.querySelector('.pk-vo iframe:not(.pk-vo-park)')||document.querySelector('.pk-vo iframe');window.dispatchEvent(new MessageEvent('message',{data:JSON.stringify({event:'infoDelivery',info:{muted:m}}),source:f.contentWindow,origin:o}))},[m,o]);
+await rep(false,'https://www.youtube-nocookie.com');await p.waitForTimeout(5000);await st('3 host says UNMUTED after tap -> stays hidden');
+await rep(true,'https://www.youtube-nocookie.com');await p.waitForTimeout(5000);await st('4 host says MUTED -> button should return');
+await p.evaluate(()=>{const s=document.querySelector('.pk-vo-snd');s&&s.click()});await p.waitForTimeout(300);await rep(false,'https://www.youtube-nocookie.com');await p.waitForTimeout(5000);await st('5 tapped again, host unmuted -> hidden');
+await b.close();srv.close&&srv.close()})();
