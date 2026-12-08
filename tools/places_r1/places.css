@@ -2576,3 +2576,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* Dec 8 lite mode (?lite=1 once, remembered): no promoted giant map layer and no icon glow, for laptops whose graphics chip drops the map art when zoomed out */
 body.pkpl-lite .pkpl-world,body.pkpl-lite .pkpl-pins{will-change:auto}
 body.pkpl-lite .pkpl-icon use{filter:none}
+
+/* Dec 8 (Zale): long tile names fit the tile; the picked tile is centered by script */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pxt .pkpl-k4[data-e="Sustainability"] span b{font-size:12px!important;letter-spacing:0!important}
