@@ -461,7 +461,7 @@ window.pkClimbRank = function (C, dd) {
     (function () { var t = -1, f = -1; L.forEach(function (x, k) { if (x.n === 'Typhoon') t = k; if (x.n === 'Future Islands') f = k; }); if (t >= 0 && f >= 0) { var F = L.splice(f, 1)[0]; if (f < t) t--; L.splice(t, 1, F); } })();
     /* Zale, Nov 13: the card sits centered with the neighbors peeking on both sides and the row loops (card 30 peeks left of card 1).
        Two clones at each end; when a swipe settles on a clone, the row jumps silently to the real card. */
-    var A = sudoku(L.slice(0, NCARD)), K = Math.min(2, A.length), seq = [];
+    var A = sudoku(L.slice(0, NCARD)), K = Math.min(4, A.length), seq = [];
     /* Zale, Nov 15: the row opens on names a stranger already knows (Home only; the archive keeps the ranking) */
     /* Zale Nov 22: the row opens on a random one of seven curated acts (Khruangbin always in the draw); the rest keep their ranked order */
     (function () { var OPEN7 = window.__pkBtbOpen = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
@@ -481,7 +481,7 @@ window.pkClimbRank = function (C, dd) {
         '</article>';   /* Zale Nov 21: the hidden Explore all Discoveries link on each card is gone; the card's photo plays and its words open the artist */   /* Zale Nov 15: the way to all of them sits on the card, lower right, like Explore <neighborhood> */
     }).join('');
     L.forEach(function (z) { var o = z && VU2[z.n + '|' + z.y]; if (o) z.vu = o; });
-    guard(box); s._L = L; box._K = K; box._N = A.length;
+    guard(box); s._L = L; box._K = K; box._N = A.length;   /* Zale Dec 7 18:37: four copies each side (was two) so a wide desktop never shows an empty end before the loop wraps */
     /* Zale Nov 21: reason 1's button points forward, to who's next: the 2027 lineup (Remind me first, past summers below it) */
     $$('.h2-two [data-h2="alldisc"], .h2-cc-nav [data-h2="alldisc"]', root).forEach(function (b) { b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'See the ' + YEAR + ' lineup'; });
     loopHome(box);
@@ -984,6 +984,8 @@ window.pkClimbRank = function (C, dd) {
     var el = document.getElementById('pkh2');
     if (!el) { if (root) { if (root.firstChild) KEEP = { node: root, built: built }; root = null; if (io) { io.disconnect(); io = null; } tucked = false; } return; }   /* speed (Dec 6): keep the built Home when you leave it */
     D = data(); if (!D) return;
+    /* Zale Dec 7 22:55: the late data (videos, archive table) arrives as a new data object after Home's first draw; the band row rebuilds from it (it stayed at 3 cards on the live site). drawBand skips when the row's list did not change. */
+    if (root && root.firstChild && root._bd && root._bd !== D) { root._bd = D; try { drawBand(); } catch (e) { if (window.console) console.error('pk-home2 band', e); } }
     var key0 = D.year + '|' + hoodIds(D).length;
     if (root && el !== root && !root.isConnected && root.firstChild) { KEEP = { node: root, built: built }; root = null; if (io) { io.disconnect(); io = null; } }   /* the renderer swapped in a new island (Home to Tickets): keep the old one's insides */
     if (el !== root && !el.firstChild && KEEP && KEEP.built === key0 && KEEP.node !== el && KEEP.node.firstChild) {
@@ -1002,7 +1004,7 @@ window.pkClimbRank = function (C, dd) {
       el.classList.add('pkh2'); el.classList.toggle('h2-simple', SIMPLE); el.innerHTML = skeleton(D);
       try { var HY = window.__pkHomeY; window.__pkHomeY = null; if (HY && window.__pkBackAt && Date.now() - window.__pkBackAt < 2500) { var putY = function () { var m3 = homeSc(el); if (m3) m3.scrollTop = HY.y; }; putY(); setTimeout(putY, 80); setTimeout(putY, 350); } } catch (x) {} guard(el); el._cta = '';
       lazyTk(el);   /* step 3 hosts the Tickets day picker (#tk2), mounted when it comes near */
-      if (SIMPLE) { var xp0 = '__mix'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setTimeout(pqTick, 7000); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; drawBand(); if (WALL) drawWall();
+      if (SIMPLE) { var xp0 = '__mix'; XPF = ''; xpPick(xp0); if (!root._hcT) root._hcT = setInterval(hcTick, 4000); if (!root._pqT) root._pqT = setTimeout(pqTick, 7000); } else hood(cur && D.hoods[cur] ? cur : (SIMPLE && ROT.length ? (function () { var last = ''; try { last = localStorage.getItem('pk-h0') || ''; } catch (e) {} var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length]; try { localStorage.setItem('pk-h0', k0); } catch (e) {} return k0; })() : hoodOrder()[0])); BL = null; WL = null; root._bd = D; drawBand(); if (WALL) drawWall();
       tucked = true; watchS1(); vars(); vars._just = 1; heroStart();
     }
     drawCTA();

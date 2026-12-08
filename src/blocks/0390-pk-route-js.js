@@ -165,3 +165,6 @@
     return String(a.n || '').localeCompare(String(b.n || ''));
   };
 })();
+
+/* Zale Dec 7 22:30: opening or restarting the app always starts at the top of the page (the top of the funnel), never where the browser remembers you were scrolled */
+(function () { try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {} var t0 = Date.now(), moved = false; function top() { if (moved || Date.now() - t0 > 2500) return; try { window.scrollTo(0, 0); } catch (e) {} setTimeout(top, 150); } ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true, once: true }); }); top(); })();

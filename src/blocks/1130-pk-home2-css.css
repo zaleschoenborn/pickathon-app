@@ -855,7 +855,7 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span{font:in
   transition:opacity .9s ease-in-out,transform 6.5s linear;will-change:opacity,transform}
 .pkh2 .h2-oh-ph .h2-hf.is-on{opacity:1;transform:scale(1)}
 .pkh2 .h2-oh-g{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(rgba(18,22,15,.55) 0%,rgba(18,22,15,.1) 22%,rgba(18,22,15,.38) 40%,rgba(18,22,15,.78) 60%,rgba(24,21,22,.92) 82%,#2B2628 100%)}
+  background:linear-gradient(rgba(18,22,15,.55) 0%,rgba(18,22,15,.1) 22%,rgba(18,22,15,.3) 42%,rgba(18,22,15,.56) 64%,rgba(24,21,22,.74) 86%,#2B2628 100%)}  /* Zale Dec 7 22:30: the bottom was too faded and lost the photo; lighter and later, the headline keeps its contrast */
 
 
 
