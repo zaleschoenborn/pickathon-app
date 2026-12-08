@@ -319,6 +319,30 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     shows['_'] = 'none'   # songs with no listed series or stage: artist view and channels only
     SHI = {sn: i for i, sn in enumerate(shows)}
     raw = defaultdict(list)
+    # place-years (ids_draft/PLY_draft_v4_ids.csv, copied into stream/): ply_id -> place (plc_id) and that year's name
+    PLYT = {}
+    for pf in sorted(f for f in os.listdir(IN) if re.fullmatch(r'PLY_draft_v\d+_ids\.csv', f))[-1:]:
+        for r in csv.DictReader(open(IN + pf, encoding='utf-8-sig')): PLYT[r['ply_id']] = r
+    def stage_alias(nm_):
+        n_ = (nm_ or '').strip()
+        if not n_: return ''
+        if re.search(r'cabaret', n_, re.I): return 'Starlight Stage'
+        if re.search(r'mountain ?view|fir meadows?|mountain stage|mt\.? ?hood|mount hood', n_, re.I): return 'Mt Hood Stage'
+        p_ = PLACE.get(n_, n_)
+        return p_ if p_ in STAGES else ''
+    # a place belongs to the stage show its most recent stage name maps to; Fir Meadows (PLC-0013) shares the Mt Hood show with
+    # Mountain View (Zale 15:52: "we had two main stages ... keep it simple, all under Mt Hood")
+    PLC2SHOW = {}
+    for plc in {r['plc_id'] for r in PLYT.values() if r['plc_id']}:
+        rs = sorted((r for r in PLYT.values() if r['plc_id'] == plc), key=lambda r: r['year'], reverse=True)
+        for r in rs:
+            a_ = stage_alias(r['name_that_year'])
+            if a_: PLC2SHOW[plc] = a_; break
+    def plylabel(py):
+        n_ = re.sub(r'\s*\(.*\)$', '', py['name_that_year']).strip()
+        if '&' in n_ and py.get('plc_key'): return py['plc_key'].replace('-', ' ').title()   # a shared map label: the place's own name
+        return n_
+    NAMEALIAS = []
     EMB = []
     BYSONG = defaultdict(list)
     for x in rows:
@@ -336,7 +360,36 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
         if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
         sn = r['series_name']; form = r['form']
+        ok, why = embed_ok(r)
+        if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
+        if not ok:
+            alt = alt_for(r)
+            if alt:
+                EMB.append((r['vid'], r['subject_name'], r['year'], sn or r['place_that_year'], r['video_url'], why, 'plays ' + alt['vid'] + ' ' + alt['video_url']))
+                r = dict(r, video_url=alt['video_url'], platform=alt['platform'], platform_privacy=alt['platform_privacy'])
+                if not r['series_name'] and not alt['series_name'] and (alt['ply_id'] or alt['place_that_year']):   # the copy that plays says where it was filmed (round 14)
+                    r.update(ply_id=alt['ply_id'], place_that_year=alt['place_that_year'], place_as_named=alt['place_as_named'])
+                st['embed blocked: plays a playable copy'] += 1
+            else:
+                EMB.append((r['vid'], r['subject_name'], r['year'], sn or r['place_that_year'], r['video_url'], why, 'dropped: no playable copy'))
+                st['embed blocked: dropped (no playable copy)'] += 1; continue
         place = PLACE.get(r['place_that_year'], r['place_that_year'])
+        # round 14 (Zale Dec 7 15:52): a stage show groups by place-year (ply_id -> place), not by the name string; a row with no
+        # ply_id falls back to its place name through the aliases (Mountain View, Fir Meadows, Mountain Stage, Mt Hood -> Mt Hood Stage;
+        # anything named Cabaret -> Starlight Stage), listed in stats 'stage by name alias'
+        pl_lab = ''
+        py = PLYT.get(r['ply_id'].strip()) if r['ply_id'] else None
+        if py and PLC2SHOW.get(py['plc_id']):
+            place = PLC2SHOW[py['plc_id']]; pl_lab = plylabel(py)
+        else:
+            nm_ = r['place_that_year'] or r['place_as_named']
+            al = stage_alias(nm_)
+            if al and not r['place_that_year'] and al not in ('Mt Hood Stage', 'Starlight Stage'): al = ''   # a bare place_as_named only for the Mt Hood names and Cabaret (Zale 15:52)
+            if al and (al != place):
+                place = al
+                if not sn and form == 'song': NAMEALIAS.append((r['vid'], r['year'], r['subject_name'], r['place_that_year'], r['place_as_named'], al))
+            if al: pl_lab = '' if fold(nm_) == fold(al) else re.sub(r'\s*\(.*\)$', '', nm_).strip()
+        if pl_lab and fold(pl_lab) == fold(place): pl_lab = ''
         if sn in NONMUSIC:
             if form not in ('song', 'film'): st['skip form %s on %s' % (form, sn)] += 1; continue
             if not r['year'].isdigit(): st['skip no year (%s)' % sn] += 1; continue
@@ -348,15 +401,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             elif not sn and place in STAGES: show = place
             elif not sn: show = '_'
             else: continue
-        ok, why = embed_ok(r)
-        if not ok:
-            alt = alt_for(r)
-            if alt:
-                EMB.append((r['vid'], r['subject_name'], r['year'], show, r['video_url'], why, 'plays ' + alt['vid'] + ' ' + alt['video_url']))
-                r = dict(r, video_url=alt['video_url'], platform=alt['platform'], platform_privacy=alt['platform_privacy']); st['embed blocked: plays a playable copy'] += 1
-            else:
-                EMB.append((r['vid'], r['subject_name'], r['year'], show, r['video_url'], why, 'dropped: no playable copy'))
-                st['embed blocked: dropped (no playable copy)'] += 1; continue
+        if pl_lab and show in STAGES: r = dict(r, _pl=pl_lab)
         raw[show].append(r)
     eps = []
     tiles = Counter()
@@ -403,7 +448,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             else: lev = 'designed'
             plev[('session' if sess else 'other', lev)] += 1
             tiles[b] += 1; PICB[r['vid']] = b
-            eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid']])
+            eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid'], r.get('_pl', '')])
     # Seriously?: a bare bit is a copy when the same season has it with its band
     DUPS = ('Seriously?', 'Spoken', 'Imagine')   # and a bare reading is a copy when the same person has it with its title
     withb = {(e[9], e[3], fold(e[1])) for e in eps if e[9] in DUPS and e[2]}
@@ -667,6 +712,27 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     styles = [t for t in (ARC['groups'][0]['tags'] if ARC.get('groups') else []) if any(t in a[8] for a in ART)]
 
     gr_names = [slug_name.get(eps[i][8], eps[i][1]) for i in GR]
+    # ---------- stage covers with no show_covers.csv row (round 14: Mountain View & Fir Meadows) ----------
+    # The show_covers rule: the highest-magnitude act whose episode has a set photo from that listing (shot at that stage), not an act
+    # already on the front page (heroes, other covers, Before the Grammy, Home sets). Its episode is the show page's hero.
+    STAGECOVER = []
+    MVSEA = {}
+    front0 = {fold(h['n']) for h in heroes} | {fold(slug_name.get(eps[i][8], eps[i][1])) for i in GR}
+    for o in SH:
+        if o.get('he') is not None: front0.add(fold(slug_name.get(eps[o['he']][8], eps[o['he']][1])))
+    for o in SH:
+        if o['k'] != 'stage' or o['t'] in COVERS: continue
+        cands = []
+        for i, e in enumerate(eps):
+            if e[9] != o['t'] or avoid(e[11]) or fold(slug_name.get(e[8], e[1])) in front0: continue
+            pim, pw, ptl, lev = poster(e[11], False, 1200)
+            if lev == 1: cands.append((-MAG.get((e[8], e[3]), 0), -int(e[3]), e[10], i))
+        if not cands: STAGECOVER.append((o['t'], 'no set photo shot at this stage')); continue
+        cands.sort(); i = cands[0][3]; e = eps[i]
+        hi, pw, ptl, lev = poster(e[11], False, 1200); im, _w, pt2, _l = poster(e[11], False, 640)
+        o.update({'im': im, 'po': ptl or '50% 40%', 'hi': hi, 'ph': pw or '50% 40%', 'pe': e[11], 'he': i})
+        front0.add(fold(slug_name.get(e[8], e[1])))
+        STAGECOVER.append((o['t'], slug_name.get(e[8], e[1]), e[3], e[2], e[11], MAG.get((e[8], e[3]), 0)))
     # ---------- channel heroes (round 12, Zale Dec 7 15:05) ----------
     # Like a show hero: the channel's highest-magnitude act (today's magnitude, live class table) whose episode has a strong wide
     # picture (a photo, not a video still), and no act already on the front page (heroes, show covers, Before the Grammy, Home sets).
@@ -765,7 +831,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     for e in eps:
         ai = aix.get(e[8], -1)
         if ai >= 0 and e[1] == ART[ai][0]: e[1] = ''
-        e[:] = [short(e[0]), e[1], e[2], e[3], e[4], e[5], e[6], e[7], ai]
+        e[:] = [short(e[0]), e[1], e[2], e[3], e[4], e[5], e[6], e[7], ai] + ([e[12]] if len(e) > 12 and e[12] else [])
     for h in heroes: h['ai'] = aix.get(h.pop('sl'), -1); h.pop('vid', None)
     for o in SH:
         if 'pv' in o: o['pv']['u'] = short(o['pv']['u'])
@@ -782,7 +848,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
-             'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+             'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
     return data, stats
 
 

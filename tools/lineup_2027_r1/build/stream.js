@@ -203,7 +203,7 @@ function drawSeason() {
     var e = E[i];
     var pv = (D.pe || {})[i] && TILEPV;
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e, 1).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e, 1)) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
-      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
+      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + (e[9] ? esc(e[9]) + ' · ' : '') + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
   box.setAttribute('data-n', ix.length);
 }
@@ -230,7 +230,7 @@ function drawChan() {
   var ix = chanEps(CHC.id, CHC.y), box = $('.sx-season'), sea = (chanOf(CHC.id).hk || {})[CHC.y];
   $$('.sx-chip').forEach(function (b) { var on = b.getAttribute('data-y') === CHC.y; b.setAttribute('aria-selected', on); b.textContent = on ? yl(b.getAttribute('data-y')) : b.getAttribute('data-y'); });
   box.innerHTML = hookHtml(sea) + '<ol class="sx-eps">' + ix.map(function (i) {
-    var e = E[i], st = SH[e[7]].k === 'none' ? '' : SH[e[7]].t;
+    var e = E[i], st = e[9] || (SH[e[7]].k === 'none' ? '' : SH[e[7]].t);   /* a stage episode names its own place-year (round 14) */
     return '<li class="sx-erw"><button type="button" class="sx-er" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';
   }).join('') + '</ol>';
