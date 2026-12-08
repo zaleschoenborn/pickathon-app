@@ -798,6 +798,17 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                         if e[9] == r['show'] and e[3] == r['year'] and fold(e[1]) == fold(pr[0]) and (not pr[1] or fold(e[2])[:8] == fold(pr[1])[:8]) and j not in PE: i = j; break
             if i is None: st['row preview with no episode shown: %s %s %s' % (v, r['subject'], r['show'])] += 1; continue
             PE[i] = v; npv += 1
+    # round 15 (Zale Dec 7 17:30): a show page opens on the song its tile previews, and that clip plays at once (the tile already
+    # shows it on Watch, so it counts as passed). The hero picture is the clip's own first frame, so nothing jumps when it starts.
+    TILEHERO = []
+    for o in SH:
+        tp = o.get('pv')
+        if not tp: continue
+        j_ = ep_of(tp['v'])
+        if j_ is None or eps[j_][9] != o['t'] or not has_clip(tp['v']):   # e.g. Lake Street Dive 2013 (Vimeo blocks it): the tile keeps its picture, no clip
+            TILEHERO.append((o['t'], tp['v'], 'tile clip dropped: not a playable episode of this show')); o.pop('pv', None); o.pop('hpv', None); continue
+        o.update({'he': j_, 'pe': tp['v'], 'hi': 'tools/lineup_2027_r1/previews/preview_%s.jpg' % tp['v'], 'ph': '50% 50%', 'tilehero': 1})
+        TILEHERO.append((o['t'], tp['v'], eps[j_][3], eps[j_][2]))
     # the graded hero clips (Video Catalog, round 9): hero_<VID>.mp4; a hero plays one only when Zale has passed it (HERO_CLIP_OK)
     for h in heroes:
         hv = h.get('vid', '')
@@ -814,7 +825,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if os.path.exists(PVD + 'hero_%s.mp4' % v): o['hv'] = 'hero_' + v
         elif has_clip(v) and v not in PREVIEW_HELD: o['hv'] = v
         else: CLIPGAP.append((o['t'], v, 'held (PREVIEW_HELD)' if v in PREVIEW_HELD and has_clip(v) else 'no clip'))
-        if o.get('hv') and v in SHOW_CLIP_OK: o['hok'] = 1
+        if o.get('hv') and (v in SHOW_CLIP_OK or o.pop('tilehero', 0)): o['hok'] = 1
         o.pop('hpv', None)
     st['previews wired'] = npv
     for h in heroes:
@@ -848,7 +859,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             'w': [n for n in WAIT_NAMES if fold(n) in names]}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
-             'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+             'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'tile heroes': TILEHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
     return data, stats
 
 

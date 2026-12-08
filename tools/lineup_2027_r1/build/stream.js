@@ -9,7 +9,9 @@ function fold(s) { try { return String(s || '').normalize('NFD').replace(/[̀-ͯ
 var CW = { D: 'Discovery', L: 'Legend', C: 'Deep cut' }, E = D.e, SH = D.sh, AR = D.ar;
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
 function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
-function iurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + '/maxresdefault.jpg' : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
+/* round 15 (Zale Dec 7 17:25): a video's picture comes from its own listing. A YouTube thumbnail is often the uploader's photo from
+   another stage, so YouTube episodes show frame 2, taken from the middle of the video itself (maxres2, else mq2). */
+function iurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + '/maxres2.jpg' : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
 function band(e) { return e[1] || (e[8] >= 0 ? AR[e[8]][0] : ''); }
 function yl(y) { return 'Pickathon ' + y; }
 function cap(e) { return [band(e), e[2], yl(e[3])].filter(Boolean).join(' · '); }
@@ -35,7 +37,7 @@ function play(ix, label) {
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function pic(im, po, lazy, cls) {
   var yt = im && im.slice(0, 2) === 'y:';   /* YouTube stills are 4:3 with the video letterboxed: the yt class zooms the bars away */
-  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2)) + '/mqdefault.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
+  return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2)) + '/mq2.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
 }
 /* the episode picture: photo, else a designed tile with the show's name */
 function thumb(e, lab) {
@@ -62,7 +64,7 @@ function ensureVid(box) {
   v.loop = true; v.preload = 'none'; v.setAttribute('preload', 'none'); v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', ''); v.setAttribute('tabindex', '-1');
   v.addEventListener('playing', function () { v.classList.add('on'); });
   var ph = m.querySelector('img'); if (ph) { try { v.style.objectPosition = getComputedStyle(ph).objectPosition; } catch (x) {} }   /* the clip crops like the poster under it, so the subject stays put */
-  m.insertBefore(v, m.querySelector('.sx-shade') || null);
+  var sh = m.querySelector('.sx-shade'); (sh ? sh.parentNode : m).insertBefore(v, sh || null);   /* the show hero's shade sits inside its play button */
   return v;
 }
 function startPv(box) {
@@ -106,8 +108,8 @@ var HERO = (function () {
 /* the hero photo with its poster crops: tall crop on phones, wide from 700 px; a YouTube still loads at full size */
 function heroPic(h) {
   /* Zale Dec 7 12:08: never zoom. A 16:9 video's 1280 still has no bars; a 4:3 video (pb) uses its 640x480 still, which fills the frame */
-  var yt = h.im.slice(0, 2) === 'y:', src = yt ? 'https://i.ytimg.com/vi/' + h.im.slice(2) + (h.pb ? '/sddefault.jpg' : '/maxresdefault.jpg') : iurl(h.im);
-  return '<img class="sx-hpic' + (yt ? ' yt' : '') + (h.pb ? ' pb' : '') + '" fetchpriority="high" alt="" src="' + esc(src) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(h.im.slice(2)) + (h.pb ? '/hqdefault.jpg"' : '/mqdefault.jpg"') : '') + ' style="--pt:' + esc(h.pt) + ';--pw:' + esc(h.po) + '">';
+  var yt = h.im.slice(0, 2) === 'y:', src = yt ? 'https://i.ytimg.com/vi/' + h.im.slice(2) + (h.pb ? '/sd2.jpg' : '/maxres2.jpg') : iurl(h.im);
+  return '<img class="sx-hpic' + (yt ? ' yt' : '') + (h.pb ? ' pb' : '') + '" fetchpriority="high" alt="" src="' + esc(src) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(h.im.slice(2)) + (h.pb ? '/hq2.jpg"' : '/mq2.jpg"') : '') + ' style="--pt:' + esc(h.pt) + ';--pw:' + esc(h.po) + '">';
 }
 function hHero() {
   var h = HERO; if (!h) return '';
@@ -205,7 +207,7 @@ function drawSeason() {
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e, 1).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e, 1)) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + (!nm && e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-m">Episode ' + (p + 1) + ' · ' + (e[9] ? esc(e[9]) + ' · ' : '') + yl(y) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
-  box.setAttribute('data-n', ix.length);
+  box.setAttribute('data-n', ix.length); hookFit();
 }
 
 /* ---------------- CHANNEL PAGE (round 11, C) ----------------
@@ -234,7 +236,7 @@ function drawChan() {
     return '<li class="sx-erw"><button type="button" class="sx-er" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '<span class="sx-er-t"><span class="sx-er-a">' + esc(band(e)) + '</span>'
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';
   }).join('') + '</ol>';
-  box.setAttribute('data-n', ix.length);
+  box.setAttribute('data-n', ix.length); hookFit();
 }
 
 /* ---------------- ONE RULE FOR EVERY TAP (round 11) ----------------
@@ -264,7 +266,10 @@ function goEp(i) {
   play(ix.slice(p), SH[sh].t + ' · ' + yl(y));
 }
 
-function hookHtml(sea) { return sea ? '<div class="sx-hook"><p>' + esc(sea.h) + '</p>' + (sea.r ? '<button type="button" class="sx-more" aria-expanded="false">Read more</button><div class="sx-rest" hidden><p>' + esc(sea.r) + '</p></div>' : '') + '</div>' : ''; }
+/* round 15 (Zale Dec 7 17:34): a season's words read as one short paragraph, up to four lines with no click; "More" shows only when
+   the text runs past four lines (hookFit, after drawing). */
+function hookHtml(sea) { return sea ? '<div class="sx-hook"><p class="sx-hk">' + esc(sea.h) + (sea.r ? ' ' + esc(sea.r) : '') + '</p><button type="button" class="sx-more" aria-expanded="false" hidden>More</button></div>' : ''; }
+function hookFit() { var p = $('.sx-hk'), b = $('.sx-hook .sx-more'); if (p && b) b.hidden = p.scrollHeight <= p.clientHeight + 2; }
 /* ---------------- ARTIST: EVERY EPISODE ---------------- */
 function artEps(ai) { var o = []; E.forEach(function (e, i) { if (e[8] === ai && !NONMUSIC(e[7])) o.push(i); }); return o; }
 /* round 11 (Zale 14:16, "Bring back timeline"): the artist screen is the Archive's act timeline (arc.js, Dec 2 design: dates big left of
@@ -377,7 +382,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y)); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y)); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
-  if ((b = t.closest('.sx-more'))) { e.preventDefault(); var r = $('.sx-rest'); if (r) { r.hidden = !r.hidden; b.setAttribute('aria-expanded', !r.hidden); b.textContent = r.hidden ? 'Read more' : 'Read less'; } return; }
+  if ((b = t.closest('.sx-more'))) { e.preventDefault(); var r = $('.sx-hk'); if (r) { var op = r.classList.toggle('is-open'); b.setAttribute('aria-expanded', op); b.textContent = op ? 'Less' : 'More'; } return; }
   if ((b = t.closest('[data-li]'))) { e.preventDefault(); var L = LISTS[b.getAttribute('data-li')] || [], p = +b.getAttribute('data-p') || 0;
     play(L.slice(p), b.getAttribute('data-lab') || (CUR ? SH[CUR.sh].t + ' · ' + yl(CUR.y) : '')); return; }   /* up next: the rest of the season, row or channel */
   if ((b = t.closest('.sx-ar[data-a]'))) { e.preventDefault(); inp.blur(); $('.sx-cancel').hidden = true; STACK.push(snap()); open('artist', vArtist(+b.getAttribute('data-a')), tlAfter); return; }
