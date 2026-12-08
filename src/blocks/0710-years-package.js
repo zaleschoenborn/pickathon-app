@@ -114,10 +114,15 @@ class Component extends DCLogic {
       /* Speed, refactor stage one (Site Build, Dec 7): the site data comes in two files (tools/data_runtime.py). data.rt.json has what Home
          draws; data.rt2.json (stories, the full video list, the archive table) comes right after Home has drawn. A visit that starts on any
          other page waits for both before its first draw, so no page ever draws without its data. */
+      /* Merge data.rt2.json into the data: a NEW data object (so caches keyed on it rebuild), and the long artist bios
+         (artistBios, artist key -> bf paragraphs) folded back into new artist objects. Shape after the merge = data.json. */
+      var pkMore = function (D, d2) { var o = Object.assign({}, D, d2), B = o.artistBios; delete o.artistBios;
+        if (B && o.artists) { var A = {}; Object.keys(o.artists).forEach(function (k) { A[k] = B[k] ? Object.assign({}, o.artists[k], { bf: B[k] }) : o.artists[k]; }); o.artists = A; }
+        return o; };
       var onHome = !/^#\/?[^\/?#]/.test(location.hash || '');
       var core = getData('data.rt.json' /*PK_DATA*/), more = onHome ? null : getData('data.rt2.json');
-      Promise.all([core, more]).then(function (r) { var d = r[0]; if (!d || typeof d !== 'object') throw new Error('data empty'); if (r[1]) Object.assign(d, r[1]); else { d.stories = []; d.videos = []; d.archCT = []; }   /* empty until data.rt2.json arrives (shapes as in data.json) */ if (window.__pkLoad) window.__pkLoad(80); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff();
-          if (!r[1]) getData('data.rt2.json').then(function (d2) { var D = self.state.data; if (!D || !d2) return; /* a new data object, so every cache keyed on the data (archive pool, Home's cards, video index) rebuilds with the late keys */ self.setState({ data: Object.assign({}, D, d2), dataMore: true }); }).catch(function (e) { if (window.console) console.error('pk-data-2', e); }); })
+      Promise.all([core, more]).then(function (r) { var d = r[0]; if (!d || typeof d !== 'object') throw new Error('data empty'); if (r[1]) d = pkMore(d, r[1]); else { d.stories = []; d.videos = []; d.archCT = []; }   /* empty until data.rt2.json arrives (shapes as in data.json) */ if (window.__pkLoad) window.__pkLoad(80); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff();
+          if (!r[1]) getData('data.rt2.json').then(function (d2) { var D = self.state.data; if (!D || !d2) return; /* a new data object, so every cache keyed on the data (archive pool, Home's cards, video index) rebuilds with the late keys */ self.setState({ data: pkMore(D, d2), dataMore: true }); }).catch(function (e) { if (window.console) console.error('pk-data-2', e); }); })
         .catch(function (e) { if (window.console) console.error('pk-data', e); tries++; boot.fail(tries); retryT = setTimeout(function () { load(tries); }, Math.min(30000, 2000 * Math.pow(2, Math.min(tries - 1, 4)))); });
     }
     window.addEventListener('online', function () { if (!self.state.data) load(tries, true); });
