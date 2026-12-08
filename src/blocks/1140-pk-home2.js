@@ -461,7 +461,7 @@ window.pkClimbRank = function (C, dd) {
     (function () { var t = -1, f = -1; L.forEach(function (x, k) { if (x.n === 'Typhoon') t = k; if (x.n === 'Future Islands') f = k; }); if (t >= 0 && f >= 0) { var F = L.splice(f, 1)[0]; if (f < t) t--; L.splice(t, 1, F); } })();
     /* Zale, Nov 13: the card sits centered with the neighbors peeking on both sides and the row loops (card 30 peeks left of card 1).
        Two clones at each end; when a swipe settles on a clone, the row jumps silently to the real card. */
-    var A = sudoku(L.slice(0, NCARD)), K = Math.min(2, A.length), seq = [];
+    var A = sudoku(L.slice(0, NCARD)), K = Math.min(4, A.length), seq = [];
     /* Zale, Nov 15: the row opens on names a stranger already knows (Home only; the archive keeps the ranking) */
     /* Zale Nov 22: the row opens on a random one of seven curated acts (Khruangbin always in the draw); the rest keep their ranked order */
     (function () { var OPEN7 = window.__pkBtbOpen = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Geese', 'Big Thief'], at = []; A.forEach(function (x, k) { if (OPEN7.indexOf(x.n) >= 0) at.push(k); }); if (!at.length) return; var j = at[Math.floor(Math.random() * at.length)]; if (j > 0) A.unshift(A.splice(j, 1)[0]); })();
@@ -481,7 +481,7 @@ window.pkClimbRank = function (C, dd) {
         '</article>';   /* Zale Nov 21: the hidden Explore all Discoveries link on each card is gone; the card's photo plays and its words open the artist */   /* Zale Nov 15: the way to all of them sits on the card, lower right, like Explore <neighborhood> */
     }).join('');
     L.forEach(function (z) { var o = z && VU2[z.n + '|' + z.y]; if (o) z.vu = o; });
-    guard(box); s._L = L; box._K = K; box._N = A.length;
+    guard(box); s._L = L; box._K = K; box._N = A.length;   /* Zale Dec 7 18:37: four copies each side (was two) so a wide desktop never shows an empty end before the loop wraps */
     /* Zale Nov 21: reason 1's button points forward, to who's next: the 2027 lineup (Remind me first, past summers below it) */
     $$('.h2-two [data-h2="alldisc"], .h2-cc-nav [data-h2="alldisc"]', root).forEach(function (b) { b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'See the ' + YEAR + ' lineup'; });
     loopHome(box);
