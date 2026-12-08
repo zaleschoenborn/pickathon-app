@@ -2323,7 +2323,15 @@ for _sn in _SER_MUSIC + sorted(_SER_LU):
 _mw = sorted([o for s_ in _ARC['series'] if s_['lu'] == 'music' and s_['title'] != 'A Concert A Day' for o in s_['items'] if o['w']], key=lambda o: -o['w'])[:30]
 if _mw: _ARC['series'].insert(0, {'id': 's-most-watched', 'title': 'Most watched', 'lu': 'music', 'items': _mw})
 print('archive series:', [(s_['title'], len(s_['items'])) for s_ in _ARC['series']])
-json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))   # Dec 2: loaded only when the Series tab opens
+json.dump(_ARC.pop('series'), open(REPO + 'lx/arc_series.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# Dec 8 (Zale): the shared player shows the act-year archive blurb (Copy Review's one line per card) under each song; lx/blurbs.json is {act|year: line}, fetched when the player opens
+_bl = {}
+for _k, _v in _ALINES.items():
+    _p = _k.split('|')
+    if len(_p) == 3 and _v:
+        _bl.setdefault(_p[1] + '|' + _p[2], _v)
+json.dump(_bl, open(REPO + 'lx/blurbs.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('player blurbs:', len(_bl))   # Dec 2: loaded only when the Series tab opens
 _arc_html = ('<main id="arc" class="screen" hidden><div class="ar-top"><p class="ar-kick">Archive</p><h1 class="ar-h1">Wait, they played here?</h1><p class="ar-lede">Every band that has played Pickathon since 1999, and the sets and sessions we filmed along the way. Look at the bands one at a time, or follow a series back through the years. Pick a summer, a sound or a series, and you’ll find names you know and a few you’ll wish you had caught sooner.</p></div>'
              '<div class="ar-sch" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
              '<input type="search" placeholder="Search a band" aria-label="Search the Archive for a band" autocomplete="off" aria-controls="ar-res" aria-expanded="false"><div class="ar-res" id="ar-res" hidden></div><p class="ar-sr" role="status" aria-live="polite"></p></div>'
