@@ -15,8 +15,8 @@
 .pkpl-sh{fill:transparent;stroke:none;cursor:default}
 .pkpl-veil{fill:rgba(12,14,10,.34);pointer-events:none}
 /* the picked place: a soft static glow on its own ground, nothing on top (addendum 2). No pulsing. */
-.pkpl-lit{fill:rgba(255,236,170,.08);stroke:#FFE7A3;stroke-width:5;stroke-linejoin:round;filter:url(#pkpl-glow);pointer-events:none;vector-effect:non-scaling-stroke}
-.pkpl-hov{fill:rgba(255,236,170,.14);stroke:rgba(255,231,163,.9);stroke-width:3;stroke-linejoin:round;filter:url(#pkpl-glow);pointer-events:none;vector-effect:non-scaling-stroke}
+.pkpl-lit{fill:rgba(255,236,170,.08);stroke:#FFE7A3;stroke-width:5;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+.pkpl-hov{fill:rgba(255,236,170,.14);stroke:rgba(255,231,163,.9);stroke-width:3;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
 .pkpl-pins,.pkpl-am{position:absolute;inset:0;pointer-events:none}
 .pkpl-em{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:4px;border:0;border-radius:50%;background:transparent;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pkpl-em img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;border-radius:50%;background:rgba(21,17,15,.84);padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
@@ -2562,3 +2562,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 
 html body.pkpl-v2p #root#root#root#root#root#root#root#root #pkpl-top .pkpl-pxtop{padding-top:14px}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-phx .pkpl-phl b .pkpl-wl{display:block;margin-top:6px;max-width:34ch;font:400 15px/1.4 system-ui,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:#EFE6D2;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+
+/* Dec 7 23:07 (Zale: map washes out and goes black after opening and closing guides while zoomed out): the glow was an SVG filter over the whole 2041x3810 layer, which can exhaust a laptop GPU; it is now a plain wider, softer outline drawn underneath, no filter */
+.pkpl-litg,.pkpl-hovg{fill:none;stroke:#FFE7A3;stroke-width:13;stroke-opacity:.2;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+.pkpl-hovg{stroke-opacity:.16}
+.pkpl-moving .pkpl-litg,.pkpl-moving .pkpl-hovg{display:none}
