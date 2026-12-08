@@ -417,7 +417,7 @@ window.pkClimbRank = function (C, dd) {
     }).filter(function (a) { return a.img; });
     BL.sort(window.pkRankCmp || function () { return 0; }); var gz = BL.filter(function (a) { return a.n === 'Geese'; })[0];
     /* Zale Dec 7 07:30: Thee Sacred Souls leave Home (Archive keeps their Edge session); Goth Babe 2022 comes in with "Encinitas" from the Woods stage (VID-001604). */ /* Zale Dec 7 01:19-01:25 (video_catalog-68): no full sets on Home, so The War on Drugs and Sturgill Simpson leave this row; Black Pumas 2018 and Mac DeMarco 2014 come in with Pickathon's own song videos (the same songs as their silent loops) */
-    var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1, 'Thee Sacred Souls': 1 }, INH = { 'Black Pumas': 'https://vimeo.com/304960454', 'Mac DeMarco': 'https://www.youtube.com/watch?v=a6hq2Lmye6Y', 'Goth Babe': 'https://www.youtube.com/watch?v=5TuoDz3fLPo' }, inl = [];
+    var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1, 'Thee Sacred Souls': 1 }, INH = { 'Black Pumas': 'https://www.youtube.com/watch?v=1vmKQnhNkKo', 'Mac DeMarco': 'https://www.youtube.com/watch?v=a6hq2Lmye6Y', 'Goth Babe': 'https://www.youtube.com/watch?v=5TuoDz3fLPo' }, inl = [];
     BL = BL.filter(function (a) { if (OUTH[a.n]) return false; if (INH[a.n]) { a.vu = INH[a.n]; a.vt = 'Watch from Pickathon ' + a.y; inl.push(a); return false; } return true; });
     BL = BL.slice(0, 15 - inl.length).concat(inl);
     /* Zale Dec 7 06:49: stage video over sessions on Home (Video Ledger): Tyler Childers "House Fire" Woods, The Marías "Superclean" Starlight, Big Thief "Real Love" Treeline, Mac DeMarco "Freaking Out the Neighborhood" Woods. No stage song exists for Thee Sacred Souls 2022, or Geese 2024 (only sessions or full sets), so those keep their session song. */
@@ -782,7 +782,7 @@ window.pkClimbRank = function (C, dd) {
   var PVT = 0, PVIO = null, PVON = true;
   function pvOK() { try { if (reduced()) return false; var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {} return true; }
   function pvOff(r) { r.querySelectorAll('video.h2-cc-pv').forEach(function (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} var c = v.closest('.h2-cc'); if (c) c.classList.remove('h2-cc-live'); v.remove(); }); r.querySelectorAll('.h2-cc-mute').forEach(function (b) { b.remove(); }); }
-  function pvOn(r, i) {
+  function pvOn(r, i, wait) {
     clearTimeout(PVT); PVT = setTimeout(function () {
       var L = (r.closest('.h2-s5') || {})._L || [], c = r.children[i]; if (!c || !pvOK()) { pvOff(r); return; }
       var ph = c.querySelector('.h2-cc-ph'), bi = ph && +ph.getAttribute('data-i'), a = L[bi], pv = a && PV[a.n + '|' + a.y], src = pv ? 'v/pv/' + pv + '.mp4' : '';
@@ -795,9 +795,15 @@ window.pkClimbRank = function (C, dd) {
       ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
       var m = document.createElement('span'); m.className = 'h2-cc-mute'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'; ph.appendChild(m);
       { try { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {} }
-    }, 450);
+    }, wait == null ? 450 : wait);
   }
-  function markMid(r) { if (!r || !r.children.length) return; var m = ccMid(r); if (r.getAttribute('data-h2') === 'cards') pvOn(r, m.i); if (r.getAttribute('data-h2') === 'hcards') { xpStripOn(r); xpRowOn(); } for (var k = 0; k < r.children.length; k++) { var c = r.children[k]; c.classList.toggle('is-mid', k === m.i); c.classList.toggle('is-prev', k < m.i); c.classList.toggle('is-next', k > m.i); } }
+  /* Zale Dec 7 17:38: on desktop (mouse) the loop follows the pointer, like Watch: hover a card and its loop plays; move off the row and it goes back to the photo. Phones keep the centered card. */
+  var HOV = false; try { HOV = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+  if (HOV && !window.__pkHomeHov) { window.__pkHomeHov = 1;
+    document.addEventListener('mouseover', function (e) { var c = e.target && e.target.closest && e.target.closest('[data-h2="cards"] > *'); if (!c) return; var r = c.parentNode, i = Array.prototype.indexOf.call(r.children, c); if (c.querySelector('video.h2-cc-pv')) return; pvOn(r, i, 120); });
+    document.addEventListener('mouseout', function (e) { var r = e.target && e.target.closest && e.target.closest('[data-h2="cards"]'); if (!r) return; var to = e.relatedTarget; if (to && r.contains(to)) return; clearTimeout(PVT); pvOff(r); });
+  }
+  function markMid(r) { if (!r || !r.children.length) return; var m = ccMid(r); if (r.getAttribute('data-h2') === 'cards') { if (!HOV) pvOn(r, m.i); } if (r.getAttribute('data-h2') === 'hcards') { xpStripOn(r); xpRowOn(); } for (var k = 0; k < r.children.length; k++) { var c = r.children[k]; c.classList.toggle('is-mid', k === m.i); c.classList.toggle('is-prev', k < m.i); c.classList.toggle('is-next', k > m.i); } }
   function midWatch(r) { if (r._mw) return; r._mw = 1; var raf = 0; r.addEventListener('scroll', function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; if (r.getAttribute('data-h2') === 'hcards') xpLock(r); markMid(r); }); }, { passive: true }); }
   /* Zale Nov 16: Another crossfades to a new pick (a shuffled deck, no repeats until all are seen); no sliding, works the same in Safari */
   function anotherFade(r) {
