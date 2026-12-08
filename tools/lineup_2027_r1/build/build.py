@@ -2360,6 +2360,7 @@ if STREAM_HOME:
         return '\n/* the act timeline, from arc.css (round 11) */\n' + '\n'.join(x.replace('#arc ', '#arc .sx-tlv ') for x in _keep if '.ar-yrs' not in x and '.ar-grid' not in x) + '\n'
     _SD, _SS = _stream.build(_ARC, _CT, big=_sbig, has_page=set(ARTISTS), imgfn=_simg)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))
     print('streaming home: %d episodes, photo buckets %s, %d shows, data %d KB, screen %d KB' % (_SS['episodes'], _SS['photo buckets'], len(_SS['shows']) - 1, len(_sj.encode()) // 1024, len(_arc_html.encode()) // 1024))
