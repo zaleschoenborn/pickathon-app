@@ -112,11 +112,11 @@ class Component extends DCLogic {
     function load(n, now) {
       clearTimeout(retryT); if (!n) boot.slow();
       /* Speed, refactor stage one (Site Build, Dec 7): the site data comes in two files (tools/data_runtime.py). data.rt.json has what Home
-         draws; data.rt2.json (stories, the full video list, the archive table) comes right after Home has drawn. A visit that starts on any
+         draws; data.rt2.json (the stories) comes right after Home has drawn. A visit that starts on any
          other page waits for both before its first draw, so no page ever draws without its data. */
       var onHome = !/^#\/?[^\/?#]/.test(location.hash || '');
       var core = getData('data.rt.json' /*PK_DATA*/), more = onHome ? null : getData('data.rt2.json');
-      Promise.all([core, more]).then(function (r) { var d = r[0]; if (!d || typeof d !== 'object') throw new Error('data empty'); if (r[1]) Object.assign(d, r[1]); else { d.stories = []; d.videos = []; d.archCT = []; }   /* empty until data.rt2.json arrives (shapes as in data.json) */ if (window.__pkLoad) window.__pkLoad(80); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff();
+      Promise.all([core, more]).then(function (r) { var d = r[0]; if (!d || typeof d !== 'object') throw new Error('data empty'); if (r[1]) Object.assign(d, r[1]); else { d.stories = []; }   /* empty until data.rt2.json arrives (shapes as in data.json) */ if (window.__pkLoad) window.__pkLoad(80); boot.done(); got(d); if (window.__pkSplashOff) window.__pkSplashOff();
           if (!r[1]) getData('data.rt2.json').then(function (d2) { var D = self.state.data; if (!D || !d2) return; Object.assign(D, d2); self.setState({ data: D, dataMore: true }); }).catch(function (e) { if (window.console) console.error('pk-data-2', e); }); })
         .catch(function (e) { if (window.console) console.error('pk-data', e); tries++; boot.fail(tries); retryT = setTimeout(function () { load(tries); }, Math.min(30000, 2000 * Math.pow(2, Math.min(tries - 1, 4)))); });
     }

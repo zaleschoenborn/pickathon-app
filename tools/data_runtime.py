@@ -10,7 +10,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DROP = ['actPages', 'yearRatings', 'climbSrc', 'billTN', 'lnt', 'yln', 'storyFacts', 'actYearLines', 'archLx', 'playlistStart', 'arcSpine',
         'pastSched', 'yearBill', 'yearStory', 'deepcuts', 'arc', 'actSets', 'yearPhotos', 'press', 'climb', 'yearReel']   # hoodProg kept: Places Find and the Info 'now at' card read it (design_neighborhoods-45)
-LATER = ['stories', 'videos', 'archCT']   # Home draws none of these (checked Dec 7: Home's first screen identical without them)
+LATER = ['stories']   # Home draws none of it. 'videos' and 'archCT' stay in data.rt.json: Home's "Before they were big" cards and their loops are built from them on the first draw (5645 moved them and broke the loops; fixed Dec 7)
 def strip_src(o):
     # Zale ruling Nov 17 (Data Model -19): research source links never ship. Removes every 'src' key from the public copy only.
     # data.json keeps them, so the research trail stays in the master.
