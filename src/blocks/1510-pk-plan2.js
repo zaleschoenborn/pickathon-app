@@ -163,11 +163,7 @@
      what-to-bring-to-pickathon, commitment-to-sustainability); hours are 2026's and say so. Prices live on Tickets only.
      ====================================================================================== */
   var STEPS = ['arrive', 'sleep', 'farm', 'home'], LSV = 'pk27planv';
-  window.pkTripRedirect = {
-    'traveling-to-pickathon': 'arrive', 'bike-to-pickathon': 'arrive:bike', 'camping': 'sleep', 'lodging': 'sleep:hotel',
-    'what-to-bring-to-pickathon': 'pack', 'ada-info': 'farm:access', 'getting-around-pickathon-neighborhood-map': 'farm',
-    'commitment-to-sustainability': 'farm:food', 'easy-day': 'sleep:hotel', 'pickathon-2026-tickets-passes': 'tickets'
-  };
+  /* window.pkTripRedirect (old info page -> step) moved to 0135-pk-shared.js, Dec 8 code split: the router reads it at start */
   /* photos: picked from the neighborhood galleries in data.json (Photo Catalog photos); crops from focus.json.
      Photo Catalog's "trip moment" tag (design_studio-65) will replace these lists when it lands. */
   var STRIP = {

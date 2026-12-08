@@ -23,7 +23,9 @@ next build overwrites it, and `check` refuses to deploy a hand-edited one.
 
 `src/blocks/0710-years-package.js` holds the core app: a small component (`DCLogic`) with `state`, a `renderVals()` that turns state into the
 values the templates need, and `window.__render()`, which builds the templates with those values and morphs the result into `#root`.
-`setState()` always calls `__render()`. Feature blocks hook in by wrapping `window.__render` (draw their own island after each render)
+`setState()` always calls `__render()`. Since Dec 8 2026 each non-Home page's part of `renderVals()` is its own block (`19NN-rv-<page>.js`, called through
+`RVX()` only on that page) and loads with its page group; `0135-pk-shared.js` holds the few pieces Home and the router need from
+page code that now loads later (see docs/ARCHITECTURE.md). Feature blocks hook in by wrapping `window.__render` (draw their own island after each render)
 or by reading `window.__pkApp.state`. Routes are `state.stack` entries (`{r: 'tickets', ...}`); `src/blocks/0390-pk-route-js.js` maps them
 to web addresses (`#/tickets`, `#/2019/artist/big-thief`).
 

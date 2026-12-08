@@ -96,13 +96,8 @@
   /* Nov 24 (Zale OK'd mockup draft 2): the top of My Pickathon changes with the season. pre = before the 2027 lineup (Jan 13); stars = lineup out; fest = festival week. ?mpseason= overrides for review. */
   function SEASON() { var q = /[?&]mpseason=(pre|stars|fest)/.exec(location.search); if (q) return q[1]; var t = Date.now(); return t >= Date.UTC(2027, 7, 1, 7) ? 'fest' : t >= Date.UTC(2027, 0, 13, 8) ? 'stars' : 'pre'; }
   /* Stars on things to do (Zale, Nov 24 09:10): one activity at one neighborhood, saved on this device under pk-xstars-2027 until the account store lands. */
-  var XSK = 'pk-xstars-2027';
-  function xsAll() { try { return JSON.parse(localStorage.getItem(XSK) || 'null') || []; } catch (e) { return []; } }
-  window.__pkXS = window.__pkXS || {
-    all: xsAll,
-    has: function (k) { return xsAll().some(function (r) { return r.k === k; }); },
-    toggle: function (rec) { var l = xsAll(), i = -1; l.forEach(function (r, j) { if (r.k === rec.k) i = j; }); if (i >= 0) l.splice(i, 1); else l.push(rec); try { localStorage.setItem(XSK, JSON.stringify(l)); } catch (e) {} try { window.dispatchEvent(new Event('pkxs')); } catch (e) {} return i < 0; }
-  };
+  /* stars on things to do: window.__pkXS lives in 0135-pk-shared.js (Dec 8 code split; Home stars them before this code loads) */
+  function xsAll() { return window.__pkXS.all(); }
   window.addEventListener('pkxs', function () { try { later(); } catch (e) {} });
   window.addEventListener('hashchange', function () { try { GIN.st = ''; later(); } catch (e) {} });
   var STAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z"/></svg>';
@@ -121,7 +116,7 @@
   function andList(a) { return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function pack(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unpack(s) { if (!s) return null; try { s = decodeURIComponent(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
-  var HQ0 = location.hash + '&' + location.search;   /* the router drops ?query from #/mine, so keep what the link carried */
+  var HQ0 = window.__pkHQ0 || (location.hash + '&' + location.search);   /* the router drops ?query from #/mine, so keep what the link carried */
   window.addEventListener('hashchange', function (e) { if (/[?&](gift|join)=/.test(e.newURL || '')) HQ0 = (e.newURL || '').split('#')[1] || ''; }, true);
   function hq(k) { var m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.hash + '&' + location.search + '&' + HQ0); return m ? m[1] : ''; }
   function draft() { try { var o = window.__pkTk2 && window.__pkTk2.order && window.__pkTk2.order(); return o && o.ready && o.items && o.items.length ? o.items.map(function (i) { return (i.qty > 1 ? i.qty + ' × ' : '') + i.name; }).join(', ') : ''; } catch (e) { return ''; } }

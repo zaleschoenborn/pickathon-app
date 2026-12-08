@@ -1,0 +1,80 @@
+/* One-time move (Site Build, Dec 8 2026, code split step 2): page sections of renderVals() in src/blocks/0710-years-package.js move into
+   their own blocks (src/blocks/19NN-rv-<page>.js), which load with their page group (src/pages.json). The core keeps the guard and calls
+     RVX('<page>', { the core's locals the section reads })
+   only when that page is open. The section's text moves unchanged; this script works out which locals it needs from the parse,
+   and refuses to move a section that returns from renderVals, uses `this` or `arguments`, or writes a core local.
+   Run: node tools/rv_split/split.js [--dry]   (needs eslint-scope and espree; see node_modules link) */
+const fs = require('fs'), path = require('path'), espree = require('espree'), es = require('eslint-scope');
+const ROOT = path.resolve(__dirname, '../..'), F = path.join(ROOT, 'src/blocks/0710-years-package.js');
+const DRY = process.argv.includes('--dry');
+let src = fs.readFileSync(F, 'utf8');
+const MODS = [
+  { k: 'lineup', file: '1981-rv-lineup.js', page: 'Lineup', test: /^R === 'lineup'$/ },
+  { k: 'artist', file: '1982-rv-artist.js', page: 'Artist (2027 lineup act)', test: /^R === 'artist'$/ },
+  { k: 'past', file: '1983-rv-past.js', page: 'Year pages (Pickathon YYYY)', test: /^d && d\.past && R === 'past'$/, pre: [/^var yrProof = /] },
+  { k: 'watch', file: '1984-rv-watch.js', page: 'Watch', test: /^d && R === 'watch'$/ },
+  { k: 'schedule', file: '1985-rv-schedule.js', page: 'Schedule', test: /^R === 'schedule'$/ },
+  { k: 'mine', file: '1986-rv-mine.js', page: 'My Pickathon', test: /^R === 'mine'$/ },
+  { k: 'tickets', file: '1987-rv-tickets.js', page: 'Tickets', test: /^R === 'tickets'$/ },
+  { k: 'hood', file: '1988-rv-hood.js', page: 'Neighborhood page', test: /^R === 'hood'$/ },
+  { k: 'build', file: '1989-rv-build.js', page: 'Build with Pickathon', test: /^R === 'build'$/ },
+  { k: 'info', file: '1980-rv-info.js', page: 'Plan your trip (info)', test: /^R === 'info'$/ },
+];
+const ast = espree.parse(src, { ecmaVersion: 2022, range: true, loc: true });
+const sm = es.analyze(ast, { ecmaVersion: 2022 });
+let rv; (function w(n) { if (!n || typeof n !== 'object' || rv) return; if (n.type === 'MethodDefinition' && n.key.name === 'renderVals') { rv = n.value; return; } for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(w); else if (v && v.type) w(v); } })(ast);
+const fsc = sm.acquire(rv), body = rv.body.body;
+const T = n => src.slice(n.range[0], n.range[1]);
+// find statements anywhere in renderVals' own block structure (not inside nested functions) whose text matches a pre pattern
+function findPre(re) { const hits = []; (function w(n, inFn) { if (!n || typeof n !== 'object') return; if (/Function/.test(n.type) && n !== rv) return; if (n.type === 'VariableDeclaration' && re.test(T(n))) hits.push(n); for (const k in n) { const v = n[k]; if (k === 'parent') continue; if (Array.isArray(v)) v.forEach(x => w(x)); else if (v && v.type) w(v); } })(rv.body); return hits; }
+const inside = (r, n) => r[0] >= n.range[0] && r[1] <= n.range[1];
+function bad(n) { const out = []; (function w(x, fnDepth, arrow) { if (!x || typeof x !== 'object') return;
+  if (x.type === 'FunctionExpression' || x.type === 'FunctionDeclaration') return;   // own this/arguments/return
+  if (x.type === 'ReturnStatement' && !arrow) out.push('return at L' + x.loc.start.line);
+  if (x.type === 'ThisExpression') out.push('this at L' + x.loc.start.line);
+  if (x.type === 'Identifier' && x.name === 'arguments') out.push('arguments at L' + x.loc.start.line);
+  if (x.type === 'ArrowFunctionExpression') { w(x.body, 0, true); return; }
+  for (const k in x) { const v = x[k]; if (Array.isArray(v)) v.forEach(y => w(y, 0, arrow)); else if (v && v.type) w(v, 0, arrow); } })(n, 0, false); return out; }
+const edits = [], report = [];
+for (const M of MODS) {
+  const sts = body.filter(s => s.type === 'IfStatement' && M.test.test(T(s.test)) && !s.alternate);
+  if (!sts.length) { report.push(M.k + ': guard not found, skipped'); continue; }
+  sts.forEach((st, si) => { const K = si ? M.k + (si + 1) : M.k; const pre = si ? [] : (M.pre || []).flatMap(re => findPre(re));
+  const parts = pre.concat(st.consequent.body.length ? [st.consequent] : []);
+  const probs = parts.flatMap(bad); if (probs.length) { report.push(K + ': NOT MOVED: ' + probs.join(', ')); return; }
+  // locals of renderVals read or written inside the moved parts, declared outside them
+  const need = new Set(), wrote = new Set();
+  fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p)));
+    v.references.forEach(r => { if (!parts.some(p => inside(r.identifier.range, p))) return; if (declIn) return; need.add(v.name); if (r.isWrite()) wrote.add(v.name); });
+    // closures created inside renderVals but outside the parts can also see these (fine); a var declared inside and read outside is checked below
+  });
+  const leak = []; fsc.variables.forEach(v => { const declIn = v.defs.some(d => parts.some(p => inside(d.name.range, p))); if (!declIn) return; const declOut = v.defs.some(d => !parts.some(p => inside(d.name.range, p)));
+    const readOut = v.references.some(r => !parts.some(p => inside(r.identifier.range, p))); if (readOut && !declOut) leak.push(v.name); });
+  // a local the section reads that the core assigns again later would be seen stale by the section's closures: refuse
+  const late = []; fsc.variables.forEach(v => { if (!need.has(v.name)) return; if (v.references.some(r => r.isWrite() && r.identifier.range[0] > st.range[1])) late.push(v.name); });
+  if (wrote.size || leak.length || late.length) { report.push(K + ': NOT MOVED: writes ' + [...wrote] + ' / read outside ' + leak + ' / reassigned later ' + late); return; }
+  const names = [...need].sort();
+  const inner = st.consequent.body.map(T).join('\n    ');
+  const preTxt = pre.map(T).join('\n    ');
+  const code = `/* rv-${M.k}: the values the ${M.page} template reads, computed only while that page is open (Site Build, Dec 8 2026, code split).
+   Moved unchanged from renderVals() in 0710-years-package.js, which calls this through RVX('${K}', C) with the core's locals in C.
+   Loads with its page group (src/pages.json); until it has loaded, the page renders empty and the loader re-renders when it arrives.
+   To add a local: pass it in the RVX call in 0710 and read it here. */
+(window.__pkRV = window.__pkRV || {})['${K}'] = function (C) {
+    'use strict';
+    var ${names.map(n => n + ' = C.' + n).join(', ')};
+    ${preTxt ? preTxt + '\n    ' : ''}${inner}
+};
+`;
+  const call = `if (${T(st.test)}) RVX('${K}', { ${names.map(n => n + ': ' + n).join(', ')} });`;
+  edits.push({ r: st.range, t: call }); pre.forEach(p => edits.push({ r: p.range, t: '/* ' + T(p).slice(0, 14).replace(/\*\//g, '') + '... moved to 19NN-rv-' + M.k + '.js */' }));
+  M.code = (M.code || '') + code;
+  report.push(`${K}: ${parts.reduce((a, p) => a + p.range[1] - p.range[0], 0)} bytes, ${names.length} locals -> ${M.file}`); });
+  if (!DRY && M.code) fs.writeFileSync(path.join(ROOT, 'src/blocks', M.file), M.code);
+}
+// helper in the core, placed right after `var out = {...};`
+const outDecl = body.find(s => s.type === 'VariableDeclaration' && s.declarations[0].id.name === 'out');
+edits.push({ r: [outDecl.range[1], outDecl.range[1]], t: "\n    var RVX = function (k, C) { var f = window.__pkRV && window.__pkRV[k]; if (!f) { out.rvWait = k; return; } C.out = out; f(C); };   /* page sections live in 19NN-rv-<page>.js and load with their page (code split, Dec 8) */" });
+edits.sort((a, b) => b.r[0] - a.r[0]); for (const e of edits) src = src.slice(0, e.r[0]) + e.t + src.slice(e.r[1]);
+console.log(report.join('\n'));
+if (!DRY) fs.writeFileSync(F, src);

@@ -37,12 +37,25 @@ separate repository) over its public endpoints.
 - `src/blocks/0710-years-package.js` holds the core: a small component (`Component`, built on `DCLogic`) with `state`, a `renderVals()` that
   turns state into the values the templates need, and `window.__render()`, which renders the templates (`{{...}}`
   bindings, `<sc-if>`, `<sc-for>`) and morphs the result into `#root`. `setState()` always re-renders.
+- **Per-page values (code split, Dec 8 2026).** `renderVals()` keeps the shared setup and Home. Each other page's section lives in
+  its own block, `src/blocks/19NN-rv-<page>.js` (Lineup, Artist, year pages, Watch, Schedule, My Pickathon, Tickets, Build,
+  Plan), registered as `window.__pkRV[<page>]`. The core calls it through `RVX('<page>', { the locals it reads })` only while that
+  page is open, and the block loads with its page group. Until it has loaded the page renders empty and the loader re-renders when
+  it arrives. The Neighborhood page section is still in the core (it shares a local with a later block). `tools/rv_split/split.js`
+  made the move and shows how each section's locals were found.
+- **Shared pieces (`0135-pk-shared.js`).** What Home, the router and the stars need before the Tickets, Plan and My Pickathon code
+  has loaded: Home's summer camp card data (`pkXc`), the old info page redirects (`pkTripRedirect`), stars on things to do
+  (`__pkXS`), the gift and join link a visitor arrived with (`__pkHQ0`), and a More-tab handler that loads Plan's code and then
+  opens its More sheet. Everything else of those pages loads with its group.
 - Routes are entries on `state.stack` (`{r: 'tickets'}`); `src/blocks/0390-pk-route-js.js` maps them to web addresses
   such as `#/tickets` or `#/2019/artist/big-thief`.
 - Feature blocks hook in by wrapping `window.__render` (to draw their own island after each render) or by reading
   `window.__pkApp.state`.
 - Page groups load the first time their route opens, when a selector they serve appears, or quietly after the first
-  screen has finished downloading (`src/blocks/1990-pk-pages-loader.js`).
+  screen has finished downloading (`src/blocks/1990-pk-pages-loader.js`). Code groups since Dec 8: `tickets-css` (Tickets,
+  its six steps, checkout), `acct` (My Pickathon, Schedule; also on Tickets and Plan for sign-in), `plan-js` (Plan your trip,
+  the More sheet and the short footer, loaded right after the first screen because every page has the footer), `music` (Lineup,
+  Artist, year pages, Watch), `build`, `about`, `getinv`. `window.__pkPagesLoad(group, callback)` loads one on demand.
 - Photos: on phones, the data loader swaps listed photos for lighter phone copies under `pf/` (block `0705`); tablets and
   desktops get the originals. Photo crops (where the subject sits in a tall or wide frame) come from `focus*.json`.
 

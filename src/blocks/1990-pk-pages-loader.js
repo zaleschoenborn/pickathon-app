@@ -21,8 +21,10 @@
     });
   };
   function link(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; document.head.appendChild(l); return l; }
-  function load(k) {
-    if (st[k]) return; st[k] = 1; paintHide();
+  var cbs = {};   /* callbacks waiting for a group (window.__pkPagesLoad(k, cb), Dec 8: the More tab waits for Plan's code) */
+  function load(k, cb) {
+    if (typeof cb === 'function') { if (st[k] === 2) { try { cb(); } catch (e) {} } else (cbs[k] = cbs[k] || []).push(cb); }
+    if (st[k] || !G[k]) return; st[k] = 1; paintHide();
     var g = G[k];
     function fail() { st[k] = 0; paintHide(); }
     function js() {
@@ -32,6 +34,7 @@
     function done() {
       st[k] = 2; paintHide();
       if (g.js) { try { if (typeof window.__render === 'function') window.__render(); } catch (e) { if (window.console) console.error('pk-pages ' + k, e); } }
+      (cbs[k] || []).splice(0).forEach(function (f) { try { f(); } catch (e) {} });
     }
     if (g.css) { var l = link('stylesheet', g.css + V); l.onload = js; l.onerror = fail; } else js();
   }
