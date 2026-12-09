@@ -8,7 +8,9 @@ window.pkXc = window.pkXc || {XCT: {"Wellness": {"lucky": [["Vinyasa Before the 
   'use strict';
   /* from 1070-pk-tk2.js: until the ticket system supplies them, a returning buyer has no last order and no passes */
   if (!window.pkLastOrder) window.pkLastOrder = function () { return null; };
-  if (!window.pkMyPasses) window.pkMyPasses = function () { return null; };
+  /* from 1100-pk-gx.js (Dec 8, build 5670): passes received as a gift, saved on this device. Home and Plan read them at start, so the
+     reader stays here; the gift and transfer code itself loads with My Pickathon and Tickets (group acct). */
+  window.pkMyPasses = function () { try { var m = JSON.parse(window.localStorage.getItem('pk27mine') || 'null'); if (m && m.length) return m.map(function (x) { return { name: x.name, qty: x.qty }; }); } catch (e) {} return null; };
 
   /* from 1510-pk-plan2.js (owner design_trip_info): old info pages redirect to Plan your trip steps; read by the router at start */
   window.pkTripRedirect = {

@@ -168,8 +168,7 @@
     });
   }
   function keep(g) { var m = ls(LSM) || []; g.passes.forEach(function (p) { m.push({ name: p.n, qty: p.q, from: g.from.name }); }); ls(LSM, m); }
-  var prior = window.pkMyPasses;
-  window.pkMyPasses = function () { var m = ls(LSM); if (m && m.length) return m.map(function (x) { return { name: x.name, qty: x.qty }; }); return prior ? prior() : null; };
+  /* window.pkMyPasses (reads LSM) lives in 0135-pk-shared.js: Home reads it before this block loads */
   function boot() {
     var q = (location.search.match(/[?&]gift=([^&#]+)/) || [])[1]; if (!q) return;
     var g = q === 'demo' ? DEMO : decode(q); if (!g || !g.passes.length) return;

@@ -1,6 +1,7 @@
 /* pk-pages: per-page code and styles load when their page opens (Site Build, Dec 6 2026; Zale: "full split").
    Which blocks live outside index.html is set in src/pages.json; tools/site_src.py build writes pages/<group>.js|.css and the group list (window.__pkPagesG, a small tag just before this one).
    A group loads the first time (1) its route opens, or (2) its "when" selector appears on the page (a sheet or panel another page opens),
+   or (2b) the address carries its "param" (?gift=... opens the gift a friend sent),
    or (3) is fetched quietly into the cache once the first screen has finished downloading (not applied), so a later tap finds it ready.
    While a group is loading, its "hide" selector is kept invisible, so nothing ever shows half-styled.
    Group code runs exactly like the inline <script> it came from: one classic script per block, same global scope, same order. */
@@ -58,6 +59,7 @@
       if (st[k]) return; var g = G[k];
       if ((g.routes || []).indexOf(r) >= 0) return load(k);
       if (g.when) { try { if (document.querySelector(g.when)) load(k); } catch (e) {} }
+      if (g.param && new RegExp('[?&]' + g.param + '=').test(location.search)) load(k);   /* a link that carries the group's parameter (?gift=...) */
     });
   }
   /* after every app render (this hook is the outermost one, so it runs once every page script has drawn) */
