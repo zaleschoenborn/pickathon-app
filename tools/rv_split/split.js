@@ -14,6 +14,7 @@ const MODS = [
   { k: 'home', file: '0708-rv-home.js', page: 'Home and Hoods', test: /^R === 'home' \|\| R === 'hoods'$/, allowLate: ['TIX'] /* TIX is only reassigned inside `if (R === 'account')`, a different render */ },
   { k: 'homeYear', file: '0709-rv-home-year.js', page: 'Home year strip', test: /^out\.home && R === 'home'$/ },
   { k: 'lineupArch', file: '1981-rv-lineup-arch.js', page: 'Lineup archive cards', pick: ['out.luTease = (function', 'out.arch = (function', 'out.ly = (function'], guard: "R === 'lineup'" },
+  { k: 'listen', file: '0707-rv-listen.js', page: 'Listen bar and year tally', pick: ['out.tally = (function', 'out.lb = (function'], guard: 'true' },
   { k: 'act', file: '1982-rv-act.js', page: 'Past artist (act)', pick: ['out.act = (function', '(function () { var A = out.act;'], guard: "R === 'act'" },
 ];
 const ast = espree.parse(src, { ecmaVersion: 2022, range: true, loc: true });
