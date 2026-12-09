@@ -9,35 +9,78 @@
   'use strict';
   var G = window.__pkPagesG;
   if (!G) return;
-  var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', st = {}, warmed = {};
-  var hide = document.createElement('style'); hide.id = 'pk-pages-hide'; document.head.appendChild(hide);
+  var B = String(window.__pkBuild || '').replace(/^.*-/, ''),
+    V = B ? '?v=' + B : '',
+    st = {},
+    warmed = {};
+  var hide = document.createElement('style');
+  hide.id = 'pk-pages-hide';
+  document.head.appendChild(hide);
   function paintHide() {
-    var s = []; Object.keys(G).forEach(function (k) { if (st[k] === 1 && G[k].hide) s.push(G[k].hide); });
+    var s = [];
+    Object.keys(G).forEach(function (k) {
+      if (st[k] === 1 && G[k].hide) s.push(G[k].hide);
+    });
     hide.textContent = s.length ? s.join(',') + '{visibility:hidden!important}' : '';
   }
   window.__pkPageRun = function (g, list) {
     (list || []).forEach(function (x) {
-      var s = document.createElement('script'); s.text = x[1] + '\n//# sourceURL=pages/' + g + '/' + x[0];
+      var s = document.createElement('script');
+      s.text = x[1] + '\n//# sourceURL=pages/' + g + '/' + x[0];
       document.head.appendChild(s);
     });
   };
-  function link(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) l.as = as; document.head.appendChild(l); return l; }
-  var cbs = {};   /* callbacks waiting for a group (window.__pkPagesLoad(k, cb), Dec 8: the More tab waits for Plan's code) */
+  function link(rel, href, as) {
+    var l = document.createElement('link');
+    l.rel = rel;
+    l.href = href;
+    if (as) l.as = as;
+    document.head.appendChild(l);
+    return l;
+  }
+  var cbs =
+    {}; /* callbacks waiting for a group (window.__pkPagesLoad(k, cb), Dec 8: the More tab waits for Plan's code) */
   function load(k, cb) {
-    if (typeof cb === 'function') { if (st[k] === 2) { try { cb(); } catch (e) {} } else (cbs[k] = cbs[k] || []).push(cb); }
-    if (st[k] || !G[k]) return; st[k] = 1; paintHide();
+    if (typeof cb === 'function') {
+      if (st[k] === 2) {
+        try {
+          cb();
+        } catch (e) {}
+      } else (cbs[k] = cbs[k] || []).push(cb);
+    }
+    if (st[k] || !G[k]) return;
+    st[k] = 1;
+    paintHide();
     var g = G[k];
-    function fail() { st[k] = 0; paintHide(); }
+    function fail() {
+      st[k] = 0;
+      paintHide();
+    }
     function js() {
       if (!g.js) return done();
       runJs(k).then(done, fail);
     }
     function done() {
-      st[k] = 2; paintHide();
-      if (g.js) { try { if (typeof window.__render === 'function') window.__render(); } catch (e) { if (window.console) console.error('pk-pages ' + k, e); } }
-      (cbs[k] || []).splice(0).forEach(function (f) { try { f(); } catch (e) {} });
+      st[k] = 2;
+      paintHide();
+      if (g.js) {
+        try {
+          if (typeof window.__render === 'function') window.__render();
+        } catch (e) {
+          if (window.console) console.error('pk-pages ' + k, e);
+        }
+      }
+      (cbs[k] || []).splice(0).forEach(function (f) {
+        try {
+          f();
+        } catch (e) {}
+      });
     }
-    if (g.css) { var l = link('stylesheet', g.css + V); l.onload = js; l.onerror = fail; } else js();
+    if (g.css) {
+      var l = link('stylesheet', g.css + V);
+      l.onload = js;
+      l.onerror = fail;
+    } else js();
   }
   /* a group's code runs once: when its page opens, or earlier in idle time (Zale, Dec 7: "load in the background so the next page doesn't
      glitch"). Code only: styles wait until the page opens, because a style group switched on is matched against every element. */
@@ -46,58 +89,148 @@
     if (ran[k]) return ran[k];
     var g = G[k];
     return (ran[k] = new Promise(function (ok, no) {
-      var s = document.createElement('script'); s.src = g.js + V; s.onload = ok; s.onerror = function () { ran[k] = null; no(); }; document.head.appendChild(s);
+      var s = document.createElement('script');
+      s.src = g.js + V;
+      s.onload = ok;
+      s.onerror = function () {
+        ran[k] = null;
+        no();
+      };
+      document.head.appendChild(s);
     }));
   }
   window.__pkPagesLoad = load;
   function route() {
-    try { var A = window.comp || window.__pkApp, s = A && A.state, t = s && s.stack && s.stack[s.stack.length - 1]; return (t && t.r) || 'home'; } catch (e) { return ''; }
+    try {
+      var A = window.comp || window.__pkApp,
+        s = A && A.state,
+        t = s && s.stack && s.stack[s.stack.length - 1];
+      return (t && t.r) || 'home';
+    } catch (e) {
+      return '';
+    }
   }
   function check() {
     var r = route();
     Object.keys(G).forEach(function (k) {
-      if (st[k]) return; var g = G[k];
+      if (st[k]) return;
+      var g = G[k];
       if ((g.routes || []).indexOf(r) >= 0) return load(k);
-      if (g.when) { try { if (document.querySelector(g.when)) load(k); } catch (e) {} }
-      if (g.param && new RegExp('[?&]' + g.param + '=').test(location.search)) load(k);   /* a link that carries the group's parameter (?gift=...) */
+      if (g.when) {
+        try {
+          if (document.querySelector(g.when)) load(k);
+        } catch (e) {}
+      }
+      if (g.param && new RegExp('[?&]' + g.param + '=').test(location.search))
+        load(k); /* a link that carries the group's parameter (?gift=...) */
     });
   }
   /* after every app render (this hook is the outermost one, so it runs once every page script has drawn) */
   var r0 = window.__render;
-  if (typeof r0 === 'function') window.__render = function () { var o = r0.apply(this, arguments); try { check(); } catch (e) {} return o; };
+  if (typeof r0 === 'function')
+    window.__render = function () {
+      var o = r0.apply(this, arguments);
+      try {
+        check();
+      } catch (e) {}
+      return o;
+    };
   /* some page states are set outside a render (the year colors put html.pk-yg on a timer): watch only the <html> and <body> class names */
-  try { var mo = new MutationObserver(check); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
-  window.addEventListener('hashchange', function () { setTimeout(check, 0); });
+  try {
+    var mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+  window.addEventListener('hashchange', function () {
+    setTimeout(check, 0);
+  });
   check();
   /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), warm the groups people most often open next
      from this page (window.__pkPagesNext, from src/pages.json "_next"), then every other group. Each later page change warms its own
      "next" list first. Warming = code of idle groups runs (one per idle moment, so the first tap has nothing left to set up); every other
      group is only fetched into the cache. Styles are never switched on early: a style group is matched against every element on every
      change, so it applies when its page opens. Skipped in data-saver mode. */
-  var NEXT = window.__pkPagesNext || {}, calm = false, queue = [], busy = false, rest = false;
+  var NEXT = window.__pkPagesNext || {},
+    calm = false,
+    queue = [],
+    busy = false,
+    rest = false;
   function warm(k) {
-    if (k === 'places') { if (!warmed[k] && window.__pkPlacesWarm) { warmed[k] = 1; window.__pkPlacesWarm(); } return; }   /* the Farm map has its own loader (1160-pk-places-stub.js) */
-    var g = G[k]; if (!g || warmed[k] || st[k]) return; warmed[k] = 1;
+    if (k === 'places') {
+      if (!warmed[k] && window.__pkPlacesWarm) {
+        warmed[k] = 1;
+        window.__pkPlacesWarm();
+      }
+      return;
+    } /* the Farm map has its own loader (1160-pk-places-stub.js) */
+    var g = G[k];
+    if (!g || warmed[k] || st[k]) return;
+    warmed[k] = 1;
     if (g.css) link('prefetch', g.css + V, 'style');
-    if (g.js && g.idle) queue.push(k); else if (g.js) link('prefetch', g.js + V, 'script');
+    if (g.js && g.idle) queue.push(k);
+    else if (g.js) link('prefetch', g.js + V, 'script');
   }
   function drain() {
-    if (busy) return; var k = queue.shift();
-    if (!k && rest) { rest = false; Object.keys(G).concat('places').forEach(warm); k = queue.shift(); }   /* the likely next pages are ready: now everything else */
-    if (!k) return; busy = true;
-    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 50); };
-    idle(function () { var go = function () { busy = false; drain(); }; if (st[k]) go(); else runJs(k).then(go, go); }, { timeout: 4000 });
+    if (busy) return;
+    var k = queue.shift();
+    if (!k && rest) {
+      rest = false;
+      Object.keys(G).concat('places').forEach(warm);
+      k = queue.shift();
+    } /* the likely next pages are ready: now everything else */
+    if (!k) return;
+    busy = true;
+    var idle =
+      window.requestIdleCallback ||
+      function (f) {
+        setTimeout(f, 50);
+      };
+    idle(
+      function () {
+        var go = function () {
+          busy = false;
+          drain();
+        };
+        if (st[k]) go();
+        else runJs(k).then(go, go);
+      },
+      { timeout: 4000 }
+    );
   }
-  function warmFrom(r, all) { (NEXT[r] || []).forEach(warm); if (all) rest = true; drain(); }
-  window.addEventListener('hashchange', function () { if (calm) setTimeout(function () { warmFrom(route(), false); }, 0); });
+  function warmFrom(r, all) {
+    (NEXT[r] || []).forEach(warm);
+    if (all) rest = true;
+    drain();
+  }
+  window.addEventListener('hashchange', function () {
+    if (calm)
+      setTimeout(function () {
+        warmFrom(route(), false);
+      }, 0);
+  });
   function quiet() {
-    var q = navigator.connection; if (q && q.saveData) return;
-    var n = -1, still = 0, t0 = Date.now(), tk = setInterval(function () {
-      var c = performance.getEntriesByType('resource').length; still = c === n ? still + 1 : 0; n = c;
-      if (still < 3 && Date.now() - t0 < 25000) return;
-      clearInterval(tk); calm = true;
-      (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () { warmFrom(route(), true); });
-    }, 1000);
+    var q = navigator.connection;
+    if (q && q.saveData) return;
+    var n = -1,
+      still = 0,
+      t0 = Date.now(),
+      tk = setInterval(function () {
+        var c = performance.getEntriesByType('resource').length;
+        still = c === n ? still + 1 : 0;
+        n = c;
+        if (still < 3 && Date.now() - t0 < 25000) return;
+        clearInterval(tk);
+        calm = true;
+        (
+          window.requestIdleCallback ||
+          function (f) {
+            setTimeout(f, 1);
+          }
+        )(function () {
+          warmFrom(route(), true);
+        });
+      }, 1000);
   }
-  if (document.readyState === 'complete') quiet(); else window.addEventListener('load', quiet);
+  if (document.readyState === 'complete') quiet();
+  else window.addEventListener('load', quiet);
 })();
