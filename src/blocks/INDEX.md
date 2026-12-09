@@ -201,6 +201,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/acct/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
 | `pages/tickets/1050-pk-tk2-css.css` | with tickets | Tickets, round 2 design (Nov 11 2026). |
 | `pages/tickets/1060-pk-tk7-css.css` | with tickets | the ticket flow as six steps (Days, Who, Stay, Getting there, Extras, Your plan). |
+| `pages/tickets/1065-pk-tk-days-css.css` | with tickets | the Days step as tiles (Design Home, Dec 9 2026; rebuilt from Zale's Dec 8 approval: square 4px tiles, bold 2px cream outline on picked, only the looked-at tile cream, info panel always open, live pri |
 | `pages/tickets/1070-pk-tk2.js` | with tickets | Tickets, round 2 design (Nov 11 2026). |
 | `pages/tickets/1080-pk-tk7.js` | with tickets | the ticket flow as six steps (Design Home, Dec 4 2026, Zale's mocks f13). |
 | `pages/gifts/1090-pk-gx-css.css` | with gifts | Pickathon gifts and transfers (Nov 15). |
