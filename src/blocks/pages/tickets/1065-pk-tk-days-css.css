@@ -63,3 +63,32 @@ html.tk7h-on #pkh2 .tk2-home{display:none!important}
 
 #tk7 .t7-tl~* .t7-hero,#tk7 .t7-hero{height:340px}
 @media(min-width:900px){#tk7 .t7-hero{height:400px}}
+#tk7 .t7-camp{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0}
+#tk7 .t7-camp.on{border-color:var(--c)}
+#tk7 .t7-camp.sold{opacity:.5}
+#tk7 .t7-camp b{display:block;font:800 18px 'Bricolage Grotesque'}
+#tk7 .t7-camp span,#tk7 .t7-camp small{display:block;font:600 14px/1.3 'Bricolage Grotesque';color:var(--mut)}
+#tk7 .t7-camp .t7-st{flex:none;gap:8px}
+
+/* Step bar (Dec 9, from the prototype): named pills, current outlined gold, done plain, later dimmer. Same bar on phone and desktop. */
+#tk7#tk7 .t7-prog{display:flex!important;flex-wrap:wrap}
+#tk7#tk7 .t7-rail{display:none!important}
+#tk7#tk7 .t7-prog .t7-pnav{display:block;flex:1 1 100%;order:3;min-width:0}
+@media(min-width:1000px){#tk7#tk7 .t7-prog{display:flex!important;position:static}#tk7#tk7 .t7-prog .t7-back{display:inline-flex!important}}
+#tk7 .t7-pls{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;gap:2px;width:100%}
+#tk7 .t7-pl{flex:1 1 auto;display:flex;justify-content:center}
+#tk7 .t7-pl>button,#tk7 .t7-pl>span{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 6px;border:2px solid transparent;border-radius:999px;font:700 13.5px 'Bricolage Grotesque';color:var(--mut);opacity:.7;white-space:nowrap}
+#tk7 .t7-pl.dn>button{color:var(--c);opacity:1}
+#tk7 .t7-pl.now>span{border-color:var(--g);color:var(--c);opacity:1;font-weight:800}
+@media(min-width:768px){#tk7 .t7-pl>button,#tk7 .t7-pl>span{font-size:16px;padding:0 14px}}
+/* Fixed checkout bar on every size: back, order total (opens the order), Next */
+#tk7:not(.t7-layer):not(.t7-hm) .t7-bar,#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar{position:fixed!important;left:0;right:0;bottom:0;margin:0!important;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;background:#2B2628!important;border-top:1px solid var(--rule);z-index:60;display:block}
+#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .r{display:flex!important;max-width:1180px;margin:0 auto;gap:12px;justify-content:stretch}
+#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-bk{display:flex!important;min-width:0;flex:0 0 auto;padding:0 16px}
+#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord{display:flex!important;flex:1 1 auto}
+#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-pri{flex:0 0 auto;min-width:200px;justify-self:auto}
+#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-hint{max-width:1180px;margin:4px auto 0}
+#tk7:not(.t7-hm) .t7-page{padding-bottom:120px}
+#tk7 .t7-pl>button,#tk7 .t7-pl>span{text-transform:none!important;letter-spacing:0!important}
+@media(max-width:767px){#tk7 .t7-bkw{display:none}#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-pri{flex:1 1 0;min-width:0;padding:0 10px!important;font-size:15px}#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord{flex:0 1 150px;min-width:0}}
+#tk7 .t7-bkw{display:none}
