@@ -180,8 +180,9 @@
     var cell = function (t, sub, v) { return '<div><small>' + t + '</small><b class="num">' + v + '</b><span>' + sub + '</span></div>'; };
     return '<div class="t7-prow">' + (pat ? cell('Anyone', 'any age', money(p.each)) : wk ? cell('Adults', '18 and up', money(p.each)) + cell('Teens', '13 to 17', th) + cell('Kids', '12 and under', 'Free') : cell('13 and up', 'day tickets', money(p.each)) + cell('Kids', '12 and under', 'Free')) + '</div>';
   }
+  var DB = null;
   function days() {
-    DP = null;
+    DP = null; DB = null;
     if (rec().pass === 'none') return hero(false, '', 'Already have a pass', 'Add to your pass') + '<div class="t7-q"><div class="t7-alert"><b>You’re adding to a pass you already have.</b><p>Pick camping, parking or meals on the next steps. Your pass isn’t part of this order.</p></div><button type="button" class="t7-glink" data-a="newpass">Buy passes instead</button></div>' + bar('Next: people', true);
     var r = rec(), p = plan(), on = U.on, o = ord();
     if (U.back0 === undefined) { U.back0 = !!r.pass && count() > 0; keep(); } var back = U.back0 && !U.seen && !!r.pass && count() > 0;
@@ -200,12 +201,22 @@
     var alt = sold('patron') ? '<p class="t7-alt">Patron Pass · sold out</p>' : '<button type="button" class="t7-alt' + (U.pat ? ' on' : '') + '" data-a="pat">' + (U.pat ? 'Patron Pass picked. <u>Undo</u>' : 'Or Patron, Wednesday to Sunday, any age: <u>' + money(unit('patron')) + '</u>') + '</button>';
     var soldA = p && p.sold ? '<div class="t7-alert"><b>Those days are sold out.</b><p>Try other days' + (sold('patron') ? '' : ', or the Patron Pass') + '.</p></div>' : '';
     // Desktop (Zale, Dec 6): the question on the left, the answer in the right column (photo, then the pass, Add a day, Patron, Next)
+    DB = { cal: cal, dpanel: dpanel, res: res, up: up, alt: alt, soldA: soldA, ok: !!(p && p.k), price: (sold('p3') ? '3-Day sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '4-Day sold out' : '4-Day ' + money(unit('p4'))) };
     DP = { wb: wb, ans: soldA + res + up + alt, ok: !!(p && p.k), price: (sold('p3') ? '3-Day sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '4-Day sold out' : '4-Day ' + money(unit('p4'))) };
     return hero(true, IMG.hero, U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'Aug 5–8 · Happy Valley, Oregon', 'When are you coming?', 'Tap a day to see what it is. Tap again to take it out.') +
       '<div class="t7-q t7-dq">' + (back ? '<div class="t7-wb t7-m1"><b>' + (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') + '</b><p>' + esc(o.summary || '') + ' · ' + o.totalS + '</p><div class="t7-two"><button type="button" class="t7-btn t7-pri" data-a="resume">' + (U.door === 'trip' ? 'See your plan' : 'Finish your order') + ' →</button><button type="button" class="t7-btn t7-sec" data-a="restart">Start over</button></div></div>' : '') +
       
       '<p class="t7-pl">Most acts play more than once, often on different stages. Tap your days and we’ll find the ticket.<b>' + (o.roundName ? esc(o.roundName) + ' · ' : '') + (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) + ' · ' + (sold('p4') ? '<s>4-Day</s> sold out' : '4-Day ' + money(unit('p4'))) + ' · Tent camping included · Kids free · Fee included</b></p><div class="t7-dd">' + cal + '</div>' + dpanel + soldNote(on, gone) + '<button type="button" class="t7-glink t7-hp" data-a="haspass">Already have a pass? Add camping, parking or meals →</button><div class="t7-m1">' + soldA + res + up + alt + '</div>' +
 '</div>' + bar('Next: people', !!(p && p.k)).replace('class="t7-bar', 'class="t7-bar t7-m1');
+  }
+  /* Dec 9 (Zale): Home's "Come this August" USES the Days step: photo left with the day tiles and day panel, Early Bird prices on the right (pass card and the adult/teen/kid row), Next as a cream round pill that hands off to Tickets. */
+  function homeHTML() {
+    days();
+    if (!DB) return '<div class="t7h"><p class="t7-pl">Prices are loading…</p></div>';
+    var right = DB.ok ? DB.soldA + DB.res + DB.up + DB.alt : '<p class="t7h-pr">' + DB.price + '<br>Tent camping included · Kids free</p>' + DB.soldA + DB.alt;
+    return '<div class="t7h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' + IMG.hero + ')" role="img" aria-label="The crowd at the Windmill stage, Pickathon 2024"><span>Tap a day to see what it is. Tap again to take it out.</span></div>' +
+      '<div class="t7-dd">' + DB.cal + '</div>' + DB.dpanel + '</div>' +
+      '<div class="t7h-r">' + right + '<button type="button" class="t7h-next" data-a="next"' + (DB.ok ? '' : ' disabled') + '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">Fee included · Kids 12 and under free</p></div></div>';
   }
   function who() {
     if (rec().pass === 'none') { var r0 = rec(); return hero(false, IMG.who, 'Adding to your pass', 'How many of you?') + '<div class="t7-q"><p class="t7-pass">Camping and parking go by vehicle. This count only matters if you ride the shuttle.</p>' + row(IMG.who, 'People', 'Each with their own pass', 'adult', r0.adult, 1) + '</div>' + bar('Next: travel', r0.adult > 0); }
@@ -437,6 +448,7 @@
   function stepHTML() { if (U.step === 'stay' && !camps(rec())) U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
   function draw() {
     if (!root || !K()) return;
+    if (root.classList.contains('t7-hm')) { root.innerHTML = homeHTML(); return; }
     if (U.gn && (rec().more || []).length < U.gn) { U.g = []; U.gn = 0; keep(); }
     var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><button type="button" class="t7-home" data-a="exit" aria-label="Back to Pickathon. Your order is kept."><img src="logo27-gold.png" alt="" class="t7-logo"></button><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
     root.innerHTML = top + '<div class="t7-page">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
@@ -496,10 +508,19 @@
       else { var x = Object.assign({}, r.x || {}); x[m[2]] = Math.max(0, Math.min(12, (x[m[2]] || 0) + d)); if (!x[m[2]]) delete x[m[2]]; o.x = x; }
       set(o); if (U.cart) cartSheet(); return; }
   }
+  function mountHome(t2) {
+    document.documentElement.classList.remove('tk7-on');
+    document.documentElement.classList.add('tk7h-on');
+    var el = document.getElementById('tk7');
+    if (!el || !el.classList.contains('t7-hm')) { el = document.createElement('div'); el.id = 'tk7'; el.className = 't7-hm'; el.setAttribute('data-pk-own', '1'); t2.parentNode.insertBefore(el, t2); el.addEventListener('click', onClick); }
+    if (el !== root || !el.firstChild) { root = el; U.step = 'days'; U.seen = true; if (!U.on) U.on = onFromRec(rec()); keep(); draw(); }
+  }
   function mount() {
     if (off() || !K()) { document.documentElement.classList.remove('tk7-on'); return; }
     var t2 = document.getElementById('tk2');
-    if (!t2 || t2.classList.contains('tk2-home')) { if (root && !document.body.contains(root)) root = null; document.documentElement.classList.remove('tk7-on'); return; }
+    if (t2 && t2.classList.contains('tk2-home')) { mountHome(t2); return; }
+    document.documentElement.classList.remove('tk7h-on');
+    if (!t2) { if (root && !document.body.contains(root)) root = null; document.documentElement.classList.remove('tk7-on'); return; }
     document.documentElement.classList.add('tk7-on');
     var el = document.getElementById('tk7');
     if (!el) { el = document.createElement('div'); el.id = 'tk7'; el.setAttribute('data-pk-own', '1'); t2.parentNode.insertBefore(el, t2); el.addEventListener('click', onClick); }

@@ -83,7 +83,11 @@ window.pkClimbRank = function (C, dd) {
   }
   function doTix(t) { if (!t) return; if (t.act === 'remind') remindSheet(); else if (!toStep3()) go(t.go); }
   /* Zale Nov 28: Home and Tickets are one page; every Get tickets lands on step 3 (the day picker). */
-  function mountTk() { var m = document.querySelector('#pkh2 [data-tk2-lazy]'); if (!m) return; m.removeAttribute('data-tk2-lazy'); m.id = 'tk2'; try { if (window.__pkPagesLoad) { window.__pkPagesLoad('tickets'); window.__pkPagesLoad('acct'); } } catch (x) {}   /* Dec 8 code split: Tickets code loads with its group */ try { if (window.__pkTk2) window.__pkTk2.refresh(); } catch (x) {} setTimeout(function () { try { window.sessionStorage.removeItem('pk27where'); } catch (x) {} }, 0); }
+  function mountTk() { var m = document.querySelector('#pkh2 [data-tk2-lazy]'); if (!m) return; m.removeAttribute('data-tk2-lazy'); m.id = 'tk2';
+    /* Dec 9: Home's step 3 is the Days step from the ticket flow (tk7); it mounts once the Tickets group has loaded (code split, Dec 8) */
+    var mountDays = function () { try { if (window.__pkTk7 && window.__pkTk2) window.__pkTk7.mount(); } catch (x) {} };
+    try { if (window.__pkPagesLoad) { window.__pkPagesLoad('tickets', mountDays); window.__pkPagesLoad('acct'); } } catch (x) {}
+    try { if (window.__pkTk2) window.__pkTk2.refresh(); } catch (x) {} setTimeout(function () { try { window.sessionStorage.removeItem('pk27where'); } catch (x) {} }, 0); mountDays(); }
   function lazyTk(el) { var m = el.querySelector('[data-tk2-lazy]'); if (!m) return; var started = false; try { var o = 0; try { o = JSON.parse(window.localStorage.getItem('pk27order') || 'null'); } catch (x) {} if (o && o.at) { mountTk(); if (!window.__pkWbScrolled) { window.__pkWbScrolled = 1; setTimeout(function () { var rd = false; try { rd = !!(window.__pkTk2 && window.__pkTk2.order && window.__pkTk2.order().ready); } catch (x) {} if (rd) toStep3(); }, 500); } return; } } catch (x) {}   /* only a ready order (the one Welcome back shows) opens at step 3 (testing review r2) */   /* a started order: Welcome back is ready at once */
     if (!('IntersectionObserver' in window)) { mountTk(); return; } var go = function () { if (started) return; started = true; io.disconnect(); document.removeEventListener('scroll', near, true); mountTk(); };
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); }); }, { rootMargin: '1500px 0px' }); io.observe(m);
