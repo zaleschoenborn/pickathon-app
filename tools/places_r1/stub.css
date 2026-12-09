@@ -1,1 +1,2 @@
+/* Keeps the page hidden for the moment the Farm map's files are loading (pages/places.*), so it never shows half-styled. */
 body.pkpl-ld #root{visibility:hidden}
