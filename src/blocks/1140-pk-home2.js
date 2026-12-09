@@ -164,6 +164,7 @@ window.pkClimbRank = function (C, dd) {
     h += '<section class="h2-s h2-s0" aria-labelledby="h2-h1"><div class="h2-ann" data-h2="ann" hidden></div><div class="h2-oh-ph" data-slot="home.hero" aria-hidden="true">' + HL.map(function (x, k) {
         return '<img class="h2-hf' + (k ? '' : ' is-on') + '" ' + (k ? 'data-src' : 'src') + '="' + esc(x.i) + '" alt=""' + (x.p ? ' style="object-position:' + x.p + '"' : '') + (k ? ' loading="lazy"' : ' fetchpriority="high" loading="eager"') + ' decoding="async">'; }).join('') +
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
+      '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
       '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1">Your new favorite band is playing. You just haven’t met them yet.</h1>' +
       '<p class="h2-oh-what">A four-day music festival on a forest farm in Happy Valley, Oregon<span> · </span><b>' + DATES + '</b></p>' +
@@ -936,8 +937,8 @@ window.pkClimbRank = function (C, dd) {
     var ck = !desk && document.querySelector('[role=dialog][aria-label="Cookie choices"]'), ckh = 0;
     if (ck && mn) { var cr = ck.getBoundingClientRect(), mr = mn.getBoundingClientRect(); if (cr.height > 0 && cr.height < 200) ckh = Math.max(0, Math.ceil(mr.bottom - cr.top)); }
     if (ckh) scr -= ckh; root.classList.toggle('h2-ck', !!ckh); root.classList.toggle('h2-simple', SIMPLE);   /* the cookie strip (first visit): each screen ends above it */
-    var v = Math.round(scr) + 'px|' + tl + 'px';
-    if (root._v !== v || !root.style.getPropertyValue('--scr')) {   /* the renderer resets the island's own attributes on every render */ root._v = v; root.style.setProperty('--scr', Math.round(scr) + 'px'); root.style.setProperty('--tl', tl + 'px'); }
+    var v = Math.round(scr) + 'px|' + tl + 'px|' + ckh;
+    if (root._v !== v || !root.style.getPropertyValue('--scr')) {   /* the renderer resets the island's own attributes on every render */ root._v = v; root.style.setProperty('--scr', Math.round(scr) + 'px'); root.style.setProperty('--tl', tl + 'px'); root.style.setProperty('--ckh', ckh + 'px'); }
     var wideTab = !desk && window.innerWidth >= 1000 && window.innerWidth > window.innerHeight;   /* Round 3 (A11): sideways tablet uses the desktop poster columns */
     if (desk) { root.style.removeProperty('--h2-hp'); poster(scr); } else { fitPh(scr); if (wideTab) poster(scr); }
     if (cur) mapPick(cur);   /* the map box changed size: re-frame the pin */

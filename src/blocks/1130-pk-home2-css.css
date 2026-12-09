@@ -1611,3 +1611,12 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 /* Band name is the biggest type on the card (Dec 7, same rule as Watch) */
 #root#root#root #pkh2 .h2-s5 .h2-cc-n{font-size:36px!important;line-height:1!important}
 @media (min-width:1000px){#root#root#root #pkh2 .h2-s5 .h2-cc-n{font-size:40px!important}}
+
+
+/* the 2027 flying bat, upper right of the hero photo (Zale, Dec 8 19:08) */
+.pkh2 .h2-oh-bat{position:absolute;z-index:2;top:84px;right:14px;width:clamp(96px,30vw,132px);height:auto;pointer-events:none;filter:drop-shadow(0 3px 14px rgba(0,0,0,.5))}
+@media (min-width:600px){.pkh2 .h2-oh-bat{top:96px;right:40px;width:clamp(130px,16vw,210px)}}
+@media (min-width:1200px){.pkh2 .h2-oh-bat{top:120px;right:max(80px,calc((100% - 1280px)/2 + 24px))}}
+
+/* the hero photo runs on behind the cookie strip (first visit) so the next section stays off screen; the strip may cover the Tickets button until it is answered (Zale, Dec 8 19:15) */
+.pkh2 .h2-s.h2-s0{height:calc(var(--scr) + var(--ckh,0px));padding-bottom:calc(var(--ckh,0px) * .6)}
