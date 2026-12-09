@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pickathon on TV</title>
+<!-- Dec 8 (Zale): the Pickathon TV screen. A Chromecast or Google TV loads this page when someone taps the cast button in the site's video player.
+     The phone or laptop sends the list (custom message namespace below); this page plays it in order with the YouTube and Vimeo players and
+     reports which song is on, so the sender's player stays in step. Register this page's URL as a Custom Receiver in the Google Cast SDK Developer Console. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<style>
+@font-face{font-family:"Pickathon 2014";src:url(../fonts/pickathon-2014.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:block}
+html,body{margin:0;height:100%;background:#0E0D0B;color:#F2EDE3;overflow:hidden;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+#stage{position:fixed;inset:0;background:#000}
+#stage iframe,#stage>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cap{position:fixed;left:5vw;right:5vw;bottom:6vh;opacity:0;transition:opacity .8s ease;pointer-events:none;
+  text-shadow:0 2px 18px rgba(0,0,0,.85)}
+#cap.on{opacity:1}
+#cap::before{content:"";position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0))}
+#pl{font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6;margin:0 0 14px}
+#pl:empty{display:none}
+#k{font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#E3B23C;margin:0 0 8px}
+#k:empty{display:none}
+#a{font-family:"Pickathon 2014",sans-serif;font-size:72px;line-height:1.02;margin:0}
+#s{font-weight:700;font-size:34px;margin:10px 0 0}
+#s:empty{display:none}
+#y{font-weight:800;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:#B9B3A6;margin:14px 0 0}
+#idle{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#idle h1{font-family:"Pickathon 2014",sans-serif;font-weight:400;font-size:84px;margin:0}
+#idle p{font-size:26px;color:#B9B3A6;margin:0}
+#idle[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="idle"><h1>Pickathon</h1><p>Pick a song on your phone or laptop.</p></div>
+<div id="cap"><p id="pl"></p><p id="k"></p><h2 id="a"></h2><p id="s"></p><p id="y"></p></div>
+<script>
+(function () {
+  var NS = 'urn:x-cast:com.pickathon.player';
+  var ctx = cast.framework.CastReceiverContext.getInstance();
+  var Q = [], i = 0, lab = '', yt = null, vm = null, capT = null, skipGuard = 0, ytReady = null, vmReady = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function send(m) { try { ctx.sendCustomMessage(NS, undefined, m); } catch (e) {} }
+  function status(state) { send({ t: 'st', i: i, n: Q.length, state: state || 'playing' }); }
+
+  function loadScript(u) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function ytApi() {
+    if (!ytReady) ytReady = new Promise(function (ok) { window.onYouTubeIframeAPIReady = ok; loadScript('https://www.youtube.com/iframe_api'); });
+    return ytReady;
+  }
+  function vmApi() { if (!vmReady) vmReady = loadScript('https://player.vimeo.com/api/player.js'); return vmReady; }
+
+  function clear() {
+    try { if (yt) yt.destroy(); } catch (e) {} yt = null;
+    try { if (vm) vm.destroy(); } catch (e) {} vm = null;
+    $('stage').innerHTML = '';
+  }
+  function caption(t) {
+    $('pl').textContent = lab || '';
+    $('k').textContent = t.k || '';
+    $('a').textContent = t.a || t.c || '';
+    $('s').textContent = t.s || '';
+    var L = String(lab || '');   /* the list name shows once: the year and place lines drop what it already says (Zale, Dec 8) */
+    $('y').textContent = [t.yr && L.indexOf(t.yr) < 0 ? 'Pickathon ' + t.yr : '', t.vn && L.indexOf(t.vn) < 0 ? t.vn : ''].filter(Boolean).join(' · ');
+    var c = $('cap'); c.classList.add('on'); clearTimeout(capT);
+    capT = setTimeout(function () { c.classList.remove('on'); }, 9000);   /* the name stays up for the first seconds of each song, then the video has the screen */
+  }
+  function next(d) {
+    if (!Q.length) return;
+    var n = 0; do { i = (i + (d || 1) + Q.length) % Q.length; n++; } while (!Q[i] && n < Q.length);
+    go();
+  }
+  function go() {
+    var t = Q[i]; if (!t) { next(1); return; }
+    $('idle').hidden = true; clear(); caption(t); skipGuard = Date.now() + 2000; status('playing');
+    var host = document.createElement('div'); $('stage').appendChild(host);
+    if (t.y) {
+      ytApi().then(function () {
+        yt = new YT.Player(host, { videoId: t.id, playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1, start: t.st || 0 },
+          events: {
+            onReady: function (e) { try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (x) {} },
+            onStateChange: function (e) { if (e.data === 0) next(1); else if (e.data === 1) status('playing'); else if (e.data === 2) status('paused'); },
+            onError: function () { send({ t: 'err', i: i, svc: 'youtube' }); setTimeout(function () { next(1); }, 1500); }
+          } });
+      });
+    } else {
+      vmApi().then(function () {
+        var o = { id: +t.vid, autoplay: true, controls: false, muted: false, title: false, byline: false, portrait: false, dnt: true };
+        if (t.vh) o.h = t.vh;
+        try { vm = new Vimeo.Player(host, o); } catch (x) { send({ t: 'err', i: i, svc: 'vimeo' }); next(1); return; }
+        vm.on('ended', function () { next(1); });
+        vm.on('play', function () { status('playing'); });
+        vm.on('pause', function () { status('paused'); });
+        vm.on('error', function () { send({ t: 'err', i: i, svc: 'vimeo' }); setTimeout(function () { next(1); }, 1500); });
+        vm.ready().then(function () { if (t.st) vm.setCurrentTime(t.st); vm.play(); }).catch(function () {});
+      }).catch(function () { send({ t: 'err', i: i, svc: 'vimeo' }); setTimeout(function () { next(1); }, 1500); });
+    }
+  }
+  function pause() { try { if (yt) yt.pauseVideo(); if (vm) vm.pause(); } catch (e) {} status('paused'); }
+  function resume() { try { if (yt) yt.playVideo(); if (vm) vm.play(); } catch (e) {} status('playing'); }
+
+  ctx.addCustomMessageListener(NS, function (ev) {
+    var d = ev.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+    if (!d) return;
+    if (d.t === 'load') { Q = d.q || []; lab = d.lab || ''; i = Math.max(0, Math.min(Q.length - 1, d.i || 0)); go(); }
+    else if (d.t === 'go') { if (typeof d.i === 'number' && Q[d.i]) { i = d.i; go(); } }
+    else if (d.t === 'next') next(1);
+    else if (d.t === 'prev') next(-1);
+    else if (d.t === 'pause') pause();
+    else if (d.t === 'play') resume();
+    else if (d.t === 'ask') status();
+  });
+
+  var opts = new cast.framework.CastReceiverOptions();
+  opts.skipPlayersLoad = true;            /* the songs play in YouTube and Vimeo's own players, not the Cast media player */
+  opts.disableIdleTimeout = true;
+  opts.maxInactivity = 3600;
+  opts.customNamespaces = {}; opts.customNamespaces[NS] = cast.framework.system.MessageType.JSON;
+  ctx.start(opts);
+})();
+</script>
+</body>
+</html>
