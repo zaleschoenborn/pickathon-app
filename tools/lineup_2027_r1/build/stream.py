@@ -245,6 +245,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # Dec 9: set photos Photo Catalog's eye pass rejected (photo_catalog-92); these tiles use the clip's own still
     # Dec 9 (Zale): where no catalog photo of the session listing exists, the tile uses the best frame of the video, picked by eye (never a logo or title card); the picks also go to Video Catalog for the Ledger
     FPICK = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_frame_picks_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_frame_picks_dec9.csv') else {}
+    CROPKEEP = {r['picfile'] for r in csv.DictReader(open(IN + 'watch_crop_keep_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_crop_keep_dec9.csv') else set()   # Dec 9 eye check: the face finder picked the wrong person
     FSTILL = {r['vid'] for r in csv.DictReader(open(IN + 'watch_force_still_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_force_still_dec9.csv') else set()
     WRONGP = {r['vid'] for r in csv.DictReader(open(IN + 'watch_wrong_place_dec8.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_wrong_place_dec8.csv') else set()
     WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
@@ -314,6 +315,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
     PROV = []
+    CROPFIX = []
     # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
     # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
     IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
@@ -484,7 +486,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 if fp and fp['youtube_id'] == m.group(1): im, po, b, lev = 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_tall'], 'c', 'video_still (index)'
                 else: im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
             else: lev = 'designed'
-            if lev in ('set_photo', 'picked by eye', 'hand-picked') and (not po or po == '50% 50%') and im and '/' not in im: po = facecrop(im) or po   # Dec 9 (Zale: 'I don't see the performer'): photos without a tall crop are framed on the faces found
+            if lev in ('set_photo', 'picked by eye', 'hand-picked') and im and '/' not in im:
+                _fc = '' if (im in CROPKEEP and po and po != '50% 50%') else facecrop(im)
+                if _fc:
+                    _px = re.match(r'\s*(\d+)%', po or '')
+                    if not po or po == '50% 50%' or not _px or abs(int(_px.group(1)) - int(_fc.split('%')[0])) > 15:
+                        CROPFIX.append([r['vid'], show, r['year'], a, s, (POST.get(r['vid'], {}) or {}).get('set_photo_pho_id', ''), im, po or '', _fc]); po = _fc   # Dec 9 (Zale: 'I don't see the performer'): photos without a tall crop are framed on the faces found
             plev[('session' if sess else 'other', lev)] += 1
             try:   # audit trail (Dec 8): which picture each tile uses and where it came from
                 _pr = POST.get(r['vid'], {})
@@ -911,6 +918,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     except Exception: pass
     try:
         import csv as _c; _w = _c.writer((os.makedirs('/tmp/sbw', exist_ok=True) or open('/tmp/sbw/prov.csv', 'w', newline='', encoding='utf-8'))); _w.writerow(['vid','show','year','act','song','clip_place','level','source','pho_id','picfile']); _w.writerows(PROV)
+        try:
+            import os as _o; _o.makedirs('/tmp/sbw', exist_ok=True); _w = csv.writer(open('/tmp/sbw/crop_fixes.csv', 'w', newline='', encoding='utf-8')); _w.writerow(['vid','show','year','act','song','pho_id','picfile','stored_crop','face_crop']); _w.writerows(CROPFIX)
+        except Exception as _e: print('cropfix dump', _e)
     except Exception: pass
     return data, stats
 
