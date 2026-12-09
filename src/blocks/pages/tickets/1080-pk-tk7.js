@@ -17,7 +17,7 @@
     dsat: ['Saturday, Aug 7', 'The big day', 'The deepest lineup of the weekend, from morning yoga to the late sets.', ['About 39 music sets', 'Eight stages play', 'Brunch, happy hour and dinner seatings']],
     dsun: ['Sunday, Aug 8', 'Last day', 'The final sets, one more brunch and a slow walk out through the trees.', ['About 30 music sets', 'Seven stages play', 'Everyone off the farm by noon Monday']] };
   var DP = null;   // the Days step's answer, shown in the right column on desktop
-  var IMG = { hero: 'm/hero-windmill-2024-crowd.jpg', who: 'i/xc/comedycrowd.webp', teen: 'm/xp-family-coyote.jpg', kid: 'm/xp2-family-coyote-4.jpg',
+  var IMG = { hero: 'm/hero-windmill-2024-crowd.jpg', who: 'i/xc/comedycrowd.webp', teen: 'm/xp-family-coyote.jpg', kid: 'i/ppl/kids-a.jpg',
     stay: 'i/xc/campwild.webp', go: 'farmmap/h/farmhouse0.webp', extras: 'i/xc/kidsmusic.webp', plan: 'farmmap/h/willowcamp0.webp',
     tent: 'farmmap/h/lushcamp0.webp', willow: 'farmmap/h/willowcamp0.webp', south: 'farmmap/h/southcamp2.webp', welcome: 'farmmap/h/welcomelot0.webp', farmhouse: 'farmmap/h/farmhouse0.webp', curation: 'i/xc/dinner.webp' };
   var K = function () { return window.__pkTk2; };
@@ -104,7 +104,8 @@
     var open = U.open[U.step] === id, mk = MK[id];
     return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">Sold out</span>' : pr) + '</span></button>' + (mk ? '<button type="button" class="t7-mlink" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
   }
-  function hero(big, img, eb, h, lead) { if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>'; return '<div class="t7-hero' + (big ? '' : ' sm') + '" style="background-image:url(' + img + ')"><div class="tx"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1>' + (big && lead ? '<div class="t7-lead">' + lead + '</div>' : '') + '</div></div>'; }
+  var HPOS = { 'farmmap/h/welcomelot0.webp': '50% 62%', 'i/ppl/kids-a.jpg': '50% 40%' };
+  function hero(big, img, eb, h, lead) { if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>'; return '<div class="t7-hero' + (big ? '' : ' sm') + '" style="background-image:url(' + img + ');background-position:' + (HPOS[img] || '50% 35%') + '"><div class="tx"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1>' + (big && lead ? '<div class="t7-lead">' + lead + '</div>' : '') + '</div></div>'; }
   function more(key, label) { return '<button type="button" class="t7-more" data-a="panel" data-id="' + key + '">More about ' + label + ' →</button>'; }
 
   /* ---------- order lines, editable ---------- */
