@@ -29,7 +29,8 @@ var ICON = {
 var LISTS = {}, LN = 0;
 function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
 function seaCtx() { var chan = VIEW === 'chan', sea = chan ? (chanOf(CHC.id).hk || {})[CHC.y] : (CUR && SH[CUR.sh] ? (SH[CUR.sh].sea || {})[CUR.y] : null); return sea && sea.h ? { desc: sea.h + (sea.r ? ' ' + sea.r : '') } : null; }
-function toL(ix) { return ix.map(function (i) { return { u: vurl(E[i][0]), c: cap(E[i]), k: CW[E[i][4]] || '' }; }); }
+/* Dec 9 (Zale: blank "Next" tiles under the player): every song carries its band, song, year and Watch picture, so Up Next never depends on the site's video list knowing the clip */
+function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: CW[e[4]] || '', a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '' }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
   var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && VIEW === 'show' ? years(CUR.sh) : []);
