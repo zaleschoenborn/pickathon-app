@@ -245,6 +245,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # Dec 9: set photos Photo Catalog's eye pass rejected (photo_catalog-92); these tiles use the clip's own still
     # Dec 9 (Zale): where no catalog photo of the session listing exists, the tile uses the best frame of the video, picked by eye (never a logo or title card); the picks also go to Video Catalog for the Ledger
     FPICK = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_frame_picks_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_frame_picks_dec9.csv') else {}
+    CROPKEEP = {r['picfile'] for r in csv.DictReader(open(IN + 'watch_crop_keep_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_crop_keep_dec9.csv') else set()   # Dec 9 eye check: the face finder picked the wrong person
     FSTILL = {r['vid'] for r in csv.DictReader(open(IN + 'watch_force_still_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_force_still_dec9.csv') else set()
     WRONGP = {r['vid'] for r in csv.DictReader(open(IN + 'watch_wrong_place_dec8.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_wrong_place_dec8.csv') else set()
     WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
@@ -290,11 +291,31 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 if sf: return local(sf, w) or vs, '50% 50%', crop(r['video_still_crop_tall']), 3
                 return vs, '50% 50%', crop(r['video_still_crop_tall']), 3
         return '', '', '', 4
+    # Dec 9: face-based tall crop for photos with no crop of their own (cached; cv2 Haar faces; x% from the faces' center, y% a little above)
+    _FCP = IN + 'facecrop_cache.json'
+    _FC = json.load(open(_FCP)) if os.path.exists(_FCP) else {}
+    def facecrop(fn):
+        if fn in _FC: return _FC[fn]
+        pth = PREPO + 'tools/lineup_2027_r1/img/' + fn; v = ''
+        try:
+            import cv2
+            im_ = cv2.imread(pth)
+            if im_ is not None:
+                g = cv2.cvtColor(im_, cv2.COLOR_BGR2GRAY); h_, w_ = g.shape
+                cc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+                fs = cc.detectMultiScale(g, 1.12, 5, minSize=(max(16, w_ // 30),) * 2)
+                if len(fs):
+                    fs = sorted(fs, key=lambda f: -f[2] * f[3])[:3]
+                    cx = sum(x + fw / 2 for x, y, fw, fh in fs) / len(fs) / w_; cy = sum(y + fh / 2 for x, y, fw, fh in fs) / len(fs) / h_
+                    v = '%d%% %d%%' % (round(cx * 100), max(0, min(100, round(cy * 100 - 5))))
+        except Exception: v = ''
+        _FC[fn] = v; return v
     TWINS = defaultdict(list)
     for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
     PROV = []
+    CROPFIX = []
     # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
     # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
     IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
@@ -454,17 +475,23 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             pim, pw, ptl, lev = poster(r['vid'], sess)
             tu = r['thumb_url'] or vthumb.get(u, '')
             if r['vid'] in WOVR and lev == 1:
-                im, po, b, lev = pim, pw, 'b', 'picked by eye'
+                im, po, b, lev = pim, ptl or pw, 'b', 'picked by eye'   # Dec 9: episode tiles are 4:5, so the tall crop
             elif v0 and v0[1] and r['vid'] not in WRONGP:   # Dec 8 audit: the act-year photo is from a different place than this clip
                 im, po, b, lev = v0[1].split('/')[-1], v0[2], 'b', 'hand-picked'
             elif lev in (1, 3):
-                im, po, b = pim, pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
+                im, po, b = pim, ptl or pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
             elif lev == 0 and tu:   # no poster row at all: the index's own video thumbnail
                 m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu)
                 fp = FPICK.get(r['vid']) if m else None
-                if fp and fp['youtube_id'] == m.group(1): im, po, b, lev = 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_wide'], 'c', 'video_still (index)'
+                if fp and fp['youtube_id'] == m.group(1): im, po, b, lev = 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_tall'], 'c', 'video_still (index)'
                 else: im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
             else: lev = 'designed'
+            if lev in ('set_photo', 'picked by eye', 'hand-picked') and im and '/' not in im:
+                _fc = '' if (im in CROPKEEP and po and po != '50% 50%') else facecrop(im)
+                if _fc:
+                    _px = re.match(r'\s*(\d+)%', po or '')
+                    if not po or po == '50% 50%' or not _px or abs(int(_px.group(1)) - int(_fc.split('%')[0])) > 15:
+                        CROPFIX.append([r['vid'], show, r['year'], a, s, (POST.get(r['vid'], {}) or {}).get('set_photo_pho_id', ''), im, po or '', _fc]); po = _fc   # Dec 9 (Zale: 'I don't see the performer'): photos without a tall crop are framed on the faces found
             plev[('session' if sess else 'other', lev)] += 1
             try:   # audit trail (Dec 8): which picture each tile uses and where it came from
                 _pr = POST.get(r['vid'], {})
@@ -887,8 +914,13 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
              'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'tile heroes': TILEHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+    try: json.dump(_FC, open(_FCP, 'w'), indent=0)
+    except Exception: pass
     try:
         import csv as _c; _w = _c.writer((os.makedirs('/tmp/sbw', exist_ok=True) or open('/tmp/sbw/prov.csv', 'w', newline='', encoding='utf-8'))); _w.writerow(['vid','show','year','act','song','clip_place','level','source','pho_id','picfile']); _w.writerows(PROV)
+        try:
+            import os as _o; _o.makedirs('/tmp/sbw', exist_ok=True); _w = csv.writer(open('/tmp/sbw/crop_fixes.csv', 'w', newline='', encoding='utf-8')); _w.writerow(['vid','show','year','act','song','pho_id','picfile','stored_crop','face_crop']); _w.writerows(CROPFIX)
+        except Exception as _e: print('cropfix dump', _e)
     except Exception: pass
     return data, stats
 

@@ -32,13 +32,17 @@ function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
 function seaCtx() {
   var chan = VIEW === 'chan', c = chan ? chanOf(CHC.id) : (CUR && SH[CUR.sh]) || null; if (!c) return null;
   var y = chan ? CHC.y : CUR.y, sea = chan ? (c.hk || {})[y] : (c.sea || {})[y];
-  return { chan: chan, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
+  var nEp = 0; if (!chan) years(CUR.sh).forEach(function (yy) { nEp += showEps(CUR.sh, yy).length; }); else chanYears(CHC.id).forEach(function (yy) { nEp += chanEps(CHC.id, yy).length; });
+  return { chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
 }
 /* Dec 9 (Zale: blank "Next" tiles under the player): every song carries its band, song, year and Watch picture, so Up Next never depends on the site's video list knowing the clip */
 /* Dec 9 (Zale): one episode format everywhere: class above the band, the band, the song, then the series it came from with the series logo (neighborhood icons for now; Artwork is gathering the series logos) */
+/* Travis's 2015 channel marks (Artwork, work/artwork/series_logos_dec09): img/series/<key>-icon.png and -lockup.png, cream for dark backgrounds */
+var SERMARK = { 'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken', 'Logging Road Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn', 'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage' };
+function serLockup(t) { var k = SERMARK[t]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-lockup.png' : ''; }
 var SERLOGO = { slab: 'slab', pumphouse: 'pumphouse', galaxy: 'galaxy', lucky: 'lucky', woods: 'woods', windmill: 'windmill', grove: 'grove', paddock: 'paddock', cherryhill: 'cherry_hill', courtyard: 'courtyard', curation: 'curation', orchard: 'orchard', coyote: 'coyote', refuge: 'refuge' };
-function serLogo(n) { var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
-function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: CW[e[4]] || '', a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', vn: e[9] && e[9] !== '_' ? e[9] : '' }; }); }
+function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" aria-hidden="true" src="img/series/' + SERMARK[n] + '-icon.png">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
+function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: CW[e[4]] || '', a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : '', si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-icon.png' : ''; })() }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
   var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && VIEW === 'show' ? years(CUR.sh) : []);
@@ -65,7 +69,9 @@ function pic(im, po, lazy, cls) {
 /* the episode picture: photo, else a designed tile with the show's name */
 function thumb(e, lab) {
   var im = e[5];   /* lab (show and channel pages, round 11): the act's name lower left, the year upper right, in the display face like the Archive cards */
-  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? '<span class="sx-tn">' + esc(band(e)) + '</span><span class="sx-ty">' + esc(e[3]) + '</span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+  /* Dec 9 (Zale): every episode tile carries its words on the picture, the same way everywhere: class, band, song, then the series with its logo; no year (the viewer picked it) */
+  var ser = e[9] && e[9] !== '_' ? e[9] : SH[e[7]].t;
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? '<span class="sx-ov">' + (e[4] && CW[e[4]] ? '<span class="sx-ok">' + CW[e[4]] + '</span>' : '') + '<span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
 }
 /* a style filter (Styles sheet): channels and the style row use it */
 var STY = '';
@@ -159,7 +165,7 @@ function tileWrap(cls, i, inner, under) {
 }
 function showTile(i, sub, under) {
   var s = SH[i];
-  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t"><span class="sx-d sx-show-n">' + esc(s.t) + '</span>' + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv && TILEPV ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', under ? sub : '');
+  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t">' + (serLockup(s.t) ? '<img class="sx-lk" alt="' + esc(s.t) + '" src="' + serLockup(s.t) + '">' : '<span class="sx-d sx-show-n">' + esc(s.t) + '</span>') + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv && TILEPV ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', under ? sub : '');
 }
 function rowHead(t, sub, right) { return '<div class="sx-rh"><div><h2 class="sx-d sx-h2">' + esc(t) + '</h2>' + (sub ? '<p class="sx-sub">' + esc(sub) + '</p>' : '') + '</div>' + (right || '') + '</div>'; }
 function rail(items) { return '<div class="sx-rail">' + items.join('') + '</div>'; }
@@ -211,7 +217,7 @@ function vShow(sh, y) {
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
-  return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + esc(s.t) + '</h1>' + hl + '</div></section>'
+  return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n' + (serLockup(s.t) ? ' sx-sh-lk' : '') + '">' + (serLockup(s.t) ? '<img class="sx-lk sx-lk-h" alt="' + esc(s.t) + '" src="' + serLockup(s.t) + '">' : esc(s.t)) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
     + '<div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div>'
@@ -228,7 +234,7 @@ function drawSeason() {
     var e = E[i];
     var pv = (D.pe || {})[i] && TILEPV;
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e, 1).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e, 1)) + '<span class="sx-er-t">' + (e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-a">' + esc(band(e)) + '</span>'
-      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + (VIEW === 'chan' && e[9] && e[9] !== '_' ? serLogo(e[9]) + esc(e[9]) + ' · ' + yl(y) : 'Episode ' + (p + 1) + ' · ' + yl(y)) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
+      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + (VIEW === 'chan' && e[9] && e[9] !== '_' ? serLogo(SH[e[7]].t, e[9]) + esc(e[9]) + ' · ' + yl(y) : 'Episode ' + (p + 1) + ' · ' + yl(y)) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
   box.setAttribute('data-n', ix.length); hookFit(); swapHero(ix);
 }
@@ -244,7 +250,7 @@ function swapHero(ix) {
   stopPv(box); box.querySelectorAll('video.sx-pv').forEach(function (v) { v.parentNode.removeChild(v); });
   b.setAttribute('data-she', pick); b.setAttribute('aria-label', 'Play ' + cap(e));
   var im = b.querySelector('img'); if (im) { var d = document.createElement('div'); d.innerHTML = pic(e[5], e[6], false); im.parentNode.replaceChild(d.firstChild, im); }
-  var a = box.querySelector('.sx-sh-a'); if (a) a.innerHTML = '<b>' + esc(band(e)) + '</b><span>' + esc([yl(e[3]), e[2]].filter(Boolean).join(' · ')) + '</span>';
+  var a = box.querySelector('.sx-sh-a'); if (a) a.innerHTML = '<b>' + esc(band(e)) + '</b><span>' + esc(e[2] || '') + '</span>';   /* Dec 9 (Zale): no "Pickathon YEAR" on Watch */
   if (pe && !NOPV) { box.classList.add('sx-pvbox'); box.setAttribute('data-pv', pe); startPv(box); if (IO) IO.observe(box); }
   else { box.classList.remove('sx-pvbox'); box.removeAttribute('data-pv'); }
 }
@@ -273,7 +279,7 @@ function drawChan() {
   box.innerHTML = hookHtml(sea) + '<ol class="sx-eps">' + ix.map(function (i) {
     var e = E[i], st = e[9] || (SH[e[7]].k === 'none' ? '' : SH[e[7]].t);   /* a stage episode names its own place-year (round 14) */
     return '<li class="sx-erw"><button type="button" class="sx-er" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '<span class="sx-er-t">' + (e[4] ? '<span class="sx-cl">' + CW[e[4]] + '</span>' : '') + '<span class="sx-er-a">' + esc(band(e)) + '</span>'
-      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + (st ? serLogo(st) : '') + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';   /* Dec 9 (Zale): channel episodes name the series they came from, with its logo */
+      + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + (st ? serLogo(SH[e[7]].t, st) : '') + esc((st ? st + ' · ' : '') + yl(e[3])) + '</span></span></button></li>';   /* Dec 9 (Zale): channel episodes name the series they came from, with its logo */
   }).join('') + '</ol>';
   box.setAttribute('data-n', ix.length); hookFit();
 }
@@ -395,6 +401,8 @@ function open(kind, html, after) {
   if (kind !== 'search') toY(0);
   watchHero(); bleed();
 }
+var FROMTILE = 0;
+window.addEventListener('pk-vo-close', function () { if (FROMTILE) { FROMTILE = 0; home(); } });
 function home() {
   if (NOW) stopPv(NOW);
   var sh0 = $('.sx-view .sx-sh-hero'); if (sh0 && IO) IO.unobserve(sh0);
@@ -418,7 +426,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-she]'))) { e.preventDefault(); goEp(+b.getAttribute('data-she')); return; }
   if ((b = t.closest('.sx-tlv [data-ay]'))) { e.preventDefault(); e.stopPropagation(); tlPlay(+b.closest('[data-ai]').getAttribute('data-ai'), b.getAttribute('data-ay')); return; }
   if ((b = t.closest('[data-ch]'))) { e.preventDefault(); STACK.push(snap()); open('chan', vChan(b.getAttribute('data-ch')), drawChan); return; }
-  if ((b = t.closest('[data-show]'))) { e.preventDefault(); STACK.push(snap()); open('show', vShow(+b.getAttribute('data-show')), drawSeason); return; }
+  if ((b = t.closest('[data-show]'))) { e.preventDefault(); STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y), true); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
