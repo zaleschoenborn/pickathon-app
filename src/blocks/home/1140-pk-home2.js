@@ -1868,7 +1868,7 @@ window.pkClimbRank = function (C, dd) {
     var OUTH = { 'The War on Drugs': 1, 'Sturgill Simpson': 1, 'Thee Sacred Souls': 1 },
       INH = {
         'Black Pumas': 'https://www.youtube.com/watch?v=1vmKQnhNkKo',
-        'Mac DeMarco': 'https://www.youtube.com/watch?v=a6hq2Lmye6Y',
+        'Mac DeMarco': 'https://www.youtube.com/watch?v=gDZMmExtbyA',
         'Goth Babe': 'https://www.youtube.com/watch?v=5TuoDz3fLPo',
       },
       inl = [];
@@ -1876,7 +1876,8 @@ window.pkClimbRank = function (C, dd) {
       if (OUTH[a.n]) return false;
       if (INH[a.n]) {
         a.vu = INH[a.n];
-        a.vt = 'Watch from Pickathon ' + a.y;
+        a.vt = 'Watch from Pickathon ' + (a.n === 'Mac DeMarco' ? 2016 : a.y);
+        if (a.n === 'Mac DeMarco') a.vy = '2016';
         inl.push(a);
         return false;
       }
@@ -3266,7 +3267,6 @@ window.pkClimbRank = function (C, dd) {
     'Black Pumas|2018': ['i/clip/clip-black-pumas-2018.webp', 45],
     'Thundercat|2015': ['i/clip/clip-thundercat-2015.webp', 34],
     'Charley Crockett|2018': ['i/clip/clip-charley-crockett-2018.webp', 52],
-    'Mac DeMarco|2014': ['i/clip/clip-mac-demarco-2014.webp', 60],
     'Goth Babe|2022': ['i/clip/clip-goth-babe-2022.webp', 62],
     'Faye Webster|2022': ['i/clip/clip-faye-webster-2022.webp', 33],
     'Alvvays|2016': ['i/clip/clip-alvvays-2016.webp', 45],
@@ -5129,11 +5129,12 @@ window.pkClimbRank = function (C, dd) {
           window.__pkRadio(
             BL.map(function (z) {
               var cc = clipCap(z);
-              return { u: z.vu, a: z.n, y: z.y, s: cc && cc !== 'Listen' ? cc : '' };
+              var KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' };
+              return { u: z.vu, a: z.n, y: z.vy || z.y, s: cc && cc !== 'Listen' ? cc : '', k: KC[z.ctk] || '' };
             }),
             'Before they were big',
             1
-          );
+          ); /* design_lineup_watch-13 (Zale approved Dec 8): the shared player shows the class line; class comes from the Archive pool (live class timeline), never stored here */
         } else if (window.__pkPlayVid) {
           var cc = clipCap(ba);
           window.__pkPlayVid(ba.vu, ba.n + (cc && cc !== 'Listen' ? ' · ' + cc : '') + ' · Pickathon ' + ba.y);
