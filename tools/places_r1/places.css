@@ -2618,3 +2618,13 @@ html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkp
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph .pkpl-star svg{fill:none;stroke:#fff}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{z-index:5!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph .pkpl-star{opacity:1!important;color:#fff!important}
+/* Dec 8 (Zale): see the artist and read the name: photo on top, name on a solid band below, taller rows */
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgw{height:118px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgl{height:118px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc{height:106px!important;max-height:106px!important;padding:0!important;justify-content:flex-start!important;background:#1a1716!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph::after{display:none!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgp{position:relative!important;inset:auto!important;display:block!important;flex:none!important;width:100%!important;height:62px!important;object-position:50% 28%!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-gsa{flex:1 1 auto!important;display:flex!important;align-items:center!important;padding:0 8px!important;text-shadow:none!important;color:#f1ead8!important;font-size:13px!important;line-height:1.15!important;-webkit-line-clamp:unset!important;overflow:hidden!important;border-top:2px solid rgba(232,195,106,.55)!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc:not(.ph) .pkpl-gsa{border-top:0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-star{top:0!important;right:0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .pkpl-gsa{font-size:11.5px!important;padding:0 5px!important}
