@@ -318,7 +318,7 @@
           location.reload();
         });
     }
-    /* Site Build Dec 6 (Zale: "the app resets itself"): a new build used to reload the page on every open and every return to the tab, even while someone was reading. Now it reloads only when nobody can see it: before the page has drawn anything, or when the visitor comes back after 15 minutes or more away. Otherwise it waits (the service worker already has the new build saved; the next open gets it). */ var hiddenAt = 0;
+    /* Site Build Dec 6 (Zale: "the app resets itself"): a new build used to reload the page on every open and every return to the tab, even while someone was reading. Now it reloads only when nobody can see it: before the page has drawn anything, or when the visitor comes back after a minute or more away (15 minutes until Dec 9). Otherwise it waits (the service worker already has the new build saved; the next open gets it). */ var hiddenAt = 0;
     document.addEventListener(
       'visibilitychange',
       function () {
@@ -329,21 +329,61 @@
     function unseen() {
       var r = document.getElementById('root');
       if (!r || !(r.innerText || '').trim()) return true;
-      return hiddenAt && Date.now() - hiddenAt >= 15 * 60000;
+      return hiddenAt && Date.now() - hiddenAt >= 60000; /* Dec 9: away a minute or more (was 15) */
     }
+    /* Dec 9 (Zale: "I can't be stuck with an old copy"): someone looking at the page never gets reloaded under them (Dec 6), but they are
+       told. When a newer build is found while the page is in view, a small bar offers Refresh; it stays until they tap it or leave. */
+    var bar = null;
+    function offer() {
+      if (bar || going) return;
+      bar = document.createElement('div');
+      bar.id = 'pk-upd';
+      bar.setAttribute('role', 'status');
+      bar.innerHTML =
+        '<span>A new version of the site is ready.</span>' +
+        '<button type="button" class="go" data-upd="go">Refresh</button>' +
+        '<button type="button" class="later" data-upd="later">Later</button>';
+      var st = document.createElement('style');
+      st.textContent =
+        '#pk-upd{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;' +
+        'display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;box-sizing:border-box;' +
+        'padding:10px 12px 10px 16px;border-radius:10px;background:#1A2017;border:1px solid #3A4331;color:#F2EDE3;font:600 15px/1.3 system-ui,sans-serif;' +
+        'box-shadow:0 6px 24px rgba(0,0,0,.45)}#pk-upd button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;' +
+        'display:inline-flex;align-items:center;border-radius:6px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}' +
+        '#pk-upd .go{background:rgba(214,181,74,.18);color:#F2CF62;border:2px solid #D6B54A}#pk-upd .later{color:#B9B3A6;padding:0 8px}' +
+        '@media (max-width:600px){#pk-upd{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}';
+      bar.appendChild(st);
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-upd]');
+        if (!b) return;
+        if (b.getAttribute('data-upd') === 'go') reload();
+        else {
+          bar.remove();
+          bar = null;
+          later = Date.now();
+        }
+      });
+      document.body.appendChild(bar);
+    }
+    var later = 0;
     function check(fresh) {
       if (going || document.hidden) return Promise.resolve(false);
-      if (!unseen()) return Promise.resolve(false);
+      var away = unseen(); /* decided now, on return; a later check while they read never counts as away */
+      hiddenAt = 0;
       return stale(fresh).then(function (n) {
-        if (n && !busy() && !document.hidden && unseen()) {
-          hiddenAt = 0;
+        if (!n || busy() || document.hidden) return false;
+        if (away) {
           reload();
           return true;
         }
-        hiddenAt = 0;
+        if (Date.now() - later > 30 * 60000) offer(); /* "Later" quiets it for half an hour */
         return false;
       });
     }
+    /* while the page stays open and in view, look for a new build every 5 minutes (a 100-byte request) */
+    setInterval(function () {
+      if (!document.hidden) check(true);
+    }, 5 * 60000);
     window.pkBuildCheck = check;
     window.pkBuildStale = stale;
     window.pkOrderBusy = busy;
