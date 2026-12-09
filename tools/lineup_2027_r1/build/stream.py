@@ -242,6 +242,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             except Exception: return ''
         return path if os.path.exists(PREPO + path) or path.startswith(('i/', 'ext/')) else ''
     # Watch picture picks (Zale by eye, round 9; stream/watch_picture_overrides.csv, also in Dropbox for Video Catalog to merge into the Ledger)
+    # Dec 9: set photos Photo Catalog's eye pass rejected (photo_catalog-92); these tiles use the clip's own still
+    FSTILL = {r['vid'] for r in csv.DictReader(open(IN + 'watch_force_still_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_force_still_dec9.csv') else set()
     WRONGP = {r['vid'] for r in csv.DictReader(open(IN + 'watch_wrong_place_dec8.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_wrong_place_dec8.csv') else set()
     WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
     # Video Catalog's stored Vimeo stills (video_still_file, 1280x720): web copies in tools/lineup_2027_r1/stills/, only the ones Watch uses,
@@ -268,7 +270,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if not rows_: return '', '', '', 0
         # video_catalog-69/-72 (Dec 7): poster_pick = set_photo | video_still | none yet. A set photo only where it was checked to be
         # from that listing; act_year_photo is no longer a poster pick. Older files without the column: set photos marked picked.
-        for r in rows_:
+        for r in ([] if vid in FSTILL else rows_):
             pp = r.get('poster_pick')
             if r['set_photo'] and (pp == 'set_photo' if pp is not None else r['set_photo_status'] == 'picked'):
                 f = local(r['set_photo'], w)
