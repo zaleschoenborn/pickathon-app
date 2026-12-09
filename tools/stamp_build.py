@@ -38,10 +38,11 @@ if os.path.exists(os.path.join(root, 'src', 'shell.html')):
         if subprocess.call(SS + ['absorb']) != 0: sys.exit('stamp_build: stopped. Move the index.html change into src/ by hand (see src/README.md), then stamp again.')
     blk = os.path.join(root, 'src', 'blocks')
     sys.path.insert(0, os.path.join(root, 'tools')); import blocks as BLOCKS; BI = BLOCKS.index()
-    bf = [f for f in sorted(BI) if "window.__pkBuild='" in open(BI[f], encoding='utf-8').read()]
+    BP = r"""window\.__pkBuild\s*=\s*['"][^'"]*['"]"""   # source is Prettier-formatted, so quotes and spacing vary
+    bf = [f for f in sorted(BI) if re.search(BP, open(BI[f], encoding='utf-8').read())]
     if len(bf) != 1: sys.exit('stamp_build: expected exactly one block in src/blocks setting window.__pkBuild, found %d' % len(bf))
     p = BI[bf[0]]; s = open(p, encoding='utf-8').read()
-    s = sub1(s, r"window\.__pkBuild='[^']*'", "window.__pkBuild='%s'" % stamp, '__pkBuild in ' + bf[0]); open(p, 'w', encoding='utf-8').write(s)
+    s = sub1(s, BP, "window.__pkBuild = '%s'" % stamp, '__pkBuild in ' + bf[0]); open(p, 'w', encoding='utf-8').write(s)
     p = os.path.join(root, 'src', 'shell.html'); s = open(p, encoding='utf-8').read()
     s = sub1(s, r'src="focus\.js(\?v=[^"]*)?"', 'src="focus.js?v=%d"' % n, 'focus.js script tag in src/shell.html')
     s = sub1(s, r'src="lx/lx\.js(\?v=[^"]*)?"', 'src="lx/lx.js?v=%d"' % n, 'lx.js script tag in src/shell.html')
