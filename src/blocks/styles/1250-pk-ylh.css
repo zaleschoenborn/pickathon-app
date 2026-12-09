@@ -1,6 +1,51 @@
-/*pk-ylh: year logo sits above the photo, right of the section title*/
-#root div:has(> sc-if > img.pk-ylh),#root div:has(> img.pk-ylh){position:relative!important;padding-right:136px!important;min-height:112px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;flex:1 1 auto!important;align-self:stretch!important}
-#root .pk-yh>.pk-ytop{display:none!important}
-#root img.pk-ylh{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;width:112px!important;height:112px!important;object-fit:contain!important;margin:0!important;pointer-events:none!important}
-@media (max-width:1199px){#root div:has(> sc-if > img.pk-ylh),#root div:has(> img.pk-ylh){padding-right:104px!important;min-height:88px!important}#root img.pk-ylh{width:88px!important;height:88px!important}}
-@media (max-width:600px) and (orientation:portrait){#root div:has(> sc-if > img.pk-ylh),#root div:has(> img.pk-ylh){padding-right:76px!important;min-height:0!important}#root img.pk-ylh{width:64px!important;height:64px!important;top:24px!important;transform:none!important}}
+/* pk-ylh: year logo sits above the photo, right of the section title */
+
+#root div:has(> sc-if > img.pk-ylh),
+#root div:has(> img.pk-ylh) {
+  position: relative !important;
+  padding-right: 136px !important;
+  min-height: 112px !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  align-self: stretch !important;
+}
+
+#root img.pk-ylh {
+  position: absolute !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 112px !important;
+  height: 112px !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width:1199px) {
+  #root div:has(> sc-if > img.pk-ylh),
+  #root div:has(> img.pk-ylh) {
+    padding-right: 104px !important;
+    min-height: 88px !important;
+  }
+  #root img.pk-ylh {
+    width: 88px !important;
+    height: 88px !important;
+  }
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root div:has(> sc-if > img.pk-ylh),
+  #root div:has(> img.pk-ylh) {
+    padding-right: 76px !important;
+    min-height: 0 !important;
+  }
+  #root img.pk-ylh {
+    width: 64px !important;
+    height: 64px !important;
+    top: 24px !important;
+    transform: none !important;
+  }
+}

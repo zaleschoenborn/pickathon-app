@@ -1,54 +1,153 @@
-
 /* Round 3.5 (Design #7): year-page tab labels are ink on paper ("MUSIC" was cream on cream); the chosen tab keeps its gold underline */
-html.pk-ypp #root .pk-lnt-b,html.pk-ypp #root .pk-lnt-b b{color:var(--yi,#2B2628)!important}html.pk-ypp #root .pk-lnt-b:not(.on){opacity:.74}html.pk-ypp #root .pk-lnt-b:not(.on):hover{opacity:1}
-/* Round 3.5 (Design #1-2): the artist play circle is centered on the IMAGE (its own wrapper), not the photo + name block; button styling unchanged */
-#root .pk-act-iw{position:relative;min-width:0;border-radius:18px}#root .pk-act-iw>.pk-act-i{width:100%}
-#root#root#root .pk-act.pk-hv .pk-act-h::after{content:none!important;display:none!important}
-#root#root#root .pk-act.pk-hv .pk-act-iw::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:3px solid #F2EDE3;background:rgba(18,16,16,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F2EDE3' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/34px no-repeat;pointer-events:none;box-shadow:0 2px 14px rgba(0,0,0,.4);z-index:2}
-/* Round 3.5 opener spec: the year in the bar is the one opener; 44 px target; arrow cursor (it opens a chooser, not a page) */
-html body .pk-tm button.pk-tm-yr.pk-tm-pick{min-height:44px!important;cursor:default!important}
-/* Round 3.5 (Design #8): "Pick my top 5" lives in the lineup header row beside "Were you there?", no floating button */
-/* QC R3.5: long hero names on year pages (Lost Bayou Ramblers, Courtney Barnett) wrap onto a second line instead of running off the photo */
-#root .pk-yrp figure.pk-rs figcaption b{white-space:normal!important;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
-#root .pk-lh-bs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}@media(max-width:599px){#root .pk-lh-bs{flex:1 1 100%}}
-/* Nov 8 2026, design_specs/buttons.md: six kinds only (primary, secondary, chip, icon button, play, tour oval) */
-#root .pk-cta{letter-spacing:1px!important}
-/* 3. chips: every filter, tab, day, stage and year picker (toggle buttons), plus the Filter button */
-#root#root#root button[aria-pressed]:not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):not([aria-label^="Star"]):not([aria-label^="Unstar"]),#root#root#root .pk-chipb,#root#root#root .pk-act-back,#root#root#root .pk-pf .pk-sqb.out,#root#root#root button[style*="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #F2EDE3"]{min-height:44px!important;border-radius:4px!important;border:2px solid #6A6163!important;background:transparent!important;color:#F2EDE3!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;cursor:default!important}
-#root#root#root button[aria-pressed]:not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):not([aria-label^="Star"]):not([aria-label^="Unstar"]) *{color:inherit!important}
-#root#root#root main button[aria-pressed="true"]:not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):not([aria-label^="Star"]):not([aria-label^="Unstar"]){background:#D6B54A!important;border-color:#D6B54A!important;color:#2B2628!important}
-#root#root#root button[aria-pressed]:not([aria-pressed="true"]):not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):hover{border-color:#F2EDE3!important}
-#root#root#root .pk-act-back{cursor:pointer!important;padding:0 14px!important;font-weight:800!important}
-/* 4. icon buttons: arrows, close, back, star; square, never round */
-#root#root#root .pk-bcnav button,#root#root#root button[aria-label="Back"],#root#root#root .pk-yhb,#root#root#root .pk-hd-arr,#root#root#root .pk-ah-star{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:4px!important;border:2px solid #6A6163!important;background:rgba(18,22,15,.6)!important;color:#F2EDE3!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
-#root#root#root .pk-ah-star[aria-pressed="true"]{color:#F2B33D!important;border-color:#D6B54A!important}
-#root#root#root .pk-bcnav button:hover,#root#root#root .pk-hd-arr:hover,#root#root#root button[aria-label="Back"]:hover{border-color:#F2EDE3!important}
-/* 1-2. strays that become primary or secondary */
-#root#root#root .pk-lh-b{min-height:50px!important;border-radius:6px!important;border:2px solid #D6B54A!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;padding:0 18px!important}
-#root#root#root .pk-te-b{border-radius:6px!important;border:2px solid rgba(242,237,227,.88)!important;background:rgba(18,22,15,.26)!important;color:#F2EDE3!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;min-height:50px!important}
-#root#root#root .pk-sttog{min-height:50px!important;border-radius:6px!important;border:2px solid rgba(242,237,227,.88)!important;background:rgba(18,22,15,.26)!important;color:#F2EDE3!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;padding:0 18px!important}
-/* compact (44px) in bars and floats: cookie bar, Listen, Top five */
-#root#root#root#root [aria-label="Cookie choices"] button{min-height:44px!important;padding:0 18px!important;border-radius:6px!important;border:2px solid rgba(242,237,227,.88)!important;background:rgba(18,22,15,.26)!important;color:#F2EDE3!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;font-size:13px!important}
-#root#root#root#root [aria-label="Cookie choices"] button:last-of-type{border-color:#D6B54A!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important}
-#root#root#root button.pk-tly{min-height:44px!important;border-radius:6px!important;border:2px solid #D6B54A!important;background:#3A3420!important;color:#F2CF62!important;box-shadow:0 4px 16px rgba(0,0,0,.45)!important}
-#root#root#root button.pk-tly *{color:#F2CF62!important}
-/* 5. play ring per spec */
-#root#root#root .pk-bnd-p:not(.inl):not(.pk-yw2),#root .pk-hd-play{border-width:2px!important;border-color:rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important}
-/* 6. tour oval: tours only (Tour the Woods, Tour the builds, the Why photo tour) */
-#root#root#root .pk-sspill.pk-tour{display:inline-flex!important;align-items:center!important;gap:12px!important;min-height:54px!important;padding:0 28px 0 8px!important;border-radius:999px!important;border:0!important;background:#F2EDE3!important;color:#12160F!important;font-size:16px!important;font-weight:800!important;letter-spacing:.01em!important;text-transform:none!important;box-shadow:0 6px 22px rgba(0,0,0,.45)!important}
-#root#root#root .pk-sspill.pk-tour>span{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;border-radius:50%!important;background:#12160F!important;color:#F2EDE3!important;font-size:13px!important;margin:0!important;padding-left:2px!important}
-/* anything else is a gold text link with an arrow (neighborhood page bottom links) */
-#root .pk-hd-links button,#root .pk-hd-links button strong{color:#D6B54A!important}
-#root .pk-hd-links button:hover,#root .pk-hd-links button:hover strong{color:#F2CF62!important}
 
-#root#root#root#root .pk-annb{background:rgba(18,22,15,.82)!important;min-height:44px!important;font-size:13px!important}
-#root#root#root .pk-st-l.pk-cta.sec{background:rgba(18,22,15,.26)!important;border-color:rgba(242,237,227,.88)!important}
+html.pk-ypp #root .pk-lnt-b:not(.on):hover {
+  opacity: 1;
+}
+
+/* Round 3.5 (Design #1-2): the artist play circle is centered on the IMAGE (its own wrapper), not the photo + name block; button styling unchanged */
+
+/* Round 3.5 opener spec: the year in the bar is the one opener; 44 px target; arrow cursor (it opens a chooser, not a page) */
+
+html body .pk-tm button.pk-tm-yr.pk-tm-pick {
+  min-height: 44px !important;
+  cursor: default !important;
+}
+
+/* Round 3.5 (Design #8): "Pick my top 5" lives in the lineup header row beside "Were you there?", no floating button */
+
+/* QC R3.5: long hero names on year pages (Lost Bayou Ramblers, Courtney Barnett) wrap onto a second line instead of running off the photo */
+
+/* Nov 8 2026, design_specs/buttons.md: six kinds only (primary, secondary, chip, icon button, play, tour oval) */
+
+#root .pk-cta {
+  letter-spacing: 1px !important;
+}
+
+/* 3. chips: every filter, tab, day, stage and year picker (toggle buttons), plus the Filter button */
+
+#root#root#root button[aria-pressed]:not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):not([aria-label^="Star"]):not([aria-label^="Unstar"]),
+#root#root#root .pk-pf .pk-sqb.out,
+#root#root#root button[style*="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #F2EDE3"] {
+  min-height: 44px !important;
+  border-radius: 4px !important;
+  border: 2px solid #6A6163 !important;
+  background: transparent !important;
+  color: #F2EDE3 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  cursor: default !important;
+}
+
+#root#root#root button[aria-pressed]:not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):not([aria-label^="Star"]):not([aria-label^="Unstar"]) * {
+  color: inherit !important;
+}
+
+#root#root#root main button[aria-pressed="true"]:not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):not([aria-label^="Star"]):not([aria-label^="Unstar"]) {
+  background: #D6B54A !important;
+  border-color: #D6B54A !important;
+  color: #2B2628 !important;
+}
+
+#root#root#root button[aria-pressed]:not([aria-pressed="true"]):not(.pk-ah-star):not(.pk-lh-b):not(.pk-cta):hover {
+  border-color: #F2EDE3 !important;
+}
+
+/* 4. icon buttons: arrows, close, back, star; square, never round */
+
+#root#root#root .pk-bcnav button,
+#root#root#root button[aria-label="Back"],
+#root#root#root .pk-yhb,
+#root#root#root .pk-hd-arr,
+#root#root#root .pk-ah-star {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  border: 2px solid #6A6163 !important;
+  background: rgba(18,22,15,.6) !important;
+  color: #F2EDE3 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+#root#root#root .pk-bcnav button:hover,
+#root#root#root .pk-hd-arr:hover,
+#root#root#root button[aria-label="Back"]:hover {
+  border-color: #F2EDE3 !important;
+}
+
+/* 1-2. strays that become primary or secondary */
+
+/* compact (44px) in bars and floats: cookie bar, Listen, Top five */
+
+#root#root#root#root [aria-label="Cookie choices"] button {
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  border-radius: 6px !important;
+  border: 2px solid rgba(242,237,227,.88) !important;
+  background: rgba(18,22,15,.26) !important;
+  color: #F2EDE3 !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  font-size: 13px !important;
+}
+
+#root#root#root#root [aria-label="Cookie choices"] button:last-of-type {
+  border-color: #D6B54A !important;
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+}
+
+/* 5. play ring per spec */
+
+#root#root#root .pk-bnd-p:not(.inl):not(.pk-yw2),
+#root .pk-hd-play {
+  border-width: 2px !important;
+  border-color: rgba(255,255,255,.92) !important;
+  background: rgba(18,22,15,.35) !important;
+}
+
+/* 6. tour oval: tours only (Tour the Woods, Tour the builds, the Why photo tour) */
+
+/* anything else is a gold text link with an arrow (neighborhood page bottom links) */
+
+#root .pk-hd-links button,
+#root .pk-hd-links button strong {
+  color: #D6B54A !important;
+}
+
+#root .pk-hd-links button:hover,
+#root .pk-hd-links button:hover strong {
+  color: #F2CF62 !important;
+}
+
 /* every other rounded action button becomes secondary (the tour oval is the only rounded button left) */
-#root#root#root main button[style*="border-radius: 999px"]:not(.pk-tour):not(.pk-cta):not([aria-label]):not([aria-pressed]):not([style*="min-height: 30px"]):not([style*="min-height: 44px; padding: 0 18px"]):not([role="radio"]){min-height:50px!important;border-radius:6px!important;border:2px solid rgba(242,237,227,.88)!important;background:rgba(18,22,15,.26)!important;color:#F2EDE3!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;box-shadow:none!important}
-@media (min-width:1200px){#root#root#root main button[style*="border-radius: 999px"]:not(.pk-tour):not(.pk-cta):not([aria-label]):not([aria-pressed]):not([style*="min-height: 30px"]):not([style*="min-height: 44px; padding: 0 18px"]):not([role="radio"]){min-height:56px!important}}
+
+#root#root#root main button[style*="border-radius: 999px"]:not(.pk-tour):not(.pk-cta):not([aria-label]):not([aria-pressed]):not([style*="min-height: 30px"]):not([style*="min-height: 44px; padding: 0 18px"]):not([role="radio"]) {
+  min-height: 50px !important;
+  border-radius: 6px !important;
+  border: 2px solid rgba(242,237,227,.88) !important;
+  background: rgba(18,22,15,.26) !important;
+  color: #F2EDE3 !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+@media (min-width:1200px) {
+  #root#root#root main button[style*="border-radius: 999px"]:not(.pk-tour):not(.pk-cta):not([aria-label]):not([aria-pressed]):not([style*="min-height: 30px"]):not([style*="min-height: 44px; padding: 0 18px"]):not([role="radio"]) {
+    min-height: 56px !important;
+  }
+}
+
 /* on-sale fix 2: day chips (role=radio) are chips like every other day picker, and the chosen day shows */
-#root#root#root main button[role="radio"][style*="border-radius: 999px"]{min-height:44px!important;border-radius:4px!important;border:2px solid #6A6163!important;background:transparent!important;color:#F2EDE3!important;box-shadow:none!important}
-#root#root#root main button[role="radio"][style*="border-radius: 999px"][aria-checked="true"]{background:#D6B54A!important;border-color:#D6B54A!important;color:#2B2628!important}
+
 /* the Buy button keeps its own size inside the order panel and the phone bar */
-html:root #root#root#root#root main button.pk-cta.pri.pk-tb-buy{margin-top:0!important;width:auto!important;min-width:0!important;min-height:50px!important;box-shadow:none!important;text-shadow:none!important;background:#F2B33D!important;color:#12160F!important;border:2px solid #F2B33D!important;border-radius:6px!important}
-html:root #root#root#root#root main aside button.pk-cta.pri.pk-tb-buy{margin-top:14px!important;width:100%!important}

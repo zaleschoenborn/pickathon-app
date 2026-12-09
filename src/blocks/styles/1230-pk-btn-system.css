@@ -1,20 +1,14 @@
-/*pk-btn-system: the one rule set for two-button rows. ID selector so it outranks the older class-chain overrides without any script.*/
-#root .pk-nbbs{flex-wrap:nowrap!important;gap:12px!important;padding-right:0!important;margin-right:0!important}
-#root .pk-nbbs>.pk-bkb{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:max-content!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:0 16px!important;min-height:56px!important;font-size:18px!important;font-weight:800!important;letter-spacing:.04em!important;line-height:1.15!important;white-space:nowrap!important;text-transform:uppercase!important;box-sizing:border-box!important}
-#root .pk-bcc .pk-bcbr{position:absolute!important;left:auto!important;right:12px!important;bottom:14px!important;width:auto!important;display:flex!important;z-index:4}
-#root .pk-bcc .pk-bct{left:14px!important;right:136px!important;bottom:16px!important;top:auto!important;max-width:none!important}
-#root .pk-nbbs>.pk-bkb *{font-size:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;white-space:nowrap!important}
-@media (min-width:601px){#root .pk-bk.pk-one .pk-one-t>:nth-child(2){line-height:1.02!important}}
-#root .pk-nbbs>.pk-bkb.pri,#root main[aria-label$="why"] .pk-bkb.pri{background:rgba(214,181,74,.18)!important;color:#F2CF62!important;border:2px solid #D6B54A!important;border-radius:6px!important}
-#root .pk-nbbs>.pk-bkb.sec{background:rgba(18,22,15,.26)!important;color:#F2EDE3!important;border:2px solid rgba(242,237,227,.88)!important;border-radius:6px!important}
-#root main[aria-label$="why"] .pk-bkb.pri{display:inline-flex;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;max-width:100%!important;min-width:max-content!important;padding:0 24px!important;min-height:56px!important;font-size:18px!important;font-weight:800!important;letter-spacing:.04em!important;line-height:1.15!important;white-space:nowrap!important;text-transform:uppercase!important;box-sizing:border-box!important}
-#root main[aria-label$="why"] .pk-bkb.pri *{font-size:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+/* pk-btn-system: the one rule set for two-button rows. ID selector so it outranks the older class-chain overrides without any script. */
 
-@media (max-width:600px) and (orientation:portrait){
-#root .pk-nbbs{gap:6px!important}
-#root .pk-nbbs>.pk-bkb{font-size:clamp(11.5px,3.18vw,14px)!important;padding:0 8px!important;gap:5px!important;min-height:50px!important;letter-spacing:.02em!important}
-#root main[aria-label$="why"] .pk-bkb.pri{font-size:clamp(11.5px,3.18vw,14px)!important;padding:0 16px!important;min-height:50px!important;letter-spacing:.02em!important}
-#root .pk-bcc .pk-bcbr{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important}
-#root .pk-bcc .pk-bcbr .pk-bcsee.pk-std{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;min-height:46px!important}
-#root .pk-bcc .pk-bct{bottom:70px!important;right:12px!important;max-width:none!important}
+@media (min-width:601px) {
+  #root .pk-bk.pk-one .pk-one-t>:nth-child(2) {
+    line-height: 1.02 !important;
+  }
+}
+
+#root main[aria-label$="why"] .pk-bkb.pri {
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+  border: 2px solid #D6B54A !important;
+  border-radius: 6px !important;
 }

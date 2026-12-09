@@ -2,73 +2,131 @@
    Structure from Ben's Figma design system (named by job, not by value); values are Pickathon's own (sitewide_rules_nov17.md, buttons.md, control_states_dec6_draft1.md).
    Rules: custom properties on :root only; every name starts --ds-; nothing here styles an element. A theme = a second file that sets the same names.
    Change a value here, never copy it into a page block. */
+
 :root {
   /* ground and surfaces */
-  --ds-bg: #2B2628;            /* page ground */
-  --ds-bg-raised: #352F31;     /* cards, sheets, message boxes */
-  --ds-bg-deep: #1F1B1C;       /* below the ground: page edges, empty frames */
-  --ds-bg-media: #15110F;      /* warm black: photo fades, halos, video wells */
-  --ds-line: #4A4245;          /* hairlines and dividers */
-  --ds-edge: #6A6163;          /* control borders at rest (chips, rows, icon buttons) */
-
+  --ds-bg: #2B2628;
+  /* page ground */
+  --ds-bg-raised: #352F31;
+  /* cards, sheets, message boxes */
+  --ds-bg-deep: #1F1B1C;
+  /* below the ground: page edges, empty frames */
+  --ds-bg-media: #15110F;
+  /* warm black: photo fades, halos, video wells */
+  --ds-line: #4A4245;
+  /* hairlines and dividers */
+  --ds-edge: #6A6163;
+  /* control borders at rest (chips, rows, icon buttons) */
   /* text (all pass 4.5:1 on --ds-bg) */
-  --ds-text: #F2EDE3;          /* cream: primary text, icons */
-  --ds-text-2: #CFC7B8;        /* secondary lines */
-  --ds-text-3: #A89F92;        /* tertiary: credits, captions */
+  --ds-text: #F2EDE3;
+  /* cream: primary text, icons */
+  --ds-text-2: #CFC7B8;
+  /* secondary lines */
+  --ds-text-3: #A89F92;
+  /* tertiary: credits, captions */
   --ds-text-on-gold: #2B2628;
-
   /* accents */
-  --ds-gold: #D6B54A;          /* picked fill, where-you-are underline */
-  --ds-gold-bright: #F2CF62;   /* Get tickets fill, primary button text */
+  --ds-gold: #D6B54A;
+  /* picked fill, where-you-are underline */
+  --ds-gold-bright: #F2CF62;
+  /* Get tickets fill, primary button text */
   --ds-gold-tint: rgba(214, 181, 74, .18);
-  --ds-error: #E58A6E;         /* error icon and border ONLY */
-  --ds-hover: rgba(242, 237, 227, .10);   /* faint cream fill: hover, open, placeholders */
+  --ds-error: #E58A6E;
+  /* error icon and border ONLY */
+  --ds-hover: rgba(242, 237, 227, .10);
+  /* faint cream fill: hover, open, placeholders */
   --ds-cream-edge: rgba(242, 237, 227, .88);
-
   /* type */
-  --ds-font: 'Bricolage Grotesque', system-ui, sans-serif;
-  --ds-font-display: 'Pickathon 2014', 'Bricolage Grotesque', Impact, sans-serif;
-  --ds-fs-label: 14px;         /* labels, buttons, chips, small print: 14 / 15 / 16 */
-  --ds-fs-btn: 15px;           /* button labels: 15 / 16 / 16 */
-  --ds-fs-body: 16px;          /* sentences: 16 / 17 / 18 */
-  --ds-fs-card: 19px;          /* card body: 19 / 20 / 21 */
-  --ds-fs-sub: 20px;           /* sub line under a section title: 20 / 21 / 24 */
+  --ds-font: "Bricolage Grotesque", system-ui, sans-serif;
+  --ds-font-display: "Pickathon 2014", "Bricolage Grotesque", Impact, sans-serif;
+  --ds-fs-label: 14px;
+  /* labels, buttons, chips, small print: 14 / 15 / 16 */
+  --ds-fs-btn: 15px;
+  /* button labels: 15 / 16 / 16 */
+  --ds-fs-body: 16px;
+  /* sentences: 16 / 17 / 18 */
+  --ds-fs-card: 19px;
+  /* card body: 19 / 20 / 21 */
+  --ds-fs-sub: 20px;
+  /* sub line under a section title: 20 / 21 / 24 */
   --ds-fs-h3: 24px;
   --ds-fs-h2: 32px;
   --ds-fs-h1: 44px;
   --ds-lh-body: 1.45;
   --ds-lh-tight: 1.05;
-  --ds-track-label: 1px;       /* uppercase labels and header words */
-
+  --ds-track-label: 1px;
+  /* uppercase labels and header words */
   /* spacing (4-step scale) */
-  --ds-s1: 4px; --ds-s2: 8px; --ds-s3: 12px; --ds-s4: 16px; --ds-s5: 24px; --ds-s6: 32px; --ds-s7: 48px; --ds-s8: 64px;
-  --ds-gutter: 20px;           /* page side margin: 20 / 32 / 58 */
-
+  --ds-s1: 4px;
+  --ds-s2: 8px;
+  --ds-s3: 12px;
+  --ds-s4: 16px;
+  --ds-s5: 24px;
+  --ds-s6: 32px;
+  --ds-s7: 48px;
+  --ds-s8: 64px;
+  --ds-gutter: 20px;
+  /* page side margin: 20 / 32 / 58 */
   /* shape and size */
-  --ds-r-chip: 4px;            /* square: choices and icon tools */
-  --ds-r-box: 6px;             /* cards, rows, message boxes */
+  --ds-r-chip: 4px;
+  /* square: choices and icon tools */
+  --ds-r-box: 6px;
+  /* cards, rows, message boxes */
   --ds-r-sheet: 12px;
-  --ds-r-pill: 999px;          /* round: actions only */
-  --ds-target: 44px;           /* minimum tap target */
-  --ds-btn-h: 50px;            /* 50 phone and tablet, 56 desktop */
+  --ds-r-pill: 999px;
+  /* round: actions only */
+  --ds-target: 44px;
+  /* minimum tap target */
+  --ds-btn-h: 50px;
+  /* 50 phone and tablet, 56 desktop */
   --ds-btn-h-compact: 44px;
   --ds-border: 2px;
-
   /* stacking order, top to bottom (Zale, Dec 6 23:59; design_studio-136): popups and the video player, sheets, the mini player, the cookie banner, the install banner, header and bottom bar */
-  --ds-z-bars: 100;            /* header and phone bottom bar */
-  --ds-z-install: 200;         /* app/install strip */
-  --ds-z-cookie: 300;          /* cookie choices banner */
-  --ds-z-mini: 400;            /* mini player */
-  --ds-z-sheet: 500;           /* bottom sheets, More, filter and ticket sheets, and their dimmer */
-  --ds-z-popup: 600;           /* popups, the full video player, and their dimmer */
-
+  --ds-z-bars: 100;
+  /* header and phone bottom bar */
+  --ds-z-install: 200;
+  /* app/install strip */
+  --ds-z-cookie: 300;
+  /* cookie choices banner */
+  --ds-z-mini: 400;
+  /* mini player */
+  --ds-z-sheet: 500;
+  /* bottom sheets, More, filter and ticket sheets, and their dimmer */
+  --ds-z-popup: 600;
+  /* popups, the full video player, and their dimmer */
   /* motion: none that moves on its own; only state changes */
   --ds-ease: 150ms ease-out;
 }
+
 @media (min-width: 768px) {
-  :root { --ds-fs-label: 15px; --ds-fs-btn: 16px; --ds-fs-body: 17px; --ds-fs-card: 20px; --ds-fs-sub: 21px; --ds-gutter: 32px; --ds-fs-h2: 36px; --ds-fs-h1: 52px; }
+  :root {
+    --ds-fs-label: 15px;
+    --ds-fs-btn: 16px;
+    --ds-fs-body: 17px;
+    --ds-fs-card: 20px;
+    --ds-fs-sub: 21px;
+    --ds-gutter: 32px;
+    --ds-fs-h2: 36px;
+    --ds-fs-h1: 52px;
+  }
 }
+
 @media (min-width: 1200px) {
-  :root { --ds-fs-label: 16px; --ds-fs-body: 18px; --ds-fs-card: 21px; --ds-fs-sub: 24px; --ds-gutter: 58px; --ds-btn-h: 56px; --ds-fs-h3: 28px; --ds-fs-h2: 44px; --ds-fs-h1: 64px; }
+  :root {
+    --ds-fs-label: 16px;
+    --ds-fs-body: 18px;
+    --ds-fs-card: 21px;
+    --ds-fs-sub: 24px;
+    --ds-gutter: 58px;
+    --ds-btn-h: 56px;
+    --ds-fs-h3: 28px;
+    --ds-fs-h2: 44px;
+    --ds-fs-h1: 64px;
+  }
 }
-@media (prefers-reduced-motion: reduce) { :root { --ds-ease: 0ms linear; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-ease: 0ms linear;
+  }
+}

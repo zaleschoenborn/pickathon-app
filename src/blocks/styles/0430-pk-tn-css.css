@@ -1,54 +1,64 @@
-
 /* Then and now: one dot per music band, class on the chosen date (year_page.md, story card graphic). Design Studio, Nov 9 2026 */
-#root .pk-st-mix.pk-tn-off{display:none!important}
-#root .pk-tn{min-width:0;padding:18px 18px 14px;border-radius:14px;background:#12160F;color:#F2EDE3;--tn-d:20px;--tn-g:4px}
-#root .pk-tn *{box-sizing:border-box}
-#root .pk-tn-one .pk-tn-nav{display:none}#root#root#root#root .pk-tn button.pk-tn-dot{min-height:0!important;height:var(--tn-d)!important;width:var(--tn-d)!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--c)!important;box-shadow:none!important}#root#root#root#root .pk-tn button.pk-tn-dot.sel{box-shadow:0 0 0 3px #12160F,0 0 0 5px #F2EDE3!important}#root .pk-tn-k{margin:0;font:800 11.5px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#CFC9BC}
-#root .pk-tn-h{margin:4px 0 6px;font:800 22px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#F2EDE3}
-#root .pk-tn-p{margin:0 0 12px;font-size:13.5px;line-height:1.4;color:#CFC9BC}
-#root .pk-tn-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-#root .pk-tn-step{display:flex;align-items:center;gap:6px}
-#root#root .pk-tn button{font-family:'Bricolage Grotesque',sans-serif;cursor:pointer;width:auto}
-#root#root .pk-tn-sb{width:44px!important;height:44px;min-height:44px;padding:0!important;border-radius:6px;border:1.5px solid rgba(242,237,227,.45)!important;background:transparent!important;color:#F2EDE3!important;display:grid;place-items:center}
-#root#root .pk-tn-sb:disabled{opacity:.3;cursor:default}
-#root .pk-tn-sb svg{width:18px;height:18px}
-#root .pk-tn-dt{min-width:118px;text-align:center;line-height:1.1}
-#root .pk-tn-dt b{display:block;font:800 15px 'Bricolage Grotesque',sans-serif;letter-spacing:.06em}
-#root .pk-tn-dt span{display:block;margin-top:2px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}
-#root .pk-tn-chips{display:flex;gap:6px}
-#root#root .pk-tn-chip{min-height:44px;padding:0 12px!important;border-radius:999px;border:1.5px solid rgba(242,237,227,.35)!important;background:transparent!important;color:#F2EDE3!important;font-size:12.5px!important;font-weight:800;letter-spacing:.03em;white-space:nowrap}
-#root#root .pk-tn-chip[aria-pressed="true"]{background:#F2EDE3!important;color:#12160F!important;border-color:#F2EDE3!important}
-#root .pk-tn-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 6px}
-#root .pk-tn-cols div{min-width:0;border-top:3px solid var(--c);padding-top:5px}
-#root .pk-tn-cols b{display:block;font:800 24px/1 'Bricolage Grotesque',sans-serif;color:var(--c)}
-#root .pk-tn-cols span{display:block;margin-top:2px;font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1.2;text-transform:uppercase;color:#B9B3A6;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}@media (max-width:480px){#root .pk-tn-cols span{font-size:9.5px;letter-spacing:0}}
-#root .pk-tn-f{position:relative;margin:4px 0 0}
-#root#root .pk-tn-dot{position:absolute;left:0;top:0;width:var(--tn-d)!important;height:var(--tn-d);min-height:0;padding:0!important;border-radius:50%;border:0!important;background:var(--c)!important;transition:none;box-shadow:none}#root#root .pk-tn-anim .pk-tn-dot{transition:transform .7s cubic-bezier(.3,.7,.2,1),background-color .7s}#root .pk-tn-f:not(.on){visibility:hidden}#root#root .pk-tn-play .pk-tn-dot{transition:transform 1.15s cubic-bezier(.45,.05,.2,1),background-color .9s ease}
-#root#root .pk-tn-dot.mv{box-shadow:0 0 0 1.5px #12160F,0 0 0 3px #F2CF62}
-#root#root .pk-tn-dot.sel{box-shadow:0 0 0 2px #12160F,0 0 0 4.5px #F2EDE3;z-index:2}
-#root#root .pk-tn-dot:focus-visible{outline:2px solid #F2EDE3;outline-offset:3px}
 
-@media (prefers-reduced-motion:reduce){#root#root .pk-tn-dot{transition:none}}
-#root .pk-tn-tip{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);margin-top:-6px;padding:4px 8px;border-radius:4px;background:#F2EDE3;color:#12160F;font:800 12px 'Bricolage Grotesque',sans-serif;white-space:nowrap;display:none}
-@media (hover:hover) and (pointer:fine){#root .pk-tn-tip.on{display:block}}
-#root .pk-tn-card{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(242,237,227,.07);min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#root .pk-tn-card b{font:800 15px 'Bricolage Grotesque',sans-serif}
-#root .pk-tn-card span{font-size:13px;color:#CFC9BC}
-#root .pk-tn-card i{font-style:normal;font-size:13px;color:#F2CF62}
-#root#root .pk-tn-go{margin-left:auto;min-height:36px;padding:0 10px!important;border-radius:6px;border:1.5px solid rgba(242,237,227,.4)!important;background:transparent!important;color:#F2EDE3!important;font-size:12.5px!important;font-weight:800}
-#root .pk-tn-fn{margin:10px 0 0;font-size:11.5px;color:#9A9486}
-#root .pk-tn .pk-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#root .pk-pf>.pk-tn{margin:0 0 18px}
-#root .pk-tn.pk-tn-top{max-width:960px;width:calc(100% - 32px);margin:12px auto 18px}
-#root#root .pk-tn-cols span{font-size:11px;color:var(--c)}
+#root .pk-tn {
+  min-width: 0;
+  padding: 18px 18px 14px;
+  border-radius: 14px;
+  background: #12160F;
+  color: #F2EDE3;
+  --tn-d: 20px;
+  --tn-g: 4px;
+}
+
+#root .pk-tn * {
+  box-sizing: border-box;
+}
+
+#root#root#root#root .pk-tn button.pk-tn-dot {
+  min-height: 0 !important;
+  height: var(--tn-d) !important;
+  width: var(--tn-d) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--c) !important;
+  box-shadow: none !important;
+}
+
+#root#root#root#root .pk-tn button.pk-tn-dot.sel {
+  box-shadow: 0 0 0 3px #12160F,0 0 0 5px #F2EDE3 !important;
+}
+
+#root#root .pk-tn button {
+  font-family: "Bricolage Grotesque",sans-serif;
+  cursor: pointer;
+  width: auto;
+}
+
+#root .pk-tn .pk-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#root .pk-pf>.pk-tn {
+  margin: 0 0 18px;
+}
+
+#root .pk-tn.pk-tn-top {
+  max-width: 960px;
+  width: calc(100% - 32px);
+  margin: 12px auto 18px;
+}
+
 /* Zale, Nov 11: far less text. One headline, the calendar and slider, the dots, and the card for the dot you tap. */
-#root#root#root .pk-tn .pk-tn-k,#root#root#root .pk-tn .pk-tn-mvs,#root#root#root .pk-tn .pk-tn-tg,#root#root#root .pk-tn .pk-tn-p,#root#root#root .pk-tn .pk-tn-fn,#root#root#root .pk-tn .pk-tn-lead{display:none!important}
-#root .pk-tn-h{margin:0 0 10px}
-#root#root .pk-tn-nav{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:nowrap}
-#root .pk-tn-cal{flex:none;display:flex;flex-direction:column;width:64px;border:2px solid #F2EDE3;border-radius:6px;overflow:hidden;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
-#root .pk-tn-cal b:first-child{display:block;background:#F2CF62;color:#2B2628;font-size:12px;font-weight:800;letter-spacing:.14em;line-height:20px}
-#root .pk-tn-cal b:last-child{display:block;color:#F2EDE3;font-size:19px;font-weight:800;line-height:28px}
-#root .pk-tn-sl{flex:1;min-width:0}
-#root#root .pk-tn-rg{display:block;width:100%;height:44px;margin:0;padding:0;accent-color:#F2CF62;background:transparent;cursor:default}
-#root .pk-tn-cap{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}
-@media (max-width:599px){#root .pk-tn{--tn-d:14px;padding:16px 14px 12px}#root .pk-tn-h{font-size:20px}#root .pk-tn-nav{flex-direction:column;align-items:stretch}#root .pk-tn-step{justify-content:space-between}#root .pk-tn-chips>*{flex:1}}
+
+@media (max-width:599px) {
+  #root .pk-tn {
+    --tn-d: 14px;
+    padding: 16px 14px 12px;
+  }
+}

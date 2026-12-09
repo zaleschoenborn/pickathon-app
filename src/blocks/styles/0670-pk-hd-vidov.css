@@ -1,2 +1,101 @@
 /* Neighborhood page: labels over the video shelf cards. */
-#root#root .pk-hd-shelf .pk-hd-bci{position:relative;overflow:hidden}#root#root .pk-hd-shelf .pk-hd-ok{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px 26px;background:linear-gradient(rgba(0,0,0,.6),transparent);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2EDE3}#root#root .pk-hd-shelf .pk-hd-ok em{font-style:normal;color:#F2EDE3}#root#root .pk-hd-shelf .pk-hd-ok span{color:#F2B33D}#root#root .pk-hd-shelf .pk-hd-on{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#F2EDE3;display:flex;flex-direction:column;gap:1px}#root#root .pk-hd-shelf .pk-hd-on b{font-size:16px;font-weight:800;line-height:1.15}#root#root .pk-hd-shelf .pk-hd-on i{font-style:normal;font-size:12px;opacity:.85}#root#root .pk-hd-shelf .pk-hd-bci+.pk-hd-bk{display:none}#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec{background:#F2EDE3!important;border-color:#F2EDE3!important;color:#2B2628!important;margin-top:12px}#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec:hover{background:#DDD6C8!important;border-color:#DDD6C8!important}#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec .pk-hd-spin{font-size:16px;margin-right:6px}#root#root .pk-hd-shelf .pk-hd-ok{justify-content:flex-end!important}#root#root .pk-hd-shelf .pk-hd-kd{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2B33D}#root#root .pk-hd-shelf .pk-hd-ok em{font-size:16px;font-weight:800;letter-spacing:.06em}#root#root .pk-hd-shelf .pk-hd-on b{font-size:22px;line-height:1.1}#root#root .pk-hd-shelf .pk-hd-kd{font-size:12px}
+
+#root#root .pk-hd-shelf .pk-hd-bci {
+  position: relative;
+  overflow: hidden;
+}
+
+#root#root .pk-hd-shelf .pk-hd-ok {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 12px 26px;
+  background: linear-gradient(rgba(0,0,0,.6),transparent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #F2EDE3;
+}
+
+#root#root .pk-hd-shelf .pk-hd-ok em {
+  font-style: normal;
+  color: #F2EDE3;
+}
+
+#root#root .pk-hd-shelf .pk-hd-ok span {
+  color: #F2B33D;
+}
+
+#root#root .pk-hd-shelf .pk-hd-on {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 12px 10px;
+  background: linear-gradient(transparent,rgba(0,0,0,.72));
+  color: #F2EDE3;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#root#root .pk-hd-shelf .pk-hd-on b {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#root#root .pk-hd-shelf .pk-hd-on i {
+  font-style: normal;
+  font-size: 12px;
+  opacity: .85;
+}
+
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec {
+  background: #F2EDE3 !important;
+  border-color: #F2EDE3 !important;
+  color: #2B2628 !important;
+  margin-top: 12px;
+}
+
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec:hover {
+  background: #DDD6C8 !important;
+  border-color: #DDD6C8 !important;
+}
+
+#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec .pk-hd-spin {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+#root#root .pk-hd-shelf .pk-hd-ok {
+  justify-content: flex-end !important;
+}
+
+#root#root .pk-hd-shelf .pk-hd-kd {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #F2B33D;
+}
+
+#root#root .pk-hd-shelf .pk-hd-ok em {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+#root#root .pk-hd-shelf .pk-hd-on b {
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+#root#root .pk-hd-shelf .pk-hd-kd {
+  font-size: 12px;
+}

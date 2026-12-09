@@ -1,116 +1,318 @@
-/*pk-shell: shared shell styles (buttons, feature cards, Tickets, Why close). Home is the reference.*/
+/* pk-shell: shared shell styles (buttons, feature cards, Tickets, Why close). Home is the reference. */
+
 /* Buttons: one look for every call to action */
-#root .pk-cta,#root .pk-bkb.pri,#root .pk-bkb.sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:6px!important;font-family:inherit;font-size:18px!important;font-weight:800!important;letter-spacing:.04em!important;line-height:1.15!important;text-transform:uppercase!important;white-space:nowrap!important;box-sizing:border-box!important;cursor:pointer;text-decoration:none!important}
-#root .pk-cta *,#root .pk-bkb.pri *,#root .pk-bkb.sec *{font-size:inherit!important;letter-spacing:inherit!important;color:inherit!important}
-#root .pk-cta,#root .pk-bkb.pri,#root .pk-bkb.sec{min-height:56px!important}
-@media (max-width:600px) and (orientation:portrait){#root .pk-cta,#root .pk-bkb.pri,#root .pk-bkb.sec{min-height:50px!important}#root .pk-bkb.pk-yhp{min-height:40px!important}}
-#root .pk-cta.pri,#root .pk-bkb.pri{background:rgba(214,181,74,.18)!important;color:#F2CF62!important;border:2px solid #D6B54A!important}
-#root .pk-cta.sec,#root .pk-bkb.sec{background:rgba(18,22,15,.26)!important;color:#F2EDE3!important;border:2px solid rgba(242,237,227,.88)!important}
-#root .pk-cta:hover,#root .pk-bkb.pri:hover,#root .pk-bkb.sec:hover{filter:brightness(1.12)}
-#root .pk-cta:focus-visible,#root .pk-bkb:focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
-@media (max-width:600px) and (orientation:portrait){#root .pk-cta,#root .pk-bkb.pri,#root .pk-bkb.sec{min-height:50px;padding:0 16px;font-size:clamp(11.5px,3.18vw,14px)!important;letter-spacing:.02em!important}}
+
+#root .pk-cta,
+#root .pk-bkb.pri,
+#root .pk-bkb.sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 6px !important;
+  font-family: inherit;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  line-height: 1.15 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+#root .pk-cta *,
+#root .pk-bkb.pri *,
+#root .pk-bkb.sec * {
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
+
+#root .pk-cta,
+#root .pk-bkb.pri,
+#root .pk-bkb.sec {
+  min-height: 56px !important;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-cta,
+  #root .pk-bkb.pri,
+  #root .pk-bkb.sec {
+    min-height: 50px !important;
+  }
+}
+
+#root .pk-cta.pri,
+#root .pk-bkb.pri {
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+  border: 2px solid #D6B54A !important;
+}
+
+#root .pk-cta.sec,
+#root .pk-bkb.sec {
+  background: rgba(18,22,15,.26) !important;
+  color: #F2EDE3 !important;
+  border: 2px solid rgba(242,237,227,.88) !important;
+}
+
+#root .pk-cta:hover,
+#root .pk-bkb.pri:hover,
+#root .pk-bkb.sec:hover {
+  filter: brightness(1.12);
+}
+
+#root .pk-cta:focus-visible,
+#root .pk-bkb:focus-visible {
+  outline: 3px solid #F2CF62;
+  outline-offset: 2px;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-cta,
+  #root .pk-bkb.pri,
+  #root .pk-bkb.sec {
+    min-height: 50px;
+    padding: 0 16px;
+    font-size: clamp(11.5px,3.18vw,14px) !important;
+    letter-spacing: .02em !important;
+  }
+}
 
 /* Feature card (Creative Neighborhoods on Home): text + photo */
-#root .pk-feat.pk-cnb{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;padding:0!important;overflow:hidden;border-radius:16px!important;border:1px solid #3A4331!important;border-left:4px solid #D6B54A!important;background:#1A2017!important}
-#root .pk-feat-t{display:flex;flex-direction:column;gap:12px;padding:28px 28px 28px 26px;min-width:0}
-#root .pk-feat-k{margin:0!important;font-size:var(--t-kick,13.76px)!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#D6B54A!important}
-#root .pk-feat-h{margin:0!important;font-family:"Pickathon 2014",'Bricolage Grotesque',sans-serif!important;font-weight:400!important;font-size:clamp(24px,2.5vw,34px)!important;line-height:1.08!important;letter-spacing:.02em!important;color:#F2EDE3!important;text-wrap:balance}
-#root .pk-feat-p{margin:0!important;font-size:var(--t-line,17px)!important;line-height:1.5!important;color:#DCD6C9!important;max-width:60ch}
-#root .pk-feat-b{margin-top:6px}
-#root .pk-feat-i{position:relative;min-height:280px}
-#root .pk-feat-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
-@media (max-width:860px){#root .pk-feat.pk-cnb{grid-template-columns:1fr}#root .pk-feat-i{order:-1;min-height:0;aspect-ratio:16/9}#root .pk-feat-t{padding:20px 18px 22px 16px}#root .pk-feat-b .pk-cta{width:100%}}
+
+#root .pk-feat.pk-cnb {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: 1px solid #3A4331 !important;
+  border-left: 4px solid #D6B54A !important;
+  background: #1A2017 !important;
+}
+
+#root .pk-feat-t {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px 28px 26px;
+  min-width: 0;
+}
+
+#root .pk-feat-h {
+  margin: 0 !important;
+  font-family: "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(24px,2.5vw,34px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: .02em !important;
+  color: #F2EDE3 !important;
+  text-wrap: balance;
+}
+
+@media (max-width:860px) {
+  #root .pk-feat.pk-cnb {
+    grid-template-columns: 1fr;
+  }
+  #root .pk-feat-t {
+    padding: 20px 18px 22px 16px;
+  }
+}
 
 /* Shared bottom card (Next step): same family as the feature card */
-#root .pk-feat-strip{box-sizing:border-box!important;max-width:100%!important;background:#1A2017!important;border:1px solid #3A4331!important;border-left:4px solid #D6B54A!important;border-radius:16px!important;padding:22px 24px!important}
-#root .pk-feat-strip>div>p:first-child{color:#D6B54A!important;font-size:var(--t-kick,13.76px)!important;letter-spacing:.12em!important}
-#root .pk-feat-strip>div>p:nth-child(2){font-family:"Pickathon 2014",'Bricolage Grotesque',sans-serif!important;font-weight:400!important;font-size:clamp(22px,2.2vw,30px)!important;letter-spacing:.02em!important;line-height:1.1!important;margin-top:6px!important}
-#root .pk-feat-strip>div>p:nth-child(3){font-size:var(--t-line,17px)!important;color:#DCD6C9!important;margin-top:6px!important}
-#root .pk-feat-strip .pk-cta{max-width:100%!important;box-sizing:border-box!important}
-@media (max-width:860px){#root .pk-feat-strip>div{flex:1 1 100%!important}#root .pk-feat-strip .pk-cta{width:100%!important;flex:1 1 100%!important}}
+
+#root .pk-feat-strip {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  background: #1A2017 !important;
+  border: 1px solid #3A4331 !important;
+  border-left: 4px solid #D6B54A !important;
+  border-radius: 16px !important;
+  padding: 22px 24px !important;
+}
+
+#root .pk-feat-strip>div>p:first-child {
+  color: #D6B54A !important;
+  font-size: var(--t-kick,13.76px) !important;
+  letter-spacing: .12em !important;
+}
+
+#root .pk-feat-strip>div>p:nth-child(2) {
+  font-family: "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(22px,2.2vw,30px) !important;
+  letter-spacing: .02em !important;
+  line-height: 1.1 !important;
+  margin-top: 6px !important;
+}
+
+#root .pk-feat-strip>div>p:nth-child(3) {
+  font-size: var(--t-line,17px) !important;
+  color: #DCD6C9 !important;
+  margin-top: 6px !important;
+}
+
+#root .pk-feat-strip .pk-cta {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width:860px) {
+  #root .pk-feat-strip>div {
+    flex: 1 1 100% !important;
+  }
+  #root .pk-feat-strip .pk-cta {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
 
 /* Why: Fall in love with Pickathon = story + photo + next steps */
-#root .pk-fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-#root .pk-fl-t>p:nth-of-type(2){max-width:60ch!important;font-size:var(--t-line,17px)!important;line-height:1.6!important}
-@media (min-width:601px),(orientation:landscape){#root .pk-fl-b .pk-cta{flex:0 0 auto!important;width:auto!important}}
-#root .pk-fl-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-#root .pk-fl-i{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#1A2017}
-#root .pk-fl-i img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block}
-@media (max-width:860px){#root .pk-fl{grid-template-columns:1fr;gap:20px}#root .pk-fl-i{order:-1;aspect-ratio:16/9}}
-@media (max-width:600px) and (orientation:portrait){#root .pk-fl-b{display:flex;flex-wrap:nowrap;gap:6px}#root .pk-fl-b .pk-cta{flex:1 1 0;min-width:max-content;padding:0 10px}}
 
 /* Tickets */
-#root .pk-thero{position:relative;margin:0 0 8px;border-radius:16px;overflow:hidden;height:clamp(200px,30vw,340px);background:#1A2017}
-#root .pk-thero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-#root .pk-thero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,15,0) 30%,rgba(18,22,15,.82) 100%)}
-#root .pk-thero-t{position:absolute;left:24px;right:24px;bottom:20px;z-index:2}
-#root .pk-thero-k{margin:0 0 6px!important;color:#F2CF62!important;font-size:var(--t-kick,13.76px)!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase!important}
-#root .pk-thero h1{margin:0!important;color:#F2EDE3!important;text-shadow:0 2px 18px rgba(0,0,0,.55)}
-@media (max-width:600px) and (orientation:portrait){#root .pk-thero-t{left:16px;right:16px;bottom:14px}}
-#root .pk-tltabs{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;border-bottom:1px solid #2A3125;margin:0 0 6px}
-#root .pk-tltabs::-webkit-scrollbar{display:none}
-#root .pk-tlrows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 36px}
-#root .pk-tlrow{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2A3125}
-#root .pk-tlbadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid #D6B54A;color:#F2CF62;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
-#root .pk-tgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;margin:20px 0 40px}
-@media (max-width:1000px){#root .pk-tgrid{grid-template-columns:1fr}}
-#root .pk-tclosed{margin:0!important;max-width:none!important;background:#1A2017!important;color:#F2EDE3!important;border:1px solid #3A4331;border-left:4px solid #D6B54A;border-radius:16px!important}
-#root .pk-tclosed h2{color:#F2EDE3!important;font-family:"Pickathon 2014",'Bricolage Grotesque',sans-serif!important;font-weight:400!important;letter-spacing:.02em}
-#root .pk-tclosed p{color:#DCD6C9!important}
-#root .pk-tclosed input{border-radius:6px!important;border:1px solid #8C947C!important;background:#12160F!important;color:#F2EDE3!important;min-height:56px!important}
-#root .pk-tclosed input::placeholder{color:#9A9486}
-#root .pk-tclosed .pk-cta.pri{min-height:56px!important}
-#root .pk-tclosed .pk-feat-k{color:#D6B54A!important}
-@media (min-width:601px),(orientation:landscape){#root .pk-lutease .pk-cta{width:auto!important;flex:0 0 auto!important}}
-#root .pk-tclosed [role=alert]{color:#F2A08A!important}
-@media (max-width:600px) and (orientation:portrait){#root .pk-tclosed input{min-height:50px!important}#root .pk-tclosed .pk-cta.pri{min-height:50px!important}#root .pk-tclosed .pk-cta{flex:1 1 100%!important}}
-#root .pk-tprice{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:16px;border:1px solid #3A4331;background:#1A2017}
-#root .pk-tprice-k{margin:0;font-size:var(--t-kick,13.76px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A}
-#root .pk-tprice-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#root .pk-tprice-g>div{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:10px;background:#12160F;border:1px solid #2A3125}
-#root .pk-tprice-g b{font-size:clamp(22px,2.2vw,28px);font-weight:800;color:#F2EDE3;line-height:1.1}
-#root .pk-tprice-g span{font-size:14px;color:#CFC9BC;line-height:1.3}
-#root .pk-tprice .pk-cta{align-self:flex-start}
-#root .pk-tprice .pk-cta{white-space:normal!important;text-align:center;max-width:100%}
-@media (max-width:600px) and (orientation:portrait){#root .pk-tprice .pk-cta{align-self:stretch}}
-@media (max-width:600px) and (orientation:portrait){#root .pk-bkb.pk-yhp{min-height:40px;padding:0 12px}}
+
+#root .pk-thero {
+  position: relative;
+  margin: 0 0 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  height: clamp(200px,30vw,340px);
+  background: #1A2017;
+}
+
+#root .pk-thero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+#root .pk-thero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(18,22,15,0) 30%,rgba(18,22,15,.82) 100%);
+}
+
+#root .pk-thero-t {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+  z-index: 2;
+}
+
+#root .pk-thero-k {
+  margin: 0 0 6px !important;
+  color: #F2CF62 !important;
+  font-size: var(--t-kick,13.76px) !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+#root .pk-thero h1 {
+  margin: 0 !important;
+  color: #F2EDE3 !important;
+  text-shadow: 0 2px 18px rgba(0,0,0,.55);
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-thero-t {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+  }
+}
+
+#root .pk-tclosed input::placeholder {
+  color: #9A9486;
+}
+
 /* Email fields that sit beside a shared button match it */
-#root#root#root input:has(+ .pk-cta),#root#root#root input:has(~ .pk-cta){height:56px!important;max-height:56px!important;align-self:center!important;min-height:56px!important;border-radius:6px!important;background:#12160F!important;color:#F2EDE3!important;border:1px solid #8C947C!important;padding:0 16px!important;box-sizing:border-box!important}
-#root input:has(+ .pk-cta)::placeholder,#root input:has(~ .pk-cta)::placeholder{color:#9A9486}
-#root input[aria-invalid="true"]:has(~ .pk-cta){border-color:#F2A08A!important}
-#root#root#root input:has(~ .pk-cta) ~ .pk-cta{align-self:center!important;margin-top:0!important;margin-bottom:0!important}
-@media (max-width:600px) and (orientation:portrait){#root#root#root input:has(+ .pk-cta),#root#root#root input:has(~ .pk-cta){min-height:50px!important;height:50px!important;max-height:50px!important}}
-@media (max-width:600px) and (orientation:portrait){#root .pk-bkb.pk-svb,#root .pk-bkb.pk-awb{padding:0 8px!important;gap:5px!important}}
-#root .pk-act-acts{grid-template-columns:minmax(max-content,1fr) minmax(max-content,1fr)!important}
-#root .pk-act-acts>.pk-bkb{min-width:0!important}
-@media (max-width:480px){#root#root#root .pk-act-acts{grid-template-columns:1fr!important}}@media (max-width:1199px){#root#root#root .pk-act-acts>.pk-bkb{white-space:normal!important;text-overflow:clip!important;line-height:1.2!important;padding-top:8px!important;padding-bottom:8px!important}}
+
+#root#root#root input:has(+ .pk-cta),
+#root#root#root input:has(~ .pk-cta) {
+  height: 56px !important;
+  max-height: 56px !important;
+  align-self: center !important;
+  min-height: 56px !important;
+  border-radius: 6px !important;
+  background: #12160F !important;
+  color: #F2EDE3 !important;
+  border: 1px solid #8C947C !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+}
+
+#root input:has(+ .pk-cta)::placeholder,
+#root input:has(~ .pk-cta)::placeholder {
+  color: #9A9486;
+}
+
+#root#root#root input:has(~ .pk-cta) ~ .pk-cta {
+  align-self: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root#root#root input:has(+ .pk-cta),
+  #root#root#root input:has(~ .pk-cta) {
+    min-height: 50px !important;
+    height: 50px !important;
+    max-height: 50px !important;
+  }
+}
+
 /* Quiet back button */
-#root .pk-backb{background:transparent!important;color:#CFC9BC!important;padding-left:0!important;font-weight:700!important}
-#root .pk-backb:hover{color:#F2EDE3!important}
-#root .pk-backb{min-width:44px!important;min-height:44px!important}
-#root .pk-soc{width:44px!important;min-height:44px!important;height:44px!important}
-#root .pk-lnk{min-height:44px!important;display:inline-flex!important;align-items:center!important}
-#root .pk-sqb{min-height:44px!important}
-#root .pk-bkb.sec{min-height:56px!important}
-@media (max-width:600px) and (orientation:portrait){#root .pk-bkb.sec{min-height:50px!important}}
-#root .pk-yhd:has(~ article .pk-yb) .pk-pyl,#root .pk-yhd:has(~ article .pk-yb) .pk-yhl{display:none!important}
-#root .pk-yhd:has(~ article .pk-yb) .pk-yhp{margin-left:auto!important}
-#root .pk-yb{background:var(--yb-band);color:#FFFEF2;border-radius:16px;overflow:hidden;margin:6px 0 18px}
-#root .pk-yb-in{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 16px 22px;text-align:center}
-#root .pk-yb-badge{width:170px;height:auto;display:block}
-#root .pk-yb-h{margin:0!important;font-family:"Pickathon 2014",sans-serif!important;font-weight:400!important;font-size:clamp(26px,9.4vw,40px)!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap;color:#FFFEF2!important;text-transform:none}
-#root .pk-yb-d{margin:10px 0 0;font:700 13px/1.3 "Courier Prime","Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;color:#FFFEF2}
-#root .pk-yb-stripe{display:flex;height:10px}
-#root .pk-yb-stripe span{flex:1 1 0}
-@media(min-width:1200px){#root .pk-yb-in{flex-direction:row;gap:36px;padding:26px 48px;text-align:left;justify-content:flex-start}#root .pk-yb-badge{width:220px}#root .pk-yb-h{font-size:clamp(40px,5vw,64px)!important}#root .pk-yb-d{font-size:15px}}
-#root .pk-yb-on .pk-story{background:#1F1C1D!important;color:#F2EDE3!important;border-top:4px solid var(--yb-warm)!important;border-radius:16px!important}
-#root .pk-yb-on .pk-story:before{display:none!important}
-#root .pk-yb-on .pk-st-main{padding-left:0}
-#root .pk-yb-on .pk-st-k{color:var(--yb-light)!important}
-#root .pk-yb-on .pk-st-h,#root .pk-yb-on h2.pk-st-h{color:#F2EDE3!important}
-#root .pk-yb-on .pk-story p.pk-st-p,#root .pk-yb-on .pk-story .pk-st-p:first-letter{color:#E6E0D3!important}
-#root .pk-yb-on .pk-sttog{border-color:#F2EDE3!important;color:#F2EDE3!important}
-#root .pk-yb-on .pk-st-side .pk-st-w.pk-cta,#root .pk-yb-on .pk-st-side .pk-st-l.pk-cta{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;min-height:56px!important;padding:0 16px!important;border-radius:6px!important;margin-top:0;font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-#root .pk-yb-on .pk-st-side .pk-st-w.pk-cta i,#root .pk-yb-on .pk-st-side .pk-st-w.pk-cta{color:#F2CF62!important}
-#root .pk-yb-on .pk-st-side .pk-st-l.pk-cta{background:#12160F!important;color:#F2EDE3!important;border:2px solid #F2EDE3!important}
-@media (max-width:600px) and (orientation:portrait){#root .pk-yb-on .pk-st-side .pk-st-w.pk-cta,#root .pk-yb-on .pk-st-side .pk-st-l.pk-cta{min-height:50px!important;font-size:clamp(11.5px,3.18vw,14px)}}
+
+#root .pk-backb {
+  background: transparent !important;
+  color: #CFC9BC !important;
+  padding-left: 0 !important;
+  font-weight: 700 !important;
+}
+
+#root .pk-backb:hover {
+  color: #F2EDE3 !important;
+}
+
+#root .pk-backb {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+#root .pk-soc {
+  width: 44px !important;
+  min-height: 44px !important;
+  height: 44px !important;
+}
+
+#root .pk-lnk {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+#root .pk-sqb {
+  min-height: 44px !important;
+}
+
+#root .pk-bkb.sec {
+  min-height: 56px !important;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-bkb.sec {
+    min-height: 50px !important;
+  }
+}

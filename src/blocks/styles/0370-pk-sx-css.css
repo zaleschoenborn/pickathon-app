@@ -1,27 +1,29 @@
-
 /* Every set an act played, every year, from the master schedule (Zale, Nov 9 08:03) */
-#root .pk-sx{margin:28px 0 8px;max-width:1200px}
-#root .pk-sx-ys{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px 28px}
-#root .pk-sx-y{border-top:1px solid rgba(242,237,227,.18);padding-top:10px}
-#root#root .pk-sx-yl{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:transparent;color:#F2EDE3;font-family:"Pickathon 2014",sans-serif!important;font-weight:400!important;font-size:22px;line-height:1;text-transform:uppercase;cursor:pointer}
-#root .pk-sx-yl span{color:#D6B54A;margin-left:6px}
-#root .pk-sx-l{list-style:none;margin:2px 0 0;padding:0}
-#root .pk-sx-l li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:44px;border-bottom:1px solid rgba(242,237,227,.08)}
-#root .pk-sx-t{font-size:15px;color:#CFC9BC;min-width:150px}
-#root#root .pk-sx-p{min-height:44px;padding:0;border:0;background:transparent;color:#D6B54A;font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-#root .pk-sx-p0{font-size:15px;font-weight:800;color:#F2EDE3}
-#root#root .pk-sx-p0{display:inline-flex;align-items:center;min-height:44px;font-weight:700}#root#root .pk-sx-p{font-weight:700}#root#root .pk-sxy-l li>.pk-sx-p0{min-height:30px;font-size:14px}
-html:root:root:root:root:root:root:root:root:root:root .pk-tly.z:not(.w){display:none!important}
-#root .pk-sxy{margin-top:34px;max-width:760px}
-#root .pk-sxy-d,#root .pk-sxy-k{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-#root#root .pk-sxy-db,#root#root .pk-sxy-kb{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(242,237,227,.45)!important;background:transparent!important;color:#F2EDE3;font:800 14px 'Bricolage Grotesque',sans-serif;cursor:default}
-#root#root .pk-sxy-kb{min-height:40px;font-size:13px;padding:0 14px}
-#root#root .pk-sxy-db[aria-pressed="true"],#root#root .pk-sxy-kb[aria-pressed="true"]{background:#F2EDE3!important;color:#2B2628;border-color:#F2EDE3!important}
-#root .pk-sxy-n{margin-left:auto;font-size:13px;color:#ABA597}
-#root .pk-sxy-l{list-style:none;margin:6px 0 0;padding:0}
-#root .pk-sxy-l li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-height:48px;border-bottom:1px solid rgba(242,237,227,.1)}
-#root .pk-sxy-t{font-size:14px;color:#CFC9BC;font-variant-numeric:tabular-nums}
-#root .pk-sxy-a{font-size:16px;font-weight:700;color:#F2EDE3;min-width:0}
-#root#root .pk-sxy-ab{min-height:44px;padding:0;border:0;background:transparent;color:#F2EDE3;font:inherit;text-align:left;cursor:pointer}
-#root#root .pk-sxy-ab:hover{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:699px){#root .pk-sxy-l li{grid-template-columns:72px minmax(0,1fr);padding:4px 0}#root .pk-sxy-l li>.pk-sx-p,#root .pk-sxy-l li>.pk-sx-p0{grid-column:2;min-height:30px;justify-self:start;font-size:14px}}
+
+#root#root .pk-sxy-db {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242,237,227,.45) !important;
+  background: transparent !important;
+  color: #F2EDE3;
+  font: 800 14px "Bricolage Grotesque",sans-serif;
+  cursor: default;
+}
+
+#root#root .pk-sxy-db[aria-pressed="true"] {
+  background: #F2EDE3 !important;
+  color: #2B2628;
+  border-color: #F2EDE3 !important;
+}
+
+#root .pk-sxy-l {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+#root#root .pk-sxy-ab:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

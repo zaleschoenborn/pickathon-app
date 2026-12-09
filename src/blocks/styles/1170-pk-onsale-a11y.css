@@ -1,3 +1,13 @@
 /* on-sale fix 6: 44px steppers on the Tickets page; a stepper that cannot go lower says so */
-html:root #root#root#root main button[aria-label^="One fewer"],html:root #root#root#root main button[aria-label^="One more"]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
-#root main button[aria-disabled="true"]{cursor:default!important}
+
+html:root #root#root#root main button[aria-label^="One fewer"],
+html:root #root#root#root main button[aria-label^="One more"] {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+#root main button[aria-disabled="true"] {
+  cursor: default !important;
+}

@@ -1,7 +1,38 @@
 /* Nov 10 (Zale): a thin year strip, left = back to that year's lineup, right = a small way home to 2027 */
-.pk-tm{justify-content:space-between!important;min-height:38px!important;padding:2px 12px!important;gap:8px}
-.pk-tm img{height:22px}
-.pk-tm button.pk-tm-yr{flex:0 1 auto!important;width:auto!important;justify-content:flex-start!important;margin-right:auto;min-height:38px!important;padding:0!important;gap:7px;background:transparent!important;color:#F2EDE3!important;font:800 14px 'Bricolage Grotesque',sans-serif!important;text-transform:none!important;letter-spacing:.02em!important}
-.pk-tm button.pk-tm-yr img{display:none}
-.pk-tm button.pk-tm-yr span{font-size:24px;line-height:1;color:var(--tma,#F2CF62);margin-top:-3px}
-.pk-tm button.pk-tm-bk{min-height:44px!important;padding:0 13px!important;background:transparent!important;color:#F2EDE3!important;border:0!important;font-size:11px!important;letter-spacing:.06em;position:relative}.pk-tm button.pk-tm-bk::before{content:'';position:absolute;left:0;right:0;top:8px;bottom:8px;border:1.5px solid rgba(242,237,227,.55);border-radius:999px;pointer-events:none}
+
+.pk-tm {
+  justify-content: space-between !important;
+  min-height: 38px !important;
+  padding: 2px 12px !important;
+  gap: 8px;
+}
+
+.pk-tm img {
+  height: 22px;
+}
+
+.pk-tm button.pk-tm-yr {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  justify-content: flex-start !important;
+  margin-right: auto;
+  min-height: 38px !important;
+  padding: 0 !important;
+  gap: 7px;
+  background: transparent !important;
+  color: #F2EDE3 !important;
+  font: 800 14px "Bricolage Grotesque",sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: .02em !important;
+}
+
+.pk-tm button.pk-tm-yr img {
+  display: none;
+}
+
+.pk-tm button.pk-tm-yr span {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--tma,#F2CF62);
+  margin-top: -3px;
+}

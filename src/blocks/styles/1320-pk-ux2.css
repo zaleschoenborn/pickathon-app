@@ -1,13 +1,52 @@
-
 /* Nov 10 UI review (neighborhood pages): what happens here, the video and who built it come first; the long record and schedule come after; desktop hero is shorter */
-#root#root section.pk-hd-w{display:flex;flex-direction:column}
-#root#root section.pk-hd-w>.pk-hd-desc{order:0}
-#root#root section.pk-hd-w>.pk-hd-cols{order:1}
-#root#root section.pk-hd-w>.pk-hd-yh{order:2}
-#root#root section.pk-hd-w>.pk-hd-yw{order:2}
-#root#root section.pk-hd-w>.pk-hd-who{order:3}
-#root#root section.pk-hd-w>.pk-nh,#root#root section.pk-hd-w>.pk-hyr{order:5}
-#root#root section.pk-hd-w>.pk-hm{order:6}
-#root#root section.pk-hd-w>.pk-hd-links{order:7}
-#root#root section.pk-hd-w>.pk-hd-end{order:8}
-@media (min-width:1000px){#root#root#root .pk-hd-hero{height:380px}#root#root#root .pk-hd-cols .pk-hd-vid{max-width:720px}}
+
+#root#root section.pk-hd-w {
+  display: flex;
+  flex-direction: column;
+}
+
+#root#root section.pk-hd-w>.pk-hd-desc {
+  order: 0;
+}
+
+#root#root section.pk-hd-w>.pk-hd-cols {
+  order: 1;
+}
+
+#root#root section.pk-hd-w>.pk-hd-yh {
+  order: 2;
+}
+
+#root#root section.pk-hd-w>.pk-hd-yw {
+  order: 2;
+}
+
+#root#root section.pk-hd-w>.pk-hd-who {
+  order: 3;
+}
+
+#root#root section.pk-hd-w>.pk-nh,
+#root#root section.pk-hd-w>.pk-hyr {
+  order: 5;
+}
+
+#root#root section.pk-hd-w>.pk-hm {
+  order: 6;
+}
+
+#root#root section.pk-hd-w>.pk-hd-links {
+  order: 7;
+}
+
+#root#root section.pk-hd-w>.pk-hd-end {
+  order: 8;
+}
+
+@media (min-width:1000px) {
+  #root#root#root .pk-hd-hero {
+    height: 380px;
+  }
+  #root#root#root .pk-hd-cols .pk-hd-vid {
+    max-width: 720px;
+  }
+}

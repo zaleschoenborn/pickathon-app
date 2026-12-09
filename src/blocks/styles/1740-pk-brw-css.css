@@ -1,48 +1,110 @@
-
 /* Nov 29 (Zale, design_home): phone and tablet BROWSER header and menu. The installed app keeps the bottom tabs. */
-.pk-mnu,.pk-mast{display:none}
-html.pk-brw body:not(.pkpl-hood) #root#root#root#root#root#root:has(nav[aria-label="App"]) nav[aria-label="App"]{display:none!important}   /* pages without the header (The Farm map) keep their tabs */
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header{position:relative}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu{display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;margin:0 0 0 -8px;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Search the site"],html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Back"]{display:none!important}   /* Zale Nov 29: in a browser the browser's own back does Back; the installed app keeps its arrow */
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]{position:static!important;transform:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;flex:none!important;width:auto!important;margin:0 0 0 2px!important;padding:0 4px 0 0!important;min-height:44px;border:0!important}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>img{height:40px!important;width:auto!important;margin:0!important}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>span.pkp-mono,html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]+span{display:none!important}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast{display:block;white-space:nowrap;text-align:left;font:700 13px/1.2 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.01em;color:#F2EDE3}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast>span{display:block}
+
+.pk-mnu,
+.pk-mast {
+  display: none;
+}
+
+html.pk-brw body:not(.pkpl-hood) #root#root#root#root#root#root:has(nav[aria-label="App"]) nav[aria-label="App"] {
+  display: none !important;
+}
+
+/* pages without the header (The Farm map) keep their tabs */
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header {
+  position: relative;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 0 -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu:focus-visible {
+  outline: 2px solid #F2CF62;
+  outline-offset: -2px;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Search the site"],
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Back"] {
+  display: none !important;
+}
+
+/* Zale Nov 29: in a browser the browser's own back does Back; the installed app keeps its arrow */
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] {
+  position: static !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: none !important;
+  width: auto !important;
+  margin: 0 0 0 2px !important;
+  padding: 0 4px 0 0 !important;
+  min-height: 44px;
+  border: 0 !important;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>img {
+  height: 40px !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]>span.pkp-mono,
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"]+span {
+  display: none !important;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast {
+  display: block;
+  white-space: nowrap;
+  text-align: left;
+  font: 700 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
+  letter-spacing: .01em;
+  color: #F2EDE3;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast>span {
+  display: block;
+}
+
 /* Lineup (Zale Nov 29): the year picker takes the dates' place; the logo stays as the way home */
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header:has(.pk-lnh-b) .pk-mast{display:none!important}
-html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b{position:static!important;transform:none!important;margin:0 0 0 6px!important}
-@media (max-width:379px){html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b .pk-lnb-k{display:none!important}}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header:has(.pk-lnh-b) .pk-mast {
+  display: none !important;
+}
+
+html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b {
+  position: static !important;
+  transform: none !important;
+  margin: 0 0 0 6px !important;
+}
+
+@media (max-width:379px) {
+  html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header .pk-lnh-b .pk-lnb-k {
+    display: none !important;
+  }
+}
+
 /* the menu sheet: four main pages on top */
-.pk-mmain{margin:4px 0 18px;border-top:1px solid rgba(245,239,226,.14)}
-.pk-mmain button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 4px;border:0;border-bottom:1px solid rgba(245,239,226,.14);background:transparent;color:#F5EFE2;text-align:left;font:inherit;cursor:pointer}
-.pk-mmain svg{flex:none;color:#D6B54A}
-.pk-mmain button>span:nth-child(2){flex:1;min-width:0}
-.pk-mm-t{display:block;font:800 22px/1.15 'Bricolage Grotesque',system-ui,sans-serif}
-.pk-mm-x{display:block;margin-top:3px;font:500 15px/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:rgba(245,239,226,.82)}
-.pk-mm-c{color:#D6B54A;font-size:24px;line-height:1}
-.pk-mmain button:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
+
 /* the app banner: sits above the page at the very top, folds away on scroll */
-#pk-appban{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:10px;height:var(--pk-banh,64px);box-sizing:border-box;padding:0 12px 0 4px;padding-top:env(safe-area-inset-top,0px);background:#15110F;color:#F5EFE2;border-bottom:1px solid rgba(245,239,226,.12);font-family:'Bricolage Grotesque',system-ui,sans-serif;transition:transform .25s ease}
-#pk-appban.off{transform:translateY(-100%)}
-#pk-appban img{width:44px;height:44px;border-radius:10px;flex:none}
-#pk-appban .ab-x{min-width:40px;min-height:44px;border:0;background:transparent;color:rgba(245,239,226,.75);font-size:18px;cursor:pointer}
-#pk-appban .ab-t{flex:1;min-width:0;line-height:1.25}
-#pk-appban .ab-t b{display:block;font-weight:800;font-size:16px}
-#pk-appban .ab-t span{display:block;font-size:14px;color:rgba(245,239,226,.82)}
-#pk-appban .ab-go{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#F2EDE3;color:#12160F;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-html.pk-banon .pkp{top:var(--pk-ban,0px)!important;transition:top .25s ease}
-#pk-howsc{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
-#pk-howsc .hw{width:100%;max-width:560px;background:#1C1714;color:#F5EFE2;border-radius:18px 18px 0 0;padding:20px 20px calc(28px + env(safe-area-inset-bottom,0px));font-family:'Bricolage Grotesque',system-ui,sans-serif}
-#pk-howsc .hw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-#pk-howsc h2{margin:6px 0 0;font-family:'Pickathon 2014','Bricolage Grotesque',Impact,sans-serif!important;font-weight:400!important;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
-#pk-howsc .hw-x:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}
-#pk-howsc .hw-x{flex:none;min-width:44px;min-height:44px;border:0;background:transparent;color:#F5EFE2;font-size:20px;cursor:pointer}
-#pk-howsc p{margin:8px 0 6px;font-size:16px;line-height:1.4;color:rgba(245,239,226,.86)}
-#pk-howsc ol{list-style:none;margin:0;padding:0}
-#pk-howsc li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(245,239,226,.14)}
-#pk-howsc li>b{flex:none;width:32px;height:32px;border-radius:50%;background:#D6B54A;color:#12160F;font-size:16px;line-height:32px;text-align:center}
-#pk-howsc li span b{display:block;font-size:17px;line-height:1.3}
-#pk-howsc li span span{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:rgba(245,239,226,.82)}
+
+#pk-howsc .hw-x:focus-visible {
+  outline: 2px solid #F2CF62;
+  outline-offset: -2px;
+}

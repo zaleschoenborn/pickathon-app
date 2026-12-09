@@ -1,16 +1,66 @@
 /* Desktop header: the Lineup button's gold underline look. */
-html body header nav button.pk-lnb{display:inline-flex!important;align-items:center;gap:8px;border:0!important;border-bottom:2px solid #D6B54A!important;border-radius:4px 4px 0 0!important;background:transparent!important;padding:0 10px 0 12px!important;margin:0 4px;opacity:1!important}
-html body header nav button.pk-lnb:hover,html body header button.pk-lnh-b:hover{background:rgba(242,237,227,.10)!important}
-html body header nav button.pk-lnb .pk-lnb-k{font:inherit;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-html body header nav button.pk-lnb .pk-lnb-y{font:400 26px/1 "Pickathon 2014",'Bricolage Grotesque',sans-serif!important;letter-spacing:.04em!important;padding-top:4px;color:inherit}
-html.pk-lnh body .pk-tm{display:none!important}
+
+html body header nav button.pk-lnb:hover,
+html body header button.pk-lnh-b:hover {
+  background: rgba(242,237,227,.10) !important;
+}
+
+html.pk-lnh body .pk-tm {
+  display: none !important;
+}
+
 html.pk-lnh.pk-tmbar body #root#root#root#root#root .pkp>header>div:first-child>button[aria-label="Pickathon home"],
-html.pk-lnh.pk-tmbar body #root#root#root#root#root .pkp>header>div:first-child>span{visibility:visible!important}
-html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child{flex-wrap:nowrap}
-html body header button.pk-lnh-b.pk-lnh-bk{border-bottom-color:transparent!important;padding-left:4px}
-html body header button.pk-lnh-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:8px;padding:0 8px 0 10px;border:0!important;border-bottom:2px solid #D6B54A!important;border-radius:4px 4px 0 0!important;background:transparent!important;color:#F2EDE3!important;cursor:pointer}
-html body header button.pk-lnh-b .pk-lnb-k{font:800 12px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.1em;text-transform:uppercase}
-html body header button.pk-lnh-b .pk-lnb-y{font:400 22px/1 "Pickathon 2014",'Bricolage Grotesque',sans-serif!important;letter-spacing:.04em!important;padding-top:3px}
-html body header button.pk-lnh-y{margin-left:-6px;padding-left:6px!important;padding-right:8px!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(242,237,227,.45)}
-html.pk-lnh .pk-hdw{display:none}
-html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child>span{display:none!important}
+html.pk-lnh.pk-tmbar body #root#root#root#root#root .pkp>header>div:first-child>span {
+  visibility: visible !important;
+}
+
+html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child {
+  flex-wrap: nowrap;
+}
+
+html body header button.pk-lnh-b.pk-lnh-bk {
+  border-bottom-color: transparent !important;
+  padding-left: 4px;
+}
+
+html body header button.pk-lnh-b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0 8px 0 10px;
+  border: 0 !important;
+  border-bottom: 2px solid #D6B54A !important;
+  border-radius: 4px 4px 0 0 !important;
+  background: transparent !important;
+  color: #F2EDE3 !important;
+  cursor: pointer;
+}
+
+html body header button.pk-lnh-b .pk-lnb-k {
+  font: 800 12px/1 "Bricolage Grotesque",sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+html body header button.pk-lnh-b .pk-lnb-y {
+  font: 400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
+  letter-spacing: .04em !important;
+  padding-top: 3px;
+}
+
+html body header button.pk-lnh-y {
+  margin-left: -6px;
+  padding-left: 6px !important;
+  padding-right: 8px !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(242,237,227,.45);
+}
+
+html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child>span {
+  display: none !important;
+}

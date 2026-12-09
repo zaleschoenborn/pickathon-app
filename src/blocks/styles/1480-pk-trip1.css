@@ -1,19 +1,163 @@
 /* Trip planning cards (pk-trip). */
-#root .pk-trip{margin-top:20px}
-#root .pk-tb{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:18px;border-radius:16px;background:#383234;border:1px solid #4F4749}
-#root .pk-tbf{margin:0;display:flex;flex-direction:column;gap:3px;min-width:0}
-#root .pk-tbf b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;line-height:1.15;color:#F2EDE3}
-#root .pk-tbf span{font-size:13px;line-height:1.3;color:#CFC9BC}
-#root .pk-tbb{grid-column:1/-1;width:100%}
-#root .pk-tk{margin:28px 0 12px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F2B33D}
-#root .pk-tp{display:grid;grid-template-columns:1fr;gap:16px}
-#root .pk-tpc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#1A2017;border:1px solid #3A4331;min-width:0}
-#root .pk-tpc img{display:block;width:100%;height:170px;object-fit:cover;margin:0}
-#root .pk-tpt{padding:16px 16px 8px}
-#root .pk-tpt h2{margin:0;font-family:'Pickathon 2014','Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;line-height:1.05;color:#F2EDE3}
-#root .pk-tpt p{margin:8px 0 10px;font-size:15px;line-height:1.4;color:#CFC9BC}
-#root .pk-tpt .pk-lnk{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid rgba(242,237,227,.1);background:transparent;color:#F2EDE3;font:inherit;font-size:15px;text-align:left;cursor:pointer}
-#root .pk-te{display:flex;flex-wrap:wrap;gap:10px}
-#root .pk-te-b{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #F2EDE3;background:transparent;color:#F2EDE3;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-@media(min-width:1200px){#root .pk-tb{grid-template-columns:repeat(4,1fr) auto;align-items:center;padding:22px 26px}#root .pk-tbb{grid-column:auto;width:auto;min-width:180px}#root .pk-tp{grid-template-columns:repeat(4,1fr)}#root .pk-tpc img{height:180px}#root .pk-tpc .pk-lnk{color:#F2EDE3}#root .pk-tpc .pk-arr{color:#F2B33D}#root .pk-te .pk-lnk{background:transparent;border:0;padding:0 2px;min-height:44px;color:#F2B33D;font-weight:800;font-size:15px;text-decoration:underline;cursor:pointer}#root .pk-tbf b{font-size:22px}}
-@media(min-width:700px) and (max-width:1199px){#root .pk-tpc img{height:170px}}
+
+#root .pk-trip {
+  margin-top: 20px;
+}
+
+#root .pk-tb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #383234;
+  border: 1px solid #4F4749;
+}
+
+#root .pk-tbf {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+#root .pk-tbf b {
+  font-family: "Bricolage Grotesque",sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.15;
+  color: #F2EDE3;
+}
+
+#root .pk-tbf span {
+  font-size: 13px;
+  line-height: 1.3;
+  color: #CFC9BC;
+}
+
+#root .pk-tbb {
+  grid-column: 1/-1;
+  width: 100%;
+}
+
+#root .pk-tk {
+  margin: 28px 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #F2B33D;
+}
+
+#root .pk-tp {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+#root .pk-tpc {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1A2017;
+  border: 1px solid #3A4331;
+  min-width: 0;
+}
+
+#root .pk-tpc img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  margin: 0;
+}
+
+#root .pk-tpt {
+  padding: 16px 16px 8px;
+}
+
+#root .pk-tpt h2 {
+  margin: 0;
+  font-family: "Pickathon 2014","Bricolage Grotesque",sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.05;
+  color: #F2EDE3;
+}
+
+#root .pk-tpt p {
+  margin: 8px 0 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #CFC9BC;
+}
+
+#root .pk-tpt .pk-lnk {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid rgba(242,237,227,.1);
+  background: transparent;
+  color: #F2EDE3;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+#root .pk-te {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (min-width:1200px) {
+  #root .pk-tb {
+    grid-template-columns: repeat(4,1fr) auto;
+    align-items: center;
+    padding: 22px 26px;
+  }
+  #root .pk-tbb {
+    grid-column: auto;
+    width: auto;
+    min-width: 180px;
+  }
+  #root .pk-tp {
+    grid-template-columns: repeat(4,1fr);
+  }
+  #root .pk-tpc img {
+    height: 180px;
+  }
+  #root .pk-tpc .pk-lnk {
+    color: #F2EDE3;
+  }
+  #root .pk-tpc .pk-arr {
+    color: #F2B33D;
+  }
+  #root .pk-te .pk-lnk {
+    background: transparent;
+    border: 0;
+    padding: 0 2px;
+    min-height: 44px;
+    color: #F2B33D;
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #root .pk-tbf b {
+    font-size: 22px;
+  }
+}
+
+@media (min-width:700px) and (max-width:1199px) {
+  #root .pk-tpc img {
+    height: 170px;
+  }
+}

@@ -1,21 +1,19 @@
-
 /* pk-ayl: the year's look on the artist page */
-#root#root .pk-ev-gh.pk-yl{min-height:44px;padding:14px 0 8px;display:flex;align-items:center;gap:10px;border-top:0;position:relative}
-#root .pk-ev-gh.pk-yl::after,#root .pk-hd-yc.pk-hyl::before{content:'';position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--s1) 0 22%,var(--s2) 22% 61%,var(--s3) 61% 100%)}
-#root .pk-ev-gh.pk-yl::after{bottom:0}
-#root .pk-ev-gh.pk-yl .pk-ev-y{flex:1;margin:0}
-#root .pk-yl-b{height:32px;width:auto;flex:none;padding:3px;border-radius:4px;background:var(--yp,#F2EDE3);box-sizing:border-box}
-#root .pk-ycs{display:flex;flex-direction:column;gap:18px;margin:16px 0 8px}
-#root .pk-yc-h{min-height:52px;padding:0 14px;display:flex;align-items:center;gap:12px;border-radius:4px 4px 0 0}
-#root .pk-yc-h h3{flex:1;margin:0;font:800 18px/1.1 'Bricolage Grotesque',sans-serif;font-stretch:75%;font-variation-settings:'wdth' 75;letter-spacing:1px}
-#root .pk-yc-ch{display:flex;gap:6px}
-#root#root .pk-yc-ch button{min-height:36px;padding:0 10px;border-radius:999px;border:2px solid #6A6163;background:transparent;color:#2B2628;font:800 11px 'Bricolage Grotesque',sans-serif;letter-spacing:1px;cursor:pointer}
-#root#root .pk-yc-ch button[aria-pressed=true]{background:#D6B54A;border-color:#D6B54A}
-#root#root .pk-yc-b{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 14px 14px;cursor:pointer;border-radius:0 0 4px 4px}
-#root .pk-yc-ls{display:flex;flex-direction:column;align-items:center;gap:2px}
-#root .pk-yc-n{display:block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:'Bricolage Grotesque',sans-serif;font-stretch:75%;font-variation-settings:'wdth' 75;font-weight:800;letter-spacing:.5px;line-height:1.05}
-#root .pk-yc-l{margin:8px 0 0;font-size:15px;line-height:1.45;color:#CFC9BC}
-#root#root .pk-yc-l button{all:unset;cursor:pointer;color:#D6B54A;font-weight:800;min-height:32px}
-@media (max-width:699px){#root .pk-ev-gh.pk-yl,#root .pk-yc-h{min-height:44px}#root .pk-yl-b{height:22px}#root .pk-yc-h h3{font-size:15px}}
-#root .pk-hd-yc.pk-hyl{position:relative}#root .pk-hd-yc.pk-hyl::before{top:0;z-index:1}
-#root .pk-hd-yc.pk-hyl .pk-yl-b{display:block;height:30px;margin-bottom:6px}
+
+#root .pk-hd-yc.pk-hyl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,var(--s1) 0 22%,var(--s2) 22% 61%,var(--s3) 61% 100%);
+}
+
+#root .pk-hd-yc.pk-hyl {
+  position: relative;
+}
+
+#root .pk-hd-yc.pk-hyl::before {
+  top: 0;
+  z-index: 1;
+}

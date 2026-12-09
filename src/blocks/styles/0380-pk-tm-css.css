@@ -1,8 +1,71 @@
-
 /* The Time Machine chip: "You're in 2024 · Back to 2027", wearing the year (time_machine.md) */
-.pk-tm{position:fixed;left:0;right:0;top:var(--tmtop,64px);z-index:19;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 12px;background:var(--tmb,#2B2628);border-bottom:1px solid rgba(242,237,227,.25);color:#F2EDE3;font:800 13px/1 'Bricolage Grotesque',sans-serif;white-space:nowrap}
-.pk-tm img{height:26px;width:auto}
-.pk-tm b{font-weight:800;letter-spacing:.02em}
-.pk-tm button.pk-tm-yr{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:transparent;color:#F2EDE3;font:800 14px 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;text-transform:none;cursor:pointer}.pk-tm button.pk-tm-yr span{font-size:16px;color:var(--tma,#F2CF62)}
-.pk-tm button{min-height:44px;width:auto;white-space:nowrap;flex:none;padding:0 14px;border-radius:999px;border:4px solid transparent;background:#F2EDE3;background-clip:padding-box;color:#2B2628;font:800 12.5px 'Bricolage Grotesque',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-html.pk-tmon #root header + *{margin-top:44px}
+
+.pk-tm {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--tmtop,64px);
+  z-index: 19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 12px;
+  background: var(--tmb,#2B2628);
+  border-bottom: 1px solid rgba(242,237,227,.25);
+  color: #F2EDE3;
+  font: 800 13px/1 "Bricolage Grotesque",sans-serif;
+  white-space: nowrap;
+}
+
+.pk-tm img {
+  height: 26px;
+  width: auto;
+}
+
+.pk-tm b {
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.pk-tm button.pk-tm-yr {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: #F2EDE3;
+  font: 800 14px "Bricolage Grotesque",sans-serif;
+  letter-spacing: .02em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.pk-tm button.pk-tm-yr span {
+  font-size: 16px;
+  color: var(--tma,#F2CF62);
+}
+
+.pk-tm button {
+  min-height: 44px;
+  width: auto;
+  white-space: nowrap;
+  flex: none;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 4px solid transparent;
+  background: #F2EDE3;
+  background-clip: padding-box;
+  color: #2B2628;
+  font: 800 12.5px "Bricolage Grotesque",sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+html.pk-tmon #root header + * {
+  margin-top: 44px;
+}

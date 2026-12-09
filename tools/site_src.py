@@ -281,29 +281,6 @@ def fence_css(code):
     return ''.join(out), n
 
 
-# ---- Dropped rules (Dec 6): old rules a full crawl never saw match (tools/css_unused.py writes src/css_drop.json). Left out of the build,
-# kept in the source, so taking a rule off the list restores it. ----
-def _drops():
-    try: return json.loads(rd(os.path.join(SRC, 'css_drop.json')))
-    except Exception: return {}
-
-def drop_rules(css, sels):
-    import tinycss2
-    if not sels: return css
-    want = set(sels); norm = lambda x: re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', x, flags=re.S)).strip()
-    rules = tinycss2.parse_stylesheet(css, skip_whitespace=False, skip_comments=False)
-    if any(r.type == 'error' for r in rules): return css
-    out = []
-    for r in rules:
-        if r.type == 'qualified-rule' and norm(tinycss2.serialize(r.prelude)) in want: continue
-        if r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content is not None:
-            inner = drop_rules(tinycss2.serialize(r.content), sels)
-            if not inner.strip(): continue
-            out.append('@' + r.at_keyword + tinycss2.serialize(r.prelude) + '{' + inner + '}'); continue
-        out.append(r.serialize())
-    return ''.join(out)
-
-
 def minify(code, kind):
     """esbuild, one block at a time (each block stays its own <script>, so one block's error never stops the next)."""
     js = r"""const e=require(%s);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const r=e.transformSync(s,%s);process.stdout.write(r.code)}catch(x){process.stderr.write(String(x.message||x));process.exit(3)}})"""
@@ -329,10 +306,8 @@ def build(minified=True):
     if minified:
         try: cache = json.loads(rd(os.path.join(SRC, '.mincache.json')))
         except Exception: cache = {}
-    DROP = _drops()
     def body(name):
         code = rd(BI[name]); kind = 'css' if name.endswith('.css') else ('js' if name.endswith('.js') else None)
-        if kind == 'css' and DROP.get(name): code = drop_rules(code, DROP[name])
         if not minified or not kind: return code
         h = hashlib.sha1(('v3' + code).encode()).hexdigest()
         if h not in cache:
