@@ -2628,3 +2628,7 @@ html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkp
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc:not(.ph) .pkpl-gsa{border-top:0!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-star{top:0!important;right:0!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .pkpl-gsa{font-size:11.5px!important;padding:0 5px!important}
+/* Dec 8 (Zale): left column centered; no swipe hint; day buttons span the top */
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{align-items:center!important;text-align:center!important;padding:0 6px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs b{text-align:center!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd .pkpl-gsbj{flex:1 1 0!important;min-width:0!important}

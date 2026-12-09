@@ -461,7 +461,7 @@
       var g0 = Math.floor(Math.min.apply(null, dr.map(function (q) { return mn(q.z.s); }).concat([24 * 60])) / 60), g1 = Math.ceil(Math.max.apply(null, dr.map(function (q) { return mn(q.z.e || q.z.s) || mn(q.z.s) + 60; }).concat([g0 * 60 + 60])) / 60);
       var GW = (g1 - g0) * PH, px = function (t) { return Math.round((mn(t) - g0 * 60) / 60 * PH); };
       var hl12 = function (h) { h = h % 24; return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }, hrs = []; for (var hx = g0; hx < g1; hx++) hrs.push(hx);
-      sBar = '<div class="pkpl-gsb"><div class="pkpl-gsbd" role="tablist" aria-label="Day">' + sDays.map(function (d) { return '<button type="button" role="tab" class="pkpl-gsbj' + (d === M.gd ? ' on' : '') + '" data-gd="' + d + '" aria-selected="' + (d === M.gd) + '">' + esc(dnL(d).slice(0, 3)) + '</button>'; }).join('') + '<small>‹ swipe for time ›</small></div>' +
+      sBar = '<div class="pkpl-gsb"><div class="pkpl-gsbd" role="tablist" aria-label="Day">' + sDays.map(function (d) { return '<button type="button" role="tab" class="pkpl-gsbj' + (d === M.gd ? ' on' : '') + '" data-gd="' + d + '" aria-selected="' + (d === M.gd) + '">' + esc(dnL(d).slice(0, 3)) + '</button>'; }).join('') + '</div>' +
         '<div class="pkpl-sgr" aria-hidden="true" style="--sw:' + SW + 'px"><div class="pkpl-sgri" style="width:' + GW + 'px">' + hrs.map(function (h) { return '<span style="left:' + ((h - g0) * PH) + 'px">' + hl12(h) + '</span>'; }).join('') + '</div></div></div>';
       sGrid = '<div class="pkpl-sgg" style="--sw:' + SW + 'px;--ph:' + PH + 'px"><div class="pkpl-sgi" style="width:' + (SW + GW) + 'px">' + hh.map(function (k) {
         var rs = dr.filter(function (q) { return q.h === k; }).sort(function (a, b) { return mn(a.z.s) - mn(b.z.s); });
