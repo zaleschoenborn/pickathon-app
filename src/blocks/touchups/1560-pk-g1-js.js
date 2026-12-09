@@ -4,20 +4,7 @@
     var m = String(t || '').match(/Pickathon (\d{4})/);
     return m ? m[1] : '';
   }
-  function pill(host, y) {
-    if (!host || !y) return;
-    var p = host.querySelector(':scope > .pk-g1-pill');
-    var txt = 'Watch from Pickathon ' + y;
-    if (p && p.getAttribute('data-y') === y) return;
-    if (!p) {
-      p = document.createElement('span');
-      p.className = 'pk-g1-pill';
-      p.setAttribute('aria-hidden', 'true');
-      host.appendChild(p);
-    }
-    p.setAttribute('data-y', y);
-    p.innerHTML = '<i>▶︎</i>' + txt;
-  }
+
   /* Fix 1: gold pill on the neighborhood video (phone/tablet) and on every-video thumbnails */
   function pills() {
     document.querySelectorAll('.pk-hd-vid').forEach(function (v) {

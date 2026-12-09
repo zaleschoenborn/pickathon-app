@@ -1770,8 +1770,7 @@
   }; /* Home's one-color experience icons (index.html, Home block). Copy kept in step by hand until Home exposes one list (design_my_pickathon-8). */
   var XCUR = 'Music',
     XSS = 'pk27xp',
-    HSEEN = 'pk-seen-home',
-    XCAMP = { wildcamp: 1, lushcamp: 1, willowcamp: 1, southcamp: 1 };
+    HSEEN = 'pk-seen-home';
   function seenHome() {
     try {
       return !!window.localStorage.getItem(HSEEN);
@@ -1814,31 +1813,8 @@
           '</svg>'
       : '';
   }
-  function xOf(k, H) {
-    /* the experiences a place offers: the latest lineup's programming plus amenities, the same reading as Home */
-    var o = {},
-      am = H.amk || [],
-      pg = '';
-    try {
-      pg = window.__pkNbpg ? window.__pkNbpg(k) : '';
-    } catch (e) {}
-    (pg ? pg.split(' · ') : []).forEach(function (t) {
-      o[t] = 1;
-    });
-    if (am.indexOf('bar') >= 0) o.Drinks = 1;
-    if (am.indexOf('food') >= 0) o.Food = 1;
-    if (am.indexOf('yoga') >= 0 || am.indexOf('massage') >= 0) o.Wellness = 1;
-    if (am.indexOf('kids') >= 0) o.Family = 1;
-    if (am.indexOf('craft') >= 0) o.Craft = 1;
-    if (am.indexOf('art') >= 0) o.Art = 1;
-    if (am.indexOf('stage') >= 0 && !pg) o.Music = 1;
-    if (XCAMP[k]) o.Camping = 1;
-    else if (H.k === 'stage' || H.k === 'around') o.Architecture = 1;
-    return o;
-  }
-  /* Home's live per-experience place lines (XPB), place lists (XPL) and experience photos (XPH), copied from Home's block on Nov 23 so every
-     card speaks to the experience picked (Drinks shows the bar, not the stage). Drop these copies once Home exposes one list (design_my_pickathon-8). */
-  var XPATH = { orchard: 1, quailtrail: 1, trails: 1 }; /* paths, not neighborhoods: no tag */
+
+  /* paths, not neighborhoods: no tag */
   /* Experience card titles and blurbs: Copy Review summer_camp_cards_nov24_draft1.csv (copy_review-95); Wonders teases: wonders_cards_nov24_draft1.csv (copy_review-96). Years on Wonders stay hidden until Photo Catalog confirms a same-place, same-year photo. */
   /* Nov 24 (Zale: Home and Tickets start with the same words and photos): COPY of Home's card row XCT (Copy Review summer_camp_cards_nov24_draft2, one card per thing you can do) and XCP (activity photos i/xc, m/xc) from branch design/home-carousel 7ff5626a. Home is asked to expose one list (design_my_pickathon-8); prefer window.pkXc when it exists. */
   var XCT = (window.pkXc && window.pkXc.XCT) || {
@@ -2132,20 +2108,6 @@
       'The Room Laughs': ['i/xc/comedycrowd.webp', '50% 40%'],
       'Comics in a Barn': ['i/xc/comics.webp', '25% 40%'],
       'Vinyasa Before the Music': ['i/xc/vinyasa.webp', '50% 60%'],
-      'Coffee, Then Cocktails': ['i/xc/windmillcoffee.webp', '62% 50%'],
-      'Coffee at the Market': ['i/xc/marketcoffee.webp', '68% 40%'],
-      'Kombucha at the Market': ['i/xc/kombucha.webp', '50% 50%'],
-      'Earn Your View': ['i/xc/campwild.webp', '50% 50%'],
-      'Sleep in Your Rig': ['i/xc/campwillow.webp', '50% 50%'],
-      'Van Camp by the Gate': ['i/xc/campsouth.webp', '18% 50%'],
-      'Dance Under the Lights': ['i/xc/djwindmill.webp', '50% 50%'],
-      'Dancing Between the Tables': ['i/xc/djcuration.webp', '75% 50%'],
-      'Forest Floor Dance Party': ['i/xc/djwoods.webp', '50% 50%'],
-      'Records at the Crossroads': ['i/xc/djmarket2.webp', '45% 50%'],
-      'The Glowing Frog': ['i/xc/artfrog.webp', '50% 50%'],
-      'Silver Among the Trees': ['i/xc/artsilver.webp', '50% 50%'],
-      'Sunday Stories in the Woods': ['i/xc/litwoods.webp', '50% 40%'],
-      'The Galaxy Bar': ['i/xc/galaxybar.webp', '12% 90%'],
       'Coffee, Then Cocktails': ['i/xc/windmillcoffee.webp', '62% 50%'],
       'Coffee at the Market': ['i/xc/marketcoffee.webp', '68% 40%'],
       'Kombucha at the Market': ['i/xc/kombucha.webp', '50% 50%'],
@@ -2757,11 +2719,7 @@
     if (!list.length) return '';
     if (list.indexOf(t) < 0) t = list[0];
     XCUR = t;
-    var gN = function (g) {
-      return String(g || '').replace(/\b\w/g, function (c) {
-        return c.toUpperCase();
-      });
-    };
+
     /* Zale, Nov 23 23:45 ("the home run"): every card says where and when (neighborhood icon, name, year) upper left, what's in the photo
        as the title, and why it matters below. Photo, place and year must match: Music uses only acts with a video from that venue that year. */
     var XSTAR =
@@ -3565,13 +3523,6 @@
   /* ---------- not on sale: a coming-soon page (Zale, Nov 15: compelling any time tickets aren't on sale; checkout hidden until the WordPress switch is on) ---------- */
   function soonCal() {
     return '';
-    /* Zale, Nov 15: we don't say when, so no calendar date */ if (!root) return '';
-    var cal = root.getAttribute('data-cal') || '',
-      calL = root.getAttribute('data-callabel') || '',
-      calF = root.getAttribute('data-calfile') || 'pickathon-tickets.ics';
-    return cal && when() === 'pre'
-      ? '<a class="tk-tlink" href="' + esc(cal) + '" download="' + esc(calF) + '">' + esc(calL) + '</a>'
-      : '';
   }
   function soonAsk(id) {
     if (reminded())
@@ -4559,14 +4510,7 @@
       }
     }
   }
-  /* jump row and deep links (#tickets/camping, /parking, /meals, /extras, /addons): straight to what an expert came for */
-  var JMP = {
-    camping: 'tk-s-sleep',
-    parking: 'tk-s-go',
-    meals: 'tk-x-meals',
-    extras: 'tk-s-extra',
-    passes: 'tk-passes',
-  };
+
   function jump(sec) {
     /* Zale, Nov 15: the old order list is gone; every link opens the guided steps at the right step */
     if (!root || !when || when() !== 'sale') return;
@@ -5486,34 +5430,7 @@
       h += '<p class="tk-g-note">Give everyone at least one day. Teens need an adult on the same days.</p>';
     return h;
   }
-  function gStub(t, totalLabel) {
-    return (
-      '<div class="tk-g-stub"><p class="tk-g-stubh"><b class="tk-d">Pickathon ' +
-      YEAR +
-      '</b><span>' +
-      DAY.dthu[4] +
-      '–' +
-      DAY.dsun[4].split(' ')[1] +
-      ' · Pendarvis Farm</span></p><span class="tk-g-strip" aria-hidden="true">' +
-      DAYS.map(function (d, i) {
-        return '<i class="' + (cover(S)[i] ? 'on' : '') + '">' + d[1] + '</i>';
-      }).join('') +
-      '</span><ul class="tk-olines">' +
-      olines(t) +
-      '</ul><div class="tk-g-cut"></div><p class="tk-g-tot"><span>' +
-      totalLabel +
-      '</span><b class="tk-num">' +
-      money(t.total) +
-      '</b></p><p class="tk-g-stubf">Every act plays two sets on two stages</p></div>'
-    );
-  }
-  /* Nov 15 night: the steps carry Pickathon: a photo banner per step, the step count in words, and the order as a real ticket stub */
-  var GBAN = {
-    1: ['', GHERO, '62% 22%'],
-    2: ['coyote', 'i/r35-grove-1.jpg', '50% 62%'],
-    3: ['wildcamp', 'i/r3-hood-lushcamp.jpg', '50% 70%'],
-    4: ['galaxy', 'i/r3-hood-woods.jpg', '50% 30%'],
-  };
+
   /* Nov 22 drafts: a plain page header ("Tickets · Aug 5–8, 2027"), the four steps by name, "Step n of 4"; no photo banner */
   function gTop(n) {
     var names = ['Days', 'Who', 'Travel', 'Order'],

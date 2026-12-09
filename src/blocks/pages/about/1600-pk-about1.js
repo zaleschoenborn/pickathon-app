@@ -30,9 +30,7 @@
     var f = FOC[src];
     return f ? f[0] + '% ' + f[1] + '%' : '50% 50%';
   }
-  function poster(y) {
-    return 'i/y' + String(y).slice(-2) + '-poster.webp';
-  }
+
   function chev() {
     return '<svg class="ab-rc" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }

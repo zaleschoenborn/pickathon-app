@@ -221,25 +221,7 @@
       th: th,
     };
   }
-  function song(s) {
-    return String(s || '')
-      .replace(/\s*[-|@].*Pickathon.*$/i, '')
-      .replace(/\s*@.*$/, '')
-      .trim()
-      .slice(0, 80);
-  }
-  function capOf(t) {
-    if (t.c != null) return t.c;
-    var p = [];
-    if (t.a) p.push(t.a);
-    var s = t.vn ? '' : song(t.s);
-    if (t.vn) p.push(String(t.vn).replace(/\s*Sessions?$/i, ' Sessions'));
-    if (t.a && s.toLowerCase().indexOf(String(t.a).toLowerCase() + ' - ') === 0) s = s.slice(String(t.a).length + 3);
-    if (s && s !== t.a) p.push(s);
-    if (t.y) p.push('Pickathon ' + t.y);
-    if (t.o && t.of) p.push(t.o + ' of ' + t.of);
-    return p.join(' · ');
-  }
+
   function onMsg(e) {
     if (!fr || e.source !== fr.contentWindow) return;
     var d = e.data;

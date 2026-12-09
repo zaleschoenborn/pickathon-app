@@ -249,8 +249,7 @@
       (YS.acts || []).forEach(function (a) {
         PRF[a.n] = a;
       });
-      var FCs = [],
-        POP = st.pfY === k ? st.pfOP || '' : '',
+      var POP = st.pfY === k ? st.pfOP || '' : '',
         FKs = st.pfY === k ? st.pfKs || [] : [],
         FGs = st.pfY === k ? st.pfGs || [] : [],
         FMs = st.pfY === k ? st.pfFm || [] : [],
@@ -557,13 +556,8 @@
       var pool = isM ? poolAll : [],
         vis = isM ? visAll : [],
         cchips = [],
-        FCe = [LN],
-        fCx = 0,
-        musicOn = isM,
         pills = [];
-      var sumOf = function (arr, all) {
-        return arr.length ? (arr.length > 2 ? arr.length + ' picked' : arr.join(', ')) : all;
-      };
+
       var KLab = { disc: 'Discoveries', leg: 'Legends', deep: 'Deep cuts', none: 'Also played' };
       var nmList = isM
         ? []
@@ -969,7 +963,7 @@
         });
         bill.shClass = bill.shOn ? ' pk-sh-on' : '';
       }
-      var PRFx = 0;
+
       var SQ = function (c) {
         var m = /^(.*?)\s+(\d+)$/.exec(String(c.t || ''));
         return Object.assign({}, c, {
@@ -1646,12 +1640,7 @@
       })[0];
       return archCard(a, yy, true);
     });
-    var go = function (k) {
-      return function () {
-        self.setState({ pastY: k });
-        self.toTop(0);
-      };
-    };
+
     var prv = PY[pi + 1],
       nxt = PY[pi - 1],
       ttl = 'Pickathon ' + pk;
@@ -2968,8 +2957,6 @@
       ybL: BRd ? 'pk-cta sec' : '',
       hasReel: !!YRL,
       reel: YRL || { slides: [] },
-      hasImg: !!Yc.hasImg && !YRL,
-      noImg: !!Yc.noImg && !YRL,
       film: WALL.film,
       hasVidsX: !WALL.film.has && !!Yc.hasVids && parseInt(pk.slice(0, 4), 10) < 2025,
       hasPressX: !WALL.film.has && !!Yc.hasPress,

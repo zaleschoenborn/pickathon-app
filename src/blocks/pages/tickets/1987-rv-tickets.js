@@ -1207,7 +1207,7 @@
         return q[id] + ' × ' + all2[id][1].replace(' Pass', '').replace(' Ticket', '').replace('Child', 'Kids');
       })
       .join(' · ');
-    var prevEx = '';
+
     var buyNames = shufS(
       [
         'shakey-graves-2',

@@ -132,11 +132,7 @@
     if (!best || nk(best).indexOf(nk(hn)) >= 0 || nk(hn).indexOf(nk(best.replace(/\s*stage$/i, ''))) >= 0) return hn;
     return best;
   }
-  var emb = function (h) {
-    return (
-      '<img class="pk-way-e" src="ic2/' + esc(h) + '.png" alt="" aria-hidden="true" loading="lazy" decoding="async">'
-    );
-  };
+
   function yearPill(y, cur) {
     return (
       '<button type="button" class="pk-way-c pk-way-y" data-way="y:' +
@@ -152,23 +148,7 @@
       '</button>'
     );
   }
-  function placePill(I, h, y, label) {
-    var hn = (I.HO[h] || {}).n || h,
-      now = label !== hn ? ', today ' + hn : '';
-    return (
-      '<button type="button" class="pk-way-c pk-way-p" data-way="h:' +
-      esc(h) +
-      ':' +
-      y +
-      '" aria-label="' +
-      esc(label + now + ', in ' + y) +
-      '">' +
-      emb(h) +
-      '<span>' +
-      esc(label) +
-      '</span></button>'
-    );
-  }
+
   function row(kick, pills, label) {
     return (
       '<nav class="pk-way" aria-label="' +
@@ -181,28 +161,6 @@
     );
   }
 
-  /* ---------- what each page shows ---------- */
-  function forYear(I, y) {
-    // stage neighborhoods with sets that year, in the site's map order
-    var Y = I.byYear[y];
-    if (!Y) return null;
-    var hs = I.ORDER.filter(function (h) {
-      return Y[h] && (I.HO[h] || {}).k === 'stage';
-    });
-    if (!hs.length) return null;
-    return {
-      key: 'y|' + y,
-      html: row(
-        'Places that summer',
-        hs
-          .map(function (h) {
-            return placePill(I, h, y, placeName(I, h, Y[h].names));
-          })
-          .join(''),
-        'Places in ' + y
-      ),
-    };
-  }
   function forHood(I, h, cur) {
     // every year with sets there, newest first
     var ys = Object.keys(I.hoodYears[h] || {}).sort(function (a, b) {
@@ -222,34 +180,6 @@
         hn + ' by year'
       ).replace('class="pk-way"', 'class="pk-way pk-way-hd"'),
     };
-  }
-  function forAct(I, n, y) {
-    var k = I.key(n),
-      ys = Object.keys(I.actYears[k] || {});
-    if (y && ys.indexOf(y) < 0) ys.push(y);
-    ys.sort(function (a, b) {
-      return a - b;
-    });
-    if (!ys.length) return null;
-    if (!y) y = ys[ys.length - 1];
-    var pl = ((I.actPlaces[y] || {})[k] || []).slice().sort(function (p, q) {
-      return I.ORDER.indexOf(p[0]) - I.ORDER.indexOf(q[0]);
-    });
-    var pills = ys
-      .map(function (q) {
-        return yearPill(q, q === y);
-      })
-      .join('');
-    if (pl.length)
-      pills +=
-        '<span class="pk-way-sep" aria-hidden="true"></span>' +
-        pl
-          .map(function (p) {
-            var Y = (I.byYear[y] || {})[p[0]];
-            return placePill(I, p[0], y, placeName(I, p[0], Y ? Y.names : {}));
-          })
-          .join('');
-    return { key: 'a|' + k + '|' + y, html: row(n + ' at Pickathon', pills, n + ': years and places') };
   }
 
   /* ---------- where it sits on each page ---------- */

@@ -537,7 +537,6 @@
           partly: 'Partly, still raising',
           help: 'Not yet, wants help finding partners',
         },
-        PRICED = { bids: 'Has bids or an estimate', rough: 'Rough idea', no: 'Not yet' },
         COST = { u25: 'Under $25k', '25-75': '$25k–75k', '75-150': '$75k–150k', '150p': '$150k+', unsure: 'Not sure' },
         WHEN = {};
       WHEN[Y1] = 'After the ' + Y1 + ' festival';

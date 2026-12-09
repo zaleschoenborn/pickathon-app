@@ -131,13 +131,7 @@
   function days() {
     return Math.ceil((new Date(2027, 7, 5) - new Date()) / 864e5);
   }
-  /* Nov 24 (Zale OK'd mockup draft 2): the top of My Pickathon changes with the season. pre = before the 2027 lineup (Jan 13); stars = lineup out; fest = festival week. ?mpseason= overrides for review. */
-  function SEASON() {
-    var q = /[?&]mpseason=(pre|stars|fest)/.exec(location.search);
-    if (q) return q[1];
-    var t = Date.now();
-    return t >= Date.UTC(2027, 7, 1, 7) ? 'fest' : t >= Date.UTC(2027, 0, 13, 8) ? 'stars' : 'pre';
-  }
+
   /* Stars on things to do (Zale, Nov 24 09:10): one activity at one neighborhood, saved on this device under pk-xstars-2027 until the account store lands. */
   /* stars on things to do: window.__pkXS lives in 0135-pk-shared.js (Dec 8 code split; Home stars them before this code loads) */
   function xsAll() {
@@ -767,13 +761,7 @@
       return z.y === y;
     }).length;
   }
-  function allNames() {
-    var o = [];
-    stars().forEach(function (z) {
-      if (o.indexOf(z.n) < 0) o.push(z.n);
-    });
-    return o;
-  }
+
   function pastKey(y) {
     var a = A(),
       P = a && a.state.data && a.state.data.past ? a.state.data.past.years || [] : [],

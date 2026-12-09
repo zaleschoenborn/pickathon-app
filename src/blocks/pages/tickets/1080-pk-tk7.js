@@ -467,11 +467,6 @@
       '</div></div>'
     );
   }
-  function more(key, label) {
-    return (
-      '<button type="button" class="t7-more" data-a="panel" data-id="' + key + '">More about ' + label + ' →</button>'
-    );
-  }
 
   /* ---------- order lines, editable ---------- */
   var PWRID = /^(w|s)(car|van|rv)p$/,
@@ -1011,7 +1006,6 @@
     var r = rec(),
       k = kindOf(r),
       dl = daysLabel(r),
-      wk = k === 'wk',
       pat = k === 'pat',
       day = k === 'day';
     var each =
@@ -3149,10 +3143,7 @@
       plan: 'plan',
       order: 'plan',
     };
-  function fromAddr() {
-    var m = /^#\/?tickets\/([a-z-]+)/.exec(location.hash || '');
-    return m ? U2S[m[1]] || '' : '';
-  }
+
   function tripAddr() {
     return /[?&]trip=1/.test(location.hash || '');
   }

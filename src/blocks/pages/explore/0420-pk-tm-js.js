@@ -2,17 +2,7 @@
 (function () {
   var el = null,
     key = '';
-  function back() {
-    var A = window.__pkApp,
-      T = window.__pkTM || {};
-    if (!A) return;
-    A.state.tmY = '';
-    if (T.r === 'act' && (T.ex || {}).n) A.go('act', { n: T.ex.n, y: '' }, true);
-    else if (T.r === 'act') A.go('lineup');
-    else if (T.r === 'hood') A.go('hood', { h: (T.ex || {}).h, tm0: 1 }, true);
-    else if (T.r === 'mine') A.go('mine', {}, true);
-    else A.go('lineup');
-  }
+
   /* Nov 24 (Zale, Lineup chat): on desktop the nav's own LINEUP item becomes the year picker on every Lineup page: "LINEUP 2018 v", always in the sticky top nav, opens the year wall. No bar under the nav. */
   function syncHdr(on, yr) {
     var H = document.querySelector('#root .pkp > header'),

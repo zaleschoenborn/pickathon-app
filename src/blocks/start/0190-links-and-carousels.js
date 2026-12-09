@@ -27,7 +27,6 @@
           var l = sc.scrollLeft,
             m = sc.scrollWidth - sc.clientWidth;
           var set = function (b, off) {
-            var on = !off;
             if (b.__off === off) return;
             b.__off = off;
             b.disabled = off;

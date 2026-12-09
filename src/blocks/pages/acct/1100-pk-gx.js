@@ -359,7 +359,6 @@
 
   /* ---------- My Pickathon: send passes (a plain transfer, or a gift with the postcard) ---------- */
   function transfer(passes, done) {
-    var pick = {};
     var sh = sheet(
       top('Send passes') +
         '<p class="gx-p">Pick the passes to send. They accept with a free My Pickathon account and get their own passes. Until they accept, you can take them back.</p>' +

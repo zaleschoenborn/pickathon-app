@@ -1045,28 +1045,7 @@ class Component extends DCLogic {
     load(0);
     function got(d) {
       var upd = { data: d };
-      if (false) {
-        var seed = [
-          ['widowspeak', '2026-08-01'],
-          ['sa-roc', '2026-08-01'],
-          ['dylan-earl', '2026-08-01'],
-          ['el-khat', '2026-08-01'],
-          ['marcos-valle', '2026-08-01'],
-          ['steve-earle', '2026-08-01'],
-          ['shakey-graves-2', '2026-08-01'],
-          ['mary-halvorson', '2026-07-31'],
-          ['clinton-fearon', '2026-07-31'],
-          ['the-travelin-mccourys', '2026-08-02'],
-        ];
-        var st = {};
-        d.sets.forEach(function (s) {
-          seed.forEach(function (p) {
-            if (s.a === p[0] && s.d === p[1]) st[s.id] = true;
-          });
-        });
-        upd.stars = st;
-        upd.seeded = true;
-      }
+
       self.setState(upd);
       try {
         window.__pkApp = self;
@@ -1357,7 +1336,6 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   announce() {
-    var self = this;
     setTimeout(function () {
       try {
         var h = document.querySelector('#root h1, main h1');
@@ -1608,9 +1586,7 @@ class Component extends DCLogic {
       }
       return [px, out];
     };
-    var yl = function (y) {
-      return /–/.test(String(y)) ? 'the early years' : y;
-    };
+
     var imgs = (spec.imgs || []).slice(0, spec.kind === 'years' || spec.look === 'alltime' ? 12 : 3),
       logo = spec.logo || '',
       loaded = [],
@@ -2356,8 +2332,7 @@ class Component extends DCLogic {
     };
   }
   pStar(n, y) {
-    var self = this,
-      L = (this.state.pstars || []).slice(),
+    var L = (this.state.pstars || []).slice(),
       i = -1;
     L.forEach(function (z, j) {
       if (z.n === n && z.y === y) i = j;
@@ -3219,8 +3194,7 @@ class Component extends DCLogic {
       RE = TIX.by.early;
     var inHoliday = !!(TIX.cur && TIX.cur.id === 'holiday');
     var saleOpen = SEA !== 'off' || TIX.open,
-      saleBefore = !saleOpen && !!(TIX.next && TIX.next.id === 'holiday'),
-      saleGap = !saleOpen && !saleBefore;
+      saleBefore = !saleOpen && !!(TIX.next && TIX.next.id === 'holiday');
     var tierName = TIX.show.name;
     var planLine = function (total) {
       var N = Math.max(2, TIX.planN),
@@ -3475,16 +3449,7 @@ class Component extends DCLogic {
     try {
       window.__pkNBHM = NBHM;
     } catch (e) {}
-    var NBI = function (k, first) {
-      if (NBHM[k] && NBHM[k].length > 1) return NBHM[k].slice(0, 6);
-      var H = d.hoods[k] || {},
-        L = [first];
-      (H.g || []).forEach(function (g) {
-        if (g.i && L.indexOf(g.i) < 0 && L.length < 5 && !(k === 'lucky' && g.i === 'i/pk-lucky-x-2.jpg')) L.push(g.i);
-      });
-      if (L.length < 5 && H.i && L.indexOf(H.i) < 0) L.push(H.i);
-      return L;
-    };
+
     window.pkNBHM = NBHM; // pk-home2 (Home round 2) reads each neighborhood's curated Home photo from here
     var NBR = function (L, off) {
       var n = L.length;
@@ -5124,57 +5089,28 @@ class Component extends DCLogic {
         })(),
         play: function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
-          if (true) {
-            try {
-              window.localStorage.setItem('pk-music-used', '1');
-            } catch (x) {}
-            self.setState({ musicUsed: true });
-            var mu = (out.lsn && out.lsn.u) || EMB;
-            if (EMB) {
-              self.setState({
-                lbSrc: EMB,
-                lbH: /spotify/.test(EMB) ? 80 : /apple/.test(EMB) ? 175 : 200,
-                lbWhat: out.lsn ? out.lsn.plName : '',
-                lbOpen: false,
-                ssMusic: false,
-              });
-              return;
-            }
-            try {
-              if (window.__pkOpenMusic) window.__pkOpenMusic(mu);
-              else window.open(mu, '_blank');
-            } catch (x) {}
-            self.setState({ ssMusic: false });
+
+          try {
+            window.localStorage.setItem('pk-music-used', '1');
+          } catch (x) {}
+          self.setState({ musicUsed: true });
+          var mu = (out.lsn && out.lsn.u) || EMB;
+          if (EMB) {
+            self.setState({
+              lbSrc: EMB,
+              lbH: /spotify/.test(EMB) ? 80 : /apple/.test(EMB) ? 175 : 200,
+              lbWhat: out.lsn ? out.lsn.plName : '',
+              lbOpen: false,
+              ssMusic: false,
+            });
             return;
           }
-          var w = null;
           try {
-            if (self._musicWin && !self._musicWin.closed) self._musicWin.close();
-            var sa = false;
-            try {
-              sa =
-                !!(window.navigator && window.navigator.standalone) ||
-                (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-            } catch (x2) {}
-            if (phone || sa) throw 0;
-            var sw = (window.screen && window.screen.availWidth) || 1200;
-            w = window.open(
-              EMB,
-              'pkMusic',
-              'popup=yes,width=420,height=' +
-                (/youtube/.test(EMB) ? '300' : '560') +
-                ',left=' +
-                Math.max(0, sw - 460) +
-                ',top=60'
-            );
-          } catch (x) {
-            w = null;
-          }
-          self._musicWin = w;
-          self.setState({ ssPlay: true, ssMusic: false, ssInline: !w });
-          setTimeout(function () {
-            self.syncPlayer();
-          }, 60);
+            if (window.__pkOpenMusic) window.__pkOpenMusic(mu);
+            else window.open(mu, '_blank');
+          } catch (x) {}
+          self.setState({ ssMusic: false });
+          return;
         },
         stop: function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
@@ -8969,7 +8905,6 @@ class Component extends DCLogic {
         } catch (e) {}
       }, 8000);
     out.nx = (function () {
-      var P = ['#F2B33D', '#9FCB8A', '#7FD3E6', '#E58FB0', '#C9A0F0'];
       var b = function (n) {
         n = n || 0;
         return 'display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #4A5544; background: rgba(18,22,15,0.6); color: #F2EDE3; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color 0.2s ease';

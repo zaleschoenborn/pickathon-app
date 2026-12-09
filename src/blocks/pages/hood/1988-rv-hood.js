@@ -808,9 +808,6 @@
       self.go('tickets');
     };
     out.hood = {
-      goBuild: function () {
-        self.go('build');
-      },
       goCN: function () {
         self.go('page', { p: 'community' });
       },
@@ -978,7 +975,7 @@
           return x.y;
         }).filter(Boolean);
         var y0 = ys.length ? Math.min.apply(null, ys) : '';
-        var P = ['#F2B33D', '#9FCB8A', '#7FD3E6', '#E58FB0', '#C9A0F0'];
+
         o.cap = (function () {
           var t = String(o.s || ''),
             esc = function (x) {
@@ -1662,10 +1659,7 @@
           '; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer'
         );
       };
-      var stIds = [],
-        stOf = function (s) {
-          return s.st;
-        };
+      var stIds = [];
       allH.forEach(function (s) {
         if (stIds.indexOf(s.st) < 0) stIds.push(s.st);
       });

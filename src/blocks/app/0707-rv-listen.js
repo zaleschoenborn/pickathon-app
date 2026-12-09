@@ -140,20 +140,16 @@
       src: st.lbSrc || '',
       playL: started && st.lbSrc === emb ? 'Loaded' : '▶︎ Play here',
       play: function () {
-        if (true) {
-          try {
-            (
-              window.__pkOpenMusic ||
-              function (x) {
-                window.open(x, '_blank', 'noopener');
-              }
-            )(u);
-          } catch (x) {}
-          self.setState({ lbOpen: false });
-          return;
-        }
-        self._lbAt = Date.now();
-        self.setState({ lbSrc: emb, lbH: h, lbOpen: true, lbWhat: plN });
+        try {
+          (
+            window.__pkOpenMusic ||
+            function (x) {
+              window.open(x, '_blank', 'noopener');
+            }
+          )(u);
+        } catch (x) {}
+        self.setState({ lbOpen: false });
+        return;
       },
       stop: function () {
         self.setState({ lbSrc: '', lbOpen: false, lbWhat: '' });

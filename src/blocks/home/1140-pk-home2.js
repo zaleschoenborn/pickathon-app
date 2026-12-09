@@ -73,10 +73,8 @@ window.pkClimbRank = function (C, dd) {
 (function () {
   'use strict';
   var YEAR = 2027,
-    DATES = 'Aug 5–8, 2027',
-    DAYSW = 'Gates open Wed, Aug 4',
-    DAYSS =
-      'Gates open Wed, Aug 4'; /* Zale's rule (lead, Nov 11 night): Aug 5–8 with gates open Wed, Aug 4; Round 3's 'Aug 4–8' was wrong */
+    DATES =
+      'Aug 5–8, 2027'; /* Zale's rule (lead, Nov 11 night): Aug 5–8 with gates open Wed, Aug 4; Round 3's 'Aug 4–8' was wrong */
   var LSR = 'pk27remind';
   /* "Another neighborhood" leads with the strong ones (design: home.html), then the rest in data order */
   var LEAD = [
@@ -96,19 +94,12 @@ window.pkClimbRank = function (C, dd) {
       ['stage', 'Stage'],
       ['around', 'Hangout'],
       ['camp', 'Camping'],
-    ]; /* Zale Nov 23 13:50: Gathering is now Hangout */
-  var HERO = 'i/r3-home-hero.jpg',
-    ACT =
-      'i/pk-paddock-c11.jpg'; /* HERO is only the fallback: the hero cycles data.homeHero (Round 3.5, Zale Nov 11 23:30) */
+    ]; /* HERO is only the fallback: the hero cycles data.homeHero (Round 3.5, Zale Nov 11 23:30) */
   var HERO_MS = 5000; /* each hero photo holds 5 s (the 5174 pace), with a slow settle from 104% (home2.css). No motion with reduced motion: the first frame stays. */
   var SIMPLE = !/[?&]fullhome=1\b/.test(
     location.search
   ); /* Zale Nov 15: the simpler Home (the neighborhood section is one photo and one button; the poster stays). The fuller version with the map and the emblem row stays at ?fullhome=1 */
-  var WALL = /[?&]wall=1\b/.test(location.search); /* the name wall, for review only */
-  var QUOTE = [
-    'One of eight festivals to see this summer.',
-    'The New York Times, 2026',
-  ]; /* Zale, Nov 15: the current, stronger press line closes Home */
+  var WALL = /[?&]wall=1\b/.test(location.search); /* Zale, Nov 15: the current, stronger press line closes Home */
 
   /* ---------- helpers ---------- */
   function esc(s) {
@@ -160,7 +151,7 @@ window.pkClimbRank = function (C, dd) {
   }
   var CHEV =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4 L16.6 12 L8 20 L6 18 L12 12 L6 6 Z"/></svg>';
-  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4 L20 12 L7 20 Z"/></svg>';
+
   /* the site styles every p and li inside main; class names containing "pk-kr" are its own opt-out (same guard as Tickets) */
   function guard(r) {
     if (r)
@@ -590,12 +581,7 @@ window.pkClimbRank = function (C, dd) {
     try {
       t = tix();
     } catch (e) {}
-    var ids = hoodIds(d),
-      cnt = function (g) {
-        return ids.filter(function (i) {
-          return d.hoods[i].k === g;
-        }).length;
-      };
+    var ids = hoodIds(d);
     var h = '';
     /* 1 PROMISE (Zale, Nov 12 07:39): back to the build 5174 hero. The 25-photo shuffled gallery full-bleed, the headline over the photo, one line,
        the sale line, one button, Photo tour top right. No credit on the photo (credits stay in the data). Nothing else on this screen. */
@@ -659,15 +645,7 @@ window.pkClimbRank = function (C, dd) {
       });
       ROT0 = ROT.slice();
       ALLH = ids.slice();
-      /* Zale Nov 19 12:03: Summer camp is ONE fixed stage. Top: title + the experience buttons (always there). Middle: the photo stage, which opens
-         on a hero card and then walks every neighborhood (stages first, gathering places, camps later). Bottom: the neighborhood strip. A pick swaps the
-         cards and the strip in place; nothing moves. Tap the lit button again to go back to the whole farm. */
-      var XOVI = [
-        { i: 'i/r3-hood-paddock.jpg', p: '50% 35%' },
-        { i: 'i/r35-grove-1.jpg', p: '50% 40%' },
-        { i: 'i/p656.jpg', p: '50% 55%' },
-        { i: 'i/pk-paddock-01.jpg', p: '50% 45%' },
-      ];
+
       ALLH = ids.slice();
       ROT0 = xpAll(ids).filter(function (k) {
         return d.hoods[k].k !== 'camp';
@@ -1540,8 +1518,7 @@ window.pkClimbRank = function (C, dd) {
       );
     }
   }
-  /* the card in front walks its own photo set every 4 s while the section is on screen (a short crossfade) */
-  var hcI = 0;
+
   /* press quotes: one at a time, a slow crossfade every 7 s while on screen; a dot jumps to a quote and pauses the turn for one cycle */
   function pqShow(i, user) {
     var w = root && $('[data-h2="pq"]', root);
@@ -1751,8 +1728,7 @@ window.pkClimbRank = function (C, dd) {
   /* ---------- 2. Before they were big: Discoveries only (archCT k = disc, one card per artist at that first year), ranked by pkRankCmp
      (magnitude_dec first). Cards need a photo and a fact line. The acts on the poster's opening year step aside, so the two band sections never show the same act. ---------- */
   var BL = null,
-    BLd = null,
-    bi = 0;
+    BLd = null;
   function bandList() {
     if (BL && BLd === D) return BL;
     var pool = [];
@@ -2705,38 +2681,7 @@ window.pkClimbRank = function (C, dd) {
   /* Zale Nov 19 12:46: each experience's words live on its own cover card (the first card), not on a line above the stage, so the photos get the room.
      Architecture's cover is the Summer camp hero itself. */
   var XCOV = [];
-  function xpCover(A) {
-    XCOV = [];
-    A.slice(0, 4).forEach(function (k) {
-      var x = xpSet(k)[0];
-      if (x && x.i) XCOV.push(x);
-    });
-    var x = XCOV[0] || { i: '', p: '' };
-    return (
-      '<article class="h2-cc h2-hc h2-xh" data-h="__hero" role="listitem"><img class="h2-hci h2-xhbg is-on" src="' +
-      esc(x.i) +
-      '" alt="" style="object-position:' +
-      esc(x.p || '50% 50%') +
-      '" decoding="async"><img class="h2-hci h2-xhbg" alt="" decoding="async"><div class="h2-xho">' +
-      '<p class="h2-xhk">' +
-      xpIc(XPF) +
-      '<span class="h2-d pkp-head' +
-      (XPLAB(XPF).length > 8 ? ' lg' : '') +
-      '">' +
-      esc(XPLAB(XPF)) +
-      '</span></p><p class="h2-xhd">' +
-      esc(XPD[XPF] || '') +
-      (XPF === 'Architecture'
-        ? ' <button type="button" class="h2-xlb" data-h2="xpbuild">Build with us<span aria-hidden="true"> →</span></button>'
-        : '') +
-      '</p>' +
-      '<p class="h2-xhs">' +
-      (A.length > 1
-        ? 'Swipe through ' + A.length + ' neighborhoods'
-        : 'Swipe to ' + esc((D.hoods[A[0]] || {}).n || 'see where')) +
-      ' <b aria-hidden="true">→</b></p></div></article>'
-    );
-  }
+
   /* Zale Nov 19 15:33: desktop, the experience's cover is a left panel like the Places map page: name, what it is, its neighborhoods; the lit one tracks the photo */
   /* Zale Nov 21 23:28: the map fills the space under the icons (never behind them), cropped to the wide part of the farm */
   function xpFitMap(el) {
@@ -2764,20 +2709,7 @@ window.pkClimbRank = function (C, dd) {
       });
     }
   }
-  /* copy_review-43 (Nov 22 14:05): xpWords.home = family, camping, lineupSoon; the fallbacks are the same words so the page reads right before the data ships */
-  function homeW(k) {
-    var F = {
-      family: 'Kids get their own festival in the woods, all weekend.',
-      camping: 'Camping is included with 3- and 4-day tickets.',
-      lineupSoon: 'Announced in January.',
-      campIntro: 'Wander a city in the forest that only exists for one weekend.',
-    };
-    var W = null;
-    try {
-      W = D && D.xpWords && D.xpWords.home;
-    } catch (e) {}
-    return (W && W[k]) || F[k];
-  }
+
   function xpWordsIn() {
     if (xpWordsIn.ok || !D || !D.xpWords) return;
     var W = D.xpWords;
@@ -2862,30 +2794,7 @@ window.pkClimbRank = function (C, dd) {
       }).join('') +
       '</div></div>';
   }
-  /* Zale Nov 19 14:32: the cover shows where to find it: every place as an equal icon tile; a tap jumps to that place's card */
-  function xpCoverW(A) {
-    if (A.length < 2) return '';
-    var n = A.length,
-      c = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5;
-    return (
-      '<div class="h2-xhw" style="--c:' +
-      c +
-      '" role="group" aria-label="Where to find it">' +
-      A.map(function (hk) {
-        var H = D.hoods[hk] || {};
-        return (
-          '<button type="button" class="h2-xhe" data-h2="xpto" data-xh="' +
-          hk +
-          '"><img src="' +
-          esc(XIC[hk] ? 'ic/' + hk + '.svg' : H.icw || H.ic || '') +
-          '" alt="" width="36" height="36"><span>' +
-          esc(H.n || hk) +
-          '</span></button>'
-        );
-      }).join('') +
-      '</div>'
-    );
-  }
+
   /* Zale Nov 19 11:52: pick an experience (from the hero or the row), the row shows it filled and centered, the line says what it is, the strip lists its places */
   function xpEnter(t) {
     window.__pkXovOff = 1;
@@ -3316,99 +3225,7 @@ window.pkClimbRank = function (C, dd) {
     });
     if (hit) xpLock(box);
   }
-  var XPC = {};
-  function xpIntro(A) {
-    var ph = A.length ? xpSet(A[0])[0] : null,
-      src = (XPC[XPF] && XPC[XPF].i) || (ph ? ph.i : ''),
-      pos = (XPC[XPF] && XPC[XPF].p) || (ph && ph.p) || '50% 50%',
-      n = A.length,
-      W,
-      c;
-    {
-      c = XPF === 'Architecture' ? 5 : n <= 4 ? n : n <= 6 ? 3 : 4;
-      W = A.map(function (hk) {
-        var H = D.hoods[hk];
-        return (
-          '<button type="button" class="h2-xi-e" data-xi="' +
-          hk +
-          '"><img src="' +
-          esc(XIC[hk] ? 'ic/' + hk + '.svg' : H.icw || H.ic || '') +
-          '" alt="" width="40" height="40"><span>' +
-          esc(H.n) +
-          '</span></button>'
-        );
-      }).join('');
-    }
-    return (
-      '<article class="h2-cc h2-hc h2-xi' +
-      (XPF === 'Architecture' ? ' arch' : '') +
-      '" data-h="__intro" role="listitem"><img class="h2-xi-bg" src="' +
-      esc(src) +
-      '" alt="" style="object-position:' +
-      esc(pos) +
-      '" decoding="async"><div class="h2-xi-p">' +
-      '<p class="h2-xi-k">' +
-      xpIc(XPF) +
-      '<span class="h2-d h2-xi-n pkp-head' +
-      (XPLAB(XPF).length > 9 ? ' lg' : '') +
-      '">' +
-      esc(XPLAB(XPF)) +
-      '</span></p><p class="h2-xi-d">' +
-      esc(XPD[XPF] || '') +
-      '</p>' +
-      '<p class="h2-xi-wl"><span>Where to find it</span>' +
-      (n > 1 ? '<span class="h2-xi-sw" aria-hidden="true">Swipe <b>→</b></span>' : '') +
-      '</p><div class="h2-xi-w' +
-      (c === 4 ? ' c4' : '') +
-      (c === 5 ? ' c5' : '') +
-      '" style="--c:' +
-      c +
-      '">' +
-      W +
-      '</div>' +
-      (XPF === 'Architecture'
-        ? '<button type="button" class="h2-xi-b" data-h2="xpbuild">Build with us<span aria-hidden="true"> →</span></button>'
-        : '') +
-      '</div></article>'
-    );
-  }
-  function xpDots(box) {
-    var sec = box.closest ? box.closest('.h2-s3c') : null,
-      el = sec && sec.querySelector('[data-h2="xdots"]');
-    if (!el) return;
-    var n = box.children.length;
-    if (!box._ph || n < 2) {
-      el.innerHTML = '';
-      return;
-    }
-    var h = '';
-    for (var q = 0; q < n; q++) h += '<i></i>';
-    el.innerHTML = h;
-    el.classList.toggle('many', n > 9);
-    xpDotsOn(box);
-    if (!box._xc) {
-      box._xc = 1;
-      box.addEventListener('click', function (ev) {
-        var e = ev.target.closest && ev.target.closest('.h2-xi-e');
-        if (e) xpGo(box, e.getAttribute('data-xi'));
-      });
-    }
-  }
-  function xpDotsOn(box) {
-    var sec = box.closest ? box.closest('.h2-s3c') : null,
-      el = sec && sec.querySelector('[data-h2="xdots"]');
-    if (!el || !box._ph) return;
-    var m = ccMid(box).i,
-      n = box.children.length,
-      b = el.querySelector('.h2-xdn');
-    if (b) {
-      b.textContent = m + 1 + ' / ' + n;
-      return;
-    }
-    $$('i', el).forEach(function (d, i) {
-      d.classList.toggle('on', i === m);
-    });
-  }
+
   try {
     if (window.matchMedia)
       matchMedia('(max-width:999px)').addEventListener('change', function () {
@@ -3744,8 +3561,7 @@ window.pkClimbRank = function (C, dd) {
     Literary: 'Stories and poems read aloud under the trees. Bring nothing but time.',
     Craft: 'Take home something made by hand, by the person who made it.',
   };
-  /* Nov 24 00:22 (Zale): a place with a lot going on gets several cards, one per kind of activity. First drafts from the programming (D.hoodsched) for Copy Review to rewrite; photos by activity requested from Photo Catalog (until then each card walks the place's own set). */
-  var XCA = {};
+
   var XCP = window.pkXc.XCP; /* Nov 24: activity photos from the catalog (Coyote, Refuge), by card title */
   function xcWonder(k) {
     var h = D.hoods[k] || {},
@@ -3960,8 +3776,7 @@ window.pkClimbRank = function (C, dd) {
       var CS = clipSets(),
         ks = Object.keys(CS),
         i,
-        j,
-        m = 0;
+        j;
       for (j = 0; j < 6; j++)
         for (i = 0; i < ks.length; i++) {
           var c = CS[ks[i]][j];
@@ -3984,8 +3799,7 @@ window.pkClimbRank = function (C, dd) {
       return out;
     }
     if (x === 'Architecture') {
-      var seen = {},
-        WL = [];
+      var WL = [];
       ROT.forEach(function (k) {
         var w = xcWonder(k),
           cr = XWN.filter(function (r) {
@@ -3993,8 +3807,6 @@ window.pkClimbRank = function (C, dd) {
           }).sort(function (a, b) {
             return b[1] - a[1];
           }); /* the newest build first: the live data may be newer than Copy Review's file */
-        if (false && w && (!cr.length || +w.y > cr[0][1]))
-          WL.push({ k: k, y: +w.y, t: w.t, b: (XPB.Architecture || {})[k] || w.d });
       });
       XWN.forEach(function (r) {
         WL.push({ k: r[0], y: r[1], t: r[2], b: r[3] });
@@ -4050,7 +3862,6 @@ window.pkClimbRank = function (C, dd) {
         t = '',
         y = '',
         b = (XPB[x] || {})[k] || '',
-        w = null,
         q = ((XCT[x] || {})[k] || []).filter(function (c) {
           return !XHOLD[c[0]];
         }),
@@ -4327,28 +4138,7 @@ window.pkClimbRank = function (C, dd) {
         return (x[b] ? 1 : 0) - (x[a] ? 1 : 0);
       });
   }
-  function xpWhere(a) {
-    var K = xpList(XPF);
-    $('.h2-xp-t', a).innerHTML = xpIc(XPF) + '<span>' + esc(XPLAB(XPF)) + ' at Pickathon</span>';
-    $('.h2-xp-d', a).textContent = XPD[XPF] || '';
-    $('.h2-xp-w', a).innerHTML =
-      XPF === 'Architecture'
-        ? '<button type="button" class="h2-xp-bw" data-h2="xpbuild">Build with us<span aria-hidden="true"> →</span></button>'
-        : '<span class="h2-xp-wl">Where to find it</span>' +
-          K.map(function (hk) {
-            var H = D.hoods[hk];
-            return (
-              '<button type="button" class="h2-xp-e" data-xh="' +
-              hk +
-              '"><img src="' +
-              esc(XIC[hk] ? 'ic/' + hk + '.svg' : H.icw || H.ic || '') +
-              '" alt=""><span>' +
-              esc(H.n) +
-              '</span></button>'
-            );
-          }).join('');
-    xpOn();
-  }
+
   /* Zale Nov 18 23:16: one-color place icons; the place on the center card glows; tap another to swing the carousel there, tap the glowing one to open it */
   var XIC = {
     cherryhill: 1,
@@ -4372,19 +4162,7 @@ window.pkClimbRank = function (C, dd) {
     windmill: 1,
     woods: 1,
   };
-  function xpOn() {
-    var a = root && $('[data-h2="xp"]', root),
-      r = root && $('[data-h2="hcards"]', root);
-    if (!a || !r || !r.children.length) return;
-    var c = r.children[ccMid(r).i],
-      k = c && c.getAttribute('data-h');
-    $$('.h2-xp-e', a).forEach(function (e) {
-      var on = e.getAttribute('data-xh') === k;
-      e.classList.toggle('on', on);
-      if (on) e.setAttribute('aria-current', 'true');
-      else e.removeAttribute('aria-current');
-    });
-  }
+
   function xpGo(r, k) {
     var m = ccMid(r).i,
       best = -1,
@@ -4398,75 +4176,6 @@ window.pkClimbRank = function (C, dd) {
     if (best < 0) return;
     var C = r.children[best];
     r.scrollTo({ left: C.offsetLeft - (r.clientWidth - C.offsetWidth) / 2, behavior: 'smooth' });
-  }
-  function xpCenter(a, smooth) {
-    var row = $('.h2-xp-ch', a),
-      b = row && $('.h2-xp-c.on', row);
-    if (!row || !b || row.scrollWidth <= row.clientWidth + 2) return;
-    var x = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
-    try {
-      row.scrollTo({ left: x, behavior: smooth ? 'smooth' : 'auto' });
-    } catch (e) {
-      row.scrollLeft = x;
-    }
-  }
-  function xpDraw() {
-    var a = root && $('[data-h2="xp"]', root);
-    if (!a || a._built || !D || !D.hoods || !ALLH.length) return;
-    a._built = 1;
-    var W = XPO.filter(function (t) {
-      return xpList(t).length;
-    });
-    a.innerHTML =
-      '<p class="h2-xp-h">What do you want to experience?</p><div class="h2-xp-ch" role="group" aria-label="Experiences">' +
-      W.map(function (t) {
-        return (
-          '<button type="button" class="h2-xp-c' +
-          (t === XPF ? ' on' : '') +
-          '" data-xp="' +
-          t +
-          '" aria-pressed="' +
-          (t === XPF) +
-          '"><span class="h2-xpi">' +
-          xpIc(t) +
-          '</span><span class="h2-xpl">' +
-          esc(XPLAB(t)) +
-          '</span></button>'
-        );
-      }).join('') +
-      '</div><div class="h2-xp-card"><p class="h2-xp-t"></p><p class="h2-xp-d"></p><div class="h2-xp-w"></div></div>';
-    xpWhere(a);
-    setTimeout(function () {
-      xpCenter(a, false);
-    }, 60);
-    a.addEventListener('click', function (ev) {
-      var rr = $('[data-h2="hcards"]', root),
-        e = ev.target.closest('.h2-xp-e');
-      if (e) {
-        if (!rr) return;
-        if (e.classList.contains('on')) {
-          homeOpenHood(e.getAttribute('data-xh'));
-          return;
-        }
-        xpGo(rr, e.getAttribute('data-xh'));
-        return;
-      }
-      var b = ev.target.closest('button[data-xp]');
-      if (!b) return;
-      var t = b.getAttribute('data-xp');
-      if (t === XPF) return;
-      XPF = t;
-      $$('.h2-xp-c', a).forEach(function (c) {
-        var on = c.getAttribute('data-xp') === XPF;
-        c.classList.toggle('on', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      xpCenter(a, true);
-      xpWhere(a);
-      ROT = xpList(XPF);
-      XPS = 1;
-      drawHoods();
-    });
   }
 
   /* Silent preview on the centered "before they're big" card (Zale, Dec 7 00:40, design_lineup_artist-155): only the centered card moves,
@@ -4653,72 +4362,7 @@ window.pkClimbRank = function (C, dd) {
       { passive: true }
     );
   }
-  /* Zale Nov 16: Another crossfades to a new pick (a shuffled deck, no repeats until all are seen); no sliding, works the same in Safari */
-  function anotherFade(r) {
-    if (!r || r._fading || !r.children.length) return;
-    var K = r._K || 0,
-      N = r._N || r.children.length,
-      cur = ccMid(r).i,
-      real = (((cur - K) % N) + N) % N;
-    /* Zale Nov 16: the deck is weighted by magnitude, so the biggest names come up first and the smaller ones only after many clicks (Geese is pinned high). A weighted shuffle: key = -ln(random) / weight, smallest key first. */
-    if (!r._bag || !r._bag.length) {
-      var sec = r.closest ? r.closest('.h2-s5') : null,
-        LL = (sec && sec._L) || [],
-        HOT = { Geese: 9.5 };
-      /* neighborhoods (Zale Nov 16): the major stages and the big gathering places first; Farmhouse, Orchard, Curation and Quail Trail are part of it but come later */ var HW =
-        {
-          woods: 9,
-          paddock: 9,
-          cherryhill: 9,
-          grove: 9,
-          windmill: 9,
-          galaxy: 9,
-          lucky: 9,
-          courtyard: 8,
-          refuge: 8,
-          coyote: 8,
-          market: 7.5,
-          curation: 5,
-          quailtrail: 5,
-          farmhouse: 4.5,
-          orchard: 4.5,
-        };
-      r._bag = [];
-      for (var q = 0; q < N; q++)
-        if (q !== real) {
-          var aq = LL[q] || {},
-            mm = HOT[aq.n] || parseFloat(aq.m) || 5,
-            hid = r.children[K + q] && r.children[K + q].getAttribute('data-h');
-          if (hid) mm = HW[hid] || 5;
-          r._bag.push([-Math.log(Math.random() || 1e-9) / Math.exp(0.9 * (mm - 4)), q]);
-        }
-      r._bag.sort(function (x, y) {
-        return y[0] - x[0];
-      });
-      r._bag = r._bag.map(function (x) {
-        return x[1];
-      });
-    }
-    var nx = r._bag.pop();
-    if (nx === real && r._bag.length) nx = r._bag.pop();
-    r._fading = 1;
-    var fast = reduced();
-    r.style.transition = fast ? 'none' : 'opacity .24s ease';
-    r.style.opacity = '0';
-    setTimeout(
-      function () {
-        jumpTo(r, K + nx);
-        try {
-          hcLabel();
-        } catch (e) {}
-        r.style.opacity = '1';
-        setTimeout(function () {
-          r._fading = 0;
-        }, 260);
-      },
-      fast ? 0 : 250
-    );
-  }
+
   /* Zale Nov 22 15:24: desktop steps by sliding, so it shows that the row can be swiped */
   function slideTo(r, k) {
     var C = r.children[k];
@@ -5088,11 +4732,7 @@ window.pkClimbRank = function (C, dd) {
     }
     return vidRec._m[v.yt ? 'yt' + v.yt : 'vm' + v.vm] || null;
   }
-  function nk(s) {
-    return String(s || '')
-      .toUpperCase()
-      .replace(/[^A-Z0-9]/g, '');
-  }
+
   /* one screen per section: the visible screen under the header (and the ticket line) and above the tabs. On load and resize only. */
   function vars() {
     if (!root) return;
@@ -5210,9 +4850,7 @@ window.pkClimbRank = function (C, dd) {
     root.style.setProperty('--h2-pmb', mb.toFixed(1) + 'px');
     root.style.setProperty('--h2-pml', ml.toFixed(1) + 'px');
   }
-  /* BEFORE AND AFTER (Zale 23:38): two labeled states over the poster, in that year's paper and ink. The left one is lit while the bill is as printed,
-     the line between them fills as the names move (it follows pk-climb's own time bar), the right one is lit when the bill rests on today's order. */
-  var baT = null;
+
   function drawBA() {
     if (!root) return;
     var s2 = $('.h2-s2', root),

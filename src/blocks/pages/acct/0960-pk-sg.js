@@ -349,8 +349,7 @@
         CX[k] = cx;
         cx += CW[k];
       });
-      var cw = unit,
-        H = (T1 - T0) * DP,
+      var H = (T1 - T0) * DP,
         heads = '',
         g = '',
         ad = '',

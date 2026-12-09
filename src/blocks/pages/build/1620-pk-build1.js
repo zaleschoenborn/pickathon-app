@@ -110,20 +110,6 @@
     return L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1];
   }
 
-  /* the deadline card's heading already says the due date, so the line under it carries only what is new:
-     the late window (the part of buildCopy.note after its semicolon) and the reply promise (buildCopy.short, after its first sentence) */
-  function dueLine(C) {
-    var n = String(C.note || ''),
-      i = n.indexOf(';'),
-      late = i < 0 ? n : n.slice(i + 1).trim();
-    late = late.charAt(0).toUpperCase() + late.slice(1);
-    var rest = String(C.short || '')
-      .split('. ')
-      .slice(1)
-      .join('. ')
-      .trim();
-    return (late + (rest ? ' ' + rest : '')).trim();
-  }
   var V = { kind: 'hood', y: '' };
   function page(d) {
     var P = d.buildPage,
