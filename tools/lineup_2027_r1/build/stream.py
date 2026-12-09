@@ -495,6 +495,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             sh_, y_ = r['show'].strip(), r['season'].strip()
             if not y_:
                 if r['series_line'].strip(): WSL[sh_] = r['series_line'].strip()
+                elif r['hook'].strip() and sh_ + ' Sessions' in SESS + ['Logging Road Sessions']: WSL[sh_ + ' Sessions'] = r['hook'].strip()   # batch 2: the show row carries its text in hook (short names: Slab, Pumphouse, ...)
+                elif r['hook'].strip() and sh_ in SESS: WSL[sh_] = r['hook'].strip()
                 continue
             WC.setdefault(sh_, {})
             if re.search(r'\bhold\b', r['basis'], re.I) or r['lint'].strip():
