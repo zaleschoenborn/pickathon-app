@@ -23,7 +23,7 @@
   var K = function () { return window.__pkTk2; };
   var U = { step: 'days', open: {}, on: null, pat: false, seen: false, g: [], gn: 0 };
   try { var u0 = JSON.parse(sessionStorage.getItem(SS) || 'null'); if (u0) U = Object.assign(U, u0); } catch (e) {}
-  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g, gn: U.gn })); } catch (e) {} }
+  function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g, gn: U.gn, tents: U.tents, lk: U.lk, vt: U.vt, vc: U.vc })); } catch (e) {} }
   function off() { try { return localStorage.getItem(OFF) === 'off'; } catch (e) { return false; } }
   function esc(s) { return K().esc(s); }
   function money(n) { var s = K().money(n); return /\.\d$/.test(s) ? s + '0' : s; }
@@ -254,11 +254,13 @@
   var VEH = { willow: ['wcar', 'wvan', 'wrv'], south: ['scar', 'svan', 'srv'] }, VN = ['Car', 'Van', 'RV'];
   function campOf(s) { return /^w/.test(s) && s !== 'tent' ? 'willow' : /^s/.test(s) ? 'south' : s; }
   function vehChips(camp, r) { return '<div class="t7-chips">' + VEH[camp].map(function (id, i) { var so = sold(id); return '<button type="button" class="t7-chip' + (r.sleep === id ? ' on' : '') + '" data-a="sleep" data-id="' + id + '"' + (so ? ' disabled' : '') + '>' + VN[i] + '<span class="num">' + (so ? 'Sold out' : money(unit(id))) + '</span></button>'; }).join('') + '</div>'; }
+  var SLINE = '';
+  function partyN(r) { return Math.max(1, (r.adult || 0) + (r.teen || 0) + (r.kid || 0)); }
   function stay() {
     var r = rec(), cur = campOf(r.sleep);
     var pw = r.sleep === 'wvan' || r.sleep === 'wrv' ? '<div class="t7-cnt"><span>Power at your site +' + money(unit(r.sleep + 'p')) + '</span><button type="button" class="t7-chip' + (r.pwr ? ' on' : '') + '" style="flex:none;padding:0 14px" data-a="pwr">' + (r.pwr ? 'Added' : 'Add power') + '</button></div>' : '';
     var body = function (camp) {
-      if (camp === 'tent') return '<p class="t7-why">Pitch your tent in the forest and walk to every stage. Your weekend pass covers the site.</p>' + facts(['Included with every weekend pass', 'Bring your own tent', 'Wednesday early arrival claims a spot a day early (4-Day)']);
+      if (camp === 'tent') return '<p class="t7-why">Pitch your tent in the forest and walk to every stage. Your weekend pass covers the site.</p>' + facts(['Included with every weekend pass', 'Bring your own tent', 'Wednesday early arrival claims a spot a day early (4-Day)']) + '<div class="t7-fcfs">Camping is first come, first served. Your spot is held when you check out.</div>';
       var w = camp === 'willow';
       return '<p class="t7-why">' + (w ? 'An open field under a big willow. Sleep beside your car, van or RV, then walk or ride the free shuttle to the gate.' : 'Right across from the Farmhouse, the main entrance. Van and RV spots include power.') + '</p>' +
         facts(w ? ['About a half-mile walk, or the free shuttle', 'Your site is your car’s parking'] : ['Across from the main entrance', 'Your site is your car’s parking']) +
@@ -275,9 +277,13 @@
     };
     var vbody = '<p class="t7-why">Sleep beside your car, van or RV. Your site is your vehicle’s parking, so you need no parking pass.</p><div class="t7-lab">Your vehicle</div><div class="t7-chips">' + VN.map(function (n, i) { return '<button type="button" class="t7-chip' + (i === vt ? ' on' : '') + '" data-a="vt" data-id="' + i + '">' + n + '</button>'; }).join('') + '</div>' +
       '<div class="t7-lab">Pick a camp</div>' + camp('willow', 'Willow Camp', 'About a half-mile walk, or the shuttle', 'An open field under a big willow') + camp('south', 'South Camp', 'Across from the main entrance', 'Van and RV spots include power') +
-      (isV ? '<div class="t7-cnt"><span>Sites</span>' + st('n:sites', r.sites, 1, 6, 'Sites') + '</div>' + pw : '');
+      (isV ? '<div class="t7-cnt"><span>Sites</span>' + st('n:sites', r.sites, 1, 6, 'Sites') + '</div>' + pw : '') + '<div class="t7-fcfs">Camping is first come, first served. Your spot is held when you check out.</div>';
+    var N = partyN(r); if (U.tents == null) U.tents = r.sleep === 'tent' ? N : 0; var tn = Math.min(U.tents, N), rest = N - tn, vl = VN[vt] || 'vehicle';
+    SLINE = isV ? [tn ? tn + ' in tents' : '', r.sites + ' ' + vl + (r.sites > 1 ? 's' : ''), rest ? rest + (rest === 1 ? ' other' : ' others') + ' in the ' + vl : ''].filter(Boolean).join(', ') : tn >= N ? 'All ' + N + ' in tents' : tn ? tn + ' in tents, ' + rest + ' staying nearby' : (N > 1 ? 'Everyone stays nearby' : 'Staying nearby');
+    if (N === 1) SLINE = tn ? 'in a tent' : isV ? 'in the ' + vl : 'staying nearby';
+    SLINE = '<p class="t7-sleepline"><b>' + (N === 1 ? 'You:' : 'Your group of ' + N + ':') + '</b> ' + SLINE + '</p>';
     return hero(false, '', 'Camping comes with your ' + (kd === 'pat' ? 'Patron Pass' : 'pass'), 'Where will you sleep?') + '<div class="t7-q">' +
-      acc('tent', r.sleep === 'tent', 'Tent camping', (r.kid || r.teen) ? 'In the forest. Quiet Camp is the quieter corner for families.' : 'Your tent in the forest, a walk from every stage', 'Included', body('tent')) +
+      acc('tent', tn > 0, 'Tent camping', (r.kid || r.teen) ? 'In the forest. Quiet Camp is the quieter corner for families.' : 'Your tent in the forest, a walk from every stage', 'Included', body('tent')) +
       acc('veh', isV, 'Vehicle camping', soldAll ? 'Sold out. Tent camping is still included.' : 'Car, van or RV · Willow or South Camp', 'from ' + money(Math.min.apply(null, VEH.willow.concat(VEH.south).filter(function (v) { return !sold(v); }).map(unit))), vbody, soldAll) +
       acc('none', r.sleep === 'none', 'Stay nearby', 'Sleep in a bed and come in each day', '', '') +
       '<button type="button" class="t7-quiet" data-a="panel" data-id="ada">Need accessible camping or parking? <u>ADA sites and help</u></button></div>' + bar('Next: travel', !!r.sleep);
@@ -363,7 +369,7 @@
     var r = rec(), i = STEPS.indexOf(U.step);
     return '<ol class="t7-pls">' + STEPS.map(function (s, k) {
       var nm = s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Checkout') : NAMES[s], c = k < i ? 'dn' : k === i ? 'now' : '';
-      return '<li class="t7-pl ' + c + '"' + (k === i ? ' aria-current="step"' : '') + '>' + (k < i ? '<button type="button" data-a="goto" data-id="' + s + '" aria-label="Change ' + nm + ': ' + esc(ans(s, r)) + '">' + nm + '</button>' : '<span>' + nm + '</span>') + '</li>';
+      return '<li class="t7-sp ' + c + '"' + (k === i ? ' aria-current="step"' : '') + '>' + (k < i ? '<button type="button" data-a="goto" data-id="' + s + '" aria-label="Change ' + nm + ': ' + esc(ans(s, r)) + '">' + nm + '</button>' : '<span>' + nm + '</span>') + '</li>';
     }).join('') + '</ol>';
   }
   function rail() { return '<nav class="t7-rail" aria-label="Ticket steps">' + pills() + '</nav>'; }
@@ -468,14 +474,14 @@
     var quiet = c.filter(function (t) { return t.id === 'later'; })[0]; c = c.filter(function (t) { return t.id !== 'later'; }); if (cur.id === 'later') cur = c.filter(function (t) { return t.on; })[0] || c[0];
     var tiles = '<div class="t7-tl t7-n' + c.length + '" role="group" aria-label="Choices">' + c.map(function (t) {
       var lk = t === cur, ctl = '';
-      if (!t.so && (lk || t.on)) ctl = t.count ? st('n:' + t.id, t.n, t.lo || 0, 12, plain(t.t)) : /^(cur|dish|give|none)$/.test(t.id) || (t.on && t.id === (U.step === 'stay' ? 'tent' : 'later')) ? '' : st('pk:' + t.id, t.on ? 1 : 0, 0, 1, plain(t.t));
+      if (!t.so && (lk || t.on)) ctl = t.id === 'tent' && U.step === 'stay' ? st('tn', Math.min(U.tents || 0, partyN(rec())), 0, partyN(rec()), 'People in tents') : t.count ? st('n:' + t.id, t.n, t.lo || 0, 12, plain(t.t)) : /^(cur|dish|give|none)$/.test(t.id) || (t.on && t.id === (U.step === 'stay' ? 'tent' : 'later')) ? '' : st('pk:' + t.id, t.on ? 1 : 0, 0, 1, plain(t.t));
       return '<div class="t7-tile2' + (t.on ? ' on' : '') + (lk ? ' lk' : '') + (t.so ? ' sold' : '') + '"><button type="button" class="t7-tk" data-a="lk" data-id="' + t.id + '"' + (t.so ? ' disabled' : '') + '>' + (PIC[t.id] ? '<svg class="ic" viewBox="0 0 40 40" aria-hidden="true">' + PIC[t.id] + '</svg>' : '') + '<span class="nm">' + t.t + '</span><span class="ft">' + (t.so ? 'Sold out' : t.count ? t.p : t.pr || '') + '</span></button>' + (ctl ? '<div class="ct">' + ctl + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     var mk = MK[cur.id], panel = '<div class="t7-tp" aria-live="polite"><small>' + (TKIND[U.step] || '') + '</small><h3>' + cur.t + '</h3><p>' + cur.p + '</p>' + (cur.body || '') + (mk ? '<button type="button" class="t7-more" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + '</div>';
     var m = /<div class="t7-head"><div class="t7-eb">([\s\S]*?)<\/div><h1>([\s\S]*?)<\/h1><\/div>/.exec(h);
     var hz = m ? hero(true, TIMG[cur.id] || IMG.hero, m[1], m[2], plain(cur.p)) : ''; if (m) h = h.replace(m[0], '');
     var ql = quiet ? '<button type="button" class="t7-quiet" data-a="pk:later" data-d="1">' + (quiet.on ? 'Not sure yet ✓' : 'Not sure yet. Decide later') + '</button>' : '';
-    return h.replace('<!--t7tiles-->', '<div class="t7-tw"><div class="t7-lc">' + hz + tiles + ql + '</div>' + panel + '</div>');
+    return h.replace('<!--t7tiles-->', '<div class="t7-tw"><div class="t7-lc">' + hz + tiles + ql + (U.step === 'stay' ? SLINE : '') + '</div>' + panel + '</div>');
   }
   function stepHTML() { if (U.step === 'stay' && !camps(rec())) U.step = 'go'; var fn = { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step];
     if (U.step === 'days' || U.step === 'plan') return fn();
@@ -496,13 +502,15 @@
     if (a === 'day') { U.look = id; U.on = U.on || {}; if (U.on[id]) { delete U.on[id]; if (id !== 'w') delete U.on.w; } else U.on[id] = 1; if (U.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { U.on[d] = 1; }); keep(); if (plan() && plan().k) applyDays(); draw(); return; }
     if (a === 'pat') { U.pat = !U.pat; U.on = U.pat ? { w: 1, dthu: 1, dfri: 1, dsat: 1, dsun: 1 } : {}; keep(); if (U.pat) applyDays(); else if (r.pass === 'pat') K().set({ pass: null, wed: false }); draw(); return; }
     if (a === 'vt') { U.vt = +id; U.lk = U.lk || {}; U.lk.stay = 'veh'; var cc = campOf(r.sleep); if (cc === 'willow' || cc === 'south') set({ sleep: VEH[cc][+id] }); else { keep(); draw(); } return; }
+    if (a === 'tn') { var N2 = partyN(r), t2 = Math.max(0, Math.min(N2, Math.min(U.tents || 0, N2) + (+b.getAttribute('data-d')))); U.tents = t2; U.lk = U.lk || {}; U.lk.stay = 'tent'; if (!VEHID.test(r.sleep)) { set({ sleep: t2 > 0 ? 'tent' : 'none' }); return; } keep(); draw(); return; }
     if (a === 'lk') { U.lk = U.lk || {}; U.lk[U.step] = id; keep(); draw(); return; }
     var pm = /^pk:(\w+)$/.exec(a);
     if (pm) { var tid = pm[1], upd = +b.getAttribute('data-d') > 0; U.lk = U.lk || {}; U.lk[U.step] = tid;
       if (U.step === 'stay') { if (tid === 'tent' || tid === 'none') { set({ sleep: upd ? tid : 'none' }); return; }
         var cp = tid === 'veh' ? (U.vc || 'willow') : tid === 'campw' ? 'willow' : 'south', vt = U.vt || 0, pickV = function (c) { return !sold(VEH[c][vt]) ? VEH[c][vt] : VEH[c].filter(function (v) { return !sold(v); })[0]; };
-        if (!upd) { set({ sleep: 'none' }); return; }
+        if (!upd) { set({ sleep: (U.tents || 0) > 0 ? 'tent' : 'none' }); return; }
         var vid = pickV(cp) || pickV(cp === 'willow' ? 'south' : 'willow'); if (!vid) return;
+        if (!VEHID.test(r.sleep)) U.tents = 0;
         U.vc = campOf(vid); set({ sleep: vid, sites: campOf(r.sleep) === U.vc ? r.sites : 1 }); return; }
       if (U.step === 'go') { keep(); set({ go: upd ? tid : 'later' }); return; } return; }
     if (a === 'acc') {
