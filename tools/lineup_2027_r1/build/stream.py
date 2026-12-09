@@ -10,6 +10,7 @@ Episode array e = [u, a, s, y, k, im, po, sh, sl]
   k class code ('' | 'D' Discovery | 'L' Legend | 'C' Deep cut), im picture ('' designed tile; 'x.jpg' = tools/lineup_2027_r1/img/x.jpg;
   'y:ID' = YouTube still; anything else a path or url), po object-position ('' = 50% 50%), sh show index, sl artist slug.
 """
+import html
 import csv, json, os, re, random, unicodedata
 from collections import defaultdict, Counter, OrderedDict
 
@@ -763,6 +764,39 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         hy = fy if fy and pic_of(slug, fy) else next((v[0] for v in reversed(ARC['visits'].get(slug, [])) if v[1]), '')
         ART.append([slug_name.get(slug, slug), slug, rd.get('l', ''), pic_of(slug, hy) if hy else '', pos_of(slug, hy) if hy else '',
                     rd.get('k', ''), fy, 1 if slug in has_page else 0, sorted(rd.get('g') or [])])
+    # ---------- A Concert A Day (Zale Dec 9): the full sets get their own front-page row on Watch. One per act and year; a Vimeo
+    # (Flickathon) twin plays first (Dec 6 rule); its picture is that set's poster, else the act's photo from that year
+    ACAD = []
+    try:
+        _art = {fold(a_[0]): a_ for a_ in ART}; _seen = set()
+        for r in sorted(IDX.values(), key=lambda r: (r['year'], r['subject_name'])):
+            if r['series_name'] != 'A Concert A Day' or r['status'] not in ('good', 'primary'): continue
+            k_ = (r['art_id'] or fold(r['subject_name']), r['year'])
+            if k_ in _seen: continue
+            url, ss = r['video_url'], r['start_seconds']
+            for t_ in TWINS.get(r['vid'], []):
+                x_ = IDX.get(t_)
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary'): url, ss = x_['video_url'], x_['start_seconds'] or ss; break
+            if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
+            im_, pw_, pt_, lev_ = poster(r['vid'], False)
+            if not im_ or lev_ != 1:
+                a_ = _art.get(fold(r['subject_name']))
+                if a_ and a_[3]: im_, pw_ = a_[3], a_[4] or '50% 40%'
+            if not im_: continue
+            _seen.add(k_); ACAD.append([url, r['subject_name'], r['year'], im_, pw_ or '50% 40%'])
+    except Exception as _e: print('acad', _e)
+    # ---------- Summers row (Zale Dec 9): Artwork's "Summer of" covers, newest first, each opening its year page; the line under a cover
+    # is the year page's lead act until Copy Review writes year hooks
+    YRS = []
+    for y_ in range(2026, 1998, -1):
+        f_ = 'tools/lineup_2027_r1/img/summers/y%02d-summer-cover-600.webp' % (y_ % 100)
+        if not os.path.exists(PREPO + f_): continue
+        lead = ''
+        try:
+            m_ = re.search(r'<h1[^>]*>(.*?)</h1>', open(PREPO + 'lx/y%d.html' % y_, encoding='utf-8').read(), re.S)
+            if m_: lead = html.unescape(re.sub(r'<[^>]+>', '', m_.group(1))).strip()
+        except Exception: pass
+        YRS.append([str(y_), f_, lead])
     styles = [t for t in (ARC['groups'][0]['tags'] if ARC.get('groups') else []) if any(t in a[8] for a in ART)]
 
     gr_names = [slug_name.get(eps[i][8], eps[i][1]) for i in GR]
@@ -910,7 +944,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if V: TVV[sl] = [list(v[:5]) + (['1'] if (sl, v[0]) in has_y else ['']) for v in V]
     TVY = [{'y': y['y'], 'img': re.sub(r'^img/', 'tools/lineup_2027_r1/img/', y.get('img', '')), 'off': y.get('off', 0)} for y in ARC.get('years', [])]
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
-            'w': [n for n in WAIT_NAMES if fold(n) in names]}
+            'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
              'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'tile heroes': TILEHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
