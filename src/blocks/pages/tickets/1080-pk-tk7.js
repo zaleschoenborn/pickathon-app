@@ -4,10 +4,11 @@
    ONE ORDER: every pick is written to the same record as before (pk27order) through window.__pkTk2.set(); prices, sold-out
    flags, the cheapest pass for the days tapped (guidePlan) and checkout (proceed) all come from pk-tk2. Nothing is priced here.
    STEPS: days, who, stay (weekend and Patron only), go, extras, plan. Day tickets skip stay. Steps push history, so browser Back steps back.
-   OFF SWITCH: localStorage pk27tk7 = 'off' brings the old Tickets page back (for comparison on the review branch). */
+   Dec 9: the old-page switch (localStorage pk27tk7 = 'off') is gone. A phone that still had it set from review kept showing the old Tickets look. */
 (function () {
   'use strict';
-  var SS = 'pk27tk7s', OFF = 'pk27tk7';
+  var SS = 'pk27tk7s';
+  try { localStorage.removeItem('pk27tk7'); } catch (e) {}   /* clears the retired switch on phones that still carry it */
   var STEPS = ['days', 'who', 'stay', 'go', 'extras', 'plan'], NAMES = { days: 'Days', who: 'People', stay: 'Sleep', go: 'Travel', extras: 'Extras', plan: 'Your plan' };
   var DK = ['w', 'dthu', 'dfri', 'dsat', 'dsun'], DL = { w: ['WED', 4], dthu: ['THU', 5], dfri: ['FRI', 6], dsat: ['SAT', 7], dsun: ['SUN', 8] };
   /* Dec 9: what each day is. MOCKED from the 2026 schedule (music sets and stages that play); copy to be written with Zale. No crowd numbers. */
@@ -24,7 +25,6 @@
   var U = { step: 'days', open: {}, on: null, pat: false, seen: false, g: [], gn: 0 };
   try { var u0 = JSON.parse(sessionStorage.getItem(SS) || 'null'); if (u0) U = Object.assign(U, u0); } catch (e) {}
   function keep() { try { sessionStorage.setItem(SS, JSON.stringify({ step: U.step, open: U.open, on: U.on, pat: U.pat, seen: U.seen, g: U.g, gn: U.gn, tents: U.tents, lk: U.lk, vt: U.vt, vc: U.vc })); } catch (e) {} }
-  function off() { try { return localStorage.getItem(OFF) === 'off'; } catch (e) { return false; } }
   function esc(s) { return K().esc(s); }
   function money(n) { var s = K().money(n); return /\.\d$/.test(s) ? s + '0' : s; }
   function unit(id) { return K().unit(id) || 0; }
@@ -570,7 +570,7 @@
     if (el !== root || !el.firstChild) { root = el; U.step = 'days'; U.seen = true; if (!U.on) U.on = onFromRec(rec()); keep(); draw(); }
   }
   function mount() {
-    if (off() || !K()) { document.documentElement.classList.remove('tk7-on'); return; }
+    if (!K()) { document.documentElement.classList.remove('tk7-on'); return; }
     var t2 = document.getElementById('tk2');
     if (t2 && t2.classList.contains('tk2-home')) { mountHome(t2); return; }
     document.documentElement.classList.remove('tk7h-on');
@@ -603,7 +603,7 @@
   function tripAddr() { return /[?&]trip=1/.test(location.hash || ''); }
   function addr(s) { return '#/tickets/' + (S2U[s] || 'days') + (U.door === 'trip' ? '?trip=1' : ''); }
   function take(step, add) {
-    if (off() || !K()) return false;
+    if (!K()) return false;
     var s = { days: 'days', who: 'who', travel: 'go', order: 'plan' }[step] || 'who';
     if (add) { U.on = {}; U.pat = false; s = 'days'; } else U.on = onFromRec(rec());
     U.seen = true; U.open = {}; keep();
@@ -616,7 +616,7 @@
     U.step = s; keep(); draw(); el.scrollTop = 0; return true;
   }
   function exit() { closeSheet(); if (root && !root.classList.contains('t7-layer')) { try { location.hash = U.door === 'trip' ? '#/plan' : '#/'; } catch (e) {} return; } if (root && root.classList.contains('t7-layer')) { root.remove(); root = null; document.documentElement.classList.remove('t7-lock'); try { if (window.__pkTk2) window.__pkTk2.refresh(); } catch (e) {} } }
-  window.__pkTk7 = { count: function () { return count(); }, on: function () { return !off(); }, mount: mount, go: go, draw: draw, take: take, exit: exit, state: function () { return U; } };
+  window.__pkTk7 = { count: function () { return count(); }, on: function () { return true; }, mount: mount, go: go, draw: draw, take: take, exit: exit, state: function () { return U; } };
   setTimeout(function () { try { mount(); } catch (e) {} }, 0);
 })();
 
