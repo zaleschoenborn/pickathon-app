@@ -157,3 +157,4 @@ html.tk7h-on #pkh2 .tk2-home{display:none!important}
 @media(min-width:901px){#tk7#tk7#tk7 .t7-tl{position:static}#tk7#tk7#tk7 .t7-tw>.t7-lc{position:sticky;top:100px}}
 @media(max-width:900px){#tk7#tk7#tk7 .t7-tw>.t7-lc{display:contents}}
 @media(max-width:900px){#tk7#tk7#tk7 .t7-sp{flex:1 1 auto}#tk7#tk7#tk7 .t7-sp>button,#tk7#tk7#tk7 .t7-sp>span{font-size:13px!important;padding:7px 6px}#tk7#tk7#tk7 .t7-pls{margin:0 -8px}}
+@media(max-width:480px){#tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .r{gap:8px;padding:12px 12px}#tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord{flex:0 1 112px;padding:5px 8px}#tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord b{font-size:17px}#tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-pri{flex:1 1 0;padding:0 8px!important;font-size:14px;white-space:nowrap}}
