@@ -1480,6 +1480,7 @@
   window.addEventListener('pk-sale-switch', function () { try { readTix(); lastKey = ''; sync(); } catch (e) {} });   /* the WordPress sale switch answered: redraw */
   /* Dec 2 (Zale): your order shows on the Tickets tab in the app (a count) and as a ticket icon in the header in a browser; no floating bar. */
   var HC = null;
+  try { var hcs = document.createElement('style'); hcs.textContent = '#root header .tk-hcart{min-height:36px;height:36px;padding:0 12px;border-radius:18px;background:#F2CF62;color:#2B2628;font:800 14px \'Bricolage Grotesque\',system-ui,sans-serif;white-space:nowrap;letter-spacing:0;text-transform:none} @media(min-width:1000px){#root header .tk-hcart{display:none}} @media(max-width:999px){html.tk-hdst #root header button[aria-label="Pickathon home"]>span{display:none!important}}'; document.head.appendChild(hcs); } catch (x) {}   /* header ticket status pill: global, since the tickets CSS loads lazily */
   function ordTick() {
     try {
       var t = totals(S), G = groups(S), has = G.length > 0 || t.lines.some(function (l) { return l.id !== 'tent'; });
@@ -1487,14 +1488,21 @@
       if (has && window.__pkTk7 && window.__pkTk7.on() && window.__pkTk7.count) n = window.__pkTk7.count() || n;
       var de0 = document.documentElement, tb0 = document.querySelector('#tk2 #tk-bar'); de0.classList.toggle('tk-barup', !!(tb0 && !tb0.hidden)); de0.classList.toggle('tk-co', !!document.getElementById('pk-co'));   /* Dec 6 (design_neighborhoods-171): classes instead of body:has(), which restyled the whole page on every change */   /* Dec 6 (visitor panel): the badge counts what the order bar counts */
       var brw = document.documentElement.classList.contains('pk-brw');
+      /* Zale Dec 8 20:14: one header ticket button with three states. No order: Get tickets. Order: Your tickets · n (back to the step you left). Reached checkout: Checkout · n. The ticket icon is gone. */
+      var stp = 'days'; try { stp = (JSON.parse(sessionStorage.getItem('pk27tk7s') || 'null') || {}).step || 'days'; } catch (x) {}
+      var S2U = { days: 'days', who: 'who', stay: 'sleep', go: 'travel', extras: 'extras', plan: 'plan' };
+      window.__pkTkSt = has ? { n: n, co: stp === 'plan', step: stp, href: '#/tickets/' + (S2U[stp] || 'days'), long: (stp === 'plan' ? 'Checkout' : 'Your tickets') + ' · ' + n, short: (stp === 'plan' ? 'Checkout' : 'Tickets') + ' · ' + n } : null;
+      var stk = window.__pkTkSt ? window.__pkTkSt.long : ''; if (stk !== ordTick._k) { ordTick._k = stk; try { window.dispatchEvent(new Event('pk-tkst')); } catch (x) {} }
+      var onTk = /^#\/?tickets/.test(location.hash || '');
       var nav = document.querySelector('#root nav[aria-label="App"]'), tab = nav && nav.querySelector('button'), dot = tab && tab.querySelector('.tk-tabn');
       if (has && tab && !brw) { if (!dot) { dot = document.createElement('i'); dot.className = 'tk-tabn'; dot.setAttribute('aria-hidden', 'true'); tab.style.position = 'relative'; tab.appendChild(dot); } if (dot.textContent !== String(n)) dot.textContent = String(n); tab.setAttribute('aria-label', 'Tickets, your order has ' + plural(n, 'ticket')); }
       else if (dot) { dot.remove(); if (tab) tab.removeAttribute('aria-label'); }
       var hdr = document.querySelector('#root header'), star = hdr && hdr.querySelector('[aria-label="My Pickathon"]');
-      if (has && brw && star) {
-        if (!HC || !document.contains(HC)) { HC = document.createElement('button'); HC.type = 'button'; HC.id = 'tk-hcart'; HC.className = 'tk-hcart'; HC.setAttribute('aria-haspopup', 'dialog'); HC.addEventListener('click', function () { guide('order'); }); }
+      document.documentElement.classList.toggle('tk-hdst', !!(has && brw && star && !onTk));
+      if (has && brw && star && !onTk) {
+        if (!HC || !document.contains(HC)) { HC = document.createElement('button'); HC.type = 'button'; HC.id = 'tk-hcart'; HC.className = 'tk-hcart'; HC.setAttribute('aria-haspopup', 'dialog'); HC.addEventListener('click', function () { var st = window.__pkTkSt; if (st) location.hash = st.href; }); }
         if (HC.nextSibling !== star) star.parentNode.insertBefore(HC, star);
-        var hk = n + '|' + t.total; if (HC.__k !== hk) { HC.__k = hk; HC.setAttribute('aria-label', 'Your order, ' + plural(n, 'ticket') + ', ' + money(t.total)); HC.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i>' + n + '</i>'; }
+        var st0 = window.__pkTkSt, hk = st0.short + '|' + t.total; if (HC.__k !== hk) { HC.__k = hk; HC.setAttribute('aria-label', st0.long + ', ' + money(t.total) + '. Go back to your order'); HC.textContent = st0.short; }
       } else if (HC && HC.parentNode) HC.parentNode.removeChild(HC);
     } catch (e) {}
   }

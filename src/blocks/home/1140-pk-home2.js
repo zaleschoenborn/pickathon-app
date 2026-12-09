@@ -129,6 +129,7 @@ window.pkClimbRank = function (C, dd) {
   var tucked = false;
   /* not on Tickets or Checkout; not in festival season (the app swaps its chrome then); the phone line also stays off the Places map, which hides the header to give the map the whole screen */
   function tixHidden(line) { var r = route(); return r === 'tickets' || !!document.getElementById('pk-co') || (site().season || 'off') === 'fest' || (line && r === 'hoods'); }
+  window.addEventListener('pk-tkst', function () { try { drawButtons(); } catch (x) {} });
   function drawButtons() {
     var t = null; try { t = tix(); } catch (e) {}
     var home = !!document.getElementById('pkh2'), off = !t || tixHidden(), offL = !t || tixHidden(true) || !home;   /* Zale Nov 12 07:39: no sticky ticket line on Home (5174 had none), before the sale or on it */
@@ -143,7 +144,7 @@ window.pkClimbRank = function (C, dd) {
     if (tb) {
       tb.classList.add('pk-tb2w'); if (off) tb.setAttribute('data-off', ''); else tb.removeAttribute('data-off');
       tb.classList.toggle('is-tucked', home && tucked);
-      var hb = off ? '' : '<button type="button" class="pk-tb2' + (t.w === 'sale' ? ' is-sale' : '') + '" data-h2tix="1"' + (home && tucked ? ' tabindex="-1"' : '') + '>' + esc(t.btn) + '</button>';
+      var hb = off ? '' : '<button type="button" class="pk-tb2' + (t.w === 'sale' ? ' is-sale' : '') + '" data-h2tix="1"' + (home && tucked ? ' tabindex="-1"' : '') + '>' + esc(window.__pkTkSt ? window.__pkTkSt.long : t.btn) + '</button>';
       if (tb._h !== hb) { tb.innerHTML = hb; tb._h = hb; }
     }
   }
@@ -1031,7 +1032,7 @@ window.pkClimbRank = function (C, dd) {
   }
   function onClick(e) {
     var b = e.target.closest ? e.target.closest('button,[data-h2]') : null; if (!b) return;
-    if (b.hasAttribute('data-h2tix')) { e.preventDefault(); doTix(tix()); return; }
+    if (b.hasAttribute('data-h2tix')) { e.preventDefault(); if (window.__pkTkSt && b.classList.contains('pk-tb2')) { location.hash = window.__pkTkSt.href; return; } doTix(tix()); return; }
     /* step 3 hand-off (Zale Nov 28): Next on Home's day picker saves the days (pk-tk2 does that on this same click) and opens the Tickets page at "who's coming" */
     /* Next on step 3 opens the Tickets steps (Who, Travel, Order) as a sheet over Home; pk-tk2 handles that on this same click (Zale Nov 28: Home owns the whole ticket flow) */
     if (!root || !root.contains(b)) return;
