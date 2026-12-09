@@ -2395,7 +2395,8 @@ function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
 function seaCtx() {
   var chan = VIEW === 'chan', c = chan ? chanOf(CHC.id) : (CUR && SH[CUR.sh]) || null; if (!c) return null;
   var y = chan ? CHC.y : CUR.y, sea = chan ? (c.hk || {})[y] : (c.sea || {})[y];
-  return { chan: chan, logo: chan ? '' : serLockup(c.t), show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
+  var nEp = 0; if (!chan) years(CUR.sh).forEach(function (yy) { nEp += showEps(CUR.sh, yy).length; }); else chanYears(CHC.id).forEach(function (yy) { nEp += chanEps(CHC.id, yy).length; });
+  return { chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
 }
 /* Dec 9 (Zale: blank "Next" tiles under the player): every song carries its band, song, year and Watch picture, so Up Next never depends on the site's video list knowing the clip */
 /* Dec 9 (Zale): one episode format everywhere: class above the band, the band, the song, then the series it came from with the series logo (neighborhood icons for now; Artwork is gathering the series logos) */
@@ -2404,7 +2405,7 @@ var SERMARK = { 'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Ses
 function serLockup(t) { var k = SERMARK[t]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-lockup.png' : ''; }
 var SERLOGO = { slab: 'slab', pumphouse: 'pumphouse', galaxy: 'galaxy', lucky: 'lucky', woods: 'woods', windmill: 'windmill', grove: 'grove', paddock: 'paddock', cherryhill: 'cherry_hill', courtyard: 'courtyard', curation: 'curation', orchard: 'orchard', coyote: 'coyote', refuge: 'refuge' };
 function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" aria-hidden="true" src="img/series/' + SERMARK[n] + '-icon.png">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
-function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: CW[e[4]] || '', a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', vn: e[9] && e[9] !== '_' ? e[9] : '' }; }); }
+function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: CW[e[4]] || '', a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : '' }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
   var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && VIEW === 'show' ? years(CUR.sh) : []);
@@ -2945,6 +2946,8 @@ function open(kind, html, after) {
   if (kind !== 'search') toY(0);
   watchHero(); bleed();
 }
+var FROMTILE = 0;
+window.addEventListener('pk-vo-close', function () { if (FROMTILE) { FROMTILE = 0; home(); } });
 function home() {
   if (NOW) stopPv(NOW);
   var sh0 = $('.sx-view .sx-sh-hero'); if (sh0 && IO) IO.unobserve(sh0);
@@ -2968,7 +2971,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-she]'))) { e.preventDefault(); goEp(+b.getAttribute('data-she')); return; }
   if ((b = t.closest('.sx-tlv [data-ay]'))) { e.preventDefault(); e.stopPropagation(); tlPlay(+b.closest('[data-ai]').getAttribute('data-ai'), b.getAttribute('data-ay')); return; }
   if ((b = t.closest('[data-ch]'))) { e.preventDefault(); STACK.push(snap()); open('chan', vChan(b.getAttribute('data-ch')), drawChan); return; }
-  if ((b = t.closest('[data-show]'))) { e.preventDefault(); STACK.push(snap()); open('show', vShow(+b.getAttribute('data-show')), drawSeason); return; }
+  if ((b = t.closest('[data-show]'))) { e.preventDefault(); STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y), true); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
