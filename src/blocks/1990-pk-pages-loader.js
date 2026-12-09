@@ -9,7 +9,7 @@
   'use strict';
   var G = window.__pkPagesG;
   if (!G) return;
-  var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', st = {}, warm = {};
+  var B = String(window.__pkBuild || '').replace(/^.*-/, ''), V = B ? '?v=' + B : '', st = {}, warmed = {};
   var hide = document.createElement('style'); hide.id = 'pk-pages-hide'; document.head.appendChild(hide);
   function paintHide() {
     var s = []; Object.keys(G).forEach(function (k) { if (st[k] === 1 && G[k].hide) s.push(G[k].hide); });
@@ -69,21 +69,33 @@
   try { var mo = new MutationObserver(check); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   window.addEventListener('hashchange', function () { setTimeout(check, 0); });
   check();
-  /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), fetch every group into the cache, so the
-     next page opens without a wait. Skipped in data-saver mode. */
+  /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), warm the groups people most often open next
+     from this page (window.__pkPagesNext, from src/pages.json "_next"), then every other group. Each later page change warms its own
+     "next" list first. Warming = code of idle groups runs (one per idle moment, so the first tap has nothing left to set up); every other
+     group is only fetched into the cache. Styles are never switched on early: a style group is matched against every element on every
+     change, so it applies when its page opens. Skipped in data-saver mode. */
+  var NEXT = window.__pkPagesNext || {}, calm = false, queue = [], busy = false, rest = false;
+  function warm(k) {
+    var g = G[k]; if (!g || warmed[k] || st[k]) return; warmed[k] = 1;
+    if (g.css) link('prefetch', g.css + V, 'style');
+    if (g.js && g.idle) queue.push(k); else if (g.js) link('prefetch', g.js + V, 'script');
+  }
+  function drain() {
+    if (busy) return; var k = queue.shift();
+    if (!k && rest) { rest = false; Object.keys(G).forEach(warm); k = queue.shift(); }   /* the likely next pages are ready: now everything else */
+    if (!k) return; busy = true;
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 50); };
+    idle(function () { var go = function () { busy = false; drain(); }; if (st[k]) go(); else runJs(k).then(go, go); }, { timeout: 4000 });
+  }
+  function warmFrom(r, all) { (NEXT[r] || []).forEach(warm); if (all) rest = true; drain(); }
+  window.addEventListener('hashchange', function () { if (calm) setTimeout(function () { warmFrom(route(), false); }, 0); });
   function quiet() {
     var q = navigator.connection; if (q && q.saveData) return;
     var n = -1, still = 0, t0 = Date.now(), tk = setInterval(function () {
       var c = performance.getEntriesByType('resource').length; still = c === n ? still + 1 : 0; n = c;
       if (still < 3 && Date.now() - t0 < 25000) return;
-      clearInterval(tk);
-      (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () {
-        /* fetch only (into the cache): a style group switched on is matched against every element on every change, so it is applied when its page opens, never before */
-        Object.keys(G).forEach(function (k) { var g = G[k]; if (!warm[k] && !st[k]) { warm[k] = 1; if (g.css) link('prefetch', g.css + V, 'style'); if (g.js && !g.idle) link('prefetch', g.js + V, 'script'); } });
-        /* groups marked idle: run their code now, one per idle moment, so the first tap on their page has nothing left to set up */
-        var q = Object.keys(G).filter(function (k) { return G[k].idle && G[k].js && !st[k]; });
-        (function next() { var k = q.shift(); if (!k) return; (window.requestIdleCallback || function (f) { setTimeout(f, 50); })(function () { runJs(k).then(next, next); }, { timeout: 4000 }); })();
-      });
+      clearInterval(tk); calm = true;
+      (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () { warmFrom(route(), true); });
     }, 1000);
   }
   if (document.readyState === 'complete') quiet(); else window.addEventListener('load', quiet);
