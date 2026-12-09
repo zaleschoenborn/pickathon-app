@@ -319,7 +319,7 @@
       acc('cur', has(MEALS.map(function (m) { return m[0]; })), 'Curation', 'A chef’s meal on the farm', got(MEALS.map(function (m) { return m[0]; }), 'seat', 'seats', money(unit('cfri')) + ' a seat'), cur) +
       acc('dish', has(['cup', 'plate', 'coozie']), 'Your own cup and plate', 'The farm runs on reusable dishes', got(['cup', 'plate', 'coozie'], 'item', 'items', 'from ' + money(unit('coozie'))), dish) +
       acc('give', has(['tools', 'student']), 'Give back', 'Help build next year’s neighborhoods', got(['tools', 'student'], '', '', 'from ' + money(unit('tools'))), give) +
-      '</div>' + bar('Next: your plan', true);
+      '</div>' + bar(U.door === 'trip' ? 'Next: plan' : 'Next: checkout', true);
   }
   function planSecs(r) {
     var veh = VEHID.test(r.sleep), camp = camps(r) && r.sleep !== 'none', g = r.go, kids = r.teen || r.kid;
