@@ -25,8 +25,11 @@ for root, _, fs in os.walk('_site'):
                 pass
 src = 'tools/lineup_2027_r1/img'; n = 0
 for f in os.listdir(src):
-    if f in names or not re.fullmatch(r'[0-9a-f]{12}\.(?:jpe?g|webp|png)', f):
-        shutil.copy2(os.path.join(src, f), '_site/tools/lineup_2027_r1/img/'); n += 1
+    p = os.path.join(src, f)
+    if os.path.isdir(p):  # folders of named art (series logos) go whole
+        shutil.copytree(p, os.path.join('_site/tools/lineup_2027_r1/img', f)); n += 1
+    elif f in names or not re.fullmatch(r'[0-9a-f]{12}\.(?:jpe?g|webp|png)', f):
+        shutil.copy2(p, '_site/tools/lineup_2027_r1/img/'); n += 1
 print('2027 Lineup pictures published:', n)
 PY
 touch _site/.nojekyll
