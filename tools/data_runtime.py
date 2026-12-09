@@ -31,6 +31,10 @@ def main():
     # Long artist bios (bf, about a third of the first file) wait too: Home draws none of them. Readers fall back to the short
     # bio (b) until they arrive; 0710's pkMore folds them back into the artists. load_all() below does the same for the tools.
     later['artistBios'] = {k: a.pop('bf') for k, a in d.get('artists', {}).items() if 'bf' in a}
+    # Dec 8 (build 5669): past.years (the per-year history, about 16 KB compressed) is read by no part of Home either. It waits in data.rt2.json as
+    # pastYears; until it arrives past.years is [] (every reader already treats a missing list as empty). 0710's pkMore puts it back.
+    if isinstance(d.get('past'), dict) and 'years' in d['past']:
+        later['pastYears'] = d['past']['years']; d['past'] = dict(d['past'], years=[])
     out = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(ROOT, 'data.rt.json'), 'w', encoding='utf-8').write(out)
     out2 = json.dumps(later, ensure_ascii=False, separators=(',', ':'))
@@ -41,6 +45,7 @@ def load_all(root=ROOT):
     d = json.load(open(os.path.join(root, 'data.rt.json'), encoding='utf-8'))
     p2 = os.path.join(root, 'data.rt2.json')
     if os.path.exists(p2): d.update(json.load(open(p2, encoding='utf-8')))
+    if 'pastYears' in d: d['past'] = dict(d.get('past') or {}, years=d.pop('pastYears'))
     for k, bf in (d.pop('artistBios', None) or {}).items():
         if k in d.get('artists', {}): d['artists'][k]['bf'] = bf
     return d

@@ -115,7 +115,7 @@ class Component extends DCLogic {
          other page waits for both before its first draw, so no page ever draws without its data. */
       /* Merge data.rt2.json into the data: a NEW data object (so caches keyed on it rebuild), and the long artist bios
          (artistBios, artist key -> bf paragraphs) folded back into new artist objects. Shape after the merge = data.json. */
-      var pkMore = function (D, d2) { var o = Object.assign({}, D, d2), B = o.artistBios; delete o.artistBios;
+      var pkMore = function (D, d2) { var o = Object.assign({}, D, d2), B = o.artistBios; delete o.artistBios; if (o.pastYears) { o.past = Object.assign({}, o.past, { years: o.pastYears }); delete o.pastYears; }
         if (B && o.artists) { var A = {}; Object.keys(o.artists).forEach(function (k) { A[k] = B[k] ? Object.assign({}, o.artists[k], { bf: B[k] }) : o.artists[k]; }); o.artists = A; }
         return o; };
       var onHome = !/^#\/?[^\/?#]/.test(location.hash || '');
