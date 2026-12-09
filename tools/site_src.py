@@ -409,6 +409,22 @@ def build(minified=True):
           ''.join(' + pages/%s (%d KB js, %d KB css)' % (g, sum(len(c) for _, c in b['js']) // 1024, sum(len(c) for _, c in b['css']) // 1024) for g, b in bundles.items())))
 
 
+def states():
+    """Write each static mode (src/modes/<mode>.json) to dist/<mode>/index.html from the built index.html.
+    A mode differs from the live file only in the window.__pkMode values (block 0002) and a <base> so every shared file (images, pages/, lx/) loads from the site root."""
+    if not os.path.exists(STAMP): sys.exit('build first: python3 tools/site_src.py build')
+    html = rd(IDX); mdir = os.path.join(SRC, 'modes')
+    pat = re.compile(r'window\.__pkMode=\{[^}]*\}')
+    if len(pat.findall(html)) != 1: sys.exit('window.__pkMode literal not found exactly once in index.html (block 0002)')
+    for f in sorted(os.listdir(mdir)):
+        if not f.endswith('.json'): continue
+        name = f[:-5]; vals = json.dumps(json.loads(rd(os.path.join(mdir, f))), separators=(',', ':'))
+        out = pat.sub(lambda m: 'window.__pkMode=' + vals, html, count=1)
+        out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="../../">', 1)
+        wr(os.path.join(ROOT, 'dist', name, 'index.html'), out)
+        print('dist/%s/index.html  %s' % (name, vals))
+
+
 def check():
     if not os.path.exists(STAMP): sys.exit('no build record: run python3 tools/site_src.py build')
     h = hashlib.sha1(rd(IDX).encode()).hexdigest()
@@ -460,6 +476,7 @@ if __name__ == '__main__':
     if a[0] == 'extract': extract(os.path.abspath(a[a.index('--from') + 1]) if '--from' in a else IDX)
     elif a[0] == 'build': build('--no-min' not in a)
     elif a[0] == 'check': check()
+    elif a[0] == 'states': states()
     elif a[0] == 'absorb': absorb()
     elif a[0] == 'roundtrip':
         orig = rd(IDX); extract(); build(False)

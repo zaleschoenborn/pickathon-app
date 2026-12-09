@@ -19,6 +19,7 @@ class Component extends DCLogic {
     try { stars = JSON.parse(window.localStorage.getItem((window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026')) || 'null'); } catch (e) { stars = null; }
     this.state = { data: null, stack: [{ r: 'home' }], day: '2026-08-01', lineup: 'music', schedF: 'all', mapHood: 'paddock', mapHour: 20, mapView: 'venue', sheet: false, season: 'off', look: 'poster', me: null, geoMsg: '', geoDemo: false, meFocus: false, mineDay: '2026-08-01', faq: -1, cart: {}, tixPath: null, tixSleep: null, ckChoice: (function () { try { return window.localStorage.getItem('pk-ck') || ''; } catch (e) { return ''; } })(), q: '', sType: 'all', sYear: 'all', gq: '', more: {}, menu: false, stars: stars, seeded: !!stars };
     if (props && props.start) { var sa = {}; try { sa = props.startArg ? JSON.parse(props.startArg) : {}; } catch (e) { sa = {}; } this.state.stack = [Object.assign({ r: props.start }, sa)]; }
+    var MODE = window.__pkMode || {}; if (MODE.season) this.state.season = MODE.season; if (MODE.today) this.state.today = MODE.today;   /* the static mode this file was built as (block 0002) */
     if (props && props.season) this.state.season = props.season;
     if (props && props.today) this.state.today = props.today;
     this.state.look = 'poster';

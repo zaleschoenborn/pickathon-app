@@ -24,11 +24,15 @@
   if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's1' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* which screen the current route shows, or '' to leave the route to the older page */
+  var STAND = false;
   window.__lxKey = function (R, cur, st) {
     if (R === 'lineup' || R === 'past' || R === 'act') start();
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
+    /* Zale Dec 8 (full schedule mode): until 2027 names arrive, the Lineup page shows the stand-in year's lineup (window.__pkMode.standin, set at build time) labeled 2027 */
+    var MD = window.__pkMode || {}; STAND = !!(MD.standin && R === 'lineup' && !(st && st.luArch));
+    if (STAND) return 'y' + MD.standin;
     if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
@@ -173,11 +177,18 @@
       .replace("document.querySelector('#s1 .p7-dn').addEventListener", "(root.querySelector('#s1 .p7-dn')||document.createElement('i')).addEventListener");
     try { new Function('root', 'docOn', code)(root, docOn); } catch (e) { if (window.console) console.error('lx s1', e); }
   }
+  /* the stand-in year's own number is shown as 2027 (visible text only; artist names, data and links stay as they are) */
+  function standIn(root, y) {
+    var re = new RegExp('\\b' + y + '\\b', 'g'), w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, a = [];
+    while ((n = w.nextNode())) { var t = n.parentNode && n.parentNode.nodeName; if (t !== 'STYLE' && t !== 'SCRIPT' && re.test(n.nodeValue)) a.push(n); re.lastIndex = 0; }
+    a.forEach(function (x) { x.nodeValue = x.nodeValue.replace(re, '2027'); });
+  }
   function paint(host, key, html, css) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
       + '</style><div class="phone">' + html + '</div>';
+    if (STAND && key === 'y' + (window.__pkMode || {}).standin) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }
   }
