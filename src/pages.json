@@ -1,18 +1,18 @@
 {
   "_about": "Site Build, Dec 6 2026. Blocks listed here load when their page opens (loader: src/blocks/1990-pk-pages-loader.js). routes = app route names (stack .r). when = a selector whose appearance loads the group. hide = kept invisible while it loads. scope = for a style block, only rules whose every selector needs one of these tokens (outside :not/:is/:where; a token ending in '-' is a class prefix) move to the page file; every other rule stays in index.html, so moving a block can never unstyle another page. Code blocks move whole: check tools/site_src_deps.py first. idle = the group's code also runs in idle time after the first screen (styles still wait for the page).",
   "_next": {
-    "_about": "Where people go next from each page (route -> groups, most likely first). Once the first screen has finished downloading, the loader warms these groups first, then the rest. Edit freely: a group name that does not exist is ignored.",
-    "home":     ["tickets-css", "music", "explore", "hood", "acct", "plan-js"],
+    "_about": "Where people go next from each page (route -> groups, most likely first). Once the first screen has finished downloading, the loader warms these groups first, then the rest. Edit freely: a group name that does not exist is ignored. \"places\" is the Farm map (its own files, pages/places.*, made by tools/places_r1).",
+    "home":     ["tickets-css", "music", "places", "explore", "hood", "acct", "plan-js"],
     "lineup":   ["music", "explore", "year-css", "tickets-css"],
     "artist":   ["music", "explore", "year-css", "hood"],
     "act":      ["music", "explore", "year-css", "hood"],
     "past":     ["music", "explore", "year-css", "hood"],
     "watch":    ["music", "explore"],
     "hoods":    ["hood", "explore", "plan-js", "plan-css"],
-    "hood":     ["hood", "explore", "music"],
+    "hood":     ["hood", "places", "explore", "music"],
     "tickets":  ["tickets-css", "acct", "gifts-css", "plan-js"],
     "checkout": ["acct", "gifts-css"],
-    "info":     ["plan-js", "plan-css", "tickets-css", "hood"],
+    "info":     ["plan-js", "plan-css", "tickets-css", "places", "hood"],
     "mine":     ["acct", "explore", "music", "gifts-css"],
     "schedule": ["acct", "music", "hood"]
   },

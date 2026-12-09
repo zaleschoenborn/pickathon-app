@@ -390,7 +390,7 @@ def build(minified=True):
     if bundles:
         tag = '<script id="pk-pages-loader">'
         if html.count(tag) != 1: sys.exit('pages.json has groups but the loader tag <script id="pk-pages-loader"> is missing from src/shell.html')
-        nxt = {r: [g for g in L if g in bundles] for r, L in (pages.get('_next') or {}).items() if not r.startswith('_')}   # route -> groups to warm first (pages.json _next)
+        nxt = {r: [g for g in L if g in bundles or g == 'places'] for r, L in (pages.get('_next') or {}).items() if not r.startswith('_')}   # route -> groups to warm first (pages.json _next)
         html = html.replace(tag, '<script>window.__pkPagesG=%s;window.__pkPagesNext=%s</script>' % (json.dumps(meta, separators=(',', ':')), json.dumps(nxt, separators=(',', ':'))) + tag)
     # pages made by other builds (tools/places_r1/build.py writes pages/places.*): minify them in place, once (marked /*pk-min*/)
     if minified:

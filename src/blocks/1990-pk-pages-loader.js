@@ -76,13 +76,14 @@
      change, so it applies when its page opens. Skipped in data-saver mode. */
   var NEXT = window.__pkPagesNext || {}, calm = false, queue = [], busy = false, rest = false;
   function warm(k) {
+    if (k === 'places') { if (!warmed[k] && window.__pkPlacesWarm) { warmed[k] = 1; window.__pkPlacesWarm(); } return; }   /* the Farm map has its own loader (1160-pk-places-stub.js) */
     var g = G[k]; if (!g || warmed[k] || st[k]) return; warmed[k] = 1;
     if (g.css) link('prefetch', g.css + V, 'style');
     if (g.js && g.idle) queue.push(k); else if (g.js) link('prefetch', g.js + V, 'script');
   }
   function drain() {
     if (busy) return; var k = queue.shift();
-    if (!k && rest) { rest = false; Object.keys(G).forEach(warm); k = queue.shift(); }   /* the likely next pages are ready: now everything else */
+    if (!k && rest) { rest = false; Object.keys(G).concat('places').forEach(warm); k = queue.shift(); }   /* the likely next pages are ready: now everything else */
     if (!k) return; busy = true;
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 50); };
     idle(function () { var go = function () { busy = false; drain(); }; if (st[k]) go(); else runJs(k).then(go, go); }, { timeout: 4000 });
