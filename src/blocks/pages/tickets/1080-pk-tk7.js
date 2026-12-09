@@ -98,7 +98,9 @@
   function pk(on) { return '<span class="t7-pk' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '✓' : '') + '</span>'; }
   function facts(a) { return '<ul class="t7-facts">' + a.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('') + '</ul>'; }
   var MK = { bike: ['bike', 'How biking in works'], drop: ['drop', 'How drop-off works'], none: ['none', 'Places to stay nearby'], tent: ['tent', 'What tent camping is like'], willow: ['willow', 'See Willow Camp'], south: ['south', 'See South Camp'], drive: ['park', 'Where to park'], shuttle: ['shuttle', 'Where it picks up'], cur: ['curation', 'What a seating is like'] };
+  var COL = null;   /* Dec 9: on People, Sleep, Travel and Extras the same calls draw TILES: acc() and row() collect their choices and tileWrap() lays them out */
   function acc(id, on, t, p, pr, body, soldOut) {
+    if (COL) { COL.push({ id: id, on: !!on, t: t, p: p, pr: pr, body: body, so: !!soldOut }); return COL.length === 1 ? '<!--t7tiles-->' : ''; }
     var open = U.open[U.step] === id, mk = MK[id];
     return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">Sold out</span>' : pr) + '</span></button>' + (mk ? '<button type="button" class="t7-mlink" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
   }
@@ -246,7 +248,7 @@
         gr(wk ? 'Adults' : '13 and up', wk ? '18 and up' : 'Day tickets', 'adult', g.adult || 1, 1) + gr('Kids', '12 and under · free', 'kid', g.kid || 0, 0) + '</div>';
     }).join('') + (G.length < 3 ? '<button type="button" class="t7-glink add" data-a="gadd">+ Another group on other days</button>' : '');
   }
-  function row(img, t, p, f, n, lo) { return '<div class="t7-pp' + (n ? ' on' : '') + '"><div><h3>' + t + '</h3><p>' + p + '</p></div>' + st('n:' + f, n, lo, 12, t) + '</div>'; }
+  function row(img, t, p, f, n, lo) { if (COL) { COL.push({ id: f, on: n > 0, t: t, p: p, n: n, lo: lo, count: true, body: '' }); return COL.length === 1 ? '<!--t7tiles-->' : ''; } return '<div class="t7-pp' + (n ? ' on' : '') + '"><div><h3>' + t + '</h3><p>' + p + '</p></div>' + st('n:' + f, n, lo, 12, t) + '</div>'; }
 
   var VEH = { willow: ['wcar', 'wvan', 'wrv'], south: ['scar', 'svan', 'srv'] }, VN = ['Car', 'Van', 'RV'];
   function campOf(s) { return /^w/.test(s) && s !== 'tent' ? 'willow' : /^s/.test(s) ? 'south' : s; }
@@ -365,7 +367,7 @@
     }
     return '<aside class="t7-side" aria-label="Your order"><h2>' + (U.door === 'trip' ? 'Your estimate' : 'Your order') + '</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + ('<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout') : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
   }
-  function prog() { var i = STEPS.indexOf(U.step), r = rec(), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ ' + (U.door === 'trip' ? 'Plan your trip' : 'Home') + '</button>') + '<div class="t7-seg">' + STEPS.map(function (s, k) { var lb = '<em>' + (s === 'plan' ? 'Plan' : NAMES[s]) + '</em>'; return k < i ? '<button type="button" class="on dn" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i>' + lb + '</button>' : '<span class="' + (k <= i ? 'on' : '') + (k === i ? ' now' : '') + '"><i></i>' + lb + '</span>'; }).join('') + '</div><b>STEP ' + (i + 1) + ' OF ' + STEPS.length + '</b></div>'; }
+  function prog() { var i = STEPS.indexOf(U.step), r = rec(), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ ' + (U.door === 'trip' ? 'Plan your trip' : 'Home') + '</button>') + '<div class="t7-seg">' + STEPS.map(function (s, k) { var lb = '<em>' + (s === 'plan' ? 'Plan' : NAMES[s]) + '</em>'; return k < i ? '<button type="button" class="on dn" data-a="goto" data-id="' + s + '" aria-label="Back to ' + NAMES[s] + '"><i></i>' + lb + '</button>' : '<span class="' + (k <= i ? 'on' : '') + (k === i ? ' now' : '') + '"><i></i>' + lb + '</span>'; }).join('') + '</div></div>'; }
 
   /* ---------- panels (the More about layer) ---------- */
   var GEARIN = ['Park at the Welcome Lot and drop your gear at the <b>Camphost Station</b>, Wednesday to Saturday.', 'The trucks carry it into the woods. Meet it at the nearest of the <b>four Gear Drops</b> on the logging road (1 to 4 on the map).', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.'];
@@ -445,7 +447,26 @@
     if (root && !root.classList.contains('t7-layer')) { if (!noPush && location.hash !== addr(s)) { try { location.hash = addr(s); } catch (e) {} } draw(); try { window.scrollTo(0, 0); } catch (e) {} return; }
     if (!noPush) try { history.pushState({ tk7: s }, '', location.href); } catch (e) {} draw(); try { if (root) root.scrollTop = 0; } catch (e) {} }
   window.addEventListener('popstate', function (e) { if (!root || !root.classList.contains('t7-layer')) return; if (e.state && e.state.tk7) { closeSheet(); go(e.state.tk7, true); } else if (root.classList.contains('t7-layer')) exit(); });
-  function stepHTML() { if (U.step === 'stay' && !camps(rec())) U.step = 'go'; return { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step](); }
+  var TIMG = { adult: IMG.who, teen: IMG.teen, kid: IMG.kid, tent: IMG.tent, willow: IMG.willow, south: IMG.south, none: IMG.stay, drive: IMG.welcome, shuttle: IMG.go, bike: IMG.go, drop: IMG.farmhouse, later: IMG.go, cur: IMG.curation, dish: IMG.extras, give: IMG.extras };
+  var TKIND = { who: 'Who is coming', stay: 'Where you sleep', go: 'How you get there', extras: 'Optional' };
+  function plain(x) { return String(x || '').replace(/<[^>]+>/g, ''); }
+  function tileWrap(h, c) {
+    var L = U.lk = U.lk || {}, look = L[U.step], pick = function (x) { return c.filter(function (t) { return t.id === x && !t.so; })[0]; };
+    var cur = pick(look) || c.filter(function (t) { return t.on; })[0] || c.filter(function (t) { return !t.so; })[0] || c[0];
+    var tiles = '<div class="t7-tl" role="group" aria-label="Choices">' + c.map(function (t) {
+      var lk = t === cur, ctl = '';
+      if (!t.so && (lk || t.on)) ctl = t.count ? st('n:' + t.id, t.n, t.lo || 0, 12, plain(t.t)) : /^(cur|dish|give)$/.test(t.id) || (t.on && t.id === (U.step === 'stay' ? 'tent' : 'later')) ? '' : st('pk:' + t.id, t.on ? 1 : 0, 0, 1, plain(t.t));
+      return '<div class="t7-tile2' + (t.on ? ' on' : '') + (lk ? ' lk' : '') + (t.so ? ' sold' : '') + '"><button type="button" class="t7-tk" data-a="lk" data-id="' + t.id + '"' + (t.so ? ' disabled' : '') + '><span class="nm">' + t.t + '</span><span class="ft">' + (t.so ? 'Sold out' : t.count ? t.p : t.pr || '') + '</span></button>' + (ctl ? '<div class="ct">' + ctl + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+    var mk = MK[cur.id], panel = '<div class="t7-tp" aria-live="polite"><small>' + (TKIND[U.step] || '') + '</small><h3>' + cur.t + '</h3><p>' + cur.p + '</p>' + (cur.body || '') + (mk ? '<button type="button" class="t7-more" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + '</div>';
+    var m = /<div class="t7-head"><div class="t7-eb">([\s\S]*?)<\/div><h1>([\s\S]*?)<\/h1><\/div>/.exec(h);
+    if (m) h = h.replace(m[0], hero(true, TIMG[cur.id] || IMG.hero, m[1], m[2], plain(cur.p)));
+    return h.replace('<!--t7tiles-->', tiles + panel);
+  }
+  function stepHTML() { if (U.step === 'stay' && !camps(rec())) U.step = 'go'; var fn = { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step];
+    if (U.step === 'days' || U.step === 'plan') return fn();
+    COL = []; var h, c; try { h = fn(); } finally { c = COL; COL = null; }
+    return c.length ? tileWrap(h, c) : h; }
   function draw() {
     if (!root || !K()) return;
     if (root.classList.contains('t7-hm')) { root.innerHTML = homeHTML(); return; }
@@ -459,6 +480,11 @@
     var a = b.getAttribute('data-a'), id = b.getAttribute('data-id'), r = rec();
     if (a === 'day') { U.look = id; U.on = U.on || {}; if (U.on[id]) { delete U.on[id]; if (id !== 'w') delete U.on.w; } else U.on[id] = 1; if (U.on.w) ['dthu', 'dfri', 'dsat', 'dsun'].forEach(function (d) { U.on[d] = 1; }); keep(); if (plan() && plan().k) applyDays(); draw(); return; }
     if (a === 'pat') { U.pat = !U.pat; U.on = U.pat ? { w: 1, dthu: 1, dfri: 1, dsat: 1, dsun: 1 } : {}; keep(); if (U.pat) applyDays(); else if (r.pass === 'pat') K().set({ pass: null, wed: false }); draw(); return; }
+    if (a === 'lk') { U.lk = U.lk || {}; U.lk[U.step] = id; keep(); draw(); return; }
+    var pm = /^pk:(\w+)$/.exec(a);
+    if (pm) { var tid = pm[1], upd = +b.getAttribute('data-d') > 0; U.lk = U.lk || {}; U.lk[U.step] = tid;
+      if (U.step === 'stay') { if (tid === 'tent' || tid === 'none') set({ sleep: upd ? tid : 'tent' }); else { var vid = upd ? (campOf(r.sleep) === tid ? r.sleep : VEH[tid].filter(function (v) { return !sold(v); })[0]) : ''; set(upd ? { sleep: vid, sites: campOf(r.sleep) === tid ? r.sites : 1 } : { sleep: 'tent' }); } return; }
+      if (U.step === 'go') { keep(); set({ go: upd ? tid : 'later' }); return; } return; }
     if (a === 'acc') {
       var was = U.open[U.step] === id; U.open[U.step] = was ? '' : id; keep();
       if (!was && (id === 'tent' || id === 'none')) { set({ sleep: id }); return; }
