@@ -16,7 +16,7 @@ from collections import defaultdict, Counter, OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 IN = HERE + 'stream/'
 
-SESS = ['Slab Sessions', 'Live and Breathing', 'KEXP at Pickathon', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
+SESS = ['Slab Sessions', 'KEXP at Pickathon', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
         'Old Growth Sessions', 'Luna Sessions', 'Logging Road Sessions']
 ORIG = [('Seriously?', 'Bands doing deadpan comedy bits.'), ('My Pickathon', 'Portraits of the people who make the weekend.'),
         ('Curation Series', 'Chef-led meals on the farm.')]
@@ -31,7 +31,7 @@ TILE_SITE = {'Galaxy Barn': ('i/pk-galaxy-01.jpg', '40% 50%'), 'Woods Stage': ('
              'Paddock': ('i/pk-paddock-01.jpg', '50% 50%'), 'Cherry Hill': ('i/xp-music-cherryhill-1.jpg', '50% 50%'), 'Grove': ('i/xp-music-grove-1.jpg', '40% 50%'),
              'My Pickathon': ('i/hb-orchard-1.jpg', '50% 50%'), 'Curation Series': ('i/xp2-food-curation-1.jpg', '50% 50%'), 'Imagine': ('i/xp2-literary-woods-1.jpg', '50% 40%')}
 # act-year whose local photo leads a show tile (the mockup's picks)
-TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestreetdive', '2012'), 'KEXP at Pickathon': ('sharonvanetten', '2013'),
+TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'KEXP at Pickathon': ('sharonvanetten', '2013'),
             'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
@@ -362,6 +362,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
         if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
         sn = r['series_name']; form = r['form']
+        if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
         if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
         if not ok:
@@ -487,9 +488,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # It wins over the older season lines and stories; those stay the fallback for shows batch 1 does not cover (sessions: batch 2).
     # A row whose basis says HOLD, or whose lint is not clean, shows no hook (listed in stats 'copy held').
     WC = {}; WSL = {}; HELD = []; WCHK = []
-    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec07_draft\d+\.csv', f))
+    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec0\d_draft\d+\.csv', f))
+    b2s = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch2_dec0\d_draft\d+\.csv', f))   # batch 2 (Dec 8): sessions, KEXP, Live and Breathing seasons; wins over batch 1 for the rows it has
     if bfs:
-        for r in csv.DictReader(open(IN + bfs[-1], encoding='utf-8-sig')):
+        for r in [r_ for f_ in (bfs[-1],) + tuple(b2s[-1:]) for r_ in csv.DictReader(open(IN + f_, encoding='utf-8-sig'))]:
             sh_, y_ = r['show'].strip(), r['season'].strip()
             if not y_:
                 if r['series_line'].strip(): WSL[sh_] = r['series_line'].strip()
