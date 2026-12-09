@@ -1,4 +1,4 @@
-/* One video player for the whole site: every clip (links, cards, radio, year films, the farm map) opens here, embedded, over the page. */
+/* One video player for the whole site (its own group since Dec 9; app/0729 stands in until it loads): every clip (links, cards, radio, year films, the farm map) opens here, embedded, over the page. */
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
   var o = null,
@@ -1198,4 +1198,11 @@
     show(list, label || '', nm, yr, ctx);
   };
   window.__pkVideo = show;
+  /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */
+  window.__pkVideoLink = function (a) {
+    var h = a.getAttribute('href') || '';
+    if (src(h)) show([{ u: h, c: linkCap(a) }], '');
+    else window.open(h, '_blank', 'noopener');
+  };
+  window.__pkVideoReady = 1;
 })();

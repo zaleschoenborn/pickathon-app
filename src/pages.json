@@ -28,5 +28,6 @@
   "music": {"routes": ["lineup", "artist", "act", "past", "watch"], "hide": "#pk-scroll-phone>*,#pk-scroll-desk>*", "blocks": ["1981-rv-lineup.js", "1981-rv-lineup-arch.js", "1982-rv-act.js", "1982-rv-artist.js", "1983-rv-past.js", "1984-rv-watch.js"], "idle": true},
   "hood": {"routes": ["hood", "hoods"], "when": ".pk-hd-hero", "hide": ".pk-hd-hero", "blocks": ["0350-pk-hm-js.js", "0530-pk-cy-js.js", "1988-rv-hood.js", "1992-rv-hoods.js"], "idle": true},
   "more": {"routes": ["search", "presents", "press", "stories", "story", "page", "about"], "blocks": ["1991-rv-search.js", "1993-rv-presents.js", "1994-rv-press.js", "1995-rv-stories.js", "1995-rv-story.js", "1996-rv-page.js", "1997-rv-about.js"], "idle": true},
+  "player": {"blocks": ["0730-one-video-player-whole.js"], "idle": true},
   "explore": {"routes": ["lineup", "artist", "act", "past", "watch", "hood", "mine", "schedule"], "blocks": ["0420-pk-tm-js.js", "0510-pk-r3c-js.js", "1540-pk-way.js"], "idle": true}
 }

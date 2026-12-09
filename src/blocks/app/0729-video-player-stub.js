@@ -1,0 +1,94 @@
+/* Video player stand-in (Site Build, Dec 9). The player itself (pages/player/0730) is not on the first screen: it loads in
+   idle time, or on the first touch, key press or video request, whichever comes first. Until it arrives, these stand-ins
+   take the same calls, wait for it, then pass them on, so no tap is lost. Spotify links open at once (no player needed). */
+(function () {
+  if (/[?&]embed=1/.test(location.search)) return;
+  var VID = /youtube\.com\/(?:watch|playlist\?|embed\/)|youtu\.be\/|vimeo\.com\/(?:video\/)?\d+|player\.vimeo\.com/;
+  var SPOT = /open\.spotify\.com\/(?:intl-[a-z]+\/)?track\//;
+  var waiting = [];
+  function ready() {
+    return !!window.__pkVideoReady;
+  }
+  function fetchPlayer() {
+    if (window.__pkPagesLoad) window.__pkPagesLoad('player', flush);
+  }
+  function flush() {
+    waiting.splice(0).forEach(function (f) {
+      try {
+        f();
+      } catch (e) {}
+    });
+  }
+  function later(f) {
+    waiting.push(f);
+    fetchPlayer();
+  }
+  /* start fetching on the first touch, so a tap on a video usually finds the player already here */
+  try {
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(
+        ev,
+        function f() {
+          window.removeEventListener(ev, f, true);
+          fetchPlayer();
+        },
+        { capture: true, passive: true }
+      );
+    });
+  } catch (x) {}
+
+  window.__pkPlayVid = function (u, cap) {
+    u = String(u || '');
+    if (SPOT.test(u)) {
+      try {
+        window.__pkOpenMusic(u);
+      } catch (x) {
+        window.open(u, '_blank', 'noopener');
+      }
+      return true;
+    }
+    if (!VID.test(u)) return false;
+    later(function () {
+      window.__pkPlayVid(u, cap);
+    });
+    return true;
+  };
+  window.__pkRadio = function (list, label, nm, yr, ctx) {
+    if (!list || !list.length) return;
+    later(function () {
+      window.__pkRadio(list, label, nm, yr, ctx);
+    });
+  };
+  window.__pkVideo = function () {
+    var a = arguments;
+    later(function () {
+      window.__pkVideo.apply(null, a);
+    });
+  };
+  /* a YouTube or Vimeo link anywhere on the page opens in the player (the player's own listener takes over once it is here) */
+  window.addEventListener(
+    'click',
+    function (e) {
+      if (ready()) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.closest('[data-nolb]')) return;
+      var h = a.getAttribute('href') || '';
+      if (!/youtube\.com\/(?:watch|playlist\?)|youtu\.be\/|vimeo\.com\/\d+/.test(h) || /music\.youtube\.com/.test(h)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      later(function () {
+        window.__pkVideoLink(a);
+      });
+    },
+    true
+  );
+  /* the Farm map asks for a video by message */
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (ready() || !m || m.pkMap !== 'vid' || typeof m.u !== 'string' || e.origin !== location.origin) return;
+    later(function () {
+      window.__pkPlayVid(m.u, typeof m.c === 'string' ? m.c : '');
+    });
+  });
+})();
