@@ -37,9 +37,10 @@ if os.path.exists(os.path.join(root, 'src', 'shell.html')):
         print('stamp_build: index.html was edited outside src/; absorbing the change')
         if subprocess.call(SS + ['absorb']) != 0: sys.exit('stamp_build: stopped. Move the index.html change into src/ by hand (see src/README.md), then stamp again.')
     blk = os.path.join(root, 'src', 'blocks')
-    bf = [f for f in sorted(os.listdir(blk)) if "window.__pkBuild='" in open(os.path.join(blk, f), encoding='utf-8').read()]
+    sys.path.insert(0, os.path.join(root, 'tools')); import blocks as BLOCKS; BI = BLOCKS.index()
+    bf = [f for f in sorted(BI) if "window.__pkBuild='" in open(BI[f], encoding='utf-8').read()]
     if len(bf) != 1: sys.exit('stamp_build: expected exactly one block in src/blocks setting window.__pkBuild, found %d' % len(bf))
-    p = os.path.join(blk, bf[0]); s = open(p, encoding='utf-8').read()
+    p = BI[bf[0]]; s = open(p, encoding='utf-8').read()
     s = sub1(s, r"window\.__pkBuild='[^']*'", "window.__pkBuild='%s'" % stamp, '__pkBuild in ' + bf[0]); open(p, 'w', encoding='utf-8').write(s)
     p = os.path.join(root, 'src', 'shell.html'); s = open(p, encoding='utf-8').read()
     s = sub1(s, r'src="focus\.js(\?v=[^"]*)?"', 'src="focus.js?v=%d"' % n, 'focus.js script tag in src/shell.html')

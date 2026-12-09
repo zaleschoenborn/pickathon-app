@@ -34,11 +34,13 @@ KNOWN = {'my-pickathon.png': 'name of the share card file the app makes, not a f
 def main():
     refs = []
     sys.path.insert(0, os.path.join(ROOT, 'tools')); from data_runtime import load_all; d = load_all(ROOT); walk(d, ['data'], refs)
-    for base in ['src/blocks', 'pages']:
-        p = os.path.join(ROOT, base)
-        for f in sorted(os.listdir(p)) if os.path.isdir(p) else []:
-            if f.endswith(('.js', '.css', '.html')) and not f.startswith('places'):
-                for m in PAT.finditer(open(os.path.join(p, f), encoding='utf-8').read()): refs.append((m.group(1), base + '/' + f))
+    import blocks as BLOCKS   # src/blocks is in folders (tools/blocks.py)
+    files = [(os.path.relpath(p, ROOT), p) for f, p in sorted(BLOCKS.index().items())]
+    pg = os.path.join(ROOT, 'pages'); files += [('pages/' + f, os.path.join(pg, f)) for f in sorted(os.listdir(pg))] if os.path.isdir(pg) else []
+    for rel, p in files:
+        f = os.path.basename(p)
+        if f.endswith(('.js', '.css', '.html')) and not f.startswith('places'):
+            for m in PAT.finditer(open(p, encoding='utf-8').read()): refs.append((m.group(1), rel))
     sh = os.path.join(ROOT, 'src/shell.html')
     if os.path.exists(sh):
         for m in PAT.finditer(open(sh, encoding='utf-8').read()): refs.append((m.group(1), 'src/shell.html'))

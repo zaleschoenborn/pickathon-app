@@ -6,7 +6,9 @@ the next build overwrites it, and `check` refuses to stamp a build when index.ht
 
   src/shell.html          the page: markup, templates and one tag per code or style block, in load order.
                           A block's tag keeps its attributes; its body is a marker:  <style id="pk-tk2-css">/*@src blocks/0412-pk-tk2-css.css*/</style>
-  src/blocks/NNNN-<name>.js|.css|.json   one file per block (NNNN is the load order when the files were first split; the shell decides the real order)
+  src/blocks/<folder>/NNNN-<name>.js|.css|.json   one file per block, in folders by job (start, app, home, farm, touchups, styles,
+                          pages/<group>; see src/blocks/INDEX.md). Everything names a block by file name only; tools/blocks.py finds it.
+                          NNNN was the load order when the files were first split; the shell decides the real order.
   src/pages.json          which blocks load only when their page opens (see "Pages" below)
 
 Commands (run from the repo root):
@@ -16,6 +18,9 @@ Commands (run from the repo root):
   python3 tools/site_src.py build [--no-min]        make index.html (+ pages/<group>.js|.css) from src/. Minified unless --no-min.
   python3 tools/site_src.py check                   exit 1 if index.html is not what src/ builds (someone edited index.html by hand).
   python3 tools/site_src.py roundtrip               extract + build --no-min + byte compare (proves nothing is lost).
+  python3 tools/site_src.py test                    before a push: check, then every flow and every page against the live site, then the
+                                                    first-visit speed on a slow phone. Prints TEST PASSED or FAILED.
+  python3 tools/site_src.py docs                    rewrite src/blocks/INDEX.md (build does this too).
   python3 tools/site_src.py absorb                  after an older tool (tools/*/build.py, splice.py) wrote a block into index.html:
                                                     copy each changed block back into src/blocks, then build.
 stamp_build.py runs `build` first, so the normal deploy step is unchanged:  python3 tools/stamp_build.py NNNN
@@ -28,6 +33,7 @@ import hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src'); BLK = os.path.join(SRC, 'blocks'); SHELL = os.path.join(SRC, 'shell.html')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import blocks as BLOCKS   # src/blocks is in folders: BLOCKS.path(name)
 PAGES_JSON = os.path.join(SRC, 'pages.json'); IDX = os.path.join(ROOT, 'index.html'); STAMP = os.path.join(SRC, '.built')
 BLOCK_RE = re.compile(r'<(script|style)(\s[^>]*)?>(.*?)</\1>', re.S | re.I)
 MARK_RE = re.compile(r'/\*@src (blocks/[^*]+?)\*/')
@@ -79,7 +85,7 @@ def ext(tag, attrs):
 def extract(src_file=IDX):
     s = rd(src_file)
     if os.path.isdir(BLK):
-        for f in os.listdir(BLK): os.remove(os.path.join(BLK, f))
+        for f in BLOCKS.index().values(): os.remove(f)
     out, pos, n = [], 0, 0
     for m in BLOCK_RE.finditer(s):
         tag, attrs, body = m.group(1), m.group(2) or '', m.group(3)
@@ -309,9 +315,10 @@ def minify(code, kind):
 
 def build(minified=True):
     if minified: _esbuild_ok()
+    BLOCKS.heal(); BI = BLOCKS.index()
     shell = rd(SHELL); pages = json.loads(rd(PAGES_JSON) or '{}') if os.path.exists(PAGES_JSON) else {}
     # refuse half-finished merges: a conflict marker in any source file would ship as page text
-    for f in [SHELL] + [os.path.join(BLK, n) for n in sorted(os.listdir(BLK))]:
+    for f in [SHELL] + [BI[n] for n in sorted(BI)]:
         if re.search(r'^(<<<<<<< |=======$|>>>>>>> )', rd(f), re.M): sys.exit('merge conflict marker in ' + os.path.relpath(f, ROOT) + ': finish the merge first')
     lazy = {}                                            # block file -> group
     for g, v in pages.items():
@@ -324,7 +331,7 @@ def build(minified=True):
         except Exception: cache = {}
     DROP = _drops()
     def body(name):
-        code = rd(os.path.join(BLK, name)); kind = 'css' if name.endswith('.css') else ('js' if name.endswith('.js') else None)
+        code = rd(BI[name]); kind = 'css' if name.endswith('.css') else ('js' if name.endswith('.js') else None)
         if kind == 'css' and DROP.get(name): code = drop_rules(code, DROP[name])
         if not minified or not kind: return code
         h = hashlib.sha1(('v3' + code).encode()).hexdigest()
@@ -359,7 +366,7 @@ def build(minified=True):
         if name in lazy:
             g = lazy[name]; scope = pages[g].get('scope')
             if name.endswith('.css') and scope:          # styles move rule by rule: only rules that need this page's own elements
-                keep, move = split_css(rd(os.path.join(BLK, name)), set(scope))
+                keep, move = split_css(rd(BI[name]), set(scope))
                 bundles[g]['css'].append((name, fenced(mini(move, 'css'), name) if fenced_block(name) else mini(move, 'css')))
                 if not keep.strip(): return ''
                 written[name] = fenced(mini(keep, 'css'), name) if fenced_block(name) else mini(keep, 'css'); written['__split__' + name] = 1
@@ -405,6 +412,7 @@ def build(minified=True):
     if minified: wr(os.path.join(SRC, '.mincache.json'), json.dumps(cache))
     wr(STAMP, hashlib.sha1(html.encode()).hexdigest() + '\n')
     wr(os.path.join(SRC, '.lastbuild.json'), json.dumps(written))
+    docs(pages)
     if unfenced: print('  NOT FENCED (the style parser cannot read them fully; old rules there still reach moved pages): ' + ', '.join(unfenced))
     print('built index.html (%d KB%s)%s' % (len(html.encode()) // 1024, ', minified' if minified else '',
           ''.join(' + pages/%s (%d KB js, %d KB css)' % (g, sum(len(c) for _, c in b['js']) // 1024, sum(len(c) for _, c in b['css']) // 1024) for g, b in bundles.items())))
@@ -464,11 +472,74 @@ def absorb():
         for x, j in zip([x for x in run if last[x]] if len(cand) != len(run) else run, cand):
             if ('__split__' + x) in last: sys.exit('%s is split between index.html and a page file; edit src/blocks/%s instead' % (x, x))
             new = found[j]
-            if new.count('\n') < 3 and len(new) > 2000 and rd(os.path.join(BLK, x)).count('\n') > 10:
+            if new.count('\n') < 3 and len(new) > 2000 and rd(BLOCKS.path(x)).count('\n') > 10:
                 sys.exit('%s was changed inside the minified index.html; make the same change in src/blocks/%s (readable), then build' % (x, x))
-            wr(os.path.join(BLK, x), new); n += 1; print('  absorbed', x)
+            wr(BLOCKS.path(x), new); n += 1; print('  absorbed', x)
         prev = nxt
     print('absorbed %d changed block(s) into src/blocks; now run: python3 tools/site_src.py build' % n)
+
+
+FOLDERS = [   # src/blocks/<folder>: what lives there (src/blocks/INDEX.md is written from this and the files' first comments)
+    ('start', 'Runs before the first screen draws: build mode, loading screen, browser-or-app choice, ticket feed, small lookup lists.'),
+    ('app', 'The app itself: state and rendering (0710), routes and web addresses (0390), shared helpers, the page loader (1990), video player, stars.'),
+    ('home', 'Home: its code, styles and phone photo list. Home is the only page whose code is all in the first download.'),
+    ('farm', 'The small loader for the Farm map; the map itself is pages/places.* (tools/places_r1).'),
+    ('touchups', 'Small features that adjust the page after each render (fit text, crossfades, banners, archive card labels).'),
+    ('styles', 'Sitewide styles in load order: design tokens first, then the base look, then dated fixes. Later files win.'),
+    ('pages', 'One folder per page group in src/pages.json: code and styles that load only when their page opens, or quietly once Home is idle.'),
+]
+
+
+def docs(pages=None):
+    """Write src/blocks/INDEX.md: every block, its folder, when it loads and its first comment. Run by build."""
+    pages = pages if pages is not None else json.loads(rd(PAGES_JSON))
+    lazy = {}
+    for g, v in pages.items():
+        if not g.startswith('_'):
+            for b in v.get('blocks', []): lazy[b] = g
+    order = re.findall(r'/\*@src blocks/([^*]+?)\*/', rd(SHELL)); BI = BLOCKS.index()
+    def what(name):
+        t = rd(BI[name]).lstrip()
+        m = re.match(r'/\*+\s*(.*?)\*/', t, re.S) or re.match(r'//\s*(.*)', t)
+        if not m:
+            m = re.search(r'/\*+\s*([^*][^*]{20,}?)\*/', t[:600], re.S)
+        if not m: return ''
+        w = re.sub(r'\s+', ' ', m.group(1)).strip()
+        w = re.sub(r'^(pk-[\w-]+|[\w-]+\.(js|css))\s*[:-]\s*', '', w)
+        cut = re.search(r'(?<=[.!?])\s', w[:200]); w = w[:cut.start()] if cut else w[:200]
+        return w.replace('|', '/')
+    out = ['# Blocks: what each file is', '',
+           'Written by `python3 tools/site_src.py build` (do not edit by hand). The order in `src/shell.html` is the load order; this list follows it.',
+           '"First screen" blocks are in `index.html`; the rest load with their page group (`src/pages.json`). Each line is the file\'s own first comment.', '']
+    for f, about in FOLDERS:
+        names = [n for n in order if n in BI and os.path.relpath(BI[n], BLK).split(os.sep)[0] == f]
+        if not names: continue
+        out += ['## ' + f + '/', '', about, '', '| File | Loads | What it is |', '|---|---|---|']
+        for n in names:
+            rel = os.path.relpath(BI[n], BLK).replace(os.sep, '/')
+            out.append('| `%s` | %s | %s |' % (rel, ('with ' + lazy[n]) if n in lazy else 'first screen', what(n)))
+        out.append('')
+    loose = [n for n in BI if os.path.dirname(BI[n]) == BLK]
+    if loose: out += ['## Not in a folder yet', ''] + ['- `%s`' % n for n in loose] + ['']
+    txt = '\n'.join(out)
+    pth = os.path.join(BLK, 'INDEX.md')
+    if not os.path.exists(pth) or rd(pth) != txt: wr(pth, txt)
+
+
+def test():
+    """One command before a push: index.html matches src/, then every flow and every page against the live site (origin/gh-pages)."""
+    check()
+    live = '/tmp/pk-live'
+    subprocess.call(['git', 'fetch', '-q', 'origin', 'gh-pages', '--depth', '3'], cwd=ROOT)
+    if os.path.isdir(live): subprocess.call(['git', 'worktree', 'remove', '--force', live], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.check_call(['git', 'worktree', 'add', '-f', '--detach', live, 'FETCH_HEAD'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    chk = os.path.join(ROOT, 'tools', 'site_checks'); ok = True
+    for script in ('flows.js', 'routes.js'):
+        print('==', script, 'live vs this checkout'); ok = subprocess.call(['node', os.path.join(chk, script), live, ROOT]) == 0 and ok
+    print('== first visit on a slow phone (KB downloaded, ms until Home shows)')
+    subprocess.call(['node', os.path.join(chk, 'coldload.js'), ROOT, '1'])
+    subprocess.call(['git', 'worktree', 'remove', '--force', live], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print('TEST', 'PASSED' if ok else 'FAILED'); sys.exit(0 if ok else 1)
 
 
 if __name__ == '__main__':
@@ -479,6 +550,8 @@ if __name__ == '__main__':
     elif a[0] == 'check': check()
     elif a[0] == 'states': states()
     elif a[0] == 'absorb': absorb()
+    elif a[0] == 'docs': docs()
+    elif a[0] == 'test': test()
     elif a[0] == 'roundtrip':
         orig = rd(IDX); extract(); build(False)
         same = rd(IDX) == orig

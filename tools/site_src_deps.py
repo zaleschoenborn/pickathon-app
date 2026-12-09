@@ -5,7 +5,8 @@
    only when every outside mention is guarded (window.X && ..., typeof X) or itself lives in the same group."""
 import os, re, sys
 B = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src', 'blocks')
-files = sorted(os.listdir(B)); text = {f: open(os.path.join(B, f), encoding='utf-8').read() for f in files}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import blocks as BLOCKS
+BI = BLOCKS.index(); files = sorted(BI); text = {f: open(BI[f], encoding='utf-8').read() for f in files}
 shell = open(os.path.join(os.path.dirname(B), 'shell.html'), encoding='utf-8').read()
 
 def defs(code, f):

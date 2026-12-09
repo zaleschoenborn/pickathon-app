@@ -7,7 +7,8 @@ const { chromium } = require(process.env.PW || '/opt/npm-tools/node_modules/play
 const fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), port = process.argv[2] || '8765';
 const norm = s => String(s).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '').replace(/"/g, "'").toLowerCase();
-const blocks = fs.readdirSync(path.join(ROOT, 'src/blocks')).filter(f => f.endsWith('.css')).map(f => ({ f, t: norm(fs.readFileSync(path.join(ROOT, 'src/blocks', f), 'utf8')) }));
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);   // src/blocks is in folders
+const blocks = walk(path.join(ROOT, 'src/blocks')).filter(f => f.endsWith('.css')).map(p => ({ f: path.basename(p), t: norm(fs.readFileSync(p, 'utf8')) }));
 const pages = fs.existsSync(path.join(ROOT, 'pages')) ? fs.readdirSync(path.join(ROOT, 'pages')).filter(f => f.endsWith('.css')).map(f => ({ f: 'pages/' + f, t: norm(fs.readFileSync(path.join(ROOT, 'pages', f), 'utf8')) })) : [];
 const where = sel => { const k = norm(sel); const b = blocks.find(x => x.t.includes(k)) || pages.find(x => x.t.includes(k)); return b ? b.f : '(inline style or built by code)'; };
 const steps = [['home'], ['tickets'], ['home'], ['lineup'], ['past', { y: '2019' }], ['hoods'], ['mine'], ['home']];

@@ -12,7 +12,8 @@ def code(u, method='HEAD'):
         r = urllib.request.urlopen(urllib.request.Request(u, method=method, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15); return r.status
     except urllib.error.HTTPError as e: return e.code
     except Exception: return 0
-blk = ''.join(open(os.path.join(ROOT, 'src/blocks', f), encoding='utf-8').read() for f in os.listdir(os.path.join(ROOT, 'src/blocks')) if 'pkNo720' in open(os.path.join(ROOT, 'src/blocks', f), encoding='utf-8').read())
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import blocks as BLOCKS   # src/blocks is in folders
+blk = ''.join(t for t in (open(p, encoding='utf-8').read() for p in BLOCKS.index().values()) if 'pkNo720' in t)
 m = re.search(r'window\.pkNo720\s*=\s*(\{[^}]*\})', blk); NO720 = set(json.loads(m.group(1))) if m else set()
 sys.path.insert(0, os.path.join(ROOT, 'tools')); from data_runtime import load_all; V = load_all(ROOT).get('videos', [])
 def one(v):

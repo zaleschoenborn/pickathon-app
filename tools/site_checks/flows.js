@@ -24,4 +24,5 @@ const GIFT = pack({ f: 'Fern', to: 'Jules', em: 'jules@example.com', p: '3-Day P
     srv.close(); return out; }
   const A = await run(process.argv[2]), B = await run(process.argv[3]);
   for (const k of Object.keys(A)) console.log((JSON.stringify(A[k]) === JSON.stringify(B[k]) ? 'same ' : 'DIFF ') + k.padEnd(16) + ' live ' + JSON.stringify(A[k]) + '  new ' + JSON.stringify(B[k]));
-  await b.close(); })();
+  const diff = Object.keys(A).filter(k => JSON.stringify(A[k]) !== JSON.stringify(B[k])).length; console.log(diff ? diff + ' flow(s) differ' : 'every flow matches');
+  await b.close(); process.exit(diff ? 1 : 0); })();
