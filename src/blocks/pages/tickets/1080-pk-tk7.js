@@ -175,7 +175,7 @@
   function bar(nextLabel, ok, nextTo) {
     var n = count(), o = ord(), i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : '', nod = !rec().pass && !n && U.step !== 'days';
     if (nod) { ok = false; pv = 'days'; }
-    return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '" aria-label="Back">←<span class="t7-bkw"> Back</span></button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (U.door === 'trip' ? 'TRIP ESTIMATE' : n ? n + (n === 1 ? ' ITEM' : ' ITEMS') : 'YOUR ORDER') + '</small><b>' + (n ? o.totalS : nod ? '—' : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
+    return '<div class="t7-bar' + (nextTo === 'none' ? ' solo' : '') + '"><div class="r">' + (pv ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' + pv + '" aria-label="Previous step">←</button>' : '') + '<button type="button" class="t7-ord" data-a="cart"><span><small>' + (U.door === 'trip' ? 'Trip estimate' : 'Your order' + (n ? ' · ' + n + (n === 1 ? ' item' : ' items') : '')) + '</small><b>' + (n ? o.totalS : nod ? '—' : '$0') + '</b></span><i aria-hidden="true">⌃</i></button>' +
       (nextTo === 'none' ? '' : '<button type="button" class="t7-btn t7-pri" data-a="' + (nextTo === 'checkout' ? 'checkout' : 'next') + '"' + (ok ? '' : ' disabled') + '>' + nextLabel + ' →</button>') + '</div>' + (U.undo ? '<div class="t7-hint">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></div>' : ok ? '' : (nod ? '<div class="t7-hint"><button type="button" class="t7-glink" data-a="goto" data-id="days">Pick your days to see a total</button></div>' : '<div class="t7-hint">' + ({ go: 'Pick how you’ll get there', days: 'Tap your days to continue' }[U.step] || 'Pick one to continue') + '</div>')) + '</div>';
   }
   function prow(p) {   /* Dec 9: live price row under the pass card: Adults, Teens, Kids (teens half at weekend passes; one price for 13 and up on day tickets; Patron any age) */
@@ -378,7 +378,7 @@
     }
     return '<aside class="t7-side" aria-label="Your order"><h2>' + (U.door === 'trip' ? 'Your estimate' : 'Your order') + '</h2>' + (n ? linesHTML(false) + '<div class="t7-tt"><span>Total, fee included</span><b>' + o.totalS + '</b></div>' + ('<button type="button" class="t7-btn t7-pri" data-a="checkout"' + (o.ready ? '' : ' disabled') + '>' + (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout') : 'Save my order') + ' →</button>') + '<p class="t7-fine">Nothing is charged until checkout.</p>' : '<p class="t7-fine">Tap your days and your passes show up here, with the total.</p>') + '</aside>';
   }
-  function prog() { var i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '<button type="button" class="t7-back" data-a="goto" data-id="' + pv + '">‹ ' + NAMES[pv] + '</button>' : '<button type="button" class="t7-back" data-a="exit">‹ ' + (U.door === 'trip' ? 'Plan your trip' : 'Home') + '</button>') + '<nav class="t7-pnav" aria-label="Ticket steps">' + pills() + '</nav></div>'; }
+  function prog() { var i = STEPS.indexOf(U.step), pv = i > 0 ? prevStep(U.step) : ''; return '<div class="t7-prog">' + (pv ? '' : '<button type="button" class="t7-back" data-a="exit">‹ ' + (U.door === 'trip' ? 'Plan your trip' : 'Home') + '</button>') + '<nav class="t7-pnav" aria-label="Ticket steps">' + pills() + '</nav></div>'; }
 
   /* ---------- panels (the More about layer) ---------- */
   var GEARIN = ['Park at the Welcome Lot and drop your gear at the <b>Camphost Station</b>, Wednesday to Saturday.', 'The trucks carry it into the woods. Meet it at the nearest of the <b>four Gear Drops</b> on the logging road (1 to 4 on the map).', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.'];
@@ -455,35 +455,39 @@
   /* ---------- draw, navigation ---------- */
   var root = null;
   function go(s, noPush) { if (s === 'stay' && !camps(rec())) s = 'go'; if (STEPS.indexOf(s) < 0) return; U.step = s; if (s !== 'days') U.seen = true; keep(); closeSheet();
-    if (root && !root.classList.contains('t7-layer')) { if (!noPush && location.hash !== addr(s)) { try { location.hash = addr(s); } catch (e) {} } draw(); try { window.scrollTo(0, 0); } catch (e) {} return; }
+    if (root && !root.classList.contains('t7-layer')) { if (!noPush && location.hash !== addr(s)) { try { location.hash = addr(s); } catch (e) {} } draw(); toTop(); return; }
     if (!noPush) try { history.pushState({ tk7: s }, '', location.href); } catch (e) {} draw(); try { if (root) root.scrollTop = 0; } catch (e) {} }
   window.addEventListener('popstate', function (e) { if (!root || !root.classList.contains('t7-layer')) return; if (e.state && e.state.tk7) { closeSheet(); go(e.state.tk7, true); } else if (root.classList.contains('t7-layer')) exit(); });
   var TIMG = { adult: IMG.who, teen: IMG.teen, kid: IMG.kid, tent: IMG.tent, veh: IMG.south, none: IMG.stay, drive: IMG.welcome, shuttle: IMG.go, bike: IMG.go, drop: IMG.farmhouse, later: IMG.go, cur: IMG.curation, dish: IMG.extras, give: IMG.extras };
   var TKIND = { who: 'Who is coming', stay: 'Where you sleep', go: 'How you get there', extras: 'Optional' };
   function plain(x) { return String(x || '').replace(/<[^>]+>/g, ''); }
+  var PIC = {adult: '<circle cx="20" cy="10" r="5"/><path d="M9 36v-8a11 11 0 0 1 22 0v8"/>', teen: '<circle cx="20" cy="13" r="4.5"/><path d="M11 36v-6a9 9 0 0 1 18 0v6"/>', kid: '<circle cx="20" cy="17" r="4"/><path d="M13 36v-4a7 7 0 0 1 14 0v4"/>', tent: '<path d="M4 33 20 7l16 26z"/><path d="M20 7v26M14 33l6-10 6 10"/>', veh: '<path d="M4 28V14h22v14M26 19h6l4 5v4H26"/><circle cx="13" cy="29" r="3"/><circle cx="30" cy="29" r="3"/>', none: '<path d="M6 34V12l14-6 14 6v22M6 34h28"/><path d="M15 34V23h10v11M15 17h4M21 17h4"/>', drive: '<path d="M5 27v-6l4-7h18l5 7h3v6"/><circle cx="13" cy="28" r="3"/><circle cx="28" cy="28" r="3"/>', shuttle: '<rect x="5" y="9" width="30" height="21" rx="3"/><path d="M5 20h30M12 30v3M28 30v3"/><circle cx="12" cy="25" r="1.5"/><circle cx="28" cy="25" r="1.5"/>', bike: '<circle cx="10" cy="27" r="6"/><circle cx="30" cy="27" r="6"/><path d="M10 27l7-12h9l4 12M17 15l5 12M14 11h5"/>', drop: '<path d="M20 6v20M12 18l8 8 8-8"/><path d="M6 33h28"/>', cur: '<path d="M8 14h24M12 14v14M28 14v14M6 28h28"/><circle cx="20" cy="10" r="2"/>', dish: '<path d="M10 12h12l-1.5 16h-9zM26 18h6M29 14v16M24 30h10"/>', give: '<path d="M20 31s-11-6.5-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.5-11 14-11 14z"/>'};
   function tileWrap(h, c) {
     var L = U.lk = U.lk || {}, look = L[U.step], pick = function (x) { return c.filter(function (t) { return t.id === x && !t.so; })[0]; };
     var cur = pick(look) || c.filter(function (t) { return t.on; })[0] || c.filter(function (t) { return !t.so; })[0] || c[0];
-    var tiles = '<div class="t7-tl" role="group" aria-label="Choices">' + c.map(function (t) {
+    var quiet = c.filter(function (t) { return t.id === 'later'; })[0]; c = c.filter(function (t) { return t.id !== 'later'; }); if (cur.id === 'later') cur = c.filter(function (t) { return t.on; })[0] || c[0];
+    var tiles = '<div class="t7-tl t7-n' + c.length + '" role="group" aria-label="Choices">' + c.map(function (t) {
       var lk = t === cur, ctl = '';
-      if (!t.so && (lk || t.on)) ctl = t.count ? st('n:' + t.id, t.n, t.lo || 0, 12, plain(t.t)) : /^(cur|dish|give)$/.test(t.id) || (t.on && t.id === (U.step === 'stay' ? 'tent' : 'later')) ? '' : st('pk:' + t.id, t.on ? 1 : 0, 0, 1, plain(t.t));
-      return '<div class="t7-tile2' + (t.on ? ' on' : '') + (lk ? ' lk' : '') + (t.so ? ' sold' : '') + '"><button type="button" class="t7-tk" data-a="lk" data-id="' + t.id + '"' + (t.so ? ' disabled' : '') + '><span class="nm">' + t.t + '</span><span class="ft">' + (t.so ? 'Sold out' : t.count ? t.p : t.pr || '') + '</span></button>' + (ctl ? '<div class="ct">' + ctl + '</div>' : '') + '</div>';
+      if (!t.so && (lk || t.on)) ctl = t.count ? st('n:' + t.id, t.n, t.lo || 0, 12, plain(t.t)) : /^(cur|dish|give|none)$/.test(t.id) || (t.on && t.id === (U.step === 'stay' ? 'tent' : 'later')) ? '' : st('pk:' + t.id, t.on ? 1 : 0, 0, 1, plain(t.t));
+      return '<div class="t7-tile2' + (t.on ? ' on' : '') + (lk ? ' lk' : '') + (t.so ? ' sold' : '') + '"><button type="button" class="t7-tk" data-a="lk" data-id="' + t.id + '"' + (t.so ? ' disabled' : '') + '>' + (PIC[t.id] ? '<svg class="ic" viewBox="0 0 40 40" aria-hidden="true">' + PIC[t.id] + '</svg>' : '') + '<span class="nm">' + t.t + '</span><span class="ft">' + (t.so ? 'Sold out' : t.count ? t.p : t.pr || '') + '</span></button>' + (ctl ? '<div class="ct">' + ctl + '</div>' : '') + '</div>';
     }).join('') + '</div>';
     var mk = MK[cur.id], panel = '<div class="t7-tp" aria-live="polite"><small>' + (TKIND[U.step] || '') + '</small><h3>' + cur.t + '</h3><p>' + cur.p + '</p>' + (cur.body || '') + (mk ? '<button type="button" class="t7-more" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + '</div>';
     var m = /<div class="t7-head"><div class="t7-eb">([\s\S]*?)<\/div><h1>([\s\S]*?)<\/h1><\/div>/.exec(h);
-    if (m) h = h.replace(m[0], hero(true, TIMG[cur.id] || IMG.hero, m[1], m[2], plain(cur.p)));
-    return h.replace('<!--t7tiles-->', tiles + panel);
+    var hz = m ? hero(true, TIMG[cur.id] || IMG.hero, m[1], m[2], plain(cur.p)) : ''; if (m) h = h.replace(m[0], '');
+    var ql = quiet ? '<button type="button" class="t7-quiet" data-a="pk:later" data-d="1">' + (quiet.on ? 'Not sure yet ✓' : 'Not sure yet. Decide later') + '</button>' : '';
+    return h.replace('<!--t7tiles-->', '<div class="t7-tw"><div class="t7-lc">' + hz + tiles + ql + '</div>' + panel + '</div>');
   }
   function stepHTML() { if (U.step === 'stay' && !camps(rec())) U.step = 'go'; var fn = { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step];
     if (U.step === 'days' || U.step === 'plan') return fn();
     COL = []; var h, c; try { h = fn(); } finally { c = COL; COL = null; }
     return c.length ? tileWrap(h, c) : h; }
+  function toTop() { try { window.scrollTo(0, 0); for (var e = root; e; e = e.parentElement) if (e.scrollTop) e.scrollTop = 0; } catch (x) {} }
   function draw() {
     if (!root || !K()) return;
     if (root.classList.contains('t7-hm')) { root.innerHTML = homeHTML(); return; }
     if (U.gn && (rec().more || []).length < U.gn) { U.g = []; U.gn = 0; keep(); }
     var top = root.classList.contains('t7-layer') ? '<div class="t7-top"><button type="button" class="t7-home" data-a="exit" aria-label="Back to Pickathon. Your order is kept."><img src="logo27-gold.png" alt="" class="t7-logo"></button><span class="t7-tt2">Get tickets · Aug 5–8, 2027</span><button type="button" class="t7-exit" data-a="exit" aria-label="Close tickets">✕</button></div>' : '';
-    root.innerHTML = top + '<div class="t7-page">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
+    root.innerHTML = top + '<div class="t7-page' + (/^(who|stay|go|extras)$/.test(U.step) ? ' t7-tws' : '') + '">' + rail() + '<div class="t7-mid">' + prog() + stepHTML() + '</div>' + side() + '</div>';
     if (sheetEl && U.cart) cartSheet();
   }
   function onClick(e) {
@@ -495,9 +499,9 @@
     if (a === 'lk') { U.lk = U.lk || {}; U.lk[U.step] = id; keep(); draw(); return; }
     var pm = /^pk:(\w+)$/.exec(a);
     if (pm) { var tid = pm[1], upd = +b.getAttribute('data-d') > 0; U.lk = U.lk || {}; U.lk[U.step] = tid;
-      if (U.step === 'stay') { if (tid === 'tent' || tid === 'none') { set({ sleep: upd ? tid : 'tent' }); return; }
+      if (U.step === 'stay') { if (tid === 'tent' || tid === 'none') { set({ sleep: upd ? tid : 'none' }); return; }
         var cp = tid === 'veh' ? (U.vc || 'willow') : tid === 'campw' ? 'willow' : 'south', vt = U.vt || 0, pickV = function (c) { return !sold(VEH[c][vt]) ? VEH[c][vt] : VEH[c].filter(function (v) { return !sold(v); })[0]; };
-        if (!upd) { set({ sleep: 'tent' }); return; }
+        if (!upd) { set({ sleep: 'none' }); return; }
         var vid = pickV(cp) || pickV(cp === 'willow' ? 'south' : 'willow'); if (!vid) return;
         U.vc = campOf(vid); set({ sleep: vid, sites: campOf(r.sleep) === U.vc ? r.sites : 1 }); return; }
       if (U.step === 'go') { keep(); set({ go: upd ? tid : 'later' }); return; } return; }
@@ -579,7 +583,7 @@
       root = el; closeSheet();
       if (want) U.step = want; else if (window.__pkTixKeep && rec().pass) U.step = 'who';
       if (U.step !== 'days') U.seen = true; if (!U.on) U.on = onFromRec(rec()); keep();
-      draw(); try { window.scrollTo(0, 0); } catch (e) {}
+      draw(); toTop();
     }
   }
   var r0 = window.__render;
