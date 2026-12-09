@@ -191,6 +191,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     visit = {}
     for s, L in ARC['visits'].items():
         for v in L: visit[(s, v[0])] = v
+    # Dec 8: lx/classes.json {act|year: class} so the shared player can show class above the band on any page that does not pass one (rebuilt from the visits every build, never edited by hand)
+    _cj = {}
+    for (s_, y_), v_ in visit.items():
+        if v_ and v_[3] in KC and slug_name.get(s_):
+            _cj[re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', slug_name[s_]).encode('ascii', 'ignore').decode().lower()) + '|' + str(y_)] = v_[3]
+    json.dump(_cj, open(HERE + '../../../lx/classes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     # rows: card line, styles, first class year, per act
     rowd = {}
     for k, L in ARC['rows'].items():
