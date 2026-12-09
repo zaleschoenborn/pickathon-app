@@ -1,0 +1,21 @@
+/* pk-tk-days-css: the Days step as tiles (Design Home, Dec 9 2026; rebuilt from Zale's Dec 8 approval: square 4px tiles, bold 2px cream outline on picked, only the looked-at tile cream, info panel always open, live price row) */
+#tk7 .t7-dd{gap:8px}
+#tk7 .t7-tile{border-radius:4px;border:2px solid var(--line);background:var(--card);position:relative;min-height:84px;color:var(--c)}
+#tk7 .t7-tile .bd{background:transparent;padding:8px 0 0;color:var(--mut)}
+#tk7 .t7-tile .dn{font-size:30px}
+#tk7 .t7-tile small{margin-top:-10px}
+#tk7 .t7-tile .t7-ck{position:absolute;bottom:4px;right:6px;font:800 14px 'Bricolage Grotesque';color:var(--c)}
+#tk7 .t7-tile.on{background:var(--card);border-color:var(--c);color:var(--c)}
+#tk7 .t7-tile.on .bd,#tk7 .t7-tile.on small{background:transparent;color:var(--mut)}
+#tk7 .t7-tile.lk{background:var(--c);border-color:var(--c);color:var(--ink)}
+#tk7 .t7-tile.lk .bd,#tk7 .t7-tile.lk small,#tk7 .t7-tile.lk .t7-ck{background:transparent;color:var(--ink)}
+#tk7 .t7-tile:disabled{opacity:.4}
+#tk7 .t7-dpanel{margin:12px 0 4px;border:2px solid var(--soft);border-radius:10px;padding:14px 16px;background:var(--card)}
+#tk7 .t7-dpanel small{font:800 13px 'Bricolage Grotesque';letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#tk7 .t7-dpanel h3{font-family:"Pickathon 2014","Work Sans",sans-serif!important;font-weight:400!important;font-size:26px;line-height:1.05;margin:4px 0 6px;color:var(--c)}
+#tk7 .t7-dpanel p{margin:0 0 8px;font-size:16px;line-height:1.4;color:var(--c)}
+#tk7 .t7-prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:8px}
+#tk7 .t7-prow>div{border:2px solid var(--line);border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:var(--card)}
+#tk7 .t7-prow small{font:800 12px 'Bricolage Grotesque';letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#tk7 .t7-prow b{font:800 20px 'Bricolage Grotesque';color:var(--c)}
+#tk7 .t7-prow span{font-size:13px;color:var(--mut)}
