@@ -55,3 +55,5 @@ jobs:
           path: .
       - id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 2400000 # an upper limit, not a wait: GitHub normally finishes in about 2 minutes, but on Dec 9 it took over 10
