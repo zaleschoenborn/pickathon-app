@@ -1,0 +1,482 @@
+{
+"AC Sapphire": {
+"art": "ART-000014",
+"f": "ART-000014.jpg",
+"w": 238,
+"h": 360
+},
+"Acid King": {
+"art": "ART-000015",
+"f": "ART-000015.jpg",
+"w": 360,
+"h": 360
+},
+"Alela Diane": {
+"art": "ART-000025",
+"f": "ART-000025.jpg",
+"w": 257,
+"h": 360
+},
+"Automatic": {
+"art": "ART-000065",
+"f": "ART-000065.jpg",
+"w": 360,
+"h": 283
+},
+"Barna Howard": {
+"art": "ART-000073",
+"f": "ART-000073.jpg",
+"w": 360,
+"h": 360
+},
+"Ben Chapman": {
+"art": "ART-000081",
+"f": "ART-000081.jpg",
+"w": 360,
+"h": 239
+},
+"Boy Golden": {
+"art": "ART-000123",
+"f": "ART-000123.jpg",
+"w": 360,
+"h": 240
+},
+"Briscoe": {
+"art": "ART-000140",
+"f": "ART-000140.jpg",
+"w": 360,
+"h": 288
+},
+"Buddy Wynkoop": {
+"art": "ART-000149",
+"f": "ART-000149.jpg",
+"w": 360,
+"h": 240
+},
+"Built To Spill": {
+"art": "ART-000151",
+"f": "ART-000151.jpg",
+"w": 360,
+"h": 270
+},
+"Channing Wilson": {
+"art": "ART-000186",
+"f": "ART-000186.jpg",
+"w": 257,
+"h": 360
+},
+"Clinton Fearon": {
+"art": "ART-000240",
+"f": "ART-000240.jpg",
+"w": 360,
+"h": 240
+},
+"Cosmic Tones Research Trio": {
+"art": "ART-000256",
+"f": "ART-000256.jpg",
+"w": 360,
+"h": 237
+},
+"D.K. Harrell": {
+"art": "ART-000272",
+"f": "ART-000272.jpg",
+"w": 360,
+"h": 281
+},
+"DUG": {
+"art": "ART-000380",
+"f": "ART-000380.jpg",
+"w": 360,
+"h": 360
+},
+"Dylan Earl": {
+"art": "ART-000386",
+"f": "ART-000386.jpg",
+"w": 360,
+"h": 240
+},
+"El Khat": {
+"art": "ART-000395",
+"f": "ART-000395.jpg",
+"w": 360,
+"h": 240
+},
+"Esther Rose": {
+"art": "ART-000416",
+"f": "ART-000416.jpg",
+"w": 240,
+"h": 360
+},
+"Fabiano do Nascimento": {
+"art": "ART-000421",
+"f": "ART-000421.jpg",
+"w": 360,
+"h": 257
+},
+"Family Company": {
+"art": "ART-000422",
+"f": "ART-000422.jpg",
+"w": 276,
+"h": 360
+},
+"Florry": {
+"art": "ART-000439",
+"f": "ART-000439.jpg",
+"w": 360,
+"h": 180
+},
+"Folk Bitch Trio": {
+"art": "ART-000445",
+"f": "ART-000445.jpg",
+"w": 360,
+"h": 360
+},
+"Friendship": {
+"art": "ART-000459",
+"f": "ART-000459.jpg",
+"w": 360,
+"h": 240
+},
+"Hannah Frances": {
+"art": "ART-000502",
+"f": "ART-000502.jpg",
+"w": 360,
+"h": 180
+},
+"Hannah Hill": {
+"art": "ART-000503",
+"f": "ART-000503.jpg",
+"w": 360,
+"h": 240
+},
+"Hannah Juanita": {
+"art": "ART-000504",
+"f": "ART-000504.jpg",
+"w": 360,
+"h": 281
+},
+"Hogslop String Band": {
+"art": "ART-000523",
+"f": "ART-000523.jpg",
+"w": 360,
+"h": 360
+},
+"Hudson Freeman": {
+"art": "ART-000534",
+"f": "ART-000534.jpg",
+"w": 240,
+"h": 360
+},
+"Ken Pomeroy": {
+"art": "ART-000669",
+"f": "ART-000669.jpg",
+"w": 360,
+"h": 240
+},
+"Kendall Lujan": {
+"art": "ART-000671",
+"f": "ART-000671.jpg",
+"w": 240,
+"h": 360
+},
+"Leroy From The North": {
+"art": "ART-000721",
+"f": "ART-000721.jpg",
+"w": 360,
+"h": 270
+},
+"Lynna Corinne": {
+"art": "ART-000765",
+"f": "ART-000765.jpg",
+"w": 255,
+"h": 360
+},
+"Lyrics Born": {
+"art": "ART-000767",
+"f": "ART-000767.jpg",
+"w": 270,
+"h": 360
+},
+"Marcos Valle": {
+"art": "ART-000783",
+"f": "ART-000783.jpg",
+"w": 350,
+"h": 360
+},
+"Mark Tegio": {
+"art": "ART-000792",
+"f": "ART-000792.jpg",
+"w": 239,
+"h": 360
+},
+"Mary Halvorson": {
+"art": "ART-000797",
+"f": "ART-000797.jpg",
+"w": 360,
+"h": 240
+},
+"Meatbodies": {
+"art": "ART-000806",
+"f": "ART-000806.jpg",
+"w": 360,
+"h": 290
+},
+"Meridian Brothers": {
+"art": "ART-000814",
+"f": "ART-000814.jpg",
+"w": 360,
+"h": 270
+},
+"Mexican Institute of Sound": {
+"art": "ART-000816",
+"f": "ART-000816.jpg",
+"w": 299,
+"h": 360
+},
+"Nathan Bowles": {
+"art": "ART-000875",
+"f": "ART-000875.jpg",
+"w": 288,
+"h": 360
+},
+"Okzat-Ozkat": {
+"art": "ART-000897",
+"f": "ART-000897.jpg",
+"w": 360,
+"h": 228
+},
+"Ora Cogan": {
+"art": "ART-000906",
+"f": "ART-000906.jpg",
+"w": 360,
+"h": 267
+},
+"Orquestra Pacifico Tropical": {
+"art": "ART-000910",
+"f": "ART-000910.jpg",
+"w": 360,
+"h": 208
+},
+"PISS": {
+"art": "ART-000945",
+"f": "ART-000945.jpg",
+"w": 360,
+"h": 360
+},
+"PRESIDIO": {
+"art": "ART-000963",
+"f": "ART-000963.jpg",
+"w": 360,
+"h": 360
+},
+"Portland Songwriters Guild: Aika Collins": {
+"art": "ART-000022",
+"f": "ART-000022.jpg",
+"w": 360,
+"h": 240
+},
+"Portland Songwriters Guild: Friendmaker": {
+"art": "ART-000952",
+"f": "ART-000952.jpg",
+"w": 246,
+"h": 360
+},
+"Portland Songwriters Guild: Kyle Glenn": {
+"art": "ART-000690",
+"f": "ART-000690.jpg",
+"w": 360,
+"h": 360
+},
+"Portland Songwriters Guild: LINOY": {
+"art": "ART-000954",
+"f": "ART-000954.jpg",
+"w": 360,
+"h": 240
+},
+"Portland Songwriters Guild: Leo Moon": {
+"art": "ART-000953",
+"f": "ART-000953.jpg",
+"w": 360,
+"h": 244
+},
+"Portland Songwriters Guild: Lisa Fitzgerald": {
+"art": "ART-000734",
+"f": "ART-000734.jpg",
+"w": 241,
+"h": 360
+},
+"Portland Songwriters Guild: Nathan Earle": {
+"art": "ART-000877",
+"f": "ART-000877.jpg",
+"w": 240,
+"h": 360
+},
+"Portland Songwriters Guild: Nico Avery": {
+"art": "ART-000885",
+"f": "ART-000885.jpg",
+"w": 240,
+"h": 360
+},
+"Portland Songwriters Guild: Ronnie Carrier": {
+"art": "ART-000955",
+"f": "ART-000955.jpg",
+"w": 360,
+"h": 240
+},
+"Portland Songwriters Guild: Vandana Prabhakar": {
+"art": "ART-001301",
+"f": "ART-001301.jpg",
+"w": 240,
+"h": 360
+},
+"Portland Songwriters Guild: Zach Markezich": {
+"art": "ART-000957",
+"f": "ART-000957.jpg",
+"w": 240,
+"h": 360
+},
+"Prewn": {
+"art": "ART-000964",
+"f": "ART-000964.jpg",
+"w": 360,
+"h": 288
+},
+"Quasi": {
+"art": "ART-000974",
+"f": "ART-000974.jpg",
+"w": 360,
+"h": 288
+},
+"Rose Gerber": {
+"art": "ART-001020",
+"f": "ART-001020.jpg",
+"w": 360,
+"h": 271
+},
+"Rumbo Tumba": {
+"art": "ART-001024",
+"f": "ART-001024.jpg",
+"w": 360,
+"h": 240
+},
+"Sa-Roc": {
+"art": "ART-001027",
+"f": "ART-001027.jpg",
+"w": 240,
+"h": 360
+},
+"Sam Gelband": {
+"art": "ART-001033",
+"f": "ART-001033.jpg",
+"w": 239,
+"h": 360
+},
+"Setting": {
+"art": "ART-001058",
+"f": "ART-001058.jpg",
+"w": 270,
+"h": 360
+},
+"Sgt. Papers": {
+"art": "ART-001059",
+"f": "ART-001059.jpg",
+"w": 360,
+"h": 203
+},
+"Shakey Graves": {
+"art": "ART-001063",
+"f": "ART-001063.jpg",
+"w": 240,
+"h": 360
+},
+"Steve Earle": {
+"art": "ART-001113",
+"f": "ART-001113.jpg",
+"w": 360,
+"h": 239
+},
+"Taylor Kingman and The Electric Skeleton": {
+"art": "ART-001143",
+"f": "ART-001143.jpg",
+"w": 360,
+"h": 240
+},
+"Terror/Cactus": {
+"art": "ART-001147",
+"f": "ART-001147.jpg",
+"w": 360,
+"h": 240
+},
+"The Altons": {
+"art": "ART-001151",
+"f": "ART-001151.jpg",
+"w": 360,
+"h": 238
+},
+"The Brothers Comatose": {
+"art": "ART-001164",
+"f": "ART-001164.jpg",
+"w": 360,
+"h": 239
+},
+"The Onlies": {
+"art": "ART-001207",
+"f": "ART-001207.jpg",
+"w": 360,
+"h": 241
+},
+"The South Hill Experiment": {
+"art": "ART-001220",
+"f": "ART-001220.jpg",
+"w": 360,
+"h": 294
+},
+"The Takes": {
+"art": "ART-001224",
+"f": "ART-001224.jpg",
+"w": 360,
+"h": 264
+},
+"The Travelin' McCourys": {
+"art": "ART-001227",
+"f": "ART-001227.jpg",
+"w": 360,
+"h": 240
+},
+"The Womack Sisters": {
+"art": "ART-001239",
+"f": "ART-001239.jpg",
+"w": 360,
+"h": 360
+},
+"Thee Sinseers": {
+"art": "ART-001247",
+"f": "ART-001247.jpg",
+"w": 360,
+"h": 256
+},
+"Vista House": {
+"art": "ART-001312",
+"f": "ART-001312.jpg",
+"w": 360,
+"h": 239
+},
+"Widowspeak": {
+"art": "ART-001336",
+"f": "ART-001336.jpg",
+"w": 360,
+"h": 264
+},
+"mercury": {
+"art": "ART-000812",
+"f": "ART-000812.jpg",
+"w": 270,
+"h": 360
+},
+"Forty Feet Tall": {
+"art": "ART-000446",
+"f": "ART-000446.jpg",
+"w": 288,
+"h": 360
+}
+}
