@@ -17,7 +17,7 @@
     dsat: ['Saturday, Aug 7', 'The big day', 'The deepest lineup of the weekend, from morning yoga to the late sets.', ['About 39 music sets', 'Eight stages play', 'Brunch, happy hour and dinner seatings']],
     dsun: ['Sunday, Aug 8', 'Last day', 'The final sets, one more brunch and a slow walk out through the trees.', ['About 30 music sets', 'Seven stages play', 'Everyone off the farm by noon Monday']] };
   var DP = null;   // the Days step's answer, shown in the right column on desktop
-  var IMG = { hero: 'm/hero-windmill-2024-crowd.jpg', who: 'i/xc/comedycrowd.webp', teen: 'i/ppl/teens-icecream.jpg', kid: 'i/ppl/kids-a.jpg',
+  var IMG = { hero: 'i/ppl/hm-aug-woods.jpg', who: 'i/xc/comedycrowd.webp', teen: 'i/ppl/teens-icecream.jpg', kid: 'i/ppl/kids-a.jpg',
     stay: 'i/xc/campwild.webp', go: 'farmmap/h/farmhouse0.webp', extras: 'i/xc/kidsmusic.webp', plan: 'farmmap/h/willowcamp0.webp',
     tent: 'farmmap/h/lushcamp0.webp', willow: 'farmmap/h/willowcamp1.webp', south: 'farmmap/h/southcamp1.webp', welcome: 'farmmap/h/welcomelot0.webp', farmhouse: 'farmmap/h/farmhouse0.webp', curation: 'i/xc/dinner.webp', give: 'i/ppl/tk-give-crew.jpg', near: 'i/ppl/tk-near-bus.jpg', bike: 'i/ppl/tk-bike-arrive.jpg' };
   var K = function () { return window.__pkTk2; };
@@ -217,7 +217,7 @@
     days();
     if (!DB) return '<div class="t7h"><p class="t7-pl">Prices are loading…</p></div>';
     var right = DB.ok ? DB.soldA + DB.res + DB.up + DB.alt : '<p class="t7h-pr">' + DB.price + '<br>Tent camping included · Kids free</p>' + DB.soldA + DB.alt;
-    return '<div class="t7h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' + IMG.hero + ')" role="img" aria-label="The crowd at the Windmill stage, Pickathon 2024"><span>Tap a day to see what it is. Tap again to take it out.</span></div>' +
+    return '<div class="t7h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' + IMG.hero + ')" role="img" aria-label="The crowd at the Woods stage at night, a band in the foreground"><span>Tap a day to see what it is. Tap again to take it out.</span></div>' +
       '<div class="t7-dd">' + DB.cal + '</div>' + DB.dpanel + '</div>' +
       '<div class="t7h-r">' + right + '<button type="button" class="t7h-next" data-a="next"' + (DB.ok ? '' : ' disabled') + '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">Fee included · Kids 12 and under free</p></div></div>';
   }
