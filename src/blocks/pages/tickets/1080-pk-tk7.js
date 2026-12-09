@@ -104,7 +104,7 @@
     var open = U.open[U.step] === id, mk = MK[id];
     return '<div class="t7-acc' + (on ? ' on' : '') + (soldOut ? ' sold' : '') + '"><button type="button" class="t7-ah" data-a="acc" data-id="' + id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + pk(on) + '<span><h3>' + t + '</h3><p>' + p + '</p></span><span class="pr">' + (soldOut ? '<span class="t7-tag">Sold out</span>' : pr) + '</span></button>' + (mk ? '<button type="button" class="t7-mlink" data-a="panel" data-id="' + mk[0] + '">' + mk[1] + ' →</button>' : '') + (open && body && !soldOut ? '<div class="t7-ab">' + body + '</div>' : '') + '</div>';
   }
-  var HPOS = { 'farmmap/h/welcomelot0.webp': '50% 62%', 'i/ppl/kids-a.jpg': '50% 40%', 'i/ppl/teens-icecream.jpg': '50% 30%', 'farmmap/h/southcamp1.webp': '50% 55%' };
+  var HPOS = { 'farmmap/h/welcomelot0.webp': '50% 42%', 'i/ppl/kids-a.jpg': '50% 40%', 'i/ppl/teens-icecream.jpg': '50% 30%', 'farmmap/h/southcamp1.webp': '50% 55%' };
   function hero(big, img, eb, h, lead) { if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>'; return '<div class="t7-hero' + (big ? '' : ' sm') + '" style="background-image:url(' + img + ');background-position:' + (HPOS[img] || '50% 35%') + '"><div class="tx"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1>' + (big && lead ? '<div class="t7-lead">' + lead + '</div>' : '') + '</div></div>'; }
   function more(key, label) { return '<button type="button" class="t7-more" data-a="panel" data-id="' + key + '">More about ' + label + ' →</button>'; }
 
