@@ -466,7 +466,7 @@
         var rs = dr.filter(function (q) { return q.h === k; }).sort(function (a, b) { return mn(a.z.s) - mn(b.z.s); });
         return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><button type="button" class="pkpl-sgs" data-hp="' + k + '" aria-label="' + esc(D.hoods[k].n) + ' on the map"><img src="' + esc(emb(k)) + '" alt=""><b>' + esc(D.hoods[k].n) + '</b></button><div class="pkpl-sgl" style="width:' + GW + 'px">' + rs.map(function (q) {
           var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q.z.s), w = Math.max(64, (q.z.e ? px(q.z.e) : x + PH) - x - 4), hl = M.ghl && String(q.z.id) === String(M.ghl);
-          return '<div class="pkpl-sgc' + (hl ? ' hl' : '') + (w < 100 ? ' sm' : '') + '" style="left:' + x + 'px;width:' + w + 'px"><span class="pkpl-sgt">' + esc(tm12((q.z.s.split(' ')[1]) || '')) + '</span><button type="button" class="pkpl-gsa" data-subj="' + esc(q.z.a) + '">' + esc(nm) + '</button>' + star(String(q.z.id), nm) + '</div>';
+          return '<div class="pkpl-sgc' + (hl ? ' hl' : '') + (w < 100 ? ' sm' : '') + (A.i ? ' ph' : '') + '" style="left:' + x + 'px;width:' + w + 'px">' + (A.i ? '<img class="pkpl-sgp" src="' + esc(A.i) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa" data-subj="' + esc(q.z.a) + '">' + esc(nm) + '</button>' + star(String(q.z.id), nm) + '</div>';
         }).join('') + '</div></div>'; }).join('') + '</div></div>';
       setTimeout(function () { var c = document.querySelector('.pkpl-sgc.hl'), g = c && c.closest('.pkpl-sgg'); if (g) g.scrollLeft = Math.max(0, c.offsetLeft - 40); }, 0);
     }
