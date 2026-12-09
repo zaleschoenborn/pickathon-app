@@ -368,6 +368,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
         if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
         sn = r['series_name']; form = r['form']
+        if sn == 'Natural Beardy Sessions': sn = 'On The Farm Sessions'   # Zale Dec 9: Natural Beardy's 2011-2013 clips are seasons of On The Farm Sessions
         if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
         if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
