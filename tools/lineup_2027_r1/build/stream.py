@@ -242,6 +242,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             except Exception: return ''
         return path if os.path.exists(PREPO + path) or path.startswith(('i/', 'ext/')) else ''
     # Watch picture picks (Zale by eye, round 9; stream/watch_picture_overrides.csv, also in Dropbox for Video Catalog to merge into the Ledger)
+    # Dec 9: set photos Photo Catalog's eye pass rejected (photo_catalog-92); these tiles use the clip's own still
+    # Dec 9 (Zale): where no catalog photo of the session listing exists, the tile uses the best frame of the video, picked by eye (never a logo or title card); the picks also go to Video Catalog for the Ledger
+    FPICK = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_frame_picks_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_frame_picks_dec9.csv') else {}
+    FSTILL = {r['vid'] for r in csv.DictReader(open(IN + 'watch_force_still_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_force_still_dec9.csv') else set()
     WRONGP = {r['vid'] for r in csv.DictReader(open(IN + 'watch_wrong_place_dec8.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_wrong_place_dec8.csv') else set()
     WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
     # Video Catalog's stored Vimeo stills (video_still_file, 1280x720): web copies in tools/lineup_2027_r1/stills/, only the ones Watch uses,
@@ -268,7 +272,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if not rows_: return '', '', '', 0
         # video_catalog-69/-72 (Dec 7): poster_pick = set_photo | video_still | none yet. A set photo only where it was checked to be
         # from that listing; act_year_photo is no longer a poster pick. Older files without the column: set photos marked picked.
-        for r in rows_:
+        for r in ([] if vid in FSTILL else rows_):
             pp = r.get('poster_pick')
             if r['set_photo'] and (pp == 'set_photo' if pp is not None else r['set_photo_status'] == 'picked'):
                 f = local(r['set_photo'], w)
@@ -277,7 +281,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         for r in rows_:
             vs = r['video_still'] or ''
             m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', vs)
-            if m: return 'y:' + m.group(1), '50% 50%', crop(r['video_still_crop_tall']), 3
+            if m:
+                fp = FPICK.get(vid)
+                if fp and fp['youtube_id'] == m.group(1): return 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_wide'], fp['crop_tall'], 3
+                return 'y:' + m.group(1), '50% 50%', crop(r['video_still_crop_tall']), 3
             if vs.startswith('http'):
                 sf = stillfile(r)
                 if sf: return local(sf, w) or vs, '50% 50%', crop(r['video_still_crop_tall']), 3
@@ -368,6 +375,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
         if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
         sn = r['series_name']; form = r['form']
+        if sn == 'Natural Beardy Sessions': sn = 'On The Farm Sessions'   # Zale Dec 9: Natural Beardy's 2011-2013 clips are seasons of On The Farm Sessions
         if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
         if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
@@ -453,7 +461,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 im, po, b = pim, pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
             elif lev == 0 and tu:   # no poster row at all: the index's own video thumbnail
                 m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu)
-                im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
+                fp = FPICK.get(r['vid']) if m else None
+                if fp and fp['youtube_id'] == m.group(1): im, po, b, lev = 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_wide'], 'c', 'video_still (index)'
+                else: im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
             else: lev = 'designed'
             plev[('session' if sess else 'other', lev)] += 1
             try:   # audit trail (Dec 8): which picture each tile uses and where it came from

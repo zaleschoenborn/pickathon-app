@@ -268,3 +268,8 @@
 @media (min-width:700px){#arc .sx .sx-eps{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}#arc .sx-body{max-width:1360px}}
 @media (min-width:1024px){#arc .sx .sx-eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}#arc .sx-eps .sx-er .sx-ph{width:100%}#arc .sx-eps .sx-tn{font-size:20px}#arc .sx-eps .sx-ty{font-size:20px}}
 @media (min-width:1500px){#arc .sx .sx-eps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Dec 9: series logo before the series name on episode rows */
+#arc .sx-er .sx-cl{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#arc .sx-er-m{display:flex;align-items:center;gap:6px}
+#arc .sx-sl{width:20px;height:20px;object-fit:contain;flex:none}
