@@ -16,6 +16,20 @@ const MODS = [
   { k: 'lineupArch', file: '1981-rv-lineup-arch.js', page: 'Lineup archive cards', pick: ['out.luTease = (function', 'out.arch = (function', 'out.ly = (function'], guard: "R === 'lineup'" },
   { k: 'listen', file: '0707-rv-listen.js', page: 'Listen bar and year tally', pick: ['out.tally = (function', 'out.lb = (function'], guard: 'true' },
   { k: 'act', file: '1982-rv-act.js', page: 'Past artist (act)', pick: ['out.act = (function', '(function () { var A = out.act;'], guard: "R === 'act'" },
+  // Dec 8, step 5 (build 5673): every remaining section guarded by its own route
+  { k: 'search', file: '1991-rv-search.js', page: 'Search', test: /^R === 'search'$/ },
+  { k: 'hoods', file: '1992-rv-hoods.js', page: 'The Farm (hoods)', test: /^R === 'hoods'$/ },
+  { k: 'presents', file: '1993-rv-presents.js', page: 'Pickathon Presents', test: /^R === 'presents'$/ },
+  { k: 'press', file: '1994-rv-press.js', page: 'Press', test: /^R === 'press'$/ },
+  { k: 'stories', file: '1995-rv-stories.js', page: 'Stories list', test: /^R === 'stories'$/ },
+  { k: 'story', file: '1995-rv-story.js', page: 'One story', test: /^R === 'story'$/ },
+  { k: 'page', file: '1996-rv-page.js', page: 'Info page (page)', test: /^R === 'page'$/ },
+  { k: 'account', file: '1986-rv-account.js', page: 'Account', test: /^R === 'account'$/ },
+  { k: 'buildstory', file: '1989-rv-buildstory.js', page: 'Build stories', test: /^R === 'buildstory' \|\| R === 'build'$/ },
+  { k: 'about', file: '1997-rv-about.js', page: 'About (old)', test: /^R === 'about'$/ },
+  { k: 'partners', file: '1997-rv-partners.js', page: 'Partners', test: /^R === 'partners'$/ },
+  { k: 'mineSched', file: '1986-rv-mine-sched.js', page: 'My Pickathon in schedule season', test: /^R === 'mine' && \(SEA === 'sched' \|\| SEA === 'fest'\) && stars$/ },
+  { k: 'mineRelive', file: '1986-rv-mine-relive.js', page: 'My Pickathon relive', test: /^d && R === 'mine' && out\.mine$/ },
 ];
 const ast = espree.parse(src, { ecmaVersion: 2022, range: true, loc: true });
 const sm = es.analyze(ast, { ecmaVersion: 2022 });
