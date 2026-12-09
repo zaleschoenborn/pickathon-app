@@ -90,5 +90,5 @@ open(os.path.join(ROOT, 'pages', 'places.css'), 'w', encoding='utf-8').write(rd(
 # The two small stubs that stay on the main page live in src/ (Site Build's source split, Dec 6): this tool writes them there and
 # never touches index.html. Next step is always `python3 tools/site_src.py build` (it inlines the stubs and minifies pages/places.*).
 for name, body in (('1150-pk-places-ld.css', rd('stub.css')), ('1160-pk-places-stub.js', rd('stub.js'))):
-    open(os.path.join(ROOT, 'src', 'blocks', name), 'w', encoding='utf-8').write(body.strip('\n') + '\n')
+    open(os.path.join(ROOT, 'src', 'blocks', 'farm', name), 'w', encoding='utf-8').write(body.strip('\n') + '\n')
 print('pages/places.js', len(js), '+ stubs in src/blocks; now run: python3 tools/site_src.py build')

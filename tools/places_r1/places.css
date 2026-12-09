@@ -2579,3 +2579,56 @@ body.pkpl-lite .pkpl-icon use{filter:none}
 
 /* Dec 8 (Zale): long tile names fit the tile; the picked tile is centered by script */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pxt .pkpl-k4[data-e="Sustainability"] span b{font-size:12px!important;letter-spacing:0!important}
+
+/* Dec 8 (Zale): Music schedule grid: places down the left, time across, swipe for time, day tabs pinned on top */
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsb{position:sticky!important;top:-12px!important;z-index:6!important;background:#262221!important;margin:0 calc(-16px - var(--pkpl-psp,16px))!important;padding:10px 0 0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd{display:flex!important;gap:8px!important;align-items:center!important;padding:0 16px 10px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbj{min-height:44px!important;min-width:58px!important;padding:0 12px!important;border-radius:8px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.05)!important;color:#f1ead8!important;font-weight:700!important;font-size:14px!important;line-height:1!important;font-family:inherit!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbj.on{border-color:#e8c36a!important;color:#e8c36a!important;background:rgba(232,195,106,.16)!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd small{margin-left:auto!important;font-size:12px!important;color:#a89f8a!important;white-space:nowrap!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgr{position:relative!important;height:30px!important;overflow:hidden!important;margin-left:var(--sw)!important;border-bottom:1px solid rgba(255,255,255,.14)!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgri{position:absolute!important;left:0!important;top:0!important;height:100%!important;will-change:transform}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgri span{position:absolute!important;top:7px!important;height:23px!important;padding-left:6px!important;border-left:1px solid rgba(255,255,255,.22)!important;font-weight:700!important;font-size:12px!important;line-height:1!important;font-family:inherit!important;color:#cfc7b3!important;white-space:nowrap!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgg{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;overscroll-behavior-x:contain!important;margin:0 calc(-16px - var(--pkpl-psp,16px))!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgg::-webkit-scrollbar{display:none!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgi{position:relative!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgw{display:flex!important;height:80px!important;overflow:visible!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{position:sticky!important;left:0!important;z-index:2!important;flex:none!important;width:var(--sw)!important;height:100%!important;margin:0!important;padding:0 6px 0 14px!important;border:0!important;border-right:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;background:#262221!important;color:#f1ead8!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:4px!important;text-align:left!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs img{width:28px!important;height:28px!important;border-radius:50%!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs b{font-weight:700!important;font-size:12.5px!important;line-height:1.1!important;font-family:inherit!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgw.off .pkpl-sgs{opacity:.45!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgl{position:relative!important;flex:none!important;height:80px!important;min-height:0!important;overflow:hidden!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px var(--ph))!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc{position:absolute!important;top:6px!important;bottom:auto!important;height:68px!important;min-height:0!important;max-height:68px!important;box-sizing:border-box!important;padding:5px 30px 5px 9px!important;border-radius:8px!important;background:rgba(232,195,106,.10)!important;border:1px solid rgba(232,195,106,.32)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.hl{background:rgba(232,195,106,.26)!important;border-color:#e8c36a!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgt{display:block!important;padding:0!important;min-height:0!important;height:auto!important;margin:0!important;font-weight:700!important;font-size:11px!important;line-height:1!important;font-family:inherit!important;color:#a89f8a!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-gsa{margin:0!important;padding:0!important;border:0!important;background:none!important;color:#f1ead8!important;font-weight:700!important;font-size:13.5px!important;line-height:1.18!important;font-family:inherit!important;text-align:left!important;text-decoration:underline!important;text-decoration-color:rgba(232,195,106,.7)!important;text-underline-offset:2px!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-star{position:absolute!important;top:0!important;right:0!important;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;padding:7px!important;margin:0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-star svg{width:17px!important;height:17px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm{padding-right:6px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .pkpl-star{display:none!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .pkpl-gsa{font-size:12px!important}
+/* Dec 8 (Zale): set blocks carry the act's bio photo, name bottom-left, no time */
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc{justify-content:flex-end!important;padding:6px 30px 7px 9px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph{background:#1a1716!important;border-color:rgba(255,255,255,.14)!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.hl{border-color:#e8c36a!important;box-shadow:0 0 0 1px #e8c36a!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgp{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 30%!important;margin:0!important;border-radius:0!important;max-width:none!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph::after{content:''!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.78) 100%)!important;pointer-events:none!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-gsa{position:relative!important;z-index:1!important;text-shadow:0 1px 3px rgba(0,0,0,.7)!important;text-decoration:none!important;-webkit-line-clamp:2!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-star{z-index:2!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph .pkpl-star svg{fill:none;stroke:#fff}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{z-index:5!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph .pkpl-star{opacity:1!important;color:#fff!important}
+/* Dec 8 (Zale): see the artist and read the name: photo on top, name on a solid band below, taller rows */
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgw{height:118px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgl{height:118px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc{height:106px!important;max-height:106px!important;padding:0!important;justify-content:flex-start!important;background:#1a1716!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.ph::after{display:none!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgp{position:relative!important;inset:auto!important;display:block!important;flex:none!important;width:100%!important;height:62px!important;object-position:50% 28%!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-gsa{flex:1 1 auto!important;display:flex!important;align-items:center!important;padding:0 8px!important;text-shadow:none!important;color:#f1ead8!important;font-size:13px!important;line-height:1.15!important;-webkit-line-clamp:unset!important;overflow:hidden!important;border-top:2px solid rgba(232,195,106,.55)!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc:not(.ph) .pkpl-gsa{border-top:0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc .pkpl-star{top:0!important;right:0!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .pkpl-gsa{font-size:11.5px!important;padding:0 5px!important}
+/* Dec 8 (Zale): left column centered; no swipe hint; day buttons span the top */
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{align-items:center!important;text-align:center!important;padding:0 6px!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs b{text-align:center!important}
+html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd .pkpl-gsbj{flex:1 1 0!important;min-width:0!important}

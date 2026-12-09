@@ -21,8 +21,12 @@
   }
   var render0 = window.__render;
   if (typeof render0 === 'function') window.__render = function () { var r = render0.apply(this, arguments); if (!window.__pkPlaces && document.getElementById('pkpl')) load(); return r; };
+  /* Dec 8 (build 5672): the page loader (1990-pk-pages-loader.js) warms Places in its turn, from the likely-next-page table in src/pages.json
+     ("places" in _next). This stub's own quiet prefetch below only runs on a build without that table. */
+  window.__pkPlacesWarm = function () { prefetch('prefetch'); };
   if (/^#\/(\d{4}\/)?(hood\/|neighborhoods)/.test(location.hash)) prefetch('preload');
   else window.addEventListener('load', function () {
+    if (window.__pkPagesNext) return;
     /* wait until the first screen has stopped downloading (no new file for 3 seconds, at most 25), then fetch quietly */
     var q = navigator.connection, n = -1, still = 0, t0 = Date.now();
     if (q && q.saveData) return;
