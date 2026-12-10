@@ -89,16 +89,9 @@ window.pkClimbRank = function (C, dd) {
     'grove',
     'curation',
   ];
-  var KIND = { stage: 'Stage neighborhood', around: 'Hangout neighborhood', camp: 'Camping neighborhood' },
-    GROUPS = [
-      ['stage', 'Stage'],
-      ['around', 'Hangout'],
-      ['camp', 'Camping'],
-    ]; /* HERO is only the fallback: the hero cycles data.homeHero (Round 3.5, Zale Nov 11 23:30) */
+  var KIND = { stage: 'Stage neighborhood', around: 'Hangout neighborhood', camp: 'Camping neighborhood' }; /* HERO is only the fallback: the hero cycles data.homeHero (Round 3.5, Zale Nov 11 23:30) */
   var HERO_MS = 5000; /* each hero photo holds 5 s (the 5174 pace), with a slow settle from 104% (home2.css). No motion with reduced motion: the first frame stays. */
-  var SIMPLE = !/[?&]fullhome=1\b/.test(
-    location.search
-  ); /* Zale Nov 15: the simpler Home (the neighborhood section is one photo and one button; the poster stays). The fuller version with the map and the emblem row stays at ?fullhome=1 */
+  /* Zale Nov 15: the simpler Home (the neighborhood section is one photo and one button). The fuller version with the map and the emblem row (?fullhome=1) was archived Dec 10: tools/archive/home_full_dec10/ */
   var WALL = /[?&]wall=1\b/.test(location.search); /* Zale, Nov 15: the current, stronger press line closes Home */
 
   /* ---------- helpers ---------- */
@@ -646,108 +639,53 @@ window.pkClimbRank = function (C, dd) {
       h +=
         '<section class="h2-s h2-s2" aria-labelledby="pk-cl-h"><div class="h2-s2in"><div class="h2-ba" data-h2="ba" aria-hidden="true"><span class="h2-ba-a" data-h2="baa"></span><span class="h2-ba-t"><i data-h2="baf"></i></span><span class="h2-ba-b">Re-ordered by today</span></div><div class="pk-cl-mount"></div></div></section>';
     }
-    var hPoster = SIMPLE ? '' : h;
     h =
       ''; /* Zale Nov 15: the poster now lives on the 2027 Lineup page; Home is hero, discoveries, neighborhoods, tickets */
     /* 3 PLACE (Round 3.5 hybrid, neighborhood panel Nov 11): the emblems are the picker; the photo says what the place is (kind, name, its title in gold)
        and cycles its preview set; a still farm map shows where it is (tints by kind, the picked outline in gold with its emblem). Photo or map opens Places. */
-    if (SIMPLE) {
-      /* Zale Nov 15: neighborhoods browse like Who's up next: one big card with the neighbors peeking, arrows on desktop, swipe on phone; the card opens its page; Explore all opens the map */
-      ROT = ids.filter(function (i) {
-        return d.hoods[i].k !== 'camp';
-      });
-      ROT0 = ROT.slice();
-      ALLH = ids.slice();
+    /* Zale Nov 15: neighborhoods browse like Who's up next: one big card with the neighbors peeking, arrows on desktop, swipe on phone; the card opens its page; Explore all opens the map */
+    ROT = ids.filter(function (i) {
+      return d.hoods[i].k !== 'camp';
+    });
+    ROT0 = ROT.slice();
+    ALLH = ids.slice();
 
-      ALLH = ids.slice();
-      ROT0 = xpAll(ids).filter(function (k) {
-        return d.hoods[k].k !== 'camp';
-      });
-      ROT = ROT0.slice();
-      XPF = 'Architecture';
-      h +=
-        '<div class="h2-bt h2-bt-s3"><p class="h2-btn" aria-hidden="true">2</p><h2 class="h2-bth" id="h2-h3">Summer camp for your soul</h2></div><section class="h2-s h2-s3 h2-xcs" aria-labelledby="h2-h3">' +
-        '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' +
-        esc(XINTRO[0]) +
-        '</p><p class="h2-xday">' +
-        esc(XINTRO[1]) +
-        '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' +
-        '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the map</button></div></div>' +
-        '<div class="h2-xchips" data-h2="xrow" role="group" aria-label="Experiences">' +
-        XPO.map(function (t) {
-          return (
-            '<button type="button" class="h2-xb" data-h2="xpsel" data-xp="' +
-            t +
-            '" aria-pressed="false">' +
-            xpIc(t) +
-            '<span>' +
-            esc(XPLAB(t)) +
-            '</span></button>'
-          );
-        }).join('') +
-        '</div>' +
-        '<p class="h2-xcl" data-h2="xcl"></p>' +
-        '<div class="h2-xcw"><div class="h2-xcr" data-h2="xcards" role="list" aria-label="Experiences at Pickathon"></div>' +
-        '<button type="button" class="h2-arw h2-xca2 h2-xcpv" data-h2="xcprev" aria-label="Previous">' +
-        CHEV +
-        '</button><button type="button" class="h2-arw h2-xca2 h2-xcnx" data-h2="xcnext" aria-label="Next">' +
-        CHEV +
-        '</button></div>' +
-        '<div class="h2-xcd2" data-h2="xcdots" aria-hidden="true"></div>' +
-        '<p class="h2-xcm"><button type="button" class="h2-xcmb" data-h2="allhoods">Find it on the map <span aria-hidden="true">\u2192</span></button><button type="button" class="h2-xcmb" data-h2="xpbuild">Build with us <span aria-hidden="true">\u2192</span></button></p></section>';
-    } else {
-      h +=
-        '<section class="h2-s h2-s3" aria-labelledby="h2-h3"><div class="h2-s3head"><h2 class="h2-d h2-sec pkp-head" id="h2-h3">Summer camp for your soul</h2><p class="h2-sub h2-s3sub">' +
-        'Forest stages, a barn, an orchard. Every turn leads somewhere new.' +
-        (SIMPLE ? '' : ' Pick one and step inside.') +
-        '</p></div>' +
-        '<div class="h2-hmv"><button type="button" class="h2-hood" data-h2="hood"><img class="h2-hp is-on" alt="" decoding="async"><img class="h2-hp" alt="" decoding="async" aria-hidden="true">' +
-        '<span class="h2-hood-o"><span class="h2-hood-k" data-h2="hk"></span><span class="h2-d h2-hood-n pkp-head" data-h2="hn"></span><span class="h2-hood-tag" data-h2="htag"></span></span>' +
-        '<span class="h2-hood-go" aria-hidden="true"><span>Explore</span>' +
-        CHEV +
-        '</span></button>' +
-        (SIMPLE ? '' : '<button type="button" class="h2-hmap" data-h2="hmap">' + mapSVG(d) + '</button>') +
-        '</div>' +
-        /* Zale Nov 12 07:39: the twenty emblems as ONE swipe row, grouped Stage, Gathering, Camping, a small kind label where each group starts */
-        (SIMPLE
-          ? ''
-          : '<div class="h2-strip" role="group" aria-label="Pick a neighborhood">' +
-            GROUPS.map(function (g) {
-              var L = ids.filter(function (i) {
-                return d.hoods[i].k === g[0];
-              });
-              return (
-                '<div class="h2-sg" data-g="' +
-                g[0] +
-                '"><p class="h2-sg-k" aria-hidden="true"><i class="h2-dot"></i>' +
-                g[1] +
-                '</p><div class="h2-sg-r">' +
-                L.map(function (i) {
-                  var H = d.hoods[i];
-                  return (
-                    '<button type="button" class="h2-em" data-h="' +
-                    i +
-                    '" aria-pressed="false" aria-label="' +
-                    esc(H.n) +
-                    ', ' +
-                    KIND[H.k] +
-                    '" title="' +
-                    esc(H.n) +
-                    '"><img src="farmmap/ic/c_' +
-                    i +
-                    '.webp?v=1" alt="" width="48" height="48" loading="lazy" onerror="this.onerror=null;this.src=\'' +
-                    esc(H.icw || 'ic2/' + i + '.png') +
-                    '\'"></button>'
-                  );
-                }).join('') +
-                '</div></div>'
-              );
-            }).join('') +
-            '</div>') +
-        (SIMPLE
-          ? '<div class="pk-cl-btns h2-nbt"><button type="button" class="pk-bkb pri pk-cl-ex" data-h2="hgo"></button><button type="button" class="pk-cl-an pk-cl-anb" data-h2="hnext">↻ Another neighborhood</button></div></section>' /* Zale Nov 15: the poster's two-button pattern: Explore <this place> opens its page, Another neighborhood swaps the photo; the big map lives on the Places tab */
-          : '<div class="h2-row h2-s3row"><button type="button" class="h2-pill" data-h2="allhoods">Explore all neighborhoods</button></div></section>');
-    }
+    ALLH = ids.slice();
+    ROT0 = xpAll(ids).filter(function (k) {
+      return d.hoods[k].k !== 'camp';
+    });
+    ROT = ROT0.slice();
+    XPF = 'Architecture';
+    h +=
+      '<div class="h2-bt h2-bt-s3"><p class="h2-btn" aria-hidden="true">2</p><h2 class="h2-bth" id="h2-h3">Summer camp for your soul</h2></div><section class="h2-s h2-s3 h2-xcs" aria-labelledby="h2-h3">' +
+      '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' +
+      esc(XINTRO[0]) +
+      '</p><p class="h2-xday">' +
+      esc(XINTRO[1]) +
+      '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' +
+      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the map</button></div></div>' +
+      '<div class="h2-xchips" data-h2="xrow" role="group" aria-label="Experiences">' +
+      XPO.map(function (t) {
+        return (
+          '<button type="button" class="h2-xb" data-h2="xpsel" data-xp="' +
+          t +
+          '" aria-pressed="false">' +
+          xpIc(t) +
+          '<span>' +
+          esc(XPLAB(t)) +
+          '</span></button>'
+        );
+      }).join('') +
+      '</div>' +
+      '<p class="h2-xcl" data-h2="xcl"></p>' +
+      '<div class="h2-xcw"><div class="h2-xcr" data-h2="xcards" role="list" aria-label="Experiences at Pickathon"></div>' +
+      '<button type="button" class="h2-arw h2-xca2 h2-xcpv" data-h2="xcprev" aria-label="Previous">' +
+      CHEV +
+      '</button><button type="button" class="h2-arw h2-xca2 h2-xcnx" data-h2="xcnext" aria-label="Next">' +
+      CHEV +
+      '</button></div>' +
+      '<div class="h2-xcd2" data-h2="xcdots" aria-hidden="true"></div>' +
+      '<p class="h2-xcm"><button type="button" class="h2-xcmb" data-h2="allhoods">Find it on the map <span aria-hidden="true">\u2192</span></button><button type="button" class="h2-xcmb" data-h2="xpbuild">Build with us <span aria-hidden="true">\u2192</span></button></p></section>';
     var hPlace = h;
     h = '';
     /* 4 PRESS (Zale Nov 19 00:17): one big quote at a time, slowly rotating, after Summer camp */
@@ -839,7 +777,7 @@ window.pkClimbRank = function (C, dd) {
       '<div class="pk-cl-btns h2-two"><button type="button" class="pk-bkb pri pk-cl-ex" data-h2="alldisc">The 2027 lineup</button></div>' +
       '<p class="h2-pastw"><button type="button" class="h2-pastl" data-h2="pastlu">Every past lineup, then and now \u2192</button></p></section>'; /* Zale, Nov 24 15:15: one link for fans who came before (user_testing-5); opens the Lineup page with its year picker */
     return (
-      hP + hBand + hPoster + hPlace + hPress + h
+      hP + hBand + hPlace + hPress + h
     ); /* Zale, Nov 12 night: the poster is the proof and follows the stories; neighborhoods lead into the ticket line. Current architecture, not a hard rule (see home_poster_frame_nov12.md) */
   }
   /* the hero's sale line and its one button (5174 wording). Before the round: "Holiday Sale opens Nov 19, 10 am PT" + Alert me when it opens (the
@@ -1135,49 +1073,6 @@ window.pkClimbRank = function (C, dd) {
     wildcamp: [736.5, 520.6],
     willowcamp: [1639.5, 3590.1],
   }; /* Zale Nov 14: each neighborhood's printed badge center on the 2026 map (artwork/map/badges_2026.csv) */
-  function mapSVG(d) {
-    if (!HH) return '';
-    var W = HH.size[0],
-      H = HH.size[1];
-    return (
-      '<svg class="h2-msvg" viewBox="0 0 ' +
-      W +
-      ' ' +
-      H +
-      '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="farmmap/home-map.webp?v=3" x="0" y="0" width="' +
-      W +
-      '" height="' +
-      H +
-      '"/>' +
-      '<g class="h2-mt">' +
-      Object.keys(HH.shapes)
-        .map(function (k) {
-          var o = d.hoods[k];
-          return o ? '<path class="k-' + esc(o.k) + '" data-h="' + k + '" d="' + HH.shapes[k] + '"/>' : '';
-        })
-        .join('') +
-      '</g>' +
-      '<path class="h2-mhalo" d=""/><path class="h2-msel" d=""/>' +
-      '<g class="h2-mics">' +
-      Object.keys(HB)
-        .map(function (k) {
-          var p = HB[k];
-          return d.hoods[k]
-            ? '<image class="h2-mic" data-h="' +
-                k +
-                '" href="farmmap/ic/c_' +
-                k +
-                '.webp?v=1" x="' +
-                (p[0] - 50) +
-                '" y="' +
-                (p[1] - 50) +
-                '" width="100" height="100"/>'
-            : '';
-        })
-        .join('') +
-      '</g></svg>'
-    );
-  }
   /* Zale Nov 14: a pick glides the map in on that neighborhood (about 2x), lights its outline and enlarges its icon; one smooth move, no pinch or pan on Home */
   var mvT = 0;
   function mapPick(k) {
@@ -1248,35 +1143,6 @@ window.pkClimbRank = function (C, dd) {
     requestAnimationFrame(step);
   }
   /* which neighborhood is under a tap on the Home map: an icon first, then the area (its outline), then the nearest icon within reach */
-  function mapHit(e) {
-    var sv = root && $('.h2-msvg', root);
-    if (!sv || !HH || !sv.getScreenCTM) return null;
-    var pt = sv.createSVGPoint();
-    pt.x = e.clientX;
-    pt.y = e.clientY;
-    var q = pt.matrixTransform(sv.getScreenCTM().inverse()),
-      best = null,
-      bd = 1e9;
-    Object.keys(HB).forEach(function (k) {
-      if (!D.hoods[k]) return;
-      var dx = HB[k][0] - q.x,
-        dy = HB[k][1] - q.y,
-        dd = Math.sqrt(dx * dx + dy * dy);
-      if (dd < bd) {
-        bd = dd;
-        best = k;
-      }
-    });
-    if (bd <= 55) return best;
-    var ps = $$('.h2-mt path', sv),
-      i;
-    for (i = 0; i < ps.length; i++) {
-      try {
-        if (ps[i].isPointInFill(q)) return ps[i].getAttribute('data-h');
-      } catch (x) {}
-    }
-    return bd <= 160 ? best : null;
-  }
   /* the photo: the photo director's preview set for the place (lead first), cycling every 4 s while the section is on screen; still with reduced motion */
   var hpI = 0,
     hpT = null;
@@ -4539,16 +4405,6 @@ window.pkClimbRank = function (C, dd) {
     });
     A.go('lineup', { keepArch: true });
   }
-  function hoodOrder() {
-    var ids = hoodIds(D);
-    return LEAD.filter(function (k) {
-      return ids.indexOf(k) >= 0;
-    }).concat(
-      ids.filter(function (k) {
-        return LEAD.indexOf(k) < 0;
-      })
-    );
-  }
 
   /* ---------- 4. Everyone who broke out here: the same Discoveries as the archive (one per artist, first Discovery year, pkRankCmp).
      Six photos lead (local photos only; the act opening Before they were big steps aside so the two screens never show the same picture),
@@ -4829,7 +4685,7 @@ window.pkClimbRank = function (C, dd) {
     }
     if (ckh) scr -= ckh;
     root.classList.toggle('h2-ck', !!ckh);
-    root.classList.toggle('h2-simple', SIMPLE); /* the cookie strip (first visit): each screen ends above it */
+    root.classList.add('h2-simple'); /* the cookie strip (first visit): each screen ends above it */
     var v = Math.round(scr) + 'px|' + tl + 'px|' + ckh;
     if (root._v !== v || !root.style.getPropertyValue('--scr')) {
       /* the renderer resets the island's own attributes on every render */ root._v = v;
@@ -5022,7 +4878,7 @@ window.pkClimbRank = function (C, dd) {
         if (kn[k] !== undefined) el[k] = kn[k];
       });
       el.classList.add('pkh2');
-      el.classList.toggle('h2-simple', SIMPLE);
+      el.classList.add('h2-simple');
       if (kn.classList.contains('h2-ck')) el.classList.add('h2-ck');
       for (var si = 0; si < kn.style.length; si++) {
         var sp = kn.style[si];
@@ -5043,7 +4899,7 @@ window.pkClimbRank = function (C, dd) {
       root = el;
       built = key0;
       el.classList.add('pkh2');
-      el.classList.toggle('h2-simple', SIMPLE);
+      el.classList.add('h2-simple');
       el.innerHTML = skeleton(D);
       /* the live Home is drawn: a tap held on the instant first screen (0004-first-taps.js) goes through now */
       if (window.__pkFirstLive)
@@ -5066,30 +4922,11 @@ window.pkClimbRank = function (C, dd) {
       guard(el);
       el._cta = '';
       lazyTk(el); /* step 3 hosts the Tickets day picker (#tk2), mounted when it comes near */
-      if (SIMPLE) {
-        var xp0 = '__mix';
-        XPF = '';
-        xpPick(xp0);
-        if (!root._hcT) root._hcT = setInterval(hcTick, 4000);
-        if (!root._pqT) root._pqT = setTimeout(pqTick, 7000);
-      } else
-        hood(
-          cur && D.hoods[cur]
-            ? cur
-            : SIMPLE && ROT.length
-              ? (function () {
-                  var last = '';
-                  try {
-                    last = localStorage.getItem('pk-h0') || '';
-                  } catch (e) {}
-                  var k0 = ROT[(ROT.indexOf(last) + 1) % ROT.length];
-                  try {
-                    localStorage.setItem('pk-h0', k0);
-                  } catch (e) {}
-                  return k0;
-                })()
-              : hoodOrder()[0]
-        );
+      var xp0 = '__mix';
+      XPF = '';
+      xpPick(xp0);
+      if (!root._hcT) root._hcT = setInterval(hcTick, 4000);
+      if (!root._pqT) root._pqT = setTimeout(pqTick, 7000);
       BL = null;
       WL = null;
       root._bd = D;
@@ -5161,16 +4998,6 @@ window.pkClimbRank = function (C, dd) {
         return;
       }
     }
-    if (b.classList.contains('h2-em')) {
-      var hk = b.getAttribute('data-h');
-      if (hk === cur && Date.now() - (root._pickAt || 0) > 400) {
-        go('hood', { h: cur });
-        return;
-      }
-      hood(hk);
-      root._pickAt = Date.now();
-      return;
-    } /* Zale Nov 14: the first tap picks (map glides in), a second tap on the same one opens it */
     var a = b.getAttribute('data-h2');
     if (a === 'cnext') {
       cardStep(1);
@@ -5292,18 +5119,6 @@ window.pkClimbRank = function (C, dd) {
       }
       return;
     } /* Zale Nov 12: the photo opens that neighborhood's own page (#/hood/<key>) */
-    if (a === 'hmap') {
-      /* Zale Nov 15: a tap on the map picks the neighborhood under the finger, like its emblem (photo and name change); the photo opens the page. A keyboard press opens the page. */
-      if (!e.clientX && !e.clientY) {
-        if (cur) go('hood', { h: cur });
-        return;
-      }
-      var mk = mapHit(e);
-      if (!mk) return;
-      if (mk !== cur) hood(mk);
-      root._pickAt = Date.now();
-      return;
-    }
     if (a === 'allhoods') {
       /* Zale Nov 22 00:38: from Summer camp, the map opens on the chosen experience (Design Neighborhoods reads window.__pkMapXP, design_home-34) */ window.__pkMapXP =
         b.closest && b.closest('.h2-s3c') && XPF ? XPF : '';

@@ -85,16 +85,6 @@
   color: var(--cream-dim);
 }
 
-#root .pk-tl2 .pk-tl2-x {
-  display: none;
-}
-
-@media (min-width:430px) {
-  #root .pk-tl2 .pk-tl2-x {
-    display: inline;
-  }
-}
-
 #root .pk-tl2 .pk-tl2-go {
   margin-left: auto;
   color: var(--gold);
@@ -112,11 +102,6 @@
   flex: none;
 }
 
-#root .pk-tl2:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: -3px;
-}
-
 /* ---------- the Tickets button, desktop: an outline pill at the right of the header ---------- */
 
 .pk-tb2w {
@@ -124,10 +109,6 @@
   flex: none;
   margin-left: 8px;
   transition: opacity .2s linear;
-}
-
-.pk-tb2w[data-off] {
-  display: none;
 }
 
 .pk-tb2w.is-tucked {
@@ -155,11 +136,6 @@
 
 #root .pk-tb2:hover {
   border-color: var(--cream);
-}
-
-#root .pk-tb2:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
 }
 
 /* ---------- Home ---------- */
@@ -213,10 +189,6 @@
   height: auto;
 }
 
-.pkh2 a {
-  color: inherit;
-}
-
 .pkh2 button {
   font: inherit;
   color: inherit;
@@ -263,16 +235,6 @@
   min-height: 0 !important;
 }
 
-#pkh2#pkh2 .h2-sec {
-  font-size: var(--d-sec) !important;
-}
-
-.pkh2 :focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
 /* pills: one family. outline = goes somewhere; cream = the loop; gold = the one money or reminder action; watch = small gold pill with the play glyph */
 
 #pkh2 .h2-pill {
@@ -301,25 +263,6 @@
 
 #pkh2 .h2-pill:active {
   background: rgba(242,237,227,.14);
-}
-
-#pkh2 .h2-gold {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-  font-weight: 750;
-}
-
-#pkh2 .h2-gold:hover,
-#pkh2 .h2-gold:active {
-  background: var(--gold-deep);
-  border-color: var(--gold-deep);
-}
-
-#pkh2 .h2-big {
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  font-size: 1.0625rem;
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -353,80 +296,6 @@
   padding-top: calc(var(--tl) + 12px);
 }
 
-/* the ticket line floats over the top of these */
-
-.pkh2 .h2-sub {
-  font-size: var(--t-md);
-  color: var(--cream-dim);
-  line-height: 1.35;
-}
-
-.pkh2 .h2-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-/* 1 PROMISE */
-
-@media (max-width:379px) {
-  #pkh2#pkh2 .h2-sec {
-    font-size: 1.5rem !important;
-  }
-}
-
-/* 3 PLACE */
-
-#pkh2 .h2-em {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  position: relative;
-  flex: none;
-}
-
-#pkh2 .h2-em::after {
-  content: "";
-  position: absolute;
-  inset: -4px -1px;
-}
-
-#pkh2 .h2-em img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  opacity: .8;
-  transition: opacity .2s linear;
-}
-
-#pkh2 .h2-em:hover img {
-  opacity: 1;
-}
-
-#pkh2 .h2-em[aria-pressed=true] {
-  box-shadow: 0 0 0 2px var(--cream);
-}
-
-#pkh2 .h2-em[aria-pressed=true] img {
-  opacity: 1;
-}
-
-.pkh2 .h2-s3sub {
-  font-size: var(--t-sm);
-  margin-top: 4px;
-}
-
-/* 4 ACT */
-
-.pkh2 .h2-s4 {
-  gap: 14px;
-}
-
 /* Nov 15 review: one slim press line under the hero; the same quote is no longer repeated at the end of Home */
 
 /* Zale Nov 16: generous, readable card text. Phone 18px body, desktop 22px; names and emblems large and the same size in both sections */
@@ -456,20 +325,9 @@
   text-shadow: none !important;
 }
 
-#root#root#root #pkh2 .h2-s5 .h2-sub,
-#root#root#root #pkh2 .h2-s3c .h2-sub {
-  font-size: 20px !important;
-  line-height: 1.35 !important;
-}
-
 #root#root#root #pkh2 .h2-cc-bl,
 #root#root#root #pkh2 .h2-hct-g {
   font-size: 19px !important;
-  line-height: 1.3 !important;
-}
-
-#root#root#root #pkh2 .h2-cc-c {
-  font-size: 16px !important;
   line-height: 1.3 !important;
 }
 
@@ -507,16 +365,7 @@
   margin-left: auto;
 }
 
-/* Zale Nov 16: no line under the neighborhood title; the card carries the programming types from the latest lineup instead */
-
-#root#root#root #pkh2 .h2-s3c .h2-sub {
-  display: none !important;
-}
-
 @media (min-width:1200px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo {
-    padding-top: 6px !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3 {
     padding-bottom: 10px !important;
   }
@@ -537,19 +386,9 @@
 }
 
 @media (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo {
-    padding-top: 2px !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3 {
     padding-bottom: 6px !important;
   }
-}
-
-/* Zale Nov 16: a text-size floor for Home. Sub lines under section titles match the card body (desktop 24, tablet 21, phone 20); every label, button and small line is at least 14 on phone, 15 on tablet, 16 on desktop. Sitewide later; Home first. */
-
-#root#root#root#root #pkh2 .h2-sub {
-  font-size: 20px !important;
-  line-height: 1.35 !important;
 }
 
 #root#root#root#root #pkh2 .h2-cc-cls,
@@ -568,9 +407,6 @@
 }
 
 @media (min-width:600px) {
-  #root#root#root#root #pkh2 .h2-sub {
-    font-size: 21px !important;
-  }
   #root#root#root#root #pkh2 .h2-cc-cls,
   #root#root#root#root #pkh2 .h2-cc-gen,
   #root#root#root#root #pkh2 .h2-pill,
@@ -588,9 +424,6 @@
 }
 
 @media (min-width:1200px) {
-  #root#root#root#root #pkh2 .h2-sub {
-    font-size: 24px !important;
-  }
   #root#root#root#root #pkh2 .h2-cc-cls,
   #root#root#root#root #pkh2 .h2-cc-gen,
   #root#root#root#root #pkh2 .h2-pill,
@@ -648,38 +481,6 @@
   }
 }
 
-#root#root#root#root #pkh2 .h2-sub.h2-sub {
-  font-size: 20px !important;
-}
-
-@media (min-width:600px) {
-  #root#root#root#root #pkh2 .h2-sub.h2-sub {
-    font-size: 21px !important;
-  }
-}
-
-@media (min-width:1200px) {
-  #root#root#root#root #pkh2 .h2-sub.h2-sub {
-    font-size: 24px !important;
-  }
-}
-
-#pkh2#pkh2 .h2-ccw .h2-hct-pr {
-  display: block;
-  margin-top: 8px;
-  font: 800 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--cream);
-}
-
-@media (min-width:1200px) {
-  #pkh2#pkh2 .h2-ccw .h2-hct-pr {
-    font-size: 17px;
-    margin-top: 10px;
-  }
-}
-
 @media (min-width:1200px) {
   #pkh2 .h2-ccw .h2-cc-cls,
   #pkh2 .h2-ccw .h2-cc-gen {
@@ -696,11 +497,6 @@
   font-size: 13px !important;
 }
 
-#pkh2#pkh2 .h2-cc-ph img.h2-hct-em {
-  width: 48px !important;
-  height: 48px !important;
-}
-
 @media (min-width:600px) {
   #root#root#root #pkh2 .h2-ccw .h2-cc-n {
     font-size: 40px !important;
@@ -709,17 +505,9 @@
   #root#root#root #pkh2 .h2-hct-g {
     font-size: 20px !important;
   }
-  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em {
-    width: 60px !important;
-    height: 60px !important;
-  }
 }
 
 @media (min-width:1200px) {
-  #root#root#root #pkh2 .h2-s5 .h2-sub,
-  #root#root#root #pkh2 .h2-s3c .h2-sub {
-    font-size: 20px !important;
-  }
   #root#root#root #pkh2 .h2-ccw .h2-cc-n {
     font-size: 56px !important;
   }
@@ -731,16 +519,6 @@
   #root#root#root #pkh2 .h2-hct-g {
     font-size: 24px !important;
     line-height: 1.3 !important;
-  }
-  #root#root#root #pkh2 .h2-cc-c {
-    font-size: 20px !important;
-  }
-  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em {
-    width: 84px !important;
-    height: 84px !important;
-  }
-  #pkh2#pkh2 .h2-hct-nm {
-    gap: 16px;
   }
   #pkh2#pkh2 .h2-s5 .h2-cc-t,
   #pkh2#pkh2 .h2-hc .h2-cc-t {
@@ -793,9 +571,6 @@
 }
 
 @media (max-width:1199px) {
-  #root#root #pkh2 .h2-hc .h2-hct-go {
-    display: none !important;
-  }
   #pkh2#pkh2 .h2-s5 .h2-cc-t,
   #pkh2#pkh2 .h2-hc .h2-cc-t {
     padding-bottom: 16px;
@@ -820,12 +595,6 @@
   #pkh2#pkh2 .h2-ccw .h2-hct-g {
     max-width: calc(100% - 340px);
   }
-  #root#root#root #pkh2#pkh2 .h2-s3c .h2-s3sub {
-    max-width: none !important;
-    width: auto !important;
-    font-size: 24px !important;
-    line-height: 1.35 !important;
-  }
   #pkh2#pkh2 .h2-s5>.h2-s5head>div:first-child,
   #pkh2#pkh2 .h2-s3c>.h2-s5head>div:first-child {
     flex: 1 1 auto;
@@ -845,26 +614,6 @@
   #pkh2#pkh2 .h2-ccw .h2-hct-g {
     font-size: 1.125rem;
     line-height: 1.4;
-  }
-  #pkh2#pkh2 .h2-ccw .h2-cc-c {
-    font-size: 1rem;
-  }
-  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em {
-    width: 64px;
-    height: 64px;
-  }
-}
-
-/* the poster's pair (desktop: top right; phone: under it) and its in-poster Explore button on phone */
-
-@media (max-width:599px) {
-  #root#root#root #pkh2 .h2-s2 .pk-cl-btns>* {
-    font-size: 12px !important;
-    letter-spacing: .04em !important;
-    padding: 0 8px !important;
-    white-space: normal !important;
-    line-height: 1.15 !important;
-    text-align: center;
   }
 }
 
@@ -939,22 +688,6 @@
   #root#root#root #pkh2 .h2-cc-nav .h2-ib {
     display: none !important;
   }
-  #root#root#root #pkh2 .h2-hct-nx {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-left: auto;
-    flex: none;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #F2CF62;
-  }
-  #root#root#root #pkh2 .h2-hct-nx svg {
-    width: 13px;
-    height: 13px;
-    fill: currentColor;
-  }
 }
 
 @media (min-width:1200px) {
@@ -983,9 +716,6 @@
   #root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid) {
     opacity: .5 !important;
   }
-  #root#root#root #pkh2 .h2-hc .h2-hct-go {
-    display: none !important;
-  }
   #root#root#root #pkh2 .h2-ccw .h2-cc-bl,
   #root#root#root #pkh2 .h2-ccw .h2-cc-c,
   #root#root#root #pkh2 .h2-ccw .h2-cc-n,
@@ -995,22 +725,6 @@
   }
   #root#root#root #pkh2 .h2-ccw .h2-cc-t {
     padding-right: 20px !important;
-  }
-  #root#root#root #pkh2 .h2-hct-nx {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 4px;
-    margin-left: auto;
-    flex: none;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #F2CF62;
-  }
-  #root#root#root #pkh2 .h2-hct-nx svg {
-    width: 13px;
-    height: 13px;
-    fill: currentColor;
   }
   #root#root#root #pkh2 .h2-arw {
     display: grid !important;
@@ -1028,177 +742,12 @@
   #root#root#root #pkh2 .h2-arl svg {
     transform: scaleX(-1);
   }
-  /* neighborhoods: carousel on the left, What happens here tiles on the right */
-  #root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: flex;
-    gap: 40px;
-    align-items: stretch;
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    flex: 1 1 auto !important;
-    min-width: 0;
-    overflow-x: auto !important;
-    touch-action: pan-x pan-y !important;
-    scroll-snap-type: x mandatory !important;
-    gap: 20px !important;
-    margin: 0 !important;
-    padding: 0 calc(50% - 190px) !important;
-    scroll-padding: 0 calc(50% - 190px) !important;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-    mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc((100% - 400px) / 2 - 250px);
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc(400px + (100% - 400px) / 2 - 250px);
-  }
-  /* Nov 18 22:45: Summer camp for the soul: words, then the experience's description, then Where (only the places that have it) */
-  #root#root#root #pkh2 .h2-xp {
-    display: flex;
-    flex: 0 0 440px;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-  }
-  #root#root#root #pkh2 .h2-xp-h {
-    margin: 0;
-    font: 800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #root#root#root #pkh2 .h2-xp-ch {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 18px;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    font-family: "Pickathon 2014","Work Sans",sans-serif !important;
-    font-size: 30px !important;
-    font-weight: 400 !important;
-    line-height: 1 !important;
-    border: 0 !important;
-    background: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    height: auto !important;
-    min-height: 44px;
-    letter-spacing: .01em !important;
-    text-transform: uppercase !important;
-    cursor: pointer;
-    transition: color .2s,opacity .2s;
-    opacity: .55;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on) {
-    color: var(--cream) !important;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on):hover {
-    color: #F2CF62 !important;
-    opacity: 1;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
-    color: #D6B54A !important;
-    opacity: 1;
-    text-shadow: 0 0 22px rgba(214,181,74,.35);
-  }
-  #root#root#root #pkh2 .h2-xp-d {
-    margin: 4px 0 0;
-    font: 500 21px/1.4 "Bricolage Grotesque",system-ui,sans-serif;
-    color: var(--cream);
-    min-height: 3.6em;
-  }
-  #root#root#root #pkh2 .h2-xp-w {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-  }
-  #root#root#root #pkh2 .h2-xp-wl {
-    width: 100%;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #root#root#root #pkh2 .h2-xp-e {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--cream);
-    cursor: pointer;
-  }
-  #root#root#root #pkh2 .h2-xp-e img {
-    width: 36px;
-    height: 36px;
-  }
-  #root#root#root #pkh2 .h2-xp-e span {
-    font: 600 16px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
-  }
-  #root#root#root #pkh2 .h2-xp-e:hover span {
-    color: #F2CF62;
-  }
-}
-
-#root#root#root #pkh2 .h2-xp-c {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 8px;
 }
 
 #root#root#root #pkh2 .h2-xp-ic {
   width: 22px;
   height: 22px;
   flex: none;
-}
-
-/* Nov 18 23:20: Where row = one-color place icons, the center card's place glows */
-
-#root#root#root #pkh2 .h2-xp-e img {
-  opacity: .6;
-  transition: opacity .2s,filter .2s;
-}
-
-#root#root#root #pkh2 .h2-xp-e span {
-  opacity: .75;
-  transition: opacity .2s,color .2s;
-}
-
-#root#root#root #pkh2 .h2-xp-e.on img {
-  opacity: 1;
-  filter: drop-shadow(0 0 7px rgba(242,207,98,.55));
-}
-
-#root#root#root #pkh2 .h2-xp-e.on span {
-  opacity: 1;
-  color: #F2CF62;
-}
-
-#root#root#root #pkh2 .h2-hct-b {
-  font-size: 19px !important;
-  line-height: 1.35 !important;
-  color: var(--cream) !important;
-  font-weight: 500 !important;
-}
-
-@media (min-width:1200px) {
-  #root#root#root #pkh2 .h2-hct-b {
-    font-size: 20px !important;
-  }
-}
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
-  font: inherit !important;
-  letter-spacing: inherit !important;
-  text-transform: inherit !important;
-  color: inherit !important;
 }
 
 @media (min-width:1200px) {
@@ -1209,103 +758,10 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   }
 }
 
-@media (max-width:1199px) {
-  #root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: flex;
-    flex-direction: column;
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-  #root#root#root #pkh2 .h2-xp {
-    order: -1;
-    display: block;
-    margin: 0 calc(-1 * var(--gutter,16px)) 12px;
-  }
-  #root#root#root #pkh2 .h2-xp-ch {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  #root#root#root #pkh2 .h2-xp-ch::-webkit-scrollbar {
-    display: none;
-  }
-  #root#root#root #pkh2 .h2-xp-h,
-  #root#root#root #pkh2 .h2-xp-w {
-    display: none !important;
-  }
-  #root#root#root #pkh2 .h2-xp-d {
-    margin: 10px var(--gutter,16px) 0;
-    font: 500 16px/1.35 "Bricolage Grotesque",system-ui,sans-serif;
-    color: var(--cream);
-    white-space: normal;
-  }
-  #root#root#root #pkh2 .h2-xp-ch {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-    padding: 0 var(--gutter,16px);
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    flex: none;
-    min-height: 44px;
-    padding: 0 14px !important;
-    border: 1px solid rgba(242,237,227,.35) !important;
-    border-radius: 6px !important;
-    background: transparent !important;
-    color: var(--cream) !important;
-    font: 700 16px/1 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
-    background: #D6B54A !important;
-    border-color: #D6B54A !important;
-    color: #1d1a16 !important;
-  }
-}
-
-@media (min-width:1200px) and (max-height:860px) {
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    font-size: 26px !important;
-    min-height: 40px;
-  }
-  #root#root#root #pkh2 .h2-xp-d {
-    font-size: 18px;
-    min-height: 0;
-  }
-  #root#root#root #pkh2 .h2-xp {
-    gap: 12px;
-    justify-content: flex-start;
-    padding-top: 4px;
-  }
-}
-
 @media (min-width:1200px) {
   #root#root#root#root #pkh2 .h2-ccw .h2-cc-n {
     font-size: 36px !important;
     line-height: 1.02 !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 440px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50% - 220px) !important;
-    scroll-padding: 0 calc(50% - 220px) !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc((100% - 400px) / 2 - 280px);
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc(400px + (100% - 400px) / 2 - 280px);
-  }
-  #root#root#root#root #pkh2 .h2-ccw .h2-hct-nm {
-    gap: 12px !important;
-  }
-  #root#root#root#root #pkh2 .h2-ccw .h2-cc-ph img.h2-hct-em {
-    width: 56px !important;
-    height: 56px !important;
   }
   #root#root#root#root #pkh2 .h2-cc-nav .h2-s5top {
     border-color: #D6B54A !important;
@@ -1317,15 +773,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
 #pkh2 .h2-two {
   flex: none;
   margin: 0;
-}
-
-#root#root#root #pkh2 .h2-two .pk-cl-an {
-  border: 2px solid rgba(242,237,227,.6) !important;
-  background: transparent !important;
-  color: var(--cream) !important;
-  border-radius: 6px !important;
-  min-height: 50px !important;
-  margin: 0 !important;
 }
 
 #root#root#root #pkh2 .h2-two .pk-cl-ex {
@@ -1377,87 +824,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   #root#root #pkh2 .h2-cc-nav .h2-s5top.h2-anb:hover {
     border-color: var(--cream) !important;
   }
-  #root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top.h2-anb {
-    border-color: rgba(242,237,227,.6) !important;
-    background: transparent !important;
-    color: var(--cream) !important;
-  }
-}
-
-/* neighborhood cards (Zale Nov 15): the emblem beside the name, and an Explore button inside the photo, the place's equivalent of the video's play button */
-
-.pkh2 .h2-hct-nm {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-#pkh2#pkh2 .h2-cc-ph img.h2-hct-em {
-  position: static;
-  inset: auto;
-  width: 44px;
-  height: 44px;
-  max-width: none;
-  flex: none;
-  border-radius: 50%;
-  object-fit: contain;
-  opacity: 1;
-}
-
-#root #pkh2 .h2-hc .h2-hct-go {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 2px solid #D6B54A;
-  border-radius: 6px;
-  background: rgba(20,16,18,.72);
-  color: #F2CF62;
-  box-shadow: 0 2px 12px rgba(0,0,0,.45);
-  font: 800 12px/1 "Bricolage Grotesque",system-ui,sans-serif;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  top: auto;
-  right: 14px;
-  bottom: 16px;
-  width: auto;
-  height: auto;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-
-#pkh2 .h2-hc .h2-cc-t {
-  padding-right: 118px;
-}
-
-/* the name and title stay clear of Explore in the lower right */
-
-#pkh2 .h2-hc .h2-hct-go svg {
-  width: 13px;
-  height: 13px;
-  fill: currentColor;
-}
-
-#pkh2 .h2-hc .h2-hct-gn {
-  display: none;
-}
-
-@media (min-width:1200px) {
-  #pkh2 .h2-hc .h2-hct-gs {
-    display: none;
-  }
-  #pkh2 .h2-hc .h2-cc-t {
-    padding-right: 330px;
-  }
-}
-
-@media (max-width:1199px) {
-  #pkh2#pkh2 .h2-hc .h2-cc-t {
-    padding-right: 16px;
-  }
 }
 
 /* phone and tablet: Explore <name> sits under the name and title, never over them */
@@ -1466,34 +832,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
 #pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-ring {
   opacity: 0;
   transition: opacity .25s;
-}
-
-/* only the card in front shows its button */
-
-#pkh2 .h2-hc .h2-cc-ph:hover .h2-hct-go {
-  background: rgba(214,181,74,.3);
-  color: #fff;
-}
-
-@media (min-width:1200px) {
-  #root #pkh2 .h2-hc .h2-hct-go {
-    top: auto;
-    right: 24px;
-    bottom: 22px;
-    min-height: 50px;
-    padding: 0 20px;
-    font-size: 14px;
-  }
-  #pkh2 .h2-hc .h2-hct-gn {
-    display: inline;
-  }
-  #pkh2 .h2-hc .h2-cc-t {
-    padding-right: 300px;
-  }
-  #pkh2#pkh2 .h2-cc-ph img.h2-hct-em {
-    width: 56px;
-    height: 56px;
-  }
 }
 
 /* Nov 15 (Zale): the card in front is as big as the screen allows; the neighbors sit slightly back (smaller, dimmer) and only peek */
@@ -1572,88 +910,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   display: none;
 }
 
-.pkh2 .h2-hci {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity .9s ease;
-}
-
-.pkh2 .h2-hci.is-on {
-  opacity: 1;
-}
-
-.pkh2 .h2-hct {
-  pointer-events: none;
-}
-
-.pkh2 .h2-hct-g {
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.2;
-}
-
-.pkh2 .h2-hct-go {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 800;
-  font-size: .875rem;
-  color: var(--cream);
-}
-
-.pkh2 .h2-hct-go svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-}
-
-.pkh2 .h2-hc .h2-cc-k {
-  color: var(--cream-dim);
-}
-
-#pkh2.h2-simple .h2-s3c {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-@media (max-width:1199px) {
-  .pkh2 .h2-s3c .h2-s5head {
-    order: 0;
-  }
-  .pkh2 .h2-s3c .h2-ccw {
-    order: 1;
-  }
-  #pkh2 .h2-hc .h2-cc-t {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-}
-
-/* the poster section is only as tall as the poster and its buttons, on every size: no dead band under it */
-
-#pkh2#pkh2 .h2-s.h2-s2 {
-  height: auto !important;
-  min-height: 0 !important;
-}
-
-@media (min-width:600px) {
-  #pkh2#pkh2 .h2-s.h2-s2 {
-    padding-bottom: 28px;
-  }
-}
-
 @media (min-width:1200px) {
   #pkh2#pkh2 .h2-ccw {
     width: 100% !important;
@@ -1707,41 +963,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   #pkh2 .h2-arr {
     right: -70px;
   }
-  /* outside the cards, never on a photo or video */
-  .pkh2 .h2-s3c {
-    height: var(--scr);
-    padding-top: 28px;
-    padding-bottom: 28px;
-  }
-  #pkh2#pkh2 .h2-s3c>.h2-s5head,
-  #pkh2#pkh2 .h2-s3c>.h2-ccw {
-    align-self: center;
-    grid-column: auto;
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    min-height: 50px !important;
-    padding: 0 1.5rem !important;
-    margin: 0 !important;
-    border: 2px solid #D6B54A !important;
-    border-radius: 6px !important;
-    background: rgba(214,181,74,.18) !important;
-    color: #F2CF62 !important;
-    font: 800 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: .06em !important;
-    text-transform: uppercase;
-  }
-  #pkh2 .h2-s3c .h2-cc-nav {
-    display: flex;
-  }
-  #pkh2#pkh2 .h2-hct-go {
-    right: 24px;
-    bottom: 22px;
-    font-size: .9375rem;
-  }
   #pkh2#pkh2 .h2-ccw .h2-cc-ph img.h2-cc-up {
     object-position: 50% 24% !important;
   }
@@ -1752,77 +973,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   flex: 1 1 0;
   height: auto !important;
   min-height: 180px;
-}
-
-#pkh2#pkh2#pkh2.h2-simple .h2-s3 .h2-hood {
-  flex: 1 1 100% !important;
-  grid-column: 1/-1 !important;
-}
-
-#pkh2.h2-simple .h2-s3 .h2-nbt {
-  margin: 0;
-  flex: none;
-}
-
-@media (max-width:599px) {
-  #root#root#root #pkh2.h2-simple .h2-nbt>* {
-    font-size: 12px !important;
-    letter-spacing: .04em !important;
-    padding: 0 8px !important;
-    white-space: normal !important;
-    line-height: 1.15 !important;
-    text-align: center;
-  }
-}
-
-/* the long label takes two lines on a phone and never clips */
-
-#root#root#root #pkh2.h2-simple .h2-nbt .pk-cl-an {
-  border: 2px solid rgba(242,237,227,.6) !important;
-  background: transparent !important;
-  color: var(--cream) !important;
-  border-radius: 6px !important;
-  min-height: 50px !important;
-  margin: 0 !important;
-}
-
-/* same look as the poster's Another year */
-
-#root#root#root #pkh2.h2-simple .h2-nbt .pk-cl-ex {
-  min-height: 50px !important;
-}
-
-@media (min-width:1200px) {
-  #pkh2#pkh2.h2-simple .h2-s3 .h2-nbt {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: end;
-    justify-self: end;
-    width: 560px;
-    max-width: none;
-  }
-  #root#root#root #pkh2.h2-simple .h2-nbt>* {
-    font-size: 14px !important;
-    letter-spacing: .06em !important;
-    padding: 0 12px !important;
-  }
-  #pkh2#pkh2.h2-simple .h2-s3 .h2-s3head {
-    grid-column: 1/3;
-  }
-}
-
-@media (max-width:599px) {
-  #pkh2#pkh2 .h2-s3 .h2-hood {
-    flex: 1 1 0 !important;
-    min-width: 0;
-  }
-  /* the photo gives way so the whole map box stays on screen (it ran 25 px off the right edge) */
-  #pkh2#pkh2 .h2-s.h2-s2 {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-bottom: 20px;
-  }
-  /* no dead band under the poster's buttons */
 }
 
 /* phone and tablet: the desktop wrappers flatten, children follow the mockup's order */
@@ -1846,16 +996,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   .pkh2 .h2-s.h2-s4 {
     padding-top: calc(var(--tl) + 24px);
   }
-  #pkh2#pkh2 .h2-sec {
-    font-size: 2.25rem !important;
-  }
-  #pkh2 .h2-em {
-    width: 44px;
-    height: 44px;
-  }
-  .pkh2 .h2-s4 {
-    justify-content: flex-start;
-  }
 }
 
 /* desktop */
@@ -1869,86 +1009,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
     display: grid;
     gap: 0 64px;
     align-items: center;
-  }
-  #pkh2#pkh2 .h2-sec {
-    font-size: 2.5rem !important;
-  }
-  #pkh2 .h2-em {
-    width: 40px;
-    height: 40px;
-  }
-  .pkh2 .h2-s4 {
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-  }
-}
-
-/* the Remind me sheet (drawn with the Tickets kit's sheet, so it sits inside .tk2) */
-
-.tk2 .pkh2-rm p {
-  font-size: 1rem;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.tk2 .pkh2-rmn {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  justify-content: space-between;
-}
-
-.tk2 .pkh2-rmn p {
-  font-size: .875rem;
-  color: var(--cream-dim);
-}
-
-/* the site's own blanket rules that reach inside #pkh2 (found by measuring): pressed buttons turn gold and get 44px boxes; "section h2 + p" sets the lead size */
-
-#root#root#root#root #pkh2 .h2-em {
-  min-height: 0 !important;
-  min-width: 0 !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: none !important;
-  color: inherit !important;
-  padding: 0 !important;
-}
-
-#root#root#root#root #pkh2 .h2-em[aria-pressed=true] {
-  background: none !important;
-  box-shadow: 0 0 0 2px var(--cream) !important;
-}
-
-#root#root #pkh2 .h2-sub {
-  font-size: var(--t-md) !important;
-  line-height: 1.35 !important;
-  color: var(--cream-dim) !important;
-}
-
-#root#root #pkh2 .h2-s3sub {
-  font-size: var(--t-sm) !important;
-}
-
-@media (min-width:600px) {
-  #root#root #pkh2 .h2-s3sub {
-    font-size: var(--t-lg) !important;
-  }
-}
-
-/* tablet: children of the flattened wrappers get the same held column as direct children; screen 4's photo runs edge to edge */
-
-@media (min-width:600px) and (max-width:1199px) {
-  .pkh2 .h2-s3head,
-  .pkh2 .h2-s3 .h2-row {
-    width: 100%;
-    max-width: 640px;
   }
 }
 
@@ -1970,31 +1030,11 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   padding-top: calc(var(--tl) + 12px);
 }
 
-/* neighborhoods: the emblems are the picker, 44px targets, the chosen one with a quiet static glow */
-
-#pkh2 .h2-em {
-  width: 44px;
-  height: 44px;
-}
-
-#root#root#root#root #pkh2 .h2-em[aria-pressed=true] {
-  box-shadow: 0 0 0 2px var(--cream),0 0 16px 5px rgba(242,207,98,.85) !important;
-  transform: scale(1.1);
-}
-
-#pkh2 .h2-em[aria-pressed=true] img {
-  filter: drop-shadow(0 0 10px rgba(242,207,98,.95)) drop-shadow(0 0 3px #fff);
-}
-
 /* Zale Nov 15: the picked emblem glows gold, same as the picked icon on the map */
 
 @media (max-width:599px) {
   .pkh2 .h2-s.h2-s5 {
     gap: 8px;
-  }
-  /* nine stage emblems: five and four, not eight and an orphan */
-  #pkh2 .h2-em::after {
-    inset: 0;
   }
 }
 
@@ -2027,10 +1067,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
     grid-row: 2;
     display: grid;
     gap: 14px;
-  }
-  #pkh2 .h2-em {
-    width: 44px;
-    height: 44px;
   }
 }
 
@@ -2077,157 +1113,9 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   overflow: hidden;
 }
 
-.pkh2 .h2-s6sub {
-  margin-top: 4px;
-}
-
-.pkh2 .h2-faces {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 4px;
-  flex: none;
-}
-
-.pkh2 .h2-face {
-  position: relative;
-  display: block;
-  aspect-ratio: 1/1;
-  overflow: hidden;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: #1c191a;
-  cursor: pointer;
-  text-align: left;
-  color: #fff;
-}
-
-.pkh2 .h2-face img {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: 50% 30%;
-  transition: transform .4s ease;
-}
-
-.pkh2 .h2-face:hover img {
-  transform: scale(1.03);
-}
-
-.pkh2 .h2-face-t {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 22px 7px 7px;
-  display: grid;
-  gap: 3px;
-  background: linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.9) 55%);
-}
-
-#pkh2#pkh2 .h2-face-n {
-  font-size: .8125rem !important;
-  line-height: 1.05 !important;
-  color: #fff;
-}
-
-.pkh2 .h2-face-y {
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .04em;
-  line-height: 1;
-}
-
-.pkh2 .h2-wall {
-  flex: 1 1 0;
-  min-height: 0;
-  overflow: hidden;
-  text-align: center;
-  line-height: 1.28;
-  text-wrap: balance;
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 44px),transparent);
-  mask-image: linear-gradient(#000 calc(100% - 44px),transparent);
-}
-
-.pkh2 .h2-wn {
-  display: inline-block;
-  margin: 0 .32em;
-  white-space: nowrap;
-  font-family: var(--display);
-  text-transform: uppercase;
-  letter-spacing: .02em;
-  color: var(--cream);
-}
-
-.pkh2 .h2-wn i {
-  font: 800 .62em/1 var(--text);
-  font-style: normal;
-  letter-spacing: .02em;
-  vertical-align: .55em;
-  margin-left: .22em;
-}
-
-.pkh2 .h2-wn.w1 {
-  font-size: 1rem;
-}
-
-.pkh2 .h2-wn.w2 {
-  font-size: .8125rem;
-}
-
-.pkh2 .h2-wn.w3 {
-  font-size: .75rem;
-  color: var(--cream-dim);
-}
-
-.pkh2 .h2-wn.w3 i {
-  font-size: .7em;
-}
-
-.pkh2 .h2-s6row {
-  flex: none;
-}
-
-.pkh2 .h2-s6cta {
-  display: contents;
-}
-
-@media (min-width:600px) {
-  .pkh2 .h2-faces {
-    grid-template-columns: repeat(6,minmax(0,1fr));
-    gap: 5px;
-  }
-  .pkh2 .h2-wn.w1 {
-    font-size: 1.125rem;
-  }
-  .pkh2 .h2-wn.w2 {
-    font-size: .9375rem;
-  }
-  .pkh2 .h2-wn.w3 {
-    font-size: .8125rem;
-  }
-}
-
 @media (min-width:600px) and (max-width:1199px) {
   .pkh2 .h2-s.h2-s6 {
     justify-content: flex-start;
-  }
-  .pkh2 .h2-s6head,
-  .pkh2 .h2-faces,
-  .pkh2 .h2-wall,
-  .pkh2 .h2-s6row {
-    width: 100%;
-    max-width: 640px;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape) {
-  .pkh2 .h2-s6head,
-  .pkh2 .h2-faces,
-  .pkh2 .h2-wall,
-  .pkh2 .h2-s6row {
-    max-width: 900px;
   }
 }
 
@@ -2237,33 +1125,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
     padding-top: 32px;
     padding-bottom: 32px;
     gap: 16px;
-  }
-  .pkh2 .h2-s6head {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .pkh2 .h2-faces {
-    gap: 8px;
-  }
-  #pkh2#pkh2 .h2-face-n {
-    font-size: 1.0625rem !important;
-  }
-  .pkh2 .h2-face-y {
-    font-size: .8125rem;
-  }
-  .pkh2 .h2-face-t {
-    padding: 30px 10px 10px;
-  }
-  .pkh2 .h2-wn.w1 {
-    font-size: 1.375rem;
-  }
-  .pkh2 .h2-wn.w2 {
-    font-size: 1.0625rem;
-  }
-  .pkh2 .h2-wn.w3 {
-    font-size: .875rem;
   }
 }
 
@@ -2287,48 +1148,9 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   background: rgba(242,237,227,.06);
 }
 
-#root #pkh2 .h2-pill.h2-gold {
-  background: rgba(214,181,74,.22);
-  border-color: var(--gold-deep);
-  color: var(--cream);
-}
-
-#root #pkh2 .h2-pill.h2-gold:hover {
-  background: rgba(214,181,74,.34);
-  border-color: var(--gold);
-}
-
-#root #pkh2 .h2-pill.h2-big {
-  min-height: 48px;
-  font-size: .8125rem;
-  padding: 0 1.5rem;
-}
-
-#pkh2 .h2-row>.h2-pill,
-#pkh2 .h2-s6cta>.h2-pill {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 0 .625rem;
-}
-
-@media (min-width:600px) {
-  #pkh2 .h2-row>.h2-pill,
-  #pkh2 .h2-s6cta>.h2-pill {
-    flex: 0 1 236px;
-  }
-}
-
-#pkh2 .h2-s3 .h2-row>.h2-pill {
-  flex: 0 1 auto;
-  padding: 0 1.25rem;
-}
-
 @media (min-width:1200px) {
   .pkh2 .h2-s.h2-s6 {
     align-items: stretch;
-  }
-  .pkh2 .h2-s6row {
-    flex-wrap: nowrap;
   }
 }
 
@@ -2341,219 +1163,11 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   gap: 8px;
 }
 
-.pkh2 .h2-hmv {
-  display: flex;
-  gap: 6px;
-  height: var(--h2-hp,clamp(150px,30svh,300px));
-  min-height: 0;
-  flex: none;
-}
-
-.pkh2 .h2-hood {
-  position: relative;
-  display: block;
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: #1c191a;
-  overflow: hidden;
-  cursor: pointer;
-  text-align: left;
-  color: var(--cream);
-}
-
-.pkh2 .h2-hood .h2-hp {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
-}
-
-.pkh2 .h2-hood .h2-hp.is-on {
-  opacity: 1;
-}
-
-.pkh2 .h2-hood::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 62%;
-  background: linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.86));
-  pointer-events: none;
-}
-
-.pkh2 .h2-hood-o {
-  position: absolute;
-  z-index: 2;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
-  display: grid;
-  gap: 2px;
-}
-
-.pkh2 .h2-hood-k {
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--cream-dim);
-  line-height: 1.2;
-}
-
-#pkh2#pkh2 .h2-hood-n {
-  font-size: 1.375rem !important;
-  line-height: 1.02 !important;
-  color: var(--cream);
-}
-
-.pkh2 .h2-hood-tag {
-  font-size: .9375rem;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1.2;
-}
-
-.pkh2 .h2-hood-go {
-  position: absolute;
-  z-index: 2;
-  top: 8px;
-  right: 8px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  border: 1.5px solid rgba(242,237,227,.6);
-  background: rgba(20,16,18,.45);
-  color: var(--cream);
-}
-
-.pkh2 .h2-hood-go span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
-.pkh2 .h2-hood-go svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-
-.pkh2 .h2-hmap {
-  position: relative;
-  flex: 0 0 clamp(80px,27%,150px);
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: #1c191a;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.pkh2 .h2-msvg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-#pkh2#pkh2 .h2-mt path {
-  fill: none !important;
-  stroke: none !important;
-}
-
-@media (max-width:599px) {
-  #pkh2#pkh2 .h2-s3 .h2-hmap {
-    flex: 0 0 44% !important;
-    min-width: 0;
-  }
-}
-
-/* Zale Nov 14: a wider map on phones so the pick reads (was 27%, max 150 px) */
-
-/* the simplified map shows each zone's own color; the old kind tints are off (Zale, Nov 14) */
-
-.pkh2 .h2-mic.on {
-  filter: drop-shadow(0 0 14px rgba(242,207,98,.95)) drop-shadow(0 0 4px #fff);
-}
-
-.pkh2 .h2-mt path {
-  fill-opacity: .4;
-  stroke: none;
-}
-
-.pkh2 .h2-mt .k-stage {
-  fill: #F2CF62;
-}
-
-.pkh2 .h2-mt .k-around {
-  fill: #F0896B;
-}
-
-.pkh2 .h2-mt .k-camp {
-  fill: #7FB6E6;
-}
-
-.pkh2 .h2-msel {
-  fill: rgba(242,207,98,.32);
-  stroke: #F2CF62;
-  stroke-linejoin: round;
-}
-
-.pkh2 .h2-mhalo {
-  fill: none;
-  stroke: rgba(242,207,98,.38);
-  stroke-linejoin: round;
-}
-
-.pkh2 .h2-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 7px;
-  vertical-align: .08em;
-  background: #F2CF62;
-}
-
-.pkh2 .h2-s3row {
-  flex: none;
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .pkh2 .h2-hood .h2-hp {
-    transition: none;
-  }
-}
-
-@media (max-width:599px) and (max-height:720px) {
-  .pkh2 .h2-s3sub {
-    display: none;
-  }
-}
-
 /* the panel's fit rule: short phones drop the intro line */
 
 @media (min-width:600px) and (max-width:1199px) {
   .pkh2 .h2-s.h2-s3 {
     justify-content: flex-start;
-  }
-  .pkh2 .h2-hmv {
-    height: var(--h2-hp,clamp(220px,32svh,380px));
-  }
-  #pkh2#pkh2 .h2-hood-n {
-    font-size: 1.75rem !important;
   }
 }
 
@@ -2574,67 +1188,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
     max-width: none;
     width: auto;
   }
-  .pkh2 .h2-s3head {
-    grid-column: 1/-1;
-    grid-row: 1;
-    display: flex;
-    align-items: baseline;
-    gap: 8px 24px;
-    flex-wrap: wrap;
-  }
-  .pkh2 .h2-hmv {
-    display: contents;
-  }
-  .pkh2 .h2-hood {
-    grid-column: 1;
-    grid-row: 2/4;
-    height: auto;
-  }
-  .pkh2 .h2-hmap {
-    grid-column: 2;
-    grid-row: 2/4;
-    height: auto;
-  }
-  .pkh2 .h2-s3row {
-    grid-column: 3;
-    grid-row: 3;
-    align-self: end;
-  }
-  .pkh2 .h2-hood-o {
-    left: 22px;
-    right: 22px;
-    bottom: 20px;
-    gap: 4px;
-  }
-  #pkh2#pkh2 .h2-hood-n {
-    font-size: 2rem !important;
-  }
-  .pkh2 .h2-hood-tag {
-    font-size: 1.125rem;
-  }
-  .pkh2 .h2-hood-k {
-    font-size: .8125rem;
-  }
-  .pkh2 .h2-hood-go {
-    top: auto;
-    bottom: 20px;
-    right: 22px;
-    width: auto;
-    height: auto;
-    border: 0;
-    background: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 800;
-    font-size: .9375rem;
-  }
-  .pkh2 .h2-hood-go span {
-    position: static;
-    width: auto;
-    height: auto;
-    clip: auto;
-  }
 }
 
 @media (min-width:1000px) and (max-width:1199px) and (orientation:landscape) {
@@ -2643,9 +1196,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
     padding-right: 32px;
     gap: 14px 18px;
   }
-  #pkh2#pkh2 .h2-hood-n {
-    font-size: 1.625rem !important;
-  }
 }
 
 /* small phones (under 380 wide): the hero photo gives up height first, and the dates never break mid-range */
@@ -2653,29 +1203,8 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
 /* phone: the hybrid needs the room for its photo and map; the heading sets on two lines and the picker packs tighter */
 
 @media (max-width:599px) {
-  #pkh2#pkh2 .h2-s3 .h2-sec {
-    font-size: 1.625rem !important;
-  }
   .pkh2 .h2-s.h2-s3 {
     gap: 8px;
-  }
-}
-
-@media (max-width:599px) and (max-height:760px) {
-  .pkh2 .h2-s3sub {
-    display: none;
-  }
-}
-
-@media (max-width:379px) {
-  #pkh2#pkh2 .h2-s3 .h2-sec {
-    font-size: 1.375rem !important;
-  }
-}
-
-@media (max-width:379px) {
-  .pkh2 .h2-s4 {
-    gap: 10px;
   }
 }
 
@@ -2735,265 +1264,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   }
 }
 
-/* while the cookie strip shows, the hero photo gives way so the ticket button stays clear */
-
-/* the wall's quiet second beat (Zale 23:34): a text link to a past poster re-ordered by today (the 2019 year page's poster climb) */
-
-#pkh2 .h2-s6lnk {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  margin: 2px 0 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  font: 700 .875rem/1.2 var(--text);
-  text-decoration: underline;
-  text-decoration-color: rgba(242,207,98,.7);
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-#pkh2 .h2-s6lnk:hover {
-  text-decoration-color: var(--gold);
-}
-
-#root#root#root #pkh2 .h2-s6lnk {
-  min-height: 32px !important;
-  width: auto !important;
-}
-
-@media (min-width:1200px) {
-  #pkh2 .h2-s6lnk {
-    margin: 0 0 0 auto;
-    font-size: .9375rem;
-  }
-}
-
-/* the tablet held sideways (1024x768): the act screen takes the desktop layout (photo behind, words left, ticket stub right) so it fits */
-
-@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape) {
-  #pkh2 .h2-s.h2-s4 {
-    padding: calc(var(--tl) + 16px) 0 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-  }
-}
-
-/* 4 PROOF, the poster climb back on Home (Zale 23:38). pk-climb draws into .pk-cl-mount; Home places it and adds the before/after strip (.h2-ba). */
-
-.pkh2 .h2-s.h2-s2 {
-  padding-top: calc(var(--tl) + 10px);
-  padding-bottom: 12px;
-}
-
-.pkh2 .h2-s2 .pk-cl-mount {
-  width: 100%;
-}
-
-.pkh2 .h2-s2in {
-  position: relative;
-  width: 100%;
-}
-
-/* the line under the time bar repeats the strip: kept for screen readers only */
-
-#root#root #pkh2 .h2-s2 .pk-cl-tl {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  clip: rect(0 0 0 0) !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* buttons.md: Another year = secondary (cream outline, 6px corners); Replay = the small icon-and-word kind */
-
-#root#root #pkh2 .h2-s2 .pk-cl-an {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px !important;
-  padding: 0 1.25rem !important;
-  border-radius: 6px !important;
-  border: 1.5px solid rgba(242,237,227,.6) !important;
-  background: transparent !important;
-  color: var(--cream) !important;
-  font: 800 .8125rem/1 var(--text) !important;
-  letter-spacing: .08em !important;
-  text-transform: uppercase !important;
-  box-shadow: none;
-  cursor: pointer;
-}
-
-/* BEFORE / AFTER strip: two labeled states in that year's paper and ink, the line between fills as the names move */
-
-.pkh2 .h2-ba {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  font: 800 .75rem/1.15 var(--text);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.pkh2 .h2-ba-a,
-.pkh2 .h2-ba-b {
-  flex: none;
-  padding: 7px 9px;
-  border-radius: 3px;
-  opacity: .45;
-  transition: opacity .35s linear,box-shadow .35s linear;
-}
-
-.pkh2 .h2-ba-a {
-  background: var(--ba-p,#F0EEEA);
-  color: var(--ba-i,#2B2628);
-}
-
-.pkh2 .h2-ba-b {
-  background: var(--ba-i,#454661);
-  color: var(--ba-p,#F0EEEA);
-  box-shadow: inset 0 0 0 1.5px var(--ba-p,#F0EEEA);
-}
-
-.pkh2 .h2-ba.is-a .h2-ba-a,
-.pkh2 .h2-ba.is-b .h2-ba-b {
-  opacity: 1;
-}
-
-.pkh2 .h2-ba.is-b .h2-ba-b {
-  box-shadow: inset 0 0 0 1.5px var(--ba-p,#F0EEEA),0 0 0 3px rgba(242,207,98,.55);
-}
-
-.pkh2 .h2-ba-t {
-  position: relative;
-  flex: 1;
-  height: 2px;
-  background: rgba(242,237,227,.22);
-}
-
-.pkh2 .h2-ba-t i {
-  position: absolute;
-  left: 0;
-  top: -1px;
-  height: 4px;
-  width: 0;
-  background: var(--gold);
-  border-radius: 2px;
-}
-
-.pkh2 .h2-ba-t::after {
-  content: "";
-  position: absolute;
-  right: -1px;
-  top: -4px;
-  border: 5px solid transparent;
-  border-left: 7px solid rgba(242,237,227,.5);
-  border-right: 0;
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .pkh2 .h2-ba {
-    display: none;
-  }
-}
-
-/* pk-climb shows the two orders side by side instead */
-
-#pkh2#pkh2 .h2-ba {
-  display: none !important;
-}
-
-/* Zale, Nov 12: the poster is a still top 10 while its motion is on hold, so there is no then/now strip. Remove this line when the motion goes live. */
-
-@media (max-width:379px) {
-  .pkh2 .h2-ba {
-    font-size: .6875rem;
-    letter-spacing: .05em;
-  }
-  .pkh2 .h2-ba-a,
-  .pkh2 .h2-ba-b {
-    padding: 6px 7px;
-  }
-}
-
-@media (min-width:600px) and (max-width:1199px) {
-  .pkh2 .h2-s.h2-s2 {
-    padding-top: calc(var(--tl) + 20px);
-    justify-content: flex-start;
-  }
-  .pkh2 .h2-s2>.h2-s2in {
-    max-width: none;
-  }
-  .pkh2 .h2-ba {
-    max-width: 640px;
-    margin: 0 auto 12px;
-    font-size: .8125rem;
-  }
-}
-
-@media (max-width:1199px) {
-  #pkh2 .h2-s2 .pk-cl-pw {
-    transform-origin: top center !important;
-    transform: scale(var(--h2-ps,1)) !important;
-    margin-bottom: var(--h2-pmb,0px) !important;
-  }
-}
-
-@media (max-width:599px) {
-  #root#root #pkh2 .h2-s2 .pk-cl-an {
-    width: auto !important;
-    padding: 0 .875rem !important;
-  }
-}
-
-/* desktop and the sideways tablet: heading, Another year, time bar and Replay on the left; the strip and the poster on the right */
-
-@media (min-width:1200px),(min-width:1000px) and (orientation:landscape) {
-  .pkh2 .h2-s.h2-s2 {
-    display: block;
-    padding: calc(var(--tl) + 24px) max(24px,calc((100vw - 1160px)/2)) 20px;
-  }
-  .pkh2 .h2-s2in {
-    max-width: 1160px;
-    margin: 0 auto;
-  }
-  #pkh2 .h2-s2 .pk-cl-mount {
-    display: grid !important;
-    grid-template-columns: minmax(0,4fr) minmax(0,6fr);
-    grid-template-rows: 1fr auto auto auto 1fr;
-    column-gap: 48px;
-    max-width: 1160px;
-    margin: 0 auto;
-    min-height: calc(var(--scr) - var(--tl) - 44px - 46px);
-  }
-  #pkh2#pkh2 .h2-s2 .pk-cl-an {
-    margin-top: 18px;
-  }
-  #pkh2#pkh2 .h2-s2 .pk-cl-pw {
-    grid-column: 2;
-    grid-row: 1/-1;
-    justify-self: start;
-    align-self: start;
-    transform-origin: top left !important;
-    transform: scale(var(--h2-ps,1)) !important;
-    margin: 0 0 var(--h2-pmb,0px) var(--h2-pml,0px) !important;
-  }
-  #pkh2 .h2-s2 .pk-cl-mount>.pk-sr {
-    position: absolute;
-  }
-  .pkh2 .h2-ba {
-    margin: 0 0 14px calc((100% - 48px) * .4 + 48px);
-    font-size: .8125rem;
-  }
-}
-
 /* Gate 1 fix 8 (D6): Home keeps its look but matches specs/buttons.md sizes: 50px phone/tablet, 56px desktop, 2px borders.
    (The Tour oval and the header LISTEN keep their own sizes; LISTEN is a 44px compact float.) */
 
@@ -3003,63 +1273,11 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   border-width: 2px;
 }
 
-#root#root#root #pkh2 .h2-s2 .pk-cl-an {
-  min-height: 50px !important;
-  border-width: 2px !important;
-}
-
 @media (min-width:1025px) {
   #root #pkh2 .h2-pill:not(.h2-watch),
   #root #pkh2 .h2-pill.h2-big {
     min-height: 56px;
   }
-  #root#root#root #pkh2 .h2-s2 .pk-cl-an {
-    min-height: 56px !important;
-  }
-}
-
-/* Gate 1 fix 11 (D10): phone hybrid. Photo and map side by side 62/38 with an 8px gap, 220px tall (the fit can still shrink it); the map shows the
-   whole farm with the pick lit (static glow, no pulse). The nine stage emblems sit five over four. */
-
-@media (max-width:599px) {
-  .pkh2 .h2-hmv {
-    gap: 8px;
-    height: var(--h2-hp,220px);
-  }
-  .pkh2 .h2-hood {
-    flex: 0 0 calc((100% - 8px) * .62);
-  }
-  .pkh2 .h2-hmap {
-    flex: 1 1 0;
-    min-width: 0;
-    background: #1c191a;
-  }
-  .pkh2 .h2-mhalo {
-    stroke: rgba(242,207,98,.5);
-  }
-}
-
-/* Gate 1 fix 12 (D11): the poster screen. Desktop: the left column starts at the top with the poster (heading, time bar, then the rest), 32px in.
-   Sideways tablet (1024x768 draws the phone poster in two columns): heading and subtitle, then the scrubber with REPLAY, then ANOTHER YEAR, all on the left. */
-
-@media (min-width:1200px),(min-width:1000px) and (orientation:landscape) {
-  #pkh2 .h2-s2 .pk-cl-mount {
-    grid-template-rows: auto auto auto 1fr !important;
-    align-items: start;
-  }
-}
-
-/* Gate 1 (user panel P1): on sale day the buy buttons use the strong gold primary of Checkout (solid #F2CF62, ink text); Remind me keeps the quiet tint */
-
-#root #pkh2 .h2-pill.h2-gold.h2-sale {
-  background: #F2CF62;
-  border-color: #F2CF62;
-  color: #2B2628;
-}
-
-#root #pkh2 .h2-pill.h2-gold.h2-sale:hover {
-  background: #D6B54A;
-  border-color: #D6B54A;
 }
 
 #root .pk-tl2.is-sale .pk-tl2-go {
@@ -3310,164 +1528,12 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
     gap: 10px;
     padding-bottom: 14px;
   }
-  .pkh2 .h2-s3 .h2-hmv {
-    flex: 1 1 0;
-    height: auto !important;
-    min-height: 150px;
-    gap: 8px;
-  }
-  .pkh2 .h2-s3 .h2-hood {
-    flex: 0 0 calc((100% - 8px) * .62);
-    height: 100%;
-  }
-  .pkh2 .h2-s3 .h2-hmap {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 100%;
-  }
-}
-
-.pkh2 .h2-strip {
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  flex: none;
-  overflow-x: auto;
-  overflow-y: hidden;
-  margin: 0 calc(-1 * var(--gutter));
-  padding: 0 var(--gutter) 2px;
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 var(--gutter);
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent);
-  mask-image: linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent);
-}
-
-.pkh2 .h2-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.pkh2 .h2-strip::after {
-  content: "";
-  flex: 0 0 1px;
-}
-
-.pkh2 .h2-sg {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  scroll-snap-align: start;
-}
-
-#pkh2#pkh2 .h2-sg-k {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: .75rem;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--mute);
-  padding-left: 2px;
-}
-
-#pkh2#pkh2 .h2-sg.is-on .h2-sg-k {
-  color: var(--cream);
-}
-
-.pkh2 .h2-sg .h2-dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #F2CF62;
-}
-
-.pkh2 .h2-sg[data-g=around] .h2-dot {
-  background: #F0896B;
-}
-
-.pkh2 .h2-sg[data-g=camp] .h2-dot {
-  background: #7FB6E6;
-}
-
-.pkh2 .h2-sg-r {
-  display: flex;
-  gap: 6px;
-  padding: 4px 2px;
-}
-
-#pkh2 .h2-strip .h2-em {
-  width: 48px;
-  height: 48px;
-}
-
-#pkh2 .h2-strip .h2-em::after {
-  inset: 0;
-}
-
-#pkh2 .h2-strip .h2-em img {
-  width: 48px;
-  height: 48px;
 }
 
 @media (min-width:1200px) {
   .pkh2 .h2-s.h2-s3 {
     grid-template-columns: minmax(0,7fr) minmax(0,3fr) auto;
     grid-template-rows: auto minmax(0,1fr) auto;
-  }
-  .pkh2 .h2-hood {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .pkh2 .h2-hmap {
-    grid-column: 2/4;
-    grid-row: 2;
-  }
-  .pkh2 .h2-strip::after {
-    display: none;
-  }
-  .pkh2 .h2-strip {
-    grid-column: 1/-1;
-    grid-row: 3;
-    align-self: end;
-    justify-content: space-between;
-    margin: 0;
-    padding: 0 0 2px;
-    gap: 16px;
-    overflow: visible;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .pkh2 .h2-s3head {
-    grid-column: 1/3;
-  }
-  .pkh2 .h2-s3row {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: end;
-    justify-content: flex-end;
-  }
-  #pkh2 .h2-strip .h2-em,
-  #pkh2 .h2-strip .h2-em img {
-    width: 48px;
-    height: 48px;
-  }
-}
-
-@media (min-width:600px) and (max-width:1199px) {
-  .pkh2 .h2-strip {
-    width: 100%;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 0 2px;
-    scroll-padding: 0;
-    -webkit-mask-image: linear-gradient(90deg,#000 calc(100% - 28px),transparent);
-    mask-image: linear-gradient(90deg,#000 calc(100% - 28px),transparent);
   }
 }
 
@@ -3664,19 +1730,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   font-size: 1.75rem !important;
   line-height: 1.02 !important;
   color: var(--cream);
-}
-
-.pkh2 .h2-cc-c {
-  font-size: .8125rem;
-  line-height: 1.3;
-  color: var(--cream-dim);
-  font-weight: 600;
-}
-
-.pkh2 .h2-cc-t:focus-visible,
-.pkh2 .h2-cc-ph:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: -3px;
 }
 
 /* Zale, Nov 13: the subline stays on short phones (it carries the 'they were small' idea now that the cards have no blurb) */
@@ -4030,29 +2083,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   #root#root#root#root #pkh2 .h2-s5 .h2-arr {
     right: calc((100% - 100vw) / 2 + 28px) !important;
   }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: 6px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc(440px + 46px) !important;
-  }
-}
-
-/* Zale Nov 19 11:52: Summer camp hero = section title, then one photo with the pull-in line and the experience row */
-
-#root#root#root #pkh2 .h2-s3h {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px;
-  height: var(--scr,100svh);
-  min-height: 600px;
-  padding-top: 28px !important;
-  padding-bottom: 20px !important;
-}
-
-#root#root#root #pkh2 .h2-s3h>.h2-s5head {
-  flex: none;
-  width: 100%;
 }
 
 /* the experience row: our standard 6px button, gold outline off, gold fill on */
@@ -4078,416 +2108,15 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c span {
   }
 }
 
-/* Zale Nov 22 15:48: tablets: the photo row sits inside the same margins as the buttons, the neighbors fade out at both edges, and the row loops both ways. A neighborhood on its own fills the whole frame (tablet and desktop). */
-
-@media (min-width:600px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"] {
-    margin: 0 !important;
-    gap: 14px !important;
-    padding: 0 9% !important;
-    scroll-padding: 0 9% !important;
-    -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%) !important;
-    mask-image: linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%) !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc {
-    flex: 0 0 100% !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    transform: none !important;
-    opacity: .55 !important;
-    transition: opacity .6s ease !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc.is-mid {
-    opacity: 1 !important;
-  }
-}
-
-@media (min-width:600px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"].h2-one {
-    padding: 0 !important;
-    scroll-padding: 0 !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"].h2-one>article.h2-cc {
-    opacity: 1 !important;
-  }
-}
-
-/* Zale Nov 22 14:53: photos never shrink for words: the section grows by what the camping line adds to the heading (--xfx, measured in xfxFit) */
-
-/* Zale Nov 23 13:40: desktop panel card for the chosen experience */
-
-@media (min-width:1000px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd {
-    display: flex !important;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0 0 4px;
-    padding: 16px 16px 6px;
-    border: 1px solid rgba(214,181,74,.45);
-    border-radius: 10px;
-    background: rgba(242,237,227,.06);
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 12px;
-    align-items: center;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci {
-    grid-row: 1/3;
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: rgba(214,181,74,.16);
-    color: #F2CF62;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg {
-    width: 26px;
-    height: 26px;
-    stroke-width: 1.7;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b {
-    font: 800 22px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
-    color: #F2EDE3;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i {
-    font: 800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;
-    font-style: normal;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpd {
-    color: #F2EDE3 !important;
-    font: 500 16px/1.4 "Bricolage Grotesque",system-ui,sans-serif !important;
-    min-height: 0;
-  }
-}
-
-@media (max-width:419px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-k {
-    letter-spacing: 0 !important;
-  }
-}
-
-/* Zale Nov 23: the longest eyebrow ('Architecture · Stage neighborhood') stays on one line on a 360px phone */
-
-@media (min-width:1000px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 18px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpbb {
-    align-self: auto !important;
-    width: auto !important;
-    min-height: 36px !important;
-    padding: 0 14px !important;
-    margin: 2px 0;
-  }
-}
-
-@media (min-width:1000px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd {
-    width: 100%;
-    text-align: left;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    transition: border-color .2s,background .2s;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:focus-visible {
-    border-color: #F2CF62;
-    background: rgba(242,237,227,.1);
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch {
-    grid-template-columns: auto 1fr auto !important;
-    display: grid !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca {
-    grid-row: 1/3;
-    grid-column: 3;
-    align-self: center;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid #F2CF62;
-    color: #F2CF62;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca svg {
-    width: 22px;
-    height: 22px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xca {
-    background: #F2CF62;
-    color: #14110f;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i {
-    font-size: 13px !important;
-    letter-spacing: .02em !important;
-    text-transform: none !important;
-    font-weight: 700 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd {
-    display: block;
-    padding-bottom: 12px;
-  }
-}
-
-@media (min-width:1000px) and (max-height:820px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpd,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd {
-    padding-bottom: 6px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpbb,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin>.h2-xcb .h2-xpbb {
-    min-height: 32px !important;
-    margin: 0 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin {
-    gap: 8px !important;
-  }
-}
-
-@media (min-width:1000px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i .h2-xca {
-    color: #F2CF62 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i .h2-xca svg,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i .h2-xca svg * {
-    stroke: currentColor !important;
-    color: inherit !important;
-    stroke-width: 2.6 !important;
-    width: 22px !important;
-    height: 22px !important;
-  }
-}
-
-/* Zale Nov 23: the Music cards play a clip filmed there: play ring in the middle, act and year top right, See all link under the blurb on phone/tablet */
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcs {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 150px;
-  z-index: 4;
-  pointer-events: none;
-  background: linear-gradient(180deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,.3) 60%,rgba(10,8,6,0) 100%);
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl {
-  position: absolute;
-  top: 20px;
-  left: 22px;
-  z-index: 5;
-  max-width: 80%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  text-align: left;
-  pointer-events: none;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b {
-  font: 800 27px/1.05 "Bricolage Grotesque",system-ui,sans-serif;
-  letter-spacing: .005em;
-  color: #fff;
-  text-wrap: balance;
-  text-shadow: 0 1px 14px rgba(0,0,0,.45);
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i {
-  font: 800 20px/1 "Bricolage Grotesque",system-ui,sans-serif;
-  font-style: normal;
-  letter-spacing: .06em;
-  color: #F2CF62;
-  text-shadow: 0 1px 10px rgba(0,0,0,.45);
-}
-
-/* Zale Nov 23 15:32: bigger, up in the left corner; year in gold under it */
-
-/* Zale Nov 23 15:39: desktop type is much bigger on the hood cards (artist name, year, eyebrow, place name, blurb, Explore); the photo sits lower so the face lands between the name and the play ring */
-
-@media (min-width:1200px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl {
-    top: 26px;
-    left: 30px;
-    gap: 4px;
-    max-width: 86%;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b {
-    font-size: 46px;
-    line-height: 1.02;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b.lg {
-    font-size: 35px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i {
-    font-size: 30px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcs {
-    height: 210px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hci {
-    object-position: 50% 0% !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-k {
-    font-size: 19px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-n {
-    font-size: 54px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc img.h2-hct-em {
-    width: 76px !important;
-    height: 76px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-b,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-g {
-    font-size: 27px !important;
-    line-height: 1.3 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-nx,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-go {
-    font-size: 19px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-nx svg {
-    width: 16px !important;
-    height: 16px !important;
-  }
-}
-
-@media (min-width:1200px) and (max-height:820px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b {
-    font-size: 38px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b.lg {
-    font-size: 30px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i {
-    font-size: 25px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-n {
-    font-size: 44px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc img.h2-hct-em {
-    width: 62px !important;
-    height: 62px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-b,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-g {
-    font-size: 23px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl {
-    top: 22px;
-    left: 24px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b {
-    font-size: 36px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl b.lg {
-    font-size: 28px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl i {
-    font-size: 24px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hci {
-    object-position: 50% 0% !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-k {
-    font-size: 16px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-cc-n {
-    font-size: 40px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-b,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct-g {
-    font-size: 22px !important;
-  }
-}
-
 /* Zale Nov 23 15:49: left panel type steps up; the 'Found in N' link ends in a round arrow with no outline that fills on hover */
 
 @media (min-width:1200px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk {
-    font-size: 32px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch b {
-    font-size: 36px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci svg {
-    width: 50px !important;
-    height: 50px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch i {
-    font-size: 17px !important;
-    gap: 10px;
-    white-space: nowrap;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd {
-    font-size: 20px !important;
-    line-height: 1.36 !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
     font-size: 20px !important;
   }
 }
 
-@media (min-width:1000px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xca {
-    width: 30px !important;
-    height: 30px !important;
-    border-radius: 50% !important;
-    background: rgba(242,207,98,.2) !important;
-    color: #F2CF62;
-    place-items: center;
-    transition: background .2s,color .2s,transform .2s;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xca svg {
-    width: 16px !important;
-    height: 16px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xca,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:focus-visible .h2-xca {
-    background: #F2CF62 !important;
-    color: #14110f !important;
-    transform: translateX(3px);
-  }
-}
-
 @media (min-width:1200px) and (max-height:820px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk {
-    font-size: 26px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch b {
-    font-size: 30px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xci svg {
-    width: 40px !important;
-    height: 40px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch i {
-    font-size: 17px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd {
-    font-size: 18px !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
     font-size: 17px !important;
   }
@@ -4496,26 +2125,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 /* Zale Nov 23 16:20: chips 23px; Build with us sits above the line under the description; the heading takes one line; the line moves to the chips */
 
 @media (min-width:1200px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk {
-    font-size: 35px !important;
-    line-height: 1.02 !important;
-    margin: 0 0 10px !important;
-    white-space: nowrap;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd {
-    max-width: none !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcb {
-    margin: 0 0 8px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx {
-    padding-top: 12px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch i {
-    font-size: 16px !important;
-    letter-spacing: 0 !important;
-    gap: 8px !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
     font-size: 23px !important;
   }
@@ -4526,40 +2135,9 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     width: 23px !important;
     height: 23px !important;
   }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 button.h2-xcd {
-    border-bottom: 0 !important;
-    padding-bottom: 4px !important;
-    margin-bottom: 0 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcb {
-    margin: 0 0 6px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx {
-    border-top: 1px solid rgba(214,181,74,.45) !important;
-    padding-top: 12px !important;
-    margin: 0 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd {
-    padding-top: 10px !important;
-    margin: 0 0 8px !important;
-    text-wrap: pretty !important;
-  }
 }
 
 @media (min-width:1200px) and (max-height:820px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk {
-    font-size: 27px !important;
-    line-height: 1 !important;
-    margin: 0 0 6px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xch b {
-    font-size: 30px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd {
-    font-size: 18px !important;
-    line-height: 1.28 !important;
-    padding-top: 0 !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
     font-size: 20px !important;
   }
@@ -4570,29 +2148,12 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     width: 20px !important;
     height: 20px !important;
   }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcb {
-    margin: 0 0 8px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx {
-    padding-top: 10px;
-  }
 }
 
 @media (min-width:1200px) and (max-height:740px) {
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb {
     min-height: 36px !important;
     height: 36px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpx {
-    gap: 6px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpk {
-    font-size: 25px !important;
-    margin: 0 0 4px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xpd {
-    font-size: 17px !important;
-    padding-top: 6px !important;
   }
 }
 
@@ -4669,10 +2230,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   flex: none !important;
   width: auto !important;
   text-align: left !important;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm.h2-xtw {
-  font-size: clamp(24px,6.4vw,33px) !important;
 }
 
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm svg {
@@ -4759,12 +2316,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   font-size: 14px !important;
   line-height: 1 !important;
   letter-spacing: 0 !important;
-}
-
-#pkh2#pkh2 .h2-xchips .h2-xb i,
-#pkh2#pkh2 .h2-xchips .h2-xb em {
-  width: 16px;
-  height: 16px;
 }
 
 @media (max-width:1199px) {
@@ -4862,41 +2413,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   text-shadow: 0 1px 6px rgba(0,0,0,.6);
 }
 
-#pkh2#pkh2 .h2-xwh img {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(0,0,0,.35);
-}
-
-#pkh2#pkh2 .h2-xwh i {
-  font-style: normal;
-  color: #D6B54A;
-  margin-left: -2px;
-}
-
-#pkh2#pkh2 .h2-xrg {
-  position: absolute;
-  left: 50%;
-  top: 44%;
-  width: 62px;
-  height: 62px;
-  margin: -31px 0 0 -31px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background: rgba(0,0,0,.45);
-}
-
-#pkh2#pkh2 .h2-xrg:after {
-  content: "";
-  position: absolute;
-  left: 25px;
-  top: 19px;
-  border-left: 19px solid #fff;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
-}
-
 #pkh2#pkh2 .h2-xlo {
   position: absolute;
   left: 18px;
@@ -4940,26 +2456,11 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   }
 }
 
-#pkh2#pkh2 .h2-xt.h2-xtl {
-  font-size: clamp(17px,1.3vw,21px);
-  line-height: 1.08;
-}
-
 #pkh2#pkh2 .h2-xt>span:first-child {
   min-width: 0;
 }
 
-#pkh2#pkh2 .h2-xy {
-  flex: none;
-  color: #D6B54A;
-  font: inherit;
-  font-weight: inherit;
-}
-
 @media (max-width:999px) {
-  #pkh2#pkh2 .h2-xy {
-    font-size: 20px;
-  }
   #pkh2#pkh2#pkh2 .h2-xt,
   #pkh2#pkh2#pkh2 .h2-xt.h2-xtl {
     font-size: 20px;
@@ -5092,239 +2593,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   }
 }
 
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcs[hidden],
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hcl[hidden] {
-  display: none;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  padding: 0;
-  border-radius: 50%;
-  background: rgba(18,22,15,.45);
-  border: 2px solid rgba(255,255,255,.92);
-  z-index: 5;
-  cursor: pointer;
-}
-
-/* the same transparent ring as everywhere else (Zale Nov 23 15:32) */
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin: -10px 0 0 -6px;
-  border-style: solid;
-  border-width: 10px 0 10px 16px;
-  border-color: transparent transparent transparent #fff;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl[hidden] html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hpl svg {
-  display: none;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall {
-  display: none;
-}
-
-@media (max-width:999px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 0;
-    z-index: 5;
-    min-height: 52px;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-top: 1px solid rgba(242,207,98,.45);
-    color: #F2CF62;
-    cursor: pointer;
-    font: 800 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall svg,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall svg * {
-    fill: #F2CF62 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall svg {
-    width: 16px !important;
-    height: 16px !important;
-    flex: none;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hall {
-    white-space: nowrap;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-hc .h2-hct {
-    padding-bottom: 62px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpw3 {
-    display: none !important;
-  }
-}
-
-@media (max-width:599px) {
-  #root#root#root#root#root#root #pkh2 .h2-hc {
-    height: max(495px, calc(var(--scr) - 192px - var(--xfx,0px))) !important;
-  }
-}
-
-/* the card, with its See all link, ends above the tab bar; never under the 495px floor */
-
-/* Zale Nov 23 14:08: plain words, no box: big icon and name, a gold 'Found in N neighborhoods ->' line, the sentence, a hairline above the chips */
-
-@media (min-width:1000px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd {
-    border: 0 !important;
-    background: none !important;
-    padding: 2px 0 16px !important;
-    border-radius: 0 !important;
-    border-bottom: 1px solid rgba(214,181,74,.45) !important;
-    margin: 0 0 6px !important;
-    gap: 10px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:focus-visible {
-    background: none !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch {
-    grid-template-columns: auto 1fr !important;
-    column-gap: 14px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci {
-    background: none !important;
-    width: 44px !important;
-    height: 44px !important;
-    color: #F2CF62;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg {
-    width: 40px !important;
-    height: 40px !important;
-    stroke-width: 1.5 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b {
-    font: 800 30px/1.05 "Bricolage Grotesque",system-ui,sans-serif !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch i {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 8px;
-    color: #F2CF62 !important;
-    font-size: 15px !important;
-    font-weight: 800 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca {
-    display: inline-grid !important;
-    grid-row: auto !important;
-    grid-column: auto !important;
-    width: auto !important;
-    height: auto !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: none !important;
-    transition: transform .2s;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xca svg {
-    width: 20px !important;
-    height: 20px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xca {
-    background: none !important;
-    color: #fff !important;
-    transform: translateX(4px);
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd:hover .h2-xch i {
-    color: #fff !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd {
-    padding-bottom: 0 !important;
-    font-size: 17px !important;
-    line-height: 1.4 !important;
-  }
-}
-
-@media (min-width:1000px) and (max-height:820px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd {
-    padding: 0 0 10px !important;
-    gap: 6px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b {
-    font-size: 24px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg {
-    width: 34px !important;
-    height: 34px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 button.h2-xcd .h2-xpd {
-    font-size: 15px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-height:820px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd {
-    gap: 5px;
-    margin: 0;
-    padding: 11px 14px 4px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci {
-    width: 38px;
-    height: 38px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xci svg {
-    width: 22px;
-    height: 22px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xch b {
-    font-size: 19px;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcd .h2-xpd {
-    font-size: 14px !important;
-    line-height: 1.3 !important;
-  }
-}
-
-#root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo {
-  height: calc(max(var(--scr), 700px) + var(--xfx,0px)) !important;
-}
-
-/* Zale Nov 22 23:14 (third time): the photo never shrinks with the phone's visible screen: this section is at least 700px + the heading growth tall (photo about 495px on every phone), and scrolls past one screen on short ones. Floor lives here, never remove it for 'one screen per section'. */
-
-@media (min-width:1200px) {
-  #root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo {
-    height: calc(100svh - 72px + var(--xfx,0px)) !important;
-  }
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts b {
-  display: block;
-  font: 800 11px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #D6B54A;
-  margin: 0 0 3px;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts b i {
-  font-style: normal;
-  color: #F2EDE3;
-}
-
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts span {
-  display: block;
-}
-
 @media (min-width:1200px) {
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
     display: none !important;
@@ -5372,106 +2640,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   background: rgba(214,181,74,.2);
 }
 
-#root#root#root#root #pkh2 .h2-xb.on {
-  background: #D6B54A !important;
-  border-color: #D6B54A !important;
-  color: #2B2628 !important;
-}
-
-#root#root#root#root #pkh2 .h2-xb.on svg {
-  color: #2B2628 !important;
-}
-
-/* the cards: row, one line, carousel, place strip */
-
-#root#root#root #pkh2 .h2-s3c {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px;
-}
-
-#pkh2 .h2-xl {
-  flex: none;
-  margin: 0;
-  font: 500 17px/1.4 "Bricolage Grotesque",system-ui,sans-serif;
-  color: var(--cream);
-  min-height: 2.8em;
-}
-
-#pkh2 .h2-xl b {
-  font-weight: 800;
-  color: var(--cream);
-}
-
-#pkh2 .h2-xlb {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #F2CF62;
-  font: 800 inherit;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-#pkh2 .h2-xlb:hover {
-  text-decoration: underline;
-}
-
-@media (max-width:1199px) {
-  #root#root#root #pkh2 .h2-s3c>.h2-two {
-    display: none !important;
-  }
-}
-
-#pkh2 .h2-xs {
-  flex: none;
-  width: 72px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  font: 600 13px/1.15 "Bricolage Grotesque",system-ui,sans-serif;
-  text-align: center;
-  cursor: pointer;
-  opacity: .55;
-  transition: opacity .2s;
-}
-
-#pkh2 .h2-xs img {
-  width: 34px;
-  height: 34px;
-}
-
-#pkh2 .h2-xs:hover {
-  opacity: .85;
-}
-
-#pkh2 .h2-xs.on {
-  opacity: 1;
-  color: var(--cream);
-}
-
-/* Zale Nov 19 16:09: desktop panel styled like the Places map panel; skinnier, so the photo gets wider */
-
-/* Home fresh-eyes pass, Zale Nov 19 17:24: tablet full width, overlay wash, closing crop, quiet side cards, no 'swipe' on desktop */
-
-@media (min-width:1200px) {
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) .h2-cc-t {
-    opacity: 0 !important;
-    transition: opacity .3s ease;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc.is-mid .h2-cc-t {
-    transition: opacity .3s ease .15s;
-  }
-}
-
 @media (min-width:600px) and (max-width:1199px) {
   #root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-ph,
   #root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-g {
@@ -5479,68 +2647,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     max-width: none !important;
     left: 0 !important;
     right: 0 !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c>*,
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-xov {
-    max-width: none !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c>.h2-ccw,
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    width: auto !important;
-    align-self: stretch !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-xov {
-    width: auto !important;
-  }
-}
-
-@media (max-width:1199px) {
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s.h2-s4x::after {
-    background: none !important;
-  }
-}
-
-/* Zale Nov 22 15:44: tablet chips are an even grid (4 across in portrait, 6 across when wide); no edge fade on a grid; the third row of chips grows the section so the photo keeps its height */
-
-@media (min-width:600px) and (max-width:999px) {
-  #root#root#root#root#root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo {
-    height: calc(max(var(--scr), 700px) + var(--xfx,0px) + 52px) !important;
-  }
-}
-
-/* Zale Nov 19 18:37: wide tablets (landscape iPad) and short desktops */
-
-@media (min-width:900px) and (max-width:1199px) and (orientation:landscape) and (min-height:700px) {
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c {
-    --cw: min(calc((100svh - 467px) * 2.3),1000px);
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50vw - var(--cw) / 2) !important;
-    scroll-padding: 0 calc(50vw - var(--cw) / 2) !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex: 0 0 var(--cw) !important;
-    flex-basis: var(--cw) !important;
-    width: var(--cw) !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) .h2-cc-t {
-    opacity: 0;
-  }
-}
-
-@media (min-width:1200px) and (max-height:759px) {
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c {
-    min-height: 0 !important;
-    padding-top: 12px !important;
-    padding-bottom: 10px !important;
-    gap: 8px !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    height: calc(100svh - 234px) !important;
-    min-height: 300px;
   }
 }
 
@@ -5591,527 +2697,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   }
 }
 
-/* Zale Nov 19 18:48: the city line lives in the first-view photo */
-
-/* Zale Nov 20: phone top line is one line so the first-view panel fits (it was ~30px too tall and clipped the top). Desktop keeps the full line. */
-
 @media (min-width:1200px) {
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: grid !important;
-    grid-template-columns: clamp(290px,21vw,320px) minmax(0,1fr);
-    gap: 18px;
-    align-self: stretch !important;
-    width: auto !important;
-    max-width: none !important;
-  }
-  #pkh2 .h2-xpbg {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 72%;
-    object-fit: contain;
-    object-position: 50% 100%;
-    opacity: .6;
-    filter: saturate(.75) brightness(.9);
-  }
-  #pkh2 .h2-xpin {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    height: 100%;
-    padding: 24px 22px 16px;
-    box-sizing: border-box;
-  }
-  #root#root#root#root #pkh2 .h2-xpd {
-    margin: 0;
-    font: 700 16px/1.36 "Bricolage Grotesque",system-ui,sans-serif;
-    color: #F2CF62 !important;
-  }
-  #pkh2 .h2-xpd .h2-xlb {
-    color: var(--cream);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  #root#root#root#root #pkh2 .h2-xpbb {
-    align-self: stretch;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 2px solid #D6B54A;
-    border-radius: 6px;
-    background: rgba(214,181,74,.16);
-    color: #F2CF62;
-    font: 800 14px/1.1 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  #pkh2 .h2-xpbb:hover {
-    background: rgba(214,181,74,.32);
-    color: #fff;
-  }
-  #root#root#root#root #pkh2 .h2-xpw {
-    display: flex;
-    justify-content: space-between;
-    white-space: nowrap;
-    margin: 2px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid rgba(242,207,98,.35);
-    font: 800 12px/1 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: .08em !important;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #pkh2 .h2-xpw span {
-    color: rgba(242,237,227,.6);
-  }
-  #pkh2 .h2-xpe {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    min-height: 44px;
-    padding: 4px 2px;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    color: var(--cream);
-    text-align: center;
-    cursor: pointer;
-    opacity: .6;
-    transition: opacity .2s,background .2s;
-  }
-  #pkh2 .h2-xpe img {
-    width: 32px;
-    height: 32px;
-  }
-  #pkh2 .h2-xpe .h2-xsf {
-    display: none;
-  }
-  #pkh2 .h2-xpe b {
-    font: 700 12.5px/1.15 "Bricolage Grotesque",system-ui,sans-serif;
-    text-wrap: wrap;
-  }
-  #pkh2 .h2-xpe:hover {
-    opacity: 1;
-  }
-  #pkh2 .h2-xpe {
-    text-shadow: 0 1px 6px rgba(0,0,0,.9);
-  }
-  #pkh2 .h2-xpe.on {
-    opacity: 1;
-    background: rgba(20,17,15,.7);
-  }
-  #pkh2 .h2-xpe.on .h2-xso {
-    display: none;
-  }
-  #pkh2 .h2-xpe.on .h2-xsf {
-    display: block;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    grid-column: 2;
-    grid-row: 1;
-    height: 100%;
-    min-width: 0;
-    position: relative;
-    padding: 0 6% !important;
-    scroll-padding: 0 6% !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex: 0 0 88% !important;
-    flex-basis: 88% !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(clamp(290px,21vw,320px) + 18px + 8px) !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: 10px !important;
-  }
-  /* Zale Nov 19 17:14: the photo read lopsided (36px empty gap left of the stage, none on the right). One small gap, and the two arrows mirror each other */
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    column-gap: 12px !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(clamp(290px,21vw,320px) + 12px + 10px) !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    transition: transform .45s ease,opacity .45s ease !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) {
-    transform: scale(.86) !important;
-    opacity: .55 !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid):hover {
-    opacity: .85 !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 5% !important;
-    scroll-padding: 0 5% !important;
-    gap: 0 !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex: 0 0 90% !important;
-    flex-basis: 90% !important;
-  }
-}
-
-@media (min-width:1200px) and (max-height:820px) {
-  #root#root#root#root #pkh2 .h2-xpd {
-    font-size: 14px !important;
-    line-height: 1.32 !important;
-  }
-}
-
-@media (min-width:1200px) and (max-height:820px) {
-  #pkh2 .h2-xpin {
-    padding: 18px 18px 12px;
-    gap: 9px;
-  }
-  #pkh2 .h2-xpd {
-    font-size: 15px;
-  }
-  #pkh2 .h2-xpe img {
-    width: 28px;
-    height: 28px;
-  }
-  #pkh2 .h2-xpbb {
-    min-height: 42px;
-  }
-}
-
-#pkh2 .h2-xs .h2-xsf {
-  display: none;
-}
-
-#pkh2 .h2-xs.on .h2-xso {
-  display: none;
-}
-
-#pkh2 .h2-xs.on .h2-xsf {
-  display: block;
-}
-
-#root#root#root #pkh2 .h2-s3c .h2-xp {
-  display: none !important;
-}
-
-#root#root#root#root #pkh2 .h2-s3c .h2-s3sub {
-  display: block !important;
-  margin-top: 4px;
-}
-
-#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-  display: flex !important;
-}
-
-#root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-cc-nav {
-  display: none;
-}
-
-@media (min-width:1200px) {
-  #root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-cc-nav {
-    display: flex;
-  }
-  #root#root#root#root #pkh2 .h2-s3c {
-    height: calc(100svh - 72px) !important;
-    min-height: 680px;
-    padding-top: 28px !important;
-    padding-bottom: 18px !important;
-    gap: 12px;
-  }
-  #root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    width: 100%;
-    max-width: min(1160px,calc(100vw - 180px));
-    margin: 0 auto;
-  }
-}
-
-/* Zale Nov 19 12:03: the hero is the first card of the whole-farm stage */
-
-#pkh2 .h2-xh {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #15110f;
-}
-
-#pkh2 .h2-xhbg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 35%;
-}
-
-#pkh2 .h2-xh::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg,rgba(21,17,15,0) 0%,rgba(21,17,15,0) 45%,rgba(21,17,15,.85) 80%,rgba(21,17,15,.95) 100%);
-}
-
-#pkh2 .h2-xho {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 90px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: linear-gradient(180deg,rgba(21,17,15,0) 0,rgba(21,17,15,.8) 70px,rgba(21,17,15,.94) 130px);
-}
-
-#pkh2 .h2-xhs {
-  margin: 0;
-  font: 600 16px/1.3 "Bricolage Grotesque",system-ui,sans-serif;
-  color: #F2CF62;
-}
-
-#pkh2 .h2-xhs b {
-  font-weight: 800;
-}
-
-/* Zale Nov 19 12:56: the first view is one clean overlay over the buttons, the stage and the strip */
-
-#root#root#root #pkh2 .h2-s3c {
-  position: relative;
-}
-
-#pkh2 .h2-xov {
-  position: absolute;
-  z-index: 5;
-  left: var(--gutter,16px);
-  right: var(--gutter,16px);
-  top: var(--xovt,96px);
-  bottom: 14px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #15110f;
-  transition: opacity .5s ease;
-}
-
-#pkh2 .h2-xov.gone {
-  opacity: 0;
-  pointer-events: none;
-}
-
-#root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-ccw {
-  visibility: hidden;
-}
-
-#root#root#root #pkh2 .h2-s3c>.h2-ccw {
-  transition: opacity .5s ease;
-}
-
-#root#root#root #pkh2 .h2-s3c:not(.xin)>.h2-ccw {
-  opacity: 0;
-}
-
-#pkh2 .h2-xovi {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.4s ease;
-}
-
-#pkh2 .h2-xovi.on {
-  opacity: 1;
-}
-
-#pkh2 .h2-xovt {
-  cursor: pointer;
-}
-
-/* Zale Nov 19 13:28: the first view teaches: a visible next arrow on its right edge; desktop buttons as a big grid like the phone */
-
-@media (max-width:1199px) and (max-height:700px) {
-  #root#root#root#root #pkh2 .h2-s3c .h2-s3sub {
-    display: none !important;
-  }
-}
-
-@media (min-width:1200px) {
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    width: auto !important;
-    max-width: none !important;
-    padding: 0 !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: flex-end !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head>div:first-child {
-    flex: 1 1 auto !important;
-    text-align: left !important;
-    margin: 0 !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head h2,
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-s3sub {
-    text-align: left !important;
-    margin-left: 0 !important;
-  }
-}
-
-@media (min-width:1200px) {
-  #pkh2 .h2-xov {
-    left: max(calc((100% - 1280px) / 2),40px);
-    right: max(calc((100% - 1280px) / 2),40px);
-    bottom: 18px;
-  }
-}
-
-#pkh2 .h2-xhk {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  color: #F2CF62;
-}
-
-#pkh2 .h2-xhk svg {
-  width: 30px;
-  height: 30px;
-  flex: none;
-}
-
-#root#root#root#root #pkh2 .h2-xhk .h2-d {
-  font-size: 40px !important;
-  line-height: 1 !important;
-  color: var(--cream) !important;
-  text-transform: uppercase;
-}
-
-@media (max-width:1199px) {
-  #root#root#root#root#root #pkh2 .h2-xhk .h2-d.lg {
-    font-size: 30px !important;
-  }
-}
-
-#pkh2 .h2-xhd {
-  margin: 0;
-  font: 500 17px/1.4 "Bricolage Grotesque",system-ui,sans-serif;
-  color: var(--cream);
-  max-width: 34em;
-}
-
-#pkh2 .h2-xh .h2-xlb {
-  font-size: inherit;
-}
-
-#pkh2 .h2-xhw {
-  display: grid;
-  grid-template-columns: repeat(var(--c),minmax(0,1fr));
-  gap: 8px 4px;
-  margin: 2px -6px 0;
-  padding-top: 12px;
-  border-top: 1px solid rgba(242,207,98,.35);
-}
-
-#pkh2 .h2-xhe {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  font: 600 13px/1.15 "Bricolage Grotesque",system-ui,sans-serif;
-  text-align: center;
-  cursor: pointer;
-  min-width: 0;
-}
-
-#pkh2 .h2-xhe img {
-  width: 34px;
-  height: 34px;
-}
-
-#pkh2 .h2-xhe:hover span {
-  color: #F2CF62;
-}
-
-@media (max-width:1199px) {
-  #pkh2 .h2-xh .h2-xho {
-    gap: 9px;
-    padding: 80px 16px 16px;
-  }
-  #pkh2 .h2-xhw[style*="--c:5"] .h2-xhe img {
-    width: 28px;
-    height: 28px;
-  }
-  #pkh2 .h2-xhw[style*="--c:5"] .h2-xhe {
-    font-size: 12px;
-    letter-spacing: -.2px;
-  }
-}
-
-@media (min-width:1200px) {
-  #pkh2 .h2-xhw {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 4px;
-    margin: 4px 0 0;
-    max-width: 660px;
-  }
-  #pkh2 .h2-xhe {
-    width: 78px;
-  }
-}
-
-@media (min-width:1200px) {
-  #root#root#root#root #pkh2 .h2-xhk .h2-d {
-    font-size: 52px !important;
-  }
-  #pkh2 .h2-xhk svg {
-    width: 38px;
-    height: 38px;
-  }
-  #pkh2 .h2-xhd {
-    font-size: 19px;
-  }
-}
-
-@media (min-width:1200px) {
-  #pkh2 .h2-xho {
-    padding: 0 32px 28px;
-  }
-}
-
-#root#root#root #pkh2 .h2-s3c>.h2-xl {
-  order: 0 !important;
-}
-
-#root#root#root #pkh2 .h2-s3c>.h2-ccw {
-  order: 1 !important;
-}
-
-#root#root#root #pkh2 .h2-s3c>.h2-two {
-  order: 3 !important;
-}
-
-@media (min-width:1200px) {
-  #root#root#root #pkh2 .h2-s3h {
-    height: calc(100svh - 72px) !important;
-    min-height: 640px;
-    padding-top: 36px !important;
-    padding-bottom: 28px !important;
-    gap: 18px;
-  }
   #pkh2 .h2-xb {
     padding: 0 12px;
     gap: 7px;
@@ -6120,361 +2706,6 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   #pkh2 .h2-xb svg {
     width: 18px;
     height: 18px;
-  }
-  #pkh2 .h2-s3h>.h2-s5head {
-    width: 100%;
-    max-width: min(1160px,calc(100vw - 180px)) !important;
-    margin: 0 auto;
-  }
-  #pkh2 .h2-xl {
-    text-align: center;
-    max-width: 760px;
-    margin: 0 auto;
-    min-height: 0;
-    font-size: 19px;
-  }
-  #pkh2 .h2-xs {
-    width: 76px;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: block !important;
-    position: relative;
-    flex: 1 1 auto !important;
-    min-height: 0;
-    height: auto !important;
-    max-width: none !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 760px !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    height: 100%;
-    padding: 0 calc(50% - 380px) !important;
-    scroll-padding: 0 calc(50% - 380px) !important;
-    gap: 16px !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc((100% - 760px) / 4 - 22px) !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc((100% - 760px) / 4 - 22px) !important;
-  }
-}
-
-/* Zale Nov 19 11:44: the experience buttons look the same on the hero and after a pick; the picked one is a filled gold circle and is centered in the phone row */
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 7px !important;
-  flex: none;
-  width: 76px;
-  min-height: 44px !important;
-  height: auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-  color: var(--cream) !important;
-  font: 700 14px/1.1 "Bricolage Grotesque",system-ui,sans-serif !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  cursor: pointer;
-}
-
-#pkh2 .h2-xpi {
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border: 1.5px solid rgba(242,207,98,.65);
-  border-radius: 50%;
-  background: rgba(21,17,15,.5);
-  color: #F2CF62;
-  transition: background .2s,border-color .2s,color .2s;
-}
-
-#root#root#root #pkh2 .h2-xpi svg {
-  width: 24px;
-  height: 24px;
-}
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:hover .h2-xpi {
-  border-color: #F2CF62;
-  background: rgba(214,181,74,.22);
-}
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on .h2-xpi {
-  background: #D6B54A;
-  border-color: #D6B54A;
-  color: #1d1a16;
-}
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c .h2-xpi svg {
-  color: #F2CF62 !important;
-  stroke: #F2CF62 !important;
-}
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on .h2-xpi svg {
-  color: #1d1a16 !important;
-  stroke: #1d1a16 !important;
-}
-
-html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
-  color: #F2CF62 !important;
-  background: none !important;
-  border: 0 !important;
-}
-
-@media (max-width:1199px) {
-  #root#root#root #pkh2 .h2-xp-ch {
-    display: flex;
-    gap: 4px;
-    padding: 2px var(--gutter,16px) 4px;
-    scroll-snap-type: x proximity;
-  }
-  #root#root#root #pkh2 .h2-xp-c {
-    scroll-snap-align: center;
-  }
-}
-
-@media (min-width:1200px) {
-  #root#root#root #pkh2 .h2-xp-ch {
-    display: grid !important;
-    grid-template-columns: repeat(4,1fr);
-    gap: 14px 4px !important;
-    align-items: start;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    width: auto;
-    font-size: 15px !important;
-  }
-}
-
-/* Zale Nov 19 10:56: the experience detail card (desktop panel) and the phone intro card + dots */
-
-@media (min-width:1200px) {
-  #root#root#root#root #pkh2 .h2-xp {
-    gap: 16px;
-    justify-content: flex-start;
-    padding-top: 2px;
-  }
-  #pkh2 .h2-xp-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 22px 24px 20px;
-    border: 1px solid rgba(242,237,227,.16);
-    border-radius: 14px;
-    background: linear-gradient(160deg,rgba(242,237,227,.08),rgba(242,237,227,.02));
-  }
-  #pkh2 .h2-xp-t {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    font: 800 15px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: #F2CF62;
-  }
-  #pkh2 .h2-xp-t svg {
-    width: 26px;
-    height: 26px;
-    flex: none;
-    padding: 6px;
-    box-sizing: content-box;
-    border: 1.5px solid rgba(242,207,98,.55);
-    border-radius: 50%;
-    background: rgba(214,181,74,.14);
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-d {
-    margin: 0;
-    min-height: 0;
-    font-size: 19px;
-    line-height: 1.42;
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-w {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 12px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(242,207,98,.3);
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-wl {
-    grid-column: 1 / -1;
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-bw {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-}
-
-@media (max-width:1199px) {
-  #pkh2 .h2-xp-card {
-    display: none !important;
-  }
-  #pkh2 .h2-xdn {
-    font: 800 15px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    color: #F2CF62;
-  }
-  #pkh2 .h2-xi {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #15110f;
-  }
-  #pkh2 .h2-xi-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  #pkh2 .h2-xi::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg,rgba(21,17,15,0) 0%,rgba(21,17,15,.28) 100%);
-  }
-  #pkh2 .h2-xi-p {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 84px 18px 18px;
-    background: linear-gradient(180deg,rgba(21,17,15,0) 0,rgba(21,17,15,.82) 64px,#15110f 120px);
-  }
-  #pkh2 .h2-xi-k {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0;
-    color: #F2CF62;
-  }
-  #pkh2 .h2-xi-k svg {
-    width: 24px;
-    height: 24px;
-    flex: none;
-    padding: 9px;
-    box-sizing: content-box;
-    border: 1.5px solid rgba(242,207,98,.6);
-    border-radius: 50%;
-    background: rgba(21,17,15,.55);
-  }
-  #root#root#root#root#root #pkh2 .h2-xi-n.lg {
-    font-size: 29px !important;
-  }
-  #root#root#root#root #pkh2 .h2-xi-n {
-    font-size: 38px !important;
-    line-height: 1 !important;
-    color: var(--cream) !important;
-    text-transform: uppercase;
-    letter-spacing: .01em;
-  }
-  #pkh2 .h2-xi-d {
-    margin: 0;
-    font: 500 17px/1.4 "Bricolage Grotesque",system-ui,sans-serif;
-    color: var(--cream);
-  }
-  #pkh2 .h2-xi-wl {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 4px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid rgba(242,207,98,.35);
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #pkh2 .h2-xi-sw {
-    color: rgba(242,237,227,.75);
-    letter-spacing: .06em;
-  }
-  #pkh2 .h2-xi-w {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 8px;
-  }
-  #pkh2 .h2-xi-e {
-    flex: 0 0 calc((100% - (var(--c) - 1) * 8px) / var(--c) - .5px);
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    min-height: 64px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--cream);
-    font: 600 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif;
-    text-align: center;
-    cursor: pointer;
-  }
-  #pkh2 .h2-xi-e img {
-    width: 40px;
-    height: 40px;
-    flex: none;
-  }
-  #pkh2 .h2-xi-w.c4 {
-    margin: 0 -8px;
-    gap: 10px 2px;
-  }
-  #pkh2 .h2-xi-w.c5 {
-    margin: 0 -12px;
-    gap: 6px 0;
-  }
-  #pkh2 .h2-xi.arch .h2-xi-p {
-    gap: 10px;
-    padding-top: 56px;
-  }
-  #pkh2 .h2-xi.arch .h2-xi-wl {
-    margin-top: 0;
-    padding-top: 10px;
-  }
-  #pkh2 .h2-xi.arch .h2-xi-b {
-    min-height: 46px;
-  }
-  #pkh2 .h2-xi-w.c5 .h2-xi-e {
-    flex-basis: calc(20% - .5px);
-    min-height: 52px;
-    gap: 4px;
-    font-size: 13px;
-    letter-spacing: -.2px;
-  }
-  #pkh2 .h2-xi-w.c5 .h2-xi-e img {
-    width: 32px;
-    height: 32px;
-  }
-  #pkh2 .h2-xi-w.c4 .h2-xi-e {
-    flex-basis: calc((100% - 6px) / 4 - .5px);
-    letter-spacing: -.2px;
-  }
-  #pkh2 .h2-xi-b {
-    align-self: stretch;
-    min-height: 50px;
-    padding: 0 22px;
-    border: 2px solid #D6B54A;
-    border-radius: 6px;
-    background: rgba(214,181,74,.18);
-    color: #F2CF62;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    cursor: pointer;
   }
 }
 
@@ -6494,62 +2725,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
     opacity: 1 !important;
     background: rgba(214,181,74,.35);
     border-color: #F2CF62;
-  }
-  #pkh2 .h2-xp-bw {
-    align-self: flex-start;
-    min-height: 50px;
-    padding: 0 22px;
-    border: 2px solid #D6B54A;
-    border-radius: 6px;
-    background: rgba(214,181,74,.18);
-    color: #F2CF62;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  #pkh2 .h2-xp-bw:hover {
-    background: rgba(214,181,74,.32);
-    color: #fff;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 580px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50% - 290px) !important;
-    scroll-padding: 0 calc(50% - 290px) !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(400px + 36px + 8px) !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: 8px !important;
-  }
-  /* Zale Nov 19 10:44: Summer camp on desktop: the choose-your-own-adventure panel on the left, one big hero photo on the right with the neighbors peeking */
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    flex-direction: row !important;
-    gap: 36px !important;
-    height: min(600px,calc(var(--scr,100vh) - 220px)) !important;
-    align-self: center;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-xp {
-    order: -1;
-    flex: 0 0 400px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 640px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50% - 320px) !important;
-    scroll-padding: 0 calc(50% - 320px) !important;
-    gap: 16px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(400px + 36px + 4px) !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: 4px !important;
   }
 }
 
@@ -6573,291 +2748,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
   }
 }
 
-/* Zale Nov 22 15:55: from 1000px wide, Summer camp uses the desktop layout (left panel plus one photo). Copies of the min-width:1200 Summer camp rules; the rest of the page stays tablet-style. Section height follows the screen under the bottom tabs. */
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-ccw {
-    width: 100% !important;
-    max-width: 1280px !important;
-    align-self: center !important;
-    box-sizing: border-box;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-s5head {
-    width: 100% !important;
-    max-width: 1280px !important;
-    align-self: center !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo>.h2-s5head #h2-h3 {
-    text-align: left !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c .h2-s5head-x {
-    padding-top: 14px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s3c .h2-ccw {
-    grid-template-columns: clamp(330px,24vw,360px) minmax(0,1fr) !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin {
-    padding: 24px 22px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100% !important;
-    box-sizing: border-box !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpk {
-    margin: 0 0 14px !important;
-    font: 800 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: .1em !important;
-    text-transform: uppercase !important;
-    color: #D6B54A !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx {
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
-    gap: 10px !important;
-    margin: 0 0 22px !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx .h2-xb {
-    height: 46px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    margin: 0 !important;
-    justify-content: flex-start !important;
-    padding: 0 12px !important;
-    gap: 9px !important;
-    font-size: 15px !important;
-    white-space: nowrap !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpd {
-    border-top: 1px solid rgba(214,181,74,.45) !important;
-    padding-top: 18px !important;
-    margin: 0 0 12px !important;
-    font-size: 19px !important;
-    line-height: 1.35 !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpk {
-    font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
-    font-size: 34px !important;
-    line-height: 1.08 !important;
-    letter-spacing: .02em !important;
-    text-transform: uppercase !important;
-    color: var(--cream,#F2EDE3) !important;
-    margin: 2px 0 18px !important;
-    font-weight: 400 !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpin > * {
-    flex-shrink: 0 !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpd {
-    color: #D6B54A !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx .h2-xb {
-    font-size: 16px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"] {
-    gap: 14px !important;
-    padding: 0 9% !important;
-    scroll-padding: 0 9% !important;
-    -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%) !important;
-    mask-image: linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%) !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc {
-    flex: 0 0 100% !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    transform: none !important;
-    opacity: .55 !important;
-    filter: none !important;
-    transition: opacity .6s ease !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc.is-mid {
-    opacity: 1 !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo [data-h2="hcards"]>article.h2-cc .h2-hct {
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo .h2-ccw>.h2-arw {
-    display: none !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo .h2-ccw::before,
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) section.h2-s3c.h2-xo .h2-ccw::after {
-    display: none !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo {
-    padding-top: 6px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root #pkh2 .h2-s3c .h2-sub {
-    font-size: 20px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root #pkh2#pkh2 .h2-s3c .h2-s3sub {
-    max-width: none !important;
-    width: auto !important;
-    font-size: 24px !important;
-    line-height: 1.35 !important;
-  }
-  #pkh2#pkh2 .h2-s3c>.h2-s5head>div:first-child {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: flex;
-    gap: 40px;
-    align-items: stretch;
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    flex: 1 1 auto !important;
-    min-width: 0;
-    overflow-x: auto !important;
-    touch-action: pan-x pan-y !important;
-    scroll-snap-type: x mandatory !important;
-    gap: 20px !important;
-    margin: 0 !important;
-    padding: 0 calc(50% - 190px) !important;
-    scroll-padding: 0 calc(50% - 190px) !important;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-    mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc((100% - 400px) / 2 - 250px);
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc(400px + (100% - 400px) / 2 - 250px);
-  }
-  #root#root#root #pkh2 .h2-xp {
-    display: flex;
-    flex: 0 0 440px;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-  }
-  #root#root#root #pkh2 .h2-xp-h {
-    margin: 0;
-    font: 800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #root#root#root #pkh2 .h2-xp-ch {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 18px;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    font-family: "Pickathon 2014","Work Sans",sans-serif !important;
-    font-size: 30px !important;
-    font-weight: 400 !important;
-    line-height: 1 !important;
-    border: 0 !important;
-    background: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    height: auto !important;
-    min-height: 44px;
-    letter-spacing: .01em !important;
-    text-transform: uppercase !important;
-    cursor: pointer;
-    transition: color .2s,opacity .2s;
-    opacity: .55;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on) {
-    color: var(--cream) !important;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c:not(.on):hover {
-    color: #F2CF62 !important;
-    opacity: 1;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
-    color: #D6B54A !important;
-    opacity: 1;
-    text-shadow: 0 0 22px rgba(214,181,74,.35);
-  }
-  #root#root#root #pkh2 .h2-xp-d {
-    margin: 4px 0 0;
-    font: 500 21px/1.4 "Bricolage Grotesque",system-ui,sans-serif;
-    color: var(--cream);
-    min-height: 3.6em;
-  }
-  #root#root#root #pkh2 .h2-xp-w {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-  }
-  #root#root#root #pkh2 .h2-xp-wl {
-    width: 100%;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #root#root#root #pkh2 .h2-xp-e {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--cream);
-    cursor: pointer;
-  }
-  #root#root#root #pkh2 .h2-xp-e img {
-    width: 36px;
-    height: 36px;
-  }
-  #root#root#root #pkh2 .h2-xp-e span {
-    font: 600 16px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
-  }
-  #root#root#root #pkh2 .h2-xp-e:hover span {
-    color: #F2CF62;
-  }
-}
-
 @media (min-width:1000px) and (max-width:1199px) {
   #root#root#root #pkh2 .h2-xp-ic {
     width: 24px;
@@ -6866,93 +2756,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
   }
 }
 
-@media (min-width:1000px) and (max-width:1199px) and (max-height:860px) {
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    font-size: 26px !important;
-    min-height: 40px;
-  }
-  #root#root#root #pkh2 .h2-xp-d {
-    font-size: 18px;
-    min-height: 0;
-  }
-  #root#root#root #pkh2 .h2-xp {
-    gap: 12px;
-    justify-content: flex-start;
-    padding-top: 4px;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 440px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50% - 220px) !important;
-    scroll-padding: 0 calc(50% - 220px) !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc((100% - 400px) / 2 - 280px);
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc(400px + (100% - 400px) / 2 - 280px);
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top.h2-anb {
-    border-color: rgba(242,237,227,.6) !important;
-    background: transparent !important;
-    color: var(--cream) !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #pkh2#pkh2 .h2-s3c>.h2-s5head {
-    width: 100% !important;
-    max-width: min(1160px,calc(100vw - 180px)) !important;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  .pkh2 .h2-s3c {
-    height: var(--scr);
-    padding-top: 28px;
-    padding-bottom: 28px;
-  }
-  #pkh2#pkh2 .h2-s3c>.h2-s5head,
-  #pkh2#pkh2 .h2-s3c>.h2-ccw {
-    align-self: center;
-    grid-column: auto;
-  }
-  #root#root#root #pkh2 .h2-s3c .h2-cc-nav .h2-s5top {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    min-height: 50px !important;
-    padding: 0 1.5rem !important;
-    margin: 0 !important;
-    border: 2px solid #D6B54A !important;
-    border-radius: 6px !important;
-    background: rgba(214,181,74,.18) !important;
-    color: #F2CF62 !important;
-    font: 800 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: .06em !important;
-    text-transform: uppercase;
-  }
-  #pkh2 .h2-s3c .h2-cc-nav {
-    display: flex;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root#root#root #pkh2 .h2-s3c.h2-xo {
-    height: calc(100svh - 72px + var(--xfx,0px)) !important;
-  }
-}
-
 @media (min-width:1000px) and (max-width:1199px) {
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
     display: none !important;
@@ -6966,449 +2769,6 @@ html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c.on {
 }
 
 @media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) .h2-cc-t {
-    opacity: 0 !important;
-    transition: opacity .3s ease;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc.is-mid .h2-cc-t {
-    transition: opacity .3s ease .15s;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) and (max-height:759px) {
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c {
-    min-height: 0 !important;
-    padding-top: 12px !important;
-    padding-bottom: 10px !important;
-    gap: 8px !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    height: calc(100svh - 234px) !important;
-    min-height: 300px;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: grid !important;
-    grid-template-columns: clamp(290px,21vw,320px) minmax(0,1fr);
-    gap: 18px;
-    align-self: stretch !important;
-    width: auto !important;
-    max-width: none !important;
-  }
-  #pkh2 .h2-xpbg {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 72%;
-    object-fit: contain;
-    object-position: 50% 100%;
-    opacity: .6;
-    filter: saturate(.75) brightness(.9);
-  }
-  #pkh2 .h2-xpin {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    height: 100%;
-    padding: 24px 22px 16px;
-    box-sizing: border-box;
-  }
-  #root#root#root#root #pkh2 .h2-xpd {
-    margin: 0;
-    font: 700 16px/1.36 "Bricolage Grotesque",system-ui,sans-serif;
-    color: #F2CF62 !important;
-  }
-  #pkh2 .h2-xpd .h2-xlb {
-    color: var(--cream);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  #root#root#root#root #pkh2 .h2-xpbb {
-    align-self: stretch;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 2px solid #D6B54A;
-    border-radius: 6px;
-    background: rgba(214,181,74,.16);
-    color: #F2CF62;
-    font: 800 14px/1.1 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: 0 !important;
-    text-transform: none !important;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  #pkh2 .h2-xpbb:hover {
-    background: rgba(214,181,74,.32);
-    color: #fff;
-  }
-  #root#root#root#root #pkh2 .h2-xpw {
-    display: flex;
-    justify-content: space-between;
-    white-space: nowrap;
-    margin: 2px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid rgba(242,207,98,.35);
-    font: 800 12px/1 "Bricolage Grotesque",system-ui,sans-serif !important;
-    letter-spacing: .08em !important;
-    text-transform: uppercase;
-    color: #D6B54A;
-  }
-  #pkh2 .h2-xpw span {
-    color: rgba(242,237,227,.6);
-  }
-  #pkh2 .h2-xpe {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    min-height: 44px;
-    padding: 4px 2px;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    color: var(--cream);
-    text-align: center;
-    cursor: pointer;
-    opacity: .6;
-    transition: opacity .2s,background .2s;
-  }
-  #pkh2 .h2-xpe img {
-    width: 32px;
-    height: 32px;
-  }
-  #pkh2 .h2-xpe .h2-xsf {
-    display: none;
-  }
-  #pkh2 .h2-xpe b {
-    font: 700 12.5px/1.15 "Bricolage Grotesque",system-ui,sans-serif;
-    text-wrap: wrap;
-  }
-  #pkh2 .h2-xpe:hover {
-    opacity: 1;
-  }
-  #pkh2 .h2-xpe {
-    text-shadow: 0 1px 6px rgba(0,0,0,.9);
-  }
-  #pkh2 .h2-xpe.on {
-    opacity: 1;
-    background: rgba(20,17,15,.7);
-  }
-  #pkh2 .h2-xpe.on .h2-xso {
-    display: none;
-  }
-  #pkh2 .h2-xpe.on .h2-xsf {
-    display: block;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    grid-column: 2;
-    grid-row: 1;
-    height: 100%;
-    min-width: 0;
-    position: relative;
-    padding: 0 6% !important;
-    scroll-padding: 0 6% !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex: 0 0 88% !important;
-    flex-basis: 88% !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(clamp(290px,21vw,320px) + 18px + 8px) !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: 10px !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    column-gap: 12px !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root#root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(clamp(290px,21vw,320px) + 12px + 10px) !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    transition: transform .45s ease,opacity .45s ease !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid) {
-    transform: scale(.86) !important;
-    opacity: .55 !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc:not(.is-mid):hover {
-    opacity: .85 !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 5% !important;
-    scroll-padding: 0 5% !important;
-    gap: 0 !important;
-  }
-  #root#root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex: 0 0 90% !important;
-    flex-basis: 90% !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) and (max-height:820px) {
-  #root#root#root#root #pkh2 .h2-xpd {
-    font-size: 14px !important;
-    line-height: 1.32 !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) and (max-height:820px) {
-  #pkh2 .h2-xpin {
-    padding: 18px 18px 12px;
-    gap: 9px;
-  }
-  #pkh2 .h2-xpd {
-    font-size: 15px;
-  }
-  #pkh2 .h2-xpe img {
-    width: 28px;
-    height: 28px;
-  }
-  #pkh2 .h2-xpbb {
-    min-height: 42px;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-cc-nav {
-    display: flex;
-  }
-  #root#root#root#root #pkh2 .h2-s3c {
-    height: calc(100svh - 72px) !important;
-    min-height: 680px;
-    padding-top: 28px !important;
-    padding-bottom: 18px !important;
-    gap: 12px;
-  }
-  #root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    width: 100%;
-    max-width: min(1160px,calc(100vw - 180px));
-    margin: 0 auto;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    width: auto !important;
-    max-width: none !important;
-    padding: 0 !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: flex-end !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head>div:first-child {
-    flex: 1 1 auto !important;
-    text-align: left !important;
-    margin: 0 !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head h2,
-  #root#root#root#root#root #pkh2 .h2-s3c>.h2-s5head .h2-s3sub {
-    text-align: left !important;
-    margin-left: 0 !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #pkh2 .h2-xov {
-    left: max(calc((100% - 1280px) / 2),40px);
-    right: max(calc((100% - 1280px) / 2),40px);
-    bottom: 18px;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    display: block !important;
-    position: relative;
-    flex: 1 1 auto !important;
-    min-height: 0;
-    height: auto !important;
-    max-width: none !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 760px !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    height: 100%;
-    padding: 0 calc(50% - 380px) !important;
-    scroll-padding: 0 calc(50% - 380px) !important;
-    gap: 16px !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc((100% - 760px) / 4 - 22px) !important;
-  }
-  #root#root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: calc((100% - 760px) / 4 - 22px) !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root #pkh2 .h2-xp-ch {
-    display: grid !important;
-    grid-template-columns: repeat(4,1fr);
-    gap: 14px 4px !important;
-    align-items: start;
-  }
-  html:root:root:root:root body #root#root#root #pkh2 .h2-xp .h2-xp-c {
-    width: auto;
-    font-size: 15px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root #pkh2 .h2-xp {
-    gap: 16px;
-    justify-content: flex-start;
-    padding-top: 2px;
-  }
-  #pkh2 .h2-xp-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 22px 24px 20px;
-    border: 1px solid rgba(242,237,227,.16);
-    border-radius: 14px;
-    background: linear-gradient(160deg,rgba(242,237,227,.08),rgba(242,237,227,.02));
-  }
-  #pkh2 .h2-xp-t {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    font: 800 15px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: #F2CF62;
-  }
-  #pkh2 .h2-xp-t svg {
-    width: 26px;
-    height: 26px;
-    flex: none;
-    padding: 6px;
-    box-sizing: content-box;
-    border: 1.5px solid rgba(242,207,98,.55);
-    border-radius: 50%;
-    background: rgba(214,181,74,.14);
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-d {
-    margin: 0;
-    min-height: 0;
-    font-size: 19px;
-    line-height: 1.42;
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-w {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 12px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(242,207,98,.3);
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-wl {
-    grid-column: 1 / -1;
-  }
-  #root#root#root#root #pkh2 .h2-xp-card .h2-xp-bw {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  #root#root#root#root #pkh2 .h2-s3c .h2-arw {
-    opacity: .8 !important;
-    width: 44px;
-    height: 44px;
-    background: rgba(20,16,18,.62);
-    border: 2px solid rgba(242,237,227,.7);
-    transition: opacity .2s,background .2s;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arw:hover {
-    opacity: 1 !important;
-    background: rgba(214,181,74,.35);
-    border-color: #F2CF62;
-  }
-  #pkh2 .h2-xp-bw {
-    align-self: flex-start;
-    min-height: 50px;
-    padding: 0 22px;
-    border: 2px solid #D6B54A;
-    border-radius: 6px;
-    background: rgba(214,181,74,.18);
-    color: #F2CF62;
-    font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  #pkh2 .h2-xp-bw:hover {
-    background: rgba(214,181,74,.32);
-    color: #fff;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 580px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50% - 290px) !important;
-    scroll-padding: 0 calc(50% - 290px) !important;
-    gap: 12px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(400px + 36px + 8px) !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: 8px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw {
-    flex-direction: row !important;
-    gap: 36px !important;
-    height: min(600px,calc(var(--scr,100vh) - 220px)) !important;
-    align-self: center;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-xp {
-    order: -1;
-    flex: 0 0 400px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc {
-    flex-basis: 640px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-ccw .h2-cc-r {
-    padding: 0 calc(50% - 320px) !important;
-    scroll-padding: 0 calc(50% - 320px) !important;
-    gap: 16px !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arl {
-    left: calc(400px + 36px + 4px) !important;
-  }
-  #root#root#root#root #pkh2 .h2-s3c .h2-arr {
-    right: 4px !important;
-  }
-}
-
-@media (min-width:1000px) and (max-width:1199px) {
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c.h2-xo {
-    height: auto !important;
-    min-height: max(var(--scr),720px) !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c .h2-cc-nav {
-    display: flex !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s3c .h2-arw {
-    display: none !important;
-  }
-  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xpx .h2-xb {
-    padding: 0 8px !important;
-    gap: 6px !important;
-    letter-spacing: 0 !important;
-  }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
     display: none !important;
   }
