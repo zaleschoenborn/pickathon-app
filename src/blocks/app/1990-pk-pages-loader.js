@@ -110,6 +110,42 @@
       return '';
     }
   }
+  /* speed (Dec 9): a group whose elements sit on the current page (Home's ticket tiles use the Tickets group) loads when one of them is
+     about to scroll into view, not the moment it exists. On a slow phone, loading Tickets and Plan code while Home was still settling
+     kept the phone busy for seconds after Home appeared. Elements already on screen, or a browser without IntersectionObserver, load at once. */
+  var watching = {};
+  function near(k, hits) {
+    var w = watching[k];
+    if (w) {
+      if (
+        w.els.every(function (e) {
+          return e.isConnected;
+        })
+      )
+        return;
+      w.io.disconnect(); /* the page redrew those elements: watch the new ones */
+      watching[k] = null;
+    }
+    var H = window.innerHeight || 800;
+    for (var i = 0; i < hits.length; i++) {
+      var r = hits[i].getBoundingClientRect();
+      if (r.width && r.height && r.top < H * 1.5 && r.bottom > -H * 0.5) return load(k);
+    }
+    if (!('IntersectionObserver' in window)) return load(k);
+    var io = new IntersectionObserver(
+      function (es) {
+        for (var j = 0; j < es.length; j++)
+          if (es[j].isIntersecting) {
+            io.disconnect();
+            watching[k] = null;
+            return load(k);
+          }
+      },
+      { rootMargin: '0px 0px 150% 0px' }
+    );
+    watching[k] = { io: io, els: [].slice.call(hits) };
+    for (var n = 0; n < hits.length; n++) io.observe(hits[n]);
+  }
   function check() {
     var r = route();
     Object.keys(G).forEach(function (k) {
@@ -118,7 +154,8 @@
       if ((g.routes || []).indexOf(r) >= 0) return load(k);
       if (g.when) {
         try {
-          if (document.querySelector(g.when)) load(k);
+          var hits = document.querySelectorAll(g.when);
+          if (hits.length) near(k, hits);
         } catch (e) {}
       }
       if (g.param && new RegExp('[?&]' + g.param + '=').test(location.search))
