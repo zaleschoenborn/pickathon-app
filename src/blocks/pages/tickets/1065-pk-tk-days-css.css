@@ -1119,3 +1119,960 @@ html.tk7h-on #pkh2 .tk2-home {
     white-space: nowrap;
   }
 }
+
+/* Dec 9 (Zale): no checkmarks. A chosen day is solid cream and stays cream; the day you are looking at wears a separate gold ring and drives the card below. */
+#tk7 .t7-tile .t7-ck {
+  display: none;
+}
+#tk7#tk7 .t7-tile.on {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--ink);
+}
+#tk7#tk7 .t7-tile.on .bd,
+#tk7#tk7 .t7-tile.on small,
+#tk7#tk7 .t7-tile.on .dn {
+  background: transparent;
+  color: var(--ink);
+}
+#tk7#tk7 .t7-tile.lk {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--c);
+  outline: 3px solid var(--g);
+  outline-offset: 3px;
+}
+#tk7#tk7 .t7-tile.lk.on {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--ink);
+}
+#tk7#tk7 .t7-tile.lk .bd,
+#tk7#tk7 .t7-tile.lk small {
+  color: var(--mut);
+}
+#tk7#tk7 .t7-tile.lk.on .bd,
+#tk7#tk7 .t7-tile.lk.on small {
+  color: var(--ink);
+}
+#tk7 .t7-dd {
+  padding: 4px 4px 6px;
+}
+#tk7 .t7-hint .t7-pl {
+  margin: 10px 0 4px;
+}
+#tk7 .t7-hres .t7-card {
+  margin-top: 8px;
+}
+@media (max-width: 900px) {
+  #tk7 .t7-hint.has .t7-pl {
+    display: none;
+  }
+  #tk7 .t7-q.t7-dq .t7-dpanel {
+    margin-top: 12px;
+  }
+  #tk7#tk7#tk7 .t7-hero {
+    height: 230px;
+  }
+}
+/* Dec 9 (Zale): learn more lives on the photo; one gold sales line sits right under the tiles; the box under the tiles only appears when it has something the tile does not */
+#tk7 .t7-hero {
+  position: relative;
+}
+#tk7 .t7-plink {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--c);
+  background: rgba(21, 17, 15, 0.62);
+  color: var(--c);
+  font: 700 15px 'Bricolage Grotesque';
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+#tk7 .t7-plink:hover {
+  background: rgba(21, 17, 15, 0.8);
+}
+#tk7 .t7-gold {
+  margin: 12px 0 4px;
+}
+#tk7 .t7-gold .t7-sum {
+  margin: 8px 0 0;
+  font: 700 16px 'Bricolage Grotesque';
+  color: var(--c);
+}
+#tk7 .t7-gold .t7-sum span {
+  color: var(--g);
+}
+#tk7 .t7-gold .t7-nudge,
+#tk7 .t7-hres .t7-up {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--g);
+  background: rgba(214, 181, 74, 0.12);
+  color: var(--c);
+  font: 700 15px/1.35 'Bricolage Grotesque';
+  text-align: left;
+  cursor: pointer;
+}
+#tk7 .t7-hres .t7-up b {
+  color: var(--g);
+  white-space: nowrap;
+}
+#tk7 .t7-gold .t7-nudge b {
+  color: var(--g);
+}
+#tk7 .t7-hres .t7-up {
+  margin: 10px 0 0;
+}
+#tk7 .t7-hres .t7-prow {
+  display: none;
+}
+#tk7 .t7-sleepline {
+  margin-top: 12px;
+}
+@media (min-width: 901px) {
+  #tk7#tk7#tk7 .t7-tw.t7-one {
+    grid-template-columns: minmax(0, 760px) !important;
+    justify-content: center;
+  }
+}
+#tk7 .t7-hres .t7-card > small {
+  display: none;
+}
+/* Dec 9 (Zale): one rule on every step: chosen = cream, the tile you are looking at = gold ring */
+#tk7#tk7#tk7 .t7-tile2 {
+  border-color: rgba(242, 237, 227, 0.55);
+}
+#tk7#tk7#tk7 .t7-tile2.lk {
+  background: transparent;
+  color: #f2ede3;
+  outline: 3px solid #d6b54a;
+  outline-offset: 3px;
+}
+#tk7#tk7#tk7 .t7-tile2.lk .t7-tk,
+#tk7#tk7#tk7 .t7-tile2.lk .nm,
+#tk7#tk7#tk7 .t7-tile2.lk .ft {
+  color: #f2ede3;
+}
+#tk7#tk7#tk7 .t7-tile2.lk .t7-st button {
+  border-color: #f2ede3;
+  color: #f2ede3;
+}
+#tk7#tk7#tk7 .t7-tile2.on,
+#tk7#tk7#tk7 .t7-tile2.on.lk {
+  background: #f2ede3;
+  border-color: #f2ede3;
+  color: #2b2628;
+}
+#tk7#tk7#tk7 .t7-tile2.on .t7-tk,
+#tk7#tk7#tk7 .t7-tile2.on .nm,
+#tk7#tk7#tk7 .t7-tile2.on .ft {
+  color: #2b2628;
+}
+#tk7#tk7#tk7 .t7-tile2.on .t7-st button {
+  border-color: #2b2628;
+  color: #2b2628;
+}
+#tk7 .t7-gold .t7-pass {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--mut);
+}
+/* Dec 9 (Zale): the box under the tiles holds choices, not a story (the story is behind the photo link) */
+#tk7 .t7-tp .t7-why {
+  display: none;
+}
+#tk7 .t7-chip.sold {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+/* Desktop: order on the right with Back and Next on top and the order list below; no bottom bar */
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-page.t7-tws {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas: 'rail rail' 'mid side';
+    max-width: 1320px;
+  }
+  #tk7#tk7#tk7 .t7-page.t7-tws > .t7-side {
+    display: block;
+  }
+  #tk7#tk7#tk7:not(.t7-hm) .t7-bar {
+    display: none !important;
+  }
+  #tk7#tk7#tk7 .t7-tw.t7-one {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #tk7 .t7-oside .t7-stop {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  #tk7 .t7-oside .t7-stop b {
+    font: 800 30px 'Bricolage Grotesque';
+    color: var(--g);
+  }
+  #tk7 .t7-oside .t7-fine {
+    margin: 2px 0 14px;
+  }
+  #tk7 .t7-snav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  #tk7 .t7-snav .t7-pri {
+    flex: 1;
+    min-height: 56px;
+    border-radius: 999px;
+    background: var(--g);
+    border-color: var(--g);
+    color: var(--ink);
+    font: 800 17px 'Bricolage Grotesque';
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  #tk7 .t7-snav .t7-pri:disabled {
+    background: transparent;
+    color: var(--mut);
+    border-color: var(--line);
+  }
+  #tk7 .t7-snav .t7-bk {
+    flex: none;
+    width: 56px;
+    min-height: 56px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 22px;
+  }
+  #tk7 .t7-oside {
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+  }
+}
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-lc .t7-hero {
+    height: auto;
+    min-height: 300px;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 80px;
+  }
+  #tk7#tk7#tk7 .t7-lc .t7-hero .tx {
+    position: relative;
+    inset: auto;
+    padding: 0 28px 26px;
+  }
+}
+/* Dec 9 (Zale): two columns on desktop: the step (photo, tiles, then its choices right under them) and the order */
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-page.t7-tws .t7-tw {
+    display: block !important;
+  }
+  #tk7#tk7#tk7 .t7-page.t7-tws .t7-tp {
+    margin-top: 18px;
+  }
+  #tk7 .t7-camps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #tk7 .t7-camps .t7-camp {
+    margin: 0;
+  }
+}
+#tk7 .t7-camp {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 14px 16px;
+}
+#tk7 .t7-camp .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+#tk7 .t7-camp .hd em {
+  font: 800 17px 'Bricolage Grotesque';
+  font-style: normal;
+  color: var(--g);
+  white-space: nowrap;
+}
+#tk7 .t7-camp.sold {
+  opacity: 1;
+  border-style: dashed;
+}
+#tk7 .t7-camp.sold .hd em {
+  color: #e07a5f;
+}
+#tk7 .t7-camp.sold b,
+#tk7 .t7-camp.sold span,
+#tk7 .t7-camp.sold small {
+  color: #8f8a82;
+}
+#tk7 .t7-camp small {
+  color: var(--c);
+}
+#tk7 .t7-camp.on {
+  border-color: var(--c);
+  background: rgba(242, 237, 227, 0.06);
+}
+#tk7 .t7-cctl {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+#tk7 .t7-cctl > span {
+  font: 700 15px 'Bricolage Grotesque';
+}
+#tk7 .t7-cctl .t7-chip {
+  flex: none;
+  padding: 0 14px;
+  margin-left: auto;
+}
+#tk7 .t7-cpick {
+  margin-top: 8px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid var(--c);
+  background: none;
+  color: var(--c);
+  font: 700 15px 'Bricolage Grotesque';
+  cursor: pointer;
+}
+#tk7 .t7-cx {
+  align-self: flex-start;
+  min-height: 36px;
+  font-size: 14px;
+}
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-page.t7-tws .t7-tile2 {
+    min-height: 120px;
+  }
+  #tk7#tk7#tk7 .t7-page.t7-tws .t7-lc .t7-hero h1 {
+    font-size: 52px;
+  }
+}
+#tk7 .t7-camp {
+  justify-content: flex-start;
+}
+#tk7 .t7-cpick {
+  text-align: center;
+  margin-top: auto;
+}
+#tk7 .t7-camp .t7-cpick {
+  margin-top: 12px;
+}
+/* Dec 9 (Zale): camp cards: logo, name, one short line, price or Sold out; plus and minus like the tiles */
+#tk7 .t7-camp .hd {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+#tk7 .t7-camp .hd img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+#tk7 .t7-camp .hd span {
+  margin-top: 2px;
+  color: var(--c);
+  font-weight: 600;
+}
+#tk7 .t7-camp .hd em {
+  text-align: right;
+  line-height: 1.2;
+  font-size: 16px;
+}
+#tk7 .t7-camp small.pw {
+  margin-top: 8px;
+  color: var(--mut);
+}
+#tk7 .t7-camp .t7-pwc {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 0 14px;
+  min-height: 44px;
+}
+#tk7 .t7-camp .t7-cctl {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+#tk7 .t7-camp.sold .hd img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+#tk7 .t7-camp .hd span {
+  font-size: 15px;
+  line-height: 1.35;
+}
+/* Dec 9 (Zale): calmer vehicle choices: no box around the choices, a slim vehicle switch, compact camp cards */
+#tk7#tk7 .t7-page.t7-tws .t7-tp {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+#tk7 .t7-tp .t7-lab {
+  margin: 18px 0 8px;
+  font: 800 13px 'Bricolage Grotesque';
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+#tk7 .t7-tp .t7-lab:first-child {
+  margin-top: 4px;
+}
+#tk7#tk7 .t7-tp .t7-chips {
+  display: inline-flex;
+  gap: 0;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+#tk7#tk7 .t7-tp .t7-chips .t7-chip {
+  flex: none;
+  min-height: 40px;
+  min-width: 84px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--c);
+  font: 700 15px 'Bricolage Grotesque';
+}
+#tk7#tk7 .t7-tp .t7-chips .t7-chip.on {
+  background: var(--c);
+  color: var(--ink);
+}
+#tk7#tk7 .t7-camps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  #tk7#tk7 .t7-camps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#tk7#tk7 .t7-camp {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: rgba(242, 237, 227, 0.03);
+}
+#tk7#tk7 .t7-camp.on {
+  border-color: var(--c);
+  background: rgba(242, 237, 227, 0.07);
+}
+#tk7#tk7 .t7-camp .hd {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+#tk7#tk7 .t7-camp .hd img {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+#tk7#tk7 .t7-camp .hd b {
+  font: 800 18px 'Bricolage Grotesque';
+  margin: 0;
+}
+#tk7#tk7 .t7-camp .hd em {
+  font: 800 18px 'Bricolage Grotesque';
+  font-style: normal;
+  color: var(--g);
+}
+#tk7#tk7 .t7-camp .wh {
+  margin: 8px 0 0;
+  font: 500 15px/1.4 'Bricolage Grotesque';
+  color: var(--mut);
+}
+#tk7#tk7 .t7-camp .ft {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+#tk7#tk7 .t7-camp .ft .pw {
+  font: 600 14px 'Bricolage Grotesque';
+  color: var(--c);
+}
+#tk7#tk7 .t7-camp .t7-pwc {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: none;
+  color: var(--c);
+  font: 700 14px 'Bricolage Grotesque';
+  cursor: pointer;
+}
+#tk7#tk7 .t7-camp .t7-pwc.on {
+  border-color: var(--c);
+  background: var(--c);
+  color: var(--ink);
+}
+#tk7#tk7 .t7-camp .t7-so {
+  font: 800 14px 'Bricolage Grotesque';
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e07a5f;
+}
+#tk7#tk7 .t7-camp.sold {
+  border-style: dashed;
+  background: none;
+}
+#tk7#tk7 .t7-camp.sold .hd img {
+  opacity: 0.45;
+  filter: none;
+}
+#tk7#tk7 .t7-camp.sold b,
+#tk7#tk7 .t7-camp.sold .wh,
+#tk7#tk7 .t7-camp.sold .pw {
+  color: #8f8a82;
+}
+#tk7#tk7 .t7-camp .t7-st button {
+  width: 40px;
+  height: 40px;
+}
+#tk7 .t7-tp .t7-fcfs {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 14px 'Bricolage Grotesque';
+  color: var(--mut);
+}
+#tk7#tk7#tk7 .t7-tp {
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#tk7#tk7#tk7 .t7-tp .t7-chips {
+  display: inline-flex !important;
+  width: auto !important;
+  max-width: 100%;
+}
+#tk7#tk7#tk7 .t7-tp .t7-fcfs {
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  margin-top: 12px;
+}
+#tk7#tk7#tk7#tk7 .t7-tp .t7-chips {
+  display: flex !important;
+  width: fit-content !important;
+  grid-template-columns: none !important;
+}
+/* Dec 9 (Zale): tight and clean: the vehicle switch sits right under the tiles, the camp cards right under it */
+#tk7#tk7#tk7 .t7-tp .t7-lab {
+  display: none;
+}
+#tk7#tk7#tk7 .t7-tp {
+  margin-top: 12px !important;
+}
+#tk7#tk7#tk7#tk7 .t7-tp .t7-chips {
+  margin: 0 0 10px;
+}
+#tk7#tk7#tk7 .t7-tp .t7-fcfs {
+  margin-top: 10px;
+}
+#tk7#tk7#tk7 .t7-tw > .t7-sleepline {
+  margin-top: 10px;
+}
+@media (min-width: 1000px) {
+  #tk7 .t7-oside .t7-cko {
+    width: 100%;
+    min-height: 50px;
+    margin: -4px 0 16px;
+    border-radius: 999px;
+    border: 2px solid var(--g);
+    background: none;
+    color: var(--g);
+    font: 800 16px 'Bricolage Grotesque';
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  #tk7 .t7-oside .t7-cko:disabled {
+    border-color: var(--line);
+    color: var(--mut);
+  }
+}
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-snav .t7-bk {
+    border: 2px solid var(--line);
+    background: none;
+    color: var(--c);
+  }
+}
+/* Dec 9 (Zale): Car / Van / RV live inside the Vehicle camping tile */
+#tk7 .t7-tile2 .t7-vsw {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 2px solid rgba(43, 38, 40, 0.35);
+  border-radius: 999px;
+  margin: 2px auto 0;
+  width: max-content;
+  max-width: 100%;
+}
+#tk7 .t7-tile2 .t7-vsw button {
+  min-height: 36px;
+  min-width: 48px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 700 14px 'Bricolage Grotesque';
+  cursor: pointer;
+}
+#tk7#tk7#tk7 .t7-tile2 .t7-vsw button.on {
+  background: #2b2628;
+  color: #f2ede3;
+}
+#tk7#tk7#tk7 .t7-tile2:not(.on):not(.lk) .t7-vsw {
+  border-color: rgba(242, 237, 227, 0.4);
+}
+#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .t7-vsw button.on {
+  background: #f2ede3;
+  color: #2b2628;
+}
+#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button {
+  width: auto !important;
+  height: auto !important;
+  min-height: 36px;
+  min-width: 52px;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #2b2628 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button.on {
+  background: #2b2628 !important;
+  color: #f2ede3 !important;
+}
+#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw button {
+  color: #f2ede3 !important;
+}
+#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw button.on {
+  background: #f2ede3 !important;
+  color: #2b2628 !important;
+}
+@media (max-width: 600px) {
+  #tk7#tk7#tk7#tk7 .t7-tile2 .t7-vsw {
+    flex-direction: column;
+    width: 100%;
+    border-radius: 14px;
+    gap: 2px;
+  }
+  #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button {
+    width: 100% !important;
+    min-height: 44px;
+    min-width: 0;
+    border-radius: 11px !important;
+  }
+}
+#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button {
+  text-align: center;
+  justify-content: center;
+}
+/* Dec 9 (Zale): on phone, Car / Van / RV hang under the Vehicle camping tile as one attached bar (a notch points up at the tile) */
+#tk7 .t7-vbar {
+  display: none;
+}
+@media (max-width: 600px) {
+  #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw {
+    display: none;
+  }
+  #tk7 .t7-vbar {
+    display: block;
+    position: relative;
+    margin: 12px 0 0;
+    padding: 6px;
+    border-radius: 12px;
+    background: #f2ede3;
+  }
+  #tk7 .t7-vbar::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    margin-left: -10px;
+    border: 10px solid transparent;
+    border-top: 0;
+    border-bottom-color: #f2ede3;
+  }
+  #tk7 .t7-vbar .t7-vsw {
+    display: flex;
+    gap: 4px;
+  }
+  #tk7#tk7#tk7 .t7-vbar .t7-vsw button {
+    flex: 1;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #2b2628;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #tk7#tk7#tk7 .t7-vbar .t7-vsw button.on {
+    background: #2b2628;
+    color: #f2ede3;
+  }
+}
+#tk7#tk7#tk7 .t7-vbar .t7-vsw button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#tk7#tk7#tk7 .t7-hero .t7-eb {
+  margin: 0 0 2px;
+}
+#tk7#tk7#tk7 .t7-hero h1 {
+  margin-top: 2px;
+}
+#tk7#tk7#tk7#tk7 .t7-hero .tx h1 {
+  margin-top: 4px !important;
+}
+/* Dec 9 (Zale): learn-more panel: a calm read-only look */
+.t7-sheet .t7-pv {
+  padding-bottom: 8px;
+}
+.t7-sheet .pv-hero {
+  position: relative;
+  height: 260px;
+  margin: 6px 0 0;
+  background-size: cover;
+  background-position: 50% 40%;
+}
+.t7-sheet .pv-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 17, 15, 0) 40%, rgba(21, 17, 15, 0.85));
+}
+.t7-sheet .pv-tx {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  z-index: 1;
+}
+.t7-sheet .pv-tx .ebs {
+  margin: 0 0 4px;
+}
+.t7-sheet .pv-tx h2 {
+  margin: 0;
+  font-family: 'Pickathon 2014', 'Work Sans', sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.02;
+  color: #f2ede3;
+}
+.t7-sheet .t7-pv .lead2 {
+  margin: 16px 0 0;
+  font: 500 17px/1.5 'Bricolage Grotesque';
+  color: #f2ede3;
+}
+.t7-sheet .pv-facts {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.t7-sheet .pv-facts li {
+  position: relative;
+  padding-left: 22px;
+  font: 600 15px/1.4 'Bricolage Grotesque';
+  color: #d6cfc4;
+}
+.t7-sheet .pv-facts li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6b54a;
+}
+.t7-sheet .pv-map {
+  margin: 16px 0 0;
+}
+.t7-sheet .pv-map img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+.t7-sheet .pv-map small {
+  display: block;
+  margin-top: 6px;
+  font: 500 13px 'Bricolage Grotesque';
+  color: #a9a19a;
+}
+.t7-sheet .t7-pv-back {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 999px !important;
+  border: 2px solid #f2ede3 !important;
+  color: #f2ede3;
+  font: 800 16px 'Bricolage Grotesque' !important;
+}
+.t7-sheet .x0 {
+  background: rgba(21, 17, 15, 0.6) !important;
+  border-color: #f2ede3 !important;
+  top: 18px;
+}
+/* order popup: same type, slimmer counters */
+.t7-sheet .t7-st button {
+  width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border-radius: 8px !important;
+}
+.t7-sheet .t7-st .n {
+  min-width: 28px;
+  font-size: 18px;
+}
+.t7-sheet .t7-lns h4 {
+  margin-top: 18px;
+}
+.t7-sheet .foot .t7-pri {
+  border-radius: 999px !important;
+}
+.t7-sheet .foot .t7-sec {
+  border-radius: 999px !important;
+}
+/* Dec 9 (Zale): full answers in the learn-more panel; the photo and name stay put while it scrolls; the map is small */
+.t7-sheet .t7-pv {
+  position: relative;
+}
+.t7-sheet .pv-hero {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 190px;
+}
+.t7-sheet .pv-sec {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(242, 237, 227, 0.14);
+}
+.t7-sheet .pv-sec h3 {
+  margin: 0 0 10px;
+  font: 800 13px 'Bricolage Grotesque';
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f2cf62;
+}
+.t7-sheet .pv-map img {
+  max-width: 320px;
+  margin: 0 auto;
+}
+.t7-sheet .pv-map small {
+  text-align: center;
+}
+@media (min-width: 700px) {
+  .t7-sheet .pv-hero {
+    height: 220px;
+  }
+}
+.t7-sheet .t7-pv .pv-hero {
+  margin-top: 0;
+}
+#tk7#tk7 .t7-camp .vs {
+  margin: 4px 0 0;
+  font: 600 13px 'Bricolage Grotesque';
+  color: var(--mut);
+}
+.t7-sheet .pv-you {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid #d6b54a;
+  background: rgba(214, 181, 74, 0.1);
+  border-radius: 0 8px 8px 0;
+}
+.t7-sheet .pv-you b {
+  display: block;
+  font: 800 12px 'Bricolage Grotesque';
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f2cf62;
+  margin-bottom: 4px;
+}
+.t7-sheet .pv-you p {
+  margin: 4px 0 0;
+  font: 600 15px/1.4 'Bricolage Grotesque';
+  color: #f2ede3;
+}
+#tk7 .t7-sp.off {
+  opacity: 0.4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+#tk7 .t7-sp.off span {
+  text-decoration: line-through;
+}
+#tk7 .t7-sp.off small {
+  font: 600 10px 'Bricolage Grotesque';
+  margin-top: 2px;
+}
+#tk7#tk7 .t7-gold .t7-nudge {
+  display: block;
+  text-align: left;
+  padding: 12px 16px;
+}
+#tk7#tk7 .t7-gold .t7-nudge u {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--g);
+}
+.t7-sheet .pv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 20px 0 4px;
+  min-height: 44px;
+  font: 800 16px 'Bricolage Grotesque';
+  color: #f2cf62;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

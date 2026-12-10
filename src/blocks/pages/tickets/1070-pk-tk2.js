@@ -6406,7 +6406,7 @@
   try {
     var hcs = document.createElement('style');
     hcs.textContent =
-      '#root header .tk-hcart{min-height:36px;height:36px;padding:0 12px;border-radius:18px;background:#F2CF62;color:#2B2628;font:800 14px \'Bricolage Grotesque\',system-ui,sans-serif;white-space:nowrap;letter-spacing:0;text-transform:none} @media(min-width:1000px){#root header .tk-hcart{display:none}} @media(max-width:999px){html.tk-hdst #root header button[aria-label="Pickathon home"]>span{display:none!important}}';
+      "#pk-tkret{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:950;display:flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:#D6B54A;color:#2B2628;font:800 15px 'Bricolage Grotesque',system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}#root header .tk-hcart{min-height:36px;height:36px;padding:0 12px;border-radius:18px;background:#F2CF62;color:#2B2628;font:800 14px 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;letter-spacing:0;text-transform:none} @media(min-width:1000px){#root header .tk-hcart{display:none}} @media(max-width:999px){html.tk-hdst #root header button[aria-label=\"Pickathon home\"]>span{display:none!important}}";
     document.head.appendChild(hcs);
   } catch (x) {} /* header ticket status pill: global, since the tickets CSS loads lazily */
   function ordTick() {
@@ -6455,6 +6455,39 @@
         } catch (x) {}
       }
       var onTk = /^#\/?tickets/.test(location.hash || '');
+      /* Dec 9 (Zale): a visitor who left a ticket panel for Coyote or the Farm sees a slim gold bar back to their tickets until they return */
+      var out = '';
+      try {
+        out = sessionStorage.getItem('pk_tkout') || '';
+        if (onTk && out) {
+          sessionStorage.removeItem('pk_tkout');
+          out = '';
+        }
+      } catch (x) {}
+      var RB = document.getElementById('pk-tkret');
+      if (out && has && !onTk) {
+        if (!RB) {
+          RB = document.createElement('a');
+          RB.id = 'pk-tkret';
+          document.body.appendChild(RB);
+        }
+        RB.href = window.__pkTkSt.href;
+        var tl =
+          '$' +
+          (Math.round(t.total * 100) / 100).toLocaleString('en-US', {
+            minimumFractionDigits: t.total % 1 ? 2 : 0,
+            maximumFractionDigits: 2,
+          });
+        var tx = '← Back to your tickets · ' + n + (n === 1 ? ' item' : ' items') + ', ' + tl;
+        if (RB.textContent !== tx) RB.textContent = tx;
+        var nv = document.querySelector('#root nav[aria-label="App"]'),
+          nr = nv && nv.getBoundingClientRect(),
+          nh =
+            nr && nr.height && nr.top < innerHeight && getComputedStyle(nv).display !== 'none'
+              ? innerHeight - nr.top
+              : 0;
+        RB.style.bottom = 'calc(' + (nh + 14) + 'px + ' + (nh ? '0px' : 'env(safe-area-inset-bottom,0px)') + ')';
+      } else if (RB) RB.remove();
       var nav = document.querySelector('#root nav[aria-label="App"]'),
         tab = nav && nav.querySelector('button'),
         dot = tab && tab.querySelector('.tk-tabn');

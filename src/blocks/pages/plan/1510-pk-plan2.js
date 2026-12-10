@@ -2265,6 +2265,14 @@
     a.go('hoods');
   }
   function go(to) {
+    if (to.indexOf('tab:') === 0) {
+      var want = to.slice(4),
+        tb = $$('#root nav[aria-label="App"] button').filter(function (x) {
+          return x.textContent.trim() === want;
+        })[0];
+      if (tb) tb.click();
+      return;
+    }
     if (to.indexOf('hash:') === 0) {
       location.hash = to.slice(5);
       return;
@@ -2422,15 +2430,49 @@
       return false;
     }
   } // the desktop header carries it (design_studio-127): no second card
+  /* Nov 29 (Zale), restored Dec 9 (design_home): in a phone or tablet browser the bottom tabs are hidden, so the header menu
+     carries the four main pages on top. Each row presses the hidden tab, so it goes exactly where the tab goes. */
+  var MAINS = [
+    ['Tickets', 'Pick your days and get your passes', 'Tickets', 'M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'],
+    ['Lineup', '2027 names soon, and every year since 1999', 'Lineup', 'M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0'],
+    ['The Farm', 'Neighborhoods, stages and the map', 'The Farm', 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'],
+    ['Watch', 'Songs and sets from past summers', 'Watch', 'M3 6h18v12H3zM8 21h8'],
+  ];
+  function brwMenu() {
+    return document.documentElement.classList.contains('pk-brw') && !!document.querySelector('#root nav[aria-label="App"]');
+  }
+  function mainsHTML() {
+    if (!brwMenu()) return '';
+    return (
+      '<div class="pk-mmain" role="navigation" aria-label="Main">' +
+      MAINS.map(function (m) {
+        return (
+          '<button type="button" data-go="tab:' +
+          m[2] +
+          '"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="' +
+          m[3] +
+          '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span><span class="pk-mm-t">' +
+          m[0] +
+          '</span><span class="pk-mm-x">' +
+          m[1] +
+          '</span></span><span aria-hidden="true" class="pk-mm-c">›</span></button>'
+        );
+      }).join('') +
+      '</div>'
+    );
+  }
   function moreHTML() {
     var u = site().user;
     return (
-      '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">More</h2><button type="button" class="pl-x" data-close aria-label="Close">' +
+      '<div class="pl-sheet-top"><h2 class="pl-d pl-d-card" id="pl-more-h">' +
+      (brwMenu() ? 'Menu' : 'More') +
+      '</h2><button type="button" class="pl-x" data-close aria-label="Close">' +
       ic('x') +
       '</button></div>' +
       '<form class="pl-search pl-search-ph" role="search" id="pl-more-f"><label class="pl-search-l">' +
       ic('search', 'pl-ic-sm') +
       '<span class="pl-vh">Search Pickathon</span><input type="search" name="q" placeholder="What do you need?" enterkeyhint="search" autocomplete="off"></label></form>' +
+      mainsHTML() +
       /* Dec 3 22:00 (Zale, two pickers; design_other_pages-19): "Build with us" is a big photo card at the top of More, above the rows.
          Creative Neighborhoods is the funnel; the label is for first-timers, the page leads with the name. Line = the Build page's headline with Copy Review's "Many" (re design_trip_info #39). */
       (hdrBuild()
@@ -2589,9 +2631,9 @@
     'click',
     function (e) {
       if (OLD.more || !e.target.closest) return;
-      var b = e.target.closest('#root nav[aria-label="App"] button, #root [data-more-wrap] > button');
+      var b = e.target.closest('#root nav[aria-label="App"] button, #root [data-more-wrap] > button, #root .pk-mnu');
       if (!b) return;
-      if (b.closest('[data-more-wrap]') || /^\s*More\s*$/.test(b.textContent)) {
+      if (b.closest('[data-more-wrap]') || b.classList.contains('pk-mnu') || /^\s*More\s*$/.test(b.textContent)) {
         e.preventDefault();
         e.stopPropagation();
         openMore(b);

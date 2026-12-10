@@ -430,9 +430,9 @@ window.pkXc = window.pkXc || {
     'click',
     function (e) {
       if (OLDMORE || window.__pkPlan2 || !e.target.closest) return;
-      var b = e.target.closest('#root nav[aria-label="App"] button, #root [data-more-wrap] > button');
+      var b = e.target.closest('#root nav[aria-label="App"] button, #root [data-more-wrap] > button, #root .pk-mnu');
       if (!b) return;
-      if (!(b.closest('[data-more-wrap]') || /^\s*More\s*$/.test(b.textContent))) return;
+      if (!(b.closest('[data-more-wrap]') || b.classList.contains('pk-mnu') || /^\s*More\s*$/.test(b.textContent))) return;
       e.preventDefault();
       e.stopPropagation();
       if (window.__pkPagesLoad)
