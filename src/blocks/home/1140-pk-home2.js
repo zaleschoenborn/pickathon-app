@@ -5023,6 +5023,11 @@ window.pkClimbRank = function (C, dd) {
       el.classList.add('pkh2');
       el.classList.toggle('h2-simple', SIMPLE);
       el.innerHTML = skeleton(D);
+      /* the live Home is drawn: a tap held on the instant first screen (0004-first-taps.js) goes through now */
+      if (window.__pkFirstLive)
+        setTimeout(function () {
+          window.__pkFirstLive();
+        }, 60);
       try {
         var HY = window.__pkHomeY;
         window.__pkHomeY = null;

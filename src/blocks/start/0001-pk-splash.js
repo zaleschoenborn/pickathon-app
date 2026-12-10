@@ -2,6 +2,11 @@
    Runs first, before the big page code. Draws the 2027 wordmark on the site's dark color with a thin gold line that fills
    as the page loads (code read, data in, first draw), then fades out once the app has drawn its first page. Static: no pulsing. */
 (function () {
+  /* Home on an upright phone shows the instant first screen instead (0003-hero-first.js sets __pkFirst; it runs before this) */
+  if (window.__pkFirst) {
+    window.__pkLoad = window.__pkSplashOff = function () {};
+    return;
+  }
   var d = document,
     h = d.documentElement,
     el = d.createElement('div'),

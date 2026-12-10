@@ -1,50 +1,501 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><style id="pk-first-paint">html{background:#2B2628;color-scheme:dark}</style><script id="pk-mode-js">/*@src blocks/0002-pk-mode.js*/</script><script id="pk-hero-first">/*@src blocks/0003-hero-first.js*/</script><script id="pk-splash-js">/*@src blocks/0001-pk-splash.js*/</script><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="i/launch/launch-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="i/launch/launch-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="i/launch/launch-640x1136.png"><style id="ds-tokens">/*@src blocks/0005-ds-tokens.css*/</style><style id="ds-components">/*@src blocks/0006-ds-components.css*/</style><link rel="preload" href="fonts/pickathon-2014.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="data.rt.json" as="fetch" crossorigin><script>/*@src blocks/0010-browser-banner-mode.js*/</script><script>/*@src blocks/0020-yt-no-hq720-list.js*/</script><script>/*@src blocks/0030-ticket-feed-map.js*/</script><script>/*@src blocks/0040-app-no-pinch-zoom.js*/</script><script>/*@src blocks/0050-class-colors.js*/</script><script defer src="focus.js?v=5684"></script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><script>/*@src blocks/0060-phone-photo-swap.js*/</script><!--pk-launch:off--><style id="pk-rsp-css">/*@src blocks/0070-pk-rsp-css.css*/</style><script id="pk-tfw-js">/*@src blocks/0080-pk-tfw-js.js*/</script><style id="pk-tf-css">/*@src blocks/0090-pk-tf-css.css*/</style><style id="pk-as-intro-css">/*@src blocks/0100-pk-as-intro-css.css*/</style><style id="pkl27-css"></style><style id="pp-r1">/*@src blocks/0110-pp-r1.css*/</style><style id="pk-ah-stg-fix">/*@src blocks/0120-pk-ah-stg-fix.css*/</style><title>Pickathon · Aug 5–8, 2027 · Pendarvis Farm (test)</title><meta name="description" content="Pickathon: music, camping and hand-built neighborhoods on Pendarvis Farm, 12 miles from Portland. August 5–8, 2027; gates open Wednesday, August 4."><meta name="robots" content="noindex"><!--/pk-launch--><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#12160F"><link rel="manifest" href="manifest.json">
-<script id="pk-ticket-settings">/*@src blocks/0130-pk-ticket-settings.js*/</script><script id="pk-shared">/*@src blocks/0135-pk-shared.js*/</script>
-<style id="pk-bs">/*@src blocks/0140-pk-bs.css*/</style>
-<style id="pk-bk3">/*@src blocks/0150-pk-bk3.css*/</style><style id="pk-bk2">/*@src blocks/0160-pk-bk2.css*/</style><style>/*@src blocks/0170-root.css*/</style>
+<!doctype html><html lang="en"><meta charset="utf-8"><style id="pk-first-paint">html{background:#2B2628;color-scheme:dark}</style><!--FIRST-CSS--><style id="pk-first-css">html { background: rgb(43, 38, 40); color-scheme: dark; }:root { --ds-bg: #2B2628; --ds-bg-raised: #352F31; --ds-bg-deep: #1F1B1C; --ds-bg-media: #15110F; --ds-line: #4A4245; --ds-edge: #6A6163; --ds-text: #F2EDE3; --ds-text-2: #CFC7B8; --ds-text-3: #A89F92; --ds-text-on-gold: #2B2628; --ds-gold: #D6B54A; --ds-gold-bright: #F2CF62; --ds-gold-tint: rgba(214, 181, 74, .18); --ds-error: #E58A6E; --ds-hover: rgba(242, 237, 227, .1); --ds-cream-edge: rgba(242, 237, 227, .88); --ds-font: "Bricolage Grotesque", system-ui, sans-serif; --ds-font-display: "Pickathon 2014", "Bricolage Grotesque", Impact, sans-serif; --ds-fs-label: 14px; --ds-fs-btn: 15px; --ds-fs-body: 16px; --ds-fs-card: 19px; --ds-fs-sub: 20px; --ds-fs-h3: 24px; --ds-fs-h2: 32px; --ds-fs-h1: 44px; --ds-lh-body: 1.45; --ds-lh-tight: 1.05; --ds-track-label: 1px; --ds-s1: 4px; --ds-s2: 8px; --ds-s3: 12px; --ds-s4: 16px; --ds-s5: 24px; --ds-s6: 32px; --ds-s7: 48px; --ds-s8: 64px; --ds-gutter: 20px; --ds-r-chip: 4px; --ds-r-box: 6px; --ds-r-sheet: 12px; --ds-r-pill: 999px; --ds-target: 44px; --ds-btn-h: 50px; --ds-btn-h-compact: 44px; --ds-border: 2px; --ds-z-bars: 100; --ds-z-install: 200; --ds-z-cookie: 300; --ds-z-mini: 400; --ds-z-sheet: 500; --ds-z-popup: 600; --ds-ease: .15s ease-out; }@media (min-width: 768px){:root { --ds-fs-label: 15px; --ds-fs-btn: 16px; --ds-fs-body: 17px; --ds-fs-card: 20px; --ds-fs-sub: 21px; --ds-gutter: 32px; --ds-fs-h2: 36px; --ds-fs-h1: 52px; }}@media (min-width: 1200px){:root { --ds-fs-label: 16px; --ds-fs-body: 18px; --ds-fs-card: 21px; --ds-fs-sub: 24px; --ds-gutter: 58px; --ds-btn-h: 56px; --ds-fs-h3: 28px; --ds-fs-h2: 44px; --ds-fs-h1: 64px; }}@media (prefers-reduced-motion: reduce){:root { --ds-ease: 0ms linear; }}:root { --bg: #2B2628; color-scheme: dark; }html, body { margin: 0px; height: 100%; background: var(--bg); color: rgb(242, 237, 227); }#root { min-height: 100%; }@keyframes pkxf2 { 
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}@keyframes pkxf3 { 
+  0%, 30% { opacity: 1; }
+  33%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}@keyframes pkshk { 
+  0% { transform: translate(0px) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-0.4deg); }
+  50% { transform: translate(2px, -1px) rotate(0.4deg); }
+  100% { transform: translate(0px); }
+}@keyframes pkhit { 
+  0% { transform: scale(1.25); background: rgb(242, 179, 61); }
+  100% { transform: scale(1); }
+}@keyframes pkdka { 
+  0% { width: 0px; }
+  100% { width: 100%; }
+}@keyframes pkdkb { 
+  0% { width: 0px; }
+  100% { width: 100%; }
+}@keyframes pkfa { 
+  0% { opacity: 0.15; }
+  100% { opacity: 1; }
+}@keyframes pkfb { 
+  0% { opacity: 0.15; }
+  100% { opacity: 1; }
+}@media (orientation: landscape) and (max-height: 500px){html:root:root:root .pkp > nav[style*="repeat(5"] { padding: 2px 2px max(2px,env(safe-area-inset-bottom,0px)) !important; }html:root:root:root .pkp > nav[style*="repeat(5"] > button { min-height: 36px !important; flex-direction: row !important; gap: 6px !important; justify-content: center !important; align-items: center !important; }}@media (orientation: landscape) and (max-height: 500px) and (max-width: 1199px){html:root:root:root .pkp > header { padding-top: 4px !important; padding-bottom: 4px !important; min-height: 0px !important; }html:root:root:root .pkp > header img { max-height: 34px !important; width: auto !important; }html:root:root:root .pkp h1 { font-size: clamp(24px, 7vh, 34px) !important; line-height: 1.08 !important; min-height: 0px !important; }html:root:root:root .pkp main section { scroll-margin-top: 8px; }}html:root:root:root .pkp-mono { font-size: 12px !important; }html:root:root:root nav span, html:root:root:root [role="tablist"] span { font-size: 12px !important; }:root { --pk-fs-body: clamp(16px,11px + .55vw,22px); --pk-fs-kick: clamp(12px,8px + .4vw,16px); --pk-fs-lab: clamp(13px,9px + .42vw,17px); --pk-fs-h2: clamp(30px,16px + 1.5vw,50px); --pk-fs-name: clamp(15px,9px + .6vw,22px); }:root { --pk-fs-lede: clamp(18px,13px + .7vw,26px); --pk-fs-cname: clamp(32px,20px + 1.3vw,50px); }html { text-size-adjust: 100% !important; }:root { --pk-fs-lede: clamp(19px,14px + .7vw,26px); --pk-fs-cname: clamp(28px,19px + 1.3vw,50px); }@media (max-width: 350px){html:root:root:root nav span, html:root:root:root [role="tablist"] span { font-size: 11px !important; }}body { margin: 0px; background: rgb(43, 38, 40); }html, body, button, a, select, label, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }h1, h2, h3, button, strong { text-wrap: balance; }p, li { text-wrap: pretty; }html, body, * { scrollbar-width: none !important; }.pk27 [style*="background: #0C0F0A"] { background-color: rgb(34, 30, 32) !important; }.pk27 [style*="background: #ECEEDF"] { background-color: rgb(67, 61, 63) !important; }.pk27 [style*="; color: #1E2A1B"], .pk27 [style^="color: #1E2A1B"] { color: rgb(242, 237, 227) !important; }.pk27 [style*="; color: #4E5A45"], .pk27 [style^="color: #4E5A45"] { color: rgb(207, 198, 200) !important; }.pk27 [style*="solid #2A3125"] { border-color: rgb(79, 71, 73) !important; }[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none !important; }.pk27 [style*="solid #C9CDB8"] { border-color: rgb(90, 82, 84) !important; }.pkp { font-family: "Work Sans", Inter, system-ui, sans-serif !important; background-color: rgb(43, 38, 40) !important; }.pkp h1, .pkp h2 { text-transform: uppercase; letter-spacing: 0.01em; font-family: Anton, Oswald, Impact, "DejaVu Sans Condensed", sans-serif !important; font-weight: 400 !important; line-height: 0.98 !important; }main { overflow-x: clip; }@keyframes pkx3 { 
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  33.3% { opacity: 1; }
+  37.3% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pkx4 { 
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  25% { opacity: 1; }
+  28% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pknbr2 { 
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  50% { opacity: 1; }
+  56% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pknbr3 { 
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  33.3% { opacity: 1; }
+  38% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pknbr6 { 
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  16.5% { opacity: 1; }
+  19.5% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pknbr5 { 
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  20% { opacity: 1; }
+  23% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pknbr4 { 
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  25% { opacity: 1; }
+  29% { opacity: 0; }
+  100% { opacity: 0; }
+}@media (max-width: 1199px){main :is(p, div, span, figcaption, li):is([style*="font-size: 12px"], [style*="font-size: 13px"], [style*="font-size: 14px"]):not(.pkp-mono):not([style*="text-transform"]):not([style*="letter-spacing"]):not([style*="font-weight: 800"]):not([style*="font-weight: 700"]):not(.pk-acard *):not(.pkp-mono *):not([aria-label="Announcement"] *) { font-size: 15px !important; line-height: 1.4 !important; }}@media (max-width: 1199px){.pkq.pkq main h1 { font-size: 34px !important; line-height: 1.05 !important; }}@keyframes pklh5 { 
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  20% { opacity: 1; }
+  24% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklhs5 { 
+  0% { opacity: 1; }
+  20% { opacity: 1; }
+  20.01% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklh3 { 
+  0% { opacity: 0; }
+  6.667% { opacity: 1; }
+  33.333% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklhs3 { 
+  0% { opacity: 1; }
+  33.333% { opacity: 1; }
+  33.343% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklh7 { 
+  0% { opacity: 0; }
+  2.857% { opacity: 1; }
+  14.286% { opacity: 1; }
+  17.143% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklhs7 { 
+  0% { opacity: 1; }
+  14.286% { opacity: 1; }
+  14.296% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklh { 
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  25% { opacity: 1; }
+  30% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pklhs { 
+  0% { opacity: 1; }
+  25% { opacity: 1; }
+  25.01% { opacity: 0; }
+  100% { opacity: 0; }
+}:root { --pkside: clamp(32px,4.5vw,64px); }@media (max-width: 1199px){:root { --pkside: 16px; }}body { font-variant-emoji: text; }:root { --pkgap: 64px; }@media (max-width: 1199px){:root { --pkgap: 36px; }}@keyframes pkr2 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  3% { opacity: 1; pointer-events: auto; }
+  47% { opacity: 1; pointer-events: auto; }
+  50% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr3 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  2% { opacity: 1; pointer-events: auto; }
+  31.333% { opacity: 1; pointer-events: auto; }
+  33.333% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr4 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  1.5% { opacity: 1; pointer-events: auto; }
+  23.5% { opacity: 1; pointer-events: auto; }
+  25% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr5 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  1.2% { opacity: 1; pointer-events: auto; }
+  18.8% { opacity: 1; pointer-events: auto; }
+  20% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr6 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  1% { opacity: 1; pointer-events: auto; }
+  15.667% { opacity: 1; pointer-events: auto; }
+  16.667% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr7 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.857% { opacity: 1; pointer-events: auto; }
+  13.429% { opacity: 1; pointer-events: auto; }
+  14.286% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr8 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.75% { opacity: 1; pointer-events: auto; }
+  11.75% { opacity: 1; pointer-events: auto; }
+  12.5% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr9 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.667% { opacity: 1; pointer-events: auto; }
+  10.444% { opacity: 1; pointer-events: auto; }
+  11.111% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr10 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.6% { opacity: 1; pointer-events: auto; }
+  9.4% { opacity: 1; pointer-events: auto; }
+  10% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr11 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.545% { opacity: 1; pointer-events: auto; }
+  8.545% { opacity: 1; pointer-events: auto; }
+  9.091% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr12 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.5% { opacity: 1; pointer-events: auto; }
+  7.833% { opacity: 1; pointer-events: auto; }
+  8.333% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr13 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.462% { opacity: 1; pointer-events: auto; }
+  7.231% { opacity: 1; pointer-events: auto; }
+  7.692% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr14 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.429% { opacity: 1; pointer-events: auto; }
+  6.714% { opacity: 1; pointer-events: auto; }
+  7.143% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr15 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.4% { opacity: 1; pointer-events: auto; }
+  6.267% { opacity: 1; pointer-events: auto; }
+  6.667% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr16 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.375% { opacity: 1; pointer-events: auto; }
+  5.875% { opacity: 1; pointer-events: auto; }
+  6.25% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr17 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.353% { opacity: 1; pointer-events: auto; }
+  5.529% { opacity: 1; pointer-events: auto; }
+  5.882% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr18 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.333% { opacity: 1; pointer-events: auto; }
+  5.222% { opacity: 1; pointer-events: auto; }
+  5.556% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr19 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.316% { opacity: 1; pointer-events: auto; }
+  4.947% { opacity: 1; pointer-events: auto; }
+  5.263% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr20 { 
+  0% { opacity: 0; z-index: 2; pointer-events: none; }
+  0.3% { opacity: 1; pointer-events: auto; }
+  4.7% { opacity: 1; pointer-events: auto; }
+  5% { opacity: 0; z-index: 0; pointer-events: none; }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkqfade { 
+  0% { opacity: 0; }
+  0.2091% { opacity: 1; }
+  2.439% { opacity: 1; }
+  2.6481% { opacity: 0; }
+  100% { opacity: 0; }
+}@keyframes pkqswap { 
+  0% { opacity: 1; }
+  2.439% { opacity: 1; }
+  2.4395% { opacity: 0; }
+  100% { opacity: 0; }
+}@media (hover: hover){button, a { transition: filter 0.15s, background-color 0.15s, border-color 0.15s; }button:not(:disabled):hover, a[style*="border-radius"]:hover { filter: brightness(0.88); }button[style*="background: transparent"]:not(:disabled):hover, a[style*="background: transparent"]:hover { filter: none; background-color: rgba(242, 237, 227, 0.1) !important; }button[style*="padding: 0;"][style*="background: transparent"]:hover, button[style*="padding: 0; border: 0; background: transparent"]:hover { text-decoration: underline; text-underline-offset: 3px; background-color: transparent !important; }}.pkp h1 { color: rgb(242, 237, 227); }.pkp button[style*="border-radius: 999px"], .pkp a[style*="border-radius: 999px"], .pkp nav button { text-transform: uppercase; letter-spacing: 0.05em; }.pkp nav[aria-label="App"] button, .pkp nav[aria-label="App"] button * { text-transform: none !important; letter-spacing: 0px !important; }.pkp header { border-bottom: 3px solid rgb(214, 181, 74) !important; }.pk27 { background-color: rgb(43, 38, 40) !important; }body.pg-pk27 { background: rgb(43, 38, 40); }@keyframes pkbrl { 
+  0% { transform: translateZ(0px); }
+  100% { transform: translate3d(calc(-50% - 7px), 0px, 0px); }
+}@font-face { font-family: "Pickathon 2014"; src: url("fonts/pickathon-2014.woff2") format("woff2"), url("fonts/pickathon-2014.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }.pkq h1, .pkq h2, .pkq .pkp-head { letter-spacing: 0.01em; font-family: "Pickathon 2014", "Work Sans", sans-serif !important; font-weight: 400 !important; text-transform: none !important; line-height: 0.86 !important; }.pkq h1 { color: rgb(242, 237, 227); font-size: clamp(30px, 5.2vw, 64px) !important; }.pkq header button, .pkq header button span { font-family: "Work Sans", Inter, sans-serif; }.pkq .pkp-mono, .pkq .pkp-mono[style] { font-family: "Courier Prime", ui-monospace, monospace !important; font-weight: 700 !important; letter-spacing: 0px !important; }@keyframes pkssin { 
+  0% { opacity: 0; transform: scale(1.07); }
+  16% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}@keyframes pkr2 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  8% { opacity: 1; pointer-events: auto; }
+  50% { opacity: 1; pointer-events: auto; }
+  58% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr3 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  6.67% { opacity: 1; pointer-events: auto; }
+  33.33% { opacity: 1; pointer-events: auto; }
+  40% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr4 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  5% { opacity: 1; pointer-events: auto; }
+  25% { opacity: 1; pointer-events: auto; }
+  30% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr5 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  4% { opacity: 1; pointer-events: auto; }
+  20% { opacity: 1; pointer-events: auto; }
+  24% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr6 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  3.33% { opacity: 1; pointer-events: auto; }
+  16.67% { opacity: 1; pointer-events: auto; }
+  20% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr7 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  2.86% { opacity: 1; pointer-events: auto; }
+  14.29% { opacity: 1; pointer-events: auto; }
+  17.14% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr8 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  2.5% { opacity: 1; pointer-events: auto; }
+  12.5% { opacity: 1; pointer-events: auto; }
+  15% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr9 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  2.22% { opacity: 1; pointer-events: auto; }
+  11.11% { opacity: 1; pointer-events: auto; }
+  13.33% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr10 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  2% { opacity: 1; pointer-events: auto; }
+  10% { opacity: 1; pointer-events: auto; }
+  12% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr11 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  1.82% { opacity: 1; pointer-events: auto; }
+  9.09% { opacity: 1; pointer-events: auto; }
+  10.91% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkr12 { 
+  0% { opacity: 0; transform: scale(1.04); }
+  1.67% { opacity: 1; pointer-events: auto; }
+  8.33% { opacity: 1; pointer-events: auto; }
+  10% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; pointer-events: none; }
+}@keyframes pkbreel { 
+  0% { opacity: 0; transform: scale(1.04); }
+  2.5% { opacity: 1; }
+  12.5% { opacity: 1; }
+  15% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}@keyframes pkreel { 
+  0% { opacity: 0; transform: scale(1.04); }
+  0.78% { opacity: 1; }
+  4.35% { opacity: 1; }
+  5.13% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}@media (prefers-reduced-motion: reduce){* { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }}.pkp :is(p, div) + h1 { margin-top: 28px !important; }@media print{body * { visibility: hidden !important; }}@keyframes pkpulse { 
+  0% { box-shadow: rgba(255, 111, 89, 0.7) 0px 0px; }
+  70% { box-shadow: rgba(255, 111, 89, 0) 0px 0px 0px 9px; }
+  100% { box-shadow: rgba(255, 111, 89, 0) 0px 0px; }
+}html:root:root:root:root:root:root:root:root:root:root:root body :not(h1, h2, .pp-h1, .pp-h2, .pk-feat-h, .pkp-head, .pk-icon):not(:is(h1, h2, .pp-h1, .pp-h2, .pk-feat-h, .pkp-head, svg) *) { font-family: "Bricolage Grotesque", system-ui, sans-serif !important; }:root { --pk-name: clamp(26px,7.4vw,30px); }@media (min-width: 1200px){:root { --pk-name: 32px; }}@font-face { font-family: PkBebas; src: url("fonts/bebas-neue-latin-400.woff2") format("woff2"); font-display: swap; }@font-face { font-family: PkOswald; font-weight: 600; src: url("fonts/oswald-latin-600.woff2") format("woff2"); font-display: swap; }@font-face { font-family: PkAlfa; src: url("fonts/alfa-slab-one-latin-400.woff2") format("woff2"); font-display: swap; }@font-face { font-family: PkRubik; font-weight: 800; src: url("fonts/rubik-latin-800.woff2") format("woff2"); font-display: swap; }@font-face { font-family: PkBowlby; src: url("fonts/bowlby-one-latin-400.woff2") format("woff2"); font-display: swap; }@keyframes pk3pop { 
+  0% { transform: scale(0.94); }
+  55% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}@keyframes pk3rule { 
+  0% { width: 0px; }
+  100% { width: 64px; }
+}html.pk-yg.pk-ypp body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main :is(.pk-sxy-db, .pk-sxy-kb, .pk-way-c):is([aria-pressed="true"], [aria-current], .on, .sel) { background: var(--yi) !important; color: var(--yp) !important; -webkit-text-fill-color: var(--yp) !important; }html.pk-yg.pk-ypp body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main :is(.pk-sxy-db, .pk-sxy-kb, .pk-way-c):is([aria-pressed="true"], [aria-current], .on, .sel) * { color: inherit !important; -webkit-text-fill-color: inherit !important; }.pkh2, .pk-tb2w { --ground: #2B2628; --deep: #221E20; --raise: #383133; --line: #5A5254; --line-strong: #8E8386; --cream: #F2EDE3; --cream-dim: #CFC9BC; --mute: #A9A294; --ink: #2B2628; --ink-dim: #5B5154; --paper: #F2EDE3; --gold: #F2CF62; --gold-deep: #D6B54A; --plum: #86526B; --display: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif; --text: "Bricolage Grotesque",Inter,system-ui,sans-serif; --t-min: .75rem; --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.125rem; --d-card: 1.375rem; --d-sec: 1.75rem; --d-hero: 2.25rem; --gutter: 16px; --pill: 2.75rem; }@media (min-width: 600px) and (max-width: 1199px){.pkh2 { --gutter: 32px; }}@media (min-width: 1200px){.pkh2, .pk-tb2w { --gutter: 40px; --pill: 2.25rem; }}#root .pk-tl2 { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0px; padding: 4px var(--gutter); background: var(--deep); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 2px dotted var(--line-strong); color: var(--cream); font: 600 .875rem/1.25 var(--text); text-align: left; text-decoration: none; cursor: pointer; border-radius: 0px; box-sizing: border-box; }#root .pk-tl2 b { font-weight: 750; }#root .pk-tl2 .pk-tl2-t { min-width: 0px; }#root .pk-tl2 .pk-tl2-d { color: var(--cream-dim); }#root .pk-tl2 .pk-tl2-go { margin-left: auto; color: var(--gold); font-weight: 750; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }#root .pk-tl2 svg { width: 1.125rem; height: 1.125rem; fill: currentcolor; flex: 0 0 auto; }.pkh2 { display: block; width: 100%; color: var(--cream); font: 400 1rem/1.4 var(--text); -webkit-font-smoothing: antialiased; text-align: left; --scr: calc(100svh - 125px); --tl: 44px; background: var(--ground); }.pkh2 *, .pkh2 ::before, .pkh2 ::after { box-sizing: border-box; }.pkh2 * { scrollbar-width: none; }.pkh2 ::-webkit-scrollbar { display: none; }.pkh2 h1, .pkh2 h2, .pkh2 h3, .pkh2 p, .pkh2 ul, .pkh2 ol, .pkh2 blockquote, .pkh2 figure { margin: 0px; padding: 0px; }.pkh2 img { display: block; max-width: 100%; height: auto; }.pkh2 button { font: inherit; color: inherit; }#pkh2#pkh2 p, #pkh2#pkh2 li { max-width: none; font-size: inherit; line-height: inherit; color: inherit; margin: 0px; }#pkh2#pkh2 .h2-d { text-wrap: balance; color: inherit; font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: 0.02em !important; line-height: 1.08 !important; text-transform: uppercase !important; max-width: none !important; margin: 0px !important; padding: 0px !important; min-height: 0px !important; }@media (prefers-reduced-motion: reduce){.pkh2 *, .pk-tb2w, #root .pk-tb2 { transition: none !important; }}.pkh2 .h2-s { min-height: var(--scr); display: flex; flex-direction: column; padding: 12px var(--gutter); gap: 8px; position: relative; }#root#root#root#root #pkh2 .h2-cc-cls, #root#root#root#root #pkh2 .h2-cc-gen, #root#root#root#root #pkh2 .h2-pill, #root#root#root#root #pkh2 .h2-oh-btn, #root#root#root#root #pkh2 .pk-bkb, #root#root#root#root #pkh2 .pk-cl-an, #root#root#root#root #pkh2 .h2-hct-gl, #root#root#root#root #pkh2 .h2-hct-gn, #root#root#root#root #pkh2 .h2-hct-gs, #root#root#root#root #pkh2 .h2-hct-pr, #root#root#root#root #pkh2 small, #root#root#root#root #pkh2 cite { font-size: 14px !important; }@media (min-width: 600px){#root#root#root#root #pkh2 .h2-cc-cls, #root#root#root#root #pkh2 .h2-cc-gen, #root#root#root#root #pkh2 .h2-pill, #root#root#root#root #pkh2 .h2-oh-btn, #root#root#root#root #pkh2 .pk-bkb, #root#root#root#root #pkh2 .pk-cl-an, #root#root#root#root #pkh2 .h2-hct-gl, #root#root#root#root #pkh2 .h2-hct-gn, #root#root#root#root #pkh2 .h2-hct-gs, #root#root#root#root #pkh2 .h2-hct-pr, #root#root#root#root #pkh2 small, #root#root#root#root #pkh2 cite { font-size: 15px !important; }}@media (min-width: 1200px){#root#root#root#root #pkh2 .h2-cc-cls, #root#root#root#root #pkh2 .h2-cc-gen, #root#root#root#root #pkh2 .h2-pill, #root#root#root#root #pkh2 .h2-oh-btn, #root#root#root#root #pkh2 .pk-bkb, #root#root#root#root #pkh2 .pk-cl-an, #root#root#root#root #pkh2 .h2-hct-gl, #root#root#root#root #pkh2 .h2-hct-gn, #root#root#root#root #pkh2 .h2-hct-gs, #root#root#root#root #pkh2 .h2-hct-pr, #root#root#root#root #pkh2 small, #root#root#root#root #pkh2 cite { font-size: 16px !important; }}#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *) { font-size: 16px !important; }@media (min-width: 600px){#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *) { font-size: 17px !important; }}@media (min-width: 1200px){#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *) { font-size: 18px !important; }}@media (min-width: 600px) and (max-width: 1199px){.pkh2 .h2-s { align-items: center; justify-content: center; gap: 16px; padding-top: 24px; padding-bottom: 24px; }.pkh2 .h2-s > * { width: 100%; max-width: 640px; }}@media (min-width: 1200px){.pkh2 { --tl: 0px; }.pkh2 .h2-s { padding: 40px max(var(--gutter),calc((100vw - 1160px)/2)); display: grid; gap: 0px 64px; align-items: center; }}@media (max-width: 999px){html:root:root:root #root header button[aria-label="Pickathon home"] > span.pkp-mono { margin: 0px !important; text-align: left !important; max-width: none !important; }}@media (max-width: 389px){html:root:root:root #root header button[aria-label="Pickathon home"] > img { height: 38px !important; }}#root .pk-tl2.is-sale .pk-tl2-go { display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 0px 10px 0px 12px; border-radius: 6px; background: rgb(242, 207, 98); color: rgb(43, 38, 40); }#root .pk-tl2.is-sale .pk-tl2-go svg { fill: currentcolor; stroke: currentcolor; }.pkh2 .h2-s.h2-s0 { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: var(--scr); min-height: 420px; padding: 0px; gap: 0px; overflow: hidden; background: rgb(18, 22, 15); }.pkh2 .h2-oh-ph { position: absolute; inset: 0px; z-index: 0; overflow: hidden; }.pkh2 .h2-oh-ph .h2-hf { position: absolute; inset: 0px; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; opacity: 0; transform: scale(1.04); transition: opacity 0.9s ease-in-out, transform 6.5s linear; will-change: opacity, transform; }.pkh2 .h2-oh-ph .h2-hf.is-on { opacity: 1; transform: scale(1); }.pkh2 .h2-oh-g { position: absolute; inset: 0px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(18, 22, 15, 0.55), rgba(18, 22, 15, 0.1) 22%, rgba(18, 22, 15, 0.3) 42%, rgba(18, 22, 15, 0.56), rgba(24, 21, 22, 0.74) 86%, rgb(43, 38, 40)); }.pkh2 .h2-oh-in { position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 0px auto; padding: 40px 16px 24px; }#pkh2#pkh2 .h2-oh-h1 { color: rgb(242, 237, 227); text-shadow: rgba(0, 0, 0, 0.55) 0px 2px 16px; font-size: clamp(1.75rem, 9.2vw, 4rem) !important; line-height: 1.05 !important; letter-spacing: -0.01em !important; max-width: 880px !important; }#pkh2#pkh2 .h2-oh-what { margin-top: 14px; max-width: 560px; font-size: 1rem; line-height: 1.5; font-weight: 600; color: rgb(232, 226, 213); text-shadow: rgba(0, 0, 0, 0.7) 0px 1px 10px; }.pkh2 .h2-oh-what b { font-weight: 600; white-space: nowrap; }#pkh2#pkh2 .h2-oh-sea { margin-top: 16px; font-size: 1rem; line-height: 1.5; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(232, 226, 213); text-shadow: rgba(0, 0, 0, 0.7) 0px 1px 10px; }#root #pkh2 .h2-oh-btn { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 420px; min-height: 50px; margin-top: 14px; padding: 0px 16px; border-radius: 6px; border: 2px solid rgb(214, 181, 74); background: rgba(214, 181, 74, 0.18); color: rgb(242, 207, 98); font: 800 .8125rem/1.15 var(--text); letter-spacing: 1px; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(2px); transition: background-color 0.2s linear, border-color 0.2s linear; }#root #pkh2 .h2-oh-btn:hover { background: rgba(214, 181, 74, 0.3); border-color: rgb(242, 207, 98); }#root #pkh2 .h2-oh-btn.is-sale { background: rgb(242, 207, 98); border-color: rgb(242, 207, 98); color: rgb(43, 38, 40); }#root #pkh2 .h2-oh-btn.is-sale:hover { background: rgb(214, 181, 74); border-color: rgb(214, 181, 74); }@media (max-width: 379px){#pkh2#pkh2 .h2-oh-h1 { font-size: 1.875rem !important; }.pkh2 .h2-oh-in { padding-bottom: 18px; }#pkh2#pkh2 .h2-oh-sea { font-size: 0.9375rem; letter-spacing: 0.03em; }}@media (max-height: 700px) and (max-width: 599px){.pkh2 .h2-oh-in { padding-top: 24px; padding-bottom: 16px; }#pkh2#pkh2 .h2-oh-sea { margin-top: 10px; }}@media (min-width: 600px) and (max-width: 1199px){.pkh2 .h2-oh-in { padding: 56px 32px 40px; }#pkh2#pkh2 .h2-oh-h1 { font-size: clamp(2.5rem, 6.4vw, 3.5rem) !important; }#pkh2#pkh2 .h2-oh-what { font-size: 1.125rem; max-width: 640px; }}@media (min-width: 1200px){.pkh2 .h2-oh-in { align-self: stretch; padding: 72px 24px 56px; margin: 0px max(80px, 50% - 640px); max-width: 1280px; width: auto; }#pkh2#pkh2 .h2-oh-h1 { font-size: 4rem !important; line-height: 0.86 !important; }#pkh2#pkh2 .h2-oh-what { font-size: 1.1825rem; max-width: none; }#pkh2#pkh2 .h2-oh-sea { font-size: 1.1825rem; }#root #pkh2 .h2-oh-btn { min-height: 56px; width: auto; min-width: 320px; display: inline-flex; }}@media (prefers-reduced-motion: reduce){.pkh2 .h2-oh-ph .h2-hf { transition: none !important; transform: none !important; }}@media (min-width: 600px) and (max-width: 1199px){#root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-ph, #root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-g { width: 100% !important; max-width: none !important; left: 0px !important; right: 0px !important; }}@media (min-width: 600px) and (max-width: 1199px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-ann { max-width: none !important; width: 100% !important; }}.pkh2 .h2-oh-bat { position: absolute; z-index: 2; top: 84px; right: 14px; width: clamp(96px, 30vw, 132px); height: auto; pointer-events: none; filter: drop-shadow(rgba(0, 0, 0, 0.5) 0px 3px 14px); }@media (min-width: 600px){.pkh2 .h2-oh-bat { top: 96px; right: 40px; width: clamp(130px, 16vw, 210px); }}@media (min-width: 1200px){.pkh2 .h2-oh-bat { top: 120px; right: max(80px, 50% - 616px); }}.pkh2 .h2-s.h2-s0 { height: calc(var(--scr) + var(--ckh,0px)); padding-bottom: calc(var(--ckh,0px) * .6); }#root { --t-kick: 15.2px; --t-lead: 19.9px; --t-label: 15.2px; --t-yname: 28px; --t-year: 34px; --t-line: 16px; }@media (min-width: 601px), (orientation: landscape){#root { --t-kick: 16px; --t-lead: 22px; --t-label: 13px; --t-yname: 28px; --t-year: 41px; --t-line: 17px; }}@media (min-width: 1200px){#root { --t-kick: 13.76px; --t-lead: 18.92px; --t-label: 16px; --t-yname: 37.7px; --t-year: 64px; --t-line: 18.92px; }}html body #root#root#root#root#root#root .pk-stb { position: relative !important; flex: 0 0 auto !important; box-sizing: border-box !important; width: 44px !important; height: 44px !important; min-height: 44px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; border-radius: 4px !important; background: transparent !important; box-shadow: none !important; color: inherit !important; cursor: pointer !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }html body #root#root#root#root#root#root .pk-stb svg { fill: none !important; color: inherit !important; }html body #root#root#root#root#root#root .pk-stb:hover { background: rgba(242, 237, 227, 0.1) !important; }html body #root#root#root#root#root#root .pk-lsn { position: relative !important; flex: 0 0 auto !important; display: inline-flex !important; align-items: center !important; margin: 0px !important; transform: none !important; }html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; box-sizing: border-box !important; height: 44px !important; min-height: 44px !important; min-width: 44px !important; width: auto !important; margin: 0px !important; padding: 0px 11px !important; border: 0px !important; border-radius: 4px !important; background: transparent !important; box-shadow: none !important; color: inherit !important; cursor: pointer !important; font: 800 16px / 1 "Bricolage Grotesque", Inter, system-ui, sans-serif !important; letter-spacing: 1px !important; text-transform: uppercase !important; white-space: nowrap !important; }html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b svg { width: 22px !important; height: 22px !important; color: inherit !important; }html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b:hover, html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b[aria-expanded="true"] { background: rgba(242, 237, 227, 0.1) !important; }html body #root#root#root#root#root#root .pk-lsn-w { display: none !important; }@media (min-width: 1100px){html body #root#root#root#root#root#root .pk-lsn-w { display: inline !important; }}@media (max-width: 1099px){html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b { width: 44px !important; padding: 0px !important; }}html body #root .pk-lsn-p[aria-hidden="true"] { display: none !important; }html body #root .pk-lsn-p { position: absolute; z-index: 80; top: calc(100% + 8px); right: 0px; width: 420px; max-width: calc(-32px + 100vw); max-height: calc(-140px + 100svh); overflow-y: auto; scrollbar-width: none; box-sizing: border-box; border-radius: 16px; background: rgba(14, 12, 13, 0.97); border: 1px solid rgb(58, 52, 54); box-shadow: rgba(0, 0, 0, 0.45) 0px 10px 30px; color: rgb(242, 237, 227); text-align: left; text-transform: none; letter-spacing: 0px; }@media (max-width: 999px){html body #root .pk-lsn-p { right: -42px; width: calc(-16px + 100vw); max-width: none; }}#pkh2 .h2-s0 > .h2-ann { position: relative; z-index: 3; flex: 0 0 auto; margin: 0px 0px auto; width: 100%; align-self: stretch; }#pkh2 .h2-ann .pk-tl2 { min-height: 44px; max-height: 48px; background: rgb(21, 17, 15); }@media (min-width: 600px){#pkh2 .h2-ann .pk-tl2 { max-height: 56px; }}@media (min-width: 1200px){#pkh2 .h2-ann .pk-tl2 { justify-content: center; gap: 16px; }#pkh2 .h2-ann .pk-tl2 .pk-tl2-go { margin-left: 0px; }}@media (max-width: 400px){html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) nav button:has(> svg) > span { font-size: 11px !important; letter-spacing: 0px !important; }}html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) header button[aria-label="Pickathon home"] { min-height: 44px !important; align-items: center !important; }.pk-mnu, .pk-mast { display: none; }html.pk-brw body:not(.pkpl-hood) #root#root#root#root#root#root:has(nav[aria-label="App"]) nav[aria-label="App"] { display: none !important; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header { position: relative; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mnu { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 44px; min-height: 44px; margin: 0px 0px 0px -8px; padding: 0px; border: 0px; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Search the site"], html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Back"] { display: none !important; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] { min-height: 44px; position: static !important; transform: none !important; display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; flex: 0 0 auto !important; width: auto !important; margin: 0px 0px 0px 2px !important; padding: 0px 4px 0px 0px !important; border: 0px !important; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] > img { height: 40px !important; width: auto !important; margin: 0px !important; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] > span.pkp-mono, html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) header button[aria-label="Pickathon home"] + span { display: none !important; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast { display: block; white-space: nowrap; text-align: left; letter-spacing: 0.01em; color: rgb(242, 237, 227); font: 700 13px / 1.2 "Bricolage Grotesque", system-ui, sans-serif !important; }html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-mast > span { display: block; }</style><script>window.__pkFirstCls={"h":"pk-brw","b":"     pg-pk27"};</script><!--/FIRST-CSS--><script id="pk-mode-js">/*@src blocks/0002-pk-mode.js*/</script><script id="pk-hero-first">/*@src blocks/0003-hero-first.js*/</script><script id="pk-splash-js">/*@src blocks/0001-pk-splash.js*/</script><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="i/launch/launch-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="i/launch/launch-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="i/launch/launch-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="i/launch/launch-640x1136.png"><link rel="preload" href="logo27-bat-h.webp" as="image"><link rel="preload" href="fonts/pickathon-2014.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="data.rt.json" as="fetch" crossorigin><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><!--pk-launch:off--><title>Pickathon · Aug 5–8, 2027 · Pendarvis Farm (test)</title><meta name="description" content="Pickathon: music, camping and hand-built neighborhoods on Pendarvis Farm, 12 miles from Portland. August 5–8, 2027; gates open Wednesday, August 4."><meta name="robots" content="noindex"><!--/pk-launch--><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#12160F"><link rel="manifest" href="manifest.json">
+
+
+
 
 <!-- speed (Dec 9): Google Fonts no longer hold up the first paint; text shows in the fallback for a moment and swaps. Instrument Serif and Fraunces were unused. --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=Anton&amp;family=Oswald:wght@500;600;700&amp;family=Work+Sans:wght@400;500;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=Anton&amp;family=Oswald:wght@500;600;700&amp;family=Work+Sans:wght@400;500;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap"></noscript>
-<style>/*@src blocks/0180-pk-yhero.css*/</style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><script>/*@src blocks/0190-links-and-carousels.js*/</script><script>/*@src blocks/0200-scrolling-class.js*/</script>
-<script>window.__pkLoad&&__pkLoad(20)</script><script>/*@src blocks/0230-update-bar.js*/</script><style id="pk-btns">/*@src blocks/0240-pk-btns.css*/</style><style id="pk-noPill">/*@src blocks/0250-pk-noPill.css*/</style><style id="pk-nh">/*@src blocks/0260-pk-nh.css*/</style>
-<style id="pk-btn-nov14">/*@src blocks/0270-pk-btn-nov14.css*/</style><style id="pk-hit-css">/*@src blocks/0280-pk-hit-css.css*/</style>
-<style id="pk-peek-css">/*@src blocks/0290-pk-peek-css.css*/</style><script id="pk-cn-js">/*@src blocks/0300-pk-cn-js.js*/</script>
-<style id="pk-cn-css">/*@src blocks/0310-pk-cn-css.css*/</style>
-<style id="pk-cl-css">/*@src blocks/0320-pk-cl-css.css*/</style>
-<style id="pk3-css">/*@src blocks/0330-pk3-css.css*/</style>
 
-<style id="pk-hm-css">/*@src blocks/0340-pk-hm-css.css*/</style>
-<script id="pk-hm-js">/*@src blocks/0350-pk-hm-js.js*/</script>
-<style id="pk-navfix">/*@src blocks/0360-pk-navfix.css*/</style>
-<style id="pk-sx-css">/*@src blocks/0370-pk-sx-css.css*/</style>
-<style id="pk-tm-css">/*@src blocks/0380-pk-tm-css.css*/</style>
-<script id="pk-route-js">/*@src blocks/0390-pk-route-js.js*/</script>
-<style id="pk-tm-lineup">/*@src blocks/0400-pk-tm-lineup.css*/</style>
-<style id="pk-lnb-css">/*@src blocks/0410-pk-lnb-css.css*/</style>
-<script id="pk-tm-js">/*@src blocks/0420-pk-tm-js.js*/</script>
-<style id="pk-tn-css">/*@src blocks/0430-pk-tn-css.css*/</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<style id="pk-yg-css">/*@src blocks/0450-pk-yg-css.css*/</style>
-<style id="pk-yart-css">/*@src blocks/0460-pk-yart-css.css*/</style>
-<script id="pk-yg-js">/*@src blocks/0470-pk-yg-js.js*/</script>
-<style id="pk-r3d-css">/*@src blocks/0480-pk-r3d-css.css*/</style>
 
-<style id="pk-r3c-css">/*@src blocks/0500-pk-r3c-css.css*/</style>
-<script id="pk-r3c-js">/*@src blocks/0510-pk-r3c-js.js*/</script>
 
-<style id="pk-cy-css">/*@src blocks/0520-pk-cy-css.css*/</style>
-<script id="pk-cy-js">/*@src blocks/0530-pk-cy-js.js*/</script>
-<style id="pk-yp-css">/*@src blocks/0540-pk-yp-css.css*/</style>
-<style id="pk-ayl-css">/*@src blocks/0550-pk-ayl-css.css*/</style>
-<style id="pk-qafix-css">/*@src blocks/0560-pk-qafix-css.css*/</style>
 
-<style id="pk-asb-css">/*@src blocks/0580-pk-asb-css.css*/</style>
-<style id="pk-aw-css">/*@src blocks/0590-pk-aw-css.css*/</style>
-<script id="pk-sch-plan">/*@src blocks/0600-pk-sch-plan.js*/</script>
-<script id="pk-sch-js">/*@src blocks/0610-pk-sch-js.js*/</script>
 
-<style>/*@src blocks/0630-site-build.css*/</style>
-<div id="root"></div><template id="tpl">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="root"><!--FIRST-SCREEN-->
+
+<div class="pkp pkq pk27" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; overflow: hidden; background: #12160F; color: #F2EDE3; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+
+
+
+
+
+
+<div aria-hidden="true" style="flex: none; height: env(safe-area-inset-top, 0px); background: #2B2628"></div>
+<header style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px 8px 12px; border-bottom: 1px solid #C9CDB8; background: #ECEEDF; color: #1E2A1B; min-height: 60px">
+<div style="display: flex; align-items: center; gap: 2px; min-width: 0; flex: 1 1 auto">
+
+<button type="button" class="pk-mnu" aria-label="Menu" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="display: block"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg></button>
+
+<button type="button" aria-label="Pickathon home" style="border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; flex: 1 1 auto; min-width: 0"><img src="logo27-bat-h.webp" alt="Pickathon 2027" style="display: block; height: 46px; width: auto" loading="lazy" decoding="async"><span class="pkp-mono" style="display: block; align-self: center; min-width: 0; overflow: hidden; margin: 0 auto; padding-left: 10px; text-align: center; line-height: 1.25; white-space: nowrap; font-size: 11.5px"><span class="pkp-mono" style="display: block; font-weight: 800; color: #1E2A1B">Aug 5–8, 2027</span><span class="pkp-mono" style="display: block; font-weight: 700; color: #4E5A45">Happy Valley, Oregon</span></span><span class="pk-mast"><span>Aug 5–8, 2027</span><span>Happy Valley, OR</span></span></button>
+
+</div>
+<div style="display: flex; align-items: center; gap: 0">
+
+<button type="button" class="pk-stb " aria-label="My Pickathon" title="My Pickathon" aria-current="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style="display: block; flex: none"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+
+<div class="pk-lsn" data-pk-listen="phone">
+<button type="button" class="pk-lsn-b" aria-expanded="false" aria-label="Listen" title="Listen to Pickathon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" style="display: block; flex: none"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="6.5" cy="18" r="2.8" fill="currentColor"></circle><circle cx="17.5" cy="16" r="2.8" fill="currentColor"></circle></svg><span class="pk-lsn-w">Listen</span></button>
+<div class="pk-lsn-p" aria-hidden="true">
+
+
+</div></div>
+<button type="button" aria-label="Search the site" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1E2A1B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+
+</div>
+</header>
+
+
+
+<main id="pk-scroll-phone" aria-label="Page 1 home" style="flex: 1; overflow-x: hidden; overflow-y: auto">
+
+
+
+
+
+<div id="pkh2" class="pkh2 h2-ck h2-simple" data-pk-own="1" style="--scr: 570px; --tl: 0px; --ckh: 195px;"><section class="h2-s h2-s0" aria-labelledby="h2-h1"><div class="h2-ann" data-h2="ann"><button type="button" class="pk-tl2 is-sale" data-h2tix="1"><span class="pk-tl2-t"><b>Early Bird</b> <span class="pk-tl2-d">· from $498.75</span></span><span class="pk-tl2-go">Get tickets<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4 L16.6 12 L8 20 L6 18 L12 12 L6 6 Z"></path></svg></span></button></div><div class="h2-oh-ph" data-slot="home.hero" aria-hidden="true"><img class="h2-hf is-on" id="pk-h0" alt="" fetchpriority="high" decoding="async"></div><div class="h2-oh-g" aria-hidden="true"></div><img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true"><div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1" tabindex="-1">Your new favorite band is playing. You just haven’t met them yet.</h1><p class="h2-oh-what pk-krtk">A four-day music festival on a forest farm in Happy Valley, Oregon<span> · </span><b>Aug 5–8, 2027</b></p><div class="h2-oh-cta" data-h2="cta1"><p class="h2-oh-sea pk-krtk">Tickets are running out</p><button type="button" class="h2-oh-btn is-sale" data-h2tix="1">Get tickets</button></div></div></section></div>
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+
+<nav aria-label="App" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #2A3125; background: #0C0F0A; padding: 4px 2px max(12px, env(safe-area-inset-bottom, 0px))">
+
+<button type="button" aria-current="page" style="min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: linear-gradient(#D6B54A,#D6B54A) top center / 26px 3px no-repeat; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #F2EDE3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg><span>Tickets</span></button>
+
+<button type="button" aria-current="false" style="min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: transparent; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9C9788"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg><span>Lineup</span></button>
+
+<button type="button" aria-current="false" style="min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: transparent; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9C9788"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg><span>The Farm</span></button>
+
+<button type="button" aria-current="false" style="min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: transparent; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9C9788"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 3l4 4 4-4"></path></svg><span>Watch</span></button>
+
+<button type="button" aria-current="false" style="min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: transparent; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #9C9788" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg><span>More</span></button>
+
+</nav>
+
+</div>
+<!--/FIRST-SCREEN--></div><script id="pk-first-gate">/* instant first screen (tools/first_screen.js): keep the copy only for a visit that starts on Home on an upright phone; otherwise empty it before it paints. The copy shows the hero photo picked in the head (0003-hero-first.js). */(function(){var r=document.getElementById("root");if(!window.__pkFirst){r.innerHTML="";return}var c=window.__pkFirstCls;if(c){if(c.h)document.documentElement.className+=" "+c.h;if(c.b)document.body.className+=" "+c.b}var h=document.getElementById("pkh2"),m=document.getElementById("pk-scroll-phone");if(h&&m){var k=0;try{k=localStorage.getItem("pk-ck")?0:Math.round((parseInt(h.style.getPropertyValue("--ckh"))||0)*390/Math.max(320,innerWidth))}catch(e){}h.style.setProperty("--scr",(m.clientHeight-k)+"px");h.style.setProperty("--ckh",k+"px");h.classList.toggle("h2-ck",!!k)}var i=document.getElementById("pk-h0"),x=(window.__pkHero||[])[0];if(i&&x){i.src=window.__pkHeroSrc(x);if(x.p)i.style.objectPosition=x.p;i.setAttribute("data-full",x.i);i.onerror=function(){this.onerror=null;this.src=this.getAttribute("data-full")}}})();</script><script id="pk-first-taps">/*@src blocks/0004-first-taps.js*/</script><!-- speed (Dec 9): the site styles and start scripts below used to sit in the head, so nothing could paint until all ~250 KB of them had arrived; they now follow the instant first screen --><style id="ds-tokens">/*@src blocks/0005-ds-tokens.css*/</style><style id="ds-components">/*@src blocks/0006-ds-components.css*/</style><script>/*@src blocks/0010-browser-banner-mode.js*/</script><script>/*@src blocks/0020-yt-no-hq720-list.js*/</script><script>/*@src blocks/0030-ticket-feed-map.js*/</script><script>/*@src blocks/0040-app-no-pinch-zoom.js*/</script><script>/*@src blocks/0050-class-colors.js*/</script><script defer src="focus.js?v=5685"></script><script>/*@src blocks/0060-phone-photo-swap.js*/</script><style id="pk-rsp-css">/*@src blocks/0070-pk-rsp-css.css*/</style><script id="pk-tfw-js">/*@src blocks/0080-pk-tfw-js.js*/</script><style id="pk-tf-css">/*@src blocks/0090-pk-tf-css.css*/</style><style id="pk-as-intro-css">/*@src blocks/0100-pk-as-intro-css.css*/</style><style id="pkl27-css"></style><style id="pp-r1">/*@src blocks/0110-pp-r1.css*/</style><style id="pk-ah-stg-fix">/*@src blocks/0120-pk-ah-stg-fix.css*/</style><script id="pk-ticket-settings">/*@src blocks/0130-pk-ticket-settings.js*/</script><script id="pk-shared">/*@src blocks/0135-pk-shared.js*/</script><style id="pk-bs">/*@src blocks/0140-pk-bs.css*/</style><style id="pk-bk3">/*@src blocks/0150-pk-bk3.css*/</style><style id="pk-bk2">/*@src blocks/0160-pk-bk2.css*/</style><style>/*@src blocks/0170-root.css*/</style><style>/*@src blocks/0180-pk-yhero.css*/</style><script>/*@src blocks/0190-links-and-carousels.js*/</script><script>/*@src blocks/0200-scrolling-class.js*/</script><script>window.__pkLoad&&__pkLoad(20)</script><script>/*@src blocks/0230-update-bar.js*/</script><style id="pk-btns">/*@src blocks/0240-pk-btns.css*/</style><style id="pk-noPill">/*@src blocks/0250-pk-noPill.css*/</style><style id="pk-nh">/*@src blocks/0260-pk-nh.css*/</style><style id="pk-btn-nov14">/*@src blocks/0270-pk-btn-nov14.css*/</style><style id="pk-hit-css">/*@src blocks/0280-pk-hit-css.css*/</style><style id="pk-peek-css">/*@src blocks/0290-pk-peek-css.css*/</style><script id="pk-cn-js">/*@src blocks/0300-pk-cn-js.js*/</script><style id="pk-cn-css">/*@src blocks/0310-pk-cn-css.css*/</style><style id="pk-cl-css">/*@src blocks/0320-pk-cl-css.css*/</style><style id="pk3-css">/*@src blocks/0330-pk3-css.css*/</style><style id="pk-hm-css">/*@src blocks/0340-pk-hm-css.css*/</style><script id="pk-hm-js">/*@src blocks/0350-pk-hm-js.js*/</script><style id="pk-navfix">/*@src blocks/0360-pk-navfix.css*/</style><style id="pk-sx-css">/*@src blocks/0370-pk-sx-css.css*/</style><style id="pk-tm-css">/*@src blocks/0380-pk-tm-css.css*/</style><script id="pk-route-js">/*@src blocks/0390-pk-route-js.js*/</script><style id="pk-tm-lineup">/*@src blocks/0400-pk-tm-lineup.css*/</style><style id="pk-lnb-css">/*@src blocks/0410-pk-lnb-css.css*/</style><script id="pk-tm-js">/*@src blocks/0420-pk-tm-js.js*/</script><style id="pk-tn-css">/*@src blocks/0430-pk-tn-css.css*/</style><style id="pk-yg-css">/*@src blocks/0450-pk-yg-css.css*/</style><style id="pk-yart-css">/*@src blocks/0460-pk-yart-css.css*/</style><script id="pk-yg-js">/*@src blocks/0470-pk-yg-js.js*/</script><style id="pk-r3d-css">/*@src blocks/0480-pk-r3d-css.css*/</style><style id="pk-r3c-css">/*@src blocks/0500-pk-r3c-css.css*/</style><script id="pk-r3c-js">/*@src blocks/0510-pk-r3c-js.js*/</script><style id="pk-cy-css">/*@src blocks/0520-pk-cy-css.css*/</style><script id="pk-cy-js">/*@src blocks/0530-pk-cy-js.js*/</script><style id="pk-yp-css">/*@src blocks/0540-pk-yp-css.css*/</style><style id="pk-ayl-css">/*@src blocks/0550-pk-ayl-css.css*/</style><style id="pk-qafix-css">/*@src blocks/0560-pk-qafix-css.css*/</style><style id="pk-asb-css">/*@src blocks/0580-pk-asb-css.css*/</style><style id="pk-aw-css">/*@src blocks/0590-pk-aw-css.css*/</style><script id="pk-sch-plan">/*@src blocks/0600-pk-sch-plan.js*/</script><script id="pk-sch-js">/*@src blocks/0610-pk-sch-js.js*/</script><style>/*@src blocks/0630-site-build.css*/</style><template id="tpl">
 
 <div class="{{themeCls}}" style="{{rootStyle}}">
 
@@ -1079,7 +1530,7 @@
 </sc-if>
 </div>
 </template><script>/*@src blocks/0705-pk-phone-photos.js*/</script><script>/*@src blocks/0707-rv-listen.js*/</script><script>/*@src blocks/0710-years-package.js*/</script>
-<script>/*@src blocks/0729-video-player-stub.js*/</script><script>/*@src blocks/0730-one-video-player-whole.js*/</script><script src="lx/lx.js?v=5684" async></script><script>/*@src blocks/0740-thumb-bars-detect.js*/</script><script>/*@src blocks/0750-yt-thumb-fallback.js*/</script><script>/*@src blocks/0760-hide-broken-thumbs.js*/</script>
+<script>/*@src blocks/0729-video-player-stub.js*/</script><script>/*@src blocks/0730-one-video-player-whole.js*/</script><script src="lx/lx.js?v=5685" async></script><script>/*@src blocks/0740-thumb-bars-detect.js*/</script><script>/*@src blocks/0750-yt-thumb-fallback.js*/</script><script>/*@src blocks/0760-hide-broken-thumbs.js*/</script>
 
 <script>/*@src blocks/0770-video-row-glide.js*/</script>
 

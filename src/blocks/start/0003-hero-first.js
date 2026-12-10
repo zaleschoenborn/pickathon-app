@@ -34,6 +34,8 @@
   };
   /* only when the visit starts on Home */
   if (/^#?\/?$/.test(location.hash || '')) {
+    /* an upright phone starting on Home gets the instant first screen (tools/first_screen.js) instead of the loading splash */
+    window.__pkFirst = window.__pkHeroCrop();
     var l = document.createElement('link');
     l.rel = 'preload';
     l.as = 'image';
