@@ -51,6 +51,14 @@
     go('act', { n: IDX.names[k], y: ay || cy || (IDX.yr && IDX.yr[k]) || '' });   // the year it was built for, so the header and the page agree
     return true;
   }
+  /* Dec 10 (Zale: artist player and series player link to each other): open an artist's page from the player, or ask whether one exists.
+     Both wait for the index; a first ask starts the fetch and answers no, the next ask answers properly. */
+  window.__pkHasAct = function (name) { if (!IDX) { start(); return false; } return !!pageSlug(name); };
+  window.__pkOpenAct = function (sl, name, year) {
+    if (!IDX) { start(); return false; }
+    var k = (sl && IDX.names[sl]) ? sl : pageSlug(name); if (!k) return false;
+    return !!openAct(k, name, year);
+  };
   /* Dec 4 (Zale): every lineup listing has its own page: picture, name, kind, where it was, the bio and a link out */
   function nmPage(a, yr) {
     var sc = a.closest('.phone') || a.getRootNode().querySelector('.phone') || a.getRootNode(), old = sc.querySelector('.nmp'); if (old) old.remove();
