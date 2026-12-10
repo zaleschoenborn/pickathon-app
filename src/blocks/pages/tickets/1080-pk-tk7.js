@@ -178,39 +178,6 @@
     keep();
     set({ more: main.concat(gp) });
   }
-  function famNote(r, pat, day) {
-    /* Dec 6 (Zale): the info answers the group you just built */
-    var k = !pat && r.kid,
-      t = !pat && !day && r.teen;
-    if (!k && !t) return '';
-    var L = [];
-    if (k)
-      L.push(
-        '<b>' +
-          (r.kid === 1 ? 'Your kid comes' : 'Your ' + r.kid + ' kids come') +
-          ' free</b> with a ticketed adult. Coyote is the kids’ neighborhood.'
-      );
-    if (t)
-      L.push(
-        '<b>' +
-          (r.teen === 1 ? 'Your teen gets' : 'Your teens get') +
-          ' a Teen Pass</b> at half the 4-Day price' +
-          (r.pass === 'p3' && unit('teen') < unit('p3')
-            ? '. It’s good all four days and still costs less than a 3-Day Pass.'
-            : '.')
-      );
-    if (camps(r) && !day)
-      L.push(
-        'Camping with kids? Quiet Camp, inside Lush, is a quieter corner for families. You’ll see it on the next step.'
-      );
-    return (
-      '<div class="t7-fam">' +
-      L.map(function (x) {
-        return '<p>' + x + '</p>';
-      }).join('') +
-      '</div>'
-    );
-  }
   function soldNote(on, gone) {
     var NM = { w: 'Wednesday', dthu: 'Thursday', dfri: 'Friday', dsat: 'Saturday', dsun: 'Sunday' },
       all = DK.filter(function (d) {
