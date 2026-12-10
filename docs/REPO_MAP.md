@@ -64,6 +64,8 @@ Catalog (media).
 | `build_r1/`, `getinvolved_r1/` | build | Build with Pickathon and Get involved sources | Get involved and Partners |
 | `presents/` | mixed | `build_showdown.py` (data) is live; `apply_r1.py` is a legacy splicer | Shows and News |
 | `years1/` | mixed | `dedupe_bill.py`, `camp_photos.py` feed data; `splice.py` is a legacy splicer | Site Build |
+| `archive/home_full_dec10/` | archive | The retired full Home (`?fullhome=1`): its unused styles and the script as of build 5691, with a README on restoring it | Home |
+| `home_css_subset.py`, `home_css_subset.js` | check | Finds which Tickets and Plan style rules Home uses and writes `src/home_css_keep.json` (see ARCHITECTURE) | Site Build |
 | `home_r2/` | legacy | Old Home build; running it would revert live Home (Home now lives in `src/blocks`) | Home |
 | `gate1/`, `qa_fix_nov13/`, `wayfinder/`, `round3_c/`, `round3_design/` | legacy | Splicers that pasted blocks into `index.html`; their code now lives in `src/blocks` | Site Build |
 | `tablet-remap.py`, `year_art_css.py` | legacy | One-off rewrites of the old `index.html` | Site Build |

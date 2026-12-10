@@ -1030,8 +1030,6 @@
   padding-top: calc(var(--tl) + 12px);
 }
 
-/* Zale Nov 15: the picked emblem glows gold, same as the picked icon on the map */
-
 @media (max-width:599px) {
   .pkh2 .h2-s.h2-s5 {
     gap: 8px;
@@ -1154,9 +1152,6 @@
   }
 }
 
-/* 3 PLACE, Round 3.5 hybrid (neighborhood panel, Nov 11): photo that says what the place is + a still farm map that shows where it is + the emblem picker.
-   Phone and portrait tablet: heading, photo and map side by side, emblems, one button. Desktop and landscape tablet: photo, map, emblem column. */
-
 .pkh2 .h2-s.h2-s3 {
   display: flex;
   flex-direction: column;
@@ -1170,8 +1165,6 @@
     justify-content: flex-start;
   }
 }
-
-/* desktop and the tablet held sideways: photo | map | emblems, the button at the foot of the emblem column */
 
 @media (min-width:1200px),(min-width:1000px) and (orientation:landscape) {
   .pkh2 .h2-s.h2-s3 {
@@ -1199,8 +1192,6 @@
 }
 
 /* small phones (under 380 wide): the hero photo gives up height first, and the dates never break mid-range */
-
-/* phone: the hybrid needs the room for its photo and map; the heading sets on two lines and the picker packs tighter */
 
 @media (max-width:599px) {
   .pkh2 .h2-s.h2-s3 {
