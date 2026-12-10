@@ -2393,6 +2393,66 @@ if STREAM_HOME:
     json.dump({'sh': _wsh, 'ar': _war, 'e': _we, 'f': _wf, 'yt': _wyt, 'cov': _wcov, 'line': {a_[1]: a_[2] for a_ in _SD['ar'] if a_[2]}},
               open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('watch_eps.json: %d episodes, %d artists, %d full sets' % (len(_we), len(_war), len(_wf)))
+
+    # Dec 10 (Zale, picked "new one-page-per-artist"): each act with Watch video gets ONE page: the photo up top (the existing hero), the liner-notes
+    # line with a card per Pickathon summer, one tile per set or session (the full set inside its year), follow, "If you like", and the 2027 closing line.
+    def wiurl_py(im):
+        if not im: return ''
+        if im[:2] == 'y:': return 'https://i.ytimg.com/vi/' + im[2:] + ('.jpg' if '/' in im[2:] else '/maxres2.jpg')
+        return im if '/' in im else 'tools/lineup_2027_r1/img/' + im
+    def _ap2_body(slug, old):
+        ev = [e_ for e_ in _we if e_[4] >= 0 and _war[e_[4]][1] == slug]
+        fs = [f_ for f_ in _wf if f_[1] >= 0 and _war[f_[1]][1] == slug]
+        if not ev and not fs: return None
+        name = _NAMES.get(slug) or _war[ev[0][4] if ev else fs[0][1]][0]
+        yrs = sorted({str(e_[2]) for e_ in ev} | {str(f_[2]) for f_ in fs} | {str(y_) for y_, _ in _KIN.get(name, [])})
+        yrs = [y_ for y_ in yrs if y_.isdigit()]
+        n_vid = len(ev) + len(fs)
+        h2 = '<section class="ap2"><div class="ap2-top"><p class="ap2-meta">%d Pickathon%s &middot; %s%s &middot; %d video%s</p>' % (
+            len(yrs), '' if len(yrs) == 1 else 's', yrs[0], ('&ndash;' + yrs[-1]) if len(yrs) > 1 else '', n_vid, '' if n_vid == 1 else 's')
+        ln = next((a_[2] for a_ in _SD['ar'] if a_[1] == slug and a_[2]), '')
+        h2 += ('<button class="ap2-play" type="button" data-aplay="%s" aria-label="Play all %d videos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+               '<span>Play all %d</span></button></div>') % (slug, n_vid, n_vid)
+        h2 += '<ol class="ap2-line-l">'
+        for y_ in yrs:
+            Pb = d['yearBrand'].get(y_, P24)
+            ic = 'ext/icons/y%s-icon.png' % y_[2:]
+            icn = ('<img class="ap2-ic" src="%s" alt="">' % img(ic, 120, fmt='PNG')) if os.path.exists(ROOT + ic) else ''
+            cov = _wcov.get(y_, '')
+            cvh = ('<span class="ap2-cv" style="background-image:url(%s)"></span>' % cov) if cov else ''
+            yt = _wyt.get('%s|%s' % (slug, y_), '')
+            go = ('<a class="ap2-yt" href="#" data-go="y%s">Pickathon %s <i aria-hidden="true">&rsaquo;</i></a>' % (y_, y_)) if y_ in YEARS and y_ != '2027' else '<span class="ap2-yt">Pickathon %s</span>' % y_
+            h2 += '<li class="ap2-s" style="--yp:%s;--yi:%s"><span class="ap2-dot"></span><div class="ap2-c">%s<div class="ap2-h">%s%s</div>' % (Pb['paper'], Pb['ink'], cvh, icn, go)
+            if yt: h2 += '<p class="ap2-yx">%s</p>' % E(yt)
+            tl = ''
+            for e_ in [e_ for e_ in ev if str(e_[2]) == y_]:
+                th = wiurl_py(e_[5]); sh = _wsh[e_[3]] if 0 <= e_[3] < len(_wsh) else {}
+                si = ('<img class="ap2-si" src="%s" alt="">' % sh['si']) if sh.get('si') else ''
+                tl += ('<button class="ap2-t" type="button" data-aplay="%s" data-ay="%s" data-u="%s"><span class="ap2-th">%s<i class="ap2-p"></i></span>%s<b>%s</b></button>' % (
+                    slug, y_, E(e_[0]), ('<img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')">' % (th, e_[6] or '50% 40%')) if th else '', si, E(e_[1] or name)))
+            for f_ in [f_ for f_ in fs if str(f_[2]) == y_]:
+                th = wiurl_py(f_[3])
+                tl += ('<button class="ap2-t full" type="button" data-aplay="%s" data-ay="%s" data-u="%s"><span class="ap2-th">%s<i class="ap2-p"></i></span><b>Full set</b></button>' % (
+                    slug, y_, E(f_[0]), ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (th, f_[4] or '50% 40%')) if th else ''))
+            if tl: h2 += '<div class="ap2-ts">%s</div>' % tl
+            h2 += '</div></li>'
+        h2 += '</ol></section>'
+        fol = _re.search(r'<aside class="fol">.*?</aside>', old, _re.S)
+        if fol: h2 += fol.group(0)
+        yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
+        if yl: h2 += yl.group(0)
+        h2 += '<a class="ap2-next" href="#" data-go="y2027"><span>Pickathon 2027 &middot; Aug 5&ndash;8, 2027</span><b>See who&rsquo;s coming <i aria-hidden="true">&rsaquo;</i></b></a>'
+        return h2
+    _n2 = 0
+    for _k2 in [k_ for k_ in list(ARTISTS) if k_ in _NAMES]:
+        _old = ARTISTS[_k2]
+        _cut = max(_old.rfind('class="hzn-foot"'), _old.rfind('acrown afoot'))
+        _cut = _old.find('</div>', _cut) + 6 if _cut >= 0 else -1
+        _end = _old.rfind('</main>')
+        _b2 = _ap2_body(_k2, _old) if _cut > 0 and _end > _cut else None
+        if not _b2: continue
+        ARTISTS[_k2] = _old[:_cut] + _b2 + _old[_end:]; _n2 += 1
+    print('one-page-per-artist: %d pages rebuilt' % _n2)
     os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))
