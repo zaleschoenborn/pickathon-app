@@ -1935,7 +1935,7 @@ html.t7-sh #tk7 .t7-exit {
   color: #A3301F;
   font-weight: 800;
   letter-spacing: .06em;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 #tk7 .t7-alert {
@@ -2019,7 +2019,7 @@ html.t7-sh #tk7 .t7-exit {
 /* Dec 6: sitewide phone text floor 12.5px (design_neighborhoods-170) */
 
 #tk7 .t7-cal .so {
-  font-size: 12.5px;
+  font-size: 13px;
   letter-spacing: .02em;
 }
 

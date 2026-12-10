@@ -2714,7 +2714,7 @@ html body #root#root#root#root#root#root .pl2 .pl-dd-b span {
 html body #root#root#root#root#root#root .pl2 .pl-dd-b em {
   font-family: var(--text) !important;
   font-style: normal !important;
-  font-size: 9.5px !important;
+  font-size: 12px !important;
   font-weight: 800 !important;
   letter-spacing: .06em !important;
   text-transform: uppercase !important;
@@ -3151,7 +3151,7 @@ html body #root#root#root#root#root#root#root .pl2 .pl-faddr {
 }
 
 html body #root#root#root#root#root#root#root .pl2 .pl-you::before {
-  font-size: 10px !important;
+  font-size: 12px !important;
 }
 
 @media (min-width:768px) {

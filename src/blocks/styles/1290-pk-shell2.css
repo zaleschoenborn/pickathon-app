@@ -73,7 +73,7 @@
   #root main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"]:not([aria-pressed]),
   #root main a[style*="border: 1px solid #F2B33D"],
   #root main button[style*="border: 1px solid #F2B33D"]:not([aria-pressed]) {
-    font-size: 12.5px !important;
+    font-size: 13px !important;
     padding: 0 12px !important;
     white-space: normal !important;
     text-align: center;

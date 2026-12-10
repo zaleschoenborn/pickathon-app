@@ -178,7 +178,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-sub {
   margin: 8px 0 0 !important;
   max-width: 640px;
-  font-size: 15.5px !important;
+  font-size: 16px !important;
   line-height: 1.5 !important;
   color: #B9B3A6 !important;
 }
@@ -238,7 +238,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-dt {
   margin: 0 !important;
   max-width: 560px;
-  font-size: 15.5px !important;
+  font-size: 16px !important;
   line-height: 1.5 !important;
   color: #DCD6C9 !important;
 }
@@ -1175,7 +1175,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     gap: 8px 10px !important;
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div>button {
-    font-size: 12.5px !important;
+    font-size: 13px !important;
     letter-spacing: .05em !important;
   }
 }

@@ -995,7 +995,7 @@ main {
   border-radius: 50%;
   background: #12160F;
   color: #D6B54A;
-  font-size: 10px;
+  font-size: 12px;
   padding-left: 1px;
 }
 
@@ -1537,7 +1537,7 @@ body {
 .pk-next-l.pk-next-l.pk-next-l {
   display: block;
   margin-bottom: 3px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
