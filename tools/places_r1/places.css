@@ -2632,3 +2632,6 @@ html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{align-items:center!important;text-align:center!important;padding:0 6px!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs b{text-align:center!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd .pkpl-gsbj{flex:1 1 0!important;min-width:0!important}
+
+/* Dec 9 (Zale): the map's own ground is #0F1712 (the tiles and map5 corners); the box around it was a warmer #1E1A1B, so a lighter-looking margin showed beside the map on desktop */
+html body #pkpl .pkpl-map{background:#0F1712 !important}
