@@ -2635,3 +2635,9 @@ html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd .pk
 
 /* Dec 9 (Zale): the map's own ground is #0F1712 (the tiles and map5 corners); the box around it was a warmer #1E1A1B, so a lighter-looking margin showed beside the map on desktop */
 html body #pkpl .pkpl-map{background:#0F1712 !important}
+/* Dec 9 (Zale): on a laptop the welcome card is the whole left panel, full height; the words stay compact at its foot and the photo gets all the rest */
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome{top:max(16px,env(safe-area-inset-top,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph{flex:1 1 auto;height:auto;min-height:220px}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph~*{flex:0 0 auto}
+/* Dec 9: the page's "more below" fade belongs to the hidden page behind the welcome card; it must not dim the card's button */
+html body.pkpl-welc .pkpl-more-on{display:none!important}
