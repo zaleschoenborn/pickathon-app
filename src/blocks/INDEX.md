@@ -19,6 +19,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0040-app-no-pinch-zoom.js` | first screen | In the installed app only, the page does not pinch-zoom (a browser tab still zooms). |
 | `start/0050-class-colors.js` | first screen | Colors for the three artist classes (Discovery, Legend, Deep cut): window.pkKc(kind). |
 | `start/0060-phone-photo-swap.js` | first screen | On phones, photos that have a smaller phone copy (pf/) load that copy instead (list made by tools/make_site_phone_copies.py). |
+| `start/0062-phone-copies.js` | first screen | Phone copies of every other oversized site photo (Site Build; made by tools/phone_copies_all.py, do not edit by hand). |
 | `start/0190-links-and-carousels.js` | first screen | Music links open the Spotify or Apple Music app on phones, and the arrow buttons of sideways card rows turn on and off at the ends. |
 | `start/0200-scrolling-class.js` | first screen | Phones and tablets: html.pk-scrolling while the page scrolls down, so the top bar can tuck away. |
 | `start/0230-update-bar.js` | first screen | Service worker updates: shows "New version" when a build lands and reloads only when it is safe (never under a reader). |
