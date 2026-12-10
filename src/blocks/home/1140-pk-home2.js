@@ -586,6 +586,11 @@ window.pkClimbRank = function (C, dd) {
     /* 1 PROMISE (Zale, Nov 12 07:39): back to the build 5174 hero. The 25-photo shuffled gallery full-bleed, the headline over the photo, one line,
        the sale line, one button, Photo tour top right. No credit on the photo (credits stay in the data). Nothing else on this screen. */
     var HL = heroes(d);
+    /* speed (Dec 9): phones held upright load a copy of each hero photo cut to the part a phone shows (pf/hero/, about 70% lighter);
+       turning the phone sideways swaps back to the full photo (heroFull below) */
+    var heroSrc = function (x) {
+      return heroCrop() ? 'pf/hero/' + x.i.split('/').pop().replace(/\.jpe?g$/i, '.webp') : x.i;
+    };
     h +=
       '<section class="h2-s h2-s0" aria-labelledby="h2-h1"><div class="h2-ann" data-h2="ann" hidden></div><div class="h2-oh-ph" data-slot="home.hero" aria-hidden="true">' +
       HL.map(function (x, k) {
@@ -595,8 +600,10 @@ window.pkClimbRank = function (C, dd) {
           '" ' +
           (k ? 'data-src' : 'src') +
           '="' +
+          esc(heroSrc(x)) +
+          '" data-full="' +
           esc(x.i) +
-          '" alt=""' +
+          '" onerror="this.onerror=null;this.src=this.dataset.full" alt=""' +
           (x.p ? ' style="object-position:' + x.p + '"' : '') +
           (k ? ' loading="lazy"' : ' fetchpriority="high" loading="eager"') +
           ' decoding="async">'
@@ -4228,7 +4235,33 @@ window.pkClimbRank = function (C, dd) {
       b.remove();
     });
   }
+  /* runs f once the page has finished loading (at once if it already has) */
+  function afterLoad(f) {
+    if (document.readyState === 'complete') f();
+    else window.addEventListener('load', f, { once: true });
+  }
   function pvOn(r, i, wait) {
+    /* speed (Dec 9): a preview loop (0.5-0.8 MB) starts downloading only after the page has loaded and once its row is on screen */
+    if (document.readyState !== 'complete') {
+      afterLoad(function () {
+        pvOn(r, i, wait);
+      });
+      return;
+    }
+    r._pvI = i;
+    var rb = r.getBoundingClientRect();
+    if (rb.bottom < 0 || rb.top > (window.innerHeight || 800)) {
+      if (window.IntersectionObserver && !r._pvWait) {
+        r._pvWait = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return;
+          r._pvWait.disconnect();
+          r._pvWait = null;
+          pvOn(r, r._pvI, wait);
+        });
+        r._pvWait.observe(r);
+      }
+      return;
+    }
     clearTimeout(PVT);
     PVT = setTimeout(
       function () {
@@ -4664,6 +4697,24 @@ window.pkClimbRank = function (C, dd) {
     }
     return HSH;
   }
+  function heroCrop() {
+    try {
+      return Math.min(screen.width, screen.height) < 600 && window.innerHeight > window.innerWidth;
+    } catch (e) {
+      return false;
+    }
+  }
+  /* the phone turned sideways: the cut copies would be too narrow, so every hero frame goes back to its full photo */
+  window.addEventListener('resize', function heroFull() {
+    if (heroCrop() || !root) return;
+    $$('.h2-hf', root).forEach(function (I) {
+      var f = I.getAttribute('data-full');
+      if (!f) return;
+      if (I.getAttribute('data-src')) I.setAttribute('data-src', f);
+      else if (I.getAttribute('src') !== f) I.src = f;
+    });
+    window.removeEventListener('resize', heroFull);
+  });
   var hi = 0,
     hPaused = false,
     hTimer = null;
@@ -4701,9 +4752,12 @@ window.pkClimbRank = function (C, dd) {
     if (hTimer) clearInterval(hTimer);
     hi = 0;
     hTimer = setInterval(heroStep, HERO_MS);
-    setTimeout(function () {
-      if (root) heroLoad(1);
-    }, 2500);
+    /* speed (Dec 9): the second photo waits until the page has finished loading, so it never competes with the first one on a slow phone */
+    afterLoad(function () {
+      setTimeout(function () {
+        if (root) heroLoad(1);
+      }, 2500);
+    });
   }
   function heroPause(b) {
     hPaused = !hPaused;

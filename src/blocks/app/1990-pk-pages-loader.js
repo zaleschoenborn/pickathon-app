@@ -147,9 +147,15 @@
   check();
   /* warm-up: once the first screen has stopped downloading (no new file for 3 s, at most 25 s), warm the groups people most often open next
      from this page (window.__pkPagesNext, from src/pages.json "_next"), then every other group. Each later page change warms its own
-     "next" list first. Warming = code of idle groups runs (one per idle moment, so the first tap has nothing left to set up); every other
-     group is only fetched into the cache. Styles are never switched on early: a style group is matched against every element on every
+     "next" list first. Warming = on computers, code of idle groups runs (one per idle moment, so the first tap has nothing left to set up);
+     on touch devices and for every other group it is only fetched into the cache. Styles are never switched on early: a style group is matched against every element on every
      change, so it applies when its page opens. Skipped in data-saver mode. */
+  /* Touch devices (phones and tablets) only fetch other pages' code into the cache; it runs when its page opens.
+     Running it early held taps up for 6-7 s on a slow phone (speed test, Dec 9). Mouse-and-keyboard computers still run it early. */
+  var touch = false;
+  try {
+    touch = matchMedia('(pointer: coarse)').matches;
+  } catch (e) {}
   var NEXT = window.__pkPagesNext || {},
     calm = false,
     queue = [],
@@ -167,7 +173,7 @@
     if (!g || warmed[k] || st[k]) return;
     warmed[k] = 1;
     if (g.css) link('prefetch', g.css + V, 'style');
-    if (g.js && g.idle) queue.push(k);
+    if (g.js && g.idle && !touch) queue.push(k);
     else if (g.js) link('prefetch', g.js + V, 'script');
   }
   function drain() {
