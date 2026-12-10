@@ -122,7 +122,7 @@
       link: function (M) {
         if (!M || !M.vn || !M.y) return null;
         if (!wseason(M.vn, M.y)) return null;
-        return { t: 'More from ' + M.vn + ' ' + M.y, s: 'More ›', key: 'ser:' + M.vn + '|' + M.y, go: function () { wserPlay(M.vn, M.y, (M.u || '')); } };
+        return { t: 'More from ' + M.vn, s: 'More', key: 'ser:' + M.vn + '|' + M.y, go: function () { wserPlay(M.vn, M.y, (M.u || '')); } };
       } };
   }
   function aPill(A, cur) { return { ys: A.ys.slice().reverse(), cur: cur, pick: function (y) { return aSeason(A, y); } }; }

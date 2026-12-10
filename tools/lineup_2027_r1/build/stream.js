@@ -32,7 +32,7 @@ function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
 /* Dec 10 (Zale: one forward link per video, system back only): a series video links to its artist's page when that page exists; the player steps out through __pkRadioLeave so Back returns to it */
 function seaLink(M) {
   var t = M; if (!t || !t.a || !window.__pkHasAct || !window.__pkOpenAct || !window.__pkHasAct(t.a)) return null;
-  return { t: t.a + ' at Pickathon', s: 'Artist ›', key: 'act:' + fold(t.a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', t.a, t.y); }); } };
+  return { t: t.a + ' at Pickathon', s: 'Artist', key: 'act:' + fold(t.a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', t.a, t.y); }); } };
 }
 /* Dec 10: the artist player asks for a series season by series name and year ("More from Slab Sessions 2018"); null when this build has no such season */
 window.__pkSeason = function (vn, y) {

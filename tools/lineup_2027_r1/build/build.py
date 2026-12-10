@@ -2437,8 +2437,7 @@ if STREAM_HOME:
             if tl: h2 += '<div class="ap2-ts">%s</div>' % tl
             h2 += '</div></li>'
         h2 += '</ol></section>'
-        fol = _re.search(r'<aside class="fol">.*?</aside>', old, _re.S)
-        if fol: h2 += fol.group(0)
+        h2 += _follow(name, yrs[-1], slug)
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
         if yl: h2 += yl.group(0)
         h2 += '<a class="ap2-next" href="#" data-go="y2027"><span>Pickathon 2027 &middot; Aug 5&ndash;8, 2027</span><b>See who&rsquo;s coming <i aria-hidden="true">&rsaquo;</i></b></a>'
