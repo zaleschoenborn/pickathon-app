@@ -287,7 +287,7 @@
 }
 
 .pkh2 .h2-s + .h2-s {
-  border-top: 1px solid #1c191a;
+  border-top: 1px solid #1C191A;
 }
 
 .pkh2 .h2-s.h2-s6,
@@ -1614,7 +1614,7 @@
   scroll-snap-align: center;
   border-radius: 6px;
   overflow: hidden;
-  background: #1c191a;
+  background: #1C191A;
   isolation: isolate;
 }
 
@@ -1672,7 +1672,7 @@
 .pkh2 .h2-ring svg {
   width: 26px;
   height: 26px;
-  fill: #fff;
+  fill: #FFF;
   margin-left: 3px;
 }
 
@@ -2382,7 +2382,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   border: 0;
   border-radius: 16px;
   overflow: hidden;
-  background: #17140f;
+  background: #17140F;
   cursor: pointer;
   text-align: left;
   color: #F2EDE3;

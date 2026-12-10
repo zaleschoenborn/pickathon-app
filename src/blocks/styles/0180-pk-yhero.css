@@ -890,7 +890,7 @@ main {
 }
 
 .pk-tour.pk-tour:hover {
-  background: #fff;
+  background: #FFF;
 }
 
 .pk-tour>span {
@@ -1719,7 +1719,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr7 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.857% { opacity: 1; pointer-events: auto; }
+  .857% { opacity: 1; pointer-events: auto; }
   13.429% { opacity: 1; pointer-events: auto; }
   14.286% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1727,7 +1727,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr8 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.750% { opacity: 1; pointer-events: auto; }
+  .750% { opacity: 1; pointer-events: auto; }
   11.750% { opacity: 1; pointer-events: auto; }
   12.500% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1735,7 +1735,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr9 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.667% { opacity: 1; pointer-events: auto; }
+  .667% { opacity: 1; pointer-events: auto; }
   10.444% { opacity: 1; pointer-events: auto; }
   11.111% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1743,7 +1743,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr10 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.600% { opacity: 1; pointer-events: auto; }
+  .600% { opacity: 1; pointer-events: auto; }
   9.400% { opacity: 1; pointer-events: auto; }
   10.000% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1751,7 +1751,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr11 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.545% { opacity: 1; pointer-events: auto; }
+  .545% { opacity: 1; pointer-events: auto; }
   8.545% { opacity: 1; pointer-events: auto; }
   9.091% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1759,7 +1759,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr12 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.500% { opacity: 1; pointer-events: auto; }
+  .500% { opacity: 1; pointer-events: auto; }
   7.833% { opacity: 1; pointer-events: auto; }
   8.333% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1767,7 +1767,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr13 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.462% { opacity: 1; pointer-events: auto; }
+  .462% { opacity: 1; pointer-events: auto; }
   7.231% { opacity: 1; pointer-events: auto; }
   7.692% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1775,7 +1775,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr14 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.429% { opacity: 1; pointer-events: auto; }
+  .429% { opacity: 1; pointer-events: auto; }
   6.714% { opacity: 1; pointer-events: auto; }
   7.143% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1783,7 +1783,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr15 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.400% { opacity: 1; pointer-events: auto; }
+  .400% { opacity: 1; pointer-events: auto; }
   6.267% { opacity: 1; pointer-events: auto; }
   6.667% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1791,7 +1791,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr16 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.375% { opacity: 1; pointer-events: auto; }
+  .375% { opacity: 1; pointer-events: auto; }
   5.875% { opacity: 1; pointer-events: auto; }
   6.250% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1799,7 +1799,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr17 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.353% { opacity: 1; pointer-events: auto; }
+  .353% { opacity: 1; pointer-events: auto; }
   5.529% { opacity: 1; pointer-events: auto; }
   5.882% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1807,7 +1807,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr18 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.333% { opacity: 1; pointer-events: auto; }
+  .333% { opacity: 1; pointer-events: auto; }
   5.222% { opacity: 1; pointer-events: auto; }
   5.556% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1815,7 +1815,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr19 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.316% { opacity: 1; pointer-events: auto; }
+  .316% { opacity: 1; pointer-events: auto; }
   4.947% { opacity: 1; pointer-events: auto; }
   5.263% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1823,7 +1823,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkr20 {
   0% { opacity: 0; z-index: 2; pointer-events: none; }
-  0.300% { opacity: 1; pointer-events: auto; }
+  .300% { opacity: 1; pointer-events: auto; }
   4.700% { opacity: 1; pointer-events: auto; }
   5.000% { opacity: 0; z-index: 0; pointer-events: none; }
   100% { opacity: 0; pointer-events: none; }
@@ -1831,7 +1831,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 
 @keyframes pkqfade {
   0% { opacity: 0; }
-  0.2091% { opacity: 1; }
+  .2091% { opacity: 1; }
   2.4390% { opacity: 1; }
   2.6481% { opacity: 0; }
   100% { opacity: 0; }
@@ -2193,7 +2193,7 @@ body.pg-pk27 {
 
 @keyframes pkreel {
   0% { opacity: 0; transform: scale(1.04); }
-  0.78% { opacity: 1; }
+  .78% { opacity: 1; }
   4.35% { opacity: 1; }
   5.13% { opacity: 0; transform: scale(1); }
   100% { opacity: 0; }
@@ -2201,7 +2201,7 @@ body.pg-pk27 {
 
 @media (prefers-reduced-motion: reduce) {
   * {
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
 }
@@ -2349,7 +2349,7 @@ button[style*="overflow: hidden"]:not([style*="display:"]) {
 }
 
 .pk-bk .pk-bkb.pri:hover {
-  background: #fff;
+  background: #FFF;
 }
 
 .pk-bk .pk-bkb.sec {

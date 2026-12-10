@@ -30,12 +30,12 @@
   /* picked fill, where-you-are underline */
   --ds-gold-bright: #F2CF62;
   /* Get tickets fill, primary button text */
-  --ds-gold-tint: rgba(214, 181, 74, .18);
+  --ds-gold-tint: rgba(214,181,74,.18);
   --ds-error: #E58A6E;
   /* error icon and border ONLY */
-  --ds-hover: rgba(242, 237, 227, .10);
+  --ds-hover: rgba(242,237,227,.10);
   /* faint cream fill: hover, open, placeholders */
-  --ds-cream-edge: rgba(242, 237, 227, .88);
+  --ds-cream-edge: rgba(242,237,227,.88);
   /* type */
   --ds-font: "Bricolage Grotesque", system-ui, sans-serif;
   --ds-font-display: "Pickathon 2014", "Bricolage Grotesque", Impact, sans-serif;
