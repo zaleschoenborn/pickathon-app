@@ -2846,3 +2846,22 @@ html:root:root section[aria-label="Next step"] {
     --pk-name: 32px;
   }
 }
+
+/* Layout shift (Dec 10): the Lineup and year pages draw inside a shadow root after their fragment downloads. Until then the section is empty, so the
+   "Next step" strip and the footer sit at the top and get shoved down thousands of pixels when the page arrives. Hold a screen of space meanwhile. */
+.lx-sec {
+  min-height: 100vh;
+}
+
+/* Layout shift (Dec 10): every page ends with the old long footer until the Plan code draws the short one (#pl2-foot), then the two swap and the
+   page jumps. Keep the old footer out of sight while #pl2-foot is empty; if the Plan code never arrives, it comes back after 8 seconds. */
+#root #pl2-foot:empty + footer {
+  display: none;
+  animation: pk-foot-failsafe .01s 8s forwards;
+}
+
+@keyframes pk-foot-failsafe {
+  to {
+    display: block;
+  }
+}

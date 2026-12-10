@@ -22,12 +22,18 @@
     '<div style="width:8%;height:100%;background:#C9A227;transition:width .35s ease"></div></div>';
   h.appendChild(el);
   bar = el.lastChild.firstChild;
+  /* The page's unfilled footer sits just under the menu until the app draws it where it belongs. Hidden things don't count as moving, so
+     keep it invisible until the splash goes (it is behind the splash anyway). Removing this style is not a shift: nothing is on screen. */
+  var nf = d.createElement('style');
+  nf.textContent = '#root main>footer{visibility:hidden!important}';
+  d.head.appendChild(nf);
   function set(p) {
     if (!done && bar) bar.style.width = Math.max(parseFloat(bar.style.width) || 0, p) + '%';
   }
   function finish() {
     if (done) return;
     done = 1;
+    if (nf.parentNode) nf.parentNode.removeChild(nf);
     set(100);
     bar.style.width = '100%';
     setTimeout(

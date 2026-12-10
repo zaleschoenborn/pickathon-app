@@ -1952,6 +1952,18 @@
   content-visibility: visible !important;
 }
 
+/* Layout shift (Dec 10): step 3's day picker (.tk2-home) is an empty box until the Tickets code draws it, then grows to ~720-830px and shoves the
+   links under it and everything below. Reserve a little less than the smallest drawn height at each width; the reserve ends when the picker has content. */
+#root#root#root#root #pkh2 .tk2.tk2-home:empty {
+  min-height: 830px !important;
+}
+
+@media (min-width:1024px) {
+  #root#root#root#root #pkh2 .tk2.tk2-home:empty {
+    min-height: 720px !important;
+  }
+}
+
 /* review r1: the picker grows (Patron card); step 3 must grow with it */
 
 #root#root#root#root #pkh2 .h2-xcs .h2-xb2 {
