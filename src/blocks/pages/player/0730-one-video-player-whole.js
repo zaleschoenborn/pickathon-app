@@ -318,6 +318,17 @@
   function step(d) {
     if (!o || !Q.length) return;
     if (d < 0 && i === 0) return;
+    /* Dec 10 (Zale: play goes year by year): the last video of an artist's year moves on to their next Pickathon */
+    if (d > 0 && i === Q.length - 1 && shm && typeof shm.after === 'function') {
+      var nx = null;
+      try {
+        nx = shm.after();
+      } catch (e) {}
+      if (nx && nx.list && nx.list.length) {
+        show(nx.list, nx.label || '', true, nx.yr, nx.ctx);
+        return;
+      }
+    }
     i = (i + d + Q.length) % Q.length;
     play();
   }
@@ -1004,7 +1015,7 @@
       var ov = document.createElement('span');
       ov.className = 'ov';
       if (shm && shm.chan) b.classList.add('chn');
-      if (shm && shm.chan && m.vn) {
+      if (shm && (shm.chan || shm.artist) && m.vn) {   /* Dec 10: an artist's tiles keep the series icon and name; the artist's name is never repeated */
         var sr = document.createElement('span');
         sr.className = 'ser';
         if (q.si) {
@@ -1018,18 +1029,20 @@
         sr.appendChild(sn);
         ov.appendChild(sr);
       }
-      var u = document.createElement('u');
-      u.textContent = 'Episode ' + (idx + 1);
-      ov.appendChild(u);
+      if (!(shm && shm.artist)) {
+        var u = document.createElement('u');
+        u.textContent = 'Episode ' + (idx + 1);
+        ov.appendChild(u);
+      }
       if (m.k) {
         var k2 = document.createElement('i');
         k2.textContent = m.k;
         ov.appendChild(k2);
       }
       var bb = document.createElement('b');
-      bb.textContent = m.a || String(q.c || '');
+      bb.textContent = shm && shm.artist ? m.song || m.a || String(q.c || '') : m.a || String(q.c || '');
       ov.appendChild(bb);
-      if (m.song) {
+      if (m.song && !(shm && shm.artist)) {
         var sg = document.createElement('s');
         sg.textContent = m.song;
         ov.appendChild(sg);
@@ -1696,9 +1709,9 @@
     } catch (e) {}
     void keepVD;
   };
-  window.__pkRadio = function (list, label, nm, yr, ctx) {
+  window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
-    show(list, label || '', nm, yr, ctx);
+    show(list, label || '', nm, yr, ctx, i0);
   };
   window.__pkVideo = show;
   /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */

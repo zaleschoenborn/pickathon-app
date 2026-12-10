@@ -2368,6 +2368,31 @@ if STREAM_HOME:
         return '\n/* the act timeline, from arc.css (round 11) */\n' + '\n'.join(x.replace('#arc ', '#arc .sx-tlv ') for x in _keep if '.ar-yrs' not in x and '.ar-grid' not in x) + '\n'
     _SD, _SS = _stream.build(_ARC, _CT, big=_sbig, has_page=set(ARTISTS), imgfn=_simg)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    # Dec 10 (Zale): the artist player and the "More from <series>" swap read one compact file: every Watch episode with its show and artist,
+    # the shows' lines and season texts, the A Concert A Day full sets, and each act-year's story opening (the year text on the season card).
+    _SERM = {'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken',
+             'Logging Road Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
+             'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage'}
+    _war, _wmap = [], {}
+    def _wa(i):
+        if i is None or i < 0 or i >= len(_SD['ar']): return -1
+        if i not in _wmap: _wmap[i] = len(_war); _war.append([_SD['ar'][i][0], _SD['ar'][i][1]])
+        return _wmap[i]
+    _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else '')] for e_ in _SD['e']]
+    _wf = []
+    _anm = {}
+    for i_, a_ in enumerate(_SD['ar']): _anm.setdefault(a_[0], i_)
+    for f_ in (_SD.get('acad') or []):
+        if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]])
+    _wsh = [{'t': s_['t'], 'si': ('tools/lineup_2027_r1/img/series/%s-icon.png' % _SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
+    _wyt = {}
+    for (_ks_, _y_), _r_ in _STORIES.items():
+        _t_ = (_r_.get('story') or '').strip()
+        if _t_: _wyt['%s|%s' % (_ks_, _y_)] = _re.split(r'(?<=[.!?])\s', _t_, 1)[0][:260]
+    _wcov = {r_[0]: r_[1] for r_ in _SD.get('yrs', [])}
+    json.dump({'sh': _wsh, 'ar': _war, 'e': _we, 'f': _wf, 'yt': _wyt, 'cov': _wcov, 'line': {a_[1]: a_[2] for a_ in _SD['ar'] if a_[2]}},
+              open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('watch_eps.json: %d episodes, %d artists, %d full sets' % (len(_we), len(_war), len(_wf)))
     os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))
