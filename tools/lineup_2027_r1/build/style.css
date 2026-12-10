@@ -1722,3 +1722,6 @@ a.hd-yr{text-decoration:none}
 .ap2-next b{font:800 24px/1.2 var(--sans,inherit);color:#F2CF62}
 .ap2-top,.ap2-line-l{padding-left:22px}.ap2-top{padding-left:22px}
 @media(min-width:900px){.ap2{max-width:920px}.ap2-t{flex-basis:168px}}
+
+.hact .krow{flex-wrap:wrap;gap:4px 14px}
+@media(min-width:900px){.ap2{max-width:1000px}.ap2-next{max-width:1000px}}
