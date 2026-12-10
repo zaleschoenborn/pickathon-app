@@ -4681,6 +4681,7 @@ window.pkClimbRank = function (C, dd) {
   ];
   var HSH = null;
   function heroes() {
+    if (!HSH && window.__pkHero) HSH = window.__pkHero; /* chosen in the page head (0003-hero-first.js) so the first photo downloads early */
     if (!HSH) {
       var A = REEL.slice();
       /* panel round 3 (Zale Nov 22): four of eight reviewers found three frames dark or empty under the phone headline (bubbles and speaker tower, red structure with no people, purple tunnel); all sizes skip them (Zale Nov 22: weak desktop frames too) */ A =
@@ -4698,6 +4699,7 @@ window.pkClimbRank = function (C, dd) {
     return HSH;
   }
   function heroCrop() {
+    if (window.__pkHeroCrop) return window.__pkHeroCrop();
     try {
       return Math.min(screen.width, screen.height) < 600 && window.innerHeight > window.innerWidth;
     } catch (e) {
