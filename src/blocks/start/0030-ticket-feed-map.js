@@ -39,7 +39,7 @@
     cup: 'CUP',
     coozie: 'COOZIE',
   };
-  var URL0 = 'https://fms.pickathon.com/api/public/on-sale';
+  var URL0 = window.pkFms ? window.pkFms.base + '/on-sale' : 'https://fms.pickathon.com/api/public/on-sale'; // ?fms=test: the test copy (0029)
   window.pkFeed = { url: URL0, state: 'loading', byCode: null, at: 0 };
   window.pkFeedItem = function (id) {
     var F = window.pkFeed;

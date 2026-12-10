@@ -446,6 +446,7 @@ if (!window.pkOrders)
     }
     title('Checkout · Pickathon 2027');
     $('#co-pay').textContent = payLabel();
+    if (window.pkStripe) window.pkStripe.mount(root); // ?fms=test: Stripe's real fields (1115-pk-orders-fms.js)
     saidLate = false;
     tick();
   }
@@ -623,6 +624,13 @@ if (!window.pkOrders)
       d.focus();
     } catch (e) {}
   }
+  function ready() {
+    S.busy = false;
+    var p = $('#co-pay');
+    p.removeAttribute('aria-busy');
+    p.textContent = payLabel();
+    $('#co-live').textContent = '';
+  }
   function walletAddr() {
     S.busy = false;
     var p = $('#co-pay');
@@ -702,6 +710,7 @@ if (!window.pkOrders)
       function (r) {
         if (!S || !root) return;
         if (r && r.ok) done(r.orderNumber);
+        else if (r && r.incomplete) ready(); // Stripe shows what to fix inside its own fields
         else if (r && r.address) walletAddr();
         else declined();
       },
