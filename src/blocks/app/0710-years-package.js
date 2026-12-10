@@ -512,12 +512,8 @@ class Component extends DCLogic {
       var vN = Number(window.localStorage.getItem('pk-visits') || '0') || 0;
       self._visit = vN;
       window.localStorage.setItem('pk-visits', String(vN + 1));
-      self._gpref = JSON.parse(window.localStorage.getItem('pk-gpref') || '[]');
-      self._pfLast = JSON.parse(window.localStorage.getItem('pk-pf-last') || '[]');
     } catch (e) {
       self._visit = 0;
-      self._gpref = [];
-      self._pfLast = [];
     }
     try {
       document.addEventListener(
@@ -6867,20 +6863,22 @@ class Component extends DCLogic {
           },
           k = nkv(name),
           ys = (yrs || []).map(Number);
-        var L = (typeof VIDS !== 'undefined' ? VIDS : []).filter(function (v) {
-          return (
-            v &&
-            v.a &&
-            nkv(v.a) === k &&
-            !v.cad &&
-            !v.nonact &&
-            !v.cur &&
-            !v.un &&
-            !v.f &&
-            !v.t &&
-            v.y &&
-            ys.indexOf(+v.y) >= 0
-          );
+        /* speed (Dec 9): videos grouped by artist key once per video list, instead of scanning every video for every act (the archive
+           build called this ~1,500 times over ~4,000 videos) */
+        var VV = typeof VIDS !== 'undefined' ? VIDS : [],
+          IX = vidFor._ix && vidFor._of === VV ? vidFor._ix : null;
+        if (!IX) {
+          IX = {};
+          VV.forEach(function (v) {
+            if (!v || !v.a) return;
+            var kk = nkv(v.a);
+            (IX[kk] || (IX[kk] = [])).push(v);
+          });
+          vidFor._ix = IX;
+          vidFor._of = VV;
+        }
+        var L = (IX[k] || []).filter(function (v) {
+          return v && v.a && !v.cad && !v.nonact && !v.cur && !v.un && !v.f && !v.t && v.y && ys.indexOf(+v.y) >= 0;
         });
         if (!L.length) return null;
         L.sort(function (p, q) {
@@ -8114,17 +8112,21 @@ class Component extends DCLogic {
           all.forEach(function (a) {
             if (a.cat === 'music') byK[nkA(a.n)] = a;
           });
+          var KK = Object.keys(byK),
+            fMemo =
+              {}; /* speed (Dec 9): keys listed once and each answer kept, instead of listing every key for every lookup */
           var findA = function (k) {
             if (byK[k]) return byK[k];
+            if (k in fMemo) return fMemo[k];
             var hit = null;
-            Object.keys(byK).some(function (k2) {
+            KK.some(function (k2) {
               if (Math.min(k.length, k2.length) >= 6 && (k.indexOf(k2) === 0 || k2.indexOf(k) === 0)) {
                 hit = byK[k2];
                 return true;
               }
               return false;
             });
-            return hit;
+            return (fMemo[k] = hit);
           };
           var GLc = function (g) {
             var GN = { hiphop: 'Hip-hop', global: 'Global', electronic: 'Electronic', experimental: 'Experimental' };
@@ -8500,337 +8502,8 @@ class Component extends DCLogic {
           wrap: phone ? 'margin: 8px 12px 12px' : 'margin: 0 0 14px',
         };
       })();
-      out.pfirst = (function () {
-        var gp = [];
-        if (st.genre) gp.push(st.genre);
-        (st.nlG || []).forEach(function (g) {
-          if (gp.indexOf(g) < 0) gp.push(g);
-        });
-        (self._gpref || []).forEach(function (g) {
-          if (gp.indexOf(g) < 0) gp.push(g);
-        });
-        if (gp.length && JSON.stringify(gp.slice(0, 4)) !== JSON.stringify((self._gpref || []).slice(0, 4))) {
-          self._gpref = gp.slice(0, 4);
-          try {
-            window.localStorage.setItem('pk-gpref', JSON.stringify(self._gpref));
-          } catch (e) {}
-        }
-        var firstV = !self._visit;
-        var MU = ((d.past && d.past.deep) || []).filter(function (x) {
-          var vm = x.v || x.m;
-          return (
-            !x.lg &&
-            !LEGL[x.n] &&
-            !LEGV[x.n] &&
-            x.g &&
-            vm &&
-            !(
-              window.PKFULL ||
-              function () {
-                return false;
-              }
-            )(d, x) &&
-            /youtube\.com\/watch|youtu\.be\/|vimeo\.com\//.test(vm.u) &&
-            (x.t === 'h' || x.t === 'b')
-          );
-        });
-        var base = shufS(MU, 'pf');
-        var byG = {},
-          gOrd = [];
-        base.forEach(function (x) {
-          if (!byG[x.g]) {
-            byG[x.g] = [];
-            gOrd.push(x.g);
-          }
-          byG[x.g].push(x);
-        });
-        var mix = [];
-        while (mix.length < base.length) {
-          gOrd.forEach(function (g) {
-            if (byG[g].length) mix.push(byG[g].shift());
-          });
-        }
-        if (firstV)
-          mix = mix
-            .filter(function (x) {
-              return x.t === 'h';
-            })
-            .concat(
-              mix.filter(function (x) {
-                return x.t !== 'h';
-              })
-            );
-        if (gp.length) {
-          var Pm = mix.filter(function (x) {
-              return gp.indexOf(x.g) >= 0;
-            }),
-            Om = mix.filter(function (x) {
-              return gp.indexOf(x.g) < 0;
-            });
-          mix = [];
-          while (Pm.length || Om.length) {
-            if (Pm.length) mix.push(Pm.shift());
-            if (Pm.length) mix.push(Pm.shift());
-            if (Om.length) mix.push(Om.shift());
-          }
-        }
-        if (!firstV && (self._pfLast || []).length) {
-          var LL = self._pfLast;
-          mix = mix
-            .filter(function (x) {
-              return LL.indexOf(x.n) < 0;
-            })
-            .concat(
-              mix.filter(function (x) {
-                return LL.indexOf(x.n) >= 0;
-              })
-            );
-        }
-        if (!self._pfSaved) {
-          self._pfSaved = true;
-          try {
-            window.localStorage.setItem(
-              'pk-pf-last',
-              JSON.stringify(
-                mix.slice(0, 3).map(function (x) {
-                  return x.n;
-                })
-              )
-            );
-          } catch (e) {}
-        }
-        var L = mix.slice(0, 12);
-        var N = L.length;
-        var allN = MU.length;
-        var off = ((st.pfN || 0) * 3) % Math.max(1, mix.length);
-        var T3 = mix.slice(off, off + 3);
-        if (T3.length < 3) T3 = T3.concat(mix.slice(0, 3 - T3.length));
-        var yrOf = function (x) {
-          return x.y && x.y.length ? String(x.y[0]) : '';
-        };
-        var POOL = shufS(
-          ((d.past && d.past.deep) || []).filter(function (x) {
-            return (
-              x.t !== 'x' &&
-              x.pi &&
-              !/ytimg\.com|vimeocdn\.com/.test(x.pi) &&
-              !x.lg &&
-              !LEGL[x.n] &&
-              !LEGV[x.n] &&
-              (x.t === 'h' || x.t === 'b')
-            );
-          }),
-          'pf2'
-        );
-        if (firstV)
-          POOL = POOL.filter(function (x) {
-            return x.t === 'h';
-          }).concat(
-            POOL.filter(function (x) {
-              return x.t !== 'h';
-            })
-          );
-        if (!POOL.length) POOL = mix.slice(0, 1);
-        var one = (function () {
-          var x = POOL[(st.pfN || 0) % POOL.length] || {};
-          var ST0 = (function () {
-            var vm1 = x.v || x.m;
-            if (!vm1 || !vm1.u) return { n: '', i: '' };
-            var wv = (typeof VIDS !== 'undefined' ? VIDS : []).filter(function (w) {
-              return (w.id && vm1.u.indexOf(w.id) >= 0) || (w.vm && vm1.u.indexOf(w.vm) >= 0);
-            })[0];
-            var vn =
-              wv && wv.vn && (!wv.y || +wv.y === +(x.pyr || yrOf(x))) ? String(wv.vn).replace(/ Stage$/, '') : '';
-            var MP = {
-              Woods: ['Woods stage', 'ic2/woods.png'],
-              Paddock: ['Paddock stage', 'ic2/paddock.png'],
-              'Cherry Hill': ['Cherry Hill stage', 'ic2/cherryhill.png'],
-              Grove: ['Grove stage', 'ic2/grove.png'],
-              Windmill: ['Windmill stage', 'ic2/windmill.png'],
-              'Galaxy Barn': ['Galaxy Barn', 'ic2/galaxy.png'],
-              'Lucky Barn': ['Lucky Barn', 'ic2/lucky.png'],
-              Treeline: ['Treeline stage', ''],
-              Starlight: ['Starlight stage', ''],
-              'Mountain View': ['Mountain View stage', ''],
-              'Mt. Hood': ['Mt. Hood stage', ''],
-              'Fir Meadows': ['Fir Meadows stage', ''],
-              'Old Growth': ['Old Growth stage', ''],
-            };
-            var m = MP[vn];
-            return m ? { n: m[0], i: m[1] } : { n: '', i: '' };
-          })();
-          self._featLead = x.n || null;
-          var vm0 = x.v || x.m,
-            vm =
-              vm0 &&
-              /from Pickathon/i.test(vm0.t) &&
-              !(
-                window.PKFULL ||
-                function () {
-                  return false;
-                }
-              )(d, x) &&
-              /youtube\.com\/watch|youtu\.be\/|vimeo\.com\//.test(vm0.u)
-                ? vm0
-                : null,
-            yv = vm ? (vm.t.match(/(19|20)\d\d/) || [yrOf(x)])[0] : yrOf(x);
-          return {
-            go: function () {
-              self.setState({
-                luYear: 'disc',
-                archLead: (self._pickLead = x.n),
-                luArch: true,
-                lineup: 'music',
-                archT: null,
-                archC: null,
-                archY: '',
-              });
-              self.go('lineup', { keepArch: true });
-            },
-            hasVid: !!vm && !!x.pi,
-            noV2: !vm && !!x.pi,
-            nfs: (function () {
-              var iw = window.innerWidth || 390;
-              if (iw > 820) return '';
-              var len = String(x.n || '').length || 1,
-                fs = Math.max(17, Math.min(34, Math.floor((iw - 72) / (len * 0.72))));
-              return '--pk-name:' + fs + 'px;white-space:nowrap';
-            })(),
-            hasAud: !vm && !!x.pi && !!(d.cdmap || {})[x.n],
-            audU: (d.cdmap || {})[x.n] ? 'https://open.spotify.com/track/' + (d.cdmap || {})[x.n].id : '',
-            audL: (d.cdmap || {})[x.n] ? 'Listen to Pickathon ' + (d.cdmap || {})[x.n].y : '',
-            noVid: !vm && !!x.pi && !(d.cdmap || {})[x.n],
-            yr1: x.pyr || yrOf(x),
-            fy: FY1(x.y),
-            yl: PYRS(x.y, x.l),
-            hasYl: !!PYRS(x.y, x.l) && (!vm || (String(PYRS(x.y, x.l)).match(/\d{4}/g) || []).length > 1),
-            n: x.n || '',
-            line: VTEXT(x.l || ''),
-            kind: (function () {
-              var k0 = VKIND(x.l);
-              if (k0 !== 'Music discovery') return k0;
-              var g0 = String(x.g || '').replace(/^./, function (c) {
-                return c.toUpperCase();
-              });
-              return 'Discovery' + (g0 ? ' · ' + g0 : '');
-            })(),
-            hasSt: !!ST0.n,
-            st: ST0.n,
-            stI: ST0.i,
-            hasStI: !!ST0.i,
-            kc: '#9FCB8A',
-            yr: x.y && x.y.length > 1 ? x.y[0] + ' & ' + x.y[x.y.length - 1] : yrOf(x),
-            img: x.pi || ALI[x.n] || '',
-            hasImg: !!ALI[x.n] && !!vm,
-            mu: vm ? vm.u : '',
-            watch: PILL(vm ? vm.t : '', yv),
-            label: vm ? vm.t.replace(/^▶\s*/, '') + ': ' + (x.n || '') : '',
-            play: function (e) {
-              try {
-                if (e && e.preventDefault) e.preventDefault();
-                if (e && e.stopPropagation) e.stopPropagation();
-              } catch (er) {}
-              if (vm && x.pi && window.__pkRadio)
-                window.__pkRadio([{ u: vm.u, a: x.n, y: yv }], yv ? 'Pickathon ' + yv : '');
-            },
-            arch: function (e) {
-              var tg = e && e.target && e.target.closest ? e.target : null;
-              if (tg && tg.closest('.pk-nx,[data-keep],.pk-bnd-p')) return;
-              if (vm && x.pi)
-                self.setState({
-                  archLead: (self._pickLead = x.n),
-                  luYear: 'disc',
-                  luArch: true,
-                  lineup: 'music',
-                  archT: null,
-                  archC: null,
-                  archY: '',
-                });
-              else
-                self.setState({
-                  luYear: 'disc',
-                  archLead: (self._pickLead = x.n),
-                  luArch: true,
-                  lineup: 'music',
-                  archT: null,
-                  archC: null,
-                  archY: '',
-                });
-              self.go('lineup', { keepArch: true });
-            },
-            tap: function (e) {
-              var tg = e && e.target && e.target.closest ? e.target : null;
-              if (vm && x.pi) {
-                if (tg && tg.closest('.pk-nx,[data-keep]')) return;
-                try {
-                  if (e && e.preventDefault) e.preventDefault();
-                } catch (er) {}
-                if (window.__pkRadio) window.__pkRadio([{ u: vm.u, a: x.n, y: yv }], yv ? 'Pickathon ' + yv : '');
-              } else {
-                if (tg && tg.closest('.pk-nx,[data-keep]')) return;
-                self.setState({
-                  luYear: 'disc',
-                  archLead: (self._pickLead = x.n),
-                  luArch: true,
-                  lineup: 'music',
-                  archT: null,
-                  archC: null,
-                  archY: '',
-                });
-                self.go('lineup', { keepArch: true });
-              }
-            },
-          };
-        })();
-        var mk = function (A) {
-          var M = A.length;
-          return A.map(function (x, i) {
-            return {
-              n: x.n,
-              t: x.l,
-              hasM: !!x.m,
-              mu: x.m ? x.m.u : '',
-              mt: x.m ? x.m.t.replace('▶ ', '▶︎ ') : '',
-              st: 'animation-name: pkr' + M + '; animation-duration: ' + M * 8 + 's; animation-delay: ' + i * 8 + 's',
-            };
-          });
-        };
-        var LW = mix
-          .filter(function (x) {
-            return ['Geese', 'Thee Sacred Souls', 'The Marías', 'Billy Strings'].indexOf(x.n) < 0;
-          })
-          .slice(0, 12);
-        return {
-          show: N > 1,
-          one: one,
-          count: allN,
-          discN: (function () {
-            try {
-              return archAll().filter(function (a) {
-                return a.vu && isDiscA(a);
-              }).length;
-            } catch (e) {
-              return 0;
-            }
-          })(),
-          lead: 'Look back at any Pickathon and you won’t believe they all played one farm. Come this year, and you’ll be saying you were there.',
-          more: function (ev) {
-            try {
-              ev.stopPropagation();
-            } catch (x) {}
-            self.setState({ pfN: (self.state.pfN || 0) + 1 });
-          },
-          items: mk(L),
-          showW: LW.length > 1,
-          itemsW: mk(LW),
-          pcls: st.pfPause ? 'pkr-paused' : '',
-          pauseIcon: st.pfPause ? '▶︎ Play' : 'Ⅱ Pause',
-          pauseLabel: st.pfPause ? 'Play the rotating stories' : 'Pause the rotating stories',
-          togglePause: function () {
-            self.setState({ pfPause: !self.state.pfPause });
-          },
-        };
-      })();
+      /* out.pfirst (the retired first Home section: genre-mixed discovery cards) was removed Dec 9 (speed): no template read it, but it
+         rebuilt the whole archive (archAll + video lookups, ~0.4 s on a slow phone) on every render. Recover from git: 2ab2a417b. */
       out.nlives = (function () {
         var L = Object.keys(d.hoods)
           .map(function (k) {

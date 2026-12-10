@@ -589,7 +589,13 @@ window.pkClimbRank = function (C, dd) {
     /* speed (Dec 9): phones held upright load a copy of each hero photo cut to the part a phone shows (pf/hero/, about 70% lighter);
        turning the phone sideways swaps back to the full photo (heroFull below) */
     var heroSrc = function (x) {
-      return heroCrop() ? 'pf/hero/' + x.i.split('/').pop().replace(/\.jpe?g$/i, '.webp') : x.i;
+      return heroCrop()
+        ? 'pf/hero/' +
+            x.i
+              .split('/')
+              .pop()
+              .replace(/\.jpe?g$/i, '.webp')
+        : x.i;
     };
     h +=
       '<section class="h2-s h2-s0" aria-labelledby="h2-h1"><div class="h2-ann" data-h2="ann" hidden></div><div class="h2-oh-ph" data-slot="home.hero" aria-hidden="true">' +
@@ -863,8 +869,16 @@ window.pkClimbRank = function (C, dd) {
       '</button>'
     );
   }
+  /* speed (Dec 9): a media query answers "desktop?" without forcing the browser to lay out the page; reading innerWidth here, right
+     after the renderer changed the page, cost a full layout (~0.25 s on a slow phone) on every render */
+  var DESKQ = null;
+  try {
+    DESKQ = window.matchMedia('(min-width: 1200px)');
+  } catch (e) {}
   function ctaKey(t) {
-    return t ? [t.w, t.cta, t.from, t.side.join('|'), window.innerWidth >= 1200].join('#') : '-';
+    return t
+      ? [t.w, t.cta, t.from, t.side.join('|'), DESKQ ? DESKQ.matches : window.innerWidth >= 1200].join('#')
+      : '-';
   }
   function drawCTA() {
     if (!root) return;
@@ -4681,7 +4695,8 @@ window.pkClimbRank = function (C, dd) {
   ];
   var HSH = null;
   function heroes() {
-    if (!HSH && window.__pkHero) HSH = window.__pkHero; /* chosen in the page head (0003-hero-first.js) so the first photo downloads early */
+    if (!HSH && window.__pkHero)
+      HSH = window.__pkHero; /* chosen in the page head (0003-hero-first.js) so the first photo downloads early */
     if (!HSH) {
       var A = REEL.slice();
       /* panel round 3 (Zale Nov 22): four of eight reviewers found three frames dark or empty under the phone headline (bubbles and speaker tower, red structure with no people, purple tunnel); all sizes skip them (Zale Nov 22: weak desktop frames too) */ A =
@@ -4980,7 +4995,14 @@ window.pkClimbRank = function (C, dd) {
         if (window.console) console.error('pk-home2 band', e);
       }
     }
-    var key0 = D.year + '|' + hoodIds(D).length;
+    /* speed (Dec 9): the count leaves out The Trails, which Home adds to the data itself (xpTrails); counting it made the late data
+       (a new object that still carries it) look like a different site and rebuilt all of Home, ~0.4 s on a slow phone */
+    var key0 =
+      D.year +
+      '|' +
+      hoodIds(D).filter(function (k) {
+        return k !== 'trails';
+      }).length;
     if (root && el !== root && !root.isConnected && root.firstChild) {
       KEEP = { node: root, built: built };
       root = null;
