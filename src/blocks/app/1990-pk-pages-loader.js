@@ -16,12 +16,22 @@
   var hide = document.createElement('style');
   hide.id = 'pk-pages-hide';
   document.head.appendChild(hide);
+  /* No jumping while a page's code loads (Zale, Dec 10: "the shifting needs to stop"). Until every group the open page needs has
+     arrived, the page area keeps a full screen of height and its contents stay invisible, so the footer and the sale strip never
+     ride up into view and then jump away when the page fills in. Appearing is not a shift; moving is. */
+  hide.textContent = '';
+  var WAIT = 'html.pk-pg-wait #root main>*{visibility:hidden!important}html.pk-pg-wait #root main{min-height:100vh}';
   function paintHide() {
-    var s = [];
+    var s = [],
+      r = route(),
+      wait = false;
     Object.keys(G).forEach(function (k) {
-      if (st[k] === 1 && G[k].hide) s.push(G[k].hide);
+      if (st[k] !== 1) return;
+      if (G[k].hide) s.push(G[k].hide);
+      if ((G[k].routes || []).indexOf(r) >= 0) wait = true;
     });
-    hide.textContent = s.length ? s.join(',') + '{visibility:hidden!important}' : '';
+    hide.textContent = (s.length ? s.join(',') + '{visibility:hidden!important}' : '') + (wait ? WAIT : '');
+    document.documentElement.classList.toggle('pk-pg-wait', wait);
   }
   window.__pkPageRun = function (g, list) {
     (list || []).forEach(function (x) {

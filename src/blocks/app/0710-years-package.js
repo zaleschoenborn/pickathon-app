@@ -9188,6 +9188,14 @@ function atPath(root, p) {
 let pending = false;
 window.__render = function () {
   const root = document.getElementById('root');
+  /* No jump between the instant first screen and the live Home (Zale, Dec 10: "the shifting needs to stop"). Until the site data
+     arrives, the live page has no Home to draw; drawing it anyway put the footer at the top of an empty page for a second or two on a
+     slow phone, then jumped back to Home. So while the first screen (kept by the pk-first-gate script in shell.html) is still on
+     screen, the first draw waits for the data and for Home's own script (window.__pkHomeReady, 1140-pk-home2.js), at most 20 s.
+     Taps on the still screen are held meanwhile (0004-first-taps.js). */
+  const fn = window.__pkFirstNode;
+  if (fn && root.contains(fn) && !(comp.state.data && window.__pkHomeReady) && performance.now() < 20000) return;
+  window.__pkFirstNode = null;
   const ae = document.activeElement;
   let fp = null,
     sel = null;

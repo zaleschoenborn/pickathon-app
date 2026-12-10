@@ -5460,6 +5460,12 @@ window.pkClimbRank = function (C, dd) {
       syncAll();
       return r;
     };
+  /* the instant first screen waits for this (0710-years-package.js, Dec 10): draw now if the data came first */
+  window.__pkHomeReady = true;
+  if (window.__pkFirstNode)
+    try {
+      window.__render();
+    } catch (e) {}
   document.addEventListener('click', onClick);
   window.addEventListener('resize', function () {
     try {
