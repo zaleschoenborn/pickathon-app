@@ -12,6 +12,8 @@
   var B = String(window.__pkBuild || '').replace(/^.*-/, ''),
     V = B ? '?v=' + B : '',
     st = {},
+    lit = {} /* groups loaded as their small "Home only" style file (pages.json "lite"), Dec 10 */,
+    upg = {} /* ...and the full style file arriving after it: 1 loading, 2 here */,
     warmed = {};
   var hide = document.createElement('style');
   hide.id = 'pk-pages-hide';
@@ -26,8 +28,9 @@
       r = route(),
       wait = false;
     Object.keys(G).forEach(function (k) {
-      if (st[k] !== 1) return;
-      if (G[k].hide) s.push(G[k].hide);
+      if (st[k] !== 1 && upg[k] !== 1) return;
+      var h = upg[k] === 1 && st[k] === 2 ? G[k].lite && G[k].lite.full_hide : G[k].hide; /* a Home-only group upgrading to the full styles hides only what the full styles add */
+      if (h) s.push(h);
       if ((G[k].routes || []).indexOf(r) >= 0) wait = true;
     });
     hide.textContent = (s.length ? s.join(',') + '{visibility:hidden!important}' : '') + (wait ? WAIT : '');
@@ -61,7 +64,9 @@
     if (st[k] || !G[k]) return;
     st[k] = 1;
     paintHide();
-    var g = G[k];
+    var g = G[k],
+      small = !!g.lite && route() === 'home' && !needFull(k); /* Home only shows a few of this group's rules: load just those (Dec 10) */
+    if (small) lit[k] = 1;
     function fail() {
       st[k] = 0;
       paintHide();
@@ -87,7 +92,7 @@
       });
     }
     if (g.css) {
-      var l = link('stylesheet', g.css + V);
+      var l = link('stylesheet', (small ? g.lite.css : g.css) + V);
       l.onload = js;
       l.onerror = fail;
     } else js();
@@ -110,6 +115,32 @@
     }));
   }
   window.__pkPagesLoad = load;
+  /* a group that loaded as its Home-only styles needs the full styles once the page itself, or a panel only the full styles draw, opens */
+  function needFull(k) {
+    var g = G[k],
+      r = route();
+    if ((g.routes || []).indexOf(r) >= 0) return true;
+    try {
+      if (g.lite && g.lite.full_when && document.querySelector(g.lite.full_when)) return true;
+      if (r !== 'home' && g.when && document.querySelector(g.when)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function upgrade(k) {
+    if (upg[k] || !lit[k]) return;
+    upg[k] = 1;
+    paintHide();
+    var l = link('stylesheet', G[k].css + V);
+    l.onload = function () {
+      upg[k] = 2;
+      lit[k] = 0;
+      paintHide();
+    };
+    l.onerror = function () {
+      upg[k] = 0;
+      paintHide();
+    };
+  }
   function route() {
     try {
       var A = window.comp || window.__pkApp,
@@ -159,7 +190,10 @@
   function check() {
     var r = route();
     Object.keys(G).forEach(function (k) {
-      if (st[k]) return;
+      if (st[k]) {
+        if (lit[k] && !upg[k] && needFull(k)) upgrade(k);
+        return;
+      }
       var g = G[k];
       if ((g.routes || []).indexOf(r) >= 0) return load(k);
       if (g.when) {

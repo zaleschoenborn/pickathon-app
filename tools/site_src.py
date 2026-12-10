@@ -142,6 +142,36 @@ def split_css(code, scope):
     return '\n'.join(keep), '\n'.join(move)
 
 
+def rule_id(head, ser):
+    """Short stable name of one style rule (its @media head plus its exact text): Home's keep list (src/home_css_keep.json) is made of these."""
+    return hashlib.sha1((head + '|' + ser).encode()).hexdigest()[:10]
+
+
+def rule_leaves(code, head=''):
+    """[(rule id, selector text)] for every style rule in code, @media/@supports included."""
+    import tinycss2
+    out = []
+    for r in tinycss2.parse_stylesheet(code, skip_whitespace=True, skip_comments=True):
+        if r.type == 'qualified-rule': out.append((rule_id(head, r.serialize()), tinycss2.serialize(r.prelude).strip()))
+        elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content is not None:
+            out += rule_leaves(tinycss2.serialize(r.content), head + '@' + r.at_keyword + tinycss2.serialize(r.prelude))
+    return out
+
+
+def lite_css(code, keep, head=''):
+    """The rules of code whose id is in keep, in the same order, with their @media wrappers. Used for the small "Home only" style files."""
+    import tinycss2
+    out = []
+    for r in tinycss2.parse_stylesheet(code, skip_whitespace=True, skip_comments=True):
+        if r.type == 'qualified-rule':
+            if rule_id(head, r.serialize()) in keep: out.append(r.serialize())
+        elif r.type == 'at-rule' and r.lower_at_keyword in ('media', 'supports') and r.content is not None:
+            h = '@' + r.at_keyword + tinycss2.serialize(r.prelude)
+            inner = lite_css(tinycss2.serialize(r.content), keep, head + h)
+            if inner.strip(): out.append(h + '{' + inner + '}')
+    return '\n'.join(out)
+
+
 def _spec(simple):
     """(ids, classes, types) of a selector without combinators; :not()/:is() count their most specific argument."""
     t = simple; ids = cls = typ = 0
@@ -301,7 +331,7 @@ def build(minified=True):
     for g, v in pages.items():
         if g.startswith('_'): continue
         for b in v.get('blocks', []): lazy[b] = g
-    bundles = {g: {'js': [], 'css': []} for g in pages if not g.startswith('_')}
+    bundles = {g: {'js': [], 'css': [], 'moves': []} for g in pages if not g.startswith('_')}
     cache = {}
     if minified:
         try: cache = json.loads(rd(os.path.join(SRC, '.mincache.json')))
@@ -341,7 +371,7 @@ def build(minified=True):
         if name in lazy:
             g = lazy[name]; scope = pages[g].get('scope')
             if name.endswith('.css') and scope:          # styles move rule by rule: only rules that need this page's own elements
-                keep, move = split_css(rd(BI[name]), set(scope))
+                keep, move = split_css(rd(BI[name]), set(scope)); bundles[g]['moves'].append((name, move))
                 bundles[g]['css'].append((name, fenced(mini(move, 'css'), name) if fenced_block(name) else mini(move, 'css')))
                 if not keep.strip(): return ''
                 written[name] = fenced(mini(keep, 'css'), name) if fenced_block(name) else mini(keep, 'css'); written['__split__' + name] = 1
@@ -363,7 +393,24 @@ def build(minified=True):
         js = 'window.__pkPageRun(%s,[%s]);' % (json.dumps(g), ',\n'.join('[%s,%s]' % (json.dumps(n), json.dumps(c, ensure_ascii=False)) for n, c in b['js']))
         wr(os.path.join(ROOT, 'pages', g + '.js'), js)
         wr(os.path.join(ROOT, 'pages', g + '.css'), '\n'.join(c for n, c in b['css']))
+    # "Home only" style files (pages.json "lite"): Home shows a few of a big group's rules (the ticket day picker, the footer), so it loads a small file
+    # with just those rules and keeps the full file for the page itself. Which rules is decided by tools/home_css_subset.py -> src/home_css_keep.json.
+    keepf = os.path.join(SRC, 'home_css_keep.json'); KEEP = json.loads(rd(keepf)) if os.path.exists(keepf) else {}
+    for g, b in bundles.items():
+        lt = pages[g].get('lite'); lf = os.path.join(ROOT, 'pages', g + '-home.css')
+        if not lt or g not in KEEP:
+            if os.path.exists(lf): os.remove(lf)
+            continue
+        keepset = set(KEEP[g]['keep']); seenset = set(KEEP[g]['seen']); new = 0; parts = []
+        for name, move in b['moves']:
+            new += sum(1 for i, _ in rule_leaves(move) if i not in seenset)
+            c = lite_css(move, keepset)
+            parts.append(fenced(mini(c, 'css'), name) if fenced_block(name) else mini(c, 'css'))
+        wr(lf, '\n'.join(x for x in parts if x.strip())); b['lite'] = True
+        if new: print('  WARNING: %d rule(s) in the %s styles are new since Home was last checked; run python3 tools/home_css_subset.py so Home gets them' % (new, g))
     meta = {g: {k: v for k, v in pages[g].items() if k in ('routes', 'when', 'hide', 'idle', 'param')} for g in bundles}
+    for g, b in bundles.items():
+        if b.get('lite'): meta[g]['lite'] = {'css': 'pages/%s-home.css' % g, 'full_when': pages[g]['lite'].get('full_when', ''), 'full_hide': pages[g]['lite'].get('full_hide', '')}
     for g, b in bundles.items():
         meta[g]['css'] = 'pages/%s.css' % g if b['css'] else None
         meta[g]['js'] = 'pages/%s.js' % g if b['js'] else None
