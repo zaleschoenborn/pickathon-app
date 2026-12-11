@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Design-system guard (Design: Sitewide Rules, Dec 11 2026).
-Counts, per CSS file in src/blocks: hard-coded hex colors, font sizes under 14px, and !important.
+Counts, per CSS file in src/blocks: hard-coded hex colors, font sizes under 14px, !important, #root#root stacking and [style*=] inline-style hacks.
 Fails if any file goes UP versus tools/ds_baseline.json. Lowering is always fine.
   python3 tools/ds_lint.py          check
   python3 tools/ds_lint.py --update rewrite the baseline (only after a deliberate cleanup)
-Rule: new CSS uses var(--ds-...) colors, text 14px or more, no !important."""
+Rule: new CSS uses var(--ds-...) colors, text 14px or more, no !important, no #root stacking, no [style*=] selectors; give the element a ds- class instead."""
 import glob, json, re, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, 'tools', 'ds_baseline.json')
@@ -16,16 +16,18 @@ def counts():
         out[os.path.relpath(f, ROOT)] = {
             'hex': len(re.findall(r'#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b', t)),
             'small': len(re.findall(r'font(?:-size)?:\s*(?:[0-9]+\s+)?(?:[0-9]|1[0-3])(?:\.\d+)?px', t)),
-            'important': t.count('!important')}
+            'important': t.count('!important'),
+            'rootstack': len(re.findall(r'#root#root', t)),
+            'inlinehack': len(re.findall(r'\[style\*=', t))}
     return out
 cur = counts()
 if '--update' in sys.argv:
     json.dump(cur, open(BASE, 'w'), indent=0, sort_keys=True); print('baseline written'); sys.exit(0)
 base = json.load(open(BASE)); bad = []
 for f, c in cur.items():
-    b = base.get(f, {'hex': 0, 'small': 0, 'important': 0})
+    b = base.get(f, {'hex': 0, 'small': 0, 'important': 0, 'rootstack': 0, 'inlinehack': 0})
     for k in c:
-        if c[k] > b[k]: bad.append(f'{f}: {k} {b[k]} -> {c[k]}')
+        if c[k] > b.get(k,0): bad.append(f'{f}: {k} {b.get(k,0)} -> {c[k]}')
 if bad:
     print('ds_lint FAILED (new hard-coded color, small text or !important):'); print('\n'.join(bad)); sys.exit(1)
 print('ds_lint ok:', sum(c['hex'] for c in cur.values()), 'hex,', sum(c['small'] for c in cur.values()), 'small,', sum(c['important'] for c in cur.values()), '!important (baseline or lower)')
