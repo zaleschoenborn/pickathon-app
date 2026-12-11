@@ -29,11 +29,28 @@ var ICON = {
 var LISTS = {}, LN = 0;
 function list(ix) { var id = 'l' + (++LN); LISTS[id] = ix; return id; }
 /* Dec 9 (Zale: the player should read like a Netflix show): the player gets the show's name and line, the season and its story */
+/* Dec 10 (Zale: one forward link per video, system back only): a series video links to its artist's page when that page exists; the player steps out through __pkRadioLeave so Back returns to it */
+function seaLink(M) {
+  var t = M; if (!t || !t.a || !window.__pkHasAct || !window.__pkOpenAct || !window.__pkHasAct(t.a)) return null;
+  return { t: t.a + ' at Pickathon', s: 'Artist', key: 'act:' + fold(t.a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', t.a, t.y); }); } };
+}
+/* Dec 10: the artist player asks for a series season by series name and year ("More from Slab Sessions 2018"); null when this build has no such season */
+window.__pkSeason = function (vn, y) {
+  var n = fold(String(vn || '').replace(/\s*Sessions?$/i, '')), sh = -1;
+  SH.forEach(function (s, i) { if (sh < 0 && fold(String(s.t || '').replace(/\s*Sessions?$/i, '')) === n) sh = i; });
+  if (sh < 0 || !y) return null;
+  var ix = showEps(sh, String(y)); if (!ix.length) return null;
+  var keep = [CUR, VIEW]; CUR = { sh: sh, y: String(y) }; VIEW = 'show';
+  var r = { list: toL(ix), label: SH[sh].t + ' \u00b7 ' + yl(y), yr: seasonYr(), ctx: seaCtx() };
+  CUR = keep[0]; VIEW = keep[1];
+  return r;
+};
 function seaCtx() {
   var chan = VIEW === 'chan', c = chan ? chanOf(CHC.id) : (CUR && SH[CUR.sh]) || null; if (!c) return null;
   var y = chan ? CHC.y : CUR.y, sea = chan ? (c.hk || {})[y] : (c.sea || {})[y];
   var nEp = 0; if (!chan) years(CUR.sh).forEach(function (yy) { nEp += showEps(CUR.sh, yy).length; }); else chanYears(CHC.id).forEach(function (yy) { nEp += chanEps(CHC.id, yy).length; });
-  return { chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
+  var yy = String(y || '').slice(-2), cov = (D.yrs || []).some(function (r) { return r[0] === String(y); }) ? 'tools/lineup_2027_r1/img/summers/y' + yy + '-summer-cover-600.webp' : '';
+  return { key: 'ser:' + c.t + '|' + y, link: seaLink, cover: cov, chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
 }
 /* Dec 9 (Zale: blank "Next" tiles under the player): every song carries its band, song, year and Watch picture, so Up Next never depends on the site's video list knowing the clip */
 /* Dec 9 (Zale): one episode format everywhere: class above the band, the band, the song, then the series it came from with the series logo (neighborhood icons for now; Artwork is gathering the series logos) */
@@ -42,7 +59,7 @@ var SERMARK = { 'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Ses
 function serLockup(t) { var k = SERMARK[t]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-lockup.png' : ''; }
 var SERLOGO = { slab: 'slab', pumphouse: 'pumphouse', galaxy: 'galaxy', lucky: 'lucky', woods: 'woods', windmill: 'windmill', grove: 'grove', paddock: 'paddock', cherryhill: 'cherry_hill', courtyard: 'courtyard', curation: 'curation', orchard: 'orchard', coyote: 'coyote', refuge: 'refuge' };
 function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" aria-hidden="true" src="img/series/' + SERMARK[n] + '-icon.png">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
-function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : '', si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-icon.png' : ''; })() }; }); }
+function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : ((SH[e[7]] || {}).t || '').replace(/^_$/, ''), si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-icon.png' : ''; })() }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
   var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && VIEW === 'show' ? years(CUR.sh) : []);

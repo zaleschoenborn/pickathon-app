@@ -121,6 +121,8 @@
   document.addEventListener('click', function (e) {
     if (!window.__pkVideo) return;
     var c = e.target.closest('[data-clip]'); if (!c) return;
+    // Dec 11 (Zale): an artist's clip plays in that artist's series player
+    if (c.hasAttribute('data-aplay') && window.__pkArtistPlay) { e.preventDefault(); e.stopPropagation(); window.__pkArtistPlay(c.getAttribute('data-aplay'), c.getAttribute('data-ay') || '', c.getAttribute('data-u') || c.getAttribute('data-clip'), c.getAttribute('data-sn') || ''); return; }
     var L = [], hero = c.closest('.hero.reel'), S, i0 = 0, k;
     if (hero) {
       try { S = JSON.parse(hero.dataset.slides); } catch (x) { S = null; }
