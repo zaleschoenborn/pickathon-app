@@ -2657,3 +2657,9 @@ html body #root #pkpl .pkpl-gcov .pkpl-gplay{position:absolute;left:50%;top:36%;
 html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0{position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.55);display:flex;align-items:center;justify-content:center}
 html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{display:block;width:0;height:0;margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
 @media (max-width:699px){html body #root #pkpl .pkpl-gcov .pkpl-gplay{top:30%;width:60px;height:60px}html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{border-width:10px 0 10px 16px;margin-left:4px}}
+
+/* Dec 10 (Zale): the reel song's archive line, just under the cover photo, liner-notes size; holds three lines so the page below never jumps as frames change */
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gwl{margin:12px 16px 0!important;font:400 15px/1.45 system-ui,sans-serif!important;color:#CFC4AE!important;max-width:620px;min-height:4.35em}
+@media (min-width:700px){
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gwl{min-height:2.9em}}
