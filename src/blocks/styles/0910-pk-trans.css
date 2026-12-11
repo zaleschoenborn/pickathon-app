@@ -6,6 +6,6 @@
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bsec .pk-bkb.pri {
     background: rgba(18,22,15,.34) !important;
     color: #F2EDE3 !important;
-    border: 2px solid #D6B54A !important;
+    border: 2px solid var(--ds-gold) !important;
   }
 }

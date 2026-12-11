@@ -18,7 +18,7 @@
 #root#root#root#root#root#root#root#root#root#root#root#root .pp .pk-cta.pri {
   background: rgba(214,181,74,.18) !important;
   color: #F2CF62 !important;
-  border: 2px solid #D6B54A !important;
+  border: 2px solid var(--ds-gold) !important;
 }
 
 #root#root#root#root#root#root#root#root#root#root#root#root .pp .pk-cta.sec {
@@ -39,7 +39,7 @@
 .pp-glass .pp-split-t {
   background: #1A2017 !important;
   border: 1px solid #3A4331;
-  border-left: 4px solid #D6B54A;
+  border-left: 4px solid var(--ds-gold);
   border-radius: 16px;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -90,7 +90,7 @@
   font-size: 13px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 .pp-card-n {
@@ -125,7 +125,7 @@
   padding: 0;
   border-radius: 0;
   background: none;
-  color: #D6B54A;
+  color: var(--ds-gold);
   font-family: "Courier Prime",ui-monospace,monospace;
   font-size: 12px;
   letter-spacing: .12em;
@@ -183,7 +183,7 @@
   font-size: 13px;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 .pp-wk-b {

@@ -94,7 +94,7 @@
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 #root#root .pk-aw-end h2 {

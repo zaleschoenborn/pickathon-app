@@ -41,12 +41,12 @@
 
 #root .pk-lnt-b.on {
   color: #F2EDE3;
-  border-bottom-color: #D6B54A;
+  border-bottom-color: var(--ds-gold);
   cursor: default;
 }
 
 #root .pk-lnt-b.on b {
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 @media (hover:hover) {

@@ -473,7 +473,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   border-radius: 6px;
   cursor: pointer;
   background: transparent;
-  border: 2px solid #D6B54A;
+  border: 2px solid var(--ds-gold);
   color: #F2CF62;
   font: 800 13px "Bricolage Grotesque",sans-serif;
   letter-spacing: 1.2px;

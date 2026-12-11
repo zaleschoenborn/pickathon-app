@@ -27,8 +27,8 @@ html body #root#root#root#root#root#root .pk-stb svg {
 }
 
 html body #root#root#root#root#root#root .pk-stb.is-on svg {
-  fill: #D6B54A !important;
-  color: #D6B54A !important;
+  fill: var(--ds-gold) !important;
+  color: var(--ds-gold) !important;
 }
 
 html body #root#root#root#root#root#root .pk-stb:hover {
@@ -36,11 +36,11 @@ html body #root#root#root#root#root#root .pk-stb:hover {
 }
 
 html body #root#root#root#root#root#root .pk-stb.is-here {
-  box-shadow: inset 0 -2px 0 #D6B54A !important;
+  box-shadow: inset 0 -2px 0 var(--ds-gold) !important;
 }
 
 html body #root#root#root#root#root#root .pk-stb:focus-visible {
-  outline: 3px solid #D6B54A !important;
+  outline: 3px solid var(--ds-gold) !important;
   outline-offset: -3px !important;
 }
 
@@ -53,7 +53,7 @@ html body #root#root#root#root#root#root .pk-stb-n {
   height: 20px !important;
   padding: 0 5px !important;
   border-radius: 10px !important;
-  background: #D6B54A !important;
+  background: var(--ds-gold) !important;
   color: #2B2628 !important;
   font: 800 14px/20px "Bricolage Grotesque",Inter,system-ui,sans-serif !important;
   text-align: center !important;
@@ -108,7 +108,7 @@ html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b[aria-expanded="true
 }
 
 html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b:focus-visible {
-  outline: 3px solid #D6B54A !important;
+  outline: 3px solid var(--ds-gold) !important;
   outline-offset: -3px !important;
 }
 

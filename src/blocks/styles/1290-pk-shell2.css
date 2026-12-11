@@ -20,7 +20,7 @@
 #root main:not([aria-label$="year"]) button[style*="background: #F2B33D"]:not(.pk-cta):not(.pk-bkb):not([aria-pressed]) {
   background: rgba(214,181,74,.18) !important;
   color: #F2CF62 !important;
-  border: 2px solid #D6B54A !important;
+  border: 2px solid var(--ds-gold) !important;
 }
 
 #root main:not([aria-label$="year"]) button[style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]):not(.pk-cta):not([aria-pressed]) {
@@ -59,7 +59,7 @@
 #root main button[style*="border: 1px solid #F2B33D"]:not([aria-pressed]) {
   background: rgba(214,181,74,.12) !important;
   color: #F2CF62 !important;
-  border: 1.5px solid #D6B54A !important;
+  border: 1.5px solid var(--ds-gold) !important;
 }
 
 @media (max-width:600px) and (orientation:portrait) {

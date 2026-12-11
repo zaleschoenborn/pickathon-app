@@ -130,7 +130,7 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
 }
 .pl-sheet .pk-mmain svg {
   flex: none;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 .pl-sheet .pk-mmain button > span:nth-child(2) {
   flex: 1;
@@ -147,7 +147,7 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) heade
   color: rgba(245,239,226,.82);
 }
 .pl-sheet .pk-mm-c {
-  color: #D6B54A;
+  color: var(--ds-gold);
   font-size: 24px;
   line-height: 1;
 }

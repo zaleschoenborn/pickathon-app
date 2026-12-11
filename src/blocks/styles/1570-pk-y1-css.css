@@ -107,7 +107,7 @@ html body:not(#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1#y1) .
 }
 
 /* ---- G (mock m6): controls on a past year's paper stay inside the six-shape button set, colors from yearBrand.
-   Primary: ink2 border, the warm color only as an 18% tint, text in yearBrand.btnInk (ink2 darkened until it reaches 4.5:1 on that tint) (gold #F2CF62/#D6B54A fails on every paper).
+   Primary: ink2 border, the warm color only as an 18% tint, text in yearBrand.btnInk (ink2 darkened until it reaches 4.5:1 on that tint) (gold #F2CF62/var(--ds-gold) fails on every paper).
    Secondary: ink border and text. Chosen chip: solid ink, paper text, the year's stripe along its foot. ---- */
 
 /* ---- quick ones (item 8) ---- */

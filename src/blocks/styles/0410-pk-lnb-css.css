@@ -32,7 +32,7 @@ html body header button.pk-lnh-b {
   margin-left: 8px;
   padding: 0 8px 0 10px;
   border: 0 !important;
-  border-bottom: 2px solid #D6B54A !important;
+  border-bottom: 2px solid var(--ds-gold) !important;
   border-radius: 4px 4px 0 0 !important;
   background: transparent !important;
   color: #F2EDE3 !important;

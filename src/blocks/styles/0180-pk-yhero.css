@@ -916,7 +916,7 @@ main {
   padding: 0 32px;
   border-radius: 6px;
   border: 0;
-  background: #D6B54A;
+  background: var(--ds-gold);
   color: #12160F;
   font: inherit;
   font-size: 14px;
@@ -929,7 +929,7 @@ main {
 }
 
 .pk-cta:hover {
-  background: #D6B54A;
+  background: var(--ds-gold);
 }
 
 @media (max-width:1199px) {

@@ -16,7 +16,7 @@
   margin: 0 !important;
   border: 0 !important;
   border-radius: 999px !important;
-  background: #D6B54A !important;
+  background: var(--ds-gold) !important;
   color: #12160F !important;
   box-shadow: 0 1px 8px rgba(0,0,0,.35) !important;
   display: inline-flex !important;
@@ -39,7 +39,7 @@
   padding: 0 0 0 1px !important;
   border-radius: 50% !important;
   background: #12160F !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   font-size: 12px !important;
 }
 

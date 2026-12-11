@@ -56,7 +56,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) .pk-
 /* -- Fix 7 (D5): never a year's ink on a dark panel. In the top-5 panel "I was there in YYYY" is cream text + 2px cream border; the warm
       color shows only as an 18% tint when chosen. The act names in the dark Legends panel on year pages are cream. -- */
 
-/* -- Fix 8 (D6): before-launch button subset, specs/buttons.md. Primary: gold tint, 2px #D6B54A, #F2CF62 text. Secondary: 2px cream on a dark
+/* -- Fix 8 (D6): before-launch button subset, specs/buttons.md. Primary: gold tint, 2px var(--ds-gold), #F2CF62 text. Secondary: 2px cream on a dark
       wash, cream text. 50px phone+tablet, 56px desktop, 6px corners, Bricolage 800 13px caps .08em. Share = 44px icon button. -- */
 
 /* on a year's paper page the same two kinds use the year's ink for text (gold #F2CF62 can't be read on paper) */

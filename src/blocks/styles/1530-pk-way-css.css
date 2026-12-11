@@ -30,7 +30,7 @@
   line-height: 1.2 !important;
   letter-spacing: .12em !important;
   text-transform: uppercase !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   text-align: left !important;
 }
 
