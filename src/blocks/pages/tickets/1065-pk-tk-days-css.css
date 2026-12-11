@@ -140,9 +140,9 @@ html.tk7h-on #pkh2 .tk2-home {
   --g2: var(--ds-gold);
   --c: var(--ds-text);
   --ink: var(--ds-text-on-gold);
-  --soft: #7d7375;
+  --soft: var(--ds-line);
   --line: var(--ds-line);
-  --mut: #d6cfc4;
+  --mut: var(--ds-text-2);
   --card: rgba(21,17,15,.22);
   color: var(--c);
   font-family: "Bricolage Grotesque",system-ui,sans-serif;
@@ -784,7 +784,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tp p {
-  color: #d9d3c8;
+  color: var(--ds-text-2);
 }
 
 #tk7#tk7#tk7 .t7-tp .t7-more {
@@ -866,7 +866,7 @@ html.tk7h-on #pkh2 .tk2-home {
   min-height: 50px;
   padding: 0 !important;
   border-radius: 25px !important;
-  border: 2px solid #777 !important;
+  border: 2px solid var(--ds-line) !important;
   background: none !important;
   color: var(--ds-text) !important;
   font-size: 20px !important;
@@ -878,7 +878,7 @@ html.tk7h-on #pkh2 .tk2-home {
   flex: 1 1 0;
   min-width: 0;
   min-height: 50px;
-  border: 2px solid #777;
+  border: 2px solid var(--ds-line);
   border-radius: 6px;
   padding: 5px 12px;
   background: none;
@@ -1045,7 +1045,7 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7#tk7#tk7 .t7-sleepline {
   margin: 10px 0 0;
   font-size: 15px;
-  color: #d9d3c8;
+  color: var(--ds-text-2);
 }
 
 #tk7#tk7#tk7 .t7-sleepline b {
@@ -1418,12 +1418,12 @@ html.tk7h-on #pkh2 .tk2-home {
   border-style: dashed;
 }
 #tk7 .t7-camp.sold .hd em {
-  color: #e07a5f;
+  color: var(--ds-error);
 }
 #tk7 .t7-camp.sold b,
 #tk7 .t7-camp.sold span,
 #tk7 .t7-camp.sold small {
-  color: #8f8a82;
+  color: var(--ds-text-3);
 }
 #tk7 .t7-camp small {
   color: var(--c);
@@ -1641,7 +1641,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #e07a5f;
+  color: var(--ds-error);
 }
 #tk7#tk7 .t7-camp.sold {
   border-style: dashed;
@@ -1654,7 +1654,7 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7#tk7 .t7-camp.sold b,
 #tk7#tk7 .t7-camp.sold .wh,
 #tk7#tk7 .t7-camp.sold .pw {
-  color: #8f8a82;
+  color: var(--ds-text-3);
 }
 #tk7#tk7 .t7-camp .t7-st button {
   width: 40px;
@@ -1920,7 +1920,7 @@ html.tk7h-on #pkh2 .tk2-home {
   position: relative;
   padding-left: 22px;
   font: 600 15px/1.4 'Bricolage Grotesque';
-  color: #d6cfc4;
+  color: var(--ds-text-2);
 }
 .t7-sheet .pv-facts li::before {
   content: '';
@@ -1944,7 +1944,7 @@ html.tk7h-on #pkh2 .tk2-home {
   display: block;
   margin-top: 6px;
   font: 500 14px 'Bricolage Grotesque';
-  color: #a9a19a;
+  color: var(--ds-text-3);
 }
 .t7-sheet .t7-pv-back {
   width: 100%;

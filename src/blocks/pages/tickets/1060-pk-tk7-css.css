@@ -12,10 +12,10 @@
   --c: var(--ds-text);
   --ink: var(--ds-text-on-gold);
   --bg: var(--ds-text-on-gold);
-  --soft: #7d7375;
+  --soft: var(--ds-line);
   --line: var(--ds-line);
-  --mut: #d6cfc4;
-  --rule: #4f4749;
+  --mut: var(--ds-text-2);
+  --rule: var(--ds-line);
   --card: rgba(21,17,15,.22);
   color: var(--c);
   font-family: "Bricolage Grotesque",sans-serif;
@@ -553,7 +553,7 @@
 #tk7 .t7-pri:disabled {
   background: transparent;
   border: 2px dashed var(--line);
-  color: #8a8082;
+  color: var(--ds-text-3);
 }
 
 #tk7 .t7-sec {
@@ -717,7 +717,7 @@
 .t7-sheet .t7-lns h4 {
   font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
-  color: #d6cfc4;
+  color: var(--ds-text-2);
   margin: 14px 0 2px;
   text-transform: uppercase;
 }
@@ -728,7 +728,7 @@
   gap: 8px;
   align-items: center;
   min-height: 60px;
-  border-bottom: 1px solid #433c3e;
+  border-bottom: 1px solid var(--ds-line);
 }
 
 .t7-ln b {
@@ -738,7 +738,7 @@
 
 .t7-ln small {
   font-size: 14px;
-  color: #d6cfc4;
+  color: var(--ds-text-2);
 }
 
 .t7-ln .p {
@@ -753,7 +753,7 @@
   display: grid;
   place-items: center;
   font: 800 18px "Bricolage Grotesque";
-  color: #d6cfc4;
+  color: var(--ds-text-2);
 }
 
 .t7-ln .t7-st button {
@@ -779,7 +779,7 @@
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  background: #353031;
+  background: var(--ds-bg-raised);
   color: var(--ds-text);
   border-radius: 16px 16px 0 0;
   font-family: "Bricolage Grotesque",sans-serif;
@@ -803,7 +803,7 @@
   width: 44px;
   height: 5px;
   border-radius: 4px;
-  background: #7d7375;
+  background: var(--ds-line);
   margin: 10px auto 4px;
   flex: none;
 }
@@ -815,12 +815,12 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 2px solid #7d7375;
+  border: 2px solid var(--ds-line);
   display: grid;
   place-items: center;
   font: 800 20px "Bricolage Grotesque";
   z-index: 3;
-  background: #353031;
+  background: var(--ds-bg-raised);
 }
 
 .t7-sheet .body {
@@ -845,7 +845,7 @@
   border-radius: 4px;
   border: 2px solid var(--ds-line);
   font: 800 14px "Bricolage Grotesque";
-  color: #d6cfc4;
+  color: var(--ds-text-2);
   text-align: center;
 }
 
@@ -881,7 +881,7 @@
 
 .t7-sheet .jump button {
   flex: none;
-  border: 2px solid #7d7375;
+  border: 2px solid var(--ds-line);
   border-radius: 4px;
   min-height: 40px;
   padding: 0 10px;
@@ -903,7 +903,7 @@
 }
 
 .t7-sheet .sec {
-  border-top: 1px solid #4f4749;
+  border-top: 1px solid var(--ds-line);
   padding: 14px 0 4px;
   margin-top: 12px;
 }
@@ -930,7 +930,7 @@
 .t7-sheet .map {
   border-radius: 10px;
   overflow: hidden;
-  border: 2px solid #7d7375;
+  border: 2px solid var(--ds-line);
 }
 
 .t7-sheet .map img {
@@ -942,15 +942,15 @@
   display: block;
   padding: 8px 12px;
   font-size: 14px;
-  color: #d6cfc4;
+  color: var(--ds-text-2);
   background: rgba(21,17,15,.3);
 }
 
 .t7-sheet .foot {
   flex: none;
-  border-top: 1px solid #4f4749;
+  border-top: 1px solid var(--ds-line);
   padding: 12px 16px 16px;
-  background: #353031;
+  background: var(--ds-bg-raised);
 }
 
 .t7-sheet .foot .two {
@@ -963,14 +963,14 @@
 .t7-sheet .foot .lab {
   font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
-  color: #d6cfc4;
+  color: var(--ds-text-2);
   margin-bottom: 6px;
   text-transform: uppercase;
 }
 
 .t7-sheet .foot .have {
   font-size: 14px;
-  color: #d6cfc4;
+  color: var(--ds-text-2);
   margin-bottom: 8px;
 }
 
@@ -1064,7 +1064,7 @@
 
 .t7-sheet .ttl span {
   font: 800 15px "Bricolage Grotesque";
-  color: #d6cfc4;
+  color: var(--ds-text-2);
 }
 
 .t7-sheet.full {
@@ -1208,7 +1208,7 @@
     width: 600px;
     max-height: none;
     border-radius: 16px 0 0 16px;
-    border-left: 2px solid #4f4749;
+    border-left: 2px solid var(--ds-line);
   }
   .t7-sheet .grab {
     display: none;
@@ -1275,7 +1275,7 @@ html.t7-lock body {
   gap: 12px;
   height: 56px;
   padding: 0 12px 0 16px;
-  background: #3A3436;
+  background: var(--ds-bg-raised);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1619,7 +1619,7 @@ html.t7-sh #tk7 .t7-exit {
     width: min(560px,72vw);
     max-height: none;
     border-radius: 16px 0 0 16px;
-    border-left: 2px solid #4f4749;
+    border-left: 2px solid var(--ds-line);
   }
   .t7-sheet .grab {
     display: none;
@@ -1900,7 +1900,7 @@ html.t7-sh #tk7 .t7-exit {
 .t7-sheet .t7-undo {
   font-size: 15px;
   margin: 4px 0 0;
-  color: #d6cfc4;
+  color: var(--ds-text-2);
 }
 
 .t7-sheet .t7-glink {
@@ -1922,8 +1922,8 @@ html.t7-sh #tk7 .t7-exit {
 
 #tk7 .t7-cal.sold {
   background: #EEEBE4 !important;
-  color: #9A958B !important;
-  border-color: #DDD8CE !important;
+  color: var(--ds-text-3) !important;
+  border-color: var(--ds-text-2) !important;
   cursor: not-allowed;
 }
 
@@ -1958,17 +1958,17 @@ html.t7-sh #tk7 .t7-exit {
   margin: 4px 0 0;
   font-size: 14px;
   line-height: 1.4;
-  color: #D9D3C7 !important;
+  color: var(--ds-text-2) !important;
 }
 
 #tk7 .t7-cal.sold {
   background: transparent !important;
-  color: #7D786F !important;
-  border-color: #4A4640 !important;
+  color: var(--ds-text-3) !important;
+  border-color: var(--ds-line) !important;
 }
 
 #tk7 .t7-cal .so {
-  color: #E07A5F;
+  color: var(--ds-error);
 }
 
 /* Dec 6: labeled step bar (Ben's wireframe; panel round 3): the bar gets its own row with step names, done steps are links */
@@ -1996,7 +1996,7 @@ html.t7-sh #tk7 .t7-exit {
   margin: 0;
   font-size: 15px;
   line-height: 1.45;
-  color: #D9D3C7;
+  color: var(--ds-text-2);
 }
 
 #tk7 .t7-fam p+p {
@@ -2130,7 +2130,7 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-multi .t7-acc.on>.t7-ah p {
-  color: #D9D3C7 !important;
+  color: var(--ds-text-2) !important;
 }
 
 #tk7 .t7-multi .t7-acc.on>.t7-ah .pr,
@@ -2518,7 +2518,7 @@ html.t7-sh #tk7 .t7-exit {
   width: 36px;
   height: 22px;
   border-radius: 10px;
-  background: #4a4345;
+  background: var(--ds-line);
 }
 
 #tk7 .t7-sw.t7-sw-q .k:after {
