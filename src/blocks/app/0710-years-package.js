@@ -5375,12 +5375,6 @@ class Component extends DCLogic {
             }, 60);
           } else self.reset(k);
         },
-        style:
-          'min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: ' +
-          (on ? 'linear-gradient(#F2CF62,#F2CF62) top center / 26px 3px no-repeat' : 'transparent') +
-          '; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: ' +
-          (on ? '#F2EDE3' : '#9C9788') +
-          '',
       };
     });
     var curT = st.stack[st.stack.length - 1];
