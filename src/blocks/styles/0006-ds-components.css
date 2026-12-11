@@ -62,7 +62,7 @@
 
 /* Bottom tab bar of the installed app: 5 tabs, icon over label, gold bar on the current one. Label is 14px (text floor). */
 .ds-navtab {
-  min-width: 0; min-height: 52px; margin-top: -4px; padding: 4px 2px 0;
+  min-width: 0; min-height: 60px; margin-top: -4px; padding: 6px 2px 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   border: 0; border-radius: 0; background: transparent; color: var(--ds-text-3);
   font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
@@ -72,4 +72,17 @@
 .ds-navtab[aria-current="page"] {
   color: var(--ds-text);
   background: linear-gradient(var(--ds-gold), var(--ds-gold)) top center / 26px 3px no-repeat;
+}
+
+.ds-navtab svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Back arrow in the app header: a generous 52px target with a 28px arrow (Zale, Dec 11). */
+.ds-back {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; margin-left: -6px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ds-text);
+  cursor: pointer;
 }

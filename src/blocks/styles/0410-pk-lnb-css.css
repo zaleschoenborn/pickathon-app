@@ -20,7 +20,16 @@ html.pk-lnh body #root#root#root#root#root .pkp>header>div:first-child {
 
 html body header button.pk-lnh-b.pk-lnh-bk {
   border-bottom-color: transparent !important;
-  padding-left: 4px;
+  min-height: 48px;
+  min-width: 48px;
+  margin-left: 2px;
+  padding: 0 14px 0 8px;
+  gap: 4px;
+}
+
+html body header button.pk-lnh-b.pk-lnh-bk svg {
+  width: 24px;
+  height: 24px;
 }
 
 html body header button.pk-lnh-b {

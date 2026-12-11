@@ -1,13 +1,13 @@
 /* Zale, Nov 9 08:30: the floating Listen note was dark on dark; the phone back button sat in a crude box against the logo */
 
 #root#root#root#root#root#root button[aria-label="Back"]:has(+ button[aria-label="Pickathon home"]) {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  margin: 0 0 0 -12px !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  margin: 0 0 0 -8px !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 22px !important;
+  border-radius: 26px !important;
   background: transparent !important;
   box-shadow: none !important;
   color: #F2EDE3 !important;
