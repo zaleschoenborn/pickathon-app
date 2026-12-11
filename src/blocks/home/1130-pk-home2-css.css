@@ -9,7 +9,7 @@
   --ground: #2B2628;
   --deep: #221E20;
   --raise: #383133;
-  --line: #5A5254;
+  --line: var(--ds-line);
   --line-strong: #8E8386;
   --cream: #F2EDE3;
   --cream-dim: #CFC9BC;
@@ -765,7 +765,7 @@
   }
   #root#root#root#root #pkh2 .h2-cc-nav .h2-s5top {
     border-color: var(--ds-gold) !important;
-    background: rgba(242,207,98,.18) !important;
+    background: var(--ds-gold-tint) !important;
     color: var(--ds-gold) !important;
   }
 }
@@ -1412,7 +1412,7 @@
   padding: 0 16px;
   border-radius: 6px;
   border: 2px solid var(--ds-gold);
-  background: rgba(242,207,98,.18);
+  background: var(--ds-gold-tint);
   color: var(--ds-gold);
   font: 800 .8125rem/1.15 var(--text);
   letter-spacing: 1px;
@@ -1424,7 +1424,7 @@
 }
 
 #root #pkh2 .h2-oh-btn:hover {
-  background: rgba(242,207,98,.3);
+  background: color-mix(in srgb, var(--ds-gold) 30%, transparent);
   border-color: var(--ds-gold);
 }
 
@@ -1706,7 +1706,7 @@
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #9FCB8A;
+  color: var(--ds-class-discovery, #A9D38C);
   line-height: 1.2;
 }
 
@@ -1787,7 +1787,7 @@
     margin: 0 !important;
     border: 2px solid var(--ds-gold) !important;
     border-radius: 6px !important;
-    background: rgba(242,207,98,.18) !important;
+    background: var(--ds-gold-tint) !important;
     color: var(--ds-gold) !important;
     font: 800 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif !important;
     letter-spacing: .06em !important;
@@ -1795,7 +1795,7 @@
   }
   /* the gold of Explore <neighborhood> */
   #root#root #pkh2 .h2-cc-nav .h2-s5top:hover {
-    background: rgba(242,207,98,.3) !important;
+    background: color-mix(in srgb, var(--ds-gold) 30%, transparent) !important;
   }
   #pkh2#pkh2 .h2-cc-nav .h2-ib {
     display: none !important;
@@ -2048,7 +2048,7 @@
     white-space: nowrap;
     font-size: 15px;
     text-decoration: underline;
-    text-decoration-color: rgba(242,207,98,.65);
+    text-decoration-color: color-mix(in srgb, var(--ds-gold) 65%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 6px;
   }
@@ -2622,7 +2622,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   gap: 8px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1.5px solid rgba(242,207,98,.7);
+  border: 1.5px solid color-mix(in srgb, var(--ds-gold) 70%, transparent);
   border-radius: 6px;
   background: rgba(21,17,15,.55);
   color: var(--cream);
@@ -2640,7 +2640,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 
 #pkh2 .h2-xb:hover {
   border-color: var(--ds-gold);
-  background: rgba(242,207,98,.2);
+  background: color-mix(in srgb, var(--ds-gold) 20%, transparent);
 }
 
 @media (min-width:600px) and (max-width:1199px) {
@@ -2726,7 +2726,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   #root#root#root#root #pkh2 .h2-s5 .h2-arw:hover,
   #root#root#root#root #pkh2 .h2-s3c .h2-arw:hover {
     opacity: 1 !important;
-    background: rgba(242,207,98,.35);
+    background: color-mix(in srgb, var(--ds-gold) 35%, transparent);
     border-color: var(--ds-gold);
   }
 }
@@ -2861,4 +2861,19 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 .pkh2 .h2-s.h2-s0 {
   height: calc(var(--scr) + var(--ckh,0px));
   padding-bottom: calc(var(--ckh,0px) * .6);
+}
+
+/* Dec 10 (Zale, Ben's Figma decision 3; design_studio-154): Home's page headings sit on the design-system steps.
+   h1 36 / 48 / 48, h2 28 / 36 / 36, h3 22 / 22 / 28 (phone / tablet / desktop) through the tokens, so they follow 0005.
+   Section titles (.h2-bth) are set in 0070 on the same token. Card titles are not headings: they keep the card type scale (sitewide rules section 16). */
+html body #root #pkh2#pkh2#pkh2 h1.h2-oh-h1 {
+  font-size: var(--ds-fs-h1) !important;
+  line-height: var(--ds-lh-tight);
+}
+html body #root #pkh2#pkh2#pkh2 h2.h2-vh {
+  font-size: var(--ds-fs-h2) !important;
+  line-height: var(--ds-lh-tight);
+}
+html body #root #pkh2#pkh2#pkh2 h3 {
+  font-size: var(--ds-fs-h3) !important;
 }

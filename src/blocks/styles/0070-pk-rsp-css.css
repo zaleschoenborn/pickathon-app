@@ -43,7 +43,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   margin: 0 !important;
   font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
   font-weight: 400 !important;
-  font-size: 36px !important;
+  font-size: var(--ds-fs-h2) !important;
   line-height: 1.04 !important;
   letter-spacing: .01em !important;
   text-transform: uppercase !important;
@@ -80,11 +80,11 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     column-gap: 26px !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
-    font-size: 132px !important;
+    font-size: calc(var(--ds-fs-h1) * 2.2) !important; /* Dec 10: the step number scales with the title */
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
-    font-size: 72px !important;
-    max-width: 15ch !important;
+    font-size: var(--ds-fs-h1) !important; /* Zale Dec 10: Home's desktop section titles use the 48 step so they lead their sections */
+    max-width: none !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
     font-size: 15px !important;
@@ -157,7 +157,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     font-size: 56px !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
-    font-size: min(31px,calc((100vw - 32px) * .085)) !important;
+    font-size: min(var(--ds-fs-h2),calc((100vw - 32px) * .085)) !important;
   }
 }
 
