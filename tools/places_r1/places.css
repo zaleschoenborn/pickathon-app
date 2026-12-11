@@ -2657,3 +2657,33 @@ html body #root #pkpl .pkpl-gcov .pkpl-gplay{position:absolute;left:50%;top:36%;
 html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0{position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.55);display:flex;align-items:center;justify-content:center}
 html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{display:block;width:0;height:0;margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
 @media (max-width:699px){html body #root #pkpl .pkpl-gcov .pkpl-gplay{top:30%;width:60px;height:60px}html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{border-width:10px 0 10px 16px;margin-left:4px}}
+
+/* Dec 10 (Zale, "let's nail this"): the Music reel cover. A taller photo; low on it, one intentional block: place and year (gold), the act as the title, the song, a short gold rule, then the archive line. The sheet bar already says Music guide, so the cover gives its words to the song. */
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel:after{background:linear-gradient(to top,#15110F 0,rgba(21,17,15,.92) 30%,rgba(21,17,15,.45) 52%,rgba(21,17,15,0) 68%)!important}
+
+html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map.pkpl-pstall .pkpl-gcov.pkpl-greel{padding-top:min(330px,44vh)!important}
+
+html body.pkpl-v2p.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel{padding-top:clamp(240px,calc(100vh - 470px),360px)!important}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rct{transition:opacity .45s ease}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rct.pkpl-rout{opacity:0}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rk{display:block;font:700 12px/1.2 system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#D6B54A!important}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rct b.pkpl-ra{display:block;margin:8px 0 6px;font-size:36px!important;line-height:1!important;color:#EFE6D2!important}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rs{display:block;font:600 15px/1.35 system-ui,sans-serif!important;font-style:normal!important;color:rgba(239,230,210,.92)!important}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rw{display:block;max-width:36em;margin-top:14px;font:400 15px/1.45 system-ui,sans-serif!important;color:rgba(239,230,210,.84)!important;min-height:4.35em}
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rw:before{content:"";display:block;width:32px;height:2px;margin-bottom:12px;background:#D6B54A}
+@media (min-width:700px){
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rw{min-height:2.9em}}
+
+html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map:not(.pkpl-pstall) .pkpl-gcov.pkpl-greel .pkpl-rw{display:none}
+
+html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map.pkpl-pstall .pkpl-gcov.pkpl-greel .pkpl-gplay{top:calc(min(330px,44vh) / 2 + 10px)!important}
+
+html body.pkpl-v2p.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-gplay{top:calc(clamp(240px,calc(100vh - 470px),360px) / 2 + 10px)!important}
