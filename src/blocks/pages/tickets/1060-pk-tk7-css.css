@@ -1353,7 +1353,7 @@ html.t7-lock body {
 #tk7 .t7-head h1 {
   font-family: "Pickathon 2014","Work Sans",sans-serif !important;
   font-weight: 400 !important;
-  font-size: 34px;
+  font-size: var(--ds-fs-h1);
   line-height: 1.02;
   margin: 6px 0 0;
   color: var(--c);

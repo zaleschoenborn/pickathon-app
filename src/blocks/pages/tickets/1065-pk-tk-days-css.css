@@ -73,7 +73,7 @@
 }
 
 #tk7 .t7-dpanel small {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -125,7 +125,7 @@
 }
 
 #tk7 .t7-prow span {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--mut);
 }
 
@@ -998,7 +998,7 @@ html.tk7h-on #pkh2 .tk2-home {
   }
   #tk7#tk7#tk7 .t7-sp>button,
   #tk7#tk7#tk7 .t7-sp>span {
-    font-size: 13px;
+    font-size: 14px;
     padding: 7px 0;
   }
 }
@@ -1092,7 +1092,7 @@ html.tk7h-on #pkh2 .tk2-home {
   }
   #tk7#tk7#tk7 .t7-sp>button,
   #tk7#tk7#tk7 .t7-sp>span {
-    font-size: 13px !important;
+    font-size: 14px !important;
     padding: 7px 6px;
   }
   #tk7#tk7#tk7 .t7-pls {
@@ -1900,7 +1900,7 @@ html.tk7h-on #pkh2 .tk2-home {
   margin: 0;
   font-family: 'Pickathon 2014', 'Work Sans', sans-serif;
   font-weight: 400;
-  font-size: 34px;
+  font-size: var(--ds-fs-h1);
   line-height: 1.02;
   color: #f2ede3;
 }
@@ -2052,7 +2052,8 @@ html.tk7h-on #pkh2 .tk2-home {
   text-decoration: line-through;
 }
 #tk7 .t7-sp.off small {
-  font: 600 10px 'Bricolage Grotesque';
+  font: 600 14px 'Bricolage Grotesque';
+  white-space: nowrap;
   margin-top: 2px;
 }
 #tk7#tk7 .t7-gold .t7-nudge {
