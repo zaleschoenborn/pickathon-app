@@ -168,6 +168,14 @@ html body #root .pk-lsn-p {
 
 /* Listen sits 50px from the right edge (search + padding), so the sheet spans the screen with 8px margins */
 
+/* Dec 11: in a phone browser (no app tabs, no search button) Listen sits 6px from the right edge, not 50px, so the sheet ran 36px off the screen
+   and its close X and the right end of the three pickers were cut off. Pull it back so it still spans the screen with 8px margins. */
+@media (max-width:999px) {
+  html.pk-brw body #root .pk-lsn-p {
+    right: 2px;
+  }
+}
+
 /* Announcement banner (spec 14, LOCKED Nov 24 15:55): the first block of Home's own page, at the top of the hero; scrolls away with it. */
 
 #pkh2 .h2-s0 > .h2-ann {

@@ -67,7 +67,7 @@
   #root main:not([aria-label$="year"]) button[style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]):not(.pk-cta):not([aria-pressed]) {
     min-height: 50px !important;
     padding: 0 16px !important;
-    font-size: clamp(11.5px,3.18vw,14px) !important;
+    font-size: 14px !important;
     letter-spacing: .02em !important;
   }
   #root main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"]:not([aria-pressed]),

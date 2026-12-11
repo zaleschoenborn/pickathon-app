@@ -1660,6 +1660,22 @@ html.tk7h-on #pkh2 .tk2-home {
   width: 40px;
   height: 40px;
 }
+/* Dec 11: the − and + steppers are 32px (40px for camping), under the 44px touch rule, and the tiles are too narrow to grow them without changing the look.
+   Keep the look and widen the part you can press: an invisible 44px square around each button. */
+#tk7#tk7#tk7 .t7-tile2 .t7-st button,
+#tk7#tk7 .t7-camp .t7-st button {
+  position: relative;
+}
+#tk7#tk7#tk7 .t7-tile2 .t7-st button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+#tk7#tk7 .t7-camp .t7-st button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+}
 #tk7 .t7-tp .t7-fcfs {
   margin-top: 12px;
   padding: 0;

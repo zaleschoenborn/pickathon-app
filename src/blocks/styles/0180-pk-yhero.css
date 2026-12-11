@@ -244,7 +244,7 @@ body,
 }
 
 .pk27 [style*="background: #F2B33D"] {
-  background-color: #D6B54A !important;
+  background-color: var(--ds-gold) !important;
 }
 
 .pk27 [style*="background: #E86F51"] {
@@ -257,7 +257,7 @@ body,
 
 .pk27 [style*="; color: #9FCB8A"],
 .pk27 [style^="color: #9FCB8A"] {
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
 }
 
 .pk27 [style*="; color: #DCE8D2"],
@@ -323,7 +323,7 @@ body,
 }
 
 .pk27 [style*="solid #9FCB8A"] {
-  border-color: #D6B54A !important;
+  border-color: var(--ds-gold) !important;
 }
 
 .pk27 [style*="solid #C9CDB8"] {
@@ -1559,7 +1559,7 @@ body {
 }
 
 .pk27 [style*=" color: #9FCB8A"] {
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
 }
 
 .pk27 [style*=" color: #DCE8D2"] {
@@ -2774,7 +2774,7 @@ html:root:root main .pk-cta {
   min-height: 50px !important;
   border-radius: 6px !important;
   font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
-  font-size: 13px !important;
+  font-size: 14px !important;
   font-weight: 800 !important;
   letter-spacing: .08em !important;
   text-transform: uppercase !important;
@@ -2785,8 +2785,8 @@ html:root:root main button[style*="F2B33D"],
 html:root:root main button[style*="BF9D2F"],
 html:root:root main button.pk-tap[style*="background"] {
   background: #12160F !important;
-  border: 2px solid #D6B54A !important;
-  color: #D6B54A !important;
+  border: 2px solid var(--ds-gold) !important;
+  color: var(--ds-gold) !important;
 }
 
 @media (min-width:1200px) {
