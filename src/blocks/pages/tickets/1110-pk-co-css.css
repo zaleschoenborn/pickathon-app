@@ -658,3 +658,54 @@
   color: #CFC7B8 !important;
   opacity: 1 !important;
 }
+
+/* Dec 10 (Zale's walk): the pay and thank-you pages use the same action voice as the ticket steps (buttons.md Dec 6):
+   round pills, sentence case, 700, no tracking */
+#pk-co .tk-pill {
+  border-radius: 999px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  padding: 0 20px !important;
+}
+@media (min-width: 768px) {
+  #pk-co .tk-pill {
+    font-size: 17px !important;
+  }
+}
+
+/* Dec 10 audit: the decline message is the sitewide error box (control_states 7, design_studio-126/-129):
+   #352F31 fill, 1.5px error-red border and icon, cream words, no tint, no side bar */
+#pk-co .co-alert {
+  background: #352f31 !important;
+  border: 1.5px solid #e58a6e !important;
+  border-left-width: 1.5px !important;
+  color: #f2ede3 !important;
+  padding: 12px 14px 12px 44px !important;
+  position: relative;
+  font-size: 16px;
+}
+#pk-co .co-alert::before {
+  content: '!';
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #e58a6e;
+  color: #e58a6e;
+  font-weight: 800;
+  font-size: 13px;
+}
+/* the hold-ended and sold-out sheets sit outside #pk-co: same round sentence-case buttons */
+body:has(#pk-co) .tk-sheet .tk-pill {
+  border-radius: 999px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+}

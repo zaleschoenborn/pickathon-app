@@ -215,7 +215,7 @@
     /* Dec 9 (Zale: the shared player on Home and in the neighborhoods too): a clip that only has a caption "Name · Pickathon YYYY" (the Farm's lists) gets its act and year from it, so the class line and blurb show */ var th =
       t.th || (V && V.th) || (id ? 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' : '');
     return {
-      k: t.k || (CLS && a && y && CLS[nzd(a) + '|' + y]) || '',
+      k: t.k === null ? '' : t.k || (CLS && a && y && CLS[nzd(a) + '|' + y]) || '',
       a: a,
       y: String(y || ''),
       vn: String(vn).replace(/\s*Sessions?$/i, ' Sessions'),

@@ -66,6 +66,11 @@
     give: 'i/ppl/tk-give-crew.jpg',
     near: 'i/ppl/tk-near-bus.jpg',
     bike: 'i/ppl/tk-bike-arrive.jpg',
+    /* Dec 10 (Zale): drop-off shows the Farmhouse entrance, drive shows the lot crew, the shuttle shows the bus, Curation a full table */
+    dropoff: 'farmmap/h/farmhouse3.webp',
+    lotcrew: 'farmmap/h/welcomelot2.webp',
+    buswin: 'farmmap/h/welcomelot3.webp',
+    table: 'farmmap/h/curation3.webp',
   };
   var K = function () {
     return window.__pkTk2;
@@ -419,6 +424,11 @@
     'i/ppl/tk-give-crew.jpg': '50% 45%',
     'i/ppl/tk-near-bus.jpg': '50% 35%',
     'i/ppl/tk-bike-arrive.jpg': '50% 40%',
+    'farmmap/h/farmhouse3.webp': '50% 40%',
+    'farmmap/h/welcomelot2.webp': '50% 30%',
+    'farmmap/h/welcomelot3.webp': '50% 50%',
+    'farmmap/h/curation3.webp': '50% 45%',
+    'i/xc/comedycrowd.webp': '50% 25%',
   };
   function hero(big, img, eb, h, lead, link) {
     if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>';
@@ -633,7 +643,14 @@
     } else if (VEHID.test(id) || PWRID.test(id)) {
       if (PWRID.test(id)) o.pwr = false;
       else o.sleep = 'tent';
-    } else if (PARKID.test(id) || id === 'shuttle' || id === 'bike') o.go = 'later';
+    } else if (PARKID.test(id) || id === 'shuttle' || id === 'bike') {
+      var gone = id === 'shuttle' ? 'shuttle' : id === 'bike' ? 'bike' : 'drive',
+        left = (r.modes || []).filter(function (m) {
+          return m !== gone;
+        });
+      o.modes = left;
+      o.go = left[0] || 'later';
+    }
     else {
       var x = Object.assign({}, r.x || {});
       delete x[id];
@@ -723,7 +740,7 @@
           ? cell('Adults', '18 and up', money(p.each)) +
             cell('Teens', '13 to 17', th) +
             cell('Kids', '12 and under', 'Free')
-          : cell('13 and up', 'day tickets', money(p.each)) + cell('Kids', '12 and under', 'Free')) +
+          : cell('Adults and teens', '13 and up, day tickets', money(p.each)) + cell('Kids', '12 and under', 'Free')) +
       '</div>'
     );
   }
@@ -1063,7 +1080,7 @@
     var rows = pat
       ? row(IMG.who, 'People', 'Any age · <em>' + money(each) + '</em> each', 'adult', r.adult, 1)
       : day
-        ? row(IMG.who, '13 and up', 'Day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) +
+        ? row(IMG.who, 'Adults and teens', '13 and up · day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) +
           SPL +
           row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
         : row(IMG.who, 'Adults', '18 and up · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) +
@@ -1207,7 +1224,7 @@
           chips +
           '</div>' +
           res +
-          gr(wk ? 'Adults' : '13 and up', wk ? '18 and up' : 'Day tickets', 'adult', g.adult || 1, 1) +
+          gr(wk ? 'Adults' : 'Adults and teens', wk ? '18 and up' : '13 and up · day tickets', 'adult', g.adult || 1, 1) +
           gr('Kids', '12 and under · free', 'kid', g.kid || 0, 0) +
           '</div>'
         );
@@ -1514,17 +1531,19 @@
             (sold('opark') ? ' sold" disabled' : '"') +
             ' data-a="big" data-id="1">Oversized 16′–24′ · ' +
             (sold('opark') ? 'sold out' : money(unit('opark'))) +
-            '</button></div>') +
-        '<div class="t7-cnt"><span>Cars</span>' +
-        st('n:car', r.car, 1, 12, 'Cars') +
-        '</div>';
+            '</button></div>');
     var shBody =
       '<p class="t7-why">Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse entrance. Round trip, unlimited rides.</p>' +
-      facts(['One pass per rider over 12', 'Your camp gear rides on the bus with you']) +
-      '<div class="t7-cnt"><span>Riders</span><b class="num">' +
-      riders +
-      '</b></div>';
-    var g = r.go;
+      facts([
+        'One pass per rider over 12',
+        'Your camp gear rides on the bus with you',
+        'Driving too? Some of you can drive and some can ride',
+      ]);
+    var g = r.go,
+      M = r.modes || [],
+      hm = function (m) {
+        return M.indexOf(m) >= 0;
+      };
     return (
       hero(
         false,
@@ -1541,7 +1560,7 @@
       '<div class="t7-q">' +
       acc(
         'drive',
-        g === 'drive' || veh,
+        hm('drive') || veh,
         'Drive',
         veh ? 'Your car parks at camp' : 'Park at the Welcome Lot',
         veh
@@ -1558,7 +1577,7 @@
         ? '<p class="t7-note">Your vehicle camping site means you drive in and park at camp.</p>'
         : acc(
             'shuttle',
-            g === 'shuttle',
+            hm('shuttle'),
             'MAX + Pickathon Shuttle',
             sold('shuttle')
               ? 'Shuttle passes are sold out. Drive, bike or get dropped off.'
@@ -1569,7 +1588,7 @@
           ) +
           acc(
             'bike',
-            g === 'bike',
+            hm('bike'),
             'Bike',
             'About 11 miles on the Springwater Corridor',
             'Free',
@@ -1577,7 +1596,7 @@
           ) +
           acc(
             'drop',
-            g === 'drop',
+            hm('drop'),
             'Drop-off or rideshare',
             'At the Farmhouse entrance',
             'Free',
@@ -1797,6 +1816,33 @@
       S2('Going home', home)
     );
   }
+  function payNow() {
+    var w = K().when ? K().when() : 'sale';
+    U.pay = w === 'sale' ? 'going' : '';
+    K().proceed();
+    if (w !== 'sale') return;
+    draw();
+    setTimeout(function () {
+      var g = K().gate ? K().gate() : '';
+      if (document.visibilityState === 'hidden') return; // the pay page is opening
+      U.pay = g === 'loading' ? 'loading' : g === 'down' ? 'down' : '';
+      draw();
+      if (g === 'loading')
+        setTimeout(function () {
+          if (U.step === 'plan' && U.pay === 'loading') payNow();
+        }, 2500);
+    }, 900);
+  }
+  function payNote() {
+    if (U.pay === 'going') return '<p class="t7-pay" role="status">Opening the secure pay page…</p>';
+    if (U.pay === 'loading') return '<p class="t7-pay" role="status">Checking today’s prices with the ticket office…</p>';
+    if (U.pay === 'down')
+      return (
+        '<p class="t7-pay t7-pay-x" role="alert">We couldn’t reach the ticket office just now. Your order is saved on this device. ' +
+        '<button type="button" class="t7-link" data-a="checkout">Try again</button></p>'
+      );
+    return '';
+  }
   function planStep() {
     var r = rec(),
       o = ord(),
@@ -1817,14 +1863,34 @@
       })
     )
       lines.push({ n: 'Kids, 12 and under', q: r.kid, amt: 0 });
-    var cta = U.door === 'trip' && w === 'sale' ? 'Buy these tickets' : w === 'sale' ? 'Checkout' : 'Save my order';
+    var buy = U.door !== 'trip';
+    var cta = !buy && w === 'sale' ? 'Buy these tickets' : w === 'sale' ? 'Pay securely' : 'Save my order';
+    /* Dec 10 (Zale): the Checkout step is order and payment only. The trip guide ("Your weekend") is for after you buy:
+       it lives in Plan your trip, which the thank-you page links to */
+    var payWays =
+      w === 'sale'
+        ? '<p class="t7-payways">Card, Apple Pay or Google Pay.' +
+          (o.hasPlan && o.plan ? ' Or pay over time: ' + esc(o.plan) + '.' : '') +
+          '</p>'
+        : '';
+    var open =
+      !(r.modes || []).length && !(VEHID.test(r.sleep || '') && camps(r))
+        ? '<div class="t7-open"><span><b>Getting there isn’t picked.</b> Parking and shuttle passes can sell out.</span>' +
+          '<button type="button" class="t7-link" data-a="goto" data-id="go">Pick now</button></div>'
+        : '';
     return (
-      hero(false, IMG.plan, U.door === 'trip' ? 'Your trip, priced out' : 'Ready to buy', 'Your plan') +
-      '<div class="t7-q"><p class="t7-saved"><i aria-hidden="true">✓</i>' +
-      (U.door === 'trip'
+      hero(false, IMG.plan, buy ? 'Your order, ready to pay' : 'Your trip, priced out', buy ? 'Checkout' : 'Your plan') +
+      '<div class="t7-q' +
+      (buy ? ' t7-cq' : '') +
+      '">' +
+      (buy ? '' : '<p class="t7-saved"><i aria-hidden="true">✓</i>') +
+      (buy
+        ? ''
+        : U.door === 'trip'
         ? 'This is an estimate. Nothing is bought until you tap Buy these tickets.'
         : 'Saved. It’s in Plan your trip whenever you need it.') +
-      '</p>' +
+      (buy ? '' : '</p>') +
+      open +
       '<div class="t7-obox">' +
       lines
         .map(function (l) {
@@ -1845,6 +1911,8 @@
       '>' +
       cta +
       ' →</button>' +
+      payNote() +
+      payWays +
       (U.door === 'trip'
         ? '<button type="button" class="t7-btn t7-sec" style="width:100%;margin-top:10px" data-a="share">Send this plan to your group</button><p class="t7-fine" id="t7-shared" hidden></p>'
         : '') +
@@ -1855,8 +1923,7 @@
         ? 'Prices include the 5% fee and can change between sale rounds.'
         : 'All sales final. Send a pass to a friend any time from My Pickathon.') +
       '</p></div>' +
-      '<h2 class="t7-h">Your weekend</h2>' +
-      planSecs(r) +
+      (buy ? '' : '<h2 class="t7-h">Your weekend</h2>' + planSecs(r)) +
       '</div>' +
       bar('', true, 'none')
     );
@@ -1889,8 +1956,13 @@
       return [
         VEHID.test(r.sleep) && camps(r)
           ? 'Drive to camp'
-          : { drive: 'Drive', shuttle: 'MAX + shuttle', bike: 'Bike', drop: 'Drop-off', later: 'Not sure yet' }[r.go] ||
-            '',
+          : (r.modes || []).length
+            ? r.modes
+                .map(function (m) {
+                  return { drive: 'Drive', shuttle: 'MAX + shuttle', bike: 'Bike', drop: 'Drop-off' }[m];
+                })
+                .join(' + ')
+            : 'Not sure yet',
         camps(r) ? ans('stay', r) : '',
       ]
         .filter(Boolean)
@@ -2008,12 +2080,13 @@
         : 'Your passes show up here, with the total.') +
       '</p>' +
       nav +
-      (n && bx.to !== 'checkout' && U.step !== 'checkout'
+      (n && bx.to !== 'checkout' && U.step !== 'checkout' && (U.step === 'plan' ? U.door === 'trip' : nextStep(U.step) !== 'plan')
         ? '<button type="button" class="t7-btn t7-cko" data-a="checkout"' +
           (o.ready ? '' : ' disabled') +
           '>' +
           (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout now') : 'Save my order') +
-          ' →</button>'
+          ' →</button>' +
+          (U.step === 'plan' && U.door === 'trip' ? payNote() : '')
         : '') +
       (n ? linesHTML(false) : '') +
       '</aside>'
@@ -2591,6 +2664,7 @@
   function go(s, noPush) {
     if (s === 'stay' && !camps(rec())) s = 'go';
     if (STEPS.indexOf(s) < 0) return;
+    if (s !== U.step) U.pay = '';
     U.step = s;
     if (s !== 'days') U.seen = true;
     keep();
@@ -2627,13 +2701,13 @@
     kid: IMG.kid,
     tent: IMG.tent,
     veh: IMG.south,
-    none: IMG.near,
-    drive: IMG.welcome,
-    shuttle: IMG.go,
+    none: IMG.buswin,
+    drive: IMG.lotcrew,
+    shuttle: IMG.near,
     bike: IMG.bike,
-    drop: IMG.farmhouse,
+    drop: IMG.dropoff,
     later: IMG.go,
-    cur: IMG.curation,
+    cur: IMG.table,
     dish: IMG.extras,
     give: IMG.give,
   };
@@ -2657,6 +2731,25 @@
     dish: '<path d="M10 12h12l-1.5 16h-9zM26 18h6M29 14v16M24 30h10"/>',
     give: '<path d="M20 31s-11-6.5-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.5-11 14-11 14z"/>',
   };
+  /* Dec 10 (Zale): ways in add up instead of replacing each other. Drive counts cars, the shuttle counts riders,
+     bike and drop-off are on or off; minus to zero takes that way out of the order */
+  function riders13(r) {
+    return (
+      (r.adult || 0) +
+      (kindOf(r) === 'wk' ? r.teen || 0 : 0) +
+      (r.more || []).reduce(function (a, g) {
+        return a + (g.adult || 0) + (g.teen || 0);
+      }, 0)
+    );
+  }
+  function tvCtl(t) {
+    var r = rec(),
+      on = (r.modes || []).indexOf(t.id) >= 0,
+      full = Math.max(1, riders13(r));
+    if (t.id === 'drive') return st('tv:drive', on ? r.car : 0, 0, 12, 'Cars');
+    if (t.id === 'shuttle') return st('tv:shuttle', on ? Math.min(r.ride || full, full) : 0, 0, full, 'Riders');
+    return st('tv:' + t.id, on ? 1 : 0, 0, 1, plain(t.t));
+  }
   function tileWrap(h, c) {
     var L = (U.lk = U.lk || {}),
       look = L[U.step],
@@ -2695,7 +2788,9 @@
             ctl = '';
           if (!t.so && (lk || t.on))
             ctl =
-              t.id === 'veh' && VCHIPS
+              U.step === 'go' && /^(drive|shuttle|bike|drop)$/.test(t.id) && !VEHID.test(rec().sleep || '')
+                ? tvCtl(t)
+                : t.id === 'veh' && VCHIPS
                 ? VCHIPS
                 : t.id === 'tent' && U.step === 'stay'
                   ? st('tn', Math.min(U.tents || 0, partyN(rec())), 0, partyN(rec()), 'People in tents')
@@ -2905,6 +3000,36 @@
       U.lk[U.step] = id;
       keep();
       draw();
+      return;
+    }
+    var tv = /^tv:(\w+)$/.exec(a);
+    if (tv) {
+      var md = tv[1],
+        dd = +b.getAttribute('data-d'),
+        MS = (r.modes || []).slice(),
+        had = MS.indexOf(md) >= 0,
+        full = Math.max(1, riders13(r)),
+        oo = {},
+        n2;
+      U.lk = U.lk || {};
+      U.lk.go = md;
+      if (md === 'drive') n2 = had ? r.car + dd : dd > 0 ? 1 : 0;
+      else if (md === 'shuttle')
+        n2 = had ? Math.min(r.ride || full, full) + dd : dd > 0 ? (MS.indexOf('drive') >= 0 ? 1 : full) : 0;
+      else n2 = dd > 0 ? 1 : 0;
+      if (n2 <= 0)
+        MS = MS.filter(function (x) {
+          return x !== md;
+        });
+      else {
+        if (!had) MS.push(md);
+        if (md === 'drive') oo.car = Math.min(12, n2);
+        if (md === 'shuttle') oo.ride = n2 >= full ? 0 : n2;
+      }
+      oo.modes = MS;
+      oo.go = MS[0] || 'later';
+      keep();
+      set(oo);
       return;
     }
     var pm = /^pk:(\w+)$/.exec(a);
@@ -3152,7 +3277,14 @@
     }
     if (a === 'checkout') {
       closeSheet();
-      K().proceed();
+      /* Dec 10 (Zale): from an early step, Checkout now goes to the Checkout step (what you have, anything still open, the total);
+         only the Checkout step's own button starts the payment, and it always answers on screen */
+      if (U.step !== 'plan') {
+        U.pay = '';
+        go('plan');
+        return;
+      }
+      payNow();
       return;
     }
     if (a === 'rm') {
