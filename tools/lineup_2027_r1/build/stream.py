@@ -785,6 +785,31 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             if not im_: continue
             _seen.add(k_); ACAD.append([url, r['subject_name'], r['year'], im_, pw_ or '50% 40%'])
     except Exception as _e: print('acad', _e)
+    # Dec 11 (Zale: "he definitely has a video from the Starlight, I just approved it"): artist pages play every usable full set of the act,
+    # not only A Concert A Day: each full set the Video Ledger marks good or primary (copies that point at a primary twin are skipped),
+    # with its place, so it can ride inside the tile of the set it was filmed at
+    FULLS = []
+    try:
+        _art2 = {fold(a_[0]): a_ for a_ in ART}; _seen2 = set()
+        _kp = set()
+        for r in sorted(IDX.values(), key=lambda r: (r['year'], r['subject_name'], 0 if r['status'] == 'primary' else 1, 0 if 'vimeo.com' in (r['video_url'] or '') else 1, r['vid'])):
+            if (r.get('form') or '') != 'full set' or r['status'] not in ('good', 'primary'): continue
+            if not r['year'].isdigit() or not r['video_url']: continue
+            sa_ = IDX.get(r.get('same_as_vid') or '')
+            if sa_ and sa_['status'] in ('good', 'primary'): continue
+            if r['video_url'] in _seen2: continue
+            _k2 = (r['art_id'] or fold(r['subject_name']), r['year'], fold(r.get('place_that_year') or r.get('place_as_named') or ''))
+            if _k2 in _kp: continue   # one full set per act, summer and place: primary first, then the Vimeo cut
+            _kp.add(_k2)
+            url, ss = r['video_url'], r['start_seconds']
+            if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
+            im_, pw_, pt_, lev_ = poster(r['vid'], False)
+            if not im_:
+                a_ = _art2.get(fold(r['subject_name']))
+                if a_ and a_[3]: im_, pw_ = a_[3], a_[4] or '50% 40%'
+            _seen2.add(r['video_url'])
+            FULLS.append([url, r['subject_name'], r['year'], im_ or '', pw_ or '50% 40%', r.get('place_that_year') or r.get('place_as_named') or ''])
+    except Exception as _e: print('fulls', _e)
     # ---------- Summers row (Zale Dec 9): Artwork's "Summer of" covers, newest first, each opening its year page; the line under a cover
     # is the year page's lead act until Copy Review writes year hooks
     YRS = []
@@ -944,7 +969,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if V: TVV[sl] = [list(v[:5]) + (['1'] if (sl, v[0]) in has_y else ['']) for v in V]
     TVY = [{'y': y['y'], 'img': re.sub(r'^img/', 'tools/lineup_2027_r1/img/', y.get('img', '')), 'off': y.get('off', 0)} for y in ARC.get('years', [])]
     data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
-            'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'yrs': YRS}
+            'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
              'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'tile heroes': TILEHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}

@@ -214,7 +214,8 @@ for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
     _t = [t for t in _t if t in TAGS15]
     if not _t: continue
     for _nm in (_r.get('act'), _r.get('lineup_act')):
-        if _nm: _TG.setdefault(_aslug(_nm), _t)
+        if _nm:   # Dec 11 (Zale: why no "If you like"?): "The Black Lillies" and "Black Lillies" are one act, so file the tags under both
+            _TG.setdefault(_aslug(_nm), _t); _TG.setdefault(_re.sub('^the', '', _aslug(_nm)), _t); _TG.setdefault('the' + _re.sub('^the', '', _aslug(_nm)), _t)
 def tags_of(n):
     return _TG.get(_aslug(n), [])
 def gp_n(n, fb=''):  # primary tag for a name, else the old one-word genre
@@ -2398,8 +2399,8 @@ if STREAM_HOME:
     _wf = []
     _anm = {}
     for i_, a_ in enumerate(_SD['ar']): _anm.setdefault(a_[0], i_)
-    for f_ in (_SD.get('acad') or []):
-        if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]])
+    for f_ in (_SD.get('fulls') or _SD.get('acad') or []):   # Dec 11: every usable full set (fulls), A Concert A Day as before when absent
+        if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]] + ([f_[5]] if len(f_) > 5 else []))
     _wsh = [{'t': s_['t'], 'si': ('tools/lineup_2027_r1/img/series/%s-icon.png' % _SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
     _wyt = {}
     for (_ks_, _y_), _r_ in _STORIES.items():
@@ -2512,13 +2513,17 @@ if STREAM_HOME:
         for x in sets:
             if not x['p']: x['n'] = 'Pickathon %s' % y_
         allg = sets + [x for x in extra if not x.get('sess')] + [x for x in extra if x.get('sess')]
-        if yfs:
-            real = [x for x in sets if x['p']] or [x for x in allg if not x.get('sess')]
-            host = real[-1] if real else (allg[-1] if allg else None)
+        for f_ in yfs:
+            # Dec 11 (Zale): a full set filmed at a known place rides inside that set's tile (Shakey Graves 2013 Starlight); else the last set
+            pw_ = _w2(f_[5]) | _w2(_PAL.get(f_[5].lower(), '')) if len(f_) > 5 and f_[5] else set()
+            host = next((x for x in sets if pw_ and x['p'] and ((_w2(x['p']) | _w2(_PAL.get(x['p'].lower(), ''))) & pw_)), None)
+            if host is None:
+                real = [x for x in sets if x['p']] or [x for x in allg if not x.get('sess')]
+                host = real[-1] if real else (allg[-1] if allg else None)
             if host is None:
                 host = {'n': 'Pickathon %s' % y_, 'p': '', 'when': 'Full set', 'ic': '', 'v': [], 'fs': []}; allg.append(host)
-            host['fs'] = list(yfs)
-            for f_ in yfs: _AP2_FSV[f_[0]] = [host['n'], host['ic']]
+            host['fs'].append(f_)
+            _AP2_FSV[f_[0]] = [host['n'], host['ic']]
         # the year's play order: sets in order, sessions after, full sets last
         _AP2_ORD['%s|%s' % (slug, y_)] = [e_[0] for g in allg for e_ in g['v']] + [f_[0] for g in allg for f_ in g['fs']]
         # photos: that set's own photo, a frame of its own video, another photo of them that summer, another summer, their portrait, else a type tile
@@ -2737,6 +2742,43 @@ if STREAM_HOME:
         _new = _re.sub(r'data-clip="([^"]+)"', lambda m_: 'data-clip="%s" data-aplay="%s" data-ay="%s" data-u="%s"' % (m_.group(1), _m3.group(1), _m3.group(2), m_.group(1)), ARTISTS[_k3])
         if _new != ARTISTS[_k3]: ARTISTS[_k3] = _new; _n3 += 1
     print('per-year artist pages sent to the artist player: %d' % _n3)
+    # Dec 11 (Zale: 275 pages had no "If you like"): Family, Comedy and Literary acts carry their own lineup's tags, not the Music genres, so their
+    # shelf comes from their own lineup: other acts of that lineup sharing a tag (else any act of it), each with its page photo, other summers first
+    _dd = __import__("collections").defaultdict; _LUP = _dd(set); _LTG = _dd(set); _LYR = _dd(set)
+    for _r in csv.DictReader(open(_CT, encoding='utf-8-sig')):
+        for _nm in {_r.get('act') or '', _r.get('lineup_act') or ''}:
+            if not _nm: continue
+            for _k in {_aslug(_nm), _re.sub('^the', '', _aslug(_nm))}:
+                if _r.get('lineup'): _LUP[_k].add(_r['lineup'])
+                _LTG[_k] |= {t.strip() for t in (_r.get('genre_tags') or '').split('|') if t.strip()}
+                _LYR[_k].add(_r.get('year') or '')
+    def _lk(sl): return sl if sl in _LUP else _re.sub('^the', '', sl)
+    _HP = {}
+    for _k4, _h4 in ARTISTS.items():
+        if _k4 not in _NAMES: continue
+        _m4 = _re.search(r'<img class="ap2-hp" src="([^"]+)"[^>]*style="object-position:([^"]+)"', _h4)
+        if _m4: _HP[_k4] = (_m4.group(1), _m4.group(2))
+    _n4 = 0
+    for _k4 in [k_ for k_ in list(ARTISTS) if k_ in _NAMES]:
+        _h4 = ARTISTS[_k4]
+        if 'class="shelf yl"' in _h4 or '<a class="ap2-next"' not in _h4: continue
+        _lu = sorted(_LUP.get(_lk(_k4), set()) - {'Music'}) or sorted(_LUP.get(_lk(_k4), set()))
+        if not _lu: continue
+        _lu = _lu[0]; _tg = _LTG.get(_lk(_k4), set()); _ys = _LYR.get(_lk(_k4), set())
+        _rng4 = __import__('random').Random(_k4)
+        _pool = [k_ for k_ in _HP if k_ != _k4 and _lu in _LUP.get(_lk(k_), set()) and _NAMES.get(k_)]
+        _pool.sort(key=lambda k_: (0 if (_tg & _LTG.get(_lk(k_), set())) else 1, 0 if (_LYR.get(_lk(k_), set()) - _ys) else 1, _rng4.random()))
+        _pick = _pool[:6]
+        if len(_pick) < 3: continue
+        _cards = ''
+        for k_ in _pick:
+            _y4 = max(y_ for y_ in _LYR.get(_lk(k_), {''}) if y_) if any(_LYR.get(_lk(k_), {''})) else ''
+            _cards += ('<a class="card tt arch" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s">'
+                       '<span class="cbody"><span class="cwhen">Pickathon %s</span><span class="cname">%s</span></span></a>') % (k_, E(_NAMES[k_]), _y4, _HP[k_][0], _HP[k_][1], _y4, E(_NAMES[k_]))
+        _sh = ('<section class="shelf yl"><div class="sh-h"><div><p class="kick">More from the %s lineup</p><h2>IF YOU LIKE %s</h2></div></div><div class="swipe">%s</div></section>'
+               % (E(_lu), E(_NAMES[_k4]).upper(), _cards))
+        ARTISTS[_k4] = _h4.replace('<a class="ap2-next"', _sh + '<a class="ap2-next"', 1); _n4 += 1
+    print('If you like from their own lineup: %d pages' % _n4)
     _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV
     json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
