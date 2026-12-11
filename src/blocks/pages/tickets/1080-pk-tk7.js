@@ -748,10 +748,12 @@
   var DAYIMG = {
     w: 'i/ppl/tk-day-w.jpg',
     dthu: 'i/ppl/tk-day-thu.jpg',
-    dfri: 'i/ppl/tk-day-fri.jpg',
-    dsat: 'i/ppl/tk-day-sat.jpg',
-    dsun: 'i/ppl/tk-day-sun.jpg',
-  }; /* Dec 9 (Zale): the Days photo follows the day you look at, and every day carries excitement. 2026 picks from Photo Catalog (photo_catalog-127): Wed PHO-0042315 arrivals at the welcome boards, Thu PHO-0046006 first dancing at the Grove, Fri PHO-0042579 dancing at the Woods, Sat PHO-0042684 Galaxy Barn arms up, Sun PHO-0045486 families at Coyote. */
+    dfri: 'i/ppl/tk-day2-fri.jpg',
+    dsat: 'i/ppl/tk-day2-sat.jpg',
+    dsun: 'i/ppl/tk-day2-sun.jpg',
+  }; /* Dec 9 (Zale): the Days photo follows the day you look at, and every day carries excitement. 2026 picks from Photo Catalog (photo_catalog-127): Wed PHO-0042315 arrivals at the welcome boards, Thu PHO-0046006 first dancing at the Grove, Fri PHO-0042579 dancing at the Woods, Sat PHO-0042684 Galaxy Barn arms up, Sun PHO-0045486 families at Coyote. 
+     Dec 11 (Zale): stronger day heroes, a different place each night (photo_catalog-189/-192): Thu stays PHO-0046006 until a new pick (band in the top third),
+     Fri PHO-0042596 packed Galaxy Barn, Sat PHO-0040661 bass passed over the crowd in the Woods, Sun PHO-0015821 Goth Babe crowd surf at Cherry Hill. */
   function days() {
     DP = null;
     DB = null;
@@ -2901,7 +2903,49 @@
     },
     true
   );
+  /* Dec 10 (Zale): "I need the navigation". The checkout bar (ticket steps and Home) sits on top of the app's bottom tabs, never over
+     them: measure where the tabs really are and hand it to the CSS as --pk-navh (0 when there are no tabs, as in a phone browser).
+     A drag that starts on the bar never moves the page frame (iPhone could slide the whole app up and hide the tabs behind it). */
+  var navRaf = 0;
+  function navPlace() {
+    navRaf = 0;
+    var n = document.querySelector('#root nav[aria-label="App"]'),
+      h = 0;
+    if (n) {
+      var r = n.getBoundingClientRect(),
+        vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.height > 0 && getComputedStyle(n).display !== 'none' && r.top > vh / 2) h = Math.max(0, Math.round(vh - r.top));
+    }
+    var H = document.documentElement,
+      se = document.scrollingElement;
+    /* installed app: the page scrolls inside main, so a moved frame is always a slip; put it back */
+    if (h && se && se.scrollTop > 0 && !H.classList.contains('pk-brw')) se.scrollTop = 0;
+    H.style.setProperty('--pk-navh', h + 'px');
+    H.classList.toggle('pk-navb', h > 0);
+  }
+  var navT = 0;
+  function navSoon() {
+    if (!navRaf) navRaf = requestAnimationFrame(navPlace);
+    /* the app may redraw its tabs just after a route change: look again once it settles */
+    clearTimeout(navT);
+    navT = setTimeout(navPlace, 400);
+  }
+  if (!window.__pkNavB) {
+    window.__pkNavB = 1;
+    window.addEventListener('resize', navSoon);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', navSoon);
+    document.addEventListener('scroll', navSoon, { capture: true, passive: true });
+    window.addEventListener('hashchange', navSoon);
+    document.addEventListener(
+      'touchmove',
+      function (e) {
+        if (e.target && e.target.closest && e.target.closest('#tk7 .t7-bar') && e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
+  }
   function draw() {
+    navSoon();
     if (!root || !K()) return;
     if (root.classList.contains('t7-hm')) {
       root.innerHTML = homeHTML();
@@ -3380,6 +3424,7 @@
     }
   }
   function mountHome(t2) {
+    navSoon();
     document.documentElement.classList.remove('tk7-on');
     document.documentElement.classList.add('tk7h-on');
     var el = document.getElementById('tk7');

@@ -41,3 +41,18 @@
   }
   html.tk7h-on #pkh2 { padding-bottom: 130px; }
 }
+
+/* Dec 10 (Zale: "I need the navigation"). The ticket checkout bar never covers the installed app's bottom tabs.
+   --pk-navh = the tabs' real height, measured by the tickets script (0 in a phone browser, which has no tabs); html.pk-navb = tabs showing.
+   For design_studio's Tickets layer. Replaces the fixed 53px guess in 1066 (Home bar). */
+@media (max-width:767px) {
+  html.pk-navb #tk7#tk7.t7-hm .t7-hbar { bottom: var(--pk-navh,0px); padding-bottom: var(--ds-s3,12px); }
+}
+html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar,
+html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
+  bottom: var(--pk-navh,0px);
+  padding-bottom: 0 !important;
+}
+@media (max-width:999px) {
+  html.pk-navb #tk7.t7-layer .t7-bar { bottom: var(--pk-navh,0px); padding-bottom: 12px; }
+}
