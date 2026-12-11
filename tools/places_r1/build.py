@@ -55,7 +55,7 @@ def _stages():
     return st
 _ST = _stages()
 _PL = {'woods': ['Woods'], 'paddock': ['Paddock'], 'cherryhill': ['Cherry Hill'], 'galaxy': ['Galaxy Barn', 'Galaxy'], 'lucky': ['Lucky Barn'], 'grove': ['Grove'], 'windmill': ['Windmill'], 'coyote': ['Coyote', 'Coyote Stage'], 'farmhouse': ['Farmhouse']}
-_C = json.load(open(os.path.join(D, 'cards.json'), encoding='utf-8')); _drop = []
+_C = json.load(open(os.path.join(D, 'cards.json'), encoding='utf-8')); _drop = []; _unk = []
 for _e, _by in _C.items():
     if not isinstance(_by, dict): continue
     for _k, _L in list(_by.items()):
@@ -64,15 +64,17 @@ for _e, _by in _C.items():
             if not isinstance(c, dict): return True
             i = c.get('i') or ''
             if _e != 'Music' and not _re.match(r'^i/(y\d\d[a-z]?-|r3-yr)', i): return True   # every Music act card, and any band photo elsewhere
-            s = _ST.get(i)
-            if not s or not (s & set(_PL.get(_k, []))): return False
+            s = _ST.get(i) or ({c['ps']} if c.get('ps') else None)   # Dec 10: a card may carry its photo's place from the Photo Catalog (ps), checked same set
+            if not s: _unk.append('%s/%s %s' % (_e, _k, i)); return True   # Dec 10 (Zale: don't secretly hide anything): a photo with no place on record stays, and is listed below
+            if not (s & set(_PL.get(_k, []))): return False
             if _k == 'paddock' and int(c.get('y') or 0) < 2022: return False
             return True
         _keep = [c for c in _L if _ok(c)]
         _drop += ['%s/%s %s (%s)' % (_e, _k, c.get('i'), '/'.join(sorted(_ST.get(c.get('i'), ['no stage'])))) for c in _L if isinstance(c, dict) and c not in _keep]
         _by[_k] = _keep
 CARDS = json.dumps(_C, ensure_ascii=False, separators=(',', ':'))
-if _drop: print('place cards dropped (photo not taken at that place):', len(_drop)); [print('  ' + x) for x in _drop]
+if _drop: print('PLACE CARDS DROPPED (photo record says another place):', len(_drop)); [print('  ' + x) for x in _drop]
+if _unk: print('PLACE CARDS KEPT WITH NO PHOTO PLACE ON RECORD (ask Photo Catalog):', len(_unk)); [print('  ' + x) for x in _unk]
 # Dec 6 11:23 (Zale): a guide card with no real photo of that guide at that place shows the bio photo of what's scheduled there (2026 sets in data.json, first one with a photo)
 _BW = {'Food': ('food', ['lucky']), 'Wellness': ('wellness', ['windmill', 'coyote'])}
 _ST = {'lucky': ['lucky-barn', 'lucky'], 'windmill': ['windmill'], 'coyote': ['coyote', 'coyote-stage', 'coyote-cove']}
@@ -83,7 +85,7 @@ for _g, (_l, _ks) in _BW.items():
             _a = _D2['artists'].get(_s.get('a'), {})
             if _s.get('l') == _l and _s.get('st') in _ST[_k] and _a.get('i'): _BP.setdefault(_g, {})[_k] = _a['i']; break
 BIOPIC = json.dumps(_BP); print('bio photo cards:', _BP)
-js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/null', J('xp_home.json')).replace('/*@XP_MINE*/null', J('xp_manifest.json')).replace('/*@XP_WORDS*/null', J('xp_words.json')).replace('/*@BY_WORDS*/null', J('by_words.json')).replace('/*@NOWEBP*/null', J('no_webp_ids.json')).replace('/*@PHONE*/null', J('phone_copies.json')).replace('/*@FARMVID*/null', J('farm_videos.json')).replace('/*@BIOPIC*/null', BIOPIC).replace('/*@STGO*/null', J('stage_outlines.json')).replace('/*@TRL*/null', J('trails.json')).replace('/*@CAMPDISCS*/null', J('camp_discs.json')).replace('/*@MSG*/null', J('ms_guides.json')).replace('/*@DUPES*/null', J('dupes.json')).replace('/*@MAP_ICONS*/null', J('map_icons.json')).replace('/*@NAME_BOXES*/null', J('name_boxes.json')).replace('/*@NAME_PATHS*/null', J('name_paths.json')).replace('/*@AMEN_ICONS*/null', J('amen_icons.json')).replace('/*@CARDS*/null', CARDS).replace('/*@BUILD_CARDS*/null', J('build_cards.json')).replace('/*@KINDS26*/null', J('kinds_2026.json')).replace('/*@GPH*/null', J('guide_photos.json')).replace('/*@DRBIO*/null', J('drink_bios_dec03.json')).replace('/*@DRLOGO*/null', J('drink_logos_dec03.json')).replace('/*@DRLINE*/null', J('drink_lines_dec04.json')).replace('/*@GUIDE_ED_Z*/null', J('guide_ed_zale_dec04.json')).replace('/*@PKJS*/', open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../lineup_2027_r1/build/pick.js')).read()).replace('/*@PKCSS*/null', json.dumps((lambda s: s[s.find('.pk-b{'):s.find('}', s.find('.pk-only{'))+1])(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../lx/lx.css')).read()))).replace('/*@BILL*/null', BILL)
+js = rd('places.js').replace('/*@HOODS_HOME*/null', HH).replace('/*@XP_HOME*/null', J('xp_home.json')).replace('/*@XP_MINE*/null', J('xp_manifest.json')).replace('/*@XP_WORDS*/null', J('xp_words.json')).replace('/*@BY_WORDS*/null', J('by_words.json')).replace('/*@NOWEBP*/null', J('no_webp_ids.json')).replace('/*@PHONE*/null', J('phone_copies.json')).replace('/*@FARMVID*/null', J('farm_videos.json')).replace('/*@BIOPIC*/null', BIOPIC).replace('/*@STGO*/null', J('stage_outlines.json')).replace('/*@TRL*/null', J('trails.json')).replace('/*@BIOX*/null', J('bio_extra_2026.json')).replace('/*@CAMPDISCS*/null', J('camp_discs.json')).replace('/*@MSG*/null', J('ms_guides.json')).replace('/*@DUPES*/null', J('dupes.json')).replace('/*@MAP_ICONS*/null', J('map_icons.json')).replace('/*@NAME_BOXES*/null', J('name_boxes.json')).replace('/*@NAME_PATHS*/null', J('name_paths.json')).replace('/*@AMEN_ICONS*/null', J('amen_icons.json')).replace('/*@CARDS*/null', CARDS).replace('/*@BUILD_CARDS*/null', J('build_cards.json')).replace('/*@KINDS26*/null', J('kinds_2026.json')).replace('/*@GPH*/null', J('guide_photos.json')).replace('/*@DRBIO*/null', J('drink_bios_dec03.json')).replace('/*@DRLOGO*/null', J('drink_logos_dec03.json')).replace('/*@DRLINE*/null', J('drink_lines_dec04.json')).replace('/*@GUIDE_ED_Z*/null', J('guide_ed_zale_dec04.json')).replace('/*@PKJS*/', open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../lineup_2027_r1/build/pick.js')).read()).replace('/*@PKCSS*/null', json.dumps((lambda s: s[s.find('.pk-b{'):s.find('}', s.find('.pk-only{'))+1])(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../lx/lx.css')).read()))).replace('/*@BILL*/null', BILL)
 os.makedirs(os.path.join(ROOT, 'pages'), exist_ok=True)
 open(os.path.join(ROOT, 'pages', 'places.js'), 'w', encoding='utf-8').write(js)
 open(os.path.join(ROOT, 'pages', 'places.css'), 'w', encoding='utf-8').write(rd('places.css'))

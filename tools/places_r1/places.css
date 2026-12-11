@@ -2632,3 +2632,28 @@ html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgc.sm .
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs{align-items:center!important;text-align:center!important;padding:0 6px!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-sgs b{text-align:center!important}
 html body #root#root#root#root#root#root #pkpl .pkpl-ps .pkpl-gsw .pkpl-gsbd .pkpl-gsbj{flex:1 1 0!important;min-width:0!important}
+
+/* Dec 9 (Zale): the map's own ground is #0F1712 (the tiles and map5 corners); the box around it was a warmer #1E1A1B, so a lighter-looking margin showed beside the map on desktop */
+html body #pkpl .pkpl-map{background:#0F1712 !important}
+/* Dec 9 (Zale): on a laptop the welcome card is the whole left panel, full height; the words stay compact at its foot and the photo gets all the rest */
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome{top:max(16px,env(safe-area-inset-top,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph{flex:1 1 auto;height:auto;min-height:220px}
+html body.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-welcome .pkpl-wph~*{flex:0 0 auto}
+/* Dec 9: the page's "more below" fade belongs to the hidden page behind the welcome card; it must not dim the card's button */
+html body.pkpl-welc .pkpl-more-on{display:none!important}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button.pkpl-shr{flex:none!important;align-self:center;flex-direction:row!important;gap:6px!important;min-height:44px!important;height:44px;padding:0 12px!important;border-radius:999px!important;border:1.5px solid #EFE6D2!important;background:transparent!important;color:#EFE6D2!important;font:700 14px/1 system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button.pkpl-shr svg{width:18px!important;height:18px!important;stroke:#EFE6D2!important}
+@media (min-width:700px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button.pkpl-shr{font-size:15px!important}}
+@media (min-width:1100px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button.pkpl-shr{font-size:16px!important}}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv{gap:6px!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button{white-space:nowrap;padding:0 4px!important;min-width:0}
+
+/* Dec 10 (Zale): a listing whose Lineup picture is a logo shows it whole on cream, like the lineup tiles */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-sqp img.pkpl-sqlg{inset:0 0 auto 0;height:66%;object-fit:contain;background:#F3EDE0;padding:10%;box-sizing:border-box}
+
+/* Dec 10 (Zale): the Music guide's top reel is the Farm music series: one play button in the middle (the sitewide video marker) */
+html body #root #pkpl .pkpl-gcov .pkpl-gplay{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:76px;height:76px;padding:0;border:0;background:none;cursor:pointer;z-index:3}
+html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0{position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.55);display:flex;align-items:center;justify-content:center}
+html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{display:block;width:0;height:0;margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+@media (max-width:699px){html body #root #pkpl .pkpl-gcov .pkpl-gplay{top:30%;width:60px;height:60px}html body #root #pkpl .pkpl-gcov .pkpl-gplay .pkpl-pr0 i{border-width:10px 0 10px 16px;margin-left:4px}}
