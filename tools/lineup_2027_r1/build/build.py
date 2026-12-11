@@ -2535,6 +2535,7 @@ if STREAM_HOME:
             sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
             if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
             c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%', 'frame of its video') for e_ in g['v'] if e_[5]]
+            c_ += [(wiurl_py(f_[3]), f_[4] or '50% 40%', 'frame of its full set') for f_ in g['fs'] if f_[3]]   # Zale Dec 10: a frame from the set's video, full sets included, beats any photo
             c_ += [(img(f_[0], 520), f_[1], 'same summer, same stage') for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
             # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
             c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
