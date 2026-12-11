@@ -113,7 +113,7 @@
 }
 
 #tk7 .t7-prow small {
-  font: 800 12px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--mut);
@@ -228,7 +228,7 @@ html.tk7h-on #pkh2 .tk2-home {
 
 #tk7.t7-hm .t7-card small {
   grid-column: 1/-1;
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -427,7 +427,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7 .t7-tp>small {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -549,7 +549,7 @@ html.tk7h-on #pkh2 .tk2-home {
   padding: 0 6px;
   border: 2px solid transparent;
   border-radius: 999px;
-  font: 700 13.5px "Bricolage Grotesque";
+  font: 700 14px "Bricolage Grotesque";
   color: var(--mut);
   opacity: .7;
   white-space: nowrap;
@@ -706,7 +706,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tile2 .ft {
-  font: 600 13px/1.2 "Bricolage Grotesque";
+  font: 600 14px/1.2 "Bricolage Grotesque";
   color: inherit;
   opacity: .85;
 }
@@ -770,7 +770,7 @@ html.tk7h-on #pkh2 .tk2-home {
 
 #tk7#tk7#tk7 .t7-tp>small {
   display: block;
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ds-gold);
@@ -897,7 +897,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord small {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .06em;
   text-transform: uppercase;
   color: #F2EDE3;
@@ -1532,7 +1532,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7 .t7-tp .t7-lab {
   margin: 18px 0 8px;
-  font: 800 13px 'Bricolage Grotesque';
+  font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mut);
@@ -1943,7 +1943,7 @@ html.tk7h-on #pkh2 .tk2-home {
 .t7-sheet .pv-map small {
   display: block;
   margin-top: 6px;
-  font: 500 13px 'Bricolage Grotesque';
+  font: 500 14px 'Bricolage Grotesque';
   color: #a9a19a;
 }
 .t7-sheet .t7-pv-back {
@@ -1996,7 +1996,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 .t7-sheet .pv-sec h3 {
   margin: 0 0 10px;
-  font: 800 13px 'Bricolage Grotesque';
+  font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ds-gold);
@@ -2018,7 +2018,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7#tk7 .t7-camp .vs {
   margin: 4px 0 0;
-  font: 600 13px 'Bricolage Grotesque';
+  font: 600 14px 'Bricolage Grotesque';
   color: var(--mut);
 }
 .t7-sheet .pv-you {
@@ -2030,7 +2030,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 .t7-sheet .pv-you b {
   display: block;
-  font: 800 12px 'Bricolage Grotesque';
+  font: 800 14px 'Bricolage Grotesque';
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ds-gold);
@@ -2053,7 +2053,6 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7 .t7-sp.off small {
   font: 600 14px 'Bricolage Grotesque';
-  white-space: nowrap;
   margin-top: 2px;
 }
 #tk7#tk7 .t7-gold .t7-nudge {
@@ -2077,3 +2076,13 @@ html.tk7h-on #pkh2 .tk2-home {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* Dec 10: the sitewide ".pkq.pkq main h1 {34px !important}" (0180) beats the Tickets page heading; Tickets headings follow the heading steps (22/28/36/48). Scoped to Tickets until Zale rules on the sitewide h1. */
+@media (max-width:1199px) {
+  #tk7#tk7#tk7#tk7 .t7-hero h1,
+  #tk7#tk7#tk7#tk7 .t7-head h1 {
+    font-size: var(--ds-fs-h1) !important;
+  }
+}
+/* Dec 10: step tabs at the 14px floor: keep the row from stretching the picked pill when "Day tickets" wraps */
+#tk7#tk7#tk7 .t7-pls { align-items: center; }
+#tk7#tk7#tk7 .t7-sp.off small { line-height: 1.1; }

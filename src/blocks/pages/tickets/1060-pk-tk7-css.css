@@ -123,7 +123,7 @@
 #tk7 .t7-hero h1 {
   font-family: "Pickathon 2014","Work Sans",sans-serif;
   font-weight: 400;
-  font-size: 36px;
+  font-size: var(--ds-fs-h1);
   line-height: 1.02;
   margin: 6px 0 6px;
 }
@@ -441,7 +441,7 @@
 }
 
 #tk7 .t7-tag {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
   border: 2px solid var(--soft);
   border-radius: 4px;
@@ -593,7 +593,7 @@
 
 #tk7 .t7-ord small {
   display: block;
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .08em;
   color: var(--mut);
 }
@@ -715,7 +715,7 @@
 
 #tk7 .t7-lns h4,
 .t7-sheet .t7-lns h4 {
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   color: #d6cfc4;
   margin: 14px 0 2px;
@@ -1152,7 +1152,7 @@
     height: 170px;
   }
   #tk7 .t7-hero h1 {
-    font-size: 52px;
+    font-size: var(--ds-fs-h1);
   }
   #tk7 .t7-hero.sm h1 {
     font-size: 44px;
@@ -1364,7 +1364,7 @@ html.t7-lock body {
     padding: 0 0 6px;
   }
   #tk7 .t7-head h1 {
-    font-size: 46px;
+    font-size: var(--ds-fs-h1);
   }
 }
 
@@ -1518,7 +1518,7 @@ html.t7-sh #tk7 .t7-exit {
 
 #tk7 .t7-card small {
   grid-column: 1/-1;
-  font: 800 13px "Bricolage Grotesque";
+  font: 800 14px "Bricolage Grotesque";
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--mut);
@@ -1935,7 +1935,7 @@ html.t7-sh #tk7 .t7-exit {
   color: #A3301F;
   font-weight: 800;
   letter-spacing: .06em;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 #tk7 .t7-alert {
@@ -2019,7 +2019,7 @@ html.t7-sh #tk7 .t7-exit {
 /* Dec 6: sitewide phone text floor 12.5px (design_neighborhoods-170) */
 
 #tk7 .t7-cal .so {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: .02em;
 }
 
