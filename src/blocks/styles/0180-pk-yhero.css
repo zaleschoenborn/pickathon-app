@@ -1331,7 +1331,7 @@ html body .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
     line-height: 1.25 !important;
   }
   .pkq.pkq main h1 {
-    font-size: 34px !important;
+    font-size: var(--ds-fs-h1) !important;
     line-height: 1.05 !important;
   }
 }
