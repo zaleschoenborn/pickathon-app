@@ -938,11 +938,7 @@
         U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'Aug 5–8 · Happy Valley, Oregon',
         'When are you coming?',
         '',
-        '<button type="button" class="t7-plink" data-a="panel" data-id="day_' +
-          look +
-          '">' +
-          (look === 'w' ? 'About early arrival' : 'What happens ' + DAYF[look][0].split(',')[0]) +
-          ' <span aria-hidden="true">→</span></button>'
+        '' /* Dec 10 (Zale): day pop-ups off for now */
       ) +
       '<div class="t7-q t7-dq">' +
       (back
@@ -972,7 +968,6 @@
       up +
       res +
       '</div></div>' +
-      dpanel +
       soldNote(on, gone) +
       '<button type="button" class="t7-glink t7-hp" data-a="haspass">Already have a pass? Add camping, parking or meals →</button><div class="t7-m1">' +
       alt +
@@ -995,13 +990,46 @@
       '<div class="t7-dd">' +
       DB.cal +
       '</div>' +
-      DB.dpanel +
       '</div>' +
       '<div class="t7h-r">' +
       right +
       '<button type="button" class="t7h-next" data-a="next"' +
       (DB.ok ? '' : ' disabled') +
-      '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">Fee included · Kids 12 and under free</p></div></div>'
+      '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">Fee included · Kids 12 and under free</p></div></div>' +
+      homeBar()
+    );
+  }
+  /* Dec 10 (Zale): Home keeps a checkout bar at the bottom of phones and the app from the start. With nothing picked it shows
+     one adult on the 4-Day; once an order exists it shows the order. The helper line sits in the bar. */
+  function homeBar() {
+    var n = count(),
+      o = ord(),
+      ok = !!(DB && DB.ok),
+      p4 = unit('p4'),
+      box,
+      act;
+    if (n) {
+      box =
+        '<button type="button" class="t7-ord" data-a="cart" aria-label="Your order"><span><small>' +
+        n +
+        (n === 1 ? ' item' : ' items') +
+        '</small><b>' +
+        o.totalS +
+        '</b></span><i aria-hidden="true">⌃</i></button>';
+      act = ok ? 'data-a="next"' : 'data-a="goto" data-id="who"';
+    } else {
+      box =
+        '<div class="t7-ord t7-ord0"><span><small>4-Day · 1 adult</small><b>' +
+        (sold('p4') || !p4 ? '—' : money(p4)) +
+        '</b></span></div>';
+      act = ok ? 'data-a="next"' : 'data-a="start4"';
+    }
+    return (
+      '<div class="t7-bar t7-hbar"><div class="r">' +
+      box +
+      '<button type="button" class="t7-btn t7-pri" ' +
+      act +
+      '>Next: people →</button></div><div class="t7-hint">Kids 12 and under free · Teen 4-Day half price</div></div>'
     );
   }
   function who() {
@@ -2930,6 +2958,14 @@
         return;
       }
       draw();
+      return;
+    }
+    if (a === 'start4') {
+      U.on = { dthu: 1, dfri: 1, dsat: 1, dsun: 1 };
+      U.pat = false;
+      keep();
+      if (applyDays()) go('who');
+      else draw();
       return;
     }
     if (a === 'next') {
