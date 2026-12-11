@@ -1847,6 +1847,14 @@ for _o in json.load(open(ROOT + 'cd_tracks.json', encoding='utf-8')) if os.path.
     for _kk in {_slug(_o['a']), _slug(_o['id'].replace('-', ' '))}:
         _CDT.setdefault(_kk, []).append(_o)
 _SETGAPS = []
+# Dec 10 (Zale: the Womack Sisters' Curation set was missing): set tiles read the live master schedule (Lineup's schedule_all_years, the
+# CURRENT.md copy, ext/schedule/), so every set they played shows, a Curation happy hour included; Copy Review's sets line is only the fallback
+_SCHED = {}
+_scf = sorted(_gl.glob(ROOT + 'ext/schedule/schedule_all_years_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
+if _scf:
+    for _r in csv.DictReader(open(_scf[-1], encoding='utf-8-sig')):
+        if (_r.get('status') or '').strip().lower() in ('cancelled', 'canceled', 'duplicate') or (_r.get('duplicate_of') or '').strip(): continue
+        _SCHED.setdefault(str(_r['Year']), []).append(_r)
 _SETPH = json.load(open(ROOT + 'set_photos.json', encoding='utf-8')) if os.path.exists(ROOT + 'set_photos.json') else {}
 def art_page(slug, ap, pid=None):
     global _CURART
@@ -2447,7 +2455,20 @@ if STREAM_HOME:
         st = _STORIES.get((_slug(name), y_))
         if not st and (_salt(_slug(name)), y_) in _STORIES_ALT: st = _STORIES_ALT[(_salt(_slug(name)), y_)][1]
         sets = []
-        for s0 in [x.strip() for x in ((st or {}).get('sets') or '').split('·') if x.strip()]:
+        def _hm(t):
+            m_ = _re.match(r'^(\d{1,2}):(\d{2})', t or '')
+            if not m_: return ''
+            h_, mi = int(m_.group(1)), m_.group(2)
+            if h_ == 0 and mi == '00': return 'midnight'
+            if h_ == 12 and mi == '00': return 'noon'
+            return '%d%s %s' % (h_ % 12 or 12, '' if mi == '00' else ':' + mi, 'am' if h_ < 12 else 'pm')
+        _nmk = _re.sub(r'^the ', '', name.lower()).strip()
+        _rows = [r_ for r_ in _SCHED.get(y_, []) if r_.get('Act / event') and (
+            r_['Act / event'].strip().lower() in (name.lower(), _nmk) or _re.search(r'(?<![a-z])' + _re.escape(_nmk) + r'(?![a-z])', r_['Act / event'].lower()))]
+        for r_ in sorted(_rows, key=lambda r_: ((r_.get('Date') or ''), (r_.get('Start') or '').zfill(5))):
+            pl = (r_.get('Stage') or '').strip(); tm = _hm(r_.get('Start'))
+            sets.append({'n': _place_name(pl), 'p': pl, 'when': ('%s %s' % (r_.get('Festival day') or '', tm)).strip(), 'ic': _place_icon(pl), 'v': [], 'fs': []})
+        for s0 in ([] if sets else [x.strip() for x in ((st or {}).get('sets') or '').split('·') if x.strip()]):
             m = _re.match(r'^(\w{3})\w*\s+\w{3}\s+\d+,\s*([^,]+?)(?:,\s*(.+))?$', s0)
             if not m: continue
             dd, tm, pl = m.groups(); pl = (pl or '').strip()
@@ -2504,8 +2525,16 @@ if STREAM_HOME:
             # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
             c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
             c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_any if not f_[2] and os.path.exists(_src(f_[0]))]
+            # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them that summer
+            for k_ in (slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)):
+                pt = 'ext/portraits/%s.jpg' % k_
+                if os.path.exists(ROOT + pt): c_.append((img(pt, 520), '50% 30%')); break
+            if hero_pic: c_.append(hero_pic)
+            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y + fr_any if os.path.exists(_src(f_[0]))]
             for u_, po in c_:
                 if u_ and u_ not in used: used.add(u_); return u_, po
+            for u_, po in c_:
+                if u_: return u_, po
             return None, None
         out = ''
         pics = {}
