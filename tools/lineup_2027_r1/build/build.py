@@ -2419,7 +2419,7 @@ if STREAM_HOME:
         return ((_MON_[int(m_.group(2)) - 1] + ' ') if m_ and m_.group(2) else '') + (m_.group(1) if m_ else '')
     _AWARD_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.2 6.6 19.3l1.2-6L3.3 9.1l6.1-.7z" fill="currentColor"/></svg>'
 
-    _AP2_STORY, _AP2_ORD, _AP2_FSV = {}, {}, {}
+    _AP2_STORY, _AP2_ORD, _AP2_FSV, _AP2_AUDIT = {}, {}, {}, []
     _GEN2 = {'stage', 'barn', 'the', 'session', 'sessions', 'pickathon', 'at', 'on', 'of'}
     def _w2(s): return {w for w in _re.findall(r'[a-z]+', (s or '').lower()) if w not in _GEN2}
     _SESS = _re.compile(r'Session|KEXP|Series|Live and Breathing|Curation|Seriously|My Pickathon|Imagine', _re.I)
@@ -2514,28 +2514,40 @@ if STREAM_HOME:
         _AP2_ORD['%s|%s' % (slug, y_)] = [e_[0] for g in allg for e_ in g['v']] + [f_[0] for g in allg for f_ in g['fs']]
         # photos: that set's own photo, a frame of its own video, another photo of them that summer, another summer, their portrait, else a type tile
         used = set()
-        fr_y = list(_RFRAMES.get((_slug(name), y_)) or [])
-        fr_any = [f_ for (k_, yy), v_ in _RFRAMES.items() if k_ == _slug(name) and yy != y_ for f_ in v_]
+        # every photo of them already in our archives: the hand-picked reel frames, each year's lineup photo (yearPhotos, with its stage)
+        # and the artist page gallery; same summer first, other summers after
+        pool = {}
+        for (k_, yy), v_ in _RFRAMES.items():
+            if k_ == _slug(name): pool.setdefault(yy, []).extend(v_)
+        for yy, m_ in d['yearPhotos'].items():
+            p_ = m_.get(name) or m_.get(_NAMES.get(slug, ''))
+            if p_ and p_.get('i'): pool.setdefault(yy, []).append((p_['i'], fpos(p_['i']), p_.get('s', ''), ''))
+        _apx = d['actPages'].get(slug) or {}
+        for g_ in (_apx.get('gal') or []):
+            mm = _re.match(r'^(\d{4})(?: \u00b7 (.+))?$', g_.get('st') or '') or _re.search(r'/y(\d{2})', g_.get('i') or '')
+            if not mm: continue
+            yy = mm.group(1) if len(mm.group(1)) == 4 else '20' + mm.group(1)
+            pool.setdefault(yy, []).append((g_['i'], g_.get('pos', '50% 40%'), (mm.group(2) if mm.re.pattern.startswith('^') else '') or '', ''))
+        fr_y = [f_ for f_ in pool.get(y_, []) if os.path.exists(_src(f_[0]))]
+        fr_any = [f_ for yy in sorted(pool, key=lambda yy: abs(int(yy) - int(y_))) if yy != y_ for f_ in pool[yy] if os.path.exists(_src(f_[0]))]
         def pic(g):
             c_ = []
             sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
-            if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%'))
-            c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%') for e_ in g['v'] if e_[5]]
-            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
+            if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
+            c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%', 'frame of its video') for e_ in g['v'] if e_[5]]
+            c_ += [(img(f_[0], 520), f_[1], 'same summer, same stage') for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
             # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
-            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
-            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_any if not f_[2] and os.path.exists(_src(f_[0]))]
-            # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them that summer
+            c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
+            c_ += [(img(f_[0], 520), f_[1], 'another summer') for f_ in fr_any]
+            # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
             for k_ in (slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)):
                 pt = 'ext/portraits/%s.jpg' % k_
-                if os.path.exists(ROOT + pt): c_.append((img(pt, 520), '50% 30%')); break
-            if hero_pic: c_.append(hero_pic)
-            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y + fr_any if os.path.exists(_src(f_[0]))]
-            for u_, po in c_:
-                if u_ and u_ not in used: used.add(u_); return u_, po
-            for u_, po in c_:
-                if u_: return u_, po
-            return None, None
+                if os.path.exists(ROOT + pt): c_.append((img(pt, 520), '50% 30%', 'Lineup portrait')); break
+            # Dec 10 strategy (Zale): never a same-summer photo from another stage, never the same photo twice on a card; when nothing is left the
+            # tile is the designed type tile in the year's colors (stage icon, name, time), as for the Avett Brothers' 2006 sets
+            for u_, po, sr in c_:
+                if u_ and u_ not in used: used.add(u_); return u_, po, sr
+            return None, None, 'type tile'
         out = ''
         pics = {}
         for g in sorted(allg, key=lambda g: 0 if (g['v'] or any(f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) for f_ in fr_y)) else 1):
@@ -2543,7 +2555,8 @@ if STREAM_HOME:
         for g in allg:
             nv = len(g['v']) + len(g['fs'])
             first = (g['v'][0][0] if g['v'] else (g['fs'][0][0] if g['fs'] else ''))
-            u_, po = pics[id(g)]
+            u_, po, sr = pics[id(g)]
+            _AP2_AUDIT.append([name, slug, y_, g['n'], g['when'], 'yes' if g in sets else 'no', len(g['v']), len(g['fs']), sr])
             ic = ('<i class="ap2-ser" style="--m:url(%s)"></i>' % g['ic']) if g['ic'] else '<i class="ap2-ser none"></i>'
             sub = g['when'] or (E(g['v'][0][1]) if g.get('sess') and g['v'] and g['v'][0][1] else '')
             em = '<em>%s%s</em>' % (sub, ('<span class="ap2-vc">%s%d video%s</span>' % (' &middot; ' if sub else '', nv, '' if nv == 1 else 's')) if nv else '')
@@ -2686,6 +2699,9 @@ if STREAM_HOME:
     _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV
     json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
+    with open('/tmp/sbw/artist_set_tiles_audit.csv', 'w', newline='', encoding='utf-8') as _fa:
+        _w = csv.writer(_fa); _w.writerow(['act', 'slug', 'year', 'tile', 'when', 'in_schedule', 'videos', 'full_sets', 'photo_source']); _w.writerows(_AP2_AUDIT)
+    print('set tiles audit: %d tiles' % len(_AP2_AUDIT))
     os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))
