@@ -2086,3 +2086,11 @@ html.tk7h-on #pkh2 .tk2-home {
 /* Dec 10: step tabs at the 14px floor: keep the row from stretching the picked pill when "Day tickets" wraps */
 #tk7#tk7#tk7 .t7-pls { align-items: center; }
 #tk7#tk7#tk7 .t7-sp.off small { line-height: 1.1; }
+/* Dec 10: at 14px the six step tabs are wider than a 360 phone and pushed the whole page wider; tighten their side padding on small phones */
+@media (max-width:400px) {
+  #tk7#tk7#tk7 .t7-sp>button,
+  #tk7#tk7#tk7 .t7-sp>span {
+    padding: 7px 3px;
+  }
+  #tk7#tk7#tk7 .t7-pls { gap: 0; }
+}
