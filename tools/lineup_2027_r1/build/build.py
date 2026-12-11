@@ -1849,6 +1849,14 @@ for _o in json.load(open(ROOT + 'cd_tracks.json', encoding='utf-8')) if os.path.
 _SETGAPS = []
 # Dec 10 (Zale: the Womack Sisters' Curation set was missing): set tiles read the live master schedule (Lineup's schedule_all_years, the
 # CURRENT.md copy, ext/schedule/), so every set they played shows, a Curation happy hour included; Copy Review's sets line is only the fallback
+# Dec 11 (Photo Catalog -183/-186/-190): one picked photo per set tile, 4:5 crops, keyed act|year|stage; kind=set is from that set,
+# kind=other is the act's best photo from the same summer when no frame of the set exists
+_PCSET = {}
+def _pcn(x): return _re.sub(r'\b(the|stage)\b', '', (x or '').lower()).replace(' ', '').strip()
+if os.path.exists(ROOT + 'ext/settiles/set_tile_photos_dec11.csv'):
+    for _r in csv.DictReader(open(ROOT + 'ext/settiles/set_tile_photos_dec11.csv', encoding='utf-8')):
+        if os.path.exists(ROOT + 'ext/settiles/%s.jpg' % _r['pho_id']):
+            _PCSET[(_pcn(_r['act']), _r['year'], _pcn(_r['stage']))] = ('ext/settiles/%s.jpg' % _r['pho_id'], _r['kind'])
 _SCHED = {}
 _scf = sorted(_gl.glob(ROOT + 'ext/schedule/schedule_all_years_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
 if _scf:
@@ -2534,12 +2542,15 @@ if STREAM_HOME:
             c_ = []
             sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
             if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
+            pc = _PCSET.get((_pcn(name), y_, _pcn(g['n']))) or _PCSET.get((_pcn(name), y_, _pcn(g['p'])))
+            if pc and pc[1] == 'set': c_.append((img(pc[0], 520), '50% 35%', 'set photo'))
             c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%', 'frame of its video') for e_ in g['v'] if e_[5]]
             c_ += [(wiurl_py(f_[3]), f_[4] or '50% 40%', 'frame of its full set') for f_ in g['fs'] if f_[3]]   # Zale Dec 10: a frame from the set's video, full sets included, beats any photo
             c_ += [(img(f_[0], 520), f_[1], 'same summer, same stage') for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
             # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
             c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
             # Zale Dec 10: never a photo from another summer; a non-set photo of them from that same summer (a portrait) is fine
+            if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 35%', 'same summer, Photo Catalog pick (other set)'))
             # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
             for k_ in ((slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)) if y_ == '2026' else ()):   # the Lineup portraits are 2026 promo photos
                 pt = 'ext/portraits/%s.jpg' % k_
