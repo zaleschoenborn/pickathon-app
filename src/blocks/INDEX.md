@@ -204,7 +204,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/acct/0950-pk-five.js` | with acct | the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30). |
 | `pages/acct/0960-pk-sg.js` | with acct | Schedule grid r2 (Design My Pickathon, Nov 24; Zale "Build as drawn"). |
 | `pages/acct/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
-| `pages/tickets/1050-pk-tk2-css.css` | with tickets | Pay page, thank-you page and shared ticket bits (trimmed Dec 11 2026 from the round-2 layout: 911 rules to 84). |
+| `pages/tickets/1050-pk-tk2-css.css` | with tickets | Tickets: the pay page, thank-you page and a few shared pieces (Site Build, Dec 11 2026). |
 | `pages/tickets/1060-pk-tk7-css.css` | with tickets | the ticket flow as six steps (Days, Who, Stay, Getting there, Extras, Your plan). |
 | `pages/tickets/1065-pk-tk-days-css.css` | with tickets | the Days step as tiles (Design Home, Dec 9 2026; rebuilt from Zale's Dec 8 approval: square 4px tiles, bold 2px cream outline on picked, only the looked-at tile cream, info panel always open, live pri |
 | `pages/tickets/1066-pk-tk-hbar-css.css` | with tickets | Dec 10 (Zale): Home's checkout bar, phone and app, from the start. |

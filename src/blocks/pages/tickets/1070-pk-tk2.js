@@ -4209,9 +4209,12 @@
       i.checked = i.value === v;
     });
   }
-  function update() {
-    if (!root || !root.firstChild || !document.getElementById('tk-main')) return;
+  /* Sold-out cleanup (Site Build, Dec 11): anything in the order that has sold out since it was picked comes out, and the order is saved.
+     It only reads the price feed and the order record, never the page, so it runs whether or not the old #tk2 form is drawn
+     (the six-step flow, Home and set()/clear() all depend on it). Returns true when it took something out. */
+  function prune() {
     S = clean(S);
+    var was = JSON.stringify(S);
     if (S.pass && S.pass !== 'd1' && S.pass !== 'none' && sold(S.pass === 'pat' ? 'patron' : S.pass)) S.pass = null;
     if (S.day && sold(S.day)) S.day = null;
     if (VEH.test(S.sleep) && off(S.sleep)) S.sleep = 'tent';
@@ -4222,6 +4225,14 @@
     if (S.teen && sold('teen')) S.teen = 0; // audit Nov 13: a sold-out Teen 4-Day could still be added
     if (S.wed && sold('early')) S.wed = false;
     if (S.go === 'shuttle' && sold('shuttle')) S.go = 'later';
+    return JSON.stringify(S) !== was;
+  }
+  function update() {
+    var cut = prune();
+    if (!root || !root.firstChild || !document.getElementById('tk-main')) {
+      if (cut) save(); // no form drawn: save only when something sold out, so two open tabs never trade saves back and forth
+      return;
+    }
     save();
     var w = when(),
       cam = camping(S),
