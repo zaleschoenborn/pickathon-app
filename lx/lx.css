@@ -1684,6 +1684,135 @@ a.hd-yr{text-decoration:none}
 .nmp-at{margin:0 0 14px;font:500 16px/1.35 var(--text)}.nmp-at b{color:#D1B337;font-weight:700;margin-right:4px}
 .nmp-b{margin:0 0 18px;font:400 17px/1.5 var(--text)}
 .nmp-w{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid #F3EEE3;border-radius:999px;color:#F3EEE3;font:700 15px var(--text);text-decoration:none}
+
+/* Dec 10 (Zale): one page per artist: the liner-notes line with a card per Pickathon summer, one tile per set or session */
+.ap2{max-width:760px;margin:0 auto;padding:22px 18px 8px}
+
+.ap2-play{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px 12px 18px;background:#F2CF62;color:#2b2829;font:700 14px/1 var(--sans,inherit);cursor:pointer}
+.ap2-line-l{list-style:none;margin:0;padding:0 0 0 30px;position:relative;--k:1}
+.ap2-s,.ap2-m,.ap2-d{position:relative;padding-bottom:18px}.ap2-s:before,.ap2-m:before,.ap2-d:before{content:"";position:absolute;left:-23px;top:0;bottom:0;width:calc(var(--w,2)*1px*var(--k));margin-left:calc(var(--w,2)*-.5px*var(--k));background:var(--lc,#4f8a4a);border-radius:1px}
+.ap2-c{position:relative;overflow:hidden;border-radius:12px;background:var(--bd,#333);color:var(--tx,#fff);padding:0 0 16px;box-shadow:0 14px 34px rgba(0,0,0,.4)}.ap2-c>.ap2-h,.ap2-c>.ap2-yx{padding:0 18px}
+.ap2-cv{display:block;height:64px;margin:0 0 14px;background:var(--hz) center bottom/auto 64px repeat-x;border-bottom:4px solid var(--wm)}
+.ap2-h{display:flex;align-items:center;gap:10px}.ap2-s>.ap2-ic{position:absolute;left:-23px;top:10px;width:34px;height:34px;margin-left:-17px;z-index:2;border-radius:50%;background:#2b2829;box-shadow:0 0 0 3px #2b2829;object-fit:contain}
+
+.ap2-yt{font:400 clamp(24px,5vw,30px)/1 var(--disp,'Pickathon 2014',sans-serif);text-transform:uppercase;color:var(--tx);text-decoration:none}
+.ap2-yt i{font-style:normal;opacity:.7}
+.ap2-yx{margin:8px 0 0;font:400 15px/1.5 var(--serif,inherit)}
+.ap2-ts{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;margin:12px -14px 0;padding:0 14px 0;scroll-snap-type:x proximity;scroll-padding-inline:14px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.ap2-t{position:relative;flex:0 0 132px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.ap2-th{position:relative;display:block;aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.12)}
+.ap2-th img{width:100%;height:100%;object-fit:cover;display:block}
+.ap2-p{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55)}
+.ap2-p:before{content:"";position:absolute;left:9px;top:7px;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+.ap2-t b{display:block;margin-top:2px;min-height:2.5em;font:700 13.5px/1.25 var(--sans,inherit);color:var(--yi)}
+
+.ap2-next{display:flex;flex-direction:column;gap:6px;max-width:760px;margin:30px auto 40px;padding:18px 18px 0;border-top:1px solid rgba(244,239,230,.18);color:#f4efe6;text-decoration:none}
+.ap2-next span{font:600 12px/1.3 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.ap2-next b{font:800 24px/1.2 var(--sans,inherit);color:#F2CF62}
+@media(min-width:900px){.ap2{max-width:920px}.ap2-t{flex-basis:168px}}
+
+.hact .krow{flex-wrap:wrap;gap:4px 14px}
+@media(min-width:900px){.ap2{max-width:1000px}.ap2-next{max-width:1000px}}
+
+/* Dec 10 (Zale): artist page top, liner-notes line, tiles with stage icons, full set inside its tile, If you like with Pickathon YYYY */
+main[id^="a-"]{overflow-x:clip}
+.ap2-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:min(78vh,640px);display:flex;align-items:flex-end;background:#2b2829}
+.ap2-hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ap2-hfade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,40,41,.0) 38%,rgba(43,40,41,.78) 78%,#2b2829 100%)}
+.ap2-hero .cstar{position:absolute;right:max(18px,calc(50vw - 480px));top:18px;z-index:3}
+.ap2-htx{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:0 18px 26px 52px;box-sizing:border-box}
+.ap2-htx h1{margin:0 0 8px;font:400 clamp(44px,9vw,88px)/.95 var(--disp,"Pickathon 2014",sans-serif);text-transform:uppercase;color:#f4efe6;overflow-wrap:anywhere}
+.ap2-meta{margin:0 0 10px;font:600 14px/1.3 var(--sans,inherit);letter-spacing:.04em;color:#e6dfd3}
+.ap2-sub{margin:0 0 18px;font:400 18px/1.4 var(--serif,inherit);color:#f4efe6;max-width:34em}
+.ap2-acts{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+.ap2-share{width:44px;height:44px;border-radius:8px;border:1.5px solid rgba(244,239,230,.55);background:rgba(43,40,41,.35);color:#f4efe6;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ap2-yis{display:inline-flex;gap:8px;margin-left:6px}
+.ap2-yj{width:44px;height:44px;border-radius:50%;border:0;background:transparent;padding:4px;cursor:pointer}
+.ap2-yj img{width:100%;height:100%;object-fit:contain;display:block}
+.ap2-play{min-height:44px}
+.ap2-d{padding-bottom:14px;min-height:20px}
+.ap2-dm{position:absolute;left:-23px;top:2px;width:13px;height:13px;margin-left:-6.5px;transform:rotate(45deg);background:var(--lc);z-index:2;box-shadow:0 0 0 3px #2b2829}
+.ap2-d span{display:block;margin-left:0;font:700 11.5px/1.3 var(--sans,inherit);letter-spacing:.1em;text-transform:uppercase;color:#b9b3a6}
+.ap2-m{padding-bottom:16px}
+.ap2-m p{margin:2px 0 0;font:400 15px/1.45 var(--serif,inherit);color:#e6dfd3;max-width:40em}
+.ap2-md{display:inline-block;font:700 12px/1.3 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;color:#b9b3a6}
+.ap2-awi{position:absolute;left:-23px;top:0;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#2b2829;color:#F2CF62;display:flex;align-items:center;justify-content:center;z-index:2}
+.ap2-m.aw .ap2-md{color:#F2CF62}
+.ap2-ser{display:block;height:16px;width:auto;aspect-ratio:1;margin:6px 0 0;background:currentColor;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat;color:var(--yi)}
+.ap2-ser.none{background:none;-webkit-mask:none;mask:none}
+.ap2-fsm{position:absolute;left:6px;top:6px;font:800 10.5px/1 var(--sans,inherit);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:rgba(21,17,15,.72);color:#f4efe6}
+.cwhen{display:block;font:800 12px/1.2 var(--sans,inherit);letter-spacing:.1em;text-transform:uppercase;color:#f4efe6;margin-bottom:4px}
+@media(max-width:899px){.ap2-line-l{--k:.75}.ap2-hero{min-height:min(72vh,560px)}.ap2-htx{padding:0 18px 22px 18px}.ap2-hero .cstar{right:18px}}
+/* Ben's button rule (Dec 6): actions are round gold-outline pills in normal case; small tools are square */
+.ap2-hero [data-aplay],.ap2-hero a.ap2-play{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;border:1.5px solid #F2CF62;border-radius:999px;background:rgba(43,40,41,.35);color:#f4efe6;text-transform:none;letter-spacing:0;font-weight:700;padding:0 20px}
+.ap2-share,.ap2-hero .cstar{border-radius:8px}
+
+/* Dec 10 mock card tiles: tall 4:5 tile, stage icon above the name, both in the paper color */
+.ap2-ts{margin:14px 0 0;padding:0 18px;gap:8px;scroll-padding-inline:18px}
+.ap2-t{flex:0 0 min(150px,42vw)}
+.ap2-th{aspect-ratio:4/5;border-radius:7px;background:#000}
+.ap2-th:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,11,0) 40%,rgba(14,12,11,.95))}
+.ap2-p{right:auto;left:50%;top:38%;bottom:auto;margin-left:-17px;width:34px;height:34px;z-index:2}.ap2-p:before{left:13px;top:9px}
+.ap2-t .ap2-ser{position:absolute;left:8px;bottom:calc(2px + 2.6em + 4px);margin:0;z-index:3;height:15px;color:#f4efe6}
+.ap2-t b{position:absolute;left:8px;right:8px;bottom:8px;margin:0;min-height:0;z-index:3;font:400 14px/1.05 var(--disp,'Pickathon 2014',sans-serif);text-transform:uppercase;color:#f4efe6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ap2-t .ap2-ser.none{display:none}
+.ap2-fsm{z-index:3}
+/* Dec 10 mock: bigger year seals on the line, thicker line steps, bigger stage icons */
+.ap2-line-l{--k:1.7}
+.ap2-s>.ap2-ic{width:56px;height:56px;margin-left:-28px;top:4px;box-shadow:0 0 0 3px #2b2829,0 0 0 5px #F2CF62}
+.ap2-line-l{padding-left:46px}.ap2-s:before,.ap2-m:before,.ap2-d:before{left:-34px}
+.ap2-s>.ap2-ic{left:-34px}.ap2-dm,.ap2-awi{left:-34px}
+.ap2-t .ap2-ser{height:20px;bottom:calc(8px + 2.2em + 6px)}
+@media(max-width:899px){.ap2-line-l{--k:1.2;padding-left:36px}.ap2-s>.ap2-ic{width:40px;height:40px;margin-left:-20px;left:-26px}.ap2-s:before,.ap2-m:before,.ap2-d:before,.ap2-dm,.ap2-awi{left:-26px}}
+
+/* Dec 10 mock (drafts 9-13): one tile per set. Photo, a centered play ring when there is video, and low on the photo the stage icon
+   right above the stage name and the day and time, all one cream color. A set with no photo is a type tile in the year's colors. */
+.ap2-kick{max-width:760px;margin:34px auto 10px;padding:0 18px 0 52px;font:800 12px/1 var(--sans,inherit);letter-spacing:.16em;text-transform:uppercase;color:#b9b3a6;box-sizing:border-box}
+.ap2-b{position:relative;padding-bottom:16px}.ap2-b:before{content:"";position:absolute;left:-34px;top:0;bottom:0;width:calc(var(--w,2)*1px*var(--k));margin-left:calc(var(--w,2)*-.5px*var(--k));background:var(--lc,#4f8a4a);border-radius:1px}
+.ap2-b p{margin:0;font:400 18px/1.55 var(--serif,inherit);color:#f4efe6;max-width:36em}
+.ap2-ts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;margin:12px 0 0;padding:0 18px;-webkit-mask-image:none;mask-image:none}
+.ap2-t{position:relative;flex:none;display:block;width:100%;aspect-ratio:4/5;border-radius:7px;overflow:hidden;background:#000;border:0;padding:0;text-align:left;color:#f4efe6;cursor:default;font:inherit}
+.ap2-t.hv{cursor:pointer}
+.ap2-th{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.ap2-th:after{background:linear-gradient(180deg,rgba(14,12,11,0) 40%,rgba(14,12,11,.92))}
+.ap2-t .ap2-p{position:absolute;left:50%;top:36%;right:auto;bottom:auto;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(14,12,11,.55);box-shadow:0 0 0 2px rgba(244,239,230,.85);z-index:2}
+.ap2-t .ap2-p:before{left:20px;top:16px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.ap2-tx{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:block}
+.ap2-t .ap2-tx .ap2-ser{position:static;display:block;height:30px;width:44px;margin:0 0 8px;color:#f4efe6;-webkit-mask-position:left bottom;mask-position:left bottom}
+.ap2-t .ap2-tx .ap2-ser.none{display:block;visibility:hidden}
+.ap2-t .ap2-tx b{position:static;display:block;margin:0;min-height:0;font:400 17px/1.05 var(--disp,'Pickathon 2014',sans-serif);text-transform:uppercase;color:#f4efe6;-webkit-line-clamp:2}
+.ap2-t .ap2-tx em{display:block;margin-top:4px;font:700 12.5px/1.3 var(--sans,inherit);font-style:normal;color:#e8e2d6}
+.ap2-t.ty{aspect-ratio:auto;min-height:124px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border-top:4px solid var(--wm)}
+.ap2-t.ty.hv{aspect-ratio:4/5}
+.ap2-fsm{display:none}
+@media(max-width:899px){.ap2-ts{grid-template-columns:1fr 1fr}.ap2-t .ap2-tx b{font-size:14px}.ap2-t .ap2-tx .ap2-ser{height:24px;width:36px;margin-bottom:4px}.ap2-vc{display:none}
+ .ap2-t .ap2-p{top:30%;width:46px;height:46px;margin:-23px 0 0 -23px}.ap2-t .ap2-p:before{left:18px;top:14px;border-left-width:14px;border-top-width:9px;border-bottom-width:9px}
+ .ap2-kick{padding-left:36px}.ap2-b:before{left:-26px}.ap2-b p{font-size:16.5px}}
+/* card per the mock: thin art band, the year title is the link with the chevron in the year's accent */
+.ap2-cv{height:34px;background-size:auto 34px;border-bottom-width:3px}
+.ap2-yt{font-size:30px}.ap2-yt i{color:var(--wm);opacity:1;font:700 26px var(--sans,inherit)}
+@media(max-width:899px){.ap2-yt{font-size:24px}}
+
+/* Dec 10 review round 1 (UI designer): type tiles share the photo tile size, bigger icon, card top padding, 44px title hit area */
+.ap2-t.ty{aspect-ratio:4/5;min-height:0}
+.ap2-t.ty .ap2-tx{position:absolute;left:8px;right:8px;bottom:8px}
+.ap2-t.ty .ap2-tx .ap2-ser{height:44px;width:60px;margin:0 0 10px;opacity:.92}
+.ap2-t.ty .ap2-tx .ap2-ser.none{display:none}
+.ap2-c>.ap2-h:first-child{padding-top:16px}
+.ap2-yt{display:inline-flex;align-items:center;min-height:44px}
+.ap2-c>.ap2-h{min-height:44px}
+.ap2-c>.ap2-cv+.ap2-h .ap2-yt{margin-top:-6px}
+@media(max-width:899px){.ap2-t.ty .ap2-tx .ap2-ser{height:36px;width:48px}}
+.ap2-yt{gap:6px}.ap2-yt i{margin-left:2px}
+
+/* Dec 11 review round 2: type tile art (stage mark, else the year's icon), centered in the upper part of the tile, in the year's paper color */
+.ap2-tya{position:absolute;left:14%;right:14%;top:9%;bottom:40%;background:var(--yp,#f4efe6);opacity:.22;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:scale(1.35);pointer-events:none}
+.ap2-tya.yic{background:var(--yic) center/contain no-repeat;-webkit-mask:none;mask:none;opacity:.5;transform:none;left:22%;right:22%;top:10%;bottom:42%;filter:saturate(.85)}
+.ap2-t.ty .ap2-tx .ap2-ser{display:none}
+/* Dec 11 review round 3: on phones the hero's play ring sits higher and above the text, so a two-line genre never covers it */
+@media(max-width:600px){.hero .ring.lg{top:34%;z-index:7}}
+.ap2-t.ty.hv .ap2-tya{top:auto;bottom:34%;left:8px;right:auto;width:40px;height:40px;transform:none;opacity:.5}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
