@@ -11,7 +11,7 @@
 "important": 319,
 "inlinehack": 0,
 "rootstack": 236,
-"small": 7
+"small": 6
 },
 "src/blocks/pages/about/1590-pk-about1-css.css": {
 "hex": 5,
@@ -175,11 +175,11 @@
 "small": 9
 },
 "src/blocks/styles/0180-pk-yhero.css": {
-"hex": 163,
+"hex": 157,
 "important": 319,
 "inlinehack": 84,
 "rootstack": 0,
-"small": 24
+"small": 23
 },
 "src/blocks/styles/0240-pk-btns.css": {
 "hex": 11,
@@ -207,7 +207,7 @@
 "important": 14,
 "inlinehack": 0,
 "rootstack": 164,
-"small": 2
+"small": 1
 },
 "src/blocks/styles/0280-pk-hit-css.css": {
 "hex": 0,

@@ -78,7 +78,7 @@
   #root .pk-bkb.sec {
     min-height: 50px;
     padding: 0 16px;
-    font-size: clamp(11.5px,3.18vw,14px) !important;
+    font-size: 14px !important;
     letter-spacing: .02em !important;
   }
 }
