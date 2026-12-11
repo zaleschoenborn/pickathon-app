@@ -2443,7 +2443,8 @@ if STREAM_HOME:
     _PAL = {'mountain view': 'Mt Hood Stage', 'fir meadows': 'Mt Hood Stage', 'mountain stage': 'Mt Hood Stage', 'mt. view': 'Mt Hood Stage', 'mt view': 'Mt Hood Stage', 'mt hood stage': 'Mountain View Fir Meadows',
             'cabaret': 'Starlight Stage', 'workshop barn': 'Lucky Barn', 'lucky barn': 'Workshop Barn', 'treeline': 'Treeline Stage'}
     def _place_icon(place):
-        place = place + ' ' + _PAL.get(place.lower(), '')
+        _pl = place.lower().strip(); _pl2 = _re.sub(r'\s+stage$', '', _pl)
+        place = place + ' ' + (_PAL.get(_pl) or _PAL.get(_pl2) or next((v_ for k_, v_ in _PAL.items() if k_ in _pl), ''))
         w = _w2(place)
         if not w: return ''
         for s_ in _wsh:
@@ -2583,6 +2584,7 @@ if STREAM_HOME:
             tx = '<span class="ap2-tx">%s<b>%s</b>%s</span>' % (ic, E('Set' if _re.match(r'^Pickathon \d{4}$', g['n']) else g['n']), em)
             th = ('<span class="ap2-th"><img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')"></span>' % (u_, po)) if u_ else ''
             cls = 'ap2-t' + (' hv' if nv else '') + ('' if u_ else ' ty')
+            if not u_: th = ('<span class="ap2-tya" style="--m:url(%s)" aria-hidden="true"></span>' % g['ic']) if g['ic'] else '<span class="ap2-tya yic" aria-hidden="true"></span>'   # Dec 11 review: a type tile wears its stage mark large (else the year's icon), so it never reads as an empty slot
             if nv:
                 out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s" aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
                     cls, slug, y_, E(first), E(g['n']), E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
@@ -2697,7 +2699,8 @@ if STREAM_HOME:
                 la, lb = _lum(a_), _lum(b_)
                 return (max(la, lb) + .05) / (min(la, lb) + .05)
             _txc = Pb['paper'] if _cr(Pb['paper'], Pb['ink']) >= 4.5 else ('#F4EFE6' if _lum(Pb['ink']) < .3 else '#14110F')   # Dec 10 review: AA floor for the year title on the card color
-            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--tx:%s;--wm:%s;--hz:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _txc, _wm, _hzu, icn, cvh, go)
+            _yic = ('url(%s)' % img(ic, 240, fmt='PNG')) if os.path.exists(ROOT + ic) else 'none'
+            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--tx:%s;--wm:%s;--hz:%s;--yic:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _txc, _wm, _hzu, _yic, icn, cvh, go)
             yev = [e_ for e_ in ev if str(e_[2]) == y_]
             yfs = [f_ for f_ in fs if str(f_[2]) == y_]
             tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)

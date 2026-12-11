@@ -1811,3 +1811,8 @@ main[id^="a-"]{overflow-x:clip}
 .ap2-c>.ap2-cv+.ap2-h .ap2-yt{margin-top:-6px}
 @media(max-width:899px){.ap2-t.ty .ap2-tx .ap2-ser{height:36px;width:48px}}
 .ap2-yt{gap:6px}.ap2-yt i{margin-left:2px}
+
+/* Dec 11 review round 2: type tile art (stage mark, else the year's icon), centered in the upper part of the tile, in the year's paper color */
+.ap2-tya{position:absolute;left:14%;right:14%;top:9%;bottom:40%;background:var(--yp,#f4efe6);opacity:.22;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:scale(1.35);pointer-events:none}
+.ap2-tya.yic{background:var(--yic) center/contain no-repeat;-webkit-mask:none;mask:none;opacity:.5;transform:none;left:22%;right:22%;top:10%;bottom:42%;filter:saturate(.85)}
+.ap2-t.ty .ap2-tx .ap2-ser{display:none}
