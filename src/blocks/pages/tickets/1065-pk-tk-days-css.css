@@ -136,12 +136,12 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7.t7-hm {
-  --g: #D6B54A;
-  --g2: #F2CF62;
+  --g: var(--ds-gold);
+  --g2: var(--ds-gold);
   --c: #F2EDE3;
   --ink: #2B2628;
   --soft: #7d7375;
-  --line: #6A6163;
+  --line: var(--ds-line);
   --mut: #d6cfc4;
   --card: rgba(21,17,15,.22);
   color: var(--c);
@@ -773,7 +773,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 800 13px "Bricolage Grotesque";
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 #tk7#tk7#tk7 .t7-tp>h3 {
@@ -788,7 +788,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tp .t7-more {
-  color: #D6B54A;
+  color: var(--ds-gold);
   font-weight: 700;
   background: none;
   border: 0;
@@ -907,7 +907,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .t7-ord b {
-  color: #D6B54A;
+  color: var(--ds-gold);
   font-size: 20px;
   white-space: nowrap;
 }
@@ -919,7 +919,7 @@ html.tk7h-on #pkh2 .tk2-home {
   height: 50px;
   min-height: 50px;
   border-radius: 25px !important;
-  background: #D6B54A !important;
+  background: var(--ds-gold) !important;
   color: #2B2628 !important;
   border: 0 !important;
   font-weight: 800 !important;
@@ -988,8 +988,8 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-sp.now>span {
-  border-color: #D6B54A;
-  color: #D6B54A;
+  border-color: var(--ds-gold);
+  color: var(--ds-gold);
 }
 
 @media (max-width:900px) {
@@ -1049,14 +1049,14 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-sleepline b {
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 #tk7#tk7#tk7 .t7-fcfs {
   margin-top: 14px;
   padding: 10px 12px;
-  border-left: 3px solid #D6B54A;
-  background: rgba(214,181,74,.08);
+  border-left: 3px solid var(--ds-gold);
+  background: rgba(242,207,98,.08);
   font-size: 15px;
   color: #F2EDE3;
 }
@@ -1222,7 +1222,7 @@ html.tk7h-on #pkh2 .tk2-home {
   padding: 10px 16px;
   border-radius: 8px;
   border: 2px solid var(--g);
-  background: rgba(214, 181, 74, 0.12);
+  background: rgba(242,207,98, 0.12);
   color: var(--c);
   font: 700 15px/1.35 'Bricolage Grotesque';
   text-align: left;
@@ -1260,7 +1260,7 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7#tk7#tk7 .t7-tile2.lk {
   background: transparent;
   color: #f2ede3;
-  outline: 3px solid #d6b54a;
+  outline: 3px solid var(--ds-gold);
   outline-offset: 3px;
 }
 #tk7#tk7#tk7 .t7-tile2.lk .t7-tk,
@@ -1930,7 +1930,7 @@ html.tk7h-on #pkh2 .tk2-home {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #d6b54a;
+  background: var(--ds-gold);
 }
 .t7-sheet .pv-map {
   margin: 16px 0 0;
@@ -1999,7 +1999,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 800 13px 'Bricolage Grotesque';
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #f2cf62;
+  color: var(--ds-gold);
 }
 .t7-sheet .pv-map img {
   max-width: 320px;
@@ -2024,8 +2024,8 @@ html.tk7h-on #pkh2 .tk2-home {
 .t7-sheet .pv-you {
   margin: 16px 0 0;
   padding: 12px 14px;
-  border-left: 3px solid #d6b54a;
-  background: rgba(214, 181, 74, 0.1);
+  border-left: 3px solid var(--ds-gold);
+  background: rgba(242,207,98, 0.1);
   border-radius: 0 8px 8px 0;
 }
 .t7-sheet .pv-you b {
@@ -2033,7 +2033,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 800 12px 'Bricolage Grotesque';
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #f2cf62;
+  color: var(--ds-gold);
   margin-bottom: 4px;
 }
 .t7-sheet .pv-you p {
@@ -2072,7 +2072,7 @@ html.tk7h-on #pkh2 .tk2-home {
   margin: 20px 0 4px;
   min-height: 44px;
   font: 800 16px 'Bricolage Grotesque';
-  color: #f2cf62;
+  color: var(--ds-gold);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
