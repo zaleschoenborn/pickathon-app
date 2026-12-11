@@ -370,7 +370,7 @@ html.gx-open body {
 .gx-front {
   position: relative;
   aspect-ratio: 4/5;
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: hidden;
   background: #1B1719;
 }

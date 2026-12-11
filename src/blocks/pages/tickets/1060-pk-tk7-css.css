@@ -470,7 +470,7 @@
 #tk7 .t7-pp .ph {
   width: 64px;
   height: 64px;
-  border-radius: 7px;
+  border-radius: 6px;
   background-size: cover;
   background-position: 50% 40%;
 }
@@ -802,7 +802,7 @@
 .t7-sheet .grab {
   width: 44px;
   height: 5px;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #7d7375;
   margin: 10px auto 4px;
   flex: none;
@@ -2517,7 +2517,7 @@ html.t7-sh #tk7 .t7-exit {
 #tk7 .t7-sw.t7-sw-q .k {
   width: 36px;
   height: 22px;
-  border-radius: 11px;
+  border-radius: 10px;
   background: #4a4345;
 }
 

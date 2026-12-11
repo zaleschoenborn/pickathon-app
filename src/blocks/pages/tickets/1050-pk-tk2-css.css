@@ -1419,7 +1419,7 @@
     align-items: center;
   }
   .tk2 .tk-sheet {
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 14px 28px 28px;
   }
 }
@@ -2732,7 +2732,7 @@ html.tk-co #pk-toast {
   font-size: 11px;
   font-weight: 800;
   border: 1.5px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .tk2 .tk-g-strip i.on {
@@ -4815,7 +4815,7 @@ html body #root .tk2 .tk-g-that p.tk-g-thatk.pk-krtk {
   letter-spacing: .1em;
   text-transform: uppercase;
   color: rgba(245,239,226,.6);
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .tk-gscrim .tk-g-bar2 li.done {
@@ -5375,7 +5375,7 @@ html body #root .tk2 .tk-g-that p.tk-g-thatk.pk-krtk {
   display: block;
   width: 44px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 4px;
   background: rgba(245,239,226,.4);
   margin: 0 auto 10px;
 }
@@ -6043,7 +6043,7 @@ html body .tk2 .tk-g-foot .tk-g-back {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #D6B54A;
   color: #2B2628;
   font: 800 12px/18px "Bricolage Grotesque",system-ui,sans-serif;

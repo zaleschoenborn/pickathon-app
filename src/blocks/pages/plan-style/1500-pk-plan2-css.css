@@ -654,7 +654,7 @@
     align-items: center;
   }
   .pl2 .pl-sheet {
-    border-radius: 18px;
+    border-radius: 16px;
     padding: 14px 28px 24px;
   }
 }
@@ -2274,7 +2274,7 @@ html body #root .pl2 .pl-fl-n {
 .pl2 .pl-fl-bar i {
   flex: 1 !important;
   height: 3px !important;
-  border-radius: 2px !important;
+  border-radius: 4px !important;
   background: var(--line-strong) !important;
 }
 
