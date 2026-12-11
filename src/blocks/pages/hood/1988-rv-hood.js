@@ -45,7 +45,9 @@
     vYT = C.vYT,
     walkMin = C.walkMin,
     whenOf = C.whenOf;
-  if (R === 'hood') {
+  /* Dec 11 (Site Build): The Trails has only a stub record (Home's xpTrails adds it, no story) and is drawn by places.js alone;
+     skip this builder for any place without a story so it doesn't stop on the missing text. */
+  if (R === 'hood' && d.hoods && d.hoods[cur.h] && d.hoods[cur.h].d) {
     out.hyr = (function () {
       try {
         var y = String(cur.y || ''),
