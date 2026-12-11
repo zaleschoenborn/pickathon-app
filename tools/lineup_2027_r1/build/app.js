@@ -1,0 +1,463 @@
+(function () {
+  var bar = document.querySelector('.mockbar'); var hist = [];
+  function show(id) {
+    hist.length = 0;
+    document.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.id !== id; });
+    bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.s === id); }); var ys = document.getElementById('ysel'); if (ys) ys.value = /^y/.test(id) ? id : '';
+    window.scrollTo(0, 0);
+  }
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.s); });
+  document.addEventListener('change', function (e) { var t = e.target; if ((t.id === 'ysel' || t.classList.contains('ysel2')) && t.value) { show(t.value); if (t.classList.contains('ysel2')) { var o = t.querySelector('option[selected]'); if (o) t.value = o.value; } } });
+  function openArt(slug, an, yr) {  // every name, tile and card opens its artist page (Nov 20: Zale said yes)
+    // r79 (Zale, Nov 22 23:08): one artist page per year played; the year comes from the card, else the page it sits on
+    var el = (yr && (document.getElementById('a-' + slug + '-y' + yr) || document.getElementById('a-' + slug.replace(/^the/, '') + '-y' + yr))) || document.getElementById('a-' + slug) || document.getElementById('a-' + slug.replace(/^the/, ''));
+    if (!el) return false;
+    // r89c (Zale, Nov 24 09:10): another year of the same act swaps in place, so Back always returns to where you came from
+    var cur = document.querySelector('.screen:not([hidden])'), base = function (id) { return (id || '').replace(/-y\d{4}$/, ''); };
+    if (cur && cur !== el && !(/^a-/.test(cur.id) && base(cur.id) === base(el.id))) hist.push(cur.id);
+    document.querySelectorAll('.screen').forEach(function (m) { m.hidden = m !== el; });
+    if (an) el.querySelectorAll('.hd-t:not(.hd-yr) b, .hero-tx h1').forEach(function (x) { x.textContent = an; });  // the page carries the name the poster printed
+    window.scrollTo(0, 0); return true;
+  }
+
+  /* Dec 4 (Zale): every lineup listing has its own page: picture, name, kind, where it was, the bio and a link out */
+  function nmPage(a, yr) {
+    var sc = a.closest('main, .screen') || document.body, old = sc.querySelector('.nmp'); if (old) old.remove();
+    var im = a.querySelector('img'), lg = a.classList.contains('lg'), d = a.dataset;
+    var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var p = document.createElement('section'); p.className = 'nmp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', d.an || '');
+    p.innerHTML = '<div class="nmp-in"><button type="button" class="nmp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<div class="nmp-pic' + (lg ? ' lg' : '') + '">' + (im ? '<img alt="" src="' + esc(im.getAttribute('src')) + '" style="' + esc(im.getAttribute('style') || '') + '">' : '<span class="nmp-n">' + esc(d.an) + '</span>') + '</div>' +
+      '<div class="nmp-tx"><p class="nmp-k">' + esc(d.nml) + ' \u00b7 Pickathon ' + esc(yr) + '</p><h2>' + esc(d.an) + '</h2>' + (d.nmk && d.nmk !== d.nml ? '<p class="nmp-kind">' + esc(d.nmk) + '</p>' : '') +
+      (d.nmp ? '<p class="nmp-at"><b>Pouring at</b> ' + esc(d.nmp) + '</p>' : '') + (d.nmb ? '<p class="nmp-b">' + esc(d.nmb) + '</p>' : '') +
+      (d.nmw ? '<a class="nmp-w" href="' + esc(d.nmw) + '" target="_blank" rel="noopener">Visit their site</a>' : '') + '</div></div>';
+    sc.appendChild(p);
+    var close = function () { p.remove(); document.removeEventListener('keydown', key); }, key = function (e) { if (e.key === 'Escape') close(); };
+    p.addEventListener('click', function (e) { if (e.target === p || e.target.closest('.nmp-x')) close(); });
+    document.addEventListener('keydown', key); try { p.querySelector('.nmp-x').focus(); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-clip]')) return;  // r36: on a card with a song the photo plays it; the name and 'Their story' open the artist page
+    var a = e.target.closest('[data-art]');
+    if (a) { var yr = a.dataset.ay || ''; if (!yr) { var mm = (a.closest('main') || {}).id || ''; var r = /^y(\d{4})$/.exec(mm); if (r) yr = r[1]; }
+      if (!yr) { var cy = (a.closest('.card, .vcard, [data-y]') || a).querySelector('.cyr, .yt-y'); if (cy) { var r2 = /(\d{4})/.exec(cy.textContent); if (r2) yr = r2[1]; } }
+      if (openArt(a.dataset.art, a.dataset.an, yr)) { e.preventDefault(); return; }
+      if (a.hasAttribute('data-nml')) { e.preventDefault(); nmPage(a, yr); return; } }
+    var b = e.target.closest('.hd button[aria-label="Back"]'); if (b && hist.length) { var id = hist.pop(); show(id); e.preventDefault(); }
+  });
+  // r90c: a CD track opens in the visitor's chosen music service; the mock opens Spotify (Site Build routes it through the Listen setting)
+  document.addEventListener('click', function (e) { var c = e.target.closest('[data-sp]'); if (c) { e.preventDefault(); e.stopPropagation(); if (window.__pkListen) window.__pkListen(c.dataset.sp); else window.open(c.dataset.sp, '_blank', 'noopener'); } }, true);
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); show(a.dataset.go); } });
+  var m = (location.hash || '').match(/^#(s[136]|y\d{4})$/); if (m && document.getElementById(m[1])) show(m[1]);
+
+
+  // r59 (Zale, Nov 22 20:20): the gold year button opens the wall of year logos; a logo goes to that year (data-go), the X, Escape or a tap outside closes
+  document.addEventListener('click', function (e) {
+    var path = e.composedPath ? e.composedPath() : [e.target], t = path[0] && path[0].closest ? path[0] : e.target;
+    var op = t.closest && t.closest('.ywopen'), wall;
+    if (op) { var sc = op.closest('main, .screen') || document; wall = sc.querySelector('.ywall') || document.querySelector('.ywall-g'); if (wall && wall.classList.contains('ywall-g')) { wall.querySelectorAll('[data-y]').forEach(function (b) { if (b.dataset.y === op.dataset.y) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); } if (wall) { wall.hidden = !wall.hidden; op.setAttribute('aria-expanded', String(!wall.hidden)); } return; }
+    wall = t.closest && t.closest('.ywall');
+    if (wall && (t.closest('.yw-x') || t === wall || t.closest('[data-go]'))) { wall.hidden = true; document.querySelectorAll('.ywopen').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); }); }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.ywall').forEach(function (w) { w.hidden = true; }); });
+  // r45 (Zale, Nov 22): the year reel (port.py starts the page widgets at this line; keep it)
+  // Dec 2 22:17 (Zale: "hold, crossfade, smooth; protect the beauty"): the year reel and the artist reel hold each photo 5 s, then the
+  // next photo (already loaded underneath) fades in over 1.2 s while the words fade across; never a hard cut, never a half-loaded frame.
+  document.querySelectorAll('.hero.reel, .hero.areel').forEach(function (hero) {
+    var S; try { S = JSON.parse(hero.dataset.slides); } catch (e) { return; }
+    if (!S || S.length < 2) return;
+    var HOLD = 5000, FADE = 1200, i = 0, timer = 0, busy = false, ph = hero.querySelector(':scope > img'), segs = hero.querySelectorAll('.segs [data-slide]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // r58: the app serves these pages from another folder; take the folder from the first photo so every frame finds its picture
+    var base = (ph.getAttribute('src') || '').replace(/img\/[^\/]*$/, '');
+    var ready = {};
+    S.forEach(function (f, x) { if (/^img\//.test(f.i)) f.i = base + f.i; var im = new Image(); im.onload = function () { ready[x] = 1; }; im.src = f.i; });
+    ready[0] = 1;
+    var top = ph.cloneNode(false); top.className = 'hero-x'; top.removeAttribute('data-clip'); top.setAttribute('aria-hidden', 'true'); top.style.opacity = '0';
+    ph.parentNode.insertBefore(top, ph.nextSibling);
+    var tx = hero.querySelector('.hero-tx');
+    var KC = { Discovery: 'disc', Legend: 'leg', 'Deep cut': 'deep' };
+    function words(f) {
+      var k = hero.querySelector('.krow .k'), g = hero.querySelector('.krow .g'), h1 = hero.querySelector('h1'), sub = hero.querySelector('.hero-sub'), ring = hero.querySelector('.ring');
+      if (k) { k.textContent = f.k; k.className = 'k k-' + (KC[f.k] || 'none'); } if (g && f.g != null) g.textContent = f.g;
+      if (h1) { h1.textContent = f.n; h1.classList.toggle('sm', f.n.length > 12); }
+      if (sub) { sub.textContent = f.l; sub.hidden = !f.l; }
+      if (ring) { if (f.clip) { ring.dataset.clip = f.clip; ring.hidden = false; } else ring.hidden = true; }
+    }
+    function bars() { segs.forEach(function (s, x) { s.classList.remove('on'); s.classList.toggle('done', x < i); }); void hero.offsetWidth; if (segs[i]) segs[i].classList.add('on'); }
+    function go(n, now) {
+      if (busy) return;
+      var j = (n + S.length) % S.length, f = S[j];
+      if (!ready[j] && !now) return;   // wait for the picture rather than show it half-loaded
+      i = j; bars();
+      var multi = tx && S.some(function (o) { return o.n !== S[0].n; });   // the year reel changes the words; one act's reel keeps them
+      if (reduce || now) {
+        ph.src = f.i; if (f.pos) ph.style.objectPosition = f.pos;
+        if (f.clip) ph.setAttribute('data-clip', f.clip); else ph.removeAttribute('data-clip');
+        words(f); return;
+      }
+      busy = true;
+      top.src = f.i; top.style.objectPosition = f.pos || ph.style.objectPosition;
+      top.style.transition = 'none'; top.style.opacity = '0'; void top.offsetWidth;
+      top.style.transition = 'opacity ' + FADE + 'ms ease'; top.style.opacity = '1';
+      if (multi) { tx.style.transition = 'opacity ' + (FADE / 2) + 'ms ease'; tx.style.opacity = '0'; setTimeout(function () { words(f); tx.style.opacity = '1'; }, FADE / 2); }
+      else words(f);
+      setTimeout(function () {
+        ph.src = f.i; if (f.pos) ph.style.objectPosition = f.pos;
+        if (f.clip) ph.setAttribute('data-clip', f.clip); else ph.removeAttribute('data-clip');
+        var done = function () { top.style.transition = 'none'; top.style.opacity = '0'; busy = false; };
+        if (ph.complete) done(); else ph.onload = done;
+      }, FADE + 30);
+    }
+    function live() { return !!hero.getClientRects().length && !document.hidden && !document.querySelector('.pkvid'); }  // r53: offsetParent is null inside the app's fixed shell
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (live()) go(i + 1); }, HOLD + FADE); }
+    var sg = hero.querySelector('.segs'); if (sg) sg.addEventListener('click', function (e) { var s = e.target.closest('[data-slide]'); if (!s) return; e.stopPropagation(); busy = false; go(+s.dataset.slide, true); restart(); });
+    bars(); restart();
+  });
+
+  // r51 (Zale, Nov 22): the sitewide player takes a list. Year reel: the year's ten songs in reel order, from the frame you tapped.
+  // Archive card: that act's songs across the years (data-q). Artist page video cards: the page's videos in order from the one tapped.
+  // Only inside the live app (window.__pkVideo); the standalone mockup plays the single clip.
+  document.addEventListener('click', function (e) {
+    if (!window.__pkVideo) return;
+    var c = e.target.closest('[data-clip]'); if (!c) return;
+    var L = [], hero = c.closest('.hero.reel'), S, i0 = 0, k;
+    if (hero) {
+      try { S = JSON.parse(hero.dataset.slides); } catch (x) { S = null; }
+      if (S) { var u0 = c.getAttribute('data-clip'); S.forEach(function (f, x) { if (f.clip === u0) i0 = x; });
+        for (k = 0; k < S.length; k++) { var f = S[(i0 + k) % S.length]; if (f.clip) L.push({ u: f.clip, c: f.n + ' · Pickathon ' + (hero.querySelector('.hyr-y') || {}).textContent }); } }
+    } else if (c.dataset.q) {
+      c.dataset.q.split(';;').forEach(function (p) { var a = p.split('|'); L.push({ u: a[0], c: a.slice(1).join('|') }); });
+    } else if (/^a-/.test((c.closest('main') || {}).id || '')) {
+      // artist page: every song on the page, in page order, starting from the one tapped (one entry per clip)
+      var mn = c.closest('main'), nm0 = (mn.querySelector('.hero-tx h1, .hd-t b') || {}).textContent || '', seen = {};
+      var all = Array.prototype.slice.call(mn.querySelectorAll('[data-clip]')).filter(function (x) { var u = x.getAttribute('data-clip'); if (!u || seen[u]) return false; seen[u] = 1; return true; });
+      var at = Math.max(0, all.findIndex(function (x) { return x.getAttribute('data-clip') === c.getAttribute('data-clip'); }));
+      for (k = 0; k < all.length; k++) { var v = all[(at + k) % all.length], b = v.querySelector('b'), s2 = v.querySelector('span:not(.vth):not(.ring)'), cy = (v.closest('[data-yr]') || {}).dataset;
+        var yr0 = ((v.closest('.card') || v).querySelector('.cyr') || {}).textContent || ''; L.push({ u: v.getAttribute('data-clip'), c: b ? b.textContent + (s2 ? ' · ' + s2.textContent : '') : nm0 + (yr0 ? ' · Pickathon ' + yr0 : '') }); }
+    }
+    if (L.length < 2) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    // Dec 2 22:25 (Zale): the player names the playlist: the link's own title, else the reel's year, else this artist's songs
+    var qt = c.getAttribute('data-qt') || (hero ? 'Pickathon ' + ((hero.querySelector('.hyr-y') || {}).textContent || '') + ' reel' : '');
+    if (!qt && /^a-/.test((c.closest('main') || {}).id || '')) { var nm1 = ((c.closest('main').querySelector('.hero-tx h1') || {}).textContent || '').trim(); if (nm1) qt = nm1 + ' at Pickathon'; }
+    window.__pkVideo(L, qt);
+  }, true);
+  // r120: "Whole career" opens the rest of the career dates on the story's rail
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.rlx'); if (!b) return; var r = b.closest('.tl-rail') || b.parentNode; r.querySelectorAll('.rl li[hidden]').forEach(function (li) { li.hidden = false; }); b.remove(); });
+
+  /* Dec 3 (Zale: "the movers aren't a different color"): risers must differ from the names. Read the real name color; if the caption color is too close, take the year color furthest from it that still reads on the paper */
+  function riseColor(p) {
+    try {
+      var rgb = function (c) { var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c); if (m) return [+m[1], +m[2], +m[3]]; c = c.trim().replace('#', ''); if (c.length === 3) c = c.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16); }); };
+      var lum = function (a) { a = a.map(function (x) { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * a[0] + .7152 * a[1] + .0722 * a[2]; };
+      var ctr = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      var dist = function (a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); };
+      var n = p.querySelector('.po-names .pn:not(.rise)'); if (!n) return;
+      var nc = rgb(getComputedStyle(n).color), paper = rgb(getComputedStyle(p).getPropertyValue('--paper') || '#000'), cap = rgb(getComputedStyle(p).getPropertyValue('--cap') || '#F2CF62');
+      if (dist(cap, nc) > 150 && ctr(cap, paper) >= 3) return;
+      var best = null, bd = -1;
+      JSON.parse(p.getAttribute('data-rc') || '[]').forEach(function (c) { var v = rgb(c); if (ctr(v, paper) < 3) return; var d = dist(v, nc); if (d > bd) { bd = d; best = c; } });
+      if (best) p.style.setProperty('--rise', best);
+    } catch (e) {}
+  }
+  document.querySelectorAll('.poster').forEach(function (p) {
+    riseColor(p);
+    var track = p.querySelector('.po-track'), knob = p.querySelector('.po-knob'), cap = p.querySelector('.po-cap'); if (!track || !knob || !cap) return;
+    var thenEl = p.querySelector('.po-names.then'), nowEl = p.querySelector('.po-names.now');
+    var morph = document.createElement('div'); morph.className = 'po-names morph'; morph.hidden = true; nowEl.parentNode.insertBefore(morph, nowEl.nextSibling);
+    var t = 0, items = [], h0 = 0, h1 = 0, raf = 0, busy = false;
+    // r119 (Zale, Dec 1; panel rounds 4-9): poster top = year logo (desktop) or circle icon + wordmark (phone), a two-line headline that
+    // swaps at the ends, one proof line with a checked fact, the highlighted acts (gold, or brick on pale paper), a timeline with fixed ends
+    // (years, or months under three years), dots between names on a line. "Only up": in today's view nobody shrinks; each act shows at the
+    // bigger of its booked or today size, top 14 plus every highlighted act. Highlighted acts sit small in the booked view and grow.
+    (function enhance() {
+      var ds = p.dataset; if (!('hi' in ds)) return; var LG = p.querySelector('.r119-logo'), CV = p.querySelector('.r119-cover'); ds.logo = LG ? LG.getAttribute('src') : ''; ds.cover = CV ? CV.getAttribute('src') : '';
+      var HI = []; try { HI = JSON.parse(ds.hi || '[]'); } catch (e) {}
+      var y0 = +ds.yr, early = ds.early === '1', ph = innerWidth < 1000, nm = function (e) { return e.textContent.trim(); };
+      var tc = function (w) { return w.toLowerCase().replace(/(^|[\s(&-])(\S)/g, function (m, a, c) { return a + c.toUpperCase(); }); };
+      var cap = p.querySelector('.po-cap'), capF = getComputedStyle(cap).fontFamily, lst = p.querySelector('.po-listen');
+      var yrEl = [].slice.call(document.querySelectorAll('.hero *')).filter(function (e) { return /^\d{4}$/.test(e.textContent.trim()); })[0];
+      var ff = yrEl ? getComputedStyle(yrEl).fontFamily : 'inherit';
+      p.style.setProperty('--capfont', capF); p.style.setProperty('--bodyfont', lst ? getComputedStyle(lst).fontFamily : 'sans-serif');
+      p.classList.add('r119');
+      // highlight colour that reads on this year's paper
+      var el = p, bg = ''; while (el && el.nodeType === 1) { var c = getComputedStyle(el).backgroundColor; if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) { bg = c; break; } el = el.parentElement || el.host; }
+      var mm = (bg.match(/\d+(\.\d+)?/g) || [0, 0, 0]).map(Number); p.style.setProperty('--rise', (0.2126 * mm[0] + 0.7152 * mm[1] + 0.0722 * mm[2]) / 255 > 0.55 ? '#B4372A' : '#F2CF62');
+      var fn = p.querySelector('.po-names.then .pn'); if (fn) p.style.setProperty('--one', getComputedStyle(fn).color);
+      var ctl = p.querySelector('.po-ctl'), par = ctl.parentNode, set = new Set(HI);
+      var mk = document.createElement('div'); mk.className = 'mkw';
+      mk.innerHTML = ph ? (ds.cover ? '<img src="' + ds.cover + '" alt="" style="width:56px;height:56px">' : '') + '<span style="font-family:' + ff + '">PICKATHON ' + y0 + '</span>'
+                        : (ds.logo ? '<img src="' + ds.logo + '" alt="Pickathon ' + y0 + '" style="max-height:190px;max-width:260px">' : (ds.cover ? '<img src="' + ds.cover + '" alt="" style="width:120px;height:120px">' : ''));
+      var hd = document.createElement('h2'); hd.className = 'hd'; hd.style.fontFamily = capF;
+      var T0 = 'The ' + y0 + ' lineup,<br>as we booked it.', T1 = 'The ' + y0 + ' lineup,<br>with what we know now.';
+      var months = (2026 - y0) * 12 + 11, byMonth = (2026 - y0) < 3, d = document.createElement('div'); d.className = 'tlx'; d.setAttribute('aria-hidden', 'true');
+      var sx = '<i class="ln"></i>', i, n = 2026 - y0;
+      if (byMonth) { for (i = 0; i <= months; i++) sx += '<i class="tk' + (i % 12 ? ' m' : '') + '" style="left:' + (i / months * 100) + '%"></i>'; }
+      else { for (i = 0; i <= n; i++) sx += '<i class="tk' + ((y0 + i === 2020 || y0 + i === 2021) ? ' gap' : '') + '" style="left:' + (i / n * 100) + '%"></i>'; }
+      d.innerHTML = sx + '<span class="end l" style="font-family:' + ff + '">' + y0 + '</span><span class="end r" style="font-family:' + ff + '">TODAY</span><i class="kn"></i>';
+      var rise = document.createElement('p'); rise.className = 'rise';
+      par.insertBefore(mk, ctl); par.insertBefore(hd, ctl); par.insertBefore(rise, ctl); par.insertBefore(d, ctl);
+      var top = ds.top, fact = ds.fact;
+      var PL = top ? ((early ? (fact ? '<b>' + tc(top) + '</b>: ' + fact : '') : '<b>' + tc(top) + '</b>' + (fact ? ': ' + fact : ' broke out after we booked them.'))
+               + (HI.length > 1 || early ? '<small class="also">Highlighted: ' + (early ? 'early risers so far.' : 'the acts that broke out after we booked them.') + '</small>' : '')) : '';
+      var R0 = PL + '<small class="hint">Slide to today →</small>', R1 = PL + '<small class="hint">← Slide back to ' + y0 + '</small>';
+      hd.innerHTML = T0; rise.innerHTML = R0;
+      // highlighted acts: small, in their booked place, in the booked view
+      var tc2 = p.querySelector('.po-names.then .pcloud:not(.rest)'), mine = [];
+      HI.forEach(function (h) {
+        var r = [].slice.call(p.querySelectorAll('.po-names.then .pn')).filter(function (e) { return nm(e) === h; })[0];
+        if (!r || !tc2.contains(r)) { var src = r || [].slice.call(p.querySelectorAll('.po-names.now .pn')).filter(function (e) { return nm(e) === h; })[0]; if (!src) return; var c2 = src.cloneNode(true); if (r) r.remove(); r = c2; tc2.appendChild(r); }
+        r.style.setProperty('--s', '0.34'); r.classList.add('up'); mine.push(r);
+      });
+      if (ph) [].slice.call(tc2.querySelectorAll('.pn')).filter(function (e) { return mine.indexOf(e) < 0; }).slice(8).forEach(function (e) { e.remove(); });
+      // only up: today's view
+      var nc = p.querySelector('.po-names.now .pcloud:not(.rest)'), S = {}, it = [];
+      [].slice.call(tc2.querySelectorAll('.pn')).forEach(function (e, k) { S[nm(e)] = { s: e.classList.contains('up') ? 0 : +e.style.getPropertyValue('--s'), i: k, el: e }; });
+      [].slice.call(nc.querySelectorAll('.pn')).forEach(function (e, k) { var o = S[nm(e)]; it.push({ e: e, s: Math.max(+e.style.getPropertyValue('--s'), o ? o.s : 0), i: o ? o.i : 100 + k }); });
+      Object.keys(S).forEach(function (k) { if (!it.some(function (x) { return nm(x.e) === k; })) { var own = [].slice.call(p.querySelectorAll('.po-names.now .pn')).filter(function (r) { return nm(r) === k && !nc.contains(r); }); var c3 = own[0] || S[k].el.cloneNode(true); own.slice(1).forEach(function (r) { r.remove(); }); c3.classList.remove('up'); it.push({ e: c3, s: Math.max(S[k].s, +c3.style.getPropertyValue('--s') || 0), i: S[k].i }); } });
+      it.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+      it.forEach(function (x, k) { if (k < 14 || set.has(nm(x.e))) { x.e.style.setProperty('--s', x.s.toFixed(3)); x.e.classList.toggle('up', set.has(nm(x.e))); nc.appendChild(x.e); } else x.e.remove(); });
+      p.querySelectorAll('.po-names.now .pn').forEach(function (e) { e.classList.toggle('up', set.has(nm(e))); });
+      var dots = function () { p.querySelectorAll('.pcloud').forEach(function (cl) { var pr = null; cl.querySelectorAll('.pn').forEach(function (e) { var r = e.getBoundingClientRect(); var on = !!(pr && r.width && pr.width && Math.abs(r.top - pr.top) < 4 && r.left >= pr.right - 2); e.classList.toggle('dot', on); if (r.width) pr = r; }); }); };
+      var kn = d.querySelector('.kn'), last = -1;
+      p._r119 = function (t) {
+        kn.style.left = (t * 100) + '%'; var sv = t >= 0.98 ? 1 : 0;
+        if (sv !== last) { last = sv; hd.style.opacity = 0; rise.style.opacity = 0; setTimeout(function () { hd.innerHTML = sv ? T1 : T0; rise.innerHTML = sv ? R1 : R0; hd.style.opacity = 1; rise.style.opacity = 1; }, 150); }
+        p.querySelectorAll('.pm').forEach(function (e) { e.classList.toggle('up', set.has(nm(e))); }); dots();
+      };
+      setTimeout(dots, 300); if (window.ResizeObserver) new ResizeObserver(dots).observe(p);
+    })();
+    function rel(el, box) { var r = el.getBoundingClientRect(), o = box.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, fs: parseFloat(getComputedStyle(el).fontSize), c: getComputedStyle(el).color }; }
+    function measure() {
+      var th = thenEl.hidden, nh = nowEl.hidden; thenEl.hidden = false; nowEl.hidden = false;
+      if (typeof fitPoster === 'function') fitPoster(root);   // r114: both lineups fitted (two lines, one shared scale) before the move is measured
+      var A = {}, B = {};
+      thenEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { A[s.textContent] = rel(s, thenEl); });
+      nowEl.querySelectorAll(':scope > .pcloud > .pn').forEach(function (s) { B[s.textContent] = rel(s, nowEl); B[s.textContent].rise = s.classList.contains('rise'); });
+      var hh0 = 0, hh1 = 0; hh0 = thenEl.querySelector(':scope > .pcloud').getBoundingClientRect().height;
+      hh1 = nowEl.querySelector(':scope > .pcloud').getBoundingClientRect().height;
+      thenEl.hidden = th; nowEl.hidden = nh; h0 = hh0; h1 = hh1;
+      morph.textContent = ''; items = [];
+      var keys = Object.keys(A).concat(Object.keys(B).filter(function (k) { return !(k in A); }));
+      keys.forEach(function (k) { var s = document.createElement('span'); s.className = 'pm'; s.textContent = k; morph.appendChild(s); items.push({ el: s, a: A[k], b: B[k] }); });
+    }
+    var yrEl = knob.querySelector('.po-yr'), Y0 = parseInt(p.dataset.yr, 10) || 0, Y1 = 2026;
+    function mix(u, v, k) { return u + (v - u) * k; }
+    var firstRun = false;   // Dec 2 (Zale): the years count across the pill only on the first, automatic run; after that it is 2019 or Today
+    function yearLabel(k) { if (!yrEl) return; yrEl.textContent = k >= 0.995 ? 'Today' : (firstRun ? String(Math.round(Y0 + (Y1 - Y0) * k)) : (k > 0.5 ? 'Today' : String(Y0))); }
+    function render() {
+      items.forEach(function (it) {
+        var a = it.a || it.b, b = it.b || it.a, s = it.el.style;
+        s.left = mix(a.x, b.x, t) + 'px'; s.top = mix(a.y, b.y, t) + 'px'; s.fontSize = mix(a.fs, b.fs, t) + 'px'; s.width = Math.ceil(mix(a.w, b.w, t)) + 2 + 'px';
+        s.color = t < 0.5 ? a.c : b.c; it.el.classList.toggle('rise', !!(it.b && it.b.rise && t > 0.35)); s.opacity = it.a && it.b ? (it.el.classList.contains('up') ? 1 : 1 - 0.65 * Math.sin(Math.PI * t)) : (it.a ? Math.max(0, 1 - t / 0.15) : Math.max(0, (t - 0.85) / 0.15));   // r118 (panel Dec 1): only names on both bills travel; leavers go at the start, arrivals come at the end, so the slide never piles up
+      });
+      morph.style.height = Math.max(h0, h1) + 'px';   /* Dec 3 (Zale): never shrink or grow during the move; the poster holds its tallest height */ yearLabel(t); knob.style.transition = 'none'; knob.style.left = 'calc(3px + ' + t + ' * 50%)'; if (p._r119) p._r119(t);
+      cap.textContent = t > 0.5 ? cap.dataset.now : cap.dataset.then; cap.style.opacity = Math.min(1, Math.abs(t - 0.5) * 2.4); knob.setAttribute('aria-valuenow', t > 0.5 ? 1 : 0);
+    }
+    // Dec 2 (Zale): the poster keeps one height (the taller of its two views) so the photo beside it never jumps
+    function hold() { try { measure(); var m = Math.max(h0, h1); if (m > 0) { thenEl.style.minHeight = m + 'px'; nowEl.style.minHeight = m + 'px'; } } catch (x) {} }
+    setTimeout(hold, 600); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(hold, 50); });
+    function flags(now) { p.classList.toggle('is-now', now); p.querySelectorAll('.po-b').forEach(function (x) { x.classList.toggle('on', (x.dataset.m === 'now') === now); }); }
+    function settle(now) {
+      firstRun = false; p.classList.remove('po-moving'); p.classList.add('po-ran'); t = now ? 1 : 0; yearLabel(t); knob.style.left = ''; knob.style.transition = ''; if (p._r119) p._r119(t); busy = false; morph.hidden = true; thenEl.hidden = now; nowEl.hidden = !now; flags(now);
+      cap.textContent = now ? cap.dataset.now : cap.dataset.then; cap.style.opacity = 1; knob.setAttribute('aria-valuenow', now ? 1 : 0);
+    }
+    function begin() { p.classList.add('po-moving'); measure(); busy = true; thenEl.hidden = true; nowEl.hidden = true; morph.hidden = false; }
+    function go(now, slow) {
+      if (p.classList.contains('all')) { settle(now); return; }
+      cancelAnimationFrame(raf); if (!busy) begin(); flags(now);
+      var from = t, to = now ? 1 : 0, t0 = performance.now(), dur = slow || (250 + 750 * Math.abs(to - from));   // Dec 2: a tap glides as smoothly as the first run
+      (function step(n) { var k = Math.min(1, (n - t0) / dur); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; t = from + (to - from) * k; render(); if (n - t0 < dur) raf = requestAnimationFrame(step); else settle(now); })(t0);
+    }
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('.po-b'); if (b) { go(b.dataset.m === 'now'); return; }
+      var a = e.target.closest('.po-all'); if (a) {
+        var open = !p.classList.contains('all'); p.classList.toggle('all', open);
+        p.querySelectorAll('.po-rest').forEach(function (r) { r.hidden = !open; });
+        a.textContent = open ? a.dataset.open : a.dataset.shut;
+      }
+    });
+    function frac(e) { var r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
+    function drag(e) { var f = frac(e); yearLabel(f); knob.style.left = 'calc(3px + ' + f + ' * 50%)'; p.classList.add('po-moving'); if (p.classList.contains('all')) { flags(f > 0.5); thenEl.hidden = f > 0.5; nowEl.hidden = f <= 0.5; return; } cancelAnimationFrame(raf); if (!busy) begin(); t = f; render(); }
+    track.addEventListener('pointerdown', function (e) { track.setPointerCapture(e.pointerId); track.classList.add('drag'); drag(e); });
+    track.addEventListener('pointermove', function (e) { if (track.classList.contains('drag')) drag(e); });
+    function up(e) { if (!track.classList.contains('drag')) return; track.classList.remove('drag'); var now = frac(e) > 0.5; knob.style.left = ''; if (p.classList.contains('all')) settle(now); else go(now); }
+    track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
+    knob.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(true); if (e.key === 'ArrowLeft') go(false); });
+    // r50 (Zale, Nov 22): the first time the poster is nearly in full view it plays once on its own: the booking lineup holds long
+    // enough to read (3 s), then slides slowly to today (2.4 s, the year counting over the knob) and stays there. Any tap first cancels it.
+    // r53: only a real choice cancels it (a lineup button, the track or the knob), never a finger scrolling across the poster
+    var touched = false; p.querySelectorAll('.po-b, .po-track, .po-all').forEach(function (x) { x.addEventListener('pointerdown', function () { touched = true; }); }); knob.addEventListener('keydown', function () { touched = true; });
+    function shown(el) { return !!(el && el.getClientRects().length); }
+    if (!window.IntersectionObserver || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) p.classList.add('po-ran');
+    if (window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting || touched) return;   // Dec 2 (Zale): start once the names are in view, not after scrolling far
+          io.disconnect();
+          setTimeout(function () { if (!touched && t === 0 && !p.classList.contains('all') && shown(p)) { firstRun = true; go(true, 2800); } }, 2200);
+        });
+      }, { threshold: [0.35] });
+      io.observe(p.querySelector('.po-names.then') || p);
+    }
+  });
+  document.querySelectorAll('.gp').forEach(function (gp) {
+    // r29 (Zale, Nov 21): pick as many kinds of music as you like. "Everything" clears; the gold button closes the list.
+    var btn = gp.querySelector('.gp-b'), list = gp.querySelector('.gp-list'), word = gp.querySelector('.gp-a b'), none = gp.querySelector('.gp-none'), done = gp.querySelector('.gp-done');
+    var all = gp.dataset.all, picks = [];
+    function shut() { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function apply() {
+      var shown = 0;
+      list.querySelectorAll('.gp-o').forEach(function (x) {
+        var on = x.dataset.g === all ? !picks.length : picks.indexOf(x.dataset.g) > -1;
+        x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on));
+      });
+      document.querySelectorAll(gp.dataset.target).forEach(function (c) {
+        var cg = c.dataset.g || '';
+        var ct = cg.split('|'); var hit = !picks.length || picks.some(function (g) { return ct.indexOf(g) > -1; });
+        c.classList.toggle('gone', !hit); if (hit && !c.closest('[hidden]')) shown++;
+      });
+      word.textContent = !picks.length ? all : picks.length < 3 ? picks.join(' + ') : picks[0] + ' + ' + (picks.length - 1) + ' more';
+      gp.classList.toggle('set', picks.length > 0);
+      none.hidden = shown > 0 || !picks.length;
+      gp.dispatchEvent(new CustomEvent('lxfilter', { bubbles: true }));
+      if (done) done.textContent = 'Show ' + shown + (shown === 1 ? ' act' : ' acts');
+    }
+    btn.addEventListener('click', function () { list.hidden = !list.hidden; btn.setAttribute('aria-expanded', String(!list.hidden)); if (!list.hidden) apply(); });
+    list.addEventListener('click', function (e) {
+      if (e.target.closest('.gp-done')) { shut(); return; }
+      var o = e.target.closest('.gp-o'); if (!o) return; var g = o.dataset.g, k = picks.indexOf(g);
+      if (g === all) picks = []; else if (k > -1) picks.splice(k, 1); else picks.push(g);
+      apply();
+    });
+    document.addEventListener('click', function (e) { var path = e.composedPath ? e.composedPath() : []; if (!list.hidden && path.indexOf(gp) < 0 && !gp.contains(e.target)) shut(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { shut(); btn.focus(); } });
+  });
+  // Dec 2 (Zale, shape A): the shared picker on year pages: what you love, then the kind of music
+  document.querySelectorAll('.ypick .pk, .yp-pick .pk').forEach(function (box) {
+    var main_ = box.closest('main') || document;
+    function items() { return main_.querySelectorAll('.topten .card, .rest .mini, .rest .row'); }
+    function hit(c, lu, p) {
+      var cl = c.getAttribute('data-lu') || 'music';
+      if (lu && cl !== lu) return false;
+      if (!p.length) return true;
+      var ct = (c.getAttribute('data-g') || '').split('|');
+      return p.some(function (g) { return ct.indexOf(g) > -1; });
+    }
+    if (typeof pkPick !== 'function') return;
+    pkPick(box, {
+      count: function (lu, p) { var n = 0; items().forEach(function (c) { if (hit(c, lu, p)) n++; }); return n; },
+      apply: function (lu, p) {
+        items().forEach(function (c) { c.classList.toggle('gone', !hit(c, lu, p)); });
+        main_.querySelectorAll('.topten, section.rest').forEach(function (s) { s.hidden = !s.querySelector('.card:not(.gone), .mini:not(.gone), .row:not(.gone)'); });
+        main_.querySelectorAll('section.rest .minis').forEach(function (m) { m.classList.toggle('filt', !!(lu || p.length)); });
+        var yh = main_.querySelector('.yp-h');   // Dec 3 (Zale): "Explore the DJ lineup" when you pick one
+        if (yh) yh.textContent = 'Explore the ' + ({ music: 'music ', dj: 'DJ ', comedy: 'comedy ', literary: 'stories ', podcasts: 'podcast ', family: 'family ', wellness: 'wellness ', craft: 'craft ', art: 'art ', food: 'food ', curation: 'Curation ', drinks: 'drinks ' }[lu] || '') + 'lineup';
+        box.dispatchEvent(new CustomEvent('lxfilter', { bubbles: true }));
+      }
+    });
+  });
+  document.querySelectorAll('.bk').forEach(function (bk) {
+    bk.addEventListener('click', function (e) {
+      var b = e.target.closest('.bkb'); if (!b) return;
+      bk.querySelectorAll('.bkb').forEach(function (x) { x.classList.toggle('on', x === b); });
+      bk.closest('.arch').querySelectorAll('.bl').forEach(function (g) { g.hidden = g.dataset.b !== b.dataset.b; });
+    });
+  });
+  // r30 (Nov 21): the archive draws every act; 30 show first and "Keep going" brings 30 more. The count stays true to the cards.
+  document.querySelectorAll('.arch').forEach(function (arch) {
+    var more = arch.querySelector('.more'); if (!more) return; var STEP = 30;
+    function page() {
+      var left = 0;
+      arch.querySelectorAll('.bl').forEach(function (bl) {
+        var n = bl._n || STEP, i = 0, rest = 0;
+        bl.querySelectorAll('.card').forEach(function (c) { if (c.classList.contains('gone')) { c.classList.remove('late'); return; } var late = i >= n; c.classList.toggle('late', late); if (late) rest++; i++; });
+        if (!bl.hidden) left = rest;
+      });
+      more.hidden = left === 0; more.textContent = 'Keep going · ' + left + ' more';
+    }
+    more.addEventListener('click', function () { var bl = arch.querySelector('.bl:not([hidden])'); if (bl) { bl._n = (bl._n || STEP) + STEP; page(); } });
+    arch.addEventListener('lxfilter', page);
+    arch.querySelectorAll('.bkb').forEach(function (b) { b.addEventListener('click', function () { setTimeout(page, 0); }); });
+    page();
+  });
+  // r30: "See everyone" opens the rest of the year's acts; picking a kind of music shows every match
+  document.querySelectorAll('section.rest').forEach(function (rest) {
+    var main_ = rest.closest('main') || document, minis = rest.querySelector('.minis'), evy = rest.querySelector('.evy'), gp = main_.querySelector('.ypick .pk') || main_.querySelector('.ypick .gp') || rest.querySelector('.gp'); if (!minis) return;
+    function sync() { var f = !!(gp && gp.classList.contains('set')); minis.classList.toggle('filt', f); if (evy) evy.hidden = f || minis.classList.contains('open'); }
+    if (evy) evy.addEventListener('click', function () { minis.classList.add('open'); sync(); });
+    main_.addEventListener('lxfilter', sync);
+  });
+  // r31: inside the live app the ring must win over the card's own link (the app plays it with its own player)
+  document.querySelectorAll('a [data-clip]').forEach(function (r) {
+    r.addEventListener('click', function (e) { if (!window.__pkPlayVid) return; e.preventDefault(); e.stopPropagation(); window.__pkPlayVid(r.getAttribute('data-clip'), ''); });
+  });
+  // r30: the year story opens in place
+  document.querySelectorAll('.stog').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var body = b.parentNode.querySelector('.body'), open = body.hidden; body.hidden = !open;
+      b.setAttribute('aria-expanded', String(open)); b.classList.toggle('open', open); b.querySelector('span').textContent = open ? b.dataset.shut : b.dataset.open;
+    });
+  });
+  (function () {
+    var bar = document.querySelector('.bkw'); if (!bar) return;
+    function tick() {
+      var top = bar.getBoundingClientRect().top; bar.classList.toggle('stuck', top <= 1);
+      // r46 (Zale, Nov 22: "the progress bar did not move ... stuck too low"): progress = cards you've seen out of every card in that
+      // class under the current music pick (loaded or not), so it never resets when Keep going adds more
+      var on = bar.querySelector('.bkb.on'), g = bar.parentNode.querySelector('.bl:not([hidden])'); if (!on || !g) return;
+      var cs = g.querySelectorAll('.card:not(.gone)'), seen = 0, vb = window.innerHeight;
+      for (var k = 0; k < cs.length; k++) { if (cs[k].classList.contains('late')) break; var rr = cs[k].getBoundingClientRect(); if (rr.height && rr.bottom <= vb) seen = k + 1; }
+      var p = cs.length ? seen / cs.length : 0;
+      bar.querySelectorAll('.bkb').forEach(function (x) { x.style.setProperty('--p', x === on ? (p * 100).toFixed(1) + '%' : '0%'); }); bar.style.setProperty('--p', (p * 100).toFixed(1) + '%'); var bc = bar.querySelector('.bkc'); if (bc) { bc.querySelector('b').textContent = Math.min(cs.length, Math.max(seen, 1)); bc.querySelector('i').textContent = cs.length; }  // r54 (Zale): '23 of 459' in the sticky bar
+    }
+    // capture: the live app scrolls inside its own container, not the window
+    document.addEventListener('scroll', tick, { passive: true, capture: true }); window.addEventListener('resize', tick);
+    bar.addEventListener('click', function () { setTimeout(tick, 30); }); bar.parentNode.addEventListener('lxfilter', function () { setTimeout(tick, 30); });
+    var mo = bar.parentNode.querySelector('.more'); if (mo) mo.addEventListener('click', function () { setTimeout(tick, 30); }); tick();
+  })();
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+})();
+/* r83: shrink the reel's class-and-genre line one step if it would overflow */
+(function(){function fitK(){document.querySelectorAll('.hero .krow,.ahero .krow').forEach(function(k){k.classList.remove('tight');if(k.scrollWidth>k.clientWidth+1)k.classList.add('tight')})}
+window.addEventListener('load',fitK);window.addEventListener('resize',fitK);document.addEventListener('click',function(){setTimeout(fitK,60)});setInterval(fitK,1500)
+  // r98 (Zale, Nov 24 11:17): poster type follows rank. Each name starts at its magnitude size; going down the ranked list a name is never
+  // bigger than the one above it, and a name too long for the column steps down (and so does everyone below it). No name wraps.
+  function pkFitPoster(pn) {
+    var W = pn.clientWidth; if (!W) return;
+    pn.querySelectorAll('.pcloud:not(.rest)').forEach(function (pc) {
+      var prev = 1e9;
+      pc.querySelectorAll('.pn').forEach(function (e) {
+        e.style.fontSize = '';
+        var base = parseFloat(getComputedStyle(e).fontSize), w = e.scrollWidth;
+        var s = Math.min(base, w > W ? base * W / w * 0.97 : base, prev);
+        e.style.setProperty('font-size', s.toFixed(1) + 'px', 'important'); prev = s;
+      });
+    });
+  }
+  if (window.ResizeObserver) { var pkRO = new ResizeObserver(function (es) { es.forEach(function (x) { pkFitPoster(x.target); }); });
+    document.querySelectorAll('.po-names').forEach(function (n) { pkRO.observe(n); }); }
+  document.querySelectorAll('.po-names').forEach(pkFitPoster);
+})();
+
+/* r101 (Zale, Nov 24 12:53): Vimeo session cards load their own still from Vimeo's oEmbed when they scroll into view (cached per browser) */
+(function () {
+  var cache = {}; try { cache = JSON.parse(localStorage.getItem('pkvt') || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem('pkvt', JSON.stringify(cache)); } catch (e) {} }
+  function put(card, src) { var v = card.querySelector('.vth'); if (!v || v.querySelector('img:not(.wk-ic)')) return; var i = document.createElement('img'); i.alt = ''; i.src = src; i.onload = function () { var n = v.querySelector('.wk-n'); if (n) n.remove(); v.insertBefore(i, v.firstChild); }; }
+  function load(card) {
+    var u = card.getAttribute('data-clip') || ''; if (u.indexOf('vimeo.com') < 0 || card.__vt) return; card.__vt = 1;
+    if (cache[u]) { put(card, cache[u]); return; }
+    fetch('https://vimeo.com/api/oembed.json?width=640&url=' + encodeURIComponent(u)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.thumbnail_url) { cache[u] = j.thumbnail_url; save(); put(card, j.thumbnail_url); }
+    }).catch(function () {});
+  }
+  function init() {
+    var cards = document.querySelectorAll('.wk.vid[data-clip*="vimeo.com"]'); if (!cards.length) return;
+    if (!('IntersectionObserver' in window)) { cards.forEach(load); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }); }, { rootMargin: '300px' });
+    cards.forEach(function (c) { if (!c.querySelector('.vth img:not(.wk-ic)')) io.observe(c); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

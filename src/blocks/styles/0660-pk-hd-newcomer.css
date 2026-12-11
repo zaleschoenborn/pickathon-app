@@ -1,0 +1,40 @@
+/* Nov 15 (Zale: newcomers have never been here). Neighborhood page:
+ 1. one big video with "Another performance at" under it (the shelf showed small, cut-off thumbnails and doubled the button);
+ 2. build photos inside the build story; the story's own credit lines go (Who built it, right under the story, carries them);
+ 3. the hero is a reel of the place (Home's curated shots). */
+
+#root#root .pk-hd-shelf .pk-hd-bench {
+  display: block !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#root#root#root section.pk-hd-w>.pk-hd-who {
+  order: 1;
+}
+
+#root .pk-hd-bp {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@media (min-width:900px) {
+  #root .pk-hd-bp {
+    overflow: visible;
+  }
+}
+
+#root .pk-hd-hero img.pk-hd-rot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}

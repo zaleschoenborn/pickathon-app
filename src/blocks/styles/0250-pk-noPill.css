@@ -1,0 +1,72 @@
+/* Nov 8 (Zale): the gold "Watch from Pickathon" pill is retired sitewide; videos carry a round play ring instead */
+
+#root#root#root .pk-bnd-p:not(.inl):not(.pk-yw2) {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%,-50%) !important;
+  width: clamp(48px,20%,88px) !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(255,255,255,.92) !important;
+  background: rgba(18,22,15,.35) !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.22),0 2px 18px rgba(0,0,0,.38) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+  z-index: 3;
+}
+
+#root#root#root .pk-bnd-p:not(.inl):not(.pk-yw2)>i {
+  display: none !important;
+}
+
+#root#root#root .pk-bnd-p:not(.inl):not(.pk-yw2)>span {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 0 0 .14em !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: #fff !important;
+  font-size: 26px !important;
+  line-height: 1 !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.6) !important;
+}
+
+#root#root#root .pk-bnd-p.inl {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #F2EDE3 !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+
+#root#root#root .pk-bnd-p.inl:hover>i {
+  color: #9FCB8A !important;
+}
+
+#root#root#root .pk-one-t .pk-bnd-p.inl:not(.pk-audi):not(.pk-chp) {
+  display: none !important;
+}

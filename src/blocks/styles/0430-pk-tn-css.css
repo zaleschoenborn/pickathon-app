@@ -1,0 +1,64 @@
+/* Then and now: one dot per music band, class on the chosen date (year_page.md, story card graphic). Design Studio, Nov 9 2026 */
+
+#root .pk-tn {
+  min-width: 0;
+  padding: 18px 18px 14px;
+  border-radius: 14px;
+  background: #12160F;
+  color: #F2EDE3;
+  --tn-d: 20px;
+  --tn-g: 4px;
+}
+
+#root .pk-tn * {
+  box-sizing: border-box;
+}
+
+#root#root#root#root .pk-tn button.pk-tn-dot {
+  min-height: 0 !important;
+  height: var(--tn-d) !important;
+  width: var(--tn-d) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--c) !important;
+  box-shadow: none !important;
+}
+
+#root#root#root#root .pk-tn button.pk-tn-dot.sel {
+  box-shadow: 0 0 0 3px #12160F,0 0 0 5px #F2EDE3 !important;
+}
+
+#root#root .pk-tn button {
+  font-family: "Bricolage Grotesque",sans-serif;
+  cursor: pointer;
+  width: auto;
+}
+
+#root .pk-tn .pk-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+#root .pk-pf>.pk-tn {
+  margin: 0 0 18px;
+}
+
+#root .pk-tn.pk-tn-top {
+  max-width: 960px;
+  width: calc(100% - 32px);
+  margin: 12px auto 18px;
+}
+
+/* Zale, Nov 11: far less text. One headline, the calendar and slider, the dots, and the card for the dot you tap. */
+
+@media (max-width:599px) {
+  #root .pk-tn {
+    --tn-d: 14px;
+    padding: 16px 14px 12px;
+  }
+}

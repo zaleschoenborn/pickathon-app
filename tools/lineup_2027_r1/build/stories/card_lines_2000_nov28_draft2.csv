@@ -1,0 +1,14 @@
+year,act,archive_line,year_line,artist_line,fact_check,art_id,year_point
+2000,78rpm,,,,D1 export 725404d9: no usable rows in export (blank or Harebrained rule),ART-000006,2000
+2000,Casey Neill Trio,"Skree, produced by Johnny Cunningham, was the trio's only studio album, in 1999.",,,"D1 export 725404d9: Y and R blank; Portland West row CONFLICT and CREDIT, not used",ART-000173,2000
+2000,Countrypolitans,Elisabeth Ames and the Countrypolitans are a Portland country rock band.,,,D1 export 725404d9: A is 2ND; Y and R blank (2025 Showdown row CONFLICT),ART-000258,2000
+2000,Freak Mountain Ramblers,"They made six records, starting with Freak Mountain Ramblers in 1999.",,"The Oregon Music Hall of Fame inducted them on October 13, 2018.",D1 export 725404d9: A is 2ND; Y blank,ART-000452,2000
+2000,Harebrained,,,,D1 export 725404d9: no usable rows in export (blank or Harebrained rule),ART-000508,2000
+2000,Kelly Joe Phelps,"Born in Sumner, Washington, a farming town, he learned country and folk songs from his father.",,He died at 62 in 2022; his friend and producer Steve Dawson remembered him.,"D1 export 725404d9: Y blank; death told once, no cause",ART-000667,2000
+2000,Little Sue & Lynn Conover,"Her second album, Crow, produced by Gregg Williams, came out on Cravedog Records in 1999.",,"Her sixth album, New Light, came out in spring 2013.","D1 export 725404d9: origin rows CONFLICT, not used; Y blank",ART-000740,2000
+2000,Seamus Eagan,"Born in Hatboro, Pennsylvania in 1969, he moved to County Mayo, Ireland at age three.",,"Solas, the band he founded, reunited for a 30th anniversary tour in 2026.","D1 export 725404d9: R is 2ND; Solas founding row CONFLICT, 1995 date not printed",ART-001051,2000
+2000,TooLoose Cajun Band,A Portland band playing Louisiana Cajun and zydeco dance music for more than twenty years.,,,D1 export 725404d9: A is 2ND; Y and R blank,ART-001269,2000
+2000,Tye North Trio,,Tye North announced in September 2000 that he was leaving Leftover Salmon.,,D1 export 725404d9: no usable rows in export (blank or Harebrained rule) | year_line moved from the toe row (AC -169: toe = Tye North Trio),ART-001289,2000
+2000,Wildcat Wrasslers,,,,D1 export 725404d9: no usable rows in export (blank or Harebrained rule),ART-001341,2000
+2000,kung pow chickens,,,,D1 export 725404d9: no usable rows in export (blank or Harebrained rule),ART-000688,2000
+2000,toe,,,,"D1 export 725404d9: A and R blank; toe is the Tye North Trio per AC, Theory of Everything debut row CONFLICT, not used | REMOVE ROW: alias of Tye North Trio, ART-001264 retired into ART-001289 (AC -169, Zale Nov 30)",ART-001289,2000

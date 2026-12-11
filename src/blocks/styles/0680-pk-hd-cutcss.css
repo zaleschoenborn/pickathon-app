@@ -1,0 +1,30 @@
+/* Neighborhood page: the story section's order and type. */
+
+#root#root section.pk-hd-w>.pk-hd-story {
+  order: 1;
+}
+
+#root .pk-hd-story {
+  margin-top: 34px;
+}
+
+#root .pk-hd-cuti {
+  position: absolute;
+  display: block;
+}
+
+.pk-hd-cut {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 3;
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  border-radius: 10px;
+  border: 2px solid #F2EDE3;
+  overflow: hidden;
+  background-color: #0f1a10;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}

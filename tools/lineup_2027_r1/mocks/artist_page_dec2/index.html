@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Artist page: listening and Their Pickathons, Dec 2 mock</title>
+<style>
+@font-face{font-family:'Pickathon 2014';src:url(../../../../fonts/pickathon-2014.ttf)}
+@font-face{font-family:'Bricolage Grotesque';src:url(../../../../fonts/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+:root{--g:#2B2628;--deep:#221E20;--cream:#F2EDE3;--gold:#F2CF62;--disc:#A9D38C;--mute:#A9A294;--line:#5A5254;--d:'Pickathon 2014',sans-serif;--t:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#141113;font-family:var(--t);color:var(--cream);padding:28px;display:flex;gap:28px;align-items:flex-start}
+.col{width:390px}
+.lab{font:800 12px var(--t);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.cap{font:500 14px/1.4 var(--t);color:#cfc7b8;margin:0 0 14px;min-height:58px}
+.ph{width:390px;background:var(--g);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #3a3436}
+.bar{height:56px;background:#4b3a2a;display:flex;align-items:center;padding:0 16px;gap:12px;font:800 11px var(--t);letter-spacing:.14em}
+.bar b{font:400 20px var(--d);color:var(--gold);letter-spacing:.02em}.bar span{color:var(--cream)}
+.hero{position:relative;height:540px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:4% 50%;display:block}
+.hero .sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,rgba(0,0,0,0) 30%,rgba(20,16,18,.2) 55%,rgba(28,23,25,.95) 100%)}
+.hero .yr{position:absolute;top:16px;left:16px;font:400 24px var(--d)}
+.ring{position:absolute;left:50%;top:30%;width:64px;height:64px;margin:-32px;border-radius:50%;border:2.5px solid #fff;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.ring::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.hb{position:absolute;left:16px;right:16px;bottom:18px}
+.kk{font:800 12px var(--t);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:14px}
+.kk .c{color:var(--disc)}.kk .g{color:var(--cream)}
+.nm{font:400 42px/.98 var(--d);text-transform:uppercase;margin:6px 0 8px}
+.ln{font:500 15px/1.35 var(--t);color:#e9e2d6}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:21px;border:1.5px solid rgba(242,237,227,.6);font:700 14px var(--t);color:var(--cream);background:rgba(0,0,0,.25)}
+.pill.solid{background:var(--cream);color:#1f1a1c;border-color:var(--cream)}
+.pill svg{width:18px;height:18px}
+.soc{display:flex;gap:16px;margin-top:12px;opacity:.85}.soc i{width:18px;height:18px;border-radius:4px;border:1.6px solid var(--cream);display:block}
+.story{padding:18px 18px 4px}
+.story .k{font:800 12px var(--t);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.story p{font:500 16px/1.5 var(--t);color:#d9d1c2;border-left:2px solid #7aa36a;padding:0 0 12px 18px;margin-left:4px;opacity:.5}
+.band{margin:10px 18px 22px;padding:16px 0 4px;border-top:1px solid #4a4345}
+.band h3{font:400 22px/1.05 var(--d);text-transform:uppercase;margin:0 0 12px}
+.yrs{display:flex;gap:12px}
+.yb{display:flex;flex-direction:column;align-items:center;gap:6px;width:66px}
+.yb img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px transparent}
+.yb b{font:400 16px var(--d);color:var(--cream)}
+.yb.on img{box-shadow:0 0 0 3px var(--gold)}.yb.on b{color:var(--gold)}
+.yb small{font:700 10px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:-4px}
+.lnk{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:700 15px var(--t);color:var(--gold)}
+.lnk svg{width:18px;height:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duo .t{height:54px;border-radius:10px;background:rgba(0,0,0,.35);border:1.5px solid rgba(242,237,227,.35);display:flex;align-items:center;gap:10px;padding:0 12px}
+.duo .t svg{width:22px;height:22px;flex:none}
+.duo .t span{font:700 13px/1.15 var(--t)}.duo .t small{display:block;font:500 11.5px var(--t);color:var(--mute)}
+.note{font:500 13px/1.4 var(--t);color:var(--mute);padding:0 18px 18px}
+</style></head><body>
+
+<div class="col"><p class="lab">A · Hero: two ways to listen</p><p class="cap">The play ring plays his songs. Under the line, one outlined button plays the 2014 playlist starting with him. Socials sit quietly under it; "From Austin" joins the genre.</p>
+<div class="ph"><div class="bar"><span>‹ ARCHIVE</span><b>2014</b></div>
+<div class="hero"><img src="../../img/b992204cbf04.jpg" alt=""><div class="sc"></div><span class="yr">2014</span><span class="ring"></span>
+<div class="hb"><div class="kk"><span class="c">Discovery</span><span class="g">Country &amp; Americana · Austin</span></div><div class="nm">Shakey<br>Graves</div>
+<p class="ln">He won Emerging Artist at the 2015 Americana Honors, and And the War Came was up for Album of the Year.</p>
+<div class="btns"><span class="pill"><svg viewBox="0 0 24 24"><path d="M8 6v12l10-6z" fill="currentColor"/></svg>Pickathon 2014 playlist</span></div>
+<div class="soc"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="story"><p class="k">Liner notes</p><p>…the story and its timeline…</p></div>
+<div class="band"><h3>Shakey's Pickathons</h3><div class="yrs">
+<span class="yb"><img src="../../img/c040e9e5f719.jpg" alt=""><b>2013</b></span><span class="yb on"><img src="../../img/7c0311340907.jpg" alt=""><b>2014</b><small>This page</small></span><span class="yb"><img src="../../img/33ffff7ea3a4.jpg" alt=""><b>2018</b></span><span class="yb"><img src="../../img/f25263bd9baf.jpg" alt=""><b>2026</b></span></div>
+<a class="lnk">Explore Pickathon 2014 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></a></div></div></div>
+
+<div class="col"><p class="lab">B · In the Their Pickathons band</p><p class="cap">The hero keeps only the play ring. After the story, the band holds everything about the year: the badges, then "Explore" and "Play the 2014 playlist" as two quiet links.</p>
+<div class="ph"><div class="bar"><span>‹ ARCHIVE</span><b>2014</b></div>
+<div class="hero"><img src="../../img/b992204cbf04.jpg" alt=""><div class="sc"></div><span class="yr">2014</span><span class="ring"></span>
+<div class="hb"><div class="kk"><span class="c">Discovery</span><span class="g">Country &amp; Americana · Austin</span></div><div class="nm">Shakey<br>Graves</div>
+<p class="ln">He won Emerging Artist at the 2015 Americana Honors, and And the War Came was up for Album of the Year.</p><div class="soc"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="story"><p class="k">Liner notes</p><p>…the story and its timeline…</p></div>
+<div class="band"><h3>Shakey's Pickathons</h3><div class="yrs">
+<span class="yb"><img src="../../img/c040e9e5f719.jpg" alt=""><b>2013</b></span><span class="yb on"><img src="../../img/7c0311340907.jpg" alt=""><b>2014</b><small>This page</small></span><span class="yb"><img src="../../img/33ffff7ea3a4.jpg" alt=""><b>2018</b></span><span class="yb"><img src="../../img/f25263bd9baf.jpg" alt=""><b>2026</b></span></div>
+<a class="lnk">Explore Pickathon 2014 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></a>
+<a class="lnk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Play the 2014 playlist, starting with Shakey</a></div></div></div>
+
+<div class="col"><p class="lab">C · Hero: a two-part listen bar</p><p class="cap">No ring on the photo. Two equal tiles under the line say exactly what each plays. Clearest, but the most "app-like" of the three.</p>
+<div class="ph"><div class="bar"><span>‹ ARCHIVE</span><b>2014</b></div>
+<div class="hero"><img src="../../img/b992204cbf04.jpg" alt=""><div class="sc"></div><span class="yr">2014</span>
+<div class="hb"><div class="kk"><span class="c">Discovery</span><span class="g">Country &amp; Americana · Austin</span></div><div class="nm">Shakey<br>Graves</div>
+<p class="ln">He won Emerging Artist at the 2015 Americana Honors, and And the War Came was up for Album of the Year.</p>
+<div class="duo"><span class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg><span>Shakey Graves<small>His Pickathon songs</small></span></span>
+<span class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg><span>Pickathon 2014<small>Starts with him</small></span></span></div>
+<div class="soc"><i></i><i></i><i></i><i></i></div></div></div>
+<div class="story"><p class="k">Liner notes</p><p>…the story and its timeline…</p></div>
+<div class="band"><h3>Shakey's Pickathons</h3><div class="yrs">
+<span class="yb"><img src="../../img/c040e9e5f719.jpg" alt=""><b>2013</b></span><span class="yb on"><img src="../../img/7c0311340907.jpg" alt=""><b>2014</b><small>This page</small></span><span class="yb"><img src="../../img/33ffff7ea3a4.jpg" alt=""><b>2018</b></span><span class="yb"><img src="../../img/f25263bd9baf.jpg" alt=""><b>2026</b></span></div>
+<a class="lnk">Explore Pickathon 2014 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></a></div></div></div>
+
+</body></html>

@@ -1,0 +1,125 @@
+/* pk-bk3 */
+
+.pk-nh {
+  margin: 40px 0 8px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: #12160F;
+}
+
+.pk-nh .pk-ev-h {
+  margin-top: 4px;
+}
+
+.pk-nh-stat {
+  margin: 6px 0 16px;
+  font-size: 16px;
+  color: #CFC9BC;
+}
+
+.pk-nh-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+  column-gap: 28px;
+}
+
+.pk-nh-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid rgba(242,237,227,.12);
+}
+
+.pk-nh-nm {
+  font-weight: 600;
+}
+
+.pk-nh-ys {
+  flex: none;
+  font-size: 13px;
+  color: #B9B3A6;
+}
+
+.pk-nh-more {
+  margin-top: 14px;
+}
+
+.pk-nh-day {
+  margin-top: 12px;
+}
+
+@media (min-width:1000px) {
+  .pk-nh {
+    padding: 32px 34px;
+  }
+}
+
+#root .pk-nh .pk-lnt {
+  margin: 4px 0 6px;
+}
+
+#root .pk-nh-cr {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 0 10px;
+  padding-bottom: 2px;
+}
+
+#root .pk-nh-a {
+  all: unset;
+  cursor: pointer;
+  font-weight: 600;
+  color: #F2EDE3;
+  text-decoration: underline;
+  text-decoration-color: rgba(242,207,98,.7);
+  text-underline-offset: 4px;
+}
+
+#root .pk-nh-a:hover {
+  color: #F2CF62;
+}
+
+#root .pk-nh-a:focus-visible {
+  outline: 2px solid #F2CF62;
+  outline-offset: 2px;
+}
+
+#root .pk-nh-dayw {
+  margin-top: 30px;
+}
+
+#root .pk-nh-dh {
+  font-size: clamp(20px,5vw,26px);
+}
+
+#root .pk-nh {
+  margin-top: 8px;
+}
+
+#root .pk-hd-desc0 {
+  margin: 18px 0 18px;
+  max-width: 760px;
+}
+
+/* Nov 13 Zale: year-page tour and Listen buttons share one size; the 2022 summer pieces are held back for now */
+
+/* Nov 13 Zale: no gold Watch pill on videos; the play ring is centered and transparent */
+
+/* Nov 13 Zale: no gold pills on any video; the play ring is the only video marker */
+
+/* Nov 13 Zale: the centered transparent play ring is the video marker */
+
+/* Nov 13 Zale: the year-page tour and Listen buttons are one size and width */
+
+/* Nov 13 Zale: stage line on the artist photo, bottom left */
+
+/* Nov 13 Zale: the year is already on the page, so the artist kicker shows the class and genre only */
+
+/* Nov 13 Zale: class on the left, genre on the right, so they do not wrap together */

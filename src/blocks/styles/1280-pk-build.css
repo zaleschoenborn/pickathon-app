@@ -1,0 +1,70 @@
+/* pk-build: Build with Pickathon form in the dark card family */
+
+#root #pk-build-form {
+  background: #1A2017 !important;
+  color: #F2EDE3 !important;
+  border: 1px solid #3A4331;
+  border-left: 4px solid #D6B54A;
+  border-radius: 16px !important;
+  max-width: none !important;
+}
+
+#root #pk-build-form [style*="color: #3A4035"] {
+  color: #B9B3A6 !important;
+}
+
+#root #pk-build-form [style*="border-top: 1px solid #C9C2B0"] {
+  border-top-color: #3A4331 !important;
+}
+
+#root #pk-build-form h2 {
+  color: #F2EDE3 !important;
+}
+
+#root #pk-build-form label,
+#root #pk-build-form legend {
+  color: #F2EDE3;
+}
+
+#root #pk-build-form input,
+#root #pk-build-form textarea {
+  background: #12160F !important;
+  color: #F2EDE3 !important;
+  border: 1px solid #8C947C !important;
+  border-radius: 6px !important;
+}
+
+#root #pk-build-form input:focus-visible,
+#root #pk-build-form textarea:focus-visible {
+  outline: 3px solid #F2CF62;
+  outline-offset: 1px;
+}
+
+#root #pk-build-form button[aria-pressed] {
+  background: rgba(18,22,15,.26) !important;
+  color: #F2EDE3 !important;
+  border: 1.5px solid rgba(242,237,227,.5) !important;
+  border-radius: 6px !important;
+}
+
+#root #pk-build-form button[aria-pressed] * {
+  color: inherit !important;
+}
+
+#root #pk-build-form div:has(> button[aria-pressed]),
+#root #pk-build-form div:has(> sc-for > button[aria-pressed]) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#root #pk-build-form button[aria-pressed="true"] {
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+  border-color: #D6B54A !important;
+}
+
+#root #pk-build-form [role=alert],
+#root #pk-build-form .pk-err {
+  color: #F2A08A !important;
+}

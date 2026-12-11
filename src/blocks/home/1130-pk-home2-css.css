@@ -1,0 +1,2864 @@
+/* pk-home2: Home round 2 and the Tickets button (Nov 11 2026). Source: tools/home_r2/home2.css, spliced into index.html by tools/home_r2/build.py.
+   Scoped to three islands the app's renderer leaves alone: #pkh2 (the Home page), #pk-tl2 (the phone and tablet ticket line) and #pk-tb2 (the desktop header pill).
+   Phone first. Tablet (600 to 1199) is phone-style in a held column. Desktop from 1200, the same switch the site uses for its own chrome.
+   Rules (build_notes.md): type in rem, nothing under 12px; pills 44px phone and tablet, 36px desktop; outline goes somewhere, cream is the loop,
+   gold is the one money or reminder action; printed things square with an ink keyline; photos square; 200ms color and opacity only; no scroll bars. */
+
+.pkh2,
+.pk-tb2w {
+  --ground: #2B2628;
+  --deep: #221E20;
+  --raise: #383133;
+  --line: #5A5254;
+  --line-strong: #8E8386;
+  --cream: #F2EDE3;
+  --cream-dim: #CFC9BC;
+  --mute: #A9A294;
+  --ink: #2B2628;
+  --ink-dim: #5B5154;
+  --paper: #F2EDE3;
+  --gold: #F2CF62;
+  --gold-deep: #D6B54A;
+  --plum: #86526B;
+  --display: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif;
+  --text: "Bricolage Grotesque",Inter,system-ui,sans-serif;
+  --t-min: .75rem;
+  --t-sm: .875rem;
+  --t-md: 1rem;
+  --t-lg: 1.125rem;
+  --d-card: 1.375rem;
+  --d-sec: 1.75rem;
+  --d-hero: 2.25rem;
+  --gutter: 16px;
+  --pill: 2.75rem;
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2,
+  .pk-tb2w {
+    --gutter: 40px;
+    --pill: 2.25rem;
+  }
+}
+
+/* ---------- the Tickets button, phone and tablet: a 44px line under the header ---------- */
+
+/* on Home it floats over the page, so screen 1 keeps its full height */
+
+/* Home: hidden while screen 1 (which has the price and the button) is in view */
+
+#root .pk-tl2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px var(--gutter);
+  background: var(--deep);
+  border: 0;
+  border-bottom: 2px dotted var(--line-strong);
+  color: var(--cream);
+  font: 600 .875rem/1.25 var(--text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+#root .pk-tl2 b {
+  font-weight: 750;
+}
+
+#root .pk-tl2 .pk-tl2-t {
+  min-width: 0;
+}
+
+#root .pk-tl2 .pk-tl2-d {
+  color: var(--cream-dim);
+}
+
+#root .pk-tl2 .pk-tl2-go {
+  margin-left: auto;
+  color: var(--gold);
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+#root .pk-tl2 svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+  flex: none;
+}
+
+/* ---------- the Tickets button, desktop: an outline pill at the right of the header ---------- */
+
+.pk-tb2w {
+  display: inline-flex;
+  flex: none;
+  margin-left: 8px;
+  transition: opacity .2s linear;
+}
+
+.pk-tb2w.is-tucked {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#root .pk-tb2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--cream);
+  font: 650 .9375rem/1 var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s linear,background-color .2s linear;
+}
+
+#root .pk-tb2:hover {
+  border-color: var(--cream);
+}
+
+/* ---------- Home ---------- */
+
+.pkh2 {
+  display: block;
+  width: 100%;
+  color: var(--cream);
+  font: 400 1rem/1.4 var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+  --scr: calc(100svh - 125px);
+  --tl: 44px;
+  background: var(--ground);
+}
+
+.pkh2 *,
+.pkh2 *::before,
+.pkh2 *::after {
+  box-sizing: border-box;
+}
+
+.pkh2 * {
+  scrollbar-width: none;
+}
+
+.pkh2 *::-webkit-scrollbar {
+  display: none;
+}
+
+.pkh2 h1,
+.pkh2 h2,
+.pkh2 h3,
+.pkh2 p,
+.pkh2 ul,
+.pkh2 ol,
+.pkh2 blockquote,
+.pkh2 figure {
+  margin: 0;
+  padding: 0;
+}
+
+.pkh2 ul,
+.pkh2 ol {
+  list-style: none;
+}
+
+.pkh2 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pkh2 button {
+  font: inherit;
+  color: inherit;
+}
+
+.pkh2 [hidden] {
+  display: none !important;
+}
+
+.pkh2 .h2-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px;
+}
+
+#pkh2#pkh2 p,
+#pkh2#pkh2 li {
+  max-width: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+/* display face: the site sets h1 and h2 with !important, so these do too */
+
+#pkh2#pkh2 .h2-d {
+  font-family: var(--display) !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+  line-height: 1.08 !important;
+  text-transform: uppercase !important;
+  text-wrap: balance;
+  color: inherit;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+/* pills: one family. outline = goes somewhere; cream = the loop; gold = the one money or reminder action; watch = small gold pill with the play glyph */
+
+#pkh2 .h2-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: var(--pill);
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--cream);
+  font: 650 .9375rem/1 var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s linear,color .2s linear,border-color .2s linear;
+}
+
+#pkh2 .h2-pill:hover {
+  border-color: var(--cream);
+}
+
+#pkh2 .h2-pill:active {
+  background: rgba(242,237,227,.14);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pkh2 *,
+  .pk-tb2w,
+  #root .pk-tb2 {
+    transition: none !important;
+  }
+}
+
+/* printed things */
+
+/* sections: one screen each. --scr is the visible screen under the header and above the tabs (set on load and resize). */
+
+.pkh2 .h2-s {
+  min-height: var(--scr);
+  display: flex;
+  flex-direction: column;
+  padding: 12px var(--gutter);
+  gap: 8px;
+  position: relative;
+}
+
+.pkh2 .h2-s + .h2-s {
+  border-top: 1px solid #1c191a;
+}
+
+.pkh2 .h2-s.h2-s6,
+.pkh2 .h2-s.h2-s3,
+.pkh2 .h2-s.h2-s4 {
+  padding-top: calc(var(--tl) + 12px);
+}
+
+/* Nov 15 review: one slim press line under the hero; the same quote is no longer repeated at the end of Home */
+
+/* Zale Nov 16: generous, readable card text. Phone 18px body, desktop 22px; names and emblems large and the same size in both sections */
+
+/* Home panel round 1 (Zale Nov 22): the lineup button read as disabled (gold tint over dark). Clear fill, gold outline, cream text */
+
+#root#root#root #pkh2 .pk-bkb.pk-cl-ex {
+  background: transparent !important;
+  color: #F2EDE3 !important;
+}
+
+/* Round 1: closing headline a notch larger, one quiet link (Plan your trip); the Photo tour link left Home (the tour pill stays on the neighborhood pages) */
+
+/* Round 2 (panel): closing text sat in a 14px black glow that read muddy; tighter shadow, cream date line, and a 44px tap height on the one link */
+
+#root#root#root #pkh2 .h2-s4q button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#root#root#root #pkh2 .h2-s4 .h2-pill,
+#root#root#root #pkh2 .h2-s4 .h2-pill *,
+#root#root#root #pkh2 .h2-s4q button,
+#root#root#root #pkh2 .h2-s4q button * {
+  text-shadow: none !important;
+}
+
+#root#root#root #pkh2 .h2-cc-bl,
+#root#root#root #pkh2 .h2-hct-g {
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+}
+
+#pkh2#pkh2 .h2-ccw .h2-cc-t>* {
+  text-wrap: pretty !important;
+  max-width: none;
+}
+
+/* lines use the full card width (no balanced, clumped lines) */
+
+/* the class is the headline of the kicker: a gold badge, the genre beside it */
+
+#pkh2 .h2-ccw .h2-cc-k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#pkh2 .h2-ccw .h2-cc-cls {
+  display: inline-block;
+  color: #D6B54A;
+  font: 800 13px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#pkh2 .h2-ccw .h2-cc-gen {
+  font: 800 13px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+#pkh2 .h2-ccw .h2-cc-k .h2-cc-y {
+  margin-left: auto;
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3 {
+    padding-bottom: 10px !important;
+  }
+}
+
+@media (max-width:820px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc .h2-cc-bl {
+    -webkit-line-clamp: 4 !important;
+    line-clamp: 4;
+  }
+}
+
+@media (min-width:821px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc .h2-cc-bl {
+    -webkit-line-clamp: 4 !important;
+    line-clamp: 4;
+  }
+}
+
+@media (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3 {
+    padding-bottom: 6px !important;
+  }
+}
+
+#root#root#root#root #pkh2 .h2-cc-cls,
+#root#root#root#root #pkh2 .h2-cc-gen,
+#root#root#root#root #pkh2 .h2-pill,
+#root#root#root#root #pkh2 .h2-oh-btn,
+#root#root#root#root #pkh2 .pk-bkb,
+#root#root#root#root #pkh2 .pk-cl-an,
+#root#root#root#root #pkh2 .h2-hct-gl,
+#root#root#root#root #pkh2 .h2-hct-gn,
+#root#root#root#root #pkh2 .h2-hct-gs,
+#root#root#root#root #pkh2 .h2-hct-pr,
+#root#root#root#root #pkh2 small,
+#root#root#root#root #pkh2 cite {
+  font-size: 14px !important;
+}
+
+@media (min-width:600px) {
+  #root#root#root#root #pkh2 .h2-cc-cls,
+  #root#root#root#root #pkh2 .h2-cc-gen,
+  #root#root#root#root #pkh2 .h2-pill,
+  #root#root#root#root #pkh2 .h2-oh-btn,
+  #root#root#root#root #pkh2 .pk-bkb,
+  #root#root#root#root #pkh2 .pk-cl-an,
+  #root#root#root#root #pkh2 .h2-hct-gl,
+  #root#root#root#root #pkh2 .h2-hct-gn,
+  #root#root#root#root #pkh2 .h2-hct-gs,
+  #root#root#root#root #pkh2 .h2-hct-pr,
+  #root#root#root#root #pkh2 small,
+  #root#root#root#root #pkh2 cite {
+    font-size: 15px !important;
+  }
+}
+
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2 .h2-cc-cls,
+  #root#root#root#root #pkh2 .h2-cc-gen,
+  #root#root#root#root #pkh2 .h2-pill,
+  #root#root#root#root #pkh2 .h2-oh-btn,
+  #root#root#root#root #pkh2 .pk-bkb,
+  #root#root#root#root #pkh2 .pk-cl-an,
+  #root#root#root#root #pkh2 .h2-hct-gl,
+  #root#root#root#root #pkh2 .h2-hct-gn,
+  #root#root#root#root #pkh2 .h2-hct-gs,
+  #root#root#root#root #pkh2 .h2-hct-pr,
+  #root#root#root#root #pkh2 small,
+  #root#root#root#root #pkh2 cite {
+    font-size: 16px !important;
+  }
+}
+
+/* sentences and sub lines (pk-krtk is shared with them): 16 phone, 17 tablet, 18 desktop; section subs 20/21/24 */
+
+#root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *) {
+  font-size: 16px !important;
+}
+
+#root#root #pkh2 .h2-xcmb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Dec 1 (design_studio-111 item 3): 44px tap height */
+
+#root#root #pkh2 .h2-xwh {
+  font-size: 14px;
+}
+
+/* Dec 1: label floor */
+
+@media (min-width:1200px) {
+  #root#root#root #pkh2 .h2-xb2 {
+    font-size: 20px !important;
+    line-height: 1.3;
+  }
+}
+
+/* Dec 1 (design panel r2 ruling): step 2 card lines 16 phone, 20 desktop; 27 would need 5 lines */
+
+@media (min-width:600px) {
+  #root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *) {
+    font-size: 17px !important;
+  }
+}
+
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2 .pk-krtk:not(.tk2-home *) {
+    font-size: 18px !important;
+  }
+}
+
+@media (min-width:1200px) {
+  #pkh2 .h2-ccw .h2-cc-cls,
+  #pkh2 .h2-ccw .h2-cc-gen {
+    font-size: 16px;
+  }
+}
+
+#root#root#root #pkh2 .h2-ccw .h2-cc-n {
+  font-size: 30px !important;
+  line-height: 1 !important;
+}
+
+#root#root#root #pkh2 .h2-ccw .h2-cc-k {
+  font-size: 13px !important;
+}
+
+@media (min-width:600px) {
+  #root#root#root #pkh2 .h2-ccw .h2-cc-n {
+    font-size: 40px !important;
+  }
+  #root#root#root #pkh2 .h2-cc-bl,
+  #root#root#root #pkh2 .h2-hct-g {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width:1200px) {
+  #root#root#root #pkh2 .h2-ccw .h2-cc-n {
+    font-size: 56px !important;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc-k {
+    font-size: 16px !important;
+    letter-spacing: .12em;
+  }
+  #root#root#root #pkh2 .h2-cc-bl,
+  #root#root#root #pkh2 .h2-hct-g {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+  #pkh2#pkh2 .h2-s5 .h2-cc-t,
+  #pkh2#pkh2 .h2-hc .h2-cc-t {
+    padding: 28px 32px 30px 32px;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-bl,
+  #pkh2#pkh2 .h2-ccw .h2-cc-c,
+  #pkh2#pkh2 .h2-ccw .h2-cc-n,
+  #pkh2#pkh2 .h2-ccw .h2-hct-nm,
+  #pkh2#pkh2 .h2-ccw .h2-hct-g {
+    max-width: calc(100% - 380px);
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-y {
+    font-size: 20px;
+  }
+}
+
+/* Zale Nov 15: on phone and tablet the year sits big in the card's top right corner, clear of the name and blurb; desktop keeps it in the kicker row */
+
+.pkh2 .h2-cc-yt {
+  display: none;
+}
+
+@media (max-width:1199px) {
+  #pkh2 .h2-s5 .h2-cc-y {
+    display: none;
+  }
+  #pkh2 .h2-s5 .h2-cc-yt {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    right: 14px;
+    font: 400 32px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
+    color: var(--cream);
+    text-shadow: 0 2px 10px rgba(0,0,0,.6);
+    pointer-events: none;
+  }
+}
+
+/* Zale Nov 15 (late): each Home section is title and one line on the left, one Another button top right; the way in sits on the card, lower right.
+   Discovery cards carry the act's short blurb again, now that the cards hold still. */
+
+.pkh2 .h2-cc-bl {
+  display: block;
+  font-size: .9375rem;
+  line-height: 1.35;
+  color: var(--cream);
+  max-width: 46em;
+}
+
+@media (max-width:1199px) {
+  #pkh2#pkh2 .h2-s5 .h2-cc-t,
+  #pkh2#pkh2 .h2-hc .h2-cc-t {
+    padding-bottom: 16px;
+  }
+  #pkh2 .h2-two>* {
+    flex: 1 1 0 !important;
+    min-width: 0;
+  }
+}
+
+/* Zale Nov 15: on phone and tablet the way in is the left button of the pair under the card */
+
+@media (min-width:1200px) {
+  #pkh2#pkh2 .h2-s5 .h2-cc-t,
+  #pkh2#pkh2 .h2-hc .h2-cc-t {
+    padding: 22px 26px 24px 26px;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-bl,
+  #pkh2#pkh2 .h2-ccw .h2-cc-c,
+  #pkh2#pkh2 .h2-ccw .h2-cc-n,
+  #pkh2#pkh2 .h2-ccw .h2-hct-nm,
+  #pkh2#pkh2 .h2-ccw .h2-hct-g {
+    max-width: calc(100% - 340px);
+  }
+  #pkh2#pkh2 .h2-s5>.h2-s5head>div:first-child,
+  #pkh2#pkh2 .h2-s3c>.h2-s5head>div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  #pkh2#pkh2 .h2-cc-nav {
+    flex: none;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-n {
+    font-size: 2.75rem !important;
+    line-height: 1 !important;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-k {
+    font-size: .9375rem;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-bl,
+  #pkh2#pkh2 .h2-ccw .h2-hct-g {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+}
+
+/* Zale Nov 15, final: one pattern for all three Home sections. One big card at a time, Another <thing> beside the gold See all / Explore all
+   (top right on desktop, under the card on phone and tablet), the same pair the poster uses. No peeks, no arrows, no swipe. */
+
+#pkh2#pkh2 .h2-ccw .h2-cc-r {
+  padding: 0 !important;
+  scroll-padding: 0 !important;
+  gap: 24px !important;
+  overflow-x: hidden !important;
+  touch-action: pan-y;
+}
+
+#pkh2#pkh2 .h2-ccw .h2-cc {
+  flex-basis: 100% !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+#pkh2#pkh2 .h2-arw {
+  display: none !important;
+}
+
+#pkh2#pkh2 .h2-ccw .h2-cc-r {
+  margin: 0 !important;
+}
+
+/* the card sits on the same margins as the heading and the buttons */
+
+@media (min-width:600px) {
+  #root#root#root #pkh2 .h2-two>* {
+    font: 800 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase;
+  }
+}
+
+#pkh2#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-hct-go,
+#pkh2#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-ring {
+  opacity: 1;
+}
+
+/* Zale Nov 18: Before they were big and the neighborhoods are swipe carousels again. The card in front is centered, a sliver of each neighbor shows so
+   people know to swipe. No Another button: See all N Discoveries / See all neighborhoods sits under the row (phone, tablet) or top right (desktop). In a
+   neighborhood card Explore > sits on the name row, right side. Replaces the Nov 15 "no peeks, no swipe" block above. (design/home-carousel) */
+
+@media (max-width:1199px) {
+  #root#root#root #pkh2 .h2-ccw .h2-cc-r {
+    overflow-x: auto !important;
+    touch-action: pan-x pan-y !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 10px !important;
+    margin: 0 calc(-1 * var(--gutter,16px)) !important;
+    padding: 0 28px !important;
+    scroll-padding: 0 28px !important;
+    scrollbar-width: none;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc {
+    flex: 0 0 100% !important;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid) {
+    opacity: .55 !important;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc {
+    transition: opacity .25s;
+  }
+  #root#root#root #pkh2 .h2-two .pk-cl-an,
+  #root#root#root #pkh2 .h2-cc-nav .h2-anb,
+  #root#root#root #pkh2 .h2-cc-nav .h2-ib {
+    display: none !important;
+  }
+}
+
+@media (min-width:1200px) {
+  /* Zale Nov 18, desktop: the same tall cards as the phone, the front one centered, neighbors peeking; arrows step one card; See all top right */
+  #root#root#root #pkh2 .h2-ccw {
+    position: relative;
+  }
+  #root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc-r {
+    overflow-x: auto !important;
+    touch-action: pan-x pan-y !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 20px !important;
+    margin: 0 calc(50% - 50vw) !important;
+    padding: 0 calc(50vw - 190px) !important;
+    scroll-padding: 0 calc(50vw - 190px) !important;
+    scrollbar-width: none;
+    width: auto !important;
+    max-width: none !important;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc {
+    flex: 0 0 380px !important;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transition: opacity .25s;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid) {
+    opacity: .5 !important;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc-bl,
+  #root#root#root #pkh2 .h2-ccw .h2-cc-c,
+  #root#root#root #pkh2 .h2-ccw .h2-cc-n,
+  #root#root#root #pkh2 .h2-ccw .h2-hct-nm,
+  #root#root#root #pkh2 .h2-ccw .h2-hct-g {
+    max-width: none !important;
+  }
+  #root#root#root #pkh2 .h2-ccw .h2-cc-t {
+    padding-right: 20px !important;
+  }
+  #root#root#root #pkh2 .h2-arw {
+    display: grid !important;
+    top: 50%;
+  }
+  #root#root#root #pkh2 .h2-s5 .h2-arl {
+    left: calc(50% - 250px);
+  }
+  #root#root#root #pkh2 .h2-s5 .h2-arr {
+    right: calc(50% - 250px);
+  }
+  #root#root#root #pkh2 .h2-arr svg {
+    transform: none;
+  }
+  #root#root#root #pkh2 .h2-arl svg {
+    transform: scaleX(-1);
+  }
+}
+
+#root#root#root #pkh2 .h2-xp-ic {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+@media (min-width:1200px) {
+  #root#root#root #pkh2 .h2-xp-ic {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.6;
+  }
+}
+
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2 .h2-ccw .h2-cc-n {
+    font-size: 36px !important;
+    line-height: 1.02 !important;
+  }
+  #root#root#root#root #pkh2 .h2-cc-nav .h2-s5top {
+    border-color: #D6B54A !important;
+    background: rgba(214,181,74,.18) !important;
+    color: #F2CF62 !important;
+  }
+}
+
+#pkh2 .h2-two {
+  flex: none;
+  margin: 0;
+}
+
+#root#root#root #pkh2 .h2-two .pk-cl-ex {
+  min-height: 50px !important;
+}
+
+@media (max-width:599px) {
+  #root#root#root #pkh2 .h2-two>* {
+    font-size: 12px !important;
+    letter-spacing: .04em !important;
+    padding: 0 8px !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+    text-align: center;
+  }
+}
+
+@media (max-width:1199px) {
+  #pkh2 .h2-s5 .h2-two,
+  #pkh2 .h2-s3c .h2-two {
+    order: 2;
+  }
+  #pkh2 .h2-s5 .h2-ccw {
+    order: 1;
+  }
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  #pkh2 .h2-two {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width:1200px) {
+  #pkh2 .h2-two {
+    display: none !important;
+  }
+  #pkh2 .h2-cc-nav {
+    display: flex !important;
+    gap: 10px;
+  }
+  #root#root#root #pkh2 .h2-cc-nav .h2-s5top.h2-anb {
+    border-color: rgba(242,237,227,.6) !important;
+    background: transparent !important;
+    color: var(--cream) !important;
+  }
+  #root#root #pkh2 .h2-cc-nav .h2-s5top.h2-anb:hover {
+    border-color: var(--cream) !important;
+  }
+}
+
+/* phone and tablet: Explore <name> sits under the name and title, never over them */
+
+#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-hct-go,
+#pkh2 .h2-ccw .h2-cc:not(.is-mid) .h2-ring {
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+/* Nov 15 (Zale): the card in front is as big as the screen allows; the neighbors sit slightly back (smaller, dimmer) and only peek */
+
+.pkh2 .h2-ccw .h2-cc {
+  transition: transform .35s ease,opacity .35s ease;
+  transform: scale(.9);
+  opacity: .45;
+}
+
+.pkh2 .h2-ccw .h2-cc.is-prev {
+  transform-origin: 100% 50%;
+}
+
+.pkh2 .h2-ccw .h2-cc.is-next {
+  transform-origin: 0 50%;
+}
+
+/* they shrink away from the card in front, so the peek stays visible */
+
+.pkh2 .h2-ccw .h2-cc.is-mid {
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pkh2 .h2-ccw .h2-cc {
+    transition: none;
+  }
+}
+
+@media (max-width:1199px) {
+  #pkh2#pkh2 .h2-ccw .h2-cc-r {
+    padding: 0 30px;
+    scroll-padding: 0 30px;
+    gap: 8px;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  #pkh2#pkh2 .h2-ccw .h2-cc-r {
+    padding: 0 52px;
+    scroll-padding: 0 52px;
+    gap: 10px;
+  }
+}
+
+@media (min-width:1200px) {
+  #pkh2#pkh2 .h2-s5>.h2-s5head,
+  #pkh2#pkh2 .h2-s3c>.h2-s5head {
+    width: 100% !important;
+    max-width: min(1160px,calc(100vw - 180px)) !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Nov 15: peek carousels. Desktop: one wide card in front, neighbors peeking, arrows on the card's edges. Phone and tablet swipe. */
+
+.pkh2 .h2-ccw {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+}
+
+.pkh2 .h2-ccw>.h2-cc-r {
+  flex: 1 1 auto;
+}
+
+.pkh2 .h2-arw {
+  display: none;
+}
+
+@media (min-width:1200px) {
+  #pkh2#pkh2 .h2-ccw {
+    width: 100% !important;
+    max-width: min(1160px,calc(100vw - 180px)) !important;
+    margin: 0 auto;
+  }
+  .pkh2 .h2-ccw .h2-cc-r {
+    padding: 0 6%;
+    scroll-padding: 0 6%;
+    gap: 14px;
+    margin: 0;
+  }
+  .pkh2 .h2-ccw .h2-cc {
+    flex-basis: 100%;
+  }
+  /* the row's side padding (18% each) is what the neighbors peek through */
+  .pkh2 .h2-cc:not(:hover) .h2-cc-ph img {
+    transition: filter .3s;
+  }
+  #root #pkh2 .h2-arw {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
+    padding: 0;
+    border: 2px solid rgba(242,237,227,.7);
+    border-radius: 50%;
+    background: rgba(20,16,18,.55);
+    color: var(--cream);
+    cursor: pointer;
+  }
+  #root #pkh2 .h2-arw:hover {
+    background: rgba(20,16,18,.8);
+    border-color: var(--cream);
+  }
+  #pkh2 .h2-arw svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+  #pkh2 .h2-arl {
+    left: -70px;
+  }
+  #pkh2 .h2-arl svg {
+    transform: scaleX(-1);
+  }
+  #pkh2 .h2-arr {
+    right: -70px;
+  }
+  #pkh2#pkh2 .h2-ccw .h2-cc-ph img.h2-cc-up {
+    object-position: 50% 24% !important;
+  }
+  /* the wide desktop frame keeps faces in: the tall crops carry the face in the upper third */
+}
+
+} /* the simpler Home (Zale Nov 15): the neighborhood section is one photo, one line, one button */ #pkh2.h2-simple .h2-s3 .h2-hmv {
+  flex: 1 1 0;
+  height: auto !important;
+  min-height: 180px;
+}
+
+/* phone and tablet: the desktop wrappers flatten, children follow the mockup's order */
+
+/* tablet: phone-style, content held to a readable column */
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-s {
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .pkh2 .h2-s>* {
+    width: 100%;
+    max-width: 640px;
+  }
+  .pkh2 .h2-s.h2-s6,
+  .pkh2 .h2-s.h2-s3,
+  .pkh2 .h2-s.h2-s4 {
+    padding-top: calc(var(--tl) + 24px);
+  }
+}
+
+/* desktop */
+
+@media (min-width:1200px) {
+  .pkh2 {
+    --tl: 0px;
+  }
+  .pkh2 .h2-s {
+    padding: 40px max(var(--gutter),calc((100vw - 1160px)/2));
+    display: grid;
+    gap: 0 64px;
+    align-items: center;
+  }
+}
+
+/* phone: a slightly wider neighborhood photo keeps screen 3 inside one screen with the test bar open */
+
+@media (max-width:599px) {
+  .pkh2 .h2-s3 {
+    gap: 6px;
+  }
+}
+
+/* phone and tablet (QA M2): the fit set by fitPh() in home2.js; the neighborhood photo takes the height left. */
+
+/* Round 3 E1-E3 (Nov 12): the Home blend. hero, Before they were big (.h2-s5), neighborhoods (.h2-s3), everyone who broke out (.h2-s6), tickets (.h2-s4).
+   Before they were big: one Discovery card at a time. Card anatomy (BRIEF card rules): the photo with the small gold pill (it plays), then the kicker row
+   (kind on the left, the year on the right), the name with no arrow, the fact. The words open the archive at that artist. */
+
+.pkh2 .h2-s.h2-s5 {
+  padding-top: calc(var(--tl) + 12px);
+}
+
+@media (max-width:599px) {
+  .pkh2 .h2-s.h2-s5 {
+    gap: 8px;
+  }
+}
+
+/* Gate 1 fix 4 (D2): 360-wide phones. The card photo is 16:9 and at most 180px (the fit can still shrink it), the fact is two lines,
+   and the two buttons sit side by side, equal width, 8px apart, so the whole screen clears the tab bar. */
+
+@media (max-width:1199px) {
+  .pkh2 .h2-s5head {
+    order: 0;
+  }
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-s5head {
+    width: 100%;
+    max-width: 640px;
+  }
+  .pkh2 .h2-s.h2-s5 {
+    padding-top: calc(var(--tl) + 24px);
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-s5 {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .pkh2 .h2-s5head {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    gap: 14px;
+  }
+}
+
+/* a tablet held sideways (1000-1199 wide, landscape) is short: the neighborhoods and Before they were big take the desktop's two columns, so each fits its screen */
+
+@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape) {
+  .pkh2 .h2-s.h2-s5 {
+    display: grid;
+    align-items: center;
+    gap: 0 40px;
+    padding: calc(var(--tl) + 16px) 32px 16px;
+  }
+  .pkh2 .h2-s.h2-s5>* {
+    max-width: none;
+  }
+  .pkh2 .h2-s5 {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .pkh2 .h2-s5head {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    gap: 12px;
+    width: auto;
+  }
+}
+
+/* ---------- Round 3.5 (Zale, Nov 11 23:30) ---------- */
+
+/* HERO: a slow, calm crossfade through data.homeHero (home2.js heroStep). Every frame sits under the same two local scrims, so the headline (top)
+   and the tour, caption and pause (bottom) read on any photo. Reduced motion: no fade and no rotation, the first frame stays. */
+
+/* the Tour: buttons.md's one rounded button (an oval), the old Home's "Photo tour" back on the hero */
+
+/* 4 PROOF: Everyone who broke out here. One screen at every size: heading, six photos, then the wall of names fills what is left and fades out. */
+
+.pkh2 .h2-s.h2-s6 {
+  display: flex;
+  flex-direction: column;
+  height: var(--scr);
+  min-height: 0;
+  gap: 10px;
+  overflow: hidden;
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-s.h2-s6 {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-s.h2-s6 {
+    display: flex;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    gap: 16px;
+  }
+}
+
+/* BUTTONS (design_specs/buttons.md, Zale Nov 8): 6px corners, one height, Bricolage 800 13px caps .08em. Primary = a gold tint with a gold border
+   (one per screen); secondary = cream outline. The gold "Watch from Pickathon YYYY" pill and the Tour oval keep their round shapes. */
+
+#root #pkh2 .h2-pill:not(.h2-watch) {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 6px;
+  border: 1.5px solid rgba(242,237,227,.6);
+  background: transparent;
+  color: var(--cream);
+  font: 800 .8125rem/1 var(--text);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+#root #pkh2 .h2-pill:not(.h2-watch):hover {
+  border-color: var(--cream);
+  background: rgba(242,237,227,.06);
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-s.h2-s6 {
+    align-items: stretch;
+  }
+}
+
+.pkh2 .h2-s.h2-s3 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* the panel's fit rule: short phones drop the intro line */
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-s.h2-s3 {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width:1200px),(min-width:1000px) and (orientation:landscape) {
+  .pkh2 .h2-s.h2-s3 {
+    display: grid;
+    grid-template-columns: minmax(0,5fr) minmax(0,2.3fr) minmax(0,3.3fr);
+    grid-template-rows: auto minmax(0,1fr) auto;
+    gap: 20px 24px;
+    align-items: stretch;
+    height: var(--scr);
+    padding-top: calc(var(--tl) + 28px);
+    padding-bottom: 28px;
+  }
+  .pkh2 .h2-s.h2-s3>* {
+    max-width: none;
+    width: auto;
+  }
+}
+
+@media (min-width:1000px) and (max-width:1199px) and (orientation:landscape) {
+  .pkh2 .h2-s.h2-s3 {
+    padding-left: 32px;
+    padding-right: 32px;
+    gap: 14px 18px;
+  }
+}
+
+/* small phones (under 380 wide): the hero photo gives up height first, and the dates never break mid-range */
+
+@media (max-width:599px) {
+  .pkh2 .h2-s.h2-s3 {
+    gap: 8px;
+  }
+}
+
+/* LISTEN (Round 3.5, Zale Nov 11 22:57): a labeled button ("♫ LISTEN"), not a bare note. buttons.md secondary style (6px corners, cream outline,
+   Bricolage 800 13px caps). Phone and tablet: in the header row left of Search (dates move left beside the logo to make room). Desktop: bottom right,
+   as before. It opens the Listen panel (pick a Pickathon year and playlist, then it opens in your Spotify, Apple Music or other app).
+   Still hidden on the map and neighborhood pages (the app's own rule). */
+
+@media (max-width:999px) {
+  html:root:root:root #root header button[aria-label="Pickathon home"] > span.pkp-mono {
+    margin: 0 !important;
+    text-align: left !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width:389px) {
+  html:root:root:root #root header button[aria-label="Pickathon home"] > img {
+    height: 38px !important;
+  }
+}
+
+/* it sits in the header now: it stays put while the page scrolls */
+
+/* real phones with the browser's bars showing (iPhone 14 Safari is 390x664): every screen still fits. The photos give up height first,
+   then the repeats go (the act screen's included-strip repeats the hero; the neighborhood group names repeat the photo's kind line). */
+
+/* short phones: the headline gets the photo; the place caption steps aside so nothing sits on the words */
+
+/* COOKIE BANNER on phones (funnel risk 1, Zale 23:15: it must not cover a button on first visit): a compact strip, and Home's screens shrink by its height
+   while it shows (home2.js vars), so it never sits on a button. */
+
+@media (max-width:599px) {
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    align-items: center !important;
+  }
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] p {
+    flex: 1 1 auto !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] p a {
+    padding: 6px 0 !important;
+    margin: -6px 0 !important;
+  }
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] > div {
+    flex-direction: row !important;
+    gap: 6px !important;
+  }
+  html:root:root #root [role=dialog][aria-label="Cookie choices"] button {
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Gate 1 fix 8 (D6): Home keeps its look but matches specs/buttons.md sizes: 50px phone/tablet, 56px desktop, 2px borders.
+   (The Tour oval and the header LISTEN keep their own sizes; LISTEN is a 44px compact float.) */
+
+#root #pkh2 .h2-pill:not(.h2-watch),
+#root #pkh2 .h2-pill.h2-big {
+  min-height: 50px;
+  border-width: 2px;
+}
+
+@media (min-width:1025px) {
+  #root #pkh2 .h2-pill:not(.h2-watch),
+  #root #pkh2 .h2-pill.h2-big {
+    min-height: 56px;
+  }
+}
+
+#root .pk-tl2.is-sale .pk-tl2-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  padding: 0 10px 0 12px;
+  border-radius: 6px;
+  background: #F2CF62;
+  color: #2B2628;
+}
+
+#root .pk-tl2.is-sale .pk-tl2-go svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+#root .pk-tb2.is-sale {
+  background: #F2CF62;
+  border-color: #F2CF62;
+  color: #2B2628;
+}
+
+#root .pk-tb2.is-sale:hover {
+  background: #D6B54A;
+  border-color: #D6B54A;
+}
+
+/* Gate 1 fix 16 (D14): phone/tablet hero, a top scrim so the headline reads over the bright frames (green lotus, the Windmill crowd-surf) */
+
+/* Gate 1 loop 2 C: at <=380 the two Before-they-were-big labels fit their boxes with room to spare (12px, .03em, 8px padding, one line) */
+
+/* ---------- Home 3 (Zale, Nov 12 07:39): restore and simplify ----------
+   1. The first screen is the build 5174 hero: the shuffled gallery full-bleed, the 5174 gradient, the headline over the photo, one line,
+      the sale line, one button, Photo tour top right. One idea, one button. Sizes are 5174's measured values. */
+
+.pkh2 .h2-s.h2-s0 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: var(--scr);
+  min-height: 420px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: #12160F;
+}
+
+.pkh2 .h2-oh-ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pkh2 .h2-oh-ph .h2-hf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .9s ease-in-out,transform 6.5s linear;
+  will-change: opacity,transform;
+}
+
+.pkh2 .h2-oh-ph .h2-hf.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pkh2 .h2-oh-g {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(rgba(18,22,15,.55) 0%,rgba(18,22,15,.1) 22%,rgba(18,22,15,.3) 42%,rgba(18,22,15,.56) 64%,rgba(24,21,22,.74) 86%,#2B2628 100%);
+}
+
+/* Zale Dec 7 22:30: the bottom was too faded and lost the photo; lighter and later, the headline keeps its contrast */
+
+.pkh2 .h2-oh-in {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 16px 24px;
+}
+
+#pkh2#pkh2 .h2-oh-h1 {
+  font-size: clamp(1.75rem,9.2vw,4rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.01em !important;
+  max-width: 880px !important;
+  color: #F2EDE3;
+  text-shadow: 0 2px 16px rgba(0,0,0,.55);
+}
+
+#pkh2#pkh2 .h2-oh-what {
+  margin-top: 14px;
+  max-width: 560px;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #E8E2D5;
+  text-shadow: 0 1px 10px rgba(0,0,0,.7);
+}
+
+.pkh2 .h2-oh-what b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#pkh2#pkh2 .h2-oh-sea {
+  margin-top: 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #E8E2D5;
+  text-shadow: 0 1px 10px rgba(0,0,0,.7);
+}
+
+/* the one button: Alert me = the gold primary (buttons.md kind 1); Get tickets on sale = solid strong gold */
+
+#root #pkh2 .h2-oh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  min-height: 50px;
+  margin-top: 14px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 2px solid #D6B54A;
+  background: rgba(214,181,74,.18);
+  color: #F2CF62;
+  font: 800 .8125rem/1.15 var(--text);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  transition: background-color .2s linear,border-color .2s linear;
+}
+
+#root #pkh2 .h2-oh-btn:hover {
+  background: rgba(214,181,74,.3);
+  border-color: #F2CF62;
+}
+
+#root #pkh2 .h2-oh-btn.is-sale {
+  background: #F2CF62;
+  border-color: #F2CF62;
+  color: #2B2628;
+}
+
+#root #pkh2 .h2-oh-btn.is-sale:hover {
+  background: #D6B54A;
+  border-color: #D6B54A;
+}
+
+@media (max-width:379px) {
+  #pkh2#pkh2 .h2-oh-h1 {
+    font-size: 1.875rem !important;
+  }
+  .pkh2 .h2-oh-in {
+    padding-bottom: 18px;
+  }
+  #pkh2#pkh2 .h2-oh-sea {
+    font-size: .9375rem;
+    letter-spacing: .03em;
+  }
+}
+
+@media (max-height:700px) and (max-width:599px) {
+  .pkh2 .h2-oh-in {
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+  #pkh2#pkh2 .h2-oh-sea {
+    margin-top: 10px;
+  }
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-oh-in {
+    padding: 56px 32px 40px;
+  }
+  #pkh2#pkh2 .h2-oh-h1 {
+    font-size: clamp(2.5rem,6.4vw,3.5rem) !important;
+  }
+  #pkh2#pkh2 .h2-oh-what {
+    font-size: 1.125rem;
+    max-width: 640px;
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-oh-in {
+    align-self: stretch;
+    padding: 72px 24px 56px;
+    margin: 0 max(80px,calc((100% - 1280px)/2));
+    max-width: 1280px;
+    width: auto;
+  }
+  #pkh2#pkh2 .h2-oh-h1 {
+    font-size: 4rem !important;
+    line-height: .86 !important;
+  }
+  #pkh2#pkh2 .h2-oh-what {
+    font-size: 1.1825rem;
+    max-width: none;
+  }
+  #pkh2#pkh2 .h2-oh-sea {
+    font-size: 1.1825rem;
+  }
+  #root #pkh2 .h2-oh-btn {
+    min-height: 56px;
+    width: auto;
+    min-width: 320px;
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pkh2 .h2-oh-ph .h2-hf {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* 3. Neighborhoods, simplified: one big photo (kind, name, gold title on it; the whole photo opens Places) beside the still farm map, the twenty emblems
+   as ONE swipe row grouped Stage, Gathering, Camping, and one button. One phone screen at 360x740, 390x844, 430x932. */
+
+@media (max-width:1199px) {
+  .pkh2 .h2-s.h2-s3 {
+    height: var(--scr);
+    min-height: 0;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-s.h2-s3 {
+    grid-template-columns: minmax(0,7fr) minmax(0,3fr) auto;
+    grid-template-rows: auto minmax(0,1fr) auto;
+  }
+}
+
+/* 2. Before they were big as a carousel again (Zale Nov 12 ~08:20; build 5174's shape): ranked cards, the photo full-bleed, the transparent
+   play ring centered when there is a clip (buttons.md #5, no gold pill), kind left and first year right, name, fact, the clip in the caption.
+   Phone and tablet swipe (one card and a peek); desktop has the two icon buttons. See all Discoveries is a secondary rectangle under it. */
+
+.pkh2 .h2-s.h2-s5 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pkh2 .h2-s5head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pkh2 .h2-cc-nav {
+  display: none;
+  gap: 8px;
+  flex: none;
+}
+
+#root #pkh2 .h2-ib {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid #6A6163;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+#root #pkh2 .h2-ib:hover {
+  border-color: var(--cream);
+}
+
+#pkh2 .h2-ib svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+#pkh2 .h2-ib[data-h2=cprev] svg {
+  transform: scaleX(-1);
+}
+
+.pkh2 .h2-cc-r {
+  flex: 1 1 0;
+  min-height: 300px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--gutter);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pkh2 .h2-cc-r::-webkit-scrollbar {
+  display: none;
+}
+
+.pkh2 .h2-cc-r::after {
+  content: "";
+  flex: 0 0 1px;
+}
+
+.pkh2 .h2-cc {
+  position: relative;
+  flex: 0 0 min(78%,330px);
+  height: auto;
+  align-self: stretch;
+  min-height: 300px;
+  scroll-snap-align: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1c191a;
+  isolation: isolate;
+}
+
+.pkh2 .h2-cc-ph {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 0;
+}
+
+.pkh2 .h2-cc-ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.pkh2 .h2-cc-ph img.h2-cc-up {
+  object-position: 50% 50% !important;
+}
+
+.pkh2 .h2-cc-ph::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0 0;
+  background: linear-gradient(rgba(20,16,18,0),rgba(20,16,18,.62) 34%,rgba(20,16,18,.94));
+  pointer-events: none;
+}
+
+.pkh2 .h2-ring {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.92);
+  background: rgba(18,22,15,.35);
+  transition: background-color .2s linear;
+}
+
+.pkh2 .h2-ring svg {
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+  margin-left: 3px;
+}
+
+.pkh2 .h2-cc-ph:hover .h2-ring {
+  background: rgba(18,22,15,.55);
+}
+
+.pkh2 .h2-cc-t {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 16px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pkh2 .h2-cc-k {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #9FCB8A;
+  line-height: 1.2;
+}
+
+.pkh2 .h2-cc-y {
+  color: var(--cream);
+  font-size: 1rem;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+
+#pkh2#pkh2 .h2-cc-n {
+  font-size: 1.75rem !important;
+  line-height: 1.02 !important;
+  color: var(--cream);
+}
+
+/* Zale, Nov 13: the subline stays on short phones (it carries the 'they were small' idea now that the cards have no blurb) */
+
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-cc-r {
+    max-width: none;
+  }
+  .pkh2 .h2-cc {
+    flex-basis: min(46%,380px);
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-s.h2-s5 {
+    height: var(--scr);
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .pkh2 .h2-s5head,
+  .pkh2 .h2-cc-r {
+    width: 100%;
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .pkh2 .h2-cc-nav {
+    display: flex;
+  }
+  .pkh2 .h2-cc-r {
+    padding: 0;
+    scroll-padding: 0;
+    gap: 16px;
+  }
+  .pkh2 .h2-cc {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+  #pkh2#pkh2 .h2-cc-n {
+    font-size: 2rem !important;
+  }
+  .pkh2 .h2-cc-t {
+    padding: 18px 20px 20px;
+  }
+  .pkh2 .h2-ring {
+    width: 72px;
+    height: 72px;
+  }
+  .pkh2 .h2-ring svg {
+    width: 28px;
+    height: 28px;
+  }
+  /* Zale Nov 15: on desktop See all sits top right, on the line where the heading ends, like the neighborhood buttons */
+  #pkh2 .h2-cc-nav {
+    align-items: center;
+    gap: 10px;
+  }
+  #root#root#root #pkh2 .h2-cc-nav .h2-s5top {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px !important;
+    padding: 0 1.5rem !important;
+    margin: 0 !important;
+    border: 2px solid #D6B54A !important;
+    border-radius: 6px !important;
+    background: rgba(214,181,74,.18) !important;
+    color: #F2CF62 !important;
+    font: 800 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase;
+  }
+  /* the gold of Explore <neighborhood> */
+  #root#root #pkh2 .h2-cc-nav .h2-s5top:hover {
+    background: rgba(214,181,74,.3) !important;
+  }
+  #pkh2#pkh2 .h2-cc-nav .h2-ib {
+    display: none !important;
+  }
+  /* Zale Nov 15: no arrows on desktop; See all is the one action */
+}
+
+.pkh2 .h2-s5top {
+  display: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pkh2 .h2-cc-r {
+    scroll-behavior: auto;
+  }
+}
+
+/* Nov 13 (Zale, picked): Listen is icon only in the header, a round 44px button like Search; the word stays in the label for screen readers */
+
+/* Zale Nov 19 00:17: press = its own rotating section after Summer camp; the closing section is one photo with everything on it */
+
+#root#root#root #pkh2 .h2-s7 {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  padding: 48px var(--gutter) 40px !important;
+  text-align: center;
+}
+
+/* Zale Nov 19 14:38: press is a short band, not a full screen; no dots */
+
+#root#root#root#root #pkh2 .h2-s7 {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 32px var(--gutter) 32px !important;
+}
+
+#root#root#root#root #pkh2 .h2-s7 .h2-pqd {
+  display: none !important;
+}
+
+#root#root#root#root #pkh2 .h2-s7 .h2-pq {
+  align-items: center;
+}
+
+#root#root#root #pkh2 .h2-pq {
+  display: grid;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+#root#root#root #pkh2 .h2-pqi {
+  grid-area: 1/1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.4s ease-in-out,visibility 0s linear 1.4s;
+}
+
+#root#root#root #pkh2 .h2-pqi.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.4s ease-in-out,visibility 0s;
+}
+
+#root#root#root #pkh2 .h2-pqi blockquote {
+  margin: 0;
+  font: 700 clamp(26px,7.2vw,46px)/1.16 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: -.01em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+
+#root#root#root #pkh2 .h2-pqi figcaption {
+  margin-top: 18px;
+  font: 800 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #D6B54A;
+}
+
+#root#root#root #pkh2 .h2-pqd {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 18px;
+}
+
+#root#root#root #pkh2 .h2-pqb {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+#root#root#root #pkh2 .h2-pqb i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(242,237,227,.35);
+}
+
+#root#root#root #pkh2 .h2-pqb.on i {
+  background: #D6B54A;
+}
+
+/* Home step 3 (Nov 28, Home + Tickets merge): the Tickets day picker lives in #tk2 inside Home; show only its first step */
+
+#root#root#root #pkh2 .tk2-home>*:not(#tk-entry) {
+  display: none !important;
+}
+
+#root#root#root #pkh2 .tk2-home {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+#root#root#root #pkh2 .tk2-home .tk-e3-hook,
+#root#root#root #pkh2 .tk2-home .tk-e3-know,
+#root#root#root #pkh2 .tk2-home .tk-e3-more,
+#root#root#root #pkh2 .tk2-home .tk-e-days>h1 {
+  display: none !important;
+}
+
+#root#root#root #pkh2 .tk2-home .tk-e3-in,
+#root#root#root #pkh2 .tk2-home .tk-e3-buy,
+#root#root#root #pkh2 .tk2-home #tk-entry {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: none;
+}
+
+#root#root#root #pkh2 .h2-s6 {
+  padding-top: 0;
+}
+
+#root#root#root#root #pkh2 .h2-s.h2-s6 {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  display: block !important;
+  content-visibility: visible !important;
+}
+
+/* Layout shift (Dec 10): step 3's day picker (.tk2-home) is an empty box until the Tickets code draws it, then grows to ~720-830px and shoves the
+   links under it and everything below. Reserve a little less than the smallest drawn height at each width; the reserve ends when the picker has content. */
+#root#root#root#root #pkh2 .tk2.tk2-home:empty {
+  min-height: 830px !important;
+}
+
+@media (min-width:1024px) {
+  #root#root#root#root #pkh2 .tk2.tk2-home:empty {
+    min-height: 720px !important;
+  }
+}
+
+/* review r1: the picker grows (Patron card); step 3 must grow with it */
+
+#root#root#root#root #pkh2 .h2-xcs .h2-xb2 {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+}
+
+@media (min-width:600px) {
+  #root#root#root#root #pkh2 .h2-xcs .h2-xb2 {
+    font-size: 17px !important;
+  }
+}
+
+/* review r1: card sentences at the text floor */
+
+@media (min-width:1100px) {
+  #root#root#root#root#root #pkh2 .h2-s.h2-s6 {
+    padding-top: 24px !important;
+  }
+}
+
+/* review r2: space between the big 3 and the date line on desktop */
+
+#root#root#root#root #pkh2 .tk2-home :is(.pk-krtk,.tk-g-that li,.tk-g-that span):not(.tk-g-thatk):not(.tk-g-thatn):not(button *):not(.tk-d) {
+  font-size: 16px !important;
+}
+
+@media (min-width:600px) {
+  #root#root#root#root #pkh2 .tk2-home :is(.pk-krtk,.tk-g-that li,.tk-g-that span):not(.tk-g-thatk):not(.tk-g-thatn):not(button *):not(.tk-d) {
+    font-size: 17px !important;
+  }
+}
+
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2 .tk2-home :is(.pk-krtk,.tk-g-that li,.tk-g-that span):not(.tk-g-thatk):not(.tk-g-thatn):not(button *):not(.tk-d) {
+    font-size: 18px !important;
+  }
+}
+
+/* review r3: sentences in the ticket block keep the text floor; the pass name and button labels keep their own sizes */
+
+#root#root#root#root #pkh2 .tk2.tk2-home {
+  min-height: 0 !important;
+  height: auto !important;
+  flex: none !important;
+  background: transparent;
+}
+
+#root#root#root #pkh2 .h2-s6l {
+  margin: 0 0 14px;
+  color: var(--cream);
+}
+
+/* Zale Nov 19 14:42: the closing photo fits one screen above the tab bar; the people show; the words sit higher and tighter */
+
+#root#root#root #pkh2 .h2-s4q {
+  display: flex;
+  gap: 24px;
+  margin: 14px 0 0;
+}
+
+#root#root#root #pkh2 .h2-s4q button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 16px/1 "Bricolage Grotesque",system-ui,sans-serif;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+#root#root#root #pkh2 .h2-s4q button:hover {
+  color: #F2CF62;
+}
+
+@media (max-width:820px) {
+  #root#root#root #pkh2 .h2-s4q {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #root#root#root #pkh2 .h2-s4q button {
+    white-space: nowrap;
+    font-size: 15px;
+    text-decoration: underline;
+    text-decoration-color: rgba(214,181,74,.65);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  #root#root#root #pkh2 .h2-s4q button span {
+    display: none;
+  }
+}
+
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2 .h2-s7 {
+    padding: 44px var(--gutter) 44px !important;
+  }
+}
+
+/* Zale Nov 19 10:18: peek cards are the buttons; arrows never sit on the center card. Desktop only: small arrows in the outer margins, shown on hover. */
+
+@media (hover:hover) and (min-width:1100px) {
+  #root#root#root#root #pkh2 .h2-arw {
+    width: 44px !important;
+    height: 44px !important;
+    margin-top: -22px !important;
+    opacity: 0;
+    transition: opacity .25s;
+    border-color: rgba(242,237,227,.5) !important;
+    background: rgba(20,16,18,.4) !important;
+  }
+  #root#root#root#root #pkh2 .h2-ccw:hover .h2-arw,
+  #root#root#root#root #pkh2 .h2-arw:focus-visible {
+    opacity: 1;
+  }
+  /* Zale Nov 19 10:26: arrows out on the barely-showing edge cards; every fully visible card is pickable */
+  #root#root#root#root #pkh2 .h2-s5 .h2-arl {
+    left: calc((100% - 100vw) / 2 + 28px) !important;
+  }
+  #root#root#root#root #pkh2 .h2-s5 .h2-arr {
+    right: calc((100% - 100vw) / 2 + 28px) !important;
+  }
+}
+
+/* the experience row: our standard 6px button, gold outline off, gold fill on */
+
+/* Zale Nov 22 15:24 (desktop): the band row stops at the page margins (same 1160 as the heading) and fades out at both edges; Summer camp slides one neighborhood at a time with the next and the previous showing faded at the sides */
+
+@media (min-width:1200px) {
+  #root#root#root#root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc-r {
+    width: 100% !important;
+    max-width: 1160px !important;
+    margin: 0 auto !important;
+    padding: 0 calc(50% - 190px) !important;
+    scroll-padding: 0 calc(50% - 190px) !important;
+    -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%);
+    mask-image: linear-gradient(90deg,transparent 0,#000 72px,#000 calc(100% - 72px),transparent 100%);
+  }
+  #root#root#root#root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-arl {
+    left: calc(50% - 580px + 6px) !important;
+  }
+  #root#root#root#root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-arr {
+    right: auto !important;
+    left: calc(50% + 580px - 50px) !important;
+  }
+}
+
+/* Zale Nov 23 15:49: left panel type steps up; the 'Found in N' link ends in a round arrow with no outline that fills on hover */
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
+    font-size: 20px !important;
+  }
+}
+
+@media (min-width:1200px) and (max-height:820px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
+    font-size: 17px !important;
+  }
+}
+
+/* Zale Nov 23 16:20: chips 23px; Build with us sits above the line under the description; the heading takes one line; the line moves to the chips */
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
+    font-size: 23px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb {
+    min-height: 49px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+}
+
+@media (min-width:1200px) and (max-height:820px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb span {
+    font-size: 20px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb {
+    min-height: 40px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+@media (min-width:1200px) and (max-height:740px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xb {
+    min-height: 36px !important;
+    height: 36px !important;
+  }
+}
+
+/* Nov 24: Summer camp card row (Tickets pattern) */
+
+#pkh2#pkh2 .h2-xcs {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: 28px !important;
+  padding-bottom: 36px !important;
+}
+
+#pkh2#pkh2 .h2-xcs>* {
+  box-sizing: border-box;
+}
+
+@media (min-width:1000px) {
+  #pkh2#pkh2 .h2-xcs>* {
+    width: 100%;
+    max-width: 1160px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+#pkh2#pkh2 .h2-xcs .h2-cc-nav,
+#pkh2#pkh2 .h2-xcs .h2-xfacts,
+#pkh2#pkh2 .h2-xcs .h2-btl {
+  display: none !important;
+}
+
+#pkh2#pkh2 .h2-xcs .h2-s5head {
+  display: block !important;
+  min-height: 0 !important;
+}
+
+/* Zale Nov 28: step 2 is set up like step 1: same page background behind the number band, and a lead line saying it is more than a music festival */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt-s3 {
+  background: transparent !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-btl {
+  display: block !important;
+  margin: 0 0 18px !important;
+}
+
+/* Zale Nov 28: steps 1 and 2 read the same way: the lead line sits right under the numbered heading as a second beat, then space, then the cards; the per-experience line is dropped (too busy) */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xcl {
+  display: none !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xchips {
+  display: none !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-btl {
+  margin-bottom: 28px !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm {
+  font-size: clamp(28px,7.6vw,40px) !important;
+  line-height: 1.02 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm>span {
+  flex: none !important;
+  width: auto !important;
+  text-align: left !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xt.h2-xtm svg {
+  width: .8em;
+  height: .8em;
+  flex: none;
+  color: #D6B54A;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xcc {
+  flex: 0 0 var(--mw) !important;
+  width: var(--mw) !important;
+  max-width: none !important;
+  height: var(--mh) !important;
+  min-height: 0 !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xcb2 {
+  height: 100% !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xb2 {
+  min-height: 5.4em !important;
+  display: block !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xchips {
+  margin-bottom: 16px !important;
+}
+
+@media (min-width:1000px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt-s5,
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt-s3 {
+    padding-bottom: 0 !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5,
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs {
+    padding-top: 22px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-s5head,
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-s5head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 0 40px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-btl,
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-btl {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xchips {
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+  }
+}
+
+#pkh2#pkh2 .h2-xchips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+#pkh2#pkh2 .h2-xchips .h2-xb {
+  flex: 0 0 auto;
+  width: auto;
+  height: 40px;
+  min-height: 40px !important;
+  padding: 0 7px !important;
+  gap: 5px !important;
+  font-size: 13.5px !important;
+}
+
+#pkh2#pkh2 .h2-xchips .h2-xb svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xchips .h2-xb span {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+
+@media (max-width:1199px) {
+  #pkh2#pkh2 .h2-xchips {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(-1*var(--gutter,16px));
+    padding-right: var(--gutter,16px);
+  }
+  #pkh2#pkh2 .h2-xchips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+#pkh2#pkh2 .h2-xcl {
+  margin: 12px 0 14px !important;
+  font: 700 clamp(17px,1.5vw,22px)/1.3 "Bricolage Grotesque",system-ui,sans-serif;
+  color: #F2EDE3;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+#pkh2#pkh2 .h2-xcw {
+  position: relative;
+  margin: 0;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+#pkh2#pkh2 .h2-xchips {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+#pkh2#pkh2 .h2-xcr {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 0 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+#pkh2#pkh2 .h2-xcr::-webkit-scrollbar {
+  display: none;
+}
+
+#pkh2#pkh2 .h2-xcc {
+  flex: 0 0 min(31.5%,460px);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+#pkh2#pkh2 .h2-xcb2 {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(340px,calc(100vh - 430px),560px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #17140f;
+  cursor: pointer;
+  text-align: left;
+  color: #F2EDE3;
+  font: inherit;
+}
+
+#pkh2#pkh2 .h2-xci2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#pkh2#pkh2 .h2-xsh {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(8,6,4,.55) 62%,rgba(8,6,4,.9) 82%,rgba(8,6,4,.94) 100%);
+}
+
+#pkh2#pkh2 .h2-xwh {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+}
+
+#pkh2#pkh2 .h2-xlo {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 26px;
+  display: block;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xt,
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xt * {
+  font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+}
+
+#pkh2#pkh2 .h2-pastw {
+  margin: 10px 0 0;
+  display: flex;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pastl {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #D6B54A !important;
+  font: 700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pastl {
+    font-size: 18px !important;
+  }
+}
+
+#pkh2#pkh2 .h2-xt>span:first-child {
+  min-width: 0;
+}
+
+@media (max-width:999px) {
+  #pkh2#pkh2#pkh2 .h2-xt,
+  #pkh2#pkh2#pkh2 .h2-xt.h2-xtl {
+    font-size: 20px;
+    line-height: 1.06;
+    height: 3.18em;
+  }
+}
+
+#pkh2#pkh2 .h2-xt {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: clamp(22px,1.9vw,30px);
+  line-height: 1.04;
+  height: 2.08em;
+  overflow: hidden;
+  margin: 0 0 10px;
+  text-wrap: balance;
+  color: #F2EDE3;
+  text-shadow: 0 1px 10px rgba(0,0,0,.6);
+}
+
+#pkh2#pkh2 .h2-xb2 {
+  display: block;
+  margin-top: 12px;
+  font: 500 clamp(15px,1.15vw,17px)/1.35 "Bricolage Grotesque",system-ui,sans-serif;
+  color: #F2EDE3;
+  text-wrap: pretty;
+  height: 5.4em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+#pkh2#pkh2 .h2-xca2 {
+  display: flex !important;
+  position: absolute;
+  top: 50%;
+  margin-top: -22px;
+}
+
+#pkh2#pkh2 .h2-xcpv {
+  left: -14px;
+}
+
+#pkh2#pkh2 .h2-xcnx {
+  right: -14px;
+}
+
+#pkh2#pkh2 .h2-xcd2 {
+  display: flex;
+  gap: 7px;
+  margin: 14px 0 4px;
+}
+
+#pkh2#pkh2 .h2-xcd2 i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(242,237,227,.3);
+  transition: width .2s;
+}
+
+#pkh2#pkh2 .h2-xcd2 i.on {
+  width: 26px;
+  background: #D6B54A;
+}
+
+#pkh2#pkh2 .h2-xcm {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+}
+
+#pkh2#pkh2 .h2-xcmb {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: #D6B54A;
+  font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width:374px) {
+  #pkh2#pkh2#pkh2 .h2-xb2 {
+    font-size: 14px;
+    height: 6.75em;
+    -webkit-line-clamp: 5;
+  }
+}
+
+@media (max-width:999px) {
+  #pkh2#pkh2 .h2-xcc {
+    flex-basis: 78%;
+  }
+  #pkh2#pkh2 .h2-xcb2 {
+    height: clamp(400px,calc(100svh - 440px),540px);
+  }
+  #pkh2#pkh2 .h2-xca2 {
+    display: none !important;
+  }
+}
+
+/* names line up: every Before blurb reserves four lines */
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-bl {
+    min-height: calc(4 * 1.28 * 27px);
+  }
+}
+
+/* Before they were big (desktop): same step up */
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-k .h2-cc-cls,
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-k .h2-cc-gen {
+    font-size: 19px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-k .h2-cc-y {
+    font-size: 24px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc-cl .h2-cc-bl {
+    font-size: 27px !important;
+    line-height: 1.28 !important;
+  }
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
+    display: none !important;
+  }
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
+  margin: 8px 0 0 !important;
+  font: 500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif !important;
+  color: #CFC9BC !important;
+  max-width: 34em;
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
+    font-size: 16px !important;
+  }
+}
+
+#pkh2 .h2-xb {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(214,181,74,.7);
+  border-radius: 6px;
+  background: rgba(21,17,15,.55);
+  color: var(--cream);
+  font: 700 15px/1 "Bricolage Grotesque",system-ui,sans-serif;
+  cursor: pointer;
+  transition: background .2s,border-color .2s;
+}
+
+#pkh2 .h2-xb svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: #F2CF62;
+}
+
+#pkh2 .h2-xb:hover {
+  border-color: #F2CF62;
+  background: rgba(214,181,74,.2);
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-ph,
+  #root#root#root#root#root#root#root#root #pkh2 .h2-s0 .h2-oh-g {
+    width: 100% !important;
+    max-width: none !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+}
+
+/* Home step 2 day line (design_home-88); Zale Dec 2 20:14: Music third (top three or four), so a stranger is oriented: art, food, music, then the rest of the day */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday {
+  margin: 10px 0 0 !important;
+  font: 500 16px/1.45 "Bricolage Grotesque",system-ui,sans-serif !important;
+  color: rgba(242,237,227,.86) !important;
+  max-width: 60ch;
+  padding-bottom: 12px;
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xday {
+    font-size: 18px !important;
+    margin-top: 12px !important;
+  }
+}
+
+/* Home tight review, Dec 1: the Early Bird bar runs the full width on tablets */
+
+@media (min-width:600px) and (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-ann {
+    max-width: none !important;
+    width: 100% !important;
+  }
+}
+
+/* Home tight review, Dec 1: short landscape phones: Before-they-were-big grows to fit its card row instead of spilling into section 2 */
+
+@media (orientation:landscape) and (max-height:500px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-ccw {
+    height: calc(100svh - 70px) !important;
+    min-height: 280px !important;
+    flex: none !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-cc-r,
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-cc {
+    min-height: 0 !important;
+    height: 100% !important;
+  }
+}
+
+@media (min-width:1200px) {
+  #pkh2 .h2-xb {
+    padding: 0 12px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  #pkh2 .h2-xb svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (min-width:1200px) {
+  /* Zale Nov 19 10:52: the peeking edge cards need a visible button: arrows always on (soft), brighter on hover; wider peeks */
+  #root#root#root#root #pkh2 .h2-s5 .h2-arw,
+  #root#root#root#root #pkh2 .h2-s3c .h2-arw {
+    opacity: .8 !important;
+    width: 44px;
+    height: 44px;
+    background: rgba(20,16,18,.62);
+    border: 2px solid rgba(242,237,227,.7);
+    transition: opacity .2s,background .2s;
+  }
+  #root#root#root#root #pkh2 .h2-s5 .h2-arw:hover,
+  #root#root#root#root #pkh2 .h2-s3c .h2-arw:hover {
+    opacity: 1 !important;
+    background: rgba(214,181,74,.35);
+    border-color: #F2CF62;
+  }
+}
+
+@media (hover:hover) and (min-width:1100px) {
+  #root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc:not(.is-mid) {
+    opacity: .85 !important;
+    transition: opacity .25s;
+  }
+  #root#root#root#root #pkh2 .h2-s5 .h2-ccw .h2-cc:not(.is-mid):hover {
+    opacity: 1 !important;
+  }
+  #root#root#root#root #pkh2 .h2-ccw .h2-cc:not(.is-mid),
+  #root#root#root#root #pkh2 .h2-ccw .h2-hc:not(.is-mid) {
+    cursor: pointer;
+  }
+}
+
+@media (hover:none),(max-width:1099px) {
+  #root#root#root#root #pkh2 .h2-arw {
+    display: none !important;
+  }
+}
+
+@media (min-width:1000px) and (max-width:1199px) {
+  #root#root#root #pkh2 .h2-xp-ic {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.6;
+  }
+}
+
+@media (min-width:1000px) and (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
+    display: none !important;
+  }
+}
+
+@media (min-width:1000px) and (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
+    font-size: 16px !important;
+  }
+}
+
+@media (min-width:1000px) and (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xfacts {
+    display: none !important;
+  }
+}
+
+} /* Silent preview on the centered card (Dec 7): the clip sits exactly over the photo; a small muted mark says it has sound on tap */ #pkh2 .h2-cc-ph {
+  position: relative;
+}
+
+#pkh2 .h2-cc-ph video.h2-cc-pv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+#pkh2 .h2-cc-live video.h2-cc-pv {
+  opacity: 1;
+}
+
+#pkh2 .h2-cc-ph video.h2-cc-pv ~ * {
+  z-index: 1;
+}
+
+#pkh2 .h2-cc-mute {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(20,17,18,.55);
+  color: #F2EDE3;
+}
+
+/* Band name is the biggest type on the card (Dec 7, same rule as Watch) */
+
+#root#root#root #pkh2 .h2-s5 .h2-cc-n {
+  font-size: 36px !important;
+  line-height: 1 !important;
+}
+
+@media (min-width:1000px) {
+  #root#root#root #pkh2 .h2-s5 .h2-cc-n {
+    font-size: 40px !important;
+  }
+}
+
+/* the 2027 flying bat, upper right of the hero photo (Zale, Dec 8 19:08) */
+
+.pkh2 .h2-oh-bat {
+  position: absolute;
+  z-index: 2;
+  top: 84px;
+  right: 14px;
+  width: clamp(96px,30vw,132px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 14px rgba(0,0,0,.5));
+}
+
+@media (min-width:600px) {
+  .pkh2 .h2-oh-bat {
+    top: 96px;
+    right: 40px;
+    width: clamp(130px,16vw,210px);
+  }
+}
+
+@media (min-width:1200px) {
+  .pkh2 .h2-oh-bat {
+    top: 120px;
+    right: max(80px,calc((100% - 1280px)/2 + 24px));
+  }
+}
+
+/* the hero photo runs on behind the cookie strip (first visit) so the next section stays off screen; the strip may cover the Tickets button until it is answered (Zale, Dec 8 19:15) */
+
+.pkh2 .h2-s.h2-s0 {
+  height: calc(var(--scr) + var(--ckh,0px));
+  padding-bottom: calc(var(--ckh,0px) * .6);
+}

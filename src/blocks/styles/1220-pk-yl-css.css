@@ -1,0 +1,30 @@
+/* pk-yl-css */
+
+html:root:root:root:root:root body .pk-bnd .pk-yl {
+  position: absolute !important;
+  top: 10px !important;
+  right: 16px !important;
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: contain !important;
+  z-index: 6 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}
+
+html:root:root:root:root:root body .pk-yreel-y[data-yl="1"] {
+  top: 74px !important;
+}
+
+html:root:root:root:root:root body .pk-yreel .pk-yl,
+html:root:root:root:root:root body .pk-yl.pk-yl-r {
+  position: absolute !important;
+  top: 10px !important;
+  right: 16px !important;
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: contain !important;
+  z-index: 6 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}

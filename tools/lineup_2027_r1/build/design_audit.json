@@ -1,0 +1,445 @@
+{
+ "y2013@phone": {
+  "text": [
+   {
+    "at": "div.yrbar > button.yrchip.ywopen > span.yc-k",
+    "fs": 12,
+    "floor": 14,
+    "poster": false,
+    "t": "Lineup"
+   }
+  ],
+  "tap": [
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i.on",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 33,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 108,
+    "h": 41,
+    "poster": true,
+    "t": "FEIST"
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 192,
+    "h": 43,
+    "poster": true,
+    "t": "ANDREW BIRD"
+   }
+  ],
+  "contrast": [
+   {
+    "at": "div.po-ctl > span.po-track > i.po-knob > b.po-yr",
+    "cr": 1,
+    "t": "2013",
+    "poster": true
+   }
+  ],
+  "scroll": [],
+  "round": [],
+  "overflow": false
+ },
+ "y2013@tablet": {
+  "text": [
+   {
+    "at": "div.yrbar > button.yrchip.ywopen > span.yc-k",
+    "fs": 12,
+    "floor": 15,
+    "poster": false,
+    "t": "Lineup"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 15,
+    "poster": false,
+    "t": "Their story \u2192"
+   }
+  ],
+  "tap": [
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i.on",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 42,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 108,
+    "h": 41,
+    "poster": true,
+    "t": "FEIST"
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 192,
+    "h": 43,
+    "poster": true,
+    "t": "ANDREW BIRD"
+   }
+  ],
+  "contrast": [
+   {
+    "at": "div.po-ctl > span.po-track > i.po-knob > b.po-yr",
+    "cr": 1,
+    "t": "2013",
+    "poster": true
+   }
+  ],
+  "scroll": [],
+  "round": [],
+  "overflow": false
+ },
+ "y2013@desktop": {
+  "text": [
+   {
+    "at": "div.yrbar > button.yrchip.ywopen > span.yc-k",
+    "fs": 12,
+    "floor": 16,
+    "poster": false,
+    "t": "Lineup"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   },
+   {
+    "at": "div.grid2 > a.card.tt > span.cbody > span.cstory",
+    "fs": 14,
+    "floor": 16,
+    "poster": false,
+    "t": "Their story \u2192"
+   }
+  ],
+  "tap": [
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i.on",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.yrtop.framed > section.hero.hyr > div.segs > i",
+    "w": 31,
+    "h": 45,
+    "poster": false,
+    "t": ""
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 276,
+    "h": 41,
+    "poster": true,
+    "t": "ANDREW BIRD"
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 336,
+    "h": 43,
+    "poster": true,
+    "t": "THE DEVIL MAKES THREE"
+   },
+   {
+    "at": "div.po-in > div.po-names.then > div.pcloud > span.pn",
+    "w": 307,
+    "h": 43,
+    "poster": true,
+    "t": "THE FELICE BROTHERS"
+   }
+  ],
+  "contrast": [
+   {
+    "at": "div.po-ctl > span.po-track > i.po-knob > b.po-yr",
+    "cr": 1,
+    "t": "2013",
+    "poster": true
+   }
+  ],
+  "scroll": [],
+  "round": [],
+  "overflow": false
+ }
+}

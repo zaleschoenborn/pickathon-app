@@ -1,0 +1,236 @@
+/* Zale Nov 21: Summer camp opens on Music; a small gold label names the places above the strip */
+
+/* Zale Nov 21: desktop Summer camp title left and Explore the map right, like the other Home sections */
+
+/* Zale Nov 21 (evening): Home answers 'Why Pickathon?' as numbered reasons. Each reason is a beat: big gold number (body font, so the 1 reads), big title, one plain line, room above. Photos and cards keep their size; the sections grow instead. */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1160px !important;
+  margin: 0 auto !important;
+  padding: 56px 0 20px !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  column-gap: 14px !important;
+  align-items: start !important;
+  text-align: left !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
+  grid-column: 1/3 !important;
+  margin: 0 0 16px !important;
+  font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: #D6B54A !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
+  margin: 0 !important;
+  font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 64px !important;
+  line-height: .78 !important;
+  color: #D6B54A !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
+  margin: 0 !important;
+  font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 36px !important;
+  line-height: 1.04 !important;
+  letter-spacing: .01em !important;
+  text-transform: uppercase !important;
+  color: #F2EDE3 !important;
+  text-wrap: balance;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btl {
+  margin: 0 !important;
+  font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  color: #F2EDE3 !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-s5head {
+  padding-top: 12px !important;
+  padding-bottom: 4px !important;
+}
+
+@media (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5head-x .h2-cc-nav {
+    display: none !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5head-x {
+    display: flex !important;
+  }
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt {
+    padding: 112px 0 36px !important;
+    column-gap: 26px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
+    font-size: 132px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
+    font-size: 72px !important;
+    max-width: 15ch !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
+    font-size: 15px !important;
+    margin-bottom: 22px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btl {
+    font-size: 24px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-s5head {
+    padding-top: 14px !important;
+  }
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  max-width: none !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt-s3 {
+  background: #1d1b19 !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt + section.h2-s {
+  border-top: 0 !important;
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt {
+    padding-left: calc((100% - 1160px)/2) !important;
+    padding-right: calc((100% - 1160px)/2) !important;
+  }
+}
+
+@media (min-width:600px) and (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+}
+
+/* Zale Nov 21 (night): 'Why Pickathon?' is the question the page answers, so it gets presence; on phones the number sits above the title so the title keeps its size and fits two lines */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
+  font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 26px !important;
+  letter-spacing: .02em !important;
+  color: #D6B54A !important;
+  margin: 0 0 22px !important;
+  text-transform: uppercase !important;
+}
+
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
+    font-size: 40px !important;
+    margin-bottom: 34px !important;
+  }
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
+  grid-column: 1/-1 !important;
+}
+
+@media (max-width:599px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt {
+    column-gap: 12px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
+    font-size: 58px !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
+    font-size: min(31px,calc((100vw - 32px) * .085)) !important;
+  }
+}
+
+/* Zale Nov 21: the selected place gets a thin 2027 gold ring (Travis's 2027 gold); unselected stay plain outlines */
+
+/* Zale Nov 21: desktop panel map sits below the icons, never behind them, so every place reads */
+
+/* Zale Nov 21 23:29: a new press quote is easy to notice: the old one fades out first (never overlapping), then the new one fades in and rises a little */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pqi {
+  transform: translateY(6px);
+  transition: opacity .22s cubic-bezier(.4,0,1,1),transform 0s linear .22s,visibility 0s linear .22s !important;
+}
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pqi.is-on {
+  transform: none;
+  transition: opacity .34s cubic-bezier(0,0,.2,1) .2s,transform .42s cubic-bezier(0,0,.2,1) .2s,visibility 0s linear .2s !important;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-pqi {
+    transform: none !important;
+  }
+}
+
+/* Zale Nov 22 00:04: desktop Summer camp left column = label + the twelve experiences (like the Places map) + the line + map link; top row hidden; no place icons or map */
+
+/* smaller desktops: same column, tighter */
+
+/* Zale Nov 22 00:14: the column title is a real title (Pickathon type), not a small label */
+
+/* Zale Nov 22 00:22 audit: one gold for text (#D6B54A, as the big numbers and captions), and the desktop text floor (16 px for buttons and links) */
+
+/* Zale Nov 22 00:31: phone and tablet, no place label or icon row (the photo moves up; swipe moves between places); a gold link under the photo opens the map */
+
+/* Nov 22: small phones, the band row keeps its full height so the cards never run into the lineup button (the section grows instead of squeezing the row) */
+
+@media (max-width:599px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 {
+    height: auto !important;
+    max-height: none !important;
+  }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-ccw {
+    flex: 0 0 auto !important;
+    height: calc(100svh - 234px) !important;
+    min-height: 300px !important;
+    max-height: 640px;
+  }
+}
+
+/* Zale Nov 22 06:14: a band card's line never runs past three lines, so the photo, name and year stay clear */
+
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-cc .h2-cc-bl {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3 !important;
+  line-clamp: 3;
+  overflow: hidden !important;
+}
+
+/* Zale Nov 21: small gold labels above the Home section titles tell the story from one section to the next (What to expect, More than music) */
+
+/* Zale Nov 21: more room between Home sections on phone and tablet, and a slightly darker band behind Summer camp so each section reads as its own chapter */
+
+@media (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 section.h2-s:not(.h2-s0) {
+    padding-top: 32px !important;
+    padding-bottom: 24px !important;
+  }
+}
+
+/* Zale Nov 21: phone Summer camp title on one line (written exception to the 26-36px phone title size) and tighter gaps, so the photo gets more of the screen */
+
+/* Zale Nov 21: desktop button row lines up with the panel and photo edges */
+
+/* Zale Nov 21: desktop Summer camp = one full image; the left panel picks the place (no side cards, no arrows) */

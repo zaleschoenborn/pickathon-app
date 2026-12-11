@@ -1,0 +1,1739 @@
+
+:host{--ground:#2B2628;--deep:#221E20;--raise:#383133;--line:#5A5254;--line2:#6A6163;--cream:#F2EDE3;--dim:#CFC9BC;--mute:#A9A294;--gold:#F2CF62;--golddeep:#D6B54A;--plum:#86526B;
+--disc:#A9D38C;--leg:#F2CF62;--deepc:#7FD3EA;--display:'Pickathon 2014',sans-serif;--text:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box}
+
+:host{display:block;background:var(--ground);color:var(--cream);font-family:var(--text);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block}
+h1,h2,h3,p{margin:0}
+.phone{--lxpad:0;overflow-x:clip;max-width:480px;margin:0 auto;background:var(--ground);min-height:100vh;padding-bottom:74px;position:relative}
+.screen{display:block}
+.screen[hidden]{display:none}
+
+/* header */
+.hd{display:flex;align-items:center;gap:10px;height:62px;padding:0 10px 0 12px;background:#453E40;border-bottom:3px solid #5E5557}
+.hd-logo{height:30px;width:auto}
+.hd-rule{width:1px;height:28px;background:#6A6163}
+.hd-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.hd-t b{font-size:max(15px,var(--lab));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-t i{font-style:normal;font-size:13px;color:var(--dim);font-weight:500}
+.hd-sp{flex:1}
+.hd-ic{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.hd-ic svg{width:24px;height:24px}
+.hd-listen{width:44px;height:44px;border-radius:50%;background:#221E20;border:1.5px solid #7a7072;color:var(--gold);display:grid;place-items:center;flex:none}
+.hd-listen svg{width:22px;height:22px}
+.yrchip{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:2px solid var(--line2);border-radius:4px;font-family:var(--display);font-size:20px;letter-spacing:.04em;color:var(--cream)}
+.yrchip .yc-l{font-family:var(--text);font-size:var(--lab);font-weight:700;letter-spacing:0;color:var(--dim);padding-right:8px;border-right:1px solid var(--line2);margin-right:2px}
+.sale{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 16px;background:var(--deep);border-bottom:2px dotted #6b6163;font-size:max(15px,var(--lab))}
+.sale-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--gold);color:#221E20;border-radius:4px;font-weight:700;font-size:var(--lab)}
+
+/* type */
+.kick{font-size:var(--lab);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.14;letter-spacing:.035em;text-transform:uppercase;color:var(--cream);margin-top:8px;text-wrap:balance}
+.sub{font-size:19px;line-height:1.35;color:var(--dim);margin-top:6px}
+.body{font-size:17px;line-height:1.5;color:var(--cream)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 20px;border-radius:6px;font-size:var(--lab);font-weight:800;letter-spacing:.11em;text-transform:uppercase;text-align:center}
+.btn.gold{background:var(--gold);color:#221E20}
+.btn.line{border:2px solid var(--cream);color:var(--cream)}
+.btn.wide{width:100%}
+.btn.sq{width:50px;padding:0;flex:none}
+.btn svg{width:18px;height:18px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line2);border-radius:4px;font-size:var(--lab);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.chip i{font-style:normal;color:var(--mute);font-weight:600}
+.chip.on{background:var(--cream);border-color:var(--cream);color:#221E20}
+.chip.on i{color:#5B5154}
+
+/* play ring */
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(20,16,17,.42);border:2px solid #fff;display:grid;place-items:center;pointer-events:none}
+.ring.lg{width:72px;height:72px;top:42%}
+.ring.lg svg{width:34px;height:34px;margin-left:3px}
+.ring.sm{width:46px;height:46px;top:40%}
+.ring.sm svg{width:22px;height:22px;margin-left:2px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#111}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,.25) 0,rgba(20,16,17,0) 22%,rgba(20,16,17,0) 36%,rgba(28,23,25,.82) 68%,#2B2628 100%)}
+.hero-tx{position:absolute;left:0;right:0;bottom:0;padding:0 18px 22px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.02;letter-spacing:.035em;text-transform:uppercase;margin-top:8px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero h1.act{font-size:52px;margin-top:4px}
+.hero-sub{font-size:18px;line-height:1.38;margin-top:10px;color:var(--cream);max-width:34ch;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .btn{margin-top:18px}
+.h27{height:590px}
+.hyr{height:600px}
+.hact{height:540px}
+.hero-meta{font-size:17px;font-weight:600;margin-top:8px}
+.krow{display:flex;align-items:baseline;gap:10px;font-size:var(--lab);font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.k-disc{color:var(--disc)}.k-leg{color:var(--leg)}.k-deep{color:var(--deepc)}.k-none{color:var(--dim)}
+.krow .g{color:var(--cream);opacity:.92}
+.krow .k:not(:empty)+.g::before{content:"\00b7";margin-right:10px;opacity:.7}
+.segs{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.34)}
+.segs i.on{background:#fff}
+.hyr-y{position:absolute;top:26px;right:16px;font-family:var(--display);font-size:30px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.starb{position:absolute;top:16px;left:14px;width:44px;height:44px;border-radius:50%;background:rgba(20,16,17,.5);border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center}
+.starb svg{width:22px;height:22px}
+.dots{display:flex;gap:7px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#fff}
+
+/* story */
+.story{padding:30px 18px 34px}
+.story h2{font-size:24px;line-height:1.2}
+.story .body{margin-top:14px;color:var(--dim)}
+.story .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.story .chip{margin-top:16px}
+
+/* poster: the one year-branded block */
+.po-head{padding:6px 18px 20px}
+.poster{background:var(--paper);color:var(--ink);position:relative}
+.stripe{display:flex;height:10px}
+.stripe i{flex:1}
+.po-in{padding:26px 14px 30px;text-align:center}
+.po-badge{width:172px;height:auto;margin:0 auto}
+.po-dates{display:inline-block;margin-top:14px;padding:7px 14px;background:var(--band);color:var(--paper);font-size:13px;font-weight:800;letter-spacing:.14em}
+.po-ctl{display:flex;align-items:center;gap:12px;margin:24px auto 0;max-width:330px}
+.po-b{min-width:86px;height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:4px;font-size:var(--lab);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.po-b.on{background:var(--ink);color:var(--paper)}
+.po-track{flex:1;height:2px;background:var(--ink);position:relative;opacity:.9}
+.po-track i{position:absolute;top:-6px;left:-1px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:left .5s ease}
+.poster.is-now .po-track i{left:calc(100% - 13px)}
+.po-cap{margin-top:14px;font-size:16px;font-weight:600;color:var(--ink2)}
+.po-names{margin-top:18px;font-family:var(--display);text-transform:uppercase;letter-spacing:.045em}
+.pl{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:0;line-height:1.08}
+.pl .dot{font-family:var(--text);font-size:.6em;padding:0 .5em;opacity:.55;transform:translateY(-.15em)}
+.pl.l1{font-size:35px;color:var(--ink);margin-top:6px}
+.pl.l2{font-size:28px;color:var(--ink);margin-top:8px}
+.pl.l3{font-size:19px;color:var(--ink2);margin-top:11px}
+.pl.l4{font-size:14.5px;color:var(--ink);margin-top:10px;letter-spacing:.06em}
+.pl.l2+.pl.l3{margin-top:16px}
+.pl.l3+.pl.l4{margin-top:15px}
+.po-more{font-family:var(--text);font-size:var(--lab);font-weight:700;letter-spacing:.12em;margin-top:16px;color:var(--ink2)}
+.po-tap{margin-top:8px;font-size:var(--lab);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);opacity:.85}
+.po-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:0 16px;background:var(--band);color:var(--paper);font-size:var(--lab);font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:4px}
+.po-foot{padding:16px 18px 8px}
+
+/* shelves */
+.shelf{padding:34px 0 0}
+.sh-h,.shelf>.sub{padding:0 18px}
+.swipe{scroll-padding-left:18px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 18px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swipe::-webkit-scrollbar{display:none}
+.card{position:relative;flex:none;width:236px;height:306px;border-radius:10px;overflow:hidden;background:#1a1617;scroll-snap-align:start;display:block}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,.3) 0,rgba(20,16,17,0) 26%,rgba(20,16,17,0) 48%,rgba(20,16,17,.88) 100%)}
+.cyr{position:absolute;top:10px;right:12px;z-index:2;font-family:var(--display);font-size:22px;letter-spacing:.04em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cbody{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:block}
+.cbody .krow{font-size:var(--lab);justify-content:space-between;letter-spacing:.09em;white-space:nowrap}
+.cbody .krow .g::before{display:none}
+.cname{display:block;margin-top:5px;font-family:var(--display);font-size:20px;line-height:1.12;letter-spacing:.04em;text-transform:uppercase;color:var(--cream);text-wrap:balance}
+.card .ring{z-index:2}
+.seeall{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:16px;width:170px;background:var(--raise);border:2px solid var(--line2)}
+.seeall::after{display:none}
+.sa-n{font-family:var(--display);font-size:40px;letter-spacing:.03em;color:var(--gold)}
+.sa-t{display:flex;align-items:center;gap:8px;font-size:var(--lab);font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+.endcap{padding:30px 18px 44px}
+
+/* top ten + everyone */
+.topten{padding:40px 14px 0}
+.topten .kick,.topten h2,.topten .sub{padding:0 4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.card.tt{width:auto;height:auto;aspect-ratio:4/5}
+.card.tt .cname{font-size:16.5px;letter-spacing:.03em}
+.card.tt .cyr{display:none}
+.card.tt .cbody{left:10px;right:10px;bottom:10px}
+.card.tt .cbody .krow{font-size:var(--lab);letter-spacing:.1em}
+.card.tt .ring.sm{top:38%}
+.rest{padding:44px 14px 0}
+.rest h2{padding:0 4px}
+.filt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px -14px 0;padding:0 18px}
+.filt::-webkit-scrollbar{display:none}
+.filt.f2{margin-top:8px}
+.minis{row-gap:20px;margin-bottom:24px}
+.mini{display:block}
+.mini img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#1a1617}
+.mini b{display:block;margin-top:9px;font-size:16px;font-weight:700;line-height:1.2;color:var(--cream)}
+.mini span{display:block;margin-top:3px;font-size:var(--lab);font-weight:600;letter-spacing:.02em}
+.years{padding:40px 0 44px}
+.years .kick{padding:0 18px}
+.yrs{gap:8px;padding-top:14px}
+.yr{flex:none;display:grid;place-items:center;min-width:84px;height:50px;padding:0 14px;border:2px solid var(--line2);border-radius:4px;font-family:var(--display);font-size:20px;letter-spacing:.04em;color:var(--cream)}
+.yr.on{background:var(--cream);color:#221E20;border-color:var(--cream)}
+.yr.all{font-family:var(--text);font-size:var(--lab);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-color:var(--gold)}
+
+/* artist */
+.yrblock{display:block;background:var(--paper);color:var(--ink)}
+.yb-in{display:flex;align-items:center;gap:14px;padding:12px 16px 14px}
+.yb-in img{width:84px;height:auto;flex:none}
+.yb-in b{display:block;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);line-height:1.1}
+.yb-in span{display:block;font-size:var(--lab);font-weight:700;margin-top:3px}
+.yb-in em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:var(--lab);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;border-bottom:2px solid var(--ink);padding-bottom:1px}
+.acts{padding:20px 18px 4px;display:flex;flex-direction:column;gap:10px}
+.row2{display:flex;gap:10px}
+.row2 .btn.line:first-child{flex:1}
+.liner{padding:30px 18px 6px}
+.lead{font-size:21px;line-height:1.4;margin-top:12px;color:var(--cream)}
+.liner h3{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:28px 0 8px}
+.liner h3 small{font-family:var(--text);font-size:var(--lab);font-weight:700;letter-spacing:.08em;color:var(--mute);margin-left:6px}
+.liner .body{color:var(--dim)}
+.sets{list-style:none;margin:4px 0 14px;padding:0;border-top:1px solid var(--line)}
+.sets li{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+.sets a{text-decoration:underline;text-underline-offset:3px}
+.vids h2{font-size:22px}
+.vid{flex:none;width:272px;scroll-snap-align:start;display:block}
+.vth{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#1a1617}
+.vth img{width:100%;height:100%;object-fit:cover}
+.vth .ring.sm{top:50%}
+.vid b{display:block;margin-top:10px;font-size:17px;font-weight:700}
+.vid>span:last-child{display:block;font-size:var(--lab);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+.theirs{padding:34px 18px 0}
+.theirs .filt{margin:12px -18px 0}
+#s3 .shelf:last-child{padding-bottom:44px}
+#s3 .seeall .sa-n{display:none}
+
+/* tab bar */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:64px;display:flex;background:#2B2628;border-top:1px solid #4a4345;z-index:20}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:#9d9597}
+.tabs svg{width:24px;height:24px}
+
+.story .lead{font-size:21px;line-height:1.4;margin-top:12px;color:var(--cream)}
+.hd .yrchip{margin-left:2px}
+
+/* 2027 blocked-out poster */
+.p27{background:#3B2935;color:var(--cream)}
+.p27 .stripe i{flex:1}
+.p27-in{padding:26px 18px 28px}
+.p27-top{display:flex;justify-content:space-between;align-items:flex-start}
+.p27-k{font-size:var(--lab);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#E3B5CF}
+.p27-y{font-family:var(--display);font-size:76px;line-height:.95;letter-spacing:.03em;color:var(--cream);margin-top:4px}
+.p27-q{font-family:var(--display);font-size:104px;line-height:.8;color:var(--gold);transform:rotate(8deg);margin:2px 10px 0 0}
+.p27-d{margin-top:12px;font-size:var(--lab);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.p27-bill{margin-top:20px;padding:22px 16px 24px;border:2px solid var(--cream);background:#32222C}
+.br{display:flex;justify-content:center;gap:8px}
+.br i{display:block;border-radius:2px}
+.br.b1{margin-top:8px}.br.b1 i{height:26px;background:var(--cream)}
+.br.b2{margin-top:10px}.br.b2 i{height:18px;background:#E3B5CF}
+.br.b3{margin-top:9px}.br.b3 i{height:12px;background:#C9A9BA;opacity:.85}
+.br.b4{margin-top:8px}.br.b4 i{height:7px;background:#A98A9B;opacity:.8}
+.br.b1:first-child{margin-top:0}
+.br.b2+.br.b3,.br.b3+.br.b4,.br.b1+.br.b2{margin-top:14px}
+.p27-c{margin-top:14px;text-align:center;font-size:var(--lab);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E3B5CF}
+/* 2027 archive run */
+.arch{padding:40px 14px 44px}
+.arch .kick,.arch h2,.arch .sub{padding:0 4px}
+.bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.bkb{min-height:58px;border:2px solid var(--line2);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--cream)}
+.bkb span{font-size:var(--lab);font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+.bkb b{font-size:max(15px,var(--lab));font-weight:700;color:var(--mute)}
+.bkb.on{border-color:var(--gold);background:#4A4130}
+.bkb.on b{color:var(--gold)}
+.arch .filt{margin-top:8px}
+.arch .grid2{margin-top:14px}
+.arch .grid2[hidden]{display:none}
+.card.arch{padding:0}
+.card.tt.arch .cyr{display:block;font-size:20px}
+.card.tt.arch .cbody .krow .g{display:none}
+.arch .more{margin-top:18px}
+/* joined poster */
+.poster.joined{margin-top:-58px;background:transparent}
+.poster.joined>.stripe:first-child{display:none}
+.poster.joined .cloud{display:block;width:100%;height:70px;position:relative;z-index:1}
+.poster.joined .po-in{background:var(--paper);padding-top:0;position:relative}
+.poster.joined .po-badge{margin-top:-64px;position:relative;z-index:2;width:190px}
+.hyr .hero-tx{padding-bottom:74px}
+.story.short{padding:30px 18px 6px}
+.ph{margin-top:10px;font-size:max(15px,var(--lab));color:var(--mute);font-style:italic}
+.filt.one{gap:6px;margin-top:14px}
+.filt.one .chip{padding:0 11px;letter-spacing:.04em;gap:6px}
+.rest .kick{padding:0 4px}
+
+/* draft 3 */
+.poster .po-cap{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-top:22px}
+.po-ctl{margin-top:14px}
+.po-track{height:44px;background:none;display:flex;align-items:center;touch-action:none;cursor:pointer}
+.po-track::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--ink)}
+.po-track .po-knob{top:11px;left:-2px;width:22px;height:22px;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink);transition:left .28s ease;cursor:grab}
+.poster.is-now .po-track .po-knob{left:calc(100% - 20px)}
+.po-track.drag .po-knob{transition:none}
+.po-names{margin-top:14px}
+.po-rest{margin-top:16px}
+.po-rest[hidden]{display:none}
+.po-all{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:22px;padding:0 18px;border:2px solid var(--ink);border-radius:4px;color:var(--ink);font-size:var(--lab);font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.po-tap{margin-top:12px}
+.gp{margin-top:14px}
+.gp-b{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px 14px;border:2px solid var(--line2);border-radius:6px;background:var(--raise);text-align:left}
+.gp-q{font-size:16px;font-weight:600;color:var(--dim)}
+.gp-a{display:flex;align-items:center;justify-content:space-between;width:100%;font-family:var(--display);font-size:30px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);line-height:1.1}
+.gp-a b{font-weight:400}
+.gp-a svg{width:18px;height:18px;color:var(--cream)}
+.gp-list{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 2px}
+.gp-list[hidden]{display:none}
+.gp-o{min-height:44px;padding:0 14px;border:2px solid var(--line2);border-radius:4px;font-size:max(15px,var(--lab));font-weight:700;color:var(--cream)}
+.gp-o.on{background:var(--gold);border-color:var(--gold);color:#221E20}
+.gp-none{margin-top:12px;font-size:max(15px,var(--lab));color:var(--mute)}
+.rest-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 4px}
+.rest-h .kick{padding:0}.rest-h h2{padding:0}
+.tabsl{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:14px -14px 0;padding:0 18px;border-bottom:1px solid var(--line)}
+.tabsl::-webkit-scrollbar{display:none}
+.tabsl button{flex:none;min-height:44px;font-size:max(15px,var(--lab));font-weight:700;color:var(--dim);border-bottom:3px solid transparent;white-space:nowrap}
+.tabsl button i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2px}
+.tabsl button.on{color:var(--cream);border-bottom-color:var(--gold)}
+[data-g].gone{display:none}
+
+.topten .gp{margin:0 0 30px}
+.topten .kick.k2{padding:0 4px}
+.rest .gp{margin-top:16px}
+.mini span{color:var(--dim)}
+
+.h-big{font-size:32px;margin-top:0}
+.topten .sub.k2{padding:0 4px}
+
+.gp[hidden]{display:none}
+
+/* thin years */
+.poster.solo .po-in{padding-top:30px}
+.poster.solo .po-badge{width:200px}
+.hero h1.act.sm{font-size:38px}
+.card.notile{background:var(--raise);border:1px solid var(--line)}
+.card.notile::after{display:none}
+.nt-y{position:absolute;left:10px;top:8px;font-family:var(--display);font-size:50px;letter-spacing:.02em;line-height:1;color:#4A4245}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.row b{font-size:17px;font-weight:700;line-height:1.25}
+.row span{flex:none;font-size:var(--lab);font-weight:600;color:var(--mute)}
+.row.gone{display:none}
+
+.grid2.flat .card.tt{aspect-ratio:16/11}
+
+/* early-year artist */
+.ahero{background:var(--paper);color:var(--ink)}
+.ah-in{position:relative;padding:26px 18px 24px}
+.ah-art{position:relative;width:250px;margin:0 auto 22px}
+.ah-art img{width:100%;height:auto}
+.ah-art .ring.lg{top:50%;background:rgba(20,16,17,.55)}
+.ahero .krow{color:var(--ink2)}
+.ahero .krow .g{color:var(--ink)}
+.ahero h1{font-family:var(--display);font-weight:400;font-size:46px;line-height:1.02;letter-spacing:.035em;text-transform:uppercase;margin-top:4px;color:var(--ink)}
+.ah-meta{font-size:17px;font-weight:700;margin-top:8px}
+.ah-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-size:var(--lab);font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+.starb.dark{background:none;border-color:var(--ink);color:var(--ink)}
+.trk{display:flex;align-items:center;gap:12px;padding:2px 2px 8px}
+.trk-n{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:var(--gold);flex:none}
+.trk-n svg{width:22px;height:22px}
+.trk b{display:block;font-size:19px;font-weight:700}
+.trk span{font-size:max(15px,var(--lab));color:var(--dim)}
+.ctrk{display:block;margin-top:4px;font-size:var(--lab);font-weight:600;color:var(--dim)}
+#s6 .shelf:last-child{padding-bottom:44px}
+#s6 .seeall .sa-n{display:none}
+.card.notile .ring.sm{top:34%;background:none;border-color:var(--dim)}
+.ctrk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.tt .ring.sm{top:30%}
+.card.notile .ring.sm{top:30%}
+
+/* no-photo tile: the name is the graphic */
+.card.ytile{background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 10px;border-top:6px solid var(--ink2);border-bottom:6px solid var(--ink2)}
+.card.ytile::after{display:none}
+.card.ytile{overflow:hidden;word-break:normal;hyphens:none}
+.card.ytile .yt-n{max-width:100%}
+.yt-k{font-size:var(--lab);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.yt-n{font-family:var(--display);letter-spacing:.035em;line-height:1.04;color:var(--ink);margin:10px 0;text-transform:uppercase}
+.yt-y{font-size:var(--lab);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:.75}
+.card.ytile .ring.sm{position:static;transform:none;width:44px;height:44px;margin-top:10px;background:var(--ink);border-color:var(--ink)}
+.grid2.flat .card.ytile{aspect-ratio:1/1}
+.card.ytile .ring.sm{flex:none;border-radius:50%}
+.card.ytile .ring.sm svg{width:20px;height:20px}
+
+/* all years */
+
+
+.yrchip{position:relative;padding-right:10px}
+.yrchip select{appearance:none;-webkit-appearance:none;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0 4px 0 0;min-height:40px}
+.yrchip select option{font-family:var(--text);color:#111}
+.mini-n{display:grid;place-items:center;text-align:center;width:100%;aspect-ratio:3/2;border-radius:8px;padding:8px;font-family:var(--display);font-size:max(15px,var(--lab));letter-spacing:.04em;line-height:1.1}
+
+/* ===== desktop (>=1000px): badge left, names right, wider grids ===== */
+@media (min-width:1000px){
+  .phone{max-width:1280px;padding-bottom:40px}
+  .hero{height:560px}
+  .hero h1{font-size:76px}.hero h1.act{font-size:84px}
+  .hero-sub{font-size:22px;max-width:46ch}
+  .poster.joined .po-in,.poster.solo .po-in{display:grid;grid-template-columns:360px 1fr;column-gap:72px;align-items:start;text-align:left;padding:0 64px 56px;max-width:1280px}
+  .poster .po-cap,.po-ctl,.po-names,.po-all,.po-tap{grid-column:2}
+  .poster .po-cap{font-size:34px;margin-top:44px}
+  .po-ctl{margin:22px 0 0;max-width:420px;width:100%}
+  .po-names{margin-top:22px;text-align:left}
+  .po-names .po-ln,.po-names div{text-align:left}
+  .po-all{justify-self:start;margin-top:22px}
+  .po-tap{text-align:left}
+  .story,.liner,.sec{padding-left:64px;padding-right:64px}
+  .grid2{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .grid2.flat .card.tt{aspect-ratio:4/3}
+  .gp{max-width:420px}
+  .row{padding-left:64px;padding-right:64px}
+  h2,.lead{padding-left:0}
+}
+@media (min-width:1000px){
+  .phone>main>*:not(.hero):not(.poster):not(.yrtop):not(.hd):not(.sale):not(.stripe),.phone>*:not(main):not(.hero):not(.poster):not(.hd):not(.sale):not(.stripe):not(.mockbar){padding-left:max(64px,calc((100% - 1152px)/2))!important;padding-right:max(64px,calc((100% - 1152px)/2))!important}
+  .grid2{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+.po-art{display:contents}
+@media (min-width:1000px){
+  .poster.joined .po-in,.poster.solo .po-in{grid-template-columns:460px 1fr;column-gap:88px;align-items:center;padding:0 64px 64px}
+  .po-art{display:block;grid-column:1;grid-row:1/span 5;width:460px;align-self:start}
+  .poster .po-badge,.poster.joined .po-badge,.poster.solo .po-badge{width:460px;margin:-150px 0 0;position:relative;top:auto;grid-column:auto;grid-row:auto}
+  .poster.solo .po-badge{margin-top:40px}
+  .po-art .po-dates{display:block;width:100%;margin:10px 0 0;text-align:center;box-sizing:border-box}
+  .po-all{background:none!important;border:0!important;border-bottom:2px solid var(--ink2)!important;border-radius:0!important;min-height:44px;padding:0 0 2px!important;width:auto;justify-self:start;color:var(--ink)}
+  .po-tap{display:none}
+}
+@media (min-width:1000px){
+  .hero .hero-tx{padding-bottom:150px}
+  .hero{height:620px}
+  .po-all{justify-self:center}
+  .poster .po-badge,.poster.joined .po-badge{margin-top:-130px}
+}
+
+/* sticky archive bar: three class buttons are also the scroll gauge, plus a compact genre button */
+.bkw{position:sticky;top:49px;z-index:25;display:flex;gap:8px;align-items:stretch;margin:20px -14px 0;padding:8px 14px;background:var(--ground)}
+.bkw.stuck{border-bottom:1px solid var(--line);box-shadow:0 10px 12px -10px rgba(0,0,0,.55)}
+.bkw .bk{flex:1;margin-top:0;gap:6px;min-width:0}
+.bkb{position:relative;overflow:hidden;min-height:56px}
+.bkb span,.bkb b{position:relative;z-index:1}
+.bkb span{font-size:12px;letter-spacing:.02em}
+.bkb.on::before{content:"";position:absolute;inset:0;background:rgba(242,207,98,.5);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.bkw .gpc{flex:none;position:static;margin:0}
+.bkw .gpc .gp-b{min-height:56px;width:auto;min-width:64px;padding:0 10px;margin:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.bkw .gpc .gp-q{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.bkw .gpc .gp-a b{font-size:12px}
+.bkw .gpc .gp-list{position:absolute;right:14px;top:calc(100% - 2px);width:min(260px,calc(100% - 28px));z-index:30;box-shadow:0 14px 24px rgba(0,0,0,.5)}
+.arch .filt{margin-top:0}
+.arch .grid2.bl{margin-top:6px}
+@media (min-width:1000px){.bkw{margin-left:0;margin-right:0}}
+.bkb span{font-size:11px;letter-spacing:0}.bkb{padding:0 2px}
+.bkw .gpc .gp-list{background:var(--deep);border:1px solid var(--line2);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:60vh;overflow:auto}
+.bkw .gpc .gp-list[hidden]{display:none}
+.bkw .gpc .gp-o{width:100%;margin:0;min-height:44px;text-align:left}
+.bkb span{font-size:10.5px;letter-spacing:-.01em}
+
+/* today view: names sized by magnitude, biggest act = max size */
+.pcloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 22px;line-height:1.02}
+.pcloud .pn{--lo:17;--hi:40;font-size:calc((var(--lo) + var(--s)*(var(--hi) - var(--lo))) * 1px);color:var(--ink);white-space:nowrap}
+.pcloud .pn:nth-child(n+4){color:var(--ink2)}
+.pcloud.rest{margin-top:18px;gap:2px 14px}
+.pcloud.rest .pn{--lo:12.5;--hi:21;color:var(--ink);letter-spacing:.06em}
+@media (min-width:1000px){
+  .pcloud{justify-content:flex-start;gap:6px 34px;max-width:620px}
+  .pcloud .pn{--lo:26;--hi:84}
+  .pcloud.rest{gap:4px 20px}
+  .pcloud.rest .pn{--lo:15;--hi:27}
+  .po-names.then .pl.l1{font-size:52px}.po-names.then .pl.l2{font-size:40px}.po-names.then .pl.l3{font-size:26px}.po-names.then .pl.l4{font-size:18px}
+  .poster.joined .po-in,.poster.solo .po-in{grid-template-rows:auto auto auto 1fr auto}
+  .po-art{grid-row:1}
+  .poster .po-cap{grid-column:1;grid-row:2;width:460px;margin:26px 0 0;font-size:40px;line-height:1.08;text-align:center}
+  .po-ctl{grid-column:1;grid-row:3;width:460px;max-width:460px;margin:20px 0 0}
+  .po-names{grid-column:2;grid-row:1/span 4;align-self:center;margin-top:0}
+  .po-all{grid-column:2;grid-row:5;justify-self:start}
+}
+
+.pcloud .pn{--lo:15;--hi:31;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.pcloud.rest .pn{--lo:12;--hi:19}
+@media (min-width:1000px){.pcloud .pn{--lo:22;--hi:66}.pcloud.rest .pn{--lo:14;--hi:26}.pcloud{max-width:640px}}
+
+/* morph layer + labels + desktop poster refinements */
+.po-names.morph{position:relative}
+.pm{position:absolute;white-space:normal;text-wrap:balance;text-align:center;line-height:1.02;margin:0;will-change:left,top,font-size}
+.po-b{min-width:0;padding:0 12px;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+@media (min-width:1000px){
+  .po-b{font-size:16px;letter-spacing:.08em;padding:0 16px;height:50px}
+  .poster .po-cap{font-size:46px;margin-top:28px}
+  .po-ctl{margin-top:22px}
+  .po-names{grid-row:1/span 2;align-self:center}
+  .po-names.then .pl.l1{font-size:64px}.po-names.then .pl.l2{font-size:48px}.po-names.then .pl.l3{font-size:31px}.po-names.then .pl.l4{font-size:20px}
+  .pcloud{justify-content:center;max-width:none}
+  .pcloud .pn{--lo:28;--hi:80}.pcloud.rest .pn{--lo:15;--hi:28}
+  .po-all{grid-column:2;grid-row:3;align-self:center;justify-self:center}
+  .po-names.morph{width:100%}
+  /* archive bar: cream highlight, more room for genre */
+  .bkb.on{background:var(--cream);border-color:var(--cream)}
+  .bkb.on span{color:#2B2628}.bkb.on b{color:#2B2628}
+  .bkb.on::before{background:var(--gold);opacity:1;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+  .bkb span{font-size:max(15px,var(--lab));letter-spacing:.03em}.bkb b{font-size:20px}
+  .bkw .gpc .gp-b{min-width:230px;min-height:56px;padding:0 18px}
+  .bkw .gpc .gp-q{font-size:12px}.bkw .gpc .gp-a b{font-size:17px}
+  .bkw .gpc .gp-list{grid-template-columns:repeat(3,1fr);width:480px;right:0}
+}
+.gp.set .gp-b{border-color:var(--gold)}
+.bkw .gpc.set .gp-b{background:#4A4130;border-color:var(--gold)}
+@media (min-width:1000px){
+  .po-names.then .pl.l1{font-size:54px}.po-names.then .pl.l2{font-size:42px}.po-names.then .pl.l3{font-size:30px}
+  .po-names.then .pl span{white-space:nowrap}
+  .pcloud .pn{--hi:68;white-space:nowrap}
+}
+
+/* ===== desktop finish (r3): hero, buttons, acts and liner notes on the same 64px column ===== */
+@media (min-width:1000px){
+  .hero-tx{padding-left:max(64px,calc((100% - 1152px)/2));padding-right:max(64px,calc((100% - 1152px)/2))}
+  .hero .btn,.hero .btn.gold{display:inline-flex;width:auto;min-width:320px;padding:0 36px}
+  .segs{left:max(64px,calc((100% - 1152px)/2));right:max(64px,calc((100% - 1152px)/2))}
+  .hyr-y{right:max(64px,calc((100% - 1152px)/2));top:40px;font-size:40px}
+  .liner,.acts,.same,.years{padding-left:max(64px,calc((100% - 1152px)/2));padding-right:max(64px,calc((100% - 1152px)/2))}
+  .liner{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .liner>*{grid-column:1/-1}
+  .liner .body{max-width:62ch}
+  .acts{display:flex;gap:12px;align-items:stretch}
+  .acts .btn{width:auto;flex:none;min-width:240px}
+  .acts .row2{display:flex;gap:12px;flex:none}
+  .acts .row2 .btn{min-width:220px}
+  .story.short{max-width:none}
+  .story .lead{max-width:30ch;font-size:40px}
+}
+/* r8b */
+.seam .sm-i.sm-on-hill{bottom:24px}
+.seam .sm-dot{position:absolute;width:calc(5px*var(--sc));height:calc(5px*var(--sc));border-radius:50%;display:block}
+.seam .sm-stripe25{position:absolute;right:22%;bottom:10px;width:calc(46px*var(--sc));height:calc(150px*var(--sc));background:#0FF2FF;transform:skewX(-34deg);transform-origin:bottom}
+/* r8 per-year seam (Nov 20): a full-width horizon from each year's own brand art; the badge sits in front, as on 2024 */
+.poster.joined .seam{position:relative;height:70px;z-index:1;pointer-events:none;--sc:.5}
+.seam .sm-g{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block;z-index:300}
+.seam .sm-i{position:absolute;bottom:20px;height:calc(var(--h)*var(--sc)*1px);transform:translateX(-50%);display:block}
+.seam .sm-sun{position:absolute;left:79%;bottom:calc(66px*var(--sc));width:calc(64px*var(--sc));z-index:1}
+.seam .sm-hill{position:absolute;left:0;bottom:8px;width:100%;height:46px;display:block}
+.seam .sm-st{position:absolute;width:calc(var(--s)*var(--sc)*1px);height:calc(var(--s)*var(--sc)*1px);transform:translateX(-50%);display:block}
+.seam .sm-st svg{width:100%;height:100%;display:block}
+.seam .sm-frog{position:absolute;left:46%;bottom:14px;width:150px;transform:rotate(-6deg);z-index:250}
+
+@media (min-width:1000px){
+  .poster.joined .seam{height:80px;--sc:.7}
+  .seam .sm-sun{left:79%}
+  .seam .sm-frog{width:240px;bottom:16px}
+  .seam .sm-frog{left:62%}
+
+}
+
+.seam .sm-tile{position:absolute;left:0;right:0;bottom:8px;height:44px;background-repeat:repeat-x;background-position:center bottom;background-size:auto 100%}
+.seam .sm-sc{height:30px}
+.seam .sm-disc{position:absolute;bottom:26px;width:44px;height:44px;border-radius:50%;transform:translateX(-50%);display:block}
+@media (min-width:1000px){.seam .sm-tile{height:60px;bottom:10px}.seam .sm-sc{height:40px}.seam .sm-disc{width:60px;height:60px;bottom:34px}}
+
+.hero .ring{position:absolute;z-index:4}
+.hero .ring{pointer-events:auto;cursor:pointer}
+.yrchip{position:relative;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:6px;align-items:center;height:48px;padding:0 10px}
+.yrchip .yc-k{grid-column:1;grid-row:1;font-family:var(--text);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);line-height:1;align-self:end}
+.yrchip select{grid-column:1;grid-row:2;min-height:0;line-height:1.05;align-self:start;padding:0}
+.yrchip svg{grid-column:2;grid-row:1/3;align-self:center}
+/* desktop poster: names must wrap inside the column, never run off the page (Nov 20) */
+@media (min-width:1000px){
+  .poster.joined .po-in,.poster.solo .po-in{grid-template-columns:460px minmax(0,1fr)}
+  .po-names,.po-names div,.po-names .po-ln,.po-cap,.po-ctl{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+}
+.pl{max-width:100%;min-width:0}.pl>*{min-width:0;max-width:100%;overflow-wrap:break-word;white-space:normal}
+@media (min-width:1000px){.pl{justify-content:flex-start}}
+@media (min-width:1000px){.po-names.then .pl span,.po-names .pl span{white-space:normal;overflow-wrap:break-word;text-wrap:balance}}
+/* desktop: year-page genre pickers match the Archive bar button: small kicker, value, caret, 3-column pop-over (Nov 20) */
+@media (min-width:1000px){
+  .gp:not(.gpc){position:relative;max-width:none;width:max-content}
+  .gp:not(.gpc) .gp-b{width:auto;min-width:250px;min-height:56px;padding:0 14px;justify-content:center;gap:2px;border-radius:6px}
+  .gp:not(.gpc) .gp-q{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .gp:not(.gpc) .gp-a{font-size:18px;gap:18px}
+  .gp:not(.gpc) .gp-a svg{width:14px;height:14px}
+  .gp:not(.gpc) .gp-list{position:absolute;left:0;top:calc(100% + 4px);width:min(440px,90vw);z-index:30;background:var(--deep);border:1px solid var(--line2);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-height:60vh;overflow:auto;box-shadow:0 14px 24px rgba(0,0,0,.5)}
+  .gp:not(.gpc) .gp-list[hidden]{display:none}
+  .gp:not(.gpc) .gp-o{min-height:44px;font-size:max(15px,var(--lab))}
+  .gp:not(.gpc) .gp-none{position:absolute;left:0;top:calc(100% + 4px);background:var(--deep);padding:10px 12px;border-radius:8px;white-space:nowrap}
+  .gp:not(.gpc) .gp-none[hidden]{display:none}
+}
+
+/* class word beside a poster name: booking view reads class_booking, today view reads class (never crossed) */
+.pc{font-style:normal;font-family:var(--body,inherit);text-transform:uppercase;letter-spacing:.12em;font-size:9.5px;font-weight:700;margin-left:.6em;white-space:nowrap;vertical-align:.35em}
+.pcloud .pn .pc{font-size:9.5px;display:inline-block;margin-left:.5em}
+.pcloud.rest .pn .pc{font-size:8.5px}
+@media (min-width:1000px){.pc{font-size:11px}}
+.poster .pc,.poster .pc.k-disc,.poster .pc.k-leg,.poster .pc.k-deep{color:var(--ink2)}
+@media (min-width:1000px){.pc{font-size:12px}}
+
+/* ===== Nov 21 design audit fixes (site_principles hard rules, sitewide_rules_nov17 sections 1, 2 and 5) ===== */
+:root{--lab:14px}
+@media (min-width:700px){:root{--lab:15px}}
+@media (min-width:1000px){:root{--lab:16px}}
+/* text floor: nothing visitor-readable under 14 / 15 / 16 */
+.hd-t i{font-size:var(--lab)}
+.sale{font-size:max(15px,var(--lab))}
+.po-dates{font-size:var(--lab)}
+.yrchip .yc-k{font-size:var(--lab);letter-spacing:.12em}
+.yrchip{height:auto;min-height:48px;padding:4px 10px}
+.pl .dot{font-size:max(12px,.6em)}
+.gp:not(.gpc) .gp-q,.bkw .gpc .gp-q{font-size:var(--lab)}
+.bkw .gpc .gp-a b{font-size:max(var(--lab),17px)}
+/* 2027 archive bar: class buttons keep 14+ labels; on phone the Genre button takes its own row (shorten, never shrink) */
+.bkb span{font-size:var(--lab);letter-spacing:.02em}
+@media (max-width:999px){
+  .bkw{flex-wrap:wrap}
+  .bkw .bk{flex:1 1 100%}
+  .bkw .gpc{flex:1 1 100%}
+  .bkw .gpc .gp-b{width:100%;min-height:56px;flex-direction:column;justify-content:center;align-items:stretch;gap:2px;padding:6px 12px;text-align:left}
+  .bkw .gpc .gp-q{white-space:nowrap}
+  .bkw .gpc .gp-a{display:flex;justify-content:space-between;align-items:center}
+}
+/* tap targets 44 x 44, look unchanged */
+.sale{padding-top:4px;padding-bottom:4px}
+.sale-b{height:44px}
+.segs i{box-sizing:content-box;height:3px;padding:21px 0;margin:-21px 0;background-clip:content-box;cursor:pointer}
+.yrchip select{padding:12px 0;margin:-12px 0}
+.poster [data-art]{padding-block:max(0px,calc((48px - 1.15em) / 2));cursor:pointer}
+/* icon buttons: 44px square, 4px corners (buttons.md); only the play ring and the Tour pill are round */
+.hd-listen{border-radius:4px}
+.yr.off{min-width:0;border-style:dashed;font-family:var(--text);font-size:var(--lab);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+/* r29 (Zale, Nov 21): the music picker takes several picks. Checkbox rows, Everything on top, gold button closes. */
+.gp-list .gp-o{display:flex;align-items:center;gap:10px;text-align:left}
+.gp-list .gp-o.all{grid-column:1/-1}
+.gp-list .gp-o.all.on{background:transparent;border-color:var(--cream);color:var(--cream)}
+.gp-list .gp-o.mx::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--line2);border-radius:4px;box-sizing:border-box}
+.gp-list .gp-o.mx.on{background:#4A4130;border-color:var(--gold);color:var(--cream)}
+.gp-list .gp-o.mx.on::before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='%23221E20' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--gold)}
+.gp-list .gp-done{grid-column:1/-1;min-height:48px;margin-top:4px;border-radius:6px;background:var(--gold);color:#221E20;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:var(--lab)}
+@media (max-width:999px){.bkw .gpc .gp-list{left:14px;right:14px;width:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gp-list .gp-done{flex:1 1 100%}
+.gp-list .gp-o{white-space:nowrap}
+/* Zale Dec 2: phone picker = one tidy two-column grid (Everything and Show full width), not a ragged wrap */
+@media (max-width:999px){.gp:not(.gpc) .gp-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.gp:not(.gpc) .gp-list .gp-o{white-space:normal;line-height:1.15;padding:6px 10px;gap:8px;width:100%}.gp:not(.gpc) .gp-list .gp-o.mx::before{width:18px;height:18px}.gp:not(.gpc) .gp-list .gp-o.all{grid-column:1/-1;justify-content:center}.gp:not(.gpc) .gp-list .gp-done{grid-column:1/-1}}
+@media (min-width:1000px){.gp:not(.gpc) .gp-list{width:min(520px,90vw)}}
+
+/* r30 (Nov 21): full archive with paging, cards without a photo, "See everyone", year story that opens */
+.arch .card.late{display:none}
+.arch .more[hidden]{display:none}
+.card.tt.arch.nop{background:var(--raise);border:1px solid var(--line)}
+.card.tt.arch.nop .cname{font-size:20px}
+.minis:not(.open):not(.filt) .mini.xtra{display:none}
+.rest .evy[hidden]{display:none}
+.story .body[hidden]{display:none}
+.story .chip.stog.open svg{transform:rotate(180deg)}
+.card.tt.arch.nop .cbody{top:44px;bottom:12px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.card.tt.arch.nop .cname{font-size:clamp(20px,6.2vw,26px);line-height:1.08;margin-top:0}
+@media (min-width:1000px){.card.tt.arch.nop .cname{font-size:24px}}
+/* r31: a ring that carries a song can be tapped (44px target); the rest of the card opens the artist page */
+.card .ring[data-clip]{pointer-events:auto;cursor:pointer}
+.card .ring.sm[data-clip]::after{content:"";position:absolute;inset:-6px}
+
+/* r36 (Zale, Nov 22): the photo plays the song; ring centered; name and "Their story" open the artist page */
+.card .pz{position:absolute;inset:0;z-index:2;cursor:pointer;display:block}
+.card .pz .ring.sm,.card.tt .pz .ring.sm{top:50%;pointer-events:none}
+.card.pc .cbody{z-index:3;pointer-events:none}
+.card.pc .cname,.card.pc .cstory{pointer-events:auto}
+.cstory{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--cream);opacity:.9;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:6px 0;margin-bottom:-6px}
+.card.pc .cname{cursor:pointer}
+.card .pz:focus-visible{outline:3px solid var(--gold,#f2c94c);outline-offset:-3px}
+
+.card.tt.arch.nop.pc .pz .ring.sm{top:32%}
+.card.tt.arch.nop.pc .cbody{top:auto;bottom:12px;display:block}
+.card.tt.arch.nop.pc .cname{font-size:clamp(18px,5.4vw,22px)}
+/* r37: centered in the picture above the text block, so it never sits on the class label */
+.card.pc:not(.nop) .pz .ring.sm,.card.tt.pc:not(.nop) .pz .ring.sm{top:calc(50% - 46px)}
+/* r38 (Zale, Nov 22): archive cards a hair taller, 3:4 */
+.card.tt.arch{aspect-ratio:3/4}
+.card.pc:not(.nop) .pz .ring.sm,.card.tt.pc:not(.nop) .pz .ring.sm{top:calc(50% - 40px)}
+
+/* r44: Copy Review's card line, three lines at most */
+.cline{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-top:6px;font-size:14px;line-height:1.3;color:var(--cream);opacity:.92;text-wrap:pretty}
+
+/* r45 (Zale, Nov 22): both poster views are weighted clouds (top name biggest), bands close together; the year rides above the knob */
+.po-names .pcloud{gap:0 16px;line-height:.98}
+.po-names .pcloud .pn{--lo:15;--hi:40}
+.po-names .pcloud.rest{gap:0 12px}
+.po-names .pcloud.rest .pn{--lo:12;--hi:19}
+@media (min-width:1000px){.po-names .pcloud .pn{--lo:22;--hi:78}}
+.po-track .po-knob{overflow:visible}
+.po-yr{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-family:var(--display);font-style:normal;font-weight:400;font-size:17px;letter-spacing:.06em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.po-ctl{margin-top:30px}
+
+/* r45 (Zale, Nov 22): year reel segments fill over the 4 s a frame shows; the year switch reads as a control (year + arrow) */
+.segs i{position:relative}
+.segs i.on{background:rgba(255,255,255,.34);background-clip:content-box}
+.segs i b{position:absolute;left:0;top:21px;height:3px;width:0;background:#fff;border-radius:2px}
+.segs i.done b{width:100%}
+.segs i.on b{animation:segfill 6.2s linear forwards}
+@keyframes segfill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.segs i.on b{animation:none;width:100%}}
+.hd .yrchip{display:inline-flex;align-items:center;gap:8px;position:relative;height:46px;min-height:46px;padding:0 8px 0 12px;border:2px solid var(--gold,#D6B54A);border-radius:6px;cursor:pointer}
+.hd .yrchip .yc-k{align-self:center;color:var(--cream)}
+.yrchip .yc-k{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--cream)}
+.yrchip .yc-y{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:#fff;line-height:1}
+.yrchip .yc-a{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold,#D6B54A);color:#1c1719}
+.yrchip .yc-a svg{width:12px;height:12px}
+.yrchip select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+/* r46 (Zale, Nov 22): the class bar sticks flush at the top (the page header does not stick), so no cards show above it */
+.bkw{top:0}
+/* r47: four filters (All + the three classes) sit on one row; on phone the music picker takes a slim second row */
+.bkw .bk{grid-template-columns:1fr 1.35fr 1.1fr 1.15fr}
+.bkw .bkb{min-height:50px;padding:0 4px}
+.bkw .bkb span{font-size:13px;text-transform:none;letter-spacing:0;font-weight:800;white-space:nowrap}
+.bkw .bkb b{font-size:14px}
+@media (max-width:640px){
+  .bkw{flex-wrap:wrap;row-gap:6px}
+  .bkw .bk{flex:1 1 100%}
+  .bkw .gpc{flex:1 1 100%}
+  .bkw .gpc .gp-b{min-height:44px;width:100%;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+}
+@media (max-width:640px){
+  .bkw .gpc .gp-q{font-size:12px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+  .bkw .gpc .gp-a{flex:none;margin-left:auto}
+}
+@media (max-width:640px){
+  .bkw .gpc,.bkw .gpc .gp{min-width:0;max-width:100%}
+  .bkw .gpc .gp-b{box-sizing:border-box;max-width:100%;padding:0 12px}
+  .bkw .gpc .gp-q{flex:1 1 auto}
+  .bkw .gpc .gp-a{display:flex;align-items:center;gap:6px}
+}
+@media (max-width:640px){.bkw .gpc .gp-b{display:flex!important;flex-direction:row!important}.bkw .gpc .gp-q{flex:1 1 0!important;width:auto!important;text-align:left}}
+@media (max-width:640px){.bkw .gpc .gp-q{display:none!important}.bkw .gpc .gp-a{margin-left:0;flex:1 1 auto;justify-content:space-between}.bkw .gpc .gp-a b::before{content:"Music \00b7  ";color:var(--dim)}}
+
+/* r48 (Zale, Nov 22): one question only; the bar is the music picker, with a thin gold line along its bottom for how far you've come */
+.bkw.one{position:sticky}
+.bkw.one .gpc{flex:1 1 100%}
+.bkw.one .gpc .gp-b{width:100%}
+.bkw.one::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--gold)}
+@media (max-width:640px){.bkw.one .gpc .gp-q{display:block!important;font-size:12px}.bkw.one .gpc .gp-a b::before{content:none}.bkw.one .gpc .gp-b{flex-direction:column!important;align-items:flex-start;justify-content:center;gap:2px;min-height:52px}.bkw.one .gpc .gp-a{width:100%}}
+.bkw.one .bk{display:none!important}
+
+/* r49 (Zale, Nov 22): the hero and the poster share one band. Phone: a shorter hero and a smaller badge so the names reach the
+   first screen sooner. Desktop: hero left (one column), poster right (two columns), same height, names wider not taller. */
+.hyr{height:470px}.h27{height:500px}
+.poster.joined .po-badge{width:150px;margin-top:-52px}
+@media (min-width:1000px){
+  .yrtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch;max-width:1280px;margin:0 auto}
+  .yrtop>.hero{height:auto;min-height:660px}
+  .yrtop>.hero .hero-tx{padding:0 32px 56px}
+  .yrtop>.hero h1,.yrtop>.hero h1.act{font-size:54px}
+  .yrtop>.hero h1.act.sm{font-size:44px}
+  .yrtop>.hero .hero-sub{font-size:18px}
+  .yrtop>.hero .hyr-y{right:24px;top:36px;font-size:32px}
+  .yrtop>.hero .segs{left:24px;right:24px}
+  .yrtop .poster .seam{display:none}
+  .yrtop .poster.joined .po-in,.yrtop .poster.solo .po-in{grid-template-columns:190px minmax(0,1fr);column-gap:36px;row-gap:0;align-items:start;padding:40px 48px 44px;max-width:none}
+  .yrtop .po-art{grid-column:1;grid-row:1/span 2;width:190px}
+  .yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:190px;margin:0}
+  .yrtop .po-art .po-dates{font-size:11px;padding:6px 8px;letter-spacing:.1em}
+  .yrtop .poster .po-cap{grid-column:2;grid-row:1;margin-top:6px;font-size:30px;text-align:left}
+  .yrtop .po-ctl{grid-column:2;grid-row:2;margin-top:16px}
+  .yrtop .po-names,.yrtop .po-all,.yrtop .po-tap{grid-column:1/-1}
+  .yrtop .po-names{margin-top:30px}
+  .yrtop .pcloud{justify-content:center;max-width:none}
+  .yrtop .po-names .pcloud .pn{--lo:20;--hi:60;white-space:normal;overflow-wrap:break-word;max-width:100%}
+  .yrtop .po-names .pcloud.rest .pn{--lo:14;--hi:22}
+  .yrtop .p27{display:flex;flex-direction:column;justify-content:center}
+}
+@media (min-width:1000px){
+  .yrtop>.poster{margin:0!important;display:flex;flex-direction:column;justify-content:center}
+  .yrtop>.poster>.po-in{width:100%;box-sizing:border-box}
+  .yrtop .poster .po-names{grid-row:3}.yrtop .poster .po-all{grid-row:4}.yrtop .poster .po-tap{grid-row:5}
+  .yrtop>.poster>.stripe{margin-top:auto}
+}
+@media (min-width:1000px){.yrtop .p27 .p27-in{padding-left:40px;padding-right:40px}}
+.ypick{padding:26px 18px 0}
+.ypick .gp{max-width:420px}
+
+/* r52 (Zale, Nov 22 18:35): the year switch has its own bar under the sale strip (the live app keeps its own header); the music picker in the Archive bar reads cleanly on phone */
+.yrbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ground);border-bottom:1px solid var(--line)}
+.yrbar .yrchip{display:inline-flex;align-items:center;gap:10px;position:relative;height:46px;padding:0 8px 0 14px;border:2px solid var(--gold,#D6B54A);border-radius:6px;cursor:pointer}
+.yrbar .yrchip .yc-k{font-family:var(--text);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--cream);align-self:center;grid-column:auto;grid-row:auto}
+.yrbar .yrchip .yc-y{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:#fff;line-height:1}
+.yrbar .yrchip select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer;font-size:16px}
+.yrbar .yrchip svg{grid-column:auto;grid-row:auto}
+@media (min-width:1000px){.yrbar{padding-left:max(64px,calc((100% - 1152px)/2))}}
+@media (max-width:640px){
+  .bkw.one .gpc .gp-b{min-height:58px!important;padding:6px 14px!important;gap:3px!important;overflow:visible}
+  .bkw.one .gpc .gp-q{font-size:12px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;height:auto!important}
+  .bkw.one .gpc .gp-a b{font-size:18px!important;line-height:1.1}
+}
+@media (max-width:640px){.bkw.one .gpc .gp-b{height:auto!important;padding-top:9px!important;padding-bottom:9px!important}.bkw.one .gpc .gp-q{overflow:visible!important;padding-top:1px}}
+
+/* r54 (Zale, Nov 22 19:29): the count rides in the sticky bar, right of the music picker, same on phone and desktop */
+.bkw.one{flex-wrap:nowrap!important;align-items:center;gap:12px}
+.bkw.one .gpc{flex:1 1 auto!important;min-width:0}
+.bkc{flex:none;font-size:14px;font-weight:700;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bkc b{color:var(--gold);font-weight:800}.bkc i{font-style:normal}
+@media (min-width:1000px){.bkw.one .gpc{flex:0 1 460px!important}.bkc{margin-left:auto;font-size:16px}}
+
+/* r55 (Zale, Nov 22 19:32): Archive on desktop = 3 big cards across with the blurb; phone = 2 across, no blurb */
+.arch .card .cline{display:none}
+@media (min-width:1000px){
+  .arch .grid2.bl{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .arch .card.arch{aspect-ratio:4/5}
+  .arch .card .cline{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.35;letter-spacing:0;text-transform:none;font-family:var(--text);font-weight:500;color:var(--cream);margin-top:8px;max-width:34ch}
+  .arch .card .cname{font-size:28px}
+}
+
+/* r56 (Zale, Nov 22): paper frame on desktop. The year's art crowns the top; the poster paper mats the photo like a window in a printed poster */
+.yrcrown{display:none}
+@media (min-width:1000px){
+  .yrtop.framed{position:relative;padding:0 28px 28px;background:linear-gradient(to bottom,transparent 0 76px,var(--paper) 76px);grid-template-rows:auto 1fr}
+  .yrtop.framed>.yrcrown{display:block;grid-column:1/-1;height:96px;margin:0 -28px;position:relative}
+  .yrtop.framed>.yrcrown>.seam,.yrtop.framed>.yrcrown>svg.cloud{position:absolute;left:0;right:0;bottom:0;height:96px;width:100%;--sc:.95}
+  .yrtop.framed>.yrcrown svg.cloud{display:block}
+  .yrtop.framed>.hero{min-height:620px;border:3px solid var(--ink);border-radius:4px;overflow:hidden}
+  .yrtop.framed .poster{background:transparent}
+  .yrtop.framed .poster .po-in{padding-top:8px}
+}
+@media (min-width:1000px){
+  .yrtop.framed{background:linear-gradient(to bottom,transparent 0 58px,var(--paper) 58px)}
+  .yrtop.framed>.yrcrown{height:74px}
+  .yrtop.framed>.yrcrown>.seam,.yrtop.framed>.yrcrown>svg.cloud{height:74px}
+  .yrtop.framed .poster>svg.cloud{display:none}
+}
+
+/* r56: 2000-2006 art (artwork-45/46) */
+.seam .sm-wm{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;height:calc(64px*var(--sc));display:block;z-index:250}
+.seam .sm-wm.sm-wm02{height:calc(34px*var(--sc));bottom:22px}
+.poster[data-yr="2006"] .po-badge{width:auto!important;max-height:300px;margin:0 auto!important}
+@media (min-width:1000px){.yrtop .poster[data-yr="2006"] .po-badge{max-height:360px}}
+
+@media (min-width:1000px){
+  .yrtop.framed:not(:has(>.hero)){display:block}
+  .yrtop.framed:not(:has(>.hero))>.yrcrown{margin:0 -28px}
+  .yrtop.framed:not(:has(>.hero)) .poster>.stripe:first-child{display:none}
+  .seam .sm-wm.sm-wm02{height:calc(50px*var(--sc));bottom:20px}
+  .seam .sm-wm{height:calc(70px*var(--sc))}
+}
+
+/* r56c (Zale, Nov 22): no dates tag under the logo; bigger logo; the frame is the year's boldest color, the poster panel stays paper */
+.yrtop .po-art .po-dates{display:none!important}
+@media (min-width:1000px){
+  .yrtop.framed{background:linear-gradient(to bottom,transparent 0 58px,var(--mat) 58px);padding:0 28px 28px;column-gap:20px}
+  .yrtop.framed>.yrcrown .sm-g path,.yrtop.framed>.yrcrown svg.cloud path:last-child{fill:var(--mat)}
+  .yrtop.framed>.hero{border:3px solid var(--paper)}
+  .yrtop.framed .poster{background:var(--paper)!important;border-radius:4px}
+  .yrtop.framed .poster .po-in{padding-top:36px}
+  .yrtop .poster.joined .po-in,.yrtop .poster.solo .po-in{grid-template-columns:240px minmax(0,1fr)}
+  .yrtop .po-art,.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:240px}
+}
+
+/* r57 (Zale, Nov 22 19:57: "too many white ones", go deeper into customization): a pale paper takes a wash of the year's color,
+   and the poster panel gets a printed border in the year's stripe colors (outer band, paper gap, ink rule), like a screen-printed poster */
+@media (min-width:1000px){
+  .yrtop.framed .poster{background:var(--pnl)!important;border-radius:2px;
+    box-shadow:inset 0 0 0 10px var(--s1),inset 0 0 0 14px var(--pnl),inset 0 0 0 16px var(--ink)}
+  .yrtop.framed .poster .po-in{padding:44px 52px 48px}
+  .yrtop.framed>.hero{border:none;border-radius:2px;box-shadow:0 0 0 3px var(--pnl),0 0 0 5px var(--ink)}
+  .yrtop.framed{column-gap:26px;padding:0 32px 32px}
+  .yrtop.framed .poster .stripe{display:none}
+}
+
+@media (min-width:1000px){
+  .yrtop.framed .poster.joined,.yrtop.framed .poster.solo{background:var(--pnl)!important}
+  .yrtop.framed .poster .po-in{background:transparent!important}
+}
+/* r58 (Zale, Nov 22 20:06) */
+/* the year list opened black on Windows: an invisible select hides its own option list there; keep the select see-through, not invisible */
+.yrbar .yrchip select{opacity:1;color:transparent;background:transparent}
+.yrbar .yrchip select option{color:#1c1718;background:#fff}
+/* the reel blurb gets three lines, and the photo no longer fades to a solid band at the bottom */
+.hero.reel .hero-sc{background:linear-gradient(180deg,rgba(20,16,17,.25) 0,rgba(20,16,17,0) 22%,rgba(20,16,17,0) 44%,rgba(20,16,17,.62) 78%,rgba(20,16,17,.78) 100%)}
+.hero.reel .hero-sub{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:1000px){
+  .yrtop>.hero.reel .hero-sub{max-width:26ch;font-size:18px}
+  /* opening the whole bill no longer stretches the photo: it holds its size and stays in view */
+  .yrtop.framed>.hero{align-self:start;position:sticky;top:12px;height:660px;min-height:0}
+}
+.hero .krow .k{white-space:nowrap}
+
+/* r59: the wall of year logos */
+.ywopen{background:none;font:inherit;color:inherit}
+.ywall[hidden]{display:none!important}
+.ywall{position:fixed;inset:0;z-index:900;background:#181415;display:flex;flex-direction:column;padding:16px 16px 24px;overflow:auto;scrollbar-width:none}
+.ywall::-webkit-scrollbar{display:none}
+.yw-h{display:flex;align-items:center;justify-content:space-between;max-width:1100px;width:100%;margin:0 auto 12px}
+.yw-h p{font-family:var(--display);font-size:26px;letter-spacing:.04em;color:var(--cream);margin:0}
+.yw-x{width:48px;height:48px;border:2px solid var(--line2);border-radius:6px;background:none;color:var(--cream);font-size:28px;line-height:1;cursor:pointer}
+.yw-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px;max-width:1100px;width:100%;margin:0 auto}
+.yw-i{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;border:2px solid transparent;border-radius:6px;background:rgba(255,255,255,.04);color:var(--cream);cursor:pointer;font:inherit}
+.yw-i:hover,.yw-i:focus-visible{border-color:var(--gold,#D6B54A)}
+.yw-i[aria-current]{border-color:var(--gold,#D6B54A);background:rgba(214,181,74,.12)}
+.yw-l{display:flex;align-items:center;justify-content:center;width:100%;height:76px}
+.yw-l img{max-width:100%;max-height:76px;object-fit:contain}
+.yw-l i{font-style:normal;font-family:var(--display);font-size:22px;color:var(--dim)}
+.yw-i b{font-family:var(--display);font-size:18px;letter-spacing:.04em}
+.yw-off{cursor:default;opacity:.55}
+.yw-off .yw-l i{font-family:var(--text);font-size:14px}
+@media (min-width:1000px){.ywall{padding:32px}.yw-g{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}.yw-l{height:104px}.yw-l img{max-height:104px}}
+/* r59b (Zale, Nov 22 20:13): the logos shrink so every year fits on one screen, no scrolling */
+.ywall{padding:12px 12px 16px;justify-content:center}
+.yw-h{margin-bottom:8px}
+.yw-h p{font-size:22px}
+.yw-g{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.yw-i{gap:3px;padding:6px 2px 5px;min-height:44px}
+.yw-l{height:46px}
+.yw-l img{max-height:46px}
+.yw-l i{font-size:16px}
+.yw-i b{font-size:14px}
+.yw-off .yw-l i{font-size:11px}
+@media (min-width:700px){.yw-g{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.yw-l{height:64px}.yw-l img{max-height:64px}.yw-i b{font-size:16px}}
+@media (min-width:1000px){.ywall{padding:24px 32px}.yw-g{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}.yw-l{height:78px}.yw-l img{max-height:78px}}
+
+/* r60: 2027 in the same frame (no logo yet) */
+@media (min-width:1000px){
+  .yrtop.framed.f27 .p27{border-radius:2px;box-shadow:inset 0 0 0 10px var(--s1),inset 0 0 0 14px var(--pnl),inset 0 0 0 16px var(--paper);display:flex;flex-direction:column;justify-content:center}
+  .yrtop.framed.f27 .p27>.stripe{display:none}
+  .yrtop.framed.f27 .p27-in{padding:48px 56px}
+  .yrtop.framed.f27>.hero{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+}
+
+/* r61 (Zale, Nov 22 20:23) */
+@media (min-width:1000px){
+  /* the frame carries the year's poster art, washed in the frame color */
+  .yrtop.framed{isolation:isolate}
+  .yrtop.framed::before{content:"";position:absolute;left:0;right:0;top:58px;bottom:0;z-index:-1;background:var(--post) center 30%/cover no-repeat;opacity:.38;mix-blend-mode:luminosity;pointer-events:none}
+  .yrtop.framed{background:linear-gradient(to bottom,transparent 0 58px,var(--mat) 58px)}
+  /* "This is the lineup in" sits under the year buttons, right above the names, and is bigger */
+  .yrtop .poster .po-ctl{grid-column:2;grid-row:1;margin-top:4px}
+  .yrtop .poster .po-cap{grid-column:2;grid-row:2;margin-top:22px;font-size:44px;line-height:1.02}
+  .yrtop .po-names{margin-top:22px}
+  /* 2006: the tall rider stands as a card beside the buttons, not squeezed into the logo box */
+  .yrtop .poster[data-yr="2006"] .po-art{grid-row:1/span 3;width:200px}
+  .yrtop .poster[data-yr="2006"] .po-badge{max-height:none!important;width:200px!important;height:auto}
+}
+.poster[data-yr="2006"] .po-badge{max-height:260px}
+/* r61b: the poster art shows in the band above the frame (more room, more color), fading up into the dark; the 2006 rider stays beside the buttons */
+@media (min-width:1000px){
+  .yrtop.framed::before{display:none}
+  .yrtop.framed{background:linear-gradient(to bottom,transparent 0 104px,var(--mat) 104px)}
+  .yrtop.framed>.yrcrown{height:120px}
+  .yrtop.framed>.yrcrown>.seam,.yrtop.framed>.yrcrown>svg.cloud{height:74px;top:auto}
+  .yrtop.framed>.yrcrown::before{content:"";position:absolute;inset:0 0 10px 0;background:var(--post) center 35%/cover no-repeat;opacity:.5;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%)}
+  .yrtop .poster[data-yr="2006"] .po-art{grid-row:1/span 2;width:200px}
+  .yrtop .poster[data-yr="2006"] .po-badge{width:auto!important;max-width:200px;max-height:320px!important;margin:0 auto!important}
+}
+
+/* r62 (Zale, Nov 22 20:29): top band back to the plain horizon (it was busy); the poster art lives inside the panel as a faint texture;
+   panels without a readable poster color go dark with light names; year buttons and caption sit lower */
+@media (min-width:1000px){
+  .yrtop.framed>.yrcrown::before{display:none}
+  .yrtop.framed{background:linear-gradient(to bottom,transparent 0 58px,var(--mat) 58px)}
+  .yrtop.framed>.yrcrown{height:74px}
+  .yrtop.framed.dark .poster{--paper:var(--dkp)!important;--ink:var(--dki)!important;--ink2:var(--dki2)!important}
+  .yrtop.framed .poster{position:relative;isolation:isolate}
+  .yrtop.framed .poster::after{content:"";position:absolute;inset:18px;z-index:-1;background:var(--post) center 30%/cover no-repeat;opacity:.09;mix-blend-mode:multiply;pointer-events:none}
+  .yrtop.framed.dark .poster::after{mix-blend-mode:screen;opacity:.12}
+  .yrtop .poster .po-ctl{margin-top:34px}
+  .yrtop .poster .po-cap{margin-top:30px}
+}
+/* r62b: on a dark panel the year logo sits on a small paper plate, so dark lettering in the logo still reads */
+@media (min-width:1000px){
+  .yrtop.framed{--pp:var(--paper)}
+  .yrtop.framed.dark .po-art .po-badge{background:var(--pp);padding:12px;border-radius:3px;box-shadow:0 0 0 3px var(--dki2);box-sizing:border-box}
+  .yrtop.framed.dark .poster[data-yr="2006"] .po-badge{background:none;padding:0;box-shadow:none}
+}
+/* r63 (Zale, Nov 22 20:41: "the white square does not work"): no plate; the logo gets a die-cut sticker edge in the year's light color that follows its own shape */
+@media (min-width:1000px){
+  .yrtop.framed.dark .po-art .po-badge{background:none!important;padding:0!important;box-shadow:none!important;
+    filter:drop-shadow(3px 0 0 var(--dki2)) drop-shadow(-3px 0 0 var(--dki2)) drop-shadow(0 3px 0 var(--dki2)) drop-shadow(0 -3px 0 var(--dki2))}
+  .yrtop.framed.dark .poster[data-yr="2006"] .po-badge{filter:none}
+}
+
+@media (min-width:1000px){.yrtop.framed.litp .po-art .po-badge{filter:none}.yrtop.framed.litp .poster::after{mix-blend-mode:multiply;opacity:.1}}
+/* r65 (Zale, Nov 22 20:58, picked A): on phone the year's horizon sits as a cap above the reel (video keeps full width and height);
+   the horizon between the reel and the poster goes, so the art lives only at the top, like desktop */
+@media (max-width:999px){
+  .yrtop.framed>.yrcrown{display:block;position:relative;height:52px;margin:0}
+  .yrtop.framed>.yrcrown>.seam,.yrtop.framed>.yrcrown>svg.cloud{position:absolute;left:0;right:0;bottom:0;height:52px;width:100%;--sc:.62}
+  .yrtop.framed>.yrcrown .sm-g path,.yrtop.framed>.yrcrown svg.cloud path:last-child{fill:var(--mat)}
+  .yrtop.framed>.hero{border-top:6px solid var(--mat)}
+  .yrtop.framed .poster.joined>.seam,.yrtop.framed .poster.joined>svg.cloud{display:none}
+}
+
+/* r66: one continuous artist story */
+.liner.one .body{margin-top:14px}
+.liner.one .sets{margin-top:22px;padding-top:14px;border-top:1px solid var(--line2)}
+.liner.one .sets p:last-child{margin-top:6px;font-size:16px;line-height:1.5;color:var(--cream)}
+/* r67 (Zale, Nov 22 21:12), phone: the year chooser rides up top in a thin bar that stays on screen; no holiday strip on Lineup pages;
+   one thin line of the year's border above a tall reel; no dates box; the lineup panel matches desktop (frame color, poster-color panel,
+   sticker-edge logo, printed border) in one column */
+@media (max-width:999px){
+  main.screen:has(.yrbar) .sale{display:none}
+  .yrbar{position:sticky;top:0;z-index:60;padding:6px 12px;border-bottom:0}
+  .yrbar .yrchip{height:38px;padding:0 6px 0 10px}
+  .yrbar .yrchip .yc-y{font-size:21px}
+  .yrbar .yrchip .yc-k{font-size:10px}
+  .yrtop.framed>.yrcrown{height:20px;overflow:hidden}
+  .yrtop.framed>.yrcrown>.seam,.yrtop.framed>.yrcrown>svg.cloud{height:20px;--sc:.28}
+  .yrtop.framed>.yrcrown .sm-sun{display:none}
+  .yrtop.framed>.hero{border-top:0}
+  .yrtop>.hero.hyr{height:min(640px,calc(100svh - 150px))}
+  .yrtop .po-art .po-dates{display:none!important}
+  /* the panel */
+  .yrtop.framed>.poster{background:var(--mat)!important;padding:10px;margin:0!important}
+  .yrtop.framed>.poster .po-in{position:relative;isolation:isolate;background:var(--pnl);border-radius:2px;padding:30px 20px 28px;
+    box-shadow:inset 0 0 0 8px var(--s1),inset 0 0 0 11px var(--pnl),inset 0 0 0 13px var(--ink)}
+  .yrtop.framed>.poster .po-in::after{content:"";position:absolute;inset:14px;z-index:-1;background:var(--post) center 30%/cover no-repeat;opacity:.09;mix-blend-mode:multiply;pointer-events:none}
+  .yrtop.framed.dark>.poster{--paper:var(--dkp)!important;--ink:var(--dki)!important;--ink2:var(--dki2)!important}
+  .yrtop.framed.dark>.poster .po-in{box-shadow:inset 0 0 0 8px var(--s1),inset 0 0 0 11px var(--pnl),inset 0 0 0 13px var(--dki)}
+  .yrtop.framed.dark>.poster .po-in::after{mix-blend-mode:screen;opacity:.12}
+  .yrtop.framed.dark .po-art .po-badge{filter:drop-shadow(2px 0 0 var(--dki2)) drop-shadow(-2px 0 0 var(--dki2)) drop-shadow(0 2px 0 var(--dki2)) drop-shadow(0 -2px 0 var(--dki2))}
+  .yrtop.framed.litp .po-art .po-badge,.yrtop.framed .poster[data-yr="2006"] .po-badge{filter:none}
+  .yrtop.framed>.poster>.stripe{display:none}
+  .yrtop.framed .poster.joined .po-badge{margin-top:0}
+}
+
+/* r68: the year chooser lives in the header title; the separate band shows only where the header is not drawn (inside the live app until Site Build folds it in) */
+main.screen:has(.hd .hd-yr) .yrbar{display:none}
+.hd-yr{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:4px 10px 4px 0;margin:0;color:inherit;font:inherit;cursor:pointer;min-height:44px;justify-content:center;text-align:left}
+.hd-yr i{display:inline-flex;align-items:center;gap:5px;font-style:normal;color:var(--gold,#D6B54A);font-family:var(--display);font-size:20px;letter-spacing:.04em;line-height:1}
+.hd-yr i svg{width:13px;height:13px}
+.hd-yr b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+.hd-yr:focus-visible{outline:2px solid var(--gold,#D6B54A);outline-offset:2px}
+@media (max-width:999px){main.screen:has(.hd .hd-yr) .hd{position:sticky;top:0;z-index:60}}
+
+/* r70 (Zale, Nov 22 21:40): back + 2027 logo stay on the left as home; the year chooser is a centered rounded-square button, words only */
+.hd:has(.hd-yr) .hd-rule{display:none}
+.hd-yr{flex-direction:row;align-items:center;gap:8px;padding:0 14px;height:44px;min-height:44px;flex:none;border:1.5px solid var(--gold,#D6B54A);border-radius:4px;background:#221E20;color:#F2EDE3}
+.hd-yr:hover{background:#2C2729}
+.hd-yr b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;line-height:1;font-weight:700}
+.hd-yr i{font-size:21px;line-height:1}
+.hd-yr>svg{width:13px;height:13px;color:var(--gold,#D6B54A);flex:none}
+.hd-yr[aria-expanded="true"]>svg{transform:rotate(180deg)}
+@media (max-width:599px){
+  .hd:has(.hd-yr){gap:6px}
+  .hd-yr{padding:0 10px;gap:7px}
+  .hd-yr b{font-size:9.5px;letter-spacing:.12em;writing-mode:horizontal-tb}
+  .hd-yr{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:7px;row-gap:3px;align-content:center}
+  .hd-yr b{grid-column:1;grid-row:1}
+  .hd-yr i{grid-column:1;grid-row:2;font-size:18px}
+  .hd-yr>svg{grid-column:2;grid-row:1/3;align-self:center}
+}
+
+/* r71 (Zale, Nov 22 21:45, picked Light): artist pages wear their year at the edges; the photo and story stay the stars */
+.acrown{position:relative;height:20px;overflow:hidden;background:var(--paper)}
+.acrown>.seam,.acrown>svg.cloud{position:absolute;left:0;right:0;bottom:0;width:100%;height:20px;--sc:.28}
+.acrown .sm-sun{display:none}
+.acrown .sm-g path,.acrown svg.cloud path:last-child{fill:var(--mat)}
+@media (min-width:1000px){
+  .acrown{height:44px}
+  .acrown>.seam,.acrown>svg.cloud{height:44px;--sc:.52}
+  .acrown .sm-sun{display:none}
+}
+main[id^="a-"] .hact{border-top:4px solid var(--mat)}
+main[id^="a-"] .kick{color:var(--acc)}
+main[id^="a-"] .liner .sets{border-left-color:var(--acc)}
+/* Their Pickathons: the logo wall's tiles, each with its year's color as a printed band along the bottom */
+.at-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px;max-width:760px}
+.at-i{position:relative;padding-bottom:12px;overflow:hidden}
+.at-i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yb)}
+.at-i .yw-l{height:64px}
+.at-i .yw-l img{max-height:64px}
+.at-i b{font-size:17px}
+@media (min-width:1000px){.at-g{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.at-i .yw-l{height:84px}.at-i .yw-l img{max-height:84px}}
+/* r72 (Zale, Nov 22 21:53): the artist hero fades only enough to read the name, like Home and the year reels; no full fade to the page */
+main[id^="a-"] .hact .hero-sc{background:linear-gradient(180deg,rgba(20,16,17,.22) 0,rgba(20,16,17,0) 20%,rgba(20,16,17,0) 50%,rgba(20,16,17,.55) 76%,rgba(20,16,17,.74) 100%)}
+/* r73 (Zale, Nov 22 21:53-21:56): artist hero = that year's photo reel with one big play button; the year strip turned upside down closes its bottom; no holiday strip on artist pages */
+main[id^="a-"] .sale{display:none}
+.acrown.afoot{transform:scaleY(-1);background:transparent}
+.hact .ring.lg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;pointer-events:auto;cursor:pointer}
+.hact .hero-sub{margin:10px 0 0;max-width:34em;font-size:16px;line-height:1.4;color:#F2EDE3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hact .ah-meta{margin-top:6px}
+/* r74 (Zale, Nov 22 22:03): the year block under the artist reel: year logo, year and stage, then the years they played (each opens that year's lineup) */
+.ayb{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:14px 18px 0;padding:12px 14px;background:var(--yp);color:var(--yi);border-radius:4px;box-shadow:inset 0 0 0 4px var(--mat),inset 0 0 0 6px var(--yp),inset 0 0 0 7.5px var(--yi)}
+.ayb-l{display:grid;place-items:center;width:64px;height:64px}
+.ayb-l img{max-width:64px;max-height:64px;object-fit:contain}
+.ayb-t b{display:block;font-family:var(--display);font-size:22px;letter-spacing:.03em;line-height:1.1}
+.ayb-t span{display:block;font-size:14px;font-weight:600;margin-top:2px}
+.ayb-y{grid-column:1/-1;padding-top:6px}
+.ayb-y p{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.ayb-y div{display:flex;flex-wrap:wrap;gap:8px}
+.ayb-y button{min-width:64px;height:44px;padding:0 12px;border-radius:4px;border:1.5px solid var(--yi);background:transparent;color:var(--yi);font-family:var(--display);font-size:18px;letter-spacing:.04em;cursor:pointer}
+.ayb-y button[aria-current]{background:var(--yi);color:var(--yp)}
+@media (min-width:1000px){
+  .ayb{grid-template-columns:auto 1fr auto;margin:18px auto 0;max-width:1152px;width:calc(100% - 128px);padding:14px 20px}
+  .ayb-l{width:76px;height:76px}.ayb-l img{max-width:76px;max-height:76px}
+  .ayb-y{grid-column:auto;padding-top:0;text-align:right}.ayb-y div{justify-content:flex-end}
+}
+.acrown .sm-disc,.acrown .sm-badge{display:none}
+/* r76 (Zale, Nov 22 22:45, picked A): the year seal across the join of the photo and the page; replaces r74's card */
+.aseal{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;margin:-52px auto 0;text-align:center;pointer-events:none}
+.as-l{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--yp);box-shadow:0 0 0 3px var(--mat),0 0 0 5px var(--yp),0 0 0 6.5px var(--yi),0 6px 14px rgba(0,0,0,.35)}
+.as-l img{max-width:62px;max-height:62px;object-fit:contain}
+.aseal p{margin:12px 0 0;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+@media (min-width:1000px){.aseal{margin-top:-70px}.as-l{width:96px;height:96px}.as-l img{max-width:72px;max-height:72px}.aseal p{font-size:13px}}
+@media (max-width:999px){main[id^="a-"] .hact .hero-tx{padding-bottom:62px}}
+@media (max-width:999px){.hact .ring.lg{top:34%}}
+.aseal{margin-bottom:-14px}
+/* Dec 4 (Zale, picked B): phone only. The seal leaves the photo's edge and the play button sits at the photo's center; the year block under the photo opens that year's page */
+.ayl{display:none}
+@media (max-width:999px){
+  main[id^="a-"] .hact{height:520px!important}
+  main[id^="a-"] .hact .hero-tx{padding-bottom:26px}
+  main[id^="a-"] .hact .ring.lg{top:36%!important}
+  /* Dec 4 (Zale): on phone the photo leads; the year's mountain strip stays on desktop only (the year block under the photo names the year) */
+  .hzn-art{display:none!important}
+  .aseal{display:none}
+  .ayl{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;margin:14px 18px 0;padding:12px 14px;background:rgba(255,255,255,.07);border-left:3px solid var(--acc);border-radius:4px;color:#F2EDE3;text-decoration:none;min-height:44px}
+  .ayl-l{display:grid;place-items:center;width:64px;height:64px}
+  .ayl-l img{max-width:64px;max-height:64px;object-fit:contain}
+  .ayl-t b{display:block;font-family:var(--display);font-size:20px;letter-spacing:.03em;line-height:1.1;font-weight:400}
+  .ayl-t span{display:block;font-size:14px;font-weight:600;margin-top:3px;opacity:.85}
+  .ayl-x{font-size:28px;line-height:1;color:var(--acc)}
+}
+/* r83 (Zale, Nov 23 23:26): on the year reel and artist hero the class word sits left and the genre right, one line, never wrapping (like the 2027 square cards) */
+.hero .krow,.ahero .krow{justify-content:space-between;white-space:nowrap;letter-spacing:.08em;min-width:0}
+.hero .krow .g::before,.ahero .krow .g::before{display:none}
+.hero .krow .g,.ahero .krow .g{text-align:right}
+.hero .krow.tight,.ahero .krow.tight{font-size:13px;letter-spacing:.05em}
+/* r84: "If you like" shelf cards on artist pages had zero width (width:auto + aspect-ratio inside a flex row); give them the shelf's height-based width */
+.swipe>.card.tt{flex:none;width:245px;height:306px}
+
+/* r84 (Zale, Nov 23 23:48): card lines read in sentence case; the class word and name stay in caps */
+.card .cline{text-transform:none;letter-spacing:0;font-weight:500}
+
+/* r87 (Zale, Nov 24 07:22, copy_review-60): sets as a where-and-when graphic, one stub per set, in the year accent */
+.setg{margin:26px 0 6px}
+.setg ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.setg .st{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px 13px 16px;border:1px solid var(--line2);border-radius:6px;background:rgba(255,255,255,.03)}
+.setg .st::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--acc,#D6B54A)}
+.setg .st-d{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc,#D6B54A)}
+.setg .st-d i{font-style:normal;font-weight:600;letter-spacing:.06em;color:var(--cream);opacity:.8;margin-left:8px}
+.setg .st-t{font-family:var(--display);font-size:30px;line-height:1.05;color:var(--cream);margin-top:4px}
+.setg .st-t small{font-size:.5em;margin-left:3px;letter-spacing:.04em}
+.setg .st-l{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.setg .st-p{font-size:16px;font-weight:600;line-height:1.3;color:var(--cream);margin-top:6px}
+@media(min-width:1000px){
+ .liner.one{display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:48px;align-items:start}
+ .liner.one>*{grid-column:1}
+ .liner.one>.setg{grid-column:2;grid-row:1 / span 20;margin:0;position:sticky;top:96px}
+ .liner.one>.setg ul{grid-template-columns:1fr}
+}
+/* r87: the year-reel line (~120 characters) never cuts off: four lines allowed on the narrower desktop reel */
+.hero.reel .hero-sub{-webkit-line-clamp:4;line-clamp:4}
+
+/* r88 (Zale, Nov 24 07:46): artist page polish. Hero line = who they were that year */
+main[id^="a-"] .hact .hero-sub{font-size:18px;line-height:1.35;max-width:30em;-webkit-line-clamp:3}
+@media(min-width:1000px){main[id^="a-"] .hact .hero-sub{font-size:24px;line-height:1.3;max-width:26em}}
+/* liner notes as a timeline: a thin rail, the Pickathon marker holds the sets as one-line chips */
+.liner.tl .tl-rail{position:relative;padding-left:22px;border-left:2px solid var(--line2);margin-left:4px}
+.liner.tl .tl-rail .body{margin:0 0 14px}
+.liner.tl .tl-pk{position:relative;margin:4px 0 18px;padding:12px 14px;border-radius:6px;background:rgba(214,181,74,.08);border:1px solid rgba(214,181,74,.35)}
+.liner.tl .tl-dot{position:absolute;left:-31px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--acc,#D6B54A);box-shadow:0 0 0 4px var(--bg,#2a2526)}
+.liner.tl .tl-y{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc,#D6B54A)}
+.liner.tl .tl-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.liner.tl .tl-c li{font-size:15px;line-height:1.4;color:var(--cream)}
+.liner.tl .tl-c b{font-weight:800;margin-right:6px;color:var(--cream)}
+.liner.tl .setg{display:none}
+/* follow and listen */
+.fol{margin:22px 0 0;padding:16px 16px 14px;border:1px solid var(--line2);border-radius:6px}
+.fol .fol-l{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.fol .fol-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line2);border-radius:4px;font-size:15px;font-weight:700;color:var(--cream);text-decoration:none}
+.fol .fol-l a:hover{border-color:var(--acc,#D6B54A)}
+.fol .fol-f{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.fol .fol-f dt{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;opacity:.75;padding-top:2px}
+.fol .fol-f dd{margin:0;color:var(--cream)}
+@media(min-width:1000px){
+ .liner.one.tl{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-items:start}
+ .liner.one.tl>.tl-main{grid-column:1}.liner.one.tl>.fol{grid-column:2;margin:34px 0 0;position:sticky;top:96px}
+}
+/* every pickathon: one small card per visit */
+.shelf.every .swipe{gap:12px}
+.shelf.every .ev{flex:none;width:220px;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;border:1px solid var(--line2);background:rgba(255,255,255,.03);text-decoration:none;color:var(--cream)}
+.shelf.every .ev.on{border-color:var(--acc,#D6B54A);box-shadow:inset 0 0 0 1px var(--acc,#D6B54A)}
+.shelf.every .ev-p{display:block;width:100%;height:130px;object-fit:cover}
+.shelf.every .ev-n{background:#3a3334}
+.shelf.every .ev-b{position:relative;display:flex;flex-direction:column;gap:4px;padding:30px 12px 14px}
+.shelf.every .ev-i{position:absolute;top:-26px;left:10px;width:50px;height:50px;object-fit:contain}
+.shelf.every .ev-y{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc,#D6B54A)}
+.shelf.every .ev-l{font-size:15px;line-height:1.35}
+/* if you like: smaller cards, no blurb */
+.shelf.yl .swipe>.card.tt{width:170px;height:212px}
+.shelf.yl .card .cline,.shelf.yl .card .cstory,.shelf.yl .card .krow .g{display:none}
+.shelf.yl .card .cname{font-size:15px}
+.shelf.yl .card.seeall{display:none}
+.shelf.every .ev-n{display:flex;align-items:center;justify-content:center}.shelf.every .ev-n img{width:84px;height:84px;object-fit:contain}
+/* r89 artist page: That weekend, All <act>, panel placeholders and years */
+.liner.tl .tl-pk{padding:8px 14px}.liner.tl .tl-pk .tl-y{margin:0}
+.shelf.weekend .wk{flex:none;width:210px}.shelf.weekend .vth{display:block;position:relative;height:118px;border-radius:10px;overflow:hidden;background:#2b2627}
+.shelf.weekend .vth img{width:100%;height:100%;object-fit:cover}
+.shelf.weekend .wk-n{display:flex;height:100%;align-items:center;justify-content:center;background:#332d2e}.shelf.weekend .wk-ic{width:64px;height:64px;object-fit:contain;opacity:.9}
+.shelf.weekend .wk>b{display:block;margin-top:10px;font-size:17px;font-weight:700;color:#f3ead8}.shelf.weekend .wk>b i{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d9b24a;margin-left:6px}
+.shelf.weekend .wk>span:last-child{display:block;margin-top:2px;font-size:14px;color:#b9ad9c}
+.shelf.allact .vid{width:200px}.shelf.allact .ay-y{position:absolute;top:8px;right:10px;font-family:var(--disp,inherit);font-size:20px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:2}
+.fol .fol-l .ph{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px dashed rgba(243,234,216,.28);border-radius:6px;color:rgba(243,234,216,.4);font-size:14px}
+.fol .fol-yk{margin:14px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b9ad9c}
+.fol .fol-y{display:flex;flex-wrap:wrap;gap:8px}.fol .fol-y a,.fol .fol-y span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(243,234,216,.25);border-radius:6px;color:#f3ead8;font-size:15px;text-decoration:none}
+.fol .fol-y span.on{border-color:#d9b24a;color:#d9b24a;background:rgba(217,178,74,.1)}
+.liner.tl .tl-wk .shelf.weekend.in{margin:10px 0 0;padding:0}.liner.tl .tl-wk .shelf.weekend.in .wk{width:170px}.liner.tl .tl-wk .shelf.weekend.in .vth{height:96px}
+.liner.tl .tl-pk:has(.tl-wk){background:none;border:0;padding:6px 0 4px}
+.shelf.weekend .wk{scroll-snap-align:start}
+.liner.tl .tl-pk .tl-s{margin:4px 0 0;font-size:14px;line-height:1.45;color:#d8ccb6}
+.shelf.weekend .wk-ic{width:34px;height:34px;opacity:.55}.shelf.weekend .wk-n{background:#2f2a2b;border:1px solid rgba(243,234,216,.1);border-radius:10px}
+.shelf.weekend .vth img.wk-ic{width:34px;height:34px;object-fit:contain;opacity:.55}
+a.hd-yr{text-decoration:none}
+/* r90: one shelf with year labels; year icon seal */
+.shelf.onesh .gl{margin:0 0 8px;height:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9ad9c;font-weight:700;white-space:nowrap}
+.shelf.onesh .gl.on{color:#d9b24a}
+.shelf.onesh .wk{width:200px}.shelf.onesh .vid>b,.shelf.onesh .wk>b{font-size:16px}
+.aseal.ic .as-l{background:none;border:0;box-shadow:none}.aseal.ic .as-l img.as-ic{width:100%;height:100%;object-fit:contain}
+.aseal.ic .as-l{width:92px;height:92px}.aseal.ic .as-l img.as-ic{max-width:92px;max-height:92px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+@media (min-width:1000px){.aseal.ic .as-l{width:116px;height:116px}.aseal.ic .as-l img.as-ic{max-width:116px;max-height:116px}}
+/* r90c Live at Pickathon CD track card */
+.shelf.weekend .cd-c{display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(135deg,#3b3335,#2a2526);border:1px solid rgba(243,234,216,.12)}
+.shelf.weekend .vth img.cd-ic{width:66px;height:66px;object-fit:contain;flex:none}
+.shelf.weekend .cd-l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:#d9b24a;font-weight:700}
+.shelf.weekend .cd-sp{position:absolute;right:10px;bottom:10px}
+.shelf.weekend .wk.cd{cursor:pointer}
+.shelf.weekend .cd-sp{position:absolute;right:10px;bottom:10px;width:40px;height:40px}.shelf.weekend .cd-sp>*{position:static!important;transform:none!important;margin:0!important}
+/* r91 year lineup playlist line under the poster */
+.po-listen{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0 0;font-size:15px;font-weight:700;color:var(--ink,#2b2627);text-decoration:none;border-bottom:1.5px solid currentColor;line-height:1.2;padding-top:10px}
+.po-listen{display:flex;width:max-content;margin:2px auto 0;align-self:center;justify-self:center}
+.shelf.weekend .cd-c{position:relative}.shelf.weekend .vth img.cd-cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.shelf.weekend .cd-c .ring{z-index:2}
+/* r93 MOCK: Artwork's top-edge horizons (artwork-52 preview) */
+.hzn{background:#2B2628;overflow:hidden;line-height:0;border-bottom:3px solid var(--acc,#D6B54A)}
+.hzn img{display:block;height:72px;width:auto;max-width:none;margin:0 auto;position:relative;left:50%;transform:translateX(-50%)}
+@media (min-width:700px){.hzn img{height:96px}}
+@media (min-width:1000px){.hzn img{height:120px}}
+.hzn-art img{height:56px}@media (min-width:1000px){.hzn-art img{height:96px}}
+.hzn-foot{height:3px;background:var(--acc,#D6B54A)}
+/* r93c year-page join: accent line + year icon, the same join as the artist page */
+.yjoin{position:relative;height:3px;background:var(--acc,#D6B54A);margin:0 0 56px}
+.yjoin img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+@media (min-width:1000px){.yjoin{margin-bottom:68px}.yjoin img{width:108px;height:108px}}
+/* r94 (Zale, Nov 24 10:39): desktop year top: photo and poster joined side by side at the same height, no red frame around or between them,
+   a bigger photo with bigger words; the join line and year icon close the bottom */
+@media (min-width:1000px){
+  .yrtop.framed{background:none!important;padding:0!important;column-gap:0!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;align-items:stretch!important;max-width:1280px}
+  .yrtop.framed::before{display:none!important}
+  .yrtop.framed>.hero{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;align-self:stretch!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+  .yrtop.framed>.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .yrtop.framed>.hero h1{font-size:clamp(48px,4.4vw,64px);line-height:1}
+  .yrtop.framed>.hero .hero-sub{font-size:20px;line-height:1.45;max-width:30ch}
+  .yrtop.framed>.hero .krow{font-size:14px}
+  .yrtop.framed .poster{border-radius:0!important;margin:0!important}
+  .yrtop.framed+.yjoin,.yjoin{margin-top:0}
+}
+@media (min-width:1000px){.yrtop .poster .po-in .po-listen{grid-column:1/-1;justify-self:center}.yrtop.framed .poster .po-in{padding-bottom:64px!important}}
+/* r95 (Zale, Nov 24 10:43): poster lines centered on desktop, each line kept to one line: a long headliner steps down in size to fit */
+@media (min-width:1000px){
+  .yrtop .po-names,.yrtop .po-names .po-ln,.yrtop .po-names div{text-align:center}
+  .yrtop .pl{justify-content:center!important}
+  .yrtop .po-names.then .pl span{white-space:nowrap!important}
+  .yrtop .po-names.then .pl.l1{font-size:min(64px,calc(640px / (0.74 * var(--n,10))))}
+  .yrtop .po-names.then .pl.l2{font-size:min(48px,calc(640px / (0.74 * var(--n,10))))}
+  .yrtop .po-names.then .pl.l3{font-size:min(31px,calc(640px / (0.74 * var(--n,10))))}
+  .yrtop .po-names.then .pl.l4{font-size:min(20px,calc(640px / (0.74 * var(--n,10))))}
+}
+/* r95b: the poster's name cloud: centered, every name on one line; a long name steps down to fit the column */
+@media (min-width:1000px){
+  .yrtop .po-names .pcloud{justify-content:center!important;max-width:none!important}
+  .yrtop .po-names .pcloud .pn{white-space:nowrap!important;overflow-wrap:normal!important;font-size:min(calc((var(--lo) + var(--s)*(var(--hi) - var(--lo))) * 1px),calc(620px / (0.74 * var(--n,10))))}
+}
+@media (max-width:999px){
+  .po-names .pcloud .pn{white-space:nowrap!important;overflow-wrap:normal!important;font-size:min(calc((var(--lo) + var(--s)*(var(--hi) - var(--lo))) * 1px),calc((100vw - 64px) / (0.74 * var(--n,10))))}
+}
+/* r97: fit each poster name to the names column itself (container width), every size */
+.po-names{container-type:inline-size}
+.po-names .pcloud .pn{white-space:nowrap!important;overflow-wrap:normal!important;font-size:min(calc((var(--lo) + var(--s)*(var(--hi) - var(--lo))) * 1px),calc(96cqw / (0.74 * var(--n,10))))!important}
+/* r98 (Zale, Nov 24 11:17): type size follows rank: names start at their magnitude size; app.js fits them so no lower-ranked name is ever
+   bigger than one above it, and no name wraps. Desktop: smaller logo and caption, the caption first, then the slider with room between */
+.po-names .pcloud:not(.rest) .pn{font-size:calc((var(--lo) + var(--s)*(var(--hi) - var(--lo))) * 1px)!important;white-space:nowrap!important}
+@media (min-width:1000px){
+  .yrtop .po-art,.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:176px!important}
+  .yrtop .poster .po-cap{grid-column:2!important;grid-row:1!important;margin-top:18px!important;font-size:32px!important;line-height:1.08!important;text-align:left}
+  .yrtop .poster .po-ctl{grid-column:2!important;grid-row:2!important;margin-top:26px!important;max-width:none!important;width:100%;gap:22px!important}
+  .yrtop .poster .po-ctl .po-track{min-width:120px}
+  .yrtop .poster .po-in{column-gap:40px!important}
+}
+@media (min-width:1000px){
+  .yrtop .poster .po-ctl .po-b{flex:none!important;white-space:nowrap;font-size:14px!important;padding:0 16px!important;height:46px!important}
+  .yrtop .poster .po-ctl .po-track{flex:1 1 auto!important;min-width:64px!important}
+  .yrtop .poster .po-ctl{gap:18px!important}
+}
+/* r99 (Zale, Nov 24 11:26): the slider sits centered in its column with room at both edges; the year riding the knob is bigger and readable */
+.po-ctl{width:calc(100% - 48px)!important;max-width:340px!important;margin-left:auto!important;margin-right:auto!important;gap:12px!important}
+.po-ctl .po-b{padding:0 12px!important}
+.po-yr{font-size:15px!important;letter-spacing:.06em!important;top:-26px!important}
+@media (min-width:1000px){
+  .yrtop .poster .po-ctl{width:auto!important;max-width:440px!important;justify-self:center!important;margin-left:auto!important;margin-right:auto!important;gap:22px!important;margin-top:40px!important}
+  .yrtop .poster .po-cap{text-align:center!important;justify-self:center!important}
+  .po-yr{font-size:19px!important;top:-32px!important}
+}
+/* r99b: slider gets real room: phone = nearly the panel width, smaller button type; desktop = its own centered row across the poster */
+.po-ctl{width:calc(100% - 20px)!important;max-width:360px!important;gap:10px!important}
+.po-ctl .po-b{padding:0 10px!important;font-size:12px!important;letter-spacing:.05em!important}
+.po-ctl .po-track{flex:1 1 auto!important;min-width:70px!important}
+.po-yr{top:auto!important;bottom:32px!important;font-size:16px!important}
+@media (min-width:1000px){
+  .yrtop .po-art{grid-row:1!important}
+  .yrtop .poster .po-cap{grid-column:2!important;grid-row:1!important;align-self:center!important;margin-top:0!important;font-size:34px!important}
+  .yrtop .poster .po-ctl{grid-column:1/-1!important;grid-row:2!important;justify-self:center!important;width:100%!important;max-width:520px!important;margin:38px auto 0!important;gap:22px!important}
+  .yrtop .poster .po-ctl .po-b{font-size:14px!important;padding:0 18px!important;letter-spacing:.08em!important}
+  .po-yr{font-size:20px!important;bottom:34px!important}
+}
+@media (max-width:379px){.po-ctl{gap:8px!important;width:calc(100% - 12px)!important}.po-ctl .po-b{font-size:11px!important;padding:0 8px!important;letter-spacing:.03em!important}.po-ctl .po-track{min-width:48px!important}}
+@media (max-width:999px){.poster .po-cap{font-size:22px!important;line-height:1.15!important}.po-yr{font-size:19px!important;bottom:34px!important}.po-ctl{margin-top:40px!important}}
+/* r100 (Zale, Nov 24 11:36): desktop: the slider goes back under the caption in the right column; the caption is the point: bigger, and it
+   crossfades between "as we booked it" and "if we booked it today" as the names move */
+.poster .po-cap{transition:none}
+@media (min-width:1000px){
+  .yrtop .po-art{grid-row:1/span 2!important;align-self:center!important}
+  .yrtop .poster .po-cap{grid-column:2!important;grid-row:1!important;align-self:end!important;margin-top:8px!important;font-size:42px!important;line-height:1.04!important;text-align:left!important;justify-self:start!important;color:var(--cap,#F2CF62)!important}
+  .yrtop .poster .po-ctl{grid-column:2!important;grid-row:2!important;justify-self:stretch!important;width:auto!important;max-width:none!important;margin:44px 8px 0 0!important;gap:14px!important}
+  .yrtop .poster .po-ctl .po-b{font-size:13px!important;padding:0 14px!important;letter-spacing:.06em!important}
+  .yrtop .poster .po-ctl .po-track{min-width:56px!important}
+}
+@media (max-width:999px){.poster .po-cap{font-size:26px!important;line-height:1.1!important;color:var(--cap,#F2CF62)!important}}
+/* r101: set lines in the story tick, one per line with a bold day and time */
+.tl-pk ul.tl-s{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.tl-pk ul.tl-s li{font-size:15px;line-height:1.35;color:var(--dim)}
+.tl-pk ul.tl-s li b{color:var(--cream);font-weight:800;margin-right:8px;letter-spacing:.01em}
+/* r101: year markers inside the artist shelf */
+.shelf.onesh .ym{flex:none;width:78px;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-left:2px solid #5a5254;padding:0 6px 0 10px;text-align:center;scroll-snap-align:start}
+.shelf.onesh .ym img{width:46px;height:46px;object-fit:contain}
+.shelf.onesh .ym b{font-size:19px;font-weight:800;letter-spacing:.02em;color:#f3ead8}
+.shelf.onesh .ym span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d9b24a;font-weight:700}
+.shelf.onesh .ym.on{border-left-color:#d9b24a}.shelf.onesh .ym.on b{color:#d9b24a}
+
+/* r108 stars (header spec Nov 24): star upper right on every card and artist photo; the year label moves upper left */
+.pk-star1{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:4px;background:rgba(43,38,40,.55);cursor:pointer}
+.pk-star1 path{fill:none;stroke:#F5EFE2}.pk-star1[aria-pressed=true] path{fill:#F2CF62;stroke:#F2CF62}
+.card{position:relative}
+.cstar{position:absolute;top:2px;right:2px;z-index:4}
+.cyr{left:12px;right:auto}
+.hact .hyr-y{left:16px;right:auto}
+.hact>.cstar{top:18px;right:8px;z-index:5}
+@media (min-width:1000px){.hact .hyr-y{left:max(64px,calc((100% - 1152px)/2));right:auto}.hact>.cstar{right:max(56px,calc((100% - 1152px)/2 - 8px))}}
+/* r106 (tablet 1000-1199): the poster sits in a ~580px panel beside the hero photo, so it stacks in one column like the phone; nothing may pass the panel edge */
+@media (min-width:1000px) and (max-width:1199px){
+  .poster.joined .po-in,.poster.solo .po-in{display:block;padding:0 24px 40px;text-align:center}
+  .poster .po-cap{width:auto;max-width:100%;font-size:28px;margin:20px 0 0}
+  .po-ctl{width:100%;max-width:340px;margin:18px auto 0;gap:8px}
+  .po-b{min-width:0;font-size:12px;letter-spacing:.05em;padding:0 10px;height:44px}
+  .po-names{width:100%;margin:22px 0 0;text-align:center}
+  .po-names .po-ln,.po-names div{text-align:center}
+  .po-names.then .pl.l1{font-size:38px}.po-names.then .pl.l2{font-size:30px}.po-names.then .pl.l3{font-size:22px}.po-names.then .pl.l4{font-size:16px}
+  .pl{justify-content:center}
+  .pcloud{justify-content:center;gap:4px 16px;max-width:100%}
+  .po-art{margin:0 auto}
+}
+/* r106: a long headliner name wraps inside the poster panel instead of running past its frame (tablet and small desktop) */
+@media (min-width:1000px) and (max-width:1439px){
+  .po-names .pcloud .pn,.pcloud .pn{white-space:normal;overflow-wrap:break-word;text-wrap:balance;max-width:100%;line-height:1}
+  .po-names .pcloud .pn{--hi:52}
+}
+@media (min-width:1200px) and (max-width:1439px){
+  .po-ctl{width:100%;max-width:100%;gap:8px}
+  .po-b{padding:0 10px;font-size:12px;letter-spacing:.05em}
+}
+@media (min-width:1200px) and (max-width:1439px){
+  /* r106: the controls column is ~285px here; the two buttons share a row and the slider drops under them */
+  .po-ctl{flex-wrap:wrap;justify-content:space-between;row-gap:46px;overflow:visible}
+  .po-b{padding:0 8px;font-size:12px;letter-spacing:.03em;white-space:nowrap;flex:0 0 auto}
+  .po-ctl>.po-track{order:3;flex:1 0 100%;width:100%;min-width:0;margin-top:26px}
+}
+/* r106 (Zale, Nov 24 22:31): the year logo on the poster is a bit big at tablet and small desktop */
+@media (min-width:1000px) and (max-width:1199px){
+  .yrtop .po-art,.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:128px!important}
+}
+@media (min-width:1200px) and (max-width:1439px){
+  .yrtop .po-art,.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:136px!important}
+}
+@media (min-width:1440px){
+  .yrtop .po-art,.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:150px!important}
+}
+/* r107 (Zale Nov 24 22:35): the poster logo and caption are sized from the headliner's fitted name size (--pH, set by fitPoster), so the bill leads at every width and every year:
+   logo height = 3.2 x headliner size (110 to 200px), caption = 0.62 x headliner size (18 to 40px). Tall stickers and round seals get the same height. */
+.poster .po-art,.poster .po-badge,.yrtop .po-art,.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:auto!important;max-width:none!important;height:clamp(110px,calc(var(--pH,40px)*3.2),200px)!important}
+.poster .po-art{display:flex;align-items:center;justify-content:center}
+.poster .po-badge{width:auto!important}
+.poster .po-cap,.yrtop .poster .po-cap{font-size:clamp(18px,calc(var(--pH,40px)*.62),40px)!important;line-height:1.1}
+/* r108 (Zale Nov 24 22:41): at 1000-1199 the top of the poster stays two columns: logo left, caption and controls right; the bill runs full width below */
+@media (min-width:1000px) and (max-width:1199px){
+  .yrtop .poster.joined .po-in,.yrtop .poster.solo .po-in,.poster.joined .po-in,.poster.solo .po-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;row-gap:0;align-items:center;text-align:left;padding:0 24px 40px}
+  .yrtop .po-art,.poster .po-art{grid-column:1;grid-row:1/span 2;margin:0;align-self:center}
+  .yrtop .poster .po-cap,.poster .po-cap{grid-column:2;grid-row:1;margin:0;text-align:left;align-self:end}
+  .yrtop .po-ctl,.po-ctl{grid-column:2;grid-row:2;margin:14px 0 0;max-width:340px;align-self:start}
+  .yrtop .poster .po-names,.po-names{grid-column:1/-1;grid-row:3;margin-top:26px}
+  .yrtop .poster .po-all{grid-column:1/-1;grid-row:4}.yrtop .poster .po-tap{grid-column:1/-1;grid-row:5}
+}
+@media (min-width:1000px) and (max-width:1199px){
+  .yrtop .poster.joined .po-in,.yrtop .poster.solo .po-in,.poster.joined .po-in,.poster.solo .po-in{padding:34px 36px 40px;column-gap:28px}
+}
+
+/* r113 (Zale Nov 29): follow links as icon buttons, kind 4 (44x44, 4px corners, 2px #6A6163 border) */
+.fol .fol-l a{width:44px;min-height:44px;height:44px;padding:0;justify-content:center;border:2px solid #6A6163;border-radius:4px;color:#F2EDE3}
+.fol .fol-l a:hover{border-color:#D6B54A;color:#F2CF62}
+/* panel round 2 (Nov 30): on a sideways phone the year and artist hero is short, so the play ring sat on the blurb; it moves to the photo's right side and the words keep the left */
+@media (max-height:520px) and (orientation:landscape) and (max-width:999px){.hero .ring.lg,.ah-art .ring.lg{left:76%!important;top:40%!important}.hero .hero-tx{padding-right:36%!important}}
+/* r115 ONE-CARD YEAR HERO (Zale, Dec 1: the photo and the poster read as two designs). One frame in the year's colour (--s1) wraps
+   reel and poster; one thin paper rule runs inside it across both; the poster's own frame, the hero's border and the bottom badge go;
+   the poster title is one quiet line; the year emblem is smaller (the top strip already carries the year's art). */
+.yrtop.framed{border:10px solid var(--frm,var(--s1))!important;position:relative;box-shadow:none!important}
+.yrtop.framed::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--paper);pointer-events:none;z-index:6}
+.yrtop .poster.joined,.yrtop .poster.solo{box-shadow:none!important;outline:0!important}
+.yrtop.framed>.hero{border:0!important;border-radius:0!important}
+.yrtop .poster.joined,.yrtop .poster.solo{padding:0!important;background:var(--pnl)!important}
+.yrtop .poster .po-in{box-shadow:none!important}
+.yrtop .poster .po-in::after{display:none!important}
+.yjoin{display:none!important}
+.yrtop .poster .po-cap{font-size:15px!important;line-height:1.4!important;letter-spacing:.14em!important}
+.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:96px!important}
+@media (min-width:1000px){
+  .yrtop.framed{border-width:16px!important}
+  .yrtop.framed::after{inset:8px;border-width:2px}
+  .yrtop .poster .po-cap{font-size:18px!important;margin-top:4px!important}
+  .yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{width:120px!important}
+  .yrtop .poster.joined .po-in,.yrtop .poster.solo .po-in{grid-template-columns:120px minmax(0,1fr)!important}
+}
+/* r115b: the year emblem keeps its own proportions at its new size (the 2003 horseshoe was squeezed on desktop) */
+.yrtop .poster .po-badge,.yrtop .poster.joined .po-badge,.yrtop .poster.solo .po-badge{height:auto!important;max-height:none!important;object-fit:contain}
+.yrtop .poster[data-yr="2006"] .po-badge{width:auto!important;max-height:220px!important}
+/* r116 (Dec 1): where Artwork's top strip carries the year's art, the poster drops its emblem and is names only (no art said twice) */
+.yrtop.has-hzn .poster .po-art{display:block!important;order:0;margin:6px auto 0!important;width:auto!important}
+.yrtop.has-hzn .poster .po-badge,.yrtop.has-hzn .poster.joined .po-badge,.yrtop.has-hzn .poster.solo .po-badge{width:64px!important;height:64px!important;border-radius:50%}
+@media (min-width:1000px){.yrtop.has-hzn .poster .po-badge,.yrtop.has-hzn .poster.joined .po-badge,.yrtop.has-hzn .poster.solo .po-badge{width:76px!important;height:76px!important}}
+.yrtop.has-hzn::before,.yrtop.has-hzn .poster::after,.yrtop.has-hzn .poster .po-in::after{display:none!important}
+.yrtop.has-hzn .po-dates{display:none!important}
+.yrtop.has-hzn .poster.joined .po-in,.yrtop.has-hzn .poster.solo .po-in{grid-template-columns:minmax(0,1fr)!important}
+.yrtop.has-hzn .poster .po-cap,.yrtop.has-hzn .po-ctl,.yrtop.has-hzn .po-names,.yrtop.has-hzn .po-all,.yrtop.has-hzn .po-tap,.yrtop.has-hzn .po-listen{grid-column:1/-1!important}
+.yrtop.has-hzn .poster .po-cap{text-align:center!important;margin-top:14px!important}
+.yrtop.has-hzn .po-ctl{justify-content:center;margin-left:auto;margin-right:auto}
+.yrtop.has-hzn .poster .po-in{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center}
+.yrtop.has-hzn .poster .po-cap{order:1}.yrtop.has-hzn .po-ctl{order:2}.yrtop.has-hzn .po-names{order:3;width:100%}.yrtop.has-hzn .po-all{order:4}.yrtop.has-hzn .po-tap{order:5}.yrtop.has-hzn .po-listen{order:6}
+.yrtop.has-hzn .poster .po-cap{width:100%;text-align:center!important}
+.yrtop.has-hzn .poster .po-art{height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;align-self:center!important;flex:none!important}
+.yrtop.has-hzn .poster .po-cap{margin-top:12px!important}
+
+/* r119 (Zale, Dec 1; panel rounds 4-9): year poster top. Logo or icon, headline, proof line, timeline over the slider, highlighted acts. */
+.yrtop .poster.r119 .po-art,.yrtop .poster.r119 .po-cap,.yrtop.has-hzn .poster.r119 .po-art,.yrtop.has-hzn .poster.r119 .po-cap{display:none!important}
+.poster.r119 .mkw{order:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 0}
+.poster.r119 .mkw img{object-fit:contain}.poster.r119 .mkw span{font-size:24px;letter-spacing:.04em;color:var(--cap,#F2CF62);line-height:1}
+.poster.r119 .hd{order:1;background:none!important;padding:0!important;border:0!important;margin:14px 0 0;text-align:center;font-size:30px;line-height:1.12;letter-spacing:.06em;text-transform:uppercase;color:var(--cap,#F2CF62);transition:opacity .3s}
+.poster.r119 .rise{order:1;margin:10px auto 0;min-height:2.9em;max-width:560px;text-align:center;font:500 20px/1.35 var(--bodyfont);color:var(--cap,#F2CF62);transition:opacity .3s}
+.poster.r119 .rise b{font-weight:800}.poster.r119 .rise small{display:block}
+.poster.r119 .rise small.also{font-size:.85em;margin-top:4px;opacity:.95}.poster.r119 .rise small.hint{font-size:.85em;opacity:.85;margin-top:8px;letter-spacing:.02em}
+.poster.r119 .tlx{order:2;position:relative;width:min(92%,560px);height:64px;margin:16px auto 4px;pointer-events:none;color:var(--cap,#F2CF62)}
+.poster.r119 .tlx .ln{position:absolute;left:0;right:0;bottom:30px;height:2px;background:currentColor;opacity:.45}
+.poster.r119 .tlx .tk{position:absolute;bottom:26px;width:2px;height:10px;margin-left:-1px;background:currentColor;opacity:.6}
+.poster.r119 .tlx .tk.m{height:5px;bottom:28px;opacity:.35;width:1px}.poster.r119 .tlx .tk.gap{height:5px;bottom:28px;opacity:.3}
+.poster.r119 .tlx .end{position:absolute;bottom:0;font-size:22px;line-height:1}.poster.r119 .tlx .end.l{left:0}.poster.r119 .tlx .end.r{right:0}
+.poster.r119 .tlx .kn{position:absolute;left:0;bottom:23px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:currentColor}
+/* the real slider stays on top of the drawn timeline (invisible, still focusable and draggable) */
+.yrtop .poster.r119 .po-ctl{opacity:.001!important;position:relative;z-index:3;height:44px!important;min-height:0!important;margin:-58px 0 16px!important;padding:0!important;order:3}
+.poster.r119:has(.po-knob:focus-visible) .tlx .kn{outline:3px solid currentColor;outline-offset:3px}
+.yrtop.has-hzn .poster.r119 .po-names{margin-top:0!important}
+.poster.r119 .pcloud .pn,.poster.r119 .pm{color:var(--one)!important}
+.poster.r119 .po-names .pcloud .pn.up,.poster.r119 .po-names.morph .pm.up{color:var(--rise,#F2CF62)!important;-webkit-text-fill-color:var(--rise,#F2CF62)!important}
+.poster.r119 .pcloud .pn.dot{position:relative}.poster.r119 .pcloud .pn.dot::before{content:"\00B7";position:absolute;left:-.42em;top:0;opacity:.55}
+@media (max-width:999px){
+ .poster.r119 .rise{font-size:18px}.poster.r119 .tlx{height:58px}.poster.r119 .hd{font-size:21px}.poster.r119 .tlx .end{font-size:18px}
+}
+.poster .r119-logo,.poster .r119-cover{display:none!important}
+.poster.r119 .po-names .pcloud .pn,.poster.r119 .po-names.morph .pm{line-height:1.04!important}
+
+/* r120 (Zale, Dec 1; artist page panel): Copy Review's career dates as margin notes on the story's rail */
+.liner.tl .rl{list-style:none;margin:0 0 14px;padding:0}
+.liner.tl .rl li{position:relative;margin:0 0 6px;font-size:14px;line-height:1.35;color:var(--dim)}
+.liner.tl .rl li::before{content:"";position:absolute;left:-23px;top:5px;width:9px;height:9px;margin-left:-5.5px;border-radius:50%;background:var(--bg,#2a2526);border:2px solid rgba(255,255,255,.55)}
+.liner.tl .rl li b{font-weight:700;color:var(--cream);margin-right:.45em;letter-spacing:.02em}
+.liner.tl .rl li.pk,.liner.tl .rl li.pk b{color:var(--acc,#D6B54A)}.liner.tl .rl li.pk::before{background:var(--acc,#D6B54A);border-color:var(--acc,#D6B54A)}
+.liner.tl .rl:not(:has(li:not([hidden]))){display:none}
+.liner.tl .rl li[hidden]{display:none}
+.liner.tl .rlx{display:inline-block;min-height:44px;margin:-8px 0 6px;padding:0;background:none;border:0;color:var(--gold,#D6B54A);font:700 12px/44px var(--text);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* r121 (Zale Dec 2): Hear them, for act-years with no festival video */
+.shelf.hear .hear-b{display:inline-flex;align-items:center;min-height:44px;color:var(--cream,#F4EBD6);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--acc,#D6B54A);text-decoration-thickness:2px;text-underline-offset:6px}
+.shelf.hear .hear-b::before{content:"";width:0;height:0;margin-right:10px;border-left:10px solid var(--acc,#D6B54A);border-top:6px solid transparent;border-bottom:6px solid transparent}
+/* r121 (panel: reel ticks too faint) */
+.hero.areel .segs i{height:4px;background:rgba(255,255,255,.45);background-clip:content-box}
+.hero.areel .segs i b{height:4px}
+
+/* Dec 2 (Zale): card words stay inside the card: class on one line, genre under it, both clipped with an ellipsis */
+.cbody .krow{flex-wrap:wrap;row-gap:2px;white-space:normal}
+.cbody .krow .k,.cbody .krow .g{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cbody .krow .g{letter-spacing:.04em;text-transform:none;font-weight:700}
+.cbody .cname{overflow-wrap:anywhere}
+
+/* Dec 2 (Zale, round 3): a slider through time. 2019 and Today at the ends, a knob that carries the year as it moves;
+   the booked poster is one ink (the year's accent), climbers turn white; one bigger line of words; listen is a small button */
+.po-ctl{display:flex;align-items:center;gap:8px;max-width:360px;margin:16px auto 0;border:0;padding:0}
+.po-ctl .po-b{flex:none;min-width:0;height:44px;padding:0 6px;border:0;background:transparent;color:var(--ink2);font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:.7}
+.po-ctl .po-b.on{background:transparent;color:#fff;opacity:1}
+.po-ctl .po-track{display:flex;flex:1;position:relative;height:44px;align-items:center;touch-action:none;cursor:grab}
+.po-ctl .po-track::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink2) 45%,transparent)}
+.po-ctl .po-track .po-knob{position:absolute;top:6px;left:0;width:64px;height:32px;margin-left:-32px;border-radius:16px;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;transition:left .28s ease}
+.po-ctl .po-track .po-knob .po-yr{font:800 14px/1 var(--text);color:#2B2628;letter-spacing:.04em}
+.po-ctl .po-track:not(.drag) .po-knob{left:32px}
+.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(100% - 32px)}
+.po-ctl .po-track .po-knob .po-yr{position:static!important;transform:none!important;top:auto!important;left:auto!important;display:block}
+.po-ctl .po-lsn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink2);color:var(--ink2);display:flex;align-items:center;justify-content:center;margin-left:4px}
+.po-ctl .po-lsn svg{width:20px;height:20px}
+.po-listen{display:none!important}
+.poster h2.po-cap{font-size:26px!important;line-height:1.15!important;letter-spacing:.03em!important;max-width:none!important}
+@media(min-width:1000px){.poster h2.po-cap{font-size:34px!important}}
+.poster .po-names .pn,.poster .pm{color:var(--ink2)!important}
+.poster .po-names.now .pn.rise{color:#fff!important}
+.poster .pm.rise{color:#fff!important;transition:color .4s}
+.ypick .pk{max-width:560px}
+/* Dec 2 round 3: the last word on the poster's slider and words (older rules above layered on each other) */
+.yrtop .poster .po-ctl,.poster .po-ctl{display:flex!important;flex-wrap:nowrap!important;row-gap:0!important;align-items:center!important;gap:8px!important;width:calc(100% - 24px)!important;max-width:380px!important;margin:16px auto 0!important;opacity:1!important;height:auto!important}
+.yrtop .poster .po-ctl>.po-track,.poster .po-ctl>.po-track{order:0!important;flex:1 1 auto!important;width:auto!important;min-width:90px!important;margin:0!important}
+.yrtop .poster .po-ctl .po-b,.poster .po-ctl .po-b{order:0!important;flex:none!important;font-size:13px!important;padding:0 4px!important;height:44px!important;letter-spacing:.08em!important}
+.yrtop .poster h2.po-cap,.poster h2.po-cap{font-size:26px!important;line-height:1.15!important;letter-spacing:.03em!important;text-align:center!important}
+@media(min-width:1000px){.yrtop .poster h2.po-cap,.poster h2.po-cap{font-size:34px!important}}
+.po-ctl .po-track .po-knob{width:74px!important;margin-left:-37px!important}
+.poster .po-ctl .po-track:not(.drag) .po-knob{left:37px}
+.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(100% - 37px)}
+/* Dec 2 round 4 (Zale 15:30): the pill starts over "2019", counts the years as it travels, and lands over "Today"; the end words sit
+   behind it; after that the two ends are a toggle (no dragging) and the names re-rank smoothly */
+.yrtop .poster .po-ctl,.poster .po-ctl{display:block!important;position:relative!important;height:44px!important;width:calc(100% - 84px)!important;max-width:300px!important;margin:16px auto 0!important;left:-26px}
+.yrtop .poster .po-ctl .po-b,.poster .po-ctl .po-b{position:absolute!important;top:0!important;width:50%!important;height:44px!important;padding:0!important;display:flex!important;align-items:center;color:var(--ink2)!important;opacity:.85;z-index:1}
+.poster .po-ctl .po-b[data-m="then"]{left:0!important;justify-content:flex-start;padding-left:17px!important}
+.poster .po-ctl .po-b[data-m="now"]{right:0!important;justify-content:flex-end;padding-right:12px!important}
+.yrtop .poster .po-ctl>.po-track,.poster .po-ctl>.po-track{position:absolute!important;left:0!important;right:0!important;top:0!important;width:auto!important;z-index:2;cursor:grab;touch-action:none}
+.poster .po-ctl .po-b{pointer-events:none}
+.poster .po-ctl .po-track .po-knob{transition:left .5s cubic-bezier(.45,0,.2,1);pointer-events:none}
+.poster .po-ctl .po-lsn{position:absolute!important;right:-56px;top:0;margin:0!important}
+.poster .pm{transition:color .5s ease}
+.poster .po-ctl .po-lsn{display:none!important}   /* Dec 2 (Zale): no listen button on the poster; maybe on the artist page later */
+/* Dec 2 round 5 (Zale 16:10): ONE big pill. The white half carries the label; the free side shows the other end only at rest.
+   Before the first run the free side is empty (no "Today" yet); while the half moves the free label hides. */
+.yrtop .poster .po-ctl,.poster .po-ctl{display:block!important;position:relative!important;height:52px!important;width:calc(100% - 40px)!important;max-width:340px!important;margin:16px auto 0!important;left:0!important;border:2px solid var(--cap,#F2EDE3)!important;border-radius:999px!important;padding:0!important}
+.yrtop .poster .po-ctl .po-b,.poster .po-ctl .po-b{position:absolute!important;top:0!important;width:50%!important;height:48px!important;padding:0!important;justify-content:center!important;color:var(--cap,#F2EDE3)!important;opacity:1!important;font-size:14px!important;letter-spacing:.1em!important;transition:opacity .2s}
+.poster .po-ctl .po-b[data-m="then"]{left:0!important}
+.poster .po-ctl .po-b[data-m="now"]{right:0!important;left:auto!important}
+.poster:not(.is-now) .po-ctl .po-b[data-m="then"],.poster.is-now .po-ctl .po-b[data-m="now"]{opacity:0!important}
+.poster:not(.po-ran) .po-ctl .po-b[data-m="now"],.poster.po-moving .po-ctl .po-b{opacity:0!important}
+.yrtop .poster .po-ctl .po-track .po-knob,.poster .po-ctl .po-track .po-knob{width:calc(50% - 6px)!important;height:44px!important;top:2px!important;margin-left:0!important;border-radius:999px!important;background:#F2EDE3!important}
+.poster .po-ctl .po-track:not(.drag) .po-knob{left:3px}
+.poster.is-now .po-ctl .po-track:not(.drag) .po-knob{left:calc(50% + 3px)}
+.poster .po-ctl .po-track .po-knob .po-yr{font:800 15px/1 var(--text)!important;letter-spacing:.08em!important;color:#2B2628!important;text-transform:uppercase}
+.poster .po-ctl .po-track::before{display:none!important}
+
+/* Dec 2 (Zale): "Explore 2018 →" after the artist's story */
+.xyr{padding:8px var(--pad,20px) 28px;display:flex;justify-content:center}
+.xyr-b{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#E9C96B;color:#2B2628;font:800 16px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+
+/* Dec 2 20:23 (Zale): the artist page rail carries the Archive's growth line, icons and markers */
+.liner.tl .tl-rail{border-left-color:#4a4345}
+.liner.tl .tl-rail>[style*="--rc"],.liner.tl .rl li[style*="--rc"]{position:relative}
+.liner.tl .tl-rail>[style*="--rc"]::after{content:"";position:absolute;left:calc(-23px - var(--rw) / 2);top:-1px;bottom:-15px;width:var(--rw);background:var(--rc);z-index:0;pointer-events:none}
+.liner.tl .tl-rail>.tl-pk[style*="--rc"]::after{bottom:-19px}
+.liner.tl .rl li[style*="--rc"]::after{content:"";position:absolute;left:calc(-23px - var(--rw) / 2);top:-1px;bottom:-9px;width:var(--rw);background:var(--rc);z-index:0;pointer-events:none}
+.liner.tl .rl{margin:0 0 16px}
+.liner.tl .rl li{font-size:15.5px;line-height:1.4;margin:0 0 9px;color:#ddd5c6}
+.liner.tl .rl li::before{z-index:1}
+.liner.tl .rl li b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 1px}
+.liner.tl .rl li.ic::before{display:none}
+.liner.tl .rl .rl-ic{position:absolute;left:-35px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg,#2a2526);color:var(--cream);display:flex;align-items:center;justify-content:center;z-index:2}
+.liner.tl .rl .rl-ic svg{width:17px;height:17px;display:block}
+.liner.tl .rl .rl-win{color:var(--gold)}
+.liner.tl .rl .rl-nom,.liner.tl .rl .rl-rank,.liner.tl .rl .rl-tv{color:#cfc7b8}
+.liner.tl .rl li.rec em{font-style:italic;font-weight:600;font-size:17px;color:var(--cream)}
+.liner.tl .rl li.rec small{font-size:13.5px;color:var(--mute)}
+.liner.tl .rl li.mk span{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.liner.tl .rl li.mk::before{width:11px;height:11px;margin-left:-6.5px;top:18px;border:2px solid var(--cream);background:var(--bg,#2a2526)}
+.liner.tl .rl li.mk-r::before{border-radius:2px;transform:rotate(45deg)}
+
+/* Dec 2 20:37 (Zale): the visits band after the story; socials and home town on the photo */
+.visits{margin:6px 18px 30px;padding:20px 0 0;border-top:1px solid #4a4345;max-width:760px}
+.visits h2{font:400 24px/1.05 var(--display);text-transform:uppercase;color:var(--cream);margin:0 0 14px;letter-spacing:.01em}
+.visits .vbs{display:flex;flex-wrap:wrap;gap:14px 12px}
+.visits .vb{display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;text-decoration:none;color:var(--cream)}
+.visits .vb img,.visits .vb .vb-n{width:58px;height:58px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--deep);font:400 18px var(--display);color:var(--gold)}
+.visits .vb b{font:400 17px/1 var(--display);letter-spacing:.02em}
+.visits .vb.on img,.visits .vb.on .vb-n{box-shadow:0 0 0 3px var(--gold)}
+.visits .vb.on b{color:var(--gold)}
+.visits .vb small{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:-3px}
+.visits a.vb:hover img{box-shadow:0 0 0 2px var(--cream)}
+.visits .vb-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-size:16px;font-weight:800;color:var(--gold);text-decoration:none}
+.hero-tx .hsoc{display:flex;gap:6px;margin-top:10px}
+.hero-tx .hsoc a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--cream);opacity:.85;border-radius:50%}
+.hero-tx .hsoc a:hover{opacity:1;background:rgba(0,0,0,.3)}
+.hero-tx .hsoc svg{width:19px;height:19px}
+.hero-tx .krow .hfrom::before{content:"\00b7";margin:0 .45em 0 -.2em}
+@media (min-width:900px){.visits{margin:14px 0 40px;padding-top:26px}.visits h2{font-size:30px}.visits .vb{width:78px}.visits .vb img,.visits .vb .vb-n{width:66px;height:66px}}
+.hero-tx .krow{flex-wrap:wrap;row-gap:4px}
+.hero-tx .krow .g{white-space:nowrap}
+
+.liner .tl-main .visits{margin-left:0;margin-right:0}
+
+/* Dec 2 22:17: the reel's crossfade layer sits exactly over the photo, under the shade, the words and the play ring */
+.hero .hero-x{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero > img:first-of-type + .hero-x ~ .hero-sc{z-index:1}
+
+/* Dec 2 22:17: the visits panel (beside the story on desktop, under it on a phone) */
+.fol.vside{border:0;border-top:1px solid #4a4345;border-radius:0;padding:18px 0 4px;margin:22px 0 8px}
+.fol.vside .kick{margin:0 0 12px}
+.fol.vside .vbs{display:flex;flex-wrap:wrap;gap:14px 10px}
+.fol.vside .vb{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;text-decoration:none;color:var(--cream)}
+.fol.vside .vb img,.fol.vside .vb .vb-n{width:54px;height:54px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--deep);font:400 17px var(--display);color:var(--gold)}
+.fol.vside .vb b{font:400 16px/1 var(--display);letter-spacing:.02em}
+.fol.vside .vb.on img,.fol.vside .vb.on .vb-n{box-shadow:0 0 0 3px var(--gold)}
+.fol.vside .vb.on b{color:var(--gold)}
+.fol.vside .vb small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);white-space:nowrap;margin-top:-2px}
+.fol.vside a.vb:hover img{box-shadow:0 0 0 2px var(--cream)}.fol.vside a.vb.on:hover img{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(242,207,98,.25)}
+.fol.vside.one .vbs{align-items:center}
+.fol.vside.one .vb small{display:none}
+.fol.vside .vb-x{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:16px;font-weight:800;color:var(--gold);text-decoration:none}
+.fol.vside .vlisten{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:16px 0 0;padding:10px 14px;border:1.5px solid var(--line2);border-radius:8px;background:transparent;color:var(--cream);font:700 15px/1.25 var(--text);text-align:left;cursor:pointer}
+.fol.vside .vlisten svg{width:24px;height:24px;flex:none;color:var(--gold)}
+.fol.vside .vlisten:hover{border-color:var(--gold)}
+@media (min-width:900px){.liner.one.tl>.fol.vside{margin:40px 0 0;border-top:0;padding-top:0}}
+/* Dec 2 22:25 (Zale): the artist page's video cards take the site's 4:5 card shape, words on the photo, ring centered */
+.shelf.onesh .wk.vid{position:relative;width:176px}
+.shelf.onesh .wk.vid .gl{display:none}
+.shelf.onesh .wk.vid .vth{height:auto;aspect-ratio:4/5;border-radius:6px}
+.shelf.onesh .wk.vid .vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(20,16,18,.85) 100%);pointer-events:none}
+.shelf.onesh .wk.vid .vth img{object-position:50% 40%}
+.shelf.onesh .wk.vid>b{position:absolute;left:12px;right:12px;bottom:30px;margin:0;font:400 17px/1.08 var(--display);text-transform:uppercase;color:#fff;z-index:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.shelf.onesh .wk.vid>span:last-child{position:absolute;left:12px;right:12px;bottom:11px;margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);z-index:2}
+@media (min-width:900px){.shelf.onesh .wk.vid{width:200px}}
+/* YouTube's hqdefault thumbnails are letterboxed (black bars top and bottom): zoom past the bars in the 4:5 card */
+.shelf.onesh .wk.vid .vth img[src*="ytimg"]{transform:scale(1.34)}
+
+/* Dec 2 23:40 (Zale, Farm Music Guide reference): Begin here is a shelf of big photo cards; Keep wandering is 2-across 4:5 cards. Name, one line, no genre, all on the photo. */
+.bshelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -14px 0;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bshelf::-webkit-scrollbar{display:none}
+.bshelf .card.bh{flex:0 0 84%;max-width:360px;aspect-ratio:4/5;height:auto;width:auto;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:14px}
+.bshelf .card.bh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bshelf .card.bh::after,.mini.mv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,17,0) 38%,rgba(20,16,17,.55) 64%,rgba(20,16,17,.9) 100%);pointer-events:none}
+.bh-tx{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:5px;color:#fff}
+.bh-tx .k{font-size:var(--lab);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.bh-n{font-family:var(--display);font-size:32px;line-height:1.02;letter-spacing:.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.bh-l{font-size:15px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bh-tx .ctrk{font-size:var(--lab);color:var(--gold,#F2CF62)}
+.mini.mv{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:4/5;background:#1a1617}
+.mini.mv>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.mini.mv .mini-n{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;font-size:max(18px,var(--lab))}
+.mini.mv .mv-tx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;margin:0;display:flex;flex-direction:column;gap:3px}
+.mini.mv .mv-tx b{display:block;margin:0;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.05;letter-spacing:.02em;color:#fff;text-wrap:balance;overflow-wrap:anywhere}
+.mini.mv .mv-tx span{display:-webkit-box;margin:0;font-size:var(--lab);line-height:1.28;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.92);-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini.mvn .mv-tx{display:none}
+@media (min-width:700px){.bshelf .card.bh{flex-basis:44%}.bh-n{font-size:36px}.mini.mv .mv-tx b{font-size:24px}}
+@media (min-width:1000px){.bshelf{margin-left:0;margin-right:0;padding-left:0}.bshelf .card.bh{flex-basis:27%;max-width:none}}
+/* year reel: the photo layers sit under the scrim and the words (the crossfade layer was drawing over them) */
+.hero>img:first-of-type,.hero .hero-x{z-index:0}
+.hero .hero-sc{z-index:1}
+.hero .hero-tx,.hero .segs,.hero .hero-top{z-index:3}
+.hero .hero-tx{position:absolute}
+/* poster: risers wear the year's caption color in Today (they were white like everyone else) */
+.poster .po-names.now .pn.rise,.poster .pm.rise{color:var(--rise,#F2CF62)!important;-webkit-text-fill-color:var(--rise,#F2CF62)!important}
+/* poster pill: a short press feel on the year side, the knob eases with a small overshoot */
+.poster .po-ctl .po-track .po-knob{transition:left .38s cubic-bezier(.3,1.25,.5,1),transform .12s ease!important}
+.poster .po-ctl .po-track:active .po-knob{transform:scale(.96)}
+
+/* Dec 3 (Zale): See other years uses the Archive's round year icons */
+.years .yi{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--cream);text-decoration:none}
+.years .yi img,.years .yi .yi-n{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid transparent;box-sizing:border-box}
+.years .yi .yi-n{display:grid;place-items:center;border-color:var(--line2);font:800 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase}
+.years .yi b{font:800 12px/1 var(--text);letter-spacing:.04em}
+.years .yi.on img{border-color:#D6B54A}.years .yi.on b{color:#D6B54A}
+/* Dec 3: a card with no photo is a clean year-color tile, name centered, no photo gradient */
+.mini.mvn::after{display:none}
+.mini.mv.mvn .mini-n{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;box-sizing:border-box;line-height:1.1;overflow-wrap:anywhere}
+/* Dec 3 (Zale): the year page's explore title with the picker beside it (desktop) or under it (phone) */
+.ypick .yp-h{margin:0 0 12px}
+@media(min-width:900px){.ypick{display:flex;align-items:center;justify-content:space-between;gap:32px}.ypick .yp-h{margin:0;flex:1 1 auto}.ypick .pk{flex:0 0 420px}}
+/* Dec 3 (Zale picked B): the explore title is a panel in the year's poster paper */
+.ypick.yp-pan{position:relative;overflow:hidden;margin:28px 18px 0;padding:26px 22px 22px;background:var(--yp-p);color:var(--yp-i);border-radius:14px;display:block}
+.yp-pan::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--yp-s1) 0 33.3%,var(--yp-s2) 33.3% 66.6%,var(--yp-s3) 66.6%)}
+.yp-pan .yp-bdg{position:absolute;right:-26px;top:-14px;width:120px;height:120px;object-fit:contain;pointer-events:none}
+.yp-pan .yp-tx{position:relative;max-width:calc(100% - 92px)}
+.yp-pan .yp-k{margin:6px 0 8px;font:700 13px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--yp-i)}
+.yp-pan .yp-h{margin:0;font:400 38px/.95 var(--display);text-transform:uppercase;color:var(--yp-i);letter-spacing:.01em}
+.yp-pan .yp-c{margin:10px 0 18px;font:500 16px/1.35 var(--text);color:var(--yp-i)}
+.yp-pan .pk{position:relative;max-width:none;background:#2b2628;border-radius:8px}
+@media(min-width:900px){.ypick.yp-pan{display:flex;align-items:center;gap:32px;margin:28px 40px 0;padding:34px 260px 34px 40px}
+.yp-pan .yp-bdg{right:-30px;top:50%;transform:translateY(-50%);width:250px;height:250px}
+.yp-pan .yp-tx{flex:1 1 auto;max-width:none}.yp-pan .yp-h{font-size:56px}.yp-pan .yp-c{margin-bottom:0}.yp-pan .pk{flex:0 0 380px}}
+/* Dec 3 (Zale): title spreads across the panel; the picker sits on the Begin here line, right above the cards */
+@media(min-width:900px){.ypick.yp-pan{display:block;padding:34px 300px 34px 40px}.yp-pan .yp-h{font-size:64px}}
+.tt-row{display:flex;flex-direction:column;gap:14px}
+.yp-pick .pk{max-width:none}
+@media(min-width:900px){.tt-row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:32px}.yp-pick{flex:0 0 400px;margin-bottom:14px}}
+.yp-pan .yp-pick{margin-top:4px}
+.yp-pan .yp-c:last-child{margin-bottom:0}
+/* Dec 3 (Zale): Begin here card with no photo = the year's poster type: name big in the poster inks on its paper, color stripe, faint badge */
+.bshelf .card.bt{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 18px 18px;box-sizing:border-box}
+.bshelf .card.bt::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--t1) 0 33.3%,var(--t2) 33.3% 66.6%,var(--t3) 66.6%);inset:0 0 auto 0}
+.bt-bdg{position:absolute;right:-28px;top:-20px;width:150px;height:150px;object-fit:contain;opacity:.9;pointer-events:none}
+.bt-tx{position:relative;display:flex;flex-direction:column;gap:8px}
+.bt-k{font:800 var(--lab)/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.bt-n{font-family:var(--display);line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
+.bt-l{font:500 var(--lab)/1.3 var(--text);color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bt-cd{font-weight:700;opacity:.8}
+.bshelf .card.bt>img.bt-bdg{inset:auto;right:-22px;top:-18px;width:132px;height:132px;object-fit:contain;opacity:1}
+.bshelf .card.bt .bt-n{max-width:100%}
+/* Dec 4 (Zale): a partner with no photo shows its logo whole on a light tile, name and kind below */
+.mini.mv.lg{background:#F3EEE3}
+.mini.mv.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:10% 14% 58%;box-sizing:border-box;background:#F3EEE3}
+.mini.mv.lg::after{display:none}
+.mini.mv.lg .mv-tx b,.mini.mv.lg .mv-tx span{color:#2B2628;text-shadow:none}
+/* Dec 4 (Zale): a listing's page */
+.nmp{position:fixed;inset:0;z-index:900;background:rgba(20,16,17,.72);display:flex;align-items:flex-end;justify-content:center}
+.nmp-in{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#2B2628;color:#F3EEE3;border-radius:16px 16px 0 0;scrollbar-width:none}
+.nmp-in::-webkit-scrollbar{display:none}
+@media(min-width:900px){.nmp{align-items:center}.nmp-in{border-radius:16px;max-height:86vh}}
+.nmp-x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(20,16,17,.7);color:#fff;display:flex;align-items:center;justify-content:center}
+.nmp-x svg{width:20px;height:20px}
+.nmp-pic{aspect-ratio:4/5;max-height:62vh;width:100%;overflow:hidden;background:#1b1718}
+.nmp-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.nmp-pic.lg{background:#F3EEE3}.nmp-pic.lg img{object-fit:contain!important;object-position:50% 50%!important;padding:16%;box-sizing:border-box}
+.nmp-n{display:flex;height:100%;align-items:center;justify-content:center;padding:20px;text-align:center;font:400 34px/1 var(--display);text-transform:uppercase}
+.nmp-tx{padding:20px 22px 30px}
+.nmp-k{margin:0 0 8px;font:700 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#D1B337}
+.nmp-tx h2{margin:0 0 8px;font:400 34px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.nmp-kind{margin:0 0 10px;font:600 16px/1.3 var(--text);color:#d9d2c5}
+.nmp-at{margin:0 0 14px;font:500 16px/1.35 var(--text)}.nmp-at b{color:#D1B337;font-weight:700;margin-right:4px}
+.nmp-b{margin:0 0 18px;font:400 17px/1.5 var(--text)}
+.nmp-w{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid #F3EEE3;border-radius:999px;color:#F3EEE3;font:700 15px var(--text);text-decoration:none}
+/* pick.css (Dec 2): the shared picker box and sheet */
+.pk{position:relative;flex:1;min-width:0}
+.pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.pk-q{display:block;font:600 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:#D6B54A}
+.pk-a{display:flex;align-items:center;gap:10px;min-width:0}
+.pk-a b{font:700 19px/1.15 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pk-c{flex:none;width:0;height:0;border:6px solid transparent;border-top:7px solid #D6B54A;margin-top:6px}
+.pk-in2{min-width:0;flex:1}
+.pk-sh{position:fixed;inset:0;z-index:2147483000}
+.pk-sh[hidden]{display:none}
+.pk-dim{position:absolute;inset:0;background:rgba(10,8,9,.62)}
+.pk-in{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#2f2a2b;border-radius:18px 18px 0 0;border-top:1px solid #555;padding:12px 16px calc(24px + env(safe-area-inset-bottom));color:#F3EEE3;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.pk-grab{width:40px;height:5px;border-radius:3px;background:#666;margin:0 auto 10px}
+.pk-x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:transparent;color:#F3EEE3;font-size:28px;line-height:1;cursor:pointer}
+.pk-h{font:700 19px/1.2 'Bricolage Grotesque',system-ui,sans-serif;margin:4px 0 4px}
+.pk-s{font:500 14px/1.3 'Bricolage Grotesque',system-ui,sans-serif;color:#bdb6aa;margin:0 0 12px}
+.pk-back{border:0;background:transparent;color:#D6B54A;font:600 14px 'Bricolage Grotesque',system-ui,sans-serif;padding:8px 0;min-height:44px;cursor:pointer}
+.pk-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk-t{border:2px solid #555;border-radius:10px;background:transparent;color:#F3EEE3;min-height:56px;padding:8px 12px;text-align:left;font:700 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.pk-t small{font:500 14px/1.25 'Bricolage Grotesque',system-ui,sans-serif;color:#a8a194;margin-top:3px}
+.pk-t.on{border-color:#D6B54A;background:#3b3424}
+.pk-w{grid-column:1/-1}
+.pk-go{margin-top:12px;width:100%;height:52px;border:0;border-radius:10px;background:#E9C96B;color:#2B2628;font:700 16px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.pk-go:disabled{opacity:.45}
+@media(min-width:700px){.pk-in{left:50%;right:auto;width:560px;transform:translateX(-50%);bottom:auto!important;top:50%;transform:translate(-50%,-50%);border-radius:18px;border:1px solid #555;max-height:84vh}.pk-g{grid-template-columns:1fr 1fr 1fr}.pk-grab{display:none}}
+
+/* Dec 2 (Zale): tabs, pinned Show, the sheet between the header and the bottom bar */
+.pk-in{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:12px}
+.pk-body{flex:1 1 auto;overflow:auto;min-height:0;padding-bottom:6px}
+.pk-foot{flex:none;display:flex;gap:10px;align-items:center;padding-top:10px;border-top:1px solid #4a4445}
+.pk-foot .pk-go{margin:0;flex:1}
+.pk-clear{flex:none;height:52px;padding:0 16px;border:2px solid #555;border-radius:10px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+.pk-clear[hidden]{display:none}
+.pk-top{flex:none}
+.pk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 48px 14px 0}
+@media(min-width:700px){.pk-tabs{grid-template-columns:repeat(4,auto);justify-content:start}}
+.pk-tab{min-height:44px;padding:0 12px;border:2px solid #555;border-radius:22px;background:transparent;color:#F3EEE3;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+.pk-tab.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
+.pk-only{margin-top:4px}
+
+/* Dec 6 (Zale): two steps in one sheet; every choice visible as wrapping tiles, three across, no sideways scrolling */
+.pk-g3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:6px}
+.pk-g3 .pk-t{min-height:52px;padding:8px 6px;text-align:center;align-items:center;font:700 14px/1.2 'Bricolage Grotesque',system-ui,sans-serif;border-radius:8px;hyphens:auto}
+.pk-g3 .pk-t.on{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
+.pk-h{font-size:17px}
+.pk-h2{margin-top:16px}
+.pk-body>.pk-h:first-child{padding-right:44px}
+@media(max-width:359px){.pk-g3 .pk-t{font-size:13px}}
+
+main[id^="a-"] .hact{height:clamp(700px,calc(100vh - 100px),820px)}
+main[id^="a-"] .hact .hero-tx{padding-bottom:74px}
+main[id^="a-"] .hact .ring.lg,.hact .ring.lg{left:50%;top:42%;transform:translate(-50%,-50%)}
+@media (min-width:1000px){main[id^="a-"] .hact{height:clamp(660px,calc(100vh - 140px),760px)}main[id^="a-"] .hact .hero-tx{padding-bottom:90px}main[id^="a-"] .hact .ring.lg{top:40%}}

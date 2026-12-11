@@ -1,0 +1,11 @@
+/* pk-buttons-nov11 (Nov 11, QA defect M9; Zale: buttons outside Home are too loud and don't match Home's pills).
+ONE button system sitewide, the same as Home's .h2-pill (build_notes.md, Pills). Three kinds only:
+  OUTLINE  everything else: thin cream line, no fill (dark see-through fill when it sits on a photo)
+  CREAM    the loop action ("Another year", "Another performance at Woods") and a pressed selector chip
+  GOLD     the one money or reminder action on a screen (class pk-money), and the watch pill with the small play glyph
+Shape: fully round pills, 44px on phone and tablet, 38px on desktop (1200+), sentence case, 15px (14px desktop) bold.
+Selectors (filters, day and year chips, tabs that pick) keep the arrow cursor; the pointing finger stays on buttons that do something.
+Home (#pkh2), Tickets and Checkout are left alone: they were built to this kit already.
+Specificity: the shared pill uses seven #root ids, which outrank every older override in this file (the deepest older rule has six); the kind rules (fills, cream, gold, pressed) use twelve so they always beat the shared pill. No html:root chains. */
+
+/* ---------- 1. the shared pill: every kind starts here ---------- */

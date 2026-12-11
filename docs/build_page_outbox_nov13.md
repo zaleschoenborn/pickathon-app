@@ -1,0 +1,1 @@
+Moved Nov 17. The Build with Pickathon thread's outbox and status now live in the Pickathon Website project: photo-catalog/requests_from_build_page.md and photo-catalog/status_build_page.md (Start here block at the top). Source register: Dropbox All Pickathon Photos/_catalogs/work/build_page/source_register.csv. Do not keep a second copy here.

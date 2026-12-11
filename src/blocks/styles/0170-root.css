@@ -1,0 +1,1307 @@
+/* The base look of the whole site: colors, type, header, tabs, cards and most page sections (the original stylesheet). */
+
+:root {
+  --bg: #2B2628;
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: #F2EDE3;
+}
+
+#root {
+  min-height: 100%;
+}
+
+.pkp .pk-bsec>.pk-sechead {
+  margin-top: 56px !important;
+}
+
+.pkp .pk-bsec {
+  border-top: 0;
+}
+
+@keyframes pkxf2 {
+  0%,45% { opacity: 1; }
+  50%,95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pkxf3 {
+  0%,30% { opacity: 1; }
+  33%,96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pkshk {
+  0% { transform: translate(0,0) rotate(0); }
+  25% { transform: translate(-2px,1px) rotate(-.4deg); }
+  50% { transform: translate(2px,-1px) rotate(.4deg); }
+  100% { transform: translate(0,0); }
+}
+
+@keyframes pkhit {
+  0% { transform: scale(1.25); background: #F2B33D; }
+  100% { transform: scale(1); }
+}
+
+.pk-nx:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes pkdka {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes pkdkb {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes pkfa {
+  from { opacity: .15; }
+  to { opacity: 1; }
+}
+
+@keyframes pkfb {
+  from { opacity: .15; }
+  to { opacity: 1; }
+}
+
+.pk-lsn summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width:1199px) {
+  section[aria-label="What to expect"] .pk-one .pk-one-i {
+    height: 150px !important;
+    flex-basis: 100%;
+  }
+  section[aria-label="What to expect"] .pk-one .pk-one-i img,
+  section[aria-label="What to expect"] .pk-nb .pk-one-i>img {
+    height: 150px !important;
+    min-height: 0 !important;
+  }
+  section[aria-label="What to expect"] .pk-one-t {
+    padding: 12px 14px 14px !important;
+  }
+}
+
+/* Zale 07:51: Why page */
+
+/* Zale 07:57: one size, one verb (See), one symbol for the three home button pairs */
+
+/* Zale 08:05: year page tour: pill under the words, no song line, big play button, taller */
+
+html:root:root:root body .pk-bkb>span[aria-hidden="true"]:first-child:not(.pk-lw):not(.pk-ln) {
+  display: none !important;
+}
+
+.pk-svb::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.pk-svb.pk-sv-sp::before {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%2312160F'/><g fill='none' stroke='%23D6B54A' stroke-width='1.9' stroke-linecap='round'><path d='M6 9.2c4-1.2 8.3-.8 12 1.1'/><path d='M6.8 12.6c3.4-.9 6.7-.5 9.7 1.1'/><path d='M7.6 15.8c2.6-.6 5-.3 7.4.9'/></g></svg>");
+}
+
+/* pk-tab-fix */
+
+/* pk-bc-wide */
+
+/* pk-lgd-tot */
+
+/* F2 Schedule page (Zale, Nov 11 18:26): one page title, the 2027 chrome kept, last summer's grid labelled as last summer, days and kinds in one sticky bar of the site's selector pills, quiet stage heads, a door to other summers */
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-k {
+  margin: 0 0 8px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: #D6B54A !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-lead {
+  margin: 12px 0 18px !important;
+  max-width: 640px;
+  font-size: 18px !important;
+  line-height: 1.5 !important;
+  color: #CFC9BC !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-lnk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #F2CF62;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-nl {
+  margin: 0 0 4px !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-last {
+  margin: 44px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid rgba(242,237,227,.14);
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque",Inter,system-ui,sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px,3vw,32px);
+  line-height: 1.1;
+  color: #F2EDE3;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-sub {
+  margin: 8px 0 0 !important;
+  max-width: 640px;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+  color: #B9B3A6 !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-schbar {
+  position: sticky;
+  top: var(--pk-schtop,84px);
+  z-index: 3;
+  margin: 14px 0 12px;
+  padding: 10px 0;
+  background: #2B2628;
+  box-shadow: 0 10px 12px -10px rgba(0,0,0,.55);
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds>button {
+  flex: none !important;
+}
+
+@media (hover:hover) {
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-col:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-door {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 8px 0 56px;
+  padding: 20px 22px;
+  border: 1px solid rgba(242,237,227,.14);
+  border-radius: 16px;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-door .pk-sch-k {
+  color: #B9B3A6 !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-dt {
+  margin: 0 !important;
+  max-width: 560px;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+  color: #DCD6C9 !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-dbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Schedule controls to buttons.md (Zale, Nov 13): chips 44px with 4px corners, picked = solid gold; stars are 44px square icon buttons, outline off, gold filled on, gold outline when the plan picked the set for you */
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days>button,
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds>button,
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode>button {
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 0 14px !important;
+  border-radius: 4px !important;
+  border: 2px solid #6A6163 !important;
+  background: transparent !important;
+  color: #F2EDE3 !important;
+  font: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  cursor: default !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days>button[aria-pressed=true],
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds>button[aria-pressed=true],
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode>button[aria-pressed=true] {
+  background: #D6B54A !important;
+  border-color: #D6B54A !important;
+  color: #2B2628 !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode>button {
+  flex: 1 1 0 !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-fix {
+  min-height: 50px;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 2px solid rgba(242,237,227,.88);
+  background: rgba(18,22,15,.26);
+  color: #F2EDE3;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: default;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-form input {
+  min-height: 50px !important;
+  border-radius: 6px !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-form .pk-cta {
+  min-height: 50px !important;
+  padding: 0 22px !important;
+  border-radius: 6px !important;
+  border: 2px solid #D6B54A !important;
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-door .pk-bkb {
+  flex: none !important;
+  min-height: 50px !important;
+  padding: 0 18px !important;
+  border-radius: 6px !important;
+  border: 2px solid rgba(242,237,227,.88) !important;
+  background: rgba(18,22,15,.26) !important;
+  color: #F2EDE3 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+
+@media (min-width:1000px) {
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-fix,
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-form input,
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-form .pk-cta,
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-door .pk-bkb {
+    min-height: 56px !important;
+  }
+}
+
+@media (max-width:699px) {
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-schbar {
+    top: var(--pk-schtop,60px);
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(0,1fr));
+    margin-right: 0;
+  }
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days>button {
+    width: 100% !important;
+    padding: 0 6px !important;
+  }
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds {
+    -webkit-mask-image: linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+    mask-image: linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+    padding-right: 16px;
+  }
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-last {
+    margin-top: 36px;
+  }
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-door {
+    padding: 18px 16px;
+  }
+}
+
+/* F1 genre picker (Zale, Nov 11 18:25: "more than the height of a phone"): header and Show stay put, chips are the site's selector pills in sentence case with a quiet count, so Kind + Genre fit one phone screen; the middle scrolls only on a phone turned sideways */
+
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg :is(.pk-fc,.pk-fshow,.pk-fx,.pk-fclr):focus-visible {
+  outline: 3px solid #D6B54A !important;
+  outline-offset: 2px !important;
+}
+
+@media (hover:hover) {
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg .pk-fc:not([aria-pressed="true"]):not([aria-disabled="true"]):hover {
+    border-color: #F2EDE3 !important;
+  }
+}
+
+@media (hover:hover) {
+  html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg .pk-fshow:hover {
+    background: #DDD6C8 !important;
+    border-color: #DDD6C8 !important;
+  }
+}
+
+/* pk-fdlg */
+
+/* pk-lgd-phone */
+
+/* pk-tot-em */
+
+/* pk-lgpos */
+
+/* pk-ilink */
+
+html:root:root:root:root:root:root body main button.pk-ilink {
+  display: inline !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #D6B54A !important;
+  border-radius: 0 !important;
+  font: inherit !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  line-height: inherit !important;
+  text-align: left;
+  position: relative;
+}
+
+html:root:root:root:root:root:root body main button.pk-ilink::after {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
+/* pk-landnav */
+
+@media (orientation:landscape) and (max-height:500px) {
+  html:root:root:root .pkp > nav[style*="repeat(5"] {
+    padding: 2px 2px max(2px,env(safe-area-inset-bottom,0px)) !important;
+  }
+  html:root:root:root .pkp > nav[style*="repeat(5"] > button {
+    min-height: 36px !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+/* pk-landpg */
+
+@media (orientation:landscape) and (max-height:500px) and (max-width:1199px) {
+  html:root:root:root .pkp > header {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 0 !important;
+  }
+  html:root:root:root .pkp > header img {
+    max-height: 34px !important;
+    width: auto !important;
+  }
+  html:root:root:root .pkp h1 {
+    font-size: clamp(24px,7vh,34px) !important;
+    line-height: 1.08 !important;
+    min-height: 0 !important;
+  }
+  html:root:root:root .pkp h2 {
+    font-size: clamp(22px,6vh,30px) !important;
+  }
+  html:root:root:root .pkp main section {
+    scroll-margin-top: 8px;
+  }
+}
+
+/* pk-lsafe */
+
+html:root:root:root .pkp footer {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom,0px)) !important;
+}
+
+/* pk-anoth */
+
+/* pk-ds1 */
+
+/* pk-tap44 */
+
+@media (max-width:1199px) {
+  html:root:root:root .pkp footer a:not(:has(svg)):not(:has(img)),
+  html:root:root:root .pkp footer button {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html:root:root:root .pkp footer a:has(svg),
+  html:root:root:root .pkp footer a:has(img) {
+    min-width: 38px !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* pk-bcfix */
+
+/* pk-fin1 */
+
+@media (max-width:1199px) {
+  html:root:root:root .pk-bk {
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+}
+
+/* pk-fin2 */
+
+/* pk-six1 */
+
+@media (min-width:700px) {
+  html:root:root:root main p:not([style*="center"]):not([class*="pk-kr"]):not(.pkp-mono) {
+    max-width: 68ch !important;
+  }
+  html:root:root:root main li:not([style*="center"]) {
+    max-width: 72ch;
+  }
+}
+
+/* pk-six2 */
+
+/* pk-minsize */
+
+html:root:root:root .pk-ln,
+html:root:root:root .pk-bkb,
+html:root:root:root .pk-bkb.pri {
+  font-size: 13px !important;
+}
+
+html:root:root:root .pkp-mono {
+  font-size: 12px !important;
+}
+
+html:root:root:root nav span,
+html:root:root:root [role=tablist] span {
+  font-size: 12px !important;
+}
+
+/* pk-fluid */
+
+:root {
+  --pk-fs-body: clamp(16px,11px + .55vw,22px);
+  --pk-fs-kick: clamp(12px,8px + .4vw,16px);
+  --pk-fs-lab: clamp(13px,9px + .42vw,17px);
+  --pk-fs-h2: clamp(30px,16px + 1.5vw,50px);
+  --pk-fs-name: clamp(15px,9px + .6vw,22px);
+}
+
+html:root:root:root main li:not([class*="pk-"]):not([style*="uppercase"]),
+html:root:root:root main dd,
+html:root:root:root main label:not([class*="pk-"]) {
+  font-size: var(--pk-fs-body) !important;
+  line-height: 1.5;
+}
+
+html:root:root:root main p:not(.pk-one-t p):not([class*="pk-kr"]):not(.pkp-mono):not([style*="uppercase"]) {
+  font-size: var(--pk-fs-body) !important;
+  line-height: 1.5 !important;
+  color: #E8E2D5;
+}
+
+html:root:root:root main p[style*="uppercase"],
+html:root:root:root .pk-sechead>div>p:first-child {
+  font-size: var(--pk-fs-kick) !important;
+  letter-spacing: .12em;
+}
+
+html:root:root:root .pk-bk .pk-kr>span:first-child {
+  font-size: var(--pk-fs-lab) !important;
+}
+
+@media (min-width:1200px) {
+  html:root:root:root main h2,
+  html:root:root:root main h2 span {
+    font-size: var(--pk-fs-h2) !important;
+  }
+}
+
+/* pk-card1 */
+
+@media (max-width:1199px) {
+  html:root:root:root .pk-bk.pk-one .pk-one-t {
+    gap: 6px !important;
+    padding: 14px 16px 16px !important;
+  }
+  html:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr {
+    order: -1 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    align-items: center;
+  }
+}
+
+/* pk-card2 */
+
+/* pk-card3 */
+
+:root {
+  --pk-fs-lede: clamp(18px,13px + .7vw,26px);
+  --pk-fs-cname: clamp(32px,20px + 1.3vw,50px);
+}
+
+html:root:root:root .pk-bk.pk-one .pk-one-t h3,
+html:root:root:root .pk-bk.pk-one .pk-one-t h3 button,
+html:root:root:root figure.pk-rs figcaption b {
+  font-size: var(--pk-fs-cname) !important;
+  line-height: 1.05 !important;
+}
+
+html:root:root:root .pk-sechead>div>p:not(:first-child) {
+  font-size: var(--pk-fs-lede) !important;
+  line-height: 1.4 !important;
+  color: #F0EADC;
+}
+
+/* pk-card4 */
+
+html:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr {
+  order: -1 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+
+html:root:root:root .pk-bk.pk-one .pk-one-t {
+  justify-content: center !important;
+  gap: 10px !important;
+}
+
+@media (min-width:1200px) {
+  html:root:root:root .pk-bk.pk-one .pk-one-t {
+    padding: 28px 32px !important;
+  }
+}
+
+/* pk-card5 */
+
+/* pk-card6 */
+
+html {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+:root {
+  --pk-fs-lede: clamp(19px,14px + .7vw,26px);
+  --pk-fs-cname: clamp(28px,19px + 1.3vw,50px);
+}
+
+html:root:root:root .pk-bk.pk-one .pk-one-t {
+  gap: 3px !important;
+}
+
+html:root:root:root .pk-bk.pk-one .pk-one-t>div {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+html:root:root:root .pk-bk.pk-one .pk-one-t h3,
+html:root:root:root .pk-bk.pk-one .pk-one-t h3 button {
+  height: auto !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  line-height: 1.05 !important;
+  text-align: left;
+}
+
+html:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr {
+  margin: 2px 0 2px !important;
+}
+
+/* pk-tab320 */
+
+@media (max-width:350px) {
+  html:root:root:root nav span,
+  html:root:root:root [role=tablist] span {
+    font-size: 11px !important;
+  }
+}
+
+/* pk-card7 */
+
+@media (max-width:1199px) {
+  html:root:root:root main h2,
+  html:root:root:root main h2 span {
+    font-size: clamp(24px,7.2vw,34px) !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* pk-fit1 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root .pk-bsec .pk-one-i {
+    height: clamp(150px,calc(100svh - 650px),440px) !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+  html:root:root:root .pk-bsec .pk-one-i img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover;
+  }
+}
+
+/* pk-nb1 */
+
+html:root:root:root .pk-nb .pk-one-t {
+  gap: 3px !important;
+}
+
+/* pk-nb4 */
+
+/* pk-ys1 */
+
+@media (max-width:1199px) {
+  html:root:root:root:root:root:root:root:root main .pk-yh p.pk-ysub {
+    display: block !important;
+    margin: 8px 0 0 !important;
+    font-size: var(--pk-fs-lede) !important;
+    line-height: 1.38 !important;
+    color: #F0EADC !important;
+  }
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root main .pk-yh p.pk-ysub {
+    font-size: clamp(21px,5.8vw,25px) !important;
+  }
+}
+
+/* pk-dk1 */
+
+@media (min-width:1200px) {
+  html:root:root:root .pk-nb {
+    position: relative !important;
+    display: block !important;
+    height: var(--pk-ch,520px) !important;
+    min-height: 0 !important;
+  }
+  html:root:root:root .pk-nb .pk-one-i {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+  html:root:root:root .pk-nb .pk-one-i img,
+  html:root:root:root .pk-nb .pk-one-i img.pk-nbr {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  html:root:root:root .pk-nb .pk-one-t {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 3;
+    background: linear-gradient(180deg,rgba(18,22,15,0) 0%,rgba(18,22,15,.86) 100%) !important;
+    padding: 96px 32px 28px !important;
+    border: 0 !important;
+    pointer-events: none;
+  }
+  html:root:root:root .pk-nb .pk-one-t>* {
+    pointer-events: auto;
+  }
+  html:root:root:root .pk-bsec .pk-one {
+    height: var(--pk-ch,auto) !important;
+  }
+  html:root:root:root .pk-bsec .pk-one .pk-one-i {
+    height: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+  html:root:root:root .pk-bsec .pk-one .pk-one-i img {
+    height: 100% !important;
+    object-fit: cover;
+  }
+}
+
+/* pk-uni1 */
+
+@media (max-width:1199px) {
+  html:root:root:root:root:root:root:root:root main :is(section.pk-bsec,section[aria-label="What to expect"],section[aria-label="Pickathon by year"]) .pk-sechead>div>p:first-child,
+  html:root:root:root:root:root:root:root:root main :is(section.pk-bsec,section[aria-label="What to expect"],section[aria-label="Pickathon by year"]) .pk-sechead p.pk-ykick {
+    font-size: clamp(14px,3.9vw,16px) !important;
+    letter-spacing: .08em !important;
+    line-height: 1.25 !important;
+    margin: 0 0 4px !important;
+  }
+  html:root:root:root:root:root:root:root:root main :is(section.pk-bsec,section[aria-label="What to expect"],section[aria-label="Pickathon by year"]) .pk-sechead>div>p:not(:first-child),
+  html:root:root:root:root:root:root:root:root main :is(section.pk-bsec,section[aria-label="What to expect"],section[aria-label="Pickathon by year"]) .pk-sechead p.pk-ysub {
+    display: block !important;
+    font-size: clamp(19px,5.1vw,22px) !important;
+    line-height: 1.38 !important;
+    color: #F0EADC !important;
+    margin: 8px 0 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* pk-uni2 */
+
+/* pk-uni3 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root .pk-nb {
+    position: relative !important;
+  }
+  html:root:root:root:root .pk-nb .pk-one-t {
+    position: static !important;
+    padding-top: 14px !important;
+  }
+}
+
+/* pk-yh1 */
+
+/* pk-art2 long names */
+
+/* pk-art1 */
+
+/* pk-gr1 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-nb .pk-one-t {
+    padding-top: 10px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one {
+    position: relative !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--pk-ph,224px) - 150px);
+    height: 150px;
+    background: linear-gradient(180deg,rgba(18,22,15,0) 0%,rgba(18,22,15,.55) 45%,rgba(18,22,15,.92) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t {
+    position: static !important;
+    padding-top: 10px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr {
+    position: absolute !important;
+    left: 16px;
+    right: 16px;
+    top: calc(var(--pk-ph,224px) - 92px);
+    z-index: 3;
+    margin: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
+    font-size: clamp(14px,3.9vw,16px) !important;
+    letter-spacing: .12em !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>div:nth-child(2) {
+    position: absolute !important;
+    left: 16px;
+    right: 16px;
+    top: calc(var(--pk-ph,224px) - 63px);
+    z-index: 3;
+    margin: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>div:nth-child(2) h3 {
+    font-size: clamp(30px,9.2vw,40px) !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-bnd-p {
+    display: none !important;
+  }
+}
+
+/* pk-ar1 */
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bkb.sec[data-keep]>span[aria-hidden]:first-child {
+  display: inline-block !important;
+  font-size: 20px;
+  line-height: 1;
+  margin: 0 8px 0 0 !important;
+  flex: none;
+}
+
+/* pk-ar2 */
+
+@media (max-width:400px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bkb.sec[data-keep] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    letter-spacing: .02em !important;
+    font-size: 13px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bkb.sec[data-keep]>span[aria-hidden]:first-child {
+    font-size: 17px;
+    margin-right: 5px !important;
+  }
+}
+
+/* pk-gr3 */
+
+@media (min-width:1200px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one {
+    position: relative !important;
+    display: block !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-i {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-i img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 3;
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 24px;
+    row-gap: 4px;
+    padding: 110px 32px 28px !important;
+    background: linear-gradient(180deg,rgba(18,22,15,0) 0%,rgba(18,22,15,.6) 45%,rgba(18,22,15,.92) 100%) !important;
+    border: 0 !important;
+    pointer-events: none;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>* {
+    pointer-events: auto;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr {
+    grid-column: 1;
+    grid-row: 1;
+    order: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>div:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>div:nth-child(2) h3 {
+    font-size: clamp(40px,4vw,56px) !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
+    font-size: 16px !important;
+    letter-spacing: .12em !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>p,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-bnd-p {
+    display: none !important;
+  }
+}
+
+/* pk-gr4 */
+
+/* pk-al1 */
+
+@media (min-width:1200px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-nb .pk-one-t {
+    align-items: center !important;
+  }
+}
+
+/* pk-st1 */
+
+/* pk-yh2 */
+
+/* pk-fb1 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-nb {
+    position: relative !important;
+    display: block !important;
+    padding-top: calc(var(--pk-ph,224px) + 14px) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-i,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-nb .pk-one-i {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    z-index: 0;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-i img,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-nb .pk-one-i img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one::after,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-nb::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    height: 66%;
+    background: linear-gradient(180deg,rgba(18,22,15,0) 0%,rgba(18,22,15,.5) 42%,rgba(18,22,15,.84) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-nb .pk-one-t {
+    position: relative !important;
+    z-index: 3;
+    padding: 0 16px 16px !important;
+    gap: 0 !important;
+    pointer-events: none;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t .pk-kr {
+    position: absolute !important;
+    left: 16px;
+    right: 16px;
+    top: auto !important;
+    bottom: calc(78px + clamp(30px,9.2vw,40px) + 6px) !important;
+    z-index: 3;
+    margin: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t>div:nth-child(2) {
+    position: absolute !important;
+    left: 16px;
+    right: 16px;
+    top: auto !important;
+    bottom: 84px !important;
+    z-index: 3;
+    margin: 0 !important;
+  }
+}
+
+@media (min-width:1200px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bk.pk-one .pk-one-t>*:not(.pk-bkbs) {
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t h3,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .pk-bk.pk-one .pk-one-t h3 button {
+    white-space: nowrap !important;
+    font-size: inherit !important;
+  }
+}
+
+/* pk-yp1 */
+
+/* pk-pl2 */
+
+/* pk-kg1 */
+
+/* pk-lg1 */
+
+/* pk-hr1 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] {
+    position: relative !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    min-height: clamp(520px,calc(100svh - 200px),660px) !important;
+    overflow: hidden !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>img,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>div[aria-hidden="true"] {
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset: 0 !important;
+    height: 100% !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>div[aria-hidden="true"] {
+    background: linear-gradient(180deg,rgba(18,22,15,.78) 0%,rgba(18,22,15,.45) 24%,rgba(18,22,15,0) 42%,rgba(18,22,15,0) 66%,rgba(18,22,15,.82) 100%) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>div[style*="max-width: 1280px"] {
+    padding: 22px 16px 26px !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 3;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    gap: 18px;
+    pointer-events: none;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>div[style*="max-width: 1280px"] button {
+    pointer-events: auto;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1 {
+    min-height: 0 !important;
+    padding: 0 !important;
+    font-size: clamp(30px,9.2vw,38px) !important;
+    text-shadow: 0 2px 16px rgba(0,0,0,.55);
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div {
+    margin-top: 0 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button:not(.pk-tour) {
+    min-height: 50px !important;
+    border-radius: 6px !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,.65);
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="F2B33D"] {
+    background: rgba(214,181,74,.18) !important;
+    border: 2px solid #D6B54A !important;
+    color: #F2CF62 !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="1.5px solid #F2EDE3"] {
+    background: rgba(18,22,15,.26) !important;
+    border: 2px solid rgba(242,237,227,.88) !important;
+    color: #F2EDE3 !important;
+  }
+}
+
+/* pk-hr2 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>div[style*="max-width: 1280px"] {
+    padding-bottom: 14px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    align-items: stretch;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div>button {
+    order: 2 !important;
+    flex: 1 1 calc(50% - 5px) !important;
+    min-width: 0 !important;
+    padding: 0 8px !important;
+    white-space: nowrap;
+  }
+}
+
+/* pk-hr3 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div {
+    padding-right: 0 !important;
+    gap: 8px 10px !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div>button {
+    font-size: 12.5px !important;
+    letter-spacing: .05em !important;
+  }
+}
+
+/* pk-hr4 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] h1~div>button {
+    flex: 1 1 calc(50% - 5px) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] #pk-hero-em::placeholder {
+    color: rgba(242,237,227,.72);
+  }
+}
+
+/* pk-hr5 */
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] #pk-hero-em::placeholder {
+  color: rgba(242,237,227,.72);
+}
+
+/* pk-wc1 */
+
+/* pk-dk1 */
+
+/* pk-bt1 */
+
+/* pk-gr1 */
+
+@media (max-width:1199px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bk.pk-one::after,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bk.pk-one .pk-one-t,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-nb::after,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-yreel:not(.pk-yrp) figure.pk-rs::after,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bc .pk-bnd::after {
+    background: radial-gradient(125% 100% at 0% 100%,rgba(14,17,11,.82) 0%,rgba(14,17,11,.56) 36%,rgba(14,17,11,.2) 66%,rgba(14,17,11,0) 90%) !important;
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-nb::after,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-yreel:not(.pk-yrp) figure.pk-rs::after,
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bc .pk-bnd::after {
+    height: 200px !important;
+  }
+}
+
+/* pk-wc2 */
+
+/* pk-wc3 */
+
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bkb.sec>span[aria-hidden="true"] {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 6px 0 0 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+
+/* pk-bt2 */
+
+/* pk-wc4 */
+
+/* pk-wm1 */
+
+/* pk-fa1 */
+
+/* pk-dw1 */
+
+/* pk-wm2 */
+
+/* pk-wl1 */
+
+/* pk-hg1 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 58%;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(120% 100% at 0% 100%,rgba(14,17,11,.55) 0%,rgba(14,17,11,.30) 45%,rgba(14,17,11,0) 80%);
+  }
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"]>div {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* pk-nb3 */
+
+/* pk-int1 */
+
+@media (max-width:600px) and (orientation:portrait) {
+  html:root:root:root .pk-bsec .pk-sechead>div>p:first-child {
+    font-size: clamp(16px,4.4vw,19px) !important;
+    letter-spacing: .1em;
+  }
+  html:root:root:root .pk-bsec .pk-sechead>div>p:not(:first-child) {
+    font-size: clamp(21px,5.8vw,25px) !important;
+    line-height: 1.38 !important;
+  }
+  html:root:root:root .pkp .pk-bsec>.pk-sechead {
+    margin-top: 22px !important;
+  }
+  html:root:root:root .pk-bsec .pk-one-i,
+  html:root:root:root .pk-nb .pk-one-i {
+    height: var(--pk-ph,clamp(150px,calc(100svh - 650px),440px)) !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+}
+
+/* pk-nb2 */
+
+@media (max-width:1199px) {
+  html:root:root:root .pk-nb .pk-one-i img,
+  html:root:root:root .pk-nb .pk-one-i img.pk-nbr {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  html:root:root:root .pk-nb .pk-one-i {
+    position: relative !important;
+  }
+}

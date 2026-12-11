@@ -1,0 +1,19 @@
+/* pk-xfade */
+
+#root img.pk-nbr {
+  animation: none !important;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 1.6s cubic-bezier(.4,0,.2,1);
+  will-change: opacity;
+}
+
+#root img.pk-nbr.pk-xcut {
+  transition: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #root img.pk-nbr {
+    transition: none;
+  }
+}

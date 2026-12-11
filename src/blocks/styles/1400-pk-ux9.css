@@ -1,0 +1,9 @@
+/* Phones: act names over year-reel photos wrap instead of overflowing. */
+
+@media (max-width:699px) {
+  html:root:root:root:root:root:root:root:root:root:root:root:root body .pk-yrp .pk-rs figcaption>b {
+    font-size: clamp(24px,8vw,32px) !important;
+    line-height: 1.05 !important;
+    overflow-wrap: anywhere;
+  }
+}

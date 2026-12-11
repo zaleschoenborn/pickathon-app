@@ -1,0 +1,18 @@
+/* Neighborhood page: the sideways row of bench cards. */
+
+#root .pk-hd-bench {
+  display: flex;
+  gap: 12px;
+  margin: 14px -16px 0;
+  padding: 0 16px;
+  scroll-padding-inline: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+
+#root .pk-hd-vid.pk-hd-shelf {
+  display: block;
+}

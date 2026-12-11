@@ -1,0 +1,14 @@
+/* pk-btn-system: the one rule set for two-button rows. ID selector so it outranks the older class-chain overrides without any script. */
+
+@media (min-width:601px) {
+  #root .pk-bk.pk-one .pk-one-t>:nth-child(2) {
+    line-height: 1.02 !important;
+  }
+}
+
+#root main[aria-label$="why"] .pk-bkb.pri {
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+  border: 2px solid #D6B54A !important;
+  border-radius: 6px !important;
+}

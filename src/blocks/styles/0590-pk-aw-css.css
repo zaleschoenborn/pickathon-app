@@ -1,0 +1,277 @@
+/* Archive proof wall + Watch (Nov 13 2026, Zale-approved mock). One look for: lede, class bar (the picked button is the gauge), genre picker, 2-up wall, ring, end block, sheet. */
+
+#root#root .pk-aw-lede {
+  margin: 0 0 4px;
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #DCD6C9;
+}
+
+#root#root .pk-aw-gen:focus-visible,
+#root#root .pk-aw-chip:focus-visible,
+#root#root .pk-aw-ring:focus-visible,
+#root#root .pk-aw-sx:focus-visible {
+  outline: 2px solid #F2CF62;
+  outline-offset: 2px;
+}
+
+#root#root#root .pk-aw-gen {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #6A6163;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #F2EDE3;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+@media (min-width:1200px) {
+  #root#root .pk-aw-lede {
+    font-size: 20px;
+    max-width: 46ch;
+  }
+}
+
+#root#root#root .pk-aw-ring {
+  all: unset;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.92);
+  background: rgba(18,22,15,.35);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+#root#root#root .pk-aw-ring:after {
+  content: "";
+  border-left: 13px solid #fff;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  margin-left: 4px;
+}
+
+#root#root#root .pk-aw-ring.big {
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+}
+
+#root#root#root .pk-aw-ring.big:after {
+  border-left-width: 22px;
+  border-top-width: 13px;
+  border-bottom-width: 13px;
+  margin-left: 6px;
+}
+
+/* Archive card = the Home card shrunk to two across (Zale, Nov 16): year top-right on the photo, class left and genre right, name under, all on the photo */
+
+#root#root .pk-aw-end {
+  margin: 28px 0 8px;
+  padding: 26px 18px;
+  border: 1px solid #4A4446;
+  border-radius: 10px;
+  text-align: left;
+}
+
+#root#root .pk-aw-k {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #D6B54A;
+}
+
+#root#root .pk-aw-end h2 {
+  margin: 6px 0 16px;
+  font-family: "Pickathon 2014",sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #F2EDE3;
+}
+
+#root#root#root .pk-aw-tl {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 6px;
+  padding-top: 12px;
+  color: #F2CF62;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#root#root#root .pk-aw-tl:hover {
+  color: #FFE08A;
+}
+
+#root#root#root .pk-aw-btn {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 6px;
+  border: 2px solid rgba(242,237,227,.88);
+  background: rgba(18,22,15,.26);
+  color: #F2EDE3;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (min-width:1200px) {
+  #root#root#root .pk-aw-btn {
+    min-height: 56px;
+  }
+}
+
+/* Watch */
+
+#root#root .pk-aw-ctl {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+#root#root .pk-aw-feat {
+  margin-top: 18px;
+}
+
+@media (min-width:1200px) {
+  #root#root .pk-aw-feat {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+}
+
+#root#root .pk-aw-vt {
+  cursor: pointer;
+  min-width: 0;
+}
+
+#root#root .pk-aw-vth {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+
+#root#root .pk-aw-vth img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#root#root .pk-aw-cap {
+  padding: 10px 2px 0;
+}
+
+#root#root .pk-aw-cap .a {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #F2EDE3;
+}
+
+#root#root .pk-aw-cap .w {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #B9B2A6;
+  margin-top: 5px;
+}
+
+#root#root .pk-aw-vg {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px 10px;
+  margin-top: 14px;
+}
+
+@media (min-width:760px) {
+  #root#root .pk-aw-vg {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (min-width:1300px) {
+  #root#root .pk-aw-vg {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+}
+
+#root#root .pk-aw-vg .pk-aw-cap .a {
+  font-size: 14px;
+}
+
+#root#root .pk-aw-vg .pk-aw-cap .w {
+  font-size: 10.5px;
+}
+
+#root#root#root .pk-aw-vg .pk-aw-ring {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+}
+
+#root#root#root .pk-aw-vg .pk-aw-ring:after {
+  border-left-width: 13px;
+  border-top-width: 8px;
+  border-bottom-width: 8px;
+}
+
+@media (min-width:1200px) {
+  #root#root .pk-aw-feat .pk-aw-cap .a {
+    font-size: 32px;
+  }
+  #root#root .pk-aw-feat .pk-aw-cap .w {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+}
+
+#root#root h2.pk-aw-sec {
+  margin: 34px 0 0;
+  font-family: "Pickathon 2014",sans-serif;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #F2EDE3;
+}
+
+#root#root .pk-aw-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #B9B2A6;
+}

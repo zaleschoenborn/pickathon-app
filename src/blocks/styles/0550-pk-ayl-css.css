@@ -1,0 +1,19 @@
+/* pk-ayl: the year's look on the artist page */
+
+#root .pk-hd-yc.pk-hyl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,var(--s1) 0 22%,var(--s2) 22% 61%,var(--s3) 61% 100%);
+}
+
+#root .pk-hd-yc.pk-hyl {
+  position: relative;
+}
+
+#root .pk-hd-yc.pk-hyl::before {
+  top: 0;
+  z-index: 1;
+}

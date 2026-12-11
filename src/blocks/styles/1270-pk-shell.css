@@ -1,0 +1,318 @@
+/* pk-shell: shared shell styles (buttons, feature cards, Tickets, Why close). Home is the reference. */
+
+/* Buttons: one look for every call to action */
+
+#root .pk-cta,
+#root .pk-bkb.pri,
+#root .pk-bkb.sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 6px !important;
+  font-family: inherit;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  line-height: 1.15 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+#root .pk-cta *,
+#root .pk-bkb.pri *,
+#root .pk-bkb.sec * {
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+}
+
+#root .pk-cta,
+#root .pk-bkb.pri,
+#root .pk-bkb.sec {
+  min-height: 56px !important;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-cta,
+  #root .pk-bkb.pri,
+  #root .pk-bkb.sec {
+    min-height: 50px !important;
+  }
+}
+
+#root .pk-cta.pri,
+#root .pk-bkb.pri {
+  background: rgba(214,181,74,.18) !important;
+  color: #F2CF62 !important;
+  border: 2px solid #D6B54A !important;
+}
+
+#root .pk-cta.sec,
+#root .pk-bkb.sec {
+  background: rgba(18,22,15,.26) !important;
+  color: #F2EDE3 !important;
+  border: 2px solid rgba(242,237,227,.88) !important;
+}
+
+#root .pk-cta:hover,
+#root .pk-bkb.pri:hover,
+#root .pk-bkb.sec:hover {
+  filter: brightness(1.12);
+}
+
+#root .pk-cta:focus-visible,
+#root .pk-bkb:focus-visible {
+  outline: 3px solid #F2CF62;
+  outline-offset: 2px;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-cta,
+  #root .pk-bkb.pri,
+  #root .pk-bkb.sec {
+    min-height: 50px;
+    padding: 0 16px;
+    font-size: clamp(11.5px,3.18vw,14px) !important;
+    letter-spacing: .02em !important;
+  }
+}
+
+/* Feature card (Creative Neighborhoods on Home): text + photo */
+
+#root .pk-feat.pk-cnb {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 16px !important;
+  border: 1px solid #3A4331 !important;
+  border-left: 4px solid #D6B54A !important;
+  background: #1A2017 !important;
+}
+
+#root .pk-feat-t {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px 28px 26px;
+  min-width: 0;
+}
+
+#root .pk-feat-h {
+  margin: 0 !important;
+  font-family: "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(24px,2.5vw,34px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: .02em !important;
+  color: #F2EDE3 !important;
+  text-wrap: balance;
+}
+
+@media (max-width:860px) {
+  #root .pk-feat.pk-cnb {
+    grid-template-columns: 1fr;
+  }
+  #root .pk-feat-t {
+    padding: 20px 18px 22px 16px;
+  }
+}
+
+/* Shared bottom card (Next step): same family as the feature card */
+
+#root .pk-feat-strip {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  background: #1A2017 !important;
+  border: 1px solid #3A4331 !important;
+  border-left: 4px solid #D6B54A !important;
+  border-radius: 16px !important;
+  padding: 22px 24px !important;
+}
+
+#root .pk-feat-strip>div>p:first-child {
+  color: #D6B54A !important;
+  font-size: var(--t-kick,13.76px) !important;
+  letter-spacing: .12em !important;
+}
+
+#root .pk-feat-strip>div>p:nth-child(2) {
+  font-family: "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(22px,2.2vw,30px) !important;
+  letter-spacing: .02em !important;
+  line-height: 1.1 !important;
+  margin-top: 6px !important;
+}
+
+#root .pk-feat-strip>div>p:nth-child(3) {
+  font-size: var(--t-line,17px) !important;
+  color: #DCD6C9 !important;
+  margin-top: 6px !important;
+}
+
+#root .pk-feat-strip .pk-cta {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width:860px) {
+  #root .pk-feat-strip>div {
+    flex: 1 1 100% !important;
+  }
+  #root .pk-feat-strip .pk-cta {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+/* Why: Fall in love with Pickathon = story + photo + next steps */
+
+/* Tickets */
+
+#root .pk-thero {
+  position: relative;
+  margin: 0 0 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  height: clamp(200px,30vw,340px);
+  background: #1A2017;
+}
+
+#root .pk-thero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+#root .pk-thero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(18,22,15,0) 30%,rgba(18,22,15,.82) 100%);
+}
+
+#root .pk-thero-t {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+  z-index: 2;
+}
+
+#root .pk-thero-k {
+  margin: 0 0 6px !important;
+  color: #F2CF62 !important;
+  font-size: var(--t-kick,13.76px) !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+#root .pk-thero h1 {
+  margin: 0 !important;
+  color: #F2EDE3 !important;
+  text-shadow: 0 2px 18px rgba(0,0,0,.55);
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-thero-t {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+  }
+}
+
+#root .pk-tclosed input::placeholder {
+  color: #9A9486;
+}
+
+/* Email fields that sit beside a shared button match it */
+
+#root#root#root input:has(+ .pk-cta),
+#root#root#root input:has(~ .pk-cta) {
+  height: 56px !important;
+  max-height: 56px !important;
+  align-self: center !important;
+  min-height: 56px !important;
+  border-radius: 6px !important;
+  background: #12160F !important;
+  color: #F2EDE3 !important;
+  border: 1px solid #8C947C !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+}
+
+#root input:has(+ .pk-cta)::placeholder,
+#root input:has(~ .pk-cta)::placeholder {
+  color: #9A9486;
+}
+
+#root#root#root input:has(~ .pk-cta) ~ .pk-cta {
+  align-self: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root#root#root input:has(+ .pk-cta),
+  #root#root#root input:has(~ .pk-cta) {
+    min-height: 50px !important;
+    height: 50px !important;
+    max-height: 50px !important;
+  }
+}
+
+/* Quiet back button */
+
+#root .pk-backb {
+  background: transparent !important;
+  color: #CFC9BC !important;
+  padding-left: 0 !important;
+  font-weight: 700 !important;
+}
+
+#root .pk-backb:hover {
+  color: #F2EDE3 !important;
+}
+
+#root .pk-backb {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+#root .pk-soc {
+  width: 44px !important;
+  min-height: 44px !important;
+  height: 44px !important;
+}
+
+#root .pk-lnk {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+#root .pk-sqb {
+  min-height: 44px !important;
+}
+
+#root .pk-bkb.sec {
+  min-height: 56px !important;
+}
+
+@media (max-width:600px) and (orientation:portrait) {
+  #root .pk-bkb.sec {
+    min-height: 50px !important;
+  }
+}

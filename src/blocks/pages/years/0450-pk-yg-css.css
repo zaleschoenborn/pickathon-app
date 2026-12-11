@@ -1,0 +1,266 @@
+/* pk-yg: each year's own dark ground on its year page and its artist pages (Zale, Nov 9 08:10: option B "year ground color"). The header, tab bar and footer stay the site's. */
+
+html.pk-yg,
+html.pk-yg body,
+html.pk-yg #root,
+html.pk-yg #root .pkp {
+  background: var(--yg) !important;
+}
+
+html.pk-yg #root main [style*="background: #2B2628"],
+html.pk-yg #root main [style*="background:#2B2628"],
+html.pk-yg #root section.pk-act,
+html.pk-yg #root section.pk-act>div {
+  background-color: var(--yg) !important;
+}
+
+html.pk-yg #root .pk-ah {
+  position: relative;
+}
+
+html.pk-yg #root .pk-ah-y {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+}
+
+html.pk-yg #root .pk-yg-badge {
+  height: 1.25em;
+  width: auto;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.45));
+  pointer-events: none;
+}
+
+/* the year's poster masthead (ink on paper, no color bar) and the artist page date stamp: designer's option A, Zale Nov 9 08:40 */
+
+html.pk-yg #root .pk-yb {
+  background: var(--yp) radial-gradient(var(--yih) 1px,transparent 1.3px) 0 0/5px 5px !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 0 0 6px var(--yp),inset 0 0 0 8px var(--yi) !important;
+}
+
+html.pk-yg #root .pk-yreel-y {
+  display: none !important;
+}
+
+html.pk-yg #root#root .pk-ah-y {
+  background: var(--yp) !important;
+  color: var(--yi) !important;
+  border: 2px solid var(--yi) !important;
+  box-shadow: inset 0 0 0 2px var(--yp),inset 0 0 0 3px var(--yi) !important;
+  padding: 4px 12px 4px 6px !important;
+  border-radius: 3px !important;
+  transform: rotate(-3deg);
+  font-family: "Bricolage Grotesque",sans-serif !important;
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  font-size: clamp(20px,2.4vw,30px) !important;
+  line-height: 1 !important;
+  -webkit-text-fill-color: var(--yi) !important;
+}
+
+html.pk-yg #root .pk-ah-y .pk-yg-badge {
+  height: 1.5em;
+  filter: none;
+}
+
+/* record-sleeve year page (Zale, Nov 15): cover, reel on an offset block, typographic bill, story card in the year band color */
+
+html.pk-yg #root#root#root section.pk-yb {
+  background: var(--yp) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+  margin: 0 -20px !important;
+}
+
+html.pk-yg #root#root#root .pk-yb h1.pk-yb-h {
+  margin: 0 !important;
+  line-height: 1 !important;
+  font-size: 0 !important;
+  text-align: left !important;
+}
+
+html.pk-yg #root#root#root .pk-yb p.pk-yb-d {
+  margin: 30px 0 0 !important;
+  font: 800 13px/1.4 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  max-width: 170px;
+  text-align: left;
+}
+
+html.pk-yg #root#root#root .pk-yb .pk-share1 {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  z-index: 2;
+}
+
+html.pk-yg #root#root#root #pk-yh-reel {
+  position: relative;
+  margin: 22px 8px 8px 4px;
+}
+
+html.pk-yg #root#root#root #pk-yh-reel:before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: -10px;
+  right: -14px;
+  bottom: 10px;
+  background: var(--yb-warm,var(--yi2));
+  z-index: 0;
+  pointer-events: none;
+}
+
+html.pk-yg #root#root#root #pk-yh-reel .pk-yreel-f {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--yi);
+  outline-offset: -2px;
+}
+
+html.pk-yg #root#root#root .pk-sl {
+  margin: 26px -20px 0;
+  color: var(--yi);
+}
+
+html.pk-yg #root#root#root h2.pk-sl-h {
+  margin: 10px 0 0;
+  font-family: "Pickathon 2014","Work Sans",sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--yi);
+}
+
+html.pk-yg #root#root#root .pk-yb-on h2.pk-st-h {
+  color: var(--yb-paper) !important;
+  font-family: "Pickathon 2014","Work Sans",sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+}
+
+@media (min-width:900px) {
+  html.pk-yg #root#root#root #pk-yh-reel {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width:900px) {
+  html.pk-yg #root#root#root#root#root#root .pk-yb p.pk-yb-d {
+    padding-right: 0 !important;
+  }
+}
+
+html.pk-yg #root#root#root#root#root#root #pk-yh-reel .pk-rvo {
+  width: 76px !important;
+  height: 76px !important;
+  min-width: 76px !important;
+  max-width: none !important;
+  aspect-ratio: 1/1 !important;
+  flex: none !important;
+  border-radius: 50% !important;
+}
+
+/* liner notes (Zale, Nov 15): the artist story is a printed insert in the year's paper and ink, three panels split by rules */
+
+html.pk-yg #root#root#root .pk-as {
+  background: var(--yp) !important;
+  color: var(--yi) !important;
+  border-radius: 0 !important;
+  margin: 22px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  position: relative;
+  box-shadow: 6px 6px 0 var(--yi2);
+}
+
+html.pk-yg #root#root#root .pk-as:before {
+  content: "Liner notes";
+  display: block;
+  padding: 12px 20px 10px;
+  font: 800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--yp);
+  background: var(--yi);
+}
+
+@media (min-width:900px) {
+  html.pk-yg #root#root#root .pk-as {
+    max-width: 760px;
+  }
+}
+
+/* sleeve cover, review pass (Zale, Nov 15): whole badge visible, share on the date row, no dead space so the reel sits in the first screen */
+
+html.pk-yg #root#root#root .pk-yb p.pk-yb-d {
+  margin: 54px 0 0 !important;
+  white-space: normal !important;
+  max-width: none !important;
+  padding-right: 58px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 11px !important;
+  letter-spacing: .06em !important;
+  line-height: 1.35 !important;
+  text-wrap: balance;
+}
+
+html.pk-yg #root#root#root .pk-yb .pk-share1 {
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--yi) !important;
+  border-radius: 6px;
+  background: var(--yp) !important;
+  color: var(--yi) !important;
+}
+
+html.pk-yg #root#root#root .pk-yb .pk-share1 span {
+  display: none;
+}
+
+html.pk-yg #root#root#root #pk-yh-reel {
+  margin: 26px 12px 14px 0 !important;
+}
+
+html.pk-yg #root#root#root #pk-yh-reel:before {
+  left: 14px !important;
+  top: -12px !important;
+  right: -12px !important;
+  bottom: 12px !important;
+}
+
+html.pk-yg #root#root#root #pk-yh-reel .pk-yreel-f {
+  border-radius: 0 !important;
+  outline: 2.5px solid var(--yi) !important;
+  box-shadow: none;
+}
+
+@media (min-width:900px) {
+  html.pk-yg #root#root#root .pk-yb p.pk-yb-d {
+    margin-top: 40px !important;
+  }
+  html.pk-yg #root#root#root .pk-yb p.pk-yb-d {
+    font-size: 14px !important;
+  }
+  html.pk-yg #root#root#root #pk-yh-reel {
+    margin: 30px auto 16px !important;
+  }
+}

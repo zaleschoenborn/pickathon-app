@@ -1,0 +1,38 @@
+/* Nov 10 (Zale): a thin year strip, left = back to that year's lineup, right = a small way home to 2027 */
+
+.pk-tm {
+  justify-content: space-between !important;
+  min-height: 38px !important;
+  padding: 2px 12px !important;
+  gap: 8px;
+}
+
+.pk-tm img {
+  height: 22px;
+}
+
+.pk-tm button.pk-tm-yr {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  justify-content: flex-start !important;
+  margin-right: auto;
+  min-height: 38px !important;
+  padding: 0 !important;
+  gap: 7px;
+  background: transparent !important;
+  color: #F2EDE3 !important;
+  font: 800 14px "Bricolage Grotesque",sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: .02em !important;
+}
+
+.pk-tm button.pk-tm-yr img {
+  display: none;
+}
+
+.pk-tm button.pk-tm-yr span {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--tma,#F2CF62);
+  margin-top: -3px;
+}

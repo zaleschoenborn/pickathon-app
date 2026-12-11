@@ -1,0 +1,45 @@
+/* Design system COMPONENTS (Design: Sitewide Rules, Dec 6 2026; site_build-62). Pieces from Ben's Figma (Button, Tag/Chip, Card, Sheet, Header, Footer, ListRow, Image, Alert)
+   in Pickathon's looks (buttons.md with the Dec 6 button voice, control_states_dec6_draft1.md, sitewide_rules_nov17.md). Values come only from 0005-ds-tokens.css.
+   SPEED RULES for everything in this file and every page that builds on it (site_build-63, design_studio-128):
+   - every selector ENDS in a .ds- class (a state may follow as :hover, :focus-visible, [aria-pressed], [aria-disabled]); never ends in a tag or *;
+   - at most two classes deep, no IDs, no html:root or #root stacking, no !important, no :has(), no attribute-substring matches;
+   - a page sets its look with its own root class (.pg-home) plus these classes, never by overriding them from far away.
+   Nothing on the site uses a ds- class yet, so loading this file changes no page. */
+
+/* ---------- Button: ACTIONS are round pills, sentence case (Zale, Dec 6) ---------- */
+
+/* "Get tickets" only */
+
+/* the one main action in a section only */
+
+/* ---------- Chip: CHOICES are square ---------- */
+
+/* ---------- Icon button (in the page) and header control ---------- */
+
+/* where you are: gold underline */
+
+/* ---------- Header (site) and header during payment ---------- */
+
+/* payment header: "Step 3 of 4 · Who's coming" */
+
+/* ---------- Card: words ON the photo (spec 13) ---------- */
+
+/* ---------- Photo frame ---------- */
+
+/* ---------- Sheet (bottom sheet on phone, panel on desktop) ---------- */
+
+/* ---------- List row (add-ons, schedule rows, settings) ---------- */
+
+/* ---------- Message box (plain and error) ---------- */
+
+/* ---------- Footer ---------- */
+
+/* ---------- STATES (control_states_dec6_draft1.md); each ends in a .ds- class ---------- */
+
+/* controls sitting on a photo */
+
+/* "Pick a day first." */
+
+/* "Sold out", "Only a few left" */
+
+/* loading placeholder: give it the loaded height; never animated */

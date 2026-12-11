@@ -1,0 +1,8 @@
+src/.mincache.json
+src/.lastbuild.json
+__pycache__/
+*.pyc
+tests/out/
+node_modules/
+.DS_Store
+_site/

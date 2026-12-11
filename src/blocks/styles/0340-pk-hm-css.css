@@ -1,0 +1,60 @@
+/* Neighborhood page: "Where it is" map (Zale, Nov 9 08:30: a way to move between neighborhoods from the map on each neighborhood page). Design Studio */
+
+#root .pk-hm {
+  margin: 18px 0 6px;
+  max-width: 760px;
+}
+
+#root .pk-hm-h {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+#root .pk-hm-m {
+  isolation: isolate;
+  position: relative;
+  height: 230px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #12160F;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width:700px) {
+  #root .pk-hm-m {
+    height: 300px;
+  }
+}
+
+#root .pk-hm-l {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: url(farmmap/map.webp?v=36) 0 0/100% 100% no-repeat;
+  transform-origin: 0 0;
+}
+
+#root#root .pk-hm-s:focus-visible {
+  outline: 2px solid #F2CF62;
+  outline-offset: 2px;
+}
+
+#root .pk-hm-zm {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 9;
+  display: flex;
+  gap: 6px;
+}
+
+#root#root .pk-hm-zm button:disabled {
+  opacity: .35;
+  cursor: default;
+}

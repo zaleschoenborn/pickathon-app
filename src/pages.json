@@ -1,0 +1,33 @@
+{
+  "_about": "Site Build, Dec 6 2026. \"lite\" (Dec 10): on Home the group loads pages/<group>-home.css, only the rules Home uses (list: src/home_css_keep.json, made by tools/home_css_subset.py), and the full file once the page itself or a \"full_when\" element opens. Blocks listed here load when their page opens (loader: src/blocks/1990-pk-pages-loader.js). routes = app route names (stack .r). when = a selector whose appearance loads the group. hide = kept invisible while it loads. scope = for a style block, only rules whose every selector needs one of these tokens (outside :not/:is/:where; a token ending in '-' is a class prefix) move to the page file; every other rule stays in index.html, so moving a block can never unstyle another page. Code blocks move whole: check tools/site_src_deps.py first. idle = the group's code also runs in idle time after the first screen (styles still wait for the page).",
+  "_next": {
+    "_about": "Where people go next from each page (route -> groups, most likely first). Once the first screen has finished downloading, the loader warms these groups first, then the rest. Edit freely: a group name that does not exist is ignored. \"places\" is the Farm map (its own files, pages/places.*, made by tools/places_r1).",
+    "home":     ["tickets", "music", "places", "explore", "hood", "acct", "plan"],
+    "lineup":   ["music", "explore", "years", "tickets"],
+    "artist":   ["music", "explore", "years", "hood"],
+    "act":      ["music", "explore", "years", "hood"],
+    "past":     ["music", "explore", "years", "hood"],
+    "watch":    ["music", "explore"],
+    "hoods":    ["hood", "explore", "plan", "plan-style"],
+    "hood":     ["hood", "places", "explore", "music"],
+    "tickets":  ["tickets", "acct", "gifts", "plan"],
+    "checkout": ["acct", "gifts"],
+    "info":     ["plan", "plan-style", "tickets", "places", "hood"],
+    "mine":     ["acct", "explore", "music", "gifts"],
+    "schedule": ["acct", "music", "hood"]
+  },
+  "tickets": {"routes": ["tickets", "checkout"], "scope": ["#tk2", ".tk2", "#tk7", ".t7-", ".tk7-on", ".tk-gscrim", "#pk-co"], "when": "#tk2,.tk2,#tk7,[class*=\"t7-\"],.tk7-on,.tk-gscrim,#pk-co", "hide": "#tk2,.tk2,#tk7,[class*=\"t7-\"],.tk-gscrim,#pk-co", "lite": {"full_when": ".tk7-on,.tk-gscrim,#pk-co", "full_hide": ".tk7-on #tk2,.tk-gscrim,#pk-co"}, "blocks": ["1050-pk-tk2-css.css", "1060-pk-tk7-css.css", "1065-pk-tk-days-css.css", "1110-pk-co-css.css", "1070-pk-tk2.js", "1080-pk-tk7.js", "1115-pk-orders-fms.js", "1120-pk-checkout.js", "1987-rv-tickets.js"], "idle": true},
+  "gifts": {"scope": [".gx-"], "when": "[class*=\"gx-\"]", "hide": "[class*=\"gx-\"]", "blocks": ["1090-pk-gx-css.css"]},
+  "plan-style": {"routes": ["info"], "scope": ["#pl2", ".pl2"], "when": "#pl2,.pl2", "hide": "#pl2,.pl2", "lite": {"full_when": "#pl2", "full_hide": "#pl2"}, "blocks": ["1500-pk-plan2-css.css"]},
+  "years": {"routes": ["past"], "scope": [".pk-yg"], "when": "html.pk-yg", "hide": "html.pk-yg #root", "blocks": ["0450-pk-yg-css.css", "0460-pk-yart-css.css"]},
+  "build": {"routes": ["build", "buildstory"], "scope": ["#bd1", ".bd1", ".bd1s", ".bd-", ".bds-"], "when": "#bd1,.bd1s", "hide": "#bd1,.bd1s", "blocks": ["1610-pk-build1-css.css", "1620-pk-build1.js", "1989-rv-build.js", "1989-rv-buildstory.js"], "idle": true},
+  "about": {"routes": ["aboutus"], "scope": ["#ab1", ".ab1"], "when": "#ab1", "hide": "#ab1", "blocks": ["1590-pk-about1-css.css", "1700-pk-about1-data.js", "1600-pk-about1.js"]},
+  "getinv": {"routes": ["getinv"], "scope": ["#gi1", ".gi1", ".gi-"], "when": "#gi1", "hide": "#gi1", "blocks": ["1710-pk-gi1-css.css", "1720-pk-gi1-data.js", "1730-pk-gi1.js"]},
+  "acct": {"routes": ["mine", "schedule", "tickets", "checkout", "info", "account"], "when": "#pk-acct,#pk-past,#pk-sheet", "blocks": ["0950-pk-five.js", "0960-pk-sg.js", "0970-pk-acct.js", "1985-rv-schedule.js", "1986-rv-mine.js", "1986-rv-mine-sched.js", "1986-rv-mine-relive.js", "1986-rv-account.js", "1100-pk-gx.js"], "idle": true, "param": "gift"},
+  "plan": {"routes": ["info"], "when": "#pl2,#pl2-foot", "blocks": ["1510-pk-plan2.js", "1980-rv-info.js"], "hide": "#root #pl2-foot:empty+footer"},
+  "music": {"routes": ["lineup", "artist", "act", "past", "watch"], "hide": "#pk-scroll-phone>*,#pk-scroll-desk>*", "blocks": ["1981-rv-lineup.js", "1981-rv-lineup-arch.js", "1982-rv-act.js", "1982-rv-artist.js", "1983-rv-past.js", "1984-rv-watch.js"], "idle": true},
+  "hood": {"routes": ["hood", "hoods"], "when": ".pk-hd-hero", "hide": ".pk-hd-hero", "blocks": ["0350-pk-hm-js.js", "0530-pk-cy-js.js", "1988-rv-hood.js", "1992-rv-hoods.js"], "idle": true},
+  "more": {"routes": ["search", "presents", "press", "stories", "story", "page", "about"], "blocks": ["1991-rv-search.js", "1993-rv-presents.js", "1994-rv-press.js", "1995-rv-stories.js", "1995-rv-story.js", "1996-rv-page.js", "1997-rv-about.js"], "idle": true},
+  "player": {"blocks": ["0730-one-video-player-whole.js"], "idle": true},
+  "explore": {"routes": ["lineup", "artist", "act", "past", "watch", "hood", "mine", "schedule"], "blocks": ["0420-pk-tm-js.js", "0510-pk-r3c-js.js", "1540-pk-way.js"], "idle": true}
+}

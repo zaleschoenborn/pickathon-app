@@ -1,0 +1,15 @@
+/* pk-yposter: year page poster hero (year_page.md "Poster hero") */
+
+#root .pk-yp-mount {
+  max-width: 1120px;
+  margin: 14px auto 0;
+  font-family: "Bricolage Grotesque",system-ui,sans-serif;
+}
+
+#root .pk-yp-mount:empty {
+  display: none;
+}
+
+html.pk-yp-on #root .pk-yb {
+  display: none;
+}

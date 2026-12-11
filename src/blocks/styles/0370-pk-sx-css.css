@@ -1,0 +1,29 @@
+/* Every set an act played, every year, from the master schedule (Zale, Nov 9 08:03) */
+
+#root#root .pk-sxy-db {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242,237,227,.45) !important;
+  background: transparent !important;
+  color: #F2EDE3;
+  font: 800 14px "Bricolage Grotesque",sans-serif;
+  cursor: default;
+}
+
+#root#root .pk-sxy-db[aria-pressed="true"] {
+  background: #F2EDE3 !important;
+  color: #2B2628;
+  border-color: #F2EDE3 !important;
+}
+
+#root .pk-sxy-l {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+#root#root .pk-sxy-ab:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,471 @@
+/* Archive (design_lineup_artist, Zale Nov 29-30): one entry page, rows that swipe sideways, house colors; a year opens in its own colors */
+#arc{padding:0 0 8px;--pad:16px}
+#arc :focus-visible{outline:3px solid #F2CF62;outline-offset:2px}
+#arc .ar-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#arc .ar-top{padding:22px var(--pad) 6px}
+#arc .ar-kick{font:800 13px var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#arc .ar-h1{font:400 40px/1.02 var(--display);text-transform:uppercase;color:var(--cream);margin:6px 0 0;letter-spacing:.01em}
+/* search */
+#arc .ar-sch{position:relative;margin:18px var(--pad) 0}
+#arc .ar-sch input{width:100%;height:50px;border-radius:6px;border:2px solid var(--line2);background:var(--deep);color:var(--cream);font:500 17px var(--text);padding:0 14px 0 46px;outline:none;-webkit-appearance:none}
+#arc .ar-sch input::placeholder{color:var(--mute)}
+#arc .ar-sch input:focus{border-color:var(--golddeep)}
+#arc .ar-sch svg{position:absolute;left:14px;top:13px;width:24px;height:24px;color:var(--dim);pointer-events:none}
+#arc .ar-res{position:absolute;left:0;right:0;top:54px;z-index:20;background:var(--raise);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);overflow:hidden}
+#arc .ar-res[hidden]{display:none}
+#arc .ar-res a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-top:1px solid var(--line);font:600 16px var(--text);color:var(--cream)}
+#arc .ar-res a:first-child{border-top:0}
+#arc .ar-res a:hover,#arc .ar-res a:focus-visible,#arc .ar-res a.on{background:#463E40;outline:none;box-shadow:inset 3px 0 0 #F2CF62}
+#arc .ar-res a i{flex:none;font:600 14px var(--text);font-style:normal;color:var(--dim);text-align:right}
+#arc .ar-res p{padding:14px;color:var(--dim);font:500 15px var(--text)}
+/* chips (buttons.md kind 3) */
+#arc .ar-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:16px var(--pad) 4px;margin:0}
+#arc .ar-chips::-webkit-scrollbar{display:none}
+#arc .ar-chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line2);background:transparent;color:var(--cream);font:700 15px var(--text);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+@media (hover:hover){#arc .ar-chip:hover{border-color:var(--golddeep)}}
+#arc .ar-chip[aria-pressed=true]{background:#D6B54A;border-color:#D6B54A;color:#2B2628}
+#arc .ar-chip.x{padding:0 12px;width:44px;justify-content:center}
+#arc .ar-chip.x svg{width:16px;height:16px}
+/* rows */
+#arc .ar-row{margin-top:40px}
+#arc .ar-row[hidden]{display:none}
+#arc .ar-rh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:0 var(--pad);margin-bottom:12px}
+#arc .ar-all{margin-left:auto}
+#arc .ar-rt{flex:1 0 100%;min-width:0}
+#arc .ar-rt h2{font:400 26px/1.05 var(--display);text-transform:uppercase;color:var(--cream);letter-spacing:.01em}
+#arc .ar-rt p{font:500 15px/1.35 var(--text);color:var(--dim);margin-top:3px}
+#arc .ar-all{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;font:700 15px var(--text);color:var(--gold);white-space:nowrap}
+#arc .ar-all:hover{text-decoration:underline}
+#arc .ar-play{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:22px;border:2px solid var(--line2);font:700 15px var(--text);color:var(--cream);white-space:nowrap}
+#arc .ar-play svg{width:22px;height:22px}
+@media (hover:hover){#arc .ar-play:hover{border-color:var(--golddeep)}}
+#arc .ar-arr{display:none}
+#arc .ar-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:0 var(--pad) 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+#arc .ar-track::-webkit-scrollbar{display:none}
+#arc .ar-track>*{scroll-snap-align:start;flex:none}
+/* act card: the same square card as the 2027 proof wall */
+#arc .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
+#arc .ov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arc .ov::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,17,18,.95) 0%,rgba(20,17,18,.82) 40%,rgba(20,17,18,0) 72%)}
+#arc .ov .pz{position:absolute;inset:0;z-index:1}
+#arc .ov .ring{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(20,17,18,.35);border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#arc .ov .ring svg{width:22px;height:22px;margin-left:3px}
+#arc .ov-y{position:absolute;z-index:3;left:6px;top:2px;min-height:44px;display:inline-flex;align-items:center;font:400 24px var(--display);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);cursor:pointer;padding:0 6px;border-radius:4px}
+#arc .ov-y:hover,#arc .ov-y:focus-visible{background:rgba(20,17,18,.45);outline:2px solid #D1B337}
+#arc .ov .cstar{position:absolute;top:2px;right:2px;z-index:4}
+#arc .pk-star1{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:4px;background:rgba(20,17,18,.45)!important}
+#arc .pk-star1 path{fill:none;stroke:#F5EFE2}
+#arc .pk-star1[aria-pressed=true] path{fill:#F2CF62;stroke:#F2CF62}
+#arc .ov-b{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:0 14px 14px}
+#arc .ov-k{display:flex;justify-content:flex-start;gap:8px;align-items:baseline;min-width:0}
+#arc .ov-k .k{font:700 13px var(--text);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#arc .ov-g{font:600 14px var(--text);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arc .k-disc{color:var(--disc)}#arc .k-leg{color:var(--leg)}#arc .k-deep{color:var(--deepc)}#arc .k-lu{color:var(--gold)}
+#arc .ov-n{font:400 22px/1.05 var(--display);text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#arc .ov-l{display:-webkit-box;font:500 15px/1.35 var(--text);color:#EAE4D8;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#arc .ov-l:empty{display:none}
+#arc .ov.nop{background:#5a4650}
+/* year covers: the house shelf; each cover is that year's own art */
+#arc .yc{display:block;width:min(40vw,168px);color:var(--cream);text-align:left}
+#arc .yc-a{display:block;position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--deep)}
+#arc .yc-a img{width:100%;height:100%;object-fit:cover}
+#arc .yc b{display:block;font:400 24px/1 var(--display);margin-top:8px;letter-spacing:.02em}
+#arc .yc i{display:block;font:600 14px var(--text);font-style:normal;color:var(--dim);margin-top:3px}
+#arc .yc.off .yc-a img{filter:grayscale(.85) brightness(.7)}
+#arc .yc.off .yc-a::after{content:"Cancelled";position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:4px;background:rgba(20,17,18,.82);font:800 12px var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+#arc a.yc:hover b,#arc a.yc:focus-visible b{color:var(--gold)}
+/* See all: one class as a grid */
+#arc .ar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 var(--pad)}
+#arc .ar-grid .ov{width:auto}
+#arc .ar-grid .ov{aspect-ratio:4/5}
+#arc .ar-grid .ov-n{font-size:18px}
+#arc .ar-grid .ov-l{display:none}
+#arc .ar-grid .ov-b{padding:0 10px 10px}
+#arc .ar-grid .ov-k .ov-g{display:none}
+#arc .ar-grid .ov .ring{width:44px;height:44px}
+#arc .ar-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:10px calc(var(--pad) - 8px) 0;padding:0 10px 0 4px;border-radius:4px;font:800 13px var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+@media (hover:hover){#arc .ar-back:hover{color:var(--gold)}}
+#arc .ar-back svg{width:20px;height:20px}
+#arc .ar-more{display:flex;justify-content:center;margin:20px var(--pad) 0}
+#arc .ar-more button{min-height:50px;padding:0 22px;border-radius:6px;border:2px solid #D6B54A;background:rgba(214,181,74,.18);color:#F2CF62;font:800 15px var(--text);letter-spacing:1px;text-transform:uppercase}
+#arc .ar-none{padding:10px var(--pad);color:var(--dim);font:500 16px var(--text)}
+#arc .ar-count{color:var(--dim)}
+#arc[data-view] .ar-home{display:none}
+#arc:not([data-view]) .ar-one{display:none}
+@media (min-width:1000px){
+  #arc{--pad:max(40px,calc((100% - 1200px)/2));max-width:none}
+  #arc>*{padding-left:0!important;padding-right:0!important}
+  #arc>.ar-top{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+  #arc>.ar-chips{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+  #arc .ar-top{padding-top:40px}
+  #arc .ar-h1{font-size:64px}
+  #arc .ar-sch{max-width:560px}
+  #arc .ar-row{margin-top:56px}
+  #arc .ar-rt h2{font-size:32px}
+  #arc .ar-rh{flex-wrap:nowrap;align-items:flex-end}
+  #arc .ar-rt{flex:1 1 auto}
+  #arc .ar-arr{display:inline-flex;gap:8px}
+  #arc .ar-arr button{width:44px;height:44px;border-radius:4px;border:2px solid #6A6163;color:var(--cream);display:grid;place-items:center}
+  #arc .ar-arr button:hover{border-color:#D6B54A;color:#F2CF62}
+  #arc .ar-arr button[disabled]{opacity:.35;cursor:default;border-color:#6A6163;color:var(--cream)}
+  #arc .ar-arr svg{width:20px;height:20px}
+  #arc .ar-track{gap:20px}
+  #arc .ov{width:300px;aspect-ratio:1/1}
+  #arc .ov-n{font-size:26px}
+  #arc .ov .ring{top:38%}
+  #arc .yc{width:auto}
+  #arc .ar-row[data-row=years] .ar-track{display:grid;grid-template-columns:repeat(9,1fr);gap:26px 18px;overflow:visible}
+  #arc .ar-row[data-row=years] .yc{text-align:center}
+  #arc .ar-row[data-row=years] .ar-all{display:none}
+  #arc .ar-row[data-row=years] .ar-arr{display:none}
+  #arc .yc b{font-size:22px}
+  #arc .ar-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+  #arc .ar-grid .ov{aspect-ratio:1/1}
+  #arc .ar-grid .ov-n{font-size:24px}
+  #arc .ar-grid .ov .ring{width:52px;height:52px}
+  #arc .ar-grid .ov-b{padding:0 16px 16px;gap:5px}
+  #arc .ar-grid .ov-k .ov-g{display:block}
+  #arc .ar-grid .ov-l{display:-webkit-box}
+  #arc .ar-grid .ov-l:empty{display:none}
+}
+@media (min-width:1300px){#arc .ar-grid{grid-template-columns:repeat(4,1fr)}#arc .ar-grid .ov-l{-webkit-line-clamp:4}}
+#arc .ov.noa .ov-b{pointer-events:none}
+#arc .yc-a{background:transparent}
+#arc .yc.off .yc-a img{filter:none}
+/* short screens (phone held sideways, installed app with tabs): the title steps down so a row shows on the first screen */
+@media (max-height:520px) and (orientation:landscape){#arc .ar-top{padding-top:12px}#arc .ar-h1{font-size:30px}#arc .ar-sch{margin-top:10px}#arc .ar-chips{padding-top:10px}#arc .ar-row{margin-top:26px}#arc .ar-rh{flex-wrap:nowrap;align-items:flex-end}#arc .ar-rt{flex:1 1 auto}}
+/* the year wall as a page (phone See all): three across, labels centered */
+#arc .ar-ywall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;padding:0 var(--pad)}
+#arc .ar-ywall .yc{width:auto;text-align:center}
+@media (min-width:600px){#arc .ar-ywall{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1000px){#arc .ar-ywall{grid-template-columns:repeat(9,1fr)}}
+@media (max-height:520px) and (orientation:landscape){#arc .ar-kick{display:none}#arc .ar-h1{font-size:26px}#arc .ov{width:200px;aspect-ratio:1/1}#arc .ov-l{display:none}#arc .ov-n{font-size:18px}#arc .ov .ring{width:44px;height:44px;top:38%}#arc .yc{width:120px}}
+
+/* Dec 2 (Zale): a human question over the chips; chips wrap instead of running off the edge; tighter top so a full card shows on first view */
+#arc .ar-q{margin:14px var(--pad) 0;font:700 17px/1.2 var(--text);color:#D6B54A;letter-spacing:.01em}
+#arc .ar-chips{flex-wrap:wrap;overflow:visible;padding-top:10px}
+@media(max-width:999px){#arc .ar-top{padding-top:12px}#arc .ar-h1{font-size:30px}#arc .ar-sch{margin-top:10px}#arc .ar-row{margin-top:24px}}
+@media(min-width:1000px){#arc .ar-q{font-size:20px}}
+
+#arc .ar-pick{padding:12px var(--pad) 4px;display:flex}
+@media(min-width:1000px){#arc .ar-pick .pk{max-width:520px}}
+#arc .ar-grid .ov .ring{top:46%!important}
+
+/* Dec 2 (Zale): year row at the top (one swipe row on phone, one row on desktop), Acts | Series, series cards, a searched act */
+#arc .ar-yrs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:12px var(--pad) 4px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+#arc .ar-yrs::-webkit-scrollbar{display:none}
+#arc .yb{flex:none;width:56px;border:0;background:transparent;color:#F3EEE3;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+#arc .yb img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid transparent;transition:border-color .2s,transform .2s}
+#arc .yb b{font:800 12px/1 var(--text);letter-spacing:.04em}
+#arc .yb.on img,#arc .yb.lit img{border-color:#D6B54A}
+#arc .yb.on b,#arc .yb.lit b{color:#D6B54A}
+#arc .yb.dim,#arc .yb.off{opacity:.3}
+#arc .ar-show{padding:6px var(--pad) 0;font:600 14px var(--text);color:#cfc8bb}
+#arc .ar-show a,#arc .ar-clr{color:#D6B54A;background:none;border:0;font:700 14px var(--text);cursor:pointer;padding:0;text-decoration:underline}
+#arc .ar-tabs{display:flex;margin:18px var(--pad) 0;border-bottom:2px solid #444}
+#arc .ar-tabs[hidden]{display:none}
+#arc .ar-tabs button{flex:1;min-height:48px;border:0;background:none;color:#a8a194;font:800 15px var(--text);letter-spacing:.04em;cursor:pointer}
+#arc .ar-tabs button[aria-selected=true]{color:#F3EEE3;box-shadow:inset 0 -3px 0 #D6B54A}
+#arc .rcs .rc{flex:none;width:220px;border:0;background:none;color:#F3EEE3;text-align:left;padding:0;cursor:pointer}
+#arc .ar-grid.rcs{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+#arc .ar-grid.rcs .rc{width:auto}
+#arc .rc-t{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#3a3536}
+#arc .rc-t img{width:100%;height:100%;object-fit:cover;display:block}
+#arc .rc-t .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(20,17,18,.35);border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center}
+#arc .rc-t .ring svg{width:18px;height:18px;margin-left:2px}
+#arc .rc b{display:block;font:700 15px/1.25 var(--text);margin-top:7px}
+#arc .rc i{display:block;font:500 13px/1.3 var(--text);font-style:normal;color:#bdb6aa;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#arc .ar-act{padding:16px var(--pad) 0}
+#arc .ar-acth{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#arc .ar-acth h2{font:400 28px/1.05 var(--display);text-transform:uppercase}
+#arc .ar-pall{margin:12px 0 14px}
+#arc .ar-act .ar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#arc .ar-act .ov{width:auto}
+@media(min-width:1000px){#arc .ar-yrs{flex-wrap:nowrap;justify-content:space-between;overflow:visible;-webkit-mask-image:none}#arc .yb{width:40px}#arc .yb img{width:40px;height:40px}#arc .yb b{font-size:11px}#arc .ar-grid.rcs{grid-template-columns:repeat(4,1fr)}#arc .ar-act .ar-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){#arc .yb{flex:1 1 0;min-width:0;width:auto}#arc .yb img{width:100%;max-width:40px;height:auto;aspect-ratio:1}#arc .ar-yrs{gap:4px}}
+
+/* Dec 2 (Zale): series cards carry their words on the video, one fixed size; long names stay inside */
+#arc .rcs .rc{width:230px}
+#arc .rc-t{aspect-ratio:4/5!important}
+#arc .rc-t img{position:absolute;inset:0}
+#arc .rc-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,9,.35) 0%,transparent 30%,transparent 45%,rgba(10,8,9,.92) 100%)}
+#arc .rc-t .ring{z-index:2;top:42%}
+#arc .rc-y{position:absolute;top:10px;left:12px;z-index:2;font:400 20px/1 var(--display)}
+#arc .rc-b{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;height:64px;display:flex;flex-direction:column;justify-content:flex-end}
+#arc .rc-b b{margin:0;font:400 17px/1.08 var(--display);text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#arc .rc-b i{margin-top:4px;font:500 13px/1.25 var(--text);font-style:normal;color:#e6dfd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+/* Dec 2 (Zale): a searched act as a timeline: visits as big cards on the rail, career points between */
+
+
+
+/* Dec 2 (Zale): the act timeline. Dates left of the line, facts right, visits = year badge on the line + 4:5 card; growth line drawn in SVG */
+#arc .tlw{position:relative;margin-top:18px}
+#arc .tl-svg{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+#arc .tl{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+#arc .tl-i{display:grid;grid-template-columns:62px 40px 1fr;align-items:start;padding:0 0 18px}
+#arc .tl-d{text-align:right;padding-top:3px;line-height:1}
+#arc .tl-d small{display:block;font:700 11px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+#arc .tl-d b{display:block;font:400 20px/1 var(--display);color:var(--cream);letter-spacing:.02em}
+#arc .tl-d b.rep{display:none}
+#arc .tl-m{display:flex;justify-content:center;padding-top:9px}
+#arc .tl-m i{display:block;width:9px;height:9px;border-radius:50%;background:#8a8283;box-shadow:0 0 0 3px var(--ground)}
+#arc .tl-t{font:500 16px/1.42 var(--text);color:#ece5d8;padding-top:1px;min-width:0}
+#arc .tl-cl .tl-t span{font:700 13px/1.3 var(--text);text-transform:uppercase;letter-spacing:.14em}
+#arc .tl-cl .tl-m i{width:13px;height:13px}
+#arc .tl-vis{padding:4px 0 24px}
+#arc .tl-vis .tl-d b{color:var(--gold);font-size:19px;padding-top:8px;letter-spacing:0;padding-right:6px}
+#arc .tl-vis .tl-m{padding-top:0}
+#arc .tl-bd{display:block;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--deep);box-shadow:0 0 0 4px var(--ground);position:relative;z-index:2}
+#arc .tl-bd img{width:100%;height:100%;object-fit:cover;display:block}
+#arc .tl-bd span{display:flex;align-items:center;justify-content:center;height:100%;font:400 18px var(--display);color:var(--gold)}
+#arc .tl-c{display:block;width:100%!important;max-width:340px;aspect-ratio:4/5;height:auto!important;margin-left:4px}
+#arc .tl-py{display:block;font:400 22px/1.05 var(--display);color:var(--gold);letter-spacing:.02em;margin:4px 0 2px}
+#arc .tl-rm .tl-t span{font:700 13px/1.3 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+#arc .tl-rm .tl-m b{display:block;width:13px;height:13px;border-radius:2px;background:var(--ground);border:2px solid var(--cream);transform:rotate(45deg);margin-top:-1px}
+@media (min-width:900px){
+#arc .tlw{max-width:1180px}
+#arc .tlw.two{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+#arc .tlw.two .tl:nth-of-type(2){padding-top:76px}
+#arc .tlw:not(.two) .tl{max-width:640px}
+#arc .tl-i{grid-template-columns:104px 64px 1fr;padding-bottom:22px}
+#arc .tl-d small{font-size:12px}
+#arc .tl-d b{font-size:26px}
+#arc .tl-vis .tl-d b{font-size:28px;padding-top:12px;padding-right:8px}
+#arc .tl-t{font-size:18px;line-height:1.42}
+#arc .tl-cl .tl-t span{font-size:14px}
+#arc .tl-rm .tl-t span{font-size:14px}
+#arc .tl-py{font-size:26px}
+#arc .tl-bd{width:50px;height:50px}
+#arc .tl-c{max-width:320px}
+}
+
+/* Dec 2 20:01: icons on the line, records as titles, the summary line */
+#arc .tl-ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:-6px;border-radius:50%;background:var(--ground);color:var(--cream);position:relative;z-index:2}
+#arc .tl-ic svg{width:18px;height:18px;display:block}
+#arc .tl-win{color:var(--gold)}
+#arc .tl-nom,#arc .tl-rank,#arc .tl-tv{color:#cfc7b8}
+#arc .tl-rec .tl-t em{font:italic 600 18px/1.3 var(--text);color:var(--cream)}
+#arc .tl-rec .tl-t small{font:500 14px var(--text);color:var(--mute)}
+#arc .tl-sum{font:400 22px/1.2 var(--display);color:var(--cream);text-transform:uppercase;letter-spacing:.02em;margin:10px 0 6px;max-width:640px}
+@media (min-width:900px){
+#arc .tl-ic{width:30px;height:30px;margin-top:-8px}
+#arc .tl-ic svg{width:21px;height:21px}
+#arc .tl-rec .tl-t em{font-size:21px}
+#arc .tl-rec .tl-t small{font-size:15px}
+#arc .tl-sum{font-size:30px}
+}
+/* Dec 3 (Zale): the open act: name up top with its year icons beside it; no picker, no Clear, no Play everything */
+#arc .ar-acth{align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;margin-top:6px}
+#arc .ar-ayis{display:flex;gap:8px;flex-wrap:wrap}
+#arc .ar-ayi{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:inherit;min-width:44px}
+#arc .ar-ayi img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#arc .ar-ayi b{font:400 11px/1 var(--display)}
+@media(min-width:1000px){#arc .ar-acth h2{font-size:40px}}
+#arc .ar-yrs[hidden],#arc .ar-pick[hidden],#arc .ar-tabs[hidden]{display:none!important}
+#arc .ar-tabs+.ar-pick{padding-top:16px}
+/* Dec 4 (Zale): Archive cards are the year page's 4:5 card: name and one line on the photo, the year small beside the class word */
+#arc .ov{border-radius:12px}
+#arc .ov::after{background:linear-gradient(180deg,rgba(20,16,17,0) 34%,rgba(20,16,17,.6) 62%,rgba(20,16,17,.94) 100%)}
+#arc .ov .ring{top:38%}
+#arc .ov-b{padding:0 12px 12px;gap:4px}
+#arc .ov-k{gap:6px;align-items:center}
+
+#arc .ov-y{position:static;min-height:0;padding:0;font:700 13px/1 var(--text);letter-spacing:.1em;color:rgba(255,255,255,.85);text-shadow:none}
+#arc .ov-n{font:400 20px/1.05 var(--display);letter-spacing:.02em}
+#arc .ov-l{font:500 14px/1.28 var(--text);-webkit-line-clamp:3;color:rgba(255,255,255,.92)}
+#arc .ar-grid .ov-l{display:-webkit-box}
+#arc .ar-grid .ov-n{font-size:20px}
+#arc .ar-grid .ov-b{padding:0 12px 12px}
+#arc .ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){#arc .ar-grid,#arc .ar-grid.rcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){#arc .ar-grid,#arc .ar-grid.rcs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1300px){#arc .ar-grid,#arc .ar-grid.rcs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* series page: year chips and a section per summer */
+#arc .ar-sychips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px var(--pad) 4px}
+#arc .ar-sychips::-webkit-scrollbar{display:none}
+#arc .ar-syc{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:1.5px solid #5a5254;border-radius:999px;font:700 15px var(--text);color:#F3EEE3}
+#arc .ar-syc[data-sy=""]{padding:0 16px}
+#arc .ar-syc img{width:32px;height:32px;border-radius:50%}
+#arc .ar-syc.on{border-color:#D1B337;background:rgba(209,179,55,.14)}
+#arc .ar-sy{padding:22px var(--pad) 6px}
+#arc .ar-sy .ar-grid{padding:0}
+#arc .ar-syh{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-weight:400}
+#arc .ar-syh img{width:48px;height:48px;border-radius:50%}
+#arc .ar-syh b{font:400 30px/1 var(--display)}
+#arc .ar-syh span{font:600 14px var(--text);color:#bdb6aa}
+/* See all: the sticky bar with the picker and the progress count */
+#arc .ar-sb{position:sticky;top:0;z-index:20;background:var(--ground,#2B2628);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px var(--pad);margin:0 0 12px;border-bottom:1px solid #3d3739}
+#arc .ar-sb-pk{flex:1 1 300px;min-width:0}
+#arc .ar-sb-pk .ar-pick{padding:0}
+#arc .ar-sb-p{flex:1 1 220px;display:flex;flex-direction:column;gap:6px}
+#arc .ar-sb-n{font:600 14px var(--text);color:#F3EEE3}
+#arc .ar-sb-n b{color:#D1B337}#arc .ar-sb-n i{font-style:italic}
+#arc .ar-sb-t{display:block;height:4px;border-radius:2px;background:#4a4345;overflow:hidden}
+#arc .ar-sb-t i{display:block;height:100%;width:0;background:#D1B337;transition:width .2s}
+@media(min-width:900px){#arc .ar-sb-pk{flex:0 0 420px}}
+#arc .ar-grid .ov .ring{top:30%;width:44px;height:44px}
+#arc .ar-grid .ov-l{font-size:13px;-webkit-line-clamp:2}
+#arc .ar-grid .ov-n{font-size:18px}
+@media(min-width:700px){#arc .ar-grid .ov-l{font-size:14px;-webkit-line-clamp:3}#arc .ar-grid .ov-n{font-size:20px}#arc .ar-grid .ov .ring{top:36%}}
+
+/* Dec 4 (Zale): the orienting line sits beside the picker on desktop and above it on a phone; the picker label is larger; the year strip and picker keep the heading's left edge on desktop */
+#arc .ar-pickrow{display:flex;flex-direction:column-reverse}
+#arc .ar-pickrow[hidden]{display:none!important}
+#arc .ar-intro{margin:12px var(--pad) 0;font:500 16px/1.45 var(--text);color:#CFC9BC}
+#arc .pk-q{font-size:15px}
+@media(min-width:1000px){#arc>.ar-yrs{margin-left:var(--pad);margin-right:var(--pad)}}
+#arc .ar-pickrow .ar-pick{padding-top:0}
+
+/* Dec 4 (Zale): Bands | Series reads as a switch (filled gold on the current one) under a "Show me" label; the picker names what it filters and says Change */
+#arc .ar-lbl{margin:22px var(--pad) 8px;font:800 13px var(--text);letter-spacing:.12em;text-transform:uppercase;color:#D6B54A}
+#arc .ar-lbl[hidden]{display:none}
+#arc .ar-tabs{border:2px solid #6b6558;border-radius:12px;padding:4px;gap:4px;background:#1b1718;margin-top:0}
+#arc .ar-tabs button{border-radius:8px;min-height:46px;font-size:17px;color:#d9d3c5;box-shadow:none}
+#arc .ar-tabs button[aria-selected=true]{background:#D6B54A;color:#1b1718;box-shadow:none}
+#arc .ar-pick .pk-q{font-size:14px;color:#cfc9bc}
+#arc .ar-pick .pk-a b{font-size:21px}
+#arc .pk-chg{margin-left:auto;margin-right:8px;font:800 14px var(--text);letter-spacing:.06em;color:#D6B54A}
+
+/* Dec 4 (Zale): switch and picker are one control group; phone stacks them with the instruction line between, desktop puts them side by side with the line below */
+#arc .ar-ctl{display:flex;flex-direction:column}
+#arc .ar-ctl[hidden]{display:none!important}
+#arc .ar-sw{order:1}
+#arc .ar-intro{order:2;margin:14px var(--pad) 0}
+#arc .ar-pickrow{order:3;display:block;margin:16px 0 0}
+#arc .ar-pickrow .ar-pick{padding-top:0}
+@media(min-width:1000px){
+  #arc .ar-ctl{display:grid;grid-template-columns:360px 520px;grid-template-areas:"sw pk" "in in";column-gap:28px;align-items:end;margin:0 var(--pad)}
+  #arc .ar-sw{grid-area:sw}
+  #arc .ar-pickrow{grid-area:pk;margin:0}
+  #arc .ar-pickrow .ar-pick{padding-left:0;padding-right:0}
+  #arc .ar-intro{grid-area:in;margin:20px 0 0;max-width:760px}
+  #arc .ar-sw .ar-lbl,#arc .ar-sw .ar-tabs{margin-left:0;margin-right:0}
+}
+
+/* Dec 4 (Zale): the Bands | Series switch is two wide tiles with an icon; desktop shows a one-line explanation */
+#arc .ar-tabs{gap:10px;padding:0;border:0;background:none}
+#arc .ar-tabs button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid #6b6558;border-radius:14px;background:#1b1718;color:#d9d3c5;min-height:56px;padding:8px 14px}
+#arc .ar-tabs button[aria-selected=true]{background:#D6B54A;border-color:#D6B54A;color:#1b1718}
+#arc .ar-tabs svg{width:28px;height:28px;flex:none}
+#arc .ar-tabs .tt{display:block}#arc .ar-tabs .tt b{display:block;font:800 17px var(--text);letter-spacing:.02em}
+#arc .ar-tabs .ts{display:none;font:500 15px/1.25 var(--text);margin-top:3px;opacity:.85}
+@media(max-width:420px){#arc .ar-tabs svg{display:none}#arc .ar-tabs button{justify-content:center;text-align:center}}
+/* series: filter chips and the card grid */
+#arc .ar-sk{display:flex;flex-wrap:wrap;gap:8px;margin:18px var(--pad) 0}
+#arc .ar-sk[hidden]{display:none!important}
+#arc .ar-sc-c{min-height:44px;padding:0 18px;border:2px solid #6b6558;border-radius:99px;background:none;color:#d9d3c5;font:800 16px var(--text);cursor:pointer}
+#arc .ar-sc-c[aria-pressed=true]{background:#F3EEE3;border-color:#F3EEE3;color:#1b1718}
+#arc .ar-sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px var(--pad) 0}
+#arc .ar-sc{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:#F3EEE3;text-decoration:none;background:#1b1718}
+#arc .ar-sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arc .ar-sc-g{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.88))}
+#arc .ar-sc-k{position:absolute;left:12px;top:12px;padding:3px 8px;border-radius:5px;background:rgba(27,23,24,.78);color:#D6B54A;font:800 11px var(--text);letter-spacing:.12em;text-transform:uppercase}
+#arc .ar-sc b{position:absolute;left:12px;right:12px;bottom:34px;font:400 20px/1.05 var(--display)!important;text-transform:uppercase}
+#arc .ar-sc i{position:absolute;left:12px;bottom:12px;font:500 13px var(--text);font-style:normal;opacity:.9}
+@media(min-width:1000px){
+  #arc .ar-ctl{grid-template-columns:600px 480px!important;grid-template-areas:"sw pk" "sk sk" "in in"!important}
+  #arc .ar-sw{grid-area:sw}
+  #arc .ar-sw .ar-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #arc .ar-tabs button{padding:16px 20px;min-height:84px}
+  #arc .ar-tabs svg{width:40px;height:40px}
+  #arc .ar-tabs .tt b{font-size:23px}
+  #arc .ar-tabs .ts{display:block}
+  #arc .ar-sk{grid-area:sk;margin:20px 0 0}
+  #arc .ar-sgrid{grid-template-columns:repeat(4,1fr);gap:16px;margin:24px var(--pad) 0}
+  #arc .ar-sc b{font-size:24px!important}
+}
+#arc .ar-sc-p{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:64px;height:64px;display:block}
+#arc .ar-sc-p .ring{position:static;transform:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+#arc .ar-intro{order:3}
+
+#arc .ar-pickrow-s[hidden]{display:none!important}
+#arc .ar-sgrid{grid-template-columns:1fr}
+#arc .ar-sc{aspect-ratio:16/9}
+#arc .ar-sc-p{top:44%;width:56px;height:56px}#arc .ar-sc-p .ring{width:56px;height:56px}
+@media(min-width:1000px){#arc .ar-sgrid{grid-template-columns:repeat(3,1fr)!important}#arc .ar-ctl{grid-template-areas:"sw pk" "in in"!important}}
+
+/* Dec 4 (Zale): the switch reads as two buttons, one clearly chosen (gold, check) and one clearly tappable (outlined, light text); the picker matches their height */
+#arc .ar-tabs button{background:transparent;border:2px solid #a8a194;color:#F3EEE3;position:relative}
+#arc .ar-tabs button:hover{border-color:#F3EEE3}
+#arc .ar-tabs button[aria-selected=true]{background:#D6B54A;border-color:#D6B54A;color:#1b1718}
+#arc .ar-tabs button[aria-selected=true]::after{content:"";position:absolute;right:14px;top:50%;width:11px;height:19px;margin-top:-13px;border:solid #1b1718;border-width:0 3.5px 3.5px 0;transform:rotate(45deg) scale(.8)}
+#arc .ar-tabs button{min-height:72px}
+#arc .ar-pickrow .pk-b{min-height:72px;box-sizing:border-box}
+@media(min-width:1000px){#arc .ar-tabs button{min-height:84px}#arc .ar-pickrow .pk-b{min-height:84px}#arc .ar-ctl{align-items:stretch!important}}
+
+/* Dec 4 (Zale): See all keeps a way back to the Archive in the sticky bar */
+#arc .ar-sb-back{order:1;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border:2px solid #6b6558;border-radius:99px;color:#F3EEE3;text-decoration:none;font:800 14px var(--text);letter-spacing:.1em;text-transform:uppercase;flex:0 0 auto}
+#arc .ar-sb-back svg{width:20px;height:20px}
+#arc .ar-sb-pk{order:0;flex:1 1 100%}
+#arc .ar-sb-p{order:2;flex:1 1 140px}
+@media(min-width:900px){#arc .ar-sb-back{order:0}#arc .ar-sb-pk{order:1;flex:0 0 420px}#arc .ar-sb-p{order:2;flex:1 1 220px}}
+@media(min-width:1000px){#arc .ar-ctl{align-items:end!important}#arc .ar-tabs button,#arc .ar-pickrow .pk-b{min-height:104px}}
+
+/* Dec 4 (Zale): the series page keeps Archive and its year chips pinned too */
+#arc .ar-sb-s{flex-wrap:nowrap;gap:10px;overflow:hidden}
+#arc .ar-sb-s .ar-sychips{display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;gap:8px;margin:0;padding:0;scrollbar-width:none}
+#arc .ar-sb-s .ar-sychips::-webkit-scrollbar{display:none}
+#arc .ar-sb-s .ar-sb-back{order:0}
+@media(min-width:900px){#arc .ar-sb{top:88px}}
+
+/* Dec 4 (Zale): series page = title, then per year a badge line and a grid of 4:5 cards (year top right, series and stage under the name) */
+#arc .ar-sy .ar-grid.rcs .rc{width:auto}
+#arc .ar-syh img{display:block}
+#arc .ar-syh u{text-decoration:none;font:700 16px var(--text);color:#D6B54A}
+#arc .ar-sy.cap .ar-grid.rcs .rc:nth-child(n+5){display:none}
+@media(min-width:700px){#arc .ar-sy.cap .ar-grid.rcs .rc:nth-child(n+5){display:block}#arc .ar-sy.cap .ar-grid.rcs .rc:nth-child(n+6){display:none}}
+#arc .ar-all{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border:1.5px solid #5a5254;border-radius:999px;font:700 15px var(--text);color:#F3EEE3}
+#arc .ar-sy .rc-y{left:auto;right:12px;top:10px;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#arc .ar-sy .rc-b{height:84px}
+#arc .ar-sy .rc-b i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#D6B54A;font-weight:600}
+#arc .ar-sd{font:500 17px/1.4 var(--text);color:#d9d2c8;max-width:560px;margin:10px 0 0}
+#arc .ar-sm{font:600 13px var(--text);color:#a79f9a;margin:8px 0 0}
+/* Dec 4 (Zale): a single series page shows just the back button above the title; the year badge lines are its year list */
+#arc[data-view^="s-"] .ar-sch,#arc[data-view^="s-"] .ar-yrs,#arc[data-view^="s-"] .ar-ctl,#arc[data-view^="s-"] .ar-pickrow,#arc[data-view^="s-"] .ar-intro,#arc[data-view^="s-"] .ar-lbl,#arc[data-view^="s-"] .ar-show,#arc[data-view^="s-"] .ar-tabs{display:none!important}
+/* Dec 4 (Zale): the Archive says what it is, right under the headline (working words for Copy Review) */
+#arc .ar-lede{margin:10px 0 0;max-width:640px;font:500 16px/1.5 var(--text);color:#D9D2C3}
+#arc[data-view^="s-"] .ar-lede{display:none}
+/* Dec 5 panel round 2 */
+#arc[data-atab="series"] .ar-sch,#arc[data-atab="series"] .ar-yrs,#arc[data-atab="series"] .ar-show,#arc[data-atab="series"] .ar-res{display:none!important}
+#arc .ar-intro:empty{display:none}
+#arc .ar-res.ar-hint{position:static!important;inset:auto!important;box-shadow:none!important;margin:8px 0 0;border:0;background:none;padding:0;width:auto;max-height:none}
+#arc .ar-res.ar-hint p{margin:0;font:600 15px/1.4 var(--text);color:#DDD5C6}
+#arc .ar-sb-back,#arc .ar-play{min-height:46px}
+#arc .ar-pick-s .pk-t.on{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#arc .ar-pick-s .pk-t.on::after{content:"";width:18px;height:10px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translateY(-3px);flex:none}
+#arc .pk-x{min-width:44px;min-height:44px}
+#arc .ar-pick-s .pk-body{min-height:0!important;flex:0 1 auto!important}
+/* Dec 5 panel: a series card opens its page; the small ring in the corner plays */
+#arc .ar-sc .ar-sc-p{left:auto!important;right:10px;top:10px!important;transform:none!important;width:44px!important;height:44px!important}
+#arc .ar-sc .ar-sc-p .ring{width:44px!important;height:44px!important}
+#arc .ar-pick-s .pk-t.pk-w.on{flex-direction:row;text-align:left}
+#arc .ar-sc-k{font-size:13px;padding:4px 9px}
+#arc .ar-yrs button b,#arc .ar-yrs button span,#arc .ar-yr b{font-size:14px}
+#arc .rc-b i{font-size:14px}
+#arc[data-view^="s-"] .rc-y{display:none}
+/* Dec 6: wide screens show every year in two even rows so each year is a 44px+ target (tablet sideways, desktop) */
+@media(min-width:1000px){#arc .ar-yrs{display:grid;grid-template-columns:repeat(14,1fr);row-gap:14px;column-gap:6px;justify-content:stretch}#arc .yb{width:auto;min-width:44px;min-height:44px}#arc .yb img{width:52px;max-width:52px;height:52px}#arc .yb b{font-size:14px}}
+/* Dec 6 panel: the switch and picker shrink to fit between 1000 and 1200 wide (the picker ran off a 1024 tablet) */
+@media(min-width:1000px){#arc .ar-ctl{grid-template-columns:minmax(0,600px) minmax(280px,480px)!important}#arc .ar-pickrow,#arc .ar-pick,#arc .ar-pick .pk{min-width:0;max-width:100%}}
+/* Dec 6 panel: year rows line up with the search box and intro */
+@media(min-width:1000px){#arc .ar-yrs{justify-items:start}}
+/* Dec 6 (Zale): phone and tablet year shelf: one plain line, bigger years in two rows (the five newest, then 2019 to 2014),
+   an "All N years" tile opens the rest; desktop keeps every year in two rows in year order */
+#arc .ar-yl{margin:14px var(--pad) 0;font:600 16px/1.3 var(--text);color:#F3EEE3}
+#arc .ar-yl[hidden]{display:none}
+@media(max-width:999px){
+#arc .ar-yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 6px;overflow:visible;-webkit-mask-image:none;padding:10px var(--pad) 4px}
+#arc .yb{width:auto;min-width:0}
+#arc .yb img{width:100%;max-width:58px;height:auto;aspect-ratio:1}
+#arc .yb b{font-size:14px}
+#arc .yb.yx{display:none}
+#arc .ar-yrs.yall .yb.yx{display:flex}
+#arc .yb-all .yb-n{width:100%;max-width:58px;aspect-ratio:1;border-radius:50%;border:2px solid #D6B54A;color:#D6B54A;display:flex;align-items:center;justify-content:center;font:800 15px/1 var(--text);box-sizing:border-box}
+#arc .yb-all b{color:#D6B54A}
+}
+@media(min-width:1000px){#arc .yb-all{display:none!important}#arc .ar-yrs .yb{order:var(--o)}}
+/* Dec 6: no Bands|Series switch any more, so the picker starts at the left on desktop; "Fewer" fits its circle at 360 */
+@media(min-width:1000px){#arc .ar-ctl{grid-template-columns:520px 1fr!important;grid-template-areas:"pk ." "in in"!important}}
+#arc .ar-yrs.yall .yb-all .yb-n{font-size:12px}
+@media(min-width:1000px){#arc .ar-ctl{margin-top:28px}}

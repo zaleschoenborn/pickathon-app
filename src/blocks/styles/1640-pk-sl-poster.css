@@ -1,0 +1,7 @@
+/* Year poster: dims the other classes when one class is picked. */
+
+@media (min-width:900px) {
+  html.pk-yg #root#root#root#root#root#root#root#root#root#root#root#root .pk-sl {
+    --slz: 1.45;
+  }
+}

@@ -1,0 +1,63 @@
+/* pk-lnt1: lineup tabs, music-only story bar label, non-music tiles (lineup_filter.md) */
+
+#root .pk-lnt {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-bottom: 1px solid #4F4749;
+  margin: 2px 0 16px;
+  scroll-snap-type: x proximity;
+}
+
+#root .pk-lnt-b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: #B9B3A6;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+
+#root .pk-lnt-b b {
+  font-weight: 800;
+  color: #B9B3A6;
+}
+
+#root .pk-lnt-b.on {
+  color: #F2EDE3;
+  border-bottom-color: #D6B54A;
+  cursor: default;
+}
+
+#root .pk-lnt-b.on b {
+  color: #D6B54A;
+}
+
+@media (hover:hover) {
+  #root .pk-lnt-b:not(.on):hover {
+    color: #F2EDE3;
+  }
+}
+
+@media (min-width:1200px) {
+  #root .pk-lnt-b {
+    min-height: 52px;
+    padding: 0 16px;
+  }
+}

@@ -1,0 +1,56 @@
+/* pk-climb v2: the vertical ladder (home_flow.md section 5, Nov 9) */
+
+#root .pk-cl-p:focus-visible {
+  outline: 3px solid #F2CF62;
+  outline-offset: 3px;
+}
+
+#root .pk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Home renders every section up front: no content-visibility skipping (blank sections on phones, Zale Nov 9 06:30) */
+
+/* time bar above the poster: the year it played to today, with Replay beside it (Zale, Nov 9 09:02) */
+
+/* review r2: names never draw past the paper; Another year clears the heading on phone */
+
+/* Zale, Nov 11: ANOTHER YEAR under the poster, full width, on phone and tablet */
+
+/* Zale, Nov 12: Explore YYYY and Another year under the poster; Play again on the paper, only once the poster has landed on today */
+
+#root .pk-cl-btns {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin: 12px 0 0;
+}
+
+#root#root#root .pk-cl-btns>* {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  min-height: 48px !important;
+  white-space: nowrap;
+}
+
+/* Zale, Nov 11: phone time bar as a calendar page */
+
+/* Zale, Nov 11 10:10: the time bar only shows progress on Home (no slider) */
+
+/* review r1 */
+
+/* review r2 */
+
+/* reduced motion: the printed bill and today side by side */
+
+/* Nov 11 refine: reduced motion keeps the whole section on one phone screen (Home's larger body type was blowing the two lists up) */
+
+/* Gate 1 fix 12 (D11): phone end state names the climber under the heading (one line, gold caps), and a key under the poster explains the ▲ */

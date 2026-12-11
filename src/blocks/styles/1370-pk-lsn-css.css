@@ -1,0 +1,206 @@
+/* My Pickathon star in the header (spec header_bottom_bar_stars_nov24; kind 4b: bare like search). Always a star; gold once anything is starred;
+   one number on its upper-right corner, inside its own 44px box; the number is the one exception to "no counters" (Zale, Nov 24 18:32). */
+
+html body #root#root#root#root#root#root .pk-stb {
+  position: relative !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html body #root#root#root#root#root#root .pk-stb svg {
+  fill: none !important;
+  color: inherit !important;
+}
+
+html body #root#root#root#root#root#root .pk-stb.is-on svg {
+  fill: #D6B54A !important;
+  color: #D6B54A !important;
+}
+
+html body #root#root#root#root#root#root .pk-stb:hover {
+  background: rgba(242,237,227,.10) !important;
+}
+
+html body #root#root#root#root#root#root .pk-stb.is-here {
+  box-shadow: inset 0 -2px 0 #D6B54A !important;
+}
+
+html body #root#root#root#root#root#root .pk-stb:focus-visible {
+  outline: 3px solid #D6B54A !important;
+  outline-offset: -3px !important;
+}
+
+html body #root#root#root#root#root#root .pk-stb-n {
+  position: absolute !important;
+  top: 1px !important;
+  right: 0 !important;
+  box-sizing: border-box !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 5px !important;
+  border-radius: 10px !important;
+  background: #D6B54A !important;
+  color: #2B2628 !important;
+  font: 800 14px/20px "Bricolage Grotesque",Inter,system-ui,sans-serif !important;
+  text-align: center !important;
+  pointer-events: none !important;
+}
+
+/* Listen in the header (spec 5, LOCKED Nov 24 15:55; Design: Sitewide Rules). A normal element of the header's right-hand group,
+   placed by the header row. Never position:fixed or absolute; never a circle or a gold box (buttons.md kind 4b, bare like search). */
+
+html body #root#root#root#root#root#root .pk-lsn {
+  position: relative !important;
+  flex: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  cursor: pointer !important;
+  font: 800 16px/1 "Bricolage Grotesque",Inter,system-ui,sans-serif !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: inherit !important;
+}
+
+html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b:hover,
+html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b[aria-expanded="true"] {
+  background: rgba(242,237,227,.10) !important;
+}
+
+html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b:focus-visible {
+  outline: 3px solid #D6B54A !important;
+  outline-offset: -3px !important;
+}
+
+html body #root#root#root#root#root#root .pk-lsn-w {
+  display: none !important;
+}
+
+@media (min-width:1100px) {
+  html body #root#root#root#root#root#root .pk-lsn-w {
+    display: inline !important;
+  }
+}
+
+@media (max-width:1099px) {
+  html body #root#root#root#root#root#root .pk-lsn > .pk-lsn-b {
+    width: 44px !important;
+    padding: 0 !important;
+  }
+}
+
+/* the word shows from 1100 up: the desktop menu is only The Farm, Lineup and More now */
+
+/* its sheet drops from the button; the button itself never moves */
+
+html body #root .pk-lsn-p[aria-hidden="true"] {
+  display: none !important;
+}
+
+html body #root .pk-lsn-p {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100svh - 140px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: rgba(14,12,13,.97);
+  border: 1px solid #3A3436;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  color: #F2EDE3;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (max-width:999px) {
+  html body #root .pk-lsn-p {
+    right: -42px;
+    width: calc(100vw - 16px);
+    max-width: none;
+  }
+}
+
+/* Listen sits 50px from the right edge (search + padding), so the sheet spans the screen with 8px margins */
+
+/* Announcement banner (spec 14, LOCKED Nov 24 15:55): the first block of Home's own page, at the top of the hero; scrolls away with it. */
+
+#pkh2 .h2-s0 > .h2-ann {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  margin: 0 0 auto;
+  width: 100%;
+  align-self: stretch;
+}
+
+#pkh2 .h2-s0 > .h2-ann[hidden] {
+  display: none;
+}
+
+#pkh2 .h2-ann .pk-tl2 {
+  min-height: 44px;
+  max-height: 48px;
+  background: #15110F;
+}
+
+@media (min-width:600px) {
+  #pkh2 .h2-ann .pk-tl2 {
+    max-height: 56px;
+  }
+}
+
+@media (min-width:1200px) {
+  #pkh2 .h2-ann .pk-tl2 {
+    justify-content: center;
+    gap: 16px;
+  }
+  #pkh2 .h2-ann .pk-tl2 .pk-tl2-go {
+    margin-left: 0;
+  }
+}
