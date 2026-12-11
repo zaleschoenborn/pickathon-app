@@ -1853,10 +1853,12 @@ _SETGAPS = []
 # Dec 11 (Photo Catalog -183/-186/-190): one picked photo per set tile, 4:5 crops, keyed act|year|stage; kind=set is from that set,
 # kind=other is the act's best photo from the same summer when no frame of the set exists
 _PCSET = {}
+_PCAY = {}   # Dec 11: Photo Catalog's act-year portraits (not from a stage set), Zale's portraits-only fallback
 def _pcn(x): return _re.sub(r'\b(the|stage)\b', '', (x or '').lower()).replace(' ', '').strip()
 if os.path.exists(ROOT + 'ext/settiles/set_tile_photos_dec11.csv'):
     for _r in csv.DictReader(open(ROOT + 'ext/settiles/set_tile_photos_dec11.csv', encoding='utf-8')):
         if os.path.exists(ROOT + 'ext/settiles/%s.jpg' % _r['pho_id']):
+            if _r['kind'].startswith('actyear_'): _PCAY.setdefault((_pcn(_r['act']), _r['year']), 'ext/settiles/%s.jpg' % _r['pho_id']); continue
             _PCSET[(_pcn(_r['act']), _r['year'], _pcn(_r['stage']))] = ('ext/settiles/%s.jpg' % _r['pho_id'], _r['kind'])
 _SCHED = {}
 _scf = sorted(_gl.glob(ROOT + 'ext/schedule/schedule_all_years_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
@@ -2561,7 +2563,10 @@ if STREAM_HOME:
             # Zale Dec 10 (late): backup from the Video Ledger: a spare frame of another song, session or full set from the same summer (unused by its own tile)
             # Dec 11 08:37 (Zale: portraits only): no frame from another set's video; a tile with no picture of its own set shows a portrait or non-set photo of them from that summer, else a type tile
             # Zale Dec 10 (late): other-set stage photos are not used; those tiles stay type tiles
-            #             if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 35%', 'same summer, Photo Catalog pick (other set)'))
+            # Dec 11 17:04 (photo_catalog-204): kind=other now means a NON-stage photo of the act that summer (portrait, backstage, the farm), so it is used
+            if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 30%', 'same summer, portrait or non-stage photo'))
+            _pay = _PCAY.get((_pcn(name), y_))
+            if _pay: c_.append((img(_pay, 520), '50% 30%', 'same summer, act-year portrait'))
             # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
             for k_ in ((slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)) if y_ == '2026' else ()):   # the Lineup portraits are 2026 promo photos
                 pt = 'ext/portraits/%s.jpg' % k_

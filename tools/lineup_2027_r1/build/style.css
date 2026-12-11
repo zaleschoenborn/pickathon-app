@@ -1818,3 +1818,4 @@ main[id^="a-"]{overflow-x:clip}
 .ap2-t.ty .ap2-tx .ap2-ser{display:none}
 /* Dec 11 review round 3: on phones the hero's play ring sits higher and above the text, so a two-line genre never covers it */
 @media(max-width:600px){.hero .ring.lg{top:34%;z-index:7}}
+.ap2-t.ty.hv .ap2-tya{top:auto;bottom:34%;left:8px;right:auto;width:40px;height:40px;transform:none;opacity:.5}
