@@ -43,3 +43,19 @@
 /* "Sold out", "Only a few left" */
 
 /* loading placeholder: give it the loaded height; never animated */
+
+/* ---------- Buttons moved off inline styles (Dec 11, build 5712). Values from tokens only; no !important. ---------- */
+.ds-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 48px; margin-top: 12px; padding: 0 16px;
+  border: 0; border-radius: 6px;
+  background: var(--ds-gold); color: var(--ds-text-on-gold);
+  font: inherit; font-size: 14px; font-weight: 800; letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.ds-link {
+  padding: 0; border: 0; background: transparent; color: var(--ds-gold);
+  font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
