@@ -2648,3 +2648,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 @media (min-width:1100px){html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button.pkpl-shr{font-size:16px!important}}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv{gap:6px!important}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-pnv button{white-space:nowrap;padding:0 4px!important;min-width:0}
+
+/* Dec 10 (Zale): a listing whose Lineup picture is a logo shows it whole on cream, like the lineup tiles */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-sqp img.pkpl-sqlg{inset:0 0 auto 0;height:66%;object-fit:contain;background:#F3EDE0;padding:10%;box-sizing:border-box}
