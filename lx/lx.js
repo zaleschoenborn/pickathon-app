@@ -74,9 +74,10 @@
     return { u: wvurl(e[0]), c: [nm, e[1], 'Pickathon ' + e[2]].filter(Boolean).join(' · '), k: null, a: nm, s: e[1] || '', y: String(e[2]), th: wiurl(e[5]), po: e[6] || '', ep: 0, vn: e[7] || (sh.t !== '_' ? sh.t : '') || '', si: sh.si || '' };
   }
   function wfull(f) {
-    var a = f[1] >= 0 ? WE.ar[f[1]] : null, nm = a ? a[0] : '';
-    return { u: f[0], c: nm + ' · Full set · Pickathon ' + f[2], k: null, a: nm, s: 'Full set', y: String(f[2]), th: wiurl(f[3]), po: f[4] || '', ep: 0, vn: 'A Concert A Day', si: '' };
+    var a = f[1] >= 0 ? WE.ar[f[1]] : null, nm = a ? a[0] : '', at = (WE.fsv || {})[f[0]] || null;   /* the full set carries its stage's name and icon */
+    return { u: f[0], c: nm + ' · Full set · Pickathon ' + f[2], k: null, a: nm, s: 'Full set', y: String(f[2]), th: wiurl(f[3]), po: f[4] || '', ep: 0, vn: at ? at[0] : 'A Concert A Day', si: at ? at[1] : '', fu: f[0] };
   }
+  function ru(u) { return u.indexOf('youtube.com/watch?v=') > 0 ? 'Y' + u.split('v=')[1] : u.indexOf('vimeo.com/') > 0 ? 'V' + u.split('vimeo.com/')[1] : u; }
   function wcover(y) { return (WE.cov && WE.cov[String(y)]) || ''; }
   /* one artist: {name, line, ys: [years], by: {year: [tracks]}}; songs and sessions in data order, full sets last in each year */
   function wartist(slug) {
@@ -87,6 +88,8 @@
     WE.e.forEach(function (e) { if (e[4] === ai) (by[String(e[2])] = by[String(e[2])] || []).push(wtrack(e)); });
     (WE.f || []).forEach(function (f) { if (f[1] === ai) (by[String(f[2])] = by[String(f[2])] || []).push(wfull(f)); });
     var ys = Object.keys(by).sort();
+    /* Dec 10 (Zale): each year plays in set order, the order the page's set tiles show; full sets close the year */
+    ys.forEach(function (y) { var o = (WE.ord || {})[slug + '|' + y]; if (!o) return; by[y].sort(function (a, b) { var i = o.indexOf(a.fu || ru(a.u)), j = o.indexOf(b.fu || ru(b.u)); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); }); });
     return ys.length ? { name: name, slug: slug, line: (WE.line || {})[slug] || '', ys: ys, by: by } : null;
   }
   function wcount(A) { var n = 0; A.ys.forEach(function (y) { n += A.by[y].length; }); return n; }
@@ -128,12 +131,17 @@
   function aPill(A, cur) { return { ys: A.ys.slice().reverse(), cur: cur, pick: function (y) { return aSeason(A, y); } }; }
   function aSeason(A, y) { return { list: A.by[y], label: A.name + ' · Pickathon ' + y, yr: A.ys.length > 1 ? aPill(A, y) : null, ctx: aCtx(A, y) }; }
   /* the page asks: start this artist's videos, at a year, at a video */
-  window.__pkArtistPlay = function (sl, year, u) {
+  window.__pkArtistPlay = function (sl, year, u, sn) {
     weLoad(function () {
       var A = wartist(sl);
       if (!A) { try { if (u && window.__pkPlayVid) window.__pkPlayVid(u, ''); } catch (e) {} return; }
       var y = year && A.by[year] ? String(year) : A.ys[0], i0 = 0;
-      if (u) A.ys.forEach(function (yy) { A.by[yy].forEach(function (t, i) { if (t.u === u) { y = yy; i0 = i; } }); });
+      /* Dec 10 review: the same clip can sit in two shows (KEXP and a session series); start at the tile's own show, else the first match */
+      if (u) { var hit = null, nn = String(sn || '').toLowerCase().replace(/\s*sessions?$/, '');
+        A.ys.forEach(function (yy) { if (year && String(yy) !== String(year) && hit) return; A.by[yy].forEach(function (t, i) { if (t.u === u || t.fu === u || ru(t.u) === u) {
+          var own = nn && String(t.vn || '').toLowerCase().replace(/\s*sessions?$/, '') === nn;
+          if (!hit || (own && !hit.own && (!year || String(yy) === String(year)))) hit = { y: yy, i: i, own: own }; } }); });
+        if (hit) { y = hit.y; i0 = hit.i; } }
       var r = aSeason(A, y);
       window.__pkRadio(r.list, r.label, true, r.yr, r.ctx, i0);
     });
@@ -174,7 +182,9 @@
       var t = e.target;
       var a = t.closest('[data-nml], [data-art]'); if (a) { e.preventDefault(); if (a.hasAttribute('data-nml')) nmPage(a, a.getAttribute('data-ay') || ''); else openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
-      var ap = t.closest('[data-aplay]'); if (ap) { e.preventDefault(); try { window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || ''); } catch (x) {} return; }
+      var yj = t.closest('[data-ayj]'); if (yj) { e.preventDefault(); try { var mm = yj.closest('main') || document; var tg = mm.querySelector('[data-sy="' + yj.getAttribute('data-ayj') + '"]'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} return; }
+      var sh = t.closest('[data-ashare]'); if (sh) { e.preventDefault(); try { var u = location.href, ti = document.title; if (navigator.share) navigator.share({ title: ti, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {} return; }
+      var ap = t.closest('[data-aplay]'); if (ap) { e.preventDefault(); try { window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || '', ap.getAttribute('data-sn') || ''); } catch (x) {} return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }
       // Dec 3 (Zale): the 2027 page's buttons did nothing: tickets go to Tickets, "Send me the lineup" opens the site's one sign-up sheet

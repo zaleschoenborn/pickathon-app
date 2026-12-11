@@ -2522,6 +2522,8 @@ if STREAM_HOME:
         _AP2_ORD['%s|%s' % (slug, y_)] = [e_[0] for g in allg for e_ in g['v']] + [f_[0] for g in allg for f_ in g['fs']]
         # photos: that set's own photo, a frame of its own video, another photo of them that summer, another summer, their portrait, else a type tile
         used = set()
+        _vf_ = {wiurl_py(e_[5]) for g_ in allg for e_ in g_['v'] if e_[5]} | {wiurl_py(f_[3]) for g_ in allg for f_ in g_['fs'] if f_[3]}
+        _vk_ = {_re.sub(r'\.[a-z0-9]+$', '', _re.sub(r'^.*/', '', u_)).replace('_520', '') for u_ in _vf_ if u_}
         # every photo of them already in our archives: the hand-picked reel frames, each year's lineup photo (yearPhotos, with its stage)
         # and the artist page gallery; same summer first, other summers after
         pool = {}
@@ -2550,7 +2552,11 @@ if STREAM_HOME:
             # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
             c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
             # Zale Dec 10: never a photo from another summer; a non-set photo of them from that same summer (a portrait) is fine
-            if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 35%', 'same summer, Photo Catalog pick (other set)'))
+            # Zale Dec 10 (late): backup from the Video Ledger: a spare frame of another song, session or full set from the same summer (unused by its own tile)
+            c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%', 'spare frame, same summer video') for g2 in allg if g2 is not g for e_ in g2['v'] if e_[5]]
+            c_ += [(wiurl_py(f_[3]), f_[4] or '50% 40%', 'spare frame, same summer full set') for g2 in allg if g2 is not g for f_ in g2['fs'] if f_[3]]
+            # Zale Dec 10 (late): other-set stage photos are not used; those tiles stay type tiles
+            #             if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 35%', 'same summer, Photo Catalog pick (other set)'))
             # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
             for k_ in ((slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)) if y_ == '2026' else ()):   # the Lineup portraits are 2026 promo photos
                 pt = 'ext/portraits/%s.jpg' % k_
@@ -2558,7 +2564,9 @@ if STREAM_HOME:
             # Dec 10 strategy (Zale): never a same-summer photo from another stage, never the same photo twice on a card; when nothing is left the
             # tile is the designed type tile in the year's colors (stage icon, name, time), as for the Avett Brothers' 2006 sets
             for u_, po, sr in c_:
-                if u_ and u_ not in used: used.add(u_); return u_, po, sr
+                # Dec 10 review (tester): a photo that is also a video frame on this card never stands in as a second picture
+                k_ = _re.sub(r'\.[a-z0-9]+$', '', _re.sub(r'^.*/', '', u_ or '')).replace('_520', '')
+                if u_ and k_ not in used and not (k_ in _vk_ and not sr.startswith(('frame', 'spare'))): used.add(k_); return u_, po, sr
             return None, None, 'type tile'
         out = ''
         pics = {}
@@ -2572,12 +2580,12 @@ if STREAM_HOME:
             ic = ('<i class="ap2-ser" style="--m:url(%s)"></i>' % g['ic']) if g['ic'] else '<i class="ap2-ser none"></i>'
             sub = g['when'] or (E(g['v'][0][1]) if g.get('sess') and g['v'] and g['v'][0][1] else '')
             em = '<em>%s%s</em>' % (sub, ('<span class="ap2-vc">%s%d video%s</span>' % (' &middot; ' if sub else '', nv, '' if nv == 1 else 's')) if nv else '')
-            tx = '<span class="ap2-tx">%s<b>%s</b>%s</span>' % (ic, E(g['n']), em)
+            tx = '<span class="ap2-tx">%s<b>%s</b>%s</span>' % (ic, E('Set' if _re.match(r'^Pickathon \d{4}$', g['n']) else g['n']), em)
             th = ('<span class="ap2-th"><img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')"></span>' % (u_, po)) if u_ else ''
             cls = 'ap2-t' + (' hv' if nv else '') + ('' if u_ else ' ty')
             if nv:
-                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
-                    cls, slug, y_, E(first), E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
+                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s" aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
+                    cls, slug, y_, E(first), E(g['n']), E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
             else:
                 out += '<div class="%s">%s%s</div>' % (cls, th, tx)
         return out
@@ -2680,7 +2688,16 @@ if STREAM_HOME:
             _cn = [c_ for c_ in list(Pb.get('stripe', [])) + [Pb.get('warm'), Pb.get('light')] if c_ and len(c_) == 7 and _dist(c_, Pb['ink']) > 70]
             _wm = max(_cn, key=lambda c_: _dist(c_, Pb['ink'])) if _cn else Pb['paper']
             go = ('<a class="ap2-yt" href="#" data-go="y%s">Pickathon %s <i aria-hidden="true">&rsaquo;</i></a>' % (y_, y_)) if y_ in YEARS and y_ != '2027' else '<span class="ap2-yt">Pickathon %s</span>' % y_
-            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--tx:%s;--wm:%s;--hz:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], Pb['paper'], _wm, _hzu, icn, cvh, go)
+            def _lum(h_):
+                h_ = h_.lstrip('#'); h_ = ''.join(c * 2 for c in h_) if len(h_) == 3 else h_
+                v_ = [int(h_[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+                v_ = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v_]
+                return .2126 * v_[0] + .7152 * v_[1] + .0722 * v_[2]
+            def _cr(a_, b_):
+                la, lb = _lum(a_), _lum(b_)
+                return (max(la, lb) + .05) / (min(la, lb) + .05)
+            _txc = Pb['paper'] if _cr(Pb['paper'], Pb['ink']) >= 4.5 else ('#F4EFE6' if _lum(Pb['ink']) < .3 else '#14110F')   # Dec 10 review: AA floor for the year title on the card color
+            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--tx:%s;--wm:%s;--hz:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _txc, _wm, _hzu, icn, cvh, go)
             yev = [e_ for e_ in ev if str(e_[2]) == y_]
             yfs = [f_ for f_ in fs if str(f_[2]) == y_]
             tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)
@@ -2708,6 +2725,15 @@ if STREAM_HOME:
         if not _b2: continue
         ARTISTS[_k2] = _b2 + _old[_end:]; _n2 += 1
     print('one-page-per-artist: %d pages rebuilt' % _n2)
+    # Dec 11 (Zale: videos on the artist's per-year pages must play in the artist's series player, not a single clip): old -yYYYY pages hand their clips to the artist player
+    _wa = {x_[1] for x_ in json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8'))['ar']}
+    _n3 = 0
+    for _k3 in list(ARTISTS):
+        _m3 = _re.match(r'^(.+)y(\d{4})$', _k3)
+        if not _m3 or _m3.group(1) not in _wa or _k3 in _NAMES: continue
+        _new = _re.sub(r'data-clip="([^"]+)"', lambda m_: 'data-clip="%s" data-aplay="%s" data-ay="%s" data-u="%s"' % (m_.group(1), _m3.group(1), _m3.group(2), m_.group(1)), ARTISTS[_k3])
+        if _new != ARTISTS[_k3]: ARTISTS[_k3] = _new; _n3 += 1
+    print('per-year artist pages sent to the artist player: %d' % _n3)
     _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV
     json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))

@@ -131,12 +131,17 @@
   function aPill(A, cur) { return { ys: A.ys.slice().reverse(), cur: cur, pick: function (y) { return aSeason(A, y); } }; }
   function aSeason(A, y) { return { list: A.by[y], label: A.name + ' · Pickathon ' + y, yr: A.ys.length > 1 ? aPill(A, y) : null, ctx: aCtx(A, y) }; }
   /* the page asks: start this artist's videos, at a year, at a video */
-  window.__pkArtistPlay = function (sl, year, u) {
+  window.__pkArtistPlay = function (sl, year, u, sn) {
     weLoad(function () {
       var A = wartist(sl);
       if (!A) { try { if (u && window.__pkPlayVid) window.__pkPlayVid(u, ''); } catch (e) {} return; }
       var y = year && A.by[year] ? String(year) : A.ys[0], i0 = 0;
-      if (u) A.ys.forEach(function (yy) { A.by[yy].forEach(function (t, i) { if (t.u === u || t.fu === u || ru(t.u) === u) { y = yy; i0 = i; } }); });
+      /* Dec 10 review: the same clip can sit in two shows (KEXP and a session series); start at the tile's own show, else the first match */
+      if (u) { var hit = null, nn = String(sn || '').toLowerCase().replace(/\s*sessions?$/, '');
+        A.ys.forEach(function (yy) { if (year && String(yy) !== String(year) && hit) return; A.by[yy].forEach(function (t, i) { if (t.u === u || t.fu === u || ru(t.u) === u) {
+          var own = nn && String(t.vn || '').toLowerCase().replace(/\s*sessions?$/, '') === nn;
+          if (!hit || (own && !hit.own && (!year || String(yy) === String(year)))) hit = { y: yy, i: i, own: own }; } }); });
+        if (hit) { y = hit.y; i0 = hit.i; } }
       var r = aSeason(A, y);
       window.__pkRadio(r.list, r.label, true, r.yr, r.ctx, i0);
     });
@@ -179,7 +184,7 @@
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var yj = t.closest('[data-ayj]'); if (yj) { e.preventDefault(); try { var mm = yj.closest('main') || document; var tg = mm.querySelector('[data-sy="' + yj.getAttribute('data-ayj') + '"]'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} return; }
       var sh = t.closest('[data-ashare]'); if (sh) { e.preventDefault(); try { var u = location.href, ti = document.title; if (navigator.share) navigator.share({ title: ti, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {} return; }
-      var ap = t.closest('[data-aplay]'); if (ap) { e.preventDefault(); try { window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || ''); } catch (x) {} return; }
+      var ap = t.closest('[data-aplay]'); if (ap) { e.preventDefault(); try { window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || '', ap.getAttribute('data-sn') || ''); } catch (x) {} return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }
       // Dec 3 (Zale): the 2027 page's buttons did nothing: tickets go to Tickets, "Send me the lineup" opens the site's one sign-up sheet

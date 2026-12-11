@@ -1799,3 +1799,15 @@ main[id^="a-"]{overflow-x:clip}
 .ap2-cv{height:34px;background-size:auto 34px;border-bottom-width:3px}
 .ap2-yt{font-size:30px}.ap2-yt i{color:var(--wm);opacity:1;font:700 26px var(--sans,inherit)}
 @media(max-width:899px){.ap2-yt{font-size:24px}}
+
+/* Dec 10 review round 1 (UI designer): type tiles share the photo tile size, bigger icon, card top padding, 44px title hit area */
+.ap2-t.ty{aspect-ratio:4/5;min-height:0}
+.ap2-t.ty .ap2-tx{position:absolute;left:8px;right:8px;bottom:8px}
+.ap2-t.ty .ap2-tx .ap2-ser{height:44px;width:60px;margin:0 0 10px;opacity:.92}
+.ap2-t.ty .ap2-tx .ap2-ser.none{display:none}
+.ap2-c>.ap2-h:first-child{padding-top:16px}
+.ap2-yt{display:inline-flex;align-items:center;min-height:44px}
+.ap2-c>.ap2-h{min-height:44px}
+.ap2-c>.ap2-cv+.ap2-h .ap2-yt{margin-top:-6px}
+@media(max-width:899px){.ap2-t.ty .ap2-tx .ap2-ser{height:36px;width:48px}}
+.ap2-yt{gap:6px}.ap2-yt i{margin-left:2px}
