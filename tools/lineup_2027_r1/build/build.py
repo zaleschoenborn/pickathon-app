@@ -2539,9 +2539,9 @@ if STREAM_HOME:
             c_ += [(img(f_[0], 520), f_[1], 'same summer, same stage') for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
             # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
             c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
-            c_ += [(img(f_[0], 520), f_[1], 'another summer') for f_ in fr_any]
+            # Zale Dec 10: never a photo from another summer; a non-set photo of them from that same summer (a portrait) is fine
             # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
-            for k_ in (slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)):
+            for k_ in ((slug, 'the' + slug, _re.sub('^the', '', slug), _slug(name)) if y_ == '2026' else ()):   # the Lineup portraits are 2026 promo photos
                 pt = 'ext/portraits/%s.jpg' % k_
                 if os.path.exists(ROOT + pt): c_.append((img(pt, 520), '50% 30%', 'Lineup portrait')); break
             # Dec 10 strategy (Zale): never a same-summer photo from another stage, never the same photo twice on a card; when nothing is left the
