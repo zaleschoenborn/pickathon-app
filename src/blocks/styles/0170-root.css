@@ -130,7 +130,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   font-weight: 800 !important;
   letter-spacing: .12em !important;
   text-transform: uppercase !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-lead {
@@ -148,7 +148,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   padding: 0;
   border: 0;
   background: transparent;
-  color: #F2CF62;
+  color: var(--ds-gold);
   font: inherit;
   font-weight: 700;
   text-decoration: underline;
@@ -258,7 +258,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   height: auto !important;
   padding: 0 14px !important;
   border-radius: 4px !important;
-  border: 2px solid #6A6163 !important;
+  border: 2px solid var(--ds-line) !important;
   background: transparent !important;
   color: #F2EDE3 !important;
   font: inherit !important;
@@ -275,8 +275,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-days>button[aria-pressed=true],
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-kinds>button[aria-pressed=true],
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode>button[aria-pressed=true] {
-  background: #D6B54A !important;
-  border-color: #D6B54A !important;
+  background: var(--ds-gold) !important;
+  border-color: var(--ds-gold) !important;
   color: #2B2628 !important;
 }
 
@@ -323,9 +323,9 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   min-height: 50px !important;
   padding: 0 22px !important;
   border-radius: 6px !important;
-  border: 2px solid #D6B54A !important;
-  background: rgba(214,181,74,.18) !important;
-  color: #F2CF62 !important;
+  border: 2px solid var(--ds-gold) !important;
+  background: rgba(242,207,98,.18) !important;
+  color: var(--ds-gold) !important;
   font-size: 14px !important;
   font-weight: 800 !important;
   letter-spacing: .06em !important;
@@ -386,7 +386,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 /* F1 genre picker (Zale, Nov 11 18:25: "more than the height of a phone"): header and Show stay put, chips are the site's selector pills in sentence case with a quiet count, so Kind + Genre fit one phone screen; the middle scrolls only on a phone turned sideways */
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg :is(.pk-fc,.pk-fshow,.pk-fx,.pk-fclr):focus-visible {
-  outline: 3px solid #D6B54A !important;
+  outline: 3px solid var(--ds-gold) !important;
   outline-offset: 2px !important;
 }
 
@@ -421,7 +421,7 @@ html:root:root:root:root:root:root body main button.pk-ilink {
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   border-radius: 0 !important;
   font: inherit !important;
   font-weight: 700 !important;
@@ -1136,9 +1136,9 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     text-shadow: 0 1px 8px rgba(0,0,0,.65);
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="F2B33D"] {
-    background: rgba(214,181,74,.18) !important;
-    border: 2px solid #D6B54A !important;
-    color: #F2CF62 !important;
+    background: rgba(242,207,98,.18) !important;
+    border: 2px solid var(--ds-gold) !important;
+    color: var(--ds-gold) !important;
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="1.5px solid #F2EDE3"] {
     background: rgba(18,22,15,.26) !important;

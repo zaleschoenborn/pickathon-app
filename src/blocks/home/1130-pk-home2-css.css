@@ -9,7 +9,7 @@
   --ground: #2B2628;
   --deep: #221E20;
   --raise: #383133;
-  --line: #5A5254;
+  --line: var(--ds-line);
   --line-strong: #8E8386;
   --cream: #F2EDE3;
   --cream-dim: #CFC9BC;
@@ -17,8 +17,8 @@
   --ink: #2B2628;
   --ink-dim: #5B5154;
   --paper: #F2EDE3;
-  --gold: #F2CF62;
-  --gold-deep: #D6B54A;
+  --gold: var(--ds-gold);
+  --gold-deep: var(--ds-gold);
   --plum: #86526B;
   --display: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif;
   --text: "Bricolage Grotesque",Inter,system-ui,sans-serif;
@@ -348,7 +348,7 @@
 
 #pkh2 .h2-ccw .h2-cc-cls {
   display: inline-block;
-  color: #D6B54A;
+  color: var(--ds-gold);
   font: 800 13px/1.1 "Bricolage Grotesque",system-ui,sans-serif;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -764,9 +764,9 @@
     line-height: 1.02 !important;
   }
   #root#root#root#root #pkh2 .h2-cc-nav .h2-s5top {
-    border-color: #D6B54A !important;
-    background: rgba(214,181,74,.18) !important;
-    color: #F2CF62 !important;
+    border-color: var(--ds-gold) !important;
+    background: var(--ds-gold-tint) !important;
+    color: var(--ds-gold) !important;
   }
 }
 
@@ -1278,7 +1278,7 @@
   min-height: 34px;
   padding: 0 10px 0 12px;
   border-radius: 6px;
-  background: #F2CF62;
+  background: var(--ds-gold);
   color: #2B2628;
 }
 
@@ -1288,14 +1288,14 @@
 }
 
 #root .pk-tb2.is-sale {
-  background: #F2CF62;
-  border-color: #F2CF62;
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
   color: #2B2628;
 }
 
 #root .pk-tb2.is-sale:hover {
-  background: #D6B54A;
-  border-color: #D6B54A;
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
 }
 
 /* Gate 1 fix 16 (D14): phone/tablet hero, a top scrim so the headline reads over the bright frames (green lotus, the Windmill crowd-surf) */
@@ -1411,9 +1411,9 @@
   margin-top: 14px;
   padding: 0 16px;
   border-radius: 6px;
-  border: 2px solid #D6B54A;
-  background: rgba(214,181,74,.18);
-  color: #F2CF62;
+  border: 2px solid var(--ds-gold);
+  background: var(--ds-gold-tint);
+  color: var(--ds-gold);
   font: 800 .8125rem/1.15 var(--text);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1424,19 +1424,19 @@
 }
 
 #root #pkh2 .h2-oh-btn:hover {
-  background: rgba(214,181,74,.3);
-  border-color: #F2CF62;
+  background: color-mix(in srgb, var(--ds-gold) 30%, transparent);
+  border-color: var(--ds-gold);
 }
 
 #root #pkh2 .h2-oh-btn.is-sale {
-  background: #F2CF62;
-  border-color: #F2CF62;
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
   color: #2B2628;
 }
 
 #root #pkh2 .h2-oh-btn.is-sale:hover {
-  background: #D6B54A;
-  border-color: #D6B54A;
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
 }
 
 @media (max-width:379px) {
@@ -1559,7 +1559,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0;
-  border: 2px solid #6A6163;
+  border: 2px solid var(--ds-line);
   border-radius: 4px;
   background: transparent;
   color: var(--cream);
@@ -1706,7 +1706,7 @@
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #9FCB8A;
+  color: var(--ds-class-discovery, #A9D38C);
   line-height: 1.2;
 }
 
@@ -1785,17 +1785,17 @@
     min-height: 50px !important;
     padding: 0 1.5rem !important;
     margin: 0 !important;
-    border: 2px solid #D6B54A !important;
+    border: 2px solid var(--ds-gold) !important;
     border-radius: 6px !important;
-    background: rgba(214,181,74,.18) !important;
-    color: #F2CF62 !important;
+    background: var(--ds-gold-tint) !important;
+    color: var(--ds-gold) !important;
     font: 800 14px/1.15 "Bricolage Grotesque",system-ui,sans-serif !important;
     letter-spacing: .06em !important;
     text-transform: uppercase;
   }
   /* the gold of Explore <neighborhood> */
   #root#root #pkh2 .h2-cc-nav .h2-s5top:hover {
-    background: rgba(214,181,74,.3) !important;
+    background: color-mix(in srgb, var(--ds-gold) 30%, transparent) !important;
   }
   #pkh2#pkh2 .h2-cc-nav .h2-ib {
     display: none !important;
@@ -1876,7 +1876,7 @@
   font: 800 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 #root#root#root #pkh2 .h2-pqd {
@@ -1907,7 +1907,7 @@
 }
 
 #root#root#root #pkh2 .h2-pqb.on i {
-  background: #D6B54A;
+  background: var(--ds-gold);
 }
 
 /* Home step 3 (Nov 28, Home + Tickets merge): the Tickets day picker lives in #tk2 inside Home; show only its first step */
@@ -2036,7 +2036,7 @@
 }
 
 #root#root#root #pkh2 .h2-s4q button:hover {
-  color: #F2CF62;
+  color: var(--ds-gold);
 }
 
 @media (max-width:820px) {
@@ -2048,7 +2048,7 @@
     white-space: nowrap;
     font-size: 15px;
     text-decoration: underline;
-    text-decoration-color: rgba(214,181,74,.65);
+    text-decoration-color: color-mix(in srgb, var(--ds-gold) 65%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 6px;
   }
@@ -2239,7 +2239,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   width: .8em;
   height: .8em;
   flex: none;
-  color: #D6B54A;
+  color: var(--ds-gold);
 }
 
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xcc {
@@ -2443,7 +2443,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   font: 700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -2531,7 +2531,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 
 #pkh2#pkh2 .h2-xcd2 i.on {
   width: 26px;
-  background: #D6B54A;
+  background: var(--ds-gold);
 }
 
 #pkh2#pkh2 .h2-xcm {
@@ -2545,7 +2545,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   background: none;
   border: 0;
   padding: 8px 0;
-  color: #D6B54A;
+  color: var(--ds-gold);
   font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -2622,7 +2622,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   gap: 8px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1.5px solid rgba(214,181,74,.7);
+  border: 1.5px solid color-mix(in srgb, var(--ds-gold) 70%, transparent);
   border-radius: 6px;
   background: rgba(21,17,15,.55);
   color: var(--cream);
@@ -2635,12 +2635,12 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   width: 20px;
   height: 20px;
   flex: none;
-  color: #F2CF62;
+  color: var(--ds-gold);
 }
 
 #pkh2 .h2-xb:hover {
-  border-color: #F2CF62;
-  background: rgba(214,181,74,.2);
+  border-color: var(--ds-gold);
+  background: color-mix(in srgb, var(--ds-gold) 20%, transparent);
 }
 
 @media (min-width:600px) and (max-width:1199px) {
@@ -2726,8 +2726,8 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   #root#root#root#root #pkh2 .h2-s5 .h2-arw:hover,
   #root#root#root#root #pkh2 .h2-s3c .h2-arw:hover {
     opacity: 1 !important;
-    background: rgba(214,181,74,.35);
-    border-color: #F2CF62;
+    background: color-mix(in srgb, var(--ds-gold) 35%, transparent);
+    border-color: var(--ds-gold);
   }
 }
 
@@ -2861,4 +2861,19 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 .pkh2 .h2-s.h2-s0 {
   height: calc(var(--scr) + var(--ckh,0px));
   padding-bottom: calc(var(--ckh,0px) * .6);
+}
+
+/* Dec 10 (Zale, Ben's Figma decision 3; design_studio-154): Home's page headings sit on the design-system steps.
+   h1 36 / 48 / 48, h2 28 / 36 / 36, h3 22 / 22 / 28 (phone / tablet / desktop) through the tokens, so they follow 0005.
+   Section titles (.h2-bth) are set in 0070 on the same token. Card titles are not headings: they keep the card type scale (sitewide rules section 16). */
+html body #root #pkh2#pkh2#pkh2 h1.h2-oh-h1 {
+  font-size: var(--ds-fs-h1) !important;
+  line-height: var(--ds-lh-tight);
+}
+html body #root #pkh2#pkh2#pkh2 h2.h2-vh {
+  font-size: var(--ds-fs-h2) !important;
+  line-height: var(--ds-lh-tight);
+}
+html body #root #pkh2#pkh2#pkh2 h3 {
+  font-size: var(--ds-fs-h3) !important;
 }

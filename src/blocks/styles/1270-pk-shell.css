@@ -48,9 +48,9 @@
 
 #root .pk-cta.pri,
 #root .pk-bkb.pri {
-  background: rgba(214,181,74,.18) !important;
-  color: #F2CF62 !important;
-  border: 2px solid #D6B54A !important;
+  background: rgba(242,207,98,.18) !important;
+  color: var(--ds-gold) !important;
+  border: 2px solid var(--ds-gold) !important;
 }
 
 #root .pk-cta.sec,
@@ -68,7 +68,7 @@
 
 #root .pk-cta:focus-visible,
 #root .pk-bkb:focus-visible {
-  outline: 3px solid #F2CF62;
+  outline: 3px solid var(--ds-gold);
   outline-offset: 2px;
 }
 
@@ -93,7 +93,7 @@
   overflow: hidden;
   border-radius: 16px !important;
   border: 1px solid #3A4331 !important;
-  border-left: 4px solid #D6B54A !important;
+  border-left: 4px solid var(--ds-gold) !important;
   background: #1A2017 !important;
 }
 
@@ -132,13 +132,13 @@
   max-width: 100% !important;
   background: #1A2017 !important;
   border: 1px solid #3A4331 !important;
-  border-left: 4px solid #D6B54A !important;
+  border-left: 4px solid var(--ds-gold) !important;
   border-radius: 16px !important;
   padding: 22px 24px !important;
 }
 
 #root .pk-feat-strip>div>p:first-child {
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   font-size: var(--t-kick,13.76px) !important;
   letter-spacing: .12em !important;
 }
@@ -212,7 +212,7 @@
 
 #root .pk-thero-k {
   margin: 0 0 6px !important;
-  color: #F2CF62 !important;
+  color: var(--ds-gold) !important;
   font-size: var(--t-kick,13.76px) !important;
   font-weight: 800 !important;
   letter-spacing: .12em !important;

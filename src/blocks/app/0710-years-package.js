@@ -1779,7 +1779,7 @@ class Component extends DCLogic {
           }
           y += th + 50;
         } else y += 10;
-        rows((spec.list || []).slice(0, 5), 90, y, '#F2EDE3', '#9FCB8A', 'rgba(242,237,227,0.16)', 92, 96, W - 330);
+        rows((spec.list || []).slice(0, 5), 90, y, '#F2EDE3', '#A9D38C', 'rgba(242,237,227,0.16)', 92, 96, W - 330);
         g.fillStyle = '#F2B33D';
         g.font = F(800, 58);
         g.fillText(spec.hook || 'What are yours?', 90, CTAY);
@@ -1908,7 +1908,7 @@ class Component extends DCLogic {
           L.forEach(function (it, ix) {
             var base = [110, 88, 80, 72, 72][ix],
               r = lines2(it[0], W - 290, base, 56);
-            g.fillStyle = '#9FCB8A';
+            g.fillStyle = '#A9D38C';
             g.font = F(800, 44);
             g.fillText('#' + (ix + 1), 90, y + r[0] * 0.8);
             g.fillStyle = '#F2EDE3';
@@ -2038,7 +2038,7 @@ class Component extends DCLogic {
                     })()
                   : r[1][0];
             if (spec.numbered) {
-              g.fillStyle = '#9FCB8A';
+              g.fillStyle = '#A9D38C';
               g.font = F(700, 34);
               g.fillText(String(ix + 1).padStart(2, '0'), 90, y + ix * step);
             }
@@ -4453,7 +4453,7 @@ class Component extends DCLogic {
         'min-height: 44px; padding: 0 ' +
         (VWd < 1280 ? '8px' : VWd < 1440 ? '12px' : '18px') +
         '; border: 0; border-top: 3px solid transparent; border-bottom: 3px solid ' +
-        (on ? '#D6B54A' : 'transparent') +
+        (on ? '#F2CF62' : 'transparent') +
         '; border-radius: 0; background: transparent; color: #1E2A1B; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; opacity: ' +
         (on ? '1' : '0.86')
       );
@@ -4644,8 +4644,8 @@ class Component extends DCLogic {
         done: !!st.fnlDone,
         val: v,
         inv: err || (v && kind && !valid) ? 'true' : 'false',
-        border: err ? '#C2703A' : v && kind && valid ? '#9FCB8A' : '#4A5544',
-        helpColor: err ? '#F0B66A' : v && kind && valid ? '#9FCB8A' : '#8E887C',
+        border: err ? '#C2703A' : v && kind && valid ? '#A9D38C' : '#4A5544',
+        helpColor: err ? '#F0B66A' : v && kind && valid ? '#A9D38C' : '#8E887C',
         help: help,
         cta: kind === 'phone' && SMSON ? 'Text me' : 'Sign up',
         doneMsg:
@@ -5061,7 +5061,7 @@ class Component extends DCLogic {
         musicOpen: !!st.ssMusic,
         musicOpenA: st.ssMusic ? 'true' : 'false',
         musicLabel: st.lbSrc ? 'Music on' : 'Music',
-        musicBg: st.lbSrc ? '#D6B54A' : '#F2EDE3',
+        musicBg: st.lbSrc ? '#F2CF62' : '#F2EDE3',
         musicToggle: function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
           self.setState({ ssMusic: !self.state.ssMusic, ssFO: false });
@@ -5377,7 +5377,7 @@ class Component extends DCLogic {
         },
         style:
           'min-height: 52px; min-width: 0; padding: 0 2px; border: 0; border-radius: 0; margin-top: -4px; padding-top: 4px; background: ' +
-          (on ? 'linear-gradient(#D6B54A,#D6B54A) top center / 26px 3px no-repeat' : 'transparent') +
+          (on ? 'linear-gradient(#F2CF62,#F2CF62) top center / 26px 3px no-repeat' : 'transparent') +
           '; font: inherit; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: ' +
           (on ? '#F2EDE3' : '#9C9788') +
           '',
@@ -6638,7 +6638,7 @@ class Component extends DCLogic {
         cad: !!v.cad,
         vn: v.vn || '',
         hasVn: !!v.vn,
-        vnC: v.k === 1 ? '#9FCB8A' : '#D6B54A',
+        vnC: v.k === 1 ? '#A9D38C' : '#F2CF62',
         label: 'Watch ' + (v.a || '') + (v.s ? ', ' + vSong(v.s) : '') + ' on YouTube',
       };
     };
@@ -7868,7 +7868,7 @@ class Component extends DCLogic {
         var u = P[sv] || '',
           lo = st.lsOpen || '';
         var opt = function (label, on, fn) {
-          return { label: label, on: on, mark: on ? '✓' : '', color: on ? '#D6B54A' : '#F2EDE3', pick: fn };
+          return { label: label, on: on, mark: on ? '✓' : '', color: on ? '#F2CF62' : '#F2EDE3', pick: fn };
         };
         var tg = function (k) {
           return function () {
@@ -8282,7 +8282,7 @@ class Component extends DCLogic {
           gl: G.gl,
           n: a.n,
           kind: a.kind,
-          kc: a.dc ? '#7FD3E6' : a.leg ? '#D6B54A' : '#9FCB8A',
+          kc: a.dc ? '#7FD3EA' : a.leg ? '#F2CF62' : '#A9D38C',
           t: a.line,
           img: im,
           hasImg: !!im,
@@ -8439,7 +8439,7 @@ class Component extends DCLogic {
           var hk = hoodIdOf(s);
           return {
             tag: isNow ? 'NOW' : t12(s.s),
-            tagC: isNow ? '#FF6B4A' : '#D6B54A',
+            tagC: isNow ? '#FF6B4A' : '#F2CF62',
             a: (d.artists[s.a] || {}).n || '',
             w: ((stage[s.st] || {}).n || '') + (isNow ? ' · until ' + t12(s.e) : ''),
             go: function () {

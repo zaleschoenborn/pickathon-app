@@ -26,7 +26,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   line-height: 1.2 !important;
   letter-spacing: .14em !important;
   text-transform: uppercase !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
 }
 
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
@@ -35,7 +35,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   font-weight: 800 !important;
   font-size: 64px !important;
   line-height: .78 !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   font-variant-numeric: lining-nums !important;
 }
 
@@ -43,7 +43,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   margin: 0 !important;
   font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
   font-weight: 400 !important;
-  font-size: 36px !important;
+  font-size: var(--ds-fs-h2) !important;
   line-height: 1.04 !important;
   letter-spacing: .01em !important;
   text-transform: uppercase !important;
@@ -80,11 +80,11 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     column-gap: 26px !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
-    font-size: 132px !important;
+    font-size: calc(var(--ds-fs-h1) * 2.2) !important; /* Dec 10: the step number scales with the title */
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
-    font-size: 72px !important;
-    max-width: 15ch !important;
+    font-size: var(--ds-fs-h1) !important; /* Zale Dec 10: Home's desktop section titles use the 48 step so they lead their sections */
+    max-width: none !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btk {
     font-size: 15px !important;
@@ -133,7 +133,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   font-weight: 400 !important;
   font-size: 26px !important;
   letter-spacing: .02em !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   margin: 0 0 22px !important;
   text-transform: uppercase !important;
 }
@@ -157,7 +157,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
     font-size: 56px !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bth {
-    font-size: min(31px,calc((100vw - 32px) * .085)) !important;
+    font-size: min(var(--ds-fs-h2),calc((100vw - 32px) * .085)) !important;
   }
 }
 
@@ -189,7 +189,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 
 /* Zale Nov 22 00:14: the column title is a real title (Pickathon type), not a small label */
 
-/* Zale Nov 22 00:22 audit: one gold for text (#D6B54A, as the big numbers and captions), and the desktop text floor (16 px for buttons and links) */
+/* Zale Nov 22 00:22 audit: one gold for text (var(--ds-gold), as the big numbers and captions), and the desktop text floor (16 px for buttons and links) */
 
 /* Zale Nov 22 00:31: phone and tablet, no place label or icon row (the photo moves up; swipe moves between places); a gold link under the photo opens the map */
 
