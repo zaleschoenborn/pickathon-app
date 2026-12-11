@@ -2094,3 +2094,103 @@ html.tk7h-on #pkh2 .tk2-home {
   }
   #tk7#tk7#tk7 .t7-pls { gap: 0; }
 }
+/* Dec 10 (Zale): on desktop the photo was a short strip, so the title sat on faces. The hero is now about 2 to 1, so a 3:2 photo
+   keeps most of its height and the subject sits above the title */
+@media (min-width: 1000px) {
+  #tk7#tk7#tk7 .t7-lc .t7-hero {
+    aspect-ratio: 2 / 1;
+    min-height: 360px;
+    max-height: 520px;
+  }
+  #tk7#tk7#tk7 .t7-page.t7-tws .t7-lc .t7-hero h1 {
+    font-size: 46px;
+  }
+}
+/* Dec 10: Checkout step: what is still open, and an answer under the pay button */
+#tk7 .t7-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ds-gold,#F2CF62);
+  border-radius: 10px;
+  color: #f5efe2;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#tk7 .t7-open .t7-link {
+  flex: none;
+  min-height: 44px;
+  color: var(--ds-gold,#F2CF62);
+}
+#tk7 .t7-pay {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #f5efe2;
+  text-align: center;
+}
+#tk7 .t7-pay-x {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #352f31;
+  border: 1.5px solid #e58a6e;
+  color: #f2ede3;
+  font-size: 16px;
+  text-align: left;
+}
+#tk7 .t7-pay-x::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #e58a6e;
+  color: #e58a6e;
+  font-weight: 800;
+  font-size: 13px;
+  vertical-align: -3px;
+}
+#tk7 .t7-pay .t7-link {
+  display: inline;
+  min-height: 0;
+  color: var(--ds-gold,#F2CF62);
+  text-decoration: underline;
+}
+/* Dec 10 (Zale): the Checkout step is the order and the pay button, on every screen size */
+@media (min-width: 1000px) {
+  #tk7#tk7 .t7-cq .t7-obox {
+    display: block;
+    max-width: 560px;
+  }
+}
+#tk7 .t7-payways {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(245, 239, 226, 0.85);
+  text-align: center;
+}
+/* Dec 10 audit (sitewide rules 1 and 2): the phone step row is 14px labels and 44px tap targets */
+@media (max-width: 900px) {
+  #tk7#tk7#tk7 .t7-sp > button,
+  #tk7#tk7#tk7 .t7-sp > span {
+    font-size: 14px !important;
+    min-height: 44px;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.01em;
+  }
+}
+@media (min-width: 901px) {
+  #tk7#tk7#tk7 .t7-sp > button,
+  #tk7#tk7#tk7 .t7-sp > span {
+    min-height: 44px;
+  }
+}

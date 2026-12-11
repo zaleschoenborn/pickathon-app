@@ -88,21 +88,30 @@ html body .pk-tm button.pk-tm-yr.pk-tm-pick {
 
 #root#root#root#root [aria-label="Cookie choices"] button {
   min-height: 44px !important;
-  padding: 0 18px !important;
-  border-radius: 6px !important;
-  border: 2px solid rgba(242,237,227,.88) !important;
-  background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
-  text-transform: uppercase !important;
-  font-size: 13px !important;
+  padding: 0 20px !important;
+  border-radius: 999px !important;
+  border: 2px solid var(--ds-text,#F2EDE3) !important;
+  background: transparent !important;
+  color: var(--ds-text,#F2EDE3) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-size: 14px !important;
+  line-height: 1.15 !important;
 }
 
+/* Accept: solid cream, dark text. Decline stays the cream outline. Neither is gold (gold is only Get tickets). Design Studio, Dec 10 */
 #root#root#root#root [aria-label="Cookie choices"] button:last-of-type {
-  border-color: var(--ds-gold) !important;
-  background: rgba(242,207,98,.18) !important;
-  color: var(--ds-gold) !important;
+  background: var(--ds-text,#F2EDE3) !important;
+  color: #12160F !important;
+}
+
+@media (min-width:768px) {
+  #root#root#root#root [aria-label="Cookie choices"] button { font-size: 15px !important; }
+}
+
+@media (min-width:1200px) {
+  #root#root#root#root [aria-label="Cookie choices"] button { font-size: 16px !important; }
 }
 
 /* 5. play ring per spec */

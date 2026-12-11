@@ -10,8 +10,7 @@
 #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-tly:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
 #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sxy-db:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
 #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-cl-an:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
-#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-ab:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
-#root#root#root#root#root#root#root#root#root#root#root#root#root [aria-label="Cookie choices"] button:not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) {
+#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-ab:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) {
   border-radius: 6px !important;
   min-height: 50px !important;
   padding: 0 20px !important;
@@ -30,8 +29,7 @@
 #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-tly:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) *,
 #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sxy-db:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) *,
 #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-cl-an:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) *,
-#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-ab:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) *,
-#root#root#root#root#root#root#root#root#root#root#root#root#root [aria-label="Cookie choices"] button:not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) * {
+#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-ab:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) * {
   text-transform: inherit !important;
   letter-spacing: inherit !important;
 }
@@ -45,8 +43,7 @@
   #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-tly:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
   #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sxy-db:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
   #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-cl-an:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
-  #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-ab:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *),
-  #root#root#root#root#root#root#root#root#root#root#root#root#root [aria-label="Cookie choices"] button:not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) {
+  #root#root#root#root#root#root#root#root#root#root#root#root#root .pk-ab:not(pk-z):not([aria-pressed]):not(#pkh2 *):not(#pk-co *):not(.tk2 *):not(main[aria-label$=" tickets"] *) {
     min-height: 56px !important;
     font-size: 14px !important;
   }

@@ -80,6 +80,8 @@
     wed: false,
     sleep: 'tent',
     go: 'later',
+    modes: [] /* Dec 10 (Zale): one order can mix ways in (a car parks, friends ride the shuttle); go stays the first of them */,
+    ride: 0 /* shuttle riders; 0 = everyone 13 and up */,
     car: 1,
     big: false,
     dp: false,
@@ -462,11 +464,10 @@
     return (
       money(d0 / 100) +
       ' today, then ' +
-      (p1 === pl
-        ? k + ' monthly payments of ' + money(p1 / 100)
-        : k === 2
-          ? 'monthly payments of ' + money(p1 / 100) + ' and ' + money(pl / 100)
-          : k - 1 + ' monthly payments of ' + money(p1 / 100) + ' and one of ' + money(pl / 100)) +
+      k +
+      ' monthly payments of ' +
+      money(p1 / 100) +
+      (p1 === pl ? '' : ' (the last is ' + money(pl / 100) + ')') +
       lastBy()
     );
   }
@@ -475,7 +476,7 @@
       m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(lp || '');
     if (!m) return '';
     return (
-      ', the last by ' +
+      ', finishing by ' +
       [
         'January',
         'February',
@@ -679,6 +680,15 @@
     ['sleep', 'go'].forEach(function (f) {
       if (OK[f].indexOf(s[f]) >= 0) o[f] = s[f];
     });
+    /* modes: every way in this order uses. An older caller that sets go alone to a new mode replaces the list; 'later' clears it */
+    var MM = ['drive', 'shuttle', 'bike', 'drop'];
+    o.modes = (Array.isArray(s.modes) ? s.modes : []).filter(function (m, i, a) {
+      return MM.indexOf(m) >= 0 && a.indexOf(m) === i;
+    });
+    if (o.go === 'later') o.modes = [];
+    else if (o.modes.indexOf(o.go) < 0) o.modes = [o.go];
+    if (o.modes.length && o.modes.indexOf(o.go) < 0) o.go = o.modes[0];
+    o.ride = int(s.ride, 0, 40, 0);
     o.car = int(s.car, 1, 12, 1);
     o.sites = int(s.sites, 1, 6, 1);
     o.big = !!s.big;
@@ -878,7 +888,7 @@
         }),
       veh = cam && VEH.test(s.sleep); // camping lines only with a finished weekend or Patron pass (or Add-ons only)
     if (some && cam) {
-      if (s.sleep === 'tent' && G.length) add('tent', 0, 'Tent in the woods', 0);
+      if (s.sleep === 'tent' && G.length) add('tent', 0, 'Tent camping', 0);
       else if (veh) {
         add(s.sleep, s.sites, SLEEPN[s.sleep] + ' site', s.sites * P(s.sleep));
         if (s.pwr && PWR[s.sleep])
@@ -890,7 +900,11 @@
           );
       }
     }
-    if (some && s.go === 'drive' && !veh)
+    var M = s.modes || (s.go && s.go !== 'later' ? [s.go] : []),
+      has = function (m) {
+        return M.indexOf(m) >= 0;
+      };
+    if (some && has('drive') && !veh)
       parkIds(s).forEach(function (pk) {
         if (pk) add(pk, s.car, parkName(pk), s.car * P(pk));
       });
@@ -899,8 +913,9 @@
       : G.reduce(function (a, g) {
           return a + g.adult + g.teen;
         }, 0);
-    if (some && s.go === 'shuttle' && !veh && riders > 0) add('shuttle', riders, 'Shuttle Pass', riders * P('shuttle'));
-    if (G.length && s.go === 'bike' && !veh) add('bike', 0, 'Bike parking', 0);
+    if (s.ride > 0) riders = Math.min(riders, s.ride);
+    if (some && has('shuttle') && !veh && riders > 0) add('shuttle', riders, 'Shuttle Pass', riders * P('shuttle'));
+    if (G.length && has('bike') && !veh) add('bike', 0, 'Bike parking', 0);
     XID.forEach(function (id) {
       var q = (s.x || {})[id] || 0;
       if (q && xok(id, s)) add(id, q, XN[id], q * P(id));
@@ -938,7 +953,7 @@
       fee: fee,
       total: total,
       ready: ready,
-      unadded: s.go === 'later' && !vehicle(s) && G.length > 0,
+      unadded: !(s.modes || []).length && !vehicle(s) && G.length > 0,
     };
   }
   function gshort(g) {
@@ -970,14 +985,15 @@
     }
     if (!vehicle(s)) {
       var b = pbase(s);
-      if (s.go === 'drive')
+      var MS = s.modes || [];
+      if (MS.indexOf('drive') >= 0)
         a.push(
           (s.pass !== 'none' && b && b.pass === 'd2' && s.dp ? 'Sat + Sun parking' : parkShort(parkId(s))) +
             ' × ' +
             s.car
         );
-      if (s.go === 'shuttle') a.push('shuttle');
-      if (s.go === 'bike') a.push('bike');
+      if (MS.indexOf('shuttle') >= 0) a.push('shuttle');
+      if (MS.indexOf('bike') >= 0) a.push('bike');
     }
     var m = 0,
       x = 0;
@@ -1223,6 +1239,11 @@
         }),
       lines: t.lines.map(function (l) {
         return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(l.amt) };
+      }),
+      /* Dec 10 (Zale walk): the same fee-in prices the steps show, so the pay page never shows a second set of numbers */
+      linesIn: t.lines.map(function (l) {
+        var u = l.q ? l.amt / l.q : l.amt;
+        return { label: (l.q ? l.q + ' × ' : '') + l.n, price: money(Math.round((l.q || 1) * WF(u) * 100) / 100) };
       }),
       unadded: t.unadded,
       feeRate: FEE,
@@ -2966,7 +2987,7 @@
         '</button></div></details>'
       );
     };
-    var camp = [li('Tent in the woods', 'Included')],
+    var camp = [li('Tent camping', 'Included')],
       c = fromP(['wcar', 'scar']),
       v = fromP(['wvan', 'svan']),
       r = fromP(['wrv', 'srv']);
@@ -3094,6 +3115,8 @@
     var keep = {
       sleep: S.sleep,
       go: S.go,
+      modes: S.modes,
+      ride: S.ride,
       x: S.x,
       car: S.car,
       sites: S.sites,
@@ -3787,7 +3810,7 @@
         'tk-sleep',
         'tent',
         hoodImg('lushcamp', 'tickets.sleep.tent'),
-        'Tent in the woods',
+        'Tent camping',
         'Lush Camp or Wild Camp. Walk in, pick your spot.',
         'Included'
       ) +
@@ -5180,7 +5203,7 @@
     var p = gPlan();
     if (!p || !p.k) return false;
     var a = GS.adult,
-      keep = { sleep: S.sleep, go: S.go, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp };
+      keep = { sleep: S.sleep, go: S.go, modes: S.modes, ride: S.ride, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp };
     S.more = (GS.keep || []).slice();
     if (p.k === 'days') {
       var ds = p.days.slice(),
@@ -5341,7 +5364,7 @@
   function gApplySplit() {
     var G = gSplit();
     if (!G) return false;
-    var keep = { sleep: S.sleep, go: S.go, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp },
+    var keep = { sleep: S.sleep, go: S.go, modes: S.modes, ride: S.ride, x: S.x, car: S.car, sites: S.sites, pwr: S.pwr, big: S.big, dp: S.dp },
       f = G[0];
     S.more = G.slice(1).map(cleanG);
     S.pass = f.pass;
@@ -5844,7 +5867,7 @@
                 'sleep',
                 'tent',
                 S.sleep === 'tent' && !vOpen,
-                'Tent in the woods',
+                'Tent camping',
                 'Included with weekend passes',
                 'Included'
               )

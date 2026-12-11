@@ -1561,7 +1561,7 @@
       q3Show: passes > 0,
       q3Day: !weekend && isDay,
       sleeps: [
-        ['tent', 'Tent in the woods', 'Included'],
+        ['tent', 'Tent camping', 'Included'],
         ['wcar', 'Car camp, Willow', money(P('wcar'))],
         ['scar', 'Car camp, South', money(P('scar'))],
         ['wrv', 'RV, Willow', money(P('wrv'))],

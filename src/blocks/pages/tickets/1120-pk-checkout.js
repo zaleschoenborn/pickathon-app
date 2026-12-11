@@ -165,7 +165,7 @@ if (!window.pkOrders)
     'All sales are final. Your passes are tied to the event dates and cannot be refunded. If an event date changes or Pickathon cancels, we will email you with your options. Passes can be transferred to a friend from My Pickathon.';
   var PLANTERMS =
     'A Pickathon Payment Plan splits your total into a first payment today and monthly payments after that, charged to the card you enter here. Your passes are issued when the plan is complete. Missed payments can cancel the order.' +
-    (K.lastBy && K.lastBy() ? ' Every payment is made' + K.lastBy().replace(', the last', '') + '.' : '');
+    (K.lastBy && K.lastBy() ? ' Every payment is made' + K.lastBy().replace(', finishing', '') + '.' : '');
   function app() {
     return window.comp || window.__pkApp || null;
   }
@@ -203,6 +203,8 @@ if (!window.pkOrders)
   function norm(o) {
     // the old builder (festival season, ?old=tickets) hands over { lines: [{ q, n, t }], fee, total }
     o = Object.assign({}, o || {});
+    if (o.linesIn && o.linesIn.length) o.lines = o.linesIn; // fee-in prices, same as the steps
+    o.feeIn = !!(o.linesIn && o.linesIn.length);
     o.lines = (o.lines || []).map(function (l) {
       return { label: l.label || l.q + ' × ' + l.n, price: l.price || l.t || '' };
     });
@@ -218,15 +220,22 @@ if (!window.pkOrders)
     return (
       O.lines
         .map(function (l) {
-          return '<li><span>' + esc(l.label) + '</span><span class="tk-num">' + esc(l.price) + '</span></li>';
+          var pr = /^\$0(\.00)?$/.test(String(l.price)) ? (/tent|camp/i.test(l.label) ? 'Included' : 'Free') : l.price;
+          return '<li><span>' + esc(l.label) + '</span><span class="tk-num">' + esc(pr) + '</span></li>';
         })
         .join('') +
       (O.unadded ? '<li class="fee"><span>Parking or shuttle: not added</span><span></span></li>' : '') +
-      '<li class="fee"><span>Fee, ' +
-      O.feeRate * 100 +
-      '%</span><span class="tk-num">' +
-      esc(O.feeS) +
-      '</span></li>'
+      (O.feeIn
+        ? '<li class="fee"><span>Prices include the ' +
+          O.feeRate * 100 +
+          '% fee, ' +
+          esc(O.feeS) +
+          '</span><span></span></li>'
+        : '<li class="fee"><span>Fee, ' +
+          O.feeRate * 100 +
+          '%</span><span class="tk-num">' +
+          esc(O.feeS) +
+          '</span></li>')
     );
   }
   function field(id, label, small, ac, type, msg, wide) {
@@ -314,7 +323,7 @@ if (!window.pkOrders)
       h +=
         '<div class="co-sched" id="co-sched"' +
         (S.plan === '1' ? '' : ' hidden') +
-        '><b>Your payment dates</b>The ticket system lists each date and amount here before you pay. The first payment is today, on the card you enter below.</div>';
+        '><b>How the plan works</b>The first payment is today, on the card you enter below. The rest come out of the same card once a month, with an email reminder before each one. You can pay off the rest early any time.</div>';
     h +=
       '<section aria-labelledby="co-h-p"' +
       (O.hasPlan ? ' style="margin-top:22px"' : '') +
@@ -446,7 +455,7 @@ if (!window.pkOrders)
     }
     title('Checkout · Pickathon 2027');
     $('#co-pay').textContent = payLabel();
-    if (window.pkStripe) window.pkStripe.mount(root); // ?fms=test: Stripe's real fields (1115-pk-orders-fms.js)
+    if (window.pkStripe && typeof window.pkStripe.mount === 'function') window.pkStripe.mount(root); // ?fms=test: Stripe's real fields (1115-pk-orders-fms.js)
     saidLate = false;
     tick();
   }
