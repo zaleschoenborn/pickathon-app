@@ -21,7 +21,7 @@ html.pk-brw.pk-hgt .pk-hgt-b {
   border-radius: 6px;
   background: var(--ds-gold);
   color: #2B2628;
-  font: 800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;
+  font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -33,7 +33,7 @@ html.pk-brw.pk-hgt .pk-hgt-b {
     padding: 0 9px;
     margin-left: 6px;
     letter-spacing: .05em;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 

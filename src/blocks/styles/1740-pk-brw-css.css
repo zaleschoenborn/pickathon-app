@@ -73,7 +73,7 @@ html.pk-brw body #root#root#root#root#root#root:has(nav[aria-label="App"]) .pk-m
   display: block;
   white-space: nowrap;
   text-align: left;
-  font: 700 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
+  font: 700 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif !important;
   letter-spacing: .01em;
   color: #F2EDE3;
 }
