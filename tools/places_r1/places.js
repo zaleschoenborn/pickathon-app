@@ -1276,7 +1276,7 @@
     return '<g class="pkpl-cn" aria-hidden="true">' + CND9.map(function (z) { var x = z[0], y = z[1], n = z[2], r = 17, g = CNG9[n]; if (!g) return '';
       return '<g transform="translate(' + x + ' ' + y + ')"><circle r="' + r + '" fill="#EDE7D2" stroke="#2B2412" stroke-width="1.5"/><g transform="translate(-11 -12) scale(0.92)" fill="none" stroke="#2B2412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + g + '"' + (n === 3 || n === 6 || n === 7 ? ' fill="#2B2412"' : '') + '/></g><circle cx="11.6" cy="11" r="6.2" fill="#2B2412" stroke="#EDE7D2" stroke-width="1"/><text x="11.6" y="14" text-anchor="middle" font-size="9" font-weight="800" font-family="Inter,Arial,sans-serif" fill="#EDE7D2">' + n + '</text></g>'; }).join('') + '</g>';
   }
-  var TRL9 = /*@TRL*/null || {};   /* trail dashes as vectors (tools/places_r1/make_trails.py) */
+  var TRL9 = /*@TRL*/null || {};   /* trail dashes as vectors; Dec 10 (Zale): read from the original 2026 map PDF (tools/places_r1/make_trails_pdf_ops.py + make_trails_pdf.py), not traced from the picture */
   var STGO9 = /*@STGO*/null || {};   /* Dec 6 18:21 (Zale): every stage structure gets a cream outline so the stage itself stands out (traced from the map art: tools/places_r1/stage_outlines.json) */
   var DUP9 = /*@DUPES*/null || {};   /* Dec 6 18:37 (Zale): never two photos of the same moment in one reel (make_dupes.py) */
   function pReel(k, h, XE, from) {
