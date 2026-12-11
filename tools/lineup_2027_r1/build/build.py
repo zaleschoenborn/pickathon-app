@@ -2432,6 +2432,8 @@ if STREAM_HOME:
         if not w: return ''
         for s_ in _wsh:
             if s_['si'] and not _SESS.search(s_['t']) and (_w2(s_['t']) & w): return s_['si']
+        for s_ in _wsh:   # a place that is also a session's home (the Edge, the Pumphouse) wears that session's icon
+            if s_['si'] and (_w2(s_['t']) & w): return s_['si']
         return ''
     def _place_name(place):
         w = _w2(place)
@@ -2456,6 +2458,12 @@ if STREAM_HOME:
             sh = _wsh[e_[3]]['t'] if 0 <= e_[3] < len(_wsh) else ''
             sh = '' if sh == '_' else sh
             if sh and _SESS.search(sh):
+                # a session filmed at a place they also had a scheduled set (the Slab, the Edge) rides on that set's tile
+                hs = next((x for x in sets if x['p'] and (_w2(x['p']) & _w2(sh))), None)
+                if hs:
+                    hs['v'].append(e_)
+                    if not hs['ic']: hs['ic'] = _wsh[e_[3]]['si']
+                    continue
                 g = next((x for x in extra if x['n'] == sh), None)
                 if not g: g = {'n': sh, 'p': sh, 'when': '', 'ic': _wsh[e_[3]]['si'], 'v': [], 'fs': [], 'sess': True}; extra.append(g)
                 g['v'].append(e_); continue
@@ -2493,17 +2501,20 @@ if STREAM_HOME:
             if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%'))
             c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%') for e_ in g['v'] if e_[5]]
             c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
-            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if os.path.exists(_src(f_[0]))]
-            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_any if os.path.exists(_src(f_[0]))]
-            if hero_pic: c_.append(hero_pic)
+            # Dec 10 (Zale: the Edge tile showed a Woods photo): a photo tagged to another stage never stands in for this one; only untagged ones may
+            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
+            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_any if not f_[2] and os.path.exists(_src(f_[0]))]
             for u_, po in c_:
                 if u_ and u_ not in used: used.add(u_); return u_, po
             return None, None
         out = ''
+        pics = {}
+        for g in sorted(allg, key=lambda g: 0 if (g['v'] or any(f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) for f_ in fr_y)) else 1):
+            pics[id(g)] = pic(g)   # tiles with their own photo or video pick first, so a borrowed photo never takes another set's own
         for g in allg:
             nv = len(g['v']) + len(g['fs'])
             first = (g['v'][0][0] if g['v'] else (g['fs'][0][0] if g['fs'] else ''))
-            u_, po = pic(g)
+            u_, po = pics[id(g)]
             ic = ('<i class="ap2-ser" style="--m:url(%s)"></i>' % g['ic']) if g['ic'] else '<i class="ap2-ser none"></i>'
             sub = g['when'] or (E(g['v'][0][1]) if g.get('sess') and g['v'] and g['v'][0][1] else '')
             em = '<em>%s%s</em>' % (sub, ('<span class="ap2-vc">%s%d video%s</span>' % (' &middot; ' if sub else '', nv, '' if nv == 1 else 's')) if nv else '')
