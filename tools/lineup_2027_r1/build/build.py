@@ -2400,46 +2400,237 @@ if STREAM_HOME:
         if not im: return ''
         if im[:2] == 'y:': return 'https://i.ytimg.com/vi/' + im[2:] + ('.jpg' if '/' in im[2:] else '/maxres2.jpg')
         return im if '/' in im else 'tools/lineup_2027_r1/img/' + im
+    _MON_ = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    _TIER_ = ['Clubs', 'Halls', 'Theaters', 'Amphitheaters', 'Arenas']
+    _TIW_ = [2.5, 4.5, 7, 10, 14]
+    def _km_(k):
+        m_ = _re.match(r'^(\d{4})(?:-(\d{2}))?', k or '')
+        return (int(m_.group(1)) * 12 + (int(m_.group(2)) - 1 if m_.group(2) else 6)) if m_ else 0
+    def _dfmt_(dt):
+        m_ = _re.match(r'^(\d{4})(?:-(\d{2}))?', dt or '')
+        return ((_MON_[int(m_.group(2)) - 1] + ' ') if m_ and m_.group(2) else '') + (m_.group(1) if m_ else '')
+    _AWARD_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.2 6.6 19.3l1.2-6L3.3 9.1l6.1-.7z" fill="currentColor"/></svg>'
+
+    _AP2_STORY, _AP2_ORD, _AP2_FSV = {}, {}, {}
+    _GEN2 = {'stage', 'barn', 'the', 'session', 'sessions', 'pickathon', 'at', 'on', 'of'}
+    def _w2(s): return {w for w in _re.findall(r'[a-z]+', (s or '').lower()) if w not in _GEN2}
+    _SESS = _re.compile(r'Session|KEXP|Series|Live and Breathing|Curation|Seriously|My Pickathon|Imagine', _re.I)
+    def _ap2_story(old):
+        """the artist's story as Copy Review wrote it, split where it reaches Pickathon (the old one-year page's rail): paragraphs before and after"""
+        i_ = old.find('<div class="tl-rail">')
+        if i_ < 0: return None
+        j_ = old.find('<aside', i_); j_ = j_ if j_ > 0 else old.find('</section>', i_)
+        seg = old[i_:j_]; k_ = seg.find('<div class="tl-pk"')
+        my = _re.search(r'<p class="tl-y">Pickathon (\d{4})</p>', seg)
+        bp = lambda t_: [p_ for p_ in _re.findall(r'<p class="body"[^>]*>(.*?)</p>', t_, _re.S) if p_.strip()]
+        return {'y': my.group(1) if my else '', 'pre': bp(seg[:k_]) if k_ >= 0 else [], 'post': bp(seg[k_:]) if k_ >= 0 else bp(seg)}
+    _PAL = {'mountain view': 'Mt Hood Stage', 'fir meadows': 'Mt Hood Stage', 'mountain stage': 'Mt Hood Stage', 'mt. view': 'Mt Hood Stage', 'mt view': 'Mt Hood Stage', 'mt hood stage': 'Mountain View Fir Meadows',
+            'cabaret': 'Starlight Stage', 'workshop barn': 'Lucky Barn', 'lucky barn': 'Workshop Barn', 'treeline': 'Treeline Stage'}
+    def _place_icon(place):
+        place = place + ' ' + _PAL.get(place.lower(), '')
+        w = _w2(place)
+        if not w: return ''
+        for s_ in _wsh:
+            if s_['si'] and not _SESS.search(s_['t']) and (_w2(s_['t']) & w): return s_['si']
+        return ''
+    def _place_name(place):
+        w = _w2(place)
+        for s_ in _wsh:
+            if not _SESS.search(s_['t']) and w and _w2(s_['t']) == w: return s_['t']
+        return place
+    def _ap2_sets(name, slug, y_, yev, yfs, hero_pic):
+        """Dec 10 (Zale): one tile per set or session, never per video. The tile is where and when they played: the stage icon right above the
+        stage name and the day and time. A set with video plays from its first song; its songs play first and a full set rides inside the tile
+        of the set it was (last real stage set of that year), played at the back of that year's queue."""
+        st = _STORIES.get((_slug(name), y_))
+        if not st and (_salt(_slug(name)), y_) in _STORIES_ALT: st = _STORIES_ALT[(_salt(_slug(name)), y_)][1]
+        sets = []
+        for s0 in [x.strip() for x in ((st or {}).get('sets') or '').split('·') if x.strip()]:
+            m = _re.match(r'^(\w{3})\w*\s+\w{3}\s+\d+,\s*([^,]+?)(?:,\s*(.+))?$', s0)
+            if not m: continue
+            dd, tm, pl = m.groups(); pl = (pl or '').strip()
+            late = bool(_re.match(r'late night', tm)); tm = _re.sub(r'late night \((.+)\)', r'\1', tm).strip()
+            sets.append({'n': _place_name(pl), 'p': pl, 'when': '%s %s%s' % (dd, tm, ', late' if late else ''), 'ic': _place_icon(pl), 'v': [], 'fs': []})
+        extra = []
+        for e_ in yev:
+            sh = _wsh[e_[3]]['t'] if 0 <= e_[3] < len(_wsh) else ''
+            sh = '' if sh == '_' else sh
+            if sh and _SESS.search(sh):
+                g = next((x for x in extra if x['n'] == sh), None)
+                if not g: g = {'n': sh, 'p': sh, 'when': '', 'ic': _wsh[e_[3]]['si'], 'v': [], 'fs': [], 'sess': True}; extra.append(g)
+                g['v'].append(e_); continue
+            w = _w2(sh) | _w2(e_[7]) | _w2(_PAL.get((sh or '').lower(), ''))   # the show's name and that year's own name for the place (Workshop Barn = Lucky Barn 2013)
+            g = next((x for x in sets if w and ((_w2(x['p']) | _w2(_PAL.get(x['p'].lower(), ''))) & w)), None)
+            if g and not g['ic'] and sh: g['ic'] = _wsh[e_[3]]['si']
+            if not g:
+                nm_ = sh or e_[7] or ('Pickathon %s' % y_)
+                g = next((x for x in extra if x['n'] == nm_), None)
+                if not g: g = {'n': nm_, 'p': nm_, 'when': '', 'ic': _wsh[e_[3]]['si'] if sh else _place_icon(nm_), 'v': [], 'fs': []}; extra.append(g)
+            g['v'].append(e_)
+        # a scheduled set with no stage in the schedule takes the stage of the videos that match no set (Tyler 2019 Fri: Mt Hood per Creeker)
+        for x in [x for x in sets if not x['p']]:
+            g = next((g for g in extra if not g.get('sess')), None)
+            if g: x.update({'n': g['n'], 'p': g['p'], 'ic': g['ic']}); x['v'] += g['v']; extra.remove(g)
+        for x in sets:
+            if not x['p']: x['n'] = 'Pickathon %s' % y_
+        allg = sets + [x for x in extra if not x.get('sess')] + [x for x in extra if x.get('sess')]
+        if yfs:
+            real = [x for x in sets if x['p']] or [x for x in allg if not x.get('sess')]
+            host = real[-1] if real else (allg[-1] if allg else None)
+            if host is None:
+                host = {'n': 'Pickathon %s' % y_, 'p': '', 'when': 'Full set', 'ic': '', 'v': [], 'fs': []}; allg.append(host)
+            host['fs'] = list(yfs)
+            for f_ in yfs: _AP2_FSV[f_[0]] = [host['n'], host['ic']]
+        # the year's play order: sets in order, sessions after, full sets last
+        _AP2_ORD['%s|%s' % (slug, y_)] = [e_[0] for g in allg for e_ in g['v']] + [f_[0] for g in allg for f_ in g['fs']]
+        # photos: that set's own photo, a frame of its own video, another photo of them that summer, another summer, their portrait, else a type tile
+        used = set()
+        fr_y = list(_RFRAMES.get((_slug(name), y_)) or [])
+        fr_any = [f_ for (k_, yy), v_ in _RFRAMES.items() if k_ == _slug(name) and yy != y_ for f_ in v_]
+        def pic(g):
+            c_ = []
+            sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
+            if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%'))
+            c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%') for e_ in g['v'] if e_[5]]
+            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) and os.path.exists(_src(f_[0]))]
+            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_y if os.path.exists(_src(f_[0]))]
+            c_ += [(img(f_[0], 520), f_[1]) for f_ in fr_any if os.path.exists(_src(f_[0]))]
+            if hero_pic: c_.append(hero_pic)
+            for u_, po in c_:
+                if u_ and u_ not in used: used.add(u_); return u_, po
+            return None, None
+        out = ''
+        for g in allg:
+            nv = len(g['v']) + len(g['fs'])
+            first = (g['v'][0][0] if g['v'] else (g['fs'][0][0] if g['fs'] else ''))
+            u_, po = pic(g)
+            ic = ('<i class="ap2-ser" style="--m:url(%s)"></i>' % g['ic']) if g['ic'] else '<i class="ap2-ser none"></i>'
+            sub = g['when'] or (E(g['v'][0][1]) if g.get('sess') and g['v'] and g['v'][0][1] else '')
+            em = '<em>%s%s</em>' % (sub, ('<span class="ap2-vc">%s%d video%s</span>' % (' &middot; ' if sub else '', nv, '' if nv == 1 else 's')) if nv else '')
+            tx = '<span class="ap2-tx">%s<b>%s</b>%s</span>' % (ic, E(g['n']), em)
+            th = ('<span class="ap2-th"><img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')"></span>' % (u_, po)) if u_ else ''
+            cls = 'ap2-t' + (' hv' if nv else '') + ('' if u_ else ' ty')
+            if nv:
+                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
+                    cls, slug, y_, E(first), E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
+            else:
+                out += '<div class="%s">%s%s</div>' % (cls, th, tx)
+        return out
+    def _ap2_tl(name, slug, yrs, ycards):
+        """Dec 10 (Zale: liner notes on one line): gray before the first Pickathon, green after; thicker at each room step (diamonds at clubs, halls, theaters,
+        amphitheaters, arenas); each summer a card on the line; one award mark; every other moment a plain dated line. No class words."""
+        key = _nk(name); P = list(_ATL.get(key) or _ATL.get(slug) or []); L = _ALN.get(key) or _ALN.get(slug) or []
+        vk = [y_ + '-08' for y_ in yrs]; first = _km_(vk[0])
+        seg = {}
+        for p_ in P:
+            i_ = 0
+            while i_ < len(vk) and p_[1] >= vk[i_]: i_ += 1
+            seg.setdefault(i_, []).append(p_)
+        keep = []
+        for i_, ps_ in seg.items():
+            cap = 3 if (i_ == 0 or i_ == len(vk)) else 2
+            ps2 = sorted(enumerate(ps_), key=lambda t_: ((t_[1][3] or 3), t_[0]))[:cap]
+            keep += [t_[1] for t_ in ps2]
+        won = [p_ for p_ in P if p_[4] == 'award_won']
+        aw = min(won, key=lambda p_: (p_[3] or 3, p_[1])) if won else None
+        if aw is not None and aw not in keep: keep.append(aw)
+        ev = [(_km_(y_ + '-08'), 0, ('v', y_)) for y_ in yrs]
+        ev += [(_km_(p_[1]), 3, ('m', p_)) for p_ in keep]
+        pt = -1
+        for w_ in L:
+            t_ = -1 if w_[3] is None else w_[3]
+            if t_ > pt and t_ >= 0: ev.append((_km_(w_[0]), 2, ('d', t_)))
+            if t_ > pt: pt = t_
+        ev.sort(key=lambda e_: (e_[0], e_[1]))
+        def tier_at(t):
+            s_ = None
+            for w_ in L:
+                if _km_(w_[0]) <= t: s_ = w_
+                else: break
+            return _TIW_[s_[3]] if s_ and s_[3] is not None and s_[3] >= 0 else 2
+        S = _AP2_STORY.get(slug) or {}
+        my = S.get('y') if S.get('y') in yrs else yrs[0]
+        bodyli = lambda p_, k_: '<li class="ap2-b" style="--w:%s;--lc:%s"><p>%s</p></li>' % (tier_at(k_), '#6b655e' if k_ < first else '#4f8a4a', p_)
+        out = ''.join(bodyli(p_, first - 1) for p_ in (S.get('pre') or []))
+        for k_, _o, (kd, v_) in ev:
+            lc = '#6b655e' if k_ < first else '#4f8a4a'
+            st = '--w:%s;--lc:%s' % (tier_at(k_), lc)
+            if kd == 'v' and v_ == my:
+                out += ycards[v_].replace('<li class="ap2-s" style="', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1)
+                out += ''.join(bodyli(p_, k_ + 1) for p_ in (S.get('post') or []))
+                continue
+            if kd == 'v': out += ycards[v_].replace('<li class="ap2-s" ', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1).replace(';--yp', ';--yp', 1) if False else ycards[v_].replace('<li class="ap2-s" style="', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1)
+            elif kd == 'd': out += '<li class="ap2-d" style="%s"><i class="ap2-dm" aria-hidden="true"></i><span>%s</span></li>' % (st, _TIER_[v_])
+            else:
+                isaw = aw is not None and v_ is aw
+                out += '<li class="ap2-m%s" style="%s">%s<span class="ap2-md">%s</span><p>%s</p></li>' % (' aw' if isaw else '', st, ('<i class="ap2-awi">%s</i>' % _AWARD_SVG) if isaw else '', E(_dfmt_(v_[0])), E(v_[2]))
+        return out
+    def _ap2_hero(old, slug, name, yrs, n_vid):
+        mo = _re.match(r'<main[^>]*>', old).group(0)
+        pic = _re.search(r'<section class="hero hact[^"]*"[^>]*><img src="([^"]+)" alt="" style="([^"]*)">', old)
+        star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
+        sub = _re.search(r'<p class="hero-sub">(.*?)</p>', old, _re.S)
+        h = mo + '<section class="ap2-hero">'
+        if pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
+        h += '<div class="ap2-hfade"></div>' + (star.group(0) if star else '')
+        h += '<div class="ap2-htx"><h1>%s</h1><p class="ap2-meta">%d Pickathon%s &middot; %s%s%s</p>' % (
+            E(name), len(yrs), '' if len(yrs) == 1 else 's', yrs[0], ('&ndash;' + yrs[-1]) if len(yrs) > 1 else '', (' &middot; %d video%s' % (n_vid, '' if n_vid == 1 else 's')) if n_vid else '')
+        if sub: h += '<p class="ap2-sub">%s</p>' % sub.group(1)
+        h += '<div class="ap2-acts">'
+        if n_vid:
+            h += ('<button class="ap2-play" type="button" data-aplay="%s" aria-label="Play all %d videos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+                  '<span>Play all %d</span></button>') % (slug, n_vid, n_vid)
+        else:
+            _sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old)
+            if _sp: h += '<a class="ap2-play" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Listen</span></a>' % (_sp.group(1), _sp.group(2))
+        h += '<button class="ap2-share" type="button" data-ashare="%s" aria-label="Share %s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7.5h14V12"/></svg></button>' % (E(name), E(name))
+        h += '<span class="ap2-yis">'
+        for y_ in yrs:
+            ic = 'ext/icons/y%s-icon.png' % y_[2:]
+            if os.path.exists(ROOT + ic): h += '<button type="button" class="ap2-yj" data-ayj="%s" aria-label="Pickathon %s"><img src="%s" alt=""></button>' % (y_, y_, img(ic, 120, fmt='PNG'))
+        h += '</span></div></div></section>'
+        return h
     def _ap2_body(slug, old):
         ev = [e_ for e_ in _we if e_[4] >= 0 and _war[e_[4]][1] == slug]
         fs = [f_ for f_ in _wf if f_[1] >= 0 and _war[f_[1]][1] == slug]
-        if not ev and not fs: return None
-        name = _NAMES.get(slug) or _war[ev[0][4] if ev else fs[0][1]][0]
+        name = _NAMES.get(slug) or (_war[ev[0][4] if ev else fs[0][1]][0] if (ev or fs) else '')
+        if not name or not (ev or fs or _KIN.get(name)): return None
         yrs = sorted({str(e_[2]) for e_ in ev} | {str(f_[2]) for f_ in fs} | {str(y_) for y_, _ in _KIN.get(name, [])})
         yrs = [y_ for y_ in yrs if y_.isdigit()]
         n_vid = len(ev) + len(fs)
-        h2 = '<section class="ap2"><div class="ap2-top"><p class="ap2-meta">%d Pickathon%s &middot; %s%s &middot; %d video%s</p>' % (
-            len(yrs), '' if len(yrs) == 1 else 's', yrs[0], ('&ndash;' + yrs[-1]) if len(yrs) > 1 else '', n_vid, '' if n_vid == 1 else 's')
-        ln = next((a_[2] for a_ in _SD['ar'] if a_[1] == slug and a_[2]), '')
-        h2 += ('<button class="ap2-play" type="button" data-aplay="%s" aria-label="Play all %d videos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
-               '<span>Play all %d</span></button></div>') % (slug, n_vid, n_vid)
-        h2 += '<ol class="ap2-line-l">'
+        h2 = _ap2_hero(old, slug, name, yrs, n_vid)
+        _hp = _re.search(r'<section class="hero hact[^"]*"[^>]*><img src="([^"]+)" alt="" style="([^"]*)">', old)
+        hero_pic = (_hp.group(1), _hp.group(2)) if _hp else None
+        _AP2_STORY[slug] = _ap2_story(old)
+        ycards = {}
         for y_ in yrs:
             Pb = d['yearBrand'].get(y_, P24)
             ic = 'ext/icons/y%s-icon.png' % y_[2:]
             icn = ('<img class="ap2-ic" src="%s" alt="">' % img(ic, 120, fmt='PNG')) if os.path.exists(ROOT + ic) else ''
-            cov = _wcov.get(y_, '')
-            cvh = ('<span class="ap2-cv" style="background-image:url(%s)"></span>' % cov) if cov else ''
-            yt = _wyt.get('%s|%s' % (slug, y_), '')
+            _hf = 'ext/horizons/y%s-horizon.png' % y_[2:]
+            cvh = '<span class="ap2-cv"></span>' if os.path.exists(ROOT + _hf) else ''
+            _hzu = ("url(%s)" % img(_hf, 1600, fmt='PNG')) if cvh else 'none'
+            _dist = lambda a, b: sum((int(a[i:i+2], 16) - int(b[i:i+2], 16)) ** 2 for i in (1, 3, 5)) ** .5
+            # Dec 10 mockup card: the year's dark ink as the card, paper as the words, the strip is that year's horizon art on an accent line
+            _cn = [c_ for c_ in list(Pb.get('stripe', [])) + [Pb.get('warm'), Pb.get('light')] if c_ and len(c_) == 7 and _dist(c_, Pb['ink']) > 70]
+            _wm = max(_cn, key=lambda c_: _dist(c_, Pb['ink'])) if _cn else Pb['paper']
             go = ('<a class="ap2-yt" href="#" data-go="y%s">Pickathon %s <i aria-hidden="true">&rsaquo;</i></a>' % (y_, y_)) if y_ in YEARS and y_ != '2027' else '<span class="ap2-yt">Pickathon %s</span>' % y_
-            h2 += '<li class="ap2-s" style="--yp:%s;--yi:%s"><span class="ap2-dot"></span><div class="ap2-c">%s<div class="ap2-h">%s%s</div>' % (Pb['paper'], Pb['ink'], cvh, icn, go)
-            if yt: h2 += '<p class="ap2-yx">%s</p>' % E(yt)
-            tl = ''
-            for e_ in [e_ for e_ in ev if str(e_[2]) == y_]:
-                th = wiurl_py(e_[5]); sh = _wsh[e_[3]] if 0 <= e_[3] < len(_wsh) else {}
-                si = ('<img class="ap2-si" src="%s" alt="">' % sh['si']) if sh.get('si') else ''
-                tl += ('<button class="ap2-t" type="button" data-aplay="%s" data-ay="%s" data-u="%s"><span class="ap2-th">%s<i class="ap2-p"></i></span>%s<b>%s</b></button>' % (
-                    slug, y_, E(e_[0]), ('<img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')">' % (th, e_[6] or '50% 40%')) if th else '', si, E(e_[1] or name)))
-            for f_ in [f_ for f_ in fs if str(f_[2]) == y_]:
-                th = wiurl_py(f_[3])
-                tl += ('<button class="ap2-t full" type="button" data-aplay="%s" data-ay="%s" data-u="%s"><span class="ap2-th">%s<i class="ap2-p"></i></span><b>Full set</b></button>' % (
-                    slug, y_, E(f_[0]), ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (th, f_[4] or '50% 40%')) if th else ''))
-            if tl: h2 += '<div class="ap2-ts">%s</div>' % tl
-            h2 += '</div></li>'
-        h2 += '</ol></section>'
-        h2 += _follow(name, yrs[-1], slug)
+            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--tx:%s;--wm:%s;--hz:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], Pb['paper'], _wm, _hzu, icn, cvh, go)
+            yev = [e_ for e_ in ev if str(e_[2]) == y_]
+            yfs = [f_ for f_ in fs if str(f_[2]) == y_]
+            tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)
+            if tl: c_ += '<div class="ap2-ts">%s</div>' % tl
+            ycards[y_] = c_ + '</div></li>'
+        h2 += '<section class="ap2"><p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
+        _fl = _re.search(r'<div class="fol-l">.*?</div>', _follow(name, yrs[-1], slug), _re.S)
+        if _fl: h2 += '<aside class="fol ap2-fol"><p class="kick">Follow %s</p>%s</aside>' % (E(name), _fl.group(0))   # square icon links only, only those we have
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
-        if yl: h2 += yl.group(0)
+        if yl:
+            def _yl_card(m):
+                inner = _re.sub(r'<span class="cyr">\d{4}</span>', '', m.group(3))
+                inner = _re.sub(r'<span class="krow">.*?</span></span>', '<span class="cwhen">Pickathon %s</span>' % m.group(2), inner, count=1, flags=_re.S)
+                return m.group(1) + inner + m.group(4)
+            h2 += _re.sub(r'(<a class="card[^>]*data-ay="(\d{4})"[^>]*>)(.*?)(</a>)', _yl_card, yl.group(0), flags=_re.S)
         h2 += '<a class="ap2-next" href="#" data-go="y2027"><span>Pickathon 2027 &middot; Aug 5&ndash;8, 2027</span><b>See who&rsquo;s coming <i aria-hidden="true">&rsaquo;</i></b></a>'
         return h2
     _n2 = 0
@@ -2450,8 +2641,11 @@ if STREAM_HOME:
         _end = _old.rfind('</main>')
         _b2 = _ap2_body(_k2, _old) if _cut > 0 and _end > _cut else None
         if not _b2: continue
-        ARTISTS[_k2] = _old[:_cut] + _b2 + _old[_end:]; _n2 += 1
+        ARTISTS[_k2] = _b2 + _old[_end:]; _n2 += 1
     print('one-page-per-artist: %d pages rebuilt' % _n2)
+    _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV
+    json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
     os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
                  % (open(ROOT + 'stream.css').read() + _stream_tl_css(), open(ROOT + 'stream.js').read().replace('__STREAM__', _sj).replace('/*__ARCTL__*/', _stream_tl_js())))
