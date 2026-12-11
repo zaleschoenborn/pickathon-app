@@ -26,7 +26,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   line-height: 1.2 !important;
   letter-spacing: .14em !important;
   text-transform: uppercase !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
 }
 
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-btn {
@@ -35,7 +35,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   font-weight: 800 !important;
   font-size: 64px !important;
   line-height: .78 !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   font-variant-numeric: lining-nums !important;
 }
 
@@ -133,7 +133,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   font-weight: 400 !important;
   font-size: 26px !important;
   letter-spacing: .02em !important;
-  color: #D6B54A !important;
+  color: var(--ds-gold) !important;
   margin: 0 0 22px !important;
   text-transform: uppercase !important;
 }
@@ -189,7 +189,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 
 /* Zale Nov 22 00:14: the column title is a real title (Pickathon type), not a small label */
 
-/* Zale Nov 22 00:22 audit: one gold for text (#D6B54A, as the big numbers and captions), and the desktop text floor (16 px for buttons and links) */
+/* Zale Nov 22 00:22 audit: one gold for text (var(--ds-gold), as the big numbers and captions), and the desktop text floor (16 px for buttons and links) */
 
 /* Zale Nov 22 00:31: phone and tablet, no place label or icon row (the photo moves up; swipe moves between places); a gold link under the photo opens the map */
 

@@ -19,7 +19,7 @@ html.pk-brw.pk-hgt .pk-hgt-b {
   margin-left: 10px;
   border: 0;
   border-radius: 6px;
-  background: #D6B54A;
+  background: var(--ds-gold);
   color: #2B2628;
   font: 800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;
   letter-spacing: .08em;
