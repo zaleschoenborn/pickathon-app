@@ -2559,8 +2559,7 @@ if STREAM_HOME:
             c_ += [(img(f_[0], 520), f_[1], 'same summer, untagged') for f_ in fr_y if not f_[2] and os.path.exists(_src(f_[0]))]
             # Zale Dec 10: never a photo from another summer; a non-set photo of them from that same summer (a portrait) is fine
             # Zale Dec 10 (late): backup from the Video Ledger: a spare frame of another song, session or full set from the same summer (unused by its own tile)
-            c_ += [(wiurl_py(e_[5]), e_[6] or '50% 40%', 'spare frame, same summer video') for g2 in allg if g2 is not g for e_ in g2['v'] if e_[5]]
-            c_ += [(wiurl_py(f_[3]), f_[4] or '50% 40%', 'spare frame, same summer full set') for g2 in allg if g2 is not g for f_ in g2['fs'] if f_[3]]
+            # Dec 11 08:37 (Zale: portraits only): no frame from another set's video; a tile with no picture of its own set shows a portrait or non-set photo of them from that summer, else a type tile
             # Zale Dec 10 (late): other-set stage photos are not used; those tiles stay type tiles
             #             if pc and pc[1] != 'set': c_.append((img(pc[0], 520), '50% 35%', 'same summer, Photo Catalog pick (other set)'))
             # never blank (Zale Dec 10): their portrait from Lineup, then the page's own photo, then any photo of them
@@ -2582,7 +2581,11 @@ if STREAM_HOME:
             nv = len(g['v']) + len(g['fs'])
             first = (g['v'][0][0] if g['v'] else (g['fs'][0][0] if g['fs'] else ''))
             u_, po, sr = pics[id(g)]
-            _AP2_AUDIT.append([name, slug, y_, g['n'], g['when'], 'yes' if g in sets else 'no', len(g['v']), len(g['fs']), sr])
+            _oth = ''
+            if sr == 'type tile':   # Dec 11 (Zale asked how many holes other-stage photos would fill): count, never shown
+                _pc2 = _PCSET.get((_pcn(name), y_, _pcn(g['n']))) or (_PCSET.get((_pcn(name), y_, _pcn(g['p']))) if g['p'] else None)
+                _oth = 'catalog pick' if _pc2 else ('page photo' if any(f_[2] for f_ in fr_y) else '')
+            _AP2_AUDIT.append([name, slug, y_, g['n'], g['when'], 'yes' if g in sets else 'no', len(g['v']), len(g['fs']), sr, _oth])
             ic = ('<i class="ap2-ser" style="--m:url(%s)"></i>' % g['ic']) if g['ic'] else '<i class="ap2-ser none"></i>'
             sub = g['when'] or (E(g['v'][0][1]) if g.get('sess') and g['v'] and g['v'][0][1] else '')
             em = '<em>%s%s</em>' % (sub, ('<span class="ap2-vc">%s%d video%s</span>' % (' &middot; ' if sub else '', nv, '' if nv == 1 else 's')) if nv else '')
@@ -2783,7 +2786,7 @@ if STREAM_HOME:
     json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
     with open('/tmp/sbw/artist_set_tiles_audit.csv', 'w', newline='', encoding='utf-8') as _fa:
-        _w = csv.writer(_fa); _w.writerow(['act', 'slug', 'year', 'tile', 'when', 'in_schedule', 'videos', 'full_sets', 'photo_source']); _w.writerows(_AP2_AUDIT)
+        _w = csv.writer(_fa); _w.writerow(['act', 'slug', 'year', 'tile', 'when', 'in_schedule', 'videos', 'full_sets', 'photo_source', 'other_stage_photo_available']); _w.writerows(_AP2_AUDIT)
     print('set tiles audit: %d tiles' % len(_AP2_AUDIT))
     os.makedirs('/tmp/sbw', exist_ok=True); open('/tmp/sbw/stream_data.json', 'w').write(_sj)   # scratch copy for checks
     _arc_html = ('<main id="arc" class="screen" hidden><style>%s</style><script type="text/plain" data-lxrun>%s</script></main>'
