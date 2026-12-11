@@ -9,9 +9,9 @@
 #tk7 {
   --g: var(--ds-gold);
   --g2: var(--ds-gold);
-  --c: #F2EDE3;
-  --ink: #2B2628;
-  --bg: #2B2628;
+  --c: var(--ds-text);
+  --ink: var(--ds-text-on-gold);
+  --bg: var(--ds-text-on-gold);
   --soft: #7d7375;
   --line: var(--ds-line);
   --mut: #d6cfc4;
@@ -780,7 +780,7 @@
   display: flex;
   flex-direction: column;
   background: #353031;
-  color: #F2EDE3;
+  color: var(--ds-text);
   border-radius: 16px 16px 0 0;
   font-family: "Bricolage Grotesque",sans-serif;
   box-shadow: 0 -8px 30px rgba(0,0,0,.4);
@@ -994,7 +994,7 @@
 }
 
 .t7-sheet .t7-sec {
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
 }
 
 .t7-sheet .t7-chips {
@@ -1020,7 +1020,7 @@
 .t7-sheet .t7-chip.on {
   background: var(--ds-gold);
   border-color: var(--ds-gold);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
 }
 
 .t7-sheet .t7-st {
@@ -1033,7 +1033,7 @@
   width: 44px;
   height: 44px;
   border-radius: 4px;
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
   display: grid;
   place-items: center;
   font: 800 22px "Bricolage Grotesque";
@@ -1705,7 +1705,7 @@ html.t7-sh #tk7 .t7-exit {
   width: 46px;
   height: 28px;
   border-radius: 14px;
-  background: #5a5254;
+  background: var(--ds-line);
   position: relative;
   transition: background .15s;
 }
@@ -1728,7 +1728,7 @@ html.t7-sh #tk7 .t7-exit {
 
 #tk7 .t7-sw[aria-checked="true"] .k:after {
   transform: translateX(18px);
-  background: #2B2628;
+  background: var(--ds-bg);
 }
 
 #tk7 .t7-grp {
@@ -1782,7 +1782,7 @@ html.t7-sh #tk7 .t7-exit {
 #tk7 .t7-gdc.on {
   background: var(--g);
   border-color: var(--g);
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
 }
 
 #tk7 .t7-gres {
@@ -1945,13 +1945,13 @@ html.t7-sh #tk7 .t7-exit {
   border-left: 5px solid var(--ds-gold);
   border-radius: 6px;
   background: rgba(242,207,98,.10);
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7 .t7-alert b {
   display: block;
   font-size: 15px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7 .t7-alert p {
@@ -2004,7 +2004,7 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-fam b {
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7 .t7-dd+.t7-note,
@@ -2102,7 +2102,7 @@ html.t7-sh #tk7 .t7-exit {
 #tk7 .t7-acc.on>.t7-ah p,
 #tk7 .t7-acc.on>.t7-ah .pr,
 #tk7 .t7-acc.on>.t7-mlink {
-  color: #2B2628 !important;
+  color: var(--ds-text-on-gold) !important;
 }
 
 #tk7 .t7-acc>.t7-mlink {
@@ -2126,7 +2126,7 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-multi .t7-acc.on>.t7-ah h3 {
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 #tk7 .t7-multi .t7-acc.on>.t7-ah p {
@@ -2207,7 +2207,7 @@ html.t7-sh #tk7 .t7-exit {
 
 #tk7 :focus-visible,
 .t7-sheet :focus-visible {
-  outline: 2px solid #F2EDE3 !important;
+  outline: 2px solid var(--ds-text) !important;
   outline-offset: 2px !important;
   box-shadow: none;
 }
@@ -2226,10 +2226,10 @@ html.t7-sh #tk7 .t7-exit {
   align-items: start;
   margin: 14px 0;
   padding: 14px 16px;
-  background: #352F31 !important;
+  background: var(--ds-bg-raised) !important;
   border: 1.5px solid var(--ds-line) !important;
   border-radius: 6px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7 .t7-alert::before {
@@ -2245,14 +2245,14 @@ html.t7-sh #tk7 .t7-exit {
   display: block;
   font-size: 16px;
   font-weight: 700;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7 .t7-alert p {
   margin: 4px 0 0;
   font-size: 16px;
   line-height: 1.45;
-  color: #CFC7B8 !important;
+  color: var(--ds-text-2) !important;
 }
 
 @media (min-width:768px) {
@@ -2268,7 +2268,7 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-alert.err {
-  border-color: #E58A6E !important;
+  border-color: var(--ds-error) !important;
 }
 
 #tk7 .t7-alert.err::before {
@@ -2279,7 +2279,7 @@ html.t7-sh #tk7 .t7-exit {
 
 #tk7 .t7-cal.sold {
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 2px solid var(--ds-line) !important;
   opacity: 1 !important;
   cursor: default;
@@ -2290,7 +2290,7 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-cal .so {
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
@@ -2319,7 +2319,7 @@ html.t7-sh #tk7 .t7-exit {
   font: 700 14px "Bricolage Grotesque" !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 2px solid var(--ds-line) !important;
 }
 
@@ -2342,7 +2342,7 @@ html.t7-sh #tk7 .t7-exit {
     position: sticky !important;
     bottom: 0;
     z-index: 5;
-    background: linear-gradient(to bottom,rgba(43,38,40,0),#2B2628 18px) !important;
+    background: linear-gradient(to bottom,rgba(43,38,40,0),var(--ds-bg) 18px) !important;
     padding: 26px 0 16px !important;
     margin-top: 8px !important;
   }
@@ -2400,9 +2400,9 @@ html.t7-sh #tk7 .t7-exit {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
   background: transparent;
-  color: #2B2628;
+  color: var(--ds-text-on-gold);
   font: 800 14px "Bricolage Grotesque";
 }
 
@@ -2412,14 +2412,14 @@ html.t7-sh #tk7 .t7-exit {
 
 #tk7 .t7-multi .t7-pk:not(.on)::before {
   content: "+";
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-size: 18px;
   line-height: 1;
 }
 
 #tk7 .t7-acc.on .t7-pk {
-  background: #2B2628;
-  border-color: #2B2628;
+  background: var(--ds-bg);
+  border-color: var(--ds-bg);
   color: var(--ds-gold);
 }
 
@@ -2437,7 +2437,7 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-acc:not(.on):not(.sold):hover {
-  border-color: #F2EDE3;
+  border-color: var(--ds-text);
 }
 
 #tk7 .t7-gear {
@@ -2472,7 +2472,7 @@ html.t7-sh #tk7 .t7-exit {
     position: sticky;
     top: 88px;
     z-index: 6;
-    background: #2B2628;
+    background: var(--ds-bg);
     padding: 10px 0 8px;
     margin: -10px 0 0;
   }
@@ -2480,7 +2480,7 @@ html.t7-sh #tk7 .t7-exit {
     position: sticky;
     top: 64px;
     z-index: 6;
-    background: #2B2628;
+    background: var(--ds-bg);
     padding: 10px 0 8px;
   }
   #tk7 .t7-rail .eb {
@@ -2499,7 +2499,7 @@ html.t7-sh #tk7 .t7-exit {
     position: sticky;
     top: 0;
     z-index: 6;
-    background: #2B2628;
+    background: var(--ds-bg);
     padding: 6px 0;
   }
 }
@@ -2529,10 +2529,10 @@ html.t7-sh #tk7 .t7-exit {
 }
 
 #tk7 .t7-sw.t7-sw-q[aria-checked="true"] .k {
-  background: #CFC7B8;
+  background: var(--ds-text-2);
 }
 
 #tk7 .t7-sw.t7-sw-q[aria-checked="true"] .k:after {
   transform: translateX(14px);
-  background: #2B2628;
+  background: var(--ds-bg);
 }

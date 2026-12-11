@@ -138,8 +138,8 @@ html.tk7h-on #pkh2 .tk2-home {
 #tk7.t7-hm {
   --g: var(--ds-gold);
   --g2: var(--ds-gold);
-  --c: #F2EDE3;
-  --ink: #2B2628;
+  --c: var(--ds-text);
+  --ink: var(--ds-text-on-gold);
   --soft: #7d7375;
   --line: var(--ds-line);
   --mut: #d6cfc4;
@@ -585,7 +585,7 @@ html.tk7h-on #pkh2 .tk2-home {
   bottom: 0;
   margin: 0 !important;
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom,0px)) !important;
-  background: #2B2628 !important;
+  background: var(--ds-bg) !important;
   border-top: 1px solid var(--rule);
   z-index: 60;
   display: block;
@@ -667,11 +667,11 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tile2 {
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
   border-radius: 6px;
   background: transparent;
   min-height: 132px;
-  color: #F2EDE3;
+  color: var(--ds-text);
   align-items: center;
 }
 
@@ -712,8 +712,8 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-tile2.lk {
-  background: #F2EDE3;
-  color: #2B2628;
+  background: var(--ds-text);
+  color: var(--ds-text-on-gold);
 }
 
 #tk7#tk7#tk7 .t7-tile2.sold {
@@ -752,7 +752,7 @@ html.tk7h-on #pkh2 .tk2-home {
   margin: 10px auto 0;
   background: none;
   border: 0;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: 600 15px "Bricolage Grotesque";
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -780,7 +780,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 400 28px/1.05 "Pickathon 2014";
   text-transform: uppercase;
   margin: 4px 0 12px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7#tk7#tk7 .t7-tp p {
@@ -847,8 +847,8 @@ html.tk7h-on #pkh2 .tk2-home {
 /* bottom checkout bar, as the prototype: round back arrow, order box, gold Next */
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar {
-  background: #2B2628;
-  border-top: 1px solid #5a5254;
+  background: var(--ds-bg);
+  border-top: 1px solid var(--ds-line);
 }
 
 #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-bar .r {
@@ -868,7 +868,7 @@ html.tk7h-on #pkh2 .tk2-home {
   border-radius: 25px !important;
   border: 2px solid #777 !important;
   background: none !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font-size: 20px !important;
   display: grid !important;
   place-items: center;
@@ -900,7 +900,7 @@ html.tk7h-on #pkh2 .tk2-home {
   font: 800 14px "Bricolage Grotesque";
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -920,7 +920,7 @@ html.tk7h-on #pkh2 .tk2-home {
   min-height: 50px;
   border-radius: 25px !important;
   background: var(--ds-gold) !important;
-  color: #2B2628 !important;
+  color: var(--ds-text-on-gold) !important;
   border: 0 !important;
   font-weight: 800 !important;
   font-size: 17px !important;
@@ -983,7 +983,7 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 
 #tk7#tk7#tk7 .t7-sp.dn>button {
-  color: #F2EDE3;
+  color: var(--ds-text);
   cursor: pointer;
 }
 
@@ -1058,14 +1058,14 @@ html.tk7h-on #pkh2 .tk2-home {
   border-left: 3px solid var(--ds-gold);
   background: rgba(242,207,98,.08);
   font-size: 15px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #tk7#tk7#tk7 .t7-tl {
   position: sticky;
   top: var(--t7-pin,0px);
   z-index: 5;
-  background: #2B2628;
+  background: var(--ds-bg);
   padding: 10px 0 6px;
   margin-top: 0;
 }
@@ -1259,33 +1259,33 @@ html.tk7h-on #pkh2 .tk2-home {
 }
 #tk7#tk7#tk7 .t7-tile2.lk {
   background: transparent;
-  color: #f2ede3;
+  color: var(--ds-text);
   outline: 3px solid var(--ds-gold);
   outline-offset: 3px;
 }
 #tk7#tk7#tk7 .t7-tile2.lk .t7-tk,
 #tk7#tk7#tk7 .t7-tile2.lk .nm,
 #tk7#tk7#tk7 .t7-tile2.lk .ft {
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 #tk7#tk7#tk7 .t7-tile2.lk .t7-st button {
-  border-color: #f2ede3;
-  color: #f2ede3;
+  border-color: var(--ds-text);
+  color: var(--ds-text);
 }
 #tk7#tk7#tk7 .t7-tile2.on,
 #tk7#tk7#tk7 .t7-tile2.on.lk {
-  background: #f2ede3;
-  border-color: #f2ede3;
-  color: #2b2628;
+  background: var(--ds-text);
+  border-color: var(--ds-text);
+  color: var(--ds-text-on-gold);
 }
 #tk7#tk7#tk7 .t7-tile2.on .t7-tk,
 #tk7#tk7#tk7 .t7-tile2.on .nm,
 #tk7#tk7#tk7 .t7-tile2.on .ft {
-  color: #2b2628;
+  color: var(--ds-text-on-gold);
 }
 #tk7#tk7#tk7 .t7-tile2.on .t7-st button {
-  border-color: #2b2628;
-  color: #2b2628;
+  border-color: var(--ds-bg);
+  color: var(--ds-text-on-gold);
 }
 #tk7 .t7-gold .t7-pass {
   margin: 10px 0 0;
@@ -1754,15 +1754,15 @@ html.tk7h-on #pkh2 .tk2-home {
   cursor: pointer;
 }
 #tk7#tk7#tk7 .t7-tile2 .t7-vsw button.on {
-  background: #2b2628;
-  color: #f2ede3;
+  background: var(--ds-bg);
+  color: var(--ds-text);
 }
 #tk7#tk7#tk7 .t7-tile2:not(.on):not(.lk) .t7-vsw {
   border-color: rgba(242, 237, 227, 0.4);
 }
 #tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .t7-vsw button.on {
-  background: #f2ede3;
-  color: #2b2628;
+  background: var(--ds-text);
+  color: var(--ds-text-on-gold);
 }
 #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button {
   width: auto !important;
@@ -1773,21 +1773,21 @@ html.tk7h-on #pkh2 .tk2-home {
   border: 0 !important;
   border-radius: 999px !important;
   background: transparent !important;
-  color: #2b2628 !important;
+  color: var(--ds-text-on-gold) !important;
   font-family: inherit !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 #tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw button.on {
-  background: #2b2628 !important;
-  color: #f2ede3 !important;
+  background: var(--ds-bg) !important;
+  color: var(--ds-text) !important;
 }
 #tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw button {
-  color: #f2ede3 !important;
+  color: var(--ds-text) !important;
 }
 #tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw button.on {
-  background: #f2ede3 !important;
-  color: #2b2628 !important;
+  background: var(--ds-text) !important;
+  color: var(--ds-text-on-gold) !important;
 }
 @media (max-width: 600px) {
   #tk7#tk7#tk7#tk7 .t7-tile2 .t7-vsw {
@@ -1821,7 +1821,7 @@ html.tk7h-on #pkh2 .tk2-home {
     margin: 12px 0 0;
     padding: 6px;
     border-radius: 12px;
-    background: #f2ede3;
+    background: var(--ds-text);
   }
   #tk7 .t7-vbar::before {
     content: '';
@@ -1831,7 +1831,7 @@ html.tk7h-on #pkh2 .tk2-home {
     margin-left: -10px;
     border: 10px solid transparent;
     border-top: 0;
-    border-bottom-color: #f2ede3;
+    border-bottom-color: var(--ds-text);
   }
   #tk7 .t7-vbar .t7-vsw {
     display: flex;
@@ -1843,15 +1843,15 @@ html.tk7h-on #pkh2 .tk2-home {
     border: 0;
     border-radius: 8px;
     background: transparent;
-    color: #2b2628;
+    color: var(--ds-text-on-gold);
     font-family: inherit;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
   }
   #tk7#tk7#tk7 .t7-vbar .t7-vsw button.on {
-    background: #2b2628;
-    color: #f2ede3;
+    background: var(--ds-bg);
+    color: var(--ds-text);
   }
 }
 #tk7#tk7#tk7 .t7-vbar .t7-vsw button {
@@ -1902,12 +1902,12 @@ html.tk7h-on #pkh2 .tk2-home {
   font-weight: 400;
   font-size: var(--ds-fs-h1);
   line-height: 1.02;
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 .t7-sheet .t7-pv .lead2 {
   margin: 16px 0 0;
   font: 500 17px/1.5 'Bricolage Grotesque';
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 .t7-sheet .pv-facts {
   list-style: none;
@@ -1950,13 +1950,13 @@ html.tk7h-on #pkh2 .tk2-home {
   width: 100%;
   min-height: 50px;
   border-radius: 999px !important;
-  border: 2px solid #f2ede3 !important;
-  color: #f2ede3;
+  border: 2px solid var(--ds-text) !important;
+  color: var(--ds-text);
   font: 800 16px 'Bricolage Grotesque' !important;
 }
 .t7-sheet .x0 {
   background: rgba(21, 17, 15, 0.6) !important;
-  border-color: #f2ede3 !important;
+  border-color: var(--ds-text) !important;
   top: 18px;
 }
 /* order popup: same type, slimmer counters */
@@ -2039,7 +2039,7 @@ html.tk7h-on #pkh2 .tk2-home {
 .t7-sheet .pv-you p {
   margin: 4px 0 0;
   font: 600 15px/1.4 'Bricolage Grotesque';
-  color: #f2ede3;
+  color: var(--ds-text);
 }
 #tk7 .t7-sp.off {
   opacity: 0.4;
