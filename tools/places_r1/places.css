@@ -2651,3 +2651,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 
 /* Dec 10 (Zale): a listing whose Lineup picture is a logo shows it whole on cream, like the lineup tiles */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl-top .pkpl-pg2 .pkpl-sqp img.pkpl-sqlg{inset:0 0 auto 0;height:66%;object-fit:contain;background:#F3EDE0;padding:10%;box-sizing:border-box}
+
+/* Dec 10 (Zale): Music guide place tiles carry the reel card's play button in the middle (the sitewide video marker) */
+html body #root #pkpl .pkpl-k4>.pkpl-rplay{position:absolute!important;left:50%!important;right:auto!important;top:42%!important;bottom:auto!important;transform:translate(-50%,-50%);width:64px;height:64px;padding:0!important;z-index:3;cursor:pointer;display:block!important}
+html body #root #pkpl .pkpl-k4 .pkpl-rplay .pkpl-pr0{position:absolute;inset:4px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.55);display:flex;align-items:center;justify-content:center}
+html body #root #pkpl .pkpl-k4 .pkpl-rplay .pkpl-pr0 i{display:block;width:0;height:0;margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}

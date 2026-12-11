@@ -55,7 +55,7 @@ def _stages():
     return st
 _ST = _stages()
 _PL = {'woods': ['Woods'], 'paddock': ['Paddock'], 'cherryhill': ['Cherry Hill'], 'galaxy': ['Galaxy Barn', 'Galaxy'], 'lucky': ['Lucky Barn'], 'grove': ['Grove'], 'windmill': ['Windmill'], 'coyote': ['Coyote', 'Coyote Stage'], 'farmhouse': ['Farmhouse']}
-_C = json.load(open(os.path.join(D, 'cards.json'), encoding='utf-8')); _drop = []
+_C = json.load(open(os.path.join(D, 'cards.json'), encoding='utf-8')); _drop = []; _unk = []
 for _e, _by in _C.items():
     if not isinstance(_by, dict): continue
     for _k, _L in list(_by.items()):
@@ -65,14 +65,16 @@ for _e, _by in _C.items():
             i = c.get('i') or ''
             if _e != 'Music' and not _re.match(r'^i/(y\d\d[a-z]?-|r3-yr)', i): return True   # every Music act card, and any band photo elsewhere
             s = _ST.get(i) or ({c['ps']} if c.get('ps') else None)   # Dec 10: a card may carry its photo's place from the Photo Catalog (ps), checked same set
-            if not s or not (s & set(_PL.get(_k, []))): return False
+            if not s: _unk.append('%s/%s %s' % (_e, _k, i)); return True   # Dec 10 (Zale: don't secretly hide anything): a photo with no place on record stays, and is listed below
+            if not (s & set(_PL.get(_k, []))): return False
             if _k == 'paddock' and int(c.get('y') or 0) < 2022: return False
             return True
         _keep = [c for c in _L if _ok(c)]
         _drop += ['%s/%s %s (%s)' % (_e, _k, c.get('i'), '/'.join(sorted(_ST.get(c.get('i'), ['no stage'])))) for c in _L if isinstance(c, dict) and c not in _keep]
         _by[_k] = _keep
 CARDS = json.dumps(_C, ensure_ascii=False, separators=(',', ':'))
-if _drop: print('place cards dropped (photo not taken at that place):', len(_drop)); [print('  ' + x) for x in _drop]
+if _drop: print('PLACE CARDS DROPPED (photo record says another place):', len(_drop)); [print('  ' + x) for x in _drop]
+if _unk: print('PLACE CARDS KEPT WITH NO PHOTO PLACE ON RECORD (ask Photo Catalog):', len(_unk)); [print('  ' + x) for x in _unk]
 # Dec 6 11:23 (Zale): a guide card with no real photo of that guide at that place shows the bio photo of what's scheduled there (2026 sets in data.json, first one with a photo)
 _BW = {'Food': ('food', ['lucky']), 'Wellness': ('wellness', ['windmill', 'coyote'])}
 _ST = {'lucky': ['lucky-barn', 'lucky'], 'windmill': ['windmill'], 'coyote': ['coyote', 'coyote-stage', 'coyote-cove']}
