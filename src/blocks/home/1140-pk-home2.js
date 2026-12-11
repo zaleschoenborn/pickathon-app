@@ -3238,7 +3238,7 @@ window.pkClimbRank = function (C, dd) {
     ],
     [
       'Food',
-      '@i/pk-curation-09.jpg|55% 50%',
+      '@i/xp4-food-curation.jpg|50% 45%' /* PHO-0039569, Zale 5; he liked it over the seated Curation shot (Dec 10 17:12) */,
       'Food',
       'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.',
     ],
