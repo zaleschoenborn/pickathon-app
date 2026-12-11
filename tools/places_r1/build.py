@@ -64,7 +64,7 @@ for _e, _by in _C.items():
             if not isinstance(c, dict): return True
             i = c.get('i') or ''
             if _e != 'Music' and not _re.match(r'^i/(y\d\d[a-z]?-|r3-yr)', i): return True   # every Music act card, and any band photo elsewhere
-            s = _ST.get(i)
+            s = _ST.get(i) or ({c['ps']} if c.get('ps') else None)   # Dec 10: a card may carry its photo's place from the Photo Catalog (ps), checked same set
             if not s or not (s & set(_PL.get(_k, []))): return False
             if _k == 'paddock' and int(c.get('y') or 0) < 2022: return False
             return True
