@@ -2461,7 +2461,7 @@ if STREAM_HOME:
             h_, mi = int(m_.group(1)), m_.group(2)
             if h_ == 0 and mi == '00': return 'midnight'
             if h_ == 12 and mi == '00': return 'noon'
-            return '%d%s %s' % (h_ % 12 or 12, '' if mi == '00' else ':' + mi, 'am' if h_ < 12 else 'pm')
+            return '%d%s %s%s' % (h_ % 12 or 12, '' if mi == '00' else ':' + mi, 'am' if h_ < 12 else 'pm', ', late' if h_ < 6 else '')   # after midnight belongs to the night before
         _nmk = _re.sub(r'^the ', '', name.lower()).strip()
         _rows = [r_ for r_ in _SCHED.get(y_, []) if r_.get('Act / event') and (
             r_['Act / event'].strip().lower() in (name.lower(), _nmk) or _re.search(r'(?<![a-z])' + _re.escape(_nmk) + r'(?![a-z])', r_['Act / event'].lower()))]
