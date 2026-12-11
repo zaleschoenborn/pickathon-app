@@ -50,6 +50,7 @@
     guard = 0,
     ready = 0,
     soundOn = false,
+    sndK = {} /* Dec 11 (Zale: tap for sound on every new playlist): on iPhone, sound is remembered per engine (YouTube, Vimeo), which now stays alive for the whole visit */,
     IOS =
       /iP(hone|ad|od)/.test(navigator.userAgent) ||
       (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -100,6 +101,8 @@
       '.pk-vo-capov u.pk-vo-lk{display:flex!important;align-items:center;gap:14px!important;margin:0 0 8px}.pk-vo-capov u.pk-vo-lk:before{display:none!important}.pk-vo-capov u.pk-vo-lk img{width:56px;height:44px;object-fit:contain;flex:none}.pk-vo-capov u.pk-vo-lk span:not(#pkz#pkz){font:400 clamp(20px,2.2vw,30px)/1 "Pickathon 2014",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}.pk-vo-capov u.pk-vo-lk em{font:800 13px system-ui,sans-serif;font-style:normal;letter-spacing:.16em;color:#F2CF62}.pk-vo-capov u.pk-vo-lk em:after{display:none!important}.pk-vo-go{position:absolute;right:76px;top:20px;pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(242,237,227,.88);background:rgba(21,17,15,.55);color:#F2EDE3;font:700 15px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}.pk-vo-go:hover{background:rgba(242,237,227,.14)}.pk-vo-go:focus-visible,.pk-vo-sgo:focus-visible{outline:2px solid #F2EDE3;outline-offset:2px}.pk-vo-strip{display:none}@media (max-width:899px){.pk-vo-shm .pk-vo-capov{display:none!important}.pk-vo-shm .pk-vo-strip:not([hidden]){display:flex;align-items:center;gap:10px;position:sticky;top:var(--pk-vo-fh,56vw);z-index:4;margin:0;padding:10px 12px;background:#080A07;border-bottom:1px solid rgba(242,237,227,.14)}.pk-vo-strip img{width:40px!important;height:32px!important;min-width:40px;object-fit:contain;flex:none}.pk-vo-strip .t{display:flex;flex-direction:column;min-width:0;flex:1}.pk-vo-strip .t span{font:400 17px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo-strip .t b{font:700 13px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#D8D2C6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo-sgo{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(242,237,227,.88);background:transparent;color:#F2EDE3;font:700 13px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}}' +
       '.pk-vo-idle{display:none!important}.pk-vo-bl{margin:0 0 8px;font-size:15px;line-height:1.4;color:#F3EEE2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pk-vo-bl:empty{display:none}.pk-vo-ctx{margin:0 0 10px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.78);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.pk-vo-fr iframe.pk-vo-park{visibility:hidden!important;pointer-events:none!important;opacity:0!important;clip-path:inset(50%)!important;z-index:-1}.pk-vo-yrs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.pk-vo-yrs::-webkit-scrollbar{display:none}.pk-vo-yrs button{flex:none;min-height:44px;min-width:56px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:transparent;color:#F2EDE3;font:700 15px system-ui,sans-serif;cursor:pointer}.pk-vo-yrs button[aria-pressed=true]{background:#F2EDE3;border-color:#F2EDE3;color:#12160F}.pk-vo-yrs button:focus-visible{outline:2px solid #F2B33D;outline-offset:2px}@media (orientation:landscape) and (max-height:520px){.pk-vo-yrs{flex-wrap:wrap}}' +
       '@media (orientation:landscape) and (max-height:520px){.pk-vo{align-items:center;padding:12px max(64px,calc(env(safe-area-inset-right,0px) + 24px)) 12px max(28px,calc(env(safe-area-inset-left,0px) + 12px))}.pk-vo-x{right:max(14px,env(safe-area-inset-right,0px))}.pk-vo-nav button{padding:0 12px;min-height:40px}.pk-vo-row{gap:8px}.pk-vo-col{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:16px;align-items:start;margin:0 auto}.pk-vo-low{margin-top:0;padding-top:34px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:none}.pk-vo-low::-webkit-scrollbar{display:none}.pk-vo-name{font-size:clamp(20px,3.4vw,28px)}.pk-vo-upl,.pk-vo-up{display:none}.pk-vo-fr.pk-sp{height:300px}.pk-vo-fr{grid-column:1;grid-row:1/span 2}.pk-vo-strip:not([hidden]){position:static;grid-column:2;grid-row:1;border:0;padding:0 0 6px}.pk-vo-low{grid-column:2;grid-row:2;padding-top:6px}}' +
+      /* Dec 11 (Zale, installed app on a Watch show page: the video slid over the X and there was no way out): on a phone held upright the video stops below its own bar for the X, so nothing can cover it */
+      '@media (max-width:899px) and (orientation:portrait){.pk-vo{padding-top:calc(72px + env(safe-area-inset-top,0px))}.pk-vo-x{top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:48px!important;height:48px!important;z-index:2147483600!important;transform:translateZ(0)}.pk-vo:before{content:"";position:fixed;left:0;right:0;top:0;height:calc(72px + env(safe-area-inset-top,0px));background:#080A07;z-index:5;pointer-events:none}}' +
       '.pk-vo-kick{display:flex;align-items:center;gap:10px;min-width:0}.pk-vo-kick img{height:34px;width:auto;flex:none}.pk-vo-kick span{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.pk-vo-name{font-family:"Pickathon 2014",sans-serif;font-size:clamp(24px,4.4vw,36px);line-height:1.02;color:#F2EDE3;margin:0;font-weight:400;overflow-wrap:anywhere}.pk-vo-song{font:700 clamp(16px,2.6vw,20px)/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#DCD6C9;margin:0}.pk-vo-name:empty,.pk-vo-song:empty,.pk-vo-cap:empty{display:none}.pk-vo-cap{font:600 13px/1.35 system-ui,sans-serif;color:#CFC9BC}' +
       '.pk-vo-ticks{display:flex;gap:3px;height:4px}.pk-vo-ticks{pointer-events:none}.pk-vo-ticks i{flex:1;border-radius:2px;background:rgba(242,237,227,.22)}.pk-vo-ticks i.d{background:rgba(242,237,227,.5)}.pk-vo-ticks i.on{background:#D6B54A}' +
@@ -249,6 +252,7 @@
       muted = true;
       sessMuted = true;
       soundOn = false;
+      if (fr && fr._k) sndK[fr._k] = false;
       if (sndEl) sndEl.hidden = false;
     }
     if (
@@ -332,6 +336,11 @@
     i = (i + d + Q.length) % Q.length;
     play();
   }
+  function sndOK() {
+    var S0 = Q[i] ? src(Q[i].u) : null,
+      k0 = S0 && !S0.sp ? (S0.y ? 'y' : 'v') : '';
+    return !!(k0 && sndK[k0] && engs[k0] && engs[k0].isConnected);
+  }
   function play(mu) {
     if (castOn()) {
       castGo();
@@ -339,11 +348,11 @@
     }
     /* Dec 7 (Zale, iPhone): Safari never lets sound start inside the video host's frame from our tap, so on iPhone and iPad start muted AT ONCE with one clear Tap for sound, instead of waiting 4 s and restarting */ if (
       IOS &&
-      !soundOn
+      !sndOK()
     )
       mu = true;
     if (mu) sessMuted = true;
-    else if (sessMuted)
+    else if (sessMuted && !(IOS && sndOK()))
       mu = true; /* once this browser has blocked sound, later songs start muted at once instead of waiting 4 s each time (review r1 B1) */
     var t = Q[i],
       S = src(t.u);
@@ -527,6 +536,7 @@
     muted = false;
     sessMuted = false;
     soundOn = true;
+    if (fr && fr._k) sndK[fr._k] = true;
     rmu = null;
     mg = Date.now() + 1800;
     if (sndEl) sndEl.hidden = true;
@@ -1348,7 +1358,7 @@
     } catch (x) {}
     lastF = null;
     clearTimeout(idleT);
-    idleT = setTimeout(drop, 900000);
+    idleT = setTimeout(drop, 14400000); /* Dec 11: the engines (and the sound the visitor turned on) last the whole visit, not 15 minutes */
   }
   function openSp(u) {
     try {
