@@ -26,7 +26,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-weight: 800;
   font-size: 14px;
   white-space: nowrap;
@@ -104,7 +104,7 @@
   font-size: 30px;
   line-height: 1.05;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root#root#root .pk-aw-tl {
@@ -132,7 +132,7 @@
   border-radius: 6px;
   border: 2px solid rgba(242,237,227,.88);
   background: rgba(18,22,15,.26);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-weight: 800;
   font-size: 14px;
   letter-spacing: 1px;
@@ -199,7 +199,7 @@
   text-transform: uppercase;
   font-size: 18px;
   line-height: 1.1;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root#root .pk-aw-cap .w {
@@ -267,7 +267,7 @@
   font-size: 26px;
   line-height: 1;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root#root .pk-aw-note {

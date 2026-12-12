@@ -5,7 +5,7 @@
   padding: 18px 18px 14px;
   border-radius: 14px;
   background: #12160F;
-  color: #F2EDE3;
+  color: var(--ds-text);
   --tn-d: 20px;
   --tn-g: 4px;
 }
@@ -26,7 +26,7 @@
 }
 
 #root#root#root#root .pk-tn button.pk-tn-dot.sel {
-  box-shadow: 0 0 0 3px #12160F,0 0 0 5px #F2EDE3 !important;
+  box-shadow: 0 0 0 3px #12160F,0 0 0 5px var(--ds-text) !important;
 }
 
 #root#root .pk-tn button {

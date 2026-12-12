@@ -2,7 +2,7 @@
 
 #root #pk-build-form {
   background: #1A2017 !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 1px solid #3A4331;
   border-left: 4px solid var(--ds-gold);
   border-radius: 16px !important;
@@ -18,18 +18,18 @@
 }
 
 #root #pk-build-form h2 {
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 #root #pk-build-form label,
 #root #pk-build-form legend {
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root #pk-build-form input,
 #root #pk-build-form textarea {
   background: #12160F !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 1px solid #8C947C !important;
   border-radius: 6px !important;
 }
@@ -42,7 +42,7 @@
 
 #root #pk-build-form button[aria-pressed] {
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 1.5px solid rgba(242,237,227,.5) !important;
   border-radius: 6px !important;
 }

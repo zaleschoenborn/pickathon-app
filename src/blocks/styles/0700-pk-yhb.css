@@ -8,7 +8,7 @@
   border: 0;
   border-radius: 999px;
   background: #1A2017;
-  color: #F2EDE3;
+  color: var(--ds-text);
   align-items: center;
   justify-content: center;
   cursor: pointer;

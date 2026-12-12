@@ -56,7 +56,7 @@
 #root .pk-cta.sec,
 #root .pk-bkb.sec {
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 2px solid rgba(242,237,227,.88) !important;
 }
 
@@ -112,7 +112,7 @@
   font-size: clamp(24px,2.5vw,34px) !important;
   line-height: 1.08 !important;
   letter-spacing: .02em !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   text-wrap: balance;
 }
 
@@ -221,7 +221,7 @@
 
 #root .pk-thero h1 {
   margin: 0 !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   text-shadow: 0 2px 18px rgba(0,0,0,.55);
 }
 
@@ -247,7 +247,7 @@
   min-height: 56px !important;
   border-radius: 6px !important;
   background: #12160F !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 1px solid #8C947C !important;
   padding: 0 16px !important;
   box-sizing: border-box !important;
@@ -283,7 +283,7 @@
 }
 
 #root .pk-backb:hover {
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 #root .pk-backb {

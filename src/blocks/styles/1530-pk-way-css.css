@@ -75,7 +75,7 @@
   border-radius: 999px !important;
   border: 1.5px solid rgba(242,237,227,.55) !important;
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   box-shadow: none !important;
   font-family: "Bricolage Grotesque",Inter,system-ui,sans-serif !important;
   font-size: 15px !important;
@@ -115,7 +115,7 @@
 
 @media (hover:hover) {
   #root#root#root#root#root#root#root#root .pk-way-c:hover {
-    border-color: #F2EDE3 !important;
+    border-color: var(--ds-text) !important;
   }
 }
 
@@ -125,8 +125,8 @@
 }
 
 #root#root#root#root#root#root#root#root .pk-way-c[aria-current] {
-  border-color: #F2EDE3 !important;
-  box-shadow: inset 0 0 0 1px #F2EDE3 !important;
+  border-color: var(--ds-text) !important;
+  box-shadow: inset 0 0 0 1px var(--ds-text) !important;
 }
 
 #root#root#root#root#root#root#root#root .pk-way-sep {

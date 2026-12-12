@@ -40,7 +40,7 @@
 }
 
 #root .pk-lnt-b.on {
-  color: #F2EDE3;
+  color: var(--ds-text);
   border-bottom-color: var(--ds-gold);
   cursor: default;
 }
@@ -51,7 +51,7 @@
 
 @media (hover:hover) {
   #root .pk-lnt-b:not(.on):hover {
-    color: #F2EDE3;
+    color: var(--ds-text);
   }
 }
 

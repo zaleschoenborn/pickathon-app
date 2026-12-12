@@ -47,7 +47,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   line-height: 1.04 !important;
   letter-spacing: .01em !important;
   text-transform: uppercase !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   text-wrap: balance;
 }
 
@@ -57,7 +57,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
   font-weight: 700 !important;
   font-size: 19px !important;
   line-height: 1.3 !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-s5head {

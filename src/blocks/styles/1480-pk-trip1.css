@@ -27,7 +27,7 @@
   font-weight: 800;
   font-size: 19px;
   line-height: 1.15;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root .pk-tbf span {
@@ -84,7 +84,7 @@
   font-weight: 800;
   font-size: 26px;
   line-height: 1.05;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root .pk-tpt p {
@@ -104,7 +104,7 @@
   border: 0;
   border-top: 1px solid rgba(242,237,227,.1);
   background: transparent;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   font-size: 15px;
   text-align: left;
@@ -135,7 +135,7 @@
     height: 180px;
   }
   #root .pk-tpc .pk-lnk {
-    color: #F2EDE3;
+    color: var(--ds-text);
   }
   #root .pk-tpc .pk-arr {
     color: #F2B33D;

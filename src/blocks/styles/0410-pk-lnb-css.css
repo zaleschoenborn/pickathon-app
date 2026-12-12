@@ -44,7 +44,7 @@ html body header button.pk-lnh-b {
   border-bottom: 2px solid var(--ds-gold) !important;
   border-radius: 4px 4px 0 0 !important;
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   cursor: pointer;
 }
 

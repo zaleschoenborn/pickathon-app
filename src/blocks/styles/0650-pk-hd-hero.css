@@ -73,7 +73,7 @@
   font-weight: 400;
   font-size: clamp(42px,11vw,58px);
   line-height: .95;
-  color: #F2EDE3;
+  color: var(--ds-text);
   overflow-wrap: anywhere;
 }
 
@@ -162,7 +162,7 @@
   font-weight: 400;
   font-size: clamp(21px,5.6vw,30px);
   line-height: 1.05;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root .pk-hd-lab {
@@ -233,7 +233,7 @@
   font-weight: 400;
   font-size: 28px;
   line-height: 1.05;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root .pk-hd-yw {
@@ -297,7 +297,7 @@
   font-weight: 800;
   font-size: 17px;
   line-height: 1.2;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root .pk-hd-yl {
@@ -341,7 +341,7 @@
 }
 
 #root .pk-hd-links button strong {
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-weight: 800;
 }
 
@@ -470,7 +470,7 @@
     border-radius: 50%;
     border: 2px solid rgba(242,237,227,.85);
     background: rgba(18,22,15,.7);
-    color: #F2EDE3;
+    color: var(--ds-text);
     font-size: 22px;
     align-items: center;
     justify-content: center;

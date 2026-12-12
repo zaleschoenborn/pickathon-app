@@ -16,7 +16,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
   background: rgba(18,22,15,.45) !important;
   -webkit-backdrop-filter: blur(6px) !important;
   backdrop-filter: blur(6px) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   letter-spacing: .02em !important;
@@ -39,7 +39,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root main .pk-hd-tour:hover {
   background: rgba(18,22,15,.62) !important;
-  border-color: #F2EDE3 !important;
+  border-color: var(--ds-text) !important;
 }
 
 @media (min-width:1200px) {

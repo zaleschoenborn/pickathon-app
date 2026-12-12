@@ -76,7 +76,7 @@
   all: unset;
   cursor: pointer;
   font-weight: 600;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-decoration: underline;
   text-decoration-color: rgba(242,207,98,.7);
   text-underline-offset: 4px;

@@ -23,7 +23,7 @@
 
 #root#root#root#root#root#root#root#root#root#root#root#root .pp .pk-cta.sec {
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 2px solid rgba(242,237,227,.88) !important;
 }
 
@@ -99,7 +99,7 @@
   font-size: 19px;
   font-weight: 800;
   line-height: 1.25;
-  color: #F2EDE3;
+  color: var(--ds-text);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -142,7 +142,7 @@
   padding: 0 16px;
   border-radius: 6px;
   background: rgba(18,22,15,.26);
-  color: #F2EDE3;
+  color: var(--ds-text);
   border: 2px solid rgba(242,237,227,.88);
   font-size: 13px;
   letter-spacing: .08em;
@@ -196,7 +196,7 @@
 .pp-wk-n {
   font-size: 18px;
   font-weight: 800;
-  color: #F2EDE3;
+  color: var(--ds-text);
   line-height: 1.25;
 }
 
@@ -213,7 +213,7 @@
   padding: 0 12px;
   border-radius: 6px;
   border: 2px solid rgba(242,237,227,.88);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: .06em;
