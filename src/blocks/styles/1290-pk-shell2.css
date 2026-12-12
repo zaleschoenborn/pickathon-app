@@ -1,7 +1,7 @@
 /* pk-shell2: unstyled inline buttons on info pages join the system (year page excluded on purpose) */
 
-#root main:not([aria-label$="year"]) button[style*="background: #F2B33D"]:not(.pk-cta):not(.pk-bkb):not([aria-pressed]),
-#root main:not([aria-label$="year"]) button[style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]):not(.pk-cta):not([aria-pressed]) {
+#root main:not([aria-label$="year"]) button:is([style*="background: #F2B33D"],.ds-pb-gold):not(.pk-cta):not(.pk-bkb):not([aria-pressed]),
+#root main:not([aria-label$="year"]) button:is([style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]),.ds-pb-line):not(.pk-cta):not([aria-pressed]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17,13 +17,13 @@
   white-space: nowrap;
 }
 
-#root main:not([aria-label$="year"]) button[style*="background: #F2B33D"]:not(.pk-cta):not(.pk-bkb):not([aria-pressed]) {
+#root main:not([aria-label$="year"]) button:is([style*="background: #F2B33D"],.ds-pb-gold):not(.pk-cta):not(.pk-bkb):not([aria-pressed]) {
   background: rgba(214,181,74,.18) !important;
   color: #F2CF62 !important;
   border: 2px solid var(--ds-gold) !important;
 }
 
-#root main:not([aria-label$="year"]) button[style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]):not(.pk-cta):not([aria-pressed]) {
+#root main:not([aria-label$="year"]) button:is([style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]),.ds-pb-line):not(.pk-cta):not([aria-pressed]) {
   background: rgba(18,22,15,.26) !important;
   color: var(--ds-text) !important;
   border: 2px solid rgba(242,237,227,.88) !important;
@@ -31,9 +31,9 @@
 
 /* compact chips: same look, smaller */
 
-#root main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"]:not([aria-pressed]),
-#root main a[style*="border: 1px solid #F2B33D"],
-#root main button[style*="border: 1px solid #F2B33D"]:not([aria-pressed]) {
+#root main button:is([style^="min-height: 40px; padding: 0 14px; border-radius: 999px"],.ds-pb-chip):not([aria-pressed]),
+#root main a:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold),
+#root main button:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold):not([aria-pressed]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -49,30 +49,30 @@
   text-decoration: none !important;
 }
 
-#root main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"]:not([aria-pressed]) {
+#root main button:is([style^="min-height: 40px; padding: 0 14px; border-radius: 999px"],.ds-pb-chip):not([aria-pressed]) {
   background: rgba(18,22,15,.26) !important;
   color: var(--ds-text) !important;
   border: 1.5px solid rgba(242,237,227,.6) !important;
 }
 
-#root main a[style*="border: 1px solid #F2B33D"],
-#root main button[style*="border: 1px solid #F2B33D"]:not([aria-pressed]) {
+#root main a:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold),
+#root main button:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold):not([aria-pressed]) {
   background: rgba(214,181,74,.12) !important;
   color: #F2CF62 !important;
   border: 1.5px solid var(--ds-gold) !important;
 }
 
 @media (max-width:600px) and (orientation:portrait) {
-  #root main:not([aria-label$="year"]) button[style*="background: #F2B33D"]:not(.pk-cta):not(.pk-bkb):not([aria-pressed]),
-  #root main:not([aria-label$="year"]) button[style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]):not(.pk-cta):not([aria-pressed]) {
+  #root main:not([aria-label$="year"]) button:is([style*="background: #F2B33D"],.ds-pb-gold):not(.pk-cta):not(.pk-bkb):not([aria-pressed]),
+  #root main:not([aria-label$="year"]) button:is([style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]),.ds-pb-line):not(.pk-cta):not([aria-pressed]) {
     min-height: 50px !important;
     padding: 0 16px !important;
     font-size: 14px !important;
     letter-spacing: .02em !important;
   }
-  #root main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"]:not([aria-pressed]),
-  #root main a[style*="border: 1px solid #F2B33D"],
-  #root main button[style*="border: 1px solid #F2B33D"]:not([aria-pressed]) {
+  #root main button:is([style^="min-height: 40px; padding: 0 14px; border-radius: 999px"],.ds-pb-chip):not([aria-pressed]),
+  #root main a:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold),
+  #root main button:is([style*="border: 1px solid #F2B33D"],.ds-pb-chipgold):not([aria-pressed]) {
     font-size: 13px !important;
     padding: 0 12px !important;
     white-space: normal !important;
