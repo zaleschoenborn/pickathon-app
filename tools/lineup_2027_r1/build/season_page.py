@@ -67,12 +67,12 @@ def season_page(y):
     h = header('', '', chip=y)
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
-          '<div class="ss-l"><img class="ss-bdg" src="%s" alt="Pickathon %s"><b>THE SUMMER OF %s</b>%s<em>PLAY THE SUMMER &middot; %d ARTISTS</em></div>'
+          '<div class="ss-l"><img class="ss-bdg" src="%s" alt="Pickathon %s"><b>%s</b>%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
           '<div class="ss-r">%s<div class="ssns">%s</div><span class="ssmore">AND %d MORE</span></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
-          badge, y, y, ('<span>%s</span>' % E(dates)) if dates else '', len(acts), tvn, sp, max(0, more))
+          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, sp, max(0, more))
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
