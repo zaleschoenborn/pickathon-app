@@ -239,10 +239,6 @@ body,
   background-color: #332D2F !important;
 }
 
-.pk27 [style*="background: #2A3125"] {
-  background-color: #4F4749 !important;
-}
-
 .pk27 [style*="background: #F2B33D"] {
   background-color: var(--ds-gold) !important;
 }
@@ -258,11 +254,6 @@ body,
 .pk27 [style*="; color: #9FCB8A"],
 .pk27 [style^="color: #9FCB8A"] {
   color: var(--ds-gold) !important;
-}
-
-.pk27 [style*="; color: #DCE8D2"],
-.pk27 [style^="color: #DCE8D2"] {
-  color: #EADCE3 !important;
 }
 
 .pk27 [style*="; color: #1E2A1B"],
@@ -320,10 +311,6 @@ body,
 [tabindex="-1"]:focus,
 [tabindex="-1"]:focus-visible {
   outline: none !important;
-}
-
-.pk27 [style*="solid #9FCB8A"] {
-  border-color: var(--ds-gold) !important;
 }
 
 .pk27 [style*="solid #C9CDB8"] {
@@ -1560,10 +1547,6 @@ body {
 
 .pk27 [style*=" color: #9FCB8A"] {
   color: var(--ds-gold) !important;
-}
-
-.pk27 [style*=" color: #DCE8D2"] {
-  color: #EADCE3 !important;
 }
 
 @media (max-width:1199px) {
