@@ -380,8 +380,8 @@
     willow: ['willow', 'See Willow Camp', 'What it’s like'],
     south: ['south', 'See South Camp', 'What it’s like'],
     drive: ['park', 'Where to park', 'Where to park'],
-    shuttle: ['shuttle', 'Where it picks up', 'Where it stops'],
-    cur: ['curation', 'What a seating is like', 'How a seating works'],
+    shuttle: ['shuttle', 'Where it picks up', 'Where the shuttle stops'],
+    cur: ['curation', 'What a seating is like', 'How seating works'],
   };
   var COL =
     null; /* Dec 9: on People, Sleep, Travel and Extras the same calls draw TILES: acc() and row() collect their choices and tileWrap() lays them out */
@@ -3062,7 +3062,7 @@
           : ''); /* Dec 9 (Zale): the line over the question names the tile you are looking at, not a fixed slogan */
     /* Dec 11 (Zale): the photo asks the step's question until you tap a tile, then its title speaks to that choice */
     var TT = {
-        adult: 'Grown-ups, 18 and up',
+        adult: 'Adults, 18 and up',
         teen: 'Bringing teens',
         kid: 'Bringing kids',
         tent: 'Camp in the forest',
@@ -3139,7 +3139,7 @@
         veh:
           'Sleep next to your car, van or RV: your site is its parking. ' +
           ['Car sites fit 16′×18′.', 'Van sites fit 16′–26′.', 'RV sites fit 26′–36′.'][U.vt || 0],
-        none: 'Have your own place nearby? Great: come in each day. Need a bed? Our hotel partners are a short drive away.',
+        none: 'Have your own place nearby? Come in each day. Need a bed? Our hotel partners are a short drive away.',
         drive: veh
           ? 'Your car parks at your ' +
             (campOf(r.sleep) === 'willow' ? 'Willow' : 'South') +
@@ -3183,7 +3183,7 @@
       bt = bar ? bar.getBoundingClientRect().top : window.innerHeight,
       room = bt - top;
     /* per step, never per tile: the room each step's longest state needs below the photo */
-    var need = { days: 470, who: 340, stay: 470, go: 340, extras: 400, plan: 0 }[U.step] || 470;
+    var need = { days: 470, who: 340, stay: 470, go: 380, extras: 400, plan: 0 }[U.step] || 470;
     R.style.setProperty('--t7-hh', Math.max(U.step === 'stay' ? 84 : U.step === 'days' ? 100 : 104, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need))) + 'px');
   }
   function stepHTML() {
