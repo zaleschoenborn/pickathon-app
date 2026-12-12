@@ -74,7 +74,8 @@ function seasonYr() {
   return { ys: ys, cur: chan ? CHC.y : CUR.y, peek: peek, pick: function (y) {
     var ix, lab;
     if (chan) { CHC.y = y; ix = chanEps(CHC.id, y); lab = CHC.t + ' · ' + yl(y); drawChan(); }
-    else { CUR.y = y; ix = showEps(CUR.sh, y); lab = SH[CUR.sh].t + ' · ' + yl(y); drawSeason(); }
+    else { if (!CUR || CUR.sh !== pkS) CUR = { sh: pkS, y: y };   /* Dec 12: a season opened from the artist player has no Watch show open */
+      CUR.y = y; ix = showEps(CUR.sh, y); lab = SH[CUR.sh].t + ' · ' + yl(y); try { drawSeason(); } catch (e) {} }
     window.__sxQ = { sh: lab, y: y, ix: ix };
     return { list: toL(ix), label: lab, yr: seasonYr(), ctx: seaCtx() };
   } };
