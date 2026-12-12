@@ -121,10 +121,19 @@ if (!window.pkOrders)
     try {
       m = JSON.parse(localStorage.getItem('pk27mine') || '[]');
     } catch (e) {}
-    var t = [];
+    var t = [],
+      g = 0; /* design_home-44 (Dec 12): one You across the order, then Guest 1, 2...; kids listed (free, linked to an adult); add-ons say whose order */
     m.forEach(function (x) {
+      var kid = /^kid\b/i.test(x.name),
+        person = kid || /, (adult|teen|13 and up)$/i.test(x.name) || /^(patron|teen)\b/i.test(x.name);
       for (var i = 0; i < (x.qty || 1); i++)
-        t.push([x.name.replace(/, (adult|teen)$/i, ''), i ? 'Guest ' + i : 'You', 'ready', 1]);
+        t.push([
+          x.name.replace(/, (adult|teen|13 and up)$/i, ''),
+          kid ? '' : person ? (g++ ? 'Guest ' + (g - 1) : 'You') : 'On your order',
+          'ready',
+          1,
+          kid ? 'kid' : person ? '' : 'add',
+        ]);
     });
     return t.length ? { tickets: t, plan: null } : null;
   };
@@ -665,7 +674,7 @@ if (!window.pkOrders)
         // test mode: the passes land in My Pickathon on this device
         var mine = JSON.parse(localStorage.getItem('pk27mine') || '[]');
         (O.items || []).forEach(function (it) {
-          if (it.qty && it.unit !== 0 && !/^(cup|plate|coozie|tools|student)$/.test(it.id))
+          if (it.qty && (it.unit !== 0 || it.id === 'child') && !/^(cup|plate|coozie|tools|student)$/.test(it.id))
             mine.push({ name: it.name, qty: it.qty, test: true });
         });
         localStorage.setItem('pk27mine', JSON.stringify(mine));

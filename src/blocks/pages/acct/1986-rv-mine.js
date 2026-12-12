@@ -213,59 +213,6 @@
       }
     },
     canCard: true,
-    shTabs: [
-      [
-        'years',
-        'Years I went',
-        (st.myYears || []).length
-          ? (st.myYears || []).length + ((st.myYears || []).length === 1 ? ' year' : ' years')
-          : 'Tap the years you came',
-      ],
-      [
-        'disc',
-        'My discoveries',
-        Object.keys(st.disc || {}).length
-          ? Object.keys(st.disc || {}).length +
-            (Object.keys(st.disc || {}).length === 1 ? ' year saved' : ' years saved')
-          : 'Pick 1 to 5 from any year',
-      ],
-      [
-        'top3',
-        'All-time top 5',
-        (st.top3 || []).length
-          ? (st.top3 || []).length + ' of 5 picked'
-          : (st.myYears || []).length
-            ? 'Start from your ' + (st.myYears || []).length + ' year' + ((st.myYears || []).length === 1 ? '' : 's')
-            : 'Your five, across every year',
-      ],
-    ]
-      .concat(
-        cardNames.length
-          ? [
-              [
-                'picks',
-                SEA === 'off' ? 'My 2026 favorites' : SEA === 'lineup' ? 'My 2027 picks' : 'My weekend',
-                cardNames.length + (cardNames.length === 1 ? ' artist' : ' artists'),
-              ],
-            ]
-          : []
-      )
-      .map(function (t) {
-        var on = (st.shType || 'years') === t[0];
-        return {
-          t: t[1],
-          sub: t[2],
-          on: on ? 'true' : 'false',
-          style:
-            'min-height: 64px; padding: 10px 14px; border-radius: 14px; font: inherit; text-align: left; cursor: pointer; ' +
-            (on
-              ? 'border: 2px solid #F2EDE3; background: #F2EDE3; color: #12160F'
-              : 'border: 1px solid #727D6B; background: #1A2017; color: #F2EDE3'),
-          pick: function () {
-            self.setState({ shType: t[0] });
-          },
-        };
-      }),
     shDisc: st.shType === 'disc',
     discNote: Object.keys(st.disc || {}).length
       ? 'Saved on this device. Tap a year to edit it, or make its card again.'
@@ -273,31 +220,6 @@
     discGo: function () {
       self.go('past', {});
     },
-    discYears: (d.past.years || [])
-      .filter(function (q) {
-        return q.names && q.names.length;
-      })
-      .map(function (q) {
-        var on = st.dy === q.y;
-        return {
-          t: q.y,
-          on: on ? 'true' : 'false',
-          has: !!(st.disc || {})[q.y],
-          style:
-            'flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; white-space: nowrap; ' +
-            (on
-              ? 'border: 0; background: #F2EDE3; color: #12160F'
-              : (st.disc || {})[q.y]
-                ? 'border: 1px solid #F2B33D; background: transparent; color: #F2B33D'
-                : 'border: 1px solid #4A5544; background: transparent; color: #F2EDE3'),
-          pick: function () {
-            self.setState({
-              dy: on ? null : q.y,
-              iwt: on ? null : { y: q.y, picks: ((self.state.disc || {})[q.y] || []).slice(), q: '' },
-            });
-          },
-        };
-      }),
     dyOn:
       !!st.dy &&
       (d.past.years || []).some(function (q) {
@@ -362,38 +284,6 @@
     })(),
     pickNote:
       'Some years have more than five stars. Tick the five that go on each card (up to five a year). The all-time card uses these picks too.',
-    pickRows: (function () {
-      var PS = st.pstars || [],
-        ys = [],
-        rows = [];
-      PS.forEach(function (z) {
-        if (ys.indexOf(z.y) < 0) ys.push(z.y);
-      });
-      ys.sort().forEach(function (yy) {
-        var nm = PS.filter(function (z) {
-          return z.y === yy;
-        }).map(function (z) {
-          return z.n;
-        });
-        if (nm.length <= 5) return;
-        var cur = self.pPicks(yy);
-        nm.forEach(function (n) {
-          var on = cur.indexOf(n) >= 0;
-          rows.push({
-            t: yy + ' · ' + n,
-            on: on ? 'true' : 'false',
-            mark: on ? '✓' : '+',
-            style:
-              'min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #4A5544; ' +
-              (on ? 'background: #F2B33D; color: #12160F' : 'background: transparent; color: #F2EDE3'),
-            tog: function () {
-              self.pTogPick(yy, n);
-            },
-          });
-        });
-      });
-      return rows;
-    })(),
     hasPick: (function () {
       var c = {};
       (st.pstars || []).forEach(function (z) {
@@ -536,28 +426,6 @@
       !(function () {
         return self._t3first;
       })(),
-    yrChips: (function () {
-      var A = [];
-      for (var yy = 1999; yy <= 2026; yy++) if (yy !== 2020 && yy !== 2021) A.push(String(yy));
-      return A;
-    })().map(function (yy) {
-      var on = (st.myYears || []).indexOf(yy) >= 0;
-      return {
-        t: yy,
-        on: on ? 'true' : 'false',
-        style: chip(on) + '; min-height: 40px; padding: 0 10px',
-        pick: function () {
-          var a = (self.state.myYears || []).slice(),
-            ix = a.indexOf(yy);
-          if (ix >= 0) a.splice(ix, 1);
-          else a.push(yy);
-          self.setState({ myYears: a });
-          try {
-            localStorage.setItem('pk-share-2027', JSON.stringify({ top3: self.state.top3 || [], myYears: a }));
-          } catch (er) {}
-        },
-      };
-    }),
     yrCount: (st.myYears || []).length,
     makeDis:
       ((st.shType || 'years') === 'top3'
@@ -573,15 +441,6 @@
         : (st.shType || 'years') === 'years'
           ? (st.myYears || []).length > 0
           : cardNames.length > 0,
-    makeStyle:
-      'margin-top: 14px; min-height: 46px; padding: 0 20px; border-radius: 999px; font: inherit; font-weight: 800; ' +
-      (((st.shType || 'years') === 'top3'
-        ? (st.top3 || []).length
-        : (st.shType || 'years') === 'years'
-          ? (st.myYears || []).length
-          : cardNames.length) > 0
-        ? 'border: 0; background: #F2B33D; color: #12160F; cursor: pointer'
-        : 'border: 1px dashed #727D6B; background: transparent; color: #B9B3A6; cursor: default'),
     makeLabel:
       (st.shType || 'years') === 'top3'
         ? (st.top3 || []).length
