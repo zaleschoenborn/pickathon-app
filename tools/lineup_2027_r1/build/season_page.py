@@ -90,7 +90,7 @@ def season_page(y):
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
-          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, ('<span class="c0">AS BILLED IN %s &middot; </span><span class="c1"><b>GOLD</b> ROSE MOST &middot; </span>' % y) if measured else '', max(0, more))
+          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, '', max(0, more))
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
