@@ -276,26 +276,8 @@ window.pkClimbRank = function (C, dd) {
     var m = el.querySelector('[data-tk2-lazy]');
     if (!m) return;
     var started = false;
-    try {
-      var o = 0;
-      try {
-        o = JSON.parse(window.localStorage.getItem('pk27order') || 'null');
-      } catch (x) {}
-      if (o && o.at) {
-        mountTk();
-        if (!window.__pkWbScrolled) {
-          window.__pkWbScrolled = 1;
-          setTimeout(function () {
-            var rd = false;
-            try {
-              rd = !!(window.__pkTk2 && window.__pkTk2.order && window.__pkTk2.order().ready);
-            } catch (x) {}
-            if (rd) toStep3();
-          }, 500);
-        }
-        return;
-      }
-    } catch (x) {} /* only a ready order (the one Welcome back shows) opens at step 3 (testing review r2) */ /* a started order: Welcome back is ready at once */
+    /* Dec 11 (Zale): with an order the app opens at the top of Home and doesn't move (it used to scroll to step 3 half a second
+       after launch, then re-aim twice). Step 3 mounts as you come near, like any visitor; the Tickets tab takes you there. */
     if (!('IntersectionObserver' in window)) {
       mountTk();
       return;
@@ -327,19 +309,33 @@ window.pkClimbRank = function (C, dd) {
   window.__pkToStep3 = function () {
     toStep3();
   };
+  function inScroller(el) {
+    var p = el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      var oy = getComputedStyle(p).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 1) break;
+      p = p.parentElement;
+    }
+    var se = document.scrollingElement || document.documentElement;
+    return !p || p === document.body || p === document.documentElement ? se : p;
+  }
+  /* Dec 11 (Zale): the Tickets tab lands in ONE move, on the day tiles with Next right above the checkout bar (phone), or on the
+     section under the header (wider screens). It scrolls only the page's own scroller, never the app frame (iPhone slid the
+     header off and the tabs under the bar). One quiet correction if the page was still drawing; never once they touch it. */
   function toStep3() {
+    /* Dec 11 (Zale): past the days already? The Tickets tab drops you back into the step you left (People, Sleep, Travel, Extras, Checkout). */
+    try {
+      var o1 = JSON.parse(window.localStorage.getItem('pk27order') || 'null'),
+        far = window.localStorage.getItem('pk27step') || '',
+        S2U = { who: 'who', stay: 'sleep', go: 'travel', extras: 'extras', plan: 'plan' };
+      if (o1 && o1.at && o1.pass && o1.pass !== 'none' && S2U[far]) {
+        location.hash = '#/tickets/' + S2U[far];
+        return true;
+      }
+    } catch (x) {}
     mountTk();
     var e = document.getElementById('h2-h4');
     if (!e || !document.getElementById('pkh2')) return false;
-    var go3 = function (sm) {
-      var t = document.getElementById('h2-h4');
-      if (!t) return;
-      try {
-        t.closest('.h2-bt').scrollIntoView({ behavior: sm ? 'smooth' : 'auto', block: 'start' });
-      } catch (x) {
-        t.scrollIntoView();
-      }
-    };
     var moved = false,
       stop = function () {
         moved = true;
@@ -347,14 +343,42 @@ window.pkClimbRank = function (C, dd) {
     ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, stop, { once: true, passive: true });
     });
-    go3(true);
+    var aim = function () {
+      var t = document.getElementById('h2-h4'),
+        sec = t && (t.closest('.h2-bt') || t),
+        ph = window.innerWidth < 768 && document.querySelector('#tk7.t7-hm .t7h-ph');
+      if (!sec) return null;
+      var p = inScroller(sec),
+        se = document.scrollingElement || document.documentElement,
+        pt = p === se ? 0 : p.getBoundingClientRect().top,
+        y;
+      if (ph && ph.offsetHeight) {
+        /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
+        y = p.scrollTop + ph.getBoundingClientRect().top - pt - 8;
+      } else {
+        y = p.scrollTop + sec.getBoundingClientRect().top - pt - (parseFloat(getComputedStyle(sec).scrollMarginTop) || 0);
+      }
+      return { p: p, y: Math.max(0, Math.round(y)) };
+    };
+    var go = function (sm) {
+      var a = aim();
+      if (!a) return;
+      if (!sm && Math.abs(a.p.scrollTop - a.y) < 24) return;
+      try {
+        a.p.scrollTo({ top: a.y, behavior: sm ? 'smooth' : 'auto' });
+      } catch (x) {
+        a.p.scrollTop = a.y;
+      }
+    };
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        go(true);
+      });
+    });
     setTimeout(function () {
-      if (!moved) go3(false);
-    }, 700);
-    setTimeout(function () {
-      if (!moved) go3(false);
-    }, 1500);
-    /* never yank a visitor who has started scrolling */ /* re-aim after images and the picker settle (testing review) */ return true;
+      if (!moved) go(false);
+    }, 1100);
+    return true;
   }
 
   /* ---------- Remind me: one field, in place, on every page (sheet from the Tickets kit) ---------- */

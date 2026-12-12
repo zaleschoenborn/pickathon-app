@@ -369,19 +369,19 @@
     );
   }
   var MK = {
-    adult: ['adult', 'What a pass includes'],
-    teen: ['teen', 'Teens at Pickathon'],
-    kid: ['kids', 'Kids at Pickathon'],
-    veh: ['south', 'See the vehicle camps'],
-    bike: ['bike', 'How biking in works'],
-    drop: ['drop', 'How drop-off works'],
-    none: ['none', 'Places to stay nearby'],
-    tent: ['tent', 'What tent camping is like'],
-    willow: ['willow', 'See Willow Camp'],
-    south: ['south', 'See South Camp'],
-    drive: ['park', 'Where to park'],
-    shuttle: ['shuttle', 'Where it picks up'],
-    cur: ['curation', 'What a seating is like'],
+    adult: ['adult', 'What a pass includes', 'What a pass includes'],
+    teen: ['teen', 'Teens at Pickathon', 'Teens at Pickathon'],
+    kid: ['kids', 'Kids at Pickathon', 'Kids at Pickathon'],
+    veh: ['south', 'Vehicle camps, maps and ADA', 'Vehicle camping'],
+    bike: ['bike', 'How biking in works', 'How biking in works'],
+    drop: ['drop', 'How drop-off works', 'How drop-off works'],
+    none: ['none', 'Hotels and places to stay', 'Hotels and rentals'],
+    tent: ['tent', 'Tent camps, gear and ADA', 'Tent camping'],
+    willow: ['willow', 'See Willow Camp', 'What it’s like'],
+    south: ['south', 'See South Camp', 'What it’s like'],
+    drive: ['park', 'Where to park', 'Where to park'],
+    shuttle: ['shuttle', 'Where it picks up', 'Where it stops'],
+    cur: ['curation', 'What a seating is like', 'How a seating works'],
   };
   var COL =
     null; /* Dec 9: on People, Sleep, Travel and Extras the same calls draw TILES: acc() and row() collect their choices and tileWrap() lays them out */
@@ -858,6 +858,27 @@
           '</span></div></div>' +
           prow(p)
         : '';
+    /* Dec 11 (Zale): Home on a phone shows the price for the days picked in ONE compact card, so the photo, the days, the price and the
+       checkout bar fit the first screen. Same facts as the card and the age row (which wider screens keep). */
+    var cp = '';
+    if (p && p.k) {
+      var cwk = p.k === 'p3' || p.k === 'p4',
+        cpat = U.pat || p.k === 'pat';
+      cp =
+        '<div class="t7h-cp"><div class="t7h-cp1"><span class="l"><small>' +
+        (p.k === 'days' ? 'That’s' : 'That’s the') +
+        '</small><b>' +
+        esc(p.name) +
+        '</b><i>' +
+        esc(p.meta) +
+        '</i></span><span class="r"><b class="num">' +
+        money(p.each) +
+        '</b><small>' +
+        (cpat ? 'per person' : cwk ? 'per adult' : 'adults and teens') +
+        '</small></span></div><p class="t7h-cp2">' +
+        (cpat ? 'Any age, one per person' : cwk ? 'Teens ' + money(unit('teen')) + ' · Kids 12 and under free' : 'Kids 12 and under free') +
+        '</p></div>';
+    }
     var dayFrom = Math.min.apply(null, ['dthu', 'dfri', 'dsat', 'dsun'].map(unit).filter(Boolean));
     var up = '';
     if (p && p.k === 'p3' && !U.pat) {
@@ -918,7 +939,9 @@
         '" data-a="pat">' +
         (U.pat
           ? 'Patron Pass picked. <u>Undo</u>'
-          : 'Or Patron, Wednesday to Sunday, any age: <u>' + money(unit('patron')) + '</u>') +
+          : '<b>Patron Pass · ' +
+            money(unit('patron')) +
+            '</b><span>Backstage all weekend, meals in the artist village and early entry Wednesday. Any age.</span>') +
         '</button>';
     var soldA =
       p && p.sold
@@ -932,6 +955,7 @@
       cal: cal,
       dpanel: dpanel,
       res: res,
+      cp: cp,
       up: up,
       alt: alt,
       soldA: soldA,
@@ -984,11 +1008,14 @@
       ' · Tent camping included · Kids free · Fee included</b></p>' +
       '<div class="t7-m1 t7-hres">' +
       soldA +
-      up +
       res +
+      cp +
+      up +
       '</div></div>' +
       soldNote(on, gone) +
-      '<button type="button" class="t7-glink t7-hp" data-a="haspass">Already have a pass? Add camping, parking or meals →</button><div class="t7-m1">' +
+      '<button type="button" class="t7-glink t7-hp' +
+      (p && p.k ? ' t7-hpk' : '') +
+      '" data-a="haspass">Already have a pass? Add camping, parking or meals →</button><div class="t7-m1">' +
       alt +
       '</div>' +
       '</div>' +
@@ -1000,12 +1027,14 @@
     days();
     if (!DB) return '<div class="t7h"><p class="t7-pl">Prices are loading…</p></div>';
     var right = DB.ok
-      ? DB.soldA + DB.res + DB.up + DB.alt
+      ? DB.soldA + DB.res + DB.cp + DB.up + DB.alt
       : '<p class="t7h-pr">' + DB.price + '<br>Tent camping included · Kids free</p>' + DB.soldA + DB.alt;
     return (
       '<div class="t7h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' +
       DB.img +
-      ')" role="img" aria-label="Pickathon 2026 on the farm"></div>' +
+      ')" role="img" aria-label="Pickathon 2026 on the farm">' +
+      homeTitle() +
+      '</div>' +
       '<div class="t7-dd">' +
       DB.cal +
       '</div>' +
@@ -1018,6 +1047,108 @@
       homeBar()
     );
   }
+  /* Dec 11 (Zale: "put the words on the photo", fit the phone): the section's title and dates sit on the photo (phone CSS shows this
+     copy and hides the stacked one; screen readers keep the real h2). Words come from Home's own heading, never typed twice. */
+  function homeTitle() {
+    var h = document.getElementById('h2-h4'),
+      d = document.querySelector('#pkh2 .h2-s6l'),
+      n = h && h.parentElement && h.parentElement.querySelector('.h2-btn');
+    return (
+      '<div class="t7h-ttl" aria-hidden="true">' +
+      (n ? '<b>' + esc(n.textContent) + '</b>' : '') +
+      '<span class="t">' +
+      esc(h ? h.textContent : 'Come this August') +
+      '</span>' +
+      (d ? '<span class="d">' + esc(d.textContent) + '</span>' : '') +
+      '</div>'
+    );
+  }
+  /* Dec 11 (Zale): on a phone the section fits the screen when you arrive: photo with its words, the day tiles and the checkout bar.
+     The photo takes whatever height is left (never under 220px). The bar shows only once the section is on screen. */
+  var fitRaf = 0,
+    fitRes = 0,
+    fitBase = 0,
+    fitY = 0;
+  function homeFit() {
+    fitRaf = 0;
+    var r = document.getElementById('tk7');
+    if (!r || !r.classList.contains('t7-hm') || !r.isConnected || !r.getClientRects().length) {
+      document.documentElement.classList.remove('pk-hdr-tuck', 'tk7-hbar-on');
+      return;
+    }
+    var ph = r.querySelector('.t7h-ph'),
+      dd = r.querySelector('.t7-dd'),
+      bar = r.querySelector('.t7-hbar'),
+      sec = document.getElementById('h2-h4'),
+      H = document.documentElement;
+    if (!ph) return;
+    var phone = window.innerWidth < 768;
+    if (phone) {
+      var sc = ph.parentElement;
+      while (sc && sc !== document.body) {
+        var oy = getComputedStyle(sc).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && sc.scrollHeight > sc.clientHeight + 1) break;
+        sc = sc.parentElement;
+      }
+      var top = sc && sc !== document.body ? sc.getBoundingClientRect().top : 0,
+        bot = sc && sc !== document.body ? sc.getBoundingClientRect().bottom : window.innerHeight,
+        bh = bar ? bar.offsetHeight || 102 : 0,
+        avail = bot - top - bh,
+        ddh = dd ? dd.offsetHeight : 90,
+        rb = r.querySelector('.t7h-r'),
+        /* room for the price for the days picked; reserved before the first pick too, and never shrunk, so the photo doesn't jump */
+        rh = Math.max(rb ? rb.offsetHeight : 0, 150, fitRes);
+      fitRes = rh;
+      var h = Math.round(avail - ddh - rh - 12 - 12 - 12 - 16);
+      h = Math.max(180, Math.min(h, Math.round(window.innerWidth * 1.15)));
+      /* sized with the header showing; while the header is tucked away the photo takes its room, growing as the header slides,
+         so the days, prices and bar stay exactly where they are and no empty band opens at the bottom */
+      if (!H.classList.contains('pk-hdr-tuck')) fitBase = h;
+      r.style.setProperty('--t7h-phh', fitBase + (H.classList.contains('pk-hdr-tuck') ? parseFloat(H.style.getPropertyValue('--pk-hdrh')) || 0 : 0) + 'px');
+      H.style.setProperty('--t7-hbarh', bh + 'px');
+      /* Dec 11 (Zale: "a lot of space here"): the bar keeps its spot even while the cookie sheet is open; the sheet sits over it */
+      var on = !!(sec && (sec.closest('.h2-bt') || sec).parentElement && ph.getBoundingClientRect().top < window.innerHeight * 0.6);
+      r.classList.toggle('t7-hbar-on', on);
+      H.classList.toggle('tk7-hbar-on', on);
+      /* Dec 11 (Zale): in the installed app the tabs are the navigation, so at the ticket section the header tucks away as you scroll
+         down and slides back the moment you pull up. A phone browser keeps its header (it has no tabs). */
+      var app = H.classList.contains('pk-navb') && !H.classList.contains('pk-brw'),
+        y = sc && sc !== document.body ? sc.scrollTop : window.scrollY,
+        dy = y - fitY;
+      fitY = y;
+      var hd = document.querySelector('#root header');
+      if (hd && !H.classList.contains('pk-hdr-tuck')) H.style.setProperty('--pk-hdrh', hd.offsetHeight + 'px');
+      /* Dec 11 (Zale): only as the section settles into place: once the photo reaches the header, a further scroll down pushes the
+         header up; any pull up brings it back. */
+      var hdB = hd && !H.classList.contains('pk-hdr-tuck') ? hd.getBoundingClientRect().bottom : top,
+        near = ph.getBoundingClientRect().top <= hdB + 12;
+      var was = H.classList.contains('pk-hdr-tuck');
+      if (!app || !on) H.classList.remove('pk-hdr-tuck');
+      else if (dy < -4) H.classList.remove('pk-hdr-tuck');
+      else if (dy > 4 && near) H.classList.add('pk-hdr-tuck');
+      if (was !== H.classList.contains('pk-hdr-tuck'))
+        r.style.setProperty('--t7h-phh', fitBase + (H.classList.contains('pk-hdr-tuck') ? parseFloat(H.style.getPropertyValue('--pk-hdrh')) || 0 : 0) + 'px');
+    } else {
+      r.classList.remove('t7-hbar-on');
+      H.classList.remove('tk7-hbar-on');
+      H.classList.remove('pk-hdr-tuck');
+    }
+  }
+  function homeFitSoon() {
+    if (!fitRaf) fitRaf = requestAnimationFrame(homeFit);
+  }
+  if (!window.__pkHomeFit) {
+    window.__pkHomeFit = 1;
+    document.addEventListener('scroll', homeFitSoon, { capture: true, passive: true });
+    window.addEventListener('resize', homeFitSoon);
+    window.addEventListener('resize', function () {
+      stepFit();
+    });
+    window.addEventListener('hashchange', function () {
+      document.documentElement.classList.remove('pk-hdr-tuck');
+      homeFitSoon();
+    });
+  }
   /* Dec 10 (Zale): Home keeps a checkout bar at the bottom of phones and the app from the start. With nothing picked it shows
      one adult on the 4-Day; once an order exists it shows the order. The helper line sits in the bar. */
   function homeBar() {
@@ -1026,7 +1157,8 @@
       ok = !!(DB && DB.ok),
       p4 = unit('p4'),
       box,
-      act;
+      act,
+      lab = 'Next: people →';
     if (n) {
       box =
         '<button type="button" class="t7-ord" data-a="cart" aria-label="Your order"><span><small>' +
@@ -1036,6 +1168,14 @@
         o.totalS +
         '</b></span><i aria-hidden="true">⌃</i></button>';
       act = ok ? 'data-a="next"' : 'data-a="goto" data-id="who"';
+      var far = '';
+      try {
+        far = localStorage.getItem('pk27step') || '';
+      } catch (x) {}
+      if (far && far !== 'days' && STEPS.indexOf(far) > 0) {
+        act = 'data-a="goto" data-id="' + far + '"';
+        lab = 'Continue: ' + (far === 'plan' ? 'checkout' : NAMES[far].toLowerCase()) + ' →';
+      }
     } else {
       box =
         '<div class="t7-ord t7-ord0"><span><small>4-Day · 1 adult</small><b>' +
@@ -1048,7 +1188,9 @@
       box +
       '<button type="button" class="t7-btn t7-pri" ' +
       act +
-      '>Next: people →</button></div><div class="t7-hint">Kids 12 and under free · Teen 4-Day half price</div></div>'
+      '>' +
+      lab +
+      '</button></div></div>' /* Dec 11 (Zale): the helper line left the bar; the price card says it */
     );
   }
   function who() {
@@ -1352,20 +1494,26 @@
         pid = vid + 'p';
       /* Dec 9 (Zale): short facts, the neighborhood's own logo, plus and minus like the tiles; laid out as head (logo, name, price), one line about the place, then a foot row (power left, sites right) */
       var VSZ = ['fits 16′×18′', '16′ to 26′', '26′ to 36′'];
+      /* each power label has a long form (wider screens) and a short one (.ps, a phone's one-row card) */
+      var two = function (l, sh) {
+        return '<span class="pl">' + l + '</span><span class="ps">' + sh + '</span>';
+      };
       var pwl =
         vt === 0
           ? '<span class="pw">No power at car sites</span>'
           : c === 'south'
-            ? '<span class="pw">⚡ Power included</span>'
+            ? '<span class="pw">' + two('⚡ Power included', '⚡ Included') + '</span>'
             : on
               ? '<button type="button" class="t7-pwc' +
                 (r.pwr ? ' on' : '') +
                 '" data-a="pwr" aria-pressed="' +
                 (r.pwr ? 'true' : 'false') +
-                '">⚡ ' +
-                (r.pwr ? 'Power added' : 'Add power +' + money(unit(pid))) +
+                '" aria-label="' +
+                (r.pwr ? 'Power added' : 'Add power, ' + money(unit(pid))) +
+                '">' +
+                (r.pwr ? two('⚡ Power added', '⚡ Added') : two('⚡ Add power +' + money(unit(pid)), '⚡ +' + money(unit(pid)))) +
                 '</button>'
-              : '<span class="pw">⚡ Power add-on, +' + money(unit(pid)) + '</span>';
+              : '<span class="pw">' + two('⚡ Power add-on, +' + money(unit(pid)), '⚡ +' + money(unit(pid))) + '</span>';
       var ctl = so
         ? '<span class="t7-so">Sold out</span>'
         : on
@@ -1378,6 +1526,8 @@
           : st('pk:camp' + c.charAt(0), 0, 0, 1, nm + ' sites');
       return (
         '<div class="t7-camp' +
+        (c === vw ? ' vw' : '') +
+        (vt === 0 ? ' vt0' : '') +
         (on ? ' on' : '') +
         (so ? ' sold' : '') +
         '"><div class="hd"><img src="ic/' +
@@ -1388,6 +1538,8 @@
         (so ? '' : money(unit(vid))) +
         '</em></div><p class="wh">' +
         where +
+        '</p><p class="wh2">' +
+        (c === 'south' ? 'At the main gate' : 'Half a mile out') +
         '</p><p class="vs">' +
         VN[vt] +
         ' sites ' +
@@ -1413,7 +1565,31 @@
         );
       }).join('') +
       '</div>';
+    /* Dec 11 (Zale, phone window): a phone shows one camp at a time; this switch picks which one you're looking at */
+    var vw = U.vw || (isV ? cur : 'south');
     var vbody =
+      '<div class="t7-vbox">' +
+      VCHIPS +
+      '<div class="t7-vsw t7-cvw" role="group" aria-label="Which camp">' +
+      [
+        ['south', 'South Camp', 'By the main entrance'],
+        ['willow', 'Willow Camp', 'Half a mile out'],
+      ]
+        .map(function (x) {
+          return (
+            '<button type="button" class="' +
+            (x[0] === vw ? 'on' : '') +
+            '" data-a="vw" data-id="' +
+            x[0] +
+            '"><b>' +
+            x[1] +
+            '</b><small>' +
+            x[2] +
+            '</small></button>'
+          );
+        })
+        .join('') +
+      '</div>' +
       '<div class="t7-camps">' +
       camp('south', 'South Camp', 'On site, in the lot across the street from the Farmhouse, by the main entrance.') +
       camp(
@@ -1421,7 +1597,7 @@
         'Willow Camp',
         'A quiet field under a big willow, half a mile from the farm. A nice retreat: walk in or ride the shuttle.'
       ) +
-      '</div>' +
+      '</div></div>' +
       '<div class="t7-fcfs">Camping is first come, first served. Your spot is held when you check out.</div>';
     var N = partyN(r);
     if (U.tents == null) U.tents = r.sleep === 'tent' ? N : 0;
@@ -1482,7 +1658,7 @@
         soldAll
       ) +
       acc('none', r.sleep === 'none', 'Stay nearby', 'Sleep in a bed and come in each day', '', '') +
-      '<button type="button" class="t7-quiet" data-a="panel" data-id="ada">Need accessible camping or parking? <u>ADA sites and help</u></button></div>' +
+      '<button type="button" class="t7-quiet" data-a="panel" data-id="ada"><u>ADA camping and parking</u> <span aria-hidden="true">→</span></button></div>' +
       bar('Next: travel', !!r.sleep)
     );
   }
@@ -2160,6 +2336,14 @@
             'Leave your gear at your Gear Drop in the pile marked <b>TO WELCOME LOT</b>. Trucks carry it out; pickup times come with the 2027 guide.',
           ],
         ],
+        [
+          'Access',
+          'Accessible camping and parking',
+          [
+            'ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.',
+            '<button type="button" class="t7-link" data-a="panel" data-id="ada">ADA sites and help →</button>',
+          ],
+        ],
       ],
       map: 'i/tk7/map_tent.webp',
       mapnote:
@@ -2195,6 +2379,14 @@
           'Power and rules',
           ['<b>Power is an add-on</b> for vans and RVs. Add it with your spot.', 'No generators.'],
         ],
+        [
+          'Access',
+          'Accessible camping and parking',
+          [
+            'ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.',
+            '<button type="button" class="t7-link" data-a="panel" data-id="ada">ADA sites and help →</button>',
+          ],
+        ],
       ],
       map: 'i/tk7/map_willow.webp',
       mapnote: 'A half-mile walk to the front gate, or ride the free shuttle.',
@@ -2224,6 +2416,14 @@
           ],
         ],
         ['Power', 'Power and rules', ['<b>Van and RV spots include power.</b>', 'No generators.']],
+        [
+          'Access',
+          'Accessible camping and parking',
+          [
+            'ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.',
+            '<button type="button" class="t7-link" data-a="panel" data-id="ada">ADA sites and help →</button>',
+          ],
+        ],
       ],
       map: 'i/tk7/map_south.webp',
       mapnote: 'Directly across the road from the front gate.',
@@ -2382,6 +2582,14 @@
             'Drive: park at the Welcome Lot, 19208 SE Foster Rd, Damascus, and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.',
             'No car needed: stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Or rideshare to the Farmhouse.',
             '<a href="#/plan/sleep/hotel" data-a="trip">Where to stay, in Plan your trip →</a>',
+          ],
+        ],
+        [
+          'Access',
+          'Accessible parking',
+          [
+            'ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome.',
+            '<button type="button" class="t7-link" data-a="panel" data-id="ada">ADA sites and help →</button>',
           ],
         ],
       ],
@@ -2669,6 +2877,10 @@
     if (s !== U.step) U.pay = '';
     U.step = s;
     if (s !== 'days') U.seen = true;
+    /* Dec 11 (Zale): remember the step they reached, across app launches, so Home's bar and the Tickets tab drop them back into it */
+    try {
+      if (s !== 'days') localStorage.setItem('pk27step', s);
+    } catch (x) {}
     keep();
     closeSheet();
     if (root && !root.classList.contains('t7-layer')) {
@@ -2780,6 +2992,7 @@
         c.filter(function (t) {
           return t.on;
         })[0] || c[0];
+    var curCtl = '';
     var tiles =
       '<div class="t7-tl t7-n' +
       c.length +
@@ -2802,6 +3015,7 @@
                         (t.on && t.id === (U.step === 'stay' ? 'tent' : 'later'))
                       ? ''
                       : st('pk:' + t.id, t.on ? 1 : 0, 0, 1, plain(t.t));
+          if (lk) curCtl = ctl;
           return (
             '<div class="t7-tile2' +
             (t.on ? ' on' : '') +
@@ -2825,12 +3039,17 @@
         .join('') +
       '</div>';
     var mk = MK[cur.id],
+      /* Dec 11 (Zale, option 1): more info lives on the photo; the photo shows the tile you're looking at, a chip on it says so, and a tap anywhere on the photo opens the pop-up */
       plink = mk
         ? '<button type="button" class="t7-plink" data-a="panel" data-id="' +
           mk[0] +
-          '">' +
+          '" aria-label="' +
+          esc(plain(mk[1])) +
+          '"><span class="pl">' +
           mk[1] +
-          ' <span aria-hidden="true">→</span></button>'
+          ' <span aria-hidden="true">→</span></span><span class="ps" aria-hidden="true">' +
+          (mk[2] || mk[1]) +
+          ' ›</span></button>'
         : '';
     /* Dec 9 (Zale): the box under the tiles only repeated the tile; it now holds only what the tile can't (vehicle chips, camp cards), else it goes */
     var panel = cur.body ? '<div class="t7-tp" aria-live="polite">' + cur.body + '</div>' : '';
@@ -2841,13 +3060,37 @@
         (cf
           ? ' · ' + cf
           : ''); /* Dec 9 (Zale): the line over the question names the tile you are looking at, not a fixed slogan */
-    var hz = m ? hero(true, TIMG[cur.id] || IMG.hero, esc(ceb), m[2], '', plink) : '';
+    /* Dec 11 (Zale): the photo asks the step's question until you tap a tile, then its title speaks to that choice */
+    var TT = {
+        adult: 'Grown-ups, 18 and up',
+        teen: 'Bringing teens',
+        kid: 'Bringing kids',
+        tent: 'Camp in the forest',
+        veh: 'Camp by your car',
+        none: 'Stay nearby',
+        drive: 'Drive and park',
+        shuttle: 'Ride the shuttle',
+        bike: 'Bike in',
+        drop: 'Get dropped off',
+        cur: 'Dinner, then a show',
+        dish: 'Your own cup and plate',
+        give: 'Help build the farm',
+      },
+      ttl = m ? (U.tch && U.tch[U.step] && TT[cur.id]) || m[2] : '';
+    var hz = m ? hero(true, TIMG[cur.id] || IMG.hero, esc(ceb), ttl, '', plink) : '';
+    if (hz && mk) hz = hz.replace('<div class="t7-hero', '<div data-a="panel" data-id="' + mk[0] + '" class="t7-hero');
     if (m) h = h.replace(m[0], '');
     var gm = /<!--gold-->([\s\S]*?)<!--\/gold-->/.exec(h),
       gold = gm ? gm[1] : '';
     if (gm) h = h.replace(gm[0], '');
     var ql = quiet
-      ? '<button type="button" class="t7-quiet" data-a="pk:later" data-d="1">' +
+      ? '<button type="button" class="t7-quiet' +
+        (c.some(function (t) {
+          return t.on;
+        })
+          ? ' t7-qhas'
+          : '') +
+        '" data-a="pk:later" data-d="1">' +
         (quiet.on ? 'Not sure yet ✓' : 'Not sure yet. Decide later') +
         '</button>'
       : '';
@@ -2855,10 +3098,19 @@
       '<!--t7tiles-->',
       '<div class="t7-tw' +
         (panel ? '' : ' t7-one') +
+        (cur.on ? '' : ' t7-np') +
         '"><div class="t7-lc">' +
         hz +
         tiles +
-        (U.step === 'stay' && VCHIPS && (cur.id === 'veh' || /^(w|s)(car|van|rv)$/.test(rec().sleep || ''))
+        (U.step === 'go' && curCtl && c.length > 1
+          ? '<div class="t7-lkct"><span>' +
+            esc({ drive: 'Cars', shuttle: 'Riders', bike: 'Bicycle Pass', drop: 'Drop-off' }[cur.id] || plain(cur.t)) +
+            '</span>' +
+            curCtl +
+            '</div>'
+          : '') +
+        helpFor(cur.id) +
+        (U.step === 'stay' && VCHIPS && cur.id === 'veh' /* Dec 11: only while you look at Vehicle camping */
           ? '<div class="t7-vbar">' + VCHIPS + '</div>'
           : '') +
         ql +
@@ -2869,6 +3121,70 @@
         (U.step === 'stay' && panel ? SLINE : '') +
         '</div>'
     );
+  }
+  /* Dec 11 (Zale: lock every step into one phone window; "be really good about the helpful language below the selections").
+     One helper line under the choices, for the tile you're looking at, written only from the facts this step already states.
+     Phone CSS shows it in place of the facts list and the notes; wider screens keep the full panel. */
+  function helpFor(id) {
+    var r = rec(),
+      wk = r.pass === 'p3' || r.pass === 'p4',
+      day = !wk && r.pass !== 'pat' && !U.pat,
+      veh = VEHID.test(r.sleep || ''),
+      tent = r.sleep === 'tent',
+      H = {
+        adult: 'Each person gets their own pass. At least one adult on every order.',
+        teen: wk ? 'Teens are 13 to 17, at half the adult price.' : 'Day tickets are one price for everyone 13 and up.',
+        kid: 'Kids 12 and under get in free.',
+        tent: 'Included with your pass: pitch your tent in the forest and walk to every stage. First come, first served.',
+        veh:
+          'Sleep next to your car, van or RV: your site is its parking. ' +
+          ['Car sites fit 16′×18′.', 'Van sites fit 16′–26′.', 'RV sites fit 26′–36′.'][U.vt || 0],
+        none: 'Have your own place nearby? Great: come in each day. Need a bed? Our hotel partners are a short drive away.',
+        drive: veh
+          ? 'Your car parks at your ' +
+            (campOf(r.sleep) === 'willow' ? 'Willow' : 'South') +
+            ' Camp site, so it needs no parking pass. Pack everything before you park: once you’re in, you stay until Monday.'
+          : (tent
+              ? 'Park at the Welcome Lot and drop your gear at the Camphost Station; trucks carry it into the woods. '
+              : 'Park at the Welcome Lot; walk in or ride the free shuttle (until about 2 am). ') +
+            (day ? (r.pass === 'd2' ? 'One pass per car, good Saturday and Sunday.' : 'One pass per car, per day.') : 'One pass per car, good all weekend.'),
+        shuttle:
+          'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse. One pass per rider over 12' +
+          (tent ? '; your camp gear rides the bus with you.' : ', unlimited rides.'),
+        bike:
+          'About 11 miles on the Springwater Corridor. A free Bicycle Pass holds your spot in a monitored corral at the front.' +
+          (tent ? ' Group rides leave from Portland, and we haul your gear.' : ''),
+        drop:
+          'In and out at the Farmhouse entrance: your driver can’t park or wait on site.' +
+          (tent ? ' Leave your gear at the gear shuttle there.' : ''),
+        cur: 'A chef’s meal on the farm, then an artist plays. One seat each.',
+        dish: 'The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.',
+        give: 'Chip in for the tools, and for the students who help build the neighborhoods each summer.',
+      },
+      t = H[id];
+    if (!t) return '';
+    /* the link to more lives on the photo now (Dec 11, option 1) */
+    return '<p class="t7-help">' + esc(t) + '</p>';
+  }
+  /* the photo band on a phone is sized by the screen, never by what's picked, so switching tiles never moves the page */
+  function stepFit() {
+    var R = document.getElementById('tk7');
+    if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) return;
+    if (window.innerWidth >= 768) {
+      R.style.removeProperty('--t7-hh');
+      return;
+    }
+    var sc = document.getElementById('pk-scroll-phone') || document.scrollingElement,
+      prog = R.querySelector('.t7-prog') || R.querySelector('.t7-pnav'),
+      bar = [].slice.call(R.querySelectorAll('.t7-bar')).filter(function (e) {
+        return e.getClientRects().length;
+      })[0],
+      top = prog ? prog.getBoundingClientRect().bottom : sc.getBoundingClientRect ? sc.getBoundingClientRect().top : 0,
+      bt = bar ? bar.getBoundingClientRect().top : window.innerHeight,
+      room = bt - top;
+    /* per step, never per tile: the room each step's longest state needs below the photo */
+    var need = { days: 470, who: 340, stay: 470, go: 340, extras: 400, plan: 0 }[U.step] || 470;
+    R.style.setProperty('--t7-hh', Math.max(U.step === 'stay' ? 84 : U.step === 'days' ? 100 : 104, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need))) + 'px');
   }
   function stepHTML() {
     if (U.step === 'stay' && !camps(rec())) U.step = 'go';
@@ -2919,7 +3235,11 @@
     var H = document.documentElement,
       se = document.scrollingElement;
     /* installed app: the page scrolls inside main, so a moved frame is always a slip; put it back */
-    if (h && se && se.scrollTop > 0 && !H.classList.contains('pk-brw')) se.scrollTop = 0;
+    if (h && !H.classList.contains('pk-brw')) {
+      if (se && se.scrollTop > 0) se.scrollTop = 0;
+      /* the app's own frame (the box around header, page and tabs) never scrolls; a scrollIntoView can slide it (Dec 11) */
+      for (var a = n.parentElement; a && a !== document.body && a !== H; a = a.parentElement) if (a.scrollTop > 0) a.scrollTop = 0;
+    }
     H.style.setProperty('--pk-navh', h + 'px');
     H.classList.toggle('pk-navb', h > 0);
   }
@@ -2946,6 +3266,11 @@
   }
   function draw() {
     navSoon();
+    setTimeout(stepFit, 0);
+    setTimeout(stepFit, 350);
+    if (!root || !root.classList.contains('t7-hm')) document.documentElement.classList.remove('pk-hdr-tuck');
+    homeFitSoon();
+    setTimeout(homeFit, 300);
     if (!root || !K()) return;
     if (root.classList.contains('t7-hm')) {
       root.innerHTML = homeHTML();
@@ -2971,7 +3296,7 @@
     root.innerHTML =
       top +
       '<div class="t7-page' +
-      (/^(who|stay|go|extras)$/.test(U.step) ? ' t7-tws' : '') +
+      (/^(who|stay|go|extras)$/.test(U.step) ? ' t7-tws' : '') + ' t7-p-' + U.step +
       '">' +
       rail() +
       '<div class="t7-mid">' +
@@ -3013,6 +3338,14 @@
       draw();
       return;
     }
+    if (a === 'vw') {
+      U.vw = id;
+      U.lk = U.lk || {};
+      U.lk.stay = 'veh';
+      keep();
+      draw();
+      return;
+    }
     if (a === 'vt') {
       U.vt = +id;
       U.lk = U.lk || {};
@@ -3038,6 +3371,11 @@
       keep();
       draw();
       return;
+    }
+    /* a tap on a tile or its controls means the person has answered: the photo title now names their choice */
+    if (b.closest && (b.closest('.t7-tl') || b.closest('.t7-tp') || b.closest('.t7-lkct')) && a !== 'panel') {
+      U.tch = U.tch || {};
+      U.tch[U.step] = 1;
     }
     if (a === 'lk') {
       U.lk = U.lk || {};
@@ -3184,6 +3522,9 @@
     }
     if (a === 'restart') {
       K().clear();
+      try {
+        localStorage.removeItem('pk27step');
+      } catch (x) {}
       U.on = {};
       U.pat = false;
       U.g = [];
