@@ -399,7 +399,7 @@
           'flex: none; min-height: 38px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; ' +
           (on
             ? 'background: #F2EDE3; color: #12160F; border: 1px solid #F2EDE3'
-            : 'background: transparent; color: #F2EDE3; border: 1px solid #727D6B')
+            : 'background: transparent; color: #F2EDE3; border: 1px solid #8A8082')
         );
       };
       var setP = function (o) {
@@ -1366,7 +1366,7 @@
           'min-height: 36px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' +
           (on
             ? 'border: 0; background: #F2EDE3; color: #12160F'
-            : 'border: 1px solid #4A5544; background: transparent; color: #F2EDE3'),
+            : 'border: 2px solid #6A6163; background: transparent; color: #F2EDE3'),
         pick: function () {
           self.setState({ pastF: f[0], pastAll: false });
         },
@@ -1666,7 +1666,7 @@
         label: '2027',
         on: 'false',
         style:
-          'flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: transparent; color: #F2EDE3; border: 1px solid #4A5544',
+          'flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: transparent; color: #F2EDE3; border: 2px solid #6A6163',
         pick: function () {
           self.setState({ pyOpen: false, luArch: false, luYear: '' });
           self.go('lineup');
@@ -1682,7 +1682,7 @@
             'flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; ' +
             (on
               ? 'background: #F2EDE3; color: #12160F; border: 1px solid #F2EDE3'
-              : 'background: transparent; color: #F2EDE3; border: 1px solid #4A5544'),
+              : 'background: transparent; color: #F2EDE3; border: 2px solid #6A6163'),
           pick: function () {
             self.setState({ pastY: y.y, pyOpen: false });
             setTimeout(function () {
@@ -1781,7 +1781,7 @@
           'flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; ' +
           (on
             ? 'background: #F2EDE3; color: #12160F; border: 1px solid #F2EDE3'
-            : 'background: transparent; color: #F2EDE3; border: 1px solid #4A5544')
+            : 'background: transparent; color: #F2EDE3; border: 2px solid #6A6163')
         );
       };
       var setF = function (k) {
@@ -3268,7 +3268,7 @@
               c[1] +
               '; margin-bottom: 10px',
           labS: clip
-            ? 'align-self: flex-start; display: inline-block; padding: 2px 8px; background: #12160F; color: #F2EDE3; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase'
+            ? 'align-self: flex-start; display: inline-block; padding: 2px 8px; background: var(--ds-bg); color: #F2EDE3; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase'
             : 'align-self: flex-start; display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,0.28); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: ' +
               c[1],
           tst: clip
