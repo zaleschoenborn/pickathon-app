@@ -467,3 +467,36 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-p-stay .t7-hero .t7-plink { top: 8px !important; bottom: auto !important; }
   #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-p-stay .t7-hero h1 { font-size: 24px !important; }
 }
+
+/* ===== Dec 11 late (Zale on his iPhone): pop-ups are full screen on a phone; reached steps stay tappable ===== */
+@media (max-width:767px) {
+  /* A pop-up on a phone fills the screen: no sliver of the page above it, no handle that doesn't drag, nothing cut off at the bottom.
+     The photo runs under the status bar; the close button sits below it. */
+  .t7-sheet:not(.t7-x) {
+    top: 0 !important; bottom: 0 !important; max-height: none !important; height: 100% !important;
+    border-radius: 0 !important; box-shadow: none !important;
+  }
+  .t7-sheet .grab { display: none !important; }
+  .t7-sheet .x0 { top: calc(env(safe-area-inset-top, 0px) + 10px) !important; background: rgba(21,17,15,.72) !important; border-color: var(--ds-text,#F2EDE3) !important; }
+  .t7-sheet .body { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important; overscroll-behavior: contain; }
+}
+/* a step you've reached but aren't on reads like the done steps: tappable */
+#tk7 .t7-sp.rc button { opacity: 1; }
+/* Zale Dec 11 22:10: the ticket steps are a locked window on a phone, app or browser: no footer to scroll down to.
+   This touches the sitewide footer: Design Studio / Site Build place it with the footer rules. */
+@media (max-width:767px) {
+  html.tk7-on #pk-scroll-phone > footer,
+  html.tk7-on #pk-scroll-phone #pl2-foot,
+  html.tk7-on #pk-scroll-phone .pk-foot,
+  html.tk7-on body > footer { display: none !important; }
+  html.tk7-on #pk-scroll-phone { overscroll-behavior-y: none; }
+}
+@media (max-width:767px) {
+  /* #tk7 fills the screen (min-height 100%) but its padding was added on top, so every step scrolled 24-56px for nothing */
+  html.tk7-on #tk7:not(.t7-hm) { box-sizing: border-box !important; }
+}
+@media (max-width:767px) {
+  /* the space kept under a step is the bar's own height (measured, --t7-under), not a fixed 120px + 24px */
+  html.tk7-on #tk7:not(.t7-hm) { padding-bottom: 0 !important; }
+  html.tk7-on #tk7:not(.t7-hm) > .t7-page { padding-bottom: var(--t7-under, 120px) !important; }
+}
