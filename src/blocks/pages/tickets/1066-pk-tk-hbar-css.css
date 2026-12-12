@@ -507,3 +507,9 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
 @media (max-width:767px) {
   .t7-sheet .x0.bk { left: 10px !important; right: auto !important; font-size: 34px !important; line-height: 1 !important; padding-bottom: 4px; }
 }
+
+/* design_home-103 (Zale GO Dec 12 12:03): the on-photo title (number, "Come this August" and the date) is laid out for phones only.
+   On tablet and desktop the title already sits above the photo; the overlay printed "Come this August" and the date on top of each other. */
+@media (min-width:768px) {
+  #tk7.t7-hm .t7h-ttl { display: none !important; }
+}
