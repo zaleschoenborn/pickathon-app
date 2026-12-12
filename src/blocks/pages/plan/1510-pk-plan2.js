@@ -2544,6 +2544,7 @@
       return;
     }
     opener = from || document.activeElement;
+    if (window.__pkPagesLoad) window.__pkPagesLoad('plan-style');   // the sheet needs Plan's styles even when opened from Home (design_studio-176)
     scrim = document.createElement('div');
     scrim.className = 'pl2 pl-scrim';
     scrim.innerHTML =
