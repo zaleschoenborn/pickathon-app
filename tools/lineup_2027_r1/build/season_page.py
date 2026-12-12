@@ -106,7 +106,23 @@ def season_page(y):
 # on the stand-in year's data (2026) until the 2027 names arrive. Spec: design_specs/lineup_2027_after_reveal_dec11_draft1.md.
 # Opening B: the gold wordmark with the bat on the N, the centered ring, the reel, the top names (billing order) on the right.
 # Below: lineup chips (one at a time, Music first), the style picker (Music only), pinned with progress; the cards are the queue.
-_LU27 = [('music', 'Music'), ('DJ', 'DJs'), ('Family', 'Family'), ('Comedy', 'Comedy'), ('Literary', 'Literary')]
+_LU27 = [('music', 'Music'), ('DJ', 'DJs'), ('Comedy', 'Comedy'), ('Literary', 'Literary'), ('Family', 'Family'), ('wellness', 'Wellness'), ('curation', 'Curation')]   # Zale Dec 11 11:04: lineup order
+_LU27S = {'music': 'music', 'DJ': 'djs', 'Comedy': 'comedy', 'Literary': 'literary', 'Family': 'family', 'wellness': 'wellness', 'curation': 'curation'}   # chip -> the sets file's lineup
+# Dec 12: Schedule view = the Farm's music grid (design_farm -96, work/design_farm/music_grid_schedule_dec11), across lineups.
+# Each set's picture: the Farm's own bio photo map (places.js BIO, the same pictures the Farm grid shows), else the subject photo.
+def _sch_photos():
+    try:
+        m = _re.search(r'var BIO = (\{.*?\});', open(APP + 'tools/places_r1/places.js', encoding='utf-8').read())
+        B = json.loads(m.group(1)) if m else {}
+    except Exception:
+        B = {}
+    A, out = d.get('artists', {}), {}
+    for z in d.get('sets', []):
+        k = z.get('a')
+        if not k or k in out: continue
+        p = B.get(k) if loc(B.get(k)) else ((A.get(k) or {}).get('i') if loc((A.get(k) or {}).get('i')) else '')
+        if p and not p.endswith('/0.jpg'): out[k] = img(p, 300, 70)
+    return out
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
@@ -156,14 +172,20 @@ def lineup27_page(y):
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
     cnt = {k: sum(1 for x in acts if x['lu'] == k) for k, _ in _LU27}
-    chips = ''.join('<button type="button" class="lu27%s" data-lu="%s">%s <i>%d</i></button>' % (' on' if k == 'music' else '', k, t, cnt[k]) for k, t in _LU27 if cnt[k])
+    sl_on = set(z.get('l') for z in d.get('sets', []))
+    chips = ''.join('<button type="button" class="lu27%s%s" data-lu="%s" data-sl="%s"%s>%s <i>%d</i></button>' % (
+        ' on' if k == 'music' else '', '' if cnt[k] else ' sx', k, _LU27S[k], '' if cnt[k] else ' hidden', t, cnt[k]) for k, t in _LU27 if cnt[k] or _LU27S[k] in sl_on)
     def card(x):
         im = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(x['p'], 480, 72), fpos(x['p'], FOC))) if x['p'] else '<span class="ss-ty">%s</span>' % E(x['n'].upper())
         return ('<a class="ss-c" href="#" data-lu="%s" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
             x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
-    h += ('<section class="ss-lu ss-lu27" data-y="%s"><h2 class="h-big">THE 2027 LINEUP</h2><div class="ss-bar"><div class="lu27s" role="tablist">%s</div>'
+    h += ('<section class="ss-lu ss-lu27" data-y="%s"><div class="lu27hd"><h2 class="h-big">THE 2027 LINEUP</h2>'
+          '<div class="lu27v" role="tablist" aria-label="View"><button type="button" role="tab" class="on" data-v="lu" aria-selected="true">Lineup</button><button type="button" role="tab" data-v="sch" aria-selected="false">Schedule</button></div></div><div class="ss-bar">'
+          '<div class="lu27s" role="group" aria-label="Lineups">%s</div>'
           '<label class="ss-dd"><small>What kind of music do you love?</small><select class="ss-sel"><option value="">Every style</option>%s</select></label>'
-          '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div>'
-          '<p class="lu27n">Prototype on the 2026 lineup until the 2027 names arrive. Schedule view and liner notes come next.</p></section>') % (
-          y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order))
+          '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div><div class="sgb" hidden></div></div><div class="ss-q">%s</div>'
+          '<div class="lu27sch" hidden></div><script type="application/json" class="lu27ph">%s</script>'
+          '<p class="lu27n">Prototype on the 2026 lineup and schedule until the 2027 names and times arrive.</p></section>') % (
+          y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order),
+          json.dumps(_sch_photos(), separators=(',', ':')).replace('</', '<\\/'))
     return h

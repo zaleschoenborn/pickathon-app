@@ -1901,3 +1901,80 @@ main[id^="a-"]{overflow-x:clip}
 .ss-ty{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font:400 22px/1.05 var(--disp,'Pickathon 2014');color:#D7BE4E;background:#2A2526}
 .lu27n{font:14px var(--text,'Bricolage Grotesque');color:#8F877C;margin:22px 0 0}
 @media(max-width:900px){.ss-27 .lk27{width:280px;margin-bottom:14px}}
+/* Dec 12: 2027 Lineup Schedule view = the Farm's music grid (design_farm -96, places.css pkpl-sg* at c99aeb14c), same class names and sizes,
+   scoped to the Lineup page (it renders in its own shadow root). Pinned bar: Lineup|Schedule, lineup switches, day tabs, hour ruler. */
+.lu27v{display:flex;flex:none;border:1px solid #5a5250;border-radius:6px;overflow:hidden}
+.lu27v button{min-height:44px;min-width:92px;padding:0 14px;border:0;background:transparent;color:#E6DFD3;font:700 15px var(--text,'Bricolage Grotesque');cursor:pointer}
+.lu27v button+button{border-left:1px solid #5a5250}
+.lu27v button.on{background:rgba(217,181,58,.16);color:#D9B53A;box-shadow:inset 0 -3px 0 #D9B53A}
+.ss-lu27 .ss-bar{align-items:center}
+.ss-lu27 .lu27s{flex:1 1 100%;min-width:0}
+.lu27hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin:0 0 10px}.lu27hd .h-big{margin:0}
+@media(max-width:699px){.ss-lu27 .lu27v{flex:1 1 100%}.ss-lu27 .lu27v button{flex:1}}
+.ss-lu27.sch .ss-dd,.ss-lu27.sch .ss-pg{display:none}
+.ss-lu27.sch .lu27[aria-pressed="true"]{background:#D7BE4E;border-color:#D7BE4E;color:#1E1B1C}
+.ss-lu27 .sgb{flex:0 0 calc(100% + 2*clamp(16px,3vw,40px));margin:0 calc(-1*clamp(16px,3vw,40px)) -12px}
+.ss-lu27 .sgb[hidden]{display:none}
+.sgb .pkpl-gsbd{display:flex;gap:8px;align-items:center;padding:0 clamp(16px,3vw,40px) 10px}
+.sgb .pkpl-gsbj{flex:1 1 0;min-width:0;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#f1ead8;font:700 14px/1 var(--text,'Bricolage Grotesque');letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sgb .pkpl-gsbj.on{border-color:#D9B53A;color:#D9B53A;background:rgba(217,181,58,.16)}
+@media(min-width:1000px){.sgb .pkpl-gsbd{max-width:520px}}
+.pkpl-sgrw{position:relative;display:flex;height:30px;border-bottom:1px solid rgba(255,255,255,.14)}
+.pkpl-sgd{flex:none;width:var(--sw);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#D9B53A;border-right:1px solid rgba(255,255,255,.14)}
+.pkpl-sgr{position:relative;flex:1;min-width:0;height:30px;overflow:hidden}
+.pkpl-sgri{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.pkpl-sgri span{position:absolute;top:7px;height:23px;padding-left:6px;border-left:1px solid rgba(255,255,255,.22);font:700 12px/1 var(--text,'Bricolage Grotesque');color:#cfc7b3;white-space:nowrap}
+.lu27sch{margin:0 calc(-1*clamp(16px,3vw,40px))}
+.lu27sch[hidden]{display:none}
+.lu27sch .lu27n{padding:0 clamp(16px,3vw,40px)}
+.pkpl-sgg{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.pkpl-sgg::-webkit-scrollbar{display:none}
+.pkpl-sgi{position:relative}
+.pkpl-sgw{display:flex;height:118px;border-bottom:1px solid rgba(255,255,255,.1)}
+.pkpl-sgs{position:sticky;left:0;z-index:5;flex:none;width:var(--sw);height:100%;padding:0 6px;border-right:1px solid rgba(255,255,255,.14);background:var(--ground,#1E1B1C);color:#f1ead8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center}
+.pkpl-sgs img{width:28px;height:28px;border-radius:50%}
+.pkpl-sgs b{font:700 12.5px/1.1 var(--text,'Bricolage Grotesque');text-align:center}
+.pkpl-sgw.off .pkpl-sgs{opacity:.45}
+.pkpl-sgl{position:relative;flex:none;height:118px;overflow:hidden;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px var(--ph))}
+.pkpl-sgc{position:absolute;top:6px;height:106px;box-sizing:border-box;padding:0;border-radius:8px;background:#1a1716;border:1px solid rgba(232,195,106,.32);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.pkpl-sgc.ph{border-color:rgba(255,255,255,.14)}
+.pkpl-sgc.hl{border-color:#D9B53A;box-shadow:0 0 0 1px #D9B53A}
+.pkpl-sgp{display:block;flex:none;width:100%;height:62px;object-fit:cover;object-position:50% 28%;margin:0}
+.pkpl-sgc .pkpl-gsa{flex:1 1 auto;display:flex;align-items:center;margin:0;padding:0 8px;border:0;border-top:2px solid rgba(232,195,106,.55);background:none;color:#f1ead8;font:700 13px/1.15 var(--text,'Bricolage Grotesque');text-align:left;overflow:hidden;cursor:pointer}
+.pkpl-sgc:not(.ph) .pkpl-gsa{border-top:0}
+.pkpl-sgc.lc .pkpl-gsa{border-top-color:var(--lc)}
+.pkpl-sgc.lc:not(.ph){box-shadow:inset 0 3px 0 var(--lc)}
+.pkpl-sgc.sm .pkpl-gsa{font-size:11.5px;padding:0 5px}
+.pkpl-sgc .pkpl-star{position:absolute;top:0;right:0;z-index:2;width:32px;height:32px;padding:7px;margin:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.pkpl-sgc.sm .pkpl-star{display:none}
+.pkpl-star svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.pkpl-star[aria-pressed="true"] svg{fill:#E3B94F;stroke:#E3B94F}
+@media(hover:hover){.pkpl-sgc .pkpl-gsa:hover{text-decoration:underline;text-decoration-color:#D9B53A;text-underline-offset:3px}}
+.pkpl-sgc .pkpl-gsa:active{color:#D9B53A}
+/* the artist pop-up: side panel on desktop, sheet on phone */
+.lu27pp{position:fixed;inset:0;z-index:90;display:none;background:rgba(0,0,0,.45)}
+.lu27pp.on{display:block}
+.lu27pb{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;background:#262221;border-radius:12px 12px 0 0;padding:18px 20px 28px;box-shadow:0 -12px 30px rgba(0,0,0,.5)}
+@media(min-width:900px){.lu27pb{left:auto;top:0;width:440px;max-height:none;border-radius:0;padding:26px 28px 40px;box-shadow:-12px 0 30px rgba(0,0,0,.5)}}
+.lu27ph{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 12px;padding-right:48px;position:relative}
+.lu27ph small{flex:1 1 100%;font:800 13px/1 var(--text,'Bricolage Grotesque');letter-spacing:.14em;color:#D9B53A}
+.lu27ph b{font:400 30px/1.05 var(--display);letter-spacing:.03em;text-transform:uppercase;color:#F4EFE6}
+.lu27px{position:absolute;right:-8px;top:-8px;width:44px;height:44px;border:0;border-radius:4px;background:none;color:#F4EFE6;font:400 30px/1 system-ui;cursor:pointer}
+.lu27po{margin:10px 0 14px;font:400 17px/1.35 var(--text,'Bricolage Grotesque');color:#E6DFD3}
+.lu27sp{margin:0 0 6px}
+.lu27pk{margin:22px 0 8px;font:800 13px/1 var(--text,'Bricolage Grotesque');letter-spacing:.14em;text-transform:uppercase;color:#D9B53A}
+.lu27pw{list-style:none;margin:0;padding:0}
+.lu27pw li{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid rgba(239,230,210,.1)}
+.lu27pw img{width:36px;height:36px;border-radius:50%;flex:none}
+.lu27pw span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.lu27pt,.lu27pn{border:0;background:none;padding:0;min-height:44px;text-align:left;cursor:pointer;font:700 15px var(--text,'Bricolage Grotesque');color:#F4EFE6}
+.lu27pt{flex:none;width:86px}
+.lu27pn{min-height:28px;text-decoration:underline;text-decoration-color:rgba(217,181,58,.6);text-underline-offset:3px}
+.lu27pw small{font:400 14px var(--text,'Bricolage Grotesque');color:#B9B3A6}
+.lu27pw .pkpl-star{flex:none;width:44px;height:44px;padding:10px;border:0;background:none;cursor:pointer}
+.lu27pw .pkpl-star svg{width:24px;height:24px;stroke:#C9BFAE}
+.lu27pbio p{margin:16px 0 0;font:400 16px/1.5 var(--text,'Bricolage Grotesque');color:#E6DFD3}
+.lu27pv{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#111}
+.lu27pv img{width:100%;height:100%;object-fit:cover;display:block}
+.lu27pv .ring{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.lu27pv .ring svg{width:30px;height:30px;margin-left:3px}

@@ -246,6 +246,14 @@
       }
     }
     if (!d) return;
+    /* Dec 12 (Zale: tapped Adi Oasis and X, got Viagra Boys): remember which video the frame says it holds, so a reused frame
+       that ignored the switch is caught (YouTube: videoData.video_id or videoUrl; Vimeo: the loaded event's id) */
+    try {
+      var inf0 = d.event === 'infoDelivery' || d.event === 'initialDelivery' ? d.info : null;
+      if (inf0 && inf0.videoData && inf0.videoData.video_id) fr._has = String(inf0.videoData.video_id);
+      else if (inf0 && inf0.videoUrl) { var mv = String(inf0.videoUrl).match(/[?&]v=([A-Za-z0-9_-]{11})/); if (mv) fr._has = mv[1]; }
+      if (d.event === 'loaded' && d.data && d.data.id) fr._has = String(d.data.id);
+    } catch (x) {}
     if (d.event === 'infoDelivery' && d.info && typeof d.info.muted === 'boolean') rmu = d.info.muted;
     else if (d.method === 'getMuted' && typeof d.value === 'boolean') rmu = d.value;
     if (rmu === true && !muted && Date.now() > mg) {
@@ -403,12 +411,23 @@
           });
         }
       } catch (x) {}
+      var want = String(S.y ? S.id : S.vid);
+      cur._want = want;
       stT = setTimeout(function () {
         if (fr === cur && !started) {
           cur._k = '';
           play();
         }
       }, 6500);
+      /* the reused frame still reports the old video after the switch: build a fresh one with the new video */
+      [2600, 4200].forEach(function (ms) {
+        setTimeout(function () {
+          if (fr !== cur || cur._want !== want || !cur._has || cur._has === want) return;
+          cur._k = '';
+          cur._has = '';
+          play();
+        }, ms);
+      });
       mg = Date.now() + 1800;
       chkSnd(cur);
       fill(t);

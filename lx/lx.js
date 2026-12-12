@@ -696,7 +696,88 @@ function pkPick(box, opt) {
       prog();
     }
     if (sel) sel.addEventListener('change', apply);
-    chips.forEach(function (c) { c.addEventListener('click', function () { chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
+    // Dec 12 (Zale's OK 19:28; spec lineup_2027_after_reveal_dec11 item 6): the Schedule view is the Farm's music grid (design_farm -96,
+    // gsRows/gsHTML in tools/places_r1/places.js), ported across lineups: day tabs, places down the left (96px), 132px an hour, 118px rows,
+    // empty rows dimmed, after midnight counts as the same night, set cards with photo, name and star (star = the set id, shared with the Farm).
+    // The chip row becomes the lineup switches: the chip picked above starts on, more can be switched on. A tap on the grid only opens the pop-up.
+    var vw = lu.querySelector('.lu27v'), sch = lu.querySelector('.lu27sch'), sgb = lu.querySelector('.ss-bar .sgb'), q27 = lu.querySelector('.ss-q'), V = 'lu', SD = '', SON = [], SHL = '', PH27 = {};
+    try { PH27 = JSON.parse((lu.querySelector('.lu27ph') || {}).textContent || '{}'); Object.keys(PH27).forEach(function (k) { PH27[k] = String(PH27[k]).replace(/^img\//, 'tools/lineup_2027_r1/img/'); }); } catch (x) {}   // build.py writes img/...; the page is served from the site root (port.py moves card src the same way)
+    var LUC = { music: '#D9B53A', djs: '#86B4D8', comedy: '#E39A78', literary: '#B3A4E0', family: '#97C893', wellness: '#79C7BC', curation: '#DDA6BF' };
+    var SPOT = { 'coyote-crafts': 'coyote', 'coyote-workshop': 'coyote', 'coyote-stage': 'coyote', 'cedarwood': 'coyote', 'feeding-nest': 'coyote', 'trackers': 'coyote', 'refuge': 'refuge' };
+    function D27() { var a = window.__pkApp, st = (a && a.state) || window.__pkSt || {}; return st.data || null; }
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function mn(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return 0; var h = +m[1]; return (h < 6 ? h + 24 : h) * 60 + +m[2]; }
+    function dnL(d, n) { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: n ? 'short' : 'long' }); } catch (x) { return d; } }
+    function t12(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return ''; var h = +m[1]; return (h % 12 || 12) + (m[2] === '00' ? '' : ':' + m[2]) + (h < 12 ? ' AM' : ' PM'); }
+    function hoodOf(D, z) { var h = ''; (D.stages || []).forEach(function (x) { if (x.id === z.st) h = x.h; }); h = h || SPOT[z.st] || ''; return h && D.hoods && D.hoods[h] ? h : ''; }
+    function rows27() { var D = D27(); if (!D) return []; return (D.sets || []).filter(function (z) { return z && z.s && z.d; }).map(function (z) { return { z: z, h: hoodOf(D, z) }; }).filter(function (q) { return q.h; }); }
+    function swOn() { return chips.filter(function (c) { return c.classList.contains('on'); }).map(function (c) { return c.dataset.sl; }); }
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+    function starB(D, q, nm) { var z = q.z; var x = { t: nm, d: dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]), hk: q.h, p: D.hoods[q.h].n, l: z.l, a: z.a }; return '<button type="button" class="pkpl-star" data-pkstar="set" data-id="' + esc(z.id) + '" data-x="' + esc(JSON.stringify(x)) + '" aria-pressed="false" aria-label="Star ' + esc(nm) + '">' + STAR + '</button>'; }
+    function drawSch() {
+      var D = D27(), R = rows27(); if (!D || !sch) { if (sch) sch.innerHTML = '<p class="lu27n">The schedule is loading.</p>'; return; }
+      var days = []; R.forEach(function (q) { if (days.indexOf(q.z.d) < 0) days.push(q.z.d); }); days.sort();
+      if (days.indexOf(SD) < 0) SD = days[0] || '';
+      // the switches: only lineups with something on the grid that day, counts are that day's sets
+      chips.forEach(function (c) { var n = R.filter(function (q) { return q.z.d === SD && q.z.l === c.dataset.sl; }).length; c.hidden = !n; var i = c.querySelector('i'); if (i) i.textContent = n; if (!n) c.classList.remove('on'); c.setAttribute('aria-pressed', c.classList.contains('on') ? 'true' : 'false'); });
+      var on = swOn(); if (!on.length) { var f = chips.filter(function (c) { return !c.hidden; })[0]; if (f) { f.classList.add('on'); f.setAttribute('aria-pressed', 'true'); on = swOn(); } }
+      var R2 = R.filter(function (q) { return on.indexOf(q.z.l) >= 0; }), dr = R2.filter(function (q) { return q.z.d === SD; });
+      var hh = Object.keys(D.hoods).filter(function (k) { return R2.some(function (q) { return q.h === k; }); });   // the Farm's place order; a place stays (dimmed) on days it has nothing
+      var PH = 132, SW = 96, g0 = Math.floor(Math.min.apply(null, dr.map(function (q) { return mn(q.z.s); }).concat([24 * 60])) / 60), g1 = Math.ceil(Math.max.apply(null, dr.map(function (q) { return mn(q.z.e || q.z.s) || mn(q.z.s) + 60; }).concat([g0 * 60 + 60])) / 60);
+      var GW = (g1 - g0) * PH, px = function (t) { return Math.round((mn(t) - g0 * 60) / 60 * PH); }, hl12 = function (h) { h = h % 24; return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }, hrs = []; for (var hx = g0; hx < g1; hx++) hrs.push(hx);
+      var multi = on.length > 1;
+      sgb.innerHTML = '<div class="pkpl-gsbd" role="tablist" aria-label="Day">' + days.map(function (d) { return '<button type="button" role="tab" class="pkpl-gsbj' + (d === SD ? ' on' : '') + '" data-gd="' + d + '" aria-selected="' + (d === SD) + '">' + esc(dnL(d, 1)) + '</button>'; }).join('') + '</div>' +
+        '<div class="pkpl-sgrw" style="--sw:' + SW + 'px"><b class="pkpl-sgd">' + esc(dnL(SD)) + '</b><div class="pkpl-sgr" aria-hidden="true"><div class="pkpl-sgri" style="width:' + GW + 'px">' + hrs.map(function (h) { return '<span style="left:' + ((h - g0) * PH) + 'px">' + hl12(h) + '</span>'; }).join('') + '</div></div></div>';
+      sch.innerHTML = '<div class="pkpl-sgg" style="--sw:' + SW + 'px;--ph:' + PH + 'px"><div class="pkpl-sgi" style="width:' + (SW + GW) + 'px">' + hh.map(function (k) {
+        var rs = dr.filter(function (q) { return q.h === k; }).sort(function (a, b) { return mn(a.z.s) - mn(b.z.s); });
+        return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><span class="pkpl-sgs"><img src="i/y27sv/' + k + '.svg" alt=""><b>' + esc(D.hoods[k].n) + '</b></span><div class="pkpl-sgl" style="width:' + GW + 'px">' + rs.map(function (q) {
+          var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q.z.s), w = Math.max(64, (q.z.e ? px(q.z.e) : x + PH) - x - 4), ph = PH27[q.z.a];
+          return '<div class="pkpl-sgc' + (String(q.z.id) === SHL ? ' hl' : '') + (w < 100 ? ' sm' : '') + (ph ? ' ph' : '') + (multi ? ' lc' : '') + '" data-sid="' + esc(q.z.id) + '" style="left:' + x + 'px;width:' + w + 'px;--lc:' + (LUC[q.z.l] || '#D9B53A') + '">' + (ph ? '<img class="pkpl-sgp" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa" data-l27p="' + esc(q.z.a) + '">' + esc(nm) + '</button>' + starB(D, q, nm) + '</div>';
+        }).join('') + '</div></div>';
+      }).join('') + '</div></div>' + (dr.length ? '' : '<p class="lu27n">Nothing on these lineups this day.</p>');
+      var gg = sch.querySelector('.pkpl-sgg'), ri = sgb.querySelector('.pkpl-sgri');
+      if (gg && ri) gg.addEventListener('scroll', function () { ri.style.transform = 'translateX(' + (-gg.scrollLeft) + 'px)'; }, { passive: true });
+      var hc = sch.querySelector('.pkpl-sgc.hl'); if (hc && gg) { gg.scrollLeft = Math.max(0, hc.offsetLeft - 40); }
+      try { var r0 = lu.getRootNode(); if (window.__pkStar && r0 && r0.querySelectorAll) [].forEach.call(sch.querySelectorAll('[data-pkstar]'), function (b) { var o = window.__pkStar.has('set', b.getAttribute('data-id')); b.setAttribute('aria-pressed', o ? 'true' : 'false'); }); } catch (x) {}
+    }
+    function setView(v) {
+      V = v; vw.querySelectorAll('button').forEach(function (b) { var o = b.dataset.v === v; b.classList.toggle('on', o); b.setAttribute('aria-selected', o ? 'true' : 'false'); });
+      lu.classList.toggle('sch', v === 'sch'); q27.hidden = v === 'sch'; sch.hidden = v !== 'sch'; sgb.hidden = v !== 'sch';
+      if (v === 'sch') { if (dd) dd.hidden = true; drawSch(); }
+      else { var f = chips.filter(function (c) { return c.classList.contains('on') && c.dataset.lu && !c.classList.contains('sx'); })[0] || chips[0]; chips.forEach(function (c) { var i = c.querySelector('i'); c.hidden = c.classList.contains('sx'); c.classList.toggle('on', c === f); c.setAttribute('aria-selected', c === f ? 'true' : 'false'); c.removeAttribute('aria-pressed'); if (i) i.textContent = cards.filter(function (x) { return x.dataset.lu === c.dataset.lu; }).length; }); apply(); }
+    }
+    if (vw && sch && sgb) {
+      vw.addEventListener('click', function (e) { var b = lxT(e).closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
+      sgb.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
+      sch.addEventListener('click', function (e) { var b = lxT(e).closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation(); pop27(b.dataset.l27p); });
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () {
+      if (V === 'sch') { c.classList.toggle('on'); if (!swOn().length) c.classList.add('on'); drawSch(); return; }   // schedule: switches, more than one can be on
+      chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
+    // The artist pop-up (spec item 7, first cut: no liner-note story yet). Desktop: a side panel; phone: a sheet. On the grid it only opens;
+    // the player keeps what it was playing. A place or a day and time in it jumps to that spot on this schedule, never the Farm map.
+    var pp = null;
+    function pop27(a) {
+      var D = D27(); if (!D) return; var A = (D.artists || {})[a] || {}, R = rows27().filter(function (q) { return q.z.a === a; }).sort(function (x, y) { return (x.z.d < y.z.d ? -1 : x.z.d > y.z.d ? 1 : 0) || mn(x.z.s) - mn(y.z.s); });
+      var L = ((D.lineups || []).filter(function (x) { return x.id === (A.l || (R[0] && R[0].z.l)); })[0] || {}).n || '', nm = A.n || a, bf = A.bf; if (typeof bf === 'string') { try { bf = JSON.parse(bf.replace(/'/g, '"')); } catch (x) { bf = [bf]; } } bf = (bf && bf.length ? bf : (A.b ? [A.b] : [])).slice(0, 3);
+      var v = (A.v || [])[0];
+      if (!pp) { pp = document.createElement('div'); pp.className = 'lu27pp'; pp.setAttribute('role', 'dialog'); pp.setAttribute('aria-modal', 'false'); lu.appendChild(pp);
+        pp.addEventListener('click', function (e) {
+          if (e.target === pp || lxT(e).closest('[data-ppx]')) { pp.classList.remove('on'); return; }
+          var j = lxT(e).closest('[data-pjump]'); if (j) { var f = j.dataset.pjump.split('|'); pp.classList.remove('on'); SD = f[0]; SHL = f[1]; var z = rows27().filter(function (q) { return String(q.z.id) === f[1]; })[0]; if (z && swOn().indexOf(z.z.l) < 0) { chips.forEach(function (c) { if (c.dataset.sl === z.z.l) c.classList.add('on'); }); } if (V !== 'sch') setView('sch'); else drawSch(); try { var c9 = sch.querySelector('.pkpl-sgc.hl'); if (c9) c9.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (x) {} return; }
+        });
+        lu.getRootNode().addEventListener('keydown', function (e) { if (e.key === 'Escape' && pp.classList.contains('on')) pp.classList.remove('on'); });
+      }
+      pp.setAttribute('aria-label', nm);
+      pp.innerHTML = '<div class="lu27pb"><div class="lu27ph"><small>' + esc(L.toUpperCase()) + ' &middot; 2027</small><b>' + esc(nm) + '</b><button type="button" class="lu27px" data-ppx="1" aria-label="Close">&times;</button></div>' +
+        (A.ol ? '<p class="lu27po">' + esc(A.ol) + '</p>' : '') +
+        (A.sp ? '<a class="btn line lu27sp" href="https://open.spotify.com/artist/' + esc(A.sp) + '" target="_blank" rel="noopener">Listen on Spotify</a>' : '') +
+        (R.length ? '<h3 class="lu27pk">When and where</h3><ol class="lu27pw">' + R.map(function (q) { var z = q.z, k = z.d + '|' + z.id; return '<li><button type="button" class="lu27pt" data-pjump="' + esc(k) + '">' + esc(dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1])) + '</button><img src="i/y27sv/' + q.h + '.svg" alt=""><span><button type="button" class="lu27pn" data-pjump="' + esc(k) + '">' + esc(D.hoods[q.h].n) + '</button><small>See the ' + esc(dnL(z.d)) + ' schedule there</small></span>' + starB(D, q, nm) + '</li>'; }).join('') + '</ol>' : '') +
+        (bf.length ? '<div class="lu27pbio">' + bf.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' : '') +
+        (v ? '<h3 class="lu27pk">Coming to Pickathon 2027</h3><a class="lu27pv" href="#" data-clip="https://www.youtube.com/watch?v=' + esc(v) + '"><img src="https://i.ytimg.com/vi/' + esc(v) + '/hqdefault.jpg" alt="" loading="lazy"><span class="ring"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg></span></a>' : '') + '</div>';
+      try { if (window.__pkStar) [].forEach.call(pp.querySelectorAll('[data-pkstar]'), function (b) { b.setAttribute('aria-pressed', window.__pkStar.has('set', b.getAttribute('data-id')) ? 'true' : 'false'); }); } catch (x) {}
+      pp.classList.add('on'); var px0 = pp.querySelector('.lu27px'); if (px0) px0.focus({ preventScroll: true });
+    }
     docOn('scroll', prog, { passive: true, capture: true }); prog();
   });
   
