@@ -509,7 +509,14 @@ function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e
 function seasonYr() {
   var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && VIEW === 'show' ? years(CUR.sh) : []);
   if (ys.length < 2) return null;
-  return { ys: ys, cur: chan ? CHC.y : CUR.y, pick: function (y) {
+  /* Dec 12 (Zale, phone season cards): peek at a season without switching to it: episode count, hook and a picture from its own episodes */
+  var pkC = chan ? CHC.id : null, pkS = chan ? null : CUR.sh;
+  var peek = function (y) {
+    var ix = chan ? chanEps(pkC, y) : showEps(pkS, y), c = chan ? chanOf(pkC) : SH[pkS], sea = chan ? (c.hk || {})[y] : (c.sea || {})[y], L = toL(ix), t = null;
+    L.forEach(function (q) { if (!t && q.th && q.th.indexOf('ytimg') < 0) t = q; }); t = t || L[0] || {};
+    return { n: ix.length, h: (sea && sea.h) || '', th: t.th || '', po: t.po || '' };
+  };
+  return { ys: ys, cur: chan ? CHC.y : CUR.y, peek: peek, pick: function (y) {
     var ix, lab;
     if (chan) { CHC.y = y; ix = chanEps(CHC.id, y); lab = CHC.t + ' · ' + yl(y); drawChan(); }
     else { CUR.y = y; ix = showEps(CUR.sh, y); lab = SH[CUR.sh].t + ' · ' + yl(y); drawSeason(); }

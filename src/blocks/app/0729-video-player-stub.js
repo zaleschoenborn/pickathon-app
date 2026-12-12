@@ -53,10 +53,10 @@
     });
     return true;
   };
-  window.__pkRadio = function (list, label, nm, yr, ctx) {
+  window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
     later(function () {
-      window.__pkRadio(list, label, nm, yr, ctx);
+      window.__pkRadio(list, label, nm, yr, ctx, i0);   /* Dec 12: pass the start index too (the artist player's first tap started at video 1) */
     });
   };
   window.__pkVideo = function () {
