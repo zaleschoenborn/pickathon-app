@@ -55,26 +55,40 @@ def season_page(y):
     for n in (thenL[:6] + (nowL[:6] if measured else thenL[6:8])):
         if n not in names: names.append(n)
     tr = {n: (thenL.index(n) if n in thenL else 99) for n in names}; nr = {n: (nowL.index(n) if n in nowL else 99) for n in names}
-    def zt(r): return [36, 31, 28, 26, 23, 21, 19, 18][r] if r < 8 else 16
+    # Dec 11 18:10 (Zale): tighter names that glide between then and now; each name carries its top in both views
+    def zt(r): return [30, 26, 23, 21, 19, 18, 17, 16][r] if r < 8 else 15
+    LH = 1.18
+    def tops(rank, scale, vis):
+        out, yy = {}, 0.0
+        for n in sorted(names, key=lambda k: rank[k]):
+            out[n] = yy
+            if vis(n): yy += zt(rank[n]) * scale * LH
+        return out, yy
+    nrk = nr if measured else tr
+    dT, dHt = tops(tr, 1, lambda n: True); dN, dHn = tops(nrk, 1, lambda n: True)
+    pT, pHt = tops(tr, .72, lambda n: tr[n] < 6); pN, pHn = tops(nrk, .72, lambda n: nrk[n] < 6)
     sp = ''
     for n in names:
         up = measured and tr[n] - nr[n] >= 3 and nr[n] < 6
-        sp += '<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--ot:%d;--on:%d;--zt:%d;--zn:%d">%s%s</a>' % (
-            ' up' if up else '', ' xt' if tr[n] >= 6 else '', ' xn' if nr[n] >= 6 else '', _aslug(n), E(n), y, tr[n], nr[n] if measured else tr[n], zt(tr[n]), zt(nr[n]) if measured else zt(tr[n]), E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
+        sp += ('<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" '
+               'style="--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
+            ' up' if up else '', ' xt' if tr[n] >= 6 else '', ' xn' if nrk[n] >= 6 else '', _aslug(n), E(n), y,
+            min(1.0, 330.0 / (len(_ORIG.get(n, n)) * 0.68 * .72 * max(zt(tr[n]), zt(nrk[n])) + 1)), zt(tr[n]), zt(nrk[n]), dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
+    nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (max(dHt, dHn), max(pHt, pHn))
     more = len(music) - len(names)
-    tvn = ('<div class="sstv"><small>THE %s BILL, THEN AND NOW</small><p><span class="c0">As we billed them in %s.</span><span class="c1">Where they stand today. <b>Gold</b> rose most.</span></p>'
-           '<div class="ssl"><b class="t0" data-s="0">%s</b><span class="trk" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i class="fl"></i><i class="kn"></i></span><b class="t1" data-s="1">TODAY</b></div></div>') % (y, y, y, y) if measured else (
+    tvn = ('<div class="sstv"><small>THE %s BILL, THEN AND NOW</small>'
+           '<div class="ssl"><b class="t0" data-s="0">%s</b><span class="trk" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i class="fl"></i><i class="kn"></i></span><b class="t1" data-s="1">TODAY</b></div></div>') % (y, y, y) if measured else (
            '<div class="sstv"><small>THE %s BILL</small><p>As the poster printed it.</p></div>' % y)
     dates = (P.get('dates') or '').upper().replace(', %s' % y, '').replace(' %s' % y, '')
     h = header('', '', chip=y)
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
           '<div class="ss-l"><img class="ss-bdg" src="%s" alt="Pickathon %s"><b>%s</b>%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
-          '<div class="ss-r">%s<div class="ssns">%s</div><span class="ssmore">AND %d MORE</span></div><i class="ss-st"></i></section>') % (
+          '<div class="ss-r">%s<div class="ssns" %s>%s</div><span class="ssmore">%sAND %d MORE</span></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
-          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, sp, max(0, more))
+          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, ('<span class="c0">AS BILLED IN %s &middot; </span><span class="c1"><b>GOLD</b> ROSE MOST &middot; </span>' % y) if measured else '', max(0, more))
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
