@@ -1043,9 +1043,12 @@
       '</div>' +
       '<div class="t7h-r">' +
       right +
-      '<button type="button" class="t7h-next" data-a="next"' +
+      /* Dec 12 (Zale's laptop): Next uses the site's primary button, like the bar's; "Kids free" only when no Kids card says it */
+      '<button type="button" class="t7-btn t7-pri t7h-next" data-a="next"' +
       (DB.ok ? '' : ' disabled') +
-      '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">Fee included · Kids 12 and under free</p></div></div>' +
+      '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">' +
+      (DB.ok ? 'Fee included' : 'Fee included · Kids 12 and under free') +
+      '</p></div></div>' +
       homeBar()
     );
   }
@@ -1505,17 +1508,17 @@
           ? '<span class="pw">No power at car sites</span>'
           : c === 'south'
             ? '<span class="pw">' + two('⚡ Power included', '⚡ Included') + '</span>'
-            : on
-              ? '<button type="button" class="t7-pwc' +
-                (r.pwr ? ' on' : '') +
-                '" data-a="pwr" aria-pressed="' +
-                (r.pwr ? 'true' : 'false') +
-                '" aria-label="' +
-                (r.pwr ? 'Power added' : 'Add power, ' + money(unit(pid))) +
+            : /* Dec 12 (Zale: "how will people buy electricity on Willow?"): always a clear, optional button; tapping it before
+                 Willow is picked picks one Willow site with power */
+              '<button type="button" class="t7-pwc' +
+                (on && r.pwr ? ' on' : '') +
+                '" data-a="' +
+                (on ? 'pwr' : 'pwrw') +
+                '" aria-pressed="' +
+                (on && r.pwr ? 'true' : 'false') +
                 '">' +
-                (r.pwr ? two('⚡ Power added', '⚡ Added') : two('⚡ Add power +' + money(unit(pid)), '⚡ +' + money(unit(pid)))) +
-                '</button>'
-              : '<span class="pw">' + two('⚡ Power add-on, +' + money(unit(pid)), '⚡ +' + money(unit(pid))) + '</span>';
+                (on && r.pwr ? two('⚡ Power added ✓', '⚡ Power ✓') : two('⚡ Add power · +' + money(unit(pid)), '⚡ Power +' + money(unit(pid)))) +
+                '</button>';
       var ctl = so
         ? '<span class="t7-so">Sold out</span>'
         : on
@@ -1842,21 +1845,27 @@
       facts(['One ticket per seat, on top of your pass', 'Seatings on the days your group is here']) +
       '<div class="t7-lab">Seatings on your days</div>' +
       (meals.length
-        ? meals
+        ? '<div class="t7-cgrid">' +
+          meals
             .map(function (m) {
               return xrow(m[0], m[1], m[2]);
             })
-            .join('')
+            .join('') +
+          '</div>'
         : '<p class="t7-note">No seatings on your days.</p>');
     var dish =
       '<p class="t7-why">The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.</p>' +
+      '<div class="t7-cgrid">' +
       xrow('cup', 'Souvenir cup', money(unit('cup'))) +
       xrow('plate', 'Souvenir plate', money(unit('plate'))) +
-      xrow('coozie', 'Cup coozie', money(unit('coozie')));
+      xrow('coozie', 'Cup coozie', money(unit('coozie'))) +
+      '</div>';
     var give =
       '<p class="t7-why">Chip in for the tools, and for the students who help build the neighborhoods each summer.</p>' +
+      '<div class="t7-cgrid">' +
       xrow('tools', 'Fund the Tools', money(unit('tools'))) +
-      xrow('student', 'Sponsor a Student', money(unit('student')));
+      xrow('student', 'Sponsor a Student', money(unit('student'))) +
+      '</div>';
     return (
       hero(false, IMG.extras, 'All optional', 'Add to your weekend') +
       '<div class="t7-q t7-multi">' +
@@ -2203,11 +2212,15 @@
       w = K().when ? K().when() : 'sale';
     if (U.step === 'days' && DP && rec().pass !== 'none') {
       var tot = n
-        ? '<p class="t7-dtot">' +
+        ? /* Dec 12 (Zale): the order is a bag you can open here too, like the phone's bar */
+          '<button type="button" class="t7-dtot t7-dcart" data-a="cart"><span>' +
           (U.door === 'trip' ? 'Estimate' : 'Your order') +
-          ' · <b class="num">' +
+          ' · ' +
+          n +
+          (n === 1 ? ' item' : ' items') +
+          ' · fee included</span><b class="num">' +
           o.totalS +
-          '</b> · fee included</p>'
+          ' <span aria-hidden="true">⌃</span></b></button>'
         : '';
       var next =
         '<button type="button" class="t7-btn t7-pri t7-dnext" data-a="next"' +
@@ -2278,11 +2291,8 @@
       pv = i > 0 ? prevStep(U.step) : '';
     return (
       '<div class="t7-prog">' +
-      (pv
-        ? ''
-        : '<button type="button" class="t7-back" data-a="exit">‹ ' +
-          (U.door === 'trip' ? 'Plan your trip' : 'Home') +
-          '</button>') +
+      /* Dec 12 (Zale): no "‹ Home" link; the header and app back already go home. Coming from Plan your trip keeps its way back. */
+      (pv || U.door !== 'trip' ? '' : '<button type="button" class="t7-back" data-a="exit">‹ Plan your trip</button>') +
       '<nav class="t7-pnav" aria-label="Ticket steps">' +
       pills() +
       '</nav></div>'
@@ -3213,22 +3223,29 @@
   function stepFit() {
     var R = document.getElementById('tk7');
     if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) return;
-    if (window.innerWidth >= 768) {
-      R.style.removeProperty('--t7-hh');
-      return;
-    }
-    var sc = document.getElementById('pk-scroll-phone') || document.scrollingElement,
+    /* Dec 12 (Zale): tablet and desktop follow the phone's pattern too: the step fits its screen, the photo gives way */
+    var big = window.innerWidth >= 768;
+    var scs = [document.getElementById('pk-scroll-phone'), document.getElementById('pk-scroll-desk')].filter(function (e) {
+        return e && e.getClientRects().length && e.scrollHeight >= e.clientHeight && getComputedStyle(e).overflowY !== 'visible';
+      }),
+      sc = scs[0] || document.scrollingElement,
+      scBot = sc === document.scrollingElement ? window.innerHeight : sc.getBoundingClientRect().bottom,
       prog = R.querySelector('.t7-prog') || R.querySelector('.t7-pnav'),
       bar = [].slice.call(R.querySelectorAll('.t7-bar')).filter(function (e) {
         return e.getClientRects().length;
       })[0],
       top = prog ? prog.getBoundingClientRect().bottom : sc.getBoundingClientRect ? sc.getBoundingClientRect().top : 0,
-      bt = bar ? bar.getBoundingClientRect().top : window.innerHeight,
+      bt = bar ? bar.getBoundingClientRect().top : scBot - 16,
       room = bt - top;
     /* per step, never per tile: the room each step's longest state needs below the photo */
     var need = { days: 470, who: 340, stay: 470, go: 380, extras: 400, plan: 0 }[U.step] || 470;
     var floor = U.step === 'stay' ? 84 : U.step === 'days' ? 100 : 104,
       hh = Math.max(floor, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need)));
+    if (big) {
+      /* start tall; the measure below brings it down to what the screen allows */
+      floor = 160;
+      hh = Math.max(floor, Math.min(window.innerWidth >= 1200 ? 360 : 420, Math.round(room - 300)));
+    }
     /* Dec 11 (Zale saw Sleep scroll on his iPhone): the guess above can miss on a real phone (fonts, safe areas). Measure what's
        really under the photo and, if it runs under the bar, shrink the photo by that much. Remember the smaller size for the
        step, so the photo never grows back and jumps when you switch tiles. Extras may still scroll (its dinners). */
@@ -3240,16 +3257,16 @@
     if (bar && sc.getBoundingClientRect) {
       var sb = sc === document.scrollingElement ? window.innerHeight : sc.getBoundingClientRect().bottom;
       R.style.setProperty('--t7-under', Math.max(0, Math.round(sb - bar.getBoundingClientRect().top) + 8) + 'px');
-    }
-    if (U.step === 'extras' || U.step === 'plan' || !bar) return;
+    } else R.style.setProperty('--t7-under', '16px'); /* desktop: the order sits beside the step, nothing to clear below */
+    if (U.step === 'plan' || (!bar && !big)) return;
     var pg = R.querySelector('.t7-page'),
       lo = 0;
     if (!pg) return;
-    [].slice.call(pg.querySelectorAll('.t7-tw, .t7-help, .t7-tp, .t7-vbox, .t7-camps, .t7-lkct, .t7-alt, .t7-hres, .t7-up, .t7-days')).forEach(function (e) {
+    [].slice.call(pg.querySelectorAll('.t7-tw, .t7-help, .t7-tp, .t7-vbox, .t7-camps, .t7-lkct, .t7-alt, .t7-hres, .t7-up, .t7-days, .t7-cgrid, .t7-cnt')).forEach(function (e) {
       if (!e.getClientRects().length || e.closest('.t7-bar')) return;
       lo = Math.max(lo, e.getBoundingClientRect().bottom);
     });
-    var over = Math.ceil(lo - (bar.getBoundingClientRect().top - 6));
+    var over = Math.ceil(lo - ((bar ? bar.getBoundingClientRect().top : scBot) - 6));
     if (over > 0 && hh > floor) {
       hh = Math.max(floor, hh - over);
       U.hhMin[key] = hh;
@@ -3715,6 +3732,14 @@
     }
     if (a === 'pwr') {
       set({ pwr: !r.pwr });
+      return;
+    }
+    if (a === 'pwrw') {
+      var wv = VEH.willow[U.vt || 0];
+      if (!wv || sold(wv)) return;
+      if (!VEHID.test(r.sleep)) U.tents = 0;
+      U.vc = 'willow';
+      set({ sleep: wv, sites: 1, pwr: true });
       return;
     }
     if (a === 'big') {

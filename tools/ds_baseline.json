@@ -71,7 +71,7 @@
 },
 "src/blocks/pages/tickets/1066-pk-tk-hbar-css.css": {
 "hex": 35,
-"important": 313,
+"important": 617,
 "inlinehack": 0,
 "rootstack": 0,
 "small": 0
@@ -175,9 +175,9 @@
 "small": 9
 },
 "src/blocks/styles/0180-pk-yhero.css": {
-"hex": 118,
-"important": 319,
-"inlinehack": 84,
+"hex": 110,
+"important": 315,
+"inlinehack": 80,
 "rootstack": 0,
 "small": 23
 },
