@@ -1813,6 +1813,75 @@ main[id^="a-"]{overflow-x:clip}
 /* Dec 11 review round 3: on phones the hero's play ring sits higher and above the text, so a two-line genre never covers it */
 @media(max-width:600px){.hero .ring.lg{top:34%;z-index:7}}
 .ap2-t.ty.hv .ap2-tya{top:auto;bottom:34%;left:8px;right:auto;width:40px;height:40px;transform:none;opacity:.5}
+
+/* ---- Dec 11 (Zale 16:18): past summers as seasons (season_page.py; spec year_season_format_dec11_draft1) ---- */
+.ss-op{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 64px);min-height:520px;background:#0e0c0c;overflow:hidden}
+.ss-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.ss-ph.on{opacity:1}
+.ss-fd{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,12,.8) 0,rgba(14,12,12,.28) 38%,rgba(14,12,12,.18) 58%,rgba(14,12,12,.74) 100%),linear-gradient(0deg,rgba(14,12,12,.72),rgba(14,12,12,0) 42%)}
+.ss-ring.ring.xl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;z-index:3;width:112px;height:112px;margin:0;border:3px solid #fff;border-radius:50%;background:rgba(14,12,12,.38);display:grid;place-items:center;cursor:pointer}
+.ss-ring.ring.xl svg{width:54px;height:54px;margin-left:6px}
+.ss-l{position:absolute;left:clamp(20px,4.5vw,64px);bottom:clamp(28px,6vh,70px);z-index:2;max-width:46%}
+.ss-lk{display:flex;align-items:stretch;gap:18px}
+.ss-bdg{display:block;flex:none;width:148px;height:148px;object-fit:contain;margin:0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.ss-tx{display:flex;flex-direction:column;justify-content:space-between;height:148px}
+.ss-w{display:block;font:400 40px/1 var(--display,'Pickathon 2014',sans-serif);font-style:normal;letter-spacing:.07em;color:#F4EFE6;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.ss-l b{display:block;font:400 118px/.8 var(--display,'Pickathon 2014',sans-serif);letter-spacing:.01em;color:#F4EFE6;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.ss-l>span,.ss-l>em{margin-left:166px}
+.ss-l>span{display:block;font:700 13px/1.4 var(--text,'Bricolage Grotesque');letter-spacing:.2em;color:#CFC6B8;margin-top:10px}
+.ss-l>em{display:block;font:800 13px var(--text,'Bricolage Grotesque');font-style:normal;letter-spacing:.2em;color:#D7BE4E;margin-top:12px}
+.ss-r{position:absolute;right:clamp(20px,4.5vw,64px);bottom:clamp(28px,6vh,70px);z-index:2;width:min(340px,30vw);text-align:right}
+.sstv small{display:block;font:800 11px var(--text,'Bricolage Grotesque');letter-spacing:.2em;color:#D7BE4E}
+.sstv p{font:500 13px/1.35 var(--text,'Bricolage Grotesque');color:#CFC6B8;margin:6px 0 0}
+/* Dec 11 18:10 (Zale): a small time line that illustrates the move, not a control that shouts */
+.ssl{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:8px 0 14px}
+.ssl b{font:800 10px var(--text,'Bricolage Grotesque');letter-spacing:.16em;color:#B3AA9E;cursor:pointer;padding:12px 0;transition:color .6s;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ss-r:not(.now) .ssl .t0,.ss-r.now .ssl .t1{color:#F4EFE6}
+.ssl .trk{display:block;padding:0;gap:0;box-sizing:content-box;position:relative;flex:none;width:84px;height:2px;margin:0 6px;background:rgba(244,239,230,.28);cursor:pointer}
+.ssl .trk:before{content:'';position:absolute;left:-10px;right:-10px;top:-20px;bottom:-20px}
+.ssl .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:#D7BE4E;transition:width 1.2s cubic-bezier(.45,0,.2,1)}
+.ssl .kn{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#F4EFE6;box-shadow:0 0 0 3px rgba(14,12,12,.35);transition:left 1.2s cubic-bezier(.45,0,.2,1)}
+.ss-r.now .ssl .fl{width:100%}.ss-r.now .ssl .kn{left:100%}
+.ssns{position:relative;height:var(--dh)}
+.ssn{position:absolute;right:0;top:var(--yt);font:800 calc(var(--zt)*1px)/1.18 var(--text,'Bricolage Grotesque');letter-spacing:.02em;color:#F4EFE6;text-decoration:none;white-space:nowrap;
+  transition:top 1.2s cubic-bezier(.45,0,.2,1),font-size 1.2s cubic-bezier(.45,0,.2,1),color .8s ease .4s,opacity .6s}
+.ssn i{font-style:normal;font-size:.5em;margin-left:.4em;vertical-align:.35em;opacity:0;transition:opacity .6s ease .6s}
+.ss-r.now .ssn{top:var(--yn);font-size:calc(var(--zn)*1px)}.ss-r.now .ssn.up{color:#D7BE4E}.ss-r.now .ssn.up i{opacity:1}
+.ssn:hover{text-decoration:underline;text-decoration-color:#D7BE4E;text-underline-offset:5px}
+.ssmore{display:block;font:700 11px var(--text,'Bricolage Grotesque');letter-spacing:.16em;color:#B7AFA4;margin-top:12px}
+.ssmore b{color:#D7BE4E}.ssmore .c1{display:none}.ss-r.now .ssmore .c0{display:none}.ss-r.now .ssmore .c1{display:inline}
+.ss-st{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:2;background:linear-gradient(90deg,var(--s1) 0 33.3%,var(--s2) 33.3% 66.6%,var(--s3) 66.6%)}
+.ss-lu{padding:34px clamp(16px,3vw,40px) 60px}
+.ss-lu .h-big{margin:0 0 6px}
+.ss-bar{position:sticky;top:72px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;background:var(--ground,#1E1B1C);margin:0 calc(-1*clamp(16px,3vw,40px)) 18px;padding:12px clamp(16px,3vw,40px);box-shadow:0 10px 18px -12px rgba(0,0,0,.7)}
+.ss-dd{display:block;border:2px solid var(--s2,#C5AC38);border-radius:12px;padding:8px 14px;min-width:min(420px,100%)}
+.ss-dd small{display:block;font:15px var(--text,'Bricolage Grotesque');color:#D7BE4E}
+.ss-sel{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#F4EFE6;font:600 20px var(--text,'Bricolage Grotesque');width:100%;padding:0;cursor:pointer}
+.ss-sel option{color:#1E1B1C}
+.ss-note{margin:0;font:16px var(--text,'Bricolage Grotesque');color:#A89F8A;flex:1;min-width:240px}
+.ss-pg{flex:1 1 100%;display:flex;align-items:center;gap:12px}.ss-pg>span:first-child{font:700 13px var(--text,'Bricolage Grotesque');color:#CFC6B8;white-space:nowrap}.ss-pg b{color:#F4EFE6}.ss-pg i{font-style:normal}
+.ss-tr{flex:1;height:3px;border-radius:2px;background:rgba(244,239,230,.16);overflow:hidden}.ss-tr i{display:block;height:100%;width:2%;background:var(--s2,#C5AC38)}
+@media(min-width:1000px){.ss-bar{top:89px}}
+.ss-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.ss-c{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#111;text-decoration:none}
+.ss-c[hidden]{display:none}
+.ss-c img{width:100%;height:100%;object-fit:cover}
+.ss-c:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,12,12,.92) 0,rgba(14,12,12,.4) 38%,rgba(14,12,12,0) 60%)}
+.ss-cx{position:absolute;left:12px;right:12px;bottom:12px;z-index:1}.ss-cx b{display:block;font:17px/1.1 var(--disp,'Pickathon 2014');letter-spacing:.04em;color:#F4EFE6;text-transform:uppercase}
+.ss-cx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:14px/1.3 var(--text,'Bricolage Grotesque');color:#E2DACD;margin-top:4px}
+@media(max-width:900px){
+.ss-op{aspect-ratio:auto;height:660px;max-height:none;min-height:0}.ss-ph{top:120px;height:calc(100% - 120px)}
+.ss-fd{background:linear-gradient(180deg,#0e0c0c 0,#0e0c0c 120px,rgba(14,12,12,.55) 200px,rgba(14,12,12,.12) 300px,rgba(14,12,12,.2) 52%,rgba(14,12,12,.92) 74%)}
+.ss-ring.ring.xl{top:50%;width:84px;height:84px;margin:0}.ss-ring.ring.xl svg{width:40px;height:40px}
+.ss-l{left:20px;right:20px;bottom:24px;max-width:none}.ss-lk{gap:14px}.ss-bdg{width:104px;height:104px}.ss-tx{height:104px}.ss-w{font-size:28px;margin-top:4px}
+.ss-l b{font-size:82px}.ss-l>span{font-size:11px;letter-spacing:.15em;margin-left:0;margin-top:14px}.ss-l>em{font-size:11px;letter-spacing:.16em;margin-left:0}
+.ss-r{left:20px;right:20px;top:20px;bottom:auto;transform:none;width:auto;text-align:left}
+.ssl{justify-content:flex-start;margin:6px 0 10px}
+.ssns{height:var(--ph)}.ssn{right:auto;left:0;top:var(--pt);font-size:calc(var(--zt)*.72px*var(--k,1))}.ss-r.now .ssn{top:var(--pn);font-size:calc(var(--zn)*.72px*var(--k,1))}
+.ss-r:not(.now) .ssn.xt,.ss-r.now .ssn.xn{opacity:0;pointer-events:none}
+.ssmore{font-size:10px;margin-top:8px}
+.ss-note{display:none}.ss-dd{min-width:0;flex:1}.ss-sel{font-size:17px}.ss-dd small{font-size:12px}
+.ss-q{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

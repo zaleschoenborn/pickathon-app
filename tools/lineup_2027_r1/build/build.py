@@ -1361,6 +1361,10 @@ def year_page(y):
     return h
 
 YP = {y: year_page(y) for y in YEARS}
+# Dec 11 (Zale 16:18): past summers become seasons (season_page.py); 1999-2005 keep the old page for now
+exec(open(ROOT + 'season_page.py', encoding='utf-8').read())
+for _y in YEARS:
+    if int(_y) >= 2006: YP[_y] = season_page(_y)
 
 # ---------- early-year artist: Greg Brown 2006 ----------
 P06 = d['yearBrand']['2006']

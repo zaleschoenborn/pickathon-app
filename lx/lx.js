@@ -666,6 +666,33 @@ function pkPick(box, opt) {
       b.setAttribute('aria-expanded', String(open)); b.classList.toggle('open', open); b.querySelector('span').textContent = open ? b.dataset.shut : b.dataset.open;
     });
   });
+    // Dec 11 (Zale 16:18): past summers as seasons: reel crossfade, then-and-now slider, pinned style picker with progress
+  root.querySelectorAll('.ss-op').forEach(function (op) {
+    var ph = op.querySelectorAll('.ss-ph'), c = 0, iv;
+    if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
+      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); }, 7000);
+    var r = op.querySelector('.ss-r'), trk = op.querySelector('.trk');
+    if (!r || !trk) return;
+    function set(now) { r.classList.toggle('now', !!now); trk.setAttribute('aria-valuenow', now ? '1' : '0'); }
+    op.querySelectorAll('.ssl b').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.s === '1'); }); });
+    trk.addEventListener('click', function (e) { var x = trk.getBoundingClientRect(); set(e.clientX > x.left + x.width / 2); });
+    trk.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') set(true); if (e.key === 'ArrowLeft') set(false); });
+    var done = false;
+    function go2() { if (done) return; done = true; setTimeout(function () { set(true); }, 1400); }
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { go2(); io.disconnect(); } }, { threshold: .5 }); io.observe(op); } else go2();
+  });
+  root.querySelectorAll('.ss-lu').forEach(function (lu) {
+    var cards = Array.prototype.slice.call(lu.querySelectorAll('.ss-c')), sel = lu.querySelector('.ss-sel'), b = lu.querySelector('.ss-pg b'), tot = lu.querySelector('.ss-pg i'), fl = lu.querySelector('.ss-tr i');
+    var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
+    function vis() { return cards.filter(function (x) { return !x.hidden; }); }
+    function prog() { if (!lu.isConnected) return; var v = vis(), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
+    if (sel) sel.addEventListener('change', function () {
+      var g = sel.value; cards.forEach(function (x) { x.hidden = !!g && (x.dataset.g || '').split('|').indexOf(g) < 0; });
+      if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + y; }).join(';;')); if (v[0]) ring.setAttribute('data-clip', v[0].dataset.u); }
+      prog();
+    });
+    docOn('scroll', prog, { passive: true, capture: true }); prog();
+  });
   
   }
 
