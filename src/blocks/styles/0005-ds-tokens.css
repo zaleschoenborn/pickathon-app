@@ -14,6 +14,8 @@
   --ds-bg-media: #15110F;
   /* warm black: photo fades, halos, video wells */
   --ds-line: #5A5254;
+  --ds-line-soft: #4F4749; /* faint divider inside a panel or list; softer than --ds-line */
+  --ds-line-strong: #8A8082; /* outline of a tappable row or tab on a panel; stronger than --ds-line */
   /* the one border color (Ben's Figma, Zale Dec 10): hairlines, dividers */
   --ds-edge: var(--ds-line);
   /* same border color for controls at rest; kept as a second name so pages can say which job it does */
