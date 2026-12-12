@@ -115,7 +115,7 @@
   }
   function union(L) { var b = [1e9, 1e9, -1e9, -1e9]; L.forEach(function (k) { var x = box(k); b = [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])]; }); return b; }
   var STV = {"curation":[547.5,3622.8],"wildcamp":[736.3,520.0],"lucky":[813.4,3296.5],"windmill":[875.9,2575.2],"southcamp":[861.7,3564.0],"paddock":[1005.1,2803.1],"courtyard":[1039.3,3212.8],"orchard":[1041.8,3315.3],"galaxy":[1035.0,3089.0],"lushcamp":[1110.5,1468.9],"coyote":[1323.0,2080.2],"farmhouse":[1345.5,3316.5],"grove":[1331.8,2508.5],"cherryhill":[1386.4,2284.8],"market":[1532.6,2417.7],"willowcamp":[1641.0,3589.9],"woods":[1756.4,1317.6],"refuge":[1784.7,1984.7],"welcomelot":[1897.7,3589.5],"quailtrail":[1857.0,1783.0]};   /* Zale, Nov 29 22:45: vector stamps (Artwork, artwork-56) laid exactly over the stamps painted in the map art, so they stay sharp at any zoom; centers measured from map5 */
-  function emb(k) { if (PAL27) return 'i/y27sv/' + k + '.svg';   /* 2027 look: Artwork's one-ink stamps (artwork-48) everywhere the map shows an emblem */
+  function emb(k) { if (k === 'trails') return ((data().hoods || {}).trails || {}).icw || 'i/xp-map-w.svg';   /* Dec 11 (Site Build -54): The Trails is Home's Wellness stub, not a neighborhood, and has no stamp */ if (PAL27) return 'i/y27sv/' + k + '.svg';   /* 2027 look: Artwork's one-ink stamps (artwork-48) everywhere the map shows an emblem */
     var h = data().hoods[k] || {}; return h.icw || ('ic2/' + k + '.png'); }   /* the white emblems Home uses */
   function stageHood() { var D = data(), m = {}; (D.stages || []).forEach(function (s) { m[s.id] = s.h; }); return m; }
 
@@ -1362,7 +1362,7 @@
   function pageHTML(k, h, XE, FROMG, stepOK, L, j) {
     var D = data(), b = bcOf(k), y0 = Object.keys(h.by || {}).sort().pop(), from = TOP.from || 'map';
     var R = TOP.xpU && TOP.xp && TOP.xp !== 'Architecture' ? pReel(k, h, TOP.xp, 'guide') : TOP.xpU && TOP.xp === 'Architecture' ? pReel(k, h, XE, 'art') : pReel(k, h, XE, from), cred = b.nocred ? '' : credLine(b.cred) || (h.bu && y0 ? 'Built ' + y0 + ' by ' + h.bu : '');
-    var kindW = ({ stage: 'Stage neighborhood', around: 'Gathering neighborhood', camp: 'Camping neighborhood' })[h.k || 'around'];
+    var kindW = k === 'trails' ? 'Forest trails' : ({ stage: 'Stage neighborhood', around: 'Gathering neighborhood', camp: 'Camping neighborhood' })[h.k || 'around'];
     var kick = stepOK ? XN(XE) + ' · ' + (j + 1) + ' of ' + L.length + ' places' : '';   /* Dec 6 20:55 (Zale): the bar shows the name alone; "Courtyard neighborhood" sits once, below the photo */
     var gl = XE && XE !== 'Architecture' ? (((((BC || {})[k] || {}).xp || {})[XE] || {}).line || ((XH.XPB || {})[XE] || {})[k] || '') : '';
     var idea = b.line || (BC && BC._line && '') || hookOf(h) || h.d || h.t || '';
@@ -1375,7 +1375,7 @@
       return ln ? { o: wp ? wp[1] : f ? pOrd(f) : 2000, p: wp ? wp[0] : f ? DAYP(f) : 'All weekend', e: e, l: ln } : null; }).filter(Boolean).sort(function (a, b) { return a.o - b.o; }); var aw9 = 0; dayL = dayL.filter(function (d) { return d.o < 2000 || aw9++ < 1; }).slice(0, 4);
     var hw = (M0W.hoodWords || {})[k] || {};   /* Copy Review's words (row -141) win where written */
     var lead = hw.lead || hookOf(h) || b.line || h.t || '', more = hw.keep ? [hw.keep] : [h.d, b.how].filter(function (t) { return t && t !== lead; });
-    var intro = '<section class="pkpl-pin"><p class="pkpl-pik pkpl-pik2"><img src="' + esc(emb(k)) + '" alt="">' + esc(h.n + ' neighborhood') + '</p>' + (lead ? '<p class="pkpl-pil">' + esc(lead) + '</p>' : '') + (b.good ? '<p class="pkpl-pit">' + esc(b.good) + '</p>' : '') + ((M0W.alsoHere || {})[k] ? '<p class="pkpl-pit">' + esc(M0W.alsoHere[k]) + '</p>' : '') +
+    var intro = '<section class="pkpl-pin"><p class="pkpl-pik pkpl-pik2"><img src="' + esc(emb(k)) + '" alt="">' + esc(k === 'trails' ? h.n : h.n + ' neighborhood') + '</p>' + (lead ? '<p class="pkpl-pil">' + esc(lead) + '</p>' : '') + (b.good ? '<p class="pkpl-pit">' + esc(b.good) + '</p>' : '') + ((M0W.alsoHere || {})[k] ? '<p class="pkpl-pit">' + esc(M0W.alsoHere[k]) + '</p>' : '') +
       (hw.day ? '<p class="pkpl-pdk">A day here</p><p class="pkpl-pit">' + esc(hw.day) + '</p>' + (dayL.length > 1 ? '<ol class="pkpl-pday">' + dayL.map(function (d) { return '<li><b>' + esc(d.p) + '</b><span><em>' + XN(d.e) + '</em> ' + esc(d.l) + '</span></li>'; }).join('') + '</ol>' : '') : dayL.length > 1 ? '<p class="pkpl-pdk">A day here</p><ol class="pkpl-pday">' + dayL.map(function (d) { return '<li><b>' + esc(d.p) + '</b><span><em>' + XN(d.e) + '</em> ' + esc(d.l) + '</span></li>'; }).join('') + '</ol>' : (dayL[0] ? '<p class="pkpl-pit">' + esc(dayL[0].l) + '</p>' : '')) +
       (more.length ? '<div class="pkpl-more pkpl-pmo"><div class="pkpl-mtx">' + more.map(function (t) { return '<p class="pkpl-pit pkpl-pit2">' + esc(t) + '</p>'; }).join('') + '</div><button type="button" class="pkpl-rm" data-pk="rm" aria-expanded="false">Keep reading</button></div>' : '') +
       (cred ? '<p class="pkpl-nbc">' + esc(cred) + '</p>' : '') + '</section>' + vids(k, XE && XE !== 'Architecture' ? XE : '');   /* Dec 3 15:10 (Zale): what happens here in a day and the vibe, from our checked lines (Copy Review owns the words, row -141); the rest behind Keep reading */
