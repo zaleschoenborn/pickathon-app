@@ -1707,6 +1707,13 @@
       /* Dec 12 10:38 (Zale: the pull-ups read dark on dark): warm charcoal cards that float off the black player, 24px round tops, one thin border, a soft shadow */
       '.pk-vo-sh2{position:fixed;left:0;right:0;bottom:0;top:calc(var(--pkVH,56vw) + 6px);z-index:7;display:flex;flex-direction:column;background:#2B2628;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -14px 36px rgba(0,0,0,.65);overflow:hidden;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}',
       '.pk-vo-sh2.open{transform:none;visibility:visible}',
+      '.pk-vo-sh2.pk-vo-ss{top:var(--pkVH,56vw);background:#080A07;border:0;border-radius:0;box-shadow:none;transform:none;opacity:0;transition:opacity .2s}',
+      '.pk-vo-sh2.pk-vo-ss.open{opacity:1}',
+      '.pk-vo-ssx{position:absolute;right:6px;top:6px;z-index:2;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;display:flex;align-items:center;justify-content:center;cursor:pointer}',
+      '.pk-vo-ssx:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}',
+      '.pk-vo-ss .pk-vo-sb{padding-top:14px}',
+      '.pk-vo-ss .pk-vo-ssh{padding-right:48px}',
+      '.pk-vo-ss .pk-vo-ssh em{display:none}',
       '.pk-vo-sh2.drag{transition:none}',
       '.pk-vo-hd{flex:none;display:block;width:100%;height:30px;padding:0;border:0;background:none;cursor:grab;touch-action:none}',
       '.pk-vo-hd i{display:block;margin:12px auto 0;width:56px;height:5px;border-radius:3px;background:#8A8178}',
@@ -1962,6 +1969,46 @@
     h.addEventListener('pointerup', up);
     h.addEventListener('pointercancel', up);
   }
+  /* Dec 12 12:23 (Zale): an open pull-up shrinks when pulled down anywhere on its body, once the body is scrolled to the top */
+  function phPullDown(sc, sheet, close) {
+    var y0 = 0,
+      on = false,
+      dy = 0;
+    sc.addEventListener(
+      'touchstart',
+      function (e) {
+        on = sc.scrollTop <= 0;
+        y0 = e.touches[0].clientY;
+        dy = 0;
+      },
+      { passive: true }
+    );
+    sc.addEventListener(
+      'touchmove',
+      function (e) {
+        if (!on) return;
+        dy = e.touches[0].clientY - y0;
+        if (dy <= 0 || sc.scrollTop > 0) {
+          sheet.style.transform = '';
+          if (dy < 0) on = false;
+          return;
+        }
+        e.preventDefault();
+        sheet.classList.add('drag');
+        sheet.style.transform = 'translateY(' + dy + 'px)';
+      },
+      { passive: false }
+    );
+    var end = function () {
+      if (!on) return;
+      on = false;
+      sheet.classList.remove('drag');
+      sheet.style.transform = '';
+      if (dy > 80) close();
+    };
+    sc.addEventListener('touchend', end);
+    sc.addEventListener('touchcancel', end);
+  }
   /* called for every new video: the caption on the video, the bar, the shelf */
   function phSync(M) {
     if (!shm || !PH.cb) return;
@@ -2053,19 +2100,14 @@
       sc0 = ss.querySelector('.pk-vo-sb'),
       keep = sc0 ? sc0.scrollTop : 0;
     ss.textContent = '';
-    var hd = phEl('button', 'pk-vo-hd');
+    /* Dec 12 12:23 (Zale): the season list is a choice, not a pull-up; it sits on the player's black and closes with an X */
+    var hd = phEl('button', 'pk-vo-ssx');
     hd.type = 'button';
-    hd.setAttribute('aria-label', 'Close');
-    hd.appendChild(phEl('i'));
+    hd.setAttribute('aria-label', 'Close the season list');
+    hd.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     hd.onclick = function () {
-      if (!hd._dr) phSheet(false);
+      phSheet(false);
     };
-    phDrag(hd, function (dy) {
-      return dy > 0 ? dy : 0;
-    }, function (dy) {
-      if (dy > 60) phSheet(false);
-    }, ss);
-    ss.appendChild(phStripe(shm.y));
     ss.appendChild(hd);
     var sb = phEl('div', 'pk-vo-sb');
     var h = phEl('div', 'pk-vo-ssh');
@@ -2209,7 +2251,7 @@
     if (op)
       setTimeout(function () {
         try {
-          var c = PH.ss.querySelector('.pk-vo-hd');
+          var c = PH.ss.querySelector('.pk-vo-ssx');
           if (c) c.focus({ preventScroll: true });
         } catch (e) {}
       }, 60);
@@ -2296,6 +2338,9 @@
       h.appendChild(t);
       ln.appendChild(h);
       var sb = phEl('div', 'pk-vo-sb');
+      phPullDown(sb, ln, function () {
+        phLiner(false);
+      });
       PH.lnH = phEl('div', 'pk-vo-lnx');
       sb.appendChild(PH.lnH);
       ln.appendChild(sb);
