@@ -2687,3 +2687,8 @@ html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root
 html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map.pkpl-pstall .pkpl-gcov.pkpl-greel .pkpl-gplay{top:calc(min(330px,44vh) / 2 + 10px)!important}
 
 html body.pkpl-v2p.pkpl-wide #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-gplay{top:calc(clamp(240px,calc(100vh - 470px),360px) / 2 + 10px)!important}
+
+/* Dec 11 (Zale): the Art guide's series adds who designed and built it, small, under the statement */
+
+
+html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rd{display:block;margin-top:10px;font:600 11px/1.35 system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:rgba(214,181,74,.9)!important}
