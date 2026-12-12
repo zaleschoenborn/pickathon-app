@@ -3212,11 +3212,10 @@ class Component extends DCLogic {
       return (
         mm(d0 / 100) +
         ' today, then ' +
-        (p1 === pl
-          ? k + ' monthly payments of ' + mm(p1 / 100)
-          : k === 2
-            ? 'monthly payments of ' + mm(p1 / 100) + ' and ' + mm(pl / 100)
-            : k - 1 + ' monthly payments of ' + mm(p1 / 100) + ' and one of ' + mm(pl / 100))
+        k +
+        ' monthly payments of ' +
+        mm(p1 / 100) +
+        (p1 === pl ? '' : ' (the last is ' + mm(pl / 100) + ')') /* Dec 11: same wording as the ticket steps and pay page (design_home-45) */
       );
     };
     // 2027 price tiers from 2027_Pickathon_Ticket_Prices.xlsx. Columns: Holiday, Early Bird, Line up, Fan, Summer, Discovery, Festival.
