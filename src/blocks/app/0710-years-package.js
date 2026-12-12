@@ -2901,7 +2901,7 @@ class Component extends DCLogic {
     } catch (e) {}
     // design_studio-24 (Nov 8): the old Home, Why and Watch menu stay reachable at ?old=home, ?old=why, ?old=watch (restore point pre-merge-2026-11-08)
     var OLDQ = (typeof location !== 'undefined' && (location.search.match(/[?&]old=([a-z0-9,]+)/) || [])[1]) || '',
-      OLD = { places: /\bplaces\b/.test(OLDQ), tickets: /\btickets\b/.test(OLDQ), plan: /\bplan\b/.test(OLDQ) };
+      OLD = { places: /\bplaces\b/.test(OLDQ), plan: /\bplan\b/.test(OLDQ) };
     if (R === 'why') {
       R = 'home';
       if (self._nhJ !== cur) {
@@ -3296,7 +3296,7 @@ class Component extends DCLogic {
         label: 'Add ' + N.whenS + ' to my calendar →',
       };
     })();
-    var TIX2 = R === 'tickets' && !OLD.tickets && SEA !== 'fest' && !st.tixList;
+    var TIX2 = R === 'tickets'; /* Dec 12 (Zale): the six-step flow is the only Tickets page, festival season included; the old builder (r.tix1, 1987-rv-tickets.js, ?old=tickets, the full price list) is retired */
     var PLAN2 = R === 'info' && !OLD.plan && SEA !== 'fest'; // Plan your trip round 2 (script pk-plan2 draws it; tools/plan_r2). The old page stays at ?old=plan and in festival season.   // Tickets round 2 (script pk-tk2 draws it). The old builder stays at ?old=tickets, in festival season, and for the full price list.
     var PR27 = TIX.prices; // prices live in the one settings block (pk-ticket-settings)
     var PCOL = TIX.col;
@@ -4059,7 +4059,6 @@ class Component extends DCLogic {
       r: {
         pl: (R === 'hoods' || R === 'hood') && !(R === 'hood' && st.tmY && +st.tmY < 2026),
         tix2: TIX2,
-        tix1: R === 'tickets' && !TIX2,
         home2: H2,
         homeOld: R === 'home' && !H2,
         home: R === 'home',
@@ -8708,31 +8707,6 @@ class Component extends DCLogic {
         pr27f: pr27f,
         self: self,
         st: st,
-      });
-    if (R === 'tickets')
-      RVX('tickets', {
-        PR27: PR27,
-        RH: RH,
-        SEA: SEA,
-        TIX: TIX,
-        d: d,
-        fe27: fe27,
-        inHoliday: inHoliday,
-        m27: m27,
-        nav: nav,
-        openP: openP,
-        out: out,
-        phone: phone,
-        planFaq: planFaq,
-        planLine: planLine,
-        pr27: pr27,
-        pr27f: pr27f,
-        saleBefore: saleBefore,
-        saleOpen: saleOpen,
-        self: self,
-        shufS: shufS,
-        st: st,
-        tierName: tierName,
       });
     if (R === 'mine')
       RVX('mine', {

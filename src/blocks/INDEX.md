@@ -235,7 +235,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/music/1984-rv-watch.js` | with music | rv-watch: the values the Watch template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/acct/1985-rv-schedule.js` | with acct | rv-schedule: the values the Schedule template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/acct/1986-rv-mine.js` | with acct | rv-mine: the values the My Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/tickets/1987-rv-tickets.js` | with tickets | rv-tickets: the values the Tickets template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/hood/1988-rv-hood.js` | with hood | rv-hood: the values the Neighborhood page template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
 | `pages/build/1989-rv-build.js` | with build | rv-build: the values the Build with Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/build/1989-rv-buildstory.js` | with build | rv-buildstory: the values the Build stories template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |

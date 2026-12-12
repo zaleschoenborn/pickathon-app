@@ -2731,8 +2731,15 @@
   var scrim = null,
     sheetEl = null,
     opener = null;
-  function closeSheet() {
+  function closeSheet(byHand) {
+    if (byHand === true && sheetEl && history.state && history.state.tk7sh) {
+      try {
+        history.back();
+      } catch (e) {}
+      return;
+    }
     document.documentElement.classList.remove('t7-sh');
+    U.pkey = null;
     if (scrim) scrim.remove();
     if (sheetEl) sheetEl.remove();
     scrim = sheetEl = null;
@@ -2743,14 +2750,18 @@
       } catch (e) {}
   }
   function escKey(e) {
-    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Escape') closeSheet(true);
   }
   function openSheet(html, full) {
+    var keepK = U.pkey;
     closeSheet();
+    U.pkey = keepK;
     opener = document.activeElement;
     scrim = document.createElement('div');
     scrim.className = 't7-scrim';
-    scrim.addEventListener('click', closeSheet);
+    scrim.addEventListener('click', function () {
+      closeSheet(true);
+    });
     sheetEl = document.createElement('div');
     sheetEl.className = 't7-sheet' + (full ? ' full' : '');
     sheetEl.setAttribute('role', 'dialog');
@@ -2841,15 +2852,29 @@
           '</div><p class="lead2">'
       );
     var foot = ''; /* Dec 9 (Zale): one way out, the X; the photo and X stay put while the panel scrolls */
+    /* Dec 12 (Zale): on a phone the info fills the screen, so it is a page: a back arrow, and the phone's back closes it.
+       Bigger screens float it as a box: X. Both push a history entry, so the browser or phone back always closes it,
+       and coming back from a page it linked to (the map) reopens it. */
+    var asPage = window.innerWidth < 768;
     U.pkey = key;
+    var hs = history.state || {};
+    try {
+      if (!hs.tk7sh) history.pushState({ tk7: U.step, tk7sh: key }, '', location.href);
+      else if (hs.tk7sh !== key) history.replaceState({ tk7: hs.tk7 || U.step, tk7sh: key }, '', location.href);
+    } catch (e) {}
     openSheet(
-      '<div class="grab"></div><button type="button" class="x0" data-a="close" aria-label="Close">✕</button><div class="body t7-pv">' +
+      '<div class="grab"></div>' +
+        (asPage
+          ? '<button type="button" class="x0 bk" data-a="close" aria-label="Back"><span aria-hidden="true">‹</span></button>'
+          : '<button type="button" class="x0" data-a="close" aria-label="Close">✕</button>') +
+        '<div class="body t7-pv">' +
         body +
         '</div>' +
         foot
     );
   }
   function cartSheet() {
+    U.pkey = null;
     var o = ord(),
       w = K().when ? K().when() : 'sale';
     openSheet(
@@ -2907,7 +2932,20 @@
       if (root) root.scrollTop = 0;
     } catch (e) {}
   }
+  /* a link inside the info (the map, Plan your trip) leaves Tickets: take the info down with it; back brings it back */
+  window.addEventListener('hashchange', function () {
+    if (sheetEl && U.pkey && !/^#\/tickets/.test(location.hash)) closeSheet();
+  });
   window.addEventListener('popstate', function (e) {
+    if (e.state && e.state.tk7sh) {
+      var k = e.state.tk7sh;
+      /* back from a page the info linked to (the map): let the step draw first, then reopen the same info */
+      setTimeout(function () {
+        if (!sheetEl && root && document.contains(root)) panel(k);
+      }, 350);
+      return;
+    }
+    if (sheetEl && U.pkey) closeSheet();
     if (!root || !root.classList.contains('t7-layer')) return;
     if (e.state && e.state.tk7) {
       closeSheet();
@@ -3691,7 +3729,7 @@
     if (a === 'close') {
       U.cart = false;
       U.psites = 0;
-      closeSheet();
+      closeSheet(true);
       return;
     }
     if (a === 'checkout') {
@@ -3874,7 +3912,14 @@
       root = el;
       closeSheet();
       if (want) U.step = want;
-      else if (window.__pkTixKeep && rec().pass) U.step = 'who';
+      else if (window.__pkTixKeep && rec().pass) {
+        /* Dec 12 (Zale): the Tickets tab (with its count) brings you back to the step you were on, not to People */
+        var last = '';
+        try {
+          last = localStorage.getItem('pk27step') || '';
+        } catch (e) {}
+        U.step = U.step && U.step !== 'days' ? U.step : STEPS.indexOf(last) > 0 ? last : 'who';
+      }
       if (U.step !== 'days') U.seen = true;
       if (!U.on) U.on = onFromRec(rec());
       keep();

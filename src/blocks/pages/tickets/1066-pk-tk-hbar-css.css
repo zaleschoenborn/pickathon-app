@@ -501,3 +501,9 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   html.tk7-on #tk7:not(.t7-hm) { padding-bottom: 0 !important; }
   html.tk7-on #tk7:not(.t7-hm) > .t7-page { padding-bottom: var(--t7-under, 120px) !important; }
 }
+
+/* placed by Site Build Dec 12 (design_home-91), verbatim */
+/* Dec 12 (Zale): on a phone the info pop-up fills the screen, so it is a page: back arrow top left, not an X. Bigger screens keep the floating box with its X. */
+@media (max-width:767px) {
+  .t7-sheet .x0.bk { left: 10px !important; right: auto !important; font-size: 34px !important; line-height: 1 !important; padding-bottom: 4px; }
+}
