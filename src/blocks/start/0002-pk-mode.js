@@ -1,4 +1,6 @@
 /* Site mode (Zale, Dec 8): which static version of the site this file is. Read once at start; nothing switches it while the page runs.
-   The values below are the live line (off-season, tickets on sale by the date). `python3 tools/site_src.py states` writes the other modes
-   to dist/<mode>/index.html with the values from src/modes/<mode>.json. season: off | lineup | sched | fest. today: a fixed date or ''. */
-window.__pkMode = { season: 'off', today: '', standin: '' };
+   The values below are the live line. `python3 tools/site_src.py states` writes the other modes to dist/<mode>/index.html with the values
+   from src/modes/<mode>.json (the off-season line for Jan 5 is dist/off/). season: off | lineup | sched | fest. today: a fixed date or ''.
+   Dec 11 (Zale): the live site models FULL SCHEDULE (2027 lineup and schedule out, 2026 stand-in data) on today's real date,
+   so ticket prices stay on the current round (Early Bird), not the Jan 13 model date in sched.json. */
+window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off' };

@@ -96,6 +96,8 @@
           lk: U.lk,
           vt: U.vt,
           vc: U.vc,
+          far: U.far,
+          tch: U.tch,
         })
       );
     } catch (e) {}
@@ -2161,7 +2163,8 @@
       '<ol class="t7-pls">' +
       STEPS.map(function (s, k) {
         var nm = s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Checkout') : NAMES[s],
-          c = k < i ? 'dn' : k === i ? 'now' : '';
+          far = (U.far = Math.max(U.far || 0, i)),
+          c = k < i ? 'dn' : k === i ? 'now' : k <= far ? 'dn rc' : '';
         if (s === 'stay' && !camps(r))
           return (
             '<li class="t7-sp off" title="Day tickets don’t include camping"><span>' +
@@ -2174,7 +2177,7 @@
           '"' +
           (k === i ? ' aria-current="step"' : '') +
           '>' +
-          (k < i
+          (k !== i && k <= far
             ? '<button type="button" data-a="goto" data-id="' +
               s +
               '" aria-label="Change ' +
@@ -2876,6 +2879,8 @@
     if (STEPS.indexOf(s) < 0) return;
     if (s !== U.step) U.pay = '';
     U.step = s;
+    /* Dec 11 (Zale): the step row lets you jump back AND forward to any step you've already reached */
+    U.far = Math.max(U.far || 0, STEPS.indexOf(s));
     if (s !== 'days') U.seen = true;
     /* Dec 11 (Zale): remember the step they reached, across app launches, so Home's bar and the Tickets tab drop them back into it */
     try {
@@ -3184,7 +3189,34 @@
       room = bt - top;
     /* per step, never per tile: the room each step's longest state needs below the photo */
     var need = { days: 470, who: 340, stay: 470, go: 380, extras: 400, plan: 0 }[U.step] || 470;
-    R.style.setProperty('--t7-hh', Math.max(U.step === 'stay' ? 84 : U.step === 'days' ? 100 : 104, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need))) + 'px');
+    var floor = U.step === 'stay' ? 84 : U.step === 'days' ? 100 : 104,
+      hh = Math.max(floor, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need)));
+    /* Dec 11 (Zale saw Sleep scroll on his iPhone): the guess above can miss on a real phone (fonts, safe areas). Measure what's
+       really under the photo and, if it runs under the bar, shrink the photo by that much. Remember the smaller size for the
+       step, so the photo never grows back and jumps when you switch tiles. Extras may still scroll (its dinners). */
+    U.hhMin = U.hhMin || {};
+    var key = U.step + ':' + Math.round(room);
+    if (U.hhMin[key]) hh = Math.min(hh, U.hhMin[key]);
+    R.style.setProperty('--t7-hh', hh + 'px');
+    /* the room under the content is exactly the bar's: when the step fits, there is nothing to scroll (Zale Dec 11 22:10) */
+    if (bar && sc.getBoundingClientRect) {
+      var sb = sc === document.scrollingElement ? window.innerHeight : sc.getBoundingClientRect().bottom;
+      R.style.setProperty('--t7-under', Math.max(0, Math.round(sb - bar.getBoundingClientRect().top) + 8) + 'px');
+    }
+    if (U.step === 'extras' || U.step === 'plan' || !bar) return;
+    var pg = R.querySelector('.t7-page'),
+      lo = 0;
+    if (!pg) return;
+    [].slice.call(pg.querySelectorAll('.t7-tw, .t7-help, .t7-tp, .t7-vbox, .t7-camps, .t7-lkct, .t7-alt, .t7-hres, .t7-up, .t7-days')).forEach(function (e) {
+      if (!e.getClientRects().length || e.closest('.t7-bar')) return;
+      lo = Math.max(lo, e.getBoundingClientRect().bottom);
+    });
+    var over = Math.ceil(lo - (bar.getBoundingClientRect().top - 6));
+    if (over > 0 && hh > floor) {
+      hh = Math.max(floor, hh - over);
+      U.hhMin[key] = hh;
+      R.style.setProperty('--t7-hh', hh + 'px');
+    }
   }
   function stepHTML() {
     if (U.step === 'stay' && !camps(rec())) U.step = 'go';
@@ -3526,6 +3558,8 @@
         localStorage.removeItem('pk27step');
       } catch (x) {}
       U.on = {};
+      U.far = 0;
+      U.tch = {};
       U.pat = false;
       U.g = [];
       U.seen = true;
