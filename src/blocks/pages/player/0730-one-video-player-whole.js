@@ -1697,18 +1697,19 @@
       P + ' .pk-vo-upw{padding:16px 16px 0}',
       P + ' .pk-vo-eps button[aria-current=true]{outline:0!important;box-shadow:inset 0 0 0 3px #F2CF62}',
       P + ' .pk-vo-eps .now{display:none!important}',
-      P + ' .pk-vo-eps .ov u{font-size:12px!important;color:#C9C2B5!important}',
+      P + ' .pk-vo-eps .ov u{font-size:14px!important;color:#C9C2B5!important}',
       P + ' .pk-vo-eps .ov u.nw{color:#F2CF62!important}',
       P + ' .pk-vo-eps .ov b:not(#pkz#pkz){font-size:19px!important}',
       P + ' .pk-vo-eps .ov s{font-size:14px!important}',
-      P + ' .pk-vo-eps .ov .ser{border:0!important;padding:0!important;margin:0 0 2px!important;font-size:12px!important;color:#F2CF62!important}',
+      P + ' .pk-vo-eps .ov .ser{border:0!important;padding:0!important;margin:0 0 2px!important;font-size:14px!important;color:#F2CF62!important}',
       P + ' .pk-vo-eps .ov .ser img{display:none}',
       /* sheets: they open under the pinned video */
-      '.pk-vo-sh2{position:fixed;left:0;right:0;bottom:0;top:var(--pkVH,56vw);z-index:7;display:flex;flex-direction:column;background:#14110E;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}',
+      /* Dec 12 10:38 (Zale: the pull-ups read dark on dark): warm charcoal cards that float off the black player, 24px round tops, one thin border, a soft shadow */
+      '.pk-vo-sh2{position:fixed;left:0;right:0;bottom:0;top:calc(var(--pkVH,56vw) + 6px);z-index:7;display:flex;flex-direction:column;background:#2B2628;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -14px 36px rgba(0,0,0,.65);overflow:hidden;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}',
       '.pk-vo-sh2.open{transform:none;visibility:visible}',
       '.pk-vo-sh2.drag{transition:none}',
       '.pk-vo-hd{flex:none;display:block;width:100%;height:30px;padding:0;border:0;background:none;cursor:grab;touch-action:none}',
-      '.pk-vo-hd i{display:block;margin:12px auto 0;width:44px;height:5px;border-radius:3px;background:#5E574E}',
+      '.pk-vo-hd i{display:block;margin:12px auto 0;width:56px;height:5px;border-radius:3px;background:#8A8178}',
       '.pk-vo-hd:focus-visible i{outline:2px solid #F2CF62;outline-offset:3px}',
       '.pk-vo-sb{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:6px 16px calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-sb::-webkit-scrollbar{display:none}',
@@ -1716,7 +1717,7 @@
       '.pk-vo-ssh img{width:64px;height:64px;flex:none;object-fit:contain}',
       '.pk-vo-ssh img.av{border-radius:50%;object-fit:cover;width:56px;height:56px}',
       '.pk-vo-ssh .t{flex:1;min-width:0}',
-      '.pk-vo-ssh .t span{display:block;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A39C90}',
+      '.pk-vo-ssh .t span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A39C90}',
       '.pk-vo-ssh .t b:not(#pkz#pkz){display:block;margin-top:4px;font:400 26px/1 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;color:#F2EDE3}',
       '.pk-vo-ssh em{flex:none;align-self:flex-start;margin-top:8px;font:600 15px system-ui,sans-serif;font-style:normal;color:#B9B3A6}',
       '.pk-vo-ssl{margin:0 0 18px;font:500 16px/1.4 system-ui,sans-serif;color:#D8D2C6}',
@@ -1732,7 +1733,7 @@
       '.pk-vo-sc .yh b:not(#pkz#pkz){font:400 40px/1 ' + D + '!important;color:#F2EDE3}',
       '.pk-vo-sc .yh b.sm:not(#pkz#pkz){font-size:24px!important;letter-spacing:.04em;text-transform:uppercase;line-height:1.05!important}',
       '.pk-vo-sc p{margin:12px 0 0;max-width:30em;font:500 16px/1.4 system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 3px rgba(0,0,0,.6)}',
-      '.pk-vo-sc .ct{position:absolute;right:14px;top:16px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2EDE3}',
+      '.pk-vo-sc .ct{position:absolute;right:14px;top:16px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2EDE3}',
       '.pk-vo-sc .ct.w{padding:6px 9px;border-radius:5px;background:#F2CF62;color:#14110E}',
       '.pk-vo-sc .pk-vo-stp{z-index:1}',
       /* Dec 12 09:27 (Zale): seasons as 4:5 tiles, 2 across, like a streaming shelf; the season's line shows once, over its episodes */
@@ -1744,20 +1745,24 @@
       '.pk-vo-sg .pk-vo-sc .bd{position:absolute;left:10px;top:10px;width:40px;height:40px}',
       '.pk-vo-sg .pk-vo-sc b.y:not(#pkz#pkz){display:block;font:400 36px/1 ' + D + '!important;color:#F2EDE3;text-shadow:0 2px 6px rgba(0,0,0,.6)}',
       '.pk-vo-sg .pk-vo-sc b.y.sm:not(#pkz#pkz){font-size:20px!important;letter-spacing:.04em;text-transform:uppercase;line-height:1.05!important}',
-      '.pk-vo-sg .pk-vo-sc .ct{position:static;margin:8px 0 6px;font-size:11.5px}',
-      '.pk-vo-sg .pk-vo-sc .ct.w{position:absolute;right:10px;top:12px;margin:0}',
-      '.pk-vo-sg .pk-vo-sc .ct.n2{position:static;margin:8px 0 6px;padding:0;background:none;color:#F2EDE3}',
+      '.pk-vo-sg .pk-vo-sc .ct{position:static;margin:6px 0 8px;font-size:14px;letter-spacing:.08em;line-height:1.25}',
+      '.pk-vo-sg .pk-vo-sc .ct.n2{color:#F2EDE3}',
+      '.pk-vo-sg .pk-vo-sc .ct.w{padding:0;border-radius:0;background:none;color:#F2CF62}',
+      '.pk-vo-sg .pk-vo-sc .sk{display:block;margin-bottom:2px;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E4DDD0;text-shadow:0 1px 3px rgba(0,0,0,.7)}',
       '.pk-vo-sg .pk-vo-sc .si{width:30px;height:30px;margin-bottom:6px;object-fit:contain}',
       P + ' .pk-vo-eh{margin:0 0 14px}',
-      P + ' .pk-vo-eh span{display:block;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+      P + ' .pk-vo-eh span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       P + ' .pk-vo-eh p{margin:6px 0 0;font:500 16px/1.4 system-ui,sans-serif;color:#D8D2C6}',
-      '.pk-vo-ak{margin:22px 0 10px;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-ak{margin:24px 0 12px;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       /* the liner-notes shelf */
-      '.pk-vo-shf{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:14px;width:100%;min-height:84px;margin:0;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));border:0;border-radius:16px 16px 0 0;background:#2A2522;color:#F2EDE3;text-align:left;cursor:pointer;touch-action:none;box-sizing:border-box;box-shadow:0 -8px 24px rgba(0,0,0,.45)}',
-      '.pk-vo-shf:before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#6A625A}',
+      '.pk-vo-shf{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:14px;width:100%;min-height:92px;margin:0;padding:22px 16px calc(14px + env(safe-area-inset-bottom,0px));border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden;background:#2B2628;color:#F2EDE3;text-align:left;cursor:pointer;touch-action:none;box-sizing:border-box;box-shadow:0 -14px 36px rgba(0,0,0,.65)}',
+      '.pk-vo-shf:before{content:"";position:absolute;left:50%;top:12px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:#8A8178}',
+      P + ' .pk-vo-shf .pk-vo-stp,' + P + ' .pk-vo-sh2>.pk-vo-stp{top:0;bottom:auto;height:4px}',
+      '.pk-vo-sh2 .pk-vo-hd{margin-top:4px}',
+      '.pk-vo-sc{background:#15110F}',
       '.pk-vo-shf:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}',
       '.pk-vo-shf img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover;background:#1A1714}',
-      '.pk-vo-shf .t span,.pk-vo-lnh .t span{display:block;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-shf .t span,.pk-vo-lnh .t span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       '.pk-vo-shf .t b:not(#pkz#pkz),.pk-vo-lnh .t b:not(#pkz#pkz){display:block;margin-top:4px;font:400 22px/1 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;color:#F2EDE3}',
       '.pk-vo-lnh{display:flex;align-items:center;gap:14px;padding:0 16px 10px}',
       '.pk-vo-lnh img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}',
@@ -2035,6 +2040,7 @@
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
       PH.shf.appendChild(st);
+      PH.shf.appendChild(phStripe(M.y));
       PH.shf.setAttribute('aria-label', 'Liner notes: ' + (M.a || ''));
       phLnLoad(k);
     }
@@ -2059,6 +2065,7 @@
     }, function (dy) {
       if (dy > 60) phSheet(false);
     }, ss);
+    ss.appendChild(phStripe(shm.y));
     ss.appendChild(hd);
     var sb = phEl('div', 'pk-vo-sb');
     var h = phEl('div', 'pk-vo-ssh');
@@ -2112,9 +2119,10 @@
         };
         c.appendChild(bd);
       }
-      if (cur) c.appendChild(phEl('span', 'ct w', 'Watching'));
+      c.appendChild(phEl('span', 'sk', art ? 'Pickathon' : 'Season'));
       c.appendChild(phEl('b', 'y', y));
-      c.appendChild(phEl('span', 'ct n2', pk.n ? pk.n + (art ? (pk.n === 1 ? ' video' : ' videos') : pk.n === 1 ? ' episode' : ' episodes') : ''));
+      if (cur) c.appendChild(phEl('span', 'ct w', 'Watching \u00b7 ' + (art ? '' : 'Episode ') + (i + 1) + ' of ' + Q.length));
+      else c.appendChild(phEl('span', 'ct n2', pk.n ? pk.n + (art ? (pk.n === 1 ? ' video' : ' videos') : pk.n === 1 ? ' episode' : ' episodes') : ''));
       c.appendChild(phStripe(y));
       c.onclick = function () {
         if (cur) {
@@ -2275,6 +2283,7 @@
       }, function (dy) {
         if (dy > 60) phLiner(false);
       }, ln);
+      ln.appendChild(phStripe(M.y));
       ln.appendChild(hd);
       var h = phEl('div', 'pk-vo-lnh'),
         im = phEl('img');
