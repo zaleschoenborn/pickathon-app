@@ -480,6 +480,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             tu = r['thumb_url'] or vthumb.get(u, '')
             if r['vid'] in WOVR and lev == 1:
                 im, po, b, lev = pim, ptl or pw, 'b', 'picked by eye'   # Dec 9: episode tiles are 4:5, so the tall crop
+            elif lev == 1:   # Dec 12 (Zale 11:11): a photo from that listing, a session included, is the picture every time
+                im, po, b, lev = pim, ptl or pw, 'b', 'set_photo'
             elif v0 and v0[1] and r['vid'] not in WRONGP:   # Dec 8 audit: the act-year photo is from a different place than this clip
                 im, po, b, lev = v0[1].split('/')[-1], v0[2], 'b', 'hand-picked'
             elif lev in (1, 3):
