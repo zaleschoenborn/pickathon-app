@@ -11,64 +11,64 @@
   var css = document.createElement('style');
   var B =
     'display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:50px;margin-top:12px;padding:0 16px;border-radius:6px;font:inherit;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer;';
-  var PRI = 'border:2px solid #D6B54A;background:rgba(214,181,74,.18);color:#F2CF62;',
+  var PRI = 'border:2px solid var(--ds-gold);background:rgba(214,181,74,.18);color:#F2CF62;',
     SEC = 'border:2px solid rgba(242,237,227,.88);background:rgba(18,22,15,.26);color:#F2EDE3;';
   css.textContent =
-    '#pk-acct .ac-line{margin:-4px 0 16px;font-size:14px;color:#B9B3A6;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#pk-acct .ac-link{padding:0;border:0;background:transparent;color:#9FCB8A;font:inherit;font-weight:700;cursor:pointer;min-height:44px}' +
+    '#pk-acct .ac-line{margin:-4px 0 16px;font-size:14px;color:var(--ds-text-3);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#pk-acct .ac-link{padding:0;border:0;background:transparent;color:var(--ds-gold);font:inherit;font-weight:700;cursor:pointer;min-height:44px}' +
     '.pk-mine .ac-sm{min-height:44px;padding:0 14px;border-radius:3px;border:2px solid rgba(242,237,227,.88);background:rgba(18,22,15,.26);color:#F2EDE3;font:inherit;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}' +
-    '#pk-acct .ac-card,.pk-wp,#pk-past .pp{margin:0 0 18px;padding:18px;border-radius:4px;background:#1A2017;border:2px solid #3A4331;max-width:660px;box-sizing:border-box}#pk-acct .ac-card.late{border-color:#D9684B}' +
-    '#pk-acct .ac-k,.pk-mk{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F2B33D}' +
+    '#pk-acct .ac-card,.pk-wp,#pk-past .pp{margin:0 0 18px;padding:18px;border-radius:4px;background:var(--ds-bg-raised);border:2px solid var(--ds-line);max-width:660px;box-sizing:border-box}#pk-acct .ac-card.late{border-color:#D9684B}' +
+    '#pk-acct .ac-k,.pk-mk{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-gold)}' +
     '#pk-acct h2,.pk-wp h2,#pk-past h2{margin:0 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;line-height:1.1;text-transform:uppercase;color:#F2EDE3}' +
-    '#pk-acct .ac-o{margin:0 0 12px;font-size:14px;color:#CFC9BC}#pk-acct .ac-t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #2A3125}#pk-acct .ac-t.x{opacity:.55;text-decoration:line-through}' +
-    '#pk-acct .ac-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid #6F7A66;color:#B9B3A6;white-space:nowrap}#pk-acct .ac-tag.g{border-color:#9FCB8A;color:#9FCB8A}#pk-acct .ac-tag.r{border-color:#D9684B;color:#F0A487}' +
-    '#pk-acct .ac-note,.pk-mx,#pk-past .pp-x{margin:10px 0 0;font-size:14px;line-height:1.45;color:#CFC9BC}#pk-acct .ac-qr{margin:12px 0 0;padding:14px;background:#F2EDE3;border-radius:4px;color:#12160F;text-align:center}#pk-acct .ac-qr div{width:180px;height:180px;margin:0 auto 8px;background:repeating-conic-gradient(#12160F 0 25%,#F2EDE3 0 50%) 0 0/20px 20px}' +
-    '#pk-acct .ac-qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pk-acct .ac-qs button{min-height:44px;padding:0 14px;border-radius:4px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font:inherit;font-size:14px;font-weight:700;cursor:default}#pk-acct .ac-qs button[aria-pressed=true]{background:#D6B54A;border-color:#D6B54A;color:#2B2628}' +
-    '#pk-acct .ac-bar{height:10px;border-radius:3px;background:#2A3125;overflow:hidden;margin:10px 0}#pk-acct .ac-bar i{display:block;height:100%;background:#F2B33D}#pk-acct .ac-bar i.r{background:#D9684B}' +
+    '#pk-acct .ac-o{margin:0 0 12px;font-size:14px;color:var(--ds-text-2)}#pk-acct .ac-t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ds-line-soft)}#pk-acct .ac-t.x{opacity:.55;text-decoration:line-through}' +
+    '#pk-acct .ac-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;border:1px solid var(--ds-line-strong);color:var(--ds-text-3);white-space:nowrap}#pk-acct .ac-tag.g{border-color:var(--ds-gold);color:var(--ds-gold)}#pk-acct .ac-tag.r{border-color:#D9684B;color:#F0A487}' +
+    '#pk-acct .ac-note,.pk-mx,#pk-past .pp-x{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--ds-text-2)}#pk-acct .ac-qr{margin:12px 0 0;padding:14px;background:#F2EDE3;border-radius:4px;color:var(--ds-bg-deep);text-align:center}#pk-acct .ac-qr div{width:180px;height:180px;margin:0 auto 8px;background:repeating-conic-gradient(var(--ds-bg-deep) 0 25%,#F2EDE3 0 50%) 0 0/20px 20px}' +
+    '#pk-acct .ac-qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#pk-acct .ac-qs button{min-height:44px;padding:0 14px;border-radius:4px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font:inherit;font-size:14px;font-weight:700;cursor:default}#pk-acct .ac-qs button[aria-pressed=true]{background:var(--ds-gold);border-color:var(--ds-gold);color:#2B2628}' +
+    '#pk-acct .ac-bar{height:10px;border-radius:3px;background:var(--ds-line-soft);overflow:hidden;margin:10px 0}#pk-acct .ac-bar i{display:block;height:100%;background:var(--ds-gold)}#pk-acct .ac-bar i.r{background:#D9684B}' +
     '#pk-acct .ac-pri,.pk-mb,#pk-past .pp-b{' +
     B +
     PRI +
     '}#pk-acct .ac-pri.sec,.pk-mb.s,#pk-past .pp-b.s{' +
     SEC +
     '}' +
-    '#pk-acct .ac-plan{display:block}#pk-acct .ac-sch{margin:10px 0 0;padding:0;list-style:none;font-size:14px}#pk-acct .ac-sch li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #2A3125}' +
-    '#pk-past .pp-ch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}#pk-past .pp-ch button{min-width:56px;min-height:44px;padding:0 10px;border-radius:4px;border:2px solid #D6B54A;background:#D6B54A;color:#2B2628;font:inherit;font-size:14px;font-weight:800;cursor:pointer}' +
-    '#pk-past .pp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid #2A3125}#pk-past .pp-row b{font-size:14px;letter-spacing:.06em;text-transform:uppercase}#pk-past ol{margin:6px 0 0;padding:0 0 0 22px;font-size:15px;line-height:1.5;color:#F2EDE3}#pk-past .pp-n{font-size:13px;color:#B9B3A6;margin:4px 0 0}' +
+    '#pk-acct .ac-plan{display:block}#pk-acct .ac-sch{margin:10px 0 0;padding:0;list-style:none;font-size:14px}#pk-acct .ac-sch li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--ds-line-soft)}' +
+    '#pk-past .pp-ch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}#pk-past .pp-ch button{min-width:56px;min-height:44px;padding:0 10px;border-radius:4px;border:2px solid var(--ds-gold);background:var(--ds-gold);color:#2B2628;font:inherit;font-size:14px;font-weight:800;cursor:pointer}' +
+    '#pk-past .pp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ds-line-soft)}#pk-past .pp-row b{font-size:14px;letter-spacing:.06em;text-transform:uppercase}#pk-past ol{margin:6px 0 0;padding:0 0 0 22px;font-size:15px;line-height:1.5;color:#F2EDE3}#pk-past .pp-n{font-size:13px;color:var(--ds-text-3);margin:4px 0 0}' +
     '#pk-past .pp-ch button.pp-e{min-width:0;padding:0 14px;border-radius:3px;border:2px solid rgba(242,237,227,.88);background:rgba(18,22,15,.26);color:#F2EDE3;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:default}#pk-past .pp-l{padding:0;border:0;background:transparent;color:#F2CF62;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}#pk-past .pp-l[data-pp=pick],#pk-past .pp-b,.pk-mine .ac-sm{cursor:default}' +
-    '#pk-sheet{position:fixed;inset:0;z-index:2000;background:rgba(10,12,8,.72);display:flex;align-items:flex-end;justify-content:center}#pk-sheet .sh{position:relative;width:100%;max-width:480px;max-height:92vh;overflow:auto;scrollbar-width:none;background:#1A2017;border:2px solid #3A4331;border-radius:6px 6px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px));color:#F2EDE3;font-family:inherit;box-sizing:border-box}#pk-sheet .sh::-webkit-scrollbar{display:none}@media(min-width:700px){#pk-sheet{align-items:center}#pk-sheet .sh{border-radius:6px}}' +
-    '#pk-sheet h2{margin:0 0 8px;padding-right:40px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;text-transform:uppercase}#pk-sheet p{margin:0 0 12px;color:#CFC9BC;line-height:1.45}#pk-sheet .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:4px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font-size:22px;line-height:1;cursor:pointer}' +
-    '#pk-sheet input{width:100%;min-height:50px;padding:0 12px;border-radius:4px;border:2px solid #3A4331;background:#12160F;color:#F2EDE3;font:inherit;font-size:16px;box-sizing:border-box}#pk-sheet .er{color:#F0A487;font-size:14px;margin:6px 0 0}#pk-sheet .bn{margin:0 0 12px;padding:10px 12px;border-radius:4px;background:#24301F;border:1px solid #6F7A66;font-size:14px}' +
+    '#pk-sheet{position:fixed;inset:0;z-index:2000;background:rgba(10,12,8,.72);display:flex;align-items:flex-end;justify-content:center}#pk-sheet .sh{position:relative;width:100%;max-width:480px;max-height:92vh;overflow:auto;scrollbar-width:none;background:var(--ds-bg-raised);border:2px solid var(--ds-line);border-radius:6px 6px 0 0;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px));color:#F2EDE3;font-family:inherit;box-sizing:border-box}#pk-sheet .sh::-webkit-scrollbar{display:none}@media(min-width:700px){#pk-sheet{align-items:center}#pk-sheet .sh{border-radius:6px}}' +
+    '#pk-sheet h2{margin:0 0 8px;padding-right:40px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;text-transform:uppercase}#pk-sheet p{margin:0 0 12px;color:var(--ds-text-2);line-height:1.45}#pk-sheet .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:4px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font-size:22px;line-height:1;cursor:pointer}' +
+    '#pk-sheet input{width:100%;min-height:50px;padding:0 12px;border-radius:4px;border:2px solid var(--ds-line);background:var(--ds-bg-deep);color:#F2EDE3;font:inherit;font-size:16px;box-sizing:border-box}#pk-sheet .er{color:#F0A487;font-size:14px;margin:6px 0 0}#pk-sheet .bn{margin:0 0 12px;padding:10px 12px;border-radius:4px;background:var(--ds-bg-raised);border:1px solid var(--ds-line-strong);font-size:14px}' +
     '#pk-sheet .pri{' +
     B +
     PRI +
-    '}#pk-sheet .pri[disabled]{background:#1A2017;color:#8E897E;border-color:#2A3125;cursor:default}#pk-sheet .pri.sec{' +
+    '}#pk-sheet .pri[disabled]{background:var(--ds-bg-raised);color:#8E897E;border-color:var(--ds-line-soft);cursor:default}#pk-sheet .pri.sec{' +
     SEC +
-    '}#pk-sheet .lk{margin-top:10px;padding:0;border:0;background:transparent;color:#9FCB8A;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}' +
-    '#pk-sheet .yg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#pk-sheet .yg button,#pk-sheet .pk button{min-height:44px;border-radius:4px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;font-weight:800;cursor:default}#pk-sheet .yg button[aria-pressed=true],#pk-sheet .pk button[aria-pressed=true]{background:#D6B54A;border-color:#D6B54A;color:#2B2628}' +
+    '}#pk-sheet .lk{margin-top:10px;padding:0;border:0;background:transparent;color:var(--ds-gold);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}' +
+    '#pk-sheet .yg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#pk-sheet .yg button,#pk-sheet .pk button{min-height:44px;border-radius:4px;border:2px solid #6A6163;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;font-weight:800;cursor:default}#pk-sheet .yg button[aria-pressed=true],#pk-sheet .pk button[aria-pressed=true]{background:var(--ds-gold);border-color:var(--ds-gold);color:#2B2628}' +
     '#pk-sheet .pk{display:grid;gap:6px}#pk-sheet .pk button{display:flex;align-items:center;gap:10px;padding:0 12px;text-align:left;font-size:15px;font-weight:700}#pk-sheet .pk button i{font-style:normal;width:22px;flex:none;text-align:center}#pk-sheet .pk button span{flex:1}#pk-sheet .pk button small{font-size:12px;font-weight:700;opacity:.75}#pk-sheet .pk button[aria-disabled=true]{opacity:.45}' +
     '#root#root#root#root#root#root#root#root .pk-mine button.pk-cta,#root#root#root#root#root#root#root#root #pk-past button.pk-cta,#root#root#root#root#root#root#root#root #pk-acct button.pk-cta{min-height:50px!important;height:auto!important}@media(min-width:1200px){#root#root#root#root#root#root#root#root .pk-mine button.pk-cta,#root#root#root#root#root#root#root#root #pk-past button.pk-cta,#root#root#root#root#root#root#root#root #pk-acct button.pk-cta{min-height:56px!important}}' +
     '@media(min-width:601px) and (max-width:1199px){.pk-mine #pk-acct,.pk-mine>.pk-wp,.pk-mine>#pk-stars2,.pk-mine #pk-past,.pk-mine>h1,.pk-mine>p{max-width:660px;margin-left:auto!important;margin-right:auto!important}#pk-acct .ac-plan{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}#pk-acct .ac-plan .ac-sch{margin-top:10px}}' +
     '@media(min-width:1200px){.pk-mine{position:relative;display:grid;grid-template-columns:7fr 5fr;column-gap:32px;align-items:start;max-width:1200px;box-sizing:border-box}.pk-mine>*{grid-column:2}.pk-mine>h1,.pk-mine>p{grid-column:1/-1}.pk-mine>#pk-acct{grid-column:1;grid-row:3/span 30}.pk-mine #pk-acct .ac-card{max-width:none}.pk-mine #pk-acct .ac-line{position:absolute;top:0;right:0;margin:0;min-height:72px;align-items:flex-end}' +
     '.pk-mine:not(:has(#pk-acct .ac-card))>.pk-wp{grid-column:1}.pk-mine:not(:has(#pk-acct .ac-card))>#pk-past{grid-column:2;grid-row:3/span 30}.pk-wp,#pk-past .pp{max-width:none}}';
   css.textContent +=
-    'html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button[aria-pressed]{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;aspect-ratio:auto!important;padding:2px 0 0!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;height:auto!important;min-height:0!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button img{position:static!important;inset:auto!important;padding:0!important;box-sizing:border-box!important;width:60px!important;height:60px!important;max-width:60px!important;object-fit:contain!important;transform:none!important;margin:0 auto!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button s{position:static!important;inset:auto!important;display:block!important;opacity:1!important;visibility:visible!important;margin:4px 0 6px!important;padding:0!important;font:800 13px \"Bricolage Grotesque\",sans-serif!important;color:#B9B3A6!important;background:none!important;text-decoration:none!important;transform:none!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button[aria-pressed=\"true\"] s{color:#F2CF62!important}' +
+    'html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button[aria-pressed]{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;aspect-ratio:auto!important;padding:2px 0 0!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;height:auto!important;min-height:0!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button img{position:static!important;inset:auto!important;padding:0!important;box-sizing:border-box!important;width:60px!important;height:60px!important;max-width:60px!important;object-fit:contain!important;transform:none!important;margin:0 auto!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button s{position:static!important;inset:auto!important;display:block!important;opacity:1!important;visibility:visible!important;margin:4px 0 6px!important;padding:0!important;font:800 13px \"Bricolage Grotesque\",sans-serif!important;color:var(--ds-text-3)!important;background:none!important;text-decoration:none!important;transform:none!important}html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pk-past .pw button[aria-pressed=\"true\"] s{color:#F2CF62!important}' +
     '#pk-stars2 .ac-link{display:inline-flex!important;align-items:center;min-height:44px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#F2CF62!important;font:inherit!important;font-weight:800!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}.pk-mine .pk-wq{display:none!important}#pk-past .pw button{border:0!important;box-shadow:none!important}' +
     '#pk-stars2 .ms{margin:0 0 22px;max-width:660px}#pk-stars2.ms-top .ms{padding:16px;border:1px solid rgba(242,207,98,.45);border-radius:10px;background:rgba(242,207,98,.06)}#pk-stars2 .ms-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#pk-stars2 .ms-h .ac-link{min-height:44px}' +
-    '#pk-stars2 .ms-x{margin:6px 0 0;font-size:15px;line-height:1.45;color:#CFC9BC}#pk-stars2 .ms-x b{color:#F2EDE3}#pk-stars2 .ms-g{margin:16px 0 8px;font-size:14px;font-weight:800;color:#CFC9BC}#pk-stars2 .ms-n{margin:12px 0 0;font-size:14px;color:#B9B3A6}' +
+    '#pk-stars2 .ms-x{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ds-text-2)}#pk-stars2 .ms-x b{color:#F2EDE3}#pk-stars2 .ms-g{margin:16px 0 8px;font-size:14px;font-weight:800;color:var(--ds-text-2)}#pk-stars2 .ms-n{margin:12px 0 0;font-size:14px;color:var(--ds-text-3)}' +
     '#pk-stars2 .ms-r{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}#pk-stars2 .ms-r::-webkit-scrollbar{display:none}' +
     '#pk-stars2 .ms-c{position:relative;flex:0 0 150px;height:200px;border-radius:10px;overflow:hidden;background:#111;border:0;padding:0;color:#F2EDE3;text-align:left;font:inherit}#pk-stars2 .ms-c>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pk-stars2 .ms-c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 32%,transparent 45%,rgba(0,0,0,.85));pointer-events:none}' +
     '#pk-stars2 .ms-w{position:absolute;left:8px;top:9px;z-index:2;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#pk-stars2 .ms-w img{width:18px;height:18px}' +
     '#pk-stars2 .ms-s{position:absolute;right:0;top:0;z-index:3;width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}#pk-stars2 .ms-s path{fill:#F2CF62;stroke:#F2CF62}' +
-    '#pk-stars2 .ms-set,#pk-stars2 .ms-gd{background:#2B2628}#pk-stars2 .ms-d{display:block;margin-top:3px;font:700 12px/1.2 inherit;letter-spacing:.02em;color:#CFC9BC}#pk-stars2 .ms-gb{position:absolute;inset:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}#pk-stars2 .ms-t{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;font:400 17px/1.05 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.03em;text-transform:uppercase}' +
-    '#pk-acct .ac-none{font-size:15px}#pk-acct .ac-fold{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;padding:12px 16px;border:1px solid #3A4331;border-radius:8px;max-width:660px;font-size:15px}#pk-acct .ac-fold .ac-k{display:block}#pk-acct .ac-fold .ac-link{min-height:44px}' +
+    '#pk-stars2 .ms-set,#pk-stars2 .ms-gd{background:#2B2628}#pk-stars2 .ms-d{display:block;margin-top:3px;font:700 12px/1.2 inherit;letter-spacing:.02em;color:var(--ds-text-2)}#pk-stars2 .ms-gb{position:absolute;inset:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}#pk-stars2 .ms-t{position:absolute;left:9px;right:9px;bottom:9px;z-index:2;font:400 17px/1.05 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.03em;text-transform:uppercase}' +
+    '#pk-acct .ac-none{font-size:15px}#pk-acct .ac-fold{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;padding:12px 16px;border:1px solid var(--ds-line);border-radius:8px;max-width:660px;font-size:15px}#pk-acct .ac-fold .ac-k{display:block}#pk-acct .ac-fold .ac-link{min-height:44px}' +
     '#pk-past .pw button{aspect-ratio:auto!important;flex-direction:column;background:transparent!important;padding:4px 0 0!important;overflow:visible!important}#pk-past .pw button img{position:static!important;width:64px!important;height:64px!important;max-width:64px;object-fit:contain!important;border-radius:50%;filter:grayscale(.85);opacity:.42;margin:0 auto}#pk-past .pw button[aria-pressed="true"] img{filter:none;opacity:1}' +
-    '#pk-past .pw button s{position:static!important;display:block;text-decoration:none;margin:5px 0 0;font:800 13px "Bricolage Grotesque",sans-serif;color:#B9B3A6;background:none!important}#pk-past .pw button[aria-pressed="true"] s{color:#F2CF62}#pk-past .pw{grid-template-columns:repeat(5,minmax(0,1fr))!important}' +
+    '#pk-past .pw button s{position:static!important;display:block;text-decoration:none;margin:5px 0 0;font:800 13px "Bricolage Grotesque",sans-serif;color:var(--ds-text-3);background:none!important}#pk-past .pw button[aria-pressed="true"] s{color:#F2CF62}#pk-past .pw{grid-template-columns:repeat(5,minmax(0,1fr))!important}' +
     '@media(min-width:1200px){.pk-mine>#pk-stars2{grid-column:1;grid-row:3/span 30}.pk-mine>#pk-past{grid-column:2!important;grid-row:auto!important}.pk-mine>#pk-acct{grid-column:2!important;grid-row:auto!important}#pk-stars2 .ms{max-width:none}#pk-stars2 .ms-c{flex-basis:200px;height:260px}#pk-stars2 .ms-t{font-size:21px}}';
   css.textContent +=
     '#pk-acct .ac-hero{position:relative;overflow:hidden;border-radius:6px;padding:20px 18px 18px;margin-bottom:0}#pk-acct .ac-bat{position:absolute;right:-18px;top:-10px;width:150px;height:auto;opacity:.16;pointer-events:none}' +
     '#pk-acct p.ac-big{position:relative;margin:8px 0 6px!important;font:400 64px/.92 "Pickathon 2014","Bricolage Grotesque",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}#pk-acct .ac-hx{position:relative;margin:0;font-size:17px;line-height:1.4;color:#E4DED2}#pk-acct .ac-hx b{color:#F2EDE3}' +
     '#root#root#root#root#root#root#root#root #pk-acct .ac-hero .pk-cta{display:flex!important;align-items:center;justify-content:center;width:100%!important;margin:16px 0 0!important;box-sizing:border-box;border-radius:6px!important;border:2px solid #F2EDE3!important;background:#F2EDE3!important;color:#1A1618!important;font-size:14px!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase;cursor:default}#pk-acct .ac-hero a.pk-cta{cursor:pointer;text-decoration:none}' +
-    '#pk-acct .ac-q,.pk-mine>.pk-wq{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:6px 2px;min-height:50px;border:0;border-bottom:1px solid #4F4749;border-radius:0;background:transparent;font-size:14px;line-height:1.4;color:#CFC9BC;max-width:660px;box-sizing:border-box}' +
-    '#pk-acct .ac-q b.g{color:#9FCB8A}#pk-acct .ac-q b.r{color:#F0A487}#pk-acct .ac-link,.pk-wl{flex:none;padding:0;border:0;background:transparent;color:#F2CF62;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;min-height:44px;cursor:default}.pk-wl{cursor:pointer}.pk-wq .pk-mx{margin:0}.pk-wq .pk-mx b{color:#F2EDE3}' +
+    '#pk-acct .ac-q,.pk-mine>.pk-wq{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:6px 2px;min-height:50px;border:0;border-bottom:1px solid #4F4749;border-radius:0;background:transparent;font-size:14px;line-height:1.4;color:var(--ds-text-2);max-width:660px;box-sizing:border-box}' +
+    '#pk-acct .ac-q b.g{color:var(--ds-gold)}#pk-acct .ac-q b.r{color:#F0A487}#pk-acct .ac-link,.pk-wl{flex:none;padding:0;border:0;background:transparent;color:#F2CF62;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;min-height:44px;cursor:default}.pk-wl{cursor:pointer}.pk-wq .pk-mx{margin:0}.pk-wq .pk-mx b{color:#F2EDE3}' +
     '#pk-acct .ac-d{margin:12px 0 0}#pk-acct .ac-line{margin:10px 0 0}' +
     '#pk-past .pp{background:transparent;border:0;padding:0;margin-top:22px}#pk-past .pw-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 4px}#pk-past h2.pw-t{margin:0;font:400 31px/.95 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;white-space:nowrap}' +
     '#pk-past .pw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}@media(min-width:601px){#pk-past .pw{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(min-width:1200px){#pk-past .pw{grid-template-columns:repeat(5,minmax(0,1fr))}}' +
@@ -76,7 +76,7 @@
     '#pk-past .pw img{display:block;width:100%;height:100%;object-fit:contain;padding:5px 5px 23px;box-sizing:border-box}#pk-past .pw .f img{object-fit:cover;padding:0}' +
     '#pk-past .pw .yy{color:#2B2628!important;padding-bottom:18px}#pk-past .pw s{position:absolute;left:0;right:0;bottom:0;padding:3px 0;font:800 11px/1.3 "Bricolage Grotesque",sans-serif;letter-spacing:.08em;text-decoration:none;text-align:center;background:#221E20;color:#F2EDE3}' +
     '#pk-past .pw button[aria-pressed=false] img{filter:grayscale(1) brightness(.85);opacity:.7}#pk-past .pw button[aria-pressed=false]{background:#4A4446!important}#pk-past .pw button.ty[aria-pressed=false]{background:#A39E93!important}' +
-    '#pk-past .pw button[aria-pressed=true]{box-shadow:0 0 0 2px #D6B54A,0 0 14px rgba(214,181,74,.35)}#pk-past .pw button[aria-pressed=true] s{background:#D6B54A;color:#1A1618!important}#pk-past .pw button[aria-pressed=false] s{color:#F2EDE3!important}' +
+    '#pk-past .pw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ds-gold),0 0 14px rgba(214,181,74,.35)}#pk-past .pw button[aria-pressed=true] s{background:var(--ds-gold);color:#1A1618!important}#pk-past .pw button[aria-pressed=false] s{color:#F2EDE3!important}' +
     '#pk-sheet .sh.yr{background:var(--p);color:var(--k);border-color:var(--k);padding-top:30px}#pk-sheet .sh.yr .st{position:absolute;left:0;right:0;top:0;height:10px;display:flex}#pk-sheet .sh.yr .st i{flex:1}' +
     '#pk-sheet .sh.yr h2{margin:0;padding:0;font:400 36px/.95 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;color:var(--k)}#pk-sheet .sh.yr p{color:var(--k)}#pk-sheet .sh.yr .x{border-color:var(--k);color:var(--k)}' +
     '#pk-sheet .yr .yh{display:flex;gap:14px;align-items:center;padding-right:36px}#pk-sheet .yr .yh img{width:104px;height:132px;object-fit:contain;flex:none}#pk-sheet .yr .yk{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}#pk-sheet .yr .yd{margin:6px 0 0;font-size:14px}' +
@@ -94,7 +94,15 @@
     '#pk-sheet .er::before{content:"!";position:absolute;left:14px;top:12px;width:20px;height:20px;display:grid;place-items:center;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ds-error,#E58A6E);color:var(--ds-error,#E58A6E);font-size:14px;font-weight:800;line-height:1}' +
     '#pk-acct .ac-card.late{position:relative;padding-left:44px;border:1.5px solid var(--ds-error,#E58A6E);background:var(--ds-bg-raised,#352F31)}#pk-acct .ac-card.late .ac-note{color:var(--ds-text,#F2EDE3);font-size:16px}' +
     '#pk-acct .ac-card.late::before{content:"!";position:absolute;left:14px;top:18px;width:20px;height:20px;display:grid;place-items:center;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ds-error,#E58A6E);color:var(--ds-error,#E58A6E);font-size:14px;font-weight:800;line-height:1}' +
-    '#pk-sheet .pk button small,#pk-acct .ac-k,.pk-mk,#pk-acct .ac-tag{font-size:14px}#pk-acct .tx-rt b{line-height:1.08}';
+    '#pk-sheet .pk button small,#pk-acct .ac-k,.pk-mk,#pk-acct .ac-tag{font-size:14px}#pk-acct .tx-rt b{line-height:1.08}' +
+    /* Dec 12 (Zale: 'looks different'): match Home. Titles and ticket names in the display face like Home's card titles; the sitewide body-font rule (shell.html) only spares h1/h2 and is !important, so these need !important; an id outranks its classes */
+    '#pk-acct .tx-rt b,#pk-sheet .gx-r b{font-family:var(--ds-font-display)!important;font-weight:400!important}' +
+    '#pk-sheet .sh>h2{font-family:var(--ds-font-display);font-weight:400;font-size:28px;line-height:1;letter-spacing:.02em;text-transform:uppercase}#pk-acct .ac-tag.g{border-color:var(--ds-gold)!important;color:var(--ds-gold)!important}#pk-acct .ac-tag.y{border-color:var(--ds-cream-edge)!important;color:var(--ds-text)!important}' +
+    '#pk-sheet .gx-l{display:grid;gap:8px;margin:14px 0 0;padding:0;border:0;min-width:0}#pk-sheet .gx-l legend{padding:0;margin:0 0 6px;font-size:16px;font-weight:700;color:var(--ds-text)}' +
+    '#pk-sheet label.gx-r{display:flex;align-items:center;gap:12px;margin:0;min-height:56px;padding:8px 14px;border:2px solid var(--ds-line-strong);border-radius:var(--ds-r-box,6px);font-weight:400;cursor:pointer;box-sizing:border-box}#pk-sheet .gx-r input{flex:none;width:22px;height:22px;min-height:22px;margin:0;padding:0;accent-color:var(--ds-bg)}' +
+    '#pk-sheet .gx-r span{display:flex;flex-direction:column;gap:3px;min-width:0}#pk-sheet .gx-r b{font-size:20px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}#pk-sheet .gx-r small{font-size:14px;color:var(--ds-text-2)}' +
+    '#pk-sheet label.gx-r:has(input:checked){background:var(--ds-gold);border-color:var(--ds-gold);color:var(--ds-text-on-gold)}#pk-sheet .gx-r:has(input:checked) small{color:var(--ds-text-on-gold)}#pk-sheet label.gx-r.no{border-style:dashed;cursor:default}#pk-sheet .gx-r.no b,#pk-sheet .gx-r.no small{color:var(--ds-text-3)}' +
+    '#pk-acct .tx-end{display:block}#pk-acct .tx-end .tx-gt{padding:0}#pk-acct .tx-gin .pk-mk{font-size:14px!important}@media(min-width:601px){#pk-acct .tx-gin .pk-mk{font-size:15px!important}}@media(min-width:1200px){#pk-acct .tx-gin .pk-mk{font-size:16px!important}}';
   document.head.appendChild(css);
   (function () {
     if (document.getElementById('mp6-css')) return;
@@ -104,23 +112,23 @@
       '#pk-acct .tx{margin:0 0 30px}#pk-acct .tx .pw-h,#pk-stars2 .pw-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}#pk-acct .tx h2.pw-t,#pk-stars2 h2.pw-t,#pk-acct .tx-gin h2.pw-t{margin:0;font:400 31px/.95 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}' +
       '#pk-acct .tx-in{margin:0 0 14px;font-size:17px;line-height:1.4;color:#E4DED2}#pk-acct .tx-in b{color:#F2EDE3}#pk-acct .tx .ac-q,#pk-acct .tx .ac-link{font-size:16px}html body #root #pk-acct .tx .ac-q{max-width:none!important}' +
       '#pk-acct .tx-g{display:grid;gap:10px;margin:0 0 10px}@media(min-width:601px){#pk-acct .tx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1200px){#pk-acct .tx-g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
-      '#pk-acct .tx-c{padding:16px;border-radius:8px;background:#1A2017;border:2px solid #3A4331;min-width:0}#pk-acct .tx-c.out{border-color:rgba(214,181,74,.65)}#pk-acct .tx-c.gone{background:transparent;border-style:dashed}#pk-acct .tx-c.gone .tx-h b,#pk-acct .tx-c.gone .tx-n{color:#A39E93}' +
+      '#pk-acct .tx-c{padding:16px;border-radius:8px;background:var(--ds-bg-raised);border:2px solid var(--ds-line);min-width:0}#pk-acct .tx-c.out{border-color:var(--ds-gold)}#pk-acct .tx-c.gone{background:transparent;border-style:dashed}#pk-acct .tx-c.gone .tx-h b,#pk-acct .tx-c.gone .tx-n{color:#A39E93}' +
       '#pk-acct .tx-h{display:flex;justify-content:space-between;align-items:center;gap:10px}#pk-acct .tx-h b{font:400 24px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}' +
-      '#pk-acct .ac-tag{font-size:14px;letter-spacing:1px;padding:4px 8px}#pk-acct .ac-tag.y{border-color:#D6B54A;color:#F2CF62}#pk-acct .tx-n{margin:6px 0 0;font-size:16px;color:#CFC9BC}' +
-      '#pk-acct .tx-st{list-style:none;display:flex;gap:6px;margin:14px 0 0;padding:0}#pk-acct .tx-st li{flex:1;padding-top:8px;border-top:4px solid #3A4331;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8E897E}#pk-acct .tx-st li.on{border-top-color:#D6B54A;color:#F2CF62}' +
-      '#pk-acct .tx-w{margin:10px 0 0;font-size:16px;line-height:1.45;color:#CFC9BC}#pk-acct .tx-a{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}#pk-acct .tx-a{flex-wrap:wrap}#pk-acct .tx-a .ac-sm{flex:1 1 90px;min-width:0;padding:0 8px;white-space:nowrap;font-size:14px;letter-spacing:1px}#pk-acct .tx-a .ac-sm.g{border-color:#D6B54A;color:#F2CF62}' +
+      '#pk-acct .ac-tag{font-size:14px;letter-spacing:1px;padding:4px 8px}#pk-acct .ac-tag.y{border-color:var(--ds-gold);color:#F2CF62}#pk-acct .tx-n{margin:6px 0 0;font-size:16px;color:var(--ds-text-2)}' +
+      '#pk-acct .tx-st{list-style:none;display:flex;gap:6px;margin:14px 0 0;padding:0}#pk-acct .tx-st li{flex:1;padding-top:8px;border-top:4px solid var(--ds-line);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8E897E}#pk-acct .tx-st li.on{border-top-color:var(--ds-gold);color:#F2CF62}' +
+      '#pk-acct .tx-w{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--ds-text-2)}#pk-acct .tx-a{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}#pk-acct .tx-a{flex-wrap:wrap}#pk-acct .tx-a .ac-sm{flex:1 1 90px;min-width:0;padding:0 8px;white-space:nowrap;font-size:14px;letter-spacing:1px}#pk-acct .tx-a .ac-sm.g{border-color:var(--ds-gold);color:#F2CF62}' +
       '#pk-acct .tx-l{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 0;padding:0;border:0;background:transparent;color:#F2CF62;font:inherit;font-size:16px;font-weight:700;cursor:pointer}' +
       '#pk-acct .tx-gin{display:flex;gap:16px;align-items:flex-start;margin:0 0 26px;padding:16px;border-radius:10px;border:1px solid rgba(242,207,98,.5);background:rgba(242,207,98,.06)}#pk-acct .tx-gin img{flex:0 0 38%;max-width:280px;aspect-ratio:9/16;border-radius:8px;background:#2B2628;object-fit:cover;display:block}#pk-acct .tx-gt{flex:1;min-width:0}' +
-      '#pk-acct .tx-gin h2.pw-t{font-size:26px;margin:4px 0 0}#pk-acct .tx-q{margin:10px 0 0;font-size:17px;line-height:1.4;color:#E4DED2}#pk-acct .tx-s,#pk-acct .tx-ok,#pk-acct .tx-p{margin:10px 0 0;font-size:16px;line-height:1.45;color:#CFC9BC}#pk-acct .tx-p{color:#A39E93}#pk-acct .tx-p a{color:#F2CF62}#pk-acct .tx-pl{margin:4px 0 14px;padding:16px;border-radius:8px;background:#1A2017;border:2px solid #3A4331;max-width:560px}#pk-acct .tx-pl.late{border-color:#D9684B}#pk-acct .tx-plh{display:flex;justify-content:space-between;align-items:center;gap:10px}#pk-acct .tx-plh b{font:400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}#pk-acct .tx-plp{margin:12px 0 0;font-size:16px;color:#CFC9BC}#pk-acct .tx-plp b{color:#F2EDE3}#pk-acct .tx-w b{color:#F2EDE3}#pk-acct .tx-sc{list-style:none;margin:4px 0 0;padding:0;font-size:16px}#pk-acct .tx-sc li{display:grid;grid-template-columns:1fr auto 90px;gap:10px;padding:8px 0;border-top:1px solid #2A3125}#pk-acct .tx-sc li span:last-child{text-align:right;font-weight:700}#pk-acct .tx-sc .g{color:#9FCB8A}#pk-acct .tx-sc .r{color:#F0A487}#pk-acct .tx-pl a.ac-sm{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:0 1 auto;padding:0 16px}#pk-acct .tx-from{color:#CFC9BC}#pk-acct .tx .pw-h{margin-top:22px}#pk-acct .tx .pk-mk,#pk-stars2 .pk-mk{font-size:14px}#pk-acct .tx-sum{margin:-6px 0 12px;font-size:16px;color:#CFC9BC}#pk-acct .tx-h2{margin:8px 0 0;font-size:16px;line-height:1.4;color:#B9B3A6}#pk-acct .tx-c{padding:0}#pk-acct .tx-r{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}#pk-acct .tx-r[disabled]{cursor:default}#pk-acct .tx-rt{flex:1;min-width:0}#pk-acct .tx-rt b{display:block;font:400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3;overflow-wrap:anywhere}#pk-acct .tx-rt .tx-n{display:block;margin:4px 0 0}#pk-acct .tx-cv{flex:none;width:10px;height:10px;border-right:2px solid #CFC9BC;border-bottom:2px solid #CFC9BC;transform:rotate(45deg);margin:-4px 4px 0}#pk-acct .tx-c.open .tx-cv{transform:rotate(-135deg);margin-top:4px}#pk-acct .tx-b{padding:0 16px 16px}#pk-acct .tx-c.gone .tx-rt b,#pk-acct .tx-c.gone .tx-n{color:#A39E93}#pk-acct .nw{white-space:nowrap}#pk-acct .tx-more{margin:0 0 10px}#pk-acct .tx-ok b{color:#9FCB8A}#pk-acct .tx-gin .pk-cta{margin-top:12px}' +
+      '#pk-acct .tx-gin h2.pw-t{font-size:26px;margin:4px 0 0}#pk-acct .tx-q{margin:10px 0 0;font-size:17px;line-height:1.4;color:#E4DED2}#pk-acct .tx-s,#pk-acct .tx-ok,#pk-acct .tx-p{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--ds-text-2)}#pk-acct .tx-p{color:#A39E93}#pk-acct .tx-p a{color:#F2CF62}#pk-acct .tx-pl{margin:4px 0 14px;padding:16px;border-radius:8px;background:var(--ds-bg-raised);border:2px solid var(--ds-line);max-width:560px}#pk-acct .tx-pl.late{border-color:#D9684B}#pk-acct .tx-plh{display:flex;justify-content:space-between;align-items:center;gap:10px}#pk-acct .tx-plh b{font:400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}#pk-acct .tx-plp{margin:12px 0 0;font-size:16px;color:var(--ds-text-2)}#pk-acct .tx-plp b{color:#F2EDE3}#pk-acct .tx-w b{color:#F2EDE3}#pk-acct .tx-sc{list-style:none;margin:4px 0 0;padding:0;font-size:16px}#pk-acct .tx-sc li{display:grid;grid-template-columns:1fr auto 90px;gap:10px;padding:8px 0;border-top:1px solid var(--ds-line-soft)}#pk-acct .tx-sc li span:last-child{text-align:right;font-weight:700}#pk-acct .tx-sc .g{color:var(--ds-gold)}#pk-acct .tx-sc .r{color:#F0A487}#pk-acct .tx-pl a.ac-sm{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:0 1 auto;padding:0 16px}#pk-acct .tx-from{color:var(--ds-text-2)}#pk-acct .tx .pw-h{margin-top:22px}#pk-acct .tx .pk-mk,#pk-stars2 .pk-mk{font-size:14px}#pk-acct .tx-sum{margin:-6px 0 12px;font-size:16px;color:var(--ds-text-2)}#pk-acct .tx-h2{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--ds-text-3)}#pk-acct .tx-c{padding:0}#pk-acct .tx-r{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}#pk-acct .tx-r[disabled]{cursor:default}#pk-acct .tx-rt{flex:1;min-width:0}#pk-acct .tx-rt b{display:block;font:400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3;overflow-wrap:anywhere}#pk-acct .tx-rt .tx-n{display:block;margin:4px 0 0}#pk-acct .tx-cv{flex:none;width:10px;height:10px;border-right:2px solid var(--ds-text-2);border-bottom:2px solid var(--ds-text-2);transform:rotate(45deg);margin:-4px 4px 0}#pk-acct .tx-c.open .tx-cv{transform:rotate(-135deg);margin-top:4px}#pk-acct .tx-b{padding:0 16px 16px}#pk-acct .tx-c.gone .tx-rt b,#pk-acct .tx-c.gone .tx-n{color:#A39E93}#pk-acct .nw{white-space:nowrap}#pk-acct .tx-more{margin:0 0 10px}#pk-acct .tx-ok b{color:var(--ds-gold)}#pk-acct .tx-gin .pk-cta{margin-top:12px}' +
       '@media(max-width:600px){#pk-acct .tx-gin{flex-direction:column}#pk-acct .tx-gin img{flex:none;width:62%;align-self:center}}' +
       '#pk-stars2 .mf{margin:0 0 30px}#pk-stars2 .mf-w{display:flex;gap:16px;align-items:flex-start;margin-top:8px}#pk-stars2 .mf-w{justify-content:center}#pk-stars2 .mf-i{flex:0 0 64%;max-width:340px;aspect-ratio:9/16;padding:0;border:0;border-radius:8px;overflow:hidden;background:#2B2628;cursor:pointer}#pk-stars2 .mf-i img{display:block;width:100%;height:100%;object-fit:cover}' +
-      '#pk-stars2 .mf-s{flex:1;min-width:0}#pk-stars2 .mf-t{margin:0 0 6px;font:400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2CF62;overflow-wrap:anywhere}#pk-stars2 .mf-l{margin:0;padding:0;list-style:none}#pk-stars2 .mf-l li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #3A3436;font-size:16px;font-weight:700;line-height:1.25;color:#F2EDE3}#pk-stars2 .mf-l li i{flex:none;width:16px;font:400 20px "Pickathon 2014","Bricolage Grotesque",sans-serif;font-style:normal;color:#D6B54A}#pk-stars2 .mf-l li span{min-width:0;overflow-wrap:anywhere}' +
-      '#pk-stars2 .mf-n{margin:10px 0 0;font-size:16px;color:#CFC9BC}#pk-stars2 .mf-b{display:flex;gap:10px;margin-top:14px;max-width:560px}#pk-stars2 .mf-b .pk-cta{flex:1;margin:0}' +
-      '#pk-stars2 .mx-h{margin:18px 0 10px;font:800 14px "Bricolage Grotesque",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#CFC9BC}#pk-stars2 .mx-h span{color:#D6B54A}#pk-stars2 .ms-h+.mx-h{margin-top:8px}' +
+      '#pk-stars2 .mf-s{flex:1;min-width:0}#pk-stars2 .mf-t{margin:0 0 6px;font:400 22px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2CF62;overflow-wrap:anywhere}#pk-stars2 .mf-l{margin:0;padding:0;list-style:none}#pk-stars2 .mf-l li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #3A3436;font-size:16px;font-weight:700;line-height:1.25;color:#F2EDE3}#pk-stars2 .mf-l li i{flex:none;width:16px;font:400 20px "Pickathon 2014","Bricolage Grotesque",sans-serif;font-style:normal;color:var(--ds-gold)}#pk-stars2 .mf-l li span{min-width:0;overflow-wrap:anywhere}' +
+      '#pk-stars2 .mf-n{margin:10px 0 0;font-size:16px;color:var(--ds-text-2)}#pk-stars2 .mf-b{display:flex;gap:10px;margin-top:14px;max-width:560px}#pk-stars2 .mf-b .pk-cta{flex:1;margin:0}' +
+      '#pk-stars2 .mx-h{margin:18px 0 10px;font:800 14px "Bricolage Grotesque",sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--ds-text-2)}#pk-stars2 .mx-h span{color:var(--ds-gold)}#pk-stars2 .ms-h+.mx-h{margin-top:8px}' +
       '@media(max-width:600px){#pk-stars2 .mf-w{flex-direction:column;align-items:center}#pk-stars2 .mf-s{text-align:center}#pk-stars2 .mf-b{max-width:none}}@media(min-width:601px){#pk-stars2 .mf-w{justify-content:flex-start;align-items:center}#pk-stars2 .mf-i{flex:0 0 300px}}@media(min-width:1200px){html body #root .pk-mine{display:block;max-width:1100px}html body #root .pk-mine>#pk-acct,html body #root .pk-mine>#pk-stars2,html body #root .pk-mine>#pk-past{max-width:none}#pk-stars2 .ms,#pk-stars2 .mf{max-width:none}#pk-stars2 .ms .mx-g{grid-template-columns:repeat(5,minmax(0,1fr))}#pk-stars2 .mf-i{flex-basis:260px}}' +
-      '#pk-sheet label{display:block;margin:14px 0 6px;font-size:16px;font-weight:700;color:#F2EDE3}#pk-sheet textarea,#pk-sheet select{width:100%;min-height:50px;padding:12px;border-radius:4px;border:2px solid #3A4331;background:#12160F;color:#F2EDE3;font:inherit;font-size:16px;box-sizing:border-box}#pk-sheet textarea{resize:vertical;line-height:1.4}' +
-      '#pk-sheet label.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.4;cursor:pointer}#pk-sheet label.ck input{flex:none;width:24px;height:24px;min-height:24px;margin:0;padding:0;accent-color:#D6B54A}#pk-sheet .sh-tk{margin:4px 0 0;font-size:16px}' +
-      '#pk-sheet .gcard{display:block;width:56%;max-width:230px;aspect-ratio:9/16;margin:4px auto 14px;border-radius:8px;background:#12160F;object-fit:cover}#pk-sheet .opt{display:block;width:100%;text-align:left;margin:10px 0 0;padding:14px 16px;border-radius:6px;border:2px solid #3A4331;background:transparent;color:#F2EDE3;font:inherit;cursor:pointer}#pk-sheet .opt b{display:block;font-size:17px}#pk-sheet .opt span{display:block;margin-top:4px;font-size:16px;line-height:1.4;color:#CFC9BC}#pk-sheet .ok{margin:12px 0 0;color:#9FCB8A;font-size:16px}#pk-sheet .bn{margin-right:44px}#pk-sheet a.lk{display:inline-flex;align-items:center}';
+      '#pk-sheet label{display:block;margin:14px 0 6px;font-size:16px;font-weight:700;color:#F2EDE3}#pk-sheet textarea,#pk-sheet select{width:100%;min-height:50px;padding:12px;border-radius:4px;border:2px solid var(--ds-line);background:var(--ds-bg-deep);color:#F2EDE3;font:inherit;font-size:16px;box-sizing:border-box}#pk-sheet textarea{resize:vertical;line-height:1.4}' +
+      '#pk-sheet label.ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.4;cursor:pointer}#pk-sheet label.ck input{flex:none;width:24px;height:24px;min-height:24px;margin:0;padding:0;accent-color:var(--ds-gold)}#pk-sheet .sh-tk{margin:4px 0 0;font-size:16px}' +
+      '#pk-sheet .gcard{display:block;width:56%;max-width:230px;aspect-ratio:9/16;margin:4px auto 14px;border-radius:8px;background:var(--ds-bg-deep);object-fit:cover}#pk-sheet .opt{display:block;width:100%;text-align:left;margin:10px 0 0;padding:14px 16px;border-radius:6px;border:2px solid var(--ds-line);background:transparent;color:#F2EDE3;font:inherit;cursor:pointer}#pk-sheet .opt b{display:block;font-size:17px}#pk-sheet .opt span{display:block;margin-top:4px;font-size:16px;line-height:1.4;color:var(--ds-text-2)}#pk-sheet .ok{margin:12px 0 0;color:var(--ds-gold);font-size:16px}#pk-sheet .bn{margin-right:44px}#pk-sheet a.lk{display:inline-flex;align-items:center}';
     document.head.appendChild(st);
   })();
   function esc(s) {
@@ -167,7 +175,7 @@
     var st = document.createElement('style');
     st.id = 'mx-css'; /* Dec 3: Your stars as one photo pile (Zale) */
     st.textContent =
-      '#pk-stars2 .mx-cta{margin:6px 0 16px}#pk-stars2 .mx-cta .mx-go{width:100%;max-width:420px}#pk-stars2 .mx-cta p{margin:8px 0 0;font-size:16px;color:#CFC9BC}@media(min-width:768px){#pk-stars2 .mx-cta p{font-size:17px}#pk-stars2 .mx-t small{font-size:15px}}@media(min-width:1200px){#pk-stars2 .mx-cta p{font-size:18px}#pk-stars2 .mx-t small{font-size:16px}}#pk-stars2 .mx-t small i{font-style:normal;color:#D6B54A}' +
+      '#pk-stars2 .mx-cta{margin:6px 0 16px}#pk-stars2 .mx-cta .mx-go{width:100%;max-width:420px}#pk-stars2 .mx-cta p{margin:8px 0 0;font-size:16px;color:var(--ds-text-2)}@media(min-width:768px){#pk-stars2 .mx-cta p{font-size:17px}#pk-stars2 .mx-t small{font-size:15px}}@media(min-width:1200px){#pk-stars2 .mx-cta p{font-size:18px}#pk-stars2 .mx-t small{font-size:16px}}#pk-stars2 .mx-t small i{font-style:normal;color:var(--ds-gold)}' +
       '#pk-stars2 .mx-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}@media(min-width:601px){#pk-stars2 .mx-g{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
       '#pk-stars2 .mx-c{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#2B2628}#pk-stars2 .mx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}#pk-stars2 .mx-c.fb img{object-fit:contain;padding:18% 18% 38%;box-sizing:border-box;opacity:.9}' +
       '#pk-stars2 .mx-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(21,17,15,.94),rgba(21,17,15,.6) 45%,rgba(21,17,15,0));pointer-events:none}' +
@@ -239,7 +247,7 @@
       if (/#\/mine\/send\b/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search + '#/mine');
     } catch (e) {}
     var ops = giftable();
-    if (ops.length) openSheet('give', { mode: 'give', i: ops[0], chg: '', f: { pk: true } });
+    if (ops.length) openSheet('give', { mode: 'give', i: ops[0], sel: [ops[0]], chg: '', f: { pk: true } });
   }
   function hq(k) {
     var m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.hash + '&' + location.search + '&' + HQ0);
@@ -274,21 +282,96 @@
   function owner() {
     return ME && ME.order && ME.order.tickets[0] ? first(ME.order.tickets[0].holder) : '';
   }
+  /* Zale Dec 12 (transfer_corner_cases_dec12_draft1.md): give any combination of your tickets in one send; kid and teen passes go with an
+     adult pass in the same send, and an order that keeps kid or teen passes keeps an adult pass; some ticket types can't be given (FMS type setting). */
+  function kindOf(t) {
+    var n = String(t.type || '');
+    if (t.kind === 'kid' || /^(kid|child)\b/i.test(n)) return 'kid';
+    if (t.kind === 'teen' || /^teen\b|, teen$/i.test(n)) return 'teen';
+    if (t.kind === 'add' || /parking|camping/i.test(n)) return 'add';
+    return 'adult';
+  }
+  function minor(t) {
+    var k = kindOf(t);
+    return k === 'kid' || k === 'teen';
+  }
+  function live(t) {
+    var x = XF[t.id];
+    return t.status !== 'cancelled' && t.status !== 'transferred' && !(x && x.st === 'accepted');
+  }
+  function gk(t) {
+    var x = XF[t.id];
+    return x ? x.g || t.id : '';
+  }
+  function grp(i) {
+    var TK = ME.order.tickets,
+      k = gk(TK[i]),
+      o = [];
+    TK.forEach(function (t, j) {
+      if (k && gk(t) === k) o.push(j);
+    });
+    return o.length ? o : [i];
+  }
+  function why(t) {
+    /* why a ticket can't be picked right now ('' = it can) */
+    if (t.xfer === false) return 'Can’t be given';
+    if (t.status !== 'ready') return 'Once it’s paid in full';
+    if (XF[t.id] && gk(t) !== S.chg) return 'Already sent';
+    return '';
+  }
   function giftable() {
     var o = [];
     if (ME && ME.order)
       ME.order.tickets.forEach(function (t, i) {
-        if (t.status === 'ready' && t.xfer !== false && !XF[t.id]) o.push(i);
+        if (live(t) && t.status === 'ready' && t.xfer !== false && !XF[t.id]) o.push(i);
       });
     return o;
   }
+  function ruleErr(sel) {
+    var TK = ME.order.tickets,
+      pk = sel.map(function (i) {
+        return TK[i];
+      });
+    if (!pk.length) return 'Pick at least one ticket.';
+    var adult = function (t) {
+      return kindOf(t) === 'adult';
+    };
+    if (pk.some(minor) && !pk.some(adult)) return 'Kid and teen passes go with an adult pass. Add an adult pass to this send.';
+    var stay = TK.filter(function (t, i) {
+      return live(t) && sel.indexOf(i) < 0 && !(XF[t.id] && gk(t) !== S.chg);
+    });
+    if (stay.some(minor) && !stay.some(adult)) return 'Your order keeps kid or teen passes, so one adult pass stays with you.';
+    return '';
+  }
+  function tSum(sel) {
+    /* "4-Day Pass (2), Kid pass and Weekend parking" */
+    var TK = ME.order.tickets,
+      c = {},
+      ord = [];
+    sel.forEach(function (i) {
+      var n = tName(TK[i]);
+      if (!c[n]) ord.push(n);
+      c[n] = (c[n] || 0) + 1;
+    });
+    return andList(
+      ord.map(function (n) {
+        return c[n] > 1 ? n + ' (' + c[n] + ')' : n;
+      })
+    );
+  }
+  function closeDay() {
+    /* an offer closes after 30 days or the night before gates open, whichever comes first */
+    var d = new Date(Date.now() + 30 * 864e5),
+      g = new Date(2027, 7, 4);
+    if (g < d) d = g;
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
   function giftObj(withEm) {
-    var t = ME.order.tickets[S.i],
-      f = S.f || {},
+    var f = S.f || {},
       g = {
         f: owner(),
         to: first(f.to),
-        p: t.type,
+        p: tSum(S.sel && S.sel.length ? S.sel : [S.i]),
         note: S.mode === 'gift' ? f.note || '' : '',
         k: S.mode === 'gift' && f.pk ? myFive().map(slim) : [],
       };
@@ -402,6 +485,14 @@
   function inHtml() {
     var g = unpack(hq('gift')),
       j = !g && unpack(hq('join'));
+    if (g && g.x)
+      return (
+        '<section class="tx-gin tx-end" aria-label="Ticket not available"><div class="tx-gt"><p class="pk-mk">From ' +
+        esc(g.f || 'a friend') +
+        '</p><h2 class="pw-t">This ticket isn’t available anymore</h2><p class="tx-p">Ask ' +
+        esc(g.f || 'the person who sent it') +
+        ' about it. They can send you another one from My Pickathon.</p><p class="tx-p">Questions? <a href="mailto:info@pickathon.com">info@pickathon.com</a></p><p class="tx-p">Preview: a sample ended offer.</p></div></section>'
+      );
     if (g) {
       var h =
         '<section class="tx-gin" aria-label="A ticket for you"><img alt="Your gift card from ' +
@@ -474,7 +565,7 @@
   /* design_home-44 (Dec 12): a ticket's title is its short name; the long order line ("Weekend parking, in and out all weekend") stays in the order */
   function tName(t) {
     var n = String(t.type || '');
-    if (t.kind === 'kid' || /^(kid|child)\b/i.test(n)) return 'Kid pass';
+    if (kindOf(t) === 'kid') return 'Kid pass';
     return n.split(', ')[0];
   }
   function tkCard(t, i, open) {
@@ -495,7 +586,7 @@
         (x.st === 'opened' ? 'opened, not accepted yet' : 'sent, not opened yet');
     } else {
       tag = t.status === 'ready' ? '<span class="ac-tag g">Ready</span>' : '<span class="ac-tag">Paying</span>';
-      sub = t.kind === 'kid' ? (t.holder ? esc(t.holder) + ' · free, 12 and under' : 'Free, 12 and under') : esc(t.holder);
+      sub = kindOf(t) === 'kid' ? (t.holder ? esc(t.holder) + ' · free, 12 and under' : 'Free, 12 and under') : esc(t.holder);
     }
     var h =
       '<article class="tx-c' +
@@ -534,7 +625,11 @@
           ? esc(first(x.to)) + ' opened it. Waiting for them to accept.'
           : 'Waiting for ' + esc(first(x.to)) + ' to open the email at ' + esc(x.em) + '.') +
         (x.re ? ' Sent again just now.' : '') +
-        ' It stays yours until they accept.</p>';
+        ' It stays yours until they accept' +
+        (x.until ? ', and the offer is open until ' + esc(x.until) : '') +
+        '.</p>';
+      var gg = grp(i);
+      if (gg.length > 1) h += '<p class="tx-w">Sent together: ' + esc(tSum(gg)) + '. Resend, Change and Take back cover all of them.</p>';
       h +=
         '<div class="tx-a"><button type="button" class="ac-sm" data-ac="resend" data-i="' +
         i +
@@ -546,9 +641,9 @@
     } else {
       if (t.status === 'ready')
         h +=
-          '<p class="tx-w">Your gate code shows here on the day you arrive.</p>'; /* Zale Dec 6: no gate code ahead of time (piracy); released on arrival day to the signed-in holder */
-      if (t.xfer === false)
-        h += t.kind === 'kid' ? '<p class="tx-w">Kids come in with an adult from your order.</p>' : '';
+          '<p class="tx-w">Your gate code shows here on the day you arrive. Phone dead or can’t get into your email? The ticket desk at the gate can look you up.</p>'; /* Zale Dec 6: no gate code ahead of time (piracy); released on arrival day to the signed-in holder. Dec 12: the ticket desk looks people up in the FMS */
+      if (minor(t)) h += '<p class="tx-w">Kid and teen passes go with an adult pass, so give them together.</p>';
+      if (t.xfer === false) h += '<p class="tx-w">This ticket can’t be given.</p>';
       else if (t.status !== 'ready') h += '<p class="tx-w">You can give or gift it once it’s paid in full.</p>';
       else
         h +=
@@ -888,7 +983,7 @@
         .join('') +
       '</div>';
     h +=
-      '<p class="pp-x" style="font-size:14px;color:#B9B3A6">' +
+      '<p class="pp-x" style="font-size:14px;color:var(--ds-text-3)">' +
       (ME ? 'Saved to your account.' : 'Saved on this phone.') +
       '</p>';
     h += my.length ? '<button type="button" class="pk-cta pri sec pp-b" data-pp="yrs">Share my years</button>' : '';
@@ -1174,36 +1269,35 @@
       var gift = S.mode === 'gift',
         TK = ME.order.tickets,
         f = S.f || {},
-        ops = giftable(),
-        L5 = myFive();
-      if (S.i != null && ops.indexOf(S.i) < 0) ops.unshift(S.i);
+        L5 = myFive(),
+        SEL = S.sel || [];
       h +=
         '<p class="bn">Preview: nothing is sent, and the tickets are made-up samples.</p><h2>' +
-        (gift ? 'Gift a ticket' : 'Give a ticket') +
+        (gift ? 'Gift tickets' : 'Give tickets') +
         '</h2><p>' +
-        (gift ? 'They get a card from you with the ticket. ' : '') +
-        'They accept it from the email we send. Until they do, it stays yours and you can take it back.</p>';
+        (gift ? 'They get a card from you with the tickets. ' : '') +
+        'They accept from the email we send. Until they do, the tickets stay yours and you can take them back.</p>';
       h += '<form data-sh="gnext" novalidate>';
-      if (ops.length > 1)
+      h += '<fieldset class="gx-l"><legend>Which tickets</legend>';
+      TK.forEach(function (t, i) {
+        if (!live(t)) return;
+        var w = why(t),
+          on = SEL.indexOf(i) >= 0 && !w;
         h +=
-          '<label for="gx-t">Which ticket</label><select id="gx-t" name="t">' +
-          ops
-            .map(function (i) {
-              return (
-                '<option value="' +
-                i +
-                '"' +
-                (i === S.i ? ' selected' : '') +
-                '>' +
-                esc(tName(TK[i])) +
-                ' · ' +
-                esc(TK[i].holder) +
-                '</option>'
-              );
-            })
-            .join('') +
-          '</select>';
-      else h += '<p class="sh-tk"><b>' + esc(tName(TK[S.i])) + '</b> · ' + esc(TK[S.i].holder) + '</p>';
+          '<label class="gx-r' +
+          (w ? ' no' : '') +
+          '"><input type="checkbox" name="t" value="' +
+          i +
+          '"' +
+          (on ? ' checked' : '') +
+          (w ? ' disabled' : '') +
+          '><span><b>' +
+          esc(tName(t)) +
+          '</b><small>' +
+          esc(w || (kindOf(t) === 'kid' ? 'Free, 12 and under' : t.holder || '')) +
+          '</small></span></label>';
+      });
+      h += '</fieldset>';
       h +=
         '<label for="gx-n">Their name</label><input id="gx-n" name="to" autocomplete="off" value="' +
         esc(f.to || '') +
@@ -1233,21 +1327,31 @@
         (S.err ? '<p class="er" role="alert">' + esc(S.err) + '</p>' : '') +
         '<button class="pri" type="submit">Next</button></form>';
     } else if (S.step === 'confirm' && ME && ME.order) {
-      var t2 = ME.order.tickets[S.i],
-        f2 = S.f || {};
+      var f2 = S.f || {},
+        many = S.sel.length > 1;
       h +=
         '<p class="bn">Preview: nothing is sent.</p><h2>' +
-        (S.mode === 'gift' ? 'Send your gift?' : 'Send this ticket?') +
+        (S.mode === 'gift' ? 'Send your gift?' : many ? 'Send these tickets?' : 'Send this ticket?') +
         '</h2>';
       if (S.mode === 'gift') h += '<img class="gcard" alt="The card ' + esc(first(f2.to)) + ' gets" data-gcard="1">';
       h +=
         '<p>Your <b>' +
-        esc(tName(t2)) +
-        '</b> goes to <b>' +
+        esc(tSum(S.sel)) +
+        '</b> ' +
+        (many ? 'go' : 'goes') +
+        ' to <b>' +
         esc(f2.to) +
         '</b> at ' +
         esc(f2.em) +
-        '. It stays yours until they accept, and you can take it back until then.</p><button class="pri" type="button" data-sh="gsend">Send it</button><button class="pri sec" type="button" data-sh="gback">Back</button>';
+        '. ' +
+        (many ? 'They stay yours' : 'It stays yours') +
+        ' until ' +
+        esc(first(f2.to)) +
+        ' accepts, and you can take ' +
+        (many ? 'them' : 'it') +
+        ' back until then. The offer is open until ' +
+        esc(closeDay()) +
+        '.</p><button class="pri" type="button" data-sh="gsend">Send it</button><button class="pri sec" type="button" data-sh="gback">Back</button>';
     } else if (S.step === 'sent' && ME && ME.order) {
       var x3 = XF[ME.order.tickets[S.i].id] || {},
         lk = location.pathname + '#/mine?gift=' + pack(Object.assign(giftObj(true)));
@@ -1264,7 +1368,9 @@
       h +=
         '<h2>Take it back?</h2><p>The link in ' +
         esc(first(x4.to)) +
-        '’s email stops working, and the ticket stays with you.</p><button class="pri" type="button" data-sh="dotake">Take it back</button><button class="pri sec" type="button" data-sh="close">Keep it sent</button>';
+        '’s email stops working, and ' +
+        (grp(S.i).length > 1 ? 'the tickets stay' : 'the ticket stays') +
+        ' with you.</p><button class="pri" type="button" data-sh="dotake">Take it back</button><button class="pri sec" type="button" data-sh="close">Keep it sent</button>';
     } else if (S.step === 'fshare') {
       var gv = giftable().length;
       h +=
@@ -1490,23 +1596,35 @@
       drawSheet(true);
     }
     if (k === 'gsend' && ME && ME.order) {
-      var tg = ME.order.tickets[S.i];
-      if (S.chg && S.chg !== tg.id) delete XF[S.chg];
-      EXP[tg.id] = true;
-      XF[tg.id] = {
-        to: S.f.to,
-        em: S.f.em,
-        note: S.mode === 'gift' ? S.f.note : '',
-        pk: S.f.pk,
-        gift: S.mode === 'gift',
-        st: 'sent',
-      };
+      var TG = ME.order.tickets,
+        gid = 'g' + Date.now(),
+        un = closeDay();
+      if (S.chg)
+        TG.forEach(function (t) {
+          if (gk(t) === S.chg) delete XF[t.id];
+        });
+      S.sel.forEach(function (i) {
+        XF[TG[i].id] = {
+          to: S.f.to,
+          em: S.f.em,
+          note: S.mode === 'gift' ? S.f.note : '',
+          pk: S.f.pk,
+          gift: S.mode === 'gift',
+          st: 'sent',
+          g: gid,
+          until: un,
+        };
+      });
+      S.i = S.sel[0];
+      EXP[TG[S.i].id] = true;
       S.step = 'sent';
       drawSheet(true);
       paint();
     }
     if (k === 'dotake' && ME && ME.order) {
-      delete XF[ME.order.tickets[S.i].id];
+      grp(S.i).forEach(function (j) {
+        delete XF[ME.order.tickets[j].id];
+      });
       closeSheet();
       paint();
     }
@@ -1539,6 +1657,7 @@
         S.mode = 'gift';
         S.chg = '';
         S.i = gl[0];
+        S.sel = [gl[0]];
         S.f = { pk: true };
         S.err = '';
         S.step = 'give';
@@ -1551,20 +1670,26 @@
     var fm = e.target,
       fk = fm.getAttribute('data-sh');
     if (fk === 'gnext') {
+      S.sel = [].slice.call(fm.querySelectorAll('[name=t]:checked')).map(function (q) {
+        return +q.value;
+      });
       var v = function (n) {
         var q = fm.querySelector('[name=' + n + ']');
         return q ? (q.type === 'checkbox' ? q.checked : String(q.value || '').trim()) : '';
       };
-      if (fm.querySelector('[name=t]')) S.i = +v('t');
       S.f = Object.assign({}, S.f, {
         to: v('to'),
         em: v('em'),
         note: v('note'),
         pk: fm.querySelector('[name=pk]') ? v('pk') : false,
       });
-      S.err = '';
-      if (!S.f.to) S.err = 'Add their name, so we know who it’s for.';
-      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(S.f.em)) S.err = 'That doesn’t look like a full email address.';
+      S.err =
+        ruleErr(S.sel) ||
+        (!S.f.to
+          ? 'Add their name, so we know who it’s for.'
+          : !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(S.f.em)
+            ? 'That doesn’t look like a full email address.'
+            : '');
       if (S.err) {
         drawSheet();
         var eq = sheet.querySelector('.er');
@@ -1702,22 +1827,23 @@
           } catch (er) {}
       }
     } else if ((k === 'give' || k === 'gift') && ME)
-      openSheet('give', { mode: k, i: +b.dataset.i, chg: '', f: { pk: true } });
+      openSheet('give', { mode: k, i: +b.dataset.i, sel: [+b.dataset.i], chg: '', f: { pk: true } });
     else if (k === 'change' && ME) {
       var xc = XF[ME.order.tickets[+b.dataset.i].id] || {};
       openSheet('give', {
         mode: xc.gift ? 'gift' : 'give',
         i: +b.dataset.i,
-        chg: ME.order.tickets[+b.dataset.i].id,
+        sel: grp(+b.dataset.i),
+        chg: gk(ME.order.tickets[+b.dataset.i]),
         f: { to: xc.to, em: xc.em, note: xc.note, pk: xc.pk },
       });
     } else if (k === 'take' && ME) openSheet('back', { i: +b.dataset.i });
     else if (k === 'resend' && ME) {
-      var xr = XF[ME.order.tickets[+b.dataset.i].id];
-      if (xr) {
-        xr.re = 1;
-        paint();
-      }
+      grp(+b.dataset.i).forEach(function (j) {
+        var xr = XF[ME.order.tickets[j].id];
+        if (xr) xr.re = 1;
+      });
+      paint();
     } else if (k === 'accept') openSheet('accept', { email: '' });
     else if (k === 'joinstar') {
       var gj = unpack(hq('gift')) || unpack(hq('join')) || {};
@@ -1806,6 +1932,25 @@
         ],
       },
     },
+    mix: {
+      tickets: [
+        ['4-Day Pass', 'Fern Holloway', 'ready', 1],
+        ['4-Day Pass', 'Jules Holloway', 'ready', 1],
+        ['Teen Pass', 'Ivy Holloway', 'ready', 1, 'teen'],
+        ['Kid Pass', 'Wren Holloway', 'ready', 1, 'kid'],
+        ['Staff Pass, half price', 'Fern Holloway', 'ready', 1, 'staff'],
+        ['Weekend Parking', 'On your order', 'ready', 1, 'add'],
+        ['Car Camping', 'On your order', 'ready', 1, 'add'],
+      ],
+      plan: null,
+    },
+    fam: {
+      tickets: [
+        ['4-Day Pass', 'Fern Holloway', 'ready', 1],
+        ['Kid Pass', 'Wren Holloway', 'ready', 1, 'kid'],
+      ],
+      plan: null,
+    },
     six: {
       tickets: [
         ['3-Day Pass', 'Fern Holloway', 'ready', 1],
@@ -1841,6 +1986,12 @@
         paint();
         return;
       }
+      if (k === 'ended') {
+        location.hash = '#/mine?gift=' + pack({ f: 'Fern', to: 'Jules', em: 'jules@example.com', p: '4-Day Pass', x: 1 });
+        GIN.st = '';
+        later();
+        return;
+      }
       if (k === 'gift') {
         location.hash =
           '#/mine?gift=' +
@@ -1874,8 +2025,8 @@
                   holder: t[1],
                   status: t[2],
                   qr: t[3] ? 'sample' : null,
-                  kind: t[4] || (/^(kid|child)\b/i.test(t[0]) ? 'kid' : ''),
-                  xfer: t[4] === 'kid' || /^(kid|child)\b/i.test(t[0]) ? false : undefined,
+                  kind: t[4] === 'staff' ? '' : t[4] || '',
+                  xfer: t[4] === 'staff' ? false : undefined,
                 };
               }),
             }
@@ -1894,7 +2045,9 @@
     xfer: function (i, st) {
       var t = ME && ME.order && ME.order.tickets[i];
       if (t && XF[t.id]) {
-        XF[t.id].st = st;
+        grp(i).forEach(function (j) {
+          XF[ME.order.tickets[j].id].st = st;
+        });
         paint();
       }
     } /* test: move a sent ticket to 'opened' or 'accepted' */,
