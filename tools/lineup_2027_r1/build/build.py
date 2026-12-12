@@ -1365,6 +1365,7 @@ YP = {y: year_page(y) for y in YEARS}
 exec(open(ROOT + 'season_page.py', encoding='utf-8').read())
 for _y in YEARS:
     if int(_y) >= 2006: YP[_y] = season_page(_y)
+S27 = lineup27_page('2026')   # Dec 11 19:17: the 2027 Lineup prototype on the stand-in year
 
 # ---------- early-year artist: Greg Brown 2006 ----------
 P06 = d['yearBrand']['2006']
@@ -1404,7 +1405,7 @@ page = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
         '<button data-s="s3">Artist: Geese</button><button data-s="s6">Artist: Greg Brown</button></div>'
         '<div class="phone"><main id="s1" class="screen">%s</main>%s<main id="s3" class="screen" hidden>%s</main><main id="s6" class="screen" hidden>%s</main>%s</div>'
         '<script>%s</script></body></html>') % (FONTS, CSS, ''.join('<option value="y%s">%s</option>' % (y, y) for y in YEARS), s1,
-        ''.join('<main id="y%s" class="screen" hidden>%s</main>' % (y, YP[y].replace('@Y@', y)) for y in YEARS), s3, s6, TABBAR, JS)
+        ''.join('<main id="y%s" class="screen" hidden>%s</main>' % (y, YP[y].replace('@Y@', y)) for y in YEARS) + '<main id="s27" class="screen" hidden>%s</main>' % S27, s3, s6, TABBAR, JS)
 
 # ---------- every artist page, one template (Nov 20 2026) ----------
 import re as _re

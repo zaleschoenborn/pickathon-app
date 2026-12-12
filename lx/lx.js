@@ -32,7 +32,7 @@
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
     /* Zale Dec 8 (full schedule mode): until 2027 names arrive, the Lineup page shows the stand-in year's lineup (window.__pkMode.standin, set at build time) labeled 2027 */
     var MD = window.__pkMode || {}; STAND = !!(MD.standin && R === 'lineup' && !(st && st.luArch));
-    if (STAND) return 'y' + MD.standin;
+    if (STAND) return 's27';   /* Dec 11 (Zale 19:17): the 2027 Lineup prototype in the season format, on the stand-in year's data */
     if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
@@ -686,11 +686,17 @@ function pkPick(box, opt) {
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
     function vis() { return cards.filter(function (x) { return !x.hidden; }); }
     function prog() { if (!lu.isConnected) return; var v = vis(), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
-    if (sel) sel.addEventListener('change', function () {
-      var g = sel.value; cards.forEach(function (x) { x.hidden = !!g && (x.dataset.g || '').split('|').indexOf(g) < 0; });
-      if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + y; }).join(';;')); if (v[0]) ring.setAttribute('data-clip', v[0].dataset.u); }
+    var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
+    function apply() {
+      // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
+      var on = chips.filter(function (c) { return c.classList.contains('on'); })[0], L = on ? on.dataset.lu : '', g = sel && (!L || L === 'music') ? sel.value : '';
+      if (dd) dd.hidden = !!L && L !== 'music';
+      cards.forEach(function (x) { x.hidden = (!!L && x.dataset.lu !== L) || (!!g && (x.dataset.g || '').split('|').indexOf(g) < 0); });
+      if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); if (v.length) { ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + (L ? '2027' : y); }).join(';;')); ring.setAttribute('data-clip', v[0].dataset.u); } }
       prog();
-    });
+    }
+    if (sel) sel.addEventListener('change', apply);
+    chips.forEach(function (c) { c.addEventListener('click', function () { chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
     docOn('scroll', prog, { passive: true, capture: true }); prog();
   });
   
@@ -771,7 +777,7 @@ function pkPick(box, opt) {
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
       + '</style><div class="phone">' + html + '</div>';
-    if (STAND && key === 'y' + (window.__pkMode || {}).standin) standIn(root, String(window.__pkMode.standin));
+    if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }
   }
