@@ -7048,6 +7048,7 @@ class Component extends DCLogic {
           (on ? ' from' : ' to') +
           ' My Pickathon',
         btn: SEA === 'sched' || SEA === 'fest' ? starB(on, small) : 'display: none',
+        btnCls: (SEA === 'sched' || SEA === 'fest') && !on && !small ? 'ds-pb-line' : '', /* Dec 12: class hook beside the inline #727D6B outline (design_studio-188) */
         toggle: function () {
           self.toggle(s.id);
         },
