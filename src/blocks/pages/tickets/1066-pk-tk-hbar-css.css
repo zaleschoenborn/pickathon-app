@@ -39,7 +39,6 @@
     text-align: center; font: 400 var(--ds-fs-label,14px)/1.35 var(--ds-font,"Bricolage Grotesque",sans-serif);
     color: var(--ds-text-2,#CFC7B8); margin: var(--ds-s2,8px) 0 0;
   }
-  html.tk7h-on #pkh2 { padding-bottom: 130px; }
 }
 
 /* Dec 10 (Zale: "I need the navigation"). The ticket checkout bar never covers the installed app's bottom tabs.
@@ -55,4 +54,416 @@ html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
 }
 @media (max-width:999px) {
   html.pk-navb #tk7.t7-layer .t7-bar { bottom: var(--pk-navh,0px); padding-bottom: 12px; }
+}
+
+/* ===== Dec 11 (design_home-77, Zale GO 18:34): Home ticket section fit + header tuck + footer rule. Placed as handed over; fold to tokens later. ===== */
+/* Dec 11 (Zale: "build it to fit the screen height; put the words on the photo"). Home's ticket section on a phone.
+   For design_studio's Tickets layer (1066). Replaces "html.tk7h-on #pkh2 { padding-bottom: 130px; }" in 1066.
+   --t7h-phh (photo height) and --t7-hbarh (bar height) are set by the tickets script; .t7-hbar-on is set once the section is on screen. */
+@media (max-width:767px) {
+  /* the stacked title and date line give their place to the copy on the photo (the h2 stays for screen readers) */
+  html.tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt-s6,
+  html.tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s6l {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
+    clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important;
+  }
+  #tk7#tk7.t7-hm .t7h { margin-top: 0; gap: 0; }
+  #tk7#tk7.t7-hm .t7h-ph { height: var(--t7h-phh,300px); margin-bottom: var(--ds-s3,12px); border-radius: var(--ds-r-card,14px); }
+  #tk7#tk7.t7-hm .t7h-ph:after { background: linear-gradient(180deg,rgba(20,17,18,0) 38%,rgba(20,17,18,.86) 100%); }
+  #tk7#tk7.t7-hm .t7h-ttl {
+    position: absolute; z-index: 1; left: var(--ds-s4,16px); right: var(--ds-s4,16px); bottom: var(--ds-s4,16px);
+    display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto; column-gap: 12px; row-gap: 6px; align-items: end;
+  }
+  #tk7#tk7.t7-hm .t7h-ttl b {
+    grid-column: 1; grid-row: 1; align-self: end; font: 800 56px/.8 var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
+    color: var(--ds-gold); font-variant-numeric: lining-nums;
+  }
+  #tk7#tk7.t7-hm .t7h-ttl .t {
+    position: static; grid-column: 2; grid-row: 1; align-self: end;
+    font: 400 var(--ds-fs-h2,28px)/1.02 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
+    text-transform: uppercase; color: var(--ds-text,#F2EDE3); text-wrap: balance;
+  }
+  #tk7#tk7.t7-hm .t7h-ttl .d {
+    position: static; grid-column: 1 / 3; grid-row: 2; font: 700 16px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
+    color: var(--ds-text,#F2EDE3);
+  }
+  /* one Next on a phone: the bar's */
+  #tk7#tk7.t7-hm .t7h-next, #tk7#tk7.t7-hm .t7h-fine { display: none; }
+  /* the bar only once the section is on screen */
+  #tk7#tk7.t7-hm:not(.t7-hbar-on) .t7-hbar { display: none; }
+  /* the page ends right above the bar: no empty band */
+  html.tk7h-on #pkh2 { padding-bottom: 0; }
+  /* the page (lineup links and footer included) ends right above the bar: the room goes at the very end, not between them */
+  html.tk7-hbar-on #pk-scroll-phone { padding-bottom: calc(var(--t7-hbarh,102px) + var(--ds-s3,12px)); }
+}
+
+/* Dec 11 (Zale: the price under the days must show on the first screen too): Home on a phone shows ONE compact price card
+   (pass, days, adult price; teens and kids on the second line) in place of the big card and the age row. Wider screens keep both. */
+#tk7.t7-hm .t7h-cp { display: none; }
+@media (max-width:767px) {
+  #tk7#tk7.t7-hm .t7h-r .t7-card, #tk7#tk7.t7-hm .t7h-r .t7-prow { display: none; }
+  #tk7#tk7.t7-hm .t7h-cp {
+    display: block; margin: var(--ds-s3,12px) 0 var(--ds-s2,8px); padding: var(--ds-s3,12px) var(--ds-s4,16px);
+    border: var(--ds-border,2px) solid var(--ds-gold); border-radius: var(--ds-r-box,6px); color: var(--ds-text,#F2EDE3);
+  }
+  #tk7#tk7.t7-hm .t7h-cp1 { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  #tk7#tk7.t7-hm .t7h-cp1 .l { min-width: 0; }
+  #tk7#tk7.t7-hm .t7h-cp1 small {
+    display: block; font: 800 14px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); letter-spacing: var(--ds-track-label,1px);
+    text-transform: uppercase; color: var(--ds-text-2,#CFC7B8);
+  }
+  #tk7#tk7.t7-hm .t7h-cp1 .l b {
+    display: block; font: 400 22px/1.1 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif; text-transform: uppercase; color: var(--ds-text,#F2EDE3);
+  }
+  #tk7#tk7.t7-hm .t7h-cp1 .l i { display: block; font: 400 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); font-style: normal; color: var(--ds-text-2,#CFC7B8); }
+  #tk7#tk7.t7-hm .t7h-cp1 .r { flex: none; text-align: right; }
+  #tk7#tk7.t7-hm .t7h-cp1 .r b { display: block; font: 800 26px/1.05 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); }
+  #tk7#tk7.t7-hm .t7h-cp1 .r small { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 14px; }
+  #tk7#tk7.t7-hm .t7h-cp2 {
+    margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ds-line); font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif);
+    color: var(--ds-text,#F2EDE3);
+  }
+  #tk7#tk7.t7-hm .t7h-r .t7-up { margin: 0 0 var(--ds-s2,8px); min-height: 44px; }
+  #tk7#tk7.t7-hm .t7h-r .t7-alt { margin: 0; min-height: 44px; font-size: 15px; }
+}
+@media (max-width:767px) {
+  /* the cookie choices sheet (z 60) is answered first: Home's bar sits under it */
+  #tk7#tk7.t7-hm .t7-hbar { z-index: 50; }
+  #tk7#tk7.t7-hm .t7h-cp1 .l b { font-family: "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important; font-weight: 400 !important; }
+}
+
+/* Dec 11 (Zale): installed app only, Home's ticket section: the header tucks away on scroll down and slides back on pull-up
+   (html.pk-hdr-tuck, set by the tickets script; never in a phone browser, never in the ticket steps). */
+html.pk-hdr-tuck #root header { margin-top: calc(-1 * var(--pk-hdrh,79px)); }
+#root header { transition: margin-top var(--ds-ease,180ms ease-out); }
+@media (prefers-reduced-motion: reduce) { #root header { transition: none; } }
+@media (max-width:767px) {
+  /* "Continue: checkout →" and the like stay on one line */
+  #tk7#tk7.t7-hm .t7-hbar .t7-ord { flex: 0 1 42%; }
+  #tk7#tk7.t7-hm .t7-hbar .t7-pri { white-space: nowrap; padding: 0 var(--ds-s3,12px); }
+}
+
+/* Dec 11 (Zale): in the installed app the ticket experience is one locked window: Home ends at the ticket section (no quick links,
+   no footer below it; Lineup is a tab, Plan and Build are under More). The phone browser keeps both. The footer rule touches the
+   sitewide footer: design_studio / site_build, place it with the footer rules. */
+html.pk-navb:not(.pk-brw).tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s6q { display: none !important; }
+html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone > footer,
+html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone #pl2-foot,
+html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !important; }
+@media (max-width:767px) {
+  /* the cookie choices sheet (z 60) always sits over Home's bar until it's answered */
+  html #tk7#tk7#tk7.t7-hm .t7-hbar { z-index: 50 !important; }
+}
+@media (max-width:767px) {
+  /* the photo grows by the header's height as the header slides away (same timing), so nothing below it moves */
+  #tk7#tk7.t7-hm .t7h-ph { transition: height var(--ds-ease,180ms ease-out); }
+}
+@media (max-width:767px) and (prefers-reduced-motion: reduce) { #tk7#tk7.t7-hm .t7h-ph { transition: none; } }
+@media (max-width:767px) {
+  /* the page ends right above the bar: no old 130px bottom pad, no section or block pad below the last line */
+  html.tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 { padding-bottom: 0 !important; }
+  html.tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s6 { padding-bottom: 0 !important; }
+  html.tk7h-on #tk7#tk7#tk7.t7-hm { padding-bottom: 0 !important; }
+}
+
+/* ===== Dec 11 (design_home-77): phone locked-window ticket flow ===== */
+/* Dec 11 (Zale): the ticket steps on a phone are one locked window: photo band, choices, one helper line, the bar.
+   design_home, for design_studio's Tickets layer (1060/1065/1066). Phone only (max-width 767px); tablet and desktop unchanged.
+   --t7-hh (photo band height) is set by the tickets script from the screen size. */
+#tk7 .t7-help, #tk7 .t7-camp .wh2 { display: none; }
+@media (max-width:767px) {
+  /* the photo band: title on the photo, no lead, no button on it (the info link moves to the helper line) */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-lc .t7-hero { height: var(--t7-hh,160px) !important; min-height: 0 !important; aspect-ratio: auto !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-plink,
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-lead { display: none !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero h1 { font-size: 26px !important; line-height: 1.02 !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-eb { font-size: 14px !important; margin-bottom: 4px !important; }
+
+  /* one helper line replaces the facts and notes */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-help {
+    display: block; margin: var(--ds-s3,12px) 2px 0; font: 400 16px/1.4 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3);
+  }
+  #tk7#tk7 .t7-help .t7-hl {
+    display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; font: 700 16px/1.4 var(--ds-font,"Bricolage Grotesque",sans-serif);
+    color: var(--ds-gold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp .t7-why,
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp .t7-facts,
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp .t7-fcfs,
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp .t7-lab,
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-sleepline,
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q > .t7-fcfs { display: none !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp { margin-top: var(--ds-s2,8px) !important; padding-top: 0 !important; border: 0 !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp:empty { display: none; }
+
+  /* vehicle camps: one compact row each (logo, name, price, sites), a short line, the size; power only for vans and RVs */
+  #tk7#tk7 .t7-camp {
+    display: grid !important; grid-template-columns: 28px minmax(0,1fr) auto; column-gap: 10px; row-gap: 2px; align-items: center;
+    padding: 10px 12px !important; margin: 0 0 8px !important;
+  }
+  #tk7#tk7 .t7-camp .hd { display: contents !important; }
+  #tk7#tk7 .t7-camp .hd img { grid-column: 1; grid-row: 1; width: 28px; height: 28px; }
+  #tk7#tk7 .t7-camp .hd b { grid-column: 2; grid-row: 1; font-size: 17px; }
+  #tk7#tk7 .t7-camp .hd em { grid-column: 3; grid-row: 1; font-size: 17px; }
+  #tk7#tk7 .t7-camp .wh { display: none !important; }
+  #tk7#tk7 .t7-camp .wh2 { display: block; grid-column: 1 / 4; margin: 2px 0 0; font-size: 15px; line-height: 1.3; color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7 .t7-camp .vs { grid-column: 1 / 4; margin: 0; font-size: 14px; color: var(--ds-text-2,#CFC7B8); }
+  #tk7#tk7 .t7-camp .ft { grid-column: 1 / 4; margin-top: 4px !important; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #tk7#tk7 .t7-camps { margin-top: 8px !important; }
+
+  /* choice tiles a little tighter */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl { gap: 8px !important; margin-top: var(--ds-s3,12px) !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl .t7-tile2 .t7-tk { padding-top: 8px !important; padding-bottom: 6px !important; min-height: 0 !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl .t7-tile2 .t7-tk svg { width: 24px !important; height: 24px !important; margin-bottom: 2px !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl .t7-tile2 .ct { padding-bottom: 6px !important; }
+
+  /* Extras rows at the 44px tap height */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tp .t7-cnt { min-height: 44px !important; padding: 0 !important; margin: 0 !important; }
+
+  /* Checkout: order, total, pay; the order box in the bar already changes the order */
+  #tk7#tk7 .t7-obox > .t7-link[data-a="cart"] { display: none !important; }
+  #tk7#tk7 .t7-obox .t7-payways { margin-top: var(--ds-s2,8px) !important; font-size: 15px !important; line-height: 1.35 !important; }
+  #tk7#tk7 .t7-obox .t7-fine { margin-top: var(--ds-s2,8px) !important; font-size: 14px !important; }
+}
+#tk7 .t7-lkct { display: none; }
+#tk7:not(.t7-hm) .t7h-cp { display: none; }
+@media (max-width:767px) {
+  /* the band carries only the question; the line above it repeated the tile */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-eb { display: none !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero { height: var(--t7-hh,160px) !important; min-height: 0 !important; aspect-ratio: auto !important; }
+
+  /* Travel: four ways in one row; the counter for the one you're looking at sits on its own row */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n4 { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 6px !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n4 .ct { display: none !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n4 .t7-tk { padding-left: 4px !important; padding-right: 4px !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n4 .nm { font-size: 14px !important; line-height: 1.15 !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n4 .ft { font-size: 14px !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-lkct {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: var(--ds-s3,12px) 2px 0;
+    font: 700 16px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3);
+  }
+
+  /* Vehicle camps side by side, like the tiles: logo and name, price, a short line, sites; power only where it applies */
+  #tk7#tk7 .t7-camps { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #tk7#tk7 .t7-camp { display: flex !important; flex-direction: column; align-items: stretch; gap: 4px; margin: 0 !important; padding: 10px !important; }
+  #tk7#tk7 .t7-camp .hd { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #tk7#tk7 .t7-camp .hd img { width: 26px; height: 26px; }
+  #tk7#tk7 .t7-camp .hd b { font-size: 16px; line-height: 1.15; }
+  #tk7#tk7 .t7-camp .hd em { flex-basis: 100%; font-size: 17px; font-style: normal; }
+  #tk7#tk7 .t7-camp .wh2 { display: block; margin: 0; font-size: 14px; line-height: 1.3; }
+  #tk7#tk7 .t7-camp .vs { display: none !important; }
+  #tk7#tk7 .t7-camp .ft { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto !important; }
+  #tk7#tk7 .t7-camp .ft .pw { font-size: 14px; }
+
+  /* Days step in the flow: the compact price card, like Home */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hres .t7-card, #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hres .t7-prow { display: none !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hres .t7h-cp {
+    display: block !important; margin: var(--ds-s3,12px) 0 var(--ds-s2,8px); padding: var(--ds-s3,12px) var(--ds-s4,16px);
+    border: var(--ds-border,2px) solid var(--ds-gold); border-radius: var(--ds-r-box,6px); color: var(--ds-text,#F2EDE3); text-align: left;
+  }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .l { min-width: 0; }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 small { display: block; font: 800 14px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); letter-spacing: var(--ds-track-label,1px); text-transform: uppercase; color: var(--ds-text-2,#CFC7B8); }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .l b { display: block; font: 400 22px/1.1 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important; text-transform: uppercase; color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .l i { display: block; font: 400 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); font-style: normal; color: var(--ds-text-2,#CFC7B8); }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .r { flex: none; text-align: right; }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .r b { display: block; font: 800 26px/1.05 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .r small { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 14px; }
+  #tk7#tk7:not(.t7-hm) .t7h-cp2 { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ds-line); font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hint.has .t7-pl { display: none !important; }
+}
+@media (max-width:767px) {
+  /* camps side by side (beats the older stacked rule) */
+  #tk7#tk7#tk7#tk7#tk7 .t7-camps { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp { padding: 10px !important; border: 2px solid var(--ds-edge) !important; border-radius: var(--ds-r-box,6px); }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp.on { border-color: var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd { display: flex !important; justify-content: flex-start !important; text-align: left !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { flex: 1 1 auto; text-align: left !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { text-align: left !important; margin: 0 !important; }
+  /* car-size choice in one row that fits */
+  #tk7#tk7#tk7#tk7#tk7 .t7-tp .t7-chips { display: flex !important; width: 100% !important; gap: 6px !important; flex-wrap: nowrap !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-tp .t7-chips .t7-chip { flex: 1 1 0 !important; min-width: 0 !important; padding: 0 6px !important; font-size: 14px !important; white-space: normal !important; line-height: 1.15 !important; min-height: 44px !important; }
+  /* "Not sure yet" only while nothing is picked */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-quiet.t7-qhas { display: none !important; }
+  /* 3-across tile names at 14px so they don't run three lines */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n3 .nm { font-size: 15px !important; line-height: 1.15 !important; }
+}
+@media (max-width:767px) {
+  /* the gear note's gist is in the travel helper line */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-gear { display: none !important; }
+  /* vehicle switch at the 44px control height, camp logos small */
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-vbar { margin: var(--ds-s3,12px) 0 0 !important; padding: 0 !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-vbar::before { display: none !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-vsw { min-height: 44px !important; height: 44px !important; padding: 3px !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-vsw button { min-height: 38px !important; height: 38px !important; font-size: 15px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd img { width: 24px !important; height: 24px !important; flex: none; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { font-size: 16px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { font-size: 17px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st button { width: 40px !important; height: 44px !important; }
+  /* three-across tile names, two lines at most */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n3 .nm { font-size: 14px !important; }
+}
+@media (max-width:767px) {
+  /* car size only once a car is added */
+  #tk7#tk7#tk7#tk7#tk7 .t7-tw.t7-np .t7-tp .t7-chips { display: none !important; }
+  /* Extras: no tile icons (the names say it) */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tl .t7-tile2 .t7-tk svg { display: none !important; }
+}
+@media (max-width:767px) {
+  /* camp card: logo + name / price + sites / where (two lines) / power where it applies */
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp { display: grid !important; grid-template-columns: 24px minmax(0,1fr) auto; column-gap: 8px; row-gap: 4px; align-items: center; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft { display: contents !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd img { grid-column: 1; grid-row: 1; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { grid-column: 2 / 4; grid-row: 1; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-column: 1 / 3; grid-row: 2; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-so { grid-column: 3; grid-row: 2; justify-self: end; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .wh2 { grid-column: 1 / 4; grid-row: 3; font-size: 14px !important; line-height: 1.3 !important; margin: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .pw, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-pwc { grid-column: 1 / 4; grid-row: 4; font-size: 14px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp.vt0 .ft .pw { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st { gap: 2px; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st button { width: 34px !important; height: 40px !important; min-height: 40px !important; }
+  /* Sleep: only the tile you're looking at shows its counter */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n3 .t7-tile2:not(.lk) .ct { display: none !important; }
+  /* Extras: shorter tiles (no icons) */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tile2, #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tile2 .t7-tk { min-height: 0 !important; height: auto !important; }
+  /* Days: once days are picked, "Already have a pass?" steps aside */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hp.t7-hpk { display: none !important; }
+}
+#tk7 .t7-cvw { display: none !important; }
+@media (max-width:767px) {
+  /* one camp at a time on a phone: South | Willow switch, then that camp's card full width */
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw { display: flex !important; margin-top: var(--ds-s2,8px) !important; min-height: 44px !important; height: 44px !important; padding: 3px !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button { min-height: 38px !important; height: 38px !important; font-size: 15px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camps { grid-template-columns: 1fr !important; margin-top: var(--ds-s2,8px) !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp:not(.vw) { display: none !important; }
+  /* full-width card: logo, name, price, sites on one row; where on the next; power below where it applies */
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp { grid-template-columns: 24px minmax(0,1fr) auto auto !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { grid-column: 2 !important; grid-row: 1 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-column: 3 !important; grid-row: 1 !important; text-align: right !important; padding-right: 4px; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-so { grid-column: 4 !important; grid-row: 1 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .wh2 { grid-column: 1 / 5 !important; grid-row: 2 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .pw, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-pwc { grid-column: 1 / 5 !important; grid-row: 3 !important; justify-self: start; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st button { width: 40px !important; height: 44px !important; min-height: 44px !important; }
+}
+@media (max-width:767px) {
+  /* the step row keeps its 44px buttons, loses its padding */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-page { padding-top: 4px !important; }
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-pnav .t7-pls { padding-top: 0 !important; padding-bottom: 2px !important; }
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-lc .t7-hero { margin-top: 4px !important; }
+  /* South | Willow: the sitewide chip (square, 2px line; picked = solid gold) */
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw { gap: 8px !important; padding: 0 !important; height: auto !important; background: none !important; border: 0 !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button {
+    flex: 1 1 0; min-height: 44px !important; height: 44px !important; border: 2px solid var(--ds-line) !important; border-radius: 4px !important;
+    background: none !important; color: var(--ds-text,#F2EDE3) !important; font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
+  }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button.on { background: var(--ds-gold) !important; border-color: var(--ds-gold) !important; color: #2B2628 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width:767px) {
+  /* camp switch carries name and where; the card is price, sites and power */
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button { height: 52px !important; min-height: 52px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.15 !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button b { font: 700 15px/1.15 var(--ds-font,"Bricolage Grotesque",sans-serif); }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button small { font: 400 14px/1.15 var(--ds-font,"Bricolage Grotesque",sans-serif); }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b, #tk7#tk7#tk7#tk7#tk7 .t7-camp .wh2 { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-column: 2 / 4 !important; text-align: left !important; font-size: 20px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp { padding: 6px 10px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .pw, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-pwc { grid-row: 2 !important; }
+  /* Travel while vehicle camping: the step's own note repeats the helper line */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q > .t7-note { display: none !important; }
+}
+#tk7 .t7-camp .ps { display: none; }
+@media (max-width:767px) {
+  /* one row: price, power, sites */
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp { grid-template-columns: minmax(0,1fr) auto auto !important; column-gap: 8px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd img { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-column: 1 !important; grid-row: 1 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .pw, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-pwc { grid-column: 2 !important; grid-row: 1 !important; justify-self: end; white-space: nowrap; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st, #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-so { grid-column: 3 !important; grid-row: 1 !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .pl { display: none; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .ps { display: inline; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp .t7-pwc { min-height: 44px !important; padding: 0 10px !important; font-size: 14px !important; }
+}
+@media (max-width:767px) {
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-vbar { margin-top: 8px !important; }
+  #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw { margin-top: 6px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camps { margin-top: 6px !important; }
+  #tk7#tk7#tk7#tk7#tk7 .t7-camp { padding: 4px 10px !important; }
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-help { margin-top: 10px !important; }
+}
+
+/* ===== Dec 11, round 2 (Zale: "B": one connected vehicle box; one link per tile; Patron says why) ===== */
+#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) { display: none; }
+@media (max-width:767px) {
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbar { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-cvw { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox {
+    margin-top: var(--ds-s3,12px); padding: 8px; border: 2px solid var(--ds-edge); border-radius: var(--ds-r-box,6px);
+  }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) {
+    display: flex !important; height: 44px !important; min-height: 44px !important; padding: 3px !important; margin: 0 0 4px !important;
+    background: var(--ds-text,#F2EDE3); border-radius: 999px; border: 0 !important;
+  }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) button { flex: 1 1 0; height: 38px !important; min-height: 38px !important; border-radius: 999px; font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: #2B2628; background: none; border: 0; justify-content: center !important; text-align: center !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) button.on { background: #2B2628 !important; color: var(--ds-text,#F2EDE3) !important; }
+  /* both camps, as rows: name and where on the left, price, sites; power under it for vans and RVs */
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camps { display: block !important; margin: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp:not(.vw) {
+    display: grid !important; grid-template-columns: minmax(0,1fr) auto auto !important; column-gap: 10px !important; row-gap: 2px !important;
+    align-items: center; margin: 0 !important; padding: 8px 2px !important; border: 0 !important; border-top: 1px solid var(--ds-line) !important; border-radius: 0 !important;
+  }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camps .t7-camp:first-child { border-top: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd { display: contents !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd img { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { display: block !important; grid-column: 1 !important; grid-row: 1 !important; font: 700 16px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .wh2 { display: block !important; grid-column: 1 !important; grid-row: 2 !important; font-size: 14px !important; color: var(--ds-text-2,#CFC7B8) !important; margin: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-column: 2 !important; grid-row: 1 / 3 !important; font: 800 17px var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: var(--ds-gold) !important; text-align: right !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-so { grid-column: 3 !important; grid-row: 1 / 3 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-row: 1 !important; align-self: end; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .pw, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-pwc { grid-column: 2 !important; grid-row: 2 !important; justify-self: end; align-self: start; font-size: 14px !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp.on .hd b { color: var(--ds-gold) !important; }
+  /* one link per tile: the ADA link moved into each sleep pop-up */
+  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-quiet[data-id="ada"] { display: none !important; }
+}
+/* Patron, with the reasons (all sizes) */
+#tk7#tk7 button.t7-alt:not(.on):has(> b) {
+  display: block; width: 100%; margin: var(--ds-s2,8px) 0 0; padding: 10px 14px; text-align: left; cursor: pointer;
+  border: 2px solid var(--ds-edge); border-radius: var(--ds-r-box,6px); background: none; color: var(--ds-text,#F2EDE3);
+}
+#tk7#tk7 button.t7-alt:not(.on) > b { display: block; font: 800 16px/1.25 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); }
+#tk7#tk7 button.t7-alt:not(.on) > span { display: block; margin-top: 2px; font: 400 15px/1.35 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3); }
+@media (max-width:767px) {
+  /* Days with nothing picked: the line reads left like every other helper; the bar's button already says what to do */
+  #tk7#tk7#tk7:not(.t7-hm) .t7-hint .t7-pl { text-align: left !important; font-size: 15px !important; }
+  #tk7#tk7#tk7:not(.t7-hm) .t7-bar > .t7-hint { display: none !important; }
+}
+@media (max-width:767px) {
+  #tk7#tk7#tk7:not(.t7-hm) .t7-up { min-height: 0 !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+  #tk7#tk7#tk7 button.t7-alt:not(.on):has(> b) { padding: 7px 14px; }
+}
+
+/* ===== Dec 11, round 3 (Zale, option 1): more info is a chip on the step photo; the whole photo opens the pop-up ===== */
+#tk7 .t7-plink .ps { display: none; }
+#tk7 .t7-hero[data-a="panel"] { cursor: pointer; }
+@media (max-width:767px) {
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-plink {
+    display: inline-flex !important; top: 10px !important; right: 10px !important; bottom: auto !important;
+    min-height: 36px !important; padding: 0 14px !important; gap: 4px;
+    border: 2px solid var(--ds-gold,#D6B54A) !important; border-radius: 999px !important;
+    background: rgba(21,17,15,.72) !important; color: var(--ds-text,#F2EDE3) !important;
+    font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important; white-space: nowrap;
+  }
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-plink .pl { display: none !important; }
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-plink .ps { display: inline !important; }
+  /* the title keeps clear of the chip */
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .tx { padding-right: 0 !important; }
+}
+@media (min-width:768px) { #tk7 .t7-plink .pl { display: inline; } }
+@media (max-width:767px) {
+  /* Sleep's band is the shortest and its title fills it: the chip sits beside the shorter second line */
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-p-stay .t7-hero .t7-plink { top: auto !important; bottom: 10px !important; }
+}
+@media (max-width:767px) {
+  /* Sleep: the chip sits top right; the title (question, then the choice) sits at the bottom of the short photo */
+  #tk7#tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-p-stay .t7-hero .t7-plink { top: 8px !important; bottom: auto !important; }
+  #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-p-stay .t7-hero h1 { font-size: 24px !important; }
 }
