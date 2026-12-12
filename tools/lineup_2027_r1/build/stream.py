@@ -583,8 +583,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # It wins over the older season lines and stories; those stay the fallback for shows batch 1 does not cover (sessions: batch 2).
     # A row whose basis says HOLD, or whose lint is not clean, shows no hook (listed in stats 'copy held').
     WC = {}; WSL = {}; HELD = []; WCHK = []
-    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec0\d_draft\d+\.csv', f))
-    b2s = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch2_dec0\d_draft\d+\.csv', f))   # batch 2 (Dec 8): sessions, KEXP, Live and Breathing seasons; wins over batch 1 for the rows it has
+    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec\d\d_draft\d+\.csv', f))
+    b2s = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch2_dec\d\d_draft\d+\.csv', f))   # batch 2 (Dec 8): sessions, KEXP, Live and Breathing seasons; wins over batch 1 for the rows it has
     if bfs:
         for r in [r_ for f_ in (bfs[-1],) + tuple(b2s[-1:]) for r_ in csv.DictReader(open(IN + f_, encoding='utf-8-sig'))]:
             sh_, y_ = r['show'].strip(), r['season'].strip()
@@ -598,6 +598,22 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 HELD.append((sh_, y_, r['basis'], r['lint'])); WC[sh_][y_] = None; continue
             if re.search(r'\bcheck\b', r['basis'], re.I) and not re.search(r'\bchecked\b', r['basis'], re.I): WCHK.append((sh_, y_, r['basis']))
             if r['hook'].strip(): WC[sh_][y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
+
+    # Dec 11-12 (Copy Review, copy_review-39 to -45): every season's text in one file, watch_season_text_all_decDD_draftN.csv (newest wins).
+    # It wins over the batch files for the rows it has. A blank season is the show's series line. lint 'ok' is clean; any other lint, or 'hold' in basis, holds the row.
+    STA = sorted((f for f in os.listdir(IN) if re.fullmatch(r'watch_season_text_all_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in re.findall(r'\d+', f)])
+    SHOWNAME = {'Curation': 'Curation Series'}
+    if STA:
+        for r in csv.DictReader(open(IN + STA[-1], encoding='utf-8-sig')):
+            sh_ = SHOWNAME.get(r['show'].strip(), r['show'].strip()); y_ = (re.match(r'\d{4}', r['season'].strip()) or [''])[0]
+            if not y_:
+                if r['hook'].strip(): WSL[sh_] = r['hook'].strip()
+                continue
+            WC.setdefault(sh_, {})
+            if re.search(r'\bhold\b', r['basis'], re.I) or r['lint'].strip() not in ('', 'ok'):
+                HELD.append((sh_, y_, r['basis'], r['lint'])); WC[sh_][y_] = None; continue
+            if r['hook'].strip(): WC[sh_][y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
+        st['season text file'] = STA[-1]
 
     # ---------- shows ----------
     def pic_of(slug, y, hi=False):
