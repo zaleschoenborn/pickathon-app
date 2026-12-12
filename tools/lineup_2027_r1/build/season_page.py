@@ -43,7 +43,9 @@ def season_page(y):
     if not sl:
         sl = [{'i': img(x['p'], 1100, 80), 'raw': x['p'], 'n': x['n'], 'clip': x['u']} for x in sorted(acts, key=lambda x: -x['m'])[:6]]
     # Dec 11 17:10 (Zale): the year's normal brand art, not the circle icon
-    badge = img(d['yearLogo'][y], 520, fmt='PNG')
+    # Dec 11 18:23 (Artwork -25, Zale's pick): one lockup build for every year, the year's circle icon + PICKATHON
+    _lk = 'i/y%s-lockup.webp' % y[2:]
+    badge = img(_lk, 660, fmt='PNG') if loc(_lk) else img(d['yearLogo'][y], 520, fmt='PNG')
     st = (list(P.get('stripe', [])) + [P.get('ink', '#C5AC38')] * 3)[:3]
     # then and now (Zale 16:15-16:18): the bill as billed that summer, then today; climbers gold with an up mark
     measured = ranked and int(y) >= 2009 and any(x.get('mb') is not None for x in music)
