@@ -47,7 +47,9 @@ def season_page(y):
     st = (list(P.get('stripe', [])) + [P.get('ink', '#C5AC38')] * 3)[:3]
     # then and now (Zale 16:15-16:18): the bill as billed that summer, then today; climbers gold with an up mark
     measured = ranked and int(y) >= 2009 and any(x.get('mb') is not None for x in music)
-    thenL = [x['n'] for x in sorted([x for x in music if x.get('mb') is not None], key=lambda x: -x['mb'])] if measured else [x['n'] for x in music]
+    # r96 rule: measured acts by at-festival magnitude, then the unmeasured ones in printed order (never dropped)
+    thenL = ([x['n'] for x in sorted([x for x in music if x.get('mb') is not None], key=lambda x: -x['mb'])] +
+             [x['n'] for x in music if x.get('mb') is None]) if measured else [x['n'] for x in music]
     nowL = [x['n'] for x in sorted(music, key=lambda x: -(x.get('m') or 0))] if ranked else [x['n'] for x in music]
     names = []
     for n in (thenL[:6] + (nowL[:6] if measured else thenL[6:8])):
@@ -57,8 +59,8 @@ def season_page(y):
     sp = ''
     for n in names:
         up = measured and tr[n] - nr[n] >= 3 and nr[n] < 6
-        sp += '<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--ot:%d;--on:%d;--zt:%d;--zn:%d">%s%s</a>' % (
-            ' up' if up else '', _aslug(n), E(n), y, tr[n], nr[n] if measured else tr[n], zt(tr[n]), zt(nr[n]) if measured else zt(tr[n]), E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
+        sp += '<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--ot:%d;--on:%d;--zt:%d;--zn:%d">%s%s</a>' % (
+            ' up' if up else '', ' xt' if tr[n] >= 6 else '', ' xn' if nr[n] >= 6 else '', _aslug(n), E(n), y, tr[n], nr[n] if measured else tr[n], zt(tr[n]), zt(nr[n]) if measured else zt(tr[n]), E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
     more = len(music) - len(names)
     tvn = ('<div class="sstv"><small>THE %s BILL, THEN AND NOW</small><p><span class="c0">As we billed them in %s.</span><span class="c1">Where they stand today. <b>Gold</b> rose most.</span></p>'
            '<div class="ssl"><b class="t0" data-s="0">%s</b><span class="trk" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i class="fl"></i><i class="kn"></i></span><b class="t1" data-s="1">TODAY</b></div></div>') % (y, y, y, y) if measured else (
