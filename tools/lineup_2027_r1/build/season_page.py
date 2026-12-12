@@ -42,12 +42,8 @@ def season_page(y):
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
     if not sl:
         sl = [{'i': img(x['p'], 1100, 80), 'raw': x['p'], 'n': x['n'], 'clip': x['u']} for x in sorted(acts, key=lambda x: -x['m'])[:6]]
-    # badge (as the old poster used)
-    if y == '2024': badge = img('i/y24-badge-keyline.png', 460, fmt='PNG')
-    elif y in EARLY_ART: badge = img(EARLY_ART[y], 460, fmt='PNG')
-    else: badge = img(d['yearLogo'][y], 460, fmt='PNG')
-    if os.path.exists(ROOT + 'ext/horizons/y%s-horizon.png' % y[2:]) and os.path.exists(ROOT + 'ext/covers/y%s-cover.webp' % y[2:]):
-        badge = img('ext/covers/y%s-cover.webp' % y[2:], 240, fmt='PNG')
+    # Dec 11 17:10 (Zale): the year's normal brand art, not the circle icon
+    badge = img(d['yearLogo'][y], 520, fmt='PNG')
     st = (list(P.get('stripe', [])) + [P.get('ink', '#C5AC38')] * 3)[:3]
     # then and now (Zale 16:15-16:18): the bill as billed that summer, then today; climbers gold with an up mark
     measured = ranked and int(y) >= 2009 and any(x.get('mb') is not None for x in music)

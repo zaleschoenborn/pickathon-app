@@ -1822,7 +1822,7 @@ main[id^="a-"]{overflow-x:clip}
 .ss-ring.ring.xl{position:absolute;left:50%;top:46%;z-index:3;width:112px;height:112px;margin:-56px 0 0 -56px;border:3px solid #fff;border-radius:50%;background:rgba(14,12,12,.38);display:grid;place-items:center;cursor:pointer}
 .ss-ring.ring.xl svg{width:54px;height:54px;margin-left:6px}
 .ss-l{position:absolute;left:clamp(20px,4.5vw,64px);bottom:clamp(28px,6vh,70px);z-index:2;max-width:46%}
-.ss-bdg{display:block;width:clamp(150px,17vw,250px);margin:0 0 10px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.ss-bdg{display:block;width:auto;max-width:clamp(200px,24vw,340px);max-height:min(34vh,300px);object-fit:contain;object-position:left bottom;margin:0 0 10px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 .ss-l b{display:block;font:800 clamp(20px,2vw,26px)/1.1 var(--text,'Bricolage Grotesque');letter-spacing:.06em;color:#F4EFE6}
 .ss-l span{display:block;font:700 13px/1.4 var(--text,'Bricolage Grotesque');letter-spacing:.2em;color:#CFC6B8;margin-top:10px}
 .ss-l em{display:block;font:800 13px var(--text,'Bricolage Grotesque');font-style:normal;letter-spacing:.2em;color:#D7BE4E;margin-top:14px}
@@ -1866,7 +1866,7 @@ main[id^="a-"]{overflow-x:clip}
 .ss-op{aspect-ratio:auto;height:640px;max-height:none;min-height:0}
 .ss-fd{background:linear-gradient(180deg,rgba(14,12,12,.78) 0,rgba(14,12,12,.25) 38%,rgba(14,12,12,.25) 50%,rgba(14,12,12,.92) 72%)}
 .ss-ring.ring.xl{top:49%;width:84px;height:84px;margin:-42px 0 0 -42px}.ss-ring.ring.xl svg{width:40px;height:40px}
-.ss-l{left:20px;right:20px;bottom:26px;max-width:none}.ss-bdg{width:150px}
+.ss-l{left:20px;right:20px;bottom:26px;max-width:none}.ss-bdg{max-width:230px;max-height:190px}
 .ss-l b{font-size:18px}.ss-l span{font-size:11px;letter-spacing:.15em}.ss-l em{font-size:11px;letter-spacing:.16em}
 .ss-r{left:20px;right:20px;top:22px;transform:none;width:auto;text-align:left}
 .sstv p{font-size:13px;margin:4px 0 8px}.ssl{max-width:320px;margin-bottom:12px}
