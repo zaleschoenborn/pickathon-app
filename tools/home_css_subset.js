@@ -50,6 +50,8 @@ const SNAP = (list) => {
       // use the day picker: tap day tiles one after another (selected, unavailable, summary and warning states appear)
       const tiles = await pg.$$('#tk7 .t7-tile, #tk7 [class*="t7-"] button');
       for (let i = 0; i < Math.min(tiles.length, 9); i++) { try { await tiles[i].scrollIntoViewIfNeeded({ timeout: 1500 }); await tiles[i].click({ timeout: 1500, force: true }); await pg.waitForTimeout(250); await snap(); } catch (e) {} }
+      // open the Menu sheet (phone browser) so its styles, which live in the Plan group, count as used
+      try { const mn = pg.locator("button[aria-label='Menu']:visible").first(); if (await mn.count()) { await mn.click({ timeout: 1500, force: true }); await pg.waitForTimeout(900); await snap(); } } catch (e) {}
     } catch (e) { console.log('state failed', JSON.stringify(st), String(e.message).split('\n')[0]); }
     await snap().catch(() => {});
     await ctx.close();
