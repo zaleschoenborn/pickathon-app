@@ -117,7 +117,7 @@
     var pill = yl.length < 2 ? null : { ys: yl, cur: String(y), peek: pill2(vn, yl, y, r.sh).peek, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[r.sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, r.sh), ctx: wserCtx(r.sh, yy) }; } };
     window.__pkRadioPush(r.list, WE.sh[r.sh].t + ' · Pickathon ' + y, true, pill, wserCtx(r.sh, y), i0);
   }
-  function pill2(vn, yl, cur, sh) { return { ys: yl, cur: String(cur), peek: function (yy) { var q = wseason(vn, yy); return pkPeek(q && q.list, ((WE.sh[sh].sea || {})[yy] || {}).h); }, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, sh), ctx: wserCtx(sh, yy) }; } }; }
+  function pill2(vn, yl, cur, sh) { return { ys: yl, cur: String(cur), peek: function (yy) { var q = wseason(vn, yy); var sy = (WE.sh[sh].sea || {})[yy] || {}; return pkPeek(q && q.list, sy.h, sy.p); }, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, sh), ctx: wserCtx(sh, yy) }; } }; }
   function aCtx(A, y) {
     var yi = A.ys.indexOf(y);
     return { show: A.name, artist: true, key: 'act:' + A.slug, icon: '', seasons: A.ys.length, episodes: wcount(A), line: A.line, y: y, cover: wcover(y), h: (WE.yt || {})[A.slug + '|' + y] || '', r: '', desc: '',
@@ -129,7 +129,7 @@
       } };
   }
   /* Dec 12 (Zale, phone season cards): a season card peeks at a year without switching to it */
-  function pkPeek(L, h) { var t = null; (L || []).forEach(function (q) { if (!t && q.th && q.th.indexOf('ytimg') < 0) t = q; }); t = t || (L || [])[0] || {}; return { n: (L || []).length, h: h || '', th: t.th || '', po: t.po || '' }; }
+  function pkPeek(L, h, p) { var t = p ? { th: wiurl(p[0]), po: p[1] } : null; (L || []).forEach(function (q) { if (!t && q.th && q.th.indexOf('ytimg') < 0) t = q; }); t = t || (L || [])[0] || {}; return { n: (L || []).length, h: h || '', th: t.th || '', po: t.po || '' }; }
   function aPill(A, cur) { return { ys: A.ys.slice().reverse(), cur: cur, peek: function (y) { return pkPeek(A.by[y], (WE.yt || {})[A.slug + '|' + y]); }, pick: function (y) { return aSeason(A, y); } }; }
   function aSeason(A, y) { return { list: A.by[y], label: A.name + ' · Pickathon ' + y, yr: A.ys.length > 1 ? aPill(A, y) : null, ctx: aCtx(A, y) }; }
   /* the page asks: start this artist's videos, at a year, at a video */

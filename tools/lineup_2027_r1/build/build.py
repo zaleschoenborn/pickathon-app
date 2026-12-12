@@ -1992,7 +1992,7 @@ def art_page(slug, ap, pid=None):
         if (_kd[0] or _kd[1]) and _kd in _seenv: continue  # r101: the same song and place posted twice (YouTube and Vimeo, or a RAW copy) shows once
         _seenv.add(_kd); _seenv.add(u_.split('&')[0]); _vy.append((u_, sg_, _songs2(sg_)))
     # r102 (Zale, Nov 24 13:23): a full set shows when it is approved (A Concert A Day, or a band-approved mix) or has a start time
-    fulls_all = [v for v in d['videos'] if _slug(v.get('a') or '') in (_slug(name), _ks) and (v.get('f') or v.get('cad') or 'full set' in str(v.get('s', '')).lower()) and _vurl(v) and (v.get('cad') or v.get('t') or 'approved' in str(v.get('sp', '')).lower())]
+    fulls_all = [v for v in d['videos'] if _slug(v.get('a') or '') in (_slug(name), _ks) and (v.get('f') or v.get('cad') or 'full set' in str(v.get('s', '')).lower()) and _vurl(v) and (v.get('cad') or 'approved' in str(v.get('sp', '')).lower())]   # Dec 12 (Zale): a start time no longer clears a full set; A Concert A Day or a band-approved mix only
     _used_ph, _cards = set(), []
     def _card(th, clip, top, sub, cls=''):
         thh = ('<img loading="lazy" src="%s" alt="">' % th) if th else '<span class="wk-n">%s</span>' % _icn

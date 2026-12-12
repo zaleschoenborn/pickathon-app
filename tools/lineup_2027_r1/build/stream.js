@@ -68,6 +68,7 @@ function seasonYr() {
   var pkC = chan ? CHC.id : null, pkS = chan ? null : CUR.sh;
   var peek = function (y) {
     var ix = chan ? chanEps(pkC, y) : showEps(pkS, y), c = chan ? chanOf(pkC) : SH[pkS], sea = chan ? (c.hk || {})[y] : (c.sea || {})[y], L = toL(ix), t = null;
+    if (sea && sea.p) t = { th: iurl(sea.p[0]), po: sea.p[1] };   /* Dec 12: the season's own picture, chosen at build time by the picture rule */
     L.forEach(function (q) { if (!t && q.th && q.th.indexOf('ytimg') < 0) t = q; }); t = t || L[0] || {};
     return { n: ix.length, h: (sea && sea.h) || '', th: t.th || '', po: t.po || '' };
   };
