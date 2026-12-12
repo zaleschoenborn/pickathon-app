@@ -101,3 +101,69 @@ def season_page(y):
           ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
               E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', img(x['p'], 480, 72), fpos(x['p'], FOC), E(x['n']), E(x['l'])) for x in order))
     return h
+
+# Dec 11 19:17 (Zale: "push what we have now including a 2027 lineup prototype"). The 2027 Lineup page in the season format,
+# on the stand-in year's data (2026) until the 2027 names arrive. Spec: design_specs/lineup_2027_after_reveal_dec11_draft1.md.
+# Opening B: the gold wordmark with the bat on the N, the centered ring, the reel, the top names (billing order) on the right.
+# Below: lineup chips (one at a time, Music first), the style picker (Music only), pinned with progress; the cards are the queue.
+_LU27 = [('music', 'Music'), ('DJ', 'DJs'), ('Family', 'Family'), ('Comedy', 'Comedy'), ('Literary', 'Literary')]
+def lineup27_page(y):
+    yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
+    ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
+    def lu_of(a):
+        c = (a.get('c') or '').split(' · ')[0]
+        return c if c in ('DJ', 'Family', 'Comedy', 'Literary') else ('music' if not c else 'other')
+    acts = []
+    for a in allb:
+        lu = lu_of(a)
+        if lu == 'other': continue
+        p = ph(a) or ARCHF.get((_canon(a['n']), y), '') or ''
+        if 'poster' in p: p = ''
+        if not p:
+            ak = next((k for k, v in d['artists'].items() if v.get('n') == a['n']), None)
+            p = (d['artists'][ak].get('i') or '') if ak else ''
+            if p and not loc(p): p = ''
+        u = year_clip(a['n'], y) if lu == 'music' else ''
+        acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': gp_a(a) if lu == 'music' else '', 'ga': gall_a(a) if lu == 'music' else '', 'p': p, 'u': u, 's': _series(u),
+                     'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})
+    music = [x for x in acts if x['lu'] == 'music']
+    order = _sudoku([x for x in music if x['p']]) + [x for x in music if not x['p']] + [x for x in acts if x['lu'] != 'music']
+    playable = [x for x in order if x['u']]
+    q = ';;'.join('%s|%s · Pickathon 2027' % (x['u'], x['n']) for x in playable)
+    sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
+    bill = [a for a in allb if lu_of(a) == 'music']
+    bill = sorted(bill, key=lambda a: (a.get('t') or 9, allb.index(a)))
+    top = [a['n'] for a in bill[:10]]
+    def zt(r): return [30, 26, 23, 21, 19, 18, 17, 16][r] if r < 8 else 15
+    sp, yy, yp_ = '', 0.0, 0.0
+    for i, n in enumerate(top):
+        k = min(1.0, 330.0 / (len(_ORIG.get(n, n)) * 0.68 * .72 * zt(i) + 1))
+        sp += ('<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
+            ' xt xn' if i >= 6 else '', _aslug(n), E(n), y, k, zt(i), zt(i), yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
+        yy += zt(i) * 1.18
+        if i < 6: yp_ += zt(i) * .72 * 1.18
+    nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (yy, yp_)
+    nm = len(music)
+    h = header('', '', chip='2027')
+    h += ('<section class="ss-op ss-27" data-y="%s" style="--s1:#BF9D28;--s2:#85516A;--s3:#BF9D28">%s<div class="ss-fd"></div>'
+          '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
+          '<div class="ss-l"><div class="lk27"><img class="wm" src="%s" alt="Pickathon 2027"><img class="bat" src="%s" alt=""></div>'
+          '<span>AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</span><em>PLAY THE LINEUP &middot; %d ARTISTS &middot; ONE SONG EACH</em></div>'
+          '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div><span class="ssmore">AND %d MORE</span></div><i class="ss-st"></i></section>') % (
+          y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
+          E(playable[0]['u'] if playable else ''), E(q), _SS_RING, img('i/y27-wm.webp', 640, fmt='PNG'), img('i/y27-bat.webp', 240, fmt='PNG'), nm, nsh, sp, max(0, nm - len(top)))
+    gs = []
+    for x in order:
+        if x['g'] and x['g'] not in gs: gs.append(x['g'])
+    cnt = {k: sum(1 for x in acts if x['lu'] == k) for k, _ in _LU27}
+    chips = ''.join('<button type="button" class="lu27%s" data-lu="%s">%s <i>%d</i></button>' % (' on' if k == 'music' else '', k, t, cnt[k]) for k, t in _LU27 if cnt[k])
+    def card(x):
+        im = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(x['p'], 480, 72), fpos(x['p'], FOC))) if x['p'] else '<span class="ss-ty">%s</span>' % E(x['n'].upper())
+        return ('<a class="ss-c" href="#" data-lu="%s" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
+            x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
+    h += ('<section class="ss-lu ss-lu27" data-y="%s"><h2 class="h-big">THE 2027 LINEUP</h2><div class="ss-bar"><div class="lu27s" role="tablist">%s</div>'
+          '<label class="ss-dd"><small>What kind of music do you love?</small><select class="ss-sel"><option value="">Every style</option>%s</select></label>'
+          '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div>'
+          '<p class="lu27n">Prototype on the 2026 lineup until the 2027 names arrive. Schedule view and liner notes come next.</p></section>') % (
+          y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order))
+    return h

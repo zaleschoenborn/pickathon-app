@@ -422,11 +422,17 @@
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
     function vis() { return cards.filter(function (x) { return !x.hidden; }); }
     function prog() { if (!lu.isConnected) return; var v = vis(), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
-    if (sel) sel.addEventListener('change', function () {
-      var g = sel.value; cards.forEach(function (x) { x.hidden = !!g && (x.dataset.g || '').split('|').indexOf(g) < 0; });
-      if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + y; }).join(';;')); if (v[0]) ring.setAttribute('data-clip', v[0].dataset.u); }
+    var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
+    function apply() {
+      // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
+      var on = chips.filter(function (c) { return c.classList.contains('on'); })[0], L = on ? on.dataset.lu : '', g = sel && (!L || L === 'music') ? sel.value : '';
+      if (dd) dd.hidden = !!L && L !== 'music';
+      cards.forEach(function (x) { x.hidden = (!!L && x.dataset.lu !== L) || (!!g && (x.dataset.g || '').split('|').indexOf(g) < 0); });
+      if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); if (v.length) { ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + (L ? '2027' : y); }).join(';;')); ring.setAttribute('data-clip', v[0].dataset.u); } }
       prog();
-    });
+    }
+    if (sel) sel.addEventListener('change', apply);
+    chips.forEach(function (c) { c.addEventListener('click', function () { chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
     document.addEventListener('scroll', prog, { passive: true, capture: true }); prog();
   });
   (function () {
