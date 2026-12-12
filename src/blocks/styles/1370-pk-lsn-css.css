@@ -54,7 +54,7 @@ html body #root#root#root#root#root#root .pk-stb-n {
   padding: 0 5px !important;
   border-radius: 10px !important;
   background: var(--ds-gold) !important;
-  color: #2B2628 !important;
+  color: var(--ds-bg) !important;
   font: 800 14px/20px "Bricolage Grotesque",Inter,system-ui,sans-serif !important;
   text-align: center !important;
   pointer-events: none !important;
@@ -152,7 +152,7 @@ html body #root .pk-lsn-p {
   background: rgba(14,12,13,.97);
   border: 1px solid #3A3436;
   box-shadow: 0 10px 30px rgba(0,0,0,.45);
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-align: left;
   text-transform: none;
   letter-spacing: 0;

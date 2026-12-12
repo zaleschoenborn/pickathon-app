@@ -25,7 +25,7 @@
 
 #root main:not([aria-label$="year"]) button[style*="border: 1px solid #727D6B"]:not([style*="min-height: 40px"]):not(.pk-cta):not([aria-pressed]) {
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 2px solid rgba(242,237,227,.88) !important;
 }
 
@@ -51,7 +51,7 @@
 
 #root main button[style^="min-height: 40px; padding: 0 14px; border-radius: 999px"]:not([aria-pressed]) {
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   border: 1.5px solid rgba(242,237,227,.6) !important;
 }
 

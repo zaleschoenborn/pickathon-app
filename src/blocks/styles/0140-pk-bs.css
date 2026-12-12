@@ -1,8 +1,8 @@
 /* Build stories page (pkbs): hero, sections and cards. */
 
 .pkbs {
-  background: #2B2628;
-  color: #F2EDE3;
+  background: var(--ds-bg);
+  color: var(--ds-text);
 }
 
 .pkbs * {
@@ -23,7 +23,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,rgba(18,14,16,.25) 0%,rgba(18,14,16,.35) 40%,#2B2628 100%);
+  background: linear-gradient(180deg,rgba(18,14,16,.25) 0%,rgba(18,14,16,.35) 40%,var(--ds-bg) 100%);
 }
 
 .pkbs-hin {
@@ -92,10 +92,10 @@
   align-items: center;
   min-height: 44px;
   padding: 0 14px;
-  border: 1.5px solid #F2EDE3;
+  border: 1.5px solid var(--ds-text);
   border-radius: 6px;
   background: rgba(18,14,16,.4);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   font-weight: 800;
   font-size: 14px;
@@ -207,7 +207,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: #383234;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   text-align: left;
   cursor: pointer;

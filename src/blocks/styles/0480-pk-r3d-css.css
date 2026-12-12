@@ -13,7 +13,7 @@ html body .pk-tm button.pk-tm-yr {
   padding: 0 6px 0 0 !important;
   background: transparent !important;
   border: 0 !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   cursor: pointer;
   text-transform: none !important;
   letter-spacing: 0 !important;
@@ -28,7 +28,7 @@ html body .pk-tm .pk-tm-seal {
   height: 32px;
   flex: none;
   border-radius: 50%;
-  background: var(--tmp,#F2EDE3);
+  background: var(--tmp,var(--ds-text));
   box-shadow: 0 0 0 1.5px rgba(242,237,227,.9);
   overflow: hidden;
 }
@@ -48,7 +48,7 @@ html body .pk-tm .pk-tm-y {
   font: 400 26px/1 "Pickathon 2014","Bricolage Grotesque",sans-serif !important;
   letter-spacing: .04em !important;
   padding-top: 4px;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 html body .pk-tm .pk-tm-dn {
@@ -62,7 +62,7 @@ html body .pk-tm button.pk-tm-yr span.pk-tm-sub {
   font: 750 12.5px/1 "Bricolage Grotesque",sans-serif !important;
   letter-spacing: .07em !important;
   text-transform: uppercase;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   opacity: .82;
   margin: 0 !important;
   padding-top: 3px;
@@ -116,7 +116,7 @@ html body .pk-tm .pk-tm-bk:focus-visible {
     justify-content: space-between !important;
   }
   html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header {
-    background: var(--tmb,#2B2628) !important;
+    background: var(--tmb,var(--ds-bg)) !important;
     border-bottom: 0 !important;
     position: relative;
   }
@@ -135,7 +135,7 @@ html body .pk-tm .pk-tm-bk:focus-visible {
     visibility: hidden !important;
   }
   html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>header button {
-    color: #F2EDE3 !important;
+    color: var(--ds-text) !important;
   }
   html.pk-tmon.pk-tmbar body #root#root#root#root .pkp>#pk-tl2 {
     display: none !important;
@@ -276,9 +276,9 @@ html:root:root:root:root:root:root:root:root body #pk-yh-reel.pk-yfull .pk-rs.pk
 .pk-now {
   margin: 40px 0 8px;
   padding: 16px 0 4px;
-  border-top: 3px solid var(--yi,#F2EDE3);
+  border-top: 3px solid var(--yi,var(--ds-text));
   position: relative;
-  color: var(--yi,#F2EDE3);
+  color: var(--yi,var(--ds-text));
 }
 
 .pk-now::before {
@@ -287,7 +287,7 @@ html:root:root:root:root:root:root:root:root body #pk-yh-reel.pk-yfull .pk-rs.pk
   left: 0;
   right: 0;
   top: 2px;
-  border-top: 1px solid var(--yi,#F2EDE3);
+  border-top: 1px solid var(--yi,var(--ds-text));
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main .pk-now button.pk-now-go {
@@ -296,9 +296,9 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1.5px solid var(--yi,#F2EDE3);
+  border: 1.5px solid var(--yi,var(--ds-text));
   background: transparent;
-  color: var(--yi,#F2EDE3);
+  color: var(--yi,var(--ds-text));
   font: 750 15px/1 "Bricolage Grotesque",sans-serif;
   letter-spacing: .01em;
   text-transform: none;
@@ -307,12 +307,12 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main .pk-now button.pk-now-27 {
-  background: var(--yi,#F2EDE3);
-  color: var(--yp,#2B2628);
+  background: var(--yi,var(--ds-text));
+  color: var(--yp,var(--ds-bg));
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main .pk-now button.pk-now-go:focus-visible {
-  outline: 3px solid var(--yi,#F2EDE3);
+  outline: 3px solid var(--yi,var(--ds-text));
   outline-offset: 3px;
 }
 
@@ -323,6 +323,6 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root main .pk-now :is(.pk-now-h,.pk-now-p) {
-  color: var(--yi,#F2EDE3) !important;
-  -webkit-text-fill-color: var(--yi,#F2EDE3) !important;
+  color: var(--yi,var(--ds-text)) !important;
+  -webkit-text-fill-color: var(--yi,var(--ds-text)) !important;
 }

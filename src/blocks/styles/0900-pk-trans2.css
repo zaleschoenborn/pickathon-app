@@ -3,10 +3,10 @@
 @media (min-width:601px) {
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bkb.pri {
     background: rgba(18,22,15,.34) !important;
-    color: #F2EDE3 !important;
+    color: var(--ds-text) !important;
     border: 2px solid var(--ds-gold) !important;
   }
   html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .pk-bkb.pri * {
-    color: #F2EDE3 !important;
+    color: var(--ds-text) !important;
   }
 }

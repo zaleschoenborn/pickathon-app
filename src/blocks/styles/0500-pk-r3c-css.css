@@ -43,7 +43,7 @@
 /* the year banner keeps its height: Share sits at its right edge in the year's ink, the label hidden on phones */
 
 #root .pk-hd-hi button.pk-share1 {
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 /* ---------- the year wall ---------- */

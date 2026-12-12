@@ -1,7 +1,7 @@
 /* The base look of the whole site: colors, type, header, tabs, cards and most page sections (the original stylesheet). */
 
 :root {
-  --bg: #2B2628;
+  --bg: var(--ds-bg);
   color-scheme: dark;
 }
 
@@ -10,7 +10,7 @@ body {
   margin: 0;
   height: 100%;
   background: var(--bg);
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root {
@@ -172,7 +172,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   font-weight: 800;
   font-size: clamp(24px,3vw,32px);
   line-height: 1.1;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-sub {
@@ -189,7 +189,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   z-index: 3;
   margin: 14px 0 12px;
   padding: 10px 0;
-  background: #2B2628;
+  background: var(--ds-bg);
   box-shadow: 0 10px 12px -10px rgba(0,0,0,.55);
 }
 
@@ -260,7 +260,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   border-radius: 4px !important;
   border: 2px solid var(--ds-line) !important;
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font: inherit !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -277,7 +277,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode>button[aria-pressed=true] {
   background: var(--ds-gold) !important;
   border-color: var(--ds-gold) !important;
-  color: #2B2628 !important;
+  color: var(--ds-bg) !important;
 }
 
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-sch-mode {
@@ -304,7 +304,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   border-radius: 6px;
   border: 2px solid rgba(242,237,227,.88);
   background: rgba(18,22,15,.26);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -339,7 +339,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
   border-radius: 6px !important;
   border: 2px solid rgba(242,237,227,.88) !important;
   background: rgba(18,22,15,.26) !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font-size: 13px !important;
   font-weight: 800 !important;
   letter-spacing: .06em !important;
@@ -392,7 +392,7 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 
 @media (hover:hover) {
   html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-fdlg .pk-fc:not([aria-pressed="true"]):not([aria-disabled="true"]):hover {
-    border-color: #F2EDE3 !important;
+    border-color: var(--ds-text) !important;
   }
 }
 
@@ -1140,10 +1140,10 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
     border: 2px solid var(--ds-gold) !important;
     color: var(--ds-gold) !important;
   }
-  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="1.5px solid #F2EDE3"] {
+  html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[aria-label="Welcome"] button[style*="1.5px solid var(--ds-text)"] {
     background: rgba(18,22,15,.26) !important;
     border: 2px solid rgba(242,237,227,.88) !important;
-    color: #F2EDE3 !important;
+    color: var(--ds-text) !important;
   }
 }
 

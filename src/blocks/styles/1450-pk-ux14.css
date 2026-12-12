@@ -20,7 +20,7 @@
   padding: 0 !important;
   gap: 7px;
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   font: 800 14px "Bricolage Grotesque",sans-serif !important;
   text-transform: none !important;
   letter-spacing: .02em !important;

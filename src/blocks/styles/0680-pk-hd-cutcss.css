@@ -22,7 +22,7 @@
   height: 112px;
   padding: 0;
   border-radius: 10px;
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
   overflow: hidden;
   background-color: #0F1A10;
   background-repeat: no-repeat;

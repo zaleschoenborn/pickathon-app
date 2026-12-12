@@ -10,7 +10,7 @@
   border-radius: 26px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 #root#root#root#root#root#root button[aria-label="Back"]:has(+ button[aria-label="Pickathon home"]):active {

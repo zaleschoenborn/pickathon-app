@@ -19,12 +19,12 @@
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root#root .pk-hd-shelf .pk-hd-ok em {
   font-style: normal;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 #root#root .pk-hd-shelf .pk-hd-ok span {
@@ -38,7 +38,7 @@
   bottom: 0;
   padding: 26px 12px 10px;
   background: linear-gradient(transparent,rgba(0,0,0,.72));
-  color: #F2EDE3;
+  color: var(--ds-text);
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -57,9 +57,9 @@
 }
 
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root .pk-hd-shelf .pk-cta.sec {
-  background: #F2EDE3 !important;
-  border-color: #F2EDE3 !important;
-  color: #2B2628 !important;
+  background: var(--ds-text) !important;
+  border-color: var(--ds-text) !important;
+  color: var(--ds-bg) !important;
   margin-top: 12px;
 }
 

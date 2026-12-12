@@ -124,7 +124,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   align-items: center;
   border-radius: 22px;
   background: rgba(31,28,29,.86);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: 800 12px/1 "Bricolage Grotesque",sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -349,7 +349,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   border-radius: 8px !important;
   border: 1.5px solid rgba(242,237,227,.5) !important;
   background: rgba(31,28,29,.88) !important;
-  color: #F2EDE3;
+  color: var(--ds-text);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -378,7 +378,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   padding: 5px 9px;
   border-radius: 4px;
   background: rgba(31,28,29,.88);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: 700 12px "Bricolage Grotesque",sans-serif;
   pointer-events: none;
   transition: opacity .4s;
@@ -414,7 +414,7 @@ html.pk-cyon #root #pk-nh-city #pk-nh-cr {
   padding: 3px 8px;
   border-radius: 4px;
   background: #1F1C1D;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: 800 12px/1.1 "Bricolage Grotesque",sans-serif;
   font-stretch: 75%;
   font-variation-settings: "wdth" 75;

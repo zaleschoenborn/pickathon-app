@@ -17,7 +17,7 @@
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) .pk-hd-play {
     width: 80px !important;
     height: 80px !important;
-    border: 3px solid #F2EDE3 !important;
+    border: 3px solid var(--ds-text) !important;
     background: rgba(18,16,16,.35) !important;
   }
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) .pk-hd-play b {
@@ -25,7 +25,7 @@
     border-left-width: 26px !important;
     border-top-width: 16px !important;
     border-bottom-width: 16px !important;
-    border-left-color: #F2EDE3 !important;
+    border-left-color: var(--ds-text) !important;
   }
 }
 
@@ -75,7 +75,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) .pk-
   border-radius: 4px !important;
   border: 2px solid #6A6163 !important;
   background: transparent !important;
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
   margin: 0 !important;
 }
 

@@ -2,11 +2,11 @@
 
 body {
   margin: 0;
-  background: #2B2628;
+  background: var(--ds-bg);
 }
 
 a {
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 @media (hover:hover) {
@@ -205,7 +205,7 @@ body,
   border-radius: 999px;
   border: 1px solid rgba(242,237,227,.35);
   background: rgba(18,22,15,.82);
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: 700 22px/1 system-ui,sans-serif;
   cursor: pointer;
   display: none;
@@ -215,12 +215,12 @@ body,
 }
 
 .pk-arw:hover {
-  background: #F2EDE3;
+  background: var(--ds-text);
   color: #12160F;
 }
 
 .pk27 [style*="background: #12160F"] {
-  background-color: #2B2628 !important;
+  background-color: var(--ds-bg) !important;
 }
 
 .pk27 [style*="background: #0C0F0A"] {
@@ -267,7 +267,7 @@ body,
 
 .pk27 [style*="; color: #1E2A1B"],
 .pk27 [style^="color: #1E2A1B"] {
-  color: #F2EDE3 !important;
+  color: var(--ds-text) !important;
 }
 
 .pk27 [style*="; color: #4E5A45"],
@@ -327,7 +327,7 @@ body,
 }
 
 .pk27 [style*="solid #C9CDB8"] {
-  border-color: #5A5254 !important;
+  border-color: var(--ds-line) !important;
 }
 
 .pk27 [style*="solid #B9BFA6"] {
@@ -336,7 +336,7 @@ body,
 
 .pkp {
   font-family: "Work Sans",Inter,system-ui,sans-serif !important;
-  background-color: #2B2628 !important;
+  background-color: var(--ds-bg) !important;
 }
 
 .pkp h1,
@@ -427,8 +427,8 @@ main {
 }
 
 .pp {
-  background: #2B2628;
-  color: #F2EDE3;
+  background: var(--ds-bg);
+  color: var(--ds-text);
   overflow-x: clip;
 }
 
@@ -493,7 +493,7 @@ main {
   font-family: "Pickathon 2014","Work Sans",sans-serif !important;
   font-size: clamp(40px,7vw,92px) !important;
   line-height: .86 !important;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-wrap: balance;
 }
 
@@ -501,7 +501,7 @@ main {
   margin: 18px 0 0;
   font-size: clamp(18px,2vw,24px);
   max-width: 640px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pp-ctas {
@@ -541,7 +541,7 @@ main {
   font-family: "Pickathon 2014","Work Sans",sans-serif !important;
   font-size: clamp(30px,4vw,52px) !important;
   line-height: .9 !important;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pp-split {
@@ -575,7 +575,7 @@ main {
 }
 
 .pp-strong.pp-strong {
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-weight: 800;
   font-size: 19px;
 }
@@ -588,7 +588,7 @@ main {
   font-family: "Courier Prime",ui-monospace,monospace;
   font-weight: 700;
   font-size: 15px;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pp-links {
@@ -619,7 +619,7 @@ main {
 .pp-band-note {
   margin: 22px 0 0;
   font-size: 18px;
-  color: #F2EDE3;
+  color: var(--ds-text);
   max-width: 620px;
 }
 
@@ -648,7 +648,7 @@ main {
   border-radius: 999px;
   border: 1px solid #6A6163;
   background: transparent;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -701,7 +701,7 @@ main {
   font-size: 30px;
   font-weight: 700;
   margin: 4px 0;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pp-ev-t {
@@ -716,7 +716,7 @@ main {
   padding: 3px 8px;
   border-radius: 999px;
   background: #86526B;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .1em;
@@ -727,7 +727,7 @@ main {
   font-size: 19px;
   font-weight: 800;
   line-height: 1.3;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pp-ev-m {
@@ -742,7 +742,7 @@ main {
   min-height: 42px;
   padding: 0 16px;
   border-radius: 4px;
-  background: #F2EDE3;
+  background: var(--ds-text);
   color: #12160F;
   font-weight: 800;
   text-decoration: none;
@@ -877,7 +877,7 @@ main {
   padding: 0 28px 0 8px;
   border-radius: 999px;
   border: 0;
-  background: #F2EDE3;
+  background: var(--ds-text);
   color: #12160F;
   font: inherit;
   font-size: 16px;
@@ -901,7 +901,7 @@ main {
   height: 38px;
   border-radius: 50%;
   background: #12160F;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-size: 13px;
   padding-left: 2px;
   box-sizing: border-box;
@@ -1083,7 +1083,7 @@ main {
   font-weight: 800;
   font-size: clamp(34px,5vw,64px);
   line-height: 1;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-shadow: 0 2px 18px rgba(0,0,0,.55);
 }
 
@@ -1346,7 +1346,7 @@ html body .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
   border-radius: 16px;
   overflow: hidden;
   background: #86526B;
-  color: #F2EDE3;
+  color: var(--ds-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -1374,7 +1374,7 @@ html body .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pk-feat-m {
@@ -1391,12 +1391,12 @@ html body .pk-bk.pk-one .pk-one-t .pk-kr>span:first-child {
 .pk-feat-x {
   font-size: 16px;
   line-height: 1.5;
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pk-feat-c {
   font-weight: 800;
-  color: #F2EDE3;
+  color: var(--ds-text);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1870,7 +1870,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
     border-color: #86526B !important;
   }
   .pkp section[aria-label="Plan"] button:hover * {
-    color: #F2EDE3 !important;
+    color: var(--ds-text) !important;
   }
   .pkp section[aria-label="Why Pickathon"] button:hover,
   .pkp section[aria-label="Builds"] button:hover {
@@ -1889,7 +1889,7 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 }
 
 .pkp h1 {
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pkp main h2 {
@@ -1946,11 +1946,11 @@ section[aria-label="Plan"]>div[style*="margin-bottom: 56px"] {
 }
 
 .pk27 {
-  background-color: #2B2628 !important;
+  background-color: var(--ds-bg) !important;
 }
 
 body.pg-pk27 {
-  background: #2B2628;
+  background: var(--ds-bg);
 }
 
 @keyframes pkbrl {
@@ -2010,7 +2010,7 @@ body.pg-pk27 {
 }
 
 @media (max-width:1199px) {
-  section[aria-label="Welcome"] button[style*="border: 1.5px solid #F2EDE3"] {
+  section[aria-label="Welcome"] button[style*="border: 1.5px solid var(--ds-text)"] {
     flex: 1 1 100% !important;
   }
 }
@@ -2034,7 +2034,7 @@ body.pg-pk27 {
 }
 
 .pkq h1 {
-  color: #F2EDE3;
+  color: var(--ds-text);
   font-size: clamp(30px,5.2vw,64px) !important;
 }
 
@@ -2340,11 +2340,11 @@ button[style*="overflow: hidden"]:not([style*="display:"]) {
   line-height: 1.15;
   text-align: center;
   cursor: pointer;
-  border: 2px solid #F2EDE3;
+  border: 2px solid var(--ds-text);
 }
 
 .pk-bk .pk-bkb.pri {
-  background: #F2EDE3;
+  background: var(--ds-text);
   color: #12160F;
 }
 
@@ -2442,7 +2442,7 @@ button[style*="overflow: hidden"]:not([style*="display:"]) {
   justify-content: center;
   gap: 6px;
   background: radial-gradient(ellipse at 50% 40%,#3A4A2E 0%,#1F2A1B 70%);
-  color: #F2EDE3;
+  color: var(--ds-text);
 }
 
 .pk-yph i {
@@ -2755,8 +2755,8 @@ html:root:root main .pk-bkb.pri {
 html:root:root main .pk-bkb.pk-yan3,
 html:root:root main button.pk-yan,
 html:root:root main .pk-bkb.sec {
-  background: #F2EDE3 !important;
-  border: 2px solid #F2EDE3 !important;
+  background: var(--ds-text) !important;
+  border: 2px solid var(--ds-text) !important;
   color: #12160F !important;
 }
 
