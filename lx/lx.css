@@ -1822,10 +1822,14 @@ main[id^="a-"]{overflow-x:clip}
 .ss-ring.ring.xl{position:absolute;left:50%;top:46%;z-index:3;width:112px;height:112px;margin:-56px 0 0 -56px;border:3px solid #fff;border-radius:50%;background:rgba(14,12,12,.38);display:grid;place-items:center;cursor:pointer}
 .ss-ring.ring.xl svg{width:54px;height:54px;margin-left:6px}
 .ss-l{position:absolute;left:clamp(20px,4.5vw,64px);bottom:clamp(28px,6vh,70px);z-index:2;max-width:46%}
-.ss-bdg{display:block;width:330px;height:93px;object-fit:contain;object-position:left bottom;margin:0;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
-.ss-l b{display:block;font:400 clamp(84px,8.4vw,124px)/.86 var(--display,'Pickathon 2014',sans-serif);letter-spacing:.01em;color:#F4EFE6;margin-top:16px}
-.ss-l span{display:block;font:700 13px/1.4 var(--text,'Bricolage Grotesque');letter-spacing:.2em;color:#CFC6B8;margin-top:10px}
-.ss-l em{display:block;font:800 13px var(--text,'Bricolage Grotesque');font-style:normal;letter-spacing:.2em;color:#D7BE4E;margin-top:12px}
+.ss-lk{display:flex;align-items:stretch;gap:18px}
+.ss-bdg{display:block;flex:none;width:148px;height:148px;object-fit:contain;margin:0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.ss-tx{display:flex;flex-direction:column;justify-content:space-between;height:148px}
+.ss-w{display:block;font:400 40px/1 var(--display,'Pickathon 2014',sans-serif);font-style:normal;letter-spacing:.07em;color:#F4EFE6;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.ss-l b{display:block;font:400 118px/.8 var(--display,'Pickathon 2014',sans-serif);letter-spacing:.01em;color:#F4EFE6;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.ss-l>span,.ss-l>em{margin-left:166px}
+.ss-l>span{display:block;font:700 13px/1.4 var(--text,'Bricolage Grotesque');letter-spacing:.2em;color:#CFC6B8;margin-top:10px}
+.ss-l>em{display:block;font:800 13px var(--text,'Bricolage Grotesque');font-style:normal;letter-spacing:.2em;color:#D7BE4E;margin-top:12px}
 .ss-r{position:absolute;right:clamp(20px,4.5vw,64px);top:50%;transform:translateY(-50%);z-index:2;width:min(340px,30vw);text-align:right}
 .sstv small{display:block;font:800 11px var(--text,'Bricolage Grotesque');letter-spacing:.2em;color:#D7BE4E}
 .sstv p{font:500 13px/1.35 var(--text,'Bricolage Grotesque');color:#CFC6B8;margin:6px 0 0}
@@ -1869,8 +1873,8 @@ main[id^="a-"]{overflow-x:clip}
 .ss-op{aspect-ratio:auto;height:660px;max-height:none;min-height:0}.ss-ph{top:120px;height:calc(100% - 120px)}
 .ss-fd{background:linear-gradient(180deg,#0e0c0c 0,#0e0c0c 120px,rgba(14,12,12,.55) 200px,rgba(14,12,12,.12) 300px,rgba(14,12,12,.2) 52%,rgba(14,12,12,.92) 74%)}
 .ss-ring.ring.xl{top:49%;width:84px;height:84px;margin:-42px 0 0 -42px}.ss-ring.ring.xl svg{width:40px;height:40px}
-.ss-l{left:20px;right:20px;bottom:24px;max-width:none}.ss-bdg{width:230px;height:65px}
-.ss-l b{font-size:72px;margin-top:10px}.ss-l span{font-size:11px;letter-spacing:.15em}.ss-l em{font-size:11px;letter-spacing:.16em}
+.ss-l{left:20px;right:20px;bottom:24px;max-width:none}.ss-lk{gap:14px}.ss-bdg{width:104px;height:104px}.ss-tx{height:104px}.ss-w{font-size:28px;margin-top:4px}
+.ss-l b{font-size:82px}.ss-l>span{font-size:11px;letter-spacing:.15em;margin-left:0;margin-top:14px}.ss-l>em{font-size:11px;letter-spacing:.16em;margin-left:0}
 .ss-r{left:20px;right:20px;top:20px;transform:none;width:auto;text-align:left}
 .ssl{justify-content:flex-start;margin:6px 0 10px}
 .ssns{height:var(--ph)}.ssn{right:auto;left:0;top:var(--pt);font-size:calc(var(--zt)*.72px*var(--k,1))}.ss-r.now .ssn{top:var(--pn);font-size:calc(var(--zn)*.72px*var(--k,1))}

@@ -43,9 +43,9 @@ def season_page(y):
     if not sl:
         sl = [{'i': img(x['p'], 1100, 80), 'raw': x['p'], 'n': x['n'], 'clip': x['u']} for x in sorted(acts, key=lambda x: -x['m'])[:6]]
     # Dec 11 17:10 (Zale): the year's normal brand art, not the circle icon
-    # Dec 11 18:23 (Artwork -25, Zale's pick): one lockup build for every year, the year's circle icon + PICKATHON
-    _lk = 'i/y%s-lockup.webp' % y[2:]
-    badge = img(_lk, 660, fmt='PNG') if loc(_lk) else img(d['yearLogo'][y], 520, fmt='PNG')
+    # Dec 11 18:31 (Zale picked A): one lockup on the page: the year's circle icon beside PICKATHON over a big year
+    _ic = 'i/y%s-circle.webp' % y[2:]
+    badge = img(_ic, 320, fmt='PNG') if loc(_ic) else img(d['yearLogo'][y], 520, fmt='PNG')
     st = (list(P.get('stripe', [])) + [P.get('ink', '#C5AC38')] * 3)[:3]
     # then and now (Zale 16:15-16:18): the bill as billed that summer, then today; climbers gold with an up mark
     measured = ranked and int(y) >= 2009 and any(x.get('mb') is not None for x in music)
@@ -85,7 +85,7 @@ def season_page(y):
     h = header('', '', chip=y)
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
-          '<div class="ss-l"><img class="ss-bdg" src="%s" alt="Pickathon %s"><b>%s</b>%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
           '<div class="ss-r">%s<div class="ssns" %s>%s</div><span class="ssmore">%sAND %d MORE</span></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
