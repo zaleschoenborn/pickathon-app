@@ -100,25 +100,20 @@ def season_page(y):
            '<div class="sstv"><small>THE %s BILL</small><p>As the poster printed it.</p></div>' % y)
     dates = (P.get('dates') or '').upper().replace(', %s' % y, '').replace(' %s' % y, '')
     h = header('', '', chip=y)
+    # Dec 12 18:30 (Zale: the card broke the opening's flow; picked "inside the opening"): the year's hook sits under the date line in the
+    # opening's own type, "Read the summer" is a second gold action beside "Play all"; the story opens in a panel. Nothing between the black and the lineup.
+    _hk = (_YRM.get(y) or ('', ''))[0] or _YHK.get(y, ''); _rm = (_YRM.get(y) or ('', ''))[1]
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
-          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em>%s</div>'
           '<div class="ss-r">%s<div class="ssns" %s>%s</div><span class="ssmore">%sAND %d MORE</span></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
-          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, '', max(0, more))
-    # Dec 12 17:40 (Zale picked "season card band"): the year reads like a Watch season: Summer cover, gold label, the one-line hook,
-    # "Read the summer" opens the paragraph in a panel; edge to edge on desktop; nothing pushes the lineup down.
-    _hk = (_YRM.get(y) or ('', ''))[0] or _YHK.get(y, ''); _rm = (_YRM.get(y) or ('', ''))[1]
-    _cv = 'tools/lineup_2027_r1/img/summers/y%02d-summer-cover-600.webp' % (int(y) % 100)
-    if _hk:
-        h += ('<section class="ss-sum" aria-label="The summer of %s" style="--s1:%s;--s2:%s;--s3:%s"><div class="ss-sc">%s<div class="ss-sx"><small>THE SUMMER OF %s</small>'
-              '<p class="ss-hk">%s</p>%s</div></div>%s</section>') % (
-              y, st[0], st[1], st[2], ('<img class="ss-cv" src="%s" alt="">' % _cv) if os.path.exists(ROOT + '../../../' + _cv) else '', y, E(_hk),
-              '<button type="button" class="ss-rd">Read the summer</button>' if _rm else '',
-              ('<dialog class="ss-dlg" aria-label="The summer of %s"><i class="ss-dst"></i><button type="button" class="ss-x" aria-label="Close">&times;</button>'
-               '<small>THE SUMMER OF %s</small><h3>%s</h3><p>%s</p></dialog>') % (y, y, E(_hk), E(_rm)) if _rm else '')
+          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', ('<p class="ss-hk2">%s</p>' % E(_hk)) if _hk else '', len(acts), '<button type="button" class="ss-rd">Read the summer</button>' if _rm else '', tvn, nsh, sp, '', max(0, more))
+    if _rm:
+        h += ('<dialog class="ss-dlg" aria-label="The summer of %s" style="--s1:%s;--s2:%s;--s3:%s"><i class="ss-dst"></i><button type="button" class="ss-x" aria-label="Close">&times;</button>'
+              '<small>THE SUMMER OF %s</small><h3>%s</h3><p>%s</p></dialog>') % (y, st[0], st[1], st[2], y, E(_hk), E(_rm))
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])

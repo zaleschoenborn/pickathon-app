@@ -183,7 +183,7 @@
     root.addEventListener('click', function (e) {
       var t = e.target;
       /* Dec 12 (Zale): the year is a series; "Read the summer" opens the year's story in a panel (phone: the charcoal pull-up) */
-      var rd = t.closest('.ss-rd'); if (rd) { e.preventDefault(); var dg = rd.closest('.ss-sum').querySelector('dialog'); try { dg.showModal(); } catch (x) { dg.setAttribute('open', ''); } return; }
+      var rd = t.closest('.ss-rd'); if (rd) { e.preventDefault(); var dg = (rd.closest('main') || root).querySelector('dialog.ss-dlg'); try { dg.showModal(); } catch (x) { dg.setAttribute('open', ''); } return; }
       if (t.closest('.ss-x') || (t.tagName === 'DIALOG' && t.classList.contains('ss-dlg'))) { e.preventDefault(); var dd = t.closest('dialog'); try { dd.close(); } catch (x) { dd.removeAttribute('open'); } return; }
       var a = t.closest('[data-nml], [data-art]'); if (a) { e.preventDefault(); if (a.hasAttribute('data-nml')) nmPage(a, a.getAttribute('data-ay') || ''); else openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }

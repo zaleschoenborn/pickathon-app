@@ -1973,31 +1973,20 @@ main[id^="a-"]{overflow-x:clip}
 .lu27pv .ring{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .lu27pv .ring svg{width:30px;height:30px;margin-left:3px}
 
-/* Dec 12 17:40 (Zale): the year reads like a Watch season card, edge to edge; the story opens in a panel */
-.ss-sum{padding:22px clamp(16px,3vw,40px) 0}
-.ss-sc{display:flex;align-items:center;gap:16px;padding:14px;border-radius:16px;background:#2B2628;border:1px solid #5A5254;position:relative;overflow:hidden}
-.ss-sc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--s1) 0 33.3%,var(--s2) 33.3% 66.6%,var(--s3) 66.6%)}
-.ss-cv{flex:none;width:84px;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
-.ss-sx{min-width:0}
-.ss-sx small,.ss-dlg small{display:block;font:800 14px/1.2 var(--text,'Bricolage Grotesque');letter-spacing:.14em;color:#F2CF62}
-.ss-hk{margin:6px 0 0;font:700 18px/1.3 var(--text,'Bricolage Grotesque');color:#F2EDE3}
-.ss-rd{margin:8px 0 0;padding:0;min-height:44px;border:0;background:none;font:800 14px/1 var(--text,'Bricolage Grotesque');letter-spacing:.14em;text-transform:uppercase;color:#F2CF62;cursor:pointer}
+/* Dec 12 18:30 (Zale): the year's hook lives inside the opening; "Read the summer" is a second gold action; the story opens in a panel */
+.ss-l>.ss-hk2{margin:14px 0 0 166px;max-width:26ch;font:600 21px/1.35 var(--text,'Bricolage Grotesque');color:#F4EFE6;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.ss-l>.ss-rd{display:block;margin:2px 0 0 166px;padding:0;min-height:44px;border:0;background:none;font:800 13px var(--text,'Bricolage Grotesque');letter-spacing:.2em;text-transform:uppercase;color:#D7BE4E;cursor:pointer;text-align:left}
+.ss-l>.ss-rd:hover{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:899px){.ss-l>.ss-hk2{margin-left:0;font-size:17px;max-width:none}.ss-l>.ss-rd{margin-left:0;font-size:11px;letter-spacing:.16em}}
+.ss-27 .ss-l>.ss-hk2,.ss-27 .ss-l>.ss-rd{margin-left:0}
 .ss-dlg{box-sizing:border-box;width:100%;max-width:100%;max-height:82vh;margin:auto 0 0;padding:30px 22px 34px;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;background:#2B2628;color:#D8D2C6;overflow:auto}
 .ss-dlg::backdrop{background:rgba(0,0,0,.6)}
 .ss-dst{position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--s1) 0 33.3%,var(--s2) 33.3% 66.6%,var(--s3) 66.6%)}
+.ss-dlg small{display:block;font:800 14px/1.2 var(--text,'Bricolage Grotesque');letter-spacing:.14em;color:#F2CF62}
 .ss-dlg h3{margin:8px 44px 12px 0;font:700 22px/1.3 var(--text,'Bricolage Grotesque');color:#F2EDE3}
 .ss-dlg p{margin:0;font:400 17px/1.6 var(--text,'Bricolage Grotesque')}
 .ss-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #8A8082;background:transparent;color:#F2EDE3;font-size:24px;line-height:1;cursor:pointer}
-@media (min-width:900px){
- main.screen .ss-sum{padding-top:28px}
- .ss-sc{gap:32px;padding:22px 28px;border-radius:20px}
- .ss-cv{width:120px}
- .ss-hk{font-size:28px;line-height:1.2;max-width:32ch}
- .ss-dlg{width:min(680px,92vw);margin:auto;border-bottom:1px solid #5A5254;border-radius:20px;padding:40px 40px 44px}
- .ss-dlg h3{font-size:28px}.ss-dlg p{font-size:19px}
-}
-.phone>main>.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum{padding-left:0!important;padding-right:0!important}   /* desktop: the band runs as wide as the opening (beats the page gutter rule) */
-@media (max-width:899px){.phone>main>.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum.ss-sum{padding-left:16px!important;padding-right:16px!important}}
+@media (min-width:900px){.ss-dlg{width:min(680px,92vw);margin:auto;border-bottom:1px solid #5A5254;border-radius:20px;padding:40px 40px 44px}.ss-dlg h3{font-size:28px}.ss-dlg p{font-size:19px}}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
