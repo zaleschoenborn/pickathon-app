@@ -885,3 +885,6 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
 
 /* 3. The "Add Friday..." pill: never under the 14px floor */
 #tk7 .t7-up, #tk7 .t7-up span, #tk7 .t7-up b { font-size: max(14px, 1em); }
+
+/* design_home-109: Checkout bar order box: caret inside the border (padding was added outside the 100% width) */
+#tk7#tk7 .t7-ord { box-sizing: border-box; }

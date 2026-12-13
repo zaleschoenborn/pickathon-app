@@ -781,9 +781,10 @@
   flex-direction: column;
   background: var(--ds-bg-raised);
   color: var(--ds-text);
-  border-radius: 16px 16px 0 0;
+  border-radius: var(--ds-r-drawer) var(--ds-r-drawer) 0 0;
+  border: 1px solid var(--ds-line); border-bottom: 0;
   font-family: "Bricolage Grotesque",sans-serif;
-  box-shadow: 0 -8px 30px rgba(0,0,0,.4);
+  box-shadow: 0 -14px 36px rgba(0,0,0,.65);
 }
 
 .t7-sheet * {
@@ -800,10 +801,10 @@
 }
 
 .t7-sheet .grab {
-  width: 44px;
+  width: 56px;
   height: 5px;
-  border-radius: 4px;
-  background: var(--ds-line);
+  border-radius: 3px;
+  background: var(--ds-line-strong);
   margin: 10px auto 4px;
   flex: none;
 }
@@ -1207,7 +1208,7 @@
     bottom: 0;
     width: 600px;
     max-height: none;
-    border-radius: 16px 0 0 16px;
+    border-radius: var(--ds-r-drawer) 0 0 var(--ds-r-drawer);
     border-left: 2px solid var(--ds-line);
   }
   .t7-sheet .grab {
@@ -1618,7 +1619,7 @@ html.t7-sh #tk7 .t7-exit {
     bottom: 0;
     width: min(560px,72vw);
     max-height: none;
-    border-radius: 16px 0 0 16px;
+    border-radius: var(--ds-r-drawer) 0 0 var(--ds-r-drawer);
     border-left: 2px solid var(--ds-line);
   }
   .t7-sheet .grab {

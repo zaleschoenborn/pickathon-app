@@ -256,10 +256,11 @@
   max-width: 560px;
   max-height: calc(100svh - 24px);
   overflow: auto;
-  background: var(--raise);
-  border-radius: 18px 18px 0 0;
+  background: var(--ds-bg-raised);
+  border-radius: var(--ds-r-drawer) var(--ds-r-drawer) 0 0;
+  border: 1px solid var(--ds-line); border-bottom: 0;
   padding: 10px var(--gutter) calc(22px + env(safe-area-inset-bottom,0px));
-  box-shadow: 0 -8px 40px rgba(0,0,0,.45); }
+  box-shadow: 0 -14px 36px rgba(0,0,0,.65); }
 .tk2 .tk-sheet-top { display: flex;
   align-items: center;
   justify-content: space-between;
@@ -274,7 +275,7 @@
 }
 @media (min-width:1200px) {
   .tk2.tk-scrim { align-items: center; }
-  .tk2 .tk-sheet { border-radius: 16px;
+  .tk2 .tk-sheet { border-radius: var(--ds-r-drawer); border-bottom: 1px solid var(--ds-line);
     padding: 14px 28px 28px; }
 }
 @media (max-width:820px) {

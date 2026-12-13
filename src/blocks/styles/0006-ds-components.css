@@ -113,21 +113,56 @@
 .ds-card-title { margin: 0 0 var(--ds-s2); font-size: var(--ds-fs-card); line-height: var(--ds-lh-tight); font-weight: 800; }
 .ds-card-text { margin: 0; color: var(--ds-text-2); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
 
-/* Sheet: bottom sheet on phone, centered panel from 768px. The dimmer is .ds-sheet-dim. */
+/* DRAWER (sheet): ONE look sitewide (Zale Dec 13). Every pull-up, bottom sheet, filter, picker, guide and ticket step uses this and nothing else.
+   Surface: bg-raised charcoal, one step lighter than the page. 1px line, no bottom edge, 24px top corners, soft shadow, handle on top. NO color band;
+   year brand lives only on year cards inside. Phone: full-width bottom sheet, up to 90% of the screen, scrolls inside, clears the home bar.
+   Tablet and desktop (768+): a centered panel 560px wide, 24px corners all round, same surface. Dimmer behind a modal drawer is .ds-sheet-dim.
+   Parts: .ds-sheet-grab (handle, first child on phone; hidden at 768+ unless the drawer is a pull-up), .ds-sheet-head (title row), .ds-sheet-title, .ds-sheet-x (44px close). */
 .ds-sheet-dim {
   position: fixed; inset: 0; z-index: var(--ds-z-sheet);
   display: flex; align-items: flex-end; justify-content: center;
   background: rgba(18,14,16,.62);
 }
 .ds-sheet {
-  width: 100%; max-height: 92vh; overflow: auto; padding: var(--ds-s5) var(--ds-gutter);
-  border-radius: var(--ds-r-sheet) var(--ds-r-sheet) 0 0;
+  box-sizing: border-box; position: relative; width: 100%;
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  padding: 0 var(--ds-gutter) calc(var(--ds-s5) + env(safe-area-inset-bottom, 0px));
   background: var(--ds-bg-raised); color: var(--ds-text);
+  border: 1px solid var(--ds-line); border-bottom: 0;
+  border-radius: var(--ds-r-drawer) var(--ds-r-drawer) 0 0;
+  box-shadow: 0 -14px 36px rgba(0,0,0,.65);
 }
+.ds-sheet::-webkit-scrollbar { display: none; }
+/* Handle: the bar is 56x5; the strip around it is the grab area (44px tall when it is a button). */
+.ds-sheet-grab {
+  display: block; position: relative; width: 100%; height: 28px; margin: 0; padding: 0; border: 0; background: none;
+}
+.ds-sheet-grab::before {
+  content: ""; position: absolute; left: 50%; top: 12px; width: 56px; height: 5px; margin-left: -28px;
+  border-radius: 3px; background: var(--ds-line-strong);
+}
+button.ds-sheet-grab { height: 44px; cursor: pointer; }
+button.ds-sheet-grab::before { top: 18px; }
+.ds-sheet-grab:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: -4px; border-radius: 12px; }
+/* Title row: title left, close right, one line each, never wraps under the X. */
+.ds-sheet-head { display: flex; align-items: center; gap: var(--ds-s3); min-height: 44px; margin: 0 0 var(--ds-s3); }
+.ds-sheet-title { flex: 1 1 auto; margin: 0; min-width: 0; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-tight); font-weight: 800; color: var(--ds-text); }
+.ds-sheet-x {
+  flex: 0 0 auto; width: var(--ds-target, 44px); height: var(--ds-target, 44px); margin-right: -10px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ds-text-2); cursor: pointer;
+}
+.ds-sheet-x:hover { background: var(--ds-hover); color: var(--ds-text); }
+.ds-sheet-x:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 0; }
+/* Motion: slides up 280ms; none for reduced motion. Add .ds-sheet-in once mounted. */
+.ds-sheet { transform: translateY(0); transition: transform 280ms cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .ds-sheet { transition: none; } }
 @media (min-width: 768px) {
   .ds-sheet-dim { align-items: center; }
-  .ds-sheet { width: min(560px, 92vw); border-radius: var(--ds-r-sheet); }
+  .ds-sheet { width: min(560px, 92vw); max-height: 86vh; padding-top: var(--ds-s5); border: 1px solid var(--ds-line); border-radius: var(--ds-r-drawer); box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+  .ds-sheet:not(.ds-sheet-pull) > .ds-sheet-grab { display: none; }
 }
+/* Old name from design_studio-197: the same drawer; kept so nothing breaks. */
+.ds-sheet.ds-sheet-float { }
 
 /* Row: a line in a list (add-ons, settings, schedule). Whole row is the tap target. */
 .ds-row {
