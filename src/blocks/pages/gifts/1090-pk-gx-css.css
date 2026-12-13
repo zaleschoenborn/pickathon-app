@@ -30,10 +30,11 @@ html.gx-open body {
   max-height: calc(100svh - 16px);
   overflow: auto;
   scrollbar-width: none;
-  background: #2B2628;
-  border-radius: 14px 14px 0 0;
+  background: var(--ds-bg-raised);
+  border-radius: var(--ds-r-drawer) var(--ds-r-drawer) 0 0;
+  border: 1px solid var(--ds-line); border-bottom: 0;
   padding: 14px 18px calc(22px + env(safe-area-inset-bottom,0px));
-  box-shadow: 0 -8px 40px rgba(0,0,0,.45);
+  box-shadow: 0 -14px 36px rgba(0,0,0,.65);
 }
 
 .gx-sheet::-webkit-scrollbar {
@@ -45,7 +46,8 @@ html.gx-open body {
     align-items: center;
   }
   .gx-sheet {
-    border-radius: 10px;
+    border-radius: var(--ds-r-drawer);
+    border-bottom: 1px solid var(--ds-line);
     padding: 18px 28px 26px;
   }
 }
