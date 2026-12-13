@@ -2692,3 +2692,9 @@ html body.pkpl-v2p.pkpl-wide #root#root#root#root#root#root#root#root#root#root#
 
 
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gcov.pkpl-greel .pkpl-rd{display:block;margin-top:10px;font:600 11px/1.35 system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:rgba(214,181,74,.9)!important}
+
+/* Dec 12 (Zale: the Farm sheet was jerky and came apart): while dragged, header and body move on one transform; on release they glide to the stop; the map slides with them */
+html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag .pkpl-ps,html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag .pkpl-psh2{transform:translate3d(0,var(--pkpl-psdy,0px),0)!important;transition:none!important;will-change:transform}
+html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag .pkpl-world,html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag .pkpl-pins{translate:0 var(--pkpl-mdy,0px);transition:none!important}
+html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag.pkpl-psset .pkpl-ps,html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag.pkpl-psset .pkpl-psh2{transition:transform .28s cubic-bezier(.2,.7,.2,1)!important}
+html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag.pkpl-psset .pkpl-world,html body.pkpl-v2p:not(.pkpl-hood) #root #pkpl .pkpl-map.pkpl-psdrag.pkpl-psset .pkpl-pins{transition:translate .28s cubic-bezier(.2,.7,.2,1)!important}
