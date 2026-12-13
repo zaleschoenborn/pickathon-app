@@ -26,13 +26,14 @@
   /* which screen the current route shows, or '' to leave the route to the older page */
   var STAND = false;
   window.__lxKey = function (R, cur, st) {
-    if (R === 'lineup' || R === 'past' || R === 'act') start();
+    if (R === 'lineup' || R === 'past' || R === 'act' || R === 'watch') start();
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
     /* Zale Dec 8 (full schedule mode): until 2027 names arrive, the Lineup page shows the stand-in year's lineup (window.__pkMode.standin, set at build time) labeled 2027 */
     var MD = window.__pkMode || {}; STAND = !!(MD.standin && R === 'lineup' && !(st && st.luArch));
     if (STAND) return 's27';   /* Dec 11 (Zale 19:17): the 2027 Lineup prototype in the season format, on the stand-in year's data */
+    if (R === 'watch') return 'arc';   /* Zale Dec 13 (one clean version): #/watch and the menu's Watch open the streaming Watch home, not the older 'Watch Pickathon' page */
     if (R === 'lineup') return st && st.luArch ? 'arc' : 's27';   /* Zale Dec 13: one Lineup page, the season-format one, for the stand-in now and real 2027 names later; the old s1 page is archived. Archive stays its own screen (Zale Nov 29) */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
