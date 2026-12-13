@@ -1991,6 +1991,42 @@ main[id^="a-"]{overflow-x:clip}
 /* Dec 12 19:03 (Zale): no color line under the opening; the opening fades into the charcoal page (the page ground, per the site rules) */
 .ss-st{display:none}
 .ss-op::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--ground,#2B2628) 0,rgba(43,38,40,.85) 30%,rgba(43,38,40,0) 100%)}
+/* Dec 13 (Zale, lineup player): liner notes, top block, the line's marks and dates, the year-card template */
+.ap2-top{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid rgba(244,239,230,.12)}
+.ap2-soc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ap2-sc{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 10px;border-radius:17px;background:rgba(244,239,230,.08);font:600 13.5px/1 var(--sans,inherit);color:#efe6d8;text-decoration:none}
+.ap2-sc svg{width:16px;height:16px}
+.ap2-pls{display:flex;flex-wrap:wrap;gap:8px}
+.ap2-plk{flex-basis:100%;margin:0 0 2px;font:800 11px/1.2 var(--sans,inherit);letter-spacing:.14em;text-transform:uppercase;color:#b9b3a6}
+.ap2-pc{display:inline-flex;align-items:center;height:36px;padding:0 13px;border-radius:18px;border:1px solid rgba(244,239,230,.3);font:700 13.5px/1 var(--sans,inherit);color:#f4efe6;text-decoration:none}
+.ap2-fol{display:none!important}
+.ap2-line-l{--k:1!important;padding-left:86px!important}
+.ap2-line-l>li{position:relative}
+.ap2-line-l .ap2-md{position:absolute;left:-86px;width:44px;top:1px;text-align:right;display:block!important;letter-spacing:0!important}
+.ap2-line-l .ap2-md small{display:block;font:700 11px/1.1 var(--sans,inherit);letter-spacing:.06em;color:#b9b3a6;text-transform:uppercase}
+.ap2-line-l .ap2-md b{display:block;font:400 18px/1 var(--disp,'Pickathon 2014',sans-serif);color:#F2CF62}
+.ap2-mk{position:absolute;left:-26px;top:-3px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#2b2829;color:#efe6d8;display:flex;align-items:center;justify-content:center;z-index:3}
+.ap2-mk svg{width:16px;height:16px}
+.ap2-mk.mk-win{color:#F2CF62}
+.ap2-mk.mk-pin svg{width:9px;height:9px;color:#b9b3a6}
+.ap2-m.big p{font:600 16px/1.4 var(--sans,inherit)!important;color:#f6efe2!important}
+.ap2-m.big .ap2-mk{box-shadow:0 0 0 1.5px rgba(239,230,216,.5)}
+.ap2-m.q p{font-size:13.5px!important;color:#9d968b!important}
+.ap2-m.q .ap2-md b{font-size:14px;color:#8a837a}
+.ap2-m{padding-bottom:18px}
+li.ap2-s .ap2-c{border-radius:10px!important;box-shadow:none!important;background:var(--bdN,var(--bd))!important;border:1px solid color-mix(in srgb,var(--wm) 30%,transparent);padding:0 0 16px!important;color:#f3eadb}
+li.ap2-s .ap2-cv{height:18px!important;margin:0 0 14px!important;border:0!important;background:var(--hz) center/auto 100% repeat-x!important}
+li.ap2-s .ap2-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:0 16px}
+li.ap2-s .ap2-yt{color:#f3eadb!important;white-space:nowrap}
+li.ap2-s .ap2-yt i{color:var(--wm);opacity:1!important}
+.ap2-meta2{font:600 12.5px/1 var(--sans,inherit);color:rgba(243,234,219,.62);white-space:nowrap}
+li.ap2-s .ap2-ts{display:flex!important;grid-template-columns:none!important;gap:10px!important;overflow-x:auto!important;margin:12px 0 0!important;padding:0 16px!important;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+li.ap2-s .ap2-ts::-webkit-scrollbar{display:none}
+li.ap2-s .ap2-t{flex:0 0 152px!important;width:152px!important;aspect-ratio:4/5!important;min-height:0!important;border-radius:8px!important;scroll-snap-align:start;box-shadow:none!important;border:0!important}
+li.ap2-s .ap2-t .ap2-p{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important}
+li.ap2-s .ap2-t .ap2-tx b{font-size:15px!important;line-height:1.08!important}
+li.ap2-s .ap2-t .ap2-tx em{font-size:12.5px!important}
+li.ap2-s .ap2-t.ty{background:var(--bdL,rgba(255,255,255,.07))!important;border-top:0!important}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

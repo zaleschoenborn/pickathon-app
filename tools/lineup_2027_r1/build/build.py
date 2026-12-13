@@ -2609,6 +2609,27 @@ if STREAM_HOME:
             else:
                 out += '<div class="%s">%s%s</div>' % (cls, th, tx)
         return out
+    # Dec 13: the marks and dates of the liner line (the Dec 3 icon set, cream; gold only for a win)
+    _MK_SVG = {
+      'rec': '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.1" fill="currentColor"/></svg>',
+      'win': '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.8" fill="currentColor"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+      'nom': '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+      'rank': '<svg viewBox="0 0 20 20"><path d="M4 16V12M10 16V8M16 16V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+      'tv': '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      'pin': '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>'}
+    def _mk_kind(p_):
+        k_, t_ = (p_[4] if len(p_) > 4 else '') or '', p_[2] or ''
+        if k_ == 'award_won' or _re.search(r'^Won\b|\bwon (the )?(best|album|song|artist|emerging|a grammy)', t_, _re.I): return 'win'
+        if k_ == 'award_nom' or _re.search(r'^Nominated\b|\bnominat|was up for', t_, _re.I): return 'nom'
+        if k_ in ('chart', 'list') or _re.search(r'billboard|\bno\. ?\d|#\d|riaa|\bgold\b|platinum|year-end|best albums|top \d+ albums', t_, _re.I): return 'rank'
+        if k_ == 'tv' or _re.search(r'tiny desk|tonight show|late night|late show|colbert|fallon|conan|kimmel|saturday night live|jools', t_, _re.I): return 'tv'
+        if k_ in ('album', 'record', 'origin') or _re.search(r'^Released |self-released|\balbum\b', t_, _re.I): return 'rec'
+        return 'pin'
+    def _dfmt_md(d_):
+        m_ = _re.match(r'^(\d{4})(?:-(\d{2}))?', d_ or '')
+        if not m_: return E(d_ or '')
+        mo_ = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(m_.group(2)) - 1] if m_.group(2) else ''
+        return ('<small>%s</small>' % mo_ if mo_ else '') + '<b>%s</b>' % m_.group(1)
     def _ap2_tl(name, slug, yrs, ycards):
         """Dec 10 (Zale: liner notes on one line): gray before the first Pickathon, green after; thicker at each room step (diamonds at clubs, halls, theaters,
         amphitheaters, arenas); each summer a card on the line; one award mark; every other moment a plain dated line. No class words."""
@@ -2655,8 +2676,10 @@ if STREAM_HOME:
             if kd == 'v': out += ycards[v_].replace('<li class="ap2-s" ', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1).replace(';--yp', ';--yp', 1) if False else ycards[v_].replace('<li class="ap2-s" style="', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1)
             elif kd == 'd': out += '<li class="ap2-d" style="%s"><i class="ap2-dm" aria-hidden="true"></i><span>%s</span></li>' % (st, _TIER_[v_])
             else:
-                isaw = aw is not None and v_ is aw
-                out += '<li class="ap2-m%s" style="%s">%s<span class="ap2-md">%s</span><p>%s</p></li>' % (' aw' if isaw else '', st, ('<i class="ap2-awi">%s</i>' % _AWARD_SVG) if isaw else '', E(_dfmt_(v_[0])), E(v_[2]))
+                # Dec 13 (Zale, Dec 3 rules): every moment has its mark on the line; awards, lists, charts, national TV and records read large, the rest quiet
+                kd2 = _mk_kind(v_)
+                big = kd2 in ('win', 'nom', 'rank', 'tv', 'rec')
+                out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dfmt_md(v_[0]), E(v_[2]))
         return out
     def _ap2_hero(old, slug, name, yrs, n_vid):
         mo = _re.match(r'<main[^>]*>', old).group(0)
@@ -2718,15 +2741,42 @@ if STREAM_HOME:
                 return (max(la, lb) + .05) / (min(la, lb) + .05)
             _txc = Pb['paper'] if _cr(Pb['paper'], Pb['ink']) >= 4.5 else ('#F4EFE6' if _lum(Pb['ink']) < .3 else '#14110F')   # Dec 10 review: AA floor for the year title on the card color
             _yic = ('url(%s)' % img(ic, 240, fmt='PNG')) if os.path.exists(ROOT + ic) else 'none'
-            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--tx:%s;--wm:%s;--hz:%s;--yic:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _txc, _wm, _hzu, _yic, icn, cvh, go)
+            # Dec 13 (Zale, year-card template): the year's dark color at one fixed darkness for every year, so contrast never changes
+            import colorsys as _cs
+            _rgb = [int(Pb['ink'].lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            _hh, _ll, _ss = _cs.rgb_to_hls(*_rgb)
+            _hx = lambda l_: '#%02x%02x%02x' % tuple(int(round(v * 255)) for v in _cs.hls_to_rgb(_hh, l_, min(_ss, .38)))
             yev = [e_ for e_ in ev if str(e_[2]) == y_]
             yfs = [f_ for f_ in fs if str(f_[2]) == y_]
             tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)
+            _nt = len(_re.findall(r'class="ap2-t(?: [^"]*)?"', tl or '')); _nv = sum(int(x_) for x_ in _re.findall(r'(\d+) videos?<', tl or ''))
+            _meta = ('<span class="ap2-meta2">%d set%s%s</span>' % (_nt, '' if _nt == 1 else 's', (' &middot; %d video%s' % (_nv, '' if _nv == 1 else 's')) if _nv else '')) if _nt else ''
+            c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--bdN:%s;--bdL:%s;--tx:%s;--wm:%s;--hz:%s;--yic:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _hx(.19), _hx(.26), _txc, _wm, _hzu, _yic, icn, cvh, go, _meta)
             if tl: c_ += '<div class="ap2-ts">%s</div>' % tl
             ycards[y_] = c_ + '</div></li>'
-        h2 += '<section class="ap2"><p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
-        _fl = _re.search(r'<div class="fol-l">.*?</div>', _follow(name, yrs[-1], slug), _re.S)
-        if _fl: h2 += '<aside class="fol ap2-fol"><p class="kick">Follow %s</p>%s</aside>' % (E(name), _fl.group(0))   # square icon links only, only those we have
+        # Dec 13 (Zale, lineup player): people meet these acts for the first time, so the top of the notes carries their links with readable
+        # handles and where they play (each set a chip that opens the schedule on that day); the bottom Follow block goes
+        _top = ''
+        _fl = _re.search(r'<div class="fol-l">(.*?)</div>', _follow(name, yrs[-1], slug), _re.S)
+        if _fl:
+            _pills = []
+            for _m in _re.finditer(r'<a href="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</a>', _fl.group(1), _re.S):
+                _u, _lb, _sv = _m.group(1), _m.group(2), _m.group(3)
+                _h = _re.search(r'(?:instagram\.com|tiktok\.com/@|(?:twitter|x)\.com)/@?([A-Za-z0-9_.]+)', _u)
+                _pills.append('<a class="ap2-sc" href="%s" target="_blank" rel="noopener">%s<span>%s</span></a>' % (_u, _sv, E('@' + _h.group(1)) if _h else E(_lb)))
+            if _pills: _top += '<div class="ap2-soc">%s</div>' % ''.join(_pills[:4])
+        _ly = yrs[-1]; _sets = []
+        for _r in _SCHED.get(_ly, []):
+            if _r.get('Act / event') == name or (slug and _slug(_r.get('Act / event') or '') == slug):
+                _st = (_r.get('Start') or '').strip()
+                try:
+                    _hh2, _mm2 = [int(x_) for x_ in _st.split(':')]; _t = '%d%s %s' % ((_hh2 - 1) % 12 + 1, (':%02d' % _mm2) if _mm2 else '', 'am' if _hh2 < 12 else 'pm')
+                except Exception: _t = ''
+                _sets.append(((_r.get('Festival day') or ''), _st, '<a class="ap2-pc" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s">%s</a>' % (E(_r.get('Festival day') or ''), E(_st), E(_r.get('Stage') or ''), E(' '.join(x_ for x_ in [(_r.get('Festival day') or ''), _t] if x_) + ' \u00b7 ' + (_r.get('Stage') or '')))))
+        _dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
+        _sets = sorted({x_[2]: x_ for x_ in _sets}.values(), key=lambda x_: (_dord.get(x_[0][:3], 9), x_[1]))
+        if _sets: _top += '<div class="ap2-pls"><span class="ap2-plk">At Pickathon %s &middot; tap a set for the schedule</span>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
+        h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
         if yl:
             def _yl_card(m):

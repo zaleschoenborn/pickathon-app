@@ -1049,7 +1049,7 @@
     if (M.song) e1.appendChild(phEl('span', '', M.song));
     r.appendChild(e1);
     d.appendChild(r);
-    dkSoc(function () {
+    if (!(shm && shm.key === 'lu27')) dkSoc(function () {   /* Dec 13: in the lineup player the notes carry the links with their handles */
       if (DK.M !== M) return;
       so.textContent = '';
       ((DK.soc || {})[dkFold(M.a)] || []).slice(0, 3).forEach(function (L) {   /* three at most beside the name: Spotify, Instagram, website first */
@@ -2276,7 +2276,7 @@
     if (!a || !window.__lxKey) return '';
     var k = '';
     try {
-      k = window.__lxKey('act', { n: a, y: y || '' }) || '';
+      k = window.__lxKey('act', { n: a, y: shm && shm.key === 'lu27' ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
     } catch (e) {}
     return k;
   }
