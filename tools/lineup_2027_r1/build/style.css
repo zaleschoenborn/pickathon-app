@@ -2068,3 +2068,8 @@ i.ap2-pe.none{background:#3a3436}
 @media (max-width:600px){.lu27q,.lu27pk{font-size:15.5px}}
 .ss-lu27 .ss-q[hidden],.ss-lu27 .lu27sch[hidden]{display:none!important}
 .lu27q,.lu27pk,.lu27mn button{text-transform:none!important;letter-spacing:0!important}
+.lu27mn{max-height:none}
+.lu27mn button{display:flex;justify-content:space-between;gap:14px}
+.lu27mn button i{font-style:normal;font-weight:600;color:#8f887e}
+.lu27mn.two{display:grid;grid-template-columns:1fr 1fr;min-width:440px}
+@media (max-width:600px){.lu27mn.two{grid-template-columns:1fr;min-width:0;left:0!important;right:0}.lu27mn button{padding:9px 12px}}

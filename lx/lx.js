@@ -811,10 +811,16 @@ function pkPick(box, opt) {
       function open(k, at) {
         close(); var opts = [];
         if (k === 'lu') chips.filter(function (c) { return !c.hidden && !c.classList.contains('sx'); }).forEach(function (c) { opts.push({ t: cName(c), on: c.classList.contains('on'), go: function () { c.click(); } }); });
-        if (k === 'st' && sel) [].forEach.call(sel.options, function (o) { opts.push({ t: o.value ? o.textContent : 'every style', on: sel.value === o.value, go: function () { sel.value = o.value; sel.dispatchEvent(new Event('change')); } }); });
+        if (k === 'st' && sel) {   // Dec 13 (Zale: there are more styles than that): every style at once, most acts first, with the count
+          var mus = cards.filter(function (x) { return x.dataset.lu === 'music'; }), cnt = function (g) { return mus.filter(function (x) { return (x.dataset.g || '').split('|').indexOf(g) >= 0; }).length; };
+          opts.push({ t: 'every style', n: mus.length, on: !sel.value, go: function () { sel.value = ''; sel.dispatchEvent(new Event('change')); } });
+          [].filter.call(sel.options, function (o) { return o.value; }).map(function (o) { return { o: o, n: cnt(o.value) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (x) {
+            opts.push({ t: x.o.textContent, n: x.n, on: sel.value === x.o.value, go: function () { sel.value = x.o.value; sel.dispatchEvent(new Event('change')); } }); });
+        }
         if (k === 'day') [].forEach.call(sgb.querySelectorAll('.pkpl-gsbj'), function (b) { opts.push({ t: dnL(b.dataset.gd), on: b.classList.contains('on'), go: function () { b.click(); } }); });
         menu = document.createElement('div'); menu.className = 'lu27mn'; menu.setAttribute('role', 'listbox');
-        menu.innerHTML = opts.map(function (o, i) { return '<button type="button" role="option" data-i="' + i + '" class="' + (o.on ? 'on' : '') + '" aria-selected="' + o.on + '">' + esc(o.t) + '</button>'; }).join('');
+        menu.innerHTML = opts.map(function (o, i) { return '<button type="button" role="option" data-i="' + i + '" class="' + (o.on ? 'on' : '') + '" aria-selected="' + o.on + '">' + esc(o.t) + (o.n ? '<i>' + o.n + '</i>' : '') + '</button>'; }).join('');
+        menu.classList.toggle('two', opts.length > 8);
         menu.addEventListener('click', function (e) { var b = lxT(e).closest('[data-i]'); if (!b) return; opts[+b.dataset.i].go(); var multi = k === 'lu' && V === 'sch'; paint(); if (multi) open(k, SB.querySelector('[data-pk="lu"]')); else close(); });
         SB.appendChild(menu); var r = at.getBoundingClientRect(), r0 = SB.getBoundingClientRect(); menu.style.left = Math.max(0, r.left - r0.left) + 'px'; menu.style.top = (r.bottom - r0.top + 6) + 'px';
       }
