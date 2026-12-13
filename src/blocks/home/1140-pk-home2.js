@@ -918,6 +918,7 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/pk-lucky-04.jpg', p: '85% 50%', by: 'Todd Stern', y: '' },
       ],
       lushcamp: [
+        { i: 'i/pk-lushcamp-r4.jpg', p: '62% 50%', by: 'Bill Purcell', y: '2022' } /* PHO-0013531, Zale 4 (photo_catalog-239) */,
         { i: 'i/r3-home-lushcamp.jpg', p: '64% 50%', by: '', y: '' },
         { i: 'i/r3b-hood-lushcamp-1.jpg', p: '43% 50%', by: 'Norm Eder', y: '' },
         { i: 'i/pk-lushcamp-04.jpg', p: '50% 50%', by: 'Mark Stein', y: '' },
@@ -970,6 +971,7 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/pk-welcomelot-05.jpg', p: '40% 50%', by: 'Rob Kerr', y: '' },
       ],
       wildcamp: [
+        { i: 'i/pk-wildcamp-r4.jpg', p: '62% 50%', by: 'Mark Stein', y: '2023' } /* PHO-0020580, Zale 4 (photo_catalog-239) */,
         { i: 'i/pk-wildcamp-09.jpg', p: '64% 50%', by: 'Norm Eder', y: '' },
         { i: 'i/r3-hood-wildcamp.jpg', p: '50% 50%', by: '', y: '' },
         { i: 'i/p446.jpg', p: '65% 50%', by: '', y: '2025' },

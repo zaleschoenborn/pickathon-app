@@ -125,6 +125,7 @@ if (!window.pkOrders)
       g = 0; /* design_home-44 (Dec 12): one You across the order, then Guest 1, 2...; kids listed (free, linked to an adult); add-ons say whose order */
     m.forEach(function (x) {
       var kid = /^kid\b/i.test(x.name),
+        teen = /, teen$/i.test(x.name) || /^teen\b/i.test(x.name) /* design_my_pickathon-75: teens keep their kind */,
         person = kid || /, (adult|teen|13 and up)$/i.test(x.name) || /^(patron|teen)\b/i.test(x.name);
       for (var i = 0; i < (x.qty || 1); i++)
         t.push([
@@ -132,7 +133,7 @@ if (!window.pkOrders)
           kid ? '' : person ? (g++ ? 'Guest ' + (g - 1) : 'You') : 'On your order',
           'ready',
           1,
-          kid ? 'kid' : person ? '' : 'add',
+          kid ? 'kid' : teen ? 'teen' : person ? '' : 'add',
         ]);
     });
     return t.length ? { tickets: t, plan: null } : null;

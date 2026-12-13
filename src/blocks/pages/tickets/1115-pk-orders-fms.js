@@ -101,6 +101,7 @@
     address = null,
     card = null,
     amount = 0,
+    wallet = false,
     gotKey,
     keyP = new Promise(function (res) {
       gotKey = res;
@@ -178,11 +179,23 @@
             paymentMethodTypes: ['card'],
             appearance: LOOK,
           });
+          wallet = false;
           address = elements.create('address', { mode: 'billing', allowedCountries: ['US', 'CA'] });
-          card = elements.create('payment', { layout: 'tabs', wallets: { applePay: 'never', googlePay: 'never' } });
+          /* Dec 12 (Zale): Apple Pay and Google Pay on (they show where the device has them and the domain is registered with Stripe); Link off, so the form is card and wallets only, no Bank or Klarna tabs */
+          card = elements.create('payment', { layout: 'tabs', wallets: { applePay: 'auto', googlePay: 'auto', link: 'never' } });
           a.textContent = p.textContent = '';
           address.mount(a);
           card.mount(p);
+          /* Dec 12 (Zale): Apple Pay and Google Pay already hold the billing address, so picking one hides and drops our address form */
+          var aSec = a.closest('section') || a;
+          card.on('change', function (e) {
+            var w = !!(e && e.value && /^(apple_pay|google_pay)$/.test(e.value.type));
+            if (w === wallet) return;
+            wallet = w;
+            aSec.hidden = w;
+            if (w) address.unmount();
+            else address.mount(a);
+          });
         },
         function () {
           a.textContent = p.textContent = 'Stripe didn’t load. Check your connection and reload.';
@@ -195,6 +208,26 @@
       if (!elements) return { incomplete: true };
       return elements.submit().then(function (s) {
         if (s.error) return { incomplete: true };
+        if (wallet)
+          return stripe.createPaymentMethod({ elements: elements }).then(function (pm) {
+            if (pm.error) return { incomplete: true };
+            var bd = pm.paymentMethod.billing_details || {},
+              ad = bd.address || {},
+              nm = String(bd.name || '').trim().split(/\s+/);
+            return {
+              paymentMethodId: pm.paymentMethod.id,
+              first: nm[0] || '',
+              last: nm.slice(1).join(' ') || nm[0] || '',
+              address: {
+                line1: ad.line1 || '',
+                line2: ad.line2 || '',
+                city: ad.city || '',
+                state: ad.state || '',
+                postal_code: ad.postal_code || '',
+                country: ad.country || 'US',
+              },
+            };
+          });
         return address.getValue().then(function (v) {
           var nm = String((v.value || {}).name || '').trim().split(/\s+/),
             ad = (v.value || {}).address || {};

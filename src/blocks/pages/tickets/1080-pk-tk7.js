@@ -1908,102 +1908,88 @@
       bar(U.door === 'trip' ? 'Next: plan' : 'Next: checkout', true)
     );
   }
-  function planSecs(r) {
-    var veh = VEHID.test(r.sleep),
+  /* Dec 12 (Zale's arrival-to-exit plan): five beats tailored to the order, in Copy Review's words
+     (work/copy_review/ticket/ticket_story_words_dec11_draft1.csv, "ready" rows only; HELD and HOLD rows stay out until cleared).
+     Shared with My Pickathon as window.pkWeekend(). */
+  var WK = {
+    pack: {
+      tent: 'Bring a tent, a bag and a water bottle. Skip the cooler: the farm has food. Add layers for hot days and cool nights, and a low chair.',
+      veh: 'Pack everything before you park. Once you’re in, you stay until Monday.',
+      none: 'A water bottle, layers for hot days and cool nights, and a low chair.',
+      light: 'Pack light. Your gear rides the bus with you, and the group ride hauls it for tent campers.',
+    },
+    there: {
+      drive: 'Park at the Welcome Lot, then walk in or ride the free shuttle, which runs until about 2 am. One pass per car.',
+      veh: 'Vehicle campers park at their camp site.',
+      shuttle: 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse.',
+      bike: 'It’s about 11 miles on the Springwater Corridor. A free Bicycle Pass holds your spot in a corral at the front. Group rides leave from Portland.',
+      drop: 'Your driver can drop you at the Farmhouse entrance but can’t park or wait. Never on Hagen Road.',
+    },
+    settle: {
+      tent: 'Pick Lush, Wild or Quiet Camp, first come, first served. Camphost Station trucks carry your gear into the woods.',
+      veh: 'South Camp is steps from the gate. Willow has room to spread out, with a power add-on.',
+      none: 'Find a spot at any stage and set up your low chair.',
+    },
+    weekend: {
+      all: 'Food and drink are on the farm all weekend. The Farm guide and the schedule show you where.',
+      kids: 'Coyote is the kids’ neighborhood. Kids 12 and under get in free.',
+      cur: 'Your Curation seat: ',
+    },
+    home: {
+      drop: 'Your driver can pick you up at the Farmhouse entrance.',
+      lot: 'The free shuttle back to the lot runs until about 2 am.',
+    },
+  };
+  function weekend(r) {
+    r = r || rec();
+    var veh = VEHID.test(r.sleep || ''),
       camp = camps(r) && r.sleep !== 'none',
-      g = r.go,
-      kids = r.teen || r.kid;
-    var gin = veh
-      ? [
-          'Drive in at the vehicle-camper gate. Your pass sends you to the right one.',
-          'Pack everything before you park: once you’re in, you stay until Monday.',
-        ]
-      : g === 'drive'
-        ? [
-            'Park at the Welcome Lot, 19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.',
-            'Ride the free shuttle or walk the trail to the gate.',
-          ]
-        : g === 'shuttle'
-          ? [
-              'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse entrance. There is no parking at the stop.',
-              'A Shuttle Pass for each rider over 12.',
-            ]
-          : g === 'bike'
-            ? [
-                'About 11 miles from Reed College, mostly flat paths with some busier two-lane roads. Guided group rides post with the 2027 schedule.',
-                'Lock up at the bike corral, secure and monitored.',
-              ]
-            : g === 'drop'
-              ? [
-                  'Get dropped at the Farmhouse entrance. Follow the “Pickathon Drop-Off” signs; never get out on Hagen Rd.',
-                ]
-              : ['You haven’t picked a way in yet. Come back to Getting there any time.'];
-    if (g === 'drive' && !veh && !camp) gin.push('A parking pass for each day you come.');
-    var set2 = camp
-      ? veh
-        ? ['Your camp is a short walk or a free shuttle to the gate.']
-        : [
-            {
-              drive:
-                'Drop your gear at the Camphost Station in the Welcome Lot, Wednesday to Saturday; meet it at the nearest of the four Gear Drops on the logging road.',
-              drop: 'Hand your gear to the gear shuttle at the Farmhouse; meet it at the nearest of the four Gear Drops on the logging road.',
-              shuttle: 'Your gear rides on the bus with you.',
-              bike: 'Riders drop gear at their own pile in the South Lot.',
-            }[r.go] ||
-              'Drivers drop gear at the Camphost Station in the Welcome Lot; drop-off riders hand it to the gear shuttle at the Farmhouse.',
-            'Camp hosts help you pick a site.',
-          ]
-      : ['Day tickets: you come and go each day.'];
-    set2.push('Water is free at the stations. Food and drink are on the farm all weekend.');
-    var bring = [
-      'Water bottles, layers for hot days and cool nights, a low chair.',
-      'No fires, pets, generators or outside alcohol.',
-    ];
-    if (camp && !veh) bring.unshift('Your tent, packed light, in containers you can carry from the Gear Drop.');
-    if (veh) bring.unshift('Everything for the weekend, packed before you park.');
-    var home = veh
-      ? ['Pack up and drive out. Everyone is off the farm by noon Monday.']
-      : camp
-        ? [
-            (g === 'bike'
-              ? 'Leave your gear in the bikes’ own pile.'
-              : 'Leave your gear at your Gear Drop in the pile marked TO WELCOME LOT.') +
-              ' Trucks run Sunday 8 am to 7 pm and Monday 8 am to noon.',
-            'Everyone is off the farm by noon Monday.',
-          ]
-        : g === 'drive'
-          ? ['The free parking shuttle runs to the Welcome Lot until about 2 am.']
-          : g === 'shuttle'
-            ? ['The Pickathon Shuttle runs back to Lents Town Center until about 2 am.']
-            : ['Leave any time.'];
-    var fam = kids
-      ? [
-          'Kids 12 and under come free with a ticketed adult. Coyote is the kids’ neighborhood.',
-          'Pick a meeting spot when you arrive, like a water station on the map.',
-        ]
-      : [];
-    if (kids && camp && !veh)
-      fam.push('Quiet Camp, inside Lush, is quiet until 9 am. It’s small, so expect a festival around you.');
-    var S2 = function (h, a) {
-      return (
-        '<div class="t7-sec2"><h3>' +
-        h +
-        '</h3><ul>' +
-        a
-          .map(function (x) {
-            return '<li>' + x + '</li>';
-          })
-          .join('') +
-        '</ul></div>'
-      );
-    };
-    return (
-      S2('Getting in', gin) +
-      S2('Settling in', set2) +
-      (fam.length ? S2('With kids', fam) : '') +
-      S2('What to bring', bring) +
-      S2('Going home', home)
-    );
+      sl = veh ? 'veh' : camp ? 'tent' : 'none',
+      modes = (r.modes || []).length ? r.modes : r.go && r.go !== 'later' ? [r.go] : [],
+      x = r.x || {},
+      out = [];
+    var pack = [WK.pack[sl]];
+    if (!veh && (modes.indexOf('bike') > -1 || modes.indexOf('shuttle') > -1)) pack.push(WK.pack.light);
+    var there = veh ? [WK.there.veh] : modes.map(function (m) {
+      return WK.there[m];
+    }).filter(Boolean);
+    var wk = [WK.weekend.all];
+    if (r.kid) wk.push(WK.weekend.kids);
+    MEALS.forEach(function (m) {
+      if (x[m[0]]) wk.push(WK.weekend.cur + m[1] + ', ' + m[2] + (x[m[0]] > 1 ? ' (' + x[m[0]] + ' seats)' : '') + '.');
+    });
+    var home = [];
+    if (modes.indexOf('drop') > -1) home.push(WK.home.drop);
+    if (!veh && modes.indexOf('drive') > -1) home.push(WK.home.lot);
+    [['Pack', pack], ['Getting there', there], ['Settling in', [WK.settle[sl]]], ['The weekend', wk], ['Going home', home]].forEach(function (b) {
+      var l = b[1].filter(Boolean);
+      if (l.length) out.push({ beat: b[0], lines: l });
+    });
+    return out;
+  }
+  window.pkWeekend = function () {
+    try {
+      return weekend(rec());
+    } catch (e) {
+      return [];
+    }
+  };
+  function planSecs(r) {
+    return weekend(r)
+      .map(function (b) {
+        return (
+          '<div class="t7-sec2"><h3>' +
+          b.beat +
+          '</h3><ul>' +
+          b.lines
+            .map(function (x) {
+              return '<li>' + esc(x) + '</li>';
+            })
+            .join('') +
+          '</ul></div>'
+        );
+      })
+      .join('');
   }
   function payNow() {
     var w = K().when ? K().when() : 'sale';
@@ -2112,7 +2098,9 @@
         ? 'Prices include the 5% fee and can change between sale rounds.'
         : 'All sales final. Send a pass to a friend any time from My Pickathon.') +
       '</p></div>' +
-      (buy ? '' : '<h2 class="t7-h">Your weekend</h2>' + planSecs(r)) +
+      (buy
+        ? '<button type="button" class="t7-link t7-wkl" data-a="wknd" style="display:block;width:100%;margin-top:14px;text-align:left">Your weekend: what to pack, getting there and home <span aria-hidden="true">›</span></button>'
+        : '<h2 class="t7-h">Your weekend</h2>' + planSecs(r)) +
       '</div>' +
       bar('', true, 'none')
     );
@@ -2912,6 +2900,7 @@
   function go(s, noPush) {
     if (s === 'stay' && !camps(rec())) s = 'go';
     if (STEPS.indexOf(s) < 0) return;
+    U.hdrShow = false;
     if (s !== U.step) U.pay = '';
     U.step = s;
     /* Dec 11 (Zale): the step row lets you jump back AND forward to any step you've already reached */
@@ -3220,9 +3209,58 @@
     return '<p class="t7-help">' + esc(t) + '</p>';
   }
   /* the photo band on a phone is sized by the screen, never by what's picked, so switching tiles never moves the page */
+  /* Dec 12 (Zale): in the installed app the ticket steps tuck the header away (the app's tabs stay, so you can always leave);
+     pull down on the step to bring it back; the next step tucks it again. A phone browser has no tabs, so its header stays. */
+  var tuckY = null;
+  window.addEventListener('hashchange', function () {
+    if (!/^#\/tickets/.test(location.hash)) document.documentElement.classList.remove('tk7-step-tuck');
+  });
+  function stepTuck(R) {
+    var H = document.documentElement,
+      app = H.classList.contains('pk-navb') && !H.classList.contains('pk-brw') && window.innerWidth < 768,
+      want = !!(app && R && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer') && !U.hdrShow);
+    if (want && !H.classList.contains('tk7-step-tuck')) {
+      var hd = document.querySelector('#root header');
+      if (hd && hd.offsetHeight) H.style.setProperty('--pk-hdrh', hd.offsetHeight + 'px');
+    }
+    if (want !== H.classList.contains('tk7-step-tuck')) {
+      H.classList.toggle('tk7-step-tuck', want);
+      setTimeout(stepFit, 280); /* the header slides; measure again when it has */
+    }
+    if (R && !R.__tuckT) {
+      R.__tuckT = 1;
+      R.addEventListener(
+        'touchstart',
+        function (e) {
+          tuckY = e.touches && e.touches[0] ? e.touches[0].clientY : null;
+        },
+        { passive: true }
+      );
+      var pull = function (e, list) {
+        if (tuckY == null || !list || !list[0]) return;
+        var dy = list[0].clientY - tuckY;
+          if (dy > 40 && document.documentElement.classList.contains('tk7-step-tuck')) {
+            U.hdrShow = true;
+            tuckY = null;
+            stepTuck(R);
+          } else if (dy < -40 && U.hdrShow) {
+            U.hdrShow = false;
+            tuckY = null;
+            stepTuck(R);
+          }
+      };
+      /* browsers may send few touchmoves once a drag starts, so the lift counts too */
+      R.addEventListener('touchmove', function (e) { pull(e, e.touches); }, { passive: true });
+      R.addEventListener('touchend', function (e) { pull(e, e.changedTouches); }, { passive: true });
+    }
+  }
   function stepFit() {
     var R = document.getElementById('tk7');
-    if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) return;
+    if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) {
+      document.documentElement.classList.remove('tk7-step-tuck');
+      return;
+    }
+    stepTuck(R);
     /* Dec 12 (Zale): tablet and desktop follow the phone's pattern too: the step fits its screen, the photo gives way */
     var big = window.innerWidth >= 768;
     var scs = [document.getElementById('pk-scroll-phone'), document.getElementById('pk-scroll-desk')].filter(function (e) {
@@ -3772,6 +3810,19 @@
     if (a === 'rm') {
       removeLine(id);
       if (U.cart) cartSheet();
+      return;
+    }
+    if (a === 'wknd') {
+      SH.wknd = {
+        eb: 'Your weekend',
+        t: 'Made for your order',
+        img: IMG.plan,
+        lead: 'What to pack, how you get in, settling in and getting home. It’s saved in My Pickathon after you buy.',
+        secs: weekend(rec()).map(function (b) {
+          return [b.beat, b.beat, b.lines.map(esc)];
+        }),
+      };
+      panel('wknd');
       return;
     }
     if (a === 'panel') {

@@ -133,10 +133,12 @@ html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
 }
 
 /* Dec 11 (Zale): installed app only, Home's ticket section: the header tucks away on scroll down and slides back on pull-up
-   (html.pk-hdr-tuck, set by the tickets script; never in a phone browser, never in the ticket steps). */
+   (html.pk-hdr-tuck, set by the tickets script; never in a phone browser; ticket steps use html.tk7-step-tuck, below). */
 html.pk-hdr-tuck #root header { margin-top: calc(-1 * var(--pk-hdrh,79px)); }
 #root header { transition: margin-top var(--ds-ease,180ms ease-out); }
 @media (prefers-reduced-motion: reduce) { #root header { transition: none; } }
+/* Dec 12 (Zale): installed app, ticket steps: the header tucks away (the app tabs and checkout bar stay). html.tk7-step-tuck is set by 1080 in the app on phones only; a pull-down brings the header back; the next step tucks it again. Phone browser: never (no tabs there). Reuses the #root header transition above. */
+html.tk7-step-tuck #root header { margin-top: calc(-1 * var(--pk-hdrh,79px)); }
 @media (max-width:767px) {
   /* "Continue: checkout →" and the like stay on one line */
   #tk7#tk7.t7-hm .t7-hbar .t7-ord { flex: 0 1 42%; }
