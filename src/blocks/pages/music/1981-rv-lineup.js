@@ -398,9 +398,10 @@
         'act',
         'acts',
       ])[ks.length === 1 ? 0 : 1],
+    // Dec 13 drawer standard (design_studio-201): charcoal #352F31, 1px line, 24px corners, handle, no green; 768+ a centered 560px panel
     sheet: phone
-      ? 'position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; display: flex; flex-direction: column; background: #12160F; color: #F2EDE3; border-radius: 20px 20px 0 0; border-top: 1px solid #4A5544; box-shadow: 0 -10px 30px rgba(0,0,0,0.5)'
-      : 'position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%); display: flex; flex-direction: column; background: #12160F; color: #F2EDE3; border-left: 1px solid #4A5544; box-shadow: -10px 0 30px rgba(0,0,0,0.5)',
+      ? 'position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; box-sizing: border-box; padding-top: 22px; background: #352F31 linear-gradient(#8A8082, #8A8082) center 12px / 56px 5px no-repeat; color: #F2EDE3; border-radius: 24px 24px 0 0; border: 1px solid #5A5254; border-bottom: 0; box-shadow: 0 -14px 36px rgba(0,0,0,0.65)'
+      : 'position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); max-height: 86%; display: flex; flex-direction: column; background: #352F31; color: #F2EDE3; border: 1px solid #5A5254; border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); overflow: hidden',
     canSort: !noSched,
     sortN: SN[SORT],
     sortO: !!st.lsO && !noSched,

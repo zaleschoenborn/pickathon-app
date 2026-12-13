@@ -27,29 +27,35 @@
   bottom: 0;
   transform: translateX(-50%);
   width: min(560px,100%);
-  max-height: 84vh;
+  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: none;
   box-sizing: border-box;
-  padding: 20px 16px calc(16px + env(safe-area-inset-bottom,0px));
-  border-radius: 16px 16px 0 0;
-  background: #1A2017;
-  border: 1px solid #2A3125;
+  padding: 28px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  border-radius: 24px 24px 0 0;
+  background: var(--ds-bg-raised, #352F31) linear-gradient(var(--ds-line-strong, #8A8082), var(--ds-line-strong, #8A8082)) center 12px / 56px 5px no-repeat; /* Dec 13 drawer standard (design_studio-201): charcoal, handle, no color band */
+  border: 1px solid var(--ds-line, #5A5254);
   border-bottom: 0;
-  box-shadow: 0 -16px 40px rgba(0,0,0,.45);
+  box-shadow: 0 -14px 36px rgba(0,0,0,.65);
 }
 
 .pk-ypd::-webkit-scrollbar {
   display: none;
 }
 
-@media (min-width:1200px) {
+@media (min-width:768px) {
   .pk-ypd {
     bottom: auto;
     top: 50%;
     transform: translate(-50%,-50%);
-    border-radius: 16px;
-    border-bottom: 1px solid #2A3125;
-    padding: 22px;
+    width: min(560px,92vw);
+    max-height: 86vh;
+    border-radius: 24px;
+    border-bottom: 1px solid var(--ds-line, #5A5254);
+    background: var(--ds-bg-raised, #352F31);
+    box-shadow: 0 24px 60px rgba(0,0,0,.65);
+    padding: 24px;
   }
 }

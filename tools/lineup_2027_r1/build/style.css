@@ -2073,3 +2073,8 @@ i.ap2-pe.none{background:#3a3436}
 .lu27mn button i{font-style:normal;font-weight:600;color:#8f887e}
 .lu27mn.two{display:grid;grid-template-columns:1fr 1fr;min-width:440px}
 @media (max-width:600px){.lu27mn.two{grid-template-columns:1fr;min-width:0;left:0!important;right:0}.lu27mn button{padding:9px 12px}}
+
+/* Dec 13 drawer standard (design_studio-201): the artist pop-up uses the one sitewide drawer look */
+.lu27pb{max-height:90vh;max-height:90dvh;background:#352F31 linear-gradient(#8A8082,#8A8082) center 12px/56px 5px no-repeat;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;padding:30px 20px calc(28px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 36px rgba(0,0,0,.65);scrollbar-width:none}
+.lu27pp{background:rgba(18,14,16,.62)}
+@media(min-width:768px){.lu27pb{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:86vh;border-bottom:1px solid #5A5254;border-radius:24px;background:#352F31;padding:26px 28px 32px;box-shadow:0 24px 60px rgba(0,0,0,.65)}}
