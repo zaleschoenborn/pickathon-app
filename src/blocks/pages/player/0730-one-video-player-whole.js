@@ -3036,6 +3036,14 @@
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
     show(list, label || '', nm, yr, ctx, i0);
+    /* Dec 13 (Zale, lineup player): tapping an act brings its liner notes straight up; auto-advance never does */
+    if (ctx && ctx.openLiner)
+      setTimeout(function () {
+        try {
+          if (dkOn()) dkOpen(true);
+          else if (phOn()) phLiner(true);
+        } catch (x) {}
+      }, 900);
   };
   window.__pkVideo = show;
   /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */
