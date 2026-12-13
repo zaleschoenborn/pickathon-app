@@ -886,6 +886,14 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # ---------- Summers row (Zale Dec 9): Artwork's "Summer of" covers, newest first, each opening its year page; the line under a cover
     # is the year page's lead act until Copy Review writes year hooks
     YRS = []
+    # Dec 12 (Zale picked "Copy Review's words"): Summers hooks, newest watch_year_hooks_decDD_draftN.csv wins; only rows with show Summers
+    YHK = {}
+    try:
+        _yh = sorted((f for f in os.listdir(IN) if re.fullmatch(r'watch_year_hooks_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in re.findall(r'\d+', f)])
+        if _yh:
+            for r in csv.DictReader(open(IN + _yh[-1], encoding='utf-8-sig')):
+                if r['show'].strip() == 'Summers' and r['season'].strip() and r['hook'].strip() and r.get('lint', 'ok').strip() in ('', 'ok'): YHK[r['season'].strip()] = r['hook'].strip()
+    except Exception as _e: print('year hooks', _e)
     for y_ in range(2026, 1998, -1):
         f_ = 'tools/lineup_2027_r1/img/summers/y%02d-summer-cover-600.webp' % (y_ % 100)
         if not os.path.exists(PREPO + f_): continue
@@ -894,6 +902,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             m_ = re.search(r'<h1[^>]*>(.*?)</h1>', open(PREPO + 'lx/y%d.html' % y_, encoding='utf-8').read(), re.S)
             if m_: lead = html.unescape(re.sub(r'<[^>]+>', '', m_.group(1))).strip()
         except Exception: pass
+        if YHK.get(str(y_)): lead = YHK[str(y_)]   # Copy Review's Summers hook wins over the year page's lead act (copy_review-21)
         YRS.append([str(y_), f_, lead])
     styles = [t for t in (ARC['groups'][0]['tags'] if ARC.get('groups') else []) if any(t in a[8] for a in ART)]
 

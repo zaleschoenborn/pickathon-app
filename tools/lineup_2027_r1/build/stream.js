@@ -50,7 +50,7 @@ function seaCtx() {
   var y = chan ? CHC.y : CUR.y, sea = chan ? (c.hk || {})[y] : (c.sea || {})[y];
   var nEp = 0; if (!chan) years(CUR.sh).forEach(function (yy) { nEp += showEps(CUR.sh, yy).length; }); else chanYears(CHC.id).forEach(function (yy) { nEp += chanEps(CHC.id, yy).length; });
   var yy = String(y || '').slice(-2), cov = (D.yrs || []).some(function (r) { return r[0] === String(y); }) ? 'tools/lineup_2027_r1/img/summers/y' + yy + '-summer-cover-600.webp' : '';
-  return { key: 'ser:' + c.t + '|' + y, link: seaLink, cover: cov, chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
+  return { key: 'ser:' + c.t + '|' + y, cr: chan ? '' : credit(CUR.sh, y), link: seaLink, cover: cov, chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
 }
 /* Dec 9 (Zale: blank "Next" tiles under the player): every song carries its band, song, year and Watch picture, so Up Next never depends on the site's video list knowing the clip */
 /* Dec 9 (Zale): one episode format everywhere: class above the band, the band, the song, then the series it came from with the series logo (neighborhood icons for now; Artwork is gathering the series logos) */
@@ -93,11 +93,17 @@ function pic(im, po, lazy, cls) {
   return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2).split('/')[0]) + '/mq2.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
 }
 /* the episode picture: photo, else a designed tile with the show's name */
+/* Dec 9 (Zale, copy_review-24): content partners get a credit on the card, where the class word used to sit; words are Copy Review's */
+function credit(sh, y) { var t = SH[sh] ? SH[sh].t : '', n = +y;
+  if (t === 'KEXP at Pickathon') return 'With KEXP';
+  if ((t === 'Pumphouse Sessions' && n >= 2010 && n <= 2015) || (t === 'Edge Sessions' && n === 2015)) return 'With Live and Breathing';
+  if (t === 'On The Farm Sessions' && n >= 2011 && n <= 2013) return 'With Natural Beardy';
+  return ''; }
 function thumb(e, lab) {
   var im = e[5];   /* lab (show and channel pages, round 11): the act's name lower left, the year upper right, in the display face like the Archive cards */
   /* Dec 9 later (Zale): Discovery, Legend and Deep cut name only the three collections (row titles, their pages, the player header); never on a tile, the hero or a season. Dec 9 (Zale): every episode tile carries its words on the picture, the same way everywhere: class, band, song, then the series with its logo; no year (the viewer picked it) */
   var ser = e[9] && e[9] !== '_' ? e[9] : SH[e[7]].t;
-  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? '<span class="sx-ov">' + '<span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? '<span class="sx-ov">' + (credit(e[7], e[3]) ? '<span class="sx-ok sx-ocr">' + credit(e[7], e[3]) + '</span>' : '') + '<span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
 }
 /* a style filter (Styles sheet): channels and the style row use it */
 var STY = '';
@@ -282,8 +288,8 @@ function drawSeason() {
   var sea = (s.sea || {})[y], dix = nm ? [] : ix.filter(function (i) { return E[i][4] === 'D'; });
   /* round 11 (E): Copy Review's season hook (one sentence, 120 characters or fewer) under the chips, Read more opens the rest in a panel;
      else the season line; else nothing. (B: the Discoveries pill is gone.) */
-  var hook = hookHtml(sea);
-  box.innerHTML = hook + '<ol class="sx-eps">' + ix.map(function (i, p) {
+  var hook = hookHtml(sea), cr = credit(sh, y);
+  box.innerHTML = (cr ? '<p class="sx-ok sx-scr">' + cr + '</p>' : '') + hook + '<ol class="sx-eps">' + ix.map(function (i, p) {
     var e = E[i];
     var pv = (D.pe || {})[i] && TILEPV;
     return '<li' + (pv ? ' class="sx-erw sx-tile sx-pvbox" data-pv="' + D.pe[i] + '"' : ' class="sx-erw"') + '><button type="button" class="sx-er" data-li="' + lid + '" data-p="' + p + '" aria-label="Play ' + esc(cap(e)) + '">' + (pv ? thumb(e, 1).replace('class="sx-ph', 'class="sx-ph sx-media').replace(RING + '</span>', RING + '<span class="sx-pg"><i></i></span></span>') : thumb(e, 1)) + '<span class="sx-er-t">' + '<span class="sx-er-a">' + esc(band(e)) + '</span>'

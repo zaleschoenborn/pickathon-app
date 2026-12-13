@@ -340,3 +340,7 @@
 
 .sx-et .sx-ring,.sx-ac .sx-ring{top:32%!important}
 .sx-et .sx-ring{width:44px!important;height:44px!important;margin:-22px 0 0 -22px!important}
+
+/* Dec 12: partner credit (copy_review-24): gold small caps above the band on episode tiles, and above the season's words */
+#arc .sx-ocr{display:block;font-size:14px;letter-spacing:.08em}
+#arc .sx-scr{margin:0 0 6px;font-size:14px}

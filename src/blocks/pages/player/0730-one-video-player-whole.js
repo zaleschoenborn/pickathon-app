@@ -1574,7 +1574,7 @@
     upLab = document.createElement('div');
     upLab.className = 'pk-vo-upl';
     upLab.textContent = shm
-      ? (shm.artist ? 'Pickathon ' : 'Season ') + (shm.y || '') + ' · ' + Q.length + (shm.artist ? (Q.length === 1 ? ' video' : ' videos') : Q.length === 1 ? ' episode' : ' episodes')
+      ? (shm.artist ? 'Pickathon ' : 'Season ') + (shm.y || '') + ' · ' + Q.length + (shm.artist ? (Q.length === 1 ? ' video' : ' videos') : Q.length === 1 ? ' episode' : ' episodes') + (shm.cr ? ' · ' + shm.cr : '')
       : 'Up next';
     upEl = document.createElement('div');
     upEl.className = 'pk-vo-up' + (shm ? ' pk-vo-eps' : '');
@@ -1759,6 +1759,7 @@
       '.pk-vo-sg .pk-vo-sc .si{width:30px;height:30px;margin-bottom:6px;object-fit:contain}',
       P + ' .pk-vo-eh{margin:0 0 14px}',
       P + ' .pk-vo-eh span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+      P + ' .pk-vo-eh span.cr{margin-top:6px;color:#D8D2C6}',
       P + ' .pk-vo-eh p{margin:6px 0 0;font:500 16px/1.4 system-ui,sans-serif;color:#D8D2C6}',
       '.pk-vo-ak{margin:24px 0 12px;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       /* the liner-notes shelf */
@@ -2057,6 +2058,7 @@
     if (uw && !uw.querySelector('.pk-vo-eh')) {
       var eh = phEl('div', 'pk-vo-eh');
       eh.appendChild(phEl('span', '', (art ? 'Pickathon ' : 'Season ') + y + ' \u00b7 ' + n + (art ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
+      if (shm.cr) eh.appendChild(phEl('span', 'cr', shm.cr));   /* Dec 12: partner credit (copy_review-24), Watch passes it in the season context */
       if (shm.h) eh.appendChild(phEl('p', '', shm.h));
       uw.insertBefore(eh, uw.firstChild);
     }
