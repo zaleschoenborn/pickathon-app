@@ -536,17 +536,18 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     for e in eps:
         if not e[5] or e[5] not in BADST or e[9] in NONMUSIC: continue
         old = e[5]; nim = npo = None; how = 'designed tile'
-        v0 = visit.get((e[8], e[3])) if e[8] else None
+        ses_ = e[9] in SESS   # Dec 12 (Zale 22:47): a session tile is a photo from that session or a frame of a session video, never a stage photo
+        v0 = visit.get((e[8], e[3])) if e[8] and not ses_ else None
         if v0 and v0[1] and e[11] not in WRONGP: nim, npo, how = v0[1].split('/')[-1], v0[2], 'photo of them that summer'
         if not nim:
             for e2 in eps:
-                if e2 is not e and e2[8] and e2[8] == e[8] and e2[3] == e[3] and e2[5] and e2[5] not in BADST and e2[9] not in NONMUSIC:
-                    nim, npo, how = e2[5], e2[6], 'frame of another of their videos that summer'; break
-        if not nim:
+                if e2 is not e and e2[8] and e2[8] == e[8] and e2[3] == e[3] and e2[5] and e2[5] not in BADST and e2[9] not in NONMUSIC and (not ses_ or e2[9] == e[9]):
+                    nim, npo, how = e2[5], e2[6], 'frame of another of their videos that summer' + (' (same session)' if ses_ else ''); break
+        if not nim and not ses_:
             r0 = IDX.get(e[11]) or {}
             for fim, fpo, flev in FSTH.get((r0.get('art_id') or fold(e[1]), e[3]), []):
                 nim, npo, how = fim, fpo, 'frame of their full set that summer (picture only)'; break
-        if not nim:
+        if not nim and not ses_:
             pc_ = PCAY.get((fold(e[1]), e[3]))
             if pc_ and imgfn:
                 try: nim, npo, how = imgfn(pc_[0], 640), '50% 30%', 'their portrait that summer'
@@ -554,6 +555,16 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         e[5], e[6] = (nim or ''), (npo or '')
         PICB[e[11]] = 'b' if how.startswith(('photo', 'their portrait')) else ('c' if nim else 'd')
         BADFIX.append([e[11], e[9], e[3], e[1], e[2], old, BADST[old], how, nim or ''])
+    # Dec 12 (Zale 22:47): session episodes whose picture was a bad still or a photo from another place take a frame of the session video,
+    # picked by eye (stream/watch_session_frames_dec12.csv: vid, image, crop_tall, why); 'designed' leaves the designed tile until Video Catalog
+    # supplies a good frame. These win over set photos too (Edge 2022: the set photos were Pumphouse portraits, catalog PLY-00276).
+    SFR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_session_frames_dec12.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_session_frames_dec12.csv') else {}
+    for e in eps:
+        fr_ = SFR.get(e[11])
+        if not fr_ or e[9] not in SESS: continue
+        old = e[5]; e[5], e[6] = ('' if fr_['image'] == 'designed' else fr_['image']), ('' if fr_['image'] == 'designed' else fr_['crop_tall'])
+        PICB[e[11]] = 'c' if e[5] else 'd'
+        BADFIX.append([e[11], e[9], e[3], e[1], e[2], old, fr_['why'], 'session frame by eye' if e[5] else 'designed tile (frame asked of Video Catalog)', e[5]])
     st['bad frames replaced'] = len(BADFIX)
     try:
         os.makedirs('/tmp/sbw', exist_ok=True)
