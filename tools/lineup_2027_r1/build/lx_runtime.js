@@ -182,6 +182,9 @@
     if (root._lxw) return; root._lxw = 1;   // the root lives as long as its host: wire it once, not on every redraw
     root.addEventListener('click', function (e) {
       var t = e.target;
+      /* Dec 12 (Zale): the year is a series; "Read the summer" opens the year's story in a panel (phone: the charcoal pull-up) */
+      var rd = t.closest('.ss-rd'); if (rd) { e.preventDefault(); var dg = rd.closest('.ss-sum').querySelector('dialog'); try { dg.showModal(); } catch (x) { dg.setAttribute('open', ''); } return; }
+      if (t.closest('.ss-x') || (t.tagName === 'DIALOG' && t.classList.contains('ss-dlg'))) { e.preventDefault(); var dd = t.closest('dialog'); try { dd.close(); } catch (x) { dd.removeAttribute('open'); } return; }
       var a = t.closest('[data-nml], [data-art]'); if (a) { e.preventDefault(); if (a.hasAttribute('data-nml')) nmPage(a, a.getAttribute('data-ay') || ''); else openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var yj = t.closest('[data-ayj]'); if (yj) { e.preventDefault(); try { var mm = yj.closest('main') || document; var tg = mm.querySelector('[data-sy="' + yj.getAttribute('data-ayj') + '"]'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} return; }

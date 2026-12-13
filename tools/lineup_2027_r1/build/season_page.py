@@ -31,6 +31,13 @@ try:
         for _r in csv.DictReader(open(_sd + _fs[-1], encoding='utf-8-sig')):
             if (_r.get('read_more') or '').strip(): _YRM[_r['year'].strip()] = ((_r.get('one_liner') or '').strip(), _r['read_more'].strip())
 except Exception as _e: print('year read mores', _e)
+_YHK = {}
+try:
+    _fs = sorted((f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'watch_year_hooks_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
+    if _fs:
+        for _r in csv.DictReader(open(ROOT + 'stream/' + _fs[-1], encoding='utf-8-sig')):
+            if _r['show'].strip() == 'Summers' and (_r.get('hook') or '').strip(): _YHK[_r['season'].strip()] = _r['hook'].strip()
+except Exception as _e: print('year hooks', _e)
 _SS_RING = '<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg>'
 def season_page(y):
     P = d['yearBrand'][y]; yp = d['yearPhotos'].get(y, {})
@@ -101,8 +108,17 @@ def season_page(y):
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
           badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, '', max(0, more))
-    if y in _YRM:
-        h += '<section class="ss-sum" aria-label="The summer of %s"><p class="ss-sum-l">%s</p><p>%s</p></section>' % (y, E(_YRM[y][0]), E(_YRM[y][1]))
+    # Dec 12 17:40 (Zale picked "season card band"): the year reads like a Watch season: Summer cover, gold label, the one-line hook,
+    # "Read the summer" opens the paragraph in a panel; edge to edge on desktop; nothing pushes the lineup down.
+    _hk = (_YRM.get(y) or ('', ''))[0] or _YHK.get(y, ''); _rm = (_YRM.get(y) or ('', ''))[1]
+    _cv = 'tools/lineup_2027_r1/img/summers/y%02d-summer-cover-600.webp' % (int(y) % 100)
+    if _hk:
+        h += ('<section class="ss-sum" aria-label="The summer of %s" style="--s1:%s;--s2:%s;--s3:%s"><div class="ss-sc">%s<div class="ss-sx"><small>THE SUMMER OF %s</small>'
+              '<p class="ss-hk">%s</p>%s</div></div>%s</section>') % (
+              y, st[0], st[1], st[2], ('<img class="ss-cv" src="%s" alt="">' % _cv) if os.path.exists(ROOT + '../../../' + _cv) else '', y, E(_hk),
+              '<button type="button" class="ss-rd">Read the summer</button>' if _rm else '',
+              ('<dialog class="ss-dlg" aria-label="The summer of %s"><i class="ss-dst"></i><button type="button" class="ss-x" aria-label="Close">&times;</button>'
+               '<small>THE SUMMER OF %s</small><h3>%s</h3><p>%s</p></dialog>') % (y, y, E(_hk), E(_rm)) if _rm else '')
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
