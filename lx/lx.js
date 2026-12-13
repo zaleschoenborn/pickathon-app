@@ -21,7 +21,7 @@
     var later = function () { setTimeout(function () { (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 2000); })(start); }, 1500); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
-  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's1' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
+  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's27' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* which screen the current route shows, or '' to leave the route to the older page */
   var STAND = false;
@@ -33,7 +33,7 @@
     /* Zale Dec 8 (full schedule mode): until 2027 names arrive, the Lineup page shows the stand-in year's lineup (window.__pkMode.standin, set at build time) labeled 2027 */
     var MD = window.__pkMode || {}; STAND = !!(MD.standin && R === 'lineup' && !(st && st.luArch));
     if (STAND) return 's27';   /* Dec 11 (Zale 19:17): the 2027 Lineup prototype in the season format, on the stand-in year's data */
-    if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
+    if (R === 'lineup') return st && st.luArch ? 'arc' : 's27';   /* Zale Dec 13: one Lineup page, the season-format one, for the stand-in now and real 2027 names later; the old s1 page is archived. Archive stays its own screen (Zale Nov 29) */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
     return '';
@@ -930,12 +930,7 @@ function pkPick(box, opt) {
   /* r111 (Site Build, Nov 24): the 2027 page's own inline script (Wait, they played here? cards, music filter, year grid, Send/tickets scroll) never ran inside the shadow root, so the archive after the poster was empty. Run it here with the root as its document. */
   function runInline(root, html) {
     if (html.indexOf('data-lxrun') >= 0) { var mm = html.match(/<script type="text\/plain" data-lxrun>([\s\S]*?)<\/script>/); if (mm) try { new Function('root', 'docOn', 'go', mm[1])(root, docOn, go); } catch (e) { if (window.console) console.error('lx arc', e); } return; }   /* the Archive's own script, written for the shadow root */
-    if (html.indexOf('p27-grid') < 0) return;
-    var m = html.match(/<script>([\s\S]*?)<\/script>/); if (!m) return;
-    var code = m[1].replace(/document\.getElementById\(/g, 'root.getElementById(').replace(/document\.querySelector\(/g, 'root.querySelector(')
-      .replace('function sbt(){', 'function sbt(){if(!HD||!sbx)return;').replace("addEventListener('scroll',", "docOn('scroll',").replace('document.body.appendChild(t)', 'root.appendChild(t)').replace(/\{passive:true\}\)/g, '{passive:true,capture:true})')
-      .replace("document.querySelector('#s1 .p7-dn').addEventListener", "(root.querySelector('#s1 .p7-dn')||document.createElement('i')).addEventListener");
-    try { new Function('root', 'docOn', code)(root, docOn); } catch (e) { if (window.console) console.error('lx s1', e); }
+    /* Dec 13: the old 2027 page's inline runner (p27-grid) went with the archived s1 page */
   }
   /* the stand-in year's own number is shown as 2027 (visible text only; artist names, data and links stay as they are) */
   function standIn(root, y) {

@@ -951,30 +951,8 @@ barh = ''.join('<div class="br b%d">%s</div>' % (lv, ''.join('<i style="width:%d
 s1 = header('Lineup', 'Aug 5–8, 2027', back=False, chip='2027')
 # r60 (Zale, Nov 22 20:18): 2027 gets the same paper frame on desktop, with no logo yet: plum frame, the year's horizon on top, a gold printed border on the poster card
 P27 = {'paper': '#F2EDE3', 'ink': '#3B2935', 'light': '#E3B5CF', 'warm': '#F2CF62', 'stripe': ['#F2CF62', '#86526B', '#E3B5CF'], 'band': '#86526B'}
-# r80 (Zale, Nov 23 18:24, LOCKED): the 2027 preview page, until the lineup is out. Poster first (no photo hero): text left, the "?" seal
-# lockup and five rows of hidden names right; then "Wait, they played here?": Music Highlights as square cards, endless scroll,
-# magnitude order feathered and reshuffled each visit, a sticky bar (kind of music, Full archive, N of M bands) and one ticket card
-# after the first 24. Once the 2027 lineup is out, 2027 uses the same year template as 1999-2026 and this page retires.
-# Parts: s1_2027.html / .css / .js (cut from the locked mock m16). Card data comes live from ARCH_ALL below.
-_P27A = []
-for _r, (k, n, y, g, p, pos) in enumerate(ARCH_ALL):
-    if _canon(n) in _NONEADD: continue   # Dec 2: acts with no class stay in the Archive's Deep cuts shelf only, never on the 2027 proof wall
-    _ga = [t for t in (gall_n(n, g) or '').split('|') if t]
-    _gp = gp_n(n, g)
-    if _gp in _ga: _ga.remove(_gp); _ga.insert(0, _gp)
-    _cv = archive_clip(n, y); _q = act_queue(n, y)
-    _P27A.append({'r': _r, 'g': _ga or [''], 'img': img(p, 520) if p else '', 'pos': pos or '50% 40%', 'kc': 'k-' + k, 'k': KLAB[k], 'y': str(y), 'n': n,
-                  'a': _aslug(n), 'c': _cv or '', 'q': _q if _q.count(';;') else '',
-                  'l': _ALINES.get('%s|%s|%s' % (k, ''.join(c for c in _ud.normalize('NFD', n.lower()) if c.isalnum() and ord(c) < 128), y), '')})
 year_wall('')  # fills _YW
-# r81 (Zale, Nov 23 18:55): one 'Every lineup has its own page' card in the wall after 48 bands; the year on each card opens that year
-_YRS27 = _YW.split('</button>', 1)[1]  # every year but 2027
-_SHEET = ('<div class="sheet" id="p27-sheet" hidden><div class="sheet-in"><p>What kind of music do you love?</p><button class="on" data-g="">Every kind</button>%s</div></div>'
-          % ''.join('<button data-g="%s">%s</button>' % (E(t), E(t)) for t in TAGS15))
-s1 += (open(ROOT + 's1_2027.html').read().replace('@PICK', pick_html([{'id': 'music', 'label': 'Music', 'kinds': TAGS15, 'all': 'Every kind'}])).replace('@SEAL', img('ext/y27-seal.png', 950, fmt='PNG')).replace('<i id="p27-tot">459</i>', '<i id="p27-tot">%d</i>' % len(_P27A))
-       + '<style>%s</style>' % (open(ROOT + 's1_2027.css').read() + open(ROOT + 'pick.css').read()).replace('url(y27/rays2400.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG')).replace('url(y27/rays.png)', 'url(%s)' % img('ext/y27-rays2400.png', 2400, fmt='PNG'))
-       + '<script>%s</script>' % (open(ROOT + 'pick.js').read() + open(ROOT + 's1_2027.js').read()).replace('__YRS__', _YRS27.replace('`', '')).replace('__ALL__', json.dumps(_P27A, ensure_ascii=False).replace('</', '<\\/')))
-print('2027 preview wall: %d cards, %d with a song, %d with a blurb' % (len(_P27A), sum(1 for x in _P27A if x['c']), sum(1 for x in _P27A if x['l'])))
+# Dec 13 (Zale): the old 2027 preview page (s1_2027.html/.css/.js) is archived (_catalogs/archive/design_lineup_watch/old_lineup_s1_dec13/); the Lineup route shows s27 (season_page.py).
 
 P24 = d['yearBrand']['2024']
 # ---------- SCREEN 3: Geese ----------
