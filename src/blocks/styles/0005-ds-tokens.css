@@ -80,6 +80,7 @@
   --ds-r-box: 6px;
   /* cards, rows, message boxes */
   --ds-r-sheet: 12px;
+  --ds-r-drawer: 24px; /* the one drawer corner, top on phone, all round at 768+ */
   --ds-r-pill: 999px;
   /* round: actions only */
   --ds-target: 44px;
