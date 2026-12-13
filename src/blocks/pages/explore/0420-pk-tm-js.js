@@ -163,6 +163,53 @@
       }
     }
   }
+  /* Dec 13 (Zale: "we lose the header and the footer"): a year page or an artist page is a full page, like the Watch show on a phone:
+     no site header, no footer, no sale bar; one round back arrow on the page's top left goes back where you came from (Lineup if the
+     page was opened directly). Back and forth through year and artist pages works with that arrow and the system back. */
+  var fpBtn = null;
+  function fullPage(on) {
+    var H = document.documentElement;
+    if (H.classList.contains('pk-fullpg') !== !!on) H.classList.toggle('pk-fullpg', !!on);
+    if (!document.getElementById('pk-fullpg-css')) {
+      var st = document.createElement('style');
+      st.id = 'pk-fullpg-css';
+      st.textContent =
+        'html.pk-fullpg body #root .pkp>header,html.pk-fullpg body footer,html.pk-fullpg body .pl-foot,html.pk-fullpg body #pk-appban,html.pk-fullpg body nav[aria-label="App"]{display:none!important}' +
+        '.pk-fpbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:none;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+        '.pk-fpbk svg{width:22px;height:22px}.pk-fpbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}html.pk-fullpg .pk-fpbk{display:grid}' +
+        '@media (min-width:900px){.pk-fpbk{top:18px;left:18px;width:48px;height:48px}}';
+      document.head.appendChild(st);
+    }
+    if (on) {
+      /* the page's own opening starts at its very top now: on phone and tablet the name stack moves down to clear the back arrow */
+      try {
+        var lr = document.getElementById('lx-host');
+        lr = lr && lr.shadowRoot;
+        if (lr && !lr.getElementById('pk-fullpg-lx')) {
+          var ls = document.createElement('style');
+          ls.id = 'pk-fullpg-lx';
+          ls.textContent = '@media (max-width:899px){.ss-op .ss-r{top:72px!important}.ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}}';
+          lr.appendChild(ls);
+        }
+      } catch (e) {}
+    }
+    if (on && !fpBtn) {
+      fpBtn = document.createElement('button');
+      fpBtn.type = 'button';
+      fpBtn.className = 'pk-fpbk';
+      fpBtn.setAttribute('aria-label', 'Back');
+      fpBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      fpBtn.addEventListener('click', function () {
+        try {
+          var A2 = window.__pkApp,
+            s2 = (A2 && A2.state.stack) || [];
+          if (s2.length > 1) history.back();
+          else if (window.__pkGo) window.__pkGo('lineup', {});
+        } catch (x) {}
+      });
+      document.body.appendChild(fpBtn);
+    }
+  }
   setInterval(function () {
     var T = window.__pkTM || {},
       y = T.y || (T.r === 'lineup' ? '2027' : ''),
@@ -170,14 +217,17 @@
       cs = AP && AP.state && AP.state.stack && AP.state.stack[AP.state.stack.length - 1],
       show =
         !!y &&
-        ['past', 'act', 'hood', 'mine'].indexOf(T.r) >= 0 &&
+        ['hood', 'mine'].indexOf(T.r) >= 0 && /* Dec 13: year and artist pages are full pages with their own back arrow, no year bar */
         (!cs || cs.r === T.r) &&
         !(window.innerWidth >= 1200 && ['past', 'act', 'lineup'].indexOf(T.r) >= 0),
       root = document.getElementById('root');
     if (!root) return;
     /* design_lineup_artist-80 (Zale Nov 29): the Lineup control loses its year dropdown and reads just "Lineup"; past years live in the Archive */
     try {
-      syncHdr(window.innerWidth < 1200 && ['past', 'act'].indexOf(T.r) >= 0 && (!cs || cs.r === T.r), y);
+      fullPage(['past', 'act'].indexOf(T.r) >= 0 && (!cs || cs.r === T.r) && !document.querySelector('.pk-vo:not(.pk-vo-idle)'));
+    } catch (e) {}
+    try {
+      syncHdr(false, y); /* Dec 13: the year bar in the header ("< Archive 2024") is retired; the full page has its own back arrow */
     } catch (e) {}
     try {
       syncNav(false, y);
