@@ -2037,6 +2037,13 @@ i.ap2-pe.ser{background:#3a3436;position:relative}i.ap2-pe.ser:after{content:"";
 i.ap2-pe.none{background:#3a3436}
 .ap2-pw b{display:block;font:700 14.5px/1.2 var(--sans,inherit)}.ap2-pw small{display:block;font-size:12px;color:#b9b3a6;margin-top:2px}
 .lu27 .ap2-pr.sec{display:none}
+/* Dec 13 12:34 (Zale): the act's links are small icons, not labeled pills */
+.ap2-soc{gap:4px;margin:0 0 12px}
+.ap2-sc{width:30px;height:30px;padding:0;justify-content:center;border-radius:50%;background:none;color:#cfc7b9}
+.ap2-sc:hover{color:#f4efe6;background:rgba(244,239,230,.08)}
+.ap2-sc span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ap2-sc svg{width:17px;height:17px}
+.ap2-shr{margin-left:auto;border:0;cursor:pointer;font:inherit}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

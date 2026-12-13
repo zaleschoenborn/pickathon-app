@@ -2758,13 +2758,15 @@ if STREAM_HOME:
         # handles and where they play (each set a chip that opens the schedule on that day); the bottom Follow block goes
         _top = ''
         _fl = _re.search(r'<div class="fol-l">(.*?)</div>', _follow(name, yrs[-1], slug), _re.S)
+        _pills = []
         if _fl:
-            _pills = []
             for _m in _re.finditer(r'<a href="([^"]+)"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</a>', _fl.group(1), _re.S):
                 _u, _lb, _sv = _m.group(1), _m.group(2), _m.group(3)
                 _h = _re.search(r'(?:instagram\.com|tiktok\.com/@|(?:twitter|x)\.com)/@?([A-Za-z0-9_.]+)', _u)
-                _pills.append('<a class="ap2-sc" href="%s" target="_blank" rel="noopener">%s<span>%s</span></a>' % (_u, _sv, E('@' + _h.group(1)) if _h else E(_lb)))
-            if _pills: _top += '<div class="ap2-soc">%s</div>' % ''.join(_pills[:4])
+                _pills.append('<a class="ap2-sc" href="%s" target="_blank" rel="noopener" title="%s" aria-label="%s on %s">%s<span>%s</span></a>' % (_u, E(_lb), E(name), E(_lb), _sv, E('@' + _h.group(1)) if _h else E(_lb)))
+        if True:
+            _shr = '<button class="ap2-sc ap2-shr" type="button" data-ashare="%s" data-an="%s" title="Share" aria-label="Share %s"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>' % (slug, E(name), E(name))   # Dec 13 (Zale): a share button with the links
+            _top += '<div class="ap2-soc">%s%s</div>' % (''.join(_pills[:6]), _shr)
         # Dec 13 (Zale): "When and where" as on the Farm: day and time, the place's emblem, its name, "See the Friday schedule". Hidden stages
         # (data.json secretStages: the Edge, the Slab, the Pumphouse) are marked so the 2027 lineup can hold them back; past years show every set.
         _ly = yrs[-1]; _sets = []

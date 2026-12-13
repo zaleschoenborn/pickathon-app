@@ -933,6 +933,13 @@
       d.addEventListener('click', function (e) {
         var t = e.target && e.target.closest ? e.target : null;
         if (!t) return;
+        var shb = t.closest('[data-ashare]');
+        if (shb) {
+          e.preventDefault();
+          e.stopPropagation();
+          lnShare(shb);
+          return;
+        }
         var ap = t.closest('[data-aplay]');
         if (ap && window.__pkArtistPlay) {
           e.preventDefault();
@@ -2810,6 +2817,15 @@
       } catch (e) {}
     }, 60);
   }
+  /* Dec 13 (Zale): the share button in the liner notes shares the act */
+  function lnShare(b) {
+    var n = b.getAttribute('data-an') || '',
+      u = location.origin + location.pathname + '#/artist/' + n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    try {
+      if (navigator.share) navigator.share({ title: n + ' at Pickathon', url: u }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(u);
+    } catch (x) {}
+  }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML =
@@ -2829,6 +2845,13 @@
     root.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      var shb = t.closest('[data-ashare]');
+      if (shb) {
+        e.preventDefault();
+        e.stopPropagation();
+        lnShare(shb);
+        return;
+      }
       var ap = t.closest('[data-aplay]');
       if (ap && window.__pkArtistPlay) {
         e.preventDefault();
