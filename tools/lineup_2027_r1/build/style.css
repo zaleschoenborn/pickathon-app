@@ -1978,3 +1978,9 @@ main[id^="a-"]{overflow-x:clip}
 .lu27pv img{width:100%;height:100%;object-fit:cover;display:block}
 .lu27pv .ring{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .lu27pv .ring svg{width:30px;height:30px;margin-left:3px}
+
+/* Dec 12: the summer in a paragraph (Copy Review's year read more), between the opening and the lineup */
+.ss-sum{padding:34px clamp(16px,3vw,40px) 0;max-width:720px}
+.ss-sum p{margin:0;font:400 17px/1.55 var(--text,'Bricolage Grotesque');color:#D8D2C6}
+.ss-sum .ss-sum-l{margin:0 0 10px;font:700 21px/1.3 var(--text,'Bricolage Grotesque');color:#F2EDE3}
+@media (min-width:1024px){.ss-sum{padding-top:48px}.ss-sum p{font-size:19px}.ss-sum .ss-sum-l{font-size:25px}}

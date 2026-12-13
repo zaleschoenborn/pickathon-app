@@ -21,6 +21,16 @@ def _sudoku(items):
         pick = next((x for x in pool if ok(x, 2)), None) or next((x for x in pool if ok(x, 1)), None) or pool[0]
         pool.remove(pick); out.append(pick)
     return out
+# Dec 12 (Zale picked "top of the year page"): Copy Review's year read more (copy_review-34), newest year_read_mores_decDD_draftN.csv.
+# The card one-liner leads, the read more follows, between the opening and the lineup. Years without a row show nothing.
+_YRM = {}
+try:
+    _sd = ROOT + 'stream/'
+    _fs = sorted((f for f in os.listdir(_sd) if _re.fullmatch(r'year_read_mores_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
+    if _fs:
+        for _r in csv.DictReader(open(_sd + _fs[-1], encoding='utf-8-sig')):
+            if (_r.get('read_more') or '').strip(): _YRM[_r['year'].strip()] = ((_r.get('one_liner') or '').strip(), _r['read_more'].strip())
+except Exception as _e: print('year read mores', _e)
 _SS_RING = '<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg>'
 def season_page(y):
     P = d['yearBrand'][y]; yp = d['yearPhotos'].get(y, {})
@@ -91,6 +101,8 @@ def season_page(y):
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
           badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, '', max(0, more))
+    if y in _YRM:
+        h += '<section class="ss-sum" aria-label="The summer of %s"><p class="ss-sum-l">%s</p><p>%s</p></section>' % (y, E(_YRM[y][0]), E(_YRM[y][1]))
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
