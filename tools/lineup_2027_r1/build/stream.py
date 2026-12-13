@@ -905,6 +905,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             for r in csv.DictReader(open(IN + _yh[-1], encoding='utf-8-sig')):
                 if r['show'].strip() == 'Summers' and r['season'].strip() and r['hook'].strip() and r.get('lint', 'ok').strip() in ('', 'ok'): YHK[r['season'].strip()] = r['hook'].strip()
     except Exception as _e: print('year hooks', _e)
+    # Dec 13 (Zale): 2027 leads the row as just another Summer poster; it opens the Lineup page (whose back returns here). Shown once Artwork's y27 cover exists.
+    _f27 = 'tools/lineup_2027_r1/img/summers/y27-summer-cover-600.webp'
+    if os.path.exists(PREPO + _f27): YRS.append(['2027', _f27, YHK.get('2027') or 'Next summer', '#/lineup'])
     for y_ in range(2026, 1998, -1):
         f_ = 'tools/lineup_2027_r1/img/summers/y%02d-summer-cover-600.webp' % (y_ % 100)
         if not os.path.exists(PREPO + f_): continue
