@@ -29,7 +29,7 @@
           var A2 = window.__pkApp,
             s2 = (A2 && A2.state.stack) || [];
           if (s2.length > 1) history.back();
-          else if (window.__pkOpenArch) window.__pkOpenArch();
+          else if (window.__pkGo) window.__pkGo('lineup', {}); /* Dec 13 (Zale): year pages live under Lineup */
         } catch (x) {}
       });
       d.appendChild(b);
@@ -61,14 +61,14 @@
     }
     if (b.getAttribute('data-y') !== yr) {
       b.setAttribute('data-y', yr);
-      b.setAttribute('aria-label', 'Back to the Archive');
+      b.setAttribute('aria-label', 'Back to the Lineup');
       var hb = H && H.querySelector('button[aria-label="Back"]'),
         twoBk = !!(hb && hb.offsetParent); /* the installed app has its own back arrow: show one, not two */
       b.innerHTML =
         (twoBk
           ? ''
           : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') +
-        '<span class="pk-lnb-k">Archive</span>';
+        '<span class="pk-lnb-k">Lineup</span>'; /* Dec 13 (Zale): year pages live under Lineup, so the back reads Lineup, not Archive */
       yb.setAttribute('data-y', yr);
       yb.setAttribute('aria-label', 'Go to Pickathon ' + yr);
       yb.innerHTML = '<b class="pk-lnb-y pkp-head">' + yr + '</b>';
