@@ -188,7 +188,12 @@
         if (lr && !lr.getElementById('pk-fullpg-lx')) {
           var ls = document.createElement('style');
           ls.id = 'pk-fullpg-lx';
-          ls.textContent = '@media (max-width:899px){.ss-op .ss-r{top:72px!important}.ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}}';
+          /* the photo runs to the top edge (no black band); a soft fade sits only behind the name stack */
+          ls.textContent =
+            '@media (max-width:899px){.ss-op .ss-ph{top:0!important;height:100%!important}' +
+            '.ss-op .ss-fd{background:linear-gradient(180deg,rgba(14,12,12,.8) 0,rgba(14,12,12,.6) 160px,rgba(14,12,12,.18) 300px,rgba(14,12,12,0) 380px)!important}' +
+            '.ss-op .ss-r{top:calc(72px + env(safe-area-inset-top,0px))!important;text-shadow:0 1px 10px rgba(0,0,0,.6)}' +
+            '.ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}}';
           lr.appendChild(ls);
         }
       } catch (e) {}
@@ -224,7 +229,12 @@
     if (!root) return;
     /* design_lineup_artist-80 (Zale Nov 29): the Lineup control loses its year dropdown and reads just "Lineup"; past years live in the Archive */
     try {
-      fullPage(['past', 'act'].indexOf(T.r) >= 0 && (!cs || cs.r === T.r) && !document.querySelector('.pk-vo:not(.pk-vo-idle)'));
+      fullPage(
+        window.innerWidth < 900 && /* Dec 13 (Zale): desktop keeps its header and footer; phones and tablets (browser and app) go full screen */
+          ['past', 'act'].indexOf(T.r) >= 0 &&
+          (!cs || cs.r === T.r) &&
+          !document.querySelector('.pk-vo:not(.pk-vo-idle)')
+      );
     } catch (e) {}
     try {
       syncHdr(false, y); /* Dec 13: the year bar in the header ("< Archive 2024") is retired; the full page has its own back arrow */
