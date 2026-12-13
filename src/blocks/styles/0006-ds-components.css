@@ -129,6 +129,15 @@
   .ds-sheet { width: min(560px, 92vw); border-radius: var(--ds-r-sheet); }
 }
 
+/* Sheet, floating pull-up (Zale's pick Dec 12 for the phone player: shelf, liner notes, season sheet).
+   A charcoal card that floats off a black page: 24px top corners, one 1px line, soft shadow, a handle on top.
+   Add .ds-sheet-float to .ds-sheet; put <span class="ds-sheet-grab"></span> first inside it. A per-year stripe, when wanted, is the page's own element along the top edge. */
+.ds-sheet.ds-sheet-float {
+  background: var(--ds-bg); border: 1px solid var(--ds-line); border-bottom: 0;
+  border-radius: 24px 24px 0 0; box-shadow: 0 -14px 36px rgba(0,0,0,.65);
+}
+.ds-sheet-grab { display: block; width: 56px; height: 5px; margin: 0 auto var(--ds-s4); border-radius: 3px; background: var(--ds-line-strong); }
+
 /* Row: a line in a list (add-ons, settings, schedule). Whole row is the tap target. */
 .ds-row {
   display: flex; align-items: center; gap: var(--ds-s3);
