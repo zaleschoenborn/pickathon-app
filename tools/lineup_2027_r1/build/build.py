@@ -2765,17 +2765,29 @@ if STREAM_HOME:
                 _h = _re.search(r'(?:instagram\.com|tiktok\.com/@|(?:twitter|x)\.com)/@?([A-Za-z0-9_.]+)', _u)
                 _pills.append('<a class="ap2-sc" href="%s" target="_blank" rel="noopener">%s<span>%s</span></a>' % (_u, _sv, E('@' + _h.group(1)) if _h else E(_lb)))
             if _pills: _top += '<div class="ap2-soc">%s</div>' % ''.join(_pills[:4])
+        # Dec 13 (Zale): "When and where" as on the Farm: day and time, the place's emblem, its name, "See the Friday schedule". Hidden stages
+        # (data.json secretStages: the Edge, the Slab, the Pumphouse) are marked so the 2027 lineup can hold them back; past years show every set.
         _ly = yrs[-1]; _sets = []
+        _SH = {_slug(x_['n']): x_['h'] for x_ in d.get('stages', [])}
+        _SEC = {_slug(x_['n'].replace('The ', '')) for x_ in d.get('secretStages', [])} | {_slug(x_['id']) for x_ in d.get('secretStages', [])}
+        _DN = {'Wed': 'Wednesday', 'Thu': 'Thursday', 'Fri': 'Friday', 'Sat': 'Saturday', 'Sun': 'Sunday'}
         for _r in _SCHED.get(_ly, []):
             if _r.get('Act / event') == name or (slug and _slug(_r.get('Act / event') or '') == slug):
-                _st = (_r.get('Start') or '').strip()
+                _st = (_r.get('Start') or '').strip(); _dy = (_r.get('Festival day') or '').strip(); _sg = (_r.get('Stage') or '').strip()
                 try:
                     _hh2, _mm2 = [int(x_) for x_ in _st.split(':')]; _t = '%d%s %s' % ((_hh2 - 1) % 12 + 1, (':%02d' % _mm2) if _mm2 else '', 'am' if _hh2 < 12 else 'pm')
                 except Exception: _t = ''
-                _sets.append(((_r.get('Festival day') or ''), _st, '<a class="ap2-pc" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s">%s</a>' % (E(_r.get('Festival day') or ''), E(_st), E(_r.get('Stage') or ''), E(' '.join(x_ for x_ in [(_r.get('Festival day') or ''), _t] if x_) + ' \u00b7 ' + (_r.get('Stage') or '')))))
+                _hk = _SH.get(_slug(_sg), ''); _hd = (d.get('hoods') or {}).get(_hk) or {}
+                _em = _hd.get('icw') or ('ic2/%s.png' % _hk if _hk else '')
+                _sec = _slug(_sg) in _SEC
+                _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _slug(_sg).replace('woods', 'woods_stage')
+                _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
+                _row = '<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
+                    ' sec' if _sec else '', E(_dy), E(_st), E(_sg), E((_dy + ' ' + _t).strip()), _ic, E(_hd.get('n') or _sg), E(_DN.get(_dy[:3], _dy)))
+                _sets.append((_dy, _st, _row))
         _dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
         _sets = sorted({x_[2]: x_ for x_ in _sets}.values(), key=lambda x_: (_dord.get(x_[0][:3], 9), x_[1]))
-        if _sets: _top += '<div class="ap2-pls"><span class="ap2-plk">At Pickathon %s &middot; tap a set for the schedule</span>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
+        if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
         h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
         if yl:

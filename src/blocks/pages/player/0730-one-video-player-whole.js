@@ -905,7 +905,7 @@
       LNC.replace(/:host\b/g, ':root') +
       '\nhtml,body{margin:0;background:#2B2628;overflow:hidden;color:#F2EDE3;font-family:' + (getComputedStyle(host).fontFamily || 'system-ui,sans-serif').replace(/[<>]/g, '') + '}.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
       '.ap2-hero,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
-      '.ap2{padding-top:2px!important}.shelf{margin-top:18px!important}</style></head><body><div class="phone">' +
+      '.ap2{padding-top:2px!important}.shelf{margin-top:18px!important}</style></head><body><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div></body></html>';
     var fit = function () {
@@ -2817,7 +2817,7 @@
       LNC +
       '\n.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
       '.ap2-hero,.shelf,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
-      '.ap2{padding-top:4px!important}</style><div class="phone">' +
+      '.ap2{padding-top:4px!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
     if (!document.querySelector('link[href="lx/fonts.css"]')) {
