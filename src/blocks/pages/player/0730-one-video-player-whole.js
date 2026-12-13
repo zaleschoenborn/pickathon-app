@@ -1008,7 +1008,7 @@
     var sameAct = k && k === DK.k;
     DK.k = k;
     d.textContent = '';
-    d.appendChild(phStripe(M.y));
+    d.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
     var hd = phEl('button', 'pk-vo-dkhd');
     hd.type = 'button';
     hd.appendChild(phEl('i'));
@@ -2546,7 +2546,7 @@
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
       PH.shf.appendChild(st);
-      PH.shf.appendChild(phStripe(M.y));
+      PH.shf.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       PH.shf.setAttribute('aria-label', 'Liner notes: ' + (M.a || ''));
       phLnLoad(k);
     }
@@ -2784,7 +2784,7 @@
       }, function (dy) {
         if (dy > 60) phLiner(false);
       }, ln);
-      ln.appendChild(phStripe(M.y));
+      ln.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       ln.appendChild(hd);
       var h = phEl('div', 'pk-vo-lnh'),
         im = phEl('img');
