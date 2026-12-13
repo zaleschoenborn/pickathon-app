@@ -147,6 +147,17 @@ def _sch_photos():
         p = B.get(k) if loc(B.get(k)) else ((A.get(k) or {}).get('i') if loc((A.get(k) or {}).get('i')) else '')
         if p and not p.endswith('/0.jpg'): out[k] = img(p, 300, 70)
     return out
+# Dec 12 19:10 (Zale): the 2027 page plays each artist's PROMO video in the shared player and shows their BIO photo, as for artists who have
+# not yet played; 2026 is the stand-in. Source: Lineup's published subject content (promo27_media_decDD.csv: art_id, subject, photo, YouTube id),
+# photos copied to ext/bio26/<ART>.jpg. No promo video = photo only (Lineup is checking WordPress for the missing ones, lineup -122).
+_PROMO = {}
+try:
+    _pf = sorted(f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'promo27_media_dec\d\d\.csv', f))
+    if _pf:
+        for _r in csv.DictReader(open(ROOT + 'stream/' + _pf[-1], encoding='utf-8-sig')):
+            _ph = 'ext/bio26/%s.jpg' % _r['art_id'] if os.path.exists(ROOT + 'ext/bio26/%s.jpg' % _r['art_id']) else ''
+            _PROMO[_canon(_r['subject'])] = (_ph, ('https://www.youtube.com/watch?v=' + _r['youtube_id']) if _r['youtube_id'].strip() else '')
+except Exception as _e: print('promo27', _e)
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
@@ -164,12 +175,15 @@ def lineup27_page(y):
             p = (d['artists'][ak].get('i') or '') if ak else ''
             if p and not loc(p): p = ''
         u = year_clip(a['n'], y) if lu == 'music' else ''
+        if lu == 'music' and _PROMO:
+            _pp = _PROMO.get(_canon(a['n']), ('', ''))
+            p = _pp[0] or p; u = _pp[1]   # promo video only (an archive song would not exist for an act that has not played yet)
         acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': gp_a(a) if lu == 'music' else '', 'ga': gall_a(a) if lu == 'music' else '', 'p': p, 'u': u, 's': _series(u),
                      'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})
     music = [x for x in acts if x['lu'] == 'music']
     order = _sudoku([x for x in music if x['p']]) + [x for x in music if not x['p']] + [x for x in acts if x['lu'] != 'music']
     playable = [x for x in order if x['u']]
-    q = ';;'.join('%s|%s · Pickathon 2027' % (x['u'], x['n']) for x in playable)
+    q = ';;'.join('%s|%s · Promo' % (x['u'], x['n']) for x in playable)
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
     bill = [a for a in allb if lu_of(a) == 'music']
     bill = sorted(bill, key=lambda a: (a.get('t') or 9, allb.index(a)))

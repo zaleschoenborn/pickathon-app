@@ -123,6 +123,19 @@
     var c = e.target.closest('[data-clip]'); if (!c) return;
     // Dec 11 (Zale): an artist's clip plays in that artist's series player
     if (c.hasAttribute('data-aplay') && window.__pkArtistPlay) { e.preventDefault(); e.stopPropagation(); window.__pkArtistPlay(c.getAttribute('data-aplay'), c.getAttribute('data-ay') || '', c.getAttribute('data-u') || c.getAttribute('data-clip'), c.getAttribute('data-sn') || ''); return; }
+    // Dec 12 19:20 (Zale): the 2027 lineup plays each artist's promo video in the shared player, as a season of its own (phone: pinned video,
+    // context bar, episodes, liner notes); the cards' bio photos are the episode pictures. 2026 is the stand-in until 2027 lands.
+    var op27 = c.closest('.ss-27');
+    if (op27 && window.__pkRadio) {
+      var lu27 = op27.parentNode && op27.parentNode.querySelector('.ss-lu27');
+      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-u]')).filter(function (x) { return !x.hidden; }) : [];
+      var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
+      if (L27.length) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null });
+        return;
+      }
+    }
     var L = [], hero = c.closest('.hero.reel'), S, i0 = 0, k;
     if (hero) {
       try { S = JSON.parse(hero.dataset.slides); } catch (x) { S = null; }

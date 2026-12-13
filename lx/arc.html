@@ -345,6 +345,9 @@
 #arc .sx-ocr{display:block;font-size:14px;letter-spacing:.08em}
 #arc .sx-scr{margin:0 0 6px;font-size:14px}
 
+/* Dec 12 19:15 (Zale: huge logo was a step back): the show page names the show in type with its small series icon, like the player bar */
+#arc .sx-sh-n .sx-shi{display:inline-block;width:1.1em;height:1.1em;margin:0 .3em -.15em 0;object-fit:contain}
+
 /* the act timeline, from arc.css (round 11) */
 #arc .sx-tlv .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
 #arc .sx-tlv .ov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -511,7 +514,7 @@ function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" ari
 function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : ((SH[e[7]] || {}).t || '').replace(/^_$/, ''), si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-icon.png' : ''; })() }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
-  var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && VIEW === 'show' ? years(CUR.sh) : []);
+  var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && (VIEW === 'show' || PHONE()) ? years(CUR.sh) : []);
   if (ys.length < 2) return null;
   /* Dec 12 (Zale, phone season cards): peek at a season without switching to it: episode count, hook and a picture from its own episodes */
   var pkC = chan ? CHC.id : null, pkS = chan ? null : CUR.sh;
@@ -725,7 +728,7 @@ function vShow(sh, y) {
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
-  return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n' + (serLockup(s.t) ? ' sx-sh-lk' : '') + '">' + (serLockup(s.t) ? '<img class="sx-lk sx-lk-h" alt="' + esc(s.t) + '" src="' + serLockup(s.t) + '">' : esc(s.t)) + '</h1>' + hl + '</div></section>'
+  return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + (SERMARK[s.t] ? '<img class="sx-shi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series/' + SERMARK[s.t] + '-icon.png">' : '') + esc(s.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
     + '<div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div>'
@@ -796,6 +799,9 @@ function drawChan() {
    An episode tapped anywhere on Watch opens its own show at its season, starts it and plays on through the rest of that season, then
    stops. Back returns to where the tap came from. A song with no listed place has no show page: it plays where it is. */
 var STACK = [];
+/* Dec 12 19:15 (Zale: "show = player page"): on a phone the player is the show page. A show or episode tap opens the player with its
+   season context and leaves Watch where it was, so back (or the dock) returns to where the tap came from, never to the old show page. */
+function PHONE() { try { return matchMedia('(max-width:899px) and (min-height:521px)').matches; } catch (x) { return false; } }
 function snap() { return !VIEW ? { kind: '', top: getY() } : { kind: VIEW, sh: CUR && CUR.sh, y: CUR && CUR.y, ch: CHC && CHC.id, cy: CHC && CHC.y, ai: ARTI, q: inp.value, top: getY() }; }
 function back() {
   var s = STACK.pop();
@@ -810,6 +816,7 @@ function goEp(i) {
   var e = E[i]; if (!e) return;
   var sh = e[7], y = e[3];
   if (SH[sh].k === 'none') { play([i], ''); return; }
+  if (PHONE() && window.__pkRadio) { CUR = { sh: sh, y: y }; var ix0 = showEps(sh, y), p0 = Math.max(0, ix0.indexOf(i)); play(ix0.slice(p0).concat(ix0.slice(0, p0)), SH[sh].t + ' · ' + yl(y), true); return; }
   if (VIEW === 'show' && CUR && CUR.sh === sh) { if (CUR.y !== y) { CUR.y = y; drawSeason(); } }
   else { STACK.push(snap()); open('show', vShow(sh, y), drawSeason); }
   var ix = showEps(sh, y), p = ix.indexOf(i);
@@ -1118,7 +1125,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-she]'))) { e.preventDefault(); goEp(+b.getAttribute('data-she')); return; }
   if ((b = t.closest('.sx-tlv [data-ay]'))) { e.preventDefault(); e.stopPropagation(); tlPlay(+b.closest('[data-ai]').getAttribute('data-ai'), b.getAttribute('data-ay')); return; }
   if ((b = t.closest('[data-ch]'))) { e.preventDefault(); STACK.push(snap()); open('chan', vChan(b.getAttribute('data-ch')), drawChan); return; }
-  if ((b = t.closest('[data-show]'))) { e.preventDefault(); STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
+  if ((b = t.closest('[data-show]'))) { e.preventDefault(); if (PHONE() && window.__pkRadio) { var sh9 = +b.getAttribute('data-show'); CUR = { sh: sh9, y: years(sh9)[0] }; play(showEps(sh9, CUR.y), SH[sh9].t + ' · ' + yl(CUR.y), true); return; } STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y), true); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
