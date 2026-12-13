@@ -1645,7 +1645,11 @@
       cv.appendChild(im);
     }
     var t = phEl('div', 'pk-vo-cvt');
-    if (c.kick) t.appendChild(phEl('span', 'k', c.kick));   /* the series name is in the bar right under the photo; the photo carries only its kicker */
+    /* Dec 12 22:08 (Zale): the series is the subject of the opening: its name, big, on the series' own photo; no band, no song.
+       The bar under it reads the season until something plays. */
+    if (c.kick) t.appendChild(phEl('span', 'k', c.kick));
+    t.appendChild(phEl('b', '', c.show || ''));
+    phSync(Q[i]);
     cv.appendChild(t);
     var r = phEl('button', 'pk-vo-cvr');
     r.type = 'button';
@@ -1668,6 +1672,9 @@
     } catch (e) {}
     requestAnimationFrame(phVH);
     setTimeout(phVH, 300);
+    try {
+      phSync(Q[i]);
+    } catch (e) {}
   }
   /* Dec 12 (Zale, Dec 11 22:14-23:48): the phone player. One pattern for Watch, the artist player and the 2027 Lineup page.
      Pinned at the top: the video (band and song only, the site's back arrow top left, a handle to pull it down into the dock) and the
@@ -1708,7 +1715,7 @@
       P + ' .pk-vo-x,' + P + ' .pk-vo-low,' + P + ' .pk-vo-strip,' + P + ' .pk-vo-upl,' + P + ' .pk-vo-arr,' + P + ' .pk-vo-cst,' + P + ' .pk-vo-capov{display:none!important}',
       /* a cued series: a taller opening like a year page (the episodes peek below), no sticky, the cover photo with the play ring */
       P + '.pk-vo-cue .pk-vo-fr{position:relative!important;height:58vh!important;aspect-ratio:auto!important}',
-      P + '.pk-vo-cue .pk-vo-dh,' + P + '.pk-vo-cue .pk-vo-pc{display:none!important}',
+      P + '.pk-vo-cue .pk-vo-dh,' + P + '.pk-vo-cue .pk-vo-pc,' + P + '.pk-vo-cue .pk-vo-shf{display:none!important}',
       P + '.pk-vo-cue .pk-vo-cb{top:env(safe-area-inset-top,0px)}',
       P + ' .pk-vo-cv{position:absolute;inset:0;z-index:4;background:#0e0c0c}',
       P + ' .pk-vo-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
@@ -1716,6 +1723,7 @@
       P + ' .pk-vo-cvt{position:absolute;left:20px;right:20px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:6px}',
       P + ' .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       P + ' .pk-vo-cvt b{font:400 40px/1 ' + D + ';letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.45)}',
+      P + ' .pk-vo-cvt b:not(#pkz#pkz){display:block;font:400 44px/.98 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.5)}',
       P + ' .pk-vo-cvr{position:absolute;left:50%;top:44%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:3px solid #fff;background:rgba(8,10,7,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
       P + ' .pk-vo-cvr svg{width:40px;height:40px;margin-left:5px}',
       P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000!important;background:#000 center/cover no-repeat}',
@@ -2093,10 +2101,12 @@
       ic.alt = '';
       cb.appendChild(ic);
     }
-    var t = phEl('span', 't');
-    t.appendChild(phEl('b', '', shm.show || ''));
+    var t = phEl('span', 't'),
+      cue = o.classList.contains('pk-vo-cue');
     var n = Q.length;
-    t.appendChild(phEl('span', '', art ? 'At Pickathon' + (n > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + n : '') : 'Episode ' + (i + 1) + ' of ' + n));
+    /* cued (nothing playing yet): the series name is on the photo above, so the bar reads the season */
+    t.appendChild(phEl('b', '', cue ? 'Season ' + y : shm.show || ''));
+    t.appendChild(phEl('span', '', cue ? n + (n === 1 ? ' episode' : ' episodes') : art ? 'At Pickathon' + (n > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + n : '') : 'Episode ' + (i + 1) + ' of ' + n));
     cb.appendChild(t);
     var yb = phEl('span', 'yr');
     yb.appendChild(document.createTextNode(y));
