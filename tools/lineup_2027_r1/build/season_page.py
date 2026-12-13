@@ -102,7 +102,8 @@ def season_page(y):
     h = header('', '', chip=y)
     # Dec 12 18:30 (Zale: the card broke the opening's flow; picked "inside the opening"): the year's hook sits under the date line in the
     # opening's own type, "Read the summer" is a second gold action beside "Play all"; the story opens in a panel. Nothing between the black and the lineup.
-    _hk = (_YRM.get(y) or ('', ''))[0] or _YHK.get(y, ''); _rm = (_YRM.get(y) or ('', ''))[1]
+    # Dec 12 19:03 (Zale): no year text on the page. The story is the act cards (before and after) and the right people in the top photos.
+    _hk = _rm = ''
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
           '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em>%s</div>'

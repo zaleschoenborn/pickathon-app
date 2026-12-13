@@ -1993,3 +1993,7 @@ main[id^="a-"]{overflow-x:clip}
 .ss-dlg p{margin:0;font:400 17px/1.6 var(--text,'Bricolage Grotesque')}
 .ss-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #8A8082;background:transparent;color:#F2EDE3;font-size:24px;line-height:1;cursor:pointer}
 @media (min-width:900px){.ss-dlg{width:min(680px,92vw);margin:auto;border-bottom:1px solid #5A5254;border-radius:20px;padding:40px 40px 44px}.ss-dlg h3{font-size:28px}.ss-dlg p{font-size:19px}}
+
+/* Dec 12 19:03 (Zale): no color line under the opening; the opening fades into the charcoal page (the page ground, per the site rules) */
+.ss-st{display:none}
+.ss-op::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--ground,#2B2628) 0,rgba(43,38,40,.85) 30%,rgba(43,38,40,0) 100%)}
