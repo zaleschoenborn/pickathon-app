@@ -4182,6 +4182,8 @@ function pkPick(box, opt) {
         var p = e.target.closest('[data-pk]'); if (p) { if (menu && menu.dataset.k === p.dataset.pk) { close(); return; } open(p.dataset.pk, p); if (menu) menu.dataset.k = p.dataset.pk; }
       });
       lu.getRootNode().addEventListener('click', function (e) { if (menu && !SB.contains(e.target)) close(); });
+      document.addEventListener('click', function (e) { if (menu && !(e.composedPath && e.composedPath().indexOf(SB) >= 0)) close(); }, true);
+      window.addEventListener('scroll', function () { close(); }, { passive: true, capture: true });   /* the list never rides along over the cards */
       sgb.addEventListener('click', function () { setTimeout(paint, 0); });
       // "When and where" in the liner notes: open the schedule on that day with the set lit
       window.__lu27Jump = function (day, start, stage) {
