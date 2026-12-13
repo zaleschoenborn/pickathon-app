@@ -2050,3 +2050,21 @@ i.ap2-pe.none{background:#3a3436}
 .ap2-sc span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ap2-sc svg{width:17px;height:17px}
 .ap2-shr{margin-left:auto;border:0;cursor:pointer;font:inherit}
+/* Dec 13 (Zale): the 2027 lineup's one sentence bar */
+.ss-lu27.sb .lu27v,.ss-lu27.sb .lu27s,.ss-lu27.sb .ss-dd,.ss-lu27.sb .pkpl-gsbd{display:none!important}
+.lu27sb{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 10px}
+.lu27q{flex:1;min-width:0;margin:0;font:500 17px/1.4 var(--sans,inherit);color:#cfc7b9}
+.lu27pk{display:inline-flex;align-items:baseline;gap:3px;margin:0 2px;padding:0 1px;border:0;border-bottom:1.5px dotted rgba(242,207,98,.65);background:none;font:700 17px/1.3 var(--sans,inherit);color:#F2CF62;cursor:pointer}
+.lu27pk i{font-style:normal;font-size:12px}
+.lu27tg{display:flex;border:1px solid rgba(244,239,230,.25);border-radius:9px;overflow:hidden;flex:0 0 auto}
+.lu27tg button{display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:0;background:none;color:#b9b3a6;font:800 12.5px/1 var(--sans,inherit);cursor:pointer}
+.lu27tg button span{display:none}.lu27tg button.on span{display:inline}
+.lu27tg button.on{background:#F2CF62;color:#1d1a1b}
+.lu27tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lu27mn{position:absolute;z-index:40;min-width:180px;max-height:320px;overflow:auto;padding:6px;border-radius:10px;background:#211e1f;box-shadow:0 0 0 1px rgba(244,239,230,.14),0 14px 34px rgba(0,0,0,.55)}
+.lu27mn button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:7px;background:none;color:#f4efe6;font:600 15px/1.2 var(--sans,inherit);cursor:pointer}
+.lu27mn button.on{color:#F2CF62}.lu27mn button.on:before{content:"\2713  "}
+.lu27mn button:hover{background:rgba(244,239,230,.07)}
+@media (max-width:600px){.lu27q,.lu27pk{font-size:15.5px}}
+.ss-lu27 .ss-q[hidden],.ss-lu27 .lu27sch[hidden]{display:none!important}
+.lu27q,.lu27pk,.lu27mn button{text-transform:none!important;letter-spacing:0!important}

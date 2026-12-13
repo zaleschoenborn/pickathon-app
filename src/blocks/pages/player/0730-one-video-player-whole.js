@@ -940,6 +940,13 @@
           lnShare(shb);
           return;
         }
+        var jr = t.closest('.ap2-pr[data-sday]');
+        if (jr) {
+          e.preventDefault();
+          e.stopPropagation();
+          lnJump(jr);
+          return;
+        }
         var ap = t.closest('[data-aplay]');
         if (ap && window.__pkArtistPlay) {
           e.preventDefault();
@@ -2826,6 +2833,16 @@
       else if (navigator.clipboard) navigator.clipboard.writeText(u);
     } catch (x) {}
   }
+  /* Dec 13 (Zale): a "When and where" row opens the lineup's schedule on that day with the set lit. Phone: the video docks small and keeps
+     playing above the schedule. Desktop has no dock yet, so the player closes there. */
+  function lnJump(r) {
+    if (!window.__lu27Jump) return false;
+    var ok = window.__lu27Jump(r.getAttribute('data-sday') || '', r.getAttribute('data-sstart') || '', r.getAttribute('data-sstage') || '');
+    if (!ok) return false;
+    if (phOn()) phDock(true);
+    else close();
+    return true;
+  }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML =
@@ -2850,6 +2867,13 @@
         e.preventDefault();
         e.stopPropagation();
         lnShare(shb);
+        return;
+      }
+      var jr = t.closest('.ap2-pr[data-sday]');
+      if (jr) {
+        e.preventDefault();
+        e.stopPropagation();
+        lnJump(jr);
         return;
       }
       var ap = t.closest('[data-aplay]');

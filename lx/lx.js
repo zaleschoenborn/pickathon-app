@@ -779,11 +779,63 @@ function pkPick(box, opt) {
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = lxT(e).closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
-      sch.addEventListener('click', function (e) { var b = lxT(e).closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation(); pop27(b.dataset.l27p); });
+      sch.addEventListener('click', function (e) { var b = lxT(e).closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+        // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
+        var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
+        if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
+        pop27(b.dataset.l27p); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () {
       if (V === 'sch') { c.classList.toggle('on'); if (!swOn().length) c.classList.add('on'); drawSch(); return; }   // schedule: switches, more than one can be on
       chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
+    // Dec 13 (Zale, lineup player spec): ONE sentence bar replaces the Lineup/Schedule tabs, the lineup chips, the style box and the day tabs.
+    // "I want to explore [Music] in [every style]" + a toggle that names the view (person = Lineup, clock = Schedule). In Schedule the day takes
+    // the style's place: "I want to see [Music] on [Friday]". The old controls stay in the page, hidden, and do the work underneath.
+    if (lu.classList.contains('ss-lu27') && vw && sch && sgb) (function () {
+      var bar = lu.querySelector('.ss-bar'), SB = document.createElement('div'); SB.className = 'lu27sb'; bar.insertBefore(SB, bar.firstChild); lu.classList.add('sb');
+      var IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      var menu = null;
+      function onC() { return chips.filter(function (c) { return c.classList.contains('on') && !c.hidden; }); }
+      function cName(c) { return (c.firstChild && c.firstChild.textContent || c.textContent).trim(); }
+      function luL() { var o = onC(); if (!o.length) return 'Music'; return o.length > 2 ? o.length + ' lineups' : o.map(cName).join(' + '); }
+      function dayL() { var b = sgb.querySelector('.pkpl-gsbj.on'); return b ? dnL(b.dataset.gd) : ''; }
+      function pick(k, t) { return '<button type="button" class="lu27pk" data-pk="' + k + '" aria-haspopup="listbox">' + esc(t) + '<i aria-hidden="true">▾</i></button>'; }
+      function paint() {
+        var sc = V === 'sch', mus = onC().some(function (c) { return c.dataset.lu === 'music'; }) && onC().length === 1;
+        SB.innerHTML = '<p class="lu27q">' + (sc ? 'I want to see ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
+          : 'I want to explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p>' +
+          '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
+          '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>';
+      }
+      function close() { if (menu) { menu.remove(); menu = null; } }
+      function open(k, at) {
+        close(); var opts = [];
+        if (k === 'lu') chips.filter(function (c) { return !c.hidden && !c.classList.contains('sx'); }).forEach(function (c) { opts.push({ t: cName(c), on: c.classList.contains('on'), go: function () { c.click(); } }); });
+        if (k === 'st' && sel) [].forEach.call(sel.options, function (o) { opts.push({ t: o.value ? o.textContent : 'every style', on: sel.value === o.value, go: function () { sel.value = o.value; sel.dispatchEvent(new Event('change')); } }); });
+        if (k === 'day') [].forEach.call(sgb.querySelectorAll('.pkpl-gsbj'), function (b) { opts.push({ t: dnL(b.dataset.gd), on: b.classList.contains('on'), go: function () { b.click(); } }); });
+        menu = document.createElement('div'); menu.className = 'lu27mn'; menu.setAttribute('role', 'listbox');
+        menu.innerHTML = opts.map(function (o, i) { return '<button type="button" role="option" data-i="' + i + '" class="' + (o.on ? 'on' : '') + '" aria-selected="' + o.on + '">' + esc(o.t) + '</button>'; }).join('');
+        menu.addEventListener('click', function (e) { var b = lxT(e).closest('[data-i]'); if (!b) return; opts[+b.dataset.i].go(); var multi = k === 'lu' && V === 'sch'; paint(); if (multi) open(k, SB.querySelector('[data-pk="lu"]')); else close(); });
+        SB.appendChild(menu); var r = at.getBoundingClientRect(), r0 = SB.getBoundingClientRect(); menu.style.left = Math.max(0, r.left - r0.left) + 'px'; menu.style.top = (r.bottom - r0.top + 6) + 'px';
+      }
+      SB.addEventListener('click', function (e) {
+        var t = lxT(e).closest('[data-tv]'); if (t) { close(); if (t.dataset.tv !== V) setView(t.dataset.tv); paint(); return; }
+        var p = lxT(e).closest('[data-pk]'); if (p) { if (menu && menu.dataset.k === p.dataset.pk) { close(); return; } open(p.dataset.pk, p); if (menu) menu.dataset.k = p.dataset.pk; }
+      });
+      lu.getRootNode().addEventListener('click', function (e) { if (menu && !SB.contains(e.target)) close(); });
+      sgb.addEventListener('click', function () { setTimeout(paint, 0); });
+      // "When and where" in the liner notes: open the schedule on that day with the set lit
+      window.__lu27Jump = function (day, start, stage) {
+        var D = D27(); if (!D) return false;
+        if (V !== 'sch') setView('sch');
+        var R = rows27(), hit = R.filter(function (q) { return dnL(q.z.d, 1) === day && (q.z.s || '').indexOf(start) >= 0 && (!stage || (((D.stages || []).filter(function (x) { return x.id === q.z.st; })[0] || {}).n || '').toLowerCase() === String(stage).toLowerCase()); })[0];
+        if (!hit) hit = R.filter(function (q) { return dnL(q.z.d, 1) === day; })[0];
+        if (hit) { SD = hit.z.d; SHL = String(hit.z.id); }
+        drawSch(); paint(); try { lu.scrollIntoView({ block: 'start' }); } catch (x) {}
+        return true;
+      };
+      paint();
+    })();
     // The artist pop-up (spec item 7, first cut: no liner-note story yet). Desktop: a side panel; phone: a sheet. On the grid it only opens;
     // the player keeps what it was playing. A place or a day and time in it jumps to that spot on this schedule, never the Farm map.
     var pp = null;

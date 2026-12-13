@@ -2050,6 +2050,24 @@ i.ap2-pe.none{background:#3a3436}
 .ap2-sc span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ap2-sc svg{width:17px;height:17px}
 .ap2-shr{margin-left:auto;border:0;cursor:pointer;font:inherit}
+/* Dec 13 (Zale): the 2027 lineup's one sentence bar */
+.ss-lu27.sb .lu27v,.ss-lu27.sb .lu27s,.ss-lu27.sb .ss-dd,.ss-lu27.sb .pkpl-gsbd{display:none!important}
+.lu27sb{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 10px}
+.lu27q{flex:1;min-width:0;margin:0;font:500 17px/1.4 var(--sans,inherit);color:#cfc7b9}
+.lu27pk{display:inline-flex;align-items:baseline;gap:3px;margin:0 2px;padding:0 1px;border:0;border-bottom:1.5px dotted rgba(242,207,98,.65);background:none;font:700 17px/1.3 var(--sans,inherit);color:#F2CF62;cursor:pointer}
+.lu27pk i{font-style:normal;font-size:12px}
+.lu27tg{display:flex;border:1px solid rgba(244,239,230,.25);border-radius:9px;overflow:hidden;flex:0 0 auto}
+.lu27tg button{display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:0;background:none;color:#b9b3a6;font:800 12.5px/1 var(--sans,inherit);cursor:pointer}
+.lu27tg button span{display:none}.lu27tg button.on span{display:inline}
+.lu27tg button.on{background:#F2CF62;color:#1d1a1b}
+.lu27tg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lu27mn{position:absolute;z-index:40;min-width:180px;max-height:320px;overflow:auto;padding:6px;border-radius:10px;background:#211e1f;box-shadow:0 0 0 1px rgba(244,239,230,.14),0 14px 34px rgba(0,0,0,.55)}
+.lu27mn button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:7px;background:none;color:#f4efe6;font:600 15px/1.2 var(--sans,inherit);cursor:pointer}
+.lu27mn button.on{color:#F2CF62}.lu27mn button.on:before{content:"\2713  "}
+.lu27mn button:hover{background:rgba(244,239,230,.07)}
+@media (max-width:600px){.lu27q,.lu27pk{font-size:15.5px}}
+.ss-lu27 .ss-q[hidden],.ss-lu27 .lu27sch[hidden]{display:none!important}
+.lu27q,.lu27pk,.lu27mn button{text-transform:none!important;letter-spacing:0!important}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -4120,11 +4138,63 @@ function pkPick(box, opt) {
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = e.target.closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
-      sch.addEventListener('click', function (e) { var b = e.target.closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation(); pop27(b.dataset.l27p); });
+      sch.addEventListener('click', function (e) { var b = e.target.closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+        // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
+        var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
+        if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
+        pop27(b.dataset.l27p); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () {
       if (V === 'sch') { c.classList.toggle('on'); if (!swOn().length) c.classList.add('on'); drawSch(); return; }   // schedule: switches, more than one can be on
       chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
+    // Dec 13 (Zale, lineup player spec): ONE sentence bar replaces the Lineup/Schedule tabs, the lineup chips, the style box and the day tabs.
+    // "I want to explore [Music] in [every style]" + a toggle that names the view (person = Lineup, clock = Schedule). In Schedule the day takes
+    // the style's place: "I want to see [Music] on [Friday]". The old controls stay in the page, hidden, and do the work underneath.
+    if (lu.classList.contains('ss-lu27') && vw && sch && sgb) (function () {
+      var bar = lu.querySelector('.ss-bar'), SB = document.createElement('div'); SB.className = 'lu27sb'; bar.insertBefore(SB, bar.firstChild); lu.classList.add('sb');
+      var IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      var menu = null;
+      function onC() { return chips.filter(function (c) { return c.classList.contains('on') && !c.hidden; }); }
+      function cName(c) { return (c.firstChild && c.firstChild.textContent || c.textContent).trim(); }
+      function luL() { var o = onC(); if (!o.length) return 'Music'; return o.length > 2 ? o.length + ' lineups' : o.map(cName).join(' + '); }
+      function dayL() { var b = sgb.querySelector('.pkpl-gsbj.on'); return b ? dnL(b.dataset.gd) : ''; }
+      function pick(k, t) { return '<button type="button" class="lu27pk" data-pk="' + k + '" aria-haspopup="listbox">' + esc(t) + '<i aria-hidden="true">▾</i></button>'; }
+      function paint() {
+        var sc = V === 'sch', mus = onC().some(function (c) { return c.dataset.lu === 'music'; }) && onC().length === 1;
+        SB.innerHTML = '<p class="lu27q">' + (sc ? 'I want to see ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
+          : 'I want to explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p>' +
+          '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
+          '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>';
+      }
+      function close() { if (menu) { menu.remove(); menu = null; } }
+      function open(k, at) {
+        close(); var opts = [];
+        if (k === 'lu') chips.filter(function (c) { return !c.hidden && !c.classList.contains('sx'); }).forEach(function (c) { opts.push({ t: cName(c), on: c.classList.contains('on'), go: function () { c.click(); } }); });
+        if (k === 'st' && sel) [].forEach.call(sel.options, function (o) { opts.push({ t: o.value ? o.textContent : 'every style', on: sel.value === o.value, go: function () { sel.value = o.value; sel.dispatchEvent(new Event('change')); } }); });
+        if (k === 'day') [].forEach.call(sgb.querySelectorAll('.pkpl-gsbj'), function (b) { opts.push({ t: dnL(b.dataset.gd), on: b.classList.contains('on'), go: function () { b.click(); } }); });
+        menu = document.createElement('div'); menu.className = 'lu27mn'; menu.setAttribute('role', 'listbox');
+        menu.innerHTML = opts.map(function (o, i) { return '<button type="button" role="option" data-i="' + i + '" class="' + (o.on ? 'on' : '') + '" aria-selected="' + o.on + '">' + esc(o.t) + '</button>'; }).join('');
+        menu.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; opts[+b.dataset.i].go(); var multi = k === 'lu' && V === 'sch'; paint(); if (multi) open(k, SB.querySelector('[data-pk="lu"]')); else close(); });
+        SB.appendChild(menu); var r = at.getBoundingClientRect(), r0 = SB.getBoundingClientRect(); menu.style.left = Math.max(0, r.left - r0.left) + 'px'; menu.style.top = (r.bottom - r0.top + 6) + 'px';
+      }
+      SB.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-tv]'); if (t) { close(); if (t.dataset.tv !== V) setView(t.dataset.tv); paint(); return; }
+        var p = e.target.closest('[data-pk]'); if (p) { if (menu && menu.dataset.k === p.dataset.pk) { close(); return; } open(p.dataset.pk, p); if (menu) menu.dataset.k = p.dataset.pk; }
+      });
+      lu.getRootNode().addEventListener('click', function (e) { if (menu && !SB.contains(e.target)) close(); });
+      sgb.addEventListener('click', function () { setTimeout(paint, 0); });
+      // "When and where" in the liner notes: open the schedule on that day with the set lit
+      window.__lu27Jump = function (day, start, stage) {
+        var D = D27(); if (!D) return false;
+        if (V !== 'sch') setView('sch');
+        var R = rows27(), hit = R.filter(function (q) { return dnL(q.z.d, 1) === day && (q.z.s || '').indexOf(start) >= 0 && (!stage || (((D.stages || []).filter(function (x) { return x.id === q.z.st; })[0] || {}).n || '').toLowerCase() === String(stage).toLowerCase()); })[0];
+        if (!hit) hit = R.filter(function (q) { return dnL(q.z.d, 1) === day; })[0];
+        if (hit) { SD = hit.z.d; SHL = String(hit.z.id); }
+        drawSch(); paint(); try { lu.scrollIntoView({ block: 'start' }); } catch (x) {}
+        return true;
+      };
+      paint();
+    })();
     // The artist pop-up (spec item 7, first cut: no liner-note story yet). Desktop: a side panel; phone: a sheet. On the grid it only opens;
     // the player keeps what it was playing. A place or a day and time in it jumps to that spot on this schedule, never the Farm map.
     var pp = null;
