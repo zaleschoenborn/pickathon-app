@@ -1649,6 +1649,14 @@
        The bar under it reads the season until something plays. */
     if (c.kick) t.appendChild(phEl('span', 'k', c.kick));
     t.appendChild(phEl('b', '', c.show || ''));
+    /* Dec 12 22:45 (Zale): the photo is a moment from one episode, so it names that band and song */
+    if (c.heroA) {
+      var w = phEl('span', 'w');
+      w.appendChild(phEl('i', '', c.heroA));
+      var sm = [c.heroS, c.heroY ? 'Pickathon ' + c.heroY : ''].filter(Boolean).join(' \u00b7 ');
+      if (sm) w.appendChild(phEl('em', '', sm));
+      t.appendChild(w);
+    }
     phSync(Q[i]);
     cv.appendChild(t);
     var r = phEl('button', 'pk-vo-cvr');
@@ -1724,6 +1732,9 @@
       P + ' .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       P + ' .pk-vo-cvt b{font:400 40px/1 ' + D + ';letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.45)}',
       P + ' .pk-vo-cvt b:not(#pkz#pkz){display:block;font:400 44px/.98 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.5)}',
+      P + ' .pk-vo-cvt .w{display:flex;flex-direction:column;gap:2px;margin-top:8px}',
+      P + ' .pk-vo-cvt .w i:not(#pkz#pkz){font:400 22px/1.05 ' + D + '!important;font-style:normal!important;letter-spacing:.03em;text-transform:uppercase;color:#F4EFE6}',
+      P + ' .pk-vo-cvt .w em{font:500 16px/1.3 system-ui,sans-serif;font-style:normal;color:#D8D2C6}',
       P + ' .pk-vo-cvr{position:absolute;left:50%;top:44%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:3px solid #fff;background:rgba(8,10,7,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
       P + ' .pk-vo-cvr svg{width:40px;height:40px;margin-left:5px}',
       P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000!important;background:#000 center/cover no-repeat}',
