@@ -59,6 +59,13 @@
       window.__pkRadio(list, label, nm, yr, ctx, i0);   /* Dec 12: pass the start index too (the artist player's first tap started at video 1) */
     });
   };
+  /* Dec 14: a place's page (Schedule | Art) lives with the player (pages/player/0731); calls wait for it the same way */
+  window.__pkPlace = function (id, o) {
+    later(function () {
+      if (window.__pkPlace && !window.__pkPlace._stub) window.__pkPlace(id, o);
+    });
+  };
+  window.__pkPlace._stub = 1;
   window.__pkVideo = function () {
     var a = arguments;
     later(function () {

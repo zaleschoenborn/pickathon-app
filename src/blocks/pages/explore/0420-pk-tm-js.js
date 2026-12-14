@@ -180,7 +180,7 @@
     if (H.classList.contains('pk-fullpg-noar') !== !!(on && noArrow)) H.classList.toggle('pk-fullpg-noar', !!(on && noArrow));
     try {
       var lh = document.getElementById('lx-host'); /* tells the page inside whether the back arrow is showing */
-      if (lh && lh.classList.contains('pk-fparr') !== !!(on && !noArrow)) lh.classList.toggle('pk-fparr', !!(on && !noArrow));
+      if (lh && lh.classList.contains('pk-fparr') !== !!on) lh.classList.toggle('pk-fparr', !!on);   /* Dec 14: the round button shows in a browser too (as the menu) */
     } catch (e) {}
     if (!document.getElementById('pk-fullpg-css')) {
       var st = document.createElement('style');
@@ -188,7 +188,7 @@
       st.textContent =
         'html.pk-fullpg body #root .pkp>header,html.pk-fullpg body footer,html.pk-fullpg body .pl-foot,html.pk-fullpg body #pk-appban,html.pk-fullpg body nav[aria-label="App"]{display:none!important}' +
         '.pk-fpbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:none;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
-        '.pk-fpbk svg{width:22px;height:22px}.pk-fpbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}html.pk-fullpg .pk-fpbk{display:grid}html.pk-fullpg.pk-fullpg-noar .pk-fpbk{display:none}' +
+        '.pk-fpbk svg{width:22px;height:22px}.pk-fpbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}html.pk-fullpg .pk-fpbk{display:grid}' +
         '@media (min-width:900px){.pk-fpbk{top:18px;left:18px;width:48px;height:48px}}';
       document.head.appendChild(st);
     }
@@ -215,6 +215,18 @@
         }
       } catch (e) {}
     }
+    /* Dec 14 08:06 (Zale: "I got stuck at the Watch page"): in a phone browser Lineup and Watch hide the site header and show no back
+       arrow, so a visitor who opened Watch directly had no way out. There the round button is the site menu instead (Plan's More sheet). */
+    if (fpBtn) {
+      var mn = !!(on && noArrow);
+      if (fpBtn._mn !== mn) {
+        fpBtn._mn = mn;
+        fpBtn.setAttribute('aria-label', mn ? 'Menu' : 'Back');
+        fpBtn.innerHTML = mn
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+      }
+    }
     if (on && !fpBtn) {
       fpBtn = document.createElement('button');
       fpBtn.type = 'button';
@@ -222,6 +234,15 @@
       fpBtn.setAttribute('aria-label', 'Back');
       fpBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
       fpBtn.addEventListener('click', function () {
+        if (fpBtn._mn) {
+          try {
+            if (window.__pkPagesLoad)
+              window.__pkPagesLoad('plan', function () {
+                try { if (window.__pkPlan2) window.__pkPlan2.more(fpBtn); } catch (x) {}
+              });
+          } catch (x) {}
+          return;
+        }
         try {
           var A2 = window.__pkApp,
             s2 = (A2 && A2.state.stack) || [];

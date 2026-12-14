@@ -103,10 +103,11 @@
       '@media (orientation:landscape) and (max-height:520px){.pk-vo{align-items:center;padding:12px max(64px,calc(env(safe-area-inset-right,0px) + 24px)) 12px max(28px,calc(env(safe-area-inset-left,0px) + 12px))}.pk-vo-x{right:max(14px,env(safe-area-inset-right,0px))}.pk-vo-nav button{padding:0 12px;min-height:40px}.pk-vo-row{gap:8px}.pk-vo-col{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:16px;align-items:start;margin:0 auto}.pk-vo-low{margin-top:0;padding-top:34px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:none}.pk-vo-low::-webkit-scrollbar{display:none}.pk-vo-name{font-size:clamp(20px,3.4vw,28px)}.pk-vo-upl,.pk-vo-up{display:none}.pk-vo-fr.pk-sp{height:300px}.pk-vo-strip:not([hidden]),.pk-vo-shm .pk-vo-strip:not([hidden]){display:none!important}}' +
       /* Dec 11 (Zale, installed app on a Watch show page: the video slid over the X and there was no way out): on a phone held upright the video stops below its own bar for the X, so nothing can cover it */
       '@media (max-width:899px) and (orientation:portrait){.pk-vo{padding-top:calc(72px + env(safe-area-inset-top,0px))}.pk-vo-x{top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:48px!important;height:48px!important;z-index:2147483600!important;transform:translateZ(0)}.pk-vo-fr{box-shadow:0 0 0 16px #080A07,-40px 0 0 16px #080A07,40px 0 0 16px #080A07,0 12px 24px -8px #080A07!important;border-radius:0!important}.pk-vo:before{content:"";position:fixed;left:0;right:0;top:0;height:calc(72px + env(safe-area-inset-top,0px));background:#080A07;z-index:5;pointer-events:none}}' +
-      /* Dec 14 01:32 (Zale, iPhone turned sideways: the video sat in a corner beside an empty column): a phone on its side is a TV. The
+      /* Dec 14 01:32 (Zale, iPhone turned sideways: the video sat in a corner beside an empty column): a phone on its side is a TV (unless the video is minimized: then it stays minimized). The
          video fills the screen edge to edge (as big as 16:9 fits), everything else hides, only the X stays; turn it back upright and
          the bar, shelf and liner notes return. */
-      '@media (orientation:landscape) and (max-height:520px){html .pk-vo{padding:0!important;background:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}html .pk-vo .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}html .pk-vo .pk-vo-fr{width:min(100vw,calc(100dvh * 16 / 9))!important;height:auto!important;max-height:100dvh!important;aspect-ratio:16/9!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:auto!important}html .pk-vo .pk-vo-low,html .pk-vo .pk-vo-upw,html .pk-vo .pk-vo-up,html .pk-vo .pk-vo-upl,html .pk-vo .pk-vo-strip,html .pk-vo .pk-vo-cb,html .pk-vo .pk-vo-shf,html .pk-vo .pk-vo-ln,html .pk-vo .pk-vo-ss,html .pk-vo .pk-vo-pc,html .pk-vo .pk-vo-capov,html .pk-vo .pk-vo-eh,html .pk-vo .pk-vo-dkr,html .pk-vo .pk-vo-dkb{display:none!important}html .pk-vo .pk-vo-x{position:fixed!important;top:max(10px,env(safe-area-inset-top,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;width:40px!important;height:40px!important;background:rgba(0,0,0,.45)!important;border-color:rgba(242,237,227,.35)!important;z-index:2147483600!important;opacity:.85}html.pk-vo-lock-body,html .pk-vo{overscroll-behavior:none}html .pk-vo .pk-vo-fs{display:flex!important}}' +
+      '@media (orientation:landscape) and (max-height:520px){html .pk-vo:not(.pk-vo-dock){padding:0!important;background:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-fr{width:min(100vw,calc(100dvh * 16 / 9))!important;height:auto!important;max-height:100dvh!important;aspect-ratio:16/9!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:auto!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-low,html .pk-vo:not(.pk-vo-dock) .pk-vo-upw,html .pk-vo:not(.pk-vo-dock) .pk-vo-up,html .pk-vo:not(.pk-vo-dock) .pk-vo-upl,html .pk-vo:not(.pk-vo-dock) .pk-vo-strip,html .pk-vo:not(.pk-vo-dock) .pk-vo-cb,html .pk-vo:not(.pk-vo-dock) .pk-vo-shf,html .pk-vo:not(.pk-vo-dock) .pk-vo-ln,html .pk-vo:not(.pk-vo-dock) .pk-vo-ss,html .pk-vo:not(.pk-vo-dock) .pk-vo-pc,html .pk-vo:not(.pk-vo-dock) .pk-vo-capov,html .pk-vo:not(.pk-vo-dock) .pk-vo-eh,html .pk-vo:not(.pk-vo-dock) .pk-vo-dkr,html .pk-vo:not(.pk-vo-dock) .pk-vo-dkb{display:none!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-x{position:fixed!important;top:max(10px,env(safe-area-inset-top,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;width:40px!important;height:40px!important;background:rgba(0,0,0,.45)!important;border-color:rgba(242,237,227,.35)!important;z-index:2147483600!important;opacity:.85}html.pk-vo-lock-body,html .pk-vo:not(.pk-vo-dock){overscroll-behavior:none}html .pk-vo:not(.pk-vo-dock) .pk-vo-fs{display:flex!important}}' +
+      '.pk-vo-fr video.pk-vo-nv{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain;border:0;display:block}.pk-vo-fr video.pk-vo-nv.pk-vo-park{display:none}' +
       '.pk-vo-fs{display:none;position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 50px);z-index:2147483600;width:40px;height:40px;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(0,0,0,.45);color:#F2EDE3;cursor:pointer;opacity:.85}.pk-vo-fr:fullscreen{width:100vw!important;height:100vh!important;max-height:none!important;background:#000}' +
       '.pk-vo-kick{display:flex;align-items:center;gap:10px;min-width:0}.pk-vo-kick img{height:34px;width:auto;flex:none}.pk-vo-kick span{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.pk-vo-name{font-family:"Pickathon 2014",sans-serif;font-size:clamp(24px,4.4vw,36px);line-height:1.02;color:#F2EDE3;margin:0;font-weight:400;overflow-wrap:anywhere}.pk-vo-song{font:700 clamp(16px,2.6vw,20px)/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#DCD6C9;margin:0}.pk-vo-name:empty,.pk-vo-song:empty,.pk-vo-cap:empty{display:none}.pk-vo-cap{font:600 13px/1.35 system-ui,sans-serif;color:#CFC9BC}' +
@@ -161,6 +162,10 @@
         st: st,
         s: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?' + yp + (st ? '&start=' + st : ''),
       };
+    /* Dec 14 (Zale: "we have a pro account"): Pickathon's own Vimeo videos with a direct play link (Vimeo Pro, HLS) play in our own
+       video element where the browser plays HLS itself (iPhone, iPad, Safari, Android Chrome): one sound tap for the visit, iPhone's own
+       full screen, lock-screen controls and AirPlay. Links live in lx/hls.json; anything without one keeps the Vimeo window. */
+    if (vm && HLS[vm[1]] && nvOK()) return { y: 0, nv: 1, vid: vm[1], st: st, s: HLS[vm[1]] };
     if (vm) {
       var h = vm[2] || (u.match(/[?&]h=([0-9a-z]+)/) || [])[1];
       if (!h) {
@@ -280,7 +285,17 @@
     } catch (x) {}
     if (d.event === 'infoDelivery' && d.info && typeof d.info.muted === 'boolean') rmu = d.info.muted;
     else if (d.method === 'getMuted' && typeof d.value === 'boolean') rmu = d.value;
-    if (rmu === true && !muted && Date.now() > mg) {
+    var had0 = false;
+    try { had0 = sessionStorage.getItem('pkSnd') === '1'; } catch (x) {}
+    if (rmu === true && !muted && Date.now() > mg && had0 && fr && fr.contentWindow && !fr._retry) {
+      fr._retry = 1;   /* sound was on this visit: ask the window to unmute itself once before showing the button (Dec 14) */
+      try {
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+        fr.contentWindow.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+      } catch (x) {}
+      rmu = null;
+      mg = Date.now() + 900;
+    } else if (rmu === true && !muted && Date.now() > mg) {
       muted = true;
       sessMuted = true;
       soundOn = false;
@@ -336,6 +351,85 @@
         fr.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'play' }), '*');
       } catch (x) {}
     }
+  }
+  var HLS = {}, nvEl = null;
+  try {
+    fetch('lx/hls.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      HLS = j || {};
+      /* the player can open before the list arrives: switch the clip that is playing now onto our own player if it has a link */
+      try {
+        var S1 = o && Q[i] ? src(Q[i].u) : null;
+        if (S1 && S1.nv && (!fr || fr.tagName !== 'VIDEO')) play();
+      } catch (x) {}
+    }).catch(function () {});
+  } catch (x) {}
+  /* sideways on an iPhone: our own video goes into iPhone's own full screen (no Safari bars); upright again, it comes back */
+  try {
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () {
+        if (!o || !fr || fr.tagName !== 'VIDEO' || o.classList.contains('pk-vo-dock')) return;
+        var land = window.innerWidth > window.innerHeight;
+        try {
+          if (land && !fr.webkitDisplayingFullscreen && fr.webkitEnterFullscreen) fr.webkitEnterFullscreen();
+          else if (!land && fr.webkitDisplayingFullscreen && fr.webkitExitFullscreen) fr.webkitExitFullscreen();
+        } catch (x) {}
+      }, 250);
+    });
+  } catch (x) {}
+  function nvOK() {
+    try { return !!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'); } catch (x) { return false; }
+  }
+  /* our own video element: ONE for the whole visit, so the sound the visitor turned on stays on from song to song */
+  function playNv(S, t, mu) {
+    Object.keys(engs).forEach(function (q) { if (q !== 'nv') park(engs[q]); });
+    box.querySelectorAll('iframe').forEach(function (n) { if (!n._k) n.remove(); });
+    box.classList.remove('pk-sp');
+    clearTimeout(stT);
+    if (!nvEl || !nvEl.isConnected) {
+      nvEl = document.createElement('video');
+      nvEl.className = 'pk-vo-nv';
+      nvEl.setAttribute('playsinline', '');
+      nvEl.setAttribute('webkit-playsinline', '');
+      nvEl.setAttribute('x-webkit-airplay', 'allow');
+      nvEl.controls = true;
+      nvEl.preload = 'auto';
+      nvEl._k = 'nv';
+      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; });
+      nvEl.addEventListener('ended', function () { if (Q.length > 1) step(1); });
+      nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1); });
+      nvEl.addEventListener('volumechange', function () {
+        if (!nvEl.muted && muted) { muted = false; sessMuted = false; soundOn = true; sndK.nv = true; if (sndEl) sndEl.hidden = true; }
+      });
+      box.insertBefore(nvEl, box.firstChild);
+    }
+    engs.nv = nvEl;
+    nvEl.classList.remove('pk-vo-park');
+    fr = nvEl;
+    started = false; ended = false; dur = 0; lastT = 0;
+    guard = Date.now() + 2500;
+    if (nvEl.getAttribute('src') !== S.s) {
+      nvEl.src = S.s;
+      if (S.st) nvEl.addEventListener('loadedmetadata', function f0() { nvEl.removeEventListener('loadedmetadata', f0); try { nvEl.currentTime = S.st; } catch (x) {} });
+    }
+    try { nvEl.poster = t.th || ''; } catch (x) {}
+    var wantSnd = !mu && (soundOn || sndK.nv || !IOS);
+    nvEl.muted = !wantSnd;
+    muted = !wantSnd;
+    if (sndEl) sndEl.hidden = wantSnd;
+    var pr = nvEl.play();
+    if (pr && pr.catch) pr.catch(function () {
+      nvEl.muted = true; muted = true; sessMuted = true;
+      if (sndEl) sndEl.hidden = false;
+      try { var p2 = nvEl.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (x) {}
+    });
+    try {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: t.s || t.a || '', artist: (t.a || '') + ' at Pickathon', album: (shm && shm.show) || 'Pickathon', artwork: t.th ? [{ src: t.th, sizes: '512x512' }] : [] });
+        navigator.mediaSession.setActionHandler('nexttrack', function () { step(1); });
+        navigator.mediaSession.setActionHandler('previoustrack', function () { step(-1); });
+      }
+    } catch (x) {}
+    fill(t);
   }
   function key(e) {
     if (!o) return;
@@ -393,6 +487,11 @@
       if (Q.length > 1) step(1);
       return;
     }
+    if (S.nv) {
+      playNv(S, t, mu);
+      return;
+    }
+    if (nvEl) park(nvEl);
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
         S.sp ? '' : S.y ? 'y' : 'v',
       eg = kk ? engs[kk] : null;
@@ -400,6 +499,7 @@
       if (fr && fr !== eg) park(fr);
       eg.classList.remove('pk-vo-park');
       fr = eg;
+      fr._retry = 0;
       box.classList.remove('pk-sp');
       clearTimeout(stT);
       started = false;
@@ -557,6 +657,24 @@
         setTimeout(function () {
           if (!o || fr !== cur || muted) return;
           if (rmu === true) {
+            /* Dec 14 07:50 (Zale: Tap for sound comes back on every new list): when the visitor already turned sound on this visit,
+               first ask the window to unmute itself; the button comes back only if it is still muted a moment later */
+            var had = false;
+            try { had = sessionStorage.getItem('pkSnd') === '1'; } catch (x) {}
+            if (had && !cur._retry) {
+              cur._retry = 1;
+              try {
+                var w = cur.contentWindow;
+                w.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+                w.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+                w.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+                w.postMessage(JSON.stringify({ method: 'setVolume', value: 1 }), '*');
+              } catch (x) {}
+              rmu = null;
+              mg = Date.now() + 900;
+              chkSnd(cur);
+              return;
+            }
             muted = true;
             sessMuted = true;
             soundOn = false;
@@ -568,6 +686,10 @@
   }
   function unmute() {
     if (!fr) return;
+    if (fr.tagName === 'VIDEO') {
+      fr.muted = false;
+      try { fr.volume = 1; var p3 = fr.play(); if (p3 && p3.catch) p3.catch(function () {}); } catch (x) {}
+    }
     try {
       var w = fr.contentWindow;
       w.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
@@ -1434,7 +1556,53 @@
   }
   function epList() {
     upEl.textContent = '';
+    /* Dec 14 (Zale, journey spec): a place is a season whose episodes are its schedule; the place view draws the list (0731) */
+    if (shm && shm.place && shm.place.list) {
+      upLab.hidden = true;
+      upEl.hidden = false;
+      try {
+        shm.place.list(upEl, { i: i, Q: Q, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); } });
+      } catch (e) {}
+      return;
+    }
     upLab.hidden = upEl.hidden = Q.length < 1;
+    /* Dec 14 (design_farm-159): ctx.episodes_view 'list' draws the episodes as a list with words (a guide has few episodes): the stage
+       photo, "LUCKY BARN · 2015" (q.k), act and song, and the episode's short place line (q.pl.line) */
+    if (shm && shm.episodes_view === 'list') {
+      upEl.classList.add('pk-vo-el');
+      upEl.classList.remove('pk-vo-eps');   /* the episode grid rules would make two columns */
+      Q.forEach(function (q, idx) {
+        var m = meta(q),
+          b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pk-vo-elr' + (idx === i ? ' on' : '');
+        if (idx === i) b.setAttribute('aria-current', 'true');
+        b.setAttribute('aria-label', (m.k || q.k || '') + ': ' + (m.a || '') + (m.song ? ', ' + m.song : ''));
+        var ph = phEl('span', 'p');
+        if (m.th || q.th) ph.style.backgroundImage = 'url("' + (m.th || q.th) + '")';
+        if (idx === i) ph.appendChild(phEl('u', '', 'Playing'));
+        b.appendChild(ph);
+        var tx = phEl('span', 'tx');
+        if (m.k || q.k) tx.appendChild(phEl('i', '', m.k || q.k));
+        tx.appendChild(phEl('b', '', m.a || String(q.c || '')));
+        if (m.song) tx.appendChild(phEl('s', '', m.song));
+        if (q.pl && q.pl.line) tx.appendChild(phEl('small', '', q.pl.line));
+        b.appendChild(tx);
+        b.onclick = function (e) {
+          if (upEl._drag) return e.preventDefault();
+          if (idx === i) return;
+          sessMuted = false;
+          i = idx;
+          play();
+        };
+        upEl.appendChild(b);
+      });
+      return;
+    }
+    if (upEl.classList.contains('pk-vo-el')) {
+      upEl.classList.remove('pk-vo-el');
+      if (shm) upEl.classList.add('pk-vo-eps');
+    }
     Q.forEach(function (q, idx) {
       var m = meta(q),
         b = document.createElement('button');
@@ -1606,6 +1774,11 @@
   /* Dec 8 (one shell, two engines; Zale): the YouTube and the Vimeo engine each stay alive for as long as the player is open (and 15 minutes after), so a song that changes service switches engines instead of building a new iframe, which a browser blocks sound on. */
   function park(f) {
     if (!f) return;
+    if (f.tagName === 'VIDEO') {
+      try { f.pause(); } catch (x) {}
+      f.classList.add('pk-vo-park');
+      return;
+    }
     try {
       var w = f.contentWindow;
       if (f._k === 'y') w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
@@ -2275,6 +2448,21 @@
       '.pk-vo-shf .t span,.pk-vo-lnh .t span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       '.pk-vo-shf .t b:not(#pkz#pkz),.pk-vo-lnh .t b:not(#pkz#pkz){display:block;margin-top:4px;font:400 22px/1 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;color:#F2EDE3}',
       '.pk-vo-lnh{display:flex;align-items:center;gap:14px;padding:0 16px 10px}',
+      /* Dec 14 (design_farm-159): a guide's place block and its episodes as a list with words */
+      '.pk-vo-plb{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:14px 16px;background:#2B2628 center/cover;border-bottom:1px solid #3F383A}',
+      '.pk-vo-plb img{width:40px;height:40px;flex:none;object-fit:contain}',
+      '.pk-vo-plb .t b{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-plb .t em{display:block;margin-top:5px;font:500 15px/1.4 system-ui,sans-serif;font-style:normal;color:#E8E2D5}',
+      '.pk-vo-up.pk-vo-el{display:block!important;overflow:visible!important}.pk-vo-up.pk-vo-el>button.pk-vo-elr{width:100%!important;flex:none}',
+      '.pk-vo-up .pk-vo-elr{display:flex;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid #3F383A;background:transparent;color:#F4EFE6;text-align:left;cursor:pointer;font:inherit}',
+      '.pk-vo-up .pk-vo-elr.on{background:#352F31;box-shadow:-16px 0 0 #352F31,16px 0 0 #352F31}',
+      '.pk-vo-elr .p{flex:none;width:104px;height:78px;border-radius:10px;background:#1E1A1B center/cover;position:relative;overflow:hidden}',
+      '.pk-vo-elr.on .p{box-shadow:inset 0 0 0 2px #F2CF62}',
+      '.pk-vo-elr .p u{position:absolute;left:6px;top:6px;text-decoration:none;font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1A1617;background:#F2CF62;padding:4px 5px;border-radius:4px}',
+      '.pk-vo-elr .tx{flex:1;min-width:0}.pk-vo-elr .tx i{display:block;font:800 14px/1.2 system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-elr .tx b{display:block;margin-top:4px;font:750 17px/1.2 system-ui,sans-serif}',
+      '.pk-vo-elr .tx s{display:block;margin-top:3px;text-decoration:none;font:500 14px/1.3 system-ui,sans-serif;color:#CFC9BC}',
+      '.pk-vo-elr .tx small{display:block;margin-top:5px;font:500 14px/1.35 system-ui,sans-serif;color:#E8E2D5}',
       '.pk-vo-lnh img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}',
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
@@ -2297,16 +2485,23 @@
       P + ' .pk-vo-cb.lu.sr img.av{border-radius:50%;object-fit:cover}',
       P + ' .pk-vo-cb.lu.sr .q{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       P + ' .pk-vo-cb.lu.sr .q i:not(#pkz#pkz){display:inline;position:static;width:auto;height:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}',
-      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6}',
+      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6;font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em}',
       P + ' .pk-vo-cb.lu.sr .q i.yr:not(#pkz#pkz){color:#F2CF62}',
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
-      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 11px 5px 12px;border-radius:999px;border:1px solid rgba(242,207,98,.55);background:rgba(242,207,98,.1);font:700 12px/1 ' + D + ';letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}',
-      P + ' .pk-vo-cb.lu.sr .sp b{color:#F2CF62;font-weight:700}',
-      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#F4EFE6;opacity:.85}',
-      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:6px;color:#F2CF62}',
-      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#F2CF62;margin-left:1px}',
+      P + ' .pk-vo-all{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 32px);margin:4px 16px 14px;padding:12px 44px 12px 16px;border-radius:16px;border:1px solid #5A5254;background:rgba(242,207,98,.06);color:#F4EFE6;text-align:left;cursor:pointer;position:relative}',
+      P + ' .pk-vo-hd:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
+      P + ' .pk-vo-all b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F4EFE6}',
+      P + ' .pk-vo-all span{font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2CF62;letter-spacing:.02em}',
+      P + ' .pk-vo-all:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2.5px solid #F2CF62;border-right:2.5px solid #F2CF62;transform:rotate(45deg)}',
+      P + ' .pk-vo-cb.lu.sr{min-height:64px}',
+      P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
+      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:38px;padding:0 14px 0 16px;border-radius:999px;border:1.5px solid rgba(242,207,98,.75);background:rgba(242,207,98,.08);font:700 14px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#F4EFE6}',
+      P + ' .pk-vo-cb.lu.sr .sp b{color:#F2CF62;font-weight:800;font-size:16px}',
+      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#F4EFE6;font-weight:700}',
+      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:7px;color:#F2CF62}',
+      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#F2CF62;margin-left:1px;font-size:13px}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -2368,7 +2563,7 @@
     if (!a || !window.__lxKey) return '';
     var k = '';
     try {
-      k = window.__lxKey('act', { n: a, y: shm && shm.key === 'lu27' ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
+      k = window.__lxKey('act', { n: a, y: shm && (shm.key === 'lu27' || shm.place) ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
     } catch (e) {}
     return k;
   }
@@ -2431,6 +2626,7 @@
     PH.cb = phEl('button', 'pk-vo-cb');
     PH.cb.type = 'button';
     PH.cb.onclick = function (e) {
+      if (shm && shm.place) return;
       if (shm && shm.key === 'lu27' && window.__lu27Pick) {
         var t = e && e.target && e.target.closest ? e.target.closest('[data-pk]') : null;
         phDock(true);
@@ -2526,7 +2722,9 @@
   function phPP(btn) {
     if (!fr) return;
     PH.paused = !PH.paused;
-    try {
+    if (fr.tagName === 'VIDEO') {
+      try { if (PH.paused) fr.pause(); else { var p4 = fr.play(); if (p4 && p4.catch) p4.catch(function () {}); } } catch (x) {}
+    } else try {
       var w = fr.contentWindow;
       if (fr._k === 'y') w.postMessage(JSON.stringify({ event: 'command', func: PH.paused ? 'pauseVideo' : 'playVideo', args: [] }), '*');
       else w.postMessage(JSON.stringify({ method: PH.paused ? 'pause' : 'play' }), '*');
@@ -2617,6 +2815,7 @@
   }
   /* called for every new video: the caption on the video, the bar, the shelf */
   function phSync(M) {
+    try { window.dispatchEvent(new CustomEvent('pk-vo-now', { detail: { q: Q[i], i: i, key: shm ? shm.key : '' } })); } catch (e) {}
     if (!shm || !PH.cb) return;
     PH.M = M;
     var art = !!shm.artist,
@@ -2633,7 +2832,9 @@
     var cb = PH.cb;
     cb.textContent = '';
     /* Dec 14 (design_home-140): a channel list across years (Discoveries from Home) names no year: the year sits on each tile */
-    var y = shm.chan && !shm.y && (shm.seasons || 0) <= 1 ? '' : String(shm.y || M.y || '');
+    /* Dec 14 (design_farm-161): a guide series (one season, no year of its own, e.g. the Farm's Music guide) shows no season year; each
+       episode names its own place and year */
+    var y = (shm.chan || !shm.artist) && !shm.y && (shm.seasons || 0) <= 1 ? '' : String(shm.y || M.y || '');
     if (art) {
       if (q.th) {
         var av = phEl('img', 'av');
@@ -2649,7 +2850,10 @@
       cb.appendChild(ic);
     }
     var n = Q.length;
-    if (shm.key === 'lu27') {
+    if (shm.place && shm.place.bar) {
+      cb.classList.add('lu', 'pl');
+      try { shm.place.bar(cb, Q[i]); } catch (e) {}
+    } else if (shm.key === 'lu27') {
       /* Dec 13 20:46 (Zale): under the video sits only the lineup's picker bar (the same sentence as the page), with your place in the
          lineup; the name lives on the video (fading title) and on the now-playing shelf */
       cb.classList.add('lu');
@@ -2668,10 +2872,6 @@
         tg.appendChild(b);
       });
       cb.appendChild(tg);
-      var pr = phEl('span', 'pr'), pi = phEl('i');
-      pi.style.width = (Q.length ? ((i + 1) / Q.length) * 100 : 0).toFixed(1) + '%';
-      pr.appendChild(pi);
-      cb.appendChild(pr);
       cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');
     } else {
       /* Dec 13 22:30-22:35 (Zale): every player gets the lineup's one quiet line under the video. A series reads SERIES · YEAR, and the
@@ -2682,7 +2882,8 @@
       if (art) {
         p1.appendChild(phEl('i', 'nm', (shm.show || M.a || '') + ' at Pickathon'));
       } else {
-        p1.appendChild(phEl('i', 'nm', shm.show || ''));
+        /* Dec 14 07:52 (Zale): the series by its own name, like the Farm (On The Farm, Slab, Pumphouse), bigger; the season pill is the call to action */
+        p1.appendChild(phEl('i', 'nm', String(shm.show || '').replace(/\s+(Sessions|Series)$/i, '')));
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
            year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
         if (y && (shm.seasons || 0) <= 1) {
@@ -2697,15 +2898,36 @@
         sp.appendChild(phEl('em', '', shm.seasons + ' seasons'));
         cb.appendChild(sp);
       }
-      var pr1 = phEl('span', 'pr'), pi1 = phEl('i');
-      pi1.style.width = (n ? ((i + 1) / n) * 100 : 0).toFixed(1) + '%';
-      pr1.appendChild(pi1);
-      cb.appendChild(pr1);
+      /* Dec 14 08:08 (Zale): the gold line under the bar only showed which episode of the list was playing and read as a stuck
+         progress bar; it is gone (here and on the Lineup) */
       cb.setAttribute('aria-label', art ? (shm.show || '') + ' at Pickathon, ' + (i + 1) + ' of ' + n : (shm.show || '') + ', ' + y + ', ' + (i + 1) + ' of ' + n + '. Show all seasons');
     }
     if (PH.ss.classList.contains('open')) phSeasons();
     var uw = upEl && upEl.parentNode;
-    if (uw && !uw.querySelector('.pk-vo-eh')) {
+    /* Dec 14 (design_farm-159/-161, Zale chose "series + list"): a guide episode shows off a place. Its place block (q.pl: name, year,
+       line, icon, bg) sits under the video, above the episodes; the artist's liner notes stay one pull up in the shelf */
+    if (uw) {
+      var pb0 = uw.querySelector('.pk-vo-plb'),
+        pl = (Q[i] || {}).pl;
+      if (pb0 && (!pl || pb0._q !== Q[i])) pb0.remove();
+      if (pl && (!pb0 || pb0._q !== Q[i])) {
+        var pb = phEl('div', 'pk-vo-plb');
+        pb._q = Q[i];
+        if (pl.bg) pb.style.backgroundImage = 'linear-gradient(90deg,rgba(21,17,15,.92),rgba(21,17,15,.72)),url("' + pl.bg + '")';
+        if (pl.icon) {
+          var pic = phEl('img');
+          pic.alt = '';
+          pic.src = pl.icon;
+          pb.appendChild(pic);
+        }
+        var pt = phEl('span', 't');
+        pt.appendChild(phEl('b', '', [pl.name, pl.year].filter(Boolean).join(' \u00b7 ')));
+        if (pl.line) pt.appendChild(phEl('em', '', pl.line));
+        pb.appendChild(pt);
+        uw.insertBefore(pb, uw.firstChild);
+      }
+    }
+    if (uw && !uw.querySelector('.pk-vo-eh') && !shm.place) {
       var eh = phEl('div', 'pk-vo-eh');
       eh.appendChild(phEl('span', '', (y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
       if (shm.cr) eh.appendChild(phEl('span', 'cr', shm.cr));   /* Dec 12: partner credit (copy_review-24), Watch passes it in the season context */
@@ -2996,6 +3218,51 @@
     }, 60);
   }
   /* builds the liner notes sheet (once per act) without opening it, so a pull-up can carry the real notes under the finger */
+  var WEP = null;
+  function wep() {
+    if (!WEP) WEP = fetch('lx/watch_eps.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+    return WEP;
+  }
+  function artList(D, name) {
+    var ai = -1;
+    (D.ar || []).some(function (a, k) { if (a && a[0] === name) { ai = k; return true; } return false; });
+    if (ai < 0) return [];
+    var L = [];
+    (D.e || []).forEach(function (e) {
+      if (e[4] !== ai) return;
+      var u = e[0], im = e[5] || '';
+      L.push({
+        u: u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u,
+        a: name, s: e[1] || '', y: e[2] || '', c: name + ' \u00b7 ' + (e[1] || ''),
+        th: !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + (im.indexOf('/') > 0 ? '.jpg' : '/maxres2.jpg') : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im,
+        po: e[6] || '', vn: ((D.sh || [])[e[3]] || {}).t || ''
+      });
+    });
+    L.sort(function (a, b) { return String(a.y).localeCompare(String(b.y)); });
+    return L;
+  }
+  function artLine(ln, name) {
+    if (!name) return;
+    wep().then(function (D) {
+      if (!D || !PH.ln || PH.ln !== ln) return;
+      var L = artList(D, name);
+      if (L.length < 2) return;
+      var ys = [];
+      L.forEach(function (x) { if (ys.indexOf(x.y) < 0) ys.push(x.y); });
+      var b = phEl('button', 'pk-vo-all');
+      b.type = 'button';
+      b.appendChild(phEl('b', '', 'All ' + L.length + ' of their Pickathon videos'));
+      b.appendChild(phEl('span', '', (ys.length > 1 ? ys[0] + '\u2013' + ys[ys.length - 1] + ' \u00b7 ' + ys.length + ' Pickathons' : 'Pickathon ' + ys[0])));
+      b.onclick = function () {
+        var cu = (Q[i] || {}).u, i0 = 0;
+        L.forEach(function (x, k) { if (x.u === cu) i0 = k; });
+        phLiner(false);
+        show(L, name, true, null, { show: name, artist: name, y: '', seasons: 1, chan: true }, i0);
+      };
+      var hh = ln.querySelector('.pk-vo-lnh');
+      if (hh && hh.parentNode) hh.parentNode.insertBefore(b, hh.nextSibling);
+    });
+  }
   function phLnBuild() {
     var ln = PH.ln;
     if (!ln || !PH.k) return;
@@ -3027,6 +3294,9 @@
       t.appendChild(phEl('b', '', M.a || ''));
       h.appendChild(t);
       ln.appendChild(h);
+      /* Dec 14 08:21 (Zale: how do they click into an artist's past Pickathon performances from Watch?): one line under the name plays
+         every video of theirs, year by year (session series included), in this same player */
+      if (!(shm && shm.artist)) artLine(ln, M.a || '');
       var sb = phEl('div', 'pk-vo-sb');
       phPullDown(sb, ln, function () {
         phLiner(false);
@@ -3162,6 +3432,8 @@
   window.addEventListener('resize', function () {
     if (!o || o.classList.contains('pk-vo-idle') || !shm) return;
     var want = phMQ();
+    /* Dec 14 01:52 (Zale): a minimized video stays minimized when the phone turns sideways (no jump to full screen) */
+    if (!want && o.classList.contains('pk-vo-dock') && window.innerHeight <= 520) return;
     if (want !== phOn()) {
       if (!want) {
         phDock(false);
@@ -3311,6 +3583,41 @@
       }, 900);
   };
   window.__pkVideo = show;
+  /* Dec 14 (place view, 0731): what plays now, minimize/open, and swap the playlist without restarting the video */
+  window.__pkNow = function () {
+    var on = !!o && o.isConnected && !o.classList.contains('pk-vo-idle');
+    return { open: on, dock: on && o.classList.contains('pk-vo-dock'), q: on ? Q[i] : null, i: i, key: on && shm ? shm.key : '', paused: !!PH.paused, ctx: on ? shm : null };
+  };
+  window.__pkDock = function (on) { try { phDock(!!on); } catch (e) {} };
+  window.__pkRequeue = function (list, i0, ctx) {
+    if (!o || !list || !list.length) return false;
+    Q = list.slice();
+    i = i0 > 0 && i0 < Q.length ? i0 : 0;
+    if (ctx) { shm = ctx; curLab = ctx.show || curLab; }
+    try { epList(); } catch (e) {}
+    try { phSync(meta(Q[i])); } catch (e) {}
+    return true;
+  };
+  /* Dec 14 13:20 (Zale, place view correction C): tapping any act brings its liner notes up. __pkLinerOpen pulls up the notes of what is on
+     screen; __pkLiner paints an act's notes (the same page and style as here) into another host, for an act with nothing to play, while
+     whatever plays keeps playing in the dock */
+  window.__pkLinerOpen = function () {
+    try {
+      if (dkOn()) dkOpen(true);
+      else if (phOn()) phLiner(true);
+    } catch (x) {}
+  };
+  window.__pkLiner = function (name, host) {
+    var k = '';
+    try {
+      k = window.__lxKey ? window.__lxKey('act', { n: name, y: '' }) || '' : '';
+    } catch (x) {}
+    if (!k || k === 'wait' || !host) return Promise.resolve(k === 'wait' ? 'wait' : false);
+    return phLnLoad(k).then(function (html) {
+      phLnPaint(host, html);
+      return true;
+    });
+  };
   /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */
   window.__pkVideoLink = function (a) {
     var h = a.getAttribute('href') || '';
