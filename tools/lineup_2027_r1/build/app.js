@@ -137,14 +137,16 @@
     if (c.hasAttribute('data-aplay') && window.__pkArtistPlay) { e.preventDefault(); e.stopPropagation(); window.__pkArtistPlay(c.getAttribute('data-aplay'), c.getAttribute('data-ay') || '', c.getAttribute('data-u') || c.getAttribute('data-clip'), c.getAttribute('data-sn') || ''); return; }
     // Dec 12 19:20 (Zale): the 2027 lineup plays each artist's promo video in the shared player, as a season of its own (phone: pinned video,
     // context bar, episodes, liner notes); the cards' bio photos are the episode pictures. 2026 is the stand-in until 2027 lands.
-    var op27 = c.closest('.ss-27');
+    var op27 = c.closest('.ss-27, .o27r');
     if (op27 && window.__pkRadio) {
       var lu27 = op27.parentNode && op27.parentNode.querySelector('.ss-lu27');
       var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-u]')).filter(function (x) { return !x.hidden; }) : [];
       var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
       if (L27.length) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-        window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null });
+        var st0 = c.getAttribute('data-start'), i0 = 0;   // Dec 13: Play on the photo starts at the act shown
+        if (st0) L27.forEach(function (x, i) { if (x.a === st0 && !i0) i0 = i; });
+        window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
         return;
       }
     }
@@ -431,7 +433,13 @@
   document.querySelectorAll('.ss-op').forEach(function (op) {
     var ph = op.querySelectorAll('.ss-ph'), c = 0, iv;
     if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
-      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); }, 7000);
+      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on');
+        // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
+        if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
+          if (cp) { cp.querySelector('small').textContent = ph[c].dataset.g || ''; cp.querySelector('b').textContent = (ph[c].dataset.n || '').toUpperCase(); }
+          if (rg) rg.setAttribute('data-start', ph[c].dataset.n || '');
+          [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); }); }
+      }, op.classList.contains('o27') ? 4000 : 7000);
     var r = op.querySelector('.ss-r'), trk = op.querySelector('.trk');
     if (!r || !trk) return;
     function set(now) { r.classList.toggle('now', !!now); trk.setAttribute('aria-valuenow', now ? '1' : '0'); }
