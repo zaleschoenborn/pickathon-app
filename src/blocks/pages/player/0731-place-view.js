@@ -567,7 +567,7 @@
     w.appendChild(sh);
     var c = E('div', 'pkpv-cap'),
       t = E('div');
-    t.appendChild(E('small', '', hood().n + ' \u00b7 ' + dayName(r.day) + ' ' + r.t));
+    t.appendChild(E('small', '', r.kick != null ? r.kick : hood().n + ' \u00b7 ' + dayName(r.day) + ' ' + r.t));
     t.appendChild(E('b', '', r.n));
     c.appendChild(t);
     w.appendChild(c);
@@ -594,6 +594,10 @@
         if (!jr) return;
         e.preventDefault();
         e.stopPropagation();
+        if (r.jump) {   /* opened from another page (the Lineup schedule): that page decides where a set takes you */
+          s.remove();
+          return r.jump(jr.getAttribute('data-sday'), jr.getAttribute('data-sstart'), jr.getAttribute('data-sstage'));
+        }
         var d = D(),
           day = (d.days.filter(function (x) { return x.n === jr.getAttribute('data-sday'); })[0] || {}).id,
           st = (d.stages.filter(function (x) { return x.n === jr.getAttribute('data-sstage'); })[0] || {}).h;
@@ -1067,6 +1071,11 @@
     });
   }
   window.__pkPlace = open;
+  /* Dec 14 (Zale 12:40): the same still for an act with nothing to play, opened from the Lineup page's Schedule. o = { n, i, ak, kick, jump } */
+  window.__pkActStill = function (o) {
+    load();
+    still({ n: o.n, i: o.i || '', ak: o.ak || '', kick: o.kick || '', jump: o.jump || null, key: '' }, false);
+  };
   window.__pkPlaceClose = close;
   window.addEventListener('pk-vo-now', function () {
     played = true;
