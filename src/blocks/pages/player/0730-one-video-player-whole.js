@@ -2424,16 +2424,18 @@
       P + ' .pk-vo-cb.lu.sr img.av{border-radius:50%;object-fit:cover}',
       P + ' .pk-vo-cb.lu.sr .q{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       P + ' .pk-vo-cb.lu.sr .q i:not(#pkz#pkz){display:inline;position:static;width:auto;height:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}',
-      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6}',
+      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6;font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em}',
       P + ' .pk-vo-cb.lu.sr .q i.yr:not(#pkz#pkz){color:#F2CF62}',
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
-      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 11px 5px 12px;border-radius:999px;border:1px solid rgba(242,207,98,.55);background:rgba(242,207,98,.1);font:700 12px/1 ' + D + ';letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}',
-      P + ' .pk-vo-cb.lu.sr .sp b{color:#F2CF62;font-weight:700}',
-      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#F4EFE6;opacity:.85}',
-      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:6px;color:#F2CF62}',
-      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#F2CF62;margin-left:1px}',
+      P + ' .pk-vo-cb.lu.sr{min-height:64px}',
+      P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
+      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:38px;padding:0 14px 0 16px;border-radius:999px;border:0;background:#F2CF62;box-shadow:0 2px 10px rgba(0,0,0,.35);font:800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#2B2628}',
+      P + ' .pk-vo-cb.lu.sr .sp b{color:#2B2628;font-weight:800;font-size:16px}',
+      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#2B2628;font-weight:700}',
+      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:7px;color:#2B2628}',
+      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#2B2628;margin-left:1px;font-size:13px}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -2811,7 +2813,8 @@
       if (art) {
         p1.appendChild(phEl('i', 'nm', (shm.show || M.a || '') + ' at Pickathon'));
       } else {
-        p1.appendChild(phEl('i', 'nm', shm.show || ''));
+        /* Dec 14 07:52 (Zale): the series by its own name, like the Farm (On The Farm, Slab, Pumphouse), bigger; the season pill is the call to action */
+        p1.appendChild(phEl('i', 'nm', String(shm.show || '').replace(/\s+(Sessions|Series)$/i, '')));
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
            year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
         if (y && (shm.seasons || 0) <= 1) {
