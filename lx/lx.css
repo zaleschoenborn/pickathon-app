@@ -2112,6 +2112,30 @@ i.ap2-pe.none{background:#3a3436}
   .o27d{margin:0 0 18px;font:700 12.5px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#CFC7B9}
   .o27pl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:26px;padding:15px 16px;border:0;border-radius:999px;background:#F2CF62;color:#1D1A1B;font:800 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 }
+/* Dec 13 (Zale 16:33): tighter, hits harder; the lineup starts right under the photo, and on a phone the first cards peek */
+.o27w .lu27hd{display:none}
+.o27w>.ss-lu{padding-top:0}
+.o27w .ss-bar{margin-top:0;padding-top:10px}
+.o27cap b{font-size:34px;letter-spacing:.01em}
+.o27cap small{font-size:12.5px}
+@media (max-width:1023px){
+  .o27v{height:min(560px,66vh)}
+  .o27v:after{background:linear-gradient(180deg,rgba(14,12,11,.6) 0,rgba(14,12,11,0) 32%,rgba(14,12,11,0) 52%,rgba(14,12,11,.92) 100%)}
+  .o27cap{bottom:16px}
+  .o27dots{bottom:20px}
+  .o27wm.ph-only{bottom:74px;width:58%}
+  .o27v .ss-ring{top:40%}
+}
+@media (min-width:1024px){
+  .o27w .ss-bar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .o27v{height:460px}
+  .o27cap{left:24px;bottom:26px}.o27cap b{font-size:44px}
+  .o27rwm{width:86%}
+}
+@media (max-width:1023px){
+  .o27wm.ph-only{position:static;display:block;width:56%;max-width:300px;margin:0 0 12px}
+  .o27cap{right:70px}.o27cap b{font-size:28px;line-height:1.02}
+}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

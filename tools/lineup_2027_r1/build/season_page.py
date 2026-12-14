@@ -206,14 +206,14 @@ def lineup27_page(y):
     rot = [x for x in order if x['lu'] == 'music' and x['p'] and x['u']][:6]
     hl = ''.join('<li style="--zt:%d">%s</li>' % (zt(i), E(_ORIG.get(n, n).upper())) for i, n in enumerate(top))
     more = max(0, nm - len(top))
-    wm = img('i/y27-wm.webp', 640, fmt='PNG')
+    wm = img('i/y27-wmy.webp', 900, fmt='PNG')   # Dec 13: Travis's year wordmark (2027 over ON), gold; the bat stays in the header lockup
     h += ('<div class="o27w"><section class="ss-op ss-27 o27" data-y="%s"><div class="o27v">%s'
-          '<ul class="o27hl ph-only" aria-label="Headliners">%s<li class="o27m">AND %d MORE</li></ul><img class="o27wm ph-only" src="%s" alt="Pickathon 2027">'
+          '<ul class="o27hl ph-only" aria-label="Headliners">%s<li class="o27m">AND %d MORE</li></ul>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
-          '<div class="o27cap"><small>%s</small><b>%s</b></div><div class="o27dots" aria-hidden="true">%s</div></div></section>') % (
+          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b></div><div class="o27dots" aria-hidden="true">%s</div></div></section>') % (
           y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s" data-g="%s">' % (' on' if i == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), E(x['g'])) for i, x in enumerate(rot)),
-          hl, more, wm, E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING,
-          E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), ''.join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(len(rot))))
+          hl, more, E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING,
+          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), ''.join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(len(rot))))
     RCOL = ('<aside class="o27r dk-only"><img class="o27rwm" src="%s" alt="Pickathon 2027"><p class="o27d">AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</p>'
             '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul><button type="button" class="o27pl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027">'
             '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Play the lineup</button></aside></div>') % (
