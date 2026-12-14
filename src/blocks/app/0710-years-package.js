@@ -3222,6 +3222,7 @@ class Component extends DCLogic {
         mm = function (n) {
           return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         };
+      if (TIX.planOff) return 'Not this year. Every order is paid in full at checkout.'; /* PAYMENT PLAN flag off */
       return (
         (TIX.plans
           ? 'Yes. '

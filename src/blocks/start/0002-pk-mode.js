@@ -2,5 +2,6 @@
    The values below are the live line. `python3 tools/site_src.py states` writes the other modes to dist/<mode>/index.html with the values
    from src/modes/<mode>.json (the off-season line for Jan 5 is dist/off/). season: off | lineup | sched | fest. today: a fixed date or ''.
    Dec 11 (Zale): the live site models FULL SCHEDULE (2027 lineup and schedule out, 2026 stand-in data) on today's real date,
-   so ticket prices stay on the current round (Early Bird), not the Jan 13 model date in sched.json. */
-window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off' };
+   so ticket prices stay on the current round (Early Bird), not the Jan 13 model date in sched.json.
+   payPlan (Zale Dec 13, PAYMENT PLAN under TICKETS): false = no payment plan is offered or mentioned anywhere; true = rounds marked plans offer one. */
+window.__pkMode = { season: 'sched', today: '', standin: '2026', tixSeason: 'off', payPlan: true };
