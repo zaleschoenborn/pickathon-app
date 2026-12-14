@@ -268,6 +268,18 @@
       '.pk-vo-ph .pk-vo-up.pkpv-in{display:block!important;background:#2B2628;padding:0 0 120px!important;margin:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in){background:#2B2628;margin:0!important;padding:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in) .pk-vo-upl{display:none!important}',
+      /* Dec 14 (handoff item 1): desktop (a mouse, 1024px and wider) puts the window on the left, full height and sticky, and the place's
+         sheet in a 520px column on the right that scrolls; touch tablets keep the phone layout in both orientations (rulebook) */
+      '@media (min-width:1024px) and (pointer:fine){' +
+        '.pkpv{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:start}' +
+        '.pkpv-win{grid-column:1;height:100vh;max-height:none}' +
+        '.pkpv-sh{grid-column:2;min-height:100vh;border-left:1px solid #3F383A}' +
+        '.pkpv .pkpv-bar{top:0}.pkpv .pkpv-pegs{top:62px}' +
+        '.pkpv-cap{left:32px;right:32px;bottom:28px}.pkpv-cap b{font-size:34px!important}.pkpv-cb{top:20px}.pkpv-cb.l{left:20px}.pkpv-cb.r{right:20px}' +
+        '.pkpv-st{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:start}' +
+        '.pkpv-stw{height:100vh}.pkpv-stw .pkpv-cap{bottom:28px}' +
+        '.pkpv-stn{margin-top:0;border-radius:0;min-height:100vh;box-shadow:none;border-left:1px solid #3F383A}' +
+      '}',
     ]
       .join('')
       .replace(/(^|\})(\.pkpv[\w-]*)/g, '$1$2:not(#pkz#pkz)');
