@@ -223,12 +223,14 @@ function epTile(i) { var e = E[i]; return '<button type="button" class="sx-et" d
 function chanPick(id, n) {
   var pool = [], seen = {}, hk = HERO && HERO.ei != null && E[HERO.ei] ? E[HERO.ei][8] : null;
   if (hk != null && hk >= 0) seen[hk] = 1;
-  chanYears(id).forEach(function (y) { chanEps(id, y).slice(0, 3).forEach(function (i) { var k = E[i][8] >= 0 ? E[i][8] : 'x' + i; if (!seen[k] && E[i][5]) { seen[k] = 1; pool.push(i); } }); });
+  var c0 = chanOf(id), src = c0.top ? c0.top.filter(function (i) { return styled(E[i][8]); }) : [];   // biggest first, every season (Dec 13 23:14)
+  if (!src.length) chanYears(id).forEach(function (y) { src = src.concat(chanEps(id, y).slice(0, 3)); });
+  src.forEach(function (i) { var k = E[i][8] >= 0 ? E[i][8] : 'x' + i; if (!seen[k] && E[i][5] && pool.length < n * 3) { seen[k] = 1; pool.push(i); } });
   function sty(i) { var a = E[i][8]; return a >= 0 && AR[a] && AR[a][8] ? AR[a][8][0] || '' : ''; }
   var o = [];
   while (o.length < n && pool.length) {
     var p1 = o[o.length - 1], p2 = o[o.length - 2], pick = 0;
-    for (var j = 0; j < pool.length; j++) {
+    for (var j = 0; j < Math.min(pool.length, 4); j++) {
       var c = pool[j], sh = E[c][7];
       if ((p1 == null || (E[p1][7] !== sh && sty(p1) !== sty(c))) && (p2 == null || E[p2][7] !== sh)) { pick = j; break; }
     }
@@ -283,7 +285,18 @@ function styleRow() {
 
 /* ---------------- SHOW PAGE ---------------- */
 var CUR = null;   /* {sh, y} */
-function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); }); return o; }
+function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); });
+  // Dec 13 23:14 (Zale): biggest acts first in every season, then a light sudoku so two of the same style don't sit side by side
+  if (D.eo && o.length > 2) { var R = epRank(); o.sort(function (a, b) { return R[a] - R[b]; }); o = sudokuStyle(o); }
+  return o; }
+var _epR = null;
+function epRank() { if (!_epR) { _epR = {}; D.eo.forEach(function (i, r) { _epR[i] = r; }); } return _epR; }
+function sudokuStyle(L) { var pool = L.slice(), o = [];
+  function sty(i) { var a = E[i][8]; return a >= 0 && AR[a] && AR[a][8] ? AR[a][8][0] || '' : ''; }
+  while (pool.length) { var p = o[o.length - 1], pick = 0;
+    for (var j = 0; j < Math.min(pool.length, 3); j++) if (p == null || sty(pool[j]) !== sty(p)) { pick = j; break; }
+    o.push(pool.splice(pick, 1)[0]); }
+  return o; }
 function years(sh) { var s = {}; E.forEach(function (e) { if (e[7] === sh) s[e[3]] = 1; }); return Object.keys(s).sort().reverse(); }
 function kicker(s) { var n = seasonsTxt(s); return s.k === 'ses' ? 'Session · ' + n : s.k === 'stage' ? 'Stage · ' + n : 'Pickathon original · ' + n; }   /* panel Dec 7: sessions read Session, as in the home row */
 function backLab() { var s = STACK[STACK.length - 1]; return !s || !s.kind ? 'Home' : s.kind === 'show' ? SH[s.sh].t : s.kind === 'chan' ? chanOf(s.ch).t : s.kind === 'artist' ? AR[s.ai][0] : 'Search'; }

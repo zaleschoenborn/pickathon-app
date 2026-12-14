@@ -807,7 +807,15 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             L = sorted(sea[y].items(), key=lambda kv: (-MAG.get((kv[0], y), 0), slug_name.get(kv[0], kv[0]).lower()))
             cs[y] = [v[1] for _, v in L]
         CHCOUNT[t] = [(y, len(v)) for y, v in cs.items()]
-        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
+        # Dec 13 23:14 (Zale): the front-page row feathers the biggest acts of every season to the front: one entry per act (its
+        # highest-magnitude year), biggest first; the page then mixes series and styles in that order (chanPick)
+        tb = {}
+        for y in sea:
+            for k, v in sea[y].items():
+                m = MAG.get((k, y), 0)
+                if k not in tb or m > tb[k][0]: tb[k] = (m, v[1])
+        top = [v[1] for _, v in sorted(tb.items(), key=lambda kv: (-kv[1][0], slug_name.get(kv[0], kv[0]).lower()))]
+        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
         for y in cs:
             if not (WC.get(t) or {}).get(y): COPYGAP.append((t, y))
 
@@ -1064,7 +1072,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         V = ARC['visits'].get(sl)
         if V: TVV[sl] = [list(v[:5]) + (['1'] if (sl, v[0]) in has_y else ['']) for v in V]
     TVY = [{'y': y['y'], 'img': re.sub(r'^img/', 'tools/lineup_2027_r1/img/', y.get('img', '')), 'off': y.get('off', 0)} for y in ARC.get('years', [])]
-    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
+    # Dec 13 23:14 (Zale): every series season feathers its biggest acts to the front too: one play order of all episodes by today's
+    # magnitude (an order built from the live class table at build time, not a stored value); the page mixes styles inside it
+    def _sl(e): return ART[e[8]][1] if isinstance(e[8], int) and 0 <= e[8] < len(ART) else e[8]   # the act index turns back into its slug
+    EO = sorted(range(len(eps)), key=lambda i: (-MAG.get((_sl(eps[i]), eps[i][3]), 0), i))
+    print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
+    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
