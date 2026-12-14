@@ -2288,6 +2288,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ss-lu27.sb .sgb .pkpl-gsbd{display:flex!important;padding:2px 0 10px}
 .sgb .pkpl-gsbj{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid #5A5254;background:transparent;color:#CFC9BC;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 .sgb .pkpl-gsbj.on{background:#F4EFE6;color:#1A1617;border-color:#F4EFE6}
+.ss-lu27.sb .sgb{margin-bottom:0!important}   /* Dec 14: the time ruler hung 12px below the pinned bar and covered the first place row */
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
