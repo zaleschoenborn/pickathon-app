@@ -178,6 +178,10 @@
     var H = document.documentElement;
     if (H.classList.contains('pk-fullpg') !== !!on) H.classList.toggle('pk-fullpg', !!on);
     if (H.classList.contains('pk-fullpg-noar') !== !!(on && noArrow)) H.classList.toggle('pk-fullpg-noar', !!(on && noArrow));
+    try {
+      var lh = document.getElementById('lx-host'); /* tells the page inside whether the back arrow is showing */
+      if (lh && lh.classList.contains('pk-fparr') !== !!(on && !noArrow)) lh.classList.toggle('pk-fparr', !!(on && !noArrow));
+    } catch (e) {}
     if (!document.getElementById('pk-fullpg-css')) {
       var st = document.createElement('style');
       st.id = 'pk-fullpg-css';
@@ -201,7 +205,9 @@
             '@media (max-width:899px){.ss-op .ss-ph{top:0!important;height:100%!important}' +
             '.ss-op .ss-fd{background:linear-gradient(180deg,rgba(14,12,12,.8) 0,rgba(14,12,12,.6) 160px,rgba(14,12,12,.18) 300px,rgba(14,12,12,0) 380px)!important}' +
             '.ss-op .ss-r{top:calc(72px + env(safe-area-inset-top,0px))!important;text-shadow:0 1px 10px rgba(0,0,0,.6)}' +
-            '.ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}}';
+            '.ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}' +
+            /* Zale Dec 13: on Watch the app's back arrow sat on the search bar; the bar moves right to clear it */
+            ':host(.pk-fparr) .sx-top{padding-left:calc(68px + env(safe-area-inset-left,0px))!important}}';
           lr.appendChild(ls);
         }
       } catch (e) {}
