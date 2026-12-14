@@ -440,26 +440,35 @@
       // taller stack moves the clear area with it.
       if (!op.classList.contains('o27') || !op.isConnected) return;
       var v = op.querySelector('.o27v'); if (!v) return;
-      var w = v.clientWidth, h = v.clientHeight, vr = v.getBoundingClientRect(), K = [];
+      var w = v.clientWidth, h = v.clientHeight, vr = v.getBoundingClientRect(), K = [], narrow = w < 700;
+      // Dec 13 17:20 (Zale): Play back in the middle; the face goes high and clear of it. Phone: headliners top-right (the back arrow takes
+      // the top-left), so the face aims upper-left of centre; desktop (no stack on the photo): upper-right.
+      var TX = narrow ? .45 : .66, TY = narrow ? .26 : .3;
+      if (narrow) K.push([0, 0, .2, .12]);   // the back arrow
       ['.o27hl.ph-only', '.o27cap', '.o27v .ss-ring'].forEach(function (q) {
         var el = op.querySelector(q); if (!el || !el.offsetWidth) return; var r = el.getBoundingClientRect();
         K.push([(r.left - vr.left) / w - .06, (r.top - vr.top) / h - (q === '.o27cap' ? .12 : .06), (r.right - vr.left) / w + .06, (r.bottom - vr.top) / h + .04]);
       });
+      // Dec 13 17:23 (Zale: "crop the images to make it work"): when a photo has no room to slide, it is cropped in a little (at most 1.35x)
+      // so the face clears Play and the words. The photo is sized and placed in pixels; the smallest crop that clears everything wins.
       [].forEach.call(ph, function (im) {
         var f = (im.dataset.f || '50 35').split(' ').map(Number), fx = f[0] / 100, fy = f[1] / 100, nw = im.naturalWidth, nh = im.naturalHeight;
         if (!nw || !nh) return;
-        var sc = Math.max(w / nw, h / nh), sw = nw * sc, sh = nh * sc;
-        function pos(t, n, m, fz) { return n > m + 1 ? Math.max(0, Math.min(1, (fz * n - t * m) / (n - m))) : .5; }
-        function at(pp, n, m, fz) { return ((m - n) * pp + fz * n) / m; }
-        var best = null;
-        for (var tx = .3; tx <= .82; tx += .04) for (var ty = .22; ty <= .62; ty += .04) {
-          var px = pos(tx, sw, w, fx), py = pos(ty, sh, h, fy), ax = at(px, sw, w, fx), ay = at(py, sh, h, fy), pen = 0;
-          K.forEach(function (k) { if (ax > k[0] && ax < k[2] && ay > k[1] && ay < k[3]) pen += 10; });
-          if (ax < .12 || ax > .9 || ay < .08) pen += 3;
-          var sco = pen + Math.abs(ax - .64) * .8 + Math.abs(ay - .4) * .6;
-          if (!best || sco < best[0]) best = [sco, px, py];
-        }
-        im.style.objectPosition = (best[1] * 100).toFixed(1) + '% ' + (best[2] * 100).toFixed(1) + '%';
+        var sc = Math.max(w / nw, h / nh), best = null;
+        [1, 1.1, 1.2, 1.3, 1.35].forEach(function (z) {
+          var SW = nw * sc * z, SH = nh * sc * z;
+          for (var tx = .2; tx <= .82; tx += .03) for (var ty = .12; ty <= .62; ty += .03) {
+            var L = Math.max(w - SW, Math.min(0, tx * w - fx * SW)), T = Math.max(h - SH, Math.min(0, ty * h - fy * SH));
+            var ax = (L + fx * SW) / w, ay = (T + fy * SH) / h, pen = 0;
+            K.forEach(function (k) { if (ax > k[0] && ax < k[2] && ay > k[1] && ay < k[3]) pen += 10; });
+            if (ax < .1 || ax > .92 || ay < .07) pen += 3;
+            var sco = pen + Math.abs(ax - TX) * .8 + Math.abs(ay - TY) * .6 + (z - 1) * 1.2;
+            if (!best || sco < best[0]) best = [sco, SW, SH, L, T];
+          }
+        });
+        im.style.objectFit = 'fill'; im.style.objectPosition = '0 0';
+        im.style.width = best[1].toFixed(0) + 'px'; im.style.height = best[2].toFixed(0) + 'px';
+        im.style.left = best[3].toFixed(0) + 'px'; im.style.top = best[4].toFixed(0) + 'px'; im.style.right = 'auto'; im.style.bottom = 'auto';
       });
     }
     [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
