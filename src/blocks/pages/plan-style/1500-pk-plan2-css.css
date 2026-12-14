@@ -3288,3 +3288,15 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pl-rail-b {
   border-radius: 4px !important;
 }
+
+/* ONE CORNER SCALE (design_studio-206 and -207, Zale OK Dec 13): chips 8, photos and tiles 12, cards, panels and message boxes 16, drawers 24; pills stay pills.
+   Words on photos use the shared fade (.ds-media-cap look): clear to 28%, .72 at 62%, .92 at the foot; text 20px in; label 14px caps in cream. */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pl-q-b, html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pl-rail-b { border-radius: var(--ds-r-chip, 8px) !important; }
+html body #root#root#root#root#root#root .pl2 .pl-ch-ph { border-radius: var(--ds-r-media, 12px) !important; }
+html body #root#root#root#root#root#root .pl2 .pl-wk, html body #root#root#root#root#root#root .pl2 .pl-a, html body #root#root#root#root#root#root .pl2 .pl-end, html body #root#root#root#root#root#root .pl2 .pl-you, html body #root#root#root#root#root#root .pl2 .pl-sum, html body #root#root#root#root#root#root .pl2 .pl-how { border-radius: var(--ds-r-box, 16px) !important; }
+html body .pl2 .pl-mbuild, html body .pl2.pl-scrim.pl-scrim .pl-mbuild { border-radius: var(--ds-r-media, 12px) !important; }
+html body .pl2 .pl-mbuild::after { background: linear-gradient(to bottom, rgba(21,17,15,0) 0%, rgba(21,17,15,0) 28%, rgba(21,17,15,.72) 62%, rgba(21,17,15,.92) 100%) !important; }
+html body .pl2 .pl-mb-c { padding: 72px 20px 20px !important; gap: 6px !important; }
+html body .pl2 .pl-mb-k { color: var(--cream) !important; letter-spacing: var(--ds-track-label, .12em) !important; font-weight: 700 !important; }
+/* The answer panel was a gold side bar; a side bar bends badly on a 16px corner, so it takes the shared card edge (1px line all round), like .ds-card. */
+html body #root#root#root#root#root#root .pl2 .pl-a { border: 1px solid var(--ds-line, rgba(242,237,227,.16)) !important; }
