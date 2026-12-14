@@ -557,7 +557,7 @@
       V = v; vw.querySelectorAll('button').forEach(function (b) { var o = b.dataset.v === v; b.classList.toggle('on', o); b.setAttribute('aria-selected', o ? 'true' : 'false'); });
       lu.classList.toggle('sch', v === 'sch'); q27.hidden = v === 'sch'; sch.hidden = v !== 'sch'; sgb.hidden = v !== 'sch';
       if (v === 'sch') { if (dd) dd.hidden = true; drawSch(); }
-      else { var f = chips.filter(function (c) { return c.classList.contains('on') && c.dataset.lu && !c.classList.contains('sx'); })[0] || chips[0]; chips.forEach(function (c) { var i = c.querySelector('i'); c.hidden = c.classList.contains('sx'); c.classList.toggle('on', c === f); c.setAttribute('aria-selected', c === f ? 'true' : 'false'); c.removeAttribute('aria-pressed'); if (i) i.textContent = cards.filter(function (x) { return x.dataset.lu === c.dataset.lu; }).length; }); apply(); }
+      else { var on1 = chips.filter(function (c) { return c.classList.contains('on') && c.dataset.lu && !c.classList.contains('sx'); }), f = on1.length === 1 ? on1[0] : on1.length > 1 ? null : chips[0];   /* Dec 14: Everything carries over between the views */ chips.forEach(function (c) { var i = c.querySelector('i'); c.hidden = c.classList.contains('sx'); c.classList.toggle('on', c === f); c.setAttribute('aria-selected', c === f ? 'true' : 'false'); c.removeAttribute('aria-pressed'); if (i) i.textContent = cards.filter(function (x) { return x.dataset.lu === c.dataset.lu; }).length; }); apply(); }
     }
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
@@ -566,6 +566,13 @@
         // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
         var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
         if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
+        // Dec 14 12:40 (Zale): a schedule row opens the act exactly as the Lineup list does; no video = its photo full screen and the same
+        // liner notes (the place view's still, 0731), whatever plays keeps playing
+        var z = (D.sets || []).filter(function (x) { return String(x.id) === String((b.closest('[data-sid]') || {}).dataset && b.closest('[data-sid]').dataset.sid); })[0];
+        var st0 = z && ((D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {});
+        if (nm && window.__pkActStill) { window.__pkActStill({ n: nm, i: (A.i || PH27[b.dataset.l27p] || ''), ak: b.dataset.l27p,
+          kick: [z ? dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]) : '', st0 && D.hoods && D.hoods[st0.h] ? D.hoods[st0.h].n : ''].filter(Boolean).join(' \u00b7 '),
+          jump: function (day, start, stage) { if (window.__lu27Jump) window.__lu27Jump(day, start, stage); } }); return; }
         pop27(b.dataset.l27p); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () {
@@ -584,20 +591,34 @@
       function dayL() { var b = sgb.querySelector('.pkpl-gsbj.on'); return b ? dnL(b.dataset.gd) : ''; }
       function pick(k, t) { return '<button type="button" class="lu27pk" data-pk="' + k + '" aria-haspopup="listbox">' + esc(t) + '<i aria-hidden="true">▾</i></button>'; }
       function paint() {
-        var sc = V === 'sch', mus = onC().some(function (c) { return c.dataset.lu === 'music'; }) && onC().length === 1;
+        var sc = V === 'sch', oc = onC(), one = oc.length === 1 ? oc[0] : null, mus = !!one && one.dataset.lu === 'music';
+        // Dec 14 12:40 (Zale, journey spec "One lineup selector everywhere"): the bar stays Lineup | Schedule; under it ONE pinned row: the yellow
+        // lineup chip (opens on "Music ▾"; its label always shows the state; ✕ returns to Music), then "All styles ▾" only when the picked
+        // lineup has styles. On Schedule the days keep their own row under it. Replaces the Dec 13 sentence bar.
+        var cr = '<div class="lu27cr"><button type="button" class="lu27ch" data-pk="lu" aria-haspopup="listbox" aria-label="Lineup: ' + esc(one ? cName(one) : 'Everything') + '. Choose a lineup">' + esc(one ? cName(one) : 'Everything') + '<i aria-hidden="true">▾</i></button>' +
+          (mus ? '' : '<button type="button" class="lu27cx" data-cx="1" aria-label="Back to Music">✕</button>') +
+          (mus && sel && !sc ? '<button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
         // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
-        SB.innerHTML = '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span><p class="lu27q">' + (sc ? 'See ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
-          : 'Explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p></div>' +
+        SB.innerHTML = '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
           '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
-          '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>';
+          '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>' + cr;
+      }
+      // one pick (or Everything) on both views; Schedule no longer switches several lineups on one by one
+      function pickLu(c) {
+        if (V === 'sch') { chips.forEach(function (o) { o.classList.toggle('on', !c ? !o.hidden : o === c); o.setAttribute('aria-pressed', o.classList.contains('on') ? 'true' : 'false'); }); drawSch(); return; }
+        chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply();
       }
       function close() { if (menu) { menu.remove(); menu = null; } }
       function open(k, at) {
         close(); var opts = [];
-        if (k === 'lu') chips.filter(function (c) { return !c.hidden && !c.classList.contains('sx'); }).forEach(function (c) { opts.push({ t: cName(c), on: c.classList.contains('on'), go: function () { c.click(); } }); });
+        if (k === 'lu') {
+          var oc1 = onC();
+          opts.push({ t: 'Everything', on: oc1.length !== 1, go: function () { pickLu(null); } });
+          chips.filter(function (c) { return !c.hidden && !c.classList.contains('sx'); }).forEach(function (c) { opts.push({ t: cName(c), on: oc1.length === 1 && oc1[0] === c, go: function () { pickLu(c); } }); });
+        }
         if (k === 'st' && sel) {   // Dec 13 (Zale: there are more styles than that): every style at once, most acts first, with the count
           var mus = cards.filter(function (x) { return x.dataset.lu === 'music'; }), cnt = function (g) { return mus.filter(function (x) { return (x.dataset.g || '').split('|').indexOf(g) >= 0; }).length; };
-          opts.push({ t: 'every style', n: mus.length, on: !sel.value, go: function () { sel.value = ''; sel.dispatchEvent(new Event('change')); } });
+          opts.push({ t: 'All styles', n: mus.length, on: !sel.value, go: function () { sel.value = ''; sel.dispatchEvent(new Event('change')); } });
           [].filter.call(sel.options, function (o) { return o.value; }).map(function (o) { return { o: o, n: cnt(o.value) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (x) {
             opts.push({ t: x.o.textContent, n: x.n, on: sel.value === x.o.value, go: function () { sel.value = x.o.value; sel.dispatchEvent(new Event('change')); } }); });
         }
@@ -605,11 +626,12 @@
         menu = document.createElement('div'); menu.className = 'lu27mn'; menu.setAttribute('role', 'listbox');
         menu.innerHTML = opts.map(function (o, i) { return '<button type="button" role="option" data-i="' + i + '" class="' + (o.on ? 'on' : '') + '" aria-selected="' + o.on + '">' + esc(o.t) + (o.n ? '<i>' + o.n + '</i>' : '') + '</button>'; }).join('');
         menu.classList.toggle('two', opts.length > 8);
-        menu.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; opts[+b.dataset.i].go(); var multi = k === 'lu' && V === 'sch'; paint(); if (multi) open(k, SB.querySelector('[data-pk="lu"]')); else close(); });
+        menu.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; opts[+b.dataset.i].go(); paint(); close(); });
         SB.appendChild(menu); var r = at.getBoundingClientRect(), r0 = SB.getBoundingClientRect(); menu.style.left = Math.max(0, r.left - r0.left) + 'px'; menu.style.top = (r.bottom - r0.top + 6) + 'px';
       }
       SB.addEventListener('click', function (e) {
         var t = e.target.closest('[data-tv]'); if (t) { close(); if (t.dataset.tv !== V) setView(t.dataset.tv); paint(); return; }
+        if (e.target.closest('[data-cx]')) { close(); pickLu(chips.filter(function (c) { return c.dataset.lu === 'music'; })[0] || chips[0]); paint(); return; }
         var p = e.target.closest('[data-pk]'); if (p) { if (menu && menu.dataset.k === p.dataset.pk) { close(); return; } open(p.dataset.pk, p); if (menu) menu.dataset.k = p.dataset.pk; }
       });
       lu.getRootNode().addEventListener('click', function (e) { if (menu && !SB.contains(e.target)) close(); });

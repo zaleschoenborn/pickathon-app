@@ -257,9 +257,38 @@ function acadRow() { var A = acadList(); if (!A.length) return '';
     return '<button type="button" class="sx-ac" data-acad="' + p + '" aria-label="Play the full set: ' + esc(r[1]) + ', ' + r[2] + '"><span class="sx-ph sx-media">' + pic(r[3], r[4]) + '<span class="sx-shade"></span><span class="sx-ac-t"><span class="sx-ok">Full set · ' + r[2] + '</span><span class="sx-d sx-ac-n">' + esc(r[1]) + '</span></span></span></button>'; })) + '</section>'; }
 function curation() { var i = shIx('Curation Series'); if (i < 0) return ''; var s = SH[i];
   return '<section class="sx-sec sx-feat"><button type="button" class="sx-feat-b" data-show="' + i + '" aria-label="Curation Series"><span class="sx-ph sx-media">' + pic('y:Qqlzz9WsuVo/maxres2', '50% 40%') + '<span class="sx-shade"></span></span><span class="sx-feat-t"><span class="sx-ok">The long-form film</span><span class="sx-d sx-feat-n">Curation Series</span><span class="sx-feat-l">' + esc(firstLine(s.ln || s.sub) || 'Portland chefs and the musicians they cook for, at a table on the farm.') + '</span><span class="sx-btn">Watch the films</span></span></button></section>'; }
+/* Dec 14 12:40 (Zale, journey spec "One lineup selector everywhere"): Watch has the same yellow lineup chip as the Lineup page and the place
+   view. It opens on Music (the music rows: Discoveries, Stages, Summers, Sessions, A Concert A Day, Legends, Curation, Deep cuts); its list holds
+   Everything and the other lineups Watch has shows for; picking one shows only that lineup's shows; ✕ goes back to Music. */
+var WLU = 'music', WLUN = { all: 'Everything', music: 'Music', comedy: 'Comedy', literary: 'Readings', curation: 'Curation', people: 'People' };
+var SHLU = { 'Seriously?': 'comedy', 'Laugh': 'comedy', 'Spoken': 'literary', 'Imagine': 'literary', 'My Pickathon': 'people', 'Curation Series': 'curation' };
+function wluRow() { return '<div class="sx-lurow"></div>'; }
+function wluPaint() {
+  var r = $('.sx-lurow'); if (!r) return;
+  r.innerHTML = '<button type="button" class="sx-luch" data-wlu="1" aria-haspopup="listbox" aria-label="Lineup: ' + WLUN[WLU] + '. Choose a lineup">' + WLUN[WLU] + '<i aria-hidden="true">▾</i></button>' +
+    (WLU === 'music' ? '' : '<button type="button" class="sx-lux" data-wlux="1" aria-label="Back to Music">✕</button>');
+  $$('.sx-home .sx-sec').forEach(function (sec) {
+    var lu = sec.getAttribute('data-lu') || (sec.classList.contains('sx-feat') ? 'music curation' : 'music');
+    if (lu === 'more') {
+      var any = 0;
+      $$('[data-show]', sec).forEach(function (t) { var k = SHLU[(SH[+t.getAttribute('data-show')] || {}).t] || 'other', on = WLU === 'all' || k === WLU; t.hidden = !on; if (on) any = 1; });
+      sec.hidden = WLU === 'music' || !any;
+    } else sec.hidden = !(WLU === 'all' || lu.split(' ').indexOf(WLU) >= 0);
+  });
+  bleed();
+}
+function wluMenu(at) {
+  var old = $('.sx-lumn'); if (old) { old.remove(); return; }
+  var have = { all: 1, music: 1 };
+  idx('more').concat(idx('orig')).forEach(function (i) { var k = SHLU[SH[i].t]; if (k) have[k] = 1; });
+  var m = document.createElement('div'); m.className = 'sx-lumn'; m.setAttribute('role', 'listbox');
+  m.innerHTML = Object.keys(WLUN).filter(function (k) { return have[k]; }).map(function (k) { return '<button type="button" role="option" data-wluk="' + k + '" aria-selected="' + (k === WLU) + '"' + (k === WLU ? ' class="on"' : '') + '>' + WLUN[k] + '</button>'; }).join('');
+  at.parentNode.appendChild(m);
+}
 function hHome() {
   var ses = idx('ses'), stg = idx('stage'), mor = idx('more').concat(idx('orig').filter(function (i) { return SH[i].t !== 'Curation Series'; }));
   return hHero()
+    + wluRow()
     + chanRow('disc')
     + '<section class="sx-sec">' + rowHead('Stages', 'Every stage on the farm, every summer it stood') + rail(stg.map(stageTile)) + '</section>'
     + summers()
@@ -268,7 +297,7 @@ function hHome() {
     + chanRow('leg')
     + curation()
     + chanRow('deep')
-    + '<section class="sx-sec sx-small">' + rowHead('More from the farm', 'Words, laughs and stories') + rail(mor.map(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span></span>'); })) + '</section>'
+    + '<section class="sx-sec sx-small" data-lu="more">' + rowHead('More from the farm', 'Words, laughs and stories') + rail(mor.map(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span></span>'); })) + '</section>'
     + '<div class="sx-styrow"></div><div class="sx-end"></div>';
 }
 function channelList(id) {
@@ -488,6 +517,7 @@ function setStyle(t) {
 var _old = el.querySelector('.sx'); if (_old) _old.remove();
 el.insertAdjacentHTML('beforeend', '<div class="sx"><div class="sx-top" role="search"><label class="sx-sf">' + ICON.search + '<input type="search" placeholder="Find an artist" aria-label="Find an artist" autocomplete="off" enterkeyhint="search"></label><button type="button" class="sx-btn sx-cancel" hidden>Cancel</button></div>'
   + '<div class="sx-home">' + hHome() + '</div><div class="sx-view" hidden></div></div>');
+wluPaint();
 var HOMEY = 0, VIEW = '';
 function scroller() { var e = root.host; while (e && e !== document.body) { var o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; e = e.parentElement; } return null; }
 function getY() { var s = scroller(); return s ? s.scrollTop : (window.pageYOffset || 0); }
@@ -514,6 +544,9 @@ inp.addEventListener('input', function () { if (VIEW !== 'search') open('search'
 inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.blur(); home(); } if (e.key === 'Enter') { var b = $('.sx-res .sx-ar'); if (b) b.click(); } });
 el.addEventListener('click', function (e) {
   var t = e.target, b;
+  if ((b = t.closest('[data-wlu]'))) { e.preventDefault(); wluMenu(b); return; }
+  if ((b = t.closest('[data-wluk]'))) { e.preventDefault(); WLU = b.getAttribute('data-wluk'); var m0 = $('.sx-lumn'); if (m0) m0.remove(); wluPaint(); return; }
+  if ((b = t.closest('[data-wlux]'))) { e.preventDefault(); WLU = 'music'; wluPaint(); return; }
   if ((b = t.closest('.sx-cancel'))) { e.preventDefault(); inp.blur(); home(); return; }
   if ((b = t.closest('.sx-back'))) { e.preventDefault(); back(); return; }
   if ((b = t.closest('[data-snd]')) && b.getAttribute('data-snd') !== 'ep') { e.preventDefault(); e.stopPropagation(); if (NOW) stopPv(NOW);

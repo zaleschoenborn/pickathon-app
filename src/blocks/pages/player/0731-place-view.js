@@ -268,6 +268,18 @@
       '.pk-vo-ph .pk-vo-up.pkpv-in{display:block!important;background:#2B2628;padding:0 0 120px!important;margin:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in){background:#2B2628;margin:0!important;padding:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in) .pk-vo-upl{display:none!important}',
+      /* Dec 14 (handoff item 1): desktop (a mouse, 1024px and wider) puts the window on the left, full height and sticky, and the place's
+         sheet in a 520px column on the right that scrolls; touch tablets keep the phone layout in both orientations (rulebook) */
+      '@media (min-width:1024px) and (pointer:fine){' +
+        '.pkpv{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:start}' +
+        '.pkpv-win{grid-column:1;height:100vh;max-height:none}' +
+        '.pkpv-sh{grid-column:2;min-height:100vh;border-left:1px solid #3F383A}' +
+        '.pkpv .pkpv-bar{top:0}.pkpv .pkpv-pegs{top:62px}' +
+        '.pkpv-cap{left:32px;right:32px;bottom:28px}.pkpv-cap b{font-size:34px!important}.pkpv-cb{top:20px}.pkpv-cb.l{left:20px}.pkpv-cb.r{right:20px}' +
+        '.pkpv-st{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:start}' +
+        '.pkpv-stw{height:100vh}.pkpv-stw .pkpv-cap{bottom:28px}' +
+        '.pkpv-stn{margin-top:0;border-radius:0;min-height:100vh;box-shadow:none;border-left:1px solid #3F383A}' +
+      '}',
     ]
       .join('')
       .replace(/(^|\})(\.pkpv[\w-]*)/g, '$1$2:not(#pkz#pkz)');
@@ -567,7 +579,7 @@
     w.appendChild(sh);
     var c = E('div', 'pkpv-cap'),
       t = E('div');
-    t.appendChild(E('small', '', hood().n + ' \u00b7 ' + dayName(r.day) + ' ' + r.t));
+    t.appendChild(E('small', '', r.kick != null ? r.kick : hood().n + ' \u00b7 ' + dayName(r.day) + ' ' + r.t));
     t.appendChild(E('b', '', r.n));
     c.appendChild(t);
     w.appendChild(c);
@@ -594,6 +606,10 @@
         if (!jr) return;
         e.preventDefault();
         e.stopPropagation();
+        if (r.jump) {   /* opened from another page (the Lineup schedule): that page decides where a set takes you */
+          s.remove();
+          return r.jump(jr.getAttribute('data-sday'), jr.getAttribute('data-sstart'), jr.getAttribute('data-sstage'));
+        }
         var d = D(),
           day = (d.days.filter(function (x) { return x.n === jr.getAttribute('data-sday'); })[0] || {}).id,
           st = (d.stages.filter(function (x) { return x.n === jr.getAttribute('data-sstage'); })[0] || {}).h;
@@ -693,9 +709,11 @@
     var Y = {},
       out = [];
     (h.builds || []).forEach(function (b) {
-      var p = (b.ph || []).filter(function (u) {
-        return /pk-pb-/.test(u);
-      })[0];
+      var p =
+        b.cover ||   /* Photo Catalog's eye-picked build photo for that year */
+        (b.ph || []).filter(function (u) {
+          return /pk-pb-/.test(u);
+        })[0];
       if (p) (Y[b.y] = Y[b.y] || {}).art = { i: p, y: b.y, n: '', bn: b.n || h.n, po: '', k: 'art' };
     });
     (g.art || []).forEach(function (x) {
@@ -1067,6 +1085,11 @@
     });
   }
   window.__pkPlace = open;
+  /* Dec 14 (Zale 12:40): the same still for an act with nothing to play, opened from the Lineup page's Schedule. o = { n, i, ak, kick, jump } */
+  window.__pkActStill = function (o) {
+    load();
+    still({ n: o.n, i: o.i || '', ak: o.ak || '', kick: o.kick || '', jump: o.jump || null, key: '' }, false);
+  };
   window.__pkPlaceClose = close;
   window.addEventListener('pk-vo-now', function () {
     played = true;

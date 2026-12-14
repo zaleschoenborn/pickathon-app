@@ -50,6 +50,18 @@ for hid, h in d['hoods'].items():
         for n, ys, _ in acts:
             for y in ys:
                 years.setdefault(str(y), {'y': str(y), 'n': '', 'de': '', 'bu': '', 'sp': '', 'd': '', 'pt': ''})
+    # Dec 14 (pickathon_history-101): Pickathon History's build record per place-year wins over the older site fields: name (blank =
+    # no title, the card reads "<Place> <year>"), designers, builders, the story (facts only; score 0 = no story on record)
+    hf = sorted(f for f in os.listdir(B + 'stream/') if re.fullmatch(r'place_year_stories_%s_dec\d\d_draft\d+\.csv' % hid, f))
+    if hf:
+        for q in csv.DictReader(open(B + 'stream/' + hf[-1], encoding='utf-8-sig')):
+            y = str(q['year']).strip()
+            r = years.setdefault(y, {'y': y, 'n': '', 'de': '', 'bu': '', 'sp': '', 'd': '', 'pt': ''})
+            r['n'] = q['build_name'].strip()
+            r['de'] = q['designers'].strip().replace('; ', ', ')
+            r['bu'] = q['builders'].strip()
+            r['d'] = q['build_story'].strip() if (q.get('score') or '0').strip() not in ('', '0') else ''
+            r['ply'] = q['ply_id']
     for y, r in years.items():
         r['ph'] = ['i/' + f for f in pb_files if f.startswith('pk-pb-%s-%s-' % (hid, y))]
         if (h.get('hy') or {}).get(y): r['ph'].insert(0, h['hy'][y])
@@ -82,6 +94,36 @@ if gp:
         n_gal += 1
     for h in hoods.values():
         for L in (h.get('gal') or {}).values(): L.sort(key=lambda x: x['y'], reverse=True)
+# Dec 14 (photo_catalog-306, -308): Photo Catalog's eye-picked photos per place and kind (best first) replace the stand-in picks for that
+# place and kind; 'build' picks lead each build year's photos and become its cover
+pp = sorted(f for f in os.listdir(B + 'stream/') if re.fullmatch(r'place_photo_picks_dec\d\d\.csv', f))
+n_pp = 0
+if pp:
+    PK = {}
+    for r in csv.DictReader(open(B + 'stream/' + pp[-1], encoding='utf-8-sig')):
+        if r['status'] != 'ok' or not os.path.exists(os.path.join(ROOT, r['file'])) or r['place'] not in hoods: continue
+        PK.setdefault((r['place'], r['bucket']), []).append(r)
+    for (hid, bk), L in PK.items():
+        L.sort(key=lambda r: int(r['rank'] or 99))
+        h = hoods[hid]
+        po = lambda r: ('%d%% %d%%' % (round(float(r['crop_x']) * 100), round(float(r['crop_y']) * 100))) if r['crop_x'] and r['crop_y'] and float(r['crop_x']) <= 1 else ''
+        if bk == 'build':
+            byy = {}
+            for r in L: byy.setdefault(r['year'], []).append(r['file'])
+            for b in h['builds']:
+                if b['y'] in byy:
+                    b['ph'] = byy[b['y']] + [x for x in b['ph'] if x not in byy[b['y']]]
+                    b['cover'] = byy[b['y']][0]
+            h.setdefault('gal', {})['art'] = [{'i': L2[0], 'y': y, 'n': '', 'po': ''} for y, L2 in sorted(byy.items(), reverse=True)]
+        else:
+            h.setdefault('gal', {})[bk] = [{'i': r['file'], 'y': r['year'], 'n': r['place_name_that_year'], 'po': po(r)} for r in L]
+        n_pp += len(L)
+print('Photo Catalog picks: %d photos' % n_pp)
+if True:
+    for h in hoods.values():   # a build year with no build photo of its own shows the place's Art photo of that year
+        for b in h['builds']:
+            for x in (h.get('gal') or {}).get('art', []):
+                if x['y'] == b['y'] and x['i'] not in b['ph']: b['ph'].append(x['i'])
 
 # ---- Dec 14 13:20 (Zale, correction C): every subject with a set on a stage gets the same liner notes as the Lineup page. Acts whose notes
 # the lineup build does not write (DJs, wellness, curation meals, readings, some family programs) get a page here, in the same markup.

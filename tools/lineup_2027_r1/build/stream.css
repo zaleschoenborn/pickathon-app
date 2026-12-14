@@ -347,3 +347,13 @@
 
 /* Dec 12 19:15 (Zale: huge logo was a step back): the show page names the show in type with its small series icon, like the player bar */
 #arc .sx-sh-n .sx-shi{display:inline-block;width:1.1em;height:1.1em;margin:0 .3em -.15em 0;object-fit:contain}
+/* Dec 14 12:40 (Zale): the one lineup chip on Watch (same look as the Lineup page and the place view) */
+.sx-home .sx-sec[hidden],.sx-home .sx-tile[hidden]{display:none!important}
+.sx-lurow{position:relative;display:flex;align-items:center;gap:8px;padding:18px clamp(16px,3vw,40px) 0}
+.sx .sx-luch{display:inline-flex !important;align-items:center !important;gap:8px !important;height:44px !important;padding:0 16px !important;border-radius:999px !important;border:1.5px solid #F2CF62 !important;background:#F2CF62 !important;color:#1A1617 !important;font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif !important;cursor:pointer !important}
+.sx .sx-luch i{font-style:normal !important;font-size:12px !important}
+.sx .sx-lux{width:44px !important;height:44px !important;border-radius:50% !important;border:1.5px solid #F2CF62 !important;background:transparent !important;color:#F2CF62 !important;font:800 15px/1 'Bricolage Grotesque',system-ui,sans-serif !important;cursor:pointer !important;padding:0 !important}
+.sx .sx-lumn{position:absolute !important;z-index:30 !important;left:clamp(16px,3vw,40px) !important;top:68px !important;min-width:200px !important;padding:6px !important;border-radius:12px !important;background:#1E1A1B !important;border:1px solid #5A5254 !important;box-shadow:0 16px 40px rgba(0,0,0,.6) !important}
+.sx .sx-lumn button{display:block !important;width:100% !important;min-height:44px !important;padding:0 14px !important;border:0 !important;border-radius:8px !important;background:transparent !important;color:#F4EFE6 !important;font:700 15px 'Bricolage Grotesque',system-ui,sans-serif !important;text-align:left !important;cursor:pointer !important}
+.sx .sx-lumn button.on{color:#F2CF62 !important}
+.sx .sx-lux{display:inline-grid !important;place-items:center !important;text-align:center !important}
