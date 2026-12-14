@@ -2609,7 +2609,8 @@
     }, 6000);
     var cb = PH.cb;
     cb.textContent = '';
-    var y = String(shm.y || M.y || '');
+    /* Dec 14 (design_home-140): a channel list across years (Discoveries from Home) names no year: the year sits on each tile */
+    var y = shm.chan && !shm.y && (shm.seasons || 0) <= 1 ? '' : String(shm.y || M.y || '');
     if (art) {
       if (q.th) {
         var av = phEl('img', 'av');
@@ -2683,7 +2684,7 @@
     var uw = upEl && upEl.parentNode;
     if (uw && !uw.querySelector('.pk-vo-eh')) {
       var eh = phEl('div', 'pk-vo-eh');
-      eh.appendChild(phEl('span', '', (art ? 'Pickathon ' : 'Season ') + y + ' \u00b7 ' + n + (art ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
+      eh.appendChild(phEl('span', '', (y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
       if (shm.cr) eh.appendChild(phEl('span', 'cr', shm.cr));   /* Dec 12: partner credit (copy_review-24), Watch passes it in the season context */
       if (shm.h) eh.appendChild(phEl('p', '', shm.h));
       uw.insertBefore(eh, uw.firstChild);

@@ -220,8 +220,8 @@ function epTile(i) { var e = E[i]; return '<button type="button" class="sx-et" d
 /* Dec 13 22:41 (Zale): the front-page rows never repeat the act in the opening (Geese twice), and they are sudoku-ordered so series and
    styles mix (it was a lot of Slab): the best-ranked candidate whose series differs from the last two tiles and whose main style differs
    from the last one goes next; if none fits, the best-ranked one goes. */
-function chanPick(id, n) {
-  var pool = [], seen = {}, hk = HERO && HERO.ei != null && E[HERO.ei] ? E[HERO.ei][8] : null;
+function chanPick(id, n, keepHero) {
+  var pool = [], seen = {}, hk = !keepHero && HERO && HERO.ei != null && E[HERO.ei] ? E[HERO.ei][8] : null;
   if (hk != null && hk >= 0) seen[hk] = 1;
   var c0 = chanOf(id), src = c0.top ? c0.top.filter(function (i) { return styled(E[i][8]); }) : [];   // biggest first, every season (Dec 13 23:14)
   if (!src.length) chanYears(id).forEach(function (y) { src = src.concat(chanEps(id, y).slice(0, 3)); });
@@ -238,6 +238,10 @@ function chanPick(id, n) {
   }
   return o;
 }
+/* Dec 14 (design_home-140): Home's Before they were big plays into Discoveries. The Discoveries order (biggest first, series and styles
+   mixed, the opening's act kept) is published for other pages: window.__pkDiscList here, and lx/discoveries_list.json written at build */
+function discList(n) { var ix = chanPick('disc', n || 40, true); return toL(ix).map(function (q, k) { q.ep = 0; q.vid = E[ix[k]][11] || ''; return q; }); }
+try { window.__pkDiscList = function () { return discList(40); }; } catch (x) {}
 function chanRow(id) { var c = chanOf(id), ix = chanPick(id, 14); if (!ix.length) return '';
   return '<section class="sx-sec">' + rowHead(c.t, c.sub ? c.sub.split(/[:.]/)[0] : '', '<button type="button" class="sx-btn sx-all" data-ch="' + id + '">See all</button>') + rail(ix.map(epTile)) + '</section>'; }
 function firstLine(t) { var m = String(t || '').match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ''); }
