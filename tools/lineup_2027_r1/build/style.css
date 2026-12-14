@@ -2142,3 +2142,10 @@ i.ap2-pe.none{background:#3a3436}
   .o27wm.ph-only{position:static;display:block;width:56%;max-width:300px;margin:0 0 12px}
   .o27cap{right:70px}.o27cap b{font-size:28px;line-height:1.02}
 }
+/* Dec 13 (Zale 16:43): the stack stays off the face; two more names on the phone */
+@media (max-width:1023px){
+  .o27hl.ph-only{right:auto;transition:opacity .5s}
+  .o27hl.ph-only.r{left:auto;right:18px;text-align:right}
+  .o27hl.ph-only li:nth-child(n+7):not(.o27m){display:list-item}
+  .o27hl.ph-only li:nth-child(n+9):not(.o27m){display:none}
+}

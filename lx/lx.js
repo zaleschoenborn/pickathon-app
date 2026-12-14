@@ -702,13 +702,36 @@ function pkPick(box, opt) {
     // Dec 11 (Zale 16:18): past summers as seasons: reel crossfade, then-and-now slider, pinned style picker with progress
   root.querySelectorAll('.ss-op').forEach(function (op) {
     var ph = op.querySelectorAll('.ss-ph'), c = 0, iv;
+    // Dec 13 (Zale 16:43): never put the words on the face. Each photo is framed so the face sits clear of the headliner stack; when the
+    // photo has no room to slide, the stack moves to the other side. Face points come from focus-tall.json (data-f = "x y" percent).
+    function frame() {
+      if (!op.classList.contains('o27') || !op.isConnected) return;
+      var v = op.querySelector('.o27v'), hl = op.querySelector('.o27hl'); if (!v) return;
+      var w = v.clientWidth, h = v.clientHeight, narrow = w < 700;
+      [].forEach.call(ph, function (im, i) {
+        var f = (im.dataset.f || '50 35').split(' ').map(Number), fx = f[0] / 100, fy = f[1] / 100, nw = im.naturalWidth, nh = im.naturalHeight;
+        if (!nw || !nh) return;
+        var sc = Math.max(w / nw, h / nh), sw = nw * sc, sh = nh * sc, side = 'l';
+        function px(t) { return sw > w + 1 ? Math.max(0, Math.min(1, (fx * sw - t * w) / (sw - w))) : .5; }
+        function at(p) { return ((w - sw) * p + fx * sw) / w; }
+        var p = px(narrow ? .68 : .62);
+        if (narrow && at(p) < .56) { side = 'r'; p = px(.32); }
+        var py = sh > h + 1 ? Math.max(0, Math.min(1, (fy * sh - .42 * h) / (sh - h))) : .5;
+        im.style.objectPosition = (p * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
+        im.dataset.side = side;
+      });
+      if (hl) hl.classList.toggle('r', ph[c] && ph[c].dataset.side === 'r');
+    }
+    [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
+    frame(); addEventListener('resize', frame);
     if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
       iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on');
         // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
         if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
           if (cp) { cp.querySelector('small').textContent = ph[c].dataset.g || ''; cp.querySelector('b').textContent = (ph[c].dataset.n || '').toUpperCase(); }
           if (rg) rg.setAttribute('data-start', ph[c].dataset.n || '');
-          [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); }); }
+          [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); });
+          var hl2 = op.querySelector('.o27hl.ph-only'); if (hl2) hl2.classList.toggle('r', ph[c].dataset.side === 'r'); }
       }, op.classList.contains('o27') ? 4000 : 7000);
     var r = op.querySelector('.ss-r'), trk = op.querySelector('.trk');
     if (!r || !trk) return;
