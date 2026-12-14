@@ -2256,17 +2256,20 @@
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
       /* Dec 13 (Zale): the lineup's picker bar under the video and the now-playing shelf */
-      P + ' .pk-vo-cb.lu{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;min-height:0;padding:12px 16px 0;margin:10px 12px 0;border-radius:12px;background:#2B2628;border:0;text-align:left;overflow:hidden}',
-      P + ' .pk-vo-cb.lu .q{flex:0 0 100%;min-width:0;margin-bottom:6px;font:600 13.5px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:#A9A196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      P + ' .pk-vo-cb.lu .q i{font-style:normal;font:400 16px/1 ' + D + ';letter-spacing:.03em;text-transform:uppercase;color:#F2CF62}',
-      P + ' .pk-vo-cb.lu .q i:after{content:"\\25BE";font:700 9px/1 system-ui;color:#BF9D27;margin:0 2px 0 3px;vertical-align:3px}',
-      P + ' .pk-vo-cb.lu .tg{flex:none;display:flex;gap:2px}',
-      P + ' .pk-vo-cb.lu .tg .tb{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;padding:2px 2px 5px;color:#8F887E;border-bottom:2px solid transparent;font:800 9.5px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}',
-      P + ' .pk-vo-cb.lu .tg .tb.on{color:#F4EFE6;border-bottom-color:#F2CF62}',
-      P + ' .pk-vo-cb.lu .tg .tb.on svg{stroke:#F2CF62}',
-      P + ' .pk-vo-cb.lu .n{flex:1;order:5;text-align:right;font:700 11px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#8F887E}',
-      P + ' .pk-vo-cb.lu .pr{order:6;display:block;flex:0 0 calc(100% + 32px);height:3px;margin:12px -16px 0;background:rgba(244,239,230,.1)}',
-      P + ' .pk-vo-cb.lu .pr i{display:block;height:3px;background:#F2CF62}',
+      /* Dec 13 20:53 (Zale: the combined bar looked messy): one clean line flush under the video, no box. The sentence on the left,
+         a small Lineup / Schedule switch on the right (the chosen one shows its word), and a thin gold line along the bottom edge for your
+         place in the lineup. Same switch as the page's own bar. */
+      P + ' .pk-vo-cb.lu{position:sticky;display:flex;align-items:center;gap:12px;min-height:56px;margin:0;padding:0 12px 0 16px;border:0;border-radius:0;background:#0F0D0B;text-align:left;overflow:visible}',
+      P + ' .pk-vo-cb.lu .q{flex:1;min-width:0;font:600 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#A9A196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      P + ' .pk-vo-cb.lu .q i:not(#pkz#pkz){font-style:normal;font:400 16px/1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase;color:#F2CF62}',
+      P + ' .pk-vo-cb.lu .q i:after{content:"\\25BE";font:700 9px/1 system-ui;color:#BF9D27;margin:0 1px 0 3px;vertical-align:3px}',
+      P + ' .pk-vo-cb.lu .tg{flex:none;display:flex;padding:3px;border-radius:999px;background:rgba(244,239,230,.08)}',
+      P + ' .pk-vo-cb.lu .tg .tb{font-style:normal;display:flex;align-items:center;gap:5px;height:30px;padding:0 8px;border-radius:999px;color:#A9A196;font:800 10px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}',
+      P + ' .pk-vo-cb.lu .tg .tb span{display:none}',
+      P + ' .pk-vo-cb.lu .tg .tb.on{background:#F2CF62;color:#1D1A1B}',
+      P + ' .pk-vo-cb.lu .tg .tb.on span{display:inline}',
+      P + ' .pk-vo-cb.lu .pr{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,239,230,.1)}',
+      P + ' .pk-vo-cb.lu .pr i{display:block;height:2px;background:#F2CF62}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -2613,7 +2616,6 @@
       cb.classList.add('lu');
       var sq = window.__lu27Sentence ? window.__lu27Sentence() : { lu: 'Music', st: 'every style' };
       var p0 = phEl('span', 'q');
-      p0.appendChild(document.createTextNode('Explore '));
       var a1 = phEl('i', '', sq.lu); a1.setAttribute('data-pk', 'lu'); p0.appendChild(a1);
       p0.appendChild(document.createTextNode(' in '));
       var a2 = phEl('i', '', sq.st); a2.setAttribute('data-pk', 'st'); p0.appendChild(a2);
@@ -2627,7 +2629,6 @@
         tg.appendChild(b);
       });
       cb.appendChild(tg);
-      cb.appendChild(phEl('span', 'n', (i + 1) + ' of ' + Q.length));
       var pr = phEl('span', 'pr'), pi = phEl('i');
       pi.style.width = (Q.length ? ((i + 1) / Q.length) * 100 : 0).toFixed(1) + '%';
       pr.appendChild(pi);

@@ -2255,3 +2255,13 @@ i.ap2-pe.none{background:#3a3436}
   .o27w .lu27q{font-size:13px;line-height:1.35}.o27w .lu27pk{font-size:15px}
   .o27w .ss-pg{padding-bottom:8px}
 }
+/* Dec 13 20:53 (Zale): the page bar uses the same small Lineup / Schedule switch as the player bar: one pill, the chosen view shows its
+   word, the other is just its icon */
+.o27w .lu27tg{flex:none;display:flex;gap:0;padding:3px;border-radius:999px;background:rgba(244,239,230,.08);border:0}
+.o27w .lu27tg button{flex-direction:row;gap:6px;height:32px;min-width:0;padding:0 9px;border:0;border-radius:999px;color:#A9A196;background:none;font:800 11px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.o27w .lu27tg button svg{width:16px;height:16px}
+.o27w .lu27tg button span{display:none}
+.o27w .lu27tg button.on{background:#F2CF62;color:#1D1A1B;border:0}
+.o27w .lu27tg button.on svg{stroke:#1D1A1B}
+.o27w .lu27tg button.on span{display:inline}
+@media (max-width:1023px){.o27w .lu27sb{align-items:center}}
