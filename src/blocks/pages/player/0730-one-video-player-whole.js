@@ -107,6 +107,7 @@
          video fills the screen edge to edge (as big as 16:9 fits), everything else hides, only the X stays; turn it back upright and
          the bar, shelf and liner notes return. */
       '@media (orientation:landscape) and (max-height:520px){html .pk-vo:not(.pk-vo-dock){padding:0!important;background:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-fr{width:min(100vw,calc(100dvh * 16 / 9))!important;height:auto!important;max-height:100dvh!important;aspect-ratio:16/9!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:auto!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-low,html .pk-vo:not(.pk-vo-dock) .pk-vo-upw,html .pk-vo:not(.pk-vo-dock) .pk-vo-up,html .pk-vo:not(.pk-vo-dock) .pk-vo-upl,html .pk-vo:not(.pk-vo-dock) .pk-vo-strip,html .pk-vo:not(.pk-vo-dock) .pk-vo-cb,html .pk-vo:not(.pk-vo-dock) .pk-vo-shf,html .pk-vo:not(.pk-vo-dock) .pk-vo-ln,html .pk-vo:not(.pk-vo-dock) .pk-vo-ss,html .pk-vo:not(.pk-vo-dock) .pk-vo-pc,html .pk-vo:not(.pk-vo-dock) .pk-vo-capov,html .pk-vo:not(.pk-vo-dock) .pk-vo-eh,html .pk-vo:not(.pk-vo-dock) .pk-vo-dkr,html .pk-vo:not(.pk-vo-dock) .pk-vo-dkb{display:none!important}html .pk-vo:not(.pk-vo-dock) .pk-vo-x{position:fixed!important;top:max(10px,env(safe-area-inset-top,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;width:40px!important;height:40px!important;background:rgba(0,0,0,.45)!important;border-color:rgba(242,237,227,.35)!important;z-index:2147483600!important;opacity:.85}html.pk-vo-lock-body,html .pk-vo:not(.pk-vo-dock){overscroll-behavior:none}html .pk-vo:not(.pk-vo-dock) .pk-vo-fs{display:flex!important}}' +
+      '.pk-vo-fr video.pk-vo-nv{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain;border:0;display:block}.pk-vo-fr video.pk-vo-nv.pk-vo-park{display:none}' +
       '.pk-vo-fs{display:none;position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 50px);z-index:2147483600;width:40px;height:40px;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(0,0,0,.45);color:#F2EDE3;cursor:pointer;opacity:.85}.pk-vo-fr:fullscreen{width:100vw!important;height:100vh!important;max-height:none!important;background:#000}' +
       '.pk-vo-kick{display:flex;align-items:center;gap:10px;min-width:0}.pk-vo-kick img{height:34px;width:auto;flex:none}.pk-vo-kick span{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.pk-vo-name{font-family:"Pickathon 2014",sans-serif;font-size:clamp(24px,4.4vw,36px);line-height:1.02;color:#F2EDE3;margin:0;font-weight:400;overflow-wrap:anywhere}.pk-vo-song{font:700 clamp(16px,2.6vw,20px)/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#DCD6C9;margin:0}.pk-vo-name:empty,.pk-vo-song:empty,.pk-vo-cap:empty{display:none}.pk-vo-cap{font:600 13px/1.35 system-ui,sans-serif;color:#CFC9BC}' +
@@ -161,6 +162,10 @@
         st: st,
         s: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?' + yp + (st ? '&start=' + st : ''),
       };
+    /* Dec 14 (Zale: "we have a pro account"): Pickathon's own Vimeo videos with a direct play link (Vimeo Pro, HLS) play in our own
+       video element where the browser plays HLS itself (iPhone, iPad, Safari, Android Chrome): one sound tap for the visit, iPhone's own
+       full screen, lock-screen controls and AirPlay. Links live in lx/hls.json; anything without one keeps the Vimeo window. */
+    if (vm && HLS[vm[1]] && nvOK()) return { y: 0, nv: 1, vid: vm[1], st: st, s: HLS[vm[1]] };
     if (vm) {
       var h = vm[2] || (u.match(/[?&]h=([0-9a-z]+)/) || [])[1];
       if (!h) {
@@ -337,6 +342,85 @@
       } catch (x) {}
     }
   }
+  var HLS = {}, nvEl = null;
+  try {
+    fetch('lx/hls.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      HLS = j || {};
+      /* the player can open before the list arrives: switch the clip that is playing now onto our own player if it has a link */
+      try {
+        var S1 = o && Q[i] ? src(Q[i].u) : null;
+        if (S1 && S1.nv && (!fr || fr.tagName !== 'VIDEO')) play();
+      } catch (x) {}
+    }).catch(function () {});
+  } catch (x) {}
+  /* sideways on an iPhone: our own video goes into iPhone's own full screen (no Safari bars); upright again, it comes back */
+  try {
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () {
+        if (!o || !fr || fr.tagName !== 'VIDEO' || o.classList.contains('pk-vo-dock')) return;
+        var land = window.innerWidth > window.innerHeight;
+        try {
+          if (land && !fr.webkitDisplayingFullscreen && fr.webkitEnterFullscreen) fr.webkitEnterFullscreen();
+          else if (!land && fr.webkitDisplayingFullscreen && fr.webkitExitFullscreen) fr.webkitExitFullscreen();
+        } catch (x) {}
+      }, 250);
+    });
+  } catch (x) {}
+  function nvOK() {
+    try { return !!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'); } catch (x) { return false; }
+  }
+  /* our own video element: ONE for the whole visit, so the sound the visitor turned on stays on from song to song */
+  function playNv(S, t, mu) {
+    Object.keys(engs).forEach(function (q) { if (q !== 'nv') park(engs[q]); });
+    box.querySelectorAll('iframe').forEach(function (n) { if (!n._k) n.remove(); });
+    box.classList.remove('pk-sp');
+    clearTimeout(stT);
+    if (!nvEl || !nvEl.isConnected) {
+      nvEl = document.createElement('video');
+      nvEl.className = 'pk-vo-nv';
+      nvEl.setAttribute('playsinline', '');
+      nvEl.setAttribute('webkit-playsinline', '');
+      nvEl.setAttribute('x-webkit-airplay', 'allow');
+      nvEl.controls = true;
+      nvEl.preload = 'auto';
+      nvEl._k = 'nv';
+      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; });
+      nvEl.addEventListener('ended', function () { if (Q.length > 1) step(1); });
+      nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1); });
+      nvEl.addEventListener('volumechange', function () {
+        if (!nvEl.muted && muted) { muted = false; sessMuted = false; soundOn = true; sndK.nv = true; if (sndEl) sndEl.hidden = true; }
+      });
+      box.insertBefore(nvEl, box.firstChild);
+    }
+    engs.nv = nvEl;
+    nvEl.classList.remove('pk-vo-park');
+    fr = nvEl;
+    started = false; ended = false; dur = 0; lastT = 0;
+    guard = Date.now() + 2500;
+    if (nvEl.getAttribute('src') !== S.s) {
+      nvEl.src = S.s;
+      if (S.st) nvEl.addEventListener('loadedmetadata', function f0() { nvEl.removeEventListener('loadedmetadata', f0); try { nvEl.currentTime = S.st; } catch (x) {} });
+    }
+    try { nvEl.poster = t.th || ''; } catch (x) {}
+    var wantSnd = !mu && (soundOn || sndK.nv || !IOS);
+    nvEl.muted = !wantSnd;
+    muted = !wantSnd;
+    if (sndEl) sndEl.hidden = wantSnd;
+    var pr = nvEl.play();
+    if (pr && pr.catch) pr.catch(function () {
+      nvEl.muted = true; muted = true; sessMuted = true;
+      if (sndEl) sndEl.hidden = false;
+      try { var p2 = nvEl.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (x) {}
+    });
+    try {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: t.s || t.a || '', artist: (t.a || '') + ' at Pickathon', album: (shm && shm.show) || 'Pickathon', artwork: t.th ? [{ src: t.th, sizes: '512x512' }] : [] });
+        navigator.mediaSession.setActionHandler('nexttrack', function () { step(1); });
+        navigator.mediaSession.setActionHandler('previoustrack', function () { step(-1); });
+      }
+    } catch (x) {}
+    fill(t);
+  }
   function key(e) {
     if (!o) return;
     if (e.key === 'Escape') {
@@ -393,6 +477,11 @@
       if (Q.length > 1) step(1);
       return;
     }
+    if (S.nv) {
+      playNv(S, t, mu);
+      return;
+    }
+    if (nvEl) park(nvEl);
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
         S.sp ? '' : S.y ? 'y' : 'v',
       eg = kk ? engs[kk] : null;
@@ -568,6 +657,10 @@
   }
   function unmute() {
     if (!fr) return;
+    if (fr.tagName === 'VIDEO') {
+      fr.muted = false;
+      try { fr.volume = 1; var p3 = fr.play(); if (p3 && p3.catch) p3.catch(function () {}); } catch (x) {}
+    }
     try {
       var w = fr.contentWindow;
       w.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
@@ -1606,6 +1699,11 @@
   /* Dec 8 (one shell, two engines; Zale): the YouTube and the Vimeo engine each stay alive for as long as the player is open (and 15 minutes after), so a song that changes service switches engines instead of building a new iframe, which a browser blocks sound on. */
   function park(f) {
     if (!f) return;
+    if (f.tagName === 'VIDEO') {
+      try { f.pause(); } catch (x) {}
+      f.classList.add('pk-vo-park');
+      return;
+    }
     try {
       var w = f.contentWindow;
       if (f._k === 'y') w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
@@ -2526,7 +2624,9 @@
   function phPP(btn) {
     if (!fr) return;
     PH.paused = !PH.paused;
-    try {
+    if (fr.tagName === 'VIDEO') {
+      try { if (PH.paused) fr.pause(); else { var p4 = fr.play(); if (p4 && p4.catch) p4.catch(function () {}); } } catch (x) {}
+    } else try {
       var w = fr.contentWindow;
       if (fr._k === 'y') w.postMessage(JSON.stringify({ event: 'command', func: PH.paused ? 'pauseVideo' : 'playVideo', args: [] }), '*');
       else w.postMessage(JSON.stringify({ method: PH.paused ? 'pause' : 'play' }), '*');
