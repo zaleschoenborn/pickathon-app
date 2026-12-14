@@ -709,9 +709,11 @@
     var Y = {},
       out = [];
     (h.builds || []).forEach(function (b) {
-      var p = (b.ph || []).filter(function (u) {
-        return /pk-pb-/.test(u);
-      })[0];
+      var p =
+        b.cover ||   /* Photo Catalog's eye-picked build photo for that year */
+        (b.ph || []).filter(function (u) {
+          return /pk-pb-/.test(u);
+        })[0];
       if (p) (Y[b.y] = Y[b.y] || {}).art = { i: p, y: b.y, n: '', bn: b.n || h.n, po: '', k: 'art' };
     });
     (g.art || []).forEach(function (x) {
