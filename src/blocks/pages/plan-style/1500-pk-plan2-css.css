@@ -919,7 +919,7 @@ html.pl2-zoom {
   border-radius: 6px !important;
   font-family: var(--text) !important;
   font-weight: 800 !important;
-  font-size: 13px !important;
+  font-size: 14px !important;
   letter-spacing: .08em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
@@ -1566,7 +1566,7 @@ html.pl2-zoom {
 
 #root .pl2 .pl-row .pl-sc-k {
   display: block !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   font-weight: 800 !important;
   letter-spacing: .1em !important;
   text-transform: uppercase !important;
@@ -2707,7 +2707,7 @@ html body #root#root#root#root#root#root .pl2 .pl-dd-b b {
 
 html body #root#root#root#root#root#root .pl2 .pl-dd-b span {
   font-family: var(--text) !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
@@ -2716,7 +2716,7 @@ html body #root#root#root#root#root#root .pl2 .pl-dd-b span {
 html body #root#root#root#root#root#root .pl2 .pl-dd-b em {
   font-family: var(--text) !important;
   font-style: normal !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
   font-weight: 800 !important;
   letter-spacing: .06em !important;
   text-transform: uppercase !important;
@@ -3153,7 +3153,7 @@ html body #root#root#root#root#root#root#root .pl2 .pl-faddr {
 }
 
 html body #root#root#root#root#root#root#root .pl2 .pl-you::before {
-  font-size: 12px !important;
+  font-size: 14px !important;
 }
 
 @media (min-width:768px) {
@@ -3300,3 +3300,5 @@ html body .pl2 .pl-mb-c { padding: 72px 20px 20px !important; gap: 6px !importan
 html body .pl2 .pl-mb-k { color: var(--cream) !important; letter-spacing: var(--ds-track-label, .12em) !important; font-weight: 700 !important; }
 /* The answer panel was a gold side bar; a side bar bends badly on a 16px corner, so it takes the shared card edge (1px line all round), like .ds-card. */
 html body #root#root#root#root#root#root .pl2 .pl-a { border: 1px solid var(--ds-line, rgba(242,237,227,.16)) !important; }
+/* 14px floor (design_studio-215): the breadcrumb arrow took a shared 12px span rule; it follows its link size */
+html body #root#root#root#root#root#root .pl2 .pl-crumb-b span { font-size: inherit !important; }
