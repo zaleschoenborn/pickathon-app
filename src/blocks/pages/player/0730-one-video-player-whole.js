@@ -2371,11 +2371,40 @@
       if (PH.shf._dr) return;
       phLiner(true);
     };
-    phDrag(PH.shf, function (dy) {
-      return dy < 0 ? dy : 0;
-    }, function (dy) {
-      if (dy < -40) phLiner(true);
-    });
+    /* Dec 13 20:07 (Zale): pulling the shelf up brings the liner notes up with the finger, the real notes already in it, and lets go
+       smoothly into place (or back down if the pull was short) */
+    (function (h) {
+      var y0 = 0, dn = false, dy = 0, H = 0, ln = PH.ln;
+      h.style.touchAction = 'none';
+      h.addEventListener('pointerdown', function (e) {
+        dn = true; dy = 0; h._dr = false; y0 = e.clientY;
+        try { h.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      h.addEventListener('pointermove', function (e) {
+        if (!dn) return;
+        dy = e.clientY - y0;
+        if (!h._dr && dy < -6) {
+          h._dr = true;
+          phSheet(false); phVH(); phLnBuild();
+          H = ln.getBoundingClientRect().height || innerHeight * .7;
+          ln.classList.add('drag'); ln.style.visibility = 'visible';
+        }
+        if (h._dr) ln.style.transform = 'translateY(' + Math.max(0, H + Math.min(0, dy)) + 'px)';
+      });
+      var up = function () {
+        if (!dn) return;
+        dn = false;
+        if (h._dr) {
+          ln.classList.remove('drag');
+          void ln.offsetWidth;
+          ln.style.transform = ''; ln.style.visibility = '';
+          if (dy < -40) phLiner(true);
+        }
+        setTimeout(function () { h._dr = false; }, 0);
+      };
+      h.addEventListener('pointerup', up);
+      h.addEventListener('pointercancel', up);
+    })(PH.shf);
     col.appendChild(PH.shf);
     var mi = phEl('div', 'pk-vo-mini');
     var up = phEl('button', 'up');
@@ -2433,27 +2462,32 @@
     h.addEventListener('pointercancel', up);
   }
   /* Dec 12 12:23 (Zale): an open pull-up shrinks when pulled down anywhere on its body, once the body is scrolled to the top */
+  /* Dec 13 20:07 (Zale): it must work from anything on the sheet (text, header, links), not only the handle. The listeners sit on the
+     whole sheet; a few pixels of upward jitter at the start no longer cancels the pull (on a phone the first move is often -1 or -2px),
+     and the scroller doesn't rubber-band at the top. */
   function phPullDown(sc, sheet, close) {
     var y0 = 0,
       on = false,
-      dy = 0;
-    sc.addEventListener(
+      dy = 0,
+      tgt = sheet;
+    sc.style.overscrollBehaviorY = 'contain';
+    tgt.addEventListener(
       'touchstart',
       function (e) {
-        on = sc.scrollTop <= 0;
+        on = sc.scrollTop <= 0 && !(e.target && e.target.closest && e.target.closest('.pk-vo-hd'));
         y0 = e.touches[0].clientY;
         dy = 0;
       },
       { passive: true }
     );
-    sc.addEventListener(
+    tgt.addEventListener(
       'touchmove',
       function (e) {
         if (!on) return;
         dy = e.touches[0].clientY - y0;
         if (dy <= 0 || sc.scrollTop > 0) {
           sheet.style.transform = '';
-          if (dy < 0) on = false;
+          if (dy < -8 || sc.scrollTop > 0) on = false;
           return;
         }
         e.preventDefault();
@@ -2469,8 +2503,8 @@
       sheet.style.transform = '';
       if (dy > 80) close();
     };
-    sc.addEventListener('touchend', end);
-    sc.addEventListener('touchcancel', end);
+    tgt.addEventListener('touchend', end);
+    tgt.addEventListener('touchcancel', end);
   }
   /* called for every new video: the caption on the video, the bar, the shelf */
   function phSync(M) {
@@ -2775,6 +2809,18 @@
     if (!PH.k) return;
     phSheet(false);
     phVH();
+    phLnBuild();
+    ln.classList.add('open');
+    setTimeout(function () {
+      try {
+        ln.querySelector('.pk-vo-hd').focus({ preventScroll: true });
+      } catch (e) {}
+    }, 60);
+  }
+  /* builds the liner notes sheet (once per act) without opening it, so a pull-up can carry the real notes under the finger */
+  function phLnBuild() {
+    var ln = PH.ln;
+    if (!ln || !PH.k) return;
     var k = PH.k,
       M = PH.M || {};
     if (!PH.lnH) {
@@ -2817,12 +2863,6 @@
         })
         .catch(function () {});
     }
-    ln.classList.add('open');
-    setTimeout(function () {
-      try {
-        ln.querySelector('.pk-vo-hd').focus({ preventScroll: true });
-      } catch (e) {}
-    }, 60);
   }
   /* Dec 13 (Zale): the share button in the liner notes shares the act */
   function lnShare(b) {
