@@ -2734,3 +2734,16 @@ html.pkpl-pvh .pkpv-hd{cursor:pointer}
 html.pkpl-pvh .pkpl-pvx{display:grid;place-items:center;position:fixed;z-index:2147482601;top:calc(44vh + 18px);right:14px;width:44px;height:44px;border-radius:50%;background:#352F31;border:1px solid #5A5254;color:#F4EFE6;padding:0;cursor:pointer}
 .pkpl-pvx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 html.pkpl-pvh .pkpv .pkpv-bar,html.pkpl-pvh .pkpv .pkpv-pegs{position:static!important}
+/* Dec 14: desktop, the shared place view as a 520px panel on the right of the Farm map; tap the place name for its full layout */
+html.pkpl-pvd .pkpv{left:auto!important;width:520px!important;display:block!important;box-shadow:-12px 0 30px rgba(0,0,0,.45)}
+html.pkpl-pvd .pkpv-win,html.pkpl-pvd .pkpv-stw{display:none!important}
+html.pkpl-pvd .pkpv-sh{min-height:100vh!important;border-left:0!important;padding-top:12px}
+html.pkpl-pvd .pkpv .pkpv-bar,html.pkpl-pvd .pkpv .pkpv-pegs{top:0!important}
+html.pkpl-pvd .pkpv-hd{cursor:pointer}
+html.pkpl-pvd .pkpl-pvx{display:grid;place-items:center;position:fixed;z-index:2147482601;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#352F31;border:1px solid #5A5254;color:#F4EFE6;padding:0;cursor:pointer}
+html.pkpl-pvon #pkpl-top{visibility:hidden}
+html.pkpl-pvd .pkpv{top:var(--pkpl-hdh,86px)!important}
+html.pkpl-pvd .pkpl-pvx{top:calc(var(--pkpl-hdh,86px) + 12px)!important}
+/* Dec 14 15:33 (Zale): desktop panel on the left like the old one */
+html.pkpl-pvd .pkpv{left:0!important;right:auto!important;box-shadow:12px 0 30px rgba(0,0,0,.45)!important}
+html.pkpl-pvd .pkpl-pvx{right:auto!important;left:calc(520px - 58px)!important}
