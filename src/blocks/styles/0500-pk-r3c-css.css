@@ -109,7 +109,7 @@ html.pkw-on .pkw-scrim{top:0}
 .pkw-sh,.pkw-dk.in,.pkw-dk{transform:none}
 .pkw-dk{transform:translateX(-50%)}}
 .pkw-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.pkw .pkw-k{margin:0 0 4px;font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#CFC9BC}
+.pkw .pkw-k{margin:0 0 4px;font:800 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#CFC9BC}
 .pkw .pkw-h{margin:0;font:400 26px/1 "Pickathon 2014","Work Sans",sans-serif!important;letter-spacing:.04em;text-transform:none;color:#F2EDE3}
 .pkw-dk .pkw-h{font-size:32px!important}
 .pkw button.pkw-x{flex:none;display:grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;margin:-4px -2px 0 0;border-radius:999px;border:1.5px solid rgba(242,237,227,.55);background:transparent;color:#F2EDE3;cursor:pointer}
@@ -123,7 +123,7 @@ html.pkw-on .pkw-scrim{top:0}
 #root#root#root#root .pkl-lu .pk-cl-btns .pk-cl-ex{border:2px solid #D6B54A!important;background:rgba(214,181,74,.18)!important;color:#F2CF62!important}
 #root#root#root#root .pkl-lu .pk-cl-btns .pk-cl-an{border:2px solid rgba(242,237,227,.6)!important;background:transparent!important;color:#F2EDE3!important}
 #root .pkl-lu .pk-cl-btns{display:flex;gap:10px;margin-top:12px}
-@media (max-width:599px){#root#root#root#root .pkl-lu .pk-cl-btns>*{flex:1 1 0;min-width:0;font-size:12px!important;letter-spacing:.04em!important;padding:0 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}}
+@media (max-width:599px){#root#root#root#root .pkl-lu .pk-cl-btns>*{flex:1 1 0;min-width:0;font-size:14px!important;letter-spacing:.04em!important;padding:0 8px!important;white-space:normal!important;line-height:1.15!important;text-align:center}}
 @media (min-width:1200px){#root#root .pkl-lu{display:block}}
 .pkl-t{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;aspect-ratio:4/5;min-width:0;min-height:44px;width:100%;padding:0 0 8px;margin:0;border:0;border-radius:8px;overflow:hidden;background:var(--p);color:var(--i);cursor:pointer;font:inherit;text-transform:none;letter-spacing:0;transition:transform .12s}
 .pkl-t img{display:block;width:72%;aspect-ratio:1;margin-top:10%;object-fit:contain;pointer-events:none}

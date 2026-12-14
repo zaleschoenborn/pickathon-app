@@ -894,3 +894,11 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
 
 /* design_home-109: Checkout bar order box: caret inside the border (padding was added outside the 100% width) */
 #tk7#tk7 .t7-ord { box-sizing: border-box; }
+
+/* design_home-147 (Zale OK Dec 14 00:29): Home ticket section fits short desktop windows */
+/* Dec 14 (design_home, Zale's laptop): on short desktop windows Home's ticket section ran past the screen (day tiles cut off at
+   1366x768 and 1280x720 once the title clears the header). The photo gives way so title, photo and day tiles fit; it never grows
+   past today's 380px. Measured: 1366x768 photo 296 (tiles end 693), 1280x720 248 (645), 1440x900 unchanged 380. Tablet untouched. */
+@media (min-width:1100px) {
+  #tk7#tk7.t7-hm .t7h-ph { height: clamp(220px, calc(100vh - 472px), 380px); }
+}

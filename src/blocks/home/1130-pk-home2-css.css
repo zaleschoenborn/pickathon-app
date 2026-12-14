@@ -1612,7 +1612,7 @@
   align-self: stretch;
   min-height: 300px;
   scroll-snap-align: center;
-  border-radius: 6px;
+  border-radius: var(--ds-r-media, 12px); /* Dec 13 (Zale): one corner scale, photos and video frames 12 (design_studio-206) */
   overflow: hidden;
   background: #1C191A;
   isolation: isolate;

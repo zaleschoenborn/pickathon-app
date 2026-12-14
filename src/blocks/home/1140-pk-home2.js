@@ -360,7 +360,10 @@ window.pkClimbRank = function (C, dd) {
         /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
         y = p.scrollTop + ph.getBoundingClientRect().top - pt - 8;
       } else {
-        y = p.scrollTop + sec.getBoundingClientRect().top - pt - (parseFloat(getComputedStyle(sec).scrollMarginTop) || 0);
+        /* Dec 14: the section title sat under the header on desktop; clear the header's real height */
+        var hd = document.querySelector('#root header'),
+          hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+        y = p.scrollTop + sec.getBoundingClientRect().top - pt - Math.max(parseFloat(getComputedStyle(sec).scrollMarginTop) || 0, p === se ? hb + 16 : 0);
       }
       return { p: p, y: Math.max(0, Math.round(y)) };
     };
@@ -4749,23 +4752,39 @@ window.pkClimbRank = function (C, dd) {
           window.__pkOpenMusic(ba.vu);
           return;
         } /* Zale, Dec 7: playing a card plays this row's own mix, starting at that card, not other clips from the same year */
+        /* Dec 14 (Zale): Home drops you into Watch's Discoveries playlist, starting on the act you tapped. The list is Watch's own
+           (window.__pkDiscList, published by Lineup and Watch); no song names, since not every episode has one. Until Watch publishes
+           it, Home's own cards stand in, in Home order. */
         var bi = +b.getAttribute('data-i'),
-          BL = sl._L
-            .slice(bi)
-            .concat(sl._L.slice(0, bi))
-            .filter(function (z) {
-              return z && z.vu && !/open\.spotify\.com/.test(z.vu);
-            });
+          KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' },
+          W = (window.__pkDiscList || []).filter(function (v) {
+            return v && v.u;
+          }),
+          BL = [],
+          i0 = -1;
+        if (W.length) {
+          BL = W.map(function (v) {
+            return Object.assign({}, v, { s: '', c: v.a || '' });
+          });
+          BL.forEach(function (v, k) {
+            if (i0 < 0 && v.a === ba.n) i0 = k;
+          });
+          if (i0 < 0) {
+            /* an act Watch doesn't carry: its Home set plays first, then Watch's list */
+            BL.unshift({ u: ba.vu, a: ba.n, y: ba.vy || ba.y, s: '', c: ba.n, k: KC[ba.ctk] || '', th: ba.img || '', po: ba.p || '50% 40%' });
+            i0 = 0;
+          }
+        } else {
+          var seen = {};
+          sl._L.forEach(function (z, k) {
+            if (!z || !z.vu || /open\.spotify\.com/.test(z.vu) || seen[z.vu]) return;
+            seen[z.vu] = 1;
+            if (k === bi) i0 = BL.length;
+            BL.push({ u: z.vu, a: z.n, y: z.vy || z.y, s: '', c: z.n, k: KC[z.ctk] || '', th: z.img || '', po: z.p || '50% 40%', vn: z.vn || '' });
+          });
+        }
         if (window.__pkRadio && BL.length) {
-          window.__pkRadio(
-            BL.map(function (z) {
-              var cc = clipCap(z);
-              var KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' };
-              return { u: z.vu, a: z.n, y: z.vy || z.y, s: cc && cc !== 'Listen' ? cc : '', k: KC[z.ctk] || '' };
-            }),
-            'Before they were big',
-            1
-          ); /* design_lineup_watch-13 (Zale approved Dec 8): the shared player shows the class line; class comes from the Archive pool (live class timeline), never stored here */
+          window.__pkRadio(BL, 'Discoveries', true, null, { show: 'Discoveries', y: '', seasons: 1, chan: true }, Math.max(0, i0));
         } else if (window.__pkPlayVid) {
           var cc = clipCap(ba);
           window.__pkPlayVid(ba.vu, ba.n + (cc && cc !== 'Listen' ? ' · ' + cc : '') + ' · Pickathon ' + ba.y);

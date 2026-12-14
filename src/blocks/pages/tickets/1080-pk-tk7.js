@@ -759,7 +759,8 @@
   function days() {
     DP = null;
     DB = null;
-    if (rec().pass === 'none')
+    /* Dec 13: Home's section always shows the passes; "Already have a pass" only changes the Tickets page (it left Home stuck on "Prices are loading") */
+    if (rec().pass === 'none' && !(root && root.classList.contains('t7-hm')))
       return (
         hero(false, '', 'Already have a pass', 'Add to your pass') +
         '<div class="t7-q"><div class="t7-alert"><b>You’re adding to a pass you already have.</b><p>Pick camping, parking or meals on the next steps. Your pass isn’t part of this order.</p></div><button type="button" class="t7-glink" data-a="newpass">Buy passes instead</button></div>' +
@@ -1047,7 +1048,7 @@
       '<button type="button" class="t7-btn t7-pri t7h-next" data-a="next"' +
       (DB.ok ? '' : ' disabled') +
       '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">' +
-      (DB.ok ? 'Fee included' : 'Fee included · Kids 12 and under free') +
+      'Fee included' /* Dec 14: "Kids free" is already said once above (the price line before a pick, the Kids card after) */ +
       '</p></div></div>' +
       homeBar()
     );
@@ -1936,6 +1937,9 @@
       cur: 'Your Curation seat: ',
     },
     home: {
+      /* Dec 13 (Zale): advertise noon Monday so nobody is left waiting (Copy Review draft 5, copy_review-58) */
+      veh: 'Everyone is off the farm by noon Monday. You can leave any time, but you can’t drive back in after the gates close.',
+      tent: 'Gear trucks run Sunday 8 am to 7 pm and Monday from 8 am. Have your gear at the Gear Drop by noon Monday so you’re not left waiting.',
       drop: 'Your driver can pick you up at the Farmhouse entrance.',
       lot: 'The free shuttle back to the lot runs until about 2 am.',
     },
@@ -1960,6 +1964,8 @@
       if (x[m[0]]) wk.push(WK.weekend.cur + m[1] + ', ' + m[2] + (x[m[0]] > 1 ? ' (' + x[m[0]] + ' seats)' : '') + '.');
     });
     var home = [];
+    if (veh) home.push(WK.home.veh);
+    else if (sl === 'tent') home.push(WK.home.tent);
     if (modes.indexOf('drop') > -1) home.push(WK.home.drop);
     if (!veh && modes.indexOf('drive') > -1) home.push(WK.home.lot);
     [['Pack', pack], ['Getting there', there], ['Settling in', [WK.settle[sl]]], ['The weekend', wk], ['Going home', home]].forEach(function (b) {
