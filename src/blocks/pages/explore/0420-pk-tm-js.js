@@ -207,7 +207,10 @@
             '.ss-op .ss-r{top:calc(72px + env(safe-area-inset-top,0px))!important;text-shadow:0 1px 10px rgba(0,0,0,.6)}' +
             '.ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}' +
             /* Zale Dec 13: on Watch the app's back arrow sat on the search bar; the bar moves right to clear it */
-            ':host(.pk-fparr) .sx-top{padding-left:calc(68px + env(safe-area-inset-left,0px))!important}}';
+            ':host(.pk-fparr) .sx-top{padding-left:calc(68px + env(safe-area-inset-left,0px))!important}' +
+            /* Zale Dec 13 19:37: Watch's photo runs to the top of the screen; the back arrow and the search sit on the photo */
+            '.sx{position:relative}.sx-top{position:absolute!important;top:0;left:0;right:0;z-index:6;background:linear-gradient(180deg,rgba(14,12,12,.55),rgba(14,12,12,0))!important;padding-top:calc(12px + env(safe-area-inset-top,0px))!important;border-bottom:0!important}' +
+            '.sx-top .sx-sf{background:rgba(14,12,12,.5)!important;border-color:rgba(242,237,227,.35)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}';
           lr.appendChild(ls);
         }
       } catch (e) {}
