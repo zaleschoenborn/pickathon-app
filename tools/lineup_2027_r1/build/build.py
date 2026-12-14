@@ -2760,7 +2760,12 @@ if STREAM_HOME:
                 _hk = _SH.get(_slug(_sg), ''); _hd = (d.get('hoods') or {}).get(_hk) or {}
                 _em = _hd.get('icw') or ('ic2/%s.png' % _hk if _hk else '')
                 _sec = _slug(_sg) in _SEC
+                # Dec 14 (Zale: the logos were missing on Caamp 2019): series icons are named with underscores (starlight_stage); try that too
                 _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _slug(_sg).replace('woods', 'woods_stage')
+                if not os.path.exists(REPO + _ser):
+                    _s2 = re.sub(r'[^a-z0-9]+', '_', _sg.lower()).strip('_')
+                    _s2 = {'woods': 'woods_stage', 'the_slab': 'slab', 'slab_stage': 'slab', 'the_edge': 'edge', 'the_pumphouse': 'pumphouse', 'mt_hood_stage': 'mountain_stage', 'mt_hood': 'mountain_stage'}.get(_s2, _s2)
+                    _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _s2
                 _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
                 _row = '<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
                     ' sec' if _sec else '', E(_dy), E(_st), E(_sg), E((_dy + ' ' + _t).strip()), _ic, E(_hd.get('n') or _sg), E(_DN.get(_dy[:3], _dy)))

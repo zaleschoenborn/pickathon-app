@@ -2431,11 +2431,11 @@
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
       P + ' .pk-vo-cb.lu.sr{min-height:64px}',
       P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
-      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:38px;padding:0 14px 0 16px;border-radius:999px;border:0;background:#F2CF62;box-shadow:0 2px 10px rgba(0,0,0,.35);font:800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#2B2628}',
-      P + ' .pk-vo-cb.lu.sr .sp b{color:#2B2628;font-weight:800;font-size:16px}',
-      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#2B2628;font-weight:700}',
-      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:7px;color:#2B2628}',
-      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#2B2628;margin-left:1px;font-size:13px}',
+      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:38px;padding:0 14px 0 16px;border-radius:999px;border:1.5px solid rgba(242,207,98,.75);background:rgba(242,207,98,.08);font:700 14px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#F4EFE6}',
+      P + ' .pk-vo-cb.lu.sr .sp b{color:#F2CF62;font-weight:800;font-size:16px}',
+      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#F4EFE6;font-weight:700}',
+      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:7px;color:#F2CF62}',
+      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#F2CF62;margin-left:1px;font-size:13px}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -2799,10 +2799,6 @@
         tg.appendChild(b);
       });
       cb.appendChild(tg);
-      var pr = phEl('span', 'pr'), pi = phEl('i');
-      pi.style.width = (Q.length ? ((i + 1) / Q.length) * 100 : 0).toFixed(1) + '%';
-      pr.appendChild(pi);
-      cb.appendChild(pr);
       cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');
     } else {
       /* Dec 13 22:30-22:35 (Zale): every player gets the lineup's one quiet line under the video. A series reads SERIES · YEAR, and the
@@ -2829,10 +2825,8 @@
         sp.appendChild(phEl('em', '', shm.seasons + ' seasons'));
         cb.appendChild(sp);
       }
-      var pr1 = phEl('span', 'pr'), pi1 = phEl('i');
-      pi1.style.width = (n ? ((i + 1) / n) * 100 : 0).toFixed(1) + '%';
-      pr1.appendChild(pi1);
-      cb.appendChild(pr1);
+      /* Dec 14 08:08 (Zale): the gold line under the bar only showed which episode of the list was playing and read as a stuck
+         progress bar; it is gone (here and on the Lineup) */
       cb.setAttribute('aria-label', art ? (shm.show || '') + ' at Pickathon, ' + (i + 1) + ' of ' + n : (shm.show || '') + ', ' + y + ', ' + (i + 1) + ' of ' + n + '. Show all seasons');
     }
     if (PH.ss.classList.contains('open')) phSeasons();
