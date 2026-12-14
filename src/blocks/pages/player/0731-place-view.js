@@ -242,7 +242,7 @@
       '.pkpv-rd{position:fixed;left:0;right:0;bottom:0;z-index:2147483400;max-height:78vh;overflow-y:auto;background:#1E1A1B;border-top:1px solid #5A5254;border-radius:20px 20px 0 0;padding:0 0 28px;box-shadow:0 -10px 30px rgba(0,0,0,.5);color:#F4EFE6;font-family:' + F + '}',
       '.pkpv-rd .ph{height:220px;background:#000 center 22%/cover;border-radius:20px 20px 0 0;position:relative}',
       '.pkpv-rd .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(21,17,15,.62);border:1px solid rgba(244,239,230,.25);color:#F4EFE6;font-size:16px;cursor:pointer}',
-      '.pkpv-rd .bd{padding:16px}.pkpv-rd h3{margin:0;font:400 22px/1.1 ' + P + ';text-transform:uppercase}.pkpv-rd .s{margin-top:6px;font:700 14px/1.3 ' + F + ';color:#F2CF62}',
+      '.pkpv-rd .bd{padding:16px}.pkpv-rd h3{margin:0;font:400 22px/1.1 ' + P + '!important;text-transform:uppercase}.pkpv-rd .s{margin-top:6px;font:700 14px/1.3 ' + F + ';color:#F2CF62}',
       '.pkpv-rd p{margin:10px 0 0;font:500 15px/1.45 ' + F + ';color:#E8E2D5}.pkpv-rd .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}',
       '.pkpv-rd .lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #5A5254;color:#F4EFE6;text-decoration:none;font:700 14px ' + F + '}',
       /* inside the shared player: the context bar is the place's name and Schedule | Art */
