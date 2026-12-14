@@ -2239,3 +2239,6 @@ i.ap2-pe.none{background:#3a3436}
   .o27dots{bottom:30px;right:26px;top:auto}
 }
 .o27v .ss-ph{max-width:none;max-height:none}
+/* Dec 13 18:28 (Zale): no dots; the photos just change, and the name and hook run the full width */
+.o27dots{display:none}.o27cap{right:18px}
+@media (min-width:1024px){.o27cap{right:28px}}

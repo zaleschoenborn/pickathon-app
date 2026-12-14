@@ -229,10 +229,10 @@ def lineup27_page(y):
     h += ('<div class="o27w"><section class="ss-op ss-27 o27" data-y="%s"><div class="o27v">%s'
           '<ul class="o27hl ph-only" aria-label="Headliners">%s<li class="o27m">AND %d MORE</li></ul>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
-          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b><p class="o27ln">%s</p></div><div class="o27dots" aria-hidden="true">%s</div></div></section>') % (
+          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b><p class="o27ln">%s</p></div></div></section>') % (
           y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s" data-g="%s" data-f="%s" data-c="%s">' % (' on' if i == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), E(x['g']), fpos(x['p'], FOC).replace('%', ''), E(_CATCH.get(_canon(x['n']), ''))) for i, x in enumerate(rot)),
           hl, max(0, nm - min(8, len(top))), E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING,
-          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), E(_CATCH.get(_canon(rot[0]['n']), '') if rot else ''), ''.join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(len(rot))))
+          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), E(_CATCH.get(_canon(rot[0]['n']), '') if rot else ''))
     RCOL = ('<aside class="o27r dk-only"><img class="o27rwm" src="%s" alt="Pickathon 2027"><p class="o27d">AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</p>'
             '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul></aside></div>') % (lk, hl2, more2)
     gs = []
