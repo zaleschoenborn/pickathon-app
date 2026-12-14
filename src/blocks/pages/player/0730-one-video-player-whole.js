@@ -106,7 +106,8 @@
       /* Dec 14 01:32 (Zale, iPhone turned sideways: the video sat in a corner beside an empty column): a phone on its side is a TV. The
          video fills the screen edge to edge (as big as 16:9 fits), everything else hides, only the X stays; turn it back upright and
          the bar, shelf and liner notes return. */
-      '@media (orientation:landscape) and (max-height:520px){html .pk-vo{padding:0!important;background:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}html .pk-vo .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}html .pk-vo .pk-vo-fr{width:min(100vw,calc(100dvh * 16 / 9))!important;height:auto!important;max-height:100dvh!important;aspect-ratio:16/9!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:auto!important}html .pk-vo .pk-vo-low,html .pk-vo .pk-vo-upw,html .pk-vo .pk-vo-up,html .pk-vo .pk-vo-upl,html .pk-vo .pk-vo-strip,html .pk-vo .pk-vo-cb,html .pk-vo .pk-vo-shf,html .pk-vo .pk-vo-ln,html .pk-vo .pk-vo-ss,html .pk-vo .pk-vo-pc,html .pk-vo .pk-vo-capov,html .pk-vo .pk-vo-eh,html .pk-vo .pk-vo-dkr,html .pk-vo .pk-vo-dkb{display:none!important}html .pk-vo .pk-vo-x{position:fixed!important;top:max(10px,env(safe-area-inset-top,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;width:40px!important;height:40px!important;background:rgba(0,0,0,.45)!important;border-color:rgba(242,237,227,.35)!important;z-index:2147483600!important;opacity:.85}html.pk-vo-lock-body,html .pk-vo{overscroll-behavior:none}}' +
+      '@media (orientation:landscape) and (max-height:520px){html .pk-vo{padding:0!important;background:#000!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}html .pk-vo .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}html .pk-vo .pk-vo-fr{width:min(100vw,calc(100dvh * 16 / 9))!important;height:auto!important;max-height:100dvh!important;aspect-ratio:16/9!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:auto!important}html .pk-vo .pk-vo-low,html .pk-vo .pk-vo-upw,html .pk-vo .pk-vo-up,html .pk-vo .pk-vo-upl,html .pk-vo .pk-vo-strip,html .pk-vo .pk-vo-cb,html .pk-vo .pk-vo-shf,html .pk-vo .pk-vo-ln,html .pk-vo .pk-vo-ss,html .pk-vo .pk-vo-pc,html .pk-vo .pk-vo-capov,html .pk-vo .pk-vo-eh,html .pk-vo .pk-vo-dkr,html .pk-vo .pk-vo-dkb{display:none!important}html .pk-vo .pk-vo-x{position:fixed!important;top:max(10px,env(safe-area-inset-top,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;width:40px!important;height:40px!important;background:rgba(0,0,0,.45)!important;border-color:rgba(242,237,227,.35)!important;z-index:2147483600!important;opacity:.85}html.pk-vo-lock-body,html .pk-vo{overscroll-behavior:none}html .pk-vo .pk-vo-fs{display:flex!important}}' +
+      '.pk-vo-fs{display:none;position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 50px);z-index:2147483600;width:40px;height:40px;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid rgba(242,237,227,.35);background:rgba(0,0,0,.45);color:#F2EDE3;cursor:pointer;opacity:.85}.pk-vo-fr:fullscreen{width:100vw!important;height:100vh!important;max-height:none!important;background:#000}' +
       '.pk-vo-kick{display:flex;align-items:center;gap:10px;min-width:0}.pk-vo-kick img{height:34px;width:auto;flex:none}.pk-vo-kick span{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.pk-vo-name{font-family:"Pickathon 2014",sans-serif;font-size:clamp(24px,4.4vw,36px);line-height:1.02;color:#F2EDE3;margin:0;font-weight:400;overflow-wrap:anywhere}.pk-vo-song{font:700 clamp(16px,2.6vw,20px)/1.25 "Bricolage Grotesque",system-ui,sans-serif;color:#DCD6C9;margin:0}.pk-vo-name:empty,.pk-vo-song:empty,.pk-vo-cap:empty{display:none}.pk-vo-cap{font:600 13px/1.35 system-ui,sans-serif;color:#CFC9BC}' +
       '.pk-vo-ticks{display:flex;gap:3px;height:4px}.pk-vo-ticks{pointer-events:none}.pk-vo-ticks i{flex:1;border-radius:2px;background:rgba(242,237,227,.22)}.pk-vo-ticks i.d{background:rgba(242,237,227,.5)}.pk-vo-ticks i.on{background:#D6B54A}' +
@@ -2011,6 +2012,24 @@
     uw.appendChild(upLab);
     uw.appendChild(upEl);
     col.appendChild(x);
+    /* Dec 14 01:49 (Zale: "can you do both?"): sideways, a Full screen button beside the X where the browser allows a page to go full
+       screen (Android, iPad, computers). iPhone Safari does not let a page do it; there the video's own full-screen button does, and
+       the installed app has no Safari bar at all. */
+    var fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(box.requestFullscreen || box.webkitRequestFullscreen);
+    if (fsOK) {
+      var fsb = document.createElement('button');
+      fsb.type = 'button';
+      fsb.className = 'pk-vo-fs';
+      fsb.setAttribute('aria-label', 'Full screen');
+      fsb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+      fsb.onclick = function () {
+        try {
+          if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+          else (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+        } catch (e) {}
+      };
+      col.appendChild(fsb);
+    }
     if (castOK()) {
       castLoad();
       var cl = document.createElement('google-cast-launcher');
