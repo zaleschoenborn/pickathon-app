@@ -2255,6 +2255,27 @@
       '.pk-vo-lnh img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}',
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
+      /* Dec 13 (Zale): the lineup's picker bar under the video and the now-playing shelf */
+      P + ' .pk-vo-cb.lu{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;min-height:0;padding:12px 16px 0;margin:10px 12px 0;border-radius:12px;background:#2B2628;border:0;text-align:left;overflow:hidden}',
+      P + ' .pk-vo-cb.lu .q{flex:0 0 100%;min-width:0;margin-bottom:6px;font:600 13.5px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:#A9A196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      P + ' .pk-vo-cb.lu .q i{font-style:normal;font:400 16px/1 ' + D + ';letter-spacing:.03em;text-transform:uppercase;color:#F2CF62}',
+      P + ' .pk-vo-cb.lu .q i:after{content:"\\25BE";font:700 9px/1 system-ui;color:#BF9D27;margin:0 2px 0 3px;vertical-align:3px}',
+      P + ' .pk-vo-cb.lu .tg{flex:none;display:flex;gap:2px}',
+      P + ' .pk-vo-cb.lu .tg .tb{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;padding:2px 2px 5px;color:#8F887E;border-bottom:2px solid transparent;font:800 9.5px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}',
+      P + ' .pk-vo-cb.lu .tg .tb.on{color:#F4EFE6;border-bottom-color:#F2CF62}',
+      P + ' .pk-vo-cb.lu .tg .tb.on svg{stroke:#F2CF62}',
+      P + ' .pk-vo-cb.lu .n{flex:1;order:5;text-align:right;font:700 11px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#8F887E}',
+      P + ' .pk-vo-cb.lu .pr{order:6;display:block;flex:0 0 calc(100% + 32px);height:3px;margin:12px -16px 0;background:rgba(244,239,230,.1)}',
+      P + ' .pk-vo-cb.lu .pr i{display:block;height:3px;background:#F2CF62}',
+      '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
+      '.pk-vo-shf.lu .t{flex:1;min-width:0}',
+      '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
+      '.pk-vo-shf.lu .t .k em{font-style:normal;background:#F2CF62;color:#1D1A1B;border-radius:4px;padding:3px 5px;letter-spacing:.14em}',
+      '.pk-vo-shf.lu .t b:not(#pkz#pkz){font-size:19px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-shf.lu .t small{display:block;margin-top:4px;font:600 12.5px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#8F887E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-shf.lu .ctl{flex:none;display:flex;align-items:center;gap:2px}',
+      '.pk-vo-shf.lu .ctl .c{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#E6DFD3;cursor:pointer}',
+      '.pk-vo-shf.lu .ctl .c.pp{width:38px;height:38px;border:1.5px solid #F2CF62;color:#F2CF62}',
       /* the dock: the video keeps playing small above the tab bar */
       '.pk-vo.pk-vo-ph.pk-vo-dock{inset:auto 0 var(--pkTab,0px) 0!important;height:76px;overflow:hidden!important;background:#1E1A17!important;box-shadow:0 -6px 20px rgba(0,0,0,.45)}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-col{padding:0!important}',
@@ -2369,7 +2390,15 @@
     }
     PH.cb = phEl('button', 'pk-vo-cb');
     PH.cb.type = 'button';
-    PH.cb.onclick = function () {
+    PH.cb.onclick = function (e) {
+      if (shm && shm.key === 'lu27' && window.__lu27Pick) {
+        var t = e && e.target && e.target.closest ? e.target.closest('[data-pk]') : null;
+        phDock(true);
+        var pk = t ? t.getAttribute('data-pk') : 'st';
+        if (pk === 'view-lu') { phDock(true); return; }
+        setTimeout(function () { window.__lu27Pick(pk); }, 280);
+        return;
+      }
       phSheet(true);
     };
     col.insertBefore(PH.cb, box.nextSibling);
@@ -2384,8 +2413,16 @@
     PH.shf = phEl('button', 'pk-vo-shf');
     PH.shf.type = 'button';
     PH.shf.hidden = true;
-    PH.shf.onclick = function () {
+    PH.shf.onclick = function (e) {
       if (PH.shf._dr) return;
+      var c = e && e.target && e.target.closest ? e.target.closest('[data-ctl]') : null;
+      if (c) {
+        var w = c.getAttribute('data-ctl');
+        if (w === 'prev') step(-1);
+        else if (w === 'next') step(1);
+        else phPP(c);
+        return;
+      }
       phLiner(true);
     };
     /* Dec 13 20:07 (Zale): pulling the shelf up brings the liner notes up with the finger, the real notes already in it, and lets go
@@ -2443,6 +2480,20 @@
     col.appendChild(mi);
     setTimeout(phVH, 0);
     setTimeout(phVH, 300);
+  }
+  /* Dec 13 (Zale): pause / play from the now-playing shelf */
+  function phPP(btn) {
+    if (!fr) return;
+    PH.paused = !PH.paused;
+    try {
+      var w = fr.contentWindow;
+      if (fr._k === 'y') w.postMessage(JSON.stringify({ event: 'command', func: PH.paused ? 'pauseVideo' : 'playVideo', args: [] }), '*');
+      else w.postMessage(JSON.stringify({ method: PH.paused ? 'pause' : 'play' }), '*');
+    } catch (x) {}
+    if (btn) {
+      btn.setAttribute('aria-label', PH.paused ? 'Play' : 'Pause');
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>';
+    }
   }
   /* a drag on a handle: mv(dy) says how far the panel follows, end(dy) decides; a tap stays a tap */
   function phDrag(h, mv, end, tgt) {
@@ -2555,9 +2606,36 @@
       ic.alt = '';
       cb.appendChild(ic);
     }
+    var n = Q.length;
+    if (shm.key === 'lu27') {
+      /* Dec 13 20:46 (Zale): under the video sits only the lineup's picker bar (the same sentence as the page), with your place in the
+         lineup; the name lives on the video (fading title) and on the now-playing shelf */
+      cb.classList.add('lu');
+      var sq = window.__lu27Sentence ? window.__lu27Sentence() : { lu: 'Music', st: 'every style' };
+      var p0 = phEl('span', 'q');
+      p0.appendChild(document.createTextNode('Explore '));
+      var a1 = phEl('i', '', sq.lu); a1.setAttribute('data-pk', 'lu'); p0.appendChild(a1);
+      p0.appendChild(document.createTextNode(' in '));
+      var a2 = phEl('i', '', sq.st); a2.setAttribute('data-pk', 'st'); p0.appendChild(a2);
+      cb.appendChild(p0);
+      /* Lineup / Schedule, the same tabs as the page (Zale 20:47) */
+      var tg = phEl('span', 'tg');
+      [['lu', 'Lineup', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>'], ['sch', 'Schedule', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']].forEach(function (x) {
+        var b = phEl('i', 'tb' + (x[0] === (sq.v || 'lu') ? ' on' : ''));
+        b.setAttribute('data-pk', x[0] === 'lu' ? 'view-lu' : 'sch');
+        b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + x[2] + '</svg><span>' + x[1] + '</span>';
+        tg.appendChild(b);
+      });
+      cb.appendChild(tg);
+      cb.appendChild(phEl('span', 'n', (i + 1) + ' of ' + Q.length));
+      var pr = phEl('span', 'pr'), pi = phEl('i');
+      pi.style.width = (Q.length ? ((i + 1) / Q.length) * 100 : 0).toFixed(1) + '%';
+      pr.appendChild(pi);
+      cb.appendChild(pr);
+      cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');
+    } else {
     var t = phEl('span', 't'),
       cue = o.classList.contains('pk-vo-cue');
-    var n = Q.length;
     /* cued (nothing playing yet): the series name is on the photo above, so the bar reads the season */
     t.appendChild(phEl('b', '', cue ? 'Season ' + y : shm.show || ''));
     t.appendChild(phEl('span', '', cue ? n + (n === 1 ? ' episode' : ' episodes') : art ? 'At Pickathon' + (n > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + n : '') : 'Episode ' + (i + 1) + ' of ' + n));
@@ -2568,6 +2646,7 @@
     cb.appendChild(yb);
     cb.appendChild(phStripe(y));
     cb.setAttribute('aria-label', (shm.show || '') + ', ' + y + ', ' + t.lastChild.textContent + '. Show all ' + (art ? 'years' : 'seasons'));
+    }
     if (PH.ss.classList.contains('open')) phSeasons();
     var uw = upEl && upEl.parentNode;
     if (uw && !uw.querySelector('.pk-vo-eh')) {
@@ -2601,9 +2680,35 @@
       if (q.po && !(PH.shfImg && PH.shfImg[k])) im.style.objectPosition = q.po;
       PH.shf.appendChild(im);
       var st = phEl('span', 't');
+      var lu = shm.key === 'lu27';
+      PH.shf.classList.toggle('lu', lu);
+      if (lu) {
+        /* Dec 13 20:42-20:46 (Zale): on the lineup the shelf is the now-playing bar: who's on, who's next, previous / pause / next;
+           pull it up (or tap the name) for the liner notes */
+        var kk = phEl('span', 'k');
+        kk.appendChild(phEl('em', '', 'Now'));
+        kk.appendChild(document.createTextNode('Liner notes'));
+        st.appendChild(kk);
+        st.appendChild(phEl('b', '', M.a || ''));
+        var nx = Q.length > 1 ? Q[(i + 1) % Q.length] || {} : null;
+        if (nx && nx.a) st.appendChild(phEl('small', '', 'Next \u00b7 ' + nx.a));
+        PH.shf.appendChild(st);
+        var ctl = phEl('span', 'ctl');
+        [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', 'Pause', '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].forEach(function (c) {
+          var b = phEl('span', 'c ' + c[0]);
+          b.setAttribute('data-ctl', c[0]);
+          b.setAttribute('role', 'button');
+          b.setAttribute('aria-label', c[1]);
+          b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + c[2] + '</svg>';
+          ctl.appendChild(b);
+        });
+        PH.shf.appendChild(ctl);
+        PH.paused = false;
+      } else {
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
       PH.shf.appendChild(st);
+      }
       PH.shf.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       PH.shf.setAttribute('aria-label', 'Liner notes: ' + (M.a || ''));
       phLnLoad(k);

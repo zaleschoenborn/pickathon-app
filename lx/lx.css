@@ -2236,6 +2236,19 @@ i.ap2-pe.none{background:#3a3436}
 /* Dec 13 18:28 (Zale): no dots; the photos just change, and the name and hook run the full width */
 .o27dots{display:none}.o27cap{right:18px}
 @media (min-width:1024px){.o27cap{right:28px}}
+
+/* Dec 13 20:24-20:46 (Zale): one bar. On a phone the picker bar pins flush to the very top, solid, with the bat and "The 2027 Lineup";
+   no photos show above it. Desktop keeps its bar under the site header (the right column carries the brand). */
+.lu27bat,.lu27k{display:none}
+.lu27mid{flex:1;min-width:0}
+@media (max-width:1023px){
+  .o27w .ss-bar{position:sticky;top:0;z-index:30;background:#2B2628;padding:10px 14px 0;border-radius:0;box-shadow:0 1px 0 rgba(244,239,230,.1),0 8px 18px rgba(0,0,0,.35)}
+  .o27w .lu27sb{gap:10px;padding-bottom:8px}
+  .lu27bat{display:block;flex:none;width:38px;height:38px;object-fit:contain}
+  .lu27k{display:block;font:800 10.5px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.16em;color:#F2CF62;text-transform:uppercase;margin-bottom:4px}
+  .o27w .lu27q{font-size:13px;line-height:1.35}.o27w .lu27pk{font-size:15px}
+  .o27w .ss-pg{padding-bottom:8px}
+}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
