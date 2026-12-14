@@ -1636,9 +1636,7 @@
         'tent',
         tn > 0,
         'Tent camping',
-        r.kid || r.teen
-          ? 'In the forest. Quiet Camp is the quieter corner for families.'
-          : 'Your tent in the forest, a walk from every stage',
+        'Your tent in the forest, a walk from every stage' /* Zale Dec 13: don't promise Quiet Camp */,
         'Included',
         body('tent')
       ) +
@@ -1913,7 +1911,8 @@
      Shared with My Pickathon as window.pkWeekend(). */
   var WK = {
     pack: {
-      tent: 'Bring a tent, a bag and a water bottle. Skip the cooler: the farm has food. Add layers for hot days and cool nights, and a low chair.',
+      tent: 'Bring a tent, a bag and a water bottle. Skip the cooler: the farm has food. Add layers for hot days and cool nights, and a low chair. It’s a festival, so expect noise: earplugs and an eye mask help light sleepers.',
+      kids: 'Earplugs for every ear, big and small, and over the ear protectors for the youngest. It’s a festival, so expect noise.',
       veh: 'Pack everything before you park. Once you’re in, you stay until Monday.',
       none: 'A water bottle, layers for hot days and cool nights, and a low chair.',
       light: 'Pack light. Your gear rides the bus with you, and the group ride hauls it for tent campers.',
@@ -1921,12 +1920,13 @@
     there: {
       drive: 'Park at the Welcome Lot, then walk in or ride the free shuttle, which runs until about 2 am. One pass per car.',
       veh: 'Vehicle campers park at their camp site.',
+      veh2: 'Your car stays at your South or Willow Camp site, so you skip the Welcome Lot and need no parking pass.',
       shuttle: 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse.',
       bike: 'It’s about 11 miles on the Springwater Corridor. A free Bicycle Pass holds your spot in a corral at the front. Group rides leave from Portland.',
       drop: 'Your driver can drop you at the Farmhouse entrance but can’t park or wait. Never on Hagen Road.',
     },
     settle: {
-      tent: 'Pick Lush, Wild or Quiet Camp, first come, first served. Camphost Station trucks carry your gear into the woods.',
+      tent: 'Camp spots are first come, first served. Camphost Station trucks carry your gear into the woods.',
       veh: 'South Camp is steps from the gate. Willow has room to spread out, with a power add-on.',
       none: 'Find a spot at any stage and set up your low chair.',
     },
@@ -1949,8 +1949,9 @@
       x = r.x || {},
       out = [];
     var pack = [WK.pack[sl]];
+    if (r.kid) pack.push(WK.pack.kids);
     if (!veh && (modes.indexOf('bike') > -1 || modes.indexOf('shuttle') > -1)) pack.push(WK.pack.light);
-    var there = veh ? [WK.there.veh] : modes.map(function (m) {
+    var there = veh ? [WK.there.veh, WK.there.veh2] : modes.map(function (m) {
       return WK.there[m];
     }).filter(Boolean);
     var wk = [WK.weekend.all];
@@ -2303,11 +2304,10 @@
       secs: [
         [
           'What it’s like',
-          'Three camps in the woods',
+          'Two camps in the woods',
           [
             '<b>Lush Camp</b>, east of the logging road: shaded and full of ferns.',
             '<b>Wild Camp</b>, west of it: towering Douglas firs up on the ridge, more secluded.',
-            '<b>Quiet Camp</b>, inside Lush: a small, quieter corner for families, quiet until 9 am.',
             'Come early for the best sites: arrive Thursday, or add Wednesday early arrival to a 4-Day.',
           ],
         ],
@@ -2704,7 +2704,6 @@
           'Easy with kids',
           [
             'Coyote is the kids’ neighborhood',
-            'Quiet Camp, inside Lush, is a quieter corner for families to pitch a tent',
             'At least one adult on every order',
           ],
         ],
@@ -2828,8 +2827,6 @@
       teens = +r9.teen || 0,
       dayOnly = !camps(r9),
       notes = [];
-    if (kids && key === 'tent')
-      notes.push('Camping with kids? Quiet Camp, inside Lush, is a quieter corner for families.');
     if (teens && key === 'adult')
       notes.push(
         'Your teen' +
@@ -3217,7 +3214,8 @@
   });
   function stepTuck(R) {
     var H = document.documentElement,
-      app = H.classList.contains('pk-navb') && !H.classList.contains('pk-brw') && window.innerWidth < 768,
+      /* Dec 13 (Zale): the phone browser tucks it too; Safari's bars leave too little room for a step otherwise */
+      app = window.innerWidth < 768,
       want = !!(app && R && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer') && !U.hdrShow);
     if (want && !H.classList.contains('tk7-step-tuck')) {
       var hd = document.querySelector('#root header');
@@ -3277,8 +3275,9 @@
       room = bt - top;
     /* per step, never per tile: the room each step's longest state needs below the photo */
     var need = { days: 470, who: 340, stay: 470, go: 380, extras: 400, plan: 0 }[U.step] || 470;
-    var floor = U.step === 'stay' ? 84 : U.step === 'days' ? 100 : 104,
-      hh = Math.max(floor, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need)));
+    var floor = U.step === 'stay' ? 84 : U.step === 'days' ? (window.innerHeight < 700 ? 84 : 100) : 104,
+      hh;
+    hh = Math.max(floor, Math.min(U.step === 'days' ? 300 : 220, Math.round(room - need)));
     if (big) {
       /* start tall; the measure below brings it down to what the screen allows */
       floor = 160;
@@ -3452,6 +3451,13 @@
       keep();
       if (plan() && plan().k) applyDays();
       draw();
+      /* Dec 13 (Zale, phone browser): Home's ticket section is the teaser. The first day picked there takes you straight into
+         the locked Days step with that day already picked, so nobody is left in a half-locked section of a scrolling page. */
+      var H = document.documentElement;
+      if (root && root.classList.contains('t7-hm') && H.classList.contains('pk-brw') && window.innerWidth < 768 && U.on[id])
+        setTimeout(function () {
+          location.hash = addr('days');
+        }, 180);
       return;
     }
     if (a === 'pat') {

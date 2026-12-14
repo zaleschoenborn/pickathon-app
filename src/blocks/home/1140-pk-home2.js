@@ -242,6 +242,10 @@ window.pkClimbRank = function (C, dd) {
   function doTix(t) {
     if (!t) return;
     if (t.act === 'remind') remindSheet();
+    /* Dec 13 (Zale, phone browser): Get tickets opens the locked ticket steps, not Home's ticket section: the step they reached,
+       or Days for a new order */
+    else if (document.documentElement.classList.contains('pk-brw') && window.innerWidth < 768)
+      location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets/days';
     else if (!toStep3()) go(t.go);
   }
   /* Zale Nov 28: Home and Tickets are one page; every Get tickets lands on step 3 (the day picker). */
@@ -961,6 +965,7 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/r35-refuge-3.jpg', p: '44% 50%', by: 'Andy Meeks', y: '2026' },
       ],
       southcamp: [
+        { i: 'i/pk-southcamp-r4.jpg', p: '45% 50%', by: 'Mark Stein', y: '2023' } /* PHO-0020680, Zale 4 (photo_catalog-249) */,
         { i: 'i/r3b-hood-southcamp-2.jpg', p: '56% 50%', by: 'Rob Kerr', y: '' },
         { i: 'i/r3b-hood-southcamp-1.jpg', p: '66% 50%', by: 'Brooke Hoyer', y: '' },
       ],
@@ -1528,7 +1533,7 @@ window.pkClimbRank = function (C, dd) {
     );
     if (gz && BL.indexOf(gz) < 0) BL.push(gz);
     if (gz) {
-      gz.vu = 'https://www.youtube.com/watch?v=od1xwGypfYY';
+      gz.vu = 'https://www.youtube.com/watch?v=od1xwGypfYY&t=20s'; /* Dec 13: starts as Geese start playing, past the title card (video_catalog-120) */
       gz.vt = 'Watch from Pickathon 2024';
     }
     BLd = D;
@@ -2051,6 +2056,9 @@ window.pkClimbRank = function (C, dd) {
         { i: 'i/xph-music-curation-4.jpg', p: '55% 40%' },
       ],
       woods: [
+        { i: 'i/xp3-drinks-woods-1.jpg', p: '50% 50%' } /* PHO-0006249 Tim LaBarge 2018, Zale 5 */,
+        { i: 'i/xp3-drinks-woods-2.jpg', p: '50% 50%' } /* PHO-0003914 David Herbertson 2017, Zale 4 */,
+        { i: 'i/xp3-literary-woods-1.jpg', p: '62% 45%' } /* PHO-0024604 Brooke Hoyer 2024, Zale 5 (photo_catalog-249) */,
         { i: 'i/xp-music-woods-6.jpg', p: '48% 50%' },
         { i: 'i/xp-music-woods-2.jpg', p: '48% 50%' },
         { i: 'i/xp-music-woods-3.jpg', p: '50% 50%' },
@@ -2190,6 +2198,9 @@ window.pkClimbRank = function (C, dd) {
     },
     Family: {
       coyote: [
+        { i: 'i/xp3-family-coyote-1.jpg', p: '50% 50%' } /* PHO-0021552 Nikki Neumann 2023, Zale 5 */,
+        { i: 'i/xp3-family-coyote-2.jpg', p: '68% 50%' } /* PHO-0025022 Dylan VanWeelden 2024, Zale 5 */,
+        { i: 'i/xp3-family-coyote-3.jpg', p: '40% 50%' } /* PHO-0045447 Liz Devine 2026, Zale 4 */,
         { i: 'i/xp-family-coyote.jpg', p: '50% 50%' },
         { i: 'i/xp2-family-coyote-1.jpg', p: '30% 50%' },
         { i: 'i/xp2-family-coyote-2.jpg', p: '45% 50%' },

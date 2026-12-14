@@ -1651,50 +1651,6 @@
         ? 'flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; margin-right: -16px'
         : 'flex-wrap: wrap');
     out.past.curLab = lab(pk);
-    out.past.pyOpen = !!st.pyOpen;
-    out.past.pyExp = st.pyOpen ? 'true' : 'false';
-    out.past.pyBtn = 'Another year';
-    out.past.pyTog = function (e) {
-      if (window.pkYearWall) {
-        window.pkYearWall.open(e && e.currentTarget);
-        return;
-      }
-      self.setState({ pyOpen: !self.state.pyOpen });
-    };
-    /* B8: the year wall replaces the Pick a year sheet */ out.past.chips = [
-      {
-        label: '2027',
-        on: 'false',
-        style:
-          'flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: transparent; color: #F2EDE3; border: 2px solid #6A6163',
-        pick: function () {
-          self.setState({ pyOpen: false, luArch: false, luYear: '' });
-          self.go('lineup');
-        },
-      },
-    ].concat(
-      PY.map(function (y) {
-        var on = y.y === pk;
-        return {
-          label: lab(y.y),
-          on: on ? 'true' : 'false',
-          style:
-            'flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; ' +
-            (on
-              ? 'background: #F2EDE3; color: #12160F; border: 1px solid #F2EDE3'
-              : 'background: transparent; color: #F2EDE3; border: 2px solid #6A6163'),
-          pick: function () {
-            self.setState({ pastY: y.y, pyOpen: false });
-            setTimeout(function () {
-              try {
-                var c = document.querySelector('[aria-label="Pick a year"] [aria-pressed="true"]');
-                if (c) c.scrollIntoView({ inline: 'center', block: 'nearest' });
-              } catch (e) {}
-            }, 60);
-          },
-        };
-      })
-    );
     var WALL = (function () {
       var F = st.wallK === pk ? st.wallF || 'all' : 'all',
         SEL = st.wallK === pk ? st.wallSel : null;

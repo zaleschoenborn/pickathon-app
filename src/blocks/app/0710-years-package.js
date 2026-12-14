@@ -521,11 +521,6 @@ class Component extends DCLogic {
         function (e) {
           var s = self.state || {};
           if (e.key === 'Escape') {
-            if (s.pyOpen || s.lyOpen) {
-              self.setState({ pyOpen: false, lyOpen: false });
-              e.preventDefault();
-              return;
-            }
             if (s.pfSheet) {
               self.setState({ pfSheet: false });
               e.preventDefault();
@@ -7322,33 +7317,6 @@ class Component extends DCLogic {
       return m ? NM[m[0].toLowerCase()] : 'Website';
     };
 
-    if (R === 'lineup')
-      RVX('lineup', {
-        SEA: SEA,
-        TAGOF: TAGOF,
-        aStar: aStar,
-        byArtist: byArtist,
-        chip: chip,
-        d: d,
-        dayN: dayN,
-        hereOf: hereOf,
-        kindOf: kindOf,
-        luName: luName,
-        noSched: noSched,
-        openA: openA,
-        out: out,
-        phone: phone,
-        self: self,
-        setsOf: setsOf,
-        st: st,
-        stage: stage,
-        svc: svc,
-        svcN: svcN,
-        tagsFor: tagsFor,
-        tagsOf: tagsOf,
-        topSongs: topSongs,
-        whenOf: whenOf,
-      });
     if (R === 'artist')
       RVX('artist', {
         SEA: SEA,
@@ -7973,7 +7941,6 @@ class Component extends DCLogic {
           }, 2000);
         }
       })();
-      /* lineupArch: moved to 19NN-rv-lineupArch.js, runs at the last guard */
       var archAll = function () {
         var PKV = function (vm) {
           return !!(vm && vm.u && /from Pickathon|Pickathon documentary/i.test(vm.t || ''));
@@ -8354,7 +8321,6 @@ class Component extends DCLogic {
           })(),
         };
       };
-      /* lineupArch: moved to 19NN-rv-lineupArch.js, runs at the last guard */
       try {
         window.__pkYB = d.yearBrand || {};
         window.__pkYL = d.yearLogo || {};
@@ -8375,28 +8341,6 @@ class Component extends DCLogic {
           self: self,
           st: st,
           vYT: vYT,
-        });
-      if (R === 'lineup')
-        RVX('lineupArch', {
-          FY1: FY1,
-          R: R,
-          SEA: SEA,
-          VMTH: VMTH,
-          YTTH: YTTH,
-          archAll: archAll,
-          d: d,
-          goPastY: goPastY,
-          hyOf: hyOf,
-          isDiscA: isDiscA,
-          nav: nav,
-          nmKg: nmKg,
-          openA: openA,
-          openYear: openYear,
-          out: out,
-          phone: phone,
-          self: self,
-          shufS: shufS,
-          st: st,
         });
       /* var yrProof = ... moved to 19NN-rv-past.js */
       if (R === 'hoods')
@@ -8859,18 +8803,7 @@ class Component extends DCLogic {
           }),
       };
     })();
-    if (d && R === 'mine' && out.mine)
-      RVX('mineRelive', { d: d, out: out, phone: phone, self: self, st: st, vInYear: vInYear, vRange: vRange });
     try {
-      var PYo = R === 'past' && !!st.pyOpen,
-        LYo = R === 'lineup' && !!st.lyOpen;
-      out.yp = {
-        open: PYo || LYo,
-        close: function () {
-          self.setState({ pyOpen: false, lyOpen: false });
-        },
-        chips: PYo ? (out.past && out.past.chips) || [] : (out.ly && out.ly.chips) || [],
-      };
       if (out.past && out.past.curLab != null) {
         var hl = String(out.past.curLab);
         out.past.hdTitle = /^\d{4}$/.test(hl) ? 'Pickathon ' + hl : hl;
@@ -8878,9 +8811,7 @@ class Component extends DCLogic {
         out.past.hdLogo = plg;
         out.past.hdHasLogo = !!plg;
       }
-    } catch (e) {
-      out.yp = { open: false, close: function () {}, chips: [] };
-    }
+    } catch (e) {}
     return out;
   }
 }

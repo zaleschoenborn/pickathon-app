@@ -227,8 +227,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/getinv/1720-pk-gi1-data.js` | with getinv | Get involved page: its words and choices (data; the page is 1730-pk-gi1.js). |
 | `pages/getinv/1730-pk-gi1.js` | with getinv | the Get involved door, build 2 (Dec 6 2026). |
 | `pages/plan/1980-rv-info.js` | with plan | rv-info: the values the Plan your trip (info) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/music/1981-rv-lineup.js` | with music | rv-lineup: the values the Lineup template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/music/1981-rv-lineup-arch.js` | with music | rv-lineupArch: the values the Lineup archive cards template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
 | `pages/music/1982-rv-act.js` | with music | rv-act: the values the Past artist (act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split step 3). |
 | `pages/music/1982-rv-artist.js` | with music | rv-artist: the values the Artist (2027 lineup act) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/music/1983-rv-past.js` | with music | rv-past: the values the Year pages (Pickathon YYYY) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
@@ -239,7 +237,6 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/build/1989-rv-build.js` | with build | rv-build: the values the Build with Pickathon template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/build/1989-rv-buildstory.js` | with build | rv-buildstory: the values the Build stories template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/acct/1986-rv-mine-sched.js` | with acct | rv-mineSched: the values the My Pickathon in schedule season template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
-| `pages/acct/1986-rv-mine-relive.js` | with acct | rv-mineRelive: the values the My Pickathon relive template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/acct/1986-rv-account.js` | with acct | rv-account: the values the Account template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/hood/1992-rv-hoods.js` | with hood | rv-hoods: the values the The Farm (hoods) template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
 | `pages/more/1991-rv-search.js` | with more | rv-search: the values the Search template reads, computed only while that page is open (Site Build, Dec 8 2026, code split). |
