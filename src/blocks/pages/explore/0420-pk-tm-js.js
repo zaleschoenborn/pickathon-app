@@ -167,16 +167,24 @@
      no site header, no footer, no sale bar; one round back arrow on the page's top left goes back where you came from (Lineup if the
      page was opened directly). Back and forth through year and artist pages works with that arrow and the system back. */
   var fpBtn = null;
-  function fullPage(on) {
+  function isApp() {
+    try {
+      return navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    } catch (e) {
+      return false;
+    }
+  }
+  function fullPage(on, noArrow) {
     var H = document.documentElement;
     if (H.classList.contains('pk-fullpg') !== !!on) H.classList.toggle('pk-fullpg', !!on);
+    if (H.classList.contains('pk-fullpg-noar') !== !!(on && noArrow)) H.classList.toggle('pk-fullpg-noar', !!(on && noArrow));
     if (!document.getElementById('pk-fullpg-css')) {
       var st = document.createElement('style');
       st.id = 'pk-fullpg-css';
       st.textContent =
         'html.pk-fullpg body #root .pkp>header,html.pk-fullpg body footer,html.pk-fullpg body .pl-foot,html.pk-fullpg body #pk-appban,html.pk-fullpg body nav[aria-label="App"]{display:none!important}' +
         '.pk-fpbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:none;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
-        '.pk-fpbk svg{width:22px;height:22px}.pk-fpbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}html.pk-fullpg .pk-fpbk{display:grid}' +
+        '.pk-fpbk svg{width:22px;height:22px}.pk-fpbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}html.pk-fullpg .pk-fpbk{display:grid}html.pk-fullpg.pk-fullpg-noar .pk-fpbk{display:none}' +
         '@media (min-width:900px){.pk-fpbk{top:18px;left:18px;width:48px;height:48px}}';
       document.head.appendChild(st);
     }
@@ -209,7 +217,10 @@
           var A2 = window.__pkApp,
             s2 = (A2 && A2.state.stack) || [];
           if (s2.length > 1) history.back();
-          else if (window.__pkGo) window.__pkGo('lineup', {});
+          else if (window.__pkGo) {
+            var r0 = (window.__pkTM || {}).r;
+            window.__pkGo(['lineup', 'archive', 'watch'].indexOf(r0) >= 0 ? 'home' : 'lineup', {});
+          }
         } catch (x) {}
       });
       document.body.appendChild(fpBtn);
@@ -229,11 +240,13 @@
     if (!root) return;
     /* design_lineup_artist-80 (Zale Nov 29): the Lineup control loses its year dropdown and reads just "Lineup"; past years live in the Archive */
     try {
+      var tabFull = ['lineup', 'archive', 'watch'].indexOf(T.r) >= 0; /* design_lineup_watch-151 (Zale Dec 13 17:30): Lineup and Watch go full screen on phones too */
       fullPage(
         window.innerWidth < 900 && /* Dec 13 (Zale): desktop keeps its header and footer; phones and tablets (browser and app) go full screen */
-          ['past', 'act'].indexOf(T.r) >= 0 &&
+          (['past', 'act'].indexOf(T.r) >= 0 || tabFull) &&
           (!cs || cs.r === T.r) &&
-          !document.querySelector('.pk-vo:not(.pk-vo-idle)')
+          !document.querySelector('.pk-vo:not(.pk-vo-idle)'),
+        tabFull && !isApp() /* Lineup and Watch in a phone browser: no back arrow, the browser has its own */
       );
     } catch (e) {}
     try {
