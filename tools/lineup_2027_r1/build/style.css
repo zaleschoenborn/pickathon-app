@@ -2265,3 +2265,6 @@ i.ap2-pe.none{background:#3a3436}
 .o27w .lu27tg button.on svg{stroke:#1D1A1B}
 .o27w .lu27tg button.on span{display:inline}
 @media (max-width:1023px){.o27w .lu27sb{align-items:center}}
+@media (max-width:1023px){
+  .lu27sb:not(.pin) .lu27bat,.lu27sb:not(.pin) .lu27k{display:none}
+}

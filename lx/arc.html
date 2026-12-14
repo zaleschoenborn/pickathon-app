@@ -669,7 +669,25 @@ function epCard(i, lid, p) {
 /* Zale Dec 9 (front page draft 2, approved outline): music carries the page. Discoveries, then Stages and Summers (years and stages
    must stand tall), Sessions, A Concert A Day, Legends, the Curation film, Deep cuts, then the other series in a small row */
 function epTile(i) { var e = E[i]; return '<button type="button" class="sx-et" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '</button>'; }
-function chanPick(id, n) { var o = [], seen = {}; chanYears(id).forEach(function (y) { chanEps(id, y).slice(0, 2).forEach(function (i) { var k = E[i][8] >= 0 ? E[i][8] : 'x' + i; if (o.length < n && !seen[k] && E[i][5]) { seen[k] = 1; o.push(i); } }); }); return o; }
+/* Dec 13 22:41 (Zale): the front-page rows never repeat the act in the opening (Geese twice), and they are sudoku-ordered so series and
+   styles mix (it was a lot of Slab): the best-ranked candidate whose series differs from the last two tiles and whose main style differs
+   from the last one goes next; if none fits, the best-ranked one goes. */
+function chanPick(id, n) {
+  var pool = [], seen = {}, hk = HERO && HERO.ei != null && E[HERO.ei] ? E[HERO.ei][8] : null;
+  if (hk != null && hk >= 0) seen[hk] = 1;
+  chanYears(id).forEach(function (y) { chanEps(id, y).slice(0, 3).forEach(function (i) { var k = E[i][8] >= 0 ? E[i][8] : 'x' + i; if (!seen[k] && E[i][5]) { seen[k] = 1; pool.push(i); } }); });
+  function sty(i) { var a = E[i][8]; return a >= 0 && AR[a] && AR[a][8] ? AR[a][8][0] || '' : ''; }
+  var o = [];
+  while (o.length < n && pool.length) {
+    var p1 = o[o.length - 1], p2 = o[o.length - 2], pick = 0;
+    for (var j = 0; j < pool.length; j++) {
+      var c = pool[j], sh = E[c][7];
+      if ((p1 == null || (E[p1][7] !== sh && sty(p1) !== sty(c))) && (p2 == null || E[p2][7] !== sh)) { pick = j; break; }
+    }
+    o.push(pool.splice(pick, 1)[0]);
+  }
+  return o;
+}
 function chanRow(id) { var c = chanOf(id), ix = chanPick(id, 14); if (!ix.length) return '';
   return '<section class="sx-sec">' + rowHead(c.t, c.sub ? c.sub.split(/[:.]/)[0] : '', '<button type="button" class="sx-btn sx-all" data-ch="' + id + '">See all</button>') + rail(ix.map(epTile)) + '</section>'; }
 function firstLine(t) { var m = String(t || '').match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ''); }

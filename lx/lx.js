@@ -889,6 +889,12 @@ function pkPick(box, opt) {
       // "When and where" in the liner notes: open the schedule on that day with the set lit
       // Dec 13 (Zale 20:46-20:47): the player's picker bar under the video is this same sentence; it reads the picks here, and a tap on a
       // pick (or on Lineup / Schedule) docks the video and opens this bar's own menu or view
+      // Dec 13 22:44 (Zale: two bats): the bar's bat and "The 2027 Lineup" show only once the bar is pinned at the top and the opening's
+      // lockup has scrolled away
+      try {
+        var hv = lu.parentNode && lu.parentNode.querySelector('.o27v');
+        if (hv && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { SB.classList.toggle('pin', !x.isIntersecting); }); }, { threshold: 0 }).observe(hv);
+      } catch (e) {}
       window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'every style', v: V }; };
       window.__lu27Pick = function (k) {
         if (k === 'sch' || k === 'lu') { if (k === 'sch' || V === 'sch') { setView(k); paint(); } }

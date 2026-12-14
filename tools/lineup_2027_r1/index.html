@@ -2265,6 +2265,9 @@ i.ap2-pe.none{background:#3a3436}
 .o27w .lu27tg button.on svg{stroke:#1D1A1B}
 .o27w .lu27tg button.on span{display:inline}
 @media (max-width:1023px){.o27w .lu27sb{align-items:center}}
+@media (max-width:1023px){
+  .lu27sb:not(.pin) .lu27bat,.lu27sb:not(.pin) .lu27k{display:none}
+}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -2984,7 +2987,25 @@ function epCard(i, lid, p) {
 /* Zale Dec 9 (front page draft 2, approved outline): music carries the page. Discoveries, then Stages and Summers (years and stages
    must stand tall), Sessions, A Concert A Day, Legends, the Curation film, Deep cuts, then the other series in a small row */
 function epTile(i) { var e = E[i]; return '<button type="button" class="sx-et" data-ep="' + i + '" aria-label="Play ' + esc(cap(e)) + '">' + thumb(e, 1) + '</button>'; }
-function chanPick(id, n) { var o = [], seen = {}; chanYears(id).forEach(function (y) { chanEps(id, y).slice(0, 2).forEach(function (i) { var k = E[i][8] >= 0 ? E[i][8] : 'x' + i; if (o.length < n && !seen[k] && E[i][5]) { seen[k] = 1; o.push(i); } }); }); return o; }
+/* Dec 13 22:41 (Zale): the front-page rows never repeat the act in the opening (Geese twice), and they are sudoku-ordered so series and
+   styles mix (it was a lot of Slab): the best-ranked candidate whose series differs from the last two tiles and whose main style differs
+   from the last one goes next; if none fits, the best-ranked one goes. */
+function chanPick(id, n) {
+  var pool = [], seen = {}, hk = HERO && HERO.ei != null && E[HERO.ei] ? E[HERO.ei][8] : null;
+  if (hk != null && hk >= 0) seen[hk] = 1;
+  chanYears(id).forEach(function (y) { chanEps(id, y).slice(0, 3).forEach(function (i) { var k = E[i][8] >= 0 ? E[i][8] : 'x' + i; if (!seen[k] && E[i][5]) { seen[k] = 1; pool.push(i); } }); });
+  function sty(i) { var a = E[i][8]; return a >= 0 && AR[a] && AR[a][8] ? AR[a][8][0] || '' : ''; }
+  var o = [];
+  while (o.length < n && pool.length) {
+    var p1 = o[o.length - 1], p2 = o[o.length - 2], pick = 0;
+    for (var j = 0; j < pool.length; j++) {
+      var c = pool[j], sh = E[c][7];
+      if ((p1 == null || (E[p1][7] !== sh && sty(p1) !== sty(c))) && (p2 == null || E[p2][7] !== sh)) { pick = j; break; }
+    }
+    o.push(pool.splice(pick, 1)[0]);
+  }
+  return o;
+}
 function chanRow(id) { var c = chanOf(id), ix = chanPick(id, 14); if (!ix.length) return '';
   return '<section class="sx-sec">' + rowHead(c.t, c.sub ? c.sub.split(/[:.]/)[0] : '', '<button type="button" class="sx-btn sx-all" data-ch="' + id + '">See all</button>') + rail(ix.map(epTile)) + '</section>'; }
 function firstLine(t) { var m = String(t || '').match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ''); }
@@ -4208,6 +4229,12 @@ function pkPick(box, opt) {
       // "When and where" in the liner notes: open the schedule on that day with the set lit
       // Dec 13 (Zale 20:46-20:47): the player's picker bar under the video is this same sentence; it reads the picks here, and a tap on a
       // pick (or on Lineup / Schedule) docks the video and opens this bar's own menu or view
+      // Dec 13 22:44 (Zale: two bats): the bar's bat and "The 2027 Lineup" show only once the bar is pinned at the top and the opening's
+      // lockup has scrolled away
+      try {
+        var hv = lu.parentNode && lu.parentNode.querySelector('.o27v');
+        if (hv && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { SB.classList.toggle('pin', !x.isIntersecting); }); }, { threshold: 0 }).observe(hv);
+      } catch (e) {}
       window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'every style', v: V }; };
       window.__lu27Pick = function (k) {
         if (k === 'sch' || k === 'lu') { if (k === 'sch' || V === 'sch') { setView(k); paint(); } }
