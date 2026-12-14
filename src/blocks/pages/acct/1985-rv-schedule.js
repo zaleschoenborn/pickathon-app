@@ -56,7 +56,20 @@
     hoodIdOf = C.hoodIdOf,
     ms = C.ms,
     nowMs = C.nowMs,
-    openA = C.openA,
+    openA0 = C.openA,
+    // Dec 13 (planning_hub-360, Zale 17:39): a band tap opens the same pop-up as the 2027 Lineup page (the lineup player with the liner
+    // notes up, window.__pkActOpen in 0730). An act with no promo video keeps the old artist sheet.
+    openA = function (k) {
+      var f = openA0(k);
+      return function (e) {
+        var n = (d.artists[k] || {}).n || k;
+        if (window.__pkActOpen) {
+          window.__pkActOpenMiss = function () { f(e); };
+          if (window.__pkActOpen(n)) { if (e && e.preventDefault) e.preventDefault(); return; }
+        }
+        return f(e);
+      };
+    },
     openH = C.openH,
     out = C.out,
     phone = C.phone,
@@ -507,3 +520,32 @@
     if (window.__pkSGlater) window.__pkSGlater();
   }, 0);
 };
+
+/* Same helper as in 0730 (the player group loads on demand, the Schedule's group is already here when a band is tapped). */
+/* Dec 13 (planning_hub-360, Zale 17:39): one artist pop-up everywhere. window.__pkActOpen(name) opens the same lineup player as the 2027
+   Lineup page (the lineup as a show, each act an episode, promo videos) on that act with the liner notes up. The list comes from
+   lx/lu27_list.json (written by season_page.py). An act with no promo video returns false, so the caller keeps its own fallback. */
+(function () {
+  var L = null, P = null;
+  function load() {
+    if (L) return Promise.resolve(L);
+    if (!P) P = fetch('lx/lu27_list.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { L = j || []; return L; }).catch(function () { L = []; return L; });
+    return P;
+  }
+  if (window.__pkActOpen) return;   // the player group defines the same helper; first one wins
+  window.__pkActOpen = function (name) {
+    if (!window.__pkRadio) return false;
+    var n = String(name || '').trim();
+    if (L) return go(L);
+    load().then(function (l) { if (!go(l) && window.__pkActOpenMiss) window.__pkActOpenMiss(n); });
+    return true;
+    function go(l) {
+      var i0 = -1; l.forEach(function (x, i) { if (i0 < 0 && x.a === n) i0 = i; });
+      if (i0 < 0) return false;
+      var list = l.map(function (x) { return { u: x.u, c: x.a + ' · Promo', k: null, a: x.a, s: 'Promo', y: x.y || '', th: x.th, po: x.po }; });
+      window.__pkRadio(list, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: list.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
+      return true;
+    }
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(function () { if (/schedule|lineup/.test(location.hash)) load(); });
+})();

@@ -193,6 +193,12 @@ def lineup27_page(y):
     music = [x for x in acts if x['lu'] == 'music']
     order = _sudoku([x for x in music if x['p']]) + [x for x in music if not x['p']] + [x for x in acts if x['lu'] != 'music']
     playable = [x for x in order if x['u']]
+    # Dec 13 (planning_hub-360, Zale 17:39): one artist pop-up everywhere. The Schedule (and any page) opens the same lineup player with the
+    # liner notes up through window.__pkActOpen(name), which reads this list: the lineup's promo episodes in card order.
+    try:
+        json.dump([{'u': x['u'], 'a': x['n'], 'y': y, 'th': 'tools/lineup_2027_r1/' + img(x['p'], 480, 72) if x['p'] else '', 'po': fpos(x['p'], FOC) if x['p'] else '50% 35%'} for x in playable],
+                  open(REPO + 'lx/lu27_list.json', 'w'), separators=(',', ':'))
+    except Exception as _e: print('lu27_list', _e)
     q = ';;'.join('%s|%s · Promo' % (x['u'], x['n']) for x in playable)
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
     bill = [a for a in allb if lu_of(a) == 'music']
