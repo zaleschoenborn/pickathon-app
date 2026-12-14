@@ -2279,6 +2279,11 @@
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
+      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 11px 5px 12px;border-radius:999px;border:1px solid rgba(242,207,98,.55);background:rgba(242,207,98,.1);font:700 12px/1 ' + D + ';letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}',
+      P + ' .pk-vo-cb.lu.sr .sp b{color:#F2CF62;font-weight:700}',
+      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#F4EFE6;opacity:.85}',
+      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:6px;color:#F2CF62}',
+      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#F2CF62;margin-left:1px}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -2654,14 +2659,20 @@
         p1.appendChild(phEl('i', 'nm', (shm.show || M.a || '') + ' at Pickathon'));
       } else {
         p1.appendChild(phEl('i', 'nm', shm.show || ''));
-        if (y) {
+        /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
+           year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
+        if (y && (shm.seasons || 0) <= 1) {
           p1.appendChild(document.createTextNode(' \u00b7 '));
-          var ys = phEl('i', 'yr', y);
-          if ((shm.seasons || 0) > 1) ys.classList.add('pk');
-          p1.appendChild(ys);
+          p1.appendChild(phEl('i', 'yr', y));
         }
       }
       cb.appendChild(p1);
+      if (!art && y && (shm.seasons || 0) > 1) {
+        var sp = phEl('span', 'sp');
+        sp.appendChild(phEl('b', '', y));
+        sp.appendChild(phEl('em', '', shm.seasons + ' seasons'));
+        cb.appendChild(sp);
+      }
       var pr1 = phEl('span', 'pr'), pi1 = phEl('i');
       pi1.style.width = (n ? ((i + 1) / n) * 100 : 0).toFixed(1) + '%';
       pr1.appendChild(pi1);
