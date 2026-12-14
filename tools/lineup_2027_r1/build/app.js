@@ -585,8 +585,9 @@
       function pick(k, t) { return '<button type="button" class="lu27pk" data-pk="' + k + '" aria-haspopup="listbox">' + esc(t) + '<i aria-hidden="true">▾</i></button>'; }
       function paint() {
         var sc = V === 'sch', mus = onC().some(function (c) { return c.dataset.lu === 'music'; }) && onC().length === 1;
-        SB.innerHTML = '<p class="lu27q">' + (sc ? 'I want to see ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
-          : 'I want to explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p>' +
+        // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
+        SB.innerHTML = '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span><p class="lu27q">' + (sc ? 'See ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
+          : 'Explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p></div>' +
           '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
           '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>';
       }
@@ -616,6 +617,15 @@
       window.addEventListener('scroll', function () { close(); }, { passive: true, capture: true });   /* the list never rides along over the cards */
       sgb.addEventListener('click', function () { setTimeout(paint, 0); });
       // "When and where" in the liner notes: open the schedule on that day with the set lit
+      // Dec 13 (Zale 20:46-20:47): the player's picker bar under the video is this same sentence; it reads the picks here, and a tap on a
+      // pick (or on Lineup / Schedule) docks the video and opens this bar's own menu or view
+      window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'every style', v: V }; };
+      window.__lu27Pick = function (k) {
+        if (k === 'sch' || k === 'lu') { if (k === 'sch' || V === 'sch') { setView(k); paint(); } }
+        if (k === 'sch') return;
+        var b = SB.querySelector('[data-pk="' + (k === 'lu' ? 'lu' : 'st') + '"]') || SB.querySelector('[data-pk]');
+        if (b) { b.scrollIntoView({ block: 'nearest' }); open(b.dataset.pk, b); if (menu) menu.dataset.k = b.dataset.pk; }
+      };
       window.__lu27Jump = function (day, start, stage) {
         var D = D27(); if (!D) return false;
         if (V !== 'sch') setView('sch');

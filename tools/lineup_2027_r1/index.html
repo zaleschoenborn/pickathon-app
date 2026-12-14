@@ -2242,6 +2242,29 @@ i.ap2-pe.none{background:#3a3436}
 /* Dec 13 18:28 (Zale): no dots; the photos just change, and the name and hook run the full width */
 .o27dots{display:none}.o27cap{right:18px}
 @media (min-width:1024px){.o27cap{right:28px}}
+
+/* Dec 13 20:24-20:46 (Zale): one bar. On a phone the picker bar pins flush to the very top, solid, with the bat and "The 2027 Lineup";
+   no photos show above it. Desktop keeps its bar under the site header (the right column carries the brand). */
+.lu27bat,.lu27k{display:none}
+.lu27mid{flex:1;min-width:0}
+@media (max-width:1023px){
+  .o27w .ss-bar{position:sticky;top:0;z-index:30;background:#2B2628;padding:10px 14px 0;border-radius:0;box-shadow:0 1px 0 rgba(244,239,230,.1),0 8px 18px rgba(0,0,0,.35)}
+  .o27w .lu27sb{gap:10px;padding-bottom:8px}
+  .lu27bat{display:block;flex:none;width:38px;height:38px;object-fit:contain}
+  .lu27k{display:block;font:800 10.5px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.16em;color:#F2CF62;text-transform:uppercase;margin-bottom:4px}
+  .o27w .lu27q{font-size:13px;line-height:1.35}.o27w .lu27pk{font-size:15px}
+  .o27w .ss-pg{padding-bottom:8px}
+}
+/* Dec 13 20:53 (Zale): the page bar uses the same small Lineup / Schedule switch as the player bar: one pill, the chosen view shows its
+   word, the other is just its icon */
+.o27w .lu27tg{flex:none;display:flex;gap:0;padding:3px;border-radius:999px;background:rgba(244,239,230,.08);border:0}
+.o27w .lu27tg button{flex-direction:row;gap:6px;height:32px;min-width:0;padding:0 9px;border:0;border-radius:999px;color:#A9A196;background:none;font:800 11px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.o27w .lu27tg button svg{width:16px;height:16px}
+.o27w .lu27tg button span{display:none}
+.o27w .lu27tg button.on{background:#F2CF62;color:#1D1A1B;border:0}
+.o27w .lu27tg button.on svg{stroke:#1D1A1B}
+.o27w .lu27tg button.on span{display:inline}
+@media (max-width:1023px){.o27w .lu27sb{align-items:center}}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -4151,8 +4174,9 @@ function pkPick(box, opt) {
       function pick(k, t) { return '<button type="button" class="lu27pk" data-pk="' + k + '" aria-haspopup="listbox">' + esc(t) + '<i aria-hidden="true">▾</i></button>'; }
       function paint() {
         var sc = V === 'sch', mus = onC().some(function (c) { return c.dataset.lu === 'music'; }) && onC().length === 1;
-        SB.innerHTML = '<p class="lu27q">' + (sc ? 'I want to see ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
-          : 'I want to explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p>' +
+        // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
+        SB.innerHTML = '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span><p class="lu27q">' + (sc ? 'See ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
+          : 'Explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p></div>' +
           '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
           '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>';
       }
@@ -4182,6 +4206,15 @@ function pkPick(box, opt) {
       window.addEventListener('scroll', function () { close(); }, { passive: true, capture: true });   /* the list never rides along over the cards */
       sgb.addEventListener('click', function () { setTimeout(paint, 0); });
       // "When and where" in the liner notes: open the schedule on that day with the set lit
+      // Dec 13 (Zale 20:46-20:47): the player's picker bar under the video is this same sentence; it reads the picks here, and a tap on a
+      // pick (or on Lineup / Schedule) docks the video and opens this bar's own menu or view
+      window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'every style', v: V }; };
+      window.__lu27Pick = function (k) {
+        if (k === 'sch' || k === 'lu') { if (k === 'sch' || V === 'sch') { setView(k); paint(); } }
+        if (k === 'sch') return;
+        var b = SB.querySelector('[data-pk="' + (k === 'lu' ? 'lu' : 'st') + '"]') || SB.querySelector('[data-pk]');
+        if (b) { b.scrollIntoView({ block: 'nearest' }); open(b.dataset.pk, b); if (menu) menu.dataset.k = b.dataset.pk; }
+      };
       window.__lu27Jump = function (day, start, stage) {
         var D = D27(); if (!D) return false;
         if (V !== 'sch') setView('sch');
