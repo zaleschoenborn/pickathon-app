@@ -56,12 +56,12 @@
     o.setAttribute('role', 'dialog');
     o.setAttribute('aria-label', 'Choose your music player');
     o.style.cssText =
-      'position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,8,.6);display:flex;align-items:flex-end;justify-content:center';
+      'position:fixed;inset:0;z-index:2147483000;background:rgba(18,14,16,.62);display:flex;align-items:flex-end;justify-content:center';
     var b = document.createElement('div');
     b.style.cssText =
-      'width:min(460px,100%);box-sizing:border-box;padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px));background:#1A2017;border:1px solid #2A3126;border-radius:18px 18px 0 0;color:#F2EDE3;font-family:inherit';
+      'width:min(460px,100%);box-sizing:border-box;padding:28px 20px calc(20px + env(safe-area-inset-bottom,0px));background:#352F31;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -14px 36px rgba(0,0,0,.65);color:#F2EDE3;font-family:inherit';
     b.innerHTML =
-      '<p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#D6B54A">Listen</p><p style="margin:0 0 14px;font-size:22px;font-weight:800;line-height:1.15">What do you listen on?</p>';
+      '<div aria-hidden="true" style="position:absolute;top:10px;left:50%;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:#8A8082"></div><p style="margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62">Listen</p><p style="margin:0 0 14px;font-size:22px;font-weight:800;line-height:1.15">What do you listen on?</p>';
     var cl = function () {
       if (o.parentNode) o.parentNode.removeChild(o);
     };
@@ -71,7 +71,7 @@
     xb.setAttribute('aria-label', 'Close');
     xb.textContent = '\u2715';
     xb.style.cssText =
-      'position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:999px;border:1px solid #727D6B;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;cursor:pointer';
+      'position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:999px;border:0;background:transparent;color:#CFC7B8;font:inherit;font-size:18px;cursor:pointer';
     xb.onclick = cl;
     b.appendChild(xb);
     o.addEventListener('click', function (e) {
@@ -89,7 +89,7 @@
       bt.textContent = p[1];
       bt.className = 'pk-svb pk-sv-' + p[0];
       bt.style.cssText =
-        'display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:0 16px;border-radius:999px;border:1.5px solid #D6B54A;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;font-weight:700;cursor:pointer';
+        'display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:0 16px;border-radius:999px;border:1.5px solid #F2CF62;background:transparent;color:#F2EDE3;font:inherit;font-size:15px;font-weight:700;cursor:pointer';
       bt.onclick = function () {
         cl();
         try {
