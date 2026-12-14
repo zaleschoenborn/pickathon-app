@@ -110,7 +110,26 @@
       '.pk-vo-nav{display:flex;gap:8px}.pk-vo-nav[hidden]{display:none}.pk-vo-nav button{min-height:44px;padding:0 18px;border-radius:6px;border:2px solid #727D6B;background:transparent;color:#F2EDE3;font:800 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.pk-vo-nav button.nx{background:#F2EDE3;border-color:#F2EDE3;color:#12160F}.pk-vo-nav button:focus-visible{outline:2px solid #F2B33D;outline-offset:2px}' +
       '.pk-vo-upl{font:800 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B9B3A6;margin-top:4px}.pk-vo-up{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.pk-vo-up::-webkit-scrollbar{display:none}.pk-vo-up button{flex:none;width:112px;padding:0;border:0;background:transparent;color:#F2EDE3;text-align:left;cursor:pointer;font:inherit}.pk-vo-up .tb{display:block;width:112px;height:63px;overflow:hidden;border-radius:8px;background:#1A2017}.pk-vo-up .tb img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform:scale(1.2)}.pk-vo-up b{display:block;margin-top:5px;font:800 12px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo-up em{display:block;font:600 11.5px/1.2 system-ui,sans-serif;color:#B9B3A6;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
     s.textContent +=
-      '.pk-vo-upw{display:flex;flex-direction:column;gap:8px;margin-top:12px;min-width:0}.pk-vo-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.pk-vo-cls{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}.pk-vo-cls:empty{display:none}.pk-vo-kick[hidden]{display:none}@media (min-width:900px) and (min-height:521px){.pk-vo-col{width:100%;max-width:1280px;display:grid;grid-template-columns:min(calc((100dvh - 190px)*1.7778),calc(100% - 396px)) 360px;grid-template-areas:"fr low" "up low";justify-content:center;gap:14px 36px;align-items:start;margin:auto}.pk-vo-fr{grid-area:fr}.pk-vo-low{grid-area:low;margin-top:0;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none}.pk-vo-low::-webkit-scrollbar{display:none}.pk-vo-upw{grid-area:up;margin-top:0}.pk-vo-yrs{flex-wrap:wrap;overflow:visible}}';
+      '.pk-vo-upw{display:flex;flex-direction:column;gap:8px;margin-top:12px;min-width:0}.pk-vo-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.pk-vo-cls{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}.pk-vo-cls:empty{display:none}.pk-vo-kick[hidden]{display:none}@media (min-width:900px) and (min-height:521px){.pk-vo-col{width:100%;max-width:1280px;display:grid;grid-template-columns:min(calc((100dvh - 190px)*1.7778),calc(100% - 396px)) 360px;grid-template-areas:"fr low" "up low";justify-content:center;gap:14px 36px;align-items:start;margin:auto}.pk-vo-fr{grid-area:fr}.pk-vo-low{grid-area:low;margin-top:0;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none}.pk-vo-low::-webkit-scrollbar{display:none}.pk-vo-upw{grid-area:up;margin-top:0}.pk-vo-yrs{flex-wrap:wrap;overflow:visible}}' +
+      /* Dec 13: the desktop liner card (dkSync) */
+      '.pk-vo-dk{display:none}@media (min-width:900px) and (min-height:521px){' +
+      '.pk-vo-shm:not(.pk-vo-ph) .pk-vo-low{align-self:stretch;max-height:none;overflow:visible;position:relative}' +
+      '.pk-vo-shm:not(.pk-vo-ph) .pk-vo-lock img{width:52px!important;height:52px!important}.pk-vo-shm:not(.pk-vo-ph) .pk-vo-sht{font-size:34px!important;margin:0!important}.pk-vo-shm:not(.pk-vo-ph) .pk-vo-lock{column-gap:14px!important;margin-bottom:10px!important}.pk-vo-shm:not(.pk-vo-ph) .pk-vo-lock img{margin:-4px!important}' +
+      '.pk-vo-shm:not(.pk-vo-ph) .pk-vo-dk:not([hidden]){display:flex;flex-direction:column;position:absolute;left:0;right:0;top:var(--dkTop,55%);bottom:0;background:#2B2628;border-radius:14px;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.45);transition:top .35s cubic-bezier(.2,.8,.2,1);cursor:pointer;z-index:3;color:#F2EDE3}' +
+      '.pk-vo-shm:not(.pk-vo-ph) .pk-vo-dk.open{top:0!important;cursor:default}' +
+      '.pk-vo-dk .pk-vo-stp{display:flex;height:4px;flex:none}.pk-vo-dk .pk-vo-stp i{flex:1}' +
+      '.pk-vo-dkhd{display:block;margin:4px auto 0;width:96px;height:26px;background:none;border:0;padding:0;cursor:grab;touch-action:none;flex:none}.pk-vo-dkhd i{display:block;margin:10px auto;width:44px;height:5px;border-radius:3px;background:#7d766b}.pk-vo-dkhd:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}' +
+      '.pk-vo-dkx{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:4px;border:0;background:none;color:#D8D2C6;display:none;place-items:center;cursor:pointer;z-index:2}.pk-vo-dk.open .pk-vo-dkx{display:grid}' +
+      '.pk-vo-dkh{display:flex;gap:12px;align-items:center;padding:0 20px;flex:none}.pk-vo-dkh img{width:48px;height:48px;object-fit:cover;border-radius:4px;flex:none}.pk-vo-dkh .t{display:flex;flex-direction:column;min-width:110px;flex:1 1 auto}.pk-vo-dkh .so{display:flex;gap:4px;flex:none;margin-right:-6px}.pk-vo-dkh .so a{width:44px;height:44px;border-radius:4px;display:grid;place-items:center;color:#F2EDE3;border:1px solid transparent}.pk-vo-dkh .so a:hover{border-color:#5b564d}.pk-vo-dkh .so svg{width:20px;height:20px;fill:currentColor}.pk-vo-dkif{display:block;width:100%;border:0;height:600px;background:#2B2628}' +
+      '.pk-vo-dkh .t span{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}.pk-vo-dkh .t b{font-family:"Pickathon 2014",sans-serif!important;font-weight:400!important;font-size:22px!important;line-height:1!important;margin-top:4px;color:#F2EDE3;overflow-wrap:anywhere;text-transform:uppercase}' +
+      '.pk-vo-dkr{display:flex;align-items:center;gap:8px 10px;padding:10px 20px 0;flex:none}.pk-vo-dkr .e{font:600 14px/1.3 system-ui,sans-serif;color:#D8D2C6;min-width:0}.pk-vo-dkr .e b{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62;margin-right:8px}' +
+      '.pk-vo-dkr .so{display:flex;gap:6px}.pk-vo-dkr .so a{width:44px;height:44px;border-radius:4px;border:1px solid #5b564d;display:grid;place-items:center;color:#F2EDE3}.pk-vo-dkr .so a:hover{border-color:#F2EDE3}.pk-vo-dkr .so svg{width:18px;height:18px;fill:currentColor}' +
+      '.pk-vo-dkb{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;margin-top:14px;scrollbar-width:thin;scrollbar-color:#5b564d transparent}.pk-vo-dk.open .pk-vo-dkb{overflow-y:auto;overscroll-behavior:contain}' +
+      '.pk-vo-dkb .hk{margin:0 20px 6px;font:500 16px/1.42 system-ui,sans-serif;color:#F2EDE3}' +
+      '.pk-vo-dkfull{display:none;margin:18px 20px 22px;height:50px;width:calc(100% - 40px);border:1px solid #F2EDE3;border-radius:6px;background:none;color:#F2EDE3;font:700 15px system-ui,sans-serif;cursor:pointer}.pk-vo-dk.open .pk-vo-dkfull{display:block}' +
+      '.pk-vo-dkf{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(180deg,rgba(43,38,40,0),#2B2628 66%);pointer-events:none}.pk-vo-dk.open .pk-vo-dkf{display:none}' +
+      '.pk-vo-dkc{position:absolute;left:0;right:0;bottom:6px;height:44px;background:none;border:0;color:#F2CF62;font:800 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}.pk-vo-dk.open .pk-vo-dkc{display:none}' +
+      '}';
     document.head.appendChild(s);
   }
   function src(u) {
@@ -350,6 +369,7 @@
     return !!(k0 && sndK[k0] && engs[k0] && engs[k0].isConnected);
   }
   function play(mu) {
+    if (o && o.classList.contains('pk-vo-cue')) phUncue();
     if (castOn()) {
       castGo();
       return;
@@ -717,6 +737,9 @@
       try {
         capShow(M);
       } catch (x) {}
+      try {
+        dkSync(M);
+      } catch (x) {}
       epList();
       try {
         phSync(M);
@@ -758,6 +781,373 @@
       })((i + k) % Q.length);
     }
   }
+  /* Dec 13 (Zale, desktop draft 2 approved "make it happen"): the phone's liner card comes to desktop. It sits closed in the right
+     column under the season card and year pills (year stripe, handle, photo, "Liner notes" and the name, the episode and song, the act's
+     own links, then the year's archive line as the hook and the start of the story fading out). Pulled up (handle, tap, or drag up) it
+     covers the right column while the video keeps playing: the full liner notes (story, dated points, the Pickathon year card),
+     "If you like", and a button to the artist's page. Pull down, the X or Escape closes it. Phone keeps its own liner (phLiner). */
+  var DK = { el: null, k: '', M: null, soc: null, socL: 0, open: false };
+  var DKI = {
+    spotify: '<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.6.6 0 01-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 11-.3-1.2c3.9-.9 7.3-.5 10 1.1.3.2.4.6.2.9zm1.2-2.7a.8.8 0 01-1.1.3c-2.7-1.7-6.9-2.2-10.2-1.2a.8.8 0 01-.5-1.5c3.7-1.1 8.3-.6 11.4 1.3.4.3.5.8.4 1.1zm.1-2.8C14.7 9 9.4 8.8 6.3 9.7a.9.9 0 11-.5-1.8c3.5-1.1 9.3-.9 13 1.3a.9.9 0 01-.9 1.7z"/>',
+    instagram: '<path d="M12 7.2A4.8 4.8 0 1012 16.8 4.8 4.8 0 0012 7.2zm0 7.9a3.1 3.1 0 110-6.2 3.1 3.1 0 010 6.2zM17.1 5.8a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zM12 3.6c2.7 0 3 0 4.1.1 2.7.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.7-.1-4-1.4-4.1-4.1C3.7 15 3.6 14.7 3.6 12s0-3 .1-4.1C3.8 5.2 5.1 3.9 7.9 3.8 9 3.7 9.3 3.6 12 3.6zM12 2c-2.7 0-3.1 0-4.1.1-3.7.2-5.6 2.2-5.8 5.8C2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"/>',
+    facebook: '<path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/>',
+    website: '<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.4 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zM16.3 14a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/>',
+    bandcamp: '<path d="M2 18.5L8.4 5.5H22l-6.4 13H2z"/>',
+    youtube_channel: '<path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3L10 15z"/>',
+    tiktok: '<path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3.1v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 105 5.7V9.1a7.3 7.3 0 004.3 1.4V7.4a4.3 4.3 0 01-3.4-1.6z"/>',
+    soundcloud: '<path d="M2 15.5a1.5 1.5 0 003 0v-3a1.5 1.5 0 00-3 0zm4 1h1V10H6zm2.5 0h1V8.5h-1zm2.5 0h1V7h-1zm2.5 0H19a3 3 0 000-6 3 3 0 00-.7.1A5.5 5.5 0 0013.5 6z"/>',
+    mixcloud: '<path d="M3 16V8l4 5 4-5v8h-1.8v-4.4L7 14.4l-2.2-2.8V16zm13.5-6.5a3.2 3.2 0 012.2 5.6l-1-1.2a1.7 1.7 0 00-1.2-2.9 1.7 1.7 0 00-1.2 2.9l-1 1.2a3.2 3.2 0 012.2-5.6z"/>',
+    x_twitter: '<path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>',
+  };
+  var DKN = { spotify: 'Spotify', instagram: 'Instagram', facebook: 'Facebook', website: 'Website', bandcamp: 'Bandcamp', youtube_channel: 'YouTube', tiktok: 'TikTok', soundcloud: 'SoundCloud', mixcloud: 'Mixcloud', x_twitter: 'X' };
+  function dkFold(x) {
+    return String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function dkSoc(cb) {
+    if (DK.soc) return cb();
+    (DK.socQ = DK.socQ || []).push(cb);
+    if (DK.socL) return;
+    DK.socL = 1;
+    var run = function () {
+      var q = DK.socQ || [];
+      DK.socQ = [];
+      q.forEach(function (f) {
+        try {
+          f();
+        } catch (e) {}
+      });
+    };
+    fetch('lx/social.json')
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (j) {
+        DK.soc = j || {};
+        run();
+      })
+      .catch(function () {
+        DK.soc = {};
+        run();
+      });
+  }
+  function dkOn() {
+    return !!DK.el && !!shm && !phOn() && window.innerWidth >= 900 && window.innerHeight >= 521;
+  }
+  function dkMake() {
+    var d = document.createElement('div');
+    d.className = 'pk-vo-dk';
+    d.setAttribute('role', 'region');
+    d.setAttribute('aria-label', 'Liner notes');
+    d.hidden = true;
+    DK.el = d;
+    DK.k = '';
+    DK.open = false;
+    return d;
+  }
+  function dkPlace() {
+    if (!DK.el || !DK.el.parentNode) return;
+    var low = DK.el.parentNode,
+      sh = low.querySelector('.pk-vo-sh');
+    var top = 0;
+    try {
+      if (sh) top = sh.offsetTop + sh.offsetHeight + 18;
+      var lh = low.getBoundingClientRect().height;
+      if (lh && lh - top < 170) top = Math.max(0, lh - 170);   /* a short window: the card keeps its header and the pull-up line */
+    } catch (e) {}
+    low.style.setProperty('--dkTop', top + 'px');
+  }
+  function dkOpen(op) {
+    if (!DK.el) return;
+    DK.open = !!op;
+    DK.el.classList.toggle('open', DK.open);
+    var hd = DK.el.querySelector('.pk-vo-dkhd');
+    if (hd) {
+      hd.setAttribute('aria-expanded', String(DK.open));
+      hd.setAttribute('aria-label', DK.open ? 'Close the liner notes' : 'Open the liner notes');
+    }
+    var b = DK.el.querySelector('.pk-vo-dkb');
+    if (b && !DK.open) b.scrollTop = 0;
+    if (DK.open && DK.k) dkBody();
+  }
+  /* the liner sits in a 360px frame of its own, so the artist page lays out exactly as on a phone (its CSS keys on the window width) */
+  function dkPaint(host, html) {
+    host.textContent = '';
+    var f = document.createElement('iframe');
+    f.className = 'pk-vo-dkif';
+    f.setAttribute('title', 'Liner notes');
+    f.setAttribute('scrolling', 'no');
+    var fc = '';
+    try {
+      Array.prototype.forEach.call(document.styleSheets, function (sh) {
+        try {
+          Array.prototype.forEach.call(sh.cssRules, function (r) {
+            if (r.type === 5 && /Pickathon 2014/.test(r.cssText)) fc += r.cssText;
+          });
+        } catch (e) {}
+      });
+    } catch (e) {}
+    var vars = '';   /* the liner's CSS reads the site's custom properties (fonts, cream, gold); carry their values into the frame */
+    try {
+      var cs = getComputedStyle(host),
+        seen = {};
+      (LNC.match(/var\(--[\w-]+/g) || []).forEach(function (m) {
+        var v = m.slice(4);
+        if (seen[v]) return;
+        seen[v] = 1;
+        var x = cs.getPropertyValue(v);
+        if (x && x.trim()) vars += v + ':' + x.trim() + ';';
+      });
+    } catch (e) {}
+    f.srcdoc =
+      '<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="lx/fonts.css"><style>' +
+      fc +
+      ':root{' + vars + '}' +
+      LNC.replace(/:host\b/g, ':root') +
+      '\nhtml,body{margin:0;background:#2B2628;overflow:hidden;color:#F2EDE3;font-family:' + (getComputedStyle(host).fontFamily || 'system-ui,sans-serif').replace(/[<>]/g, '') + '}.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
+      '.ap2-hero,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
+      '.ap2{padding-top:2px!important}.shelf{margin-top:18px!important}</style></head><body><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +
+      html.replace(/<script[\s\S]*?<\/script>/g, '') +
+      '</div></body></html>';
+    var fit = function () {
+      try {
+        var d = f.contentDocument;
+        if (d && d.body) f.style.height = Math.ceil(d.body.scrollHeight) + 'px';
+      } catch (e) {}
+    };
+    f.onload = function () {
+      var d = null;
+      try {
+        d = f.contentDocument;
+      } catch (e) {}
+      if (!d) return;
+      fit();
+      [200, 600, 1500, 3000].forEach(function (ms) {
+        setTimeout(fit, ms);
+      });
+      try {
+        new ResizeObserver(fit).observe(d.body);
+      } catch (e) {}
+      Array.prototype.forEach.call(d.images, function (im) {
+        im.addEventListener('load', fit);
+      });
+      d.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        var shb = t.closest('[data-ashare]');
+        if (shb) {
+          e.preventDefault();
+          e.stopPropagation();
+          lnShare(shb);
+          return;
+        }
+        var jr = t.closest('.ap2-pr[data-sday]');
+        if (jr) {
+          e.preventDefault();
+          e.stopPropagation();
+          lnJump(jr);
+          return;
+        }
+        var ap = t.closest('[data-aplay]');
+        if (ap && window.__pkArtistPlay) {
+          e.preventDefault();
+          e.stopPropagation();
+          sessMuted = false;
+          dkOpen(false);
+          window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || '', ap.getAttribute('data-sn') || '');
+          return;
+        }
+        var cd = t.closest('[data-an]');
+        if (cd && window.__pkRadioLeave && window.__pkGo) {
+          e.preventDefault();
+          e.stopPropagation();
+          var an = cd.getAttribute('data-an'),
+            ay = cd.getAttribute('data-ay') || '';
+          window.__pkRadioLeave(function () {
+            window.__pkGo('act', { n: an, y: ay });
+          });
+          return;
+        }
+        var a = t.closest('a[href],[data-go]');
+        if (a && !/^https?:/.test(a.getAttribute('href') || '')) e.preventDefault();
+        else if (a) {
+          e.preventDefault();
+          window.open(a.href, '_blank', 'noopener');
+        }
+        if (!DK.open) dkOpen(true);
+      });
+      d.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dkOpen(false);
+      });
+    };
+    host.appendChild(f);
+  }
+  function dkBody() {
+    var k = DK.k,
+      host = DK.el && DK.el.querySelector('.pk-vo-dkln');
+    if (!k || !host || host.getAttribute('data-k') === k) return;
+    host.setAttribute('data-k', k);
+    phLnLoad(k)
+      .then(function (html) {
+        if (DK.k !== k || !host.isConnected) return;
+        dkPaint(host, html);
+      })
+      .catch(function () {});
+  }
+  function dkSync(M) {
+    if (!DK.el) return;
+    if (!dkOn()) {
+      DK.el.hidden = true;
+      return;
+    }
+    DK.M = M;
+    var k = phAct(M.a, M.y);
+    if (k === 'wait') {
+      setTimeout(function () {
+        if (DK.M === M) dkSync(M);
+      }, 700);
+      k = '';
+    }
+    var d = DK.el,
+      q = Q[i] || {},
+      art = !!shm.artist;
+    d.hidden = !M.a;
+    if (!M.a) return;
+    var sameAct = k && k === DK.k;
+    DK.k = k;
+    d.textContent = '';
+    d.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
+    var hd = phEl('button', 'pk-vo-dkhd');
+    hd.type = 'button';
+    hd.appendChild(phEl('i'));
+    hd.onclick = function (e) {
+      e.stopPropagation();
+      if (!hd._dr) dkOpen(!DK.open);
+    };
+    phDrag(
+      hd,
+      function (dy) {
+        return 0;
+      },
+      function (dy) {
+        if (dy < -40) dkOpen(true);
+        else if (dy > 40) dkOpen(false);
+      },
+      d
+    );
+    d.appendChild(hd);
+    var x = phEl('button', 'pk-vo-dkx');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Close the liner notes');
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.onclick = function (e) {
+      e.stopPropagation();
+      dkOpen(false);
+    };
+    d.appendChild(x);
+    var h = phEl('div', 'pk-vo-dkh'),
+      im = phEl('img');
+    im.src = (PH.shfImg && k && PH.shfImg[k]) || q.th || '';
+    im.alt = '';
+    if (q.po && !(PH.shfImg && PH.shfImg[k])) im.style.objectPosition = q.po;
+    h.appendChild(im);
+    var t = phEl('span', 't');
+    t.appendChild(phEl('span', '', 'Liner notes'));
+    t.appendChild(phEl('b', 'pkp-head', M.a || ''));
+    h.appendChild(t);
+    var so = phEl('span', 'so');
+    h.appendChild(so);
+    d.appendChild(h);
+    var r = phEl('div', 'pk-vo-dkr'),
+      e1 = phEl('span', 'e');
+    if (!art && Q.length) e1.appendChild(phEl('b', '', 'Episode ' + (i + 1) + (Q.length > 1 ? ' of ' + Q.length : '')));
+    if (M.song) e1.appendChild(phEl('span', '', M.song));
+    r.appendChild(e1);
+    d.appendChild(r);
+    if (!(shm && shm.key === 'lu27')) dkSoc(function () {   /* Dec 13: in the lineup player the notes carry the links with their handles */
+      if (DK.M !== M) return;
+      so.textContent = '';
+      ((DK.soc || {})[dkFold(M.a)] || []).slice(0, 3).forEach(function (L) {   /* three at most beside the name: Spotify, Instagram, website first */
+        if (!DKI[L[0]]) return;
+        var a = phEl('a');
+        a.href = L[1];
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.setAttribute('aria-label', M.a + ' on ' + (DKN[L[0]] || L[0]));
+        a.title = DKN[L[0]] || L[0];
+        a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DKI[L[0]] + '</svg>';
+        a.onclick = function (ev) {
+          ev.stopPropagation();
+        };
+        so.appendChild(a);
+      });
+    });
+    var b = phEl('div', 'pk-vo-dkb');
+    var hk = (BL && M.y && BL[nzd(M.a) + '|' + M.y]) || '';   /* Zale Dec 13: the archive line is the hook; the liner notes are the story */
+    if (hk) b.appendChild(phEl('p', 'hk', hk));
+    var ln = phEl('div', 'pk-vo-dkln');
+    b.appendChild(ln);
+    if (k) {
+      var fb = phEl('button', 'pk-vo-dkfull');
+      fb.type = 'button';
+      fb.textContent = M.a + '’s artist page ›';
+      fb.onclick = function (ev) {
+        ev.stopPropagation();
+        if (!window.__pkRadioLeave || !window.__pkGo) return;
+        var an = M.a,
+          ay = M.y;
+        window.__pkRadioLeave(function () {
+          window.__pkGo('act', { n: an, y: ay });
+        });
+      };
+      b.appendChild(fb);
+    }
+    d.appendChild(b);
+    d.appendChild(phEl('div', 'pk-vo-dkf'));
+    var cue = phEl('button', 'pk-vo-dkc');
+    cue.type = 'button';
+    cue.innerHTML = 'Pull up for the liner notes <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    cue.onclick = function (ev) {
+      ev.stopPropagation();
+      dkOpen(true);
+    };
+    d.appendChild(cue);
+    d.onclick = function () {
+      if (!DK.open) dkOpen(true);
+    };
+    if (k) {
+      phLnLoad(k)
+        .then(function (html) {
+          if (DK.k !== k || !ln.isConnected) return;
+          ln.setAttribute('data-k', k);
+          dkPaint(ln, html);
+          if (PH.shfImg && PH.shfImg[k]) {
+            im.src = PH.shfImg[k];
+            im.style.objectPosition = '';
+          }
+        })
+        .catch(function () {});
+    }
+    d.classList.toggle('open', DK.open && sameAct);
+    if (!sameAct) DK.open = false;
+    dkPlace();
+    setTimeout(dkPlace, 120);
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(DK.rt);
+    DK.rt = setTimeout(function () {
+      if (DK.el && DK.M && shm) dkSync(DK.M);
+    }, 150);
+  });
+  window.addEventListener(
+    'keydown',
+    function (e) {
+      if (e.key === 'Escape' && DK.open && dkOn()) {
+        e.stopPropagation();
+        dkOpen(false);
+      }
+    },
+    true
+  );
   /* Dec 9 (Zale: "think of this like a Netflix show"): when Watch passes a show, the panel reads like a show page: the show's name and what it is, a Season picker and that season's story, then the episode playing, and the whole season as a numbered episode list (picture, band, song and the act's line for that year). */
   /* Dec 9 (Zale, player side draft 1 "gorgeous"): series lockup (big icon + name), seasons and episodes, a one-line hook with the
      full story one tap away; a gold rule; the season as a card with that year's Summer poster, the year and its hook; then the year pills.
@@ -1001,14 +1391,15 @@
     capOv.appendChild(b);
     if (M.song && !art) capOv.appendChild(s2);
     /* Dec 10 (Zale): an artist's own player never repeats the year's archive line on each video; the season card carries it */
-    var bl = art ? '' : (BL && M.a && M.y && BL[nzd(M.a) + '|' + M.y]) || '';   /* Zale Dec 9: the band's archive line for that year sits under band and song */
+    var dk = dkOn();   /* Dec 13 (Zale): on desktop the archive line and the artist link live in the liner card, not on the video */
+    var bl = art || dk ? '' : (BL && M.a && M.y && BL[nzd(M.a) + '|' + M.y]) || '';   /* Zale Dec 9: the band's archive line for that year sits under band and song */
     if (bl) {
       var pb = document.createElement('p');
       pb.textContent = bl;
       capOv.appendChild(pb);
     }
     var lk = fwd(M);
-    if (lk) capOv.appendChild(goBtn(lk, 'pk-vo-go'));
+    if (lk && !dk) capOv.appendChild(goBtn(lk, 'pk-vo-go'));
     stripFill(M, art, lk);
     capOv.classList.add('on');
     capFade();
@@ -1484,7 +1875,9 @@
     low.appendChild(plEl);
     if (shm) {
       low.appendChild(showHead(shm, yr));
+      low.appendChild(dkMake());   /* Dec 13: the desktop liner card */
     } else {
+      DK.el = null;
       var cx = ctxOf(label, ctx);
       if (cx) {
         var cp = document.createElement('p');
@@ -1627,8 +2020,61 @@
     try {
       o.focus({ preventScroll: true });
     } catch (e) {}
-    play();
+    /* Dec 12 20:15 (Zale: a series opens like a year page): on a phone a series can arrive cued: its cover photo fills a taller opening
+       with the play ring, the episodes peek below, nothing plays until the ring or an episode is tapped */
+    if (ctx && ctx.cue && phOn()) phCue(ctx);
+    else play();
     return true;
+  }
+  function phCue(c) {
+    o.classList.add('pk-vo-cue');
+    var cv = phEl('div', 'pk-vo-cv');
+    if (c.hero) {
+      var im = document.createElement('img');
+      im.alt = '';
+      im.src = c.hero;
+      if (c.heroPo) im.style.objectPosition = c.heroPo;
+      cv.appendChild(im);
+    }
+    var t = phEl('div', 'pk-vo-cvt');
+    /* Dec 12 22:08 (Zale): the series is the subject of the opening: its name, big, on the series' own photo; no band, no song.
+       The bar under it reads the season until something plays. */
+    if (c.kick) t.appendChild(phEl('span', 'k', c.kick));
+    t.appendChild(phEl('b', '', c.show || ''));
+    /* Dec 12 22:45 (Zale): the photo is a moment from one episode, so it names that band and song */
+    if (c.heroA) {
+      var w = phEl('span', 'w');
+      w.appendChild(phEl('i', '', c.heroA));
+      var sm = [c.heroS, c.heroY ? 'Pickathon ' + c.heroY : ''].filter(Boolean).join(' \u00b7 ');
+      if (sm) w.appendChild(phEl('em', '', sm));
+      t.appendChild(w);
+    }
+    phSync(Q[i]);
+    cv.appendChild(t);
+    var r = phEl('button', 'pk-vo-cvr');
+    r.type = 'button';
+    r.setAttribute('aria-label', 'Play ' + (c.show || ''));
+    r.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg>';
+    r.onclick = function (e) {
+      e.preventDefault();
+      play();
+    };
+    cv.appendChild(r);
+    box.appendChild(cv);
+  }
+  function phUncue() {
+    o.classList.remove('pk-vo-cue');
+    var cv = box && box.querySelector('.pk-vo-cv');
+    if (cv) cv.remove();
+    try {
+      o.scrollTop = 0;
+      window.scrollTo(0, 0);
+    } catch (e) {}
+    requestAnimationFrame(phVH);
+    setTimeout(phVH, 300);
+    try {
+      phSync(Q[i]);
+    } catch (e) {}
   }
   /* Dec 12 (Zale, Dec 11 22:14-23:48): the phone player. One pattern for Watch, the artist player and the 2027 Lineup page.
      Pinned at the top: the video (band and song only, the site's back arrow top left, a handle to pull it down into the dock) and the
@@ -1667,6 +2113,22 @@
       P + '{padding:0!important;display:block;background:#080A07}',
       P + ' .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 calc(112px + env(safe-area-inset-bottom,0px))}',
       P + ' .pk-vo-x,' + P + ' .pk-vo-low,' + P + ' .pk-vo-strip,' + P + ' .pk-vo-upl,' + P + ' .pk-vo-arr,' + P + ' .pk-vo-cst,' + P + ' .pk-vo-capov{display:none!important}',
+      /* a cued series: a taller opening like a year page (the episodes peek below), no sticky, the cover photo with the play ring */
+      P + '.pk-vo-cue .pk-vo-fr{position:relative!important;height:58vh!important;aspect-ratio:auto!important}',
+      P + '.pk-vo-cue .pk-vo-dh,' + P + '.pk-vo-cue .pk-vo-pc,' + P + '.pk-vo-cue .pk-vo-shf{display:none!important}',
+      P + '.pk-vo-cue .pk-vo-cb{top:env(safe-area-inset-top,0px)}',
+      P + ' .pk-vo-cv{position:absolute;inset:0;z-index:4;background:#0e0c0c}',
+      P + ' .pk-vo-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+      P + ' .pk-vo-cv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,7,.92) 0,rgba(8,10,7,.25) 45%,rgba(8,10,7,.15) 70%,rgba(8,10,7,.5) 100%)}',
+      P + ' .pk-vo-cvt{position:absolute;left:20px;right:20px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:6px}',
+      P + ' .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+      P + ' .pk-vo-cvt b{font:400 40px/1 ' + D + ';letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.45)}',
+      P + ' .pk-vo-cvt b:not(#pkz#pkz){display:block;font:400 44px/.98 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.5)}',
+      P + ' .pk-vo-cvt .w{display:flex;flex-direction:column;gap:2px;margin-top:8px}',
+      P + ' .pk-vo-cvt .w i:not(#pkz#pkz){font:400 22px/1.05 ' + D + '!important;font-style:normal!important;letter-spacing:.03em;text-transform:uppercase;color:#F4EFE6}',
+      P + ' .pk-vo-cvt .w em{font:500 16px/1.3 system-ui,sans-serif;font-style:normal;color:#D8D2C6}',
+      P + ' .pk-vo-cvr{position:absolute;left:50%;top:44%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:3px solid #fff;background:rgba(8,10,7,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
+      P + ' .pk-vo-cvr svg{width:40px;height:40px;margin-left:5px}',
       P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000!important;background:#000 center/cover no-repeat}',
       /* the site's back arrow: white on a dark disc, 52px tap */
       P + ' .pk-vo-bk{position:absolute;left:6px;top:6px;z-index:5;width:52px;height:52px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}',
@@ -1828,7 +2290,7 @@
     if (!a || !window.__lxKey) return '';
     var k = '';
     try {
-      k = window.__lxKey('act', { n: a, y: y || '' }) || '';
+      k = window.__lxKey('act', { n: a, y: shm && shm.key === 'lu27' ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
     } catch (e) {}
     return k;
   }
@@ -2042,10 +2504,12 @@
       ic.alt = '';
       cb.appendChild(ic);
     }
-    var t = phEl('span', 't');
-    t.appendChild(phEl('b', '', shm.show || ''));
+    var t = phEl('span', 't'),
+      cue = o.classList.contains('pk-vo-cue');
     var n = Q.length;
-    t.appendChild(phEl('span', '', art ? 'At Pickathon' + (n > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + n : '') : 'Episode ' + (i + 1) + ' of ' + n));
+    /* cued (nothing playing yet): the series name is on the photo above, so the bar reads the season */
+    t.appendChild(phEl('b', '', cue ? 'Season ' + y : shm.show || ''));
+    t.appendChild(phEl('span', '', cue ? n + (n === 1 ? ' episode' : ' episodes') : art ? 'At Pickathon' + (n > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + n : '') : 'Episode ' + (i + 1) + ' of ' + n));
     cb.appendChild(t);
     var yb = phEl('span', 'yr');
     yb.appendChild(document.createTextNode(y));
@@ -2089,7 +2553,7 @@
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
       PH.shf.appendChild(st);
-      PH.shf.appendChild(phStripe(M.y));
+      PH.shf.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       PH.shf.setAttribute('aria-label', 'Liner notes: ' + (M.a || ''));
       phLnLoad(k);
     }
@@ -2327,7 +2791,7 @@
       }, function (dy) {
         if (dy > 60) phLiner(false);
       }, ln);
-      ln.appendChild(phStripe(M.y));
+      ln.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       ln.appendChild(hd);
       var h = phEl('div', 'pk-vo-lnh'),
         im = phEl('img');
@@ -2360,6 +2824,25 @@
       } catch (e) {}
     }, 60);
   }
+  /* Dec 13 (Zale): the share button in the liner notes shares the act */
+  function lnShare(b) {
+    var n = b.getAttribute('data-an') || '',
+      u = location.origin + location.pathname + '#/artist/' + n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    try {
+      if (navigator.share) navigator.share({ title: n + ' at Pickathon', url: u }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(u);
+    } catch (x) {}
+  }
+  /* Dec 13 (Zale): a "When and where" row opens the lineup's schedule on that day with the set lit. Phone: the video docks small and keeps
+     playing above the schedule. Desktop has no dock yet, so the player closes there. */
+  function lnJump(r) {
+    if (!window.__lu27Jump) return false;
+    var ok = window.__lu27Jump(r.getAttribute('data-sday') || '', r.getAttribute('data-sstart') || '', r.getAttribute('data-sstage') || '');
+    if (!ok) return false;
+    if (phOn()) phDock(true);
+    else close();
+    return true;
+  }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML =
@@ -2367,7 +2850,7 @@
       LNC +
       '\n.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
       '.ap2-hero,.shelf,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
-      '.ap2{padding-top:4px!important}</style><div class="phone">' +
+      '.ap2{padding-top:4px!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
     if (!document.querySelector('link[href="lx/fonts.css"]')) {
@@ -2379,6 +2862,20 @@
     root.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      var shb = t.closest('[data-ashare]');
+      if (shb) {
+        e.preventDefault();
+        e.stopPropagation();
+        lnShare(shb);
+        return;
+      }
+      var jr = t.closest('.ap2-pr[data-sday]');
+      if (jr) {
+        e.preventDefault();
+        e.stopPropagation();
+        lnJump(jr);
+        return;
+      }
       var ap = t.closest('[data-aplay]');
       if (ap && window.__pkArtistPlay) {
         e.preventDefault();
@@ -2586,6 +3083,14 @@
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
     show(list, label || '', nm, yr, ctx, i0);
+    /* Dec 13 (Zale, lineup player): tapping an act brings its liner notes straight up; auto-advance never does */
+    if (ctx && ctx.openLiner)
+      setTimeout(function () {
+        try {
+          if (dkOn()) dkOpen(true);
+          else if (phOn()) phLiner(true);
+        } catch (x) {}
+      }, 900);
   };
   window.__pkVideo = show;
   /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */

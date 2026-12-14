@@ -4507,12 +4507,12 @@ class Component extends DCLogic {
     };
     var inArchD =
       (R === 'lineup' && !!st.luArch) ||
-      R === 'past' ||
       R === 'artist' ||
-      R === 'act'; /* Zale Nov 29: past years and artists live in the Archive */
+      R === 'act'; /* Zale Nov 29: artists live in the Archive (Watch). Dec 13 (Zale): year pages live under Lineup */
     out.deskNav = deskItems.map(function (n) {
       var on =
         (R === n[0] && !(n[0] === 'lineup' && st.luArch)) ||
+        (n[0] === 'lineup' && R === 'past') ||
         (n[0] === 'hoods' && R === 'hood') ||
         (n[0] === 'archive' && inArchD) ||
         (n[0] === 'stories' && R === 'story') ||
@@ -5297,9 +5297,8 @@ class Component extends DCLogic {
     })();
     var inArch =
       (R === 'lineup' && !!st.luArch) ||
-      R === 'past' ||
       R === 'artist' ||
-      R === 'act'; /* Zale Nov 29: every past year and artist lives in the Archive */
+      R === 'act'; /* Zale Nov 29: every artist lives in the Archive (Watch). Dec 13 (Zale): year pages live under Lineup */
     var openArch = (window.__pkOpenArch = function () {
       self.setState({ menu: false, luArch: true, luYear: 'all', lineup: 'music', archLead: null });
       self.go('lineup', { keepArch: true, arch: 'all' });
@@ -5311,6 +5310,7 @@ class Component extends DCLogic {
           ? !!st.menu
           : !st.menu &&
             ((R === k && !(k === 'lineup' && inArch)) ||
+              (k === 'lineup' && R === 'past') ||
               (k === 'archive' && inArch) ||
               (k === 'home' && (R === 'hood' || R === 'hoods') && SEA === 'fest') ||
               (k === 'hoods' && R === 'hood') ||

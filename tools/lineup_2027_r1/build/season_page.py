@@ -21,6 +21,23 @@ def _sudoku(items):
         pick = next((x for x in pool if ok(x, 2)), None) or next((x for x in pool if ok(x, 1)), None) or pool[0]
         pool.remove(pick); out.append(pick)
     return out
+# Dec 12 (Zale picked "top of the year page"): Copy Review's year read more (copy_review-34), newest year_read_mores_decDD_draftN.csv.
+# The card one-liner leads, the read more follows, between the opening and the lineup. Years without a row show nothing.
+_YRM = {}
+try:
+    _sd = ROOT + 'stream/'
+    _fs = sorted((f for f in os.listdir(_sd) if _re.fullmatch(r'year_read_mores_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
+    if _fs:
+        for _r in csv.DictReader(open(_sd + _fs[-1], encoding='utf-8-sig')):
+            if (_r.get('read_more') or '').strip(): _YRM[_r['year'].strip()] = ((_r.get('one_liner') or '').strip(), _r['read_more'].strip())
+except Exception as _e: print('year read mores', _e)
+_YHK = {}
+try:
+    _fs = sorted((f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'watch_year_hooks_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
+    if _fs:
+        for _r in csv.DictReader(open(ROOT + 'stream/' + _fs[-1], encoding='utf-8-sig')):
+            if _r['show'].strip() == 'Summers' and (_r.get('hook') or '').strip(): _YHK[_r['season'].strip()] = _r['hook'].strip()
+except Exception as _e: print('year hooks', _e)
 _SS_RING = '<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg>'
 def season_page(y):
     P = d['yearBrand'][y]; yp = d['yearPhotos'].get(y, {})
@@ -83,14 +100,21 @@ def season_page(y):
            '<div class="sstv"><small>THE %s BILL</small><p>As the poster printed it.</p></div>' % y)
     dates = (P.get('dates') or '').upper().replace(', %s' % y, '').replace(' %s' % y, '')
     h = header('', '', chip=y)
+    # Dec 12 18:30 (Zale: the card broke the opening's flow; picked "inside the opening"): the year's hook sits under the date line in the
+    # opening's own type, "Read the summer" is a second gold action beside "Play all"; the story opens in a panel. Nothing between the black and the lineup.
+    # Dec 12 19:03 (Zale): no year text on the page. The story is the act cards (before and after) and the right people in the top photos.
+    _hk = _rm = ''
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
-          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em>%s</div>'
           '<div class="ss-r">%s<div class="ssns" %s>%s</div><span class="ssmore">%sAND %d MORE</span></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
-          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', len(acts), tvn, nsh, sp, '', max(0, more))
+          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', ('<p class="ss-hk2">%s</p>' % E(_hk)) if _hk else '', len(acts), '<button type="button" class="ss-rd">Read the summer</button>' if _rm else '', tvn, nsh, sp, '', max(0, more))
+    if _rm:
+        h += ('<dialog class="ss-dlg" aria-label="The summer of %s" style="--s1:%s;--s2:%s;--s3:%s"><i class="ss-dst"></i><button type="button" class="ss-x" aria-label="Close">&times;</button>'
+              '<small>THE SUMMER OF %s</small><h3>%s</h3><p>%s</p></dialog>') % (y, st[0], st[1], st[2], y, E(_hk), E(_rm))
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
@@ -123,6 +147,27 @@ def _sch_photos():
         p = B.get(k) if loc(B.get(k)) else ((A.get(k) or {}).get('i') if loc((A.get(k) or {}).get('i')) else '')
         if p and not p.endswith('/0.jpg'): out[k] = img(p, 300, 70)
     return out
+# Dec 12 19:10 (Zale): the 2027 page plays each artist's PROMO video in the shared player and shows their BIO photo, as for artists who have
+# not yet played; 2026 is the stand-in. Source: Lineup's published subject content (promo27_media_decDD.csv: art_id, subject, photo, YouTube id),
+# photos copied to ext/bio26/<ART>.jpg. No promo video = photo only (Lineup is checking WordPress for the missing ones, lineup -122).
+_PROMO = {}
+try:
+    _pf = sorted(f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'promo27_media_dec\d\d\.csv', f))
+    if _pf:
+        for _r in csv.DictReader(open(ROOT + 'stream/' + _pf[-1], encoding='utf-8-sig')):
+            _ph = 'ext/bio26/%s.jpg' % _r['art_id'] if os.path.exists(ROOT + 'ext/bio26/%s.jpg' % _r['art_id']) else ''
+            _PROMO[_canon(_r['subject'])] = (_ph, ('https://www.youtube.com/watch?v=' + _r['youtube_id']) if _r['youtube_id'].strip() else '')
+except Exception as _e: print('promo27', _e)
+# Dec 13 (Zale 16:55): the opening says something compelling about whoever is on the photo: Copy Review's catchline (copy_review-57),
+# newest catchlines_<year>_decDD_draftN.csv in stream/, exact name match only; lint must be ok.
+_CATCH = {}
+try:
+    _cf = sorted((f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'catchlines_\d{4}_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
+    if _cf:
+        for _r in csv.DictReader(open(ROOT + 'stream/' + _cf[-1], encoding='utf-8-sig')):
+            # Dec 13 17:12 (Zale): the photo carries the HOOK, like the archive blurb (Copy Review's lead_line); the catchline stays the liner notes title
+            if (_r.get('lint') or 'ok').strip() in ('', 'ok') and (_r.get('lead_line') or '').strip(): _CATCH[_canon(_r['act'])] = _r['lead_line'].strip()
+except Exception as _e: print('catchlines', _e)
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
@@ -140,12 +185,15 @@ def lineup27_page(y):
             p = (d['artists'][ak].get('i') or '') if ak else ''
             if p and not loc(p): p = ''
         u = year_clip(a['n'], y) if lu == 'music' else ''
+        if lu == 'music' and _PROMO:
+            _pp = _PROMO.get(_canon(a['n']), ('', ''))
+            p = _pp[0] or p; u = _pp[1]   # promo video only (an archive song would not exist for an act that has not played yet)
         acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': gp_a(a) if lu == 'music' else '', 'ga': gall_a(a) if lu == 'music' else '', 'p': p, 'u': u, 's': _series(u),
                      'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})
     music = [x for x in acts if x['lu'] == 'music']
     order = _sudoku([x for x in music if x['p']]) + [x for x in music if not x['p']] + [x for x in acts if x['lu'] != 'music']
     playable = [x for x in order if x['u']]
-    q = ';;'.join('%s|%s · Pickathon 2027' % (x['u'], x['n']) for x in playable)
+    q = ';;'.join('%s|%s · Promo' % (x['u'], x['n']) for x in playable)
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
     bill = [a for a in allb if lu_of(a) == 'music']
     bill = sorted(bill, key=lambda a: (a.get('t') or 9, allb.index(a)))
@@ -161,13 +209,32 @@ def lineup27_page(y):
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (yy, yp_)
     nm = len(music)
     h = header('', '', chip='2027')
-    h += ('<section class="ss-op ss-27" data-y="%s" style="--s1:#BF9D28;--s2:#85516A;--s3:#BF9D28">%s<div class="ss-fd"></div>'
-          '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
-          '<div class="ss-l"><div class="lk27"><img class="wm" src="%s" alt="Pickathon 2027"><img class="bat" src="%s" alt=""></div>'
-          '<span>AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</span><em>PLAY THE LINEUP &middot; %d ARTISTS &middot; ONE SONG EACH</em></div>'
-          '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div><span class="ssmore">AND %d MORE</span></div><i class="ss-st"></i></section>') % (
-          y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
-          E(playable[0]['u'] if playable else ''), E(q), _SS_RING, img('i/y27-wm.webp', 640, fmt='PNG'), img('i/y27-bat.webp', 240, fmt='PNG'), nm, nsh, sp, max(0, nm - len(top)))
+    # Dec 13 (Zale, draft 4 mock, lineup_player_dec13): the opening is the lineup's own promo photos, rotating every 4 s, each with that act's
+    # style and name; Play on the photo starts the lineup at that act. Phone: the headliner stack, wordmark and caption sit on the photo.
+    # Desktop: photo card on the left above the sentence bar and grid; a sticky right column holds the 2027 wordmark, dates, the headliner
+    # stack and Play the lineup. No other hero text.
+    # Dec 13 17:31 (Zale): the rotating photos are the top of the poster: the highest-billed acts (bill order) that have a promo video and
+    # photo, so the opening shows the promos people are coming for
+    _byn = {x['n']: x for x in order if x['lu'] == 'music'}
+    rot = [_byn[a['n']] for a in bill if a['n'] in _byn and _byn[a['n']]['p'] and _byn[a['n']]['u']][:6]
+    def _hli(i, n, z): return '<li style="--zt:%d"><button type="button" data-clip="1" data-start="%s">%s</button></li>' % (z, E(n), E(_ORIG.get(n, n).upper()))
+    hl = ''.join(_hli(i, n, zt(i)) for i, n in enumerate(top))
+    # desktop column: the names run all the way down (Zale 16:55), sizes stepping down; every name opens the player at that act
+    top2 = [a['n'] for a in bill[:26]]
+    hl2 = ''.join(_hli(i, n, [30, 26, 23, 21, 19, 18, 17, 16][i] if i < 8 else (15 if i < 16 else 14)) for i, n in enumerate(top2))
+    more2 = max(0, nm - len(top2))
+    more = max(0, nm - len(top))
+    lk = img('logo27-bat.png', 700, fmt='PNG')   # Dec 13 16:55 (Zale): the bat comes back: the site's 2027 bat lockup
+    wm = lk   # Dec 13: Travis's year wordmark (2027 over ON), gold; the bat stays in the header lockup
+    h += ('<div class="o27w"><section class="ss-op ss-27 o27" data-y="%s"><div class="o27v">%s'
+          '<ul class="o27hl ph-only" aria-label="Headliners">%s<li class="o27m">AND %d MORE</li></ul>'
+          '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
+          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b><p class="o27ln">%s</p></div></div></section>') % (
+          y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s" data-g="%s" data-f="%s" data-c="%s">' % (' on' if i == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), E(x['g']), fpos(x['p'], FOC).replace('%', ''), E(_CATCH.get(_canon(x['n']), ''))) for i, x in enumerate(rot)),
+          hl, max(0, nm - min(8, len(top))), E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING,
+          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), E(_CATCH.get(_canon(rot[0]['n']), '') if rot else ''))
+    RCOL = ('<aside class="o27r dk-only"><img class="o27rwm" src="%s" alt="Pickathon 2027"><p class="o27d">AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</p>'
+            '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul></aside></div>') % (lk, hl2, more2)
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
@@ -188,4 +255,5 @@ def lineup27_page(y):
           '<p class="lu27n">Prototype on the 2026 lineup and schedule until the 2027 names and times arrive.</p></section>') % (
           y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order),
           json.dumps(_sch_photos(), separators=(',', ':')).replace('</', '<\\/'))
+    h += RCOL
     return h

@@ -21,19 +21,20 @@
     var later = function () { setTimeout(function () { (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 2000); })(start); }, 1500); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
-  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's1' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
+  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's27' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* which screen the current route shows, or '' to leave the route to the older page */
   var STAND = false;
   window.__lxKey = function (R, cur, st) {
-    if (R === 'lineup' || R === 'past' || R === 'act') start();
+    if (R === 'lineup' || R === 'past' || R === 'act' || R === 'watch') start();
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
     /* Zale Dec 8 (full schedule mode): until 2027 names arrive, the Lineup page shows the stand-in year's lineup (window.__pkMode.standin, set at build time) labeled 2027 */
     var MD = window.__pkMode || {}; STAND = !!(MD.standin && R === 'lineup' && !(st && st.luArch));
     if (STAND) return 's27';   /* Dec 11 (Zale 19:17): the 2027 Lineup prototype in the season format, on the stand-in year's data */
-    if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
+    if (R === 'watch') return 'arc';   /* Zale Dec 13 (one clean version): #/watch and the menu's Watch open the streaming Watch home, not the older 'Watch Pickathon' page */
+    if (R === 'lineup') return st && st.luArch ? 'arc' : 's27';   /* Zale Dec 13: one Lineup page, the season-format one, for the stand-in now and real 2027 names later; the old s1 page is archived. Archive stays its own screen (Zale Nov 29) */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
     return '';
@@ -182,6 +183,9 @@
     if (root._lxw) return; root._lxw = 1;   // the root lives as long as its host: wire it once, not on every redraw
     root.addEventListener('click', function (e) {
       var t = e.target;
+      /* Dec 12 (Zale): the year is a series; "Read the summer" opens the year's story in a panel (phone: the charcoal pull-up) */
+      var rd = t.closest('.ss-rd'); if (rd) { e.preventDefault(); var dg = (rd.closest('main') || root).querySelector('dialog.ss-dlg'); try { dg.showModal(); } catch (x) { dg.setAttribute('open', ''); } return; }
+      if (t.closest('.ss-x') || (t.tagName === 'DIALOG' && t.classList.contains('ss-dlg'))) { e.preventDefault(); var dd = t.closest('dialog'); try { dd.close(); } catch (x) { dd.removeAttribute('open'); } return; }
       var a = t.closest('[data-nml], [data-art]'); if (a) { e.preventDefault(); if (a.hasAttribute('data-nml')) nmPage(a, a.getAttribute('data-ay') || ''); else openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
       var yj = t.closest('[data-ayj]'); if (yj) { e.preventDefault(); try { var mm = yj.closest('main') || document; var tg = mm.querySelector('[data-sy="' + yj.getAttribute('data-ayj') + '"]'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} return; }
@@ -384,11 +388,38 @@ function pkPick(box, opt) {
   // r51 (Zale, Nov 22): the sitewide player takes a list. Year reel: the year's ten songs in reel order, from the frame you tapped.
   // Archive card: that act's songs across the years (data-q). Artist page video cards: the page's videos in order from the one tapped.
   // Only inside the live app (window.__pkVideo); the standalone mockup plays the single clip.
+  // Dec 13 (Zale, lineup player): a card on the 2027 lineup is an episode. Tapping it opens the shared player on the lineup season at that
+  // act, with its liner notes straight up (no read-more). Acts without a promo video keep opening their notes page for now.
+  docOn('click', function (e) {
+    if (!window.__pkRadio) return;
+    var c = lxT(e).closest('.ss-lu27 .ss-c[data-u]'); if (!c || lxT(e).closest('.pk-star1')) return;
+    var lu27 = c.closest('.ss-lu27');
+    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-u]')).filter(function (x) { return !x.hidden; });
+    var i0 = cs.indexOf(c); if (i0 < 0) return;
+    var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
+  }, true);
   docOn('click', function (e) {
     if (!window.__pkVideo) return;
     var c = lxT(e).closest('[data-clip]'); if (!c) return;
     // Dec 11 (Zale): an artist's clip plays in that artist's series player
     if (c.hasAttribute('data-aplay') && window.__pkArtistPlay) { e.preventDefault(); e.stopPropagation(); window.__pkArtistPlay(c.getAttribute('data-aplay'), c.getAttribute('data-ay') || '', c.getAttribute('data-u') || c.getAttribute('data-clip'), c.getAttribute('data-sn') || ''); return; }
+    // Dec 12 19:20 (Zale): the 2027 lineup plays each artist's promo video in the shared player, as a season of its own (phone: pinned video,
+    // context bar, episodes, liner notes); the cards' bio photos are the episode pictures. 2026 is the stand-in until 2027 lands.
+    var op27 = c.closest('.ss-27, .o27r');
+    if (op27 && window.__pkRadio) {
+      var lu27 = op27.parentNode && op27.parentNode.querySelector('.ss-lu27');
+      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-u]')).filter(function (x) { return !x.hidden; }) : [];
+      var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
+      if (L27.length) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        var st0 = c.getAttribute('data-start'), i0 = 0;   // Dec 13: Play on the photo starts at the act shown
+        if (st0) L27.forEach(function (x, i) { if (x.a === st0 && !i0) i0 = i; });
+        window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
+        return;
+      }
+    }
     var L = [], hero = c.closest('.hero.reel'), S, i0 = 0, k;
     if (hero) {
       try { S = JSON.parse(hero.dataset.slides); } catch (x) { S = null; }
@@ -671,8 +702,58 @@ function pkPick(box, opt) {
     // Dec 11 (Zale 16:18): past summers as seasons: reel crossfade, then-and-now slider, pinned style picker with progress
   root.querySelectorAll('.ss-op').forEach(function (op) {
     var ph = op.querySelectorAll('.ss-ph'), c = 0, iv;
+    // Dec 13 (Zale 16:43): never put the words on the face. Each photo is framed so the face sits clear of the headliner stack; when the
+    // photo has no room to slide, the stack moves to the other side. Face points come from focus-tall.json (data-f = "x y" percent).
+    function frame() {
+      // Dec 13 17:08 (Zale): the face always sits in the clear. The words stay put (stack top-left, name bottom-left, Play bottom-right);
+      // each photo is slid so its face point lands where none of them are. The keep-out boxes are read from the page, so a longer name or a
+      // taller stack moves the clear area with it.
+      if (!op.classList.contains('o27') || !op.isConnected) return;
+      var v = op.querySelector('.o27v'); if (!v) return;
+      var w = v.clientWidth, h = v.clientHeight, vr = v.getBoundingClientRect(), K = [], narrow = w < 700;
+      // Dec 13 17:20 (Zale): Play back in the middle; the face goes high and clear of it. Phone: headliners top-right (the back arrow takes
+      // the top-left), so the face aims upper-left of centre; desktop (no stack on the photo): upper-right.
+      var TX = narrow ? .45 : .66, TY = narrow ? .26 : .3;
+      if (narrow) K.push([0, 0, .2, .12]);   // the back arrow
+      ['.o27hl.ph-only', '.o27cap', '.o27v .ss-ring'].forEach(function (q) {
+        var el = op.querySelector(q); if (!el || !el.offsetWidth) return; var r = el.getBoundingClientRect();
+        K.push([(r.left - vr.left) / w - (q === '.o27v .ss-ring' ? .14 : .06), (r.top - vr.top) / h - (q === '.o27cap' ? .12 : q === '.o27v .ss-ring' ? .1 : .06), (r.right - vr.left) / w + .06, (r.bottom - vr.top) / h + .04]);
+      });
+      // Dec 13 17:23 (Zale: "crop the images to make it work"): when a photo has no room to slide, it is cropped in a little (at most 1.35x)
+      // so the face clears Play and the words. The photo is sized and placed in pixels; the smallest crop that clears everything wins.
+      [].forEach.call(ph, function (im) {
+        var f = (im.dataset.f || '50 35').split(' ').map(Number), fx = f[0] / 100, fy = f[1] / 100, nw = im.naturalWidth, nh = im.naturalHeight;
+        if (!nw || !nh) return;
+        var sc = Math.max(w / nw, h / nh), best = null;
+        [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6].forEach(function (z) {
+          var SW = nw * sc * z, SH = nh * sc * z;
+          for (var tx = .2; tx <= .82; tx += .03) for (var ty = .12; ty <= .62; ty += .03) {
+            var L = Math.max(w - SW, Math.min(0, tx * w - fx * SW)), T = Math.max(h - SH, Math.min(0, ty * h - fy * SH));
+            var ax = (L + fx * SW) / w, ay = (T + fy * SH) / h, pen = 0;
+            K.forEach(function (k) { if (ax > k[0] && ax < k[2] && ay > k[1] && ay < k[3]) pen += 10; });
+            if (ax < .1 || ax > .92 || ay < .07) pen += 3;
+            var sco = pen + Math.abs(ax - TX) * .8 + Math.abs(ay - TY) * 1.2 + (z - 1) * .5;
+            if (!best || sco < best[0]) best = [sco, SW, SH, L, T];
+          }
+        });
+        im.style.objectFit = 'fill'; im.style.objectPosition = '0 0';
+        im.style.width = best[1].toFixed(0) + 'px'; im.style.height = best[2].toFixed(0) + 'px';
+        im.style.left = best[3].toFixed(0) + 'px'; im.style.top = best[4].toFixed(0) + 'px'; im.style.right = 'auto'; im.style.bottom = 'auto';
+      });
+    }
+    [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
+    frame(); addEventListener('resize', frame);
     if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
-      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); }, 7000);
+      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on');
+        // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
+        if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
+          if (cp) { var pc = ph[c]; cp.classList.add('sw');   // the name lands with its photo (the photo fades over 1.6 s)
+            setTimeout(function () { cp.querySelector('small').textContent = pc.dataset.g || ''; cp.querySelector('b').textContent = (pc.dataset.n || '').toUpperCase();
+              var ln = cp.querySelector('.o27ln'); if (ln) ln.textContent = pc.dataset.c || ''; cp.classList.remove('sw'); }, 700); }
+          if (rg) rg.setAttribute('data-start', ph[c].dataset.n || '');
+          [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); });
+          }
+      }, op.classList.contains('o27') ? 4000 : 7000);
     var r = op.querySelector('.ss-r'), trk = op.querySelector('.trk');
     if (!r || !trk) return;
     function set(now) { r.classList.toggle('now', !!now); trk.setAttribute('aria-valuenow', now ? '1' : '0'); }
@@ -751,11 +832,71 @@ function pkPick(box, opt) {
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = lxT(e).closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
-      sch.addEventListener('click', function (e) { var b = lxT(e).closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation(); pop27(b.dataset.l27p); });
+      sch.addEventListener('click', function (e) { var b = lxT(e).closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+        // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
+        var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
+        if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
+        pop27(b.dataset.l27p); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () {
       if (V === 'sch') { c.classList.toggle('on'); if (!swOn().length) c.classList.add('on'); drawSch(); return; }   // schedule: switches, more than one can be on
       chips.forEach(function (o) { o.classList.toggle('on', o === c); o.setAttribute('aria-selected', o === c ? 'true' : 'false'); }); apply(); }); });
+    // Dec 13 (Zale, lineup player spec): ONE sentence bar replaces the Lineup/Schedule tabs, the lineup chips, the style box and the day tabs.
+    // "I want to explore [Music] in [every style]" + a toggle that names the view (person = Lineup, clock = Schedule). In Schedule the day takes
+    // the style's place: "I want to see [Music] on [Friday]". The old controls stay in the page, hidden, and do the work underneath.
+    if (lu.classList.contains('ss-lu27') && vw && sch && sgb) (function () {
+      var bar = lu.querySelector('.ss-bar'), SB = document.createElement('div'); SB.className = 'lu27sb'; bar.insertBefore(SB, bar.firstChild); lu.classList.add('sb');
+      var IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      var menu = null;
+      function onC() { return chips.filter(function (c) { return c.classList.contains('on') && !c.hidden; }); }
+      function cName(c) { return (c.firstChild && c.firstChild.textContent || c.textContent).trim(); }
+      function luL() { var o = onC(); if (!o.length) return 'Music'; return o.length > 2 ? o.length + ' lineups' : o.map(cName).join(' + '); }
+      function dayL() { var b = sgb.querySelector('.pkpl-gsbj.on'); return b ? dnL(b.dataset.gd) : ''; }
+      function pick(k, t) { return '<button type="button" class="lu27pk" data-pk="' + k + '" aria-haspopup="listbox">' + esc(t) + '<i aria-hidden="true">▾</i></button>'; }
+      function paint() {
+        var sc = V === 'sch', mus = onC().some(function (c) { return c.dataset.lu === 'music'; }) && onC().length === 1;
+        SB.innerHTML = '<p class="lu27q">' + (sc ? 'I want to see ' + pick('lu', luL()) + (dayL() ? ' on ' + pick('day', dayL()) : '')
+          : 'I want to explore ' + pick('lu', luL()) + (mus && sel ? ' in ' + pick('st', sel.value || 'every style') : '')) + '</p>' +
+          '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
+          '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>';
+      }
+      function close() { if (menu) { menu.remove(); menu = null; } }
+      function open(k, at) {
+        close(); var opts = [];
+        if (k === 'lu') chips.filter(function (c) { return !c.hidden && !c.classList.contains('sx'); }).forEach(function (c) { opts.push({ t: cName(c), on: c.classList.contains('on'), go: function () { c.click(); } }); });
+        if (k === 'st' && sel) {   // Dec 13 (Zale: there are more styles than that): every style at once, most acts first, with the count
+          var mus = cards.filter(function (x) { return x.dataset.lu === 'music'; }), cnt = function (g) { return mus.filter(function (x) { return (x.dataset.g || '').split('|').indexOf(g) >= 0; }).length; };
+          opts.push({ t: 'every style', n: mus.length, on: !sel.value, go: function () { sel.value = ''; sel.dispatchEvent(new Event('change')); } });
+          [].filter.call(sel.options, function (o) { return o.value; }).map(function (o) { return { o: o, n: cnt(o.value) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (x) {
+            opts.push({ t: x.o.textContent, n: x.n, on: sel.value === x.o.value, go: function () { sel.value = x.o.value; sel.dispatchEvent(new Event('change')); } }); });
+        }
+        if (k === 'day') [].forEach.call(sgb.querySelectorAll('.pkpl-gsbj'), function (b) { opts.push({ t: dnL(b.dataset.gd), on: b.classList.contains('on'), go: function () { b.click(); } }); });
+        menu = document.createElement('div'); menu.className = 'lu27mn'; menu.setAttribute('role', 'listbox');
+        menu.innerHTML = opts.map(function (o, i) { return '<button type="button" role="option" data-i="' + i + '" class="' + (o.on ? 'on' : '') + '" aria-selected="' + o.on + '">' + esc(o.t) + (o.n ? '<i>' + o.n + '</i>' : '') + '</button>'; }).join('');
+        menu.classList.toggle('two', opts.length > 8);
+        menu.addEventListener('click', function (e) { var b = lxT(e).closest('[data-i]'); if (!b) return; opts[+b.dataset.i].go(); var multi = k === 'lu' && V === 'sch'; paint(); if (multi) open(k, SB.querySelector('[data-pk="lu"]')); else close(); });
+        SB.appendChild(menu); var r = at.getBoundingClientRect(), r0 = SB.getBoundingClientRect(); menu.style.left = Math.max(0, r.left - r0.left) + 'px'; menu.style.top = (r.bottom - r0.top + 6) + 'px';
+      }
+      SB.addEventListener('click', function (e) {
+        var t = lxT(e).closest('[data-tv]'); if (t) { close(); if (t.dataset.tv !== V) setView(t.dataset.tv); paint(); return; }
+        var p = lxT(e).closest('[data-pk]'); if (p) { if (menu && menu.dataset.k === p.dataset.pk) { close(); return; } open(p.dataset.pk, p); if (menu) menu.dataset.k = p.dataset.pk; }
+      });
+      lu.getRootNode().addEventListener('click', function (e) { if (menu && !SB.contains(e.target)) close(); });
+      docOn('click', function (e) { if (menu && !(e.composedPath && e.composedPath().indexOf(SB) >= 0)) close(); }, true);
+      window.addEventListener('scroll', function () { close(); }, { passive: true, capture: true });   /* the list never rides along over the cards */
+      sgb.addEventListener('click', function () { setTimeout(paint, 0); });
+      // "When and where" in the liner notes: open the schedule on that day with the set lit
+      window.__lu27Jump = function (day, start, stage) {
+        var D = D27(); if (!D) return false;
+        if (V !== 'sch') setView('sch');
+        var R = rows27(), hit = R.filter(function (q) { return dnL(q.z.d, 1) === day && (q.z.s || '').indexOf(start) >= 0 && (!stage || (((D.stages || []).filter(function (x) { return x.id === q.z.st; })[0] || {}).n || '').toLowerCase() === String(stage).toLowerCase()); })[0];
+        if (!hit) hit = R.filter(function (q) { return dnL(q.z.d, 1) === day; })[0];
+        if (hit) { SD = hit.z.d; SHL = String(hit.z.id); }
+        drawSch(); paint(); try { lu.scrollIntoView({ block: 'start' }); } catch (x) {}
+        return true;
+      };
+      paint();
+    })();
     // The artist pop-up (spec item 7, first cut: no liner-note story yet). Desktop: a side panel; phone: a sheet. On the grid it only opens;
     // the player keeps what it was playing. A place or a day and time in it jumps to that spot on this schedule, never the Farm map.
     var pp = null;
@@ -842,12 +983,7 @@ function pkPick(box, opt) {
   /* r111 (Site Build, Nov 24): the 2027 page's own inline script (Wait, they played here? cards, music filter, year grid, Send/tickets scroll) never ran inside the shadow root, so the archive after the poster was empty. Run it here with the root as its document. */
   function runInline(root, html) {
     if (html.indexOf('data-lxrun') >= 0) { var mm = html.match(/<script type="text\/plain" data-lxrun>([\s\S]*?)<\/script>/); if (mm) try { new Function('root', 'docOn', 'go', mm[1])(root, docOn, go); } catch (e) { if (window.console) console.error('lx arc', e); } return; }   /* the Archive's own script, written for the shadow root */
-    if (html.indexOf('p27-grid') < 0) return;
-    var m = html.match(/<script>([\s\S]*?)<\/script>/); if (!m) return;
-    var code = m[1].replace(/document\.getElementById\(/g, 'root.getElementById(').replace(/document\.querySelector\(/g, 'root.querySelector(')
-      .replace('function sbt(){', 'function sbt(){if(!HD||!sbx)return;').replace("addEventListener('scroll',", "docOn('scroll',").replace('document.body.appendChild(t)', 'root.appendChild(t)').replace(/\{passive:true\}\)/g, '{passive:true,capture:true})')
-      .replace("document.querySelector('#s1 .p7-dn').addEventListener", "(root.querySelector('#s1 .p7-dn')||document.createElement('i')).addEventListener");
-    try { new Function('root', 'docOn', code)(root, docOn); } catch (e) { if (window.console) console.error('lx s1', e); }
+    /* Dec 13: the old 2027 page's inline runner (p27-grid) went with the archived s1 page */
   }
   /* the stand-in year's own number is shown as 2027 (visible text only; artist names, data and links stay as they are) */
   function standIn(root, y) {

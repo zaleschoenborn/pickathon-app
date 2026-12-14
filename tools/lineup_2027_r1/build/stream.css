@@ -344,3 +344,6 @@
 /* Dec 12: partner credit (copy_review-24): gold small caps above the band on episode tiles, and above the season's words */
 #arc .sx-ocr{display:block;font-size:14px;letter-spacing:.08em}
 #arc .sx-scr{margin:0 0 6px;font-size:14px}
+
+/* Dec 12 19:15 (Zale: huge logo was a step back): the show page names the show in type with its small series icon, like the player bar */
+#arc .sx-sh-n .sx-shi{display:inline-block;width:1.1em;height:1.1em;margin:0 .3em -.15em 0;object-fit:contain}
