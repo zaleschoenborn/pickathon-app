@@ -1556,6 +1556,15 @@
   }
   function epList() {
     upEl.textContent = '';
+    /* Dec 14 (Zale, journey spec): a place is a season whose episodes are its schedule; the place view draws the list (0731) */
+    if (shm && shm.place && shm.place.list) {
+      upLab.hidden = true;
+      upEl.hidden = false;
+      try {
+        shm.place.list(upEl, { i: i, Q: Q, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); } });
+      } catch (e) {}
+      return;
+    }
     upLab.hidden = upEl.hidden = Q.length < 1;
     Q.forEach(function (q, idx) {
       var m = meta(q),
@@ -2502,7 +2511,7 @@
     if (!a || !window.__lxKey) return '';
     var k = '';
     try {
-      k = window.__lxKey('act', { n: a, y: shm && shm.key === 'lu27' ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
+      k = window.__lxKey('act', { n: a, y: shm && (shm.key === 'lu27' || shm.place) ? '' : y || '' }) || '';   /* Dec 13 (Zale): in the lineup player the notes are the act's whole-career liner notes */
     } catch (e) {}
     return k;
   }
@@ -2565,6 +2574,7 @@
     PH.cb = phEl('button', 'pk-vo-cb');
     PH.cb.type = 'button';
     PH.cb.onclick = function (e) {
+      if (shm && shm.place) return;
       if (shm && shm.key === 'lu27' && window.__lu27Pick) {
         var t = e && e.target && e.target.closest ? e.target.closest('[data-pk]') : null;
         phDock(true);
@@ -2753,6 +2763,7 @@
   }
   /* called for every new video: the caption on the video, the bar, the shelf */
   function phSync(M) {
+    try { window.dispatchEvent(new CustomEvent('pk-vo-now', { detail: { q: Q[i], i: i, key: shm ? shm.key : '' } })); } catch (e) {}
     if (!shm || !PH.cb) return;
     PH.M = M;
     var art = !!shm.artist,
@@ -2785,7 +2796,10 @@
       cb.appendChild(ic);
     }
     var n = Q.length;
-    if (shm.key === 'lu27') {
+    if (shm.place && shm.place.bar) {
+      cb.classList.add('lu', 'pl');
+      try { shm.place.bar(cb, Q[i]); } catch (e) {}
+    } else if (shm.key === 'lu27') {
       /* Dec 13 20:46 (Zale): under the video sits only the lineup's picker bar (the same sentence as the page), with your place in the
          lineup; the name lives on the video (fading title) and on the now-playing shelf */
       cb.classList.add('lu');
@@ -2836,7 +2850,7 @@
     }
     if (PH.ss.classList.contains('open')) phSeasons();
     var uw = upEl && upEl.parentNode;
-    if (uw && !uw.querySelector('.pk-vo-eh')) {
+    if (uw && !uw.querySelector('.pk-vo-eh') && !shm.place) {
       var eh = phEl('div', 'pk-vo-eh');
       eh.appendChild(phEl('span', '', (y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
       if (shm.cr) eh.appendChild(phEl('span', 'cr', shm.cr));   /* Dec 12: partner credit (copy_review-24), Watch passes it in the season context */
@@ -3492,6 +3506,21 @@
       }, 900);
   };
   window.__pkVideo = show;
+  /* Dec 14 (place view, 0731): what plays now, minimize/open, and swap the playlist without restarting the video */
+  window.__pkNow = function () {
+    var on = !!o && o.isConnected && !o.classList.contains('pk-vo-idle');
+    return { open: on, dock: on && o.classList.contains('pk-vo-dock'), q: on ? Q[i] : null, i: i, key: on && shm ? shm.key : '', paused: !!PH.paused, ctx: on ? shm : null };
+  };
+  window.__pkDock = function (on) { try { phDock(!!on); } catch (e) {} };
+  window.__pkRequeue = function (list, i0, ctx) {
+    if (!o || !list || !list.length) return false;
+    Q = list.slice();
+    i = i0 > 0 && i0 < Q.length ? i0 : 0;
+    if (ctx) { shm = ctx; curLab = ctx.show || curLab; }
+    try { epList(); } catch (e) {}
+    try { phSync(meta(Q[i])); } catch (e) {}
+    return true;
+  };
   /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */
   window.__pkVideoLink = function (a) {
     var h = a.getAttribute('href') || '';

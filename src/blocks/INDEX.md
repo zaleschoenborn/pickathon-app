@@ -201,6 +201,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/explore/0510-pk-r3c-js.js` | with explore | Round 3 batch C (Nov 12 2026). |
 | `pages/hood/0530-pk-cy-js.js` | with hood | Neighborhood page: map positions of each neighborhood and the "where it is" panel. |
 | `pages/player/0730-one-video-player-whole.js` | with player | One video player for the whole site (its own group since Dec 9; app/0729 stands in until it loads): every clip (links, cards, radio, year films, the farm map) opens here, embedded, over the page. |
+| `pages/player/0731-place-view.js` | with player | The place view (Design: Lineup and Watch, Dec 14 2026; Zale's journey spec, design_specs/journey_view_dec14_draft1.md, mocks draft 3-4). |
 | `pages/acct/0950-pk-five.js` | with acct | the share offer at the fifth star on a past year, and the year share card (Design My Pickathon, Nov 24; spec header_bottom_bar_stars_nov24_draft1.md sections 5 and 5b; Zale "Build as drawn" 20:30). |
 | `pages/acct/0960-pk-sg.js` | with acct | Schedule grid r2 (Design My Pickathon, Nov 24; Zale "Build as drawn"). |
 | `pages/acct/0970-pk-acct.js` | with acct | My Pickathon account (sample data only until the FMS account service is live) and Past Pickathons (stars and years saved in this browser). |
