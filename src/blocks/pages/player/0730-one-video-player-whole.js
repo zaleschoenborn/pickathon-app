@@ -2429,6 +2429,11 @@
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
+      P + ' .pk-vo-all{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 32px);margin:4px 16px 14px;padding:12px 44px 12px 16px;border-radius:16px;border:1px solid #5A5254;background:rgba(242,207,98,.06);color:#F4EFE6;text-align:left;cursor:pointer;position:relative}',
+      P + ' .pk-vo-hd:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
+      P + ' .pk-vo-all b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F4EFE6}',
+      P + ' .pk-vo-all span{font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2CF62;letter-spacing:.02em}',
+      P + ' .pk-vo-all:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2.5px solid #F2CF62;border-right:2.5px solid #F2CF62;transform:rotate(45deg)}',
       P + ' .pk-vo-cb.lu.sr{min-height:64px}',
       P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
       P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:38px;padding:0 14px 0 16px;border-radius:999px;border:1.5px solid rgba(242,207,98,.75);background:rgba(242,207,98,.08);font:700 14px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#F4EFE6}',
@@ -3122,6 +3127,51 @@
     }, 60);
   }
   /* builds the liner notes sheet (once per act) without opening it, so a pull-up can carry the real notes under the finger */
+  var WEP = null;
+  function wep() {
+    if (!WEP) WEP = fetch('lx/watch_eps.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+    return WEP;
+  }
+  function artList(D, name) {
+    var ai = -1;
+    (D.ar || []).some(function (a, k) { if (a && a[0] === name) { ai = k; return true; } return false; });
+    if (ai < 0) return [];
+    var L = [];
+    (D.e || []).forEach(function (e) {
+      if (e[4] !== ai) return;
+      var u = e[0], im = e[5] || '';
+      L.push({
+        u: u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u,
+        a: name, s: e[1] || '', y: e[2] || '', c: name + ' \u00b7 ' + (e[1] || ''),
+        th: !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + (im.indexOf('/') > 0 ? '.jpg' : '/maxres2.jpg') : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im,
+        po: e[6] || '', vn: ((D.sh || [])[e[3]] || {}).t || ''
+      });
+    });
+    L.sort(function (a, b) { return String(a.y).localeCompare(String(b.y)); });
+    return L;
+  }
+  function artLine(ln, name) {
+    if (!name) return;
+    wep().then(function (D) {
+      if (!D || !PH.ln || PH.ln !== ln) return;
+      var L = artList(D, name);
+      if (L.length < 2) return;
+      var ys = [];
+      L.forEach(function (x) { if (ys.indexOf(x.y) < 0) ys.push(x.y); });
+      var b = phEl('button', 'pk-vo-all');
+      b.type = 'button';
+      b.appendChild(phEl('b', '', 'All ' + L.length + ' of their Pickathon videos'));
+      b.appendChild(phEl('span', '', (ys.length > 1 ? ys[0] + '\u2013' + ys[ys.length - 1] + ' \u00b7 ' + ys.length + ' Pickathons' : 'Pickathon ' + ys[0])));
+      b.onclick = function () {
+        var cu = (Q[i] || {}).u, i0 = 0;
+        L.forEach(function (x, k) { if (x.u === cu) i0 = k; });
+        phLiner(false);
+        show(L, name, true, null, { show: name, artist: name, y: '', seasons: 1, chan: true }, i0);
+      };
+      var hh = ln.querySelector('.pk-vo-lnh');
+      if (hh && hh.parentNode) hh.parentNode.insertBefore(b, hh.nextSibling);
+    });
+  }
   function phLnBuild() {
     var ln = PH.ln;
     if (!ln || !PH.k) return;
@@ -3153,6 +3203,9 @@
       t.appendChild(phEl('b', '', M.a || ''));
       h.appendChild(t);
       ln.appendChild(h);
+      /* Dec 14 08:21 (Zale: how do they click into an artist's past Pickathon performances from Watch?): one line under the name plays
+         every video of theirs, year by year (session series included), in this same player */
+      if (!(shm && shm.artist)) artLine(ln, M.a || '');
       var sb = phEl('div', 'pk-vo-sb');
       phPullDown(sb, ln, function () {
         phLiner(false);
