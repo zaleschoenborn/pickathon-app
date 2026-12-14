@@ -705,22 +705,32 @@ function pkPick(box, opt) {
     // Dec 13 (Zale 16:43): never put the words on the face. Each photo is framed so the face sits clear of the headliner stack; when the
     // photo has no room to slide, the stack moves to the other side. Face points come from focus-tall.json (data-f = "x y" percent).
     function frame() {
+      // Dec 13 17:08 (Zale): the face always sits in the clear. The words stay put (stack top-left, name bottom-left, Play bottom-right);
+      // each photo is slid so its face point lands where none of them are. The keep-out boxes are read from the page, so a longer name or a
+      // taller stack moves the clear area with it.
       if (!op.classList.contains('o27') || !op.isConnected) return;
-      var v = op.querySelector('.o27v'), hl = op.querySelector('.o27hl'); if (!v) return;
-      var w = v.clientWidth, h = v.clientHeight, narrow = w < 700;
-      [].forEach.call(ph, function (im, i) {
+      var v = op.querySelector('.o27v'); if (!v) return;
+      var w = v.clientWidth, h = v.clientHeight, vr = v.getBoundingClientRect(), K = [];
+      ['.o27hl.ph-only', '.o27cap', '.o27v .ss-ring'].forEach(function (q) {
+        var el = op.querySelector(q); if (!el || !el.offsetWidth) return; var r = el.getBoundingClientRect();
+        K.push([(r.left - vr.left) / w - .06, (r.top - vr.top) / h - (q === '.o27cap' ? .12 : .06), (r.right - vr.left) / w + .06, (r.bottom - vr.top) / h + .04]);
+      });
+      [].forEach.call(ph, function (im) {
         var f = (im.dataset.f || '50 35').split(' ').map(Number), fx = f[0] / 100, fy = f[1] / 100, nw = im.naturalWidth, nh = im.naturalHeight;
         if (!nw || !nh) return;
-        var sc = Math.max(w / nw, h / nh), sw = nw * sc, sh = nh * sc, side = 'l';
-        function px(t) { return sw > w + 1 ? Math.max(0, Math.min(1, (fx * sw - t * w) / (sw - w))) : .5; }
-        function at(p) { return ((w - sw) * p + fx * sw) / w; }
-        var p = px(narrow ? .68 : .62);
-        if (narrow && at(p) < .56) { side = 'r'; p = px(.32); }
-        var py = sh > h + 1 ? Math.max(0, Math.min(1, (fy * sh - .42 * h) / (sh - h))) : .5;
-        im.style.objectPosition = (p * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%';
-        im.dataset.side = side;
+        var sc = Math.max(w / nw, h / nh), sw = nw * sc, sh = nh * sc;
+        function pos(t, n, m, fz) { return n > m + 1 ? Math.max(0, Math.min(1, (fz * n - t * m) / (n - m))) : .5; }
+        function at(pp, n, m, fz) { return ((m - n) * pp + fz * n) / m; }
+        var best = null;
+        for (var tx = .3; tx <= .82; tx += .04) for (var ty = .22; ty <= .62; ty += .04) {
+          var px = pos(tx, sw, w, fx), py = pos(ty, sh, h, fy), ax = at(px, sw, w, fx), ay = at(py, sh, h, fy), pen = 0;
+          K.forEach(function (k) { if (ax > k[0] && ax < k[2] && ay > k[1] && ay < k[3]) pen += 10; });
+          if (ax < .12 || ax > .9 || ay < .08) pen += 3;
+          var sco = pen + Math.abs(ax - .64) * .8 + Math.abs(ay - .4) * .6;
+          if (!best || sco < best[0]) best = [sco, px, py];
+        }
+        im.style.objectPosition = (best[1] * 100).toFixed(1) + '% ' + (best[2] * 100).toFixed(1) + '%';
       });
-      if (hl) hl.classList.toggle('r', ph[c] && ph[c].dataset.side === 'r');
     }
     [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
     frame(); addEventListener('resize', frame);
@@ -733,7 +743,7 @@ function pkPick(box, opt) {
               var ln = cp.querySelector('.o27ln'); if (ln) ln.textContent = pc.dataset.c || ''; cp.classList.remove('sw'); }, 700); }
           if (rg) rg.setAttribute('data-start', ph[c].dataset.n || '');
           [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); });
-          var hl2 = op.querySelector('.o27hl.ph-only'); if (hl2) hl2.classList.toggle('r', ph[c].dataset.side === 'r'); }
+          }
       }, op.classList.contains('o27') ? 4000 : 7000);
     var r = op.querySelector('.ss-r'), trk = op.querySelector('.trk');
     if (!r || !trk) return;

@@ -165,7 +165,8 @@ try:
     _cf = sorted((f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'catchlines_\d{4}_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
     if _cf:
         for _r in csv.DictReader(open(ROOT + 'stream/' + _cf[-1], encoding='utf-8-sig')):
-            if (_r.get('lint') or 'ok').strip() in ('', 'ok') and _r['catchline'].strip(): _CATCH[_canon(_r['act'])] = _r['catchline'].strip()
+            # Dec 13 17:12 (Zale): the photo carries the HOOK, like the archive blurb (Copy Review's lead_line); the catchline stays the liner notes title
+            if (_r.get('lint') or 'ok').strip() in ('', 'ok') and (_r.get('lead_line') or '').strip(): _CATCH[_canon(_r['act'])] = _r['lead_line'].strip()
 except Exception as _e: print('catchlines', _e)
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
