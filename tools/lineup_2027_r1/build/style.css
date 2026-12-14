@@ -2268,3 +2268,15 @@ i.ap2-pe.none{background:#3a3436}
 @media (max-width:1023px){
   .lu27sb:not(.pin) .lu27bat,.lu27sb:not(.pin) .lu27k{display:none}
 }
+
+/* Dec 14 (design_studio-206/-207/-208, Zale: one corner scale and one look for words on photos), page 1: the 2027 Lineup.
+   Tiles and video frames 12px, cards and panels 16px, inputs 8px, drawers 24px (the artist pop-up already is). Words on a photo: clear
+   to 28% of the height, rgba(21,17,15,.72) at 62%, .92 at the foot; text 20px in at the bottom. Look only: no size or layout change. */
+.ss-c{border-radius:12px}
+.ss-c:after{background:linear-gradient(180deg,rgba(21,17,15,0) 28%,rgba(21,17,15,.72) 62%,rgba(21,17,15,.92) 100%)}
+.ss-cx{left:20px;right:20px;bottom:20px}
+.ss-dd{border-radius:8px}
+.lu27pv{border-radius:12px}
+.lu27mn{border-radius:16px}
+.ss-op.o27{border-radius:16px}
+.o27v,.o27r{border-radius:12px}
