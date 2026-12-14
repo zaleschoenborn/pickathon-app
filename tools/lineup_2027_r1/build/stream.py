@@ -10,13 +10,14 @@ Episode array e = [u, a, s, y, k, im, po, sh, sl]
   k class code ('' | 'D' Discovery | 'L' Legend | 'C' Deep cut), im picture ('' designed tile; 'x.jpg' = tools/lineup_2027_r1/img/x.jpg;
   'y:ID' = YouTube still; anything else a path or url), po object-position ('' = 50% 50%), sh show index, sl artist slug.
 """
+import html
 import csv, json, os, re, random, unicodedata
 from collections import defaultdict, Counter, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 IN = HERE + 'stream/'
 
-SESS = ['Slab Sessions', 'Live and Breathing', 'KEXP at Pickathon', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
+SESS = ['Slab Sessions', 'KEXP at Pickathon', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
         'Old Growth Sessions', 'Luna Sessions', 'Logging Road Sessions']
 ORIG = [('Seriously?', 'Bands doing deadpan comedy bits.'), ('My Pickathon', 'Portraits of the people who make the weekend.'),
         ('Curation Series', 'Chef-led meals on the farm.')]
@@ -31,12 +32,15 @@ TILE_SITE = {'Galaxy Barn': ('i/pk-galaxy-01.jpg', '40% 50%'), 'Woods Stage': ('
              'Paddock': ('i/pk-paddock-01.jpg', '50% 50%'), 'Cherry Hill': ('i/xp-music-cherryhill-1.jpg', '50% 50%'), 'Grove': ('i/xp-music-grove-1.jpg', '40% 50%'),
              'My Pickathon': ('i/hb-orchard-1.jpg', '50% 50%'), 'Curation Series': ('i/xp2-food-curation-1.jpg', '50% 50%'), 'Imagine': ('i/xp2-literary-woods-1.jpg', '50% 40%')}
 # act-year whose local photo leads a show tile (the mockup's picks)
-TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Live and Breathing': ('lakestreetdive', '2012'), 'KEXP at Pickathon': ('sharonvanetten', '2013'),
+TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'KEXP at Pickathon': ('sharonvanetten', '2013'),
             'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
 HERO_CLIP_OK = {'VID-001833', 'VID-002596', 'VID-001103', 'VID-002592'}
 HERO_CLIP_DESKTOP_ONLY = {'VID-001833'}
+# Dec 12 (Zale 10:52): full sets are quarantined until each is cleared. Playable now: A Concert A Day only. The Flickathon cuts are next in line
+# ('A Concert A Day (Flickathon cut)'); every other full set is held. Held full sets may still lend their FRAME as a picture, never play.
+FULLSET_PLAY_OK = {'A Concert A Day'}
 PREVIEW_HELD = {'VID-004331', 'VID-001571', 'VID-001574'}  # Zale Dec 7 round 10: soft or tight re-cuts; files kept, tiles keep their picture and don't preview  # Zale Dec 7 round 10: on phones (tall hero) Geese shows its wider still, no clip  # Zale eye-checked Dec 7 (round 9); Viagra Boys VID-002307 held (2.6 s with cuts)
 SHOW_CLIP_OK = set()  # show clips approved to play on a show page's hero (tiles preview on hover regardless)
 PILLAR = {'VID-001833'}  # hero videos shot 4:3: the 1280 still has side bars, so the hero uses the 640x480 still (no zoom, Zale Dec 7 12:08)  # hero preview clips that passed the eye check (see the hero wiring below)
@@ -191,6 +195,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     visit = {}
     for s, L in ARC['visits'].items():
         for v in L: visit[(s, v[0])] = v
+    # Dec 8: lx/classes.json {act|year: class} so the shared player can show class above the band on any page that does not pass one (rebuilt from the visits every build, never edited by hand)
+    _cj = {}
+    for (s_, y_), v_ in visit.items():
+        if v_ and v_[3] in KC and slug_name.get(s_):
+            _cj[re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', slug_name[s_]).encode('ascii', 'ignore').decode().lower()) + '|' + str(y_)] = v_[3]
+    json.dump(_cj, open(HERE + '../../../lx/classes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     # rows: card line, styles, first class year, per act
     rowd = {}
     for k, L in ARC['rows'].items():
@@ -236,6 +246,12 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             except Exception: return ''
         return path if os.path.exists(PREPO + path) or path.startswith(('i/', 'ext/')) else ''
     # Watch picture picks (Zale by eye, round 9; stream/watch_picture_overrides.csv, also in Dropbox for Video Catalog to merge into the Ledger)
+    # Dec 9: set photos Photo Catalog's eye pass rejected (photo_catalog-92); these tiles use the clip's own still
+    # Dec 9 (Zale): where no catalog photo of the session listing exists, the tile uses the best frame of the video, picked by eye (never a logo or title card); the picks also go to Video Catalog for the Ledger
+    FPICK = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_frame_picks_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_frame_picks_dec9.csv') else {}
+    CROPKEEP = {r['picfile'] for r in csv.DictReader(open(IN + 'watch_crop_keep_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_crop_keep_dec9.csv') else set()   # Dec 9 eye check: the face finder picked the wrong person
+    FSTILL = {r['vid'] for r in csv.DictReader(open(IN + 'watch_force_still_dec9.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_force_still_dec9.csv') else set()
+    WRONGP = {r['vid'] for r in csv.DictReader(open(IN + 'watch_wrong_place_dec8.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_wrong_place_dec8.csv') else set()
     WOVR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_picture_overrides.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_picture_overrides.csv') else {}
     # Video Catalog's stored Vimeo stills (video_still_file, 1280x720): web copies in tools/lineup_2027_r1/stills/, only the ones Watch uses,
     # from the staged pack (PK_STILLS_IN) when the repo does not have them yet; used instead of i.vimeocdn.com
@@ -261,7 +277,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if not rows_: return '', '', '', 0
         # video_catalog-69/-72 (Dec 7): poster_pick = set_photo | video_still | none yet. A set photo only where it was checked to be
         # from that listing; act_year_photo is no longer a poster pick. Older files without the column: set photos marked picked.
-        for r in rows_:
+        for r in ([] if vid in FSTILL else rows_):
             pp = r.get('poster_pick')
             if r['set_photo'] and (pp == 'set_photo' if pp is not None else r['set_photo_status'] == 'picked'):
                 f = local(r['set_photo'], w)
@@ -270,16 +286,40 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         for r in rows_:
             vs = r['video_still'] or ''
             m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', vs)
-            if m: return 'y:' + m.group(1), '50% 50%', crop(r['video_still_crop_tall']), 3
+            if m:
+                fp = FPICK.get(vid)
+                if fp and fp['youtube_id'] == m.group(1): return 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_wide'], fp['crop_tall'], 3
+                return 'y:' + m.group(1), '50% 50%', crop(r['video_still_crop_tall']), 3
             if vs.startswith('http'):
                 sf = stillfile(r)
                 if sf: return local(sf, w) or vs, '50% 50%', crop(r['video_still_crop_tall']), 3
                 return vs, '50% 50%', crop(r['video_still_crop_tall']), 3
         return '', '', '', 4
+    # Dec 9: face-based tall crop for photos with no crop of their own (cached; cv2 Haar faces; x% from the faces' center, y% a little above)
+    _FCP = IN + 'facecrop_cache.json'
+    _FC = json.load(open(_FCP)) if os.path.exists(_FCP) else {}
+    def facecrop(fn):
+        if fn in _FC: return _FC[fn]
+        pth = PREPO + 'tools/lineup_2027_r1/img/' + fn; v = ''
+        try:
+            import cv2
+            im_ = cv2.imread(pth)
+            if im_ is not None:
+                g = cv2.cvtColor(im_, cv2.COLOR_BGR2GRAY); h_, w_ = g.shape
+                cc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+                fs = cc.detectMultiScale(g, 1.12, 5, minSize=(max(16, w_ // 30),) * 2)
+                if len(fs):
+                    fs = sorted(fs, key=lambda f: -f[2] * f[3])[:3]
+                    cx = sum(x + fw / 2 for x, y, fw, fh in fs) / len(fs) / w_; cy = sum(y + fh / 2 for x, y, fw, fh in fs) / len(fs) / h_
+                    v = '%d%% %d%%' % (round(cx * 100), max(0, min(100, round(cy * 100 - 5))))
+        except Exception: v = ''
+        _FC[fn] = v; return v
     TWINS = defaultdict(list)
     for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig')):
         if r['same_as_vid']: TWINS[r['vid']].append(r['same_as_vid']); TWINS[r['same_as_vid']].append(r['vid'])
     plev = Counter()
+    PROV = []
+    CROPFIX = []
     # ---- Home's "Before they were big" sets (Zale Dec 7 07:28): Watch's featured slots never use them. A Home set = act + year + set
     # (set_id, or art+year+ply), every copy: same_as twins and the unlinked copies listed in stream/home_sets.csv
     IDX = {r['vid']: r for r in csv.DictReader(open(IN + 'video_find_index.csv', encoding='utf-8-sig'))}
@@ -360,6 +400,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
         if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
         sn = r['series_name']; form = r['form']
+        if sn == 'Natural Beardy Sessions': sn = 'On The Farm Sessions'   # Zale Dec 9: Natural Beardy's 2011-2013 clips are seasons of On The Farm Sessions
+        if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
         if not (r['year'].isdigit() and (form in ('song', 'film') if sn in NONMUSIC else form == 'song') and (sn in NONMUSIC or sn in SESS or not sn)): ok = True   # left out below anyway
         if not ok:
@@ -437,16 +479,31 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             pim, pw, ptl, lev = poster(r['vid'], sess)
             tu = r['thumb_url'] or vthumb.get(u, '')
             if r['vid'] in WOVR and lev == 1:
-                im, po, b, lev = pim, pw, 'b', 'picked by eye'
-            elif v0 and v0[1]:
+                im, po, b, lev = pim, ptl or pw, 'b', 'picked by eye'   # Dec 9: episode tiles are 4:5, so the tall crop
+            elif lev == 1:   # Dec 12 (Zale 11:11): a photo from that listing, a session included, is the picture every time
+                im, po, b, lev = pim, ptl or pw, 'b', 'set_photo'
+            elif v0 and v0[1] and r['vid'] not in WRONGP:   # Dec 8 audit: the act-year photo is from a different place than this clip
                 im, po, b, lev = v0[1].split('/')[-1], v0[2], 'b', 'hand-picked'
             elif lev in (1, 3):
-                im, po, b = pim, pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
+                im, po, b = pim, ptl or pw, ('b' if lev == 1 else 'c'); lev = {1: 'set_photo', 3: 'video_still'}[lev]
             elif lev == 0 and tu:   # no poster row at all: the index's own video thumbnail
                 m = re.search(r'i\.ytimg\.com/vi/([\w-]{11})/', tu)
-                im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
+                fp = FPICK.get(r['vid']) if m else None
+                if fp and fp['youtube_id'] == m.group(1): im, po, b, lev = 'y:' + m.group(1) + '/' + fp['frame'], fp['crop_tall'], 'c', 'video_still (index)'
+                else: im, b, lev = (('y:' + m.group(1)) if m else tu), 'c', 'video_still (index)'
             else: lev = 'designed'
+            if lev in ('set_photo', 'picked by eye', 'hand-picked') and im and '/' not in im:
+                _fc = '' if (im in CROPKEEP and po and po != '50% 50%') else facecrop(im)
+                if _fc:
+                    _px = re.match(r'\s*(\d+)%', po or '')
+                    if not po or po == '50% 50%' or not _px or abs(int(_px.group(1)) - int(_fc.split('%')[0])) > 15:
+                        CROPFIX.append([r['vid'], show, r['year'], a, s, (POST.get(r['vid'], {}) or {}).get('set_photo_pho_id', ''), im, po or '', _fc]); po = _fc   # Dec 9 (Zale: 'I don't see the performer'): photos without a tall crop are framed on the faces found
             plev[('session' if sess else 'other', lev)] += 1
+            try:   # audit trail (Dec 8): which picture each tile uses and where it came from
+                _pr = POST.get(r['vid'], {})
+                _src = (v0[1] if (v0 and v0[1] and lev == 'hand-picked') else (_pr.get('set_photo') if lev == 'set_photo' else (_pr.get('video_still') or tu)))
+                PROV.append([r['vid'], show, r['year'], a, s, (_pr.get('place_that_year') or r.get('place_that_year') or ''), lev, _src, _pr.get('set_photo_pho_id', ''), pim and pim[:60]])
+            except Exception: pass
             tiles[b] += 1; PICB[r['vid']] = b
             eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid'], r.get('_pl', '')])
     # Seriously?: a bare bit is a copy when the same season has it with its band
@@ -457,6 +514,63 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # order: show, season, episode_no
     eps.sort(key=lambda e: (e[7], e[3], e[10]))
     vid_ix = {e[11]: i for i, e in enumerate(eps)}
+
+    # ---------- Dec 12 (Zale 10:52): no clapboard, logo, title-card, blurred or empty frame stands for a song. The frames eye-checked bad
+    # (stream/bad_stills_dec12.csv) give way, in his order: (1) a photo of the act that summer, (2) a good frame of another of their videos
+    # that summer, a held full set's frame included (only its picture is used), (3) their portrait from that summer, (4) the designed tile.
+    BADST = {}
+    if os.path.exists(IN + 'bad_stills_dec12.csv'):
+        BADST = {r['image']: r['reason'] for r in csv.DictReader(open(IN + 'bad_stills_dec12.csv', encoding='utf-8-sig'))}
+    PCAY = {}
+    _stp = HERE + 'ext/settiles/set_tile_photos_dec11.csv'
+    if os.path.exists(_stp):
+        for r_ in csv.DictReader(open(_stp, encoding='utf-8')):
+            if r_['kind'] != 'set' and os.path.exists(HERE + 'ext/settiles/%s.jpg' % r_['pho_id']):
+                PCAY.setdefault((fold(r_['act']), r_['year']), (('ext/settiles/%s.jpg' % r_['pho_id']), r_['kind']))
+    FSTH = {}   # frames of every full set (held ones too), by act and year, only as pictures
+    for r_ in IDX.values():
+        if (r_.get('form') or '') == 'full set' and r_['status'] in ('good', 'primary') and r_['year'].isdigit():
+            pim_, pw_, ptl_, lev_ = poster(r_['vid'], False)
+            if pim_ and lev_ in (1, 3) and pim_ not in BADST: FSTH.setdefault((r_['art_id'] or fold(r_['subject_name']), r_['year']), []).append((pim_, ptl_ or pw_, lev_))
+    BADFIX = []
+    for e in eps:
+        if not e[5] or e[5] not in BADST or e[9] in NONMUSIC: continue
+        old = e[5]; nim = npo = None; how = 'designed tile'
+        ses_ = e[9] in SESS   # Dec 12 (Zale 22:47): a session tile is a photo from that session or a frame of a session video, never a stage photo
+        v0 = visit.get((e[8], e[3])) if e[8] and not ses_ else None
+        if v0 and v0[1] and e[11] not in WRONGP: nim, npo, how = v0[1].split('/')[-1], v0[2], 'photo of them that summer'
+        if not nim:
+            for e2 in eps:
+                if e2 is not e and e2[8] and e2[8] == e[8] and e2[3] == e[3] and e2[5] and e2[5] not in BADST and e2[9] not in NONMUSIC and (not ses_ or e2[9] == e[9]):
+                    nim, npo, how = e2[5], e2[6], 'frame of another of their videos that summer' + (' (same session)' if ses_ else ''); break
+        if not nim and not ses_:
+            r0 = IDX.get(e[11]) or {}
+            for fim, fpo, flev in FSTH.get((r0.get('art_id') or fold(e[1]), e[3]), []):
+                nim, npo, how = fim, fpo, 'frame of their full set that summer (picture only)'; break
+        if not nim and not ses_:
+            pc_ = PCAY.get((fold(e[1]), e[3]))
+            if pc_ and imgfn:
+                try: nim, npo, how = imgfn(pc_[0], 640), '50% 30%', 'their portrait that summer'
+                except Exception: nim = None
+        e[5], e[6] = (nim or ''), (npo or '')
+        PICB[e[11]] = 'b' if how.startswith(('photo', 'their portrait')) else ('c' if nim else 'd')
+        BADFIX.append([e[11], e[9], e[3], e[1], e[2], old, BADST[old], how, nim or ''])
+    # Dec 12 (Zale 22:47): session episodes whose picture was a bad still or a photo from another place take a frame of the session video,
+    # picked by eye (stream/watch_session_frames_dec12.csv: vid, image, crop_tall, why); 'designed' leaves the designed tile until Video Catalog
+    # supplies a good frame. These win over set photos too (Edge 2022: the set photos were Pumphouse portraits, catalog PLY-00276).
+    SFR = {r['vid']: r for r in csv.DictReader(open(IN + 'watch_session_frames_dec12.csv', encoding='utf-8-sig'))} if os.path.exists(IN + 'watch_session_frames_dec12.csv') else {}
+    for e in eps:
+        fr_ = SFR.get(e[11])
+        if not fr_ or e[9] not in SESS: continue
+        old = e[5]; e[5], e[6] = ('' if fr_['image'] == 'designed' else fr_['image']), ('' if fr_['image'] == 'designed' else fr_['crop_tall'])
+        PICB[e[11]] = 'c' if e[5] else 'd'
+        BADFIX.append([e[11], e[9], e[3], e[1], e[2], old, fr_['why'], 'session frame by eye' if e[5] else 'designed tile (frame asked of Video Catalog)', e[5]])
+    st['bad frames replaced'] = len(BADFIX)
+    try:
+        os.makedirs('/tmp/sbw', exist_ok=True)
+        with open('/tmp/sbw/watch_bad_frames_fixed_dec12.csv', 'w', newline='', encoding='utf-8') as f_:
+            w_ = csv.writer(f_); w_.writerow(['vid', 'show', 'year', 'act', 'song', 'old_picture', 'why', 'now', 'new_picture']); w_.writerows(BADFIX)
+    except Exception: pass
 
     # ---------- season lines and stories ----------
     lines = {}
@@ -480,18 +594,37 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # It wins over the older season lines and stories; those stay the fallback for shows batch 1 does not cover (sessions: batch 2).
     # A row whose basis says HOLD, or whose lint is not clean, shows no hook (listed in stats 'copy held').
     WC = {}; WSL = {}; HELD = []; WCHK = []
-    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec07_draft\d+\.csv', f))
+    bfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch1_dec\d\d_draft\d+\.csv', f))
+    b2s = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch2_dec\d\d_draft\d+\.csv', f))   # batch 2 (Dec 8): sessions, KEXP, Live and Breathing seasons; wins over batch 1 for the rows it has
     if bfs:
-        for r in csv.DictReader(open(IN + bfs[-1], encoding='utf-8-sig')):
+        for r in [r_ for f_ in (bfs[-1],) + tuple(b2s[-1:]) for r_ in csv.DictReader(open(IN + f_, encoding='utf-8-sig'))]:
             sh_, y_ = r['show'].strip(), r['season'].strip()
             if not y_:
                 if r['series_line'].strip(): WSL[sh_] = r['series_line'].strip()
+                elif r['hook'].strip() and sh_ + ' Sessions' in SESS + ['Logging Road Sessions']: WSL[sh_ + ' Sessions'] = r['hook'].strip()   # batch 2: the show row carries its text in hook (short names: Slab, Pumphouse, ...)
+                elif r['hook'].strip() and sh_ in SESS: WSL[sh_] = r['hook'].strip()
                 continue
             WC.setdefault(sh_, {})
             if re.search(r'\bhold\b', r['basis'], re.I) or r['lint'].strip():
                 HELD.append((sh_, y_, r['basis'], r['lint'])); WC[sh_][y_] = None; continue
             if re.search(r'\bcheck\b', r['basis'], re.I) and not re.search(r'\bchecked\b', r['basis'], re.I): WCHK.append((sh_, y_, r['basis']))
             if r['hook'].strip(): WC[sh_][y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
+
+    # Dec 11-12 (Copy Review, copy_review-39 to -45): every season's text in one file, watch_season_text_all_decDD_draftN.csv (newest wins).
+    # It wins over the batch files for the rows it has. A blank season is the show's series line. lint 'ok' is clean; any other lint, or 'hold' in basis, holds the row.
+    STA = sorted((f for f in os.listdir(IN) if re.fullmatch(r'watch_season_text_all_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in re.findall(r'\d+', f)])
+    SHOWNAME = {'Curation': 'Curation Series'}
+    if STA:
+        for r in csv.DictReader(open(IN + STA[-1], encoding='utf-8-sig')):
+            sh_ = SHOWNAME.get(r['show'].strip(), r['show'].strip()); y_ = (re.match(r'\d{4}', r['season'].strip()) or [''])[0]
+            if not y_:
+                if r['hook'].strip(): WSL[sh_] = r['hook'].strip()
+                continue
+            WC.setdefault(sh_, {})
+            if re.search(r'\bhold\b', r['basis'], re.I) or r['lint'].strip() not in ('', 'ok'):
+                HELD.append((sh_, y_, r['basis'], r['lint'])); WC[sh_][y_] = None; continue
+            if r['hook'].strip(): WC[sh_][y_] = {'h': r['hook'].strip(), 'r': r['read_more'].strip()} if r['read_more'].strip() else {'h': r['hook'].strip()}
+        st['season text file'] = STA[-1]
 
     # ---------- shows ----------
     def pic_of(slug, y, hi=False):
@@ -559,6 +692,11 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             elif lines.get((sn, y)): s0 = {'h': lines[(sn, y)]}
             if s0: sea[y] = s0
             elif E: COPYGAP.append((sn, y))
+        # Dec 12 (Zale): a season's picture on the phone season tiles: a photo from its own episodes first, then a good frame, never a bad one
+        for y in yrs:
+            Ey = [e for e in E if e[3] == y and e[5] and e[5] not in BADST]
+            pk_ = [e for e in Ey if PICB.get(e[11]) == 'b'] or Ey
+            if pk_: sea.setdefault(y, {})['p'] = [pk_[0][5], pk_[0][6] or '50% 40%']
         if sea: o['sea'] = sea
         if not E: st['show with no episodes: ' + sn] += 1; continue
         if not im: st['show tile with no photo: ' + sn] += 1
@@ -669,7 +807,15 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             L = sorted(sea[y].items(), key=lambda kv: (-MAG.get((kv[0], y), 0), slug_name.get(kv[0], kv[0]).lower()))
             cs[y] = [v[1] for _, v in L]
         CHCOUNT[t] = [(y, len(v)) for y, v in cs.items()]
-        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
+        # Dec 13 23:14 (Zale): the front-page row feathers the biggest acts of every season to the front: one entry per act (its
+        # highest-magnitude year), biggest first; the page then mixes series and styles in that order (chanPick)
+        tb = {}
+        for y in sea:
+            for k, v in sea[y].items():
+                m = MAG.get((k, y), 0)
+                if k not in tb or m > tb[k][0]: tb[k] = (m, v[1])
+        top = [v[1] for _, v in sorted(tb.items(), key=lambda kv: (-kv[1][0], slug_name.get(kv[0], kv[0]).lower()))]
+        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
         for y in cs:
             if not (WC.get(t) or {}).get(y): COPYGAP.append((t, y))
 
@@ -709,6 +855,77 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         hy = fy if fy and pic_of(slug, fy) else next((v[0] for v in reversed(ARC['visits'].get(slug, [])) if v[1]), '')
         ART.append([slug_name.get(slug, slug), slug, rd.get('l', ''), pic_of(slug, hy) if hy else '', pos_of(slug, hy) if hy else '',
                     rd.get('k', ''), fy, 1 if slug in has_page else 0, sorted(rd.get('g') or [])])
+    # ---------- A Concert A Day (Zale Dec 9): the full sets get their own front-page row on Watch. One per act and year; a Vimeo
+    # (Flickathon) twin plays first (Dec 6 rule); its picture is that set's poster, else the act's photo from that year
+    ACAD = []
+    try:
+        _art = {fold(a_[0]): a_ for a_ in ART}; _seen = set()
+        for r in sorted(IDX.values(), key=lambda r: (r['year'], r['subject_name'])):
+            if r['series_name'] != 'A Concert A Day' or r['status'] not in ('good', 'primary'): continue
+            k_ = (r['art_id'] or fold(r['subject_name']), r['year'])
+            if k_ in _seen: continue
+            url, ss = r['video_url'], r['start_seconds']
+            for t_ in TWINS.get(r['vid'], []):
+                x_ = IDX.get(t_)
+                if x_ and 'vimeo.com' in (x_['video_url'] or '') and x_['status'] in ('good', 'primary') and x_['series_name'] in FULLSET_PLAY_OK: url, ss = x_['video_url'], x_['start_seconds'] or ss; break
+            if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
+            im_, pw_, pt_, lev_ = poster(r['vid'], False)
+            if not im_ or lev_ != 1:
+                a_ = _art.get(fold(r['subject_name']))
+                if a_ and a_[3]: im_, pw_ = a_[3], a_[4] or '50% 40%'
+            if not im_: continue
+            _seen.add(k_); ACAD.append([url, r['subject_name'], r['year'], im_, pw_ or '50% 40%'])
+    except Exception as _e: print('acad', _e)
+    # Dec 11 (Zale: "he definitely has a video from the Starlight, I just approved it"): artist pages play every usable full set of the act,
+    # not only A Concert A Day: each full set the Video Ledger marks good or primary (copies that point at a primary twin are skipped),
+    # with its place, so it can ride inside the tile of the set it was filmed at
+    FULLS = []
+    try:
+        _art2 = {fold(a_[0]): a_ for a_ in ART}; _seen2 = set()
+        _kp = set()
+        for r in sorted(IDX.values(), key=lambda r: (r['year'], r['subject_name'], 0 if r['status'] == 'primary' else 1, 0 if 'vimeo.com' in (r['video_url'] or '') else 1, r['vid'])):
+            if (r.get('form') or '') != 'full set' or r['status'] not in ('good', 'primary'): continue
+            if r['series_name'] not in FULLSET_PLAY_OK: st['full set held (quarantine): ' + (r['series_name'] or 'no series')] += 1; continue
+            if not r['year'].isdigit() or not r['video_url']: continue
+            sa_ = IDX.get(r.get('same_as_vid') or '')
+            if sa_ and sa_['status'] in ('good', 'primary') and sa_['series_name'] in FULLSET_PLAY_OK: continue   # a copy of a playable twin; a held twin doesn't hide it
+            if r['video_url'] in _seen2: continue
+            _k2 = (r['art_id'] or fold(r['subject_name']), r['year'], fold(r.get('place_that_year') or r.get('place_as_named') or ''))
+            if _k2 in _kp: continue   # one full set per act, summer and place: primary first, then the Vimeo cut
+            _kp.add(_k2)
+            url, ss = r['video_url'], r['start_seconds']
+            if ss and ss.isdigit() and int(ss) > 0: url += ('#t=%ss' % ss) if 'vimeo.com' in url else ('&t=%ss' % ss)
+            im_, pw_, pt_, lev_ = poster(r['vid'], False)
+            if not im_:
+                a_ = _art2.get(fold(r['subject_name']))
+                if a_ and a_[3]: im_, pw_ = a_[3], a_[4] or '50% 40%'
+            _seen2.add(r['video_url'])
+            FULLS.append([url, r['subject_name'], r['year'], im_ or '', pw_ or '50% 40%', r.get('place_that_year') or r.get('place_as_named') or ''])
+    except Exception as _e: print('fulls', _e)
+    # ---------- Summers row (Zale Dec 9): Artwork's "Summer of" covers, newest first, each opening its year page; the line under a cover
+    # is the year page's lead act until Copy Review writes year hooks
+    YRS = []
+    # Dec 12 (Zale picked "Copy Review's words"): Summers hooks, newest watch_year_hooks_decDD_draftN.csv wins; only rows with show Summers
+    YHK = {}
+    try:
+        _yh = sorted((f for f in os.listdir(IN) if re.fullmatch(r'watch_year_hooks_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in re.findall(r'\d+', f)])
+        if _yh:
+            for r in csv.DictReader(open(IN + _yh[-1], encoding='utf-8-sig')):
+                if r['show'].strip() == 'Summers' and r['season'].strip() and r['hook'].strip() and r.get('lint', 'ok').strip() in ('', 'ok'): YHK[r['season'].strip()] = r['hook'].strip()
+    except Exception as _e: print('year hooks', _e)
+    # Dec 13 (Zale): 2027 leads the row as just another Summer poster; it opens the Lineup page (whose back returns here). Shown once Artwork's y27 cover exists.
+    _f27 = 'tools/lineup_2027_r1/img/summers/y27-summer-cover-600.webp'
+    if os.path.exists(PREPO + _f27): YRS.append(['2027', _f27, YHK.get('2027') or 'Next summer', '#/lineup'])
+    for y_ in range(2026, 1998, -1):
+        f_ = 'tools/lineup_2027_r1/img/summers/y%02d-summer-cover-600.webp' % (y_ % 100)
+        if not os.path.exists(PREPO + f_): continue
+        lead = ''
+        try:
+            m_ = re.search(r'<h1[^>]*>(.*?)</h1>', open(PREPO + 'lx/y%d.html' % y_, encoding='utf-8').read(), re.S)
+            if m_: lead = html.unescape(re.sub(r'<[^>]+>', '', m_.group(1))).strip()
+        except Exception: pass
+        if YHK.get(str(y_)): lead = YHK[str(y_)]   # Copy Review's Summers hook wins over the year page's lead act (copy_review-21)
+        YRS.append([str(y_), f_, lead])
     styles = [t for t in (ARC['groups'][0]['tags'] if ARC.get('groups') else []) if any(t in a[8] for a in ART)]
 
     gr_names = [slug_name.get(eps[i][8], eps[i][1]) for i in GR]
@@ -855,11 +1072,24 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         V = ARC['visits'].get(sl)
         if V: TVV[sl] = [list(v[:5]) + (['1'] if (sl, v[0]) in has_y else ['']) for v in V]
     TVY = [{'y': y['y'], 'img': re.sub(r'^img/', 'tools/lineup_2027_r1/img/', y.get('img', '')), 'off': y.get('off', 0)} for y in ARC.get('years', [])]
-    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'gr': GR, 'ar': ART, 'sty': styles,
-            'w': [n for n in WAIT_NAMES if fold(n) in names]}
+    # Dec 13 23:14 (Zale): every series season feathers its biggest acts to the front too: one play order of all episodes by today's
+    # magnitude (an order built from the live class table at build time, not a stored value); the page mixes styles inside it
+    def _sl(e): return ART[e[8]][1] if isinstance(e[8], int) and 0 <= e[8] < len(ART) else e[8]   # the act index turns back into its slug
+    EO = sorted(range(len(eps)), key=lambda i: (-MAG.get((_sl(eps[i]), eps[i][3]), 0), i))
+    print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
+    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'gr': GR, 'ar': ART, 'sty': styles,
+            'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,
              'channel seasons': dict(CHCOUNT), 'copy held': HELD, 'copy check before print': WCHK, 'copy batch1': (bfs[-1] if bfs else '', sum(1 for v in WSL.values()), sum(1 for d in WC.values() for v in d.values() if v)), 'channel heroes': CHHERO, 'stage covers': STAGECOVER, 'show seasons': MVSEA, 'stage by name alias': NAMEALIAS, 'stage seasons': {sn: dict(sorted(Counter(e[3] for e in eps if SH[e[7]]['t'] == sn).items(), reverse=True)) for sn in STAGES}, 'place labels': Counter((SH[e[7]]['t'], e[9]) for e in eps if len(e) > 9), 'tile heroes': TILEHERO, 'show heroes': [(o['t'], o.get('pe', ''), o.get('hv', '')) for o in SH if 'he' in o]}
+    try: json.dump(_FC, open(_FCP, 'w'), indent=0)
+    except Exception: pass
+    try:
+        import csv as _c; _w = _c.writer((os.makedirs('/tmp/sbw', exist_ok=True) or open('/tmp/sbw/prov.csv', 'w', newline='', encoding='utf-8'))); _w.writerow(['vid','show','year','act','song','clip_place','level','source','pho_id','picfile']); _w.writerows(PROV)
+        try:
+            import os as _o; _o.makedirs('/tmp/sbw', exist_ok=True); _w = csv.writer(open('/tmp/sbw/crop_fixes.csv', 'w', newline='', encoding='utf-8')); _w.writerow(['vid','show','year','act','song','pho_id','picfile','stored_crop','face_crop']); _w.writerows(CROPFIX)
+        except Exception as _e: print('cropfix dump', _e)
+    except Exception: pass
     return data, stats
 
 

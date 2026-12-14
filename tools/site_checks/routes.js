@@ -7,8 +7,8 @@ const ROUTES = ['/#/', '/#/tickets', '/#/lineup', '/#/2019', '/#/2018/artist/bla
   '/#/plan', '/#/mine', '/#/schedule', '/#/search', '/#/stories', '/#/press', '/#/presents', '/#/partners', '/#/build', '/#/built/',
   '/#/about', '/#/account', '/#/page/traveling-to-pickathon', '/dist/sched/#/', '/dist/sched/#/schedule', '/dist/sched/#/mine', '/dist/sched/#/lineup'];
 // Parts that are shuffled on every visit, so live and new can never match: left out of the comparison.
-// Home's "Before they were big" cards; the neighborhood map's labels (drawn as the map settles, so a label may be missing either side).
-const SHUFFLED = '[data-h2="cards"], .pk-hm-m';
+// Home's "Before they were big" cards; the neighborhood map and the Farm's "nearby" list (drawn as the map settles, so a name may be missing either side).
+const SHUFFLED = '[data-h2="cards"], .pk-hm-m, .pkpl-near';
 (async () => {
   const [live, neu] = process.argv.slice(2, 4).map(d => require('path').resolve(d)), list = process.argv.length > 4 ? process.argv.slice(4) : ROUTES;
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });

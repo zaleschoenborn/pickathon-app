@@ -1,23 +1,15 @@
-
 /* pk-yposter: year page poster hero (year_page.md "Poster hero") */
-#root .pk-yp-mount{max-width:1120px;margin:14px auto 0;font-family:'Bricolage Grotesque',system-ui,sans-serif}
-#root .pk-yp-mount:empty{display:none}
-#root .pk-yp-tl{display:flex;align-items:center;gap:16px}
-#root .pk-yp-p{margin-top:14px;padding:40px 45px 0}
-#root .pk-yp-r{display:flex;flex-direction:column;align-items:center;justify-content:center}
-#root .pk-yp-r.top{margin-bottom:18px}#root .pk-yp-r.bot{margin-top:18px}
-#root .pk-yp-ln{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;width:100%}
-#root .pk-yp-ln span{display:inline-block;white-space:nowrap;margin:3px 0;font-family:'Bricolage Grotesque',sans-serif;font-stretch:75%;font-variation-settings:'wdth' 75;font-weight:800;letter-spacing:.5px;line-height:1}
-#root .pk-yp-mid{display:grid;grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:24px;align-items:center}
-#root .pk-yp-art{width:380px;height:auto;display:block}
-#root .pk-yp-noart{text-align:center;font:800 64px/.95 'Bricolage Grotesque',sans-serif;font-stretch:75%;font-variation-settings:'wdth' 75}
-#root .pk-yp-dl{flex:none;height:50px;padding:0 26px;display:flex;align-items:center;white-space:nowrap;font-family:'Bricolage Grotesque',sans-serif;font-stretch:75%;font-variation-settings:'wdth' 75;font-weight:800;font-size:22px;letter-spacing:1px}
-#root .pk-yp-p.ph{padding:20px 16px 0}
-#root .pk-yp-p.ph .pk-yp-mid{display:block;margin:6px 0}
-#root .pk-yp-p.ph .pk-yp-art{width:200px;margin:0 auto 10px}
-#root .pk-yp-p.ph .pk-yp-noart{font-size:40px;margin:8px 0}
-#root .pk-yp-p.ph .pk-yp-r.side{margin-top:4px}
-#root .pk-yp-p.ph .pk-yp-dl{height:36px;padding:0 10px;font-size:14px}
-#root .pk-yp-p.ph .pk-cl-ban{padding:14px 0 16px}
-html.pk-yp-on #root .pk-yb{display:none}
-@media (max-width:899px){#root .pk-yp-tl{flex-wrap:wrap;gap:4px 10px}#root .pk-yp-tl .pk-cl-bar{flex:1 1 100%}}
+
+#root .pk-yp-mount {
+  max-width: 1120px;
+  margin: 14px auto 0;
+  font-family: "Bricolage Grotesque",system-ui,sans-serif;
+}
+
+#root .pk-yp-mount:empty {
+  display: none;
+}
+
+html.pk-yp-on #root .pk-yb {
+  display: none;
+}

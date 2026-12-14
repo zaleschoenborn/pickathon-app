@@ -21,19 +21,20 @@
     var later = function () { setTimeout(function () { (window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 2000 }); } : function (f) { setTimeout(f, 2000); })(start); }, 1500); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
-  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's1' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
+  if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's27' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
   /* which screen the current route shows, or '' to leave the route to the older page */
   var STAND = false;
   window.__lxKey = function (R, cur, st) {
-    if (R === 'lineup' || R === 'past' || R === 'act') start();
+    if (R === 'lineup' || R === 'past' || R === 'act' || R === 'watch') start();
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
     /* cut 2 (Zale Nov 22, old Lineup removed): every Lineup route lands on the 2027 page, which holds the Archive; the old Archive view, non-music tabs and season variants are gone */
     /* Zale Dec 8 (full schedule mode): until 2027 names arrive, the Lineup page shows the stand-in year's lineup (window.__pkMode.standin, set at build time) labeled 2027 */
     var MD = window.__pkMode || {}; STAND = !!(MD.standin && R === 'lineup' && !(st && st.luArch));
-    if (STAND) return 'y' + MD.standin;
-    if (R === 'lineup') return st && st.luArch ? 'arc' : 's1';   /* Zale Nov 29: the Archive is its own screen */
+    if (STAND) return 's27';   /* Dec 11 (Zale 19:17): the 2027 Lineup prototype in the season format, on the stand-in year's data */
+    if (R === 'watch') return 'arc';   /* Zale Dec 13 (one clean version): #/watch and the menu's Watch open the streaming Watch home, not the older 'Watch Pickathon' page */
+    if (R === 'lineup') return st && st.luArch ? 'arc' : 's27';   /* Zale Dec 13: one Lineup page, the season-format one, for the stand-in now and real 2027 names later; the old s1 page is archived. Archive stays its own screen (Zale Nov 29) */
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
     return '';
@@ -51,6 +52,104 @@
     go('act', { n: IDX.names[k], y: ay || cy || (IDX.yr && IDX.yr[k]) || '' });   // the year it was built for, so the header and the page agree
     return true;
   }
+  /* Dec 10 (Zale: artist player and series player link to each other): open an artist's page from the player, or ask whether one exists.
+     Both wait for the index; a first ask starts the fetch and answers no, the next ask answers properly. */
+  window.__pkHasAct = function (name) { if (!IDX) { start(); return false; } return !!pageSlug(name); };
+  window.__pkOpenAct = function (sl, name, year) {
+    if (!IDX) { start(); return false; }
+    var k = (sl && IDX.names[sl]) ? sl : pageSlug(name); if (!k) return false;
+    return !!openAct(k, name, year);
+  };
+  /* Dec 10 (Zale: artist player). One compact file (lx/watch_eps.json, built from the Watch data) feeds both players: the artist's own videos by Pickathon,
+     and a series' season for the "More from <series> <year>" swap. Seasons are the artist's years; play goes year by year and full sets close each year. */
+  var WE = null, WEP = null;
+  function weLoad(cb) {
+    if (WE) return cb(WE);
+    if (!WEP) WEP = fetch(BASE + 'watch_eps.json').then(function (r) { return r.json(); }).then(function (j) { WE = j; return j; });
+    WEP.then(cb).catch(function () { WEP = null; });
+  }
+  function wvurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
+  function wiurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + (im.indexOf('/') > 0 ? '.jpg' : '/maxres2.jpg') : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
+  function wtrack(e) {
+    var sh = WE.sh[e[3]] || {}, a = e[4] >= 0 ? WE.ar[e[4]] : null, nm = a ? a[0] : '';
+    return { u: wvurl(e[0]), c: [nm, e[1], 'Pickathon ' + e[2]].filter(Boolean).join(' · '), k: null, a: nm, s: e[1] || '', y: String(e[2]), th: wiurl(e[5]), po: e[6] || '', ep: 0, vn: e[7] || (sh.t !== '_' ? sh.t : '') || '', si: sh.si || '' };
+  }
+  function wfull(f) {
+    var a = f[1] >= 0 ? WE.ar[f[1]] : null, nm = a ? a[0] : '', at = (WE.fsv || {})[f[0]] || null;   /* the full set carries its stage's name and icon */
+    return { u: f[0], c: nm + ' · Full set · Pickathon ' + f[2], k: null, a: nm, s: 'Full set', y: String(f[2]), th: wiurl(f[3]), po: f[4] || '', ep: 0, vn: at ? at[0] : 'A Concert A Day', si: at ? at[1] : '', fu: f[0] };
+  }
+  function ru(u) { return u.indexOf('youtube.com/watch?v=') > 0 ? 'Y' + u.split('v=')[1] : u.indexOf('vimeo.com/') > 0 ? 'V' + u.split('vimeo.com/')[1] : u; }
+  function wcover(y) { return (WE.cov && WE.cov[String(y)]) || ''; }
+  /* one artist: {name, line, ys: [years], by: {year: [tracks]}}; songs and sessions in data order, full sets last in each year */
+  function wartist(slug) {
+    var ai = -1, name = '';
+    WE.ar.forEach(function (a, i) { if (a[1] === slug) { ai = i; name = a[0]; } });
+    if (ai < 0) return null;
+    var by = {};
+    WE.e.forEach(function (e) { if (e[4] === ai) (by[String(e[2])] = by[String(e[2])] || []).push(wtrack(e)); });
+    (WE.f || []).forEach(function (f) { if (f[1] === ai) (by[String(f[2])] = by[String(f[2])] || []).push(wfull(f)); });
+    var ys = Object.keys(by).sort();
+    /* Dec 10 (Zale): each year plays in set order, the order the page's set tiles show; full sets close the year */
+    ys.forEach(function (y) { var o = (WE.ord || {})[slug + '|' + y]; if (!o) return; by[y].sort(function (a, b) { var i = o.indexOf(a.fu || ru(a.u)), j = o.indexOf(b.fu || ru(b.u)); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); }); });
+    return ys.length ? { name: name, slug: slug, line: (WE.line || {})[slug] || '', ys: ys, by: by } : null;
+  }
+  function wcount(A) { var n = 0; A.ys.forEach(function (y) { n += A.by[y].length; }); return n; }
+  /* a series season (every episode of a show in one year) for the "More from" swap */
+  function wseason(vn, y) {
+    var b = String(vn || '').replace(/\s*Sessions?$/i, '').toLowerCase(), sh = -1;
+    WE.sh.forEach(function (s, i) { if (sh < 0 && String(s.t).replace(/\s*Sessions?$/i, '').toLowerCase() === b) sh = i; });
+    if (sh < 0) return null;
+    var L = [];
+    WE.e.forEach(function (e) { if (e[3] === sh && String(e[2]) === String(y)) L.push(wtrack(e)); });
+    return L.length ? { sh: sh, list: L } : null;
+  }
+  function wserCtx(sh, y, n) {
+    var S = WE.sh[sh], sea = (S.sea || {})[y] || {}, yrs = {}, eps = 0;
+    WE.e.forEach(function (e) { if (e[3] === sh) { yrs[e[2]] = 1; eps++; } });
+    return { show: S.t, icon: S.si, seasons: Object.keys(yrs).length, episodes: eps, line: S.ln || '', y: y, cover: wcover(y), h: sea.h || '', r: sea.r || '', desc: sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '',
+      key: 'ser:' + S.t + '|' + y,
+      link: function (M) { var a = M && M.a; if (!a || !window.__pkHasAct(a)) return null; return { t: a + ' at Pickathon', key: 'act:' + slug(a), go: function () { window.__pkRadioLeave(function () { window.__pkOpenAct('', a, M.y); }); } }; } };
+  }
+  function wserPlay(vn, y, u) {   /* swap the artist player to a series season, same video playing */
+    var r = wseason(vn, y); if (!r) return;
+    var i0 = 0; r.list.forEach(function (t, i) { if (t.u === u) i0 = i; });
+    var ys = {}; WE.e.forEach(function (e) { if (e[3] === r.sh) ys[e[2]] = 1; });
+    var yl = Object.keys(ys).sort().reverse();
+    var pill = yl.length < 2 ? null : { ys: yl, cur: String(y), peek: pill2(vn, yl, y, r.sh).peek, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[r.sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, r.sh), ctx: wserCtx(r.sh, yy) }; } };
+    window.__pkRadioPush(r.list, WE.sh[r.sh].t + ' · Pickathon ' + y, true, pill, wserCtx(r.sh, y), i0);
+  }
+  function pill2(vn, yl, cur, sh) { return { ys: yl, cur: String(cur), peek: function (yy) { var q = wseason(vn, yy); var sy = (WE.sh[sh].sea || {})[yy] || {}; return pkPeek(q && q.list, sy.h, sy.p); }, pick: function (yy) { var q = wseason(vn, yy); return { list: q.list, label: WE.sh[sh].t + ' · Pickathon ' + yy, yr: pill2(vn, yl, yy, sh), ctx: wserCtx(sh, yy) }; } }; }
+  function aCtx(A, y) {
+    var yi = A.ys.indexOf(y);
+    return { show: A.name, artist: true, key: 'act:' + A.slug, icon: '', seasons: A.ys.length, episodes: wcount(A), line: A.line, y: y, cover: wcover(y), h: (WE.yt || {})[A.slug + '|' + y] || '', r: '', desc: '',
+      after: function () { var n = A.ys[yi + 1]; return n ? aSeason(A, n) : null; },
+      link: function (M) {
+        if (!M || !M.vn || !M.y) return null;
+        if (!wseason(M.vn, M.y)) return null;
+        return { t: 'More from ' + M.vn, s: 'More', key: 'ser:' + M.vn + '|' + M.y, go: function () { wserPlay(M.vn, M.y, (M.u || '')); } };
+      } };
+  }
+  /* Dec 12 (Zale, phone season cards): a season card peeks at a year without switching to it */
+  function pkPeek(L, h, p) { var t = p ? { th: wiurl(p[0]), po: p[1] } : null; (L || []).forEach(function (q) { if (!t && q.th && q.th.indexOf('ytimg') < 0) t = q; }); t = t || (L || [])[0] || {}; return { n: (L || []).length, h: h || '', th: t.th || '', po: t.po || '' }; }
+  function aPill(A, cur) { return { ys: A.ys.slice().reverse(), cur: cur, peek: function (y) { return pkPeek(A.by[y], (WE.yt || {})[A.slug + '|' + y]); }, pick: function (y) { return aSeason(A, y); } }; }
+  function aSeason(A, y) { return { list: A.by[y], label: A.name + ' · Pickathon ' + y, yr: A.ys.length > 1 ? aPill(A, y) : null, ctx: aCtx(A, y) }; }
+  /* the page asks: start this artist's videos, at a year, at a video */
+  window.__pkArtistPlay = function (sl, year, u, sn) {
+    weLoad(function () {
+      var A = wartist(sl);
+      if (!A) { try { if (u && window.__pkPlayVid) window.__pkPlayVid(u, ''); } catch (e) {} return; }
+      var y = year && A.by[year] ? String(year) : A.ys[0], i0 = 0;
+      /* Dec 10 review: the same clip can sit in two shows (KEXP and a session series); start at the tile's own show, else the first match */
+      if (u) { var hit = null, nn = String(sn || '').toLowerCase().replace(/\s*sessions?$/, '');
+        A.ys.forEach(function (yy) { if (year && String(yy) !== String(year) && hit) return; A.by[yy].forEach(function (t, i) { if (t.u === u || t.fu === u || ru(t.u) === u) {
+          var own = nn && String(t.vn || '').toLowerCase().replace(/\s*sessions?$/, '') === nn;
+          if (!hit || (own && !hit.own && (!year || String(yy) === String(year)))) hit = { y: yy, i: i, own: own }; } }); });
+        if (hit) { y = hit.y; i0 = hit.i; } }
+      var r = aSeason(A, y);
+      window.__pkRadio(r.list, r.label, true, r.yr, r.ctx, i0);
+    });
+  };
+  window.__pkArtistHas = function (sl, cb) { weLoad(function () { cb(!!wartist(sl)); }); };
   /* Dec 4 (Zale): every lineup listing has its own page: picture, name, kind, where it was, the bio and a link out */
   function nmPage(a, yr) {
     var sc = a.closest('.phone') || a.getRootNode().querySelector('.phone') || a.getRootNode(), old = sc.querySelector('.nmp'); if (old) old.remove();
@@ -84,8 +183,14 @@
     if (root._lxw) return; root._lxw = 1;   // the root lives as long as its host: wire it once, not on every redraw
     root.addEventListener('click', function (e) {
       var t = e.target;
+      /* Dec 12 (Zale): the year is a series; "Read the summer" opens the year's story in a panel (phone: the charcoal pull-up) */
+      var rd = t.closest('.ss-rd'); if (rd) { e.preventDefault(); var dg = (rd.closest('main') || root).querySelector('dialog.ss-dlg'); try { dg.showModal(); } catch (x) { dg.setAttribute('open', ''); } return; }
+      if (t.closest('.ss-x') || (t.tagName === 'DIALOG' && t.classList.contains('ss-dlg'))) { e.preventDefault(); var dd = t.closest('dialog'); try { dd.close(); } catch (x) { dd.removeAttribute('open'); } return; }
       var a = t.closest('[data-nml], [data-art]'); if (a) { e.preventDefault(); if (a.hasAttribute('data-nml')) nmPage(a, a.getAttribute('data-ay') || ''); else openAct(a.getAttribute('data-art'), a.getAttribute('data-an'), a.getAttribute('data-ay')); return; }
       var g = t.closest('[data-go]'); if (g) { e.preventDefault(); goScreen(g.getAttribute('data-go')); return; }
+      var yj = t.closest('[data-ayj]'); if (yj) { e.preventDefault(); try { var mm = yj.closest('main') || document; var tg = mm.querySelector('[data-sy="' + yj.getAttribute('data-ayj') + '"]'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} return; }
+      var sh = t.closest('[data-ashare]'); if (sh) { e.preventDefault(); try { var u = location.href, ti = document.title; if (navigator.share) navigator.share({ title: ti, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {} return; }
+      var ap = t.closest('[data-aplay]'); if (ap) { e.preventDefault(); try { window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || '', ap.getAttribute('data-sn') || ''); } catch (x) {} return; }
       var c = t.closest('[data-clip]'); if (c) { e.preventDefault(); try { window.__pkPlayVid && window.__pkPlayVid(c.getAttribute('data-clip'), ''); } catch (x) {} return; }
       var bk = t.closest('.hd button[aria-label="Back"]'); if (bk) { e.preventDefault(); back(); return; }
       // Dec 3 (Zale): the 2027 page's buttons did nothing: tickets go to Tickets, "Send me the lineup" opens the site's one sign-up sheet
@@ -170,12 +275,7 @@
   /* r111 (Site Build, Nov 24): the 2027 page's own inline script (Wait, they played here? cards, music filter, year grid, Send/tickets scroll) never ran inside the shadow root, so the archive after the poster was empty. Run it here with the root as its document. */
   function runInline(root, html) {
     if (html.indexOf('data-lxrun') >= 0) { var mm = html.match(/<script type="text\/plain" data-lxrun>([\s\S]*?)<\/script>/); if (mm) try { new Function('root', 'docOn', 'go', mm[1])(root, docOn, go); } catch (e) { if (window.console) console.error('lx arc', e); } return; }   /* the Archive's own script, written for the shadow root */
-    if (html.indexOf('p27-grid') < 0) return;
-    var m = html.match(/<script>([\s\S]*?)<\/script>/); if (!m) return;
-    var code = m[1].replace(/document\.getElementById\(/g, 'root.getElementById(').replace(/document\.querySelector\(/g, 'root.querySelector(')
-      .replace('function sbt(){', 'function sbt(){if(!HD||!sbx)return;').replace("addEventListener('scroll',", "docOn('scroll',").replace('document.body.appendChild(t)', 'root.appendChild(t)').replace(/\{passive:true\}\)/g, '{passive:true,capture:true})')
-      .replace("document.querySelector('#s1 .p7-dn').addEventListener", "(root.querySelector('#s1 .p7-dn')||document.createElement('i')).addEventListener");
-    try { new Function('root', 'docOn', code)(root, docOn); } catch (e) { if (window.console) console.error('lx s1', e); }
+    /* Dec 13: the old 2027 page's inline runner (p27-grid) went with the archived s1 page */
   }
   /* the stand-in year's own number is shown as 2027 (visible text only; artist names, data and links stay as they are) */
   function standIn(root, y) {
@@ -188,7 +288,7 @@
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
       + '</style><div class="phone">' + html + '</div>';
-    if (STAND && key === 'y' + (window.__pkMode || {}).standin) standIn(root, String(window.__pkMode.standin));
+    if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }
   }

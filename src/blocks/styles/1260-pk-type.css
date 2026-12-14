@@ -1,8 +1,40 @@
-/*pk-type: Home's type sizes as the site standard. Phone = portrait <=600, tablet 601-1199, desktop >=1200.*/
-#root{--t-kick:15.2px;--t-lead:19.9px;--t-label:15.2px;--t-yname:28px;--t-year:34px;--t-line:16px}
-@media (min-width:601px),(orientation:landscape){#root{--t-kick:16px;--t-lead:22px;--t-label:13px;--t-yname:28px;--t-year:41px;--t-line:17px}}
-@media (min-width:1200px){#root{--t-kick:13.76px;--t-lead:18.92px;--t-label:16px;--t-yname:37.7px;--t-year:64px;--t-line:18.92px}}
-#root main section p:has(+ h2){font-size:var(--t-kick)!important}
-#root main section h2 + p{font-size:var(--t-lead)!important}
-#root .pk-bnd .pk-kr span{font-size:var(--t-label)!important}
-#root .pk-bnd .pk-kr span{color:#9FCB8A!important}
+/* pk-type: Home's type sizes as the site standard. Phone = portrait <=600, tablet 601-1199, desktop >=1200. */
+
+#root {
+  --t-kick: 15.2px;
+  --t-lead: 19.9px;
+  --t-label: 15.2px;
+  --t-yname: 28px;
+  --t-year: 34px;
+  --t-line: 16px;
+}
+
+@media (min-width:601px),(orientation:landscape) {
+  #root {
+    --t-kick: 16px;
+    --t-lead: 22px;
+    --t-label: 13px;
+    --t-yname: 28px;
+    --t-year: 41px;
+    --t-line: 17px;
+  }
+}
+
+@media (min-width:1200px) {
+  #root {
+    --t-kick: 13.76px;
+    --t-lead: 18.92px;
+    --t-label: 16px;
+    --t-yname: 37.7px;
+    --t-year: 64px;
+    --t-line: 18.92px;
+  }
+}
+
+#root main section p:has(+ h2) {
+  font-size: var(--t-kick) !important;
+}
+
+#root main section h2 + p {
+  font-size: var(--t-lead) !important;
+}

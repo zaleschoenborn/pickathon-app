@@ -1,2 +1,23 @@
 /* Bigger tap areas for small text links (time machine, inline links, "go" links). */
-#root#root .pk-tm-bk,#root#root .pk-tm button.pk-tm-yr,#root#root .pk-ilink,#root#root .pk-tn-go,#root#root .pk-lnk,#root#root .pk-nh-a{position:relative}#root#root .pk-tm-bk::after,#root#root .pk-tm button.pk-tm-yr::after,#root#root .pk-ilink::after,#root#root .pk-tn-go::after,#root#root .pk-lnk::after,#root#root .pk-nh-a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:max(100%,44px);transform:translateY(-50%)}
+
+#root#root .pk-tm-bk,
+#root#root .pk-tm button.pk-tm-yr,
+#root#root .pk-ilink,
+#root#root .pk-lnk,
+#root#root .pk-nh-a {
+  position: relative;
+}
+
+#root#root .pk-tm-bk::after,
+#root#root .pk-tm button.pk-tm-yr::after,
+#root#root .pk-ilink::after,
+#root#root .pk-lnk::after,
+#root#root .pk-nh-a::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 50%;
+  height: max(100%,44px);
+  transform: translateY(-50%);
+}

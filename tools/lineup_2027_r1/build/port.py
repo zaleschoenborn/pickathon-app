@@ -61,7 +61,9 @@ for i, (st, sid) in enumerate(heads):
     raw = seg
     seg = re.sub(r'<header class="hd">.*?</header>', '', seg, count=1, flags=re.S)       # the live shell has the header (and the year picker)
     if sid == 's1':
-        fn = 's1.html'
+        continue   # Dec 13: old 2027 page archived; the Lineup route reads s27
+    elif sid == 's27':
+        fn = 's27.html'   # Dec 11: the 2027 Lineup prototype (season format, stand-in data)
     elif sid == 'arc':
         fn = 'arc.html'   # the Archive (Zale Nov 29)
     elif re.match(r'y\d{4}$', sid):

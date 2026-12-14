@@ -7,79 +7,193 @@
    Nothing on the site uses a ds- class yet, so loading this file changes no page. */
 
 /* ---------- Button: ACTIONS are round pills, sentence case (Zale, Dec 6) ---------- */
-.ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-s2); min-height: var(--ds-btn-h); padding: 0 var(--ds-s5); border: var(--ds-border) solid var(--ds-cream-edge); border-radius: var(--ds-r-pill); background: rgba(21, 17, 15, .26); color: var(--ds-text); font: 700 var(--ds-fs-btn)/1.1 var(--ds-font); letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer; transition: background-color var(--ds-ease), border-color var(--ds-ease); }
-.ds-btn:hover { background: var(--ds-hover); }
-.ds-btn--primary { border-color: var(--ds-gold); background: var(--ds-gold-tint); color: var(--ds-gold-bright); }
-.ds-btn--ticket { border-color: var(--ds-gold-bright); background: var(--ds-gold-bright); color: var(--ds-text-on-gold); }   /* "Get tickets" only */
-.ds-btn--compact { min-height: var(--ds-btn-h-compact); padding: 0 var(--ds-s4); font-size: var(--ds-fs-label); }
-.ds-btn--text { min-height: var(--ds-target); padding: 0 var(--ds-s2); border-color: transparent; background: transparent; }
-.ds-btn__arrow { width: 18px; height: 18px; flex: none; }   /* the one main action in a section only */
+
+/* "Get tickets" only */
+
+/* the one main action in a section only */
 
 /* ---------- Chip: CHOICES are square ---------- */
-.ds-chip { display: inline-flex; align-items: center; gap: var(--ds-s2); min-height: var(--ds-target); padding: 0 var(--ds-s4); border: var(--ds-border) solid var(--ds-edge); border-radius: var(--ds-r-chip); background: transparent; color: var(--ds-text); font: 700 var(--ds-fs-label)/1.1 var(--ds-font); cursor: default; }
-.ds-chip[aria-pressed="true"], .ds-chip--picked { border-color: var(--ds-gold); background: var(--ds-gold); color: var(--ds-text-on-gold); }
-.ds-chip__count { opacity: .8; font-weight: 600; }
 
 /* ---------- Icon button (in the page) and header control ---------- */
-.ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--ds-target); height: var(--ds-target); padding: 0; border: var(--ds-border) solid var(--ds-edge); border-radius: var(--ds-r-chip); background: transparent; color: var(--ds-text); cursor: pointer; }
-.ds-hdr-ctl { display: inline-flex; align-items: center; gap: var(--ds-s2); min-width: var(--ds-target); min-height: var(--ds-target); padding: 0 var(--ds-s2); border: 0; border-radius: var(--ds-r-chip); background: transparent; color: var(--ds-text); font: 800 var(--ds-fs-label)/1 var(--ds-font); letter-spacing: var(--ds-track-label); text-transform: uppercase; cursor: pointer; }
-.ds-hdr-ctl:hover, .ds-hdr-ctl[aria-expanded="true"] { background: var(--ds-hover); }
-.ds-hdr-ctl[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ds-gold); }   /* where you are: gold underline */
+
+/* where you are: gold underline */
 
 /* ---------- Header (site) and header during payment ---------- */
-.ds-hdr { display: flex; align-items: center; gap: var(--ds-s3); min-height: 64px; padding: 0 var(--ds-gutter); background: var(--ds-bg); border-bottom: 1px solid var(--ds-line); }
-.ds-hdr__dates { color: var(--ds-text-2); font: 600 var(--ds-fs-label)/1.2 var(--ds-font); }
-.ds-hdr__fill { flex: 1 1 auto; }
-.ds-hdr__step { color: var(--ds-text-2); font: 700 var(--ds-fs-label)/1.2 var(--ds-font); }   /* payment header: "Step 3 of 4 · Who's coming" */
+
+/* payment header: "Step 3 of 4 · Who's coming" */
 
 /* ---------- Card: words ON the photo (spec 13) ---------- */
-.ds-card { position: relative; display: block; overflow: hidden; border-radius: var(--ds-r-box); background: var(--ds-bg-deep); color: var(--ds-text); text-decoration: none; }
-.ds-card__img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ds-card__body { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--ds-s7) var(--ds-s4) var(--ds-s4); background: linear-gradient(transparent, var(--ds-bg-media) 55%); }
-.ds-card__label { margin: 0 0 var(--ds-s1); color: var(--ds-text-2); font: 800 var(--ds-fs-label)/1.2 var(--ds-font); letter-spacing: var(--ds-track-label); text-transform: uppercase; }
-.ds-card__title { margin: 0; font: 800 var(--ds-fs-h3)/var(--ds-lh-tight) var(--ds-font); }
-.ds-card__year { margin: var(--ds-s1) 0 0; color: var(--ds-gold); font: 800 var(--ds-fs-sub)/1 var(--ds-font); }
-.ds-card__line { margin: var(--ds-s1) 0 0; color: var(--ds-text-2); font: 400 var(--ds-fs-body)/var(--ds-lh-body) var(--ds-font); }
 
 /* ---------- Photo frame ---------- */
-.ds-frame { display: block; width: 100%; overflow: hidden; border-radius: var(--ds-r-box); background: var(--ds-bg-deep); }
-.ds-frame--4x5 { aspect-ratio: 4 / 5; }
-.ds-frame--16x9 { aspect-ratio: 16 / 9; }
-.ds-frame--1x1 { aspect-ratio: 1 / 1; }
-.ds-frame__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Sheet (bottom sheet on phone, panel on desktop) ---------- */
-.ds-sheet { max-height: 85vh; overflow: auto; overscroll-behavior: contain; padding: var(--ds-s3) var(--ds-gutter) var(--ds-s5); border-radius: var(--ds-r-sheet) var(--ds-r-sheet) 0 0; background: var(--ds-bg-raised); color: var(--ds-text); }
-.ds-sheet__grab { display: block; width: 40px; height: 4px; margin: 0 auto var(--ds-s3); border-radius: 2px; background: var(--ds-edge); }
-.ds-sheet__title { margin: 0 0 var(--ds-s3); font: 800 var(--ds-fs-h3)/1.15 var(--ds-font); }
 
 /* ---------- List row (add-ons, schedule rows, settings) ---------- */
-.ds-row { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-s3); min-height: 56px; padding: var(--ds-s2) var(--ds-s4); border: var(--ds-border) solid var(--ds-edge); border-radius: var(--ds-r-box); background: transparent; color: var(--ds-text); font: 700 var(--ds-fs-body)/1.3 var(--ds-font); }
-.ds-row[aria-pressed="true"], .ds-row--picked { border-color: var(--ds-gold); background: var(--ds-gold); color: var(--ds-text-on-gold); }
-.ds-row__sub { display: block; color: var(--ds-text-2); font-weight: 400; font-size: var(--ds-fs-label); }
-.ds-row__price { flex: none; font-weight: 800; }
 
 /* ---------- Message box (plain and error) ---------- */
-.ds-msg { display: flex; gap: var(--ds-s3); padding: 14px var(--ds-s4); border: 1.5px solid var(--ds-edge); border-radius: var(--ds-r-box); background: var(--ds-bg-raised); color: var(--ds-text); }
-.ds-msg--error { border-color: var(--ds-error); }
-.ds-msg__icon { width: 22px; height: 22px; flex: none; color: var(--ds-text); }
-.ds-msg--error .ds-msg__icon { color: var(--ds-error); }
-.ds-msg__title { display: block; font: 700 16px/1.3 var(--ds-font); }
-.ds-msg__line { margin: 2px 0 0; color: var(--ds-text-2); font: 400 var(--ds-fs-body)/var(--ds-lh-body) var(--ds-font); }
 
 /* ---------- Footer ---------- */
-.ds-footer { padding: var(--ds-s7) var(--ds-gutter); background: var(--ds-bg-deep); color: var(--ds-text-2); font: 400 var(--ds-fs-body)/var(--ds-lh-body) var(--ds-font); }
-.ds-footer__link { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-text); text-decoration: none; }
-.ds-footer__small { font-size: var(--ds-fs-label); color: var(--ds-text-3); }
 
 /* ---------- STATES (control_states_dec6_draft1.md); each ends in a .ds- class ---------- */
-.ds-btn:focus-visible, .ds-chip:focus-visible, .ds-icon-btn:focus-visible, .ds-hdr-ctl:focus-visible, .ds-row:focus-visible, .ds-card:focus-visible, .ds-footer__link:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; }
-.ds-on-photo:focus-visible { outline: 2px solid var(--ds-text); outline-offset: 2px; box-shadow: 0 0 0 4px var(--ds-bg-media); }   /* controls sitting on a photo */
-.ds-btn[aria-disabled="true"], .ds-chip[aria-disabled="true"], .ds-row[aria-disabled="true"], .ds-icon-btn[aria-disabled="true"] { border-color: rgba(106, 97, 99, .55); background: transparent; color: rgba(242, 237, 227, .55); cursor: default; }
-.ds-why { display: block; margin-top: var(--ds-s1); color: var(--ds-text-2); font: 400 var(--ds-fs-label)/1.3 var(--ds-font); }   /* "Pick a day first." */
-.ds-is-soldout { border-color: var(--ds-edge); background: transparent; color: var(--ds-text); cursor: default; }
-.ds-scarce { flex: none; color: var(--ds-text); font: 800 var(--ds-fs-label)/1 var(--ds-font); letter-spacing: var(--ds-track-label); text-transform: uppercase; }   /* "Sold out", "Only a few left" */
-.ds-ph { display: block; border-radius: var(--ds-r-chip); background: var(--ds-hover); }   /* loading placeholder: give it the loaded height; never animated */
-.ds-err { display: flex; align-items: center; gap: var(--ds-s2); margin-top: var(--ds-s2); color: var(--ds-text); font: 400 var(--ds-fs-label)/1.3 var(--ds-font); }
-.ds-err__icon { width: 18px; height: 18px; flex: none; color: var(--ds-error); }
-.ds-field--error { border-color: var(--ds-error); }
+
+/* controls sitting on a photo */
+
+/* "Pick a day first." */
+
+/* "Sold out", "Only a few left" */
+
+/* loading placeholder: give it the loaded height; never animated */
+
+/* ---------- Buttons moved off inline styles (Dec 11, build 5712). Values from tokens only; no !important. ---------- */
+.ds-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 48px; margin-top: 12px; padding: 0 16px;
+  border: 0; border-radius: 6px;
+  background: var(--ds-gold); color: var(--ds-text-on-gold);
+  font: inherit; font-size: 14px; font-weight: 800; letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.ds-link {
+  padding: 0; border: 0; background: transparent; color: var(--ds-gold);
+  font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Bottom tab bar of the installed app: 5 tabs, icon over label, gold bar on the current one. Label is 14px (text floor). */
+.ds-navtab {
+  min-width: 0; min-height: 60px; margin-top: -4px; padding: 6px 2px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 0; border-radius: 0; background: transparent; color: var(--ds-text-3);
+  font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+
+.ds-navtab[aria-current="page"] {
+  color: var(--ds-text);
+  background: linear-gradient(var(--ds-gold), var(--ds-gold)) top center / 26px 3px no-repeat;
+}
+
+.ds-navtab svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Back arrow in the app header: a generous 52px target with a 28px arrow (Zale, Dec 11). */
+.ds-back {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; margin-left: -6px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ds-text);
+  cursor: pointer;
+}
+
+/* ---------- Pieces for pages to build on (Dec 11, build 5714). Tokens only, no !important, every selector ends in a .ds- class.
+   Nothing on the site uses these yet; a page adopts one by adding the class and deleting its own copy of the look. ---------- */
+
+/* Chip: a CHOICE (filter, tag). Softly rounded (8px), never a pill. Press area 44px high. */
+.ds-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-s2);
+  min-height: var(--ds-target); padding: 0 var(--ds-s4);
+  border: 1px solid var(--ds-edge); border-radius: var(--ds-r-chip);
+  background: transparent; color: var(--ds-text);
+  font: inherit; font-size: var(--ds-fs-label); font-weight: 700; letter-spacing: var(--ds-track-label);
+  white-space: nowrap; cursor: pointer;
+  transition: background var(--ds-ease), border-color var(--ds-ease);
+}
+.ds-chip:hover { background: var(--ds-hover); }
+.ds-chip[aria-pressed="true"] { background: var(--ds-gold); border-color: var(--ds-gold); color: var(--ds-text-on-gold); }
+.ds-chip:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+
+/* Card: a raised box, 16px corners. Photos inside use .ds-media. */
+.ds-card {
+  display: block; padding: var(--ds-s4);
+  border: 1px solid var(--ds-line); border-radius: var(--ds-r-box);
+  background: var(--ds-bg-raised); color: var(--ds-text);
+}
+.ds-media { display: block; overflow: hidden; border-radius: var(--ds-r-media); background: var(--ds-bg-deep); }
+.ds-media > img, .ds-media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ds-card > .ds-media:first-child { margin: calc(var(--ds-s4) * -1) calc(var(--ds-s4) * -1) var(--ds-s4); border-radius: calc(var(--ds-r-box) - 1px) calc(var(--ds-r-box) - 1px) 0 0; }
+/* Words on a photo: one look. A short fade (clear to #15110F at 92%) lifts from the photo's foot; text sits at the bottom, 20px in.
+   Use inside .ds-media. Put the photo's subject (faces) in the top 60%; the fade covers the lower 70% and is strongest under the words. Nothing under 14px. */
+.ds-media-cap { position: relative; }
+.ds-media-cap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(21,17,15,0) 0%, rgba(21,17,15,0) 28%, rgba(21,17,15,.72) 62%, rgba(21,17,15,.92) 100%);
+}
+.ds-media-cap-body {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  display: flex; flex-direction: column; gap: var(--ds-s2);
+  padding: var(--ds-s6) var(--ds-s4) var(--ds-s4); color: var(--ds-text);
+}
+.ds-media-cap-label { font-size: var(--ds-fs-label); font-weight: 700; letter-spacing: var(--ds-track-label); text-transform: uppercase; color: var(--ds-text); }
+.ds-media-cap-title { margin: 0; font-size: var(--ds-fs-card); line-height: var(--ds-lh-tight); font-weight: 800; }
+.ds-card-title { margin: 0 0 var(--ds-s2); font-size: var(--ds-fs-card); line-height: var(--ds-lh-tight); font-weight: 800; }
+.ds-card-text { margin: 0; color: var(--ds-text-2); font-size: var(--ds-fs-body); line-height: var(--ds-lh-body); }
+
+/* DRAWER (sheet): ONE look sitewide (Zale Dec 13). Every pull-up, bottom sheet, filter, picker, guide and ticket step uses this and nothing else.
+   Surface: bg-raised charcoal, one step lighter than the page. 1px line, no bottom edge, 24px top corners, soft shadow, handle on top. NO color band;
+   year brand lives only on year cards inside. Phone: full-width bottom sheet, up to 90% of the screen, scrolls inside, clears the home bar.
+   Tablet and desktop (768+): a centered panel 560px wide, 24px corners all round, same surface. Dimmer behind a modal drawer is .ds-sheet-dim.
+   Parts: .ds-sheet-grab (handle, first child on phone; hidden at 768+ unless the drawer is a pull-up), .ds-sheet-head (title row), .ds-sheet-title, .ds-sheet-x (44px close). */
+.ds-sheet-dim {
+  position: fixed; inset: 0; z-index: var(--ds-z-sheet);
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(18,14,16,.62);
+}
+.ds-sheet {
+  box-sizing: border-box; position: relative; width: 100%;
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  padding: 0 var(--ds-gutter) calc(var(--ds-s5) + env(safe-area-inset-bottom, 0px));
+  background: var(--ds-bg-raised); color: var(--ds-text);
+  border: 1px solid var(--ds-line); border-bottom: 0;
+  border-radius: var(--ds-r-drawer) var(--ds-r-drawer) 0 0;
+  box-shadow: 0 -14px 36px rgba(0,0,0,.65);
+}
+.ds-sheet::-webkit-scrollbar { display: none; }
+/* Handle: the bar is 56x5; the strip around it is the grab area (44px tall when it is a button). */
+.ds-sheet-grab {
+  display: block; position: relative; width: 100%; height: 28px; margin: 0; padding: 0; border: 0; background: none;
+}
+.ds-sheet-grab::before {
+  content: ""; position: absolute; left: 50%; top: 12px; width: 56px; height: 5px; margin-left: -28px;
+  border-radius: 3px; background: var(--ds-line-strong);
+}
+button.ds-sheet-grab { height: 44px; cursor: pointer; }
+button.ds-sheet-grab::before { top: 18px; }
+.ds-sheet-grab:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: -4px; border-radius: 12px; }
+/* Title row: title left, close right, one line each, never wraps under the X. */
+.ds-sheet-head { display: flex; align-items: center; gap: var(--ds-s3); min-height: 44px; margin: 0 0 var(--ds-s3); }
+.ds-sheet-title { flex: 1 1 auto; margin: 0; min-width: 0; font-size: var(--ds-fs-h3); line-height: var(--ds-lh-tight); font-weight: 800; color: var(--ds-text); }
+.ds-sheet-x {
+  flex: 0 0 auto; width: var(--ds-target, 44px); height: var(--ds-target, 44px); margin-right: -10px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ds-text-2); cursor: pointer;
+}
+.ds-sheet-x:hover { background: var(--ds-hover); color: var(--ds-text); }
+.ds-sheet-x:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 0; }
+/* Motion: slides up 280ms; none for reduced motion. Add .ds-sheet-in once mounted. */
+.ds-sheet { transform: translateY(0); transition: transform 280ms cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .ds-sheet { transition: none; } }
+@media (min-width: 768px) {
+  .ds-sheet-dim { align-items: center; }
+  .ds-sheet { width: min(560px, 92vw); max-height: 86vh; padding-top: var(--ds-s5); border: 1px solid var(--ds-line); border-radius: var(--ds-r-drawer); box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+  .ds-sheet:not(.ds-sheet-pull) > .ds-sheet-grab { display: none; }
+}
+/* Old name from design_studio-197: the same drawer; kept so nothing breaks. */
+.ds-sheet.ds-sheet-float { }
+
+/* Row: a line in a list (add-ons, settings, schedule). Whole row is the tap target. */
+.ds-row {
+  display: flex; align-items: center; gap: var(--ds-s3);
+  width: 100%; min-height: var(--ds-target); padding: var(--ds-s3) 0;
+  border: 0; border-bottom: 1px solid var(--ds-line); background: transparent;
+  color: var(--ds-text); font: inherit; font-size: var(--ds-fs-body); text-align: left; cursor: pointer;
+}
+.ds-row:hover { background: var(--ds-hover); }
+
+/* Message: plain, and error (icon and border only carry the error color). */
+.ds-msg {
+  padding: var(--ds-s3) var(--ds-s4);
+  border: 1px solid var(--ds-line); border-radius: var(--ds-r-box);
+  background: var(--ds-bg-raised); color: var(--ds-text-2); font-size: var(--ds-fs-label); line-height: var(--ds-lh-body);
+}
+.ds-msg-error { border-color: var(--ds-error); }
