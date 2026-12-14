@@ -179,10 +179,10 @@ function hHero() {
   var h = HERO; if (!h) return '';
   var pv = h.pv && !NOPV && !(h.pvd && !HOVER0);   /* pvd: this hero's clip plays only with a hover pointer (desktop); phones show the picture */
   return '<section class="sx-hero' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + h.pv + '"' : '') + '><button type="button" class="sx-hero-b sx-media" data-hero aria-label="Play ' + esc(h.n + (h.s ? ', ' + h.s : '') + ', ' + yl(h.y)) + '">' + (!h.st && h.pt ? heroPic(h) : h.st ? '<picture class="sx-still" style="--pw:' + h.st.wp + ';--pb:' + h.st.bp + ';--pt:' + h.st.tp + '"><source media="(max-width: 699px)" srcset="' + iurl(h.st.t) + '"><img fetchpriority="high" alt="" src="' + iurl(h.st.w) + '"></picture>' : pv ? pic(PVD + h.pv + '.jpg', '50% 50%', false) : pic(h.im, h.po, false)) + '<span class="sx-shade"></span>' + RING + '</button>' + (pv ? sndBtn('hero', 0, h.n) : '')
-    + '<div class="sx-hero-t"><p class="sx-kick sx-hk">' + serIcon(h.p) + '<span>' + esc(h.p) + '</span></p>' + '<h2 class="sx-d sx-hero-n">' + esc(h.n) + '</h2>'
+    + '<div class="sx-hero-t" data-hero style="cursor:pointer"><p class="sx-kick sx-hk">' + serIcon(h.p) + '<span>' + esc(h.p) + '</span></p>' + '<h2 class="sx-d sx-hero-n">' + esc(h.n) + '</h2>'
     + (h.s ? '<p class="sx-hero-s"><b>' + esc(h.s) + '</b></p>' : '')
     + (h.l ? '<p class="sx-hero-l">' + esc(h.l) + '</p>' : '')
-    + '<div class="sx-hero-btns"><button type="button" class="sx-btn sx-btn-pri" data-hero>' + PLAYI + '<span>Play</span></button>' + (shIx(h.p) >= 0 ? '<button type="button" class="sx-btn" data-show="' + shIx(h.p) + '"><span>More ' + esc(h.p) + '</span></button>' : '') + '</div></div></section>';
+    + '</div></section>';   /* Dec 13 22:30 (Zale): no Play or More buttons; the ring on the photo (or a tap anywhere on the opening) plays it in its series */
 }
 function hChannels() {
   return '<section class="sx-sec sx-wait"><h2 class="sx-d sx-h1">Wait, they all played here?</h2><p class="sx-lede">' + esc(D.w.join(', ')) + '. All of them played the farm first.</p>'

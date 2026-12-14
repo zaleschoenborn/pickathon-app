@@ -177,7 +177,7 @@
         s:
           'https://player.vimeo.com/video/' +
           vm[1] +
-          '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0' +
+          '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0&unmute_button=0' +
           (h ? '&h=' + h : '') +
           (st ? '#t=' + st + 's' : ''),
       };
@@ -2270,6 +2270,15 @@
       P + ' .pk-vo-cb.lu .tg .tb.on span{display:inline}',
       P + ' .pk-vo-cb.lu .pr{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,239,230,.1)}',
       P + ' .pk-vo-cb.lu .pr i{display:block;height:2px;background:#F2CF62}',
+      P + ' .pk-vo-cb.lu.sr img{width:26px;height:26px;object-fit:contain;flex:none;border-radius:0}',
+      P + ' .pk-vo-cb.lu.sr img.av{border-radius:50%;object-fit:cover}',
+      P + ' .pk-vo-cb.lu.sr .q{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      P + ' .pk-vo-cb.lu.sr .q i:not(#pkz#pkz){display:inline;position:static;width:auto;height:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}',
+      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6}',
+      P + ' .pk-vo-cb.lu.sr .q i.yr:not(#pkz#pkz){color:#F2CF62}',
+      P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
+      P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
+      P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -2402,6 +2411,7 @@
         setTimeout(function () { window.__lu27Pick(pk); }, 280);
         return;
       }
+      if (shm && shm.artist) return;
       phSheet(true);
     };
     col.insertBefore(PH.cb, box.nextSibling);
@@ -2635,18 +2645,28 @@
       cb.appendChild(pr);
       cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');
     } else {
-    var t = phEl('span', 't'),
-      cue = o.classList.contains('pk-vo-cue');
-    /* cued (nothing playing yet): the series name is on the photo above, so the bar reads the season */
-    t.appendChild(phEl('b', '', cue ? 'Season ' + y : shm.show || ''));
-    t.appendChild(phEl('span', '', cue ? n + (n === 1 ? ' episode' : ' episodes') : art ? 'At Pickathon' + (n > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + n : '') : 'Episode ' + (i + 1) + ' of ' + n));
-    cb.appendChild(t);
-    var yb = phEl('span', 'yr');
-    yb.appendChild(document.createTextNode(y));
-    yb.insertAdjacentHTML('beforeend', PHV);
-    cb.appendChild(yb);
-    cb.appendChild(phStripe(y));
-    cb.setAttribute('aria-label', (shm.show || '') + ', ' + y + ', ' + t.lastChild.textContent + '. Show all ' + (art ? 'years' : 'seasons'));
+      /* Dec 13 22:30-22:35 (Zale): every player gets the lineup's one quiet line under the video. A series reads SERIES · YEAR, and the
+         year opens the season list; an artist reads NAME AT PICKATHON with nothing to pick (each tile carries its year). The thin gold line
+         is your place in the season or the artist's run. */
+      cb.classList.add('lu', 'sr');
+      var p1 = phEl('span', 'q');
+      if (art) {
+        p1.appendChild(phEl('i', 'nm', (shm.show || M.a || '') + ' at Pickathon'));
+      } else {
+        p1.appendChild(phEl('i', 'nm', shm.show || ''));
+        if (y) {
+          p1.appendChild(document.createTextNode(' \u00b7 '));
+          var ys = phEl('i', 'yr', y);
+          if ((shm.seasons || 0) > 1) ys.classList.add('pk');
+          p1.appendChild(ys);
+        }
+      }
+      cb.appendChild(p1);
+      var pr1 = phEl('span', 'pr'), pi1 = phEl('i');
+      pi1.style.width = (n ? ((i + 1) / n) * 100 : 0).toFixed(1) + '%';
+      pr1.appendChild(pi1);
+      cb.appendChild(pr1);
+      cb.setAttribute('aria-label', art ? (shm.show || '') + ' at Pickathon, ' + (i + 1) + ' of ' + n : (shm.show || '') + ', ' + y + ', ' + (i + 1) + ' of ' + n + '. Show all seasons');
     }
     if (PH.ss.classList.contains('open')) phSeasons();
     var uw = upEl && upEl.parentNode;
@@ -2681,7 +2701,7 @@
       if (q.po && !(PH.shfImg && PH.shfImg[k])) im.style.objectPosition = q.po;
       PH.shf.appendChild(im);
       var st = phEl('span', 't');
-      var lu = shm.key === 'lu27';
+      var lu = true;   /* Dec 13 22:35 (Zale): every player's shelf is the now-playing bar */
       PH.shf.classList.toggle('lu', lu);
       if (lu) {
         /* Dec 13 20:42-20:46 (Zale): on the lineup the shelf is the now-playing bar: who's on, who's next, previous / pause / next;
