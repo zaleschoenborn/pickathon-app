@@ -285,7 +285,17 @@
     } catch (x) {}
     if (d.event === 'infoDelivery' && d.info && typeof d.info.muted === 'boolean') rmu = d.info.muted;
     else if (d.method === 'getMuted' && typeof d.value === 'boolean') rmu = d.value;
-    if (rmu === true && !muted && Date.now() > mg) {
+    var had0 = false;
+    try { had0 = sessionStorage.getItem('pkSnd') === '1'; } catch (x) {}
+    if (rmu === true && !muted && Date.now() > mg && had0 && fr && fr.contentWindow && !fr._retry) {
+      fr._retry = 1;   /* sound was on this visit: ask the window to unmute itself once before showing the button (Dec 14) */
+      try {
+        fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+        fr.contentWindow.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+      } catch (x) {}
+      rmu = null;
+      mg = Date.now() + 900;
+    } else if (rmu === true && !muted && Date.now() > mg) {
       muted = true;
       sessMuted = true;
       soundOn = false;
@@ -489,6 +499,7 @@
       if (fr && fr !== eg) park(fr);
       eg.classList.remove('pk-vo-park');
       fr = eg;
+      fr._retry = 0;
       box.classList.remove('pk-sp');
       clearTimeout(stT);
       started = false;
@@ -646,6 +657,24 @@
         setTimeout(function () {
           if (!o || fr !== cur || muted) return;
           if (rmu === true) {
+            /* Dec 14 07:50 (Zale: Tap for sound comes back on every new list): when the visitor already turned sound on this visit,
+               first ask the window to unmute itself; the button comes back only if it is still muted a moment later */
+            var had = false;
+            try { had = sessionStorage.getItem('pkSnd') === '1'; } catch (x) {}
+            if (had && !cur._retry) {
+              cur._retry = 1;
+              try {
+                var w = cur.contentWindow;
+                w.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+                w.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+                w.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+                w.postMessage(JSON.stringify({ method: 'setVolume', value: 1 }), '*');
+              } catch (x) {}
+              rmu = null;
+              mg = Date.now() + 900;
+              chkSnd(cur);
+              return;
+            }
             muted = true;
             sessMuted = true;
             soundOn = false;
