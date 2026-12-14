@@ -3521,6 +3521,26 @@
     try { phSync(meta(Q[i])); } catch (e) {}
     return true;
   };
+  /* Dec 14 13:20 (Zale, place view correction C): tapping any act brings its liner notes up. __pkLinerOpen pulls up the notes of what is on
+     screen; __pkLiner paints an act's notes (the same page and style as here) into another host, for an act with nothing to play, while
+     whatever plays keeps playing in the dock */
+  window.__pkLinerOpen = function () {
+    try {
+      if (dkOn()) dkOpen(true);
+      else if (phOn()) phLiner(true);
+    } catch (x) {}
+  };
+  window.__pkLiner = function (name, host) {
+    var k = '';
+    try {
+      k = window.__lxKey ? window.__lxKey('act', { n: name, y: '' }) || '' : '';
+    } catch (x) {}
+    if (!k || k === 'wait' || !host) return Promise.resolve(k === 'wait' ? 'wait' : false);
+    return phLnLoad(k).then(function (html) {
+      phLnPaint(host, html);
+      return true;
+    });
+  };
   /* used by the first-screen stand-in (app/0729) for a link tapped before this file arrived */
   window.__pkVideoLink = function (a) {
     var h = a.getAttribute('href') || '';

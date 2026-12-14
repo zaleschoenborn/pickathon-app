@@ -59,6 +59,110 @@ for hid, h in d['hoods'].items():
                     'a': v.get('a') or '', 's': v.get('s') or '', 'y': y, 'th': v.get('th') or ''} for v in vids if v.get('f') != 1][:40]
     hoods[hid] = {'n': h.get('n') or hid, 't': h.get('t') or '', 'hook': h.get('hook') or '', 'ic': h.get('icw') or '', 'ph': ph[:12],
                   'builds': sorted(years.values(), key=lambda r: r['y'], reverse=True)}
+
+# ---- Dec 14 13:20 (Zale, corrections A and B): the window is a gallery of the place over the years, per lineup; tiles are experiences
+# with a photo of that experience here. STAND-IN picks from Photo Catalog's tags and scores (work/design_lineup_watch/place_gallery_dec14/
+# pick_place_gallery_v2.py, best photo per place, kind and year), until Design: Farm sends its own picks (design_lineup_watch-191).
+GB = {'Art': 'art', 'Music': 'music', 'DJs': 'djs', 'Literary': 'literary', 'Family': 'family', 'Wellness': 'wellness', 'Comedy': 'comedy',
+      'Food': 'food', 'Curation': 'curation'}
+EYE_DROP = {'PHO-0012560',   # Woods Music 2019: an indoor portrait, not the Woods (told Photo Catalog)
+            'PHO-0013148',   # Windmill Music 2022: a posed band portrait
+            'PHO-0002270'}   # Woods Art 2015: a performance, not the place
+gp = sorted(f for f in os.listdir(B + 'stream/') if re.fullmatch(r'place_gallery_picks_dec\d\d\.csv', f))
+n_gal = 0
+if gp:
+    for r in csv.DictReader(open(B + 'stream/' + gp[-1], encoding='utf-8-sig')):
+        h = hoods.get(r['place'])
+        if not h or r['status'] != 'ok' or r['pho_id'] in EYE_DROP or not os.path.exists(os.path.join(ROOT, r['file'])): continue
+        po = ''
+        try:
+            if r['crop_x'] and r['crop_y']: po = '%d%% %d%%' % (round(float(r['crop_x']) * (100 if float(r['crop_x']) <= 1 else 1)), round(float(r['crop_y']) * (100 if float(r['crop_y']) <= 1 else 1)))
+        except ValueError: po = ''
+        h.setdefault('gal', {}).setdefault(GB[r['bucket']], []).append({'i': r['file'], 'y': r['year'], 'n': r['place_name_that_year'], 'po': po})
+        n_gal += 1
+    for h in hoods.values():
+        for L in (h.get('gal') or {}).values(): L.sort(key=lambda x: x['y'], reverse=True)
+
+# ---- Dec 14 13:20 (Zale, correction C): every subject with a set on a stage gets the same liner notes as the Lineup page. Acts whose notes
+# the lineup build does not write (DJs, wellness, curation meals, readings, some family programs) get a page here, in the same markup.
+def slug(s): return re.sub(r'[^a-z0-9]', '', str(s or '').lower())
+import html as _h, unicodedata
+def fold(x): return re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', str(x)).encode('ascii', 'ignore').decode().lower())
+IX = json.load(open(os.path.join(ROOT, 'lx/index.json'), encoding='utf-8'))
+MINE = set(IX.get('pv') or [])   # pages this script wrote on an earlier run (port.py rewrites the index each full build)
+def has(n):
+    s = slug(n)
+    if s in MINE: return False
+    if s in IX['names']: return True
+    f = fold(n)
+    if f in IX['fold']: return True
+    f = f[3:] if f.startswith('the') else f
+    return f in IX['names'] or f in IX['fold']
+ST = {s['id']: s for s in d['stages']}
+DY = {x['id']: x for x in d['days']}
+def t12(t):
+    h, m = int(t[:2]), t[3:5]
+    return '%d%s %s' % (h % 12 or 12, (':' + m) if m != '00' else '', 'am' if h < 12 else 'pm')
+def fday(s):
+    dt = s['s'][:10]
+    if int(s['s'][11:13]) < 6:
+        ids = [x['id'] for x in d['days']]
+        if dt in ids and ids.index(dt) > 0: dt = ids[ids.index(dt) - 1]
+    return dt
+LUW = {'music': 'Music', 'djs': 'DJs', 'literary': 'Literary', 'wellness': 'Wellness', 'family': 'Family', 'comedy': 'Comedy', 'curation': 'Curation', 'craft': 'Craft', 'food': 'Food'}
+E_ = _h.escape
+SH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'
+_SV = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>'
+SVG = {'Spotify': _SV % '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.5c2-.5 4-.3 5.7.6"/>',
+       'Website': _SV % '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+       'Instagram': _SV % '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+       'Bandcamp': _SV % '<path d="M3 17L8.5 7H21l-5.5 10z"/>',
+       'Facebook': _SV % '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 0 1 0 0z"/>',
+       'SoundCloud': _SV % '<path d="M3 15v2M6 12v5M9 10v7M12 8v9h7a3 3 0 0 0 0-6 5 5 0 0 0-7-3"/>'}
+PVCSS = ('<style>.pv-ol{margin:14px 0 0;font:700 14px/1.35 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;color:#F2CF62}'
+         '.pv-bio{margin:10px 0 0;font:500 16px/1.5 var(--sans,inherit);color:#E8E2D5}</style>')
+by_act = {}
+for s in d['sets']:
+    by_act.setdefault(s['a'], []).append(s)
+n_ln = 0
+os.makedirs(os.path.join(ROOT, 'lx/a'), exist_ok=True)
+for ak, SS in by_act.items():
+    a = d['artists'].get(ak) or {}
+    n = a.get('n') or ''
+    if not n or has(n): continue
+    sl = slug(n)
+    if not sl: continue
+    yr = str(d.get('year'))
+    rows = ''
+    for s in sorted(SS, key=lambda x: x['s']):
+        st = ST.get(s['st']) or {}
+        hh = d['hoods'].get(st.get('h') or '') or {}
+        dy = DY.get(fday(s)) or {}
+        rows += ('<a class="ap2-pr" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s %s</span>%s'
+                 '<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>') % (
+            E_(dy.get('n', '')), s['s'][11:16], E_(st.get('n', '')), E_(dy.get('n', '')), t12(s['s'][11:16]),
+            ('<img class="ap2-pe" src="%s" alt="">' % E_(hh['icw'])) if hh.get('icw') else '', E_(hh.get('n') or st.get('n', '')),
+            E_((dy.get('f') or '').split(',')[0]))
+    bf = a.get('bf') or ([a['b']] if a.get('b') else [])
+    bio = ''.join('<p class="pv-bio">%s</p>' % E_(t) for t in bf[:3] if t and not re.match(r'^\S+\.(com|info|org)|Instagram|Facebook', t))
+    ol = ('<p class="pv-ol">%s</p>' % E_(a['ol'])) if a.get('ol') else ''
+    lk = ''
+    for u in (a.get('x') or [])[:4]:
+        w = 'Instagram' if 'instagram' in u else 'Facebook' if 'facebook' in u else 'Bandcamp' if 'bandcamp' in u else 'Spotify' if 'spotify' in u else 'SoundCloud' if 'soundcloud' in u else 'Website'
+        lk += '<a class="ap2-sc" href="%s" target="_blank" rel="noopener" title="%s" aria-label="%s on %s">%s<span>%s</span></a>' % (E_(u), w, E_(n), w, SVG.get(w, SVG['Website']), w)
+    page = ('<main id="a-%s" class="screen" style="--paper:#FFFEF2;--ink:#253143;--ink2:#B25E0A;--acc:#BACD32;--mat:#CD6C0C">'
+            '<section class="ap2"><div class="ap2-top"><div class="ap2-soc"><button class="ap2-sc ap2-shr" type="button" data-ashare="%s" data-an="%s" title="Share" aria-label="Share %s">%s<span>Share</span></button>%s</div>'
+            '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div></div>'
+            '<p class="ap2-kick">%s</p>%s%s</section></main>' + PVCSS) % (sl, sl, E_(n), E_(n), SH, lk, yr, rows, LUW.get(SS[0]['l'], ''), ol, bio)
+    open(os.path.join(ROOT, 'lx/a/' + sl + '.html'), 'w', encoding='utf-8').write(page)
+    IX['names'][sl] = n
+    IX['fold'].setdefault(fold(n), sl)
+    MINE.add(sl)
+    n_ln += 1
+IX['pv'] = sorted(MINE)
+json.dump(IX, open(os.path.join(ROOT, 'lx/index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('liner notes written for %d subjects the lineup build has no page for; %d gallery photos' % (n_ln, n_gal))
+
 out = {'promo': promo, 'hoods': hoods}
 json.dump(out, open(os.path.join(ROOT, 'lx/place27.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('place27.json: %d promos, %d places, Woods builds %s' % (len(promo), len(hoods), [b['y'] for b in hoods.get('woods', {}).get('builds', [])]))
