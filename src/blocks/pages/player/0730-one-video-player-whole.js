@@ -576,6 +576,23 @@
     sessMuted = false;
     soundOn = true;
     if (fr && fr._k) sndK[fr._k] = true;
+    /* Dec 13 20:20 (Zale: tapping for sound on every new playlist is friction): one tap turns sound on for the whole visit. The same tap
+       also unmutes every other video engine the page holds (YouTube and Vimeo each have their own), so moving from a Watch season to the
+       lineup promos, or back, keeps the sound. An engine first made after the tap still starts with sound where the browser allows it;
+       if it refuses, the button comes back once for that engine. */
+    Object.keys(engs).forEach(function (k) {
+      var e2 = engs[k];
+      if (!e2 || e2 === fr || !e2.isConnected) return;
+      try {
+        var w2 = e2.contentWindow;
+        w2.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+        w2.postMessage(JSON.stringify({ method: 'setVolume', value: 1 }), '*');
+        w2.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+        w2.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+        sndK[k] = true;
+      } catch (x) {}
+    });
+    try { sessionStorage.setItem('pkSnd', '1'); } catch (x) {}
     rmu = null;
     mg = Date.now() + 1800;
     if (sndEl) sndEl.hidden = true;
