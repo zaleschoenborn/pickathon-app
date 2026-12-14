@@ -728,7 +728,9 @@ function pkPick(box, opt) {
       iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on');
         // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
         if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
-          if (cp) { cp.querySelector('small').textContent = ph[c].dataset.g || ''; cp.querySelector('b').textContent = (ph[c].dataset.n || '').toUpperCase(); }
+          if (cp) { var pc = ph[c]; cp.classList.add('sw');   // the name lands with its photo (the photo fades over 1.6 s)
+            setTimeout(function () { cp.querySelector('small').textContent = pc.dataset.g || ''; cp.querySelector('b').textContent = (pc.dataset.n || '').toUpperCase();
+              var ln = cp.querySelector('.o27ln'); if (ln) ln.textContent = pc.dataset.c || ''; cp.classList.remove('sw'); }, 700); }
           if (rg) rg.setAttribute('data-start', ph[c].dataset.n || '');
           [].forEach.call(ds, function (d, i) { d.classList.toggle('on', i === c); });
           var hl2 = op.querySelector('.o27hl.ph-only'); if (hl2) hl2.classList.toggle('r', ph[c].dataset.side === 'r'); }

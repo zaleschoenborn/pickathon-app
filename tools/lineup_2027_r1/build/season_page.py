@@ -158,6 +158,15 @@ try:
             _ph = 'ext/bio26/%s.jpg' % _r['art_id'] if os.path.exists(ROOT + 'ext/bio26/%s.jpg' % _r['art_id']) else ''
             _PROMO[_canon(_r['subject'])] = (_ph, ('https://www.youtube.com/watch?v=' + _r['youtube_id']) if _r['youtube_id'].strip() else '')
 except Exception as _e: print('promo27', _e)
+# Dec 13 (Zale 16:55): the opening says something compelling about whoever is on the photo: Copy Review's catchline (copy_review-57),
+# newest catchlines_<year>_decDD_draftN.csv in stream/, exact name match only; lint must be ok.
+_CATCH = {}
+try:
+    _cf = sorted((f for f in os.listdir(ROOT + 'stream/') if _re.fullmatch(r'catchlines_\d{4}_dec\d\d_draft\d+\.csv', f)), key=lambda f: [int(x) for x in _re.findall(r'\d+', f)])
+    if _cf:
+        for _r in csv.DictReader(open(ROOT + 'stream/' + _cf[-1], encoding='utf-8-sig')):
+            if (_r.get('lint') or 'ok').strip() in ('', 'ok') and _r['catchline'].strip(): _CATCH[_canon(_r['act'])] = _r['catchline'].strip()
+except Exception as _e: print('catchlines', _e)
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
@@ -204,20 +213,24 @@ def lineup27_page(y):
     # Desktop: photo card on the left above the sentence bar and grid; a sticky right column holds the 2027 wordmark, dates, the headliner
     # stack and Play the lineup. No other hero text.
     rot = [x for x in order if x['lu'] == 'music' and x['p'] and x['u']][:6]
-    hl = ''.join('<li style="--zt:%d">%s</li>' % (zt(i), E(_ORIG.get(n, n).upper())) for i, n in enumerate(top))
+    def _hli(i, n, z): return '<li style="--zt:%d"><button type="button" data-clip="1" data-start="%s">%s</button></li>' % (z, E(n), E(_ORIG.get(n, n).upper()))
+    hl = ''.join(_hli(i, n, zt(i)) for i, n in enumerate(top))
+    # desktop column: the names run all the way down (Zale 16:55), sizes stepping down; every name opens the player at that act
+    top2 = [a['n'] for a in bill[:26]]
+    hl2 = ''.join(_hli(i, n, [30, 26, 23, 21, 19, 18, 17, 16][i] if i < 8 else (15 if i < 16 else 14)) for i, n in enumerate(top2))
+    more2 = max(0, nm - len(top2))
     more = max(0, nm - len(top))
-    wm = img('i/y27-wmy.webp', 900, fmt='PNG')   # Dec 13: Travis's year wordmark (2027 over ON), gold; the bat stays in the header lockup
+    lk = img('logo27-bat.png', 700, fmt='PNG')   # Dec 13 16:55 (Zale): the bat comes back: the site's 2027 bat lockup
+    wm = lk   # Dec 13: Travis's year wordmark (2027 over ON), gold; the bat stays in the header lockup
     h += ('<div class="o27w"><section class="ss-op ss-27 o27" data-y="%s"><div class="o27v">%s'
           '<ul class="o27hl ph-only" aria-label="Headliners">%s<li class="o27m">AND %d MORE</li></ul>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
-          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b></div><div class="o27dots" aria-hidden="true">%s</div></div></section>') % (
-          y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s" data-g="%s" data-f="%s">' % (' on' if i == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), E(x['g']), fpos(x['p'], FOC).replace('%', '')) for i, x in enumerate(rot)),
+          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b><p class="o27ln">%s</p></div><div class="o27dots" aria-hidden="true">%s</div></div></section>') % (
+          y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s" data-g="%s" data-f="%s" data-c="%s">' % (' on' if i == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), E(x['g']), fpos(x['p'], FOC).replace('%', ''), E(_CATCH.get(_canon(x['n']), ''))) for i, x in enumerate(rot)),
           hl, max(0, nm - min(8, len(top))), E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING,
-          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), ''.join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(len(rot))))
+          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), E(_CATCH.get(_canon(rot[0]['n']), '') if rot else ''), ''.join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(len(rot))))
     RCOL = ('<aside class="o27r dk-only"><img class="o27rwm" src="%s" alt="Pickathon 2027"><p class="o27d">AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</p>'
-            '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul><button type="button" class="o27pl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027">'
-            '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Play the lineup</button></aside></div>') % (
-            wm, hl, more, E(playable[0]['u'] if playable else ''), E(q))
+            '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul></aside></div>') % (lk, hl2, more2)
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
