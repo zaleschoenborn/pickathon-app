@@ -1566,6 +1566,43 @@
       return;
     }
     upLab.hidden = upEl.hidden = Q.length < 1;
+    /* Dec 14 (design_farm-159): ctx.episodes_view 'list' draws the episodes as a list with words (a guide has few episodes): the stage
+       photo, "LUCKY BARN · 2015" (q.k), act and song, and the episode's short place line (q.pl.line) */
+    if (shm && shm.episodes_view === 'list') {
+      upEl.classList.add('pk-vo-el');
+      upEl.classList.remove('pk-vo-eps');   /* the episode grid rules would make two columns */
+      Q.forEach(function (q, idx) {
+        var m = meta(q),
+          b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pk-vo-elr' + (idx === i ? ' on' : '');
+        if (idx === i) b.setAttribute('aria-current', 'true');
+        b.setAttribute('aria-label', (m.k || q.k || '') + ': ' + (m.a || '') + (m.song ? ', ' + m.song : ''));
+        var ph = phEl('span', 'p');
+        if (m.th || q.th) ph.style.backgroundImage = 'url("' + (m.th || q.th) + '")';
+        if (idx === i) ph.appendChild(phEl('u', '', 'Playing'));
+        b.appendChild(ph);
+        var tx = phEl('span', 'tx');
+        if (m.k || q.k) tx.appendChild(phEl('i', '', m.k || q.k));
+        tx.appendChild(phEl('b', '', m.a || String(q.c || '')));
+        if (m.song) tx.appendChild(phEl('s', '', m.song));
+        if (q.pl && q.pl.line) tx.appendChild(phEl('small', '', q.pl.line));
+        b.appendChild(tx);
+        b.onclick = function (e) {
+          if (upEl._drag) return e.preventDefault();
+          if (idx === i) return;
+          sessMuted = false;
+          i = idx;
+          play();
+        };
+        upEl.appendChild(b);
+      });
+      return;
+    }
+    if (upEl.classList.contains('pk-vo-el')) {
+      upEl.classList.remove('pk-vo-el');
+      if (shm) upEl.classList.add('pk-vo-eps');
+    }
     Q.forEach(function (q, idx) {
       var m = meta(q),
         b = document.createElement('button');
@@ -2411,6 +2448,21 @@
       '.pk-vo-shf .t span,.pk-vo-lnh .t span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       '.pk-vo-shf .t b:not(#pkz#pkz),.pk-vo-lnh .t b:not(#pkz#pkz){display:block;margin-top:4px;font:400 22px/1 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;color:#F2EDE3}',
       '.pk-vo-lnh{display:flex;align-items:center;gap:14px;padding:0 16px 10px}',
+      /* Dec 14 (design_farm-159): a guide's place block and its episodes as a list with words */
+      '.pk-vo-plb{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:14px 16px;background:#2B2628 center/cover;border-bottom:1px solid #3F383A}',
+      '.pk-vo-plb img{width:40px;height:40px;flex:none;object-fit:contain}',
+      '.pk-vo-plb .t b{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-plb .t em{display:block;margin-top:5px;font:500 15px/1.4 system-ui,sans-serif;font-style:normal;color:#E8E2D5}',
+      '.pk-vo-up.pk-vo-el{display:block!important;overflow:visible!important}.pk-vo-up.pk-vo-el>button.pk-vo-elr{width:100%!important;flex:none}',
+      '.pk-vo-up .pk-vo-elr{display:flex;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid #3F383A;background:transparent;color:#F4EFE6;text-align:left;cursor:pointer;font:inherit}',
+      '.pk-vo-up .pk-vo-elr.on{background:#352F31;box-shadow:-16px 0 0 #352F31,16px 0 0 #352F31}',
+      '.pk-vo-elr .p{flex:none;width:104px;height:78px;border-radius:10px;background:#1E1A1B center/cover;position:relative;overflow:hidden}',
+      '.pk-vo-elr.on .p{box-shadow:inset 0 0 0 2px #F2CF62}',
+      '.pk-vo-elr .p u{position:absolute;left:6px;top:6px;text-decoration:none;font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1A1617;background:#F2CF62;padding:4px 5px;border-radius:4px}',
+      '.pk-vo-elr .tx{flex:1;min-width:0}.pk-vo-elr .tx i{display:block;font:800 14px/1.2 system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-elr .tx b{display:block;margin-top:4px;font:750 17px/1.2 system-ui,sans-serif}',
+      '.pk-vo-elr .tx s{display:block;margin-top:3px;text-decoration:none;font:500 14px/1.3 system-ui,sans-serif;color:#CFC9BC}',
+      '.pk-vo-elr .tx small{display:block;margin-top:5px;font:500 14px/1.35 system-ui,sans-serif;color:#E8E2D5}',
       '.pk-vo-lnh img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}',
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
@@ -2780,7 +2832,9 @@
     var cb = PH.cb;
     cb.textContent = '';
     /* Dec 14 (design_home-140): a channel list across years (Discoveries from Home) names no year: the year sits on each tile */
-    var y = shm.chan && !shm.y && (shm.seasons || 0) <= 1 ? '' : String(shm.y || M.y || '');
+    /* Dec 14 (design_farm-161): a guide series (one season, no year of its own, e.g. the Farm's Music guide) shows no season year; each
+       episode names its own place and year */
+    var y = (shm.chan || !shm.artist) && !shm.y && (shm.seasons || 0) <= 1 ? '' : String(shm.y || M.y || '');
     if (art) {
       if (q.th) {
         var av = phEl('img', 'av');
@@ -2850,6 +2904,29 @@
     }
     if (PH.ss.classList.contains('open')) phSeasons();
     var uw = upEl && upEl.parentNode;
+    /* Dec 14 (design_farm-159/-161, Zale chose "series + list"): a guide episode shows off a place. Its place block (q.pl: name, year,
+       line, icon, bg) sits under the video, above the episodes; the artist's liner notes stay one pull up in the shelf */
+    if (uw) {
+      var pb0 = uw.querySelector('.pk-vo-plb'),
+        pl = (Q[i] || {}).pl;
+      if (pb0 && (!pl || pb0._q !== Q[i])) pb0.remove();
+      if (pl && (!pb0 || pb0._q !== Q[i])) {
+        var pb = phEl('div', 'pk-vo-plb');
+        pb._q = Q[i];
+        if (pl.bg) pb.style.backgroundImage = 'linear-gradient(90deg,rgba(21,17,15,.92),rgba(21,17,15,.72)),url("' + pl.bg + '")';
+        if (pl.icon) {
+          var pic = phEl('img');
+          pic.alt = '';
+          pic.src = pl.icon;
+          pb.appendChild(pic);
+        }
+        var pt = phEl('span', 't');
+        pt.appendChild(phEl('b', '', [pl.name, pl.year].filter(Boolean).join(' \u00b7 ')));
+        if (pl.line) pt.appendChild(phEl('em', '', pl.line));
+        pb.appendChild(pt);
+        uw.insertBefore(pb, uw.firstChild);
+      }
+    }
     if (uw && !uw.querySelector('.pk-vo-eh') && !shm.place) {
       var eh = phEl('div', 'pk-vo-eh');
       eh.appendChild(phEl('span', '', (y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
