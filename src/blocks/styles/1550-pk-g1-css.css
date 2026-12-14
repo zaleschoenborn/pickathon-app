@@ -39,7 +39,7 @@
 
 @media (max-width:400px) {
   html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) nav button:has(> svg) > span {
-    font-size: 11px !important;
+    font-size: 14px !important;
     letter-spacing: 0 !important;
   }
 }
@@ -186,3 +186,13 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) butt
 /* H: the all-time top-5 card's button is a secondary (50px, 56 desktop) on its dark card, even on a year's paper page; it reads "Pick my all-time top 5" */
 
 /* QC re-check: in a year's "Who played when", short artist and place names (toe, EDJ, Fust, Grove) still get a 44px-wide target, text centered */
+
+/* Text floor (Zale): the header date and place read 14px. Under 420px wide the place line drops so nothing clips; under 380px the logo steps down so the whole date fits. */
+html:root:root:root #root header button[aria-label="Pickathon home"] > span.pkp-mono .pkp-mono { font-size: 14px !important; }
+@media (max-width: 419px) {
+  html:root:root:root #root header button[aria-label="Pickathon home"] > span.pkp-mono .pkp-mono + .pkp-mono { display: none !important; }
+}
+@media (max-width: 379px) {
+  html:root:root:root #root header button[aria-label="Pickathon home"] > img { width: 94px !important; height: auto !important; }
+  html:root:root:root #root header button[aria-label="Pickathon home"] > span.pkp-mono { padding-left: 6px !important; }
+}
