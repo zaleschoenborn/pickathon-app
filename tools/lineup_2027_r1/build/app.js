@@ -447,7 +447,7 @@
       if (narrow) K.push([0, 0, .2, .12]);   // the back arrow
       ['.o27hl.ph-only', '.o27cap', '.o27v .ss-ring'].forEach(function (q) {
         var el = op.querySelector(q); if (!el || !el.offsetWidth) return; var r = el.getBoundingClientRect();
-        K.push([(r.left - vr.left) / w - .06, (r.top - vr.top) / h - (q === '.o27cap' ? .12 : .06), (r.right - vr.left) / w + .06, (r.bottom - vr.top) / h + .04]);
+        K.push([(r.left - vr.left) / w - (q === '.o27v .ss-ring' ? .14 : .06), (r.top - vr.top) / h - (q === '.o27cap' ? .12 : q === '.o27v .ss-ring' ? .1 : .06), (r.right - vr.left) / w + .06, (r.bottom - vr.top) / h + .04]);
       });
       // Dec 13 17:23 (Zale: "crop the images to make it work"): when a photo has no room to slide, it is cropped in a little (at most 1.35x)
       // so the face clears Play and the words. The photo is sized and placed in pixels; the smallest crop that clears everything wins.
@@ -455,14 +455,14 @@
         var f = (im.dataset.f || '50 35').split(' ').map(Number), fx = f[0] / 100, fy = f[1] / 100, nw = im.naturalWidth, nh = im.naturalHeight;
         if (!nw || !nh) return;
         var sc = Math.max(w / nw, h / nh), best = null;
-        [1, 1.1, 1.2, 1.3, 1.35].forEach(function (z) {
+        [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6].forEach(function (z) {
           var SW = nw * sc * z, SH = nh * sc * z;
           for (var tx = .2; tx <= .82; tx += .03) for (var ty = .12; ty <= .62; ty += .03) {
             var L = Math.max(w - SW, Math.min(0, tx * w - fx * SW)), T = Math.max(h - SH, Math.min(0, ty * h - fy * SH));
             var ax = (L + fx * SW) / w, ay = (T + fy * SH) / h, pen = 0;
             K.forEach(function (k) { if (ax > k[0] && ax < k[2] && ay > k[1] && ay < k[3]) pen += 10; });
             if (ax < .1 || ax > .92 || ay < .07) pen += 3;
-            var sco = pen + Math.abs(ax - TX) * .8 + Math.abs(ay - TY) * .6 + (z - 1) * 1.2;
+            var sco = pen + Math.abs(ax - TX) * .8 + Math.abs(ay - TY) * 1.2 + (z - 1) * .5;
             if (!best || sco < best[0]) best = [sco, SW, SH, L, T];
           }
         });

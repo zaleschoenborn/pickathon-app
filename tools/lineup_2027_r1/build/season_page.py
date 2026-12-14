@@ -213,7 +213,10 @@ def lineup27_page(y):
     # style and name; Play on the photo starts the lineup at that act. Phone: the headliner stack, wordmark and caption sit on the photo.
     # Desktop: photo card on the left above the sentence bar and grid; a sticky right column holds the 2027 wordmark, dates, the headliner
     # stack and Play the lineup. No other hero text.
-    rot = [x for x in order if x['lu'] == 'music' and x['p'] and x['u']][:6]
+    # Dec 13 17:31 (Zale): the rotating photos are the top of the poster: the highest-billed acts (bill order) that have a promo video and
+    # photo, so the opening shows the promos people are coming for
+    _byn = {x['n']: x for x in order if x['lu'] == 'music'}
+    rot = [_byn[a['n']] for a in bill if a['n'] in _byn and _byn[a['n']]['p'] and _byn[a['n']]['u']][:6]
     def _hli(i, n, z): return '<li style="--zt:%d"><button type="button" data-clip="1" data-start="%s">%s</button></li>' % (z, E(n), E(_ORIG.get(n, n).upper()))
     hl = ''.join(_hli(i, n, zt(i)) for i, n in enumerate(top))
     # desktop column: the names run all the way down (Zale 16:55), sizes stepping down; every name opens the player at that act
