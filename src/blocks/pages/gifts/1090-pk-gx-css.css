@@ -104,7 +104,7 @@ html.gx-open body {
 }
 
 .gx-k {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -120,7 +120,7 @@ html.gx-open body {
 }
 
 .gx-fs legend {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -147,7 +147,7 @@ html.gx-open body {
 .gx-row small,
 .gx-chk small {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: #B9B1A3;
   margin-top: 2px;
 }
@@ -196,7 +196,7 @@ html.gx-open body {
 
 .gx-f>span {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: #CFC8BA;
   margin: 0 0 4px;
@@ -334,7 +334,7 @@ html.gx-open body {
   color: #2B2628;
   font-family: "Bricolage Grotesque",system-ui,sans-serif;
   font-weight: 800;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: .08em;
   text-transform: uppercase;
   text-decoration: none;
@@ -399,7 +399,7 @@ html.gx-open body {
   top: 12px;
   z-index: 2;
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -452,7 +452,7 @@ html.gx-open body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -469,7 +469,7 @@ html.gx-open body {
 }
 
 .gx-to {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -585,7 +585,7 @@ html.gx-open body {
 
 .gx-pass small {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: #4A4346;
   margin-top: 2px;
 }
@@ -600,7 +600,7 @@ html.gx-open body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: .06em;
   text-transform: uppercase;
