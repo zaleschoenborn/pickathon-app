@@ -28,8 +28,14 @@
     var st = document.createElement('style');
     st.id = 'pk-fullpg-early';
     st.textContent =
-      'html.pk-fullpg body #root .pkp>header,html.pk-fullpg body footer,html.pk-fullpg body .pl-foot,html.pk-fullpg body #pk-appban,html.pk-fullpg body nav[aria-label="App"]{display:none!important}';
+      'html.pk-fullpg body #root .pkp>header,html.pk-fullpg body footer,html.pk-fullpg body .pl-foot,html.pk-fullpg body #pk-appban,html.pk-fullpg body nav[aria-label="App"]{display:none!important}' +
+      'html.tk7-step-tuck #root header{margin-top:calc(-1*var(--pk-hdrh,79px))}';
     (document.head || H).appendChild(st);
+  } catch (e) {}
+  /* Dec 15 (design_home-164): a cold load straight onto a ticket step on a phone starts with the header already tucked,
+     so it doesn't draw and then leave (~0.22 shift). Only on load: 1080's stepTuck owns the class after that. */
+  try {
+    if (window.innerWidth < 768 && /^#\/tickets\/./.test(location.hash)) H.classList.add('tk7-step-tuck');
   } catch (e) {}
   decide();
   addEventListener('hashchange', decide, true);

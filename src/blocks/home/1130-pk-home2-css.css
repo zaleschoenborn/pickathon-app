@@ -3077,9 +3077,9 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord > span { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 8px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-pri { height: 48px !important; min-height: 48px !important; border-radius: 8px !important; background: #D6B54A !important; border-color: #D6B54A !important; color: #15110F !important; white-space: nowrap !important; }
 /* 6. Nothing lands under the header: scroll padding on the phone scroller and the page, panels clear the header when jumped to. */
-#pk-scroll-phone { scroll-padding-top: var(--pk-hdrh, 80px); }
+/* (no scroll-padding on the phone scroller: it added to the step-entry shift, site_build-142) */
 html { scroll-padding-top: var(--pk-hdrh, 89px); }
-html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt { scroll-margin-top: var(--pk-hdrh, 80px); }
+@media (min-width:1200px) { html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt { scroll-margin-top: var(--pk-hdrh, 80px); } }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .r { display: flex !important; align-items: center !important; gap: 12px !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord { flex: none !important; width: auto !important; max-width: none !important; min-width: 0 !important; }
 html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord small, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord b { white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; max-width: none !important; }

@@ -949,7 +949,7 @@
           ? 'Patron Pass picked. <u>Undo</u>'
           : '<b>Patron Pass · ' +
             money(unit('patron')) +
-            '</b><span>Backstage all weekend, meals in the artist village and early entry Wednesday. Any age.</span>') +
+            '</b><span>Backstage all weekend<i class="t7-alt-more">, meals in the artist village and early entry Wednesday. Any age.</i></span>') /* Dec 15: short phones show only the first clause (CSS hides .t7-alt-more), never a cut-off sentence */ +
         '</button>';
     var soldA =
       p && p.sold
@@ -3311,7 +3311,18 @@
     var psc = document.getElementById('pk-scroll-phone');
     if (psc) psc.style.overscrollBehaviorY = want ? 'none' : '';
     if (want !== H.classList.contains('tk7-step-tuck')) {
+      /* Dec 15 (site_build-130/-142): entering a step tucks the header at once, with no slide, so the page doesn't shift; only a pull
+         (phone browser) animates it */
+      var hdT = !stepTuck._pull && document.querySelector('#root header');
+      if (hdT) hdT.style.transition = 'none';
       H.classList.toggle('tk7-step-tuck', want);
+      if (hdT) {
+        void hdT.offsetHeight;
+        requestAnimationFrame(function () {
+          hdT.style.transition = '';
+        });
+      }
+      stepTuck._pull = 0;
       setTimeout(stepFit, 280); /* the header slides; measure again when it has */
     }
     if (R && !R.__tuckT) {
@@ -3329,10 +3340,12 @@
         if (!document.documentElement.classList.contains('pk-brw')) return;
         var dy = list[0].clientY - tuckY;
           if (dy > 40 && document.documentElement.classList.contains('tk7-step-tuck')) {
+            stepTuck._pull = 1;
             U.hdrShow = true;
             tuckY = null;
             stepTuck(R);
           } else if (dy < -40 && U.hdrShow) {
+            stepTuck._pull = 1;
             U.hdrShow = false;
             tuckY = null;
             stepTuck(R);
