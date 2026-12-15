@@ -3474,6 +3474,10 @@
   }
   function draw() {
     navSoon();
+    /* Zale Dec 14 (jerky pages): size the photo before the first paint; the photo drew at 160px and grew to 360px a frame later, pushing the day tiles down */
+    try {
+      stepFit();
+    } catch (e) {}
     setTimeout(stepFit, 0);
     setTimeout(stepFit, 350);
     if (!root || !root.classList.contains('t7-hm')) document.documentElement.classList.remove('pk-hdr-tuck');

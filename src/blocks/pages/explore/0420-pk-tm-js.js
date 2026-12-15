@@ -256,6 +256,23 @@
       document.body.appendChild(fpBtn);
     }
   }
+  /* Zale Dec 14 (jerky pages): decide full page from the address the moment it changes, before the new page draws,
+     so the header never draws and then leaves (a 79px jump). The timer below still corrects anything this misses. */
+  function routeOf(h) {
+    h = String(h || '').replace(/^#\/?/, '');
+    if (/^\d{4}\/artist\//.test(h)) return 'act';
+    if (/^\d{4}(\/|$|\?)/.test(h)) return 'past';
+    return h.split(/[\/?]/)[0] || 'home';
+  }
+  function earlyFull() {
+    try {
+      var r = routeOf(location.hash),
+        tabFull = ['lineup', 'archive', 'watch'].indexOf(r) >= 0;
+      fullPage(window.innerWidth < 900 && (['past', 'act'].indexOf(r) >= 0 || tabFull), tabFull && !isApp());
+    } catch (e) {}
+  }
+  addEventListener('hashchange', earlyFull, true);
+  earlyFull();
   setInterval(function () {
     var T = window.__pkTM || {},
       y = T.y || (T.r === 'lineup' ? '2027' : ''),
@@ -274,9 +291,9 @@
       fullPage(
         window.innerWidth < 900 && /* Dec 13 (Zale): desktop keeps its header and footer; phones and tablets (browser and app) go full screen */
           (['past', 'act'].indexOf(T.r) >= 0 || tabFull) &&
-          (!cs || cs.r === T.r) &&
-          !document.querySelector('.pk-vo:not(.pk-vo-idle)'),
-        tabFull && !isApp() /* Lineup and Watch in a phone browser: no back arrow, the browser has its own */
+          (!cs || cs.r === T.r),
+        (tabFull && !isApp()) /* Lineup and Watch in a phone browser: no back arrow, the browser has its own */ ||
+          !!document.querySelector('.pk-vo:not(.pk-vo-idle)') /* Zale Dec 14 (jerky): a playing video keeps the page full screen (no header coming back behind it); only the arrow steps aside */
       );
     } catch (e) {}
     try {
