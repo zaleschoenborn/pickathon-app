@@ -1923,6 +1923,9 @@ main[id^="a-"]{overflow-x:clip}
 .pkpl-sgd{flex:none;width:var(--sw);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#D9B53A;border-right:1px solid rgba(255,255,255,.14)}
 .pkpl-sgr{position:relative;flex:1;min-width:0;height:30px;overflow:hidden}
 .pkpl-sgri{position:absolute;left:0;top:0;height:100%;will-change:transform}
+/* Dec 15 03:16: the weekend in one timeline; each night is a thin divider carrying the next day's name */
+.pkpl-sgn{position:absolute;top:0;bottom:0;background:rgba(242,237,227,.05);border-left:1px solid rgba(242,207,98,.55);border-right:1px solid rgba(242,237,227,.12);pointer-events:none}
+.pkpl-sgri span.pkpl-sgnr{top:0;height:100%;padding:0;display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(242,207,98,.7);background:rgba(242,207,98,.12);font:800 12px/1 var(--text,'Bricolage Grotesque');letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}
 .pkpl-sgri span{position:absolute;top:7px;height:23px;padding-left:6px;border-left:1px solid rgba(255,255,255,.22);font:700 12px/1 var(--text,'Bricolage Grotesque');color:#cfc7b3;white-space:nowrap}
 .lu27sch{margin:0 calc(-1*clamp(16px,3vw,40px))}
 .lu27sch[hidden]{display:none}
