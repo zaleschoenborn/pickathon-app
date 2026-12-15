@@ -102,6 +102,7 @@
     '#pk-sheet label.gx-r{display:flex;align-items:center;gap:12px;margin:0;min-height:56px;padding:8px 14px;border:2px solid var(--ds-line-strong);border-radius:var(--ds-r-box,6px);font-weight:400;cursor:pointer;box-sizing:border-box}#pk-sheet .gx-r input{flex:none;width:22px;height:22px;min-height:22px;margin:0;padding:0;accent-color:var(--ds-bg)}' +
     '#pk-sheet .gx-r span{display:flex;flex-direction:column;gap:3px;min-width:0}#pk-sheet .gx-r b{font-size:20px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}#pk-sheet .gx-r small{font-size:14px;color:var(--ds-text-2)}' +
     '#pk-sheet label.gx-r:has(input:checked){background:var(--ds-gold);border-color:var(--ds-gold);color:var(--ds-text-on-gold)}#pk-sheet .gx-r:has(input:checked) small{color:var(--ds-text-on-gold)}#pk-sheet label.gx-r.no{border-style:dashed;cursor:default}#pk-sheet .gx-r.no b,#pk-sheet .gx-r.no small{color:var(--ds-text-3)}' +
+    '#pk-acct .wk{margin:28px 0 8px;max-width:660px}#pk-acct .wk-l{margin:4px 0 14px;color:var(--ds-text-2)}#pk-acct .wk-b{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--ds-line)}#pk-acct .wk-i{flex:none;width:96px;height:96px;object-fit:cover;border-radius:var(--ds-r-media);background:var(--ds-bg-deep)}#pk-acct .wk-t{min-width:0}#pk-acct .wk-t h3{margin:0 0 6px;font-size:var(--ds-fs-card);line-height:1.15;font-weight:800}#pk-acct .wk-t ul{margin:0;padding:0;list-style:none}#pk-acct .wk-t li{margin:0 0 6px;color:var(--ds-text-2);line-height:1.45}@media(min-width:1200px){#pk-acct .wk-i{width:120px;height:120px}}' +
     '#pk-acct .tx-end{display:block}#pk-acct .tx-end .tx-gt{padding:0}#pk-acct .tx-gin .pk-mk{font-size:14px!important}@media(min-width:601px){#pk-acct .tx-gin .pk-mk{font-size:15px!important}}@media(min-width:1200px){#pk-acct .tx-gin .pk-mk{font-size:16px!important}}';
   document.head.appendChild(css);
   (function () {
@@ -553,6 +554,46 @@
   }
   var STEPS = ['sent', 'opened', 'accepted'],
     STW = { sent: 'Sent', opened: 'Opened', accepted: 'Accepted' };
+  /* Your weekend (Zale Dec 12, design_home-113): the five beats Tickets builds for the order (window.pkWeekend, Copy Review's words), saved with the
+     order and shown here, one photo per beat and a link to the page that goes deeper. Photos are Plan your trip's chapter photos (design_trip_info). */
+  function wkHtml(o) {
+    var B = (o && o.weekend) || [];
+    if (!B.length) return '';
+    var sch = window.__pkMode && window.__pkMode.season === 'sched',
+      PH = {
+        Pack: ['i/pk-coyote-15.jpg', 'Kids watching a band from the wooden fort at Coyote', 'plan', 'Plan your trip'],
+        'Getting there': ['i/pk-welcomelot-13.jpg', 'Campers arriving with packs at the front gate', 'plan', 'Plan your trip'],
+        'Settling in': ['i/pk-lushcamp-05.jpg', 'Tents among ferns and tall trees in Lush Camp', 'hoods', 'Farm guide'],
+        'The weekend': ['i/pk-market-05.jpg', 'Food stalls and people in the sun at the Market', sch ? 'schedule' : 'lineup', sch ? 'Schedule' : 'Lineup'],
+        'Going home': ['i/pk-welcomelot-10.jpg', 'People boarding the yellow shuttle bus at the Welcome Lot', 'plan', 'Plan your trip'],
+      };
+    return (
+      '<section class="wk" aria-label="Your weekend"><div class="pw-h"><h2 class="pw-t">Your weekend</h2></div><p class="wk-l">Made for your order.</p>' +
+      B.map(function (b) {
+        var p = PH[b.beat] || PH['The weekend'];
+        return (
+          '<article class="wk-b"><img class="wk-i" src="' +
+          p[0] +
+          '" alt="' +
+          esc(p[1]) +
+          '" loading="lazy" width="96" height="96"><div class="wk-t"><h3>' +
+          esc(b.beat) +
+          '</h3><ul>' +
+          (b.lines || [])
+            .map(function (x) {
+              return '<li>' + esc(x) + '</li>';
+            })
+            .join('') +
+          '</ul><button type="button" class="ac-link" data-ac="wk" data-go="' +
+          p[2] +
+          '">' +
+          p[3] +
+          ' →</button></div></article>'
+        );
+      }).join('') +
+      '</section>'
+    );
+  }
   function tixHead(n) {
     return (
       '<div class="pw-h"><h2 class="pw-t">Your tickets</h2>' +
@@ -803,6 +844,7 @@
         h += '<div class="tx-a"><a class="ac-sm" href="#" data-ac="manage">Pay early or change card ↗</a></div>';
       h += '</section>';
     }
+    h += wkHtml(o);
     h +=
       '<p class="ac-q"><span>' +
       (dr ? 'You started another order: <b>' + esc(dr) + '</b>' : 'Need another pass, camping or parking?') +
@@ -1864,6 +1906,8 @@
       }
     } else if (k === 'buy') {
       if (a) a.go('tickets');
+    } else if (k === 'wk') {
+      if (a) a.go(b.dataset.go);
     } else if (k === 'manage') {
       /* sample mode: opens the fan's FMS order page in a new tab once the account service is live */
     } else if (k === 'years') openSheet('years', { sel: myYears() });
@@ -1944,6 +1988,15 @@
         ['Car Camping', 'On your order', 'ready', 1, 'add'],
       ],
       plan: null,
+      weekend: [
+        { beat: 'Pack', lines: ['Pack everything before you park. Once you’re in, you stay until Monday.'] },
+        { beat: 'Getting there', lines: ['Vehicle campers park at their camp site.'] },
+        { beat: 'Settling in', lines: ['South Camp is steps from the gate. Willow has room to spread out, with a power add-on.'] },
+        {
+          beat: 'The weekend',
+          lines: ['Food and drink are on the farm all weekend. The Farm guide and the schedule show you where.', 'Coyote is the kids’ neighborhood. Kids 12 and under get in free.'],
+        },
+      ],
     },
     fam: {
       tickets: [
@@ -2019,6 +2072,7 @@
               num: 'PKT-1001',
               date: 'Nov 19',
               plan: s.plan,
+              weekend: k === 'test' && window.pkWeekend ? window.pkWeekend() : s.weekend || null,
               tickets: s.tickets.map(function (t, i) {
                 return {
                   id: 't' + i,
