@@ -4,6 +4,21 @@
    To add a local: pass it in the RVX call in 0710 and read it here. */
 (window.__pkRV = window.__pkRV || {})['mine'] = function (C) {
   'use strict';
+  /* user_testing-11 (Dec 15): sets starred on the Lineup and Schedule grid live in the shared set store (pk-sstars-2027, __pkStar kind 'set'),
+     not in the old app stars; read both so My Pickathon sees every starred set. */
+  var pkSS = function (o) {
+    var m = {};
+    Object.keys(o || {}).forEach(function (k) {
+      m[k] = o[k];
+    });
+    try {
+      var S = JSON.parse(localStorage.getItem('pk-sstars-2027') || 'null') || {};
+      Object.keys(S).forEach(function (k) {
+        m[k] = m[k] || true;
+      });
+    } catch (e) {}
+    return m;
+  };
   var SEA = C.SEA,
     byArtist = C.byArtist,
     chip = C.chip,
@@ -11,7 +26,9 @@
     dayS = C.dayS,
     hoodIdOf = C.hoodIdOf,
     ms = C.ms,
-    nStars = C.nStars,
+    nStars = Object.keys(pkSS(C.stars)).filter(function (k) {
+      return k.indexOf('a:') !== 0;
+    }).length,
     nav = C.nav,
     nowIso = C.nowIso,
     nowMs = C.nowMs,
@@ -22,7 +39,7 @@
     setsOf = C.setsOf,
     st = C.st,
     stage = C.stage,
-    stars = C.stars,
+    stars = pkSS(C.stars),
     t12 = C.t12,
     walkMin = C.walkMin,
     whenOf = C.whenOf;
