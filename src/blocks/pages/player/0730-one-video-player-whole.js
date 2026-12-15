@@ -2524,6 +2524,23 @@
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
+      /* Dec 14 23:42 (Zale approved design_studio-231): the Lineup bar under the video is two lines on a 16px left edge. Line 1 the sentence
+         (44px, a long style ends in an ellipsis, never wraps). Line 2 LINEUP | SCHEDULE as one full-width two-position switch (two equal
+         halves, 1.5px outline, the side you're on filled cream). Lineup view only: a 28px strip "Act N of M" whose gold line fills as
+         you scroll the list (it tracks scroll, not the playing act). No title, no bat: the video says where you are. */
+      P + ' .pk-vo-cb.lu.l2:not(#pkz#pkz){flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0 16px 8px}',
+      P + ' .pk-vo-cb.lu.l2 .q:not(#pkz#pkz){flex:none;display:block;height:44px;line-height:44px!important;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      P + ' .pk-vo-cb.lu.l2 .q i:not(#pkz#pkz){padding-bottom:2px}',
+      P + ' .pk-vo-cb.lu.l2 .tg:not(#pkz#pkz){display:flex;width:100%;margin-top:6px;height:44px;padding:3px;gap:0;box-sizing:border-box;border:1.5px solid rgba(242,237,227,.32);border-radius:999px;background:rgba(242,237,227,.03)}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb:not(#pkz#pkz){flex:1 1 0;justify-content:center;gap:8px;height:100%;padding:0 10px;border-radius:999px;color:rgba(242,237,227,.72);font:400 15px/1 ' + D + ';letter-spacing:.06em}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb.on:not(#pkz#pkz){background:#F2EDE3;color:#1D1A1B}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb.on svg{stroke:#1D1A1B}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb:after{content:none!important}',
+      P + ' .pk-vo-cb.lu.l2 .cs{display:flex;flex-direction:column;justify-content:center;gap:6px;height:28px;margin-top:6px;font:600 14px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
+      P + ' .pk-vo-cb.lu.l2 .cs b{color:#F2CF62;font-weight:700}',
+      P + ' .pk-vo-cb.lu.l2 .cs u{display:block;height:3px;border-radius:2px;background:rgba(242,237,227,.12);text-decoration:none;overflow:hidden}',
+      P + ' .pk-vo-cb.lu.l2 .cs u i{display:block;height:100%;width:0;background:#F2CF62;transition:width .15s linear}',
+      P + ' .pk-vo-cb.lu.l2 .pr{display:none}',
       P + ' .pk-vo-all{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 32px);margin:4px 16px 14px;padding:12px 44px 12px 16px;border-radius:16px;border:1px solid #5A5254;background:rgba(242,207,98,.06);color:#F4EFE6;text-align:left;cursor:pointer;position:relative}',
       P + ' .pk-vo-hd:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
       P + ' .pk-vo-all b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F4EFE6}',
@@ -2918,6 +2935,47 @@
         tg.appendChild(b);
       });
       cb.appendChild(tg);
+      /* Dec 14 23:42 (design_studio-231): two lines, and on the Lineup view an "Act N of M" strip that follows the list as you scroll */
+      cb.classList.add('l2');
+      if ((PH.v || 'lu') === 'lu') {
+        var cs = phEl('span', 'cs'),
+          ct = phEl('span', 'ct'),
+          cu = document.createElement('u'),
+          ci = document.createElement('i');
+        ct.innerHTML = 'Act <b>1</b> of ' + Q.length;
+        cu.appendChild(ci);
+        cs.appendChild(ct);
+        cs.appendChild(cu);
+        cb.appendChild(cs);
+        var sc2 = cb.closest('.pk-vo');
+        if (sc2) {
+          var csUpd = function () {
+            var bar = sc2.querySelector('.pk-vo-cb.lu.l2'),
+              lst = sc2.querySelector('.pk-vo-up'),
+              tb = bar && bar.querySelector('.cs');
+            if (!bar || !lst || !tb) return;
+            var ts = lst.children,
+              top = bar.getBoundingClientRect().bottom + 4,
+              bot = sc2.getBoundingClientRect().bottom,
+              first = -1,
+              seen = 0;
+            for (var j = 0; j < ts.length; j++) {
+              var r = ts[j].getBoundingClientRect();
+              if (first < 0 && r.bottom > top) first = j;
+              if (r.top < bot) seen = j + 1;
+            }
+            var M2 = ts.length || 1;
+            tb.querySelector('.ct').innerHTML = 'Act <b>' + Math.max(1, first + 1) + '</b> of ' + M2;
+            tb.querySelector('i').style.width = Math.min(100, Math.round((seen / M2) * 100)) + '%';
+          };
+          if (!sc2._pkCs) {
+            sc2._pkCs = csUpd;
+            sc2.addEventListener('scroll', function () { if (sc2._pkRaf) return; sc2._pkRaf = requestAnimationFrame(function () { sc2._pkRaf = 0; sc2._pkCs(); }); }, { passive: true });
+          }
+          sc2._pkCs = csUpd;
+          setTimeout(csUpd, 60);
+        }
+      }
       cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');
     } else {
       /* Dec 13 22:30-22:35 (Zale): every player gets the lineup's one quiet line under the video. A series reads SERIES · YEAR, and the
