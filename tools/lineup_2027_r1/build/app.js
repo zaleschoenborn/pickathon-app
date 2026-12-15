@@ -522,7 +522,7 @@
       if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); if (v.length) { ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + (L ? '2027' : y); }).join(';;')); ring.setAttribute('data-clip', v[0].dataset.u); } }
       prog();
     }
-    if (sel) sel.addEventListener('change', apply);
+    if (sel) sel.addEventListener('change', function () { apply(); if (V === 'sch') drawSch(); });
     // Dec 12 (Zale's OK 19:28; spec lineup_2027_after_reveal_dec11 item 6): the Schedule view is the Farm's music grid (design_farm -96,
     // gsRows/gsHTML in tools/places_r1/places.js), ported across lineups: day tabs, places down the left (96px), 132px an hour, 118px rows,
     // empty rows dimmed, after midnight counts as the same night, set cards with photo, name and star (star = the set id, shared with the Farm).
@@ -534,6 +534,9 @@
     function D27() { var a = window.__pkApp, st = (a && a.state) || window.__pkSt || {}; return st.data || null; }
     function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function mn(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return 0; var h = +m[1]; return (h < 6 ? h + 24 : h) * 60 + +m[2]; }
+    // Dec 15 (Zale, filter bar draft 4): the day strip shows the date. While 2026 stands in for 2027, the 2027 dates show (Aug 5-8, Thu-Sun)
+    function dnD(d) { try { var t = new Date(d + 'T12:00:00'), si = (window.__pkMode || {}).standin; if (si) { var k = [4, 5, 6, 0].indexOf(t.getDay()); if (k >= 0) return { n: 5 + k, m: 'Aug' }; }
+      return { n: t.getDate(), m: t.toLocaleDateString('en-US', { month: 'short' }) }; } catch (x) { return { n: '', m: '' }; } }
     function dnL(d, n) { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: n ? 'short' : 'long' }); } catch (x) { return d; } }
     function t12(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return ''; var h = +m[1]; return (h % 12 || 12) + (m[2] === '00' ? '' : ':' + m[2]) + (h < 12 ? ' AM' : ' PM'); }
     function hoodOf(D, z) { var h = ''; (D.stages || []).forEach(function (x) { if (x.id === z.st) h = x.h; }); h = h || SPOT[z.st] || ''; return h && D.hoods && D.hoods[h] ? h : ''; }
@@ -548,13 +551,16 @@
       // the switches: only lineups with something on the grid that day, counts are that day's sets
       chips.forEach(function (c) { var n = R.filter(function (q) { return q.z.d === SD && q.z.l === c.dataset.sl; }).length; c.hidden = !n; var i = c.querySelector('i'); if (i) i.textContent = n; if (!n) c.classList.remove('on'); c.setAttribute('aria-pressed', c.classList.contains('on') ? 'true' : 'false'); });
       var on = swOn(); if (!on.length) { var f = chips.filter(function (c) { return !c.hidden; })[0]; if (f) { f.classList.add('on'); f.setAttribute('aria-pressed', 'true'); on = swOn(); } }
-      var R2 = R.filter(function (q) { return on.indexOf(q.z.l) >= 0; }), dr = R2.filter(function (q) { return q.z.d === SD; });
+      // Dec 15 (Zale: "you lost the style picker on the schedule"): the style chip filters the schedule's music sets too
+      var stv = sel && sel.value, GA = {};
+      if (stv) cards.forEach(function (x) { GA[x.dataset.an] = (x.dataset.g || '').split('|'); });
+      var R2 = R.filter(function (q) { if (on.indexOf(q.z.l) < 0) return false; if (!stv || q.z.l !== 'music') return true; var A0 = (D.artists || {})[q.z.a]; return !!A0 && (GA[A0.n] || []).indexOf(stv) >= 0; }), dr = R2.filter(function (q) { return q.z.d === SD; });
       var hh = Object.keys(D.hoods).filter(function (k) { return R2.some(function (q) { return q.h === k; }); });   // the Farm's place order; a place stays (dimmed) on days it has nothing
       var PH = 132, SW = 96, g0 = Math.floor(Math.min.apply(null, dr.map(function (q) { return mn(q.z.s); }).concat([24 * 60])) / 60), g1 = Math.ceil(Math.max.apply(null, dr.map(function (q) { return mn(q.z.e || q.z.s) || mn(q.z.s) + 60; }).concat([g0 * 60 + 60])) / 60);
       var GW = (g1 - g0) * PH, px = function (t) { return Math.round((mn(t) - g0 * 60) / 60 * PH); }, hl12 = function (h) { h = h % 24; return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }, hrs = []; for (var hx = g0; hx < g1; hx++) hrs.push(hx);
       var multi = on.length > 1;
-      sgb.innerHTML = '<div class="pkpl-gsbd" role="tablist" aria-label="Day">' + days.map(function (d) { return '<button type="button" role="tab" class="pkpl-gsbj' + (d === SD ? ' on' : '') + '" data-gd="' + d + '" aria-selected="' + (d === SD) + '">' + esc(dnL(d, 1)) + '</button>'; }).join('') + '</div>' +
-        '<div class="pkpl-sgrw" style="--sw:' + SW + 'px"><b class="pkpl-sgd">' + esc(dnL(SD)) + '</b><div class="pkpl-sgr" aria-hidden="true"><div class="pkpl-sgri" style="width:' + GW + 'px">' + hrs.map(function (h) { return '<span style="left:' + ((h - g0) * PH) + 'px">' + hl12(h) + '</span>'; }).join('') + '</div></div></div>';
+      sgb.innerHTML = '<div class="pkpl-gsbd" role="tablist" aria-label="Day">' + days.map(function (d) { return '<button type="button" role="tab" class="pkpl-gsbj' + (d === SD ? ' on' : '') + '" data-gd="' + d + '" aria-selected="' + (d === SD) + '" aria-label="' + esc(dnL(d) + ' ' + dnD(d).m + ' ' + dnD(d).n) + '"><small>' + esc(dnL(d, 1)) + '</small><b>' + esc(String(dnD(d).n)) + '</b></button>'; }).join('') + '</div>' +
+        '<div class="pkpl-sgrw" style="--sw:' + SW + 'px"><b class="pkpl-sgd">' + esc(dnD(SD).m) + '</b><div class="pkpl-sgr" aria-hidden="true"><div class="pkpl-sgri" style="width:' + GW + 'px">' + hrs.map(function (h) { return '<span style="left:' + ((h - g0) * PH) + 'px">' + hl12(h) + '</span>'; }).join('') + '</div></div></div>';
       sch.innerHTML = '<div class="pkpl-sgg" style="--sw:' + SW + 'px;--ph:' + PH + 'px"><div class="pkpl-sgi" style="width:' + (SW + GW) + 'px">' + hh.map(function (k) {
         var rs = dr.filter(function (q) { return q.h === k; }).sort(function (a, b) { return mn(a.z.s) - mn(b.z.s); });
         return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><span class="pkpl-sgs"><img src="i/y27sv/' + k + '.svg" alt=""><b>' + esc(D.hoods[k].n) + '</b></span><div class="pkpl-sgl" style="width:' + GW + 'px">' + rs.map(function (q) {
@@ -570,6 +576,7 @@
     function setView(v) {
       V = v; vw.querySelectorAll('button').forEach(function (b) { var o = b.dataset.v === v; b.classList.toggle('on', o); b.setAttribute('aria-selected', o ? 'true' : 'false'); });
       lu.classList.toggle('sch', v === 'sch'); q27.hidden = v === 'sch'; sch.hidden = v !== 'sch'; sgb.hidden = v !== 'sch';
+      lu.classList.toggle('v-sch', v === 'sch');
       if (v === 'sch') { if (dd) dd.hidden = true; drawSch(); }
       else { var on1 = chips.filter(function (c) { return c.classList.contains('on') && c.dataset.lu && !c.classList.contains('sx'); }), f = on1.length === 1 ? on1[0] : on1.length > 1 ? null : chips[0];   /* Dec 14: Everything carries over between the views */ chips.forEach(function (c) { var i = c.querySelector('i'); c.hidden = c.classList.contains('sx'); c.classList.toggle('on', c === f); c.setAttribute('aria-selected', c === f ? 'true' : 'false'); c.removeAttribute('aria-pressed'); if (i) i.textContent = cards.filter(function (x) { return x.dataset.lu === c.dataset.lu; }).length; }); apply(); }
     }
@@ -615,9 +622,10 @@
         // lineup has styles. On Schedule the days keep their own row under it. Replaces the Dec 13 sentence bar.
         var cr = '<div class="lu27cr"><button type="button" class="lu27ch" data-pk="lu" aria-haspopup="listbox" aria-label="Lineup: ' + esc(one ? cName(one) : 'Everything') + '. Choose a lineup">' + esc(one ? cName(one) : 'Everything') + '<i aria-hidden="true">▾</i></button>' +
           (mus ? '' : '<button type="button" class="lu27cx" data-cx="1" aria-label="Back to Music">✕</button>') +
-          (mus && sel && !sc ? '<button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
+          (mus && sel ? '<button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
         // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
-        SB.innerHTML = '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
+        SB.innerHTML = '<button type="button" class="lu27bk" data-bk="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+          '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
           '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
           '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>' + cr;
       }
@@ -648,6 +656,7 @@
         SB.appendChild(menu); var r = at.getBoundingClientRect(), r0 = SB.getBoundingClientRect(); menu.style.left = Math.max(0, r.left - r0.left) + 'px'; menu.style.top = (r.bottom - r0.top + 6) + 'px';
       }
       SB.addEventListener('click', function (e) {
+        if (e.target.closest('[data-bk]')) { var fb = document.querySelector('.pk-fpbk'); if (fb) fb.click(); else history.back(); return; }   /* the bar's own back arrow = the page's */
         var t = e.target.closest('[data-tv]'); if (t) { close(); if (t.dataset.tv !== V) setView(t.dataset.tv); paint(); return; }
         if (e.target.closest('[data-cx]')) { close(); pickLu(chips.filter(function (c) { return c.dataset.lu === 'music'; })[0] || chips[0]); paint(); return; }
         var p = e.target.closest('[data-pk]'); if (p) { if (menu && menu.dataset.k === p.dataset.pk) { close(); return; } open(p.dataset.pk, p); if (menu) menu.dataset.k = p.dataset.pk; }
@@ -661,9 +670,10 @@
       // pick (or on Lineup / Schedule) docks the video and opens this bar's own menu or view
       // Dec 13 22:44 (Zale: two bats): the bar's bat and "The 2027 Lineup" show only once the bar is pinned at the top and the opening's
       // lockup has scrolled away
+      window.addEventListener('hashchange', function () { document.documentElement.classList.remove('pk-lu27pin'); });
       try {
         var hv = lu.parentNode && lu.parentNode.querySelector('.o27v');
-        if (hv && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { SB.classList.toggle('pin', !x.isIntersecting); }); }, { threshold: 0 }).observe(hv);
+        if (hv && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { SB.classList.toggle('pin', !x.isIntersecting); document.documentElement.classList.toggle('pk-lu27pin', !x.isIntersecting && SB.isConnected); }); }, { threshold: 0 }).observe(hv);
       } catch (e) {}
       window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'every style', v: V }; };
       window.__lu27Pick = function (k) {

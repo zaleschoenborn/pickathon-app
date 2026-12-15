@@ -2298,6 +2298,50 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 }
 /* Dec 15 (Zale): the whole schedule tile is one tap target (the star keeps its own) */
 .pkpl-sgc{cursor:pointer}
+
+/* ---- Dec 15 (Zale, filter bar draft 4 approved "I like it", plus the style chip on Schedule): phone and tablet bar.
+   Two named views with icon and word, splitting the row, gold underline on the one you're on; the yellow lineup chip and a quiet style
+   chip on one left edge; the count under the chips on Lineup; on Schedule the days are a date strip joined to the time ruler on one
+   darker panel. Pinned: the floating back button steps aside and a plain back arrow sits in the bar's first row. Desktop unchanged. */
+.lu27bk{display:none}
+@media (max-width:1023px){
+  .o27w .ss-bar{padding:0 16px!important;background:#2B2628!important;box-shadow:none!important;border-radius:0!important}
+  .o27w .lu27sb{flex-wrap:wrap!important;gap:0!important;row-gap:0!important;padding:0!important;align-items:stretch!important}
+  .lu27sb .lu27bat,.lu27sb .lu27mid,.lu27sb:not(.pin) .lu27bat,.lu27sb:not(.pin) .lu27mid{display:none!important}
+  .lu27sb.pin .lu27bk{display:flex;flex:none;width:44px;height:48px;align-items:center;justify-content:flex-start;padding:0;margin:0 4px 0 -2px;border:0;background:none;color:#F2EDE3;cursor:pointer}
+  .lu27bk svg{width:22px;height:22px}
+  .o27w .lu27tg{order:0;flex:1 1 0!important;display:flex!important;gap:0!important;padding:0!important;background:none!important;border-radius:0!important;border-bottom:1px solid rgba(242,237,227,.14)}
+  .o27w .lu27tg button{flex:1 1 0;height:48px;padding:0;background:none!important;border-radius:0;color:rgba(242,237,227,.6);font:400 17px/1 'Pickathon 2014',sans-serif;letter-spacing:.06em;position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
+  .o27w .lu27tg button svg{display:block;width:18px;height:18px;stroke:currentColor}
+  .o27w .lu27tg button span{display:inline}
+  .o27w .lu27tg button.on{color:#F2EDE3;background:none!important}
+  .o27w .lu27tg button.on svg{stroke:#F2CF62}
+  .o27w .lu27tg button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#F2CF62}
+  .lu27cr{order:1;flex:0 0 100%!important;gap:8px;padding:12px 0!important}
+  .lu27ch{height:44px;border-radius:4px;padding:0 14px;font:600 15px/1 'Bricolage Grotesque',system-ui,sans-serif;gap:8px}
+  .lu27ch i{font-size:10px}
+  .lu27ch.st{flex:1 1 auto;min-width:0;justify-content:space-between;background:transparent;color:#F2EDE3;border:1px solid rgba(242,237,227,.25)}
+  .lu27cx{border-radius:4px}
+  .o27w .ss-pg{display:flex!important;align-items:center;gap:12px;padding:0 0 10px!important;margin:0!important}
+  .o27w .ss-pg span:first-child{order:2;flex:none;font:600 14px/1 'Bricolage Grotesque',system-ui,sans-serif;color:#A9A196}
+  .o27w .ss-pg span:first-child b{color:#F2EDE3}
+  .o27w .ss-pg .ss-tr{order:1;flex:1 1 auto;display:block;height:2px;background:rgba(242,237,227,.14);border-radius:1px}
+  .o27w .ss-pg .ss-tr i{height:2px;background:#F2CF62;border-radius:1px}
+  .ss-lu27.v-sch .ss-pg{display:none!important}
+  .ss-lu27.sb .sgb{margin:0 -16px!important;width:calc(100% + 32px)!important;max-width:none!important;background:#221E20;border-top:1px solid rgba(242,237,227,.08)}
+  .ss-lu27.sb .sgb .pkpl-gsbd{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0;padding:0 16px!important;border-bottom:1px solid rgba(242,237,227,.1)}
+  .sgb .pkpl-gsbj{position:relative;min-height:58px;min-width:0;border-radius:0;border:0;background:transparent;color:rgba(242,237,227,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+  .sgb .pkpl-gsbj small{font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+  .sgb .pkpl-gsbj b{font:400 22px/1 'Pickathon 2014',sans-serif;letter-spacing:.02em}
+  .sgb .pkpl-gsbj.on{color:#F2EDE3;background:transparent;border:0}
+  .sgb .pkpl-gsbj.on small{color:#F2CF62}
+  .sgb .pkpl-gsbj.on:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;background:#F2CF62}
+  .sgb .pkpl-sgrw{background:#221E20}
+  .sgb .pkpl-sgd{font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#A9A196}
+}
+@media (min-width:1024px){
+  .sgb .pkpl-gsbj small{font:inherit}.sgb .pkpl-gsbj b{display:none}
+}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}

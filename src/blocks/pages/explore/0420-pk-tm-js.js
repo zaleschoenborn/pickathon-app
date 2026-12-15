@@ -189,6 +189,8 @@
         'html.pk-fullpg body #root .pkp>header,html.pk-fullpg body footer,html.pk-fullpg body .pl-foot,html.pk-fullpg body #pk-appban,html.pk-fullpg body nav[aria-label="App"]{display:none!important}' +
         '.pk-fpbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:none;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
         '.pk-fpbk svg{width:22px;height:22px}.pk-fpbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}html.pk-fullpg .pk-fpbk{display:grid}' +
+        /* Dec 15 (filter bar draft 4): when the Lineup bar is pinned it carries its own back arrow; the floating one steps aside */
+        'html.pk-lu27pin .pk-fpbk{display:none!important}' +
         '@media (min-width:900px){.pk-fpbk{top:18px;left:18px;width:48px;height:48px}}';
       document.head.appendChild(st);
     }
@@ -218,7 +220,9 @@
     /* Dec 14 08:06 (Zale: "I got stuck at the Watch page"): in a phone browser Lineup and Watch hide the site header and show no back
        arrow, so a visitor who opened Watch directly had no way out. There the round button is the site menu instead (Plan's More sheet). */
     if (fpBtn) {
-      var mn = !!(on && noArrow);
+      /* Dec 15 (Zale: "confused by the hamburger ... my intuition is that it's a back arrow"): always the back arrow. In a phone browser
+         opened straight onto Lineup or Watch it goes Home, so nobody is stuck (Dec 14 08:06) */
+      var mn = false;
       if (fpBtn._mn !== mn) {
         fpBtn._mn = mn;
         fpBtn.setAttribute('aria-label', mn ? 'Menu' : 'Back');
