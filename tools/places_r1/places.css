@@ -2752,3 +2752,5 @@ html.pkpl-pvd .pkpv{left:0!important;right:auto!important;box-shadow:12px 0 30px
 html.pkpl-pvd .pkpl-pvx{right:auto!important;left:calc(520px - 58px)!important}
 /* Dec 15 (design_studio-223 card ladder): guide tiles under 260px use one title size, 20px; a long single word (Sustainability) hyphenates onto two lines instead of shrinking */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn.pkpl-gdl{font-size:20px!important;letter-spacing:.02em!important;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal}
+
+html body #root #pkpl .pkpl-map.pkpl-psnt .pkpl-ps,html body #root #pkpl .pkpl-map.pkpl-psnt .pkpl-psh2,html body #root #pkpl .pkpl-map.pkpl-psnt .pkpl-psq,html body #root #pkpl .pkpl-map.pkpl-psnt .pkpl-xb,html body #root #pkpl .pkpl-map.pkpl-psnt .pkpl-world,html body #root #pkpl .pkpl-map.pkpl-psnt .pkpl-pins{transition:none!important}   /* Dec 15: the hand-off frame after a shelf drag never animates */
