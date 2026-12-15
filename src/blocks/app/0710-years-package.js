@@ -4074,6 +4074,7 @@ class Component extends DCLogic {
         page: R === 'page',
         search: R === 'search',
         watch: R === 'watch',
+        watchOld: false,   /* Dec 15 02:13 (Zale): the old year-picker Watch block under the Watch home is folded into the Summer posters */
         partners: R === 'partners',
         account: R === 'account',
         build: R === 'build',

@@ -724,11 +724,11 @@ function acadRow() { var A = acadList(); if (!A.length) return '';
   return '<section class="sx-sec">' + rowHead('A Concert A Day', A.length + ' full sets from the archive') + rail(A.map(function (r, p) {
     return '<button type="button" class="sx-ac" data-acad="' + p + '" aria-label="Play the full set: ' + esc(r[1]) + ', ' + r[2] + '"><span class="sx-ph sx-media">' + pic(r[3], r[4]) + '<span class="sx-shade"></span><span class="sx-ac-t"><span class="sx-ok">Full set · ' + r[2] + '</span><span class="sx-d sx-ac-n">' + esc(r[1]) + '</span></span></span></button>'; })) + '</section>'; }
 function curation() { var i = shIx('Curation Series'); if (i < 0) return ''; var s = SH[i];
-  return '<section class="sx-sec sx-feat"><button type="button" class="sx-feat-b" data-show="' + i + '" aria-label="Curation Series"><span class="sx-ph sx-media">' + pic('y:Qqlzz9WsuVo/maxres2', '50% 40%') + '<span class="sx-shade"></span></span><span class="sx-feat-t"><span class="sx-ok">The long-form film</span><span class="sx-d sx-feat-n">Curation Series</span><span class="sx-feat-l">' + esc(firstLine(s.ln || s.sub) || 'Portland chefs and the musicians they cook for, at a table on the farm.') + '</span><span class="sx-btn">Watch the films</span></span></button></section>'; }
+  return '<section class="sx-sec sx-feat"><button type="button" class="sx-feat-b" data-show="' + i + '" aria-label="Curation Series"><span class="sx-ph sx-media">' + pic('y:Qqlzz9WsuVo/maxres2', '50% 40%') + '<span class="sx-shade"></span>' + RING + '</span><span class="sx-feat-t"><span class="sx-ok">The long-form film</span><span class="sx-d sx-feat-n">Curation Series</span><span class="sx-feat-l">' + esc(firstLine(s.ln || s.sub) || 'Portland chefs and the musicians they cook for, at a table on the farm.') + '</span></span></button></section>'; }
 /* Dec 14 12:40 (Zale, journey spec "One lineup selector everywhere"): Watch has the same yellow lineup chip as the Lineup page and the place
    view. It opens on Music (the music rows: Discoveries, Stages, Summers, Sessions, A Concert A Day, Legends, Curation, Deep cuts); its list holds
    Everything and the other lineups Watch has shows for; picking one shows only that lineup's shows; ✕ goes back to Music. */
-var WLU = 'music', WLUN = { all: 'Everything', music: 'Music', comedy: 'Comedy', literary: 'Readings', curation: 'Curation', people: 'People' };
+var WLU = 'all',   /* Dec 15 02:13 (Zale): no lineup chip on the Watch home; every shelf shows, by category */ WLUN = { all: 'Everything', music: 'Music', comedy: 'Comedy', literary: 'Readings', curation: 'Curation', people: 'People' };
 var SHLU = { 'Seriously?': 'comedy', 'Laugh': 'comedy', 'Spoken': 'literary', 'Imagine': 'literary', 'My Pickathon': 'people', 'Curation Series': 'curation' };
 function wluRow() { return '<div class="sx-lurow"></div>'; }
 function wluPaint() {
@@ -753,19 +753,30 @@ function wluMenu(at) {
   m.innerHTML = Object.keys(WLUN).filter(function (k) { return have[k]; }).map(function (k) { return '<button type="button" role="option" data-wluk="' + k + '" aria-selected="' + (k === WLU) + '"' + (k === WLU ? ' class="on"' : '') + '>' + WLUN[k] + '</button>'; }).join('');
   at.parentNode.appendChild(m);
 }
+/* Dec 15 02:13 (Zale: shelves by category, like Netflix): after the music shelves, one smaller shelf per lineup (Comedy, Readings, People),
+   each holding only its own shows; a lineup with no shows has no shelf */
+function catRows(tile) {
+  var mor = idx('more').concat(idx('orig').filter(function (i) { return SH[i].t !== 'Curation Series'; })), out = '';
+  [['comedy', 'Comedy', 'Stand-up and sketches from the farm'], ['literary', 'Readings', 'Stories and poems, read on the farm'], ['people', 'People', 'The people who make it']].forEach(function (c) {
+    var L = mor.filter(function (i) { return SHLU[SH[i].t] === c[0]; });
+    if (L.length) out += '<section class="sx-sec sx-small" data-lu="' + c[0] + '">' + rowHead(c[1], c[2]) + rail(L.map(tile)) + '</section>';
+  });
+  var rest = mor.filter(function (i) { return !SHLU[SH[i].t]; });
+  if (rest.length) out += '<section class="sx-sec sx-small" data-lu="more">' + rowHead('More from the farm', 'Words, laughs and stories') + rail(rest.map(tile)) + '</section>';
+  return out;
+}
 function hHome() {
   var ses = idx('ses'), stg = idx('stage'), mor = idx('more').concat(idx('orig').filter(function (i) { return SH[i].t !== 'Curation Series'; }));
   return hHero()
-    + wluRow()
     + chanRow('disc')
     + '<section class="sx-sec">' + rowHead('Stages', 'Every stage on the farm, every summer it stood') + rail(stg.map(stageTile)) + '</section>'
     + summers()
-    + '<section class="sx-sec">' + rowHead('Sessions', 'Built for one song, filmed where no stage stands', D.sty.length ? '<button type="button" class="sx-btn sx-sty-b" aria-haspopup="dialog">' + ICON.filt + '<span>Styles</span></button>' : '') + rail(ses.map(function (i) { return showTile(i, seasonsTxt(SH[i])); })) + '</section>'
+    + '<section class="sx-sec">' + rowHead('Sessions', 'Built for one song, filmed where no stage stands') + rail(ses.map(function (i) { return showTile(i, seasonsTxt(SH[i])); })) + '</section>'
     + acadRow()
     + chanRow('leg')
     + curation()
     + chanRow('deep')
-    + '<section class="sx-sec sx-small" data-lu="more">' + rowHead('More from the farm', 'Words, laughs and stories') + rail(mor.map(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span></span>'); })) + '</section>'
+    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span></span>'); })
     + '<div class="sx-styrow"></div><div class="sx-end"></div>';
 }
 function channelList(id) {
