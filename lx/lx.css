@@ -1917,6 +1917,9 @@ main[id^="a-"]{overflow-x:clip}
 .pkpl-sgd{flex:none;width:var(--sw);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#D9B53A;border-right:1px solid rgba(255,255,255,.14)}
 .pkpl-sgr{position:relative;flex:1;min-width:0;height:30px;overflow:hidden}
 .pkpl-sgri{position:absolute;left:0;top:0;height:100%;will-change:transform}
+/* Dec 15 03:16: the weekend in one timeline; each night is a thin divider carrying the next day's name */
+.pkpl-sgn{position:absolute;top:0;bottom:0;background:rgba(242,237,227,.05);border-left:1px solid rgba(242,207,98,.55);border-right:1px solid rgba(242,237,227,.12);pointer-events:none}
+.pkpl-sgri span.pkpl-sgnr{top:0;height:100%;padding:0;display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(242,207,98,.7);background:rgba(242,207,98,.12);font:800 12px/1 var(--text,'Bricolage Grotesque');letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}
 .pkpl-sgri span{position:absolute;top:7px;height:23px;padding-left:6px;border-left:1px solid rgba(255,255,255,.22);font:700 12px/1 var(--text,'Bricolage Grotesque');color:#cfc7b3;white-space:nowrap}
 .lu27sch{margin:0 calc(-1*clamp(16px,3vw,40px))}
 .lu27sch[hidden]{display:none}
@@ -1945,6 +1948,20 @@ main[id^="a-"]{overflow-x:clip}
 .pkpl-star[aria-pressed="true"] svg{fill:#E3B94F;stroke:#E3B94F}
 @media(hover:hover){.pkpl-sgc .pkpl-gsa:hover{text-decoration:underline;text-decoration-color:#D9B53A;text-underline-offset:3px}}
 .pkpl-sgc .pkpl-gsa:active{color:#D9B53A}
+/* Dec 15 03:42 (Zale OK, design_studio-250: "all image again, that's our style"): one set tile in four states. The photo fills the tile under
+   the standard fade; name (16px, two lines, the artist's own casing) and start-end time sit at the foot; short sets drop the name to 14px and
+   never break a word; no photo = charcoal with the year's soft glow; gold only for playing/open (ring) and saved (filled star). */
+.pkpl-sgc{border:0!important;border-radius:10px;background:#262122;justify-content:flex-end;box-shadow:none!important}
+.pkpl-sgc:not(.ph){background:radial-gradient(120% 90% at 50% 30%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122}
+.pkpl-sgc.ph .pkpl-sgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pkpl-sgc.ph:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.pkpl-sgc .pkpl-gsa{position:relative;z-index:2;flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding:0 10px;border:0!important;color:#fff;font:700 16px/1.15 var(--text,'Bricolage Grotesque');word-break:normal;overflow-wrap:normal;hyphens:none}
+.pkpl-sgc .pkpl-sgt{position:relative;z-index:2;display:block;padding:3px 10px 9px;color:rgba(255,255,255,.86);font:500 14px/1.1 var(--text,'Bricolage Grotesque');white-space:nowrap}
+.pkpl-sgc.sm .pkpl-gsa{font-size:14px;padding:0 6px}
+.pkpl-sgc.sm .pkpl-sgt{padding:2px 6px 8px}
+.pkpl-sgc.hl{box-shadow:inset 0 0 0 2px #F2CF62!important}
+.pkpl-sgc .pkpl-star{width:40px;height:40px;padding:10px}
+.pkpl-sgc.sm .pkpl-star{display:block;width:36px;height:36px;padding:9px}
 /* the artist pop-up: side panel on desktop, sheet on phone */
 .lu27pp{position:fixed;inset:0;z-index:90;display:none;background:rgba(0,0,0,.45)}
 .lu27pp.on{display:block}
