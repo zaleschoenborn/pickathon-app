@@ -334,6 +334,11 @@ button.ds-sheet-grab::before { top: 18px; }
 .ds-card-tile .ds-card-blurb { color: var(--ds-text); }
 .ds-card-tile .ds-card-label-gold { color: var(--ds-gold); }
 .ds-card-tile-cur::before { content: ""; position: absolute; inset: 0; z-index: 3; border: var(--ds-border) solid var(--ds-gold); border-radius: var(--ds-r-media); pointer-events: none; }
+/* VIDEO TILE SHAPES (Zale Dec 14-15: one sitewide video tile, a few fixed shapes). Tall 4:5 = .ds-card-tile (acts, people, seasons). Wide 16:9 = add .ds-card-wide (episodes, sessions, Curation). Hero = add .ds-card-hero (full width at the top of Watch and series pages). Every playable tile has the centered .ds-card-play ring; one label line ("Discovery · 2019", series name), title in the display face, the year in the label line, never in a corner. */
+.ds-card-tile.ds-card-wide { aspect-ratio: 16 / 9; }
+.ds-card-tile.ds-card-hero { aspect-ratio: 16 / 9; width: 100%; border-radius: 0; }
+.ds-card-wide .ds-card-play { top: 42%; }
+.ds-card-hero .ds-card-title { font-size: 30px; }
 
 /* SERIES BAR (Zale Dec 15): emblem + title (display 26px, two lines when there are several seasons) + a hairline + the season block: small "Season" label over the year (display 24px gold, 2px half-gold underline, caret). The word comes from the data ("Season", "Pickathon"). With one season the title stays one line and the right side is a plain small year. Open picker: the season block becomes the 44px X in the same spot and the bar does not change. */
 .ds-sbar { display: flex; align-items: center; gap: var(--ds-s3); padding: var(--ds-s3) var(--ds-s4); background: var(--ds-bg); border-bottom: 1px solid var(--ds-line); }
