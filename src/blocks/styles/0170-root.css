@@ -537,11 +537,6 @@ html:root:root:root .pkp footer {
 
 /* pk-minsize */
 
-html:root:root:root .pk-ln,
-html:root:root:root .pk-bkb,
-html:root:root:root .pk-bkb.pri {
-  font-size: 13px !important;
-}
 
 html:root:root:root .pkp-mono {
   font-size: 12px !important;

@@ -1506,7 +1506,6 @@ body {
   border-radius: 0;
   background: transparent !important;
   color: #D7B3C6 !important;
-  font-size: 13px;
   line-height: 1.45;
   font-weight: 500;
 }
@@ -2714,7 +2713,6 @@ html:root:root main section[aria-label="Welcome"] button {
   min-height: 50px !important;
   border-radius: 6px !important;
   font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
-  font-size: 13px !important;
   font-weight: 800 !important;
   letter-spacing: .08em !important;
   text-transform: uppercase !important;
@@ -2785,7 +2783,6 @@ html:root:root main button.pk-tap[style*="background"] {
 
 #root .pk-ev-k {
   margin: 0 0 6px;
-  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.6px;
   text-transform: uppercase;
@@ -2809,7 +2806,6 @@ html:root:root section[aria-label="Next step"] {
   padding: 0 16px;
   border-radius: 6px;
   font: inherit;
-  font-size: 13px;
   font-weight: 800;
   letter-spacing: .06em;
   text-transform: uppercase;

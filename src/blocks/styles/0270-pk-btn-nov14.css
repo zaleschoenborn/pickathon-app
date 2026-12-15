@@ -49,10 +49,6 @@
   }
 }
 
-#root#root#root button.h2-pill {
-  font-size: 13px !important;
-}
-
 @media (min-width:1200px) {
   #root#root#root button.h2-pill {
     font-size: 14px !important;
