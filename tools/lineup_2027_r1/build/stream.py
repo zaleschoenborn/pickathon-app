@@ -1097,7 +1097,7 @@ if __name__ == '__main__':
     import sys
     t = open(sys.argv[1] if len(sys.argv) > 1 else HERE + '../../../lx/arc.html', encoding='utf-8').read()
     A, _ = json.JSONDecoder().raw_decode(t[t.index('var A = ') + 8:])
-    d, s = build(A, HERE + 'class_table_nov30_v196.csv')
+    d, s = build(A, HERE + 'class_table_dec09_v198.csv')
     print(json.dumps(s, indent=1, ensure_ascii=False))
     j = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
     print('KB', len(j.encode()) // 1024)
