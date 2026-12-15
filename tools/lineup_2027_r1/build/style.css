@@ -2367,4 +2367,19 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 @media (max-width:1023px){.lu27sb.pin .lu27tg button{font-size:15px;gap:6px}.lu27sb.pin .lu27bat{height:26px!important;margin-right:10px!important}}
 @media (max-width:389px){.lu27sb .lu27bat{height:24px!important}.o27w .lu27tg button{font-size:14px}}
 /* Desktop: the header and the poster column already carry Pickathon 2027, so the lockup steps out; the bar runs the photo's width */
-@media (min-width:1024px){.lu27sb .lu27bat,.lu27sb:not(.pin) .lu27bat{display:none!important}.o27w .lu27sb{max-width:none}.o27w .lu27sb .lu27tg{flex:0 0 100%!important}}
+/* Dec 15 20:42 (Zale, desktop and tablet landscape): one control line in the left column, the lockup, LINEUP | SCHEDULE, the lineup
+   chip and the style chip; the count line under it; on Schedule the date strip is the head of the schedule panel, full width */
+@media (min-width:1024px){
+  .o27w .lu27sb{max-width:none;flex-wrap:nowrap!important;align-items:center!important;gap:16px!important;padding:6px 0 10px!important}
+  .lu27sb .lu27bat,.lu27sb:not(.pin) .lu27bat{display:block!important;height:28px!important;margin:0 4px 0 0!important}
+  .o27w .lu27sb .lu27tg{flex:none!important;border-bottom:0!important;gap:22px!important}
+  .o27w .lu27sb .lu27tg button{flex:none;height:44px;padding:0;font-size:16px}
+  .o27w .lu27sb .lu27tg button.on:after{bottom:2px}
+  .o27w .lu27sb .lu27cr{order:1;flex:1 1 auto!important;padding:0!important;justify-content:flex-start}
+  .o27w .lu27sb .lu27ch.st{flex:0 1 auto;min-width:180px;max-width:300px}
+  .o27w .ss-bar{border-bottom:1px solid rgba(242,237,227,.12)!important}
+  .o27w .ss-pg{padding:10px 0 12px!important}
+  .ss-lu27.sb .sgb{margin:12px 0 0!important;width:100%!important;border-radius:12px 12px 0 0;overflow:hidden}
+  .ss-lu27.sb .sgb .pkpl-gsbd{width:100%!important;max-width:none!important;padding:0 16px!important;grid-template-columns:repeat(4,1fr)!important}
+  .sgb .pkpl-gsbj{min-height:62px}
+}
