@@ -2750,3 +2750,5 @@ html.pkpl-pvd .pkpl-pvx{top:calc(var(--pkpl-hdh,86px) + 12px)!important}
 /* Dec 14 15:33 (Zale): desktop panel on the left like the old one */
 html.pkpl-pvd .pkpv{left:0!important;right:auto!important;box-shadow:12px 0 30px rgba(0,0,0,.45)!important}
 html.pkpl-pvd .pkpl-pvx{right:auto!important;left:calc(520px - 58px)!important}
+/* Dec 15 (design_studio-223 card ladder): guide tiles under 260px use one title size, 20px; a long single word (Sustainability) hyphenates onto two lines instead of shrinking */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-gdn.pkpl-gdl{font-size:20px!important;letter-spacing:.02em!important;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal}
