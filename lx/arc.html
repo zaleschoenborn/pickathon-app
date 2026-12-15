@@ -363,6 +363,23 @@
 .sx .sx-luch:hover:after{background:#F2CF62}
 .sx .sx-luch i{font-size:11px !important;color:rgba(242,207,98,.85) !important}
 .sx .sx-lux{width:32px !important;border:0 !important;background:none !important;color:rgba(242,237,227,.7) !important;font-size:16px !important;margin-left:-4px !important}
+/* Dec 15 (design_studio-245, Zale's phone shot): the play ring never sits on the words. Shared tile rule: ring at 36% from the top,
+   words capped (artist 2 lines, song 1, series 1, credit 1); 52px ring like .ds-card-play. */
+#arc .sx-lab2 .sx-ring,#arc .sx-eps .sx-lab2 .sx-ring{top:36%!important;width:52px;height:52px;margin:-26px 0 0 -26px;border-width:3px;background:rgba(21,17,15,.35)}
+#arc .sx-lab2 .sx-ring svg{width:26px;height:26px}
+#arc .sx-ov .sx-os{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
+#arc .sx-ov .sx-ocr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arc .sx-ov .sx-oser{flex:none}
+#arc .sx-lab2 .sx-ov{bottom:8px!important;gap:2px}
+#arc .sx-lab2 .sx-ov .sx-tn{font-size:16px;line-height:1.05}
+#arc .sx-lab2 .sx-ov .sx-os{font-size:13.5px;line-height:1.2}
+#arc .sx-lab2 .sx-oser{margin-top:1px;font-size:12px}
+#arc .sx-lab2 .sx-oser .sx-sl{width:20px;height:20px}
+@media (min-width:1024px){#arc .sx-lab2 .sx-ov .sx-tn{font-size:20px}#arc .sx-lab2 .sx-ov .sx-os{font-size:15px}}
+/* partner credit moves to the top left of the tile (Dec 15), so the words at the foot stay at four lines and clear of the ring */
+#arc .sx-lab2 > .sx-ocr{position:absolute;left:10px;right:10px;top:10px;z-index:2;font-size:11px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#arc .sx-lab2::after{content:'';position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(14,12,11,.55),rgba(14,12,11,0));z-index:1;pointer-events:none}
+#arc .sx-oser{text-overflow:ellipsis}
 
 /* the act timeline, from arc.css (round 11) */
 #arc .sx-tlv .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
@@ -571,7 +588,7 @@ function thumb(e, lab) {
   var im = e[5];   /* lab (show and channel pages, round 11): the act's name lower left, the year upper right, in the display face like the Archive cards */
   /* Dec 9 later (Zale): Discovery, Legend and Deep cut name only the three collections (row titles, their pages, the player header); never on a tile, the hero or a season. Dec 9 (Zale): every episode tile carries its words on the picture, the same way everywhere: class, band, song, then the series with its logo; no year (the viewer picked it) */
   var ser = e[9] && e[9] !== '_' ? e[9] : SH[e[7]].t;
-  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? '<span class="sx-ov">' + (credit(e[7], e[3]) ? '<span class="sx-ok sx-ocr">' + credit(e[7], e[3]) + '</span>' : '') + '<span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? (credit(e[7], e[3]) ? '<span class="sx-ok sx-ocr">' + credit(e[7], e[3]) + '</span>' : '') + '<span class="sx-ov"><span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
 }
 /* a style filter (Styles sheet): channels and the style row use it */
 var STY = '';

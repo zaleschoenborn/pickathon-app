@@ -224,7 +224,11 @@ def lineup27_page(y):
         acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u),
                      'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})
     music = [x for x in acts if x['lu'] == 'music']
-    order = _sudoku([x for x in music if x['p']]) + [x for x in music if not x['p']] + [x for x in acts if x['lu'] != 'music']
+    # Dec 15 (design_studio-248 #2, Zale OK 03:26): the grid reads as the poster, in billing order (tier, then printed order), not a mix;
+    # the top of the poster gets the big tile (ss-c1, first row full width), then two across
+    _bill0 = sorted([a for a in allb if lu_of(a) == 'music'], key=lambda a: (a.get('t') or 9, allb.index(a)))
+    _bi = {a['n']: k for k, a in enumerate(_bill0)}
+    order = sorted(music, key=lambda x: (_bi.get(x['n'], 99999), x['n'])) + [x for x in acts if x['lu'] != 'music']
     playable = [x for x in order if x['u']]
     q = ';;'.join('%s|%s · Promo' % (x['u'], x['n']) for x in playable)
     sl = [s for s in YREEL.get(y, []) if s.get('i')][:6]
@@ -274,15 +278,18 @@ def lineup27_page(y):
     sl_on = set(z.get('l') for z in d.get('sets', []))
     chips = ''.join('<button type="button" class="lu27%s%s" data-lu="%s" data-sl="%s"%s>%s <i>%d</i></button>' % (
         ' on' if k == 'music' else '', '' if cnt[k] else ' sx', k, _LU27S[k], '' if cnt[k] else ' hidden', t, cnt[k]) for k, t in _LU27 if cnt[k] or _LU27S[k] in sl_on)
+    _c1 = order[0]['n'] if order and order[0]['lu'] == 'music' else ''
     def card(x):
         im = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(x['p'], 480, 72), fpos(x['p'], FOC))) if x['p'] else '<span class="ss-ty">%s</span>' % E(x['n'].upper())
-        return ('<a class="ss-c" href="#" data-lu="%s" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
-            x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
+        return ('<a class="ss-c%s" href="#" data-lu="%s" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
+            ' ss-c1' if x['n'] == _c1 else '', x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
     h += ('<section class="ss-lu ss-lu27" data-y="%s"><div class="lu27hd"><h2 class="h-big">THE 2027 LINEUP</h2>'
           '<div class="lu27v" role="tablist" aria-label="View"><button type="button" role="tab" class="on" data-v="lu" aria-selected="true">Lineup</button><button type="button" role="tab" data-v="sch" aria-selected="false">Schedule</button></div></div><div class="ss-bar">'
           '<div class="lu27s" role="group" aria-label="Lineups">%s</div>'
           '<label class="ss-dd"><small>Music in</small><select class="ss-sel"><option value="">All styles</option>%s</select></label>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div><div class="sgb" hidden></div></div><div class="ss-q">%s</div>'
+          # Dec 15 (design_studio-248 #1): a quiet close at the end of the grid: the dates and one Get tickets (gold stays the one action)
+          '<div class="lu27tk"><p>August 5&ndash;8, 2027 &middot; Pendarvis Farm</p><a class="lu27tkb" href="#/tickets">Get tickets</a></div>'
           '<div class="lu27sch" hidden></div><script type="application/json" class="lu27ph">%s</script>'
           '<p class="lu27n">Prototype on the 2026 lineup and schedule until the 2027 names and times arrive.</p></section>') % (
           y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order),
