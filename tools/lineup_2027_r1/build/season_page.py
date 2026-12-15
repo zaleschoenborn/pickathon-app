@@ -39,6 +39,22 @@ try:
             if _r['show'].strip() == 'Summers' and (_r.get('hook') or '').strip(): _YHK[_r['season'].strip()] = _r['hook'].strip()
 except Exception as _e: print('year hooks', _e)
 _SS_RING = '<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg>'
+# Dec 15 (Zale, Dec 14: Lineup's seven music styles, every year): the style words come only from Lineup's file
+# (stream/style_picker_by_act_year_v<N>.csv, newest), matched by year and the act's exact name; never folded from genre tags here.
+STY7 = ['Country & Americana', 'Rock, punk & psych', 'Pop & electronic', 'Folk & songwriters', 'Jazz & global', 'Soul, blues & hip-hop', 'Bluegrass & string band']
+_STY = {}
+try:
+    import csv as _csv, glob as _glob, re as _re2
+    _sf = sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stream', 'style_picker_by_act_year_v*.csv')), key=lambda f: int(_re2.search(r'_v(\d+)\.csv$', f).group(1)))
+    if _sf:
+        for _r in _csv.DictReader(open(_sf[-1], encoding='utf-8-sig')):
+            _STY[(_canon(_r['act']), str(_r['year']).strip())] = [x for x in _r['styles'].split('|') if x]
+except Exception as _e: print('style picker', _e)
+_STY_MISS = set()
+def sty(n, y):
+    v = _STY.get((_canon(n), str(y)))
+    if v is None: _STY_MISS.add((n, str(y))); return []
+    return sorted(v, key=lambda x: STY7.index(x) if x in STY7 else 99)
 def season_page(y):
     P = d['yearBrand'][y]; yp = d['yearPhotos'].get(y, {})
     allb = d['yearBill'][y]; music = [x for x in allb if not x.get('c')]
@@ -50,7 +66,8 @@ def season_page(y):
         p = ph(a) or ARCHF.get((_canon(a['n']), y), '')
         if not p or 'poster' in p: continue
         u = year_clip(a['n'], y)
-        acts.append({'a': a, 'n': a['n'], 'm': a.get('m') or 0, 'g': gp_a(a), 'ga': gall_a(a), 'p': p, 'u': u, 's': _series(u),
+        _s7 = sty(a['n'], y)
+        acts.append({'a': a, 'n': a['n'], 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u),
                      'l': _YRL.get((_k0(a['n']), str(y))) or _rline(a['n'], y, a['k']) or _bio(a['n'], y, a.get('k')) or ''})
     order = _sudoku(acts)
     playable = [x for x in order if x['u']]
@@ -115,9 +132,8 @@ def season_page(y):
     if _rm:
         h += ('<dialog class="ss-dlg" aria-label="The summer of %s" style="--s1:%s;--s2:%s;--s3:%s"><i class="ss-dst"></i><button type="button" class="ss-x" aria-label="Close">&times;</button>'
               '<small>THE SUMMER OF %s</small><h3>%s</h3><p>%s</p></dialog>') % (y, st[0], st[1], st[2], y, E(_hk), E(_rm))
-    gs = []
-    for x in order:
-        if x['g'] and x['g'] not in gs: gs.append(x['g'])
+    _have = set(t for x in order for t in (x['ga'] or '').split('|') if t)
+    gs = [t for t in STY7 if t in _have]
     h += ('<section class="ss-lu" data-y="%s"><h2 class="h-big">THE %s LINEUP</h2><div class="ss-bar"><label class="ss-dd"><small>Music in</small>'
           '<select class="ss-sel"><option value="">All styles</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div></section>') % (
@@ -188,7 +204,8 @@ def lineup27_page(y):
         if lu == 'music' and _PROMO:
             _pp = _PROMO.get(_canon(a['n']), ('', ''))
             p = _pp[0] or p; u = _pp[1]   # promo video only (an archive song would not exist for an act that has not played yet)
-        acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': gp_a(a) if lu == 'music' else '', 'ga': gall_a(a) if lu == 'music' else '', 'p': p, 'u': u, 's': _series(u),
+        _s7 = sty(a['n'], y) if lu == 'music' else []
+        acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u),
                      'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})
     music = [x for x in acts if x['lu'] == 'music']
     order = _sudoku([x for x in music if x['p']]) + [x for x in music if not x['p']] + [x for x in acts if x['lu'] != 'music']
@@ -235,9 +252,8 @@ def lineup27_page(y):
           wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), E(_CATCH.get(_canon(rot[0]['n']), '') if rot else ''))
     RCOL = ('<aside class="o27r dk-only"><img class="o27rwm" src="%s" alt="Pickathon 2027"><p class="o27d">AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</p>'
             '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul></aside></div>') % (lk, hl2, more2)
-    gs = []
-    for x in order:
-        if x['g'] and x['g'] not in gs: gs.append(x['g'])
+    _have = set(t for x in order for t in (x['ga'] or '').split('|') if t)
+    gs = [t for t in STY7 if t in _have]
     cnt = {k: sum(1 for x in acts if x['lu'] == k) for k, _ in _LU27}
     sl_on = set(z.get('l') for z in d.get('sets', []))
     chips = ''.join('<button type="button" class="lu27%s%s" data-lu="%s" data-sl="%s"%s>%s <i>%d</i></button>' % (
