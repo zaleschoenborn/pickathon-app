@@ -54,10 +54,18 @@
   cursor: pointer;
 }
 
+/* TEXT LINKS (Zale Dec 15): a link that takes you somewhere is cream, bold, with an arrow, no underline, and a full 44px tap area ("The Farm ->"). Gold is only for the one action on a screen (Get tickets, Sign in, Continue), which is a button. Inside a sentence use .ds-link-inline: cream with an underline so it still reads as a link. */
 .ds-link {
-  padding: 0; border: 0; background: transparent; color: var(--ds-gold);
-  font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--ds-target);
+  padding: 0; border: 0; background: transparent; color: var(--ds-text);
+  font: inherit; font-weight: 700; text-decoration: none;
   cursor: pointer;
+}
+.ds-link::after { content: "\2192"; font-weight: 700; }
+.ds-link:focus-visible, .ds-link-inline:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+.ds-link-inline {
+  padding: 0; border: 0; background: transparent; color: var(--ds-text);
+  font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 
 /* Bottom tab bar of the installed app: 5 tabs, icon over label, gold bar on the current one. Label is 14px (text floor). */
@@ -334,6 +342,11 @@ button.ds-sheet-grab::before { top: 18px; }
 .ds-card-tile .ds-card-blurb { color: var(--ds-text); }
 .ds-card-tile .ds-card-label-gold { color: var(--ds-gold); }
 .ds-card-tile-cur::before { content: ""; position: absolute; inset: 0; z-index: 3; border: var(--ds-border) solid var(--ds-gold); border-radius: var(--ds-r-media); pointer-events: none; }
+/* VIDEO TILE SHAPES (Zale Dec 14-15: one sitewide video tile, a few fixed shapes). Tall 4:5 = .ds-card-tile (acts, people, seasons). Wide 16:9 = add .ds-card-wide (episodes, sessions, Curation). Hero = add .ds-card-hero (full width at the top of Watch and series pages). Every playable tile has the centered .ds-card-play ring; one label line ("Discovery · 2019", series name), title in the display face, the year in the label line, never in a corner. */
+.ds-card-tile.ds-card-wide { aspect-ratio: 16 / 9; }
+.ds-card-tile.ds-card-hero { aspect-ratio: 16 / 9; width: 100%; border-radius: 0; }
+.ds-card-wide .ds-card-play { top: 42%; }
+.ds-card-hero .ds-card-title { font-size: 30px; }
 
 /* SERIES BAR (Zale Dec 15): emblem + title (display 26px, two lines when there are several seasons) + a hairline + the season block: small "Season" label over the year (display 24px gold, 2px half-gold underline, caret). The word comes from the data ("Season", "Pickathon"). With one season the title stays one line and the right side is a plain small year. Open picker: the season block becomes the 44px X in the same spot and the bar does not change. */
 .ds-sbar { display: flex; align-items: center; gap: var(--ds-s3); padding: var(--ds-s3) var(--ds-s4); background: var(--ds-bg); border-bottom: 1px solid var(--ds-line); }
