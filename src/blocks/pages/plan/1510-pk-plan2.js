@@ -2434,7 +2434,7 @@
      carries the four main pages on top. Each row presses the hidden tab, so it goes exactly where the tab goes. */
   var MAINS = [
     ['Tickets', 'Pick your days and get your passes', 'Tickets', 'M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'],
-    ['Lineup', (window.__pkMode && window.__pkMode.season !== 'off') ? 'Who plays 2027, and every year since 1999' : '2027 names soon, and every year since 1999', 'Lineup',   // user_testing-14, copy_review-167: lineup and schedule modes speak as if 2027 is out
+    ['Lineup', (function (m) { m = (window.__pkMode && window.__pkMode.season) || 'off'; return m === 'off' ? '2027 names soon, and every year since 1999' : m === 'lineup' ? 'Who plays 2027, and every year since 1999' : 'Who plays 2027 and when, and every year since 1999'; })(), 'Lineup',   // user_testing-14, copy_review-167: lineup and schedule modes speak as if 2027 is out; Zale Dec 15: Schedule stays inside Lineup, so its line says "and when"
  'M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0'],
     ['The Farm', 'Neighborhoods, stages and the map', 'The Farm', 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'],
     ['Watch', 'Songs and sets from past summers', 'Watch', 'M3 6h18v12H3zM8 21h8'],
