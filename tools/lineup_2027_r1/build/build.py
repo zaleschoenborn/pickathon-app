@@ -1610,6 +1610,14 @@ def _lrepeat(r, stok):
 # ledger/career_points.csv. Copy Review's liner points join them; one that says the same thing in the same year is dropped.
 # Each point carries a rank so the page keeps the best few in each stretch between visits.
 def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
+# Dec 15 (Zale approved the final shelf 10:45, design_studio-272/-277): Copy Review writes every word of an act's notes in one table
+# (hook, before/after ledger, story, a bold line per visit, timeline beats). Where an act has a row, the notes are built from it alone.
+_SHC = {}
+_SHLU = None
+import glob as _glob
+for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_copy_*.csv')):
+    for _r in csv.DictReader(open(_shf, encoding='utf-8')):
+        if _r.get('act') and _r.get('hero_short'): _SHC[_nk(_r['act'])] = _r
 _ATL = {}
 _CPF = ROOT + 'ledger/career_points.csv'
 _CPOFF = {'award_won': '-10', 'award_nom': '-10', 'list': '-12', 'after': '-10', 'award': '-10', 'chart': '-12'}
@@ -2612,6 +2620,17 @@ if STREAM_HOME:
         """Dec 10 (Zale: liner notes on one line): gray before the first Pickathon, green after; thicker at each room step (diamonds at clubs, halls, theaters,
         amphitheaters, arenas); each summer a card on the line; one award mark; every other moment a plain dated line. No class words."""
         key = _nk(name); P = list(_ATL.get(key) or _ATL.get(slug) or []); L = _ALN.get(key) or _ALN.get(slug) or []
+        C = _SHC.get(key)
+        if C:   # Copy's beats are the whole timeline: no room steps, no trimming, the story lives above
+            try: _bt = json.loads(C.get('beats') or '[]')
+            except Exception: _bt = []
+            _MO = {m: '%02d' % (i + 1) for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+            def _bk(d0):
+                m0 = _re.match(r'(?:([A-Za-z]{3})[a-z]*\.? )?(\d{4})', d0 or '')
+                if not m0: return '0000-00'
+                return m0.group(2) + '-' + (_MO.get((m0.group(1) or '').lower()[:3], '06') if m0.group(1) else '06')
+            P = [(b[0], _bk(b[0]), b[1], 1, '') for b in _bt if len(b) >= 2 and b[1]]
+            L = []
         vk = [y_ + '-08' for y_ in yrs]; first = _km_(vk[0])
         seg = {}
         for p_ in P:
@@ -2621,6 +2640,7 @@ if STREAM_HOME:
         keep = []
         for i_, ps_ in seg.items():
             cap = 3 if (i_ == 0 or i_ == len(vk)) else 2
+            if C: cap = 99
             ps2 = sorted(enumerate(ps_), key=lambda t_: ((t_[1][3] or 3), t_[0]))[:cap]
             keep += [t_[1] for t_ in ps2]
         won = [p_ for p_ in P if p_[4] == 'award_won']
@@ -2640,7 +2660,7 @@ if STREAM_HOME:
                 if _km_(w_[0]) <= t: s_ = w_
                 else: break
             return _TIW_[s_[3]] if s_ and s_[3] is not None and s_[3] >= 0 else 2
-        S = _AP2_STORY.get(slug) or {}
+        S = {} if C else (_AP2_STORY.get(slug) or {})
         my = S.get('y') if S.get('y') in yrs else yrs[0]
         bodyli = lambda p_, k_: '<li class="ap2-b" style="--w:%s;--lc:%s"><p>%s</p></li>' % (tier_at(k_), '#6b655e' if k_ < first else '#4f8a4a', p_)
         out = ''.join(bodyli(p_, first - 1) for p_ in (S.get('pre') or []))
@@ -2657,6 +2677,9 @@ if STREAM_HOME:
                 # Dec 13 (Zale, Dec 3 rules): every moment has its mark on the line; awards, lists, charts, national TV and records read large, the rest quiet
                 kd2 = _mk_kind(v_)
                 big = kd2 in ('win', 'nom', 'rank', 'tv', 'rec')
+                if C:
+                    out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), E(v_[0]), E(v_[2]))
+                    continue
                 out += '<li class="ap2-m%s" style="%s"><i class="ap2-mk mk-%s" aria-hidden="true">%s</i><span class="ap2-md">%s</span><p>%s</p></li>' % (' big' if big else ' q', st, kd2, _MK_SVG.get(kd2, ''), _dfmt_md(v_[0]), E(v_[2]))
         return out
     def _ap2_hero(old, slug, name, yrs, n_vid):
@@ -2684,6 +2707,54 @@ if STREAM_HOME:
             if os.path.exists(ROOT + ic): h += '<button type="button" class="ap2-yj" data-ayj="%s" aria-label="Pickathon %s"><img src="%s" alt=""></button>' % (y_, y_, img(ic, 120, fmt='PNG'))
         h += '</span></div></div></section>'
         return h
+    def _shelf_top(C, name, slug, yrs, n_vid, old, pills, shr):
+        global _SHLU
+        if '_SHLU' not in globals() or _SHLU is None:
+            _SHLU = {}
+            for r_ in csv.DictReader(open(_CT, encoding='utf-8-sig')):
+                for n_ in (r_.get('act') or '', r_.get('lineup_act') or ''):
+                    if n_ and r_.get('lineup'): _SHLU.setdefault(_nk(n_), r_['lineup'])
+        lu = _SHLU.get(_nk(name)) or 'Music'
+        star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
+        hook = C.get('hero_short', '').strip()
+        nw = len(hook.split())
+        t = '<p class="ap2f-k">%s &middot; %s</p>%s' % (E(name), E(lu), star.group(0) if star else '')
+        t += '<h2 class="ap2f-hook%s">%s</h2>' % (' long' if nw > 6 else '', E(hook))
+        bd, bt, ad, at = (C.get('before_date') or '').strip(), (C.get('before') or '').strip(), (C.get('after_date') or '').strip(), (C.get('after') or '').strip()
+        def badge(y_, cls=''):
+            ic = 'ext/icons/y%s-icon.png' % y_[2:]
+            im = ('<img src="%s" alt="">' % img(ic, 120, fmt='PNG')) if os.path.exists(ROOT + ic) else '<i></i>'
+            return '<span class="ap2f-b%s">%s<small>%s</small></span>' % (cls, im, y_)
+        if len(yrs) >= 2:
+            # the journey strip: visits only, as year badges on one line (the before year a plain dot); the ledger under it
+            pts = ([('<span class="ap2f-d"><i></i><small>%s</small></span>' % E(bd))] if bd else []) + [badge(y_) for y_ in yrs]
+            t += '<div class="ap2f-strip" style="--n:%d">%s</div>' % (len(pts), ''.join(pts))
+            led = ''
+            if bt: led += '<p><b>%s</b>%s</p>' % (E(bd) or 'Before', E(bt))
+            if at: led += '<p><b>%s</b>%s</p>' % (E(ad) or 'After', E(at))
+            if led: t += '<div class="ap2f-led">%s</div>' % led
+        else:
+            # one visit: Before · [badge] · After in one row
+            l_ = ('<span class="ap2f-bb"><b>%s</b>%s</span>' % (E(bd) or 'Before', E(bt))) if bt else '<span class="ap2f-bb"></span>'
+            r_ = ('<span class="ap2f-ba"><b>%s</b>%s</span>' % (E(ad) or 'After', E(at))) if at else '<span class="ap2f-ba"></span>'
+            t += '<div class="ap2f-one">%s%s%s</div>' % (l_, badge(yrs[0], ' one'), r_)
+        t += '<!--sets-->'
+        # Listen is the one gold action; the social links sit beside it as small icons (no labels, Spotify not repeated)
+        _spa = (_ART_BY_NAME.get(_slug(name)) or {}).get('sp')
+        sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old) or (_re.match(r'(.*)$', 'https://open.spotify.com/artist/' + _spa) if _spa else None)
+        if sp and not _spa: pass
+        act = ''
+        if sp and lu == 'Music': act += ('<a class="ap2f-ls" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/>'
+                       '<path d="M7 9.5c3.3-1 6.8-.7 9.8 1M7.6 12.6c2.7-.8 5.6-.5 8 .9M8.2 15.5c2.1-.6 4.3-.4 6.2.7" stroke="#14110F" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span>Listen</span></a>') % (sp.group(1), sp.group(len(sp.groups())))
+        ic = ''.join(_re.sub(r'<span>.*?</span>', '', p_) for p_ in pills if 'spotify' not in p_.lower())
+        act += '<span class="ap2f-soc">%s</span>' % ic
+        t += '<div class="ap2f-act">%s</div>' % act
+        if n_vid:
+            ys = ' &middot; '.join(yrs) if len(yrs) <= 5 else '%s&ndash;%s' % (yrs[0], yrs[-1])
+            t += ('<button class="ap2f-all" type="button" data-aplay="%s"><span><b>Play all %d Pickathon video%s</b><small>%s</small></span><i aria-hidden="true">&rsaquo;</i></button>') % (slug, n_vid, '' if n_vid == 1 else 's', ys)
+        st = [p_.strip() for p_ in (C.get('story') or '').split('\n') if p_.strip()]
+        if st: t += '<div class="ap2f-story">%s</div>' % ''.join('<p>%s</p>' % E(p_) for p_ in st)
+        return t
     def _ap2_body(slug, old):
         ev = [e_ for e_ in _we if e_[4] >= 0 and _war[e_[4]][1] == slug]
         fs = [f_ for f_ in _wf if f_[1] >= 0 and _war[f_[1]][1] == slug]
@@ -2729,6 +2800,13 @@ if STREAM_HOME:
             tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)
             _nt = len(_re.findall(r'class="ap2-t(?: [^"]*)?"', tl or '')); _nv = sum(int(x_) for x_ in _re.findall(r'(\d+) videos?<', tl or ''))
             _meta = ('<span class="ap2-meta2">%d set%s%s</span>' % (_nt, '' if _nt == 1 else 's', (' &middot; %d video%s' % (_nv, '' if _nv == 1 else 's')) if _nv else '')) if _nt else ''
+            _C = _SHC.get(_nk(name))
+            if _C:
+                try: _vl = json.loads(_C.get('visit_lines') or '{}').get(y_, '')
+                except Exception: _vl = ''
+                if _vl:
+                    go = '<b class="ap2-vl">%s</b>' % E(_vl)
+                    _meta = '<span class="ap2-meta2">Pickathon %s%s</span>' % (y_, (' &middot; %d video%s' % (_nv, '' if _nv == 1 else 's')) if _nv else '')
             c_ = '<li class="ap2-s" style="--yp:%s;--yi:%s;--bd:%s;--bdN:%s;--bdL:%s;--tx:%s;--wm:%s;--hz:%s;--yic:%s">%s<div class="ap2-c">%s<div class="ap2-h">%s%s</div>' % (Pb['paper'], Pb['ink'], Pb['ink'], _hx(.19), _hx(.26), _txc, _wm, _hzu, _yic, icn, cvh, go, _meta)
             if tl: c_ += '<div class="ap2-ts">%s</div>' % tl
             ycards[y_] = c_ + '</div></li>'
@@ -2747,6 +2825,7 @@ if STREAM_HOME:
             _top += '<div class="ap2-soc">%s%s</div>' % (''.join(_pills[:6]), _shr)
         # Dec 13 (Zale): "When and where" as on the Farm: day and time, the place's emblem, its name, "See the Friday schedule". Hidden stages
         # (data.json secretStages: the Edge, the Slab, the Pumphouse) are marked so the 2027 lineup can hold them back; past years show every set.
+        _C = _SHC.get(_nk(name))
         _ly = yrs[-1]; _sets = []
         _SH = {_slug(x_['n']): x_['h'] for x_ in d.get('stages', [])}
         _SEC = {_slug(x_['n'].replace('The ', '')) for x_ in d.get('secretStages', [])} | {_slug(x_['id']) for x_ in d.get('secretStages', [])}
@@ -2772,8 +2851,15 @@ if STREAM_HOME:
                 _sets.append((_dy, _st, _row))
         _dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
         _sets = sorted({x_[2]: x_ for x_ in _sets}.values(), key=lambda x_: (_dord.get(x_[0][:3], 9), x_[1]))
-        if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
-        h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
+        if _C:
+            # Dec 15 (Zale approved the final shelf 10:45; design_studio-272): hook, journey strip or one-visit row, Before/After ledger,
+            # Listen (the one gold action) with small social icons, Play all, Copy's story, then the journey. Past artists: no schedule.
+            _top = _shelf_top(_C, name, slug, yrs, n_vid, old, _pills, _shr)
+            if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">At Pickathon 2027</h3>%s</div>' % ''.join(x_[2] for x_ in _sets))
+            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick">The journey</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
+        else:
+            if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
+            h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
         if yl:
             def _yl_card(m):
