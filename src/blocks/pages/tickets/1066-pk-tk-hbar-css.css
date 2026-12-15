@@ -932,3 +932,51 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
 @media (min-width:1100px) {
   #tk7#tk7#tk7.t7-hm .t7h-ph { height: clamp(260px, calc(100vh - var(--pk-hdrh,89px) - 290px), 560px); } /* Dec 14: cap 560 so panel 3 fills a laptop screen */
 }
+
+/* Dec 15 (Zale "Do it" 03:28; Design Studio -246 fixes 4-5): the Tickets steps match Home's tightened picker and bar.
+   Dark day tiles with a gold ring and gold words on the picked day, Wednesday dashed as the add-on; the picked pass keeps the gold box
+   (16px corners); add-on and Patron rows plain with hairlines; one 64px bottom bar with the item and price flat on the left and a gold
+   48px Continue on the right. For 1066 (Design Studio's layer); Home's own copy lives in 1130. */
+html body #tk7#tk7#tk7 .t7-tile { background: #1C191A !important; color: #F2EDE3 !important; border: 1px solid rgba(242,237,227,.22) !important; box-shadow: none !important; outline: none !important; }
+html body #tk7#tk7#tk7 .t7-tile:first-child { border-style: dashed !important; }
+html body #tk7#tk7#tk7 .t7-tile.on { border: 2px solid #D6B54A !important; color: #F2CF62 !important; }
+html body #tk7#tk7#tk7 .t7-tile.on * { color: #F2CF62 !important; }
+html body #tk7#tk7#tk7 .t7h-cp { border: 2px solid #D6B54A !important; border-radius: 16px !important; }
+html body #tk7#tk7#tk7 .t7-up, html body #tk7#tk7#tk7 .t7-alt { background: transparent !important; border: 0 !important; border-top: 1px solid rgba(242,237,227,.16) !important; border-radius: 0 !important; box-shadow: none !important; padding: 12px 4px !important; margin: 0 !important; }
+html body #tk7#tk7#tk7 .t7-bar { min-height: 64px !important; padding-top: 8px !important; padding-bottom: 8px !important; background: #15110F !important; border-top: 1px solid rgba(242,237,227,.12) !important; }
+html body #tk7#tk7#tk7 .t7-bar .r { display: flex !important; align-items: center !important; gap: 12px !important; }
+html body #tk7#tk7#tk7 .t7-bar .t7-ord { flex: none !important; width: auto !important; max-width: none !important; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 4px !important; height: 48px !important; }
+html body #tk7#tk7#tk7 .t7-bar .t7-ord > span { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; }
+html body #tk7#tk7#tk7 .t7-bar .t7-ord small, html body #tk7#tk7#tk7 .t7-bar .t7-ord b { white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; max-width: none !important; }
+html body #tk7#tk7#tk7 .t7-bar .t7-ord small { text-transform: uppercase; letter-spacing: .06em; font-size: 14px !important; }
+html body #tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-pri { flex: 1 1 auto !important; min-width: max-content !important; height: 48px !important; min-height: 48px !important; border-radius: 8px !important; background: #D6B54A !important; border-color: #D6B54A !important; color: #15110F !important; white-space: nowrap !important; }
+@media (min-width:768px) {
+  html body #tk7#tk7#tk7 .t7-bar .t7-ord > span { flex-direction: row !important; align-items: baseline !important; gap: 8px !important; }
+}
+/* the step photo always fits its title: the words sit in the flow and the photo grows to hold them (the 2-line "When are you coming?"
+   was cut off under the step names when the photo was fitted short) */
+html body #tk7#tk7#tk7 .t7-hero { height: auto !important; min-height: 84px; display: flex !important; flex-direction: column !important; justify-content: flex-end !important; }
+html body #tk7#tk7#tk7 .t7-hero > .tx { position: relative !important; inset: auto !important; padding: 14px 18px 12px !important; }
+/* short phones (Zale Dec 15, "trim to fit"): the whole Days step fits without scrolling, so the Patron pass is never hidden:
+   one-line title on a shorter photo, one-line Patron row (full text on its own screen after a tap), tighter add-on row */
+@media (max-width:767px) and (max-height:760px) {
+  html body #tk7#tk7#tk7 .t7-hero { min-height: 0 !important; }
+  html body #tk7#tk7#tk7#tk7#tk7 .t7-hero h1 { font-size: 24px !important; line-height: 1.05 !important; }
+  html body #tk7#tk7#tk7 .t7-hero > .tx { padding: 12px 16px 8px !important; }
+  html body #tk7#tk7#tk7 .t7-alt { display: flex !important; align-items: baseline !important; gap: 8px !important; padding: 10px 4px !important; }
+  html body #tk7#tk7#tk7 .t7-alt > b { flex: none !important; white-space: nowrap !important; }
+  html body #tk7#tk7#tk7 .t7-alt > span { flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; display: block !important; }
+  html body #tk7#tk7#tk7 .t7-up { padding: 10px 4px !important; }
+  html body #tk7#tk7#tk7 .t7-up > span { font-size: 15px !important; line-height: 1.3 !important; }
+}
+@media (max-width:767px) and (max-height:760px) {
+  html body #tk7#tk7#tk7 .t7-alt, html body #tk7#tk7#tk7 .t7-up { width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; overflow: hidden !important; }
+  html body #tk7#tk7#tk7 .t7-up > span { white-space: normal !important; min-width: 0 !important; }
+}
+@media (max-width:767px) {
+  html body #tk7#tk7#tk7 .t7-page, html body #tk7#tk7#tk7 .t7-mid { min-width: 0 !important; max-width: 100% !important; }
+}
+@media (max-width:767px) and (max-height:640px) {
+  html body #tk7#tk7#tk7 .t7-up, html body #tk7#tk7#tk7 .t7-alt { padding: 8px 2px !important; }
+  html body #tk7#tk7#tk7 .t7h-cp { padding-top: 10px !important; padding-bottom: 10px !important; }
+}

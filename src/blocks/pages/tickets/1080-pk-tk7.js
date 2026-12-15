@@ -764,7 +764,7 @@
       return (
         hero(false, '', 'Already have a pass', 'Add to your pass') +
         '<div class="t7-q"><div class="t7-alert"><b>You’re adding to a pass you already have.</b><p>Pick camping, parking or meals on the next steps. Your pass isn’t part of this order.</p></div><button type="button" class="t7-glink" data-a="newpass">Buy passes instead</button></div>' +
-        bar('Next: people', true)
+        bar('Continue', true)
       );
     var r = rec(),
       p = plan(),
@@ -1032,7 +1032,7 @@
       alt +
       '</div>' +
       '</div>' +
-      bar('Next: people', !!(p && p.k)).replace('class="t7-bar', 'class="t7-bar t7-m1')
+      bar('Continue', !!(p && p.k)).replace('class="t7-bar', 'class="t7-bar t7-m1')
     );
   }
   /* Dec 9 (Zale): Home's "Come this August" USES the Days step: photo left with the day tiles and day panel, Early Bird prices on the right (pass card and the adult/teen/kid row), Next as a cream round pill that hands off to Tickets. */
@@ -1057,7 +1057,7 @@
       /* Dec 12 (Zale's laptop): Next uses the site's primary button, like the bar's; "Kids free" only when no Kids card says it */
       '<button type="button" class="t7-btn t7-pri t7h-next" data-a="next"' +
       (DB.ok ? '' : ' disabled') +
-      '>Next: people <span aria-hidden="true">→</span></button><p class="t7h-fine">' +
+      '>Continue</button><p class="t7h-fine">' /* Dec 15 (Zale "Do it", Design Studio -246 fix 5): Continue */ +
       'Fee included' /* Dec 14: "Kids free" is already said once above (the price line before a pick, the Kids card after) */ +
       '</p></div></div>' +
       homeBar()
@@ -1244,7 +1244,7 @@
       p4 = unit('p4'),
       box,
       act,
-      lab = 'Next: people →';
+      lab = 'Continue'; /* Dec 15 (Zale, -246 fix 5) */
     if (n) {
       box =
         '<button type="button" class="t7-ord" data-a="cart" aria-label="Your order"><span><small>' +
@@ -1287,7 +1287,7 @@
         '<div class="t7-q"><p class="t7-pass">Camping and parking go by vehicle. This count only matters if you ride the shuttle.</p>' +
         row(IMG.who, 'People', 'Each with their own pass', 'adult', r0.adult, 1) +
         '</div>' +
-        bar('Next: travel', r0.adult > 0)
+        bar('Continue', r0.adult > 0)
       );
     }
     var r = rec(),
@@ -1379,7 +1379,7 @@
       '</p><!--/gold-->' +
       '<p class="t7-note">At least one adult on every order.</p>' +
       '</div>' +
-      bar('Next: ' + NAMES[nextStep('who')].toLowerCase(), r.adult > 0)
+      bar('Continue', r.adult > 0)
     );
   }
   function splitUI(dl) {
@@ -1743,7 +1743,7 @@
       ) +
       acc('none', r.sleep === 'none', 'Stay nearby', 'Sleep in a bed and come in each day', '', '') +
       '<button type="button" class="t7-quiet" data-a="panel" data-id="ada"><u>ADA camping and parking</u> <span aria-hidden="true">→</span></button></div>' +
-      bar('Next: travel', !!r.sleep)
+      bar('Continue', !!r.sleep)
     );
   }
   function gearNote(r, g) {
@@ -1874,7 +1874,7 @@
           )) +
       gearNote(r, g) +
       '</div>' +
-      bar('Next: extras', !!g && (g !== 'later' || U.open.go === 'later' || veh))
+      bar('Continue', !!g && (g !== 'later' || U.open.go === 'later' || veh))
     );
   }
   var MEALS = [
@@ -1984,7 +1984,7 @@
         give
       ) +
       '</div>' +
-      bar(U.door === 'trip' ? 'Next: plan' : 'Next: checkout', true)
+      bar(U.door === 'trip' ? 'Continue' : 'Go to checkout', true) /* Dec 15: Continue on every step; the last one names checkout */
     );
   }
   /* Dec 12 (Zale's arrival-to-exit plan): five beats tailored to the order, in Copy Review's words
@@ -2300,7 +2300,7 @@
       var next =
         '<button type="button" class="t7-btn t7-pri t7-dnext" data-a="next"' +
         (DP.ok ? '' : ' disabled') +
-        '>Next: people →</button>';
+        '>Continue</button>';
       if (!DP.ok)
         return (
           '<aside class="t7-side t7-dside t7-dph" aria-label="Pickathon">' +
