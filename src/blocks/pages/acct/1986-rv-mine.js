@@ -837,8 +837,10 @@
       }).length;
       return {
         label: x.n + (c ? ' · ' + c : ''),
+        wk: x.n + (c ? ' · ' + c : ''),
+        num: String(+String(x.id).slice(8)),
+        aria: (x.f || x.n) + (c ? ', ' + c + (c === 1 ? ' set' : ' sets') + ' starred' : ''),
         on: x.id === st.mineDay ? 'true' : 'false',
-        style: dayS(x.id === st.mineDay),
         pick: function () {
           self.setState({ mineDay: x.id });
         },
