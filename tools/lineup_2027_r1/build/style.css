@@ -2295,3 +2295,12 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .sgb .pkpl-gsbj{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid #5A5254;background:transparent;color:#CFC9BC;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
 .sgb .pkpl-gsbj.on{background:#F4EFE6;color:#1A1617;border-color:#F4EFE6}
 .ss-lu27.sb .sgb{margin-bottom:0!important}   /* Dec 14: the time ruler hung 12px below the pinned bar and covered the first place row */
+/* Dec 14 (handoff queue 2): before the phone bar pins, the toggle sat alone on the left (under the round menu button as the bar neared the
+   top) and jumped right when it pinned. Now nothing moves on pin: the bat and "The 2027 Lineup" keep their room, hidden, so the toggle
+   sits on the right in both states; pinning only shows them. Desktop unchanged. */
+@media (max-width:1023px){
+  .lu27sb:not(.pin) .lu27mid{display:block}
+  .lu27sb:not(.pin) .lu27bat,.lu27sb:not(.pin) .lu27k{display:block;visibility:hidden}
+}
+/* Dec 15 (Zale): the whole schedule tile is one tap target (the star keeps its own) */
+.pkpl-sgc{cursor:pointer}

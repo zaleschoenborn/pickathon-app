@@ -144,8 +144,19 @@
       var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
       if (L27.length) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-        var st0 = c.getAttribute('data-start'), i0 = 0;   // Dec 13: Play on the photo starts at the act shown
-        if (st0) L27.forEach(function (x, i) { if (x.a === st0 && !i0) i0 = i; });
+        // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
+        // showing now (the ring's data-start is not set until the first change, so the first photo started the list's first act), match
+        // names loosely, and if the act on the photo is outside the picked filter, it plays first and the filtered list follows.
+        var onp = op27.querySelector('.ss-ph.on'), st0 = (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
+          cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+        if (st0) {
+          i0 = -1; L27.forEach(function (x, i) { if (i0 < 0 && cn(x.a) === cn(st0)) i0 = i; });
+          if (i0 < 0) {
+            var hc = Array.prototype.filter.call(lu27.querySelectorAll('.ss-c[data-u]'), function (x) { return cn(x.dataset.an) === cn(st0); })[0];
+            if (hc) { var im0 = hc.querySelector('img'); L27.unshift({ u: hc.dataset.u, c: hc.dataset.an + ' · Promo', k: null, a: hc.dataset.an, s: 'Promo', y: hc.dataset.ay || '', th: im0 ? im0.src : '', po: im0 ? im0.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }); }
+            i0 = 0;
+          }
+        }
         window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
         return;
       }
@@ -466,9 +477,12 @@
             if (!best || sco < best[0]) best = [sco, SW, SH, L, T];
           }
         });
+        // Dec 14 (Zale, jerky pages): the box never moves; the photo is placed with a transform, which is not a layout shift.
+        // The box fills the frame (fill), then is scaled to the chosen size and slid into place from its top-left corner.
         im.style.objectFit = 'fill'; im.style.objectPosition = '0 0';
-        im.style.width = best[1].toFixed(0) + 'px'; im.style.height = best[2].toFixed(0) + 'px';
-        im.style.left = best[3].toFixed(0) + 'px'; im.style.top = best[4].toFixed(0) + 'px'; im.style.right = 'auto'; im.style.bottom = 'auto';
+        im.style.left = '0'; im.style.top = '0'; im.style.width = '100%'; im.style.height = '100%'; im.style.right = 'auto'; im.style.bottom = 'auto';
+        im.style.transformOrigin = '0 0';
+        im.style.transform = 'translate(' + best[3].toFixed(0) + 'px,' + best[4].toFixed(0) + 'px) scale(' + (best[1] / w).toFixed(4) + ',' + (best[2] / h).toFixed(4) + ')';
       });
     }
     [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
@@ -562,7 +576,8 @@
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = e.target.closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
-      sch.addEventListener('click', function (e) { var b = e.target.closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+      // Dec 15 (Zale: "I can only click on the name, not anywhere on the tile"): the whole tile opens the act; only the star does its own thing
+      sch.addEventListener('click', function (e) { if (e.target.closest('.pkpl-star')) return; var b = e.target.closest('[data-l27p]'), tl = !b && e.target.closest('.pkpl-sgc'); if (tl) b = tl.querySelector('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
         // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
         var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
         if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
@@ -570,9 +585,12 @@
         // liner notes (the place view's still, 0731), whatever plays keeps playing
         var z = (D.sets || []).filter(function (x) { return String(x.id) === String((b.closest('[data-sid]') || {}).dataset && b.closest('[data-sid]').dataset.sid); })[0];
         var st0 = z && ((D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {});
-        if (nm && window.__pkActStill) { window.__pkActStill({ n: nm, i: (A.i || PH27[b.dataset.l27p] || ''), ak: b.dataset.l27p,
+        var so = nm && { n: nm, i: (A.i || PH27[b.dataset.l27p] || ''), ak: b.dataset.l27p,
           kick: [z ? dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]) : '', st0 && D.hoods && D.hoods[st0.h] ? D.hoods[st0.h].n : ''].filter(Boolean).join(' \u00b7 '),
-          jump: function (day, start, stage) { if (window.__lu27Jump) window.__lu27Jump(day, start, stage); } }); return; }
+          jump: function (day, start, stage) { if (window.__lu27Jump) window.__lu27Jump(day, start, stage); } };
+        if (so && window.__pkActStill) { window.__pkActStill(so); return; }
+        // Dec 15: the still lives in the player's code, which loads on first use; load it rather than fall back to the old pop-up
+        if (so && window.__pkPagesLoad) { window.__pkPagesLoad('player', function () { if (window.__pkActStill) window.__pkActStill(so); else pop27(b.dataset.l27p); }); return; }
         pop27(b.dataset.l27p); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () {

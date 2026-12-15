@@ -25,10 +25,18 @@ for k, a in d['artists'].items():   # the site's own promo videos fill the rest
     if v and canon(a['n']) not in promo:
         promo[canon(a['n'])] = 'https://www.youtube.com/watch?v=' + v[0]
 
-VN = {'woods': ['Woods', 'Woods Stage'], 'galaxy': ['Galaxy Barn'], 'lucky': ['Lucky Barn'], 'paddock': ['Paddock'], 'grove': ['Grove'],
+VN = {'woods': ['Woods', 'Woods Stage'], 'galaxy': ['Galaxy Barn'], 'lucky': ['Lucky Barn', 'Workshop Barn'], 'paddock': ['Paddock', 'Paddock Stage'], 'grove': ['Grove'],
       'cherryhill': ['Cherry Hill'], 'windmill': ['Windmill']}
 pb_files = sorted(f for f in os.listdir(os.path.join(ROOT, 'i')) if f.startswith('pk-pb-'))
 hoods = {}
+def owns(B, b, n):
+    """Dec 15: may this photo (place name that year n, '' if unknown) sit on build card b? Only one card that year: yes. Several (an
+    earlier stage beside today's place, or two old stages): the photo's name that year must be the card's, and an unnamed photo goes
+    to today's own card only."""
+    same = [x for x in B if x['y'] == b['y']]
+    if len(same) < 2: return True
+    if not n: return not b.get('ln')
+    return canon(n) == canon(b.get('pn') or '') or (not b.get('ln') and not b.get('pn'))
 for hid, h in d['hoods'].items():
     ph = []
     for x in (h.get('hr') or []) + (h.get('g') or []):
@@ -54,23 +62,39 @@ for hid, h in d['hoods'].items():
     # no title, the card reads "<Place> <year>"), designers, builders, the story (facts only; score 0 = no story on record)
     hf = sorted(f for f in os.listdir(B + 'stream/') if re.fullmatch(r'place_year_stories_%s_dec\d\d_draft\d+\.csv' % hid, f))
     if hf:
+        # Dec 15 (journey_route.py): rows arrive routed to today's place. lane blank = this place in its own years (merges into that
+        # year's card); lane set = an earlier stage that stood here (Treeline under Cherry Hill, Mt Hood and Starlight under the Paddock):
+        # its own card, its name that year, its own stage's videos. pn = the place's name that year when it differs from today's.
         for q in csv.DictReader(open(B + 'stream/' + hf[-1], encoding='utf-8-sig')):
-            y = str(q['year']).strip()
-            r = years.setdefault(y, {'y': y, 'n': '', 'de': '', 'bu': '', 'sp': '', 'd': '', 'pt': ''})
+            y, ln = str(q['year']).strip(), (q.get('lane') or '').strip()
+            k = y if not ln else y + '|' + ln
+            r = years.setdefault(k, {'y': y, 'n': '', 'de': '', 'bu': '', 'sp': '', 'd': '', 'pt': ''})
             r['n'] = q['build_name'].strip()
             r['de'] = q['designers'].strip().replace('; ', ', ')
             r['bu'] = q['builders'].strip()
             r['d'] = q['build_story'].strip() if (q.get('score') or '0').strip() not in ('', '0') else ''
             r['ply'] = q['ply_id']
+            pn = (q.get('place_that_year') or '').strip()
+            if pn and canon(pn) != canon(h.get('n') or hid): r['pn'] = pn
+            if ln: r['ln'] = ln
+            if (q.get('vn') or '').strip(): r['vn'] = q['vn'].strip().split('|')
+    # a today-place card with no History row in a year an earlier stage held (Paddock 2018 = Mt Hood and Starlight) was never a place
+    for k in [k for k, r in years.items() if '|' not in k and not r.get('ply') and any(x.get('ln') and x['y'] == r['y'] for x in years.values())]:
+        del years[k]
     for y, r in years.items():
-        r['ph'] = ['i/' + f for f in pb_files if f.startswith('pk-pb-%s-%s-' % (hid, y))]
-        if (h.get('hy') or {}).get(y): r['ph'].insert(0, h['hy'][y])
-        r['ph'] += [p['i'] for p in ph if p['y'] == y and p['i'] not in r['ph']]
-        vids = [v for v in d.get('videos') or [] if v.get('vn') in VN.get(hid, []) and str(v.get('y')) == y]
+        y = r['y']
+        r['ph'] = []
+        if not owns(years.values(), r, ''):   # two stages that year (Mt Hood and Starlight): unnamed place photos go to neither
+            pass
+        else:
+            r['ph'] = ['i/' + f for f in pb_files if f.startswith('pk-pb-%s-%s-' % (hid, y))]
+            if (h.get('hy') or {}).get(y): r['ph'].insert(0, h['hy'][y])
+            r['ph'] += [p['i'] for p in ph if p['y'] == y and p['i'] not in r['ph']]
+        vids = [v for v in d.get('videos') or [] if v.get('vn') in (r.get('vn') or VN.get(hid, [])) and str(v.get('y')) == y]
         r['mu'] = [{'u': ('https://www.youtube.com/watch?v=' + v['id']) if not v.get('vm') else 'https://vimeo.com/' + v['vm'] + ('/' + v['vh'] if v.get('vh') else ''),
                     'a': v.get('a') or '', 's': v.get('s') or '', 'y': y, 'th': v.get('th') or ''} for v in vids if v.get('f') != 1][:40]
     hoods[hid] = {'n': h.get('n') or hid, 't': h.get('t') or '', 'hook': h.get('hook') or '', 'ic': h.get('icw') or '', 'ph': ph[:12],
-                  'builds': sorted(years.values(), key=lambda r: r['y'], reverse=True)}
+                  'builds': sorted(years.values(), key=lambda r: (r['y'], not r.get('ln'), r.get('ln') or ''), reverse=True)}
 
 # ---- Dec 14 13:20 (Zale, corrections A and B): the window is a gallery of the place over the years, per lineup; tiles are experiences
 # with a photo of that experience here. STAND-IN picks from Photo Catalog's tags and scores (work/design_lineup_watch/place_gallery_dec14/
@@ -110,11 +134,15 @@ if pp:
         if bk == 'build':
             byy = {}
             for r in L: byy.setdefault(r['year'], []).append(r['file'])
+            nm = {r['file']: r.get('place_name_that_year') or '' for r in L}
             for b in h['builds']:
-                if b['y'] in byy:
-                    b['ph'] = byy[b['y']] + [x for x in b['ph'] if x not in byy[b['y']]]
-                    b['cover'] = byy[b['y']][0]
-            h.setdefault('gal', {})['art'] = [{'i': L2[0], 'y': y, 'n': '', 'po': ''} for y, L2 in sorted(byy.items(), reverse=True)]
+                mine = [f for f in byy.get(b['y'], []) if owns(h['builds'], b, nm.get(f, ''))]
+                if mine:
+                    b['ph'] = mine + [x for x in b['ph'] if x not in mine]
+                    b['cover'] = mine[0]
+            # Dec 15: the picks replace the Art gallery only for the years they cover (Lucky's picks stop at 2023; its 2024-26 builds stay)
+            old = [x for x in (h.get('gal') or {}).get('art', []) if x['y'] not in byy]
+            h.setdefault('gal', {})['art'] = sorted([{'i': L2[0], 'y': y, 'n': '', 'po': ''} for y, L2 in byy.items()] + old, key=lambda x: x['y'], reverse=True)
         else:
             h.setdefault('gal', {})[bk] = [{'i': r['file'], 'y': r['year'], 'n': r['place_name_that_year'], 'po': po(r)} for r in L]
         n_pp += len(L)
@@ -123,7 +151,7 @@ if True:
     for h in hoods.values():   # a build year with no build photo of its own shows the place's Art photo of that year
         for b in h['builds']:
             for x in (h.get('gal') or {}).get('art', []):
-                if x['y'] == b['y'] and x['i'] not in b['ph']: b['ph'].append(x['i'])
+                if x['y'] == b['y'] and x['i'] not in b['ph'] and owns(h['builds'], b, x.get('n') or ''): b['ph'].append(x['i'])
 
 # ---- Dec 14 13:20 (Zale, correction C): every subject with a set on a stage gets the same liner notes as the Lineup page. Acts whose notes
 # the lineup build does not write (DJs, wellness, curation meals, readings, some family programs) get a page here, in the same markup.

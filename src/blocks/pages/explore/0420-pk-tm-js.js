@@ -287,11 +287,13 @@
     if (!root) return;
     /* design_lineup_artist-80 (Zale Nov 29): the Lineup control loses its year dropdown and reads just "Lineup"; past years live in the Archive */
     try {
-      var tabFull = ['lineup', 'archive', 'watch'].indexOf(T.r) >= 0; /* design_lineup_watch-151 (Zale Dec 13 17:30): Lineup and Watch go full screen on phones too */
+      /* Zale Dec 14 (jerky pages): the address decides, the same rule start block 0008 uses before paint. The app's own route and
+         stack lag the address while a page boots, and reading them here turned the header off, on and off again (Watch shifted twice). */
+      var ar = routeOf(location.hash),
+        tabFull = ['lineup', 'archive', 'watch'].indexOf(ar) >= 0; /* design_lineup_watch-151 (Zale Dec 13 17:30): Lineup and Watch go full screen on phones too */
       fullPage(
         window.innerWidth < 900 && /* Dec 13 (Zale): desktop keeps its header and footer; phones and tablets (browser and app) go full screen */
-          (['past', 'act'].indexOf(T.r) >= 0 || tabFull) &&
-          (!cs || cs.r === T.r),
+          (['past', 'act'].indexOf(ar) >= 0 || tabFull),
         (tabFull && !isApp()) /* Lineup and Watch in a phone browser: no back arrow, the browser has its own */ ||
           !!document.querySelector('.pk-vo:not(.pk-vo-idle)') /* Zale Dec 14 (jerky): a playing video keeps the page full screen (no header coming back behind it); only the arrow steps aside */
       );

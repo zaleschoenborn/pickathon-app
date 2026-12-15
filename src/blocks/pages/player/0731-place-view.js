@@ -69,7 +69,7 @@
   function stagesOf(id, d) {
     return d.stages
       .filter(function (x) {
-        return x.h === id;
+        return id === '*' ? !!(X && X.hoods[x.h]) : x.h === id;   /* '*' = every public place (the 2027 lineup's schedule in the player) */
       })
       .map(function (x) {
         return x.id;
@@ -93,7 +93,9 @@
           gw = (a.gn || []).slice(0, 2).map(function (g) {
             return G[g] || g;
           });
+        var stg = d.stages.filter(function (x) { return x.id === s.st; })[0] || {};
         return {
+          pl: stg.n || '',
           key: s.id,
           ak: s.a,
           n: a.n || '',
@@ -268,6 +270,13 @@
       '.pk-vo-ph .pk-vo-up.pkpv-in{display:block!important;background:#2B2628;padding:0 0 120px!important;margin:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in){background:#2B2628;margin:0!important;padding:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in) .pk-vo-upl{display:none!important}',
+      /* Dec 15 (Zale, Briscoe): an act with nothing to play shows its photo exactly where and how big the player's video sits (16:9 under the
+         status bar), and the liner notes scroll under it, locked below, like the player; they never pull up over the photo */
+      '@media (max-width:1023px),(pointer:coarse){' +
+        '.pkpv-st .pkpv-stw:not(#pkz#pkz){height:calc(56.25vw + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;z-index:8;box-shadow:0 -80px 0 0 #000}' +
+        '.pkpv-st .pkpv-stw:not(#pkz#pkz)>img{height:100%}.pkpv-st .pkpv-stw:not(#pkz#pkz) .pkpv-cap{bottom:14px}' +
+        '.pkpv-st .pkpv-stn:not(#pkz#pkz){margin-top:0;border-radius:0;box-shadow:none}.pkpv-st .pkpv-stn:not(#pkz#pkz)>i{display:none}' +
+      '}',
       /* Dec 14 (handoff item 1): desktop (a mouse, 1024px and wider) puts the window on the left, full height and sticky, and the place's
          sheet in a 520px column on the right that scrolls; touch tablets keep the phone layout in both orientations (rulebook) */
       '@media (min-width:1024px) and (pointer:fine){' +
@@ -918,6 +927,11 @@
     if (b.sp) T.push({ n: b.sp.replace(/\s*\(.*\)$/, ''), r: 'Partner' + ((b.sp.match(/\((.*)\)/) || [])[1] ? ' · ' + b.sp.match(/\((.*)\)/)[1] : '') });
     return T;
   }
+  /* Dec 15 (Pickathon History journey files): a build card carries the place's name that year when it differs from today's (Treeline
+     Stage under Cherry Hill, Mt Hood and Starlight under the Paddock, Workshop Barn under Lucky) */
+  function pnm(b) {
+    return (b && b.pn) || hood().n;
+  }
   function drawArt(keep) {
     var h = hood(),
       B = h.builds || [];
@@ -935,7 +949,7 @@
       bd.style.backgroundImage = 'url("i/y' + b.y.slice(2) + '-circle.webp")';
       j.appendChild(bd);
       j.appendChild(E('span', 'yr', b.y));
-      j.appendChild(E('span', 'en', b.n || h.n + ' ' + b.y));
+      j.appendChild(E('span', 'en', b.n || pnm(b) + ' ' + b.y));
       var by = [b.de, b.bu].filter(Boolean)[0];
       if (by) j.appendChild(E('span', 'by', by.replace(/\s*\([^)]*\)/g, '')));
       var bi = E('span', 'bi' + (b.ph && b.ph.length ? '' : ' none'));
@@ -962,7 +976,7 @@
   function drawBuild(b) {
     var h = hood(),
       ph = b.ph && b.ph.length ? b.ph : [(h.ph[0] || {}).i || ''];
-    var w = win(ph[S.bi % ph.length], h.n + ' · ' + b.y, b.n || h.n + ' ' + b.y, ph.length, S.bi % ph.length);
+    var w = win(ph[S.bi % ph.length], pnm(b) + ' · ' + b.y, b.n || pnm(b) + ' ' + b.y, ph.length, S.bi % ph.length);
     w.style.height = 'min(110vw,560px)';
     w.style.maxHeight = 'none';
     w.style.position = 'relative';
@@ -978,7 +992,7 @@
     el.appendChild(w);
     var sh = E('div', 'pkpv-sh'),
       bn = E('div', 'pkpv-bn');
-    bn.appendChild(E('h3', '', h.n + ' ' + b.y));
+    bn.appendChild(E('h3', '', pnm(b) + ' ' + b.y));
     bn.appendChild(E('div', 's', b.n ? b.n : 'The ' + b.y + ' build'));
     if (b.d) bn.appendChild(E('p', '', b.d));
     var T = team(b);
@@ -1002,14 +1016,14 @@
       bn.appendChild(ds);
     }
     if (b.mu && b.mu.length) {
-      bn.appendChild(E('div', 'k2', 'Music from ' + (/^The /.test(h.n) ? h.n : 'the ' + h.n) + ', ' + b.y));
+      bn.appendChild(E('div', 'k2', 'Music from ' + (/^The /.test(pnm(b)) ? pnm(b) : 'the ' + pnm(b)) + ', ' + b.y));
       var m = E('button', 'pkpv-mus');
       m.type = 'button';
       var mp = E('span', 'p');
       if (b.mu[0].th) mp.style.backgroundImage = 'url("' + b.mu[0].th + '")';
       m.appendChild(mp);
       var mt = E('span');
-      mt.appendChild(E('b', '', 'Play ' + h.n + ', ' + b.y));
+      mt.appendChild(E('b', '', 'Play ' + pnm(b) + ', ' + b.y));
       var names = [];
       b.mu.forEach(function (x) {
         if (names.indexOf(x.a) < 0) names.push(x.a);
@@ -1018,7 +1032,7 @@
       m.appendChild(mt);
       m.onclick = function () {
         if (!window.__pkRadio) return;
-        window.__pkRadio(b.mu.map(function (x) { return { u: x.u, a: x.a, s: x.s, y: x.y, th: x.th, vn: h.n }; }), h.n + ' ' + b.y, true, null, { key: 'placeyr:' + S.id + ':' + b.y, show: h.n, y: b.y, episodes: b.mu.length, seasons: 1, line: '', h: '', r: '', icon: h.ic, cover: '', chan: false, link: null }, 0);
+        window.__pkRadio(b.mu.map(function (x) { return { u: x.u, a: x.a, s: x.s, y: x.y, th: x.th, vn: pnm(b) }; }), pnm(b) + ' ' + b.y, true, null, { key: 'placeyr:' + S.id + ':' + b.y + (b.ln ? ':' + b.ln : ''), show: pnm(b), y: b.y, episodes: b.mu.length, seasons: 1, line: '', h: '', r: '', icon: h.ic, cover: '', chan: false, link: null }, 0);
         played = true;
       };
       bn.appendChild(m);
@@ -1091,6 +1105,87 @@
     still({ n: o.n, i: o.i || '', ak: o.ak || '', kick: o.kick || '', jump: o.jump || null, key: '' }, false);
   };
   window.__pkPlaceClose = close;
+  /* Dec 15 (Zale: Schedule in the lineup player shrank the video and dropped him on the Lineup page): the lineup player's Schedule stays
+     in the player. The page between the video and the bar becomes the whole lineup's schedule for the picked lineup: day pegs, then one
+     row per set in time order with its place. A row whose act is in the playing list plays there (P.go); an act with nothing to play
+     opens its still with the notes. P = { Q, i, go, lu: picked lineup name or '' }. */
+  var LS = { day: '' };
+  window.__pkLuSched = function (host, P) {
+    css();
+    return load().then(function () {
+      var d = D();
+      if (!d) return;
+      var lk = '';
+      Object.keys(LUN).forEach(function (k) { if (P.lu && LUN[k].toLowerCase() === String(P.lu).toLowerCase()) lk = k; });
+      var R = allRows('*').filter(function (r) { return !lk || r.l === lk; }),
+        Ds = daysOf(R);
+      if (!Ds.some(function (x) { return x.id === LS.day; })) {
+        var cur = (P.Q[P.i] || {}).a, mine = R.filter(function (r) { return r.n === cur; })[0];
+        LS.day = mine ? mine.day : Ds.length ? Ds[0].id : '';
+      }
+      host.textContent = '';
+      host.classList.add('pkpv-in');
+      host.classList.remove('pk-vo-eps');
+      var pg = E('div', 'pkpv-pegs');
+      Ds.forEach(function (x) {
+        var b = E('button', '', x.n);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(x.id === LS.day));
+        b.onclick = function (e) {
+          e.stopPropagation();
+          LS.day = x.id;
+          window.__pkLuSched(host, P);
+        };
+        pg.appendChild(b);
+      });
+      host.appendChild(pg);
+      var nm = (P.Q[P.i] || {}).a, focus = null;
+      R.filter(function (r) { return r.day === LS.day; }).forEach(function (r) {
+        var on = !!nm && r.n === nm,
+          b = rowEl(r, on && !!r.u),
+          em = b.querySelector('.p em');
+        if (em) em.textContent = r.pl;   /* across places the row names its place, not its kind */
+        b.onclick = function (e) {
+          e.stopPropagation();
+          var k = -1;
+          P.Q.forEach(function (q, x) { if (k < 0 && canon(q.a) === canon(r.n)) k = x; });
+          if (k >= 0) return P.go(k);
+          if (!r.u) return still(r, true);
+          if (P.add) return P.add({ u: r.u, c: r.n + ' · Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
+          playFrom([r], 0, true);
+        };
+        host.appendChild(b);
+        if (on && !focus) focus = b;
+      });
+      if (focus) setTimeout(function () { try { focus.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
+    });
+  };
+  /* Dec 15 (design_farm-166/-168): the same first rows the place's Schedule shows, as data, so the Farm's half card and this sheet never
+     disagree. __pkPlaceRows(id, {day, chip, n}) -> Promise of {day, days:[{id, f}], chips:[{l, n}], rows:[{t, n, a, s, i, l, kind, g,
+     key, u}]}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
+  window.__pkPlaceRows = function (id, o) {
+    o = o || {};
+    return load().then(function () {
+      if (!D()) return null;
+      var R = allRows(id),
+        Ds = daysOf(R),
+        day = o.day && Ds.some(function (x) { return x.id === o.day; }) ? o.day : Ds.length ? Ds[0].id : '',
+        chip = o.chip && o.chip !== 'all' && R.some(function (r) { return r.l === o.chip; }) ? o.chip : 'all',
+        rows = R.filter(function (r) {
+          return r.day === day && (chip === 'all' || r.l === chip);
+        });
+      if (o.n) rows = rows.slice(0, o.n);
+      return {
+        day: day,
+        chip: chip,
+        days: Ds.map(function (x) { return { id: x.id, f: x.f || '' }; }),
+        chips: lineupsOf(R).map(function (x) { return { l: x.l, n: x.n }; }),
+        rows: rows.map(function (r) {
+          return { t: r.t, n: r.n, a: r.ak, s: r.s, i: r.i, l: r.l, kind: r.kind, g: r.g, key: r.key, u: r.u };
+        }),
+      };
+    });
+  };
   window.addEventListener('pk-vo-now', function () {
     played = true;
     var st = document.querySelector('.pkpv-st');   /* something started playing from the notes: the still steps aside */

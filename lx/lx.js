@@ -414,8 +414,19 @@ function pkPick(box, opt) {
       var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
       if (L27.length) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-        var st0 = c.getAttribute('data-start'), i0 = 0;   // Dec 13: Play on the photo starts at the act shown
-        if (st0) L27.forEach(function (x, i) { if (x.a === st0 && !i0) i0 = i; });
+        // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
+        // showing now (the ring's data-start is not set until the first change, so the first photo started the list's first act), match
+        // names loosely, and if the act on the photo is outside the picked filter, it plays first and the filtered list follows.
+        var onp = op27.querySelector('.ss-ph.on'), st0 = (onp && onp.dataset.n) || c.getAttribute('data-start') || '', i0 = 0,
+          cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+        if (st0) {
+          i0 = -1; L27.forEach(function (x, i) { if (i0 < 0 && cn(x.a) === cn(st0)) i0 = i; });
+          if (i0 < 0) {
+            var hc = Array.prototype.filter.call(lu27.querySelectorAll('.ss-c[data-u]'), function (x) { return cn(x.dataset.an) === cn(st0); })[0];
+            if (hc) { var im0 = hc.querySelector('img'); L27.unshift({ u: hc.dataset.u, c: hc.dataset.an + ' · Promo', k: null, a: hc.dataset.an, s: 'Promo', y: hc.dataset.ay || '', th: im0 ? im0.src : '', po: im0 ? im0.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }); }
+            i0 = 0;
+          }
+        }
         window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
         return;
       }
@@ -736,9 +747,12 @@ function pkPick(box, opt) {
             if (!best || sco < best[0]) best = [sco, SW, SH, L, T];
           }
         });
+        // Dec 14 (Zale, jerky pages): the box never moves; the photo is placed with a transform, which is not a layout shift.
+        // The box fills the frame (fill), then is scaled to the chosen size and slid into place from its top-left corner.
         im.style.objectFit = 'fill'; im.style.objectPosition = '0 0';
-        im.style.width = best[1].toFixed(0) + 'px'; im.style.height = best[2].toFixed(0) + 'px';
-        im.style.left = best[3].toFixed(0) + 'px'; im.style.top = best[4].toFixed(0) + 'px'; im.style.right = 'auto'; im.style.bottom = 'auto';
+        im.style.left = '0'; im.style.top = '0'; im.style.width = '100%'; im.style.height = '100%'; im.style.right = 'auto'; im.style.bottom = 'auto';
+        im.style.transformOrigin = '0 0';
+        im.style.transform = 'translate(' + best[3].toFixed(0) + 'px,' + best[4].toFixed(0) + 'px) scale(' + (best[1] / w).toFixed(4) + ',' + (best[2] / h).toFixed(4) + ')';
       });
     }
     [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
@@ -832,7 +846,8 @@ function pkPick(box, opt) {
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = lxT(e).closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
-      sch.addEventListener('click', function (e) { var b = lxT(e).closest('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+      // Dec 15 (Zale: "I can only click on the name, not anywhere on the tile"): the whole tile opens the act; only the star does its own thing
+      sch.addEventListener('click', function (e) { if (lxT(e).closest('.pkpl-star')) return; var b = lxT(e).closest('[data-l27p]'), tl = !b && lxT(e).closest('.pkpl-sgc'); if (tl) b = tl.querySelector('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
         // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
         var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
         if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
@@ -840,9 +855,12 @@ function pkPick(box, opt) {
         // liner notes (the place view's still, 0731), whatever plays keeps playing
         var z = (D.sets || []).filter(function (x) { return String(x.id) === String((b.closest('[data-sid]') || {}).dataset && b.closest('[data-sid]').dataset.sid); })[0];
         var st0 = z && ((D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {});
-        if (nm && window.__pkActStill) { window.__pkActStill({ n: nm, i: (A.i || PH27[b.dataset.l27p] || ''), ak: b.dataset.l27p,
+        var so = nm && { n: nm, i: (A.i || PH27[b.dataset.l27p] || ''), ak: b.dataset.l27p,
           kick: [z ? dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]) : '', st0 && D.hoods && D.hoods[st0.h] ? D.hoods[st0.h].n : ''].filter(Boolean).join(' \u00b7 '),
-          jump: function (day, start, stage) { if (window.__lu27Jump) window.__lu27Jump(day, start, stage); } }); return; }
+          jump: function (day, start, stage) { if (window.__lu27Jump) window.__lu27Jump(day, start, stage); } };
+        if (so && window.__pkActStill) { window.__pkActStill(so); return; }
+        // Dec 15: the still lives in the player's code, which loads on first use; load it rather than fall back to the old pop-up
+        if (so && window.__pkPagesLoad) { window.__pkPagesLoad('player', function () { if (window.__pkActStill) window.__pkActStill(so); else pop27(b.dataset.l27p); }); return; }
         pop27(b.dataset.l27p); });
     }
     chips.forEach(function (c) { c.addEventListener('click', function () {
@@ -1029,11 +1047,22 @@ function pkPick(box, opt) {
     while ((n = w.nextNode())) { var t = n.parentNode && n.parentNode.nodeName; if (t !== 'STYLE' && t !== 'SCRIPT' && re.test(n.nodeValue)) a.push(n); re.lastIndex = 0; }
     a.forEach(function (x) { x.nodeValue = x.nodeValue.replace(re, '2027'); });
   }
+  /* Dec 14 (Zale, jerky pages): the phone full-page look is part of the page from its first paint. The host's class follows the address
+     decision made before paint (html.pk-fullpg, start block 0008), so nothing moves when the full-page code catches up. */
+  var FPCSS = '@media (max-width:899px){:host(.pk-fparr) .ss-op .ss-ph{top:0!important;height:100%!important}'
+    + ':host(.pk-fparr) .ss-op .ss-fd{background:linear-gradient(180deg,rgba(14,12,12,.8) 0,rgba(14,12,12,.6) 160px,rgba(14,12,12,.18) 300px,rgba(14,12,12,0) 380px)!important}'
+    + ':host(.pk-fparr) .ss-op .ss-r{top:calc(72px + env(safe-area-inset-top,0px))!important;text-shadow:0 1px 10px rgba(0,0,0,.6)}'
+    + ':host(.pk-fparr) .ap2-hero .pk-star1{top:calc(12px + env(safe-area-inset-top,0px))!important}'
+    + ':host(.pk-fparr) .sx-top{padding-left:calc(68px + env(safe-area-inset-left,0px))!important}'
+    + ':host(.pk-fparr) .sx{position:relative}:host(.pk-fparr) .sx-top{position:absolute!important;top:0;left:0;right:0;z-index:6;background:linear-gradient(180deg,rgba(14,12,12,.55),rgba(14,12,12,0))!important;padding-top:calc(12px + env(safe-area-inset-top,0px))!important;border-bottom:0!important}'
+    + ':host(.pk-fparr) .sx-top .sx-sf{background:rgba(14,12,12,.5)!important;border-color:rgba(242,237,227,.35)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}';
+  function fpSync(host) { try { var on = document.documentElement.classList.contains('pk-fullpg'); if (host.classList.contains('pk-fparr') !== on) host.classList.toggle('pk-fparr', on); } catch (e) {} }
   function paint(host, key, html, css) {
+    fpSync(host);
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = '<style>' + css + '\n.phone{max-width:none;margin:0;padding-bottom:32px;min-height:0;background:transparent}.screen{display:block}'
       + '.lx-bk{display:flex;align-items:center;min-height:52px;padding:4px 8px;background:var(--ground);border-bottom:1px solid var(--line)}.lx-bk-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border-radius:4px;font:700 16px var(--text);color:var(--cream)}.lx-bk-b svg{width:22px;height:22px}.lx-bk-b:hover,.lx-bk-b:focus-visible{color:var(--gold);outline:none}@media (min-width:1000px){.lx-bk{display:none}}'
-      + '</style><div class="phone">' + html + '</div>';
+      + FPCSS + '</style><div class="phone">' + html + '</div>';
     if (STAND && (key === 's27' || key === 'y' + (window.__pkMode || {}).standin)) standIn(root, String(window.__pkMode.standin));
     host._k = key; wire(root); starBridge(root); try { fitWatch(root); } catch (e) {} try { widgets(root); } catch (e) { if (window.console) console.error('lx widgets', e); } runInline(root, html);
     if (LASTK !== key) { LASTK = key; toTop(); }
@@ -1052,6 +1081,7 @@ function pkPick(box, opt) {
 
   function sync() {
     var host = document.getElementById('lx-host'); if (!host) return;
+    fpSync(host);
     var key = host.getAttribute('data-k'); if (!key) return;
     if (host._k === key && host.shadowRoot && host.shadowRoot.firstChild) return;
     mount(host, key);

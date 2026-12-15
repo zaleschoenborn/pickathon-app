@@ -538,16 +538,27 @@
       } catch (x) {}
       var want = String(S.y ? S.id : S.vid);
       cur._want = want;
+      /* Dec 15 (Zale: "See all videos" flickered and asked Tap for sound again although sound was on): a fresh frame loses the sound
+         permission on iPhone and iPad and redraws the picture. There, a slow switch first gets the load command again; a fresh frame is
+         the last resort (12 s). Elsewhere the old timings stay. */
+      var resend = function () {
+        try {
+          if (S.y) cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'loadVideoById', args: [{ videoId: S.id, startSeconds: S.st || 0 }] }), '*');
+          else cur.contentWindow.postMessage(JSON.stringify({ method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*');
+        } catch (x) {}
+      };
       stT = setTimeout(function () {
         if (fr === cur && !started) {
           cur._k = '';
           play();
         }
-      }, 6500);
-      /* the reused frame still reports the old video after the switch: build a fresh one with the new video */
-      [2600, 4200].forEach(function (ms) {
+      }, IOS ? 12000 : 6500);
+      /* the reused frame still reports the old video after the switch: build a fresh one with the new video (iPhone: ask again first) */
+      [2600, 4200, 7000].forEach(function (ms, n) {
         setTimeout(function () {
           if (fr !== cur || cur._want !== want || !cur._has || cur._has === want) return;
+          if (IOS && n < 2) return resend();
+          if (!IOS && n > 1) return;
           cur._k = '';
           cur._has = '';
           play();
@@ -580,7 +591,8 @@
     if (sndEl) sndEl.hidden = !mu;
     try {
       var pid = S.y && S.id ? S.id : '';
-      box.style.backgroundImage = pid ? 'url(https://i.ytimg.com/vi/' + pid + '/hqdefault.jpg)' : '';
+      /* Dec 15 (flicker): the episode's own picture (set by phSync) stays; the host's still is only a fallback */
+      if (!(t && t.th && box.style.backgroundImage)) box.style.backgroundImage = pid ? 'url(https://i.ytimg.com/vi/' + pid + '/hqdefault.jpg)' : '';
       box.style.backgroundSize = 'cover';
       box.style.backgroundPosition = 'center';
     } catch (x) {}
@@ -1556,6 +1568,17 @@
   }
   function epList() {
     upEl.textContent = '';
+    if (shm && shm.key === 'lu27' && PH.v === 'sch' && window.__pkLuSched) {
+      upLab.hidden = true;
+      upEl.hidden = false;
+      var sq0 = window.__lu27Sentence ? window.__lu27Sentence() : { lu: 'Music' };
+      window.__pkLuSched(upEl, { Q: Q, i: i, lu: sq0.lu === 'Everything' ? '' : sq0.lu, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); },
+        /* an act outside the picked style joins the lineup's list right after the one playing, and plays */
+        add: function (q) { Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play(); } });
+      return;
+    }
+    upEl.classList.remove('pkpv-in');
+    if (!upEl.classList.contains('pk-vo-el')) upEl.classList.add('pk-vo-eps');
     /* Dec 14 (Zale, journey spec): a place is a season whose episodes are its schedule; the place view draws the list (0731) */
     if (shm && shm.place && shm.place.list) {
       upLab.hidden = true;
@@ -2629,9 +2652,18 @@
       if (shm && shm.place) return;
       if (shm && shm.key === 'lu27' && window.__lu27Pick) {
         var t = e && e.target && e.target.closest ? e.target.closest('[data-pk]') : null;
-        phDock(true);
         var pk = t ? t.getAttribute('data-pk') : 'st';
-        if (pk === 'view-lu') { phDock(true); return; }
+        /* Dec 15 (Zale): Lineup / Schedule switch the page under the video and stay in the player (no dock, no trip to the Lineup page) */
+        if (pk === 'view-lu' || pk === 'sch') {
+          var nv = pk === 'sch' ? 'sch' : 'lu';
+          if (PH.v !== nv) {
+            PH.v = nv;
+            if (PH.M) phSync(PH.M);
+            epList();
+          }
+          return;
+        }
+        phDock(true);
         setTimeout(function () { window.__lu27Pick(pk); }, 280);
         return;
       }
@@ -2820,7 +2852,10 @@
     PH.M = M;
     var art = !!shm.artist,
       q = Q[i] || {};
-    if (q.th) box.style.backgroundImage = 'url("' + String(q.th).replace(/"/g, '%22') + '")';
+    if (q.th) {
+      var bg1 = 'url("' + String(q.th).replace(/"/g, '%22') + '")';
+      if (box.style.backgroundImage !== bg1) box.style.backgroundImage = bg1;   /* Dec 15: set once per episode, never again (flicker) */
+    }
     PH.cap.textContent = '';
     PH.cap.appendChild(phEl('b', '', M.a || ''));
     if (M.song) PH.cap.appendChild(phEl('s', '', M.song));
@@ -2866,7 +2901,7 @@
       /* Lineup / Schedule, the same tabs as the page (Zale 20:47) */
       var tg = phEl('span', 'tg');
       [['lu', 'Lineup', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>'], ['sch', 'Schedule', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']].forEach(function (x) {
-        var b = phEl('i', 'tb' + (x[0] === (sq.v || 'lu') ? ' on' : ''));
+        var b = phEl('i', 'tb' + (x[0] === (PH.v || 'lu') ? ' on' : ''));
         b.setAttribute('data-pk', x[0] === 'lu' ? 'view-lu' : 'sch');
         b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + x[2] + '</svg><span>' + x[1] + '</span>';
         tg.appendChild(b);
@@ -3572,6 +3607,7 @@
   };
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
+    if (!ctx || ctx.key !== 'lu27') PH.v = '';   /* the lineup player's Lineup / Schedule page choice lasts while that player plays */
     show(list, label || '', nm, yr, ctx, i0);
     /* Dec 13 (Zale, lineup player): tapping an act brings its liner notes straight up; auto-advance never does */
     if (ctx && ctx.openLiner)
