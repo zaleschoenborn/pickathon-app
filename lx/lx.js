@@ -895,7 +895,7 @@ function pkPick(box, opt) {
           (mus && sel ? '<button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
         // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
         SB.innerHTML = '<button type="button" class="lu27bk" data-bk="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-          '<img class="lu27bat" src="logo27-bat-only.png" alt=""><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
+          '<img class="lu27bat" src="logo27-bat-h.webp" alt="Pickathon 2027"><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
           '<div class="lu27tg" role="tablist" aria-label="View"><button type="button" role="tab" data-tv="lu" class="' + (sc ? '' : 'on') + '" aria-selected="' + !sc + '">' + IP + '<span>Lineup</span></button>' +
           '<button type="button" role="tab" data-tv="sch" class="' + (sc ? 'on' : '') + '" aria-selected="' + sc + '">' + IC + '<span>Schedule</span></button></div>' + cr;
       }

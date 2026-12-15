@@ -2310,7 +2310,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
    chip on one left edge; the count under the chips on Lineup; on Schedule the days are a date strip joined to the time ruler on one
    darker panel. Pinned: the floating back button steps aside and a plain back arrow sits in the bar's first row. Desktop unchanged. */
 .lu27bk{display:none}
-@media (max-width:1023px){
+@media all{
   .o27w .ss-bar{padding:0 16px!important;background:#2B2628!important;box-shadow:none!important;border-radius:0!important}
   .o27w .lu27sb{flex-wrap:wrap!important;gap:0!important;row-gap:0!important;padding:0!important;align-items:stretch!important}
   .lu27sb .lu27bat,.lu27sb .lu27mid,.lu27sb:not(.pin) .lu27bat,.lu27sb:not(.pin) .lu27mid{display:none!important}
@@ -2345,6 +2345,26 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
   .sgb .pkpl-sgrw{background:#221E20}
   .sgb .pkpl-sgd{font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#A9A196}
 }
+
+/* Dec 15 19:32 (Zale: "integrated up there with the Lineup and Schedule switch, to the right of the back arrow, to the left of both
+   switches ... you can look at the lineup or schedule for Pickathon 2027"; the bat is enough): one row, [back] [bat] LINEUP SCHEDULE.
+   No title row, no brand line. Desktop (header above) has no back arrow and no pinned state: the bat leads the tabs. */
+.lu27sb .lu27mid,.lu27sb:not(.pin) .lu27mid{display:none!important}
+.lu27sb .lu27bat,.lu27sb:not(.pin) .lu27bat{display:block!important;visibility:visible!important;order:-1;flex:none;width:30px;height:30px;margin:9px 12px 9px 0;object-fit:contain;align-self:center}
+.lu27sb .lu27bk{order:-2}
+.o27w .lu27tg{flex:1 1 0!important;min-width:0}
+.o27w .lu27tg button{min-width:0;white-space:nowrap}
+@media (max-width:389px){.o27w .lu27tg button{font-size:15px;gap:6px}.lu27sb .lu27bat{width:26px;margin-right:8px}}
 @media (min-width:1024px){
-  .sgb .pkpl-gsbj small{font:inherit}.sgb .pkpl-gsbj b{display:none}
+  .lu27sb.pin .lu27bk{display:none}
+  .o27w .ss-bar{padding:0!important;background:transparent!important}
+  .ss-lu27.sb .sgb{margin:0!important;width:100%!important}
+  .ss-lu27.sb .sgb .pkpl-gsbd{padding:0!important}
+  .o27w .lu27sb{max-width:640px}
 }
+/* Dec 15 19:35: the bat-and-PICKATHON-2027 lockup leads the tabs (the bat alone read as a smudge at this size) */
+.lu27sb .lu27bat,.lu27sb:not(.pin) .lu27bat{width:auto!important;height:28px!important;margin:10px 14px 10px 0!important}
+@media (max-width:1023px){.lu27sb.pin .lu27tg button{font-size:15px;gap:6px}.lu27sb.pin .lu27bat{height:26px!important;margin-right:10px!important}}
+@media (max-width:389px){.lu27sb .lu27bat{height:24px!important}.o27w .lu27tg button{font-size:14px}}
+/* Desktop: the header and the poster column already carry Pickathon 2027, so the lockup steps out; the bar runs the photo's width */
+@media (min-width:1024px){.lu27sb .lu27bat,.lu27sb:not(.pin) .lu27bat{display:none!important}.o27w .lu27sb{max-width:none}.o27w .lu27sb .lu27tg{flex:0 0 100%!important}}

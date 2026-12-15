@@ -103,7 +103,8 @@ GB = {'Art': 'art', 'Music': 'music', 'DJs': 'djs', 'Literary': 'literary', 'Fam
       'Food': 'food', 'Curation': 'curation'}
 EYE_DROP = {'PHO-0012560',   # Woods Music 2019: an indoor portrait, not the Woods (told Photo Catalog)
             'PHO-0013148',   # Windmill Music 2022: a posed band portrait
-            'PHO-0002270'}   # Woods Art 2015: a performance, not the place
+            'PHO-0002270',   # Woods Art 2015: a performance, not the place
+            'PHO-0022149'}   # Galaxy Music 2023: really Cherry Hill (photo_catalog-330, Dec 15)
 gp = sorted(f for f in os.listdir(B + 'stream/') if re.fullmatch(r'place_gallery_picks_dec\d\d\.csv', f))
 n_gal = 0
 if gp:
@@ -125,7 +126,7 @@ n_pp = 0
 if pp:
     PK = {}
     for r in csv.DictReader(open(B + 'stream/' + pp[-1], encoding='utf-8-sig')):
-        if r['status'] != 'ok' or not os.path.exists(os.path.join(ROOT, r['file'])) or r['place'] not in hoods: continue
+        if r['status'] != 'ok' or r['pho_id'] in EYE_DROP or not os.path.exists(os.path.join(ROOT, r['file'])) or r['place'] not in hoods: continue
         PK.setdefault((r['place'], r['bucket']), []).append(r)
     for (hid, bk), L in PK.items():
         L.sort(key=lambda r: int(r['rank'] or 99))
