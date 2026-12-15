@@ -2726,9 +2726,12 @@ html body.pkpl-v2p:not(.pkpl-hood) #root#root#root#root#root#root#root#root#root
 /* Dec 14 (Zale): the shared place view as a half card over the Farm map on phone (see places.js pvOpen) */
 html.pkpl-pvh .pkpv{top:44vh!important;border-radius:24px 24px 0 0;overflow:hidden!important;box-shadow:0 -10px 30px rgba(0,0,0,.5);transition:top .32s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
 html.pkpl-pvon .pkpv{transition:top .32s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
-html.pkpl-pvh .pkpv-win,html.pkpl-pvh .pkpv-hook,html.pkpl-pvh .pkpv-k,html.pkpl-pvh .pkpv-tiles{display:none!important}
-html.pkpl-pvh .pkpv-sh{min-height:56vh!important;padding-top:18px;position:relative}
-html.pkpl-pvh .pkpv-sh:before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#5A5254}
+/* Dec 14 22:21 (Zale: hero first): the half card keeps the place's photo window (its Art years, back and share) on top, then name and Schedule | Art */
+html.pkpl-pvh .pkpv-hook,html.pkpl-pvh .pkpv-tiles{display:none!important}
+html.pkpl-pvh .pkpv-win{position:relative!important;height:min(30vh,240px)!important;max-height:none!important}
+html.pkpl-pvh .pkpl-pvx{display:none!important}
+html.pkpl-pvh .pkpv-sh{min-height:56vh!important;position:relative}
+html.pkpl-pvh .pkpv:before{z-index:6;content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.7)}
 html.pkpl-pvh .pkpv-hd{cursor:pointer}
 .pkpl-pvx{display:none}
 html.pkpl-pvh .pkpl-pvx{display:grid;place-items:center;position:fixed;z-index:2147482601;top:calc(44vh + 18px);right:14px;width:44px;height:44px;border-radius:50%;background:#352F31;border:1px solid #5A5254;color:#F4EFE6;padding:0;cursor:pointer}
