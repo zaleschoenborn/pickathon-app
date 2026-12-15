@@ -1954,6 +1954,20 @@ main[id^="a-"]{overflow-x:clip}
 .pkpl-star[aria-pressed="true"] svg{fill:#E3B94F;stroke:#E3B94F}
 @media(hover:hover){.pkpl-sgc .pkpl-gsa:hover{text-decoration:underline;text-decoration-color:#D9B53A;text-underline-offset:3px}}
 .pkpl-sgc .pkpl-gsa:active{color:#D9B53A}
+/* Dec 15 03:42 (Zale OK, design_studio-250: "all image again, that's our style"): one set tile in four states. The photo fills the tile under
+   the standard fade; name (16px, two lines, the artist's own casing) and start-end time sit at the foot; short sets drop the name to 14px and
+   never break a word; no photo = charcoal with the year's soft glow; gold only for playing/open (ring) and saved (filled star). */
+.pkpl-sgc{border:0!important;border-radius:10px;background:#262122;justify-content:flex-end;box-shadow:none!important}
+.pkpl-sgc:not(.ph){background:radial-gradient(120% 90% at 50% 30%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122}
+.pkpl-sgc.ph .pkpl-sgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pkpl-sgc.ph:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.pkpl-sgc .pkpl-gsa{position:relative;z-index:2;flex:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding:0 10px;border:0!important;color:#fff;font:700 16px/1.15 var(--text,'Bricolage Grotesque');word-break:normal;overflow-wrap:normal;hyphens:none}
+.pkpl-sgc .pkpl-sgt{position:relative;z-index:2;display:block;padding:3px 10px 9px;color:rgba(255,255,255,.86);font:500 14px/1.1 var(--text,'Bricolage Grotesque');white-space:nowrap}
+.pkpl-sgc.sm .pkpl-gsa{font-size:14px;padding:0 6px}
+.pkpl-sgc.sm .pkpl-sgt{padding:2px 6px 8px}
+.pkpl-sgc.hl{box-shadow:inset 0 0 0 2px #F2CF62!important}
+.pkpl-sgc .pkpl-star{width:40px;height:40px;padding:10px}
+.pkpl-sgc.sm .pkpl-star{display:block;width:36px;height:36px;padding:9px}
 /* the artist pop-up: side panel on desktop, sheet on phone */
 .lu27pp{position:fixed;inset:0;z-index:90;display:none;background:rgba(0,0,0,.45)}
 .lu27pp.on{display:block}

@@ -539,6 +539,9 @@
       return { n: t.getDate(), m: t.toLocaleDateString('en-US', { month: 'short' }) }; } catch (x) { return { n: '', m: '' }; } }
     function dnL(d, n) { try { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: n ? 'short' : 'long' }); } catch (x) { return d; } }
     function t12(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return ''; var h = +m[1]; return (h % 12 || 12) + (m[2] === '00' ? '' : ':' + m[2]) + (h < 12 ? ' AM' : ' PM'); }
+    // "12-1 pm", "12:30-2 pm", "11 am-12:30 pm": every set shows its own time on the tile (design_studio-250)
+    function rng(s0, e0) { var f = function (t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return null; var h = +m[1]; return { h: (h % 12 || 12) + (m[2] === '00' ? '' : ':' + m[2]), ap: h < 12 ? 'am' : 'pm' }; }, a = f((s0 || '').split(' ')[1] || s0), b = f((e0 || '').split(' ')[1] || e0);
+      if (!a) return ''; if (!b) return a.h + ' ' + a.ap; return a.ap === b.ap ? a.h + '\u2013' + b.h + ' ' + b.ap : a.h + ' ' + a.ap + '\u2013' + b.h + ' ' + b.ap; }
     function hoodOf(D, z) { var h = ''; (D.stages || []).forEach(function (x) { if (x.id === z.st) h = x.h; }); h = h || SPOT[z.st] || ''; return h && D.hoods && D.hoods[h] ? h : ''; }
     function rows27() { var D = D27(); if (!D) return []; return (D.sets || []).filter(function (z) { return z && z.s && z.d; }).map(function (z) { return { z: z, h: hoodOf(D, z) }; }).filter(function (q) { return q.h; }); }
     function swOn() { return chips.filter(function (c) { return c.classList.contains('on'); }).map(function (c) { return c.dataset.sl; }); }
@@ -585,7 +588,7 @@
         var rs = R2.filter(function (q) { return q.h === k && q.z.d in OFF; }).sort(function (a, b) { return a.z.d === b.z.d ? mn(a.z.s) - mn(b.z.s) : a.z.d < b.z.d ? -1 : 1; });
         return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><span class="pkpl-sgs"><img src="i/y27sv/' + k + '.svg" alt=""><b>' + esc(D.hoods[k].n) + '</b></span><div class="pkpl-sgl" style="width:' + GW + 'px">' + nights + rs.map(function (q) {
           var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q, q.z.s), w = Math.max(64, (q.z.e ? px(q, q.z.e) : x + PH) - x - 4), ph = PH27[q.z.a];
-          return '<div class="pkpl-sgc' + (String(q.z.id) === SHL ? ' hl' : '') + (w < 100 ? ' sm' : '') + (ph ? ' ph' : '') + (multi ? ' lc' : '') + '" data-sid="' + esc(q.z.id) + '" data-d="' + esc(q.z.d) + '" style="left:' + x + 'px;width:' + w + 'px;--lc:' + (LUC[q.z.l] || '#D9B53A') + '">' + (ph ? '<img class="pkpl-sgp" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa" data-l27p="' + esc(q.z.a) + '">' + esc(nm) + '</button>' + starB(D, q, nm) + '</div>';
+          return '<div class="pkpl-sgc' + (String(q.z.id) === SHL ? ' hl' : '') + (w < 100 ? ' sm' : '') + (ph ? ' ph' : '') + (multi ? ' lc' : '') + '" data-sid="' + esc(q.z.id) + '" data-d="' + esc(q.z.d) + '" style="left:' + x + 'px;width:' + w + 'px;--lc:' + (LUC[q.z.l] || '#D9B53A') + '">' + (ph ? '<img class="pkpl-sgp" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa" data-l27p="' + esc(q.z.a) + '">' + esc(nm) + '</button><span class="pkpl-sgt">' + esc(rng(q.z.s, q.z.e)) + '</span>' + starB(D, q, nm) + '</div>';
         }).join('') + '</div></div>';
       }).join('') + '</div></div>' + (R2.length ? '' : '<p class="lu27n">Nothing on these lineups.</p>');
       var gg = sch.querySelector('.pkpl-sgg'), ri = sgb.querySelector('.pkpl-sgri'), dl = sgb.querySelector('.pkpl-sgd');
