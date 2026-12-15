@@ -89,7 +89,7 @@ html body .pk-tm button.pk-tm-yr.pk-tm-pick {
 #root#root#root#root [aria-label="Cookie choices"] button {
   min-height: 44px !important;
   padding: 0 20px !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   border: 2px solid var(--ds-text,var(--ds-text)) !important;
   background: transparent !important;
   color: var(--ds-text,var(--ds-text)) !important;
@@ -100,11 +100,7 @@ html body .pk-tm button.pk-tm-yr.pk-tm-pick {
   line-height: 1.15 !important;
 }
 
-/* Accept: solid cream, dark text. Decline stays the cream outline. Neither is gold (gold is only Get tickets). Design Studio, Dec 10 */
-#root#root#root#root [aria-label="Cookie choices"] button:last-of-type {
-  background: var(--ds-text,var(--ds-text)) !important;
-  color: #12160F !important;
-}
+/* Decline and Accept carry equal weight: both the cream outline on the 6px box shape, neither filled, neither gold (Design Studio, Dec 15; replaces the Dec 10 filled Accept) */
 
 @media (min-width:768px) {
   #root#root#root#root [aria-label="Cookie choices"] button { font-size: 15px !important; }
