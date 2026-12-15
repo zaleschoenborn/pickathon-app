@@ -2513,6 +2513,13 @@
       P + ' .pk-vo-cb.lu .tg .tb.on:not(#pkz#pkz){background:none;color:#F2EDE3}',
       P + ' .pk-vo-cb.lu .tg .tb.on svg{stroke:#F2CF62}',
       P + ' .pk-vo-cb.lu .tg .tb.on:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:#F2CF62}',
+      /* Dec 14 22:20 (Zale, option 1): on a phone only the tab you're on keeps its word; the other is its icon in a 44px target
+         (word kept for screen readers), so the style name in the sentence has room */
+      '@media (max-width:599px){' + P + ' .pk-vo-cb.lu .tg .tb:not(.on):not(#pkz#pkz){min-width:44px;justify-content:center}' +
+        P + ' .pk-vo-cb.lu .tg .tb:not(.on):not(#pkz#pkz) span:not(#pkz#pkz){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}',
+      /* narrow phones (360): the sentence steps down to 15px so ALL STYLES still fits, like the page bar's small-phone step */
+      '@media (max-width:389px){' + P + ' .pk-vo-cb.lu:not(.sr) .q:not(#pkz#pkz),' + P + ' .pk-vo-cb.lu:not(.sr) .q i:not(#pkz#pkz){font-size:15px!important}' +
+        P + ' .pk-vo-cb.lu .tg:not(#pkz#pkz){gap:10px}}',
       P + ' .pk-vo-cb.lu .pr{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,239,230,.1)}',
       P + ' .pk-vo-cb.lu .pr i{display:block;height:2px;background:#F2CF62}',
       P + ' .pk-vo-cb.lu.sr img{width:26px;height:26px;object-fit:contain;flex:none;border-radius:0}',
