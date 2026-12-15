@@ -21,9 +21,9 @@ html.pk-brw.pk-hgt .pk-hgt-b {
   border-radius: 6px;
   background: var(--ds-gold);
   color: var(--ds-bg);
-  font: 800 14px/1 "Bricolage Grotesque",system-ui,sans-serif;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font: 800 16px/1 "Bricolage Grotesque",system-ui,sans-serif; /* design_home-152: sentence case, 16px, no tracking */
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -32,8 +32,6 @@ html.pk-brw.pk-hgt .pk-hgt-b {
   html.pk-brw.pk-hgt .pk-hgt-b {
     padding: 0 9px;
     margin-left: 6px;
-    letter-spacing: .05em;
-    font-size: 14px;
   }
 }
 
@@ -43,5 +41,26 @@ html.pk-brw.pk-hgt .pk-hgt-b {
   }
   html.pk-brw.pk-hgt .pk-hgt-b {
     display: none !important;
+  }
+}
+
+/* design_home-152 (Zale Dec 14): after a pick the phone header button reads "Tickets · N" (1070 sets the short label);
+   same look as the Tickets button above and at least 8px clear of the My Pickathon star. Laptop and desktop unchanged. */
+@media (max-width:1199px) {
+  html.tk-hdst #root header #tk-hcart {
+    min-height: 44px;
+    height: 44px;
+    margin-right: 8px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+@media (max-width:374px) {
+  html.tk-hdst #root header #tk-hcart {
+    padding: 0 9px;
+    margin-right: 6px;
   }
 }

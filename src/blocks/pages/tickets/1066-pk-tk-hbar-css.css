@@ -17,7 +17,7 @@
   #tk7#tk7.t7-hm .t7-hbar .t7-ord {
     display: flex; align-items: center; gap: var(--ds-s2,8px); flex: 0 1 46%; min-width: 0; min-height: var(--ds-target,44px); margin: 0;
     padding: var(--ds-s1,4px) var(--ds-s3,12px); border: var(--ds-border,2px) solid var(--ds-edge); border-radius: var(--ds-r-box,6px);
-    background: var(--ds-bg-raised,#352F31); color: var(--ds-text,#F2EDE3); text-align: left; font: inherit; cursor: pointer;
+    background: var(--ds-bg-raised,#352F31); color: var(--ds-text); text-align: left; font: inherit; cursor: pointer;
   }
   #tk7#tk7.t7-hm .t7-hbar .t7-ord0 { cursor: default; }
   #tk7#tk7.t7-hm .t7-hbar .t7-ord span { display: block; min-width: 0; }
@@ -25,7 +25,7 @@
     display: block; font: 800 14px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); letter-spacing: var(--ds-track-label,1px);
     text-transform: uppercase; color: var(--ds-text-2,#CFC7B8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  #tk7#tk7.t7-hm .t7-hbar .t7-ord b { display: block; font: 800 18px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7.t7-hm .t7-hbar .t7-ord b { display: block; font: 800 18px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text); }
   #tk7#tk7.t7-hm .t7-hbar .t7-ord i { font-style: normal; margin-left: auto; color: var(--ds-text-2,#CFC7B8); font-weight: 800; }
   #tk7#tk7.t7-hm .t7-hbar .t7-pri {
     flex: 1 1 0; min-width: 0; height: var(--ds-btn-h-compact,44px); min-height: var(--ds-btn-h-compact,44px); margin: 0; padding: 0 var(--ds-s4,16px);
@@ -81,11 +81,11 @@ html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
   #tk7#tk7.t7-hm .t7h-ttl .t {
     position: static; grid-column: 2; grid-row: 1; align-self: end;
     font: 400 var(--ds-fs-h2,28px)/1.02 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important;
-    text-transform: uppercase; color: var(--ds-text,#F2EDE3); text-wrap: balance;
+    text-transform: uppercase; color: var(--ds-text); text-wrap: balance;
   }
   #tk7#tk7.t7-hm .t7h-ttl .d {
     position: static; grid-column: 1 / 3; grid-row: 2; font: 700 16px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
-    color: var(--ds-text,#F2EDE3);
+    color: var(--ds-text);
   }
   /* one Next on a phone: the bar's */
   #tk7#tk7.t7-hm .t7h-next, #tk7#tk7.t7-hm .t7h-fine { display: none; }
@@ -104,7 +104,7 @@ html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
   #tk7#tk7.t7-hm .t7h-r .t7-card, #tk7#tk7.t7-hm .t7h-r .t7-prow { display: none; }
   #tk7#tk7.t7-hm .t7h-cp {
     display: block; margin: var(--ds-s3,12px) 0 var(--ds-s2,8px); padding: var(--ds-s3,12px) var(--ds-s4,16px);
-    border: var(--ds-border,2px) solid var(--ds-gold); border-radius: var(--ds-r-box,6px); color: var(--ds-text,#F2EDE3);
+    border: var(--ds-border,2px) solid var(--ds-gold); border-radius: var(--ds-r-box,6px); color: var(--ds-text);
   }
   #tk7#tk7.t7-hm .t7h-cp1 { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
   #tk7#tk7.t7-hm .t7h-cp1 .l { min-width: 0; }
@@ -113,7 +113,7 @@ html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
     text-transform: uppercase; color: var(--ds-text-2,#CFC7B8);
   }
   #tk7#tk7.t7-hm .t7h-cp1 .l b {
-    display: block; font: 400 22px/1.1 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif; text-transform: uppercase; color: var(--ds-text,#F2EDE3);
+    display: block; font: 400 22px/1.1 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif; text-transform: uppercase; color: var(--ds-text);
   }
   #tk7#tk7.t7-hm .t7h-cp1 .l i { display: block; font: 400 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); font-style: normal; color: var(--ds-text-2,#CFC7B8); }
   #tk7#tk7.t7-hm .t7h-cp1 .r { flex: none; text-align: right; }
@@ -121,7 +121,7 @@ html.pk-navb #tk7#tk7#tk7:not(.t7-layer):not(.t7-hm) .t7-mid>.t7-bar {
   #tk7#tk7.t7-hm .t7h-cp1 .r small { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 14px; }
   #tk7#tk7.t7-hm .t7h-cp2 {
     margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ds-line); font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif);
-    color: var(--ds-text,#F2EDE3);
+    color: var(--ds-text);
   }
   #tk7#tk7.t7-hm .t7h-r .t7-up { margin: 0 0 var(--ds-s2,8px); min-height: 44px; }
   #tk7#tk7.t7-hm .t7h-r .t7-alt { margin: 0; min-height: 44px; font-size: 15px; }
@@ -189,7 +189,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
 
   /* one helper line replaces the facts and notes */
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-help {
-    display: block; margin: var(--ds-s3,12px) 2px 0; font: 400 16px/1.4 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3);
+    display: block; margin: var(--ds-s3,12px) 2px 0; font: 400 16px/1.4 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text);
   }
   #tk7#tk7 .t7-help .t7-hl {
     display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; font: 700 16px/1.4 var(--ds-font,"Bricolage Grotesque",sans-serif);
@@ -214,7 +214,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7 .t7-camp .hd b { grid-column: 2; grid-row: 1; font-size: 17px; }
   #tk7#tk7 .t7-camp .hd em { grid-column: 3; grid-row: 1; font-size: 17px; }
   #tk7#tk7 .t7-camp .wh { display: none !important; }
-  #tk7#tk7 .t7-camp .wh2 { display: block; grid-column: 1 / 4; margin: 2px 0 0; font-size: 15px; line-height: 1.3; color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7 .t7-camp .wh2 { display: block; grid-column: 1 / 4; margin: 2px 0 0; font-size: 15px; line-height: 1.3; color: var(--ds-text); }
   #tk7#tk7 .t7-camp .vs { grid-column: 1 / 4; margin: 0; font-size: 14px; color: var(--ds-text-2,#CFC7B8); }
   #tk7#tk7 .t7-camp .ft { grid-column: 1 / 4; margin-top: 4px !important; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   #tk7#tk7 .t7-camps { margin-top: 8px !important; }
@@ -248,7 +248,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n4 .ft { font-size: 14px !important; }
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-lkct {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: var(--ds-s3,12px) 2px 0;
-    font: 700 16px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3);
+    font: 700 16px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text);
   }
 
   /* Vehicle camps side by side, like the tiles: logo and name, price, a short line, sites; power only where it applies */
@@ -267,17 +267,17 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hres .t7-card, #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hres .t7-prow { display: none !important; }
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hres .t7h-cp {
     display: block !important; margin: var(--ds-s3,12px) 0 var(--ds-s2,8px); padding: var(--ds-s3,12px) var(--ds-s4,16px);
-    border: var(--ds-border,2px) solid var(--ds-gold); border-radius: var(--ds-r-box,6px); color: var(--ds-text,#F2EDE3); text-align: left;
+    border: var(--ds-border,2px) solid var(--ds-gold); border-radius: var(--ds-r-box,6px); color: var(--ds-text); text-align: left;
   }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 .l { min-width: 0; }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 small { display: block; font: 800 14px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); letter-spacing: var(--ds-track-label,1px); text-transform: uppercase; color: var(--ds-text-2,#CFC7B8); }
-  #tk7#tk7:not(.t7-hm) .t7h-cp1 .l b { display: block; font: 400 22px/1.1 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important; text-transform: uppercase; color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7:not(.t7-hm) .t7h-cp1 .l b { display: block; font: 400 22px/1.1 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important; text-transform: uppercase; color: var(--ds-text); }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 .l i { display: block; font: 400 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); font-style: normal; color: var(--ds-text-2,#CFC7B8); }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 .r { flex: none; text-align: right; }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 .r b { display: block; font: 800 26px/1.05 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); }
   #tk7#tk7:not(.t7-hm) .t7h-cp1 .r small { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 14px; }
-  #tk7#tk7:not(.t7-hm) .t7h-cp2 { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ds-line); font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7:not(.t7-hm) .t7h-cp2 { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ds-line); font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text); }
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hint.has .t7-pl { display: none !important; }
 }
 @media (max-width:767px) {
@@ -362,7 +362,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw { gap: 8px !important; padding: 0 !important; height: auto !important; background: none !important; border: 0 !important; }
   #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button {
     flex: 1 1 0; min-height: 44px !important; height: 44px !important; border: 2px solid var(--ds-line) !important; border-radius: 4px !important;
-    background: none !important; color: var(--ds-text,#F2EDE3) !important; font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
+    background: none !important; color: var(--ds-text) !important; font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
   }
   #tk7#tk7#tk7#tk7:not(.t7-hm) .t7-cvw button.on { background: var(--ds-gold) !important; border-color: var(--ds-gold) !important; color: #2B2628 !important; }
   #tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -409,10 +409,10 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) {
     display: flex !important; height: 44px !important; min-height: 44px !important; padding: 3px !important; margin: 0 0 4px !important;
-    background: var(--ds-text,#F2EDE3); border-radius: 999px; border: 0 !important;
+    background: var(--ds-text); border-radius: 999px; border: 0 !important;
   }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) button { flex: 1 1 0; height: 38px !important; min-height: 38px !important; border-radius: 999px; font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: #2B2628; background: none; border: 0; justify-content: center !important; text-align: center !important; }
-  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) button.on { background: #2B2628 !important; color: var(--ds-text,#F2EDE3) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox > .t7-vsw:not(.t7-cvw) button.on { background: #2B2628 !important; color: var(--ds-text) !important; }
   /* both camps, as rows: name and where on the left, price, sites; power under it for vans and RVs */
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camps { display: block !important; margin: 0 !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp:not(.vw) {
@@ -422,7 +422,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camps .t7-camp:first-child { border-top: 0 !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd { display: contents !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd img { display: none !important; }
-  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { display: block !important; grid-column: 1 !important; grid-row: 1 !important; font: 700 16px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: var(--ds-text,#F2EDE3); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b { display: block !important; grid-column: 1 !important; grid-row: 1 !important; font: 700 16px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: var(--ds-text); }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .wh2 { display: block !important; grid-column: 1 !important; grid-row: 2 !important; font-size: 14px !important; color: var(--ds-text-2,#CFC7B8) !important; margin: 0 !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { grid-column: 2 !important; grid-row: 1 / 3 !important; font: 800 17px var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: var(--ds-gold) !important; text-align: right !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-so { grid-column: 3 !important; grid-row: 1 / 3 !important; }
@@ -435,10 +435,10 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
 /* Patron, with the reasons (all sizes) */
 #tk7#tk7 button.t7-alt:not(.on):has(> b) {
   display: block; width: 100%; margin: var(--ds-s2,8px) 0 0; padding: 10px 14px; text-align: left; cursor: pointer;
-  border: 2px solid var(--ds-edge); border-radius: var(--ds-r-box,6px); background: none; color: var(--ds-text,#F2EDE3);
+  border: 2px solid var(--ds-edge); border-radius: var(--ds-r-box,6px); background: none; color: var(--ds-text);
 }
 #tk7#tk7 button.t7-alt:not(.on) > b { display: block; font: 800 16px/1.25 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-gold); }
-#tk7#tk7 button.t7-alt:not(.on) > span { display: block; margin-top: 2px; font: 400 15px/1.35 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text,#F2EDE3); }
+#tk7#tk7 button.t7-alt:not(.on) > span { display: block; margin-top: 2px; font: 400 15px/1.35 var(--ds-font,"Bricolage Grotesque",sans-serif); color: var(--ds-text); }
 @media (max-width:767px) {
   /* Days with nothing picked: the line reads left like every other helper; the bar's button already says what to do */
   #tk7#tk7#tk7:not(.t7-hm) .t7-hint .t7-pl { text-align: left !important; font-size: 15px !important; }
@@ -457,7 +457,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
     display: inline-flex !important; top: 10px !important; right: 10px !important; bottom: auto !important;
     min-height: 36px !important; padding: 0 14px !important; gap: 4px;
     border: 2px solid var(--ds-gold,#D6B54A) !important; border-radius: 999px !important;
-    background: rgba(21,17,15,.72) !important; color: var(--ds-text,#F2EDE3) !important;
+    background: rgba(21,17,15,.72) !important; color: var(--ds-text) !important;
     font: 700 15px var(--ds-font,"Bricolage Grotesque",sans-serif) !important; white-space: nowrap;
   }
   #tk7#tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-hero .t7-plink .pl { display: none !important; }
@@ -901,4 +901,34 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
    past today's 380px. Measured: 1366x768 photo 296 (tiles end 693), 1280x720 248 (645), 1440x900 unchanged 380. Tablet untouched. */
 @media (min-width:1100px) {
   #tk7#tk7.t7-hm .t7h-ph { height: clamp(220px, calc(100vh - 472px), 380px); }
+}
+/* Dec 14 11:31 (Zale): on tablet and desktop, section 3's title sits on the photo like the phone ("3 Come this August" + dates),
+   so the whole ticket screen fits one locked frame under the header. Replaces the Dec 12 min-width:768 rule that hid .t7h-ttl.
+   The stacked heading stays for screen readers. */
+@media (min-width:768px) {
+  html.tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt-s6,
+  html.tk7h-on body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s6l {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
+    clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important;
+  }
+  #tk7#tk7.t7-hm .t7h-ph:after { background: linear-gradient(180deg,rgba(20,17,18,0) 40%,rgba(20,17,18,.86) 100%); }
+  #tk7#tk7#tk7.t7-hm .t7h-ttl {
+    display: grid !important; position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 22px;
+    grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto; column-gap: 14px; row-gap: 8px; align-items: end;
+  }
+  #tk7#tk7#tk7.t7-hm .t7h-ttl b {
+    grid-column: 1; grid-row: 1; align-self: end; font: 800 72px/.8 var(--ds-font,"Bricolage Grotesque",sans-serif) !important;
+    color: var(--ds-gold); font-variant-numeric: lining-nums;
+  }
+  #tk7#tk7#tk7.t7-hm .t7h-ttl .t {
+    position: static; grid-column: 2; grid-row: 1; align-self: end;
+    font: 400 40px/1.02 "Pickathon 2014","Bricolage Grotesque",Impact,sans-serif !important; text-transform: uppercase; color: var(--ds-text,#F2EDE3);
+  }
+  #tk7#tk7#tk7.t7-hm .t7h-ttl .d {
+    position: static; grid-column: 1 / 3; grid-row: 2; font: 700 20px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif) !important; color: var(--ds-text,#F2EDE3);
+  }
+}
+/* the photo takes the room the heading gave back: the ticket screen is one frame under the header */
+@media (min-width:1100px) {
+  #tk7#tk7#tk7.t7-hm .t7h-ph { height: clamp(260px, calc(100vh - var(--pk-hdrh,89px) - 290px), 560px); } /* Dec 14: cap 560 so panel 3 fills a laptop screen */
 }

@@ -363,7 +363,13 @@ window.pkClimbRank = function (C, dd) {
         /* Dec 14: the section title sat under the header on desktop; clear the header's real height */
         var hd = document.querySelector('#root header'),
           hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
-        y = p.scrollTop + sec.getBoundingClientRect().top - pt - Math.max(parseFloat(getComputedStyle(sec).scrollMarginTop) || 0, p === se ? hb + 16 : 0);
+        /* Dec 14 (Zale): Get tickets locks into buying: the header slides away and the section fills the screen */
+        /* Dec 14 11:25 (Zale): Get tickets lands on the same lock point as scrolling (tablet and desktop: framed under the header) */
+        if (window.innerWidth >= 768) window.__pkTkAuto = Date.now() + 1600;
+        y =
+          p === se && window.__pkTkLockOff
+            ? p.scrollTop + window.__pkTkLockOff()
+            : p.scrollTop + sec.getBoundingClientRect().top - pt - (hb > 0 ? hb + 16 : 0);
       }
       return { p: p, y: Math.max(0, Math.round(y)) };
     };
@@ -518,7 +524,7 @@ window.pkClimbRank = function (C, dd) {
         ); /* route name matched here, in one place: never any other route */
     if (tl) {
       var hl =
-        offL || !onHome
+        true /* Dec 14 Home rethink (mock): one Get tickets in the hero; the header button and the hero button carry it */ || offL || !onHome
           ? ''
           : '<button type="button" class="pk-tl2' +
             (t.w === 'sale' ? ' is-sale' : '') +
@@ -677,10 +683,8 @@ window.pkClimbRank = function (C, dd) {
       '<div class="h2-bt h2-bt-s3"><p class="h2-btn" aria-hidden="true">2</p><h2 class="h2-bth" id="h2-h3">Summer camp for your soul</h2></div><section class="h2-s h2-s3 h2-xcs" aria-labelledby="h2-h3">' +
       '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' +
       esc(XINTRO[0]) +
-      '</p><p class="h2-xday">' +
-      esc(XINTRO[1]) +
-      '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' +
-      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the map</button></div></div>' +
+      '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' + /* Dec 14 (Zale): the second line (XINTRO[1]) left Home: the Art, Food and Music cards say it, and the photos get the room */
+      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the Farm</button></div></div>' +
       '<div class="h2-xchips" data-h2="xrow" role="group" aria-label="Experiences">' +
       XPO.map(function (t) {
         return (
@@ -702,7 +706,8 @@ window.pkClimbRank = function (C, dd) {
       CHEV +
       '</button></div>' +
       '<div class="h2-xcd2" data-h2="xcdots" aria-hidden="true"></div>' +
-      '<p class="h2-xcm"><button type="button" class="h2-xcmb" data-h2="allhoods">Find it on the map <span aria-hidden="true">\u2192</span></button><button type="button" class="h2-xcmb" data-h2="xpbuild">Build with us <span aria-hidden="true">\u2192</span></button></p></section>';
+      /* Dec 14 Home rethink: one way on, into the Farm (Build with us lives in the menu and footer) */
+      '<div class="pk-cl-btns h2-two h2-xcm1"><button type="button" class="pk-bkb pri" data-h2="allhoods">Explore the Farm</button></div></section>';
     var hPlace = h;
     h = '';
     /* 4 PRESS (Zale Nov 19 00:17): one big quote at a time, slowly rotating, after Summer camp */
@@ -727,7 +732,13 @@ window.pkClimbRank = function (C, dd) {
         return q ? { q: q.q, o: q.o, y: q.y || '' } : null;
       }).filter(Boolean);
     }
-    var hPress = PQ.length
+    /* Dec 14 (Zale): the press quote moves onto the ticket photo in panel 3 (1080 homeTitle) until a day is picked, so Home is three clean
+       panels. Short quotes only (12 words or fewer), one per visit, no rotating. The old band below stays in the code, switched off. */
+    var PQS = PQ.filter(function (q) {
+      return q.q.split(/\s+/).length <= 12;
+    });
+    if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
+    var hPress = false && PQ.length
       ? '<section class="h2-s h2-s7" aria-labelledby="h2-h7"><h2 class="h2-vh" id="h2-h7">What the press says</h2><div class="h2-pq" data-h2="pq">' +
         PQ.map(function (q, i) {
           return (
@@ -769,9 +780,7 @@ window.pkClimbRank = function (C, dd) {
       DATES.replace(/, \d{4}$/, '') +
       ' \u00b7 Happy Valley, Oregon</p>' +
       '<div class="tk2 tk2-home" data-pk-own="1" data-tk2-lazy="1"></div>' /* becomes #tk2 when step 3 comes near (mountTk), so the ticket code only runs for visitors who get there */ +
-      '<p class="h2-s4q h2-s6q"><button type="button" data-h2="lu27">The ' +
-      YEAR +
-      ' lineup<span aria-hidden="true"> \u2192</span></button><button type="button" data-h2="plan">Plan your trip<span aria-hidden="true"> \u2192</span></button><button type="button" data-h2="xpbuild">Build with us<span aria-hidden="true"> \u2192</span></button></p></section>';
+      '</section>'; /* Dec 14 Home rethink: the page ends on tickets; the lineup, Plan your trip and Build with us links live in the menu */
     /* 2 CONCEPT (Round 3 E1/E2, Zale approved the blend Nov 11): one Discovery at a time, the fact first. The photo and the gold pill play
        the video; the words open the archive at that artist; Another discovery walks the ranking; See all opens the archive. */
     /* 2 CONCEPT (Zale Nov 12 ~08:20): a carousel again, as build 5174, in today's ranking (magnitude_dec). Card: the photo full-bleed with the
@@ -780,7 +789,7 @@ window.pkClimbRank = function (C, dd) {
     var hBand =
       '<div class="h2-bt h2-bt-s5"><p class="h2-btk">Why Pickathon?</p><p class="h2-btn" aria-hidden="true">1</p><h2 class="h2-bth" id="h2-h5">See bands before they\u2019re big</h2></div><section class="h2-s h2-s5" aria-labelledby="h2-h5">' +
       '<div class="h2-s5head"><div><p class="h2-btl">Few people knew these bands before Pickathon.</p></div>' +
-      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="alldisc">The 2027 lineup</button><button type="button" class="h2-ib" data-h2="cprev" aria-label="Previous discoveries">' +
+      '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="alldisc">The 2027 lineup</button><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="watchdisc">Watch discoveries</button><button type="button" class="h2-ib" data-h2="cprev" aria-label="Previous discoveries">' +
       CHEV +
       '</button><button type="button" class="h2-ib" data-h2="cnext" aria-label="More discoveries">' +
       CHEV +
@@ -791,8 +800,10 @@ window.pkClimbRank = function (C, dd) {
       '</button><button type="button" class="h2-arw h2-arr" data-h2="cnext" aria-label="Next discovery">' +
       CHEV +
       '</button></div>' +
-      '<div class="pk-cl-btns h2-two"><button type="button" class="pk-bkb pri pk-cl-ex" data-h2="alldisc">The 2027 lineup</button></div>' +
-      '<p class="h2-pastw"><button type="button" class="h2-pastl" data-h2="pastlu">Every past lineup, then and now \u2192</button></p></section>'; /* Zale, Nov 24 15:15: one link for fans who came before (user_testing-5); opens the Lineup page with its year picker */
+      /* Dec 14 (Zale): two ways on under the row, who's next and who we caught early; the cards already play in Watch's Discoveries,
+         so the small "Every past lineup" link is gone (Watch and the Lineup year picker cover the past) */
+      '<div class="pk-cl-btns h2-two"><button type="button" class="pk-bkb pri pk-cl-ex" data-h2="alldisc">2027 lineup</button>' +
+      '<button type="button" class="pk-bkb sec" data-h2="watchdisc">Watch discoveries</button></div></section>';
     return (
       hP + hBand + hPlace + hPress + h
     ); /* Zale, Nov 12 night: the poster is the proof and follows the stories; neighborhoods lead into the ticket line. Current architecture, not a hard rule (see home_poster_frame_nov12.md) */
@@ -1819,7 +1830,7 @@ window.pkClimbRank = function (C, dd) {
       A.length; /* Zale Dec 7 18:37: four copies each side (was two) so a wide desktop never shows an empty end before the loop wraps */
     /* Zale Nov 21: reason 1's button points forward, to who's next: the 2027 lineup (Remind me first, past summers below it) */
     $$('.h2-two [data-h2="alldisc"], .h2-cc-nav [data-h2="alldisc"]', root).forEach(function (b) {
-      b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'See the ' + YEAR + ' lineup';
+      b.textContent = preDrop() ? 'Hear the ' + YEAR + ' lineup first' : 'The ' + YEAR + ' lineup'; /* Dec 14: short, so the two buttons sit on one line on a phone */
     });
     loopHome(box);
     if (!box._lp) {
@@ -4385,7 +4396,83 @@ window.pkClimbRank = function (C, dd) {
     return vidRec._m[v.yt ? 'yt' + v.yt : 'vm' + v.vm] || null;
   }
 
+  /* Dec 14 (Zale, "panels + gentle settle"): Home is three one-screen panels (before they were big, summer camp, tickets). When the
+     visitor stops scrolling near a panel's top, the page eases it into frame under the header. A flick moves freely (we only act
+     once scrolling has stopped), we never pull against the visitor's own direction, and a panel taller than the screen (Summer camp
+     on short phones keeps its photo floor) only settles at its top, never mid-read. On phones the ticket panel's own settle (with
+     the header tuck) lives in the tickets script; here it is skipped. */
+  var pnDir = 0, pnT = 0, pnAuto = 0, pnY0 = null;
+  function pnScroller() {
+    var mn = document.getElementById('pk-scroll-phone');
+    return mn && mn.scrollHeight > mn.clientHeight + 2 && window.innerWidth < 1200 ? mn : null;
+  }
+  function pnSettle() {
+    if (!root || !root.isConnected || Date.now() < pnAuto || !pnDir) return;
+    var sc = pnScroller(),
+      hd = $('#root header'),
+      anchor = sc ? sc.getBoundingClientRect().top : hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0,
+      vh = (sc ? sc.clientHeight : window.innerHeight - anchor),
+      best = null;
+    ['5', '3', '6'].forEach(function (k) {
+      if (sc && k === '6') return;
+      var bt = root.querySelector('.h2-bt-s' + k + (k === '3' ? ':not(.h2-bt-s6)' : ''));
+      if (k === '6' && !(bt && bt.offsetHeight > 4)) bt = root.querySelector('.h2-s6');
+      if (!bt || !bt.getClientRects().length) return;
+      var off = bt.getBoundingClientRect().top - anchor;
+      /* coming down: a panel whose top is within 45% of a screen either way (the nearest wins); going up: a panel whose top is
+         just above (under a third) */
+      var ok = pnDir > 0 ? off < vh * 0.45 && off > -vh * 0.45 : off < 0 && off > -vh * 0.3;
+      if (ok && Math.abs(off) > 6 && (!best || Math.abs(off) < Math.abs(best))) best = off;
+    });
+    if (best == null) return;
+    pnAuto = Date.now() + 800;
+    try {
+      (sc || window).scrollBy({ top: best, behavior: 'smooth' });
+    } catch (x) {}
+  }
+  function pnScroll() {
+    clearTimeout(pnT);
+    if (Date.now() < pnAuto) return;
+    pnT = setTimeout(pnSettle, 220);
+  }
+  if (!window.__pkPanels) {
+    window.__pkPanels = 1;
+    window.addEventListener('wheel', function (e) { if (e.deltaY) pnDir = e.deltaY > 0 ? 1 : -1; }, { passive: true, capture: true });
+    window.addEventListener('keydown', function (e) { if (/^(ArrowDown|PageDown| |End)$/.test(e.key)) pnDir = 1; else if (/^(ArrowUp|PageUp|Home)$/.test(e.key)) pnDir = -1; }, true);
+    window.addEventListener('touchstart', function (e) { pnY0 = e.touches && e.touches[0] ? e.touches[0].clientY : null; }, { passive: true, capture: true });
+    window.addEventListener('touchmove', function (e) { if (pnY0 != null && e.touches && e.touches[0]) { var d = pnY0 - e.touches[0].clientY; if (Math.abs(d) > 6) pnDir = d > 0 ? 1 : -1; } }, { passive: true, capture: true });
+    document.addEventListener('scroll', function () { if (/^#?\/?$/.test(location.hash.replace(/^#\/?/, '')) || location.hash === '#/' || !location.hash) pnScroll(); }, { passive: true, capture: true });
+  }
+
   /* one screen per section: the visible screen under the header (and the ticket line) and above the tabs. On load and resize only. */
+  /* Dec 14 (Zale, "photos over text"): in panels 1 and 2 the photo cards take whatever the screen leaves after the heading, the lead line,
+     the buttons and the paddings, so each panel is one screen and the photos are as big as they can be. Measured, not guessed: the parts
+     above and below the cards do not depend on the card height. Floors: 380px for Before they were big, 495px for the Summer camp photo on
+     phones (Nov 22) and 360px on desktop; those panels simply scroll on short screens. Cap 640px so a tall screen does not make poles. */
+  function pnFit(scr) {
+    var desk = window.innerWidth >= 1200;
+    [
+      ['5', '.h2-s5', '.h2-cc', 380, 340 /* phones 340 (Zale Dec 14, short phones in the app) */],
+      ['3', '.h2-s3', '.h2-xcb2', desk ? 360 : 495, 495],
+    ].forEach(function (q) {
+      var sec = root.querySelector(q[1]),
+        box = sec && sec.querySelector(q[2]);
+      if (!sec || !box || !box.getClientRects().length) return;
+      var bt = parseFloat(root.style.getPropertyValue('--bth' + q[0])) || 0,
+        sr = sec.getBoundingClientRect(),
+        br = box.getBoundingClientRect(),
+        cs = getComputedStyle(sec),
+        low = br.bottom;
+      [].forEach.call(sec.children, function (c) {
+        if (c.getClientRects().length) low = Math.max(low, c.getBoundingClientRect().bottom);
+      });
+      var above = br.top - sr.top,
+        below = low - br.bottom + (parseFloat(cs.paddingBottom) || 0),
+        h = Math.round(scr - bt - above - below);
+      h = Math.max(desk ? q[3] : q[4], Math.min(640, h));
+      if (Math.abs((parseFloat(root.style.getPropertyValue('--cc' + q[0] + 'h')) || 0) - h) > 1) root.style.setProperty('--cc' + q[0] + 'h', h + 'px');
+    });
+  }
   function vars() {
     if (!root) return;
     var desk = window.innerWidth >= 1200,
@@ -4412,6 +4499,15 @@ window.pkClimbRank = function (C, dd) {
     root.classList.toggle('h2-ck', !!ckh);
     root.classList.add('h2-simple'); /* the cookie strip (first visit): each screen ends above it */
     var v = Math.round(scr) + 'px|' + tl + 'px|' + ckh;
+    /* Dec 14 (Zale): Home is panels: each heading plus its section is one screen. The headings' heights go to CSS (--bth5 .. --bth6)
+       so each section takes the screen minus its own heading (1130). */
+    ['5', '3', '6'].forEach(function (k) {
+      var bh = root.querySelector('.h2-bt-s' + k + (k === '3' ? ':not(.h2-bt-s6)' : ''));
+      var hh = bh && bh.getClientRects().length && bh.offsetHeight > 4 ? bh.offsetHeight : 0;
+      v += '|' + hh;
+      root.style.setProperty('--bth' + k, hh + 'px');
+    });
+    pnFit(scr);
     if (root._v !== v || !root.style.getPropertyValue('--scr')) {
       /* the renderer resets the island's own attributes on every render */ root._v = v;
       root.style.setProperty('--scr', Math.round(scr) + 'px');
@@ -4862,6 +4958,25 @@ window.pkClimbRank = function (C, dd) {
     }
     if (a === 'xpgo') {
       xpEnter(b.getAttribute('data-xp'));
+      return;
+    }
+    if (a === 'watchdisc') {
+      /* Watch's Discoveries playlist from its first episode; until Watch publishes the list, the Watch page itself */
+      var WD = (window.__pkDiscList || []).filter(function (v) {
+        return v && v.u;
+      });
+      if (window.__pkRadio && WD.length)
+        window.__pkRadio(
+          WD.map(function (v) {
+            return Object.assign({}, v, { s: '', c: v.a || '' });
+          }),
+          'Discoveries',
+          true,
+          null,
+          { show: 'Discoveries', y: '', seasons: 1, chan: true },
+          0
+        );
+      else toArchive(null);
       return;
     }
     if (a === 'pastlu') {

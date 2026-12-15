@@ -2877,3 +2877,109 @@ html body #root #pkh2#pkh2#pkh2 h2.h2-vh {
 html body #root #pkh2#pkh2#pkh2 h3 {
   font-size: var(--ds-fs-h3) !important;
 }
+
+/* Dec 14 Home rethink (design_home, mock for Zale): one button system on Home. Solid gold stays only on Get tickets (rulebook);
+   the ways on under a section are the site's primary (gold tint, gold border) and secondary (cream border), sentence case, one line. */
+#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb {
+  min-height: 50px; padding: 0 10px; border-radius: 6px; white-space: nowrap;
+  font: 800 16px/1.2 "Bricolage Grotesque", system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb.pri { background: rgba(214,181,74,.16); border: 2px solid #D6B54A; color: #F2CF62; }
+#root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb.sec { background: transparent; border: 2px solid #F2EDE3; color: #F2EDE3; }
+#root#root#root #pkh2 .h2-xcm1 { display: flex; margin-top: 16px; }
+@media (min-width:1200px) { #root#root#root#root #pkh2 .h2-two > .pk-bkb.pk-bkb { min-height: 56px; } #root#root#root #pkh2 .h2-xcm1 > .pk-bkb { flex: 0 0 auto !important; padding: 0 28px; } }
+/* the season's "Next step" strip (Site Build's 0710) repeats the ticket section on Home: Home ends on tickets */
+body.pg-pk27 section[aria-label="Next step"] { display: none !important; }
+/* Dec 14 Home rethink: on desktop Summer camp's one way on sits top right, beside the heading, like Before they were big (it filled
+   the empty space there); phone and tablet keep it under the cards */
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2 .h2-xcs .h2-cc-nav { display: flex !important; align-self: flex-start; flex: none; }
+}
+/* Dec 14 11:25 (Zale): Home ends on the ticket screen; no footer here. Its links (About, Build with Pickathon, Privacy, Terms,
+   cookie choices, socials) live under More (Site Build). Mock: hidden on Home only; every other page keeps its footer. */
+body.pg-pk27 #root footer, body.pg-pk27 footer.pk-foot { display: none !important; }
+/* Dec 14 11:25: tablet and desktop: Home's ticket heading plus section are exactly one screen under the header, the content centered, so the
+   lock point (1080) frames the whole ticket experience and the page ends there */
+@media (min-width:768px) {
+  #root#root#root#root #pkh2 .h2-s6 { min-height: calc(100vh - var(--pk-hdrh, 89px) - var(--pk-tk-bth, 0px)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+}
+/* Dec 14 (Zale): Home is three one-screen panels. Each section takes the screen minus its own heading (--bth*, set by 1140), so heading
+   plus section is one screen. Summer camp keeps its photo floor (700px section on phones, Nov 22): on short phones that panel runs taller
+   and simply scrolls. */
+#root#root#root #pkh2 .h2-s.h2-s5 { height: calc(var(--scr) - var(--bth5, 0px)); min-height: 0; }
+#root#root#root #pkh2 .h2-s.h2-s3 { height: max(700px, calc(var(--scr) - var(--bth3, 0px))); min-height: 0; }
+@media (min-width:1200px) { #root#root#root #pkh2 .h2-s.h2-s3 { height: calc(var(--scr) - var(--bth3, 0px)); } }
+@media (min-width:1200px) {
+  #root#root#root#root #pkh2#pkh2 .h2-s.h2-s3.h2-xcs { height: calc(var(--scr) - var(--bth3, 0px)) !important; min-height: 0 !important; }
+  #root#root#root#root#root #pkh2 .h2-s.h2-s6 { height: calc(var(--scr) - var(--bth6, 0px)) !important; min-height: 0 !important; justify-content: center; }
+}
+/* panels: each heading opens its own screen under the header, so the old between-sections space above it (112px desktop) shrinks */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6) { padding-top: 28px !important; }
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6) { padding-top: 40px !important; }
+}
+/* Dec 14 (Zale, photos over text): panel 1's cards and panel 2's photo cards take the height the screen leaves (--cc5h, --cc3h, measured
+   by 1140 pnFit), every size. Floors and cap live in pnFit. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-ccw { height: auto !important; min-height: 0 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-cc-r, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-cc { height: var(--cc5h, 428px) !important; min-height: 0 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs .h2-xcb2 { height: var(--cc3h, 428px) !important; min-height: 0 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s5 { height: calc(var(--scr) - var(--bth5, 0px)) !important; max-height: none !important; overflow: visible !important; }
+/* Dec 14 (Zale): the press quote sits on the ticket photo (panel 3) until a day is picked (1080 homeTitle, quote chosen by 1140). Top of the
+   photo over a short warm-black fade, the title stays at the bottom; site type only: Bricolage 700 cream, credit in gold caps. */
+#pkh2 .t7h-ph { position: relative; }
+#pkh2 .t7h-pq { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 18px 20px 56px; z-index: 2; pointer-events: none;
+  background: linear-gradient(rgba(21,17,15,.86), rgba(21,17,15,.55) 60%, rgba(21,17,15,0)); border-radius: inherit; }
+#pkh2 .t7h-pq blockquote { margin: 0; color: #F2EDE3; font: 700 20px/1.25 "Bricolage Grotesque", system-ui, sans-serif; text-wrap: balance; }
+#pkh2 .t7h-pq figcaption { margin-top: 8px; color: #D6B54A; font: 800 13px/1.3 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+@media (min-width:768px) {
+  #pkh2 .t7h-pq { padding: 28px 32px 72px; }
+  #pkh2 .t7h-pq blockquote { font-size: 30px; line-height: 1.2; max-width: 22em; }
+  #pkh2 .t7h-pq figcaption { font-size: 14px; margin-top: 10px; }
+}
+/* Summer camp's cards normally copy the Before they were big card size (--mh); in panels each takes its own measured height */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs [data-h2="xcards"].m-on .h2-xcc { height: var(--cc3h, var(--mh)) !important; }
+/* desktop panels 1 and 2: less empty band above and below the cards, so the photos get that room (Zale Dec 14, photos over text) */
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { padding-top: 16px !important; padding-bottom: 32px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 > .h2-s5head, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs > .h2-s5head { margin-bottom: 24px !important; }
+}
+/* panels grow past one screen only when a photo floor wins (short screens); otherwise the measured cards make them exactly one screen */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s.h2-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s.h2-s3.h2-xcs { height: auto !important; min-height: calc(var(--scr) - var(--bth5, 0px)) !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s.h2-s3.h2-xcs { min-height: calc(var(--scr) - var(--bth3, 0px)) !important; }
+/* desktop: the lead line beside the buttons fits one line (28px), so the photos get the second line's room */
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 .h2-s5head .h2-btl, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs .h2-s5head .h2-btl { font-size: 28px !important; }
+}
+/* desktop: the "Why Pickathon?" line sits closer to its heading and the heading block starts a little higher; the room goes to the photos */
+@media (min-width:1200px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5 { padding-top: 28px !important; row-gap: 10px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5 .h2-btk { margin-bottom: 0 !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6) { padding-top: 28px !important; }
+}
+/* the card rows keep their own height (a stretched row would read as space under the cards and shrink them next time) */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s5 > .h2-ccw, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs > .h2-xcw { flex: none !important; }
+/* phones: the lead line sits right under its heading (the gap read as a break between heading and panel) */
+@media (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { padding-top: 8px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6) { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+}
+/* phones: Summer camp drops its dots (the next card peeking already says swipe, like Before they were big) and its button sits closer, so
+   Explore the Farm stays on the panel's screen with the 495px photo */
+@media (max-width:1199px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs > .h2-xcd2 { display: none !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs > .h2-xcm1 { margin-top: 12px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { padding-bottom: 12px !important; }
+}
+/* Dec 14 (Zale): in the installed app "The Farm" is a tab right under Summer camp, so Home's Explore the Farm button steps aside there
+   (phone browser and laptops keep it); panel 2 then fits the app screen */
+@media (max-width:1199px) {
+  html:not(.pk-brw) body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-xcs > .h2-xcm1 { display: none !important; }
+}
+@media (max-width:1199px) {
+  html:not(.pk-brw) body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { padding-bottom: 2px !important; }
+}
+/* Dec 14 (Zale): each panel shows its edge with alternating full-width tones from the site palette: panels 1 and 3 on deep warm black
+   (#15110F), panel 2 on the ground (#2B2628). No frames: the 1, 2, 3 numbers carry the connection. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s5, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s6, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s6 { background: #15110F !important; box-shadow: 0 0 0 100vmax #15110F; clip-path: inset(0 -100vmax); }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-bt.h2-bt-s3:not(.h2-bt-s6), html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s.h2-s3.h2-xcs { background: #2B2628 !important; box-shadow: 0 0 0 100vmax #2B2628; clip-path: inset(0 -100vmax); }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2 .h2-s6 #tk7.t7-hm { background: transparent !important; }

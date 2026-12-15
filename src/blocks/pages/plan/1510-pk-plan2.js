@@ -2498,7 +2498,9 @@
       (u ? 'Your account' : 'Sign in') +
       '</button><nav aria-label="Follow Pickathon">' +
       follow('pl-mf') +
-      '</nav></div>'
+      '</nav></div>' +
+      /* design_home-151/-153 (Zale Dec 14): Home has no footer now, so privacy, terms and the cookie choice live here too */
+      '<p class="pl-flegal pl-mlegal"><a href="https://pickathon.com/privacy/" target="_blank" rel="noopener">Privacy</a><a href="https://pickathon.com/terms/" target="_blank" rel="noopener">Terms</a><button type="button" data-go="cookies">Cookie choices</button></p>'
     );
   }
   function tabBtns() {

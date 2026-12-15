@@ -27,7 +27,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'pk-hgt-b';
-        b.textContent = 'Get tickets';
+        b.textContent = 'Tickets'; /* design_home-152 (Zale Dec 14): phones and tablets say Tickets, clear of the star */
         b.addEventListener('click', function () {
           try {
             if (window.__pkToStep3) window.__pkToStep3();

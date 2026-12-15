@@ -816,7 +816,12 @@
     var cal = DK.map(function (d) {
       var L = DL[d],
         dis = U.pat || gone[d],
-        lk = d === look;
+        lk =
+          d === look &&
+          /* Dec 14: on Home, before any pick the photo carries the press quote, so no day looks picked */
+          !(root && root.classList.contains('t7-hm') && !on.w && !DK.some(function (x) {
+            return on[x];
+          }));
       return (
         '<button type="button" class="t7-cal t7-tile' +
         (on[d] || U.pat ? ' on' : '') +
@@ -954,6 +959,9 @@
         : '';
     // Desktop (Zale, Dec 6): the question on the left, the answer in the right column (photo, then the pass, Add a day, Patron, Next)
     DB = {
+      none: !on.w && !DK.some(function (d) {
+        return on[d];
+      }) /* Dec 14: nothing picked yet (Home shows the press quote on the photo until a day is picked) */,
       img: DAYIMG[look] || IMG.hero,
       cal: cal,
       dpanel: dpanel,
@@ -1059,7 +1067,18 @@
     var h = document.getElementById('h2-h4'),
       d = document.querySelector('#pkh2 .h2-s6l'),
       n = h && h.parentElement && h.parentElement.querySelector('.h2-btn');
+    /* Dec 14 (Zale): the press quote rides on the ticket photo until a day is picked; picking a day brings that day's photo and words,
+       and clearing the pick or starting a new order brings the quote back. One short quote per visit, chosen by Home (1140). */
+    var pq = DB && DB.none && window.__pkHomeQuote;
     return (
+      (pq
+        ? '<figure class="t7h-pq"><blockquote>“' +
+          esc(pq.q) +
+          '”</blockquote><figcaption>' +
+          esc(pq.o) +
+          (pq.y ? ', ' + esc(pq.y) : '') +
+          '</figcaption></figure>'
+        : '') +
       '<div class="t7h-ttl" aria-hidden="true">' +
       (n ? '<b>' + esc(n.textContent) + '</b>' : '') +
       '<span class="t">' +
@@ -1113,12 +1132,12 @@
       r.style.setProperty('--t7h-phh', fitBase + (H.classList.contains('pk-hdr-tuck') ? parseFloat(H.style.getPropertyValue('--pk-hdrh')) || 0 : 0) + 'px');
       H.style.setProperty('--t7-hbarh', bh + 'px');
       /* Dec 11 (Zale: "a lot of space here"): the bar keeps its spot even while the cookie sheet is open; the sheet sits over it */
-      var on = !!(sec && (sec.closest('.h2-bt') || sec).parentElement && ph.getBoundingClientRect().top < window.innerHeight * 0.6);
+      var on = !!(sec && (sec.closest('.h2-bt') || sec).parentElement && ph.getBoundingClientRect().top < window.innerHeight * 0.6 && (Date.now() < (window.__pkTkAuto || 0) || r.getBoundingClientRect().bottom > window.innerHeight * 0.45)); /* Dec 14: the bar belongs to the ticket section only, not the footer */
       r.classList.toggle('t7-hbar-on', on);
       H.classList.toggle('tk7-hbar-on', on);
       /* Dec 11 (Zale): in the installed app the tabs are the navigation, so at the ticket section the header tucks away as you scroll
          down and slides back the moment you pull up. A phone browser keeps its header (it has no tabs). */
-      var app = H.classList.contains('pk-navb') && !H.classList.contains('pk-brw'),
+      var app = true /* Dec 14 (Zale): the phone browser too: reaching the ticket section locks into buying, header away */,
         y = sc && sc !== document.body ? sc.scrollTop : window.scrollY,
         dy = y - fitY;
       fitY = y;
@@ -1128,16 +1147,69 @@
          header up; any pull up brings it back. */
       var hdB = hd && !H.classList.contains('pk-hdr-tuck') ? hd.getBoundingClientRect().bottom : top,
         near = ph.getBoundingClientRect().top <= hdB + 12;
-      var was = H.classList.contains('pk-hdr-tuck');
-      if (!app || !on) H.classList.remove('pk-hdr-tuck');
-      else if (dy < -4) H.classList.remove('pk-hdr-tuck');
+      var was = H.classList.contains('pk-hdr-tuck'),
+        pauto = Date.now() < (window.__pkTkAuto || 0);
+      if (!pauto && (!app || !on)) H.classList.remove('pk-hdr-tuck');
+      else if (!pauto && homeFit._dir < 0 && dy < -4) H.classList.remove('pk-hdr-tuck');
       else if (dy > 4 && near) H.classList.add('pk-hdr-tuck');
+      /* Dec 14 (Zale: snap back, keep the footer): on phones too, coming down (or drifting into the footer) the page settles with the
+         ticket photo at the top and the header away; a second scroll down from there reaches the footer; a pull up starts over */
+      var pt = ph.getBoundingClientRect().top - top,
+        vh = bot - top;
+      if (pt > vh * 0.35) homeFit._pset = homeFit._pfoot = false;
+      if (!pauto && homeFit._dir < 0 && dy < -4) homeFit._pset = homeFit._pfoot = false;
+      if (!pauto && homeFit._pset && homeFit._dir > 0 && dy > 4) homeFit._pfoot = true;
+      clearTimeout(homeFit._psnap);
+      if (!pauto && homeFit._dir > 0 && !homeFit._pfoot && pt < vh * 0.35 && pt > -vh * 1.5 && Math.abs(pt) > 6)
+        homeFit._psnap = setTimeout(function () {
+          var p3 = ph.getBoundingClientRect().top - (sc && sc !== document.body ? sc.getBoundingClientRect().top : 0);
+          if (homeFit._pfoot || !(p3 < vh * 0.35 && p3 > -vh * 1.5 && Math.abs(p3) > 6)) return;
+          homeFit._pset = true;
+          window.__pkTkAuto = Date.now() + 1300;
+          H.classList.add('pk-hdr-tuck');
+          r.style.setProperty('--t7h-phh', fitBase + (parseFloat(H.style.getPropertyValue('--pk-hdrh')) || 0) + 'px');
+          /* measure again once the header has gone and the photo has taken its room */
+          setTimeout(function () {
+            /* after the header's slide (0.25s), so the measure is final */
+            (function () {
+              var st0 = sc && sc !== document.body ? sc.getBoundingClientRect().top : 0,
+                tgt = (sc && sc !== document.body ? sc.scrollTop : window.scrollY) + ph.getBoundingClientRect().top - st0;
+              window.__pkTkAuto = Date.now() + 900;
+              try {
+                (sc && sc !== document.body ? sc : window).scrollTo({ top: tgt, behavior: 'smooth' });
+              } catch (x) {}
+              setTimeout(homeFitSoon, 1050); /* if anything interrupted the ease, check once more when it should be done */
+            })();
+          }, 300);
+        }, 260);
       if (was !== H.classList.contains('pk-hdr-tuck'))
         r.style.setProperty('--t7h-phh', fitBase + (H.classList.contains('pk-hdr-tuck') ? parseFloat(H.style.getPropertyValue('--pk-hdrh')) || 0 : 0) + 'px');
     } else {
       r.classList.remove('t7-hbar-on');
       H.classList.remove('tk7-hbar-on');
+      /* Dec 14 11:25 (Zale): on tablet and desktop the header stays; the page has a lock point that frames the ticket section under
+         the header (centered when the screen is taller than the section). Scrolling down into it, the page settles there. Home has no
+         footer now (its links live under More), so the ticket section is the end of the page. */
       H.classList.remove('pk-hdr-tuck');
+      var hd2 = document.querySelector('#root header'),
+        bt = (sec && (sec.closest('.h2-bt') || sec)) || r,
+        y2 = window.scrollY,
+        d2 = y2 - fitY;
+      fitY = y2;
+      if (hd2) H.style.setProperty('--pk-hdrh', hd2.offsetHeight + 'px');
+      /* the section is one screen tall under the header with its content centered (1130), so the lock point is its top at the header */
+      if (bt !== r && bt.offsetHeight < 4) bt = r.closest('section') || r; /* the heading moved onto the photo (Dec 14): lock on the section */
+      H.style.setProperty('--pk-tk-bth', (bt.closest('section') ? 0 : bt.offsetHeight) + 'px');
+      var lockOff = function () {
+        var hb = hd2 ? Math.max(0, hd2.getBoundingClientRect().bottom) : 0;
+        return bt.getBoundingClientRect().top - hb;
+      };
+      window.__pkTkLockOff = lockOff;
+      var off = lockOff(),
+        auto = Date.now() < (window.__pkTkAuto || 0);
+      /* Dec 14: the settle on tablet and desktop is Home's panel engine (1140); this keeps the lock point for Get tickets */
+      void off;
+      void auto;
     }
   }
   function homeFitSoon() {
@@ -1145,6 +1217,12 @@
   }
   if (!window.__pkHomeFit) {
     window.__pkHomeFit = 1;
+    /* the settle follows the visitor's own direction (wheel, keys, finger), never scroll jumps from layout */
+    var ty0 = null;
+    window.addEventListener('wheel', function (e) { if (e.deltaY) homeFit._dir = e.deltaY > 0 ? 1 : -1; }, { passive: true, capture: true });
+    window.addEventListener('keydown', function (e) { if (/^(ArrowDown|PageDown| |End)$/.test(e.key)) homeFit._dir = 1; else if (/^(ArrowUp|PageUp|Home)$/.test(e.key)) homeFit._dir = -1; }, true);
+    window.addEventListener('touchstart', function (e) { ty0 = e.touches && e.touches[0] ? e.touches[0].clientY : null; }, { passive: true, capture: true });
+    window.addEventListener('touchmove', function (e) { if (ty0 != null && e.touches && e.touches[0]) { var d = ty0 - e.touches[0].clientY; if (Math.abs(d) > 6) homeFit._dir = d > 0 ? 1 : -1; } }, { passive: true, capture: true });
     document.addEventListener('scroll', homeFitSoon, { capture: true, passive: true });
     window.addEventListener('resize', homeFitSoon);
     window.addEventListener('resize', function () {

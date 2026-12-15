@@ -3302,3 +3302,28 @@ html body .pl2 .pl-mb-k { color: var(--cream) !important; letter-spacing: var(--
 html body #root#root#root#root#root#root .pl2 .pl-a { border: 1px solid var(--ds-line, rgba(242,237,227,.16)) !important; }
 /* 14px floor (design_studio-215): the breadcrumb arrow took a shared 12px span rule; it follows its link size */
 html body #root#root#root#root#root#root .pl2 .pl-crumb-b span { font-size: inherit !important; }
+
+/* design_home-153: the legal line under More (Home has no footer) */
+.pl-mlegal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin: 4px 0 0;
+}
+.pl-mlegal a,
+.pl-mlegal button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-text-2);
+  font: 500 14px/1.3 "Bricolage Grotesque", system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
