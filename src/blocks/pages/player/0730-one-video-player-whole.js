@@ -12,6 +12,8 @@
     curLab = '',
     col = null,
     box = null,
+    covEl = null,
+    covT = 0,
     fr = null,
     capEl = null,
     navEl = null,
@@ -264,7 +266,72 @@
     };
   }
 
+  function covShow(th) {
+    if (!covEl) return;
+    clearTimeout(covT);
+    if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
+    covEl.classList.remove('pz', 'off');
+    covEl.classList.add('on');
+    /* the host may need a tap to start (autoplay refused): after 3 s with nothing playing, the cover offers its own play ring */
+    covT = setTimeout(function () {
+      if (!started && covEl.classList.contains('on')) covEl.classList.add('pz');
+    }, 3000);
+  }
+  function covOff() {
+    if (!covEl || !covEl.classList.contains('on')) return;
+    clearTimeout(covT);
+    /* a beat after "playing", so the first real frame is on screen before the picture fades */
+    covT = setTimeout(function () {
+      covEl.classList.remove('on', 'pz');
+    }, 220);
+  }
+  function covPause() {
+    if (!covEl || !fr) return;
+    clearTimeout(covT);
+    covEl.classList.add('on', 'pz');
+  }
+  function covResume() {
+    if (!fr || !fr.contentWindow) return;
+    try {
+      fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+      fr.contentWindow.postMessage(JSON.stringify({ method: 'play' }), '*');
+    } catch (x) {}
+    covEl.classList.remove('pz');
+    started = false;
+    covT = setTimeout(function () {
+      if (!started) covEl.classList.add('pz');
+    }, 3000);
+  }
+
+  /* Dec 15 00:42 (Zale: paused a video, moved to another playlist, hit play, and the old one played too, on top): a parked engine
+     must never play. The player keeps at most one YouTube frame, one Vimeo frame and one native video (each reused, so ten videos
+     never mean ten frames); the parked ones stay only so sound keeps its permission. If a parked one reports playing anyway, it is
+     paused and muted at once (the reuse path unmutes it when it is the one we want again). */
+  function parkedSaysPlaying(e) {
+    var pk = null;
+    Object.keys(engs).forEach(function (k) {
+      var x = engs[k];
+      if (!pk && x && x !== fr && x.contentWindow && x.contentWindow === e.source) pk = x;
+    });
+    if (!pk && box) [].forEach.call(box.querySelectorAll('iframe'), function (x) { if (!pk && x !== fr && x.contentWindow === e.source) pk = x; });
+    if (!pk) return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d) return;
+    var on = (d.event === 'onStateChange' && d.info === 1) || d.event === 'play' || d.event === 'playProgress' || d.event === 'timeupdate' ||
+      (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
+    if (!on) return;
+    try {
+      var w = pk.contentWindow;
+      w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+      w.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+      w.postMessage(JSON.stringify({ method: 'pause' }), '*');
+      w.postMessage(JSON.stringify({ method: 'setMuted', value: true }), '*');
+    } catch (x) {}
+    pk.classList.add('pk-vo-park');
+  }
   function onMsg(e) {
+    if (fr && e.source !== fr.contentWindow) { parkedSaysPlaying(e); return; }
     if (!fr || e.source !== fr.contentWindow) return;
     var d = e.data;
     if (typeof d === 'string') {
@@ -335,6 +402,14 @@
     ) {
       started = true;
       er = 0;
+      covOff();
+    }
+    if (
+      (d.event === 'onStateChange' && (d.info === 2 || (d.info === 0 && Q.length < 2))) ||
+      d.event === 'pause' ||
+      (d.event === 'ended' && Q.length < 2)
+    ) {
+      if (Date.now() > guard) covPause();
     }
     if (Q.length < 2) return;
     if (d.event === 'onStateChange' && d.info === 0) step(1);
@@ -488,10 +563,13 @@
       return;
     }
     if (S.nv) {
+      if (covEl) covEl.classList.remove('on', 'pz');
       playNv(S, t, mu);
       return;
     }
     if (nvEl) park(nvEl);
+    /* Spotify has no playing signal to wait for, so it never gets the cover */
+    if (S.sp) { if (covEl) covEl.classList.remove('on', 'pz'); } else covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
         S.sp ? '' : S.y ? 'y' : 'v',
       eg = kk ? engs[kk] : null;
@@ -524,6 +602,7 @@
           }
         } else {
           w0.postMessage(JSON.stringify({ method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*');
+          if (!muted) w0.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');   /* a stray-muted engine gets its sound back */
           [700, 1500, 2600].forEach(function (ms) {
             setTimeout(function () {
               if (fr !== cur) return;
@@ -1572,6 +1651,14 @@
       upLab.hidden = true;
       upEl.hidden = false;
       var sq0 = window.__lu27Sentence ? window.__lu27Sentence() : { lu: 'Music' };
+      var P0 = { Q: Q, i: i, lu: sq0.lu === 'Everything' ? '' : sq0.lu, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); },
+        add: function (q) { Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play(); } };
+      /* Dec 15 00:07 (Zale): the same grid as the Lineup page (places with icons down the left, hours across), not the Farm list */
+      if (window.__lu27Grid && window.__pkLuTap) {
+        upEl.classList.remove('pk-vo-eps', 'pkpv-in');
+        window.__lu27Grid(upEl, { act: (Q[i] || {}).a || '', go: function (nm) { window.__pkLuTap(nm, P0); } });
+        return;
+      }
       window.__pkLuSched(upEl, { Q: Q, i: i, lu: sq0.lu === 'Everything' ? '' : sq0.lu, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); },
         /* an act outside the picked style joins the lineup's list right after the one playing, and plays */
         add: function (q) { Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play(); } });
@@ -2066,6 +2153,21 @@
       g.className = 'pk-vo-g';
       g.setAttribute('aria-hidden', 'true');
       box.appendChild(g);
+      /* Dec 15 00:08 (Zale: "it needs to look like a continuous movie player ... not glitchy"): one cover over the frame. Switching videos
+         it shows the next video's picture at once and fades away only when the host says the video is really playing, so you never see
+         the old frame jump, a black box or the host's loading screen. Paused or ended, it covers the host's "more videos" strip with
+         our own play ring (YouTube has no way to turn that strip off). */
+      covEl = document.createElement('div');
+      covEl.className = 'pk-vo-cov';
+      covEl.setAttribute('aria-hidden', 'true');
+      covEl.innerHTML = '<i class="pk-vo-covp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>';
+      covEl.addEventListener('click', function (e) {
+        if (!covEl.classList.contains('pz')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        covResume();
+      });
+      box.appendChild(covEl);
       sndEl = document.createElement('button');
       sndEl.type = 'button';
       sndEl.className = 'pk-vo-snd';
@@ -2489,6 +2591,13 @@
       '.pk-vo-lnh img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}',
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
+      /* Dec 15 00:08: the cover over the frame (see covShow). Fades out .45s; appears fast (.18s) so a switch reads as one cut */
+      '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .45s ease}',
+      '.pk-vo-cov.on{opacity:1;transition:opacity .18s ease}',
+      '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
+      '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
+      '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
+      '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}',
       /* Dec 13 (Zale): the lineup's picker bar under the video and the now-playing shelf */
       /* Dec 13 20:53 (Zale: the combined bar looked messy): one clean line flush under the video, no box. The sentence on the left,
          a small Lineup / Schedule switch on the right (the chosen one shows its word), and a thin gold line along the bottom edge for your
@@ -2524,6 +2633,24 @@
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
       P + ' .pk-vo-cb.lu.sr{cursor:pointer}',
+      /* Dec 14 23:42 (Zale approved design_studio-231): the Lineup bar under the video is two lines on a 16px left edge. Line 1 the sentence
+         (44px, a long style ends in an ellipsis, never wraps). Line 2 LINEUP | SCHEDULE as one full-width two-position switch (two equal
+         halves, 1.5px outline, the side you're on filled cream). Lineup view only: a 28px strip "Act N of M" whose gold line fills as
+         you scroll the list (it tracks scroll, not the playing act). No title, no bat: the video says where you are. */
+      P + ' .pk-vo-cb.lu.l2:not(#pkz#pkz){flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0 16px 8px}',
+      P + ' .pk-vo-cb.lu.l2 .q:not(#pkz#pkz){flex:none;display:block;height:44px;line-height:44px!important;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      P + ' .pk-vo-cb.lu.l2 .q i:not(#pkz#pkz){padding-bottom:2px}',
+      P + ' .pk-vo-cb.lu.l2 .tg:not(#pkz#pkz){display:flex;width:100%;margin-top:6px;height:44px;padding:3px;gap:0;box-sizing:border-box;border:1.5px solid rgba(242,237,227,.32);border-radius:999px;background:rgba(242,237,227,.03)}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb:not(#pkz#pkz){flex:1 1 0;justify-content:center;gap:8px;height:100%;padding:0 10px;border-radius:999px;color:rgba(242,237,227,.72);font:400 15px/1 ' + D + ';letter-spacing:.06em}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb.on:not(#pkz#pkz){background:#F2EDE3;color:#1D1A1B}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb.on svg{stroke:#1D1A1B}',
+      P + ' .pk-vo-cb.lu.l2 .tg .tb:after{content:none!important}',
+      P + ' .pk-vo-cb.lu.l2 .cs{display:flex;flex-direction:column;justify-content:center;gap:6px;height:28px;margin-top:6px;font:600 14px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
+      P + ' .pk-vo-cb.lu.l2 .cs b{color:#F2CF62;font-weight:700}',
+      P + ' .pk-vo-cb.lu.l2 .cs u{display:block;height:3px;border-radius:2px;background:rgba(242,237,227,.12);text-decoration:none;overflow:hidden}',
+      P + ' .pk-vo-cb.lu.l2 .cs u i{display:block;height:100%;width:0;background:#F2CF62;transition:width .15s linear}',
+      P + ' .pk-vo-cb.lu.l2 .pr{display:none}',
+      P + ' .pk-vo-upw:has(.pk-vo-lug) .pk-vo-eh{display:none}',   /* the schedule grid needs no "Season · N episodes" header */
       P + ' .pk-vo-all{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 32px);margin:4px 16px 14px;padding:12px 44px 12px 16px;border-radius:16px;border:1px solid #5A5254;background:rgba(242,207,98,.06);color:#F4EFE6;text-align:left;cursor:pointer;position:relative}',
       P + ' .pk-vo-hd:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
       P + ' .pk-vo-all b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F4EFE6}',
@@ -2907,7 +3034,10 @@
       var p0 = phEl('span', 'q');
       var a1 = phEl('i', '', sq.lu); a1.setAttribute('data-pk', 'lu'); p0.appendChild(a1);
       p0.appendChild(document.createTextNode(' in '));
-      var a2 = phEl('i', '', sq.st); a2.setAttribute('data-pk', 'st'); p0.appendChild(a2);
+      /* Dec 15 (Zale option 1 + short names): on the phone bar a style shows Lineup's short name (work/lineup/style_short_names_v1.csv,
+         lineup-262); the full name stays in the picker list and the label */
+      var STS = { 'Country & Americana': 'Country', 'Rock, punk & psych': 'Rock', 'Pop & electronic': 'Pop', 'Folk & songwriters': 'Folk', 'Jazz & global': 'Jazz/Global', 'Soul, blues & hip-hop': 'Soul', 'Bluegrass & string band': 'Bluegrass' };
+      var a2 = phEl('i', '', STS[sq.st] || sq.st); a2.setAttribute('data-pk', 'st'); a2.setAttribute('aria-label', 'Style: ' + sq.st); p0.appendChild(a2);
       cb.appendChild(p0);
       /* Lineup / Schedule, the same tabs as the page (Zale 20:47) */
       var tg = phEl('span', 'tg');
@@ -2918,6 +3048,47 @@
         tg.appendChild(b);
       });
       cb.appendChild(tg);
+      /* Dec 14 23:42 (design_studio-231): two lines, and on the Lineup view an "Act N of M" strip that follows the list as you scroll */
+      cb.classList.add('l2');
+      if ((PH.v || 'lu') === 'lu') {
+        var cs = phEl('span', 'cs'),
+          ct = phEl('span', 'ct'),
+          cu = document.createElement('u'),
+          ci = document.createElement('i');
+        ct.innerHTML = 'Act <b>1</b> of ' + Q.length;
+        cu.appendChild(ci);
+        cs.appendChild(ct);
+        cs.appendChild(cu);
+        cb.appendChild(cs);
+        var sc2 = cb.closest('.pk-vo');
+        if (sc2) {
+          var csUpd = function () {
+            var bar = sc2.querySelector('.pk-vo-cb.lu.l2'),
+              lst = sc2.querySelector('.pk-vo-up'),
+              tb = bar && bar.querySelector('.cs');
+            if (!bar || !lst || !tb) return;
+            var ts = lst.children,
+              top = bar.getBoundingClientRect().bottom + 4,
+              bot = sc2.getBoundingClientRect().bottom,
+              first = -1,
+              seen = 0;
+            for (var j = 0; j < ts.length; j++) {
+              var r = ts[j].getBoundingClientRect();
+              if (first < 0 && r.bottom > top) first = j;
+              if (r.top < bot) seen = j + 1;
+            }
+            var M2 = ts.length || 1;
+            tb.querySelector('.ct').innerHTML = 'Act <b>' + Math.max(1, first + 1) + '</b> of ' + M2;
+            tb.querySelector('i').style.width = Math.min(100, Math.round((seen / M2) * 100)) + '%';
+          };
+          if (!sc2._pkCs) {
+            sc2._pkCs = csUpd;
+            sc2.addEventListener('scroll', function () { if (sc2._pkRaf) return; sc2._pkRaf = requestAnimationFrame(function () { sc2._pkRaf = 0; sc2._pkCs(); }); }, { passive: true });
+          }
+          sc2._pkCs = csUpd;
+          setTimeout(csUpd, 60);
+        }
+      }
       cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');
     } else {
       /* Dec 13 22:30-22:35 (Zale): every player gets the lineup's one quiet line under the video. A series reads SERIES · YEAR, and the

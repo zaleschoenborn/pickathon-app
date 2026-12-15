@@ -1216,6 +1216,20 @@
       if (focus) setTimeout(function () { try { focus.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
     });
   };
+  /* Dec 15 00:07: the player's Schedule now draws the Lineup page's grid (__lu27Grid); a tapped set opens the act exactly as the old list
+     did: in the list = play it; no video = the still with its notes; otherwise it joins the list right after the one playing */
+  window.__pkLuTap = function (name, P) {
+    return load().then(function () {
+      var k = -1;
+      P.Q.forEach(function (q, x) { if (k < 0 && canon(q.a) === canon(name)) k = x; });
+      if (k >= 0) return P.go(k);
+      var r = allRows('*').filter(function (x) { return canon(x.n) === canon(name); })[0];
+      if (!r) return;
+      if (!r.u) return still(r, true);
+      if (P.add) return P.add({ u: r.u, c: r.n + ' \u00b7 Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
+      playFrom([r], 0, true);
+    });
+  };
   /* Dec 15 (design_farm-166/-168): the same first rows the place's Schedule shows, as data, so the Farm's half card and this sheet never
      disagree. __pkPlaceRows(id, {day, chip, n}) -> Promise of {day, days:[{id, f}], chips:[{l, n}], rows:[{t, n, a, s, i, l, kind, g,
      key, u}]}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
