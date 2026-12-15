@@ -188,6 +188,15 @@
       '.pkpv-cap b:not(#pkz#pkz){display:block;margin-top:6px;font:400 21px/1.05 ' + P + '!important;letter-spacing:.03em;text-transform:uppercase}',
       '.pkpv-dots{display:flex;gap:5px;margin-bottom:4px;flex:none}.pkpv-dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,239,230,.4)}.pkpv-dots i.on{background:#F4EFE6}',
       '.pkpv-hd{display:flex;align-items:center;gap:12px;padding:16px 16px 6px;background:#2B2628}',
+      '.pkpv-ps{padding:6px 0 10px;background:#2B2628}.pkpv-psh{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}',
+      '.pkpv-psh h3{margin:0;font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C9C2B5}',
+      '.pkpv-psa{min-height:44px;padding:0 4px;border:0;background:none;color:#F2EDE3;font:700 14px/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
+      '.pkpv-psr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;padding:0 16px 2px}.pkpv-psr::-webkit-scrollbar{display:none}',
+      '.pkpv-pst{flex:0 0 min(62vw,240px);scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;padding:0;border:0;background:none;color:#F2EDE3;text-align:left;cursor:pointer}',
+      '.pkpv-pst .p{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1E1A1B}.pkpv-pst .p img{width:100%;height:100%;object-fit:cover;display:block}',
+      '.pkpv-pst .r{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:2.5px solid rgba(255,255,255,.95);border-radius:50%;background:rgba(21,17,15,.35)}',
+      '.pkpv-pst .r:after{content:"";position:absolute;left:16px;top:12px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}',
+      '.pkpv-pst b{display:block;margin-top:4px;font:700 15px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkpv-pst small{font:500 13px/1.2 system-ui,sans-serif;color:#C9C2B5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.pkpv-hd .ic{width:38px;height:38px;border-radius:50%;background:#1E1A1B;display:grid;place-items:center;flex:none}.pkpv-hd .ic img{width:30px;height:30px;object-fit:contain}',
       '.pkpv-hd h2:not(#pkz#pkz){flex:1;margin:0;font:400 22px/1 ' + P + '!important;letter-spacing:.06em;text-transform:uppercase}',
       '.pkpv-sh{background:#2B2628;min-height:calc(100vh - 56.25vw);padding-bottom:110px}',
@@ -340,6 +349,45 @@
     hd.appendChild(ic);
     hd.appendChild(E('h2', '', h.n));
     return hd;
+  }
+  /* Dec 15 (Zale 08:49, design_farm-206): a Past sets row under the place name, above Schedule and Art, on the half and full card.
+     Single-song tiles (16:9, play ring, artist, then "year · song") picked by the Farm chat (window.__pkplPastSets(id)); a tap drops into
+     that stage's Watch show at that year and song (__pkWatchShowPlay); See all opens the show at its newest year. */
+  function pastSets() {
+    var L = [];
+    try { L = (window.__pkplPastSets && window.__pkplPastSets(S.id)) || []; } catch (e) {}
+    if (!L.length) return null;
+    var w = E('section', 'pkpv-ps'),
+      hh = E('div', 'pkpv-psh');
+    hh.appendChild(E('h3', '', 'Past sets'));
+    var sa = E('button', 'ds-link pkpv-psa', 'See all');
+    sa.type = 'button';
+    sa.onclick = function (e) {
+      e.stopPropagation();
+      var y = L.map(function (t) { return String(t.y); }).sort().pop();
+      if (window.__pkWatchShowPlay) window.__pkWatchShowPlay(L[0].show, y, '');
+    };
+    hh.appendChild(sa);
+    w.appendChild(hh);
+    var row = E('div', 'pkpv-psr');
+    L.slice(0, 8).forEach(function (t) {
+      var b = E('button', 'pkpv-pst');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Play ' + t.a + (t.s ? ', ' + t.s : '') + ', ' + t.y);
+      var ph = E('span', 'p');
+      if (t.th) { var im = E('img'); im.src = t.th; im.alt = ''; im.loading = 'lazy'; if (t.po) im.style.objectPosition = t.po; ph.appendChild(im); }
+      ph.appendChild(E('i', 'r'));
+      b.appendChild(ph);
+      b.appendChild(E('b', '', t.a));
+      b.appendChild(E('small', '', [t.y, t.s].filter(Boolean).join(' \u00b7 ')));
+      b.onclick = function (e) {
+        e.stopPropagation();
+        if (window.__pkWatchShowPlay) window.__pkWatchShowPlay(t.show, t.y, t.u);
+      };
+      row.appendChild(b);
+    });
+    w.appendChild(row);
+    return w;
   }
   function bar(onTab) {
     var b = E('div', 'pkpv-bar');
@@ -510,16 +558,13 @@
     dh.appendChild(E('b', '', (D().days.filter(function (d) { return d.id === S.day; })[0] || {}).f ? (D().days.filter(function (d) { return d.id === S.day; })[0].f || '').split(',')[0] : ''));
     dh.appendChild(E('span', '', (cur ? cur + ' · ' : '') + span(rows)));
     host.appendChild(dh);
-    var PL = rows.filter(function (r) {
-      return r.u;
-    });
+    var PL = rows.slice();   /* every act is an episode; one with no video plays as its still (auto-advance passes it) */
     rows.forEach(function (r) {
-      var on = !!nm && r.n === nm && !!r.u;
+      var on = !!nm && r.n === nm;
       var b = rowEl(r, on);
       b.onclick = function (e) {
         e.stopPropagation();
         /* Dec 14 13:20 (Zale C): tapping ANY act opens it in the shared player full screen with its liner notes pulled up */
-        if (!r.u) return still(r, inPlayer);
         if (inPlayer && P) {
           var k = -1;
           P.Q.forEach(function (q, x) {
@@ -549,6 +594,8 @@
   }
   function qItem(r) {
     var h = hood();
+    /* Dec 15 (design_farm-208, design_studio-247): an act with nothing to play is a still in the same player, not the old pinned page */
+    if (!r.u) return { still: true, a: r.n, s: '', c: r.n, k: null, y: '', th: r.i, ep: 0, vn: h.n, _k: r.key, kick: h.n + ' \u00b7 ' + dayName(r.day) + ' ' + r.t };
     return { u: r.u, a: r.n, s: h.n + ' \u00b7 ' + dayName(r.day) + ' ' + r.t, c: r.n + ' · ' + h.n + ' · ' + dayName(r.day) + ' ' + r.t, k: null, y: '', th: r.i, ep: 0, vn: h.n, _k: r.key };
   }
   function ctx(cue, r, lin) {
@@ -566,10 +613,11 @@
   /* Next follows the list the person started from: the playable acts of this place, day and lineup, in schedule order, wrapping */
   function playFrom(PL, i0, lin) {
     if (!window.__pkRadio || i0 < 0) return;
-    var cue = !played && !(now() || {}).open;
+    var cue = !played && !(now() || {}).open && !!(PL[i0] && PL[i0].u);   /* a still never gets the play-ring cue */
     window.__pkRadio(PL.map(qItem), hood().n, true, null, ctx(cue, PL[i0], lin), i0);
     played = true;
-    if (el) el.hidden = true;
+    /* Dec 15 (smoothness pass): the place card stays under the player. Hiding it made the Farm page step back in history, which popped
+       the player's own step and closed the video as it opened; now Back (or pulling the video down) lands on the same place card. */
   }
   var API = {
     bar: function (cb) {
@@ -916,6 +964,8 @@
     el.appendChild(winGal(gallery(L)));
     var sh = E('div', 'pkpv-sh');
     sh.appendChild(head());
+    var ps0 = pastSets();
+    if (ps0) sh.appendChild(ps0);
     sh.appendChild(bar(draw));
     if (h.hook) sh.appendChild(E('p', 'pkpv-hook', h.hook));
     if (L.length > 1) {
@@ -999,6 +1049,8 @@
     el.appendChild(win((top && top[0]) || (h.ph[0] || {}).i || '', h.n + ' · Art', 'Built new every year', 0, 0));
     var sh = E('div', 'pkpv-sh');
     sh.appendChild(head());
+    var ps0 = pastSets();
+    if (ps0) sh.appendChild(ps0);
     sh.appendChild(bar(draw));
     var eps = E('div', 'pkpv-eps');
     B.forEach(function (b) {

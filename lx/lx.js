@@ -159,6 +159,26 @@
       window.__pkRadio(r.list, r.label, true, r.yr, r.ctx, i0);
     });
   };
+  /* Dec 15 (design_farm-204): the Farm's place window and Past sets row drop straight into a Watch stage show at a year and video, the
+     same way the "More from" swap does, with the season pill. Resolves true if it played, false if the show or the video isn't there. */
+  window.__pkWatchShowPlay = function (title, year, u) {
+    return new Promise(function (res) {
+      weLoad(function () {
+        try {
+          var r = wseason(title, year);
+          if (!r || !r.list.length) return res(false);
+          var hit = !u || r.list.some(function (t) { return t.u === u || t.fu === u || ru(t.u) === u; });
+          if (!hit) return res(false);
+          var i0 = 0; r.list.forEach(function (t, k) { if (u && (t.u === u || t.fu === u || ru(t.u) === u)) i0 = k; });
+          var ys = {}; WE.e.forEach(function (e) { if (e[3] === r.sh) ys[e[2]] = 1; });
+          var yl = Object.keys(ys).sort().reverse(), S0 = WE.sh[r.sh];
+          var pill = yl.length < 2 ? null : { ys: yl, cur: String(year), peek: pill2(title, yl, year, r.sh).peek, pick: function (yy) { var q = wseason(title, yy); return { list: q.list, label: S0.t + ' · Pickathon ' + yy, yr: pill2(title, yl, yy, r.sh), ctx: wserCtx(r.sh, yy) }; } };
+          window.__pkRadio(r.list, S0.t + ' · Pickathon ' + year, true, pill, wserCtx(r.sh, String(year)), i0);
+          res(true);
+        } catch (x) { res(false); }
+      });
+    });
+  };
   window.__pkArtistHas = function (sl, cb) { weLoad(function () { cb(!!wartist(sl)); }); };
   /* Dec 4 (Zale): every lineup listing has its own page: picture, name, kind, where it was, the bio and a link out */
   function nmPage(a, yr) {
