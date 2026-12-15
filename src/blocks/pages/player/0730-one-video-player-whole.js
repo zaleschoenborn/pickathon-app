@@ -303,7 +303,35 @@
     }, 3000);
   }
 
+  /* Dec 15 00:42 (Zale: paused a video, moved to another playlist, hit play, and the old one played too, on top): a parked engine
+     must never play. The player keeps at most one YouTube frame, one Vimeo frame and one native video (each reused, so ten videos
+     never mean ten frames); the parked ones stay only so sound keeps its permission. If a parked one reports playing anyway, it is
+     paused and muted at once (the reuse path unmutes it when it is the one we want again). */
+  function parkedSaysPlaying(e) {
+    var pk = null;
+    Object.keys(engs).forEach(function (k) {
+      var x = engs[k];
+      if (!pk && x && x !== fr && x.contentWindow && x.contentWindow === e.source) pk = x;
+    });
+    if (!pk && box) [].forEach.call(box.querySelectorAll('iframe'), function (x) { if (!pk && x !== fr && x.contentWindow === e.source) pk = x; });
+    if (!pk) return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d) return;
+    var on = (d.event === 'onStateChange' && d.info === 1) || d.event === 'play' || d.event === 'playProgress' || d.event === 'timeupdate' ||
+      (d.event === 'infoDelivery' && d.info && d.info.playerState === 1);
+    if (!on) return;
+    try {
+      var w = pk.contentWindow;
+      w.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+      w.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+      w.postMessage(JSON.stringify({ method: 'pause' }), '*');
+      w.postMessage(JSON.stringify({ method: 'setMuted', value: true }), '*');
+    } catch (x) {}
+    pk.classList.add('pk-vo-park');
+  }
   function onMsg(e) {
+    if (fr && e.source !== fr.contentWindow) { parkedSaysPlaying(e); return; }
     if (!fr || e.source !== fr.contentWindow) return;
     var d = e.data;
     if (typeof d === 'string') {
@@ -574,6 +602,7 @@
           }
         } else {
           w0.postMessage(JSON.stringify({ method: 'loadVideo', value: S.vh ? { id: +S.vid, h: S.vh } : +S.vid }), '*');
+          if (!muted) w0.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');   /* a stray-muted engine gets its sound back */
           [700, 1500, 2600].forEach(function (ms) {
             setTimeout(function () {
               if (fr !== cur) return;
