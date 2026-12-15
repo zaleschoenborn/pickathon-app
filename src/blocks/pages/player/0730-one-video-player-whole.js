@@ -2502,6 +2502,17 @@
       P + ' .pk-vo-cb.lu .tg .tb span{display:none}',
       P + ' .pk-vo-cb.lu .tg .tb.on{background:#F2CF62;color:#1D1A1B}',
       P + ' .pk-vo-cb.lu .tg .tb.on span{display:inline}',
+      /* Dec 15 21:04 (Zale: "the sentence everywhere"): the line under the video speaks like the page. Picks are gold display words with an
+         underline; "in" is quiet; the Lineup / Schedule switch is two named words with icons and a gold underline under the one you're on */
+      P + ' .pk-vo-cb.lu:not(.sr) .q:not(#pkz#pkz){font:400 17px/1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase;color:rgba(242,237,227,.55)}',
+      P + ' .pk-vo-cb.lu:not(.sr) .q i:not(#pkz#pkz){font-size:17px!important;border-bottom:2px solid rgba(242,207,98,.5);padding-bottom:3px}',
+      P + ' .pk-vo-cb.lu .q i:after{color:rgba(242,207,98,.85)}',
+      P + ' .pk-vo-cb.lu .tg:not(#pkz#pkz){padding:0;background:none;border-radius:0;gap:14px}',
+      P + ' .pk-vo-cb.lu .tg .tb:not(#pkz#pkz){height:44px;padding:0;border-radius:0;background:none;color:rgba(242,237,227,.6);font:400 13px/1 ' + D + ';letter-spacing:.06em;position:relative}',
+      P + ' .pk-vo-cb.lu .tg .tb span{display:inline!important}',
+      P + ' .pk-vo-cb.lu .tg .tb.on:not(#pkz#pkz){background:none;color:#F2EDE3}',
+      P + ' .pk-vo-cb.lu .tg .tb.on svg{stroke:#F2CF62}',
+      P + ' .pk-vo-cb.lu .tg .tb.on:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:#F2CF62}',
       P + ' .pk-vo-cb.lu .pr{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,239,230,.1)}',
       P + ' .pk-vo-cb.lu .pr i{display:block;height:2px;background:#F2CF62}',
       P + ' .pk-vo-cb.lu.sr img{width:26px;height:26px;object-fit:contain;flex:none;border-radius:0}',

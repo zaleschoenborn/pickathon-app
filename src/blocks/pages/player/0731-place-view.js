@@ -166,6 +166,12 @@
   /* ---------- styles ---------- */
   function css() {
     if (document.getElementById('pkpv-css')) return;
+    if (!document.querySelector('link[href="lx/fonts.css"]')) {   /* Dec 15: the display face, when the place opens before any lx page has */
+      var fl = document.createElement('link');
+      fl.rel = 'stylesheet';
+      fl.href = 'lx/fonts.css';
+      document.head.appendChild(fl);
+    }
     var c = E('style');
     c.id = 'pkpv-css';
     var F = '"Bricolage Grotesque",system-ui,sans-serif',
@@ -197,7 +203,7 @@
       '.pkpv-tile[aria-pressed=true] span{box-shadow:inset 0 0 0 3px #F2CF62}',
       '.pkpv-tile b{display:block;margin-top:8px;font:700 14px/1 ' + F + ';letter-spacing:.08em;text-transform:uppercase;color:#F2CF62}',
       '.pkpv-pegs{display:flex;gap:6px;align-items:center;padding:8px 16px;overflow-x:auto;scrollbar-width:none;background:#2B2628;border-top:1px solid #3F383A;border-bottom:1px solid #3F383A}',
-      '.pkpv .pkpv-pegs{position:sticky;top:calc(min(56.25vw,420px) + 62px);z-index:4}',
+      '.pkpv .pkpv-pegs{position:sticky;top:calc(min(56.25vw,420px) + 49px);z-index:4}',
       '.pkpv-pegs button{height:44px;min-width:48px;padding:0 12px;border-radius:999px;border:1px solid #5A5254;background:transparent;color:#CFC9BC;font:700 15px/1 ' + F + ';cursor:pointer}',
       '.pkpv-pegs button[aria-pressed=true]{background:#F4EFE6;color:#1A1617;border-color:#F4EFE6}',
       '.pkpv-pegs .chip{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#F2CF62;border-color:#F2CF62;color:#1A1617;font-weight:800;white-space:nowrap}',
@@ -267,6 +273,26 @@
       '.pk-vo-ph .pk-vo-cb.pl .pkpv-pegs{position:static!important}',
       'body:has(.pkpv:not([hidden])) .pk-vo.pk-vo-dock:before{display:none!important}',
       '.pkpv-pegs button{flex:none!important;width:auto!important}',
+      /* Dec 15 21:04 (one look with the Lineup page): named tabs with icons and a gold underline; the pick as a gold word; the date strip */
+      '.pkpv-bar{gap:0!important;padding:0 16px!important;border-bottom:1px solid rgba(242,237,227,.14)}',
+      '.pkpv-bar button{flex:1 1 0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;height:48px!important;border:0!important;border-radius:0!important;background:none!important;color:rgba(242,237,227,.6)!important;font:400 17px/1 ' + P + '!important;letter-spacing:.06em;text-transform:uppercase;position:relative}',
+      '.pkpv-bar button svg{width:18px;height:18px}',
+      '.pkpv-bar button span{font:400 17px/1 ' + P + '!important;letter-spacing:.06em}',
+      '.pkpv-bar button[aria-pressed=true]{color:#F2EDE3!important;background:none!important}',
+      '.pkpv-bar button[aria-pressed=true] svg{stroke:#F2CF62}',
+      '.pkpv-bar button[aria-pressed=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#F2CF62}',
+      '.pkpv-pegs.pk2{display:block!important;padding:0!important;overflow:visible!important;border:0!important;background:#2B2628}',
+      '.pkpv-pick{display:flex;align-items:center;gap:10px;padding:6px 16px}',
+      '.pkpv-pegs.pk2 .chip{margin:0!important;height:44px!important;padding:0 1px!important;border:0!important;border-radius:0!important;background:none!important;color:#F2CF62!important;font:400 19px/1 ' + P + '!important;letter-spacing:.04em;text-transform:uppercase;gap:8px!important;position:relative}',
+      '.pkpv-pegs.pk2 .chip:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:rgba(242,207,98,.5)}',
+      '.pkpv-pegs.pk2 .chip span{font-size:12px;color:rgba(242,207,98,.85)}',
+      '.pkpv-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));padding:0 16px;background:#221E20;border-top:1px solid rgba(242,237,227,.08);border-bottom:1px solid rgba(242,237,227,.1)}',
+      '.pkpv-day{position:relative;min-height:58px;border:0!important;border-radius:0!important;background:none!important;color:rgba(242,237,227,.5)!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0!important;width:auto!important}',
+      '.pkpv-day small{font:700 14px/1 ' + F + '!important;letter-spacing:.12em;text-transform:uppercase}',
+      '.pkpv-day b{font:400 22px/1 ' + P + '!important;letter-spacing:.02em;color:inherit}',
+      '.pkpv-day[aria-pressed=true]{color:#F2EDE3!important}',
+      '.pkpv-day[aria-pressed=true] small{color:#F2CF62}',
+      '.pkpv-day[aria-pressed=true]:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;background:#F2CF62}',
       '.pk-vo-ph .pk-vo-up.pkpv-in{display:block!important;background:#2B2628;padding:0 0 120px!important;margin:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in){background:#2B2628;margin:0!important;padding:0!important}',
       '.pk-vo-ph .pk-vo-upw:has(.pkpv-in) .pk-vo-upl{display:none!important}',
@@ -283,7 +309,7 @@
         '.pkpv{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:start}' +
         '.pkpv-win{grid-column:1;height:100vh;max-height:none}' +
         '.pkpv-sh{grid-column:2;min-height:100vh;border-left:1px solid #3F383A}' +
-        '.pkpv .pkpv-bar{top:0}.pkpv .pkpv-pegs{top:62px}' +
+        '.pkpv .pkpv-bar{top:0}.pkpv .pkpv-pegs{top:49px}' +
         '.pkpv-cap{left:32px;right:32px;bottom:28px}.pkpv-cap b{font-size:34px!important}.pkpv-cb{top:20px}.pkpv-cb.l{left:20px}.pkpv-cb.r{right:20px}' +
         '.pkpv-st{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:start}' +
         '.pkpv-stw{height:100vh}.pkpv-stw .pkpv-cap{bottom:28px}' +
@@ -318,8 +344,9 @@
   function bar(onTab) {
     var b = E('div', 'pkpv-bar');
     b.setAttribute('role', 'tablist');
-    [['sched', 'Schedule'], ['art', 'Art']].forEach(function (x) {
-      var t = E('button', '', x[1]);
+    [['sched', 'Schedule', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['art', 'Art', '<path d="M4 20l6-11 4 7 2-3 4 7z"/><circle cx="16" cy="6" r="2"/>']].forEach(function (x) {
+      var t = E('button', '');
+      t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + x[2] + '</svg><span>' + x[1] + '</span>';
       t.type = 'button';
       t.setAttribute('aria-pressed', String(S.tab === x[0]));
       t.onclick = function (e) {
@@ -333,20 +360,50 @@
     });
     return b;
   }
+  /* Dec 15 21:04 (Zale: the sentence everywhere, places included): the pick reads as a gold word (EVERYTHING ▾ / DJS ✕) on its own line,
+     and the days are the same date strip as the Lineup schedule (THU 5), heading the place's schedule. While 2026 stands in, 2027 dates. */
+  function dnum(id) {
+    try {
+      var t = new Date(id + 'T12:00:00'),
+        si = (window.__pkMode || {}).standin;
+      if (si) {
+        var k = [4, 5, 6, 0].indexOf(t.getDay());
+        if (k >= 0) return 5 + k;
+      }
+      return t.getDate();
+    } catch (e) {
+      return '';
+    }
+  }
+  function dayBtn(d, on, go) {
+    var b = E('button', 'pkpv-day');
+    b.type = 'button';
+    b.appendChild(E('small', '', d.n));
+    b.appendChild(E('b', '', String(dnum(d.id))));
+    b.setAttribute('aria-pressed', String(!!on));
+    b.setAttribute('aria-label', (d.f || d.n));
+    b.onclick = function (e) {
+      e.stopPropagation();
+      go();
+    };
+    return b;
+  }
   function pegs(rows, redraw) {
     var R = allRows(S.id),
-      p = E('div', 'pkpv-pegs');
+      p = E('div', 'pkpv-pegs pk2'),
+      pk = E('div', 'pkpv-pick'),
+      dy = E('div', 'pkpv-days');
     daysOf(R).forEach(function (d) {
+      dy.appendChild(dayBtn(d, d.id === S.day, function () {
+        S.day = d.id;
+        redraw();
+      }));
+    });
+    if (false) {
       var b = E('button', '', d.n);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(d.id === S.day));
-      b.onclick = function (e) {
-        e.stopPropagation();
-        S.day = d.id;
-        redraw();
-      };
-      p.appendChild(b);
-    });
+    }
     var L = lineupsOf(R),
       cur = L.filter(function (x) {
         return x.l === S.chip;
@@ -365,7 +422,9 @@
       }
       menu(c, L, redraw);
     };
-    p.appendChild(c);
+    pk.appendChild(c);
+    p.appendChild(pk);
+    p.appendChild(dy);
     return p;
   }
   function menu(anchor, L, redraw) {
@@ -1126,18 +1185,15 @@
       host.textContent = '';
       host.classList.add('pkpv-in');
       host.classList.remove('pk-vo-eps');
-      var pg = E('div', 'pkpv-pegs');
+      var pg = E('div', 'pkpv-pegs pk2'),
+        dy0 = E('div', 'pkpv-days');
       Ds.forEach(function (x) {
-        var b = E('button', '', x.n);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', String(x.id === LS.day));
-        b.onclick = function (e) {
-          e.stopPropagation();
+        dy0.appendChild(dayBtn(x, x.id === LS.day, function () {
           LS.day = x.id;
           window.__pkLuSched(host, P);
-        };
-        pg.appendChild(b);
+        }));
       });
+      pg.appendChild(dy0);
       host.appendChild(pg);
       var nm = (P.Q[P.i] || {}).a, focus = null;
       R.filter(function (r) { return r.day === LS.day; }).forEach(function (r) {

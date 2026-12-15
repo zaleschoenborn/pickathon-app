@@ -622,7 +622,7 @@
         // lineup has styles. On Schedule the days keep their own row under it. Replaces the Dec 13 sentence bar.
         var cr = '<div class="lu27cr"><button type="button" class="lu27ch" data-pk="lu" aria-haspopup="listbox" aria-label="Lineup: ' + esc(one ? cName(one) : 'Everything') + '. Choose a lineup">' + esc(one ? cName(one) : 'Everything') + '<i aria-hidden="true">▾</i></button>' +
           (mus ? '' : '<button type="button" class="lu27cx" data-cx="1" aria-label="Back to Music">✕</button>') +
-          (mus && sel ? '<button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
+          (mus && sel ? '<span class="lu27in" aria-hidden="true">in</span><button type="button" class="lu27ch st" data-pk="st" aria-haspopup="listbox" aria-label="Style: ' + esc(sel.value || 'all styles') + '. Choose a style">' + esc(sel.value || 'All styles') + '<i aria-hidden="true">▾</i></button>' : '') + '</div>';
         // Dec 13 20:24-20:46 (Zale, one bar): on a phone the bar pins flush to the top and carries the bat and "The 2027 Lineup"
         SB.innerHTML = '<button type="button" class="lu27bk" data-bk="1" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
           '<img class="lu27bat" src="logo27-bat-h.webp" alt="Pickathon 2027"><div class="lu27mid"><span class="lu27k">The 2027 Lineup</span></div>' +
@@ -675,7 +675,7 @@
         var hv = lu.parentNode && lu.parentNode.querySelector('.o27v');
         if (hv && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { SB.classList.toggle('pin', !x.isIntersecting); document.documentElement.classList.toggle('pk-lu27pin', !x.isIntersecting && SB.isConnected); }); }, { threshold: 0 }).observe(hv);
       } catch (e) {}
-      window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'every style', v: V }; };
+      window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'All styles', v: V }; };
       window.__lu27Pick = function (k) {
         if (k === 'sch' || k === 'lu') { if (k === 'sch' || V === 'sch') { setView(k); paint(); } }
         if (k === 'sch') return;

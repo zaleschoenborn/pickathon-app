@@ -118,8 +118,8 @@ def season_page(y):
     gs = []
     for x in order:
         if x['g'] and x['g'] not in gs: gs.append(x['g'])
-    h += ('<section class="ss-lu" data-y="%s"><h2 class="h-big">THE %s LINEUP</h2><div class="ss-bar"><label class="ss-dd"><small>What kind of music do you love?</small>'
-          '<select class="ss-sel"><option value="">Every style</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
+    h += ('<section class="ss-lu" data-y="%s"><h2 class="h-big">THE %s LINEUP</h2><div class="ss-bar"><label class="ss-dd"><small>Music in</small>'
+          '<select class="ss-sel"><option value="">All styles</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div></section>') % (
           y, y, ''.join('<option>%s</option>' % E(g) for g in gs), len(acts), len(acts),
           ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
@@ -249,7 +249,7 @@ def lineup27_page(y):
     h += ('<section class="ss-lu ss-lu27" data-y="%s"><div class="lu27hd"><h2 class="h-big">THE 2027 LINEUP</h2>'
           '<div class="lu27v" role="tablist" aria-label="View"><button type="button" role="tab" class="on" data-v="lu" aria-selected="true">Lineup</button><button type="button" role="tab" data-v="sch" aria-selected="false">Schedule</button></div></div><div class="ss-bar">'
           '<div class="lu27s" role="group" aria-label="Lineups">%s</div>'
-          '<label class="ss-dd"><small>What kind of music do you love?</small><select class="ss-sel"><option value="">Every style</option>%s</select></label>'
+          '<label class="ss-dd"><small>Music in</small><select class="ss-sel"><option value="">All styles</option>%s</select></label>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div><div class="sgb" hidden></div></div><div class="ss-q">%s</div>'
           '<div class="lu27sch" hidden></div><script type="application/json" class="lu27ph">%s</script>'
           '<p class="lu27n">Prototype on the 2026 lineup and schedule until the 2027 names and times arrive.</p></section>') % (
