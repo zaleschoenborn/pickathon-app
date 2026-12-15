@@ -12,6 +12,8 @@
     curLab = '',
     col = null,
     box = null,
+    covEl = null,
+    covT = 0,
     fr = null,
     capEl = null,
     navEl = null,
@@ -264,6 +266,43 @@
     };
   }
 
+  function covShow(th) {
+    if (!covEl) return;
+    clearTimeout(covT);
+    if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
+    covEl.classList.remove('pz', 'off');
+    covEl.classList.add('on');
+    /* the host may need a tap to start (autoplay refused): after 3 s with nothing playing, the cover offers its own play ring */
+    covT = setTimeout(function () {
+      if (!started && covEl.classList.contains('on')) covEl.classList.add('pz');
+    }, 3000);
+  }
+  function covOff() {
+    if (!covEl || !covEl.classList.contains('on')) return;
+    clearTimeout(covT);
+    /* a beat after "playing", so the first real frame is on screen before the picture fades */
+    covT = setTimeout(function () {
+      covEl.classList.remove('on', 'pz');
+    }, 220);
+  }
+  function covPause() {
+    if (!covEl || !fr) return;
+    clearTimeout(covT);
+    covEl.classList.add('on', 'pz');
+  }
+  function covResume() {
+    if (!fr || !fr.contentWindow) return;
+    try {
+      fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+      fr.contentWindow.postMessage(JSON.stringify({ method: 'play' }), '*');
+    } catch (x) {}
+    covEl.classList.remove('pz');
+    started = false;
+    covT = setTimeout(function () {
+      if (!started) covEl.classList.add('pz');
+    }, 3000);
+  }
+
   function onMsg(e) {
     if (!fr || e.source !== fr.contentWindow) return;
     var d = e.data;
@@ -335,6 +374,14 @@
     ) {
       started = true;
       er = 0;
+      covOff();
+    }
+    if (
+      (d.event === 'onStateChange' && (d.info === 2 || (d.info === 0 && Q.length < 2))) ||
+      d.event === 'pause' ||
+      (d.event === 'ended' && Q.length < 2)
+    ) {
+      if (Date.now() > guard) covPause();
     }
     if (Q.length < 2) return;
     if (d.event === 'onStateChange' && d.info === 0) step(1);
@@ -488,10 +535,13 @@
       return;
     }
     if (S.nv) {
+      if (covEl) covEl.classList.remove('on', 'pz');
       playNv(S, t, mu);
       return;
     }
     if (nvEl) park(nvEl);
+    /* Spotify has no playing signal to wait for, so it never gets the cover */
+    if (S.sp) { if (covEl) covEl.classList.remove('on', 'pz'); } else covShow(t.th || (S.y && S.id ? 'https://i.ytimg.com/vi/' + S.id + '/hqdefault.jpg' : ''));
     /* one player for the whole run (Zale, Nov 15): the next song loads into the player that is already playing, so it keeps its sound and starts by itself */ var kk =
         S.sp ? '' : S.y ? 'y' : 'v',
       eg = kk ? engs[kk] : null;
@@ -2074,6 +2124,21 @@
       g.className = 'pk-vo-g';
       g.setAttribute('aria-hidden', 'true');
       box.appendChild(g);
+      /* Dec 15 00:08 (Zale: "it needs to look like a continuous movie player ... not glitchy"): one cover over the frame. Switching videos
+         it shows the next video's picture at once and fades away only when the host says the video is really playing, so you never see
+         the old frame jump, a black box or the host's loading screen. Paused or ended, it covers the host's "more videos" strip with
+         our own play ring (YouTube has no way to turn that strip off). */
+      covEl = document.createElement('div');
+      covEl.className = 'pk-vo-cov';
+      covEl.setAttribute('aria-hidden', 'true');
+      covEl.innerHTML = '<i class="pk-vo-covp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>';
+      covEl.addEventListener('click', function (e) {
+        if (!covEl.classList.contains('pz')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        covResume();
+      });
+      box.appendChild(covEl);
       sndEl = document.createElement('button');
       sndEl.type = 'button';
       sndEl.className = 'pk-vo-snd';
@@ -2497,6 +2562,13 @@
       '.pk-vo-lnh img{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}',
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
+      /* Dec 15 00:08: the cover over the frame (see covShow). Fades out .45s; appears fast (.18s) so a switch reads as one cut */
+      '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .45s ease}',
+      '.pk-vo-cov.on{opacity:1;transition:opacity .18s ease}',
+      '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
+      '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
+      '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
+      '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}',
       /* Dec 13 (Zale): the lineup's picker bar under the video and the now-playing shelf */
       /* Dec 13 20:53 (Zale: the combined bar looked messy): one clean line flush under the video, no box. The sentence on the left,
          a small Lineup / Schedule switch on the right (the chosen one shows its word), and a thin gold line along the bottom edge for your
