@@ -4,6 +4,21 @@
    To add a local: pass it in the RVX call in 0710 and read it here. */
 (window.__pkRV = window.__pkRV || {})['mine'] = function (C) {
   'use strict';
+  /* user_testing-11 (Dec 15): sets starred on the Lineup and Schedule grid live in the shared set store (pk-sstars-<festival year>, __pkStar kind 'set');
+     read it too, so My Pickathon sees every starred set whatever the core state holds. */
+  var pkSS = function (o) {
+    var m = {};
+    Object.keys(o || {}).forEach(function (k) {
+      m[k] = o[k];
+    });
+    try {
+      var S = JSON.parse(localStorage.getItem('pk-sstars-' + (window.__pkFY ? window.__pkFY() : '2027')) || 'null') || {};
+      Object.keys(S).forEach(function (k) {
+        m[k] = m[k] || true;
+      });
+    } catch (e) {}
+    return m;
+  };
   var SEA = C.SEA,
     byArtist = C.byArtist,
     chip = C.chip,
@@ -11,7 +26,9 @@
     dayS = C.dayS,
     hoodIdOf = C.hoodIdOf,
     ms = C.ms,
-    nStars = C.nStars,
+    nStars = Object.keys(pkSS(C.stars)).filter(function (k) {
+      return k.indexOf('a:') !== 0;
+    }).length, /* user_testing-11: count the stars this page draws, not the core's older count */
     nav = C.nav,
     nowIso = C.nowIso,
     nowMs = C.nowMs,
@@ -22,7 +39,7 @@
     setsOf = C.setsOf,
     st = C.st,
     stage = C.stage,
-    stars = C.stars,
+    stars = pkSS(C.stars),
     t12 = C.t12,
     walkMin = C.walkMin,
     whenOf = C.whenOf;
@@ -96,7 +113,9 @@
         (SEA === 'fest' && st.mineDay === st.day && ms(s.e) <= nowMs ? '; opacity: 0.45' : ''),
       open: openA(s.a),
       toggle: function () {
-        self.toggle(s.id);
+        /* site_build-150: a set star lives in two stores; __pkStar moves both together */
+        if (window.__pkStar && window.__pkStar.toggle) window.__pkStar.toggle('set', s.id, { t: s.a });
+        else self.toggle(s.id);
       },
     });
   });
@@ -573,7 +592,7 @@
       self.shareCard({
         kind: 'list',
         numbered: true,
-        title: SEA === 'off' ? ['My 2026', 'favorites'] : cardTitle,
+        title: SEA === 'off' ? ['My ' + (window.__pkFY ? window.__pkFY() : '2027'), 'favorites'] : cardTitle, /* user_testing-11 #2: the festival year, not the stand-in data's */
         list: cardNames,
         more: cardNames.length > 10 ? '+ ' + (cardNames.length - 10) + ' more' : '',
         imgs: cardKeys

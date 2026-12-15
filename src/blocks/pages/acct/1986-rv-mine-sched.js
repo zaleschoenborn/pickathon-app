@@ -4,10 +4,25 @@
    To add a local: pass it in the RVX call in 0710 and read it here. */
 (window.__pkRV = window.__pkRV || {})['mineSched'] = function (C) {
   'use strict';
+  /* user_testing-11 (Dec 15): sets starred on the Lineup and Schedule grid live in the shared set store (pk-sstars-<festival year>, __pkStar kind 'set');
+     read it too, so My Pickathon sees every starred set whatever the core state holds. */
+  var pkSS = function (o) {
+    var m = {};
+    Object.keys(o || {}).forEach(function (k) {
+      m[k] = o[k];
+    });
+    try {
+      var S = JSON.parse(localStorage.getItem('pk-sstars-' + (window.__pkFY ? window.__pkFY() : '2027')) || 'null') || {};
+      Object.keys(S).forEach(function (k) {
+        m[k] = m[k] || true;
+      });
+    } catch (e) {}
+    return m;
+  };
   var d = C.d,
     out = C.out,
     self = C.self,
-    stars = C.stars;
+    stars = pkSS(C.stars);
   var stSets = d.sets
     .filter(function (x) {
       return stars[x.id] && x.s && x.e;
@@ -35,39 +50,39 @@
       m = x.s.slice(14, 16);
     return dn + ' ' + (h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM');
   };
+  /* clash choices move set stars; site_build-150: go through __pkStar so both set stores (pk-site-mine and pk-sstars) move together */
+  var SK = function () {
+    return window.__pkStar && window.__pkStar.toggle && window.__pkStar.has;
+  };
+  var legacy = function (offId, onId) {
+    var s2 = {};
+    try {
+      s2 =
+        JSON.parse(window.localStorage.getItem(window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026') || 'null') ||
+        Object.assign({}, self.state.stars || {});
+    } catch (e) {
+      s2 = Object.assign({}, self.state.stars || {});
+    }
+    delete s2[offId];
+    if (onId != null) s2[onId] = true;
+    try {
+      window.localStorage.setItem(window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026', JSON.stringify(s2));
+    } catch (e) {}
+    self.setState({ stars: s2 });
+  };
   var setStar = function (offId, onId) {
     return function () {
-      var s2 = {};
-      try {
-        s2 =
-          JSON.parse(window.localStorage.getItem(window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026') || 'null') ||
-          Object.assign({}, self.state.stars || {});
-      } catch (e) {
-        s2 = Object.assign({}, self.state.stars || {});
-      }
-      delete s2[offId];
-      s2[onId] = true;
-      try {
-        window.localStorage.setItem(window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026', JSON.stringify(s2));
-      } catch (e) {}
-      self.setState({ stars: s2 });
+      if (!SK()) return legacy(offId, onId);
+      if (window.__pkStar.has('set', offId)) window.__pkStar.toggle('set', offId);
+      else legacy(offId, null);
+      if (!window.__pkStar.has('set', onId)) window.__pkStar.toggle('set', onId);
     };
   };
   var dropStar = function (offId) {
     return function () {
-      var s2 = {};
-      try {
-        s2 =
-          JSON.parse(window.localStorage.getItem(window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026') || 'null') ||
-          Object.assign({}, self.state.stars || {});
-      } catch (e) {
-        s2 = Object.assign({}, self.state.stars || {});
-      }
-      delete s2[offId];
-      try {
-        window.localStorage.setItem(window.__pkSK ? window.__pkSK() : 'pk-site-mine-2026', JSON.stringify(s2));
-      } catch (e) {}
-      self.setState({ stars: s2 });
+      if (!SK()) return legacy(offId, null);
+      if (window.__pkStar.has('set', offId)) window.__pkStar.toggle('set', offId);
+      else legacy(offId, null);
     };
   };
   var CL = [];
