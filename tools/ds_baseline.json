@@ -7,8 +7,8 @@
 "small": 0
 },
 "src/blocks/home/1130-pk-home2-css.css": {
-"hex": 32,
-"important": 420,
+"hex": 45,
+"important": 522,
 "inlinehack": 0,
 "rootstack": 257,
 "small": 7
@@ -39,7 +39,7 @@
 "important": 5,
 "inlinehack": 0,
 "rootstack": 0,
-"small": 10
+"small": 0
 },
 "src/blocks/pages/plan-style/1500-pk-plan2-css.css": {
 "hex": 27,
@@ -85,17 +85,17 @@
 },
 "src/blocks/pages/years/0450-pk-yg-css.css": {
 "hex": 2,
-"important": 66,
+"important": 65,
 "inlinehack": 2,
 "rootstack": 30,
-"small": 3
+"small": 2
 },
 "src/blocks/pages/years/0460-pk-yart-css.css": {
 "hex": 72,
-"important": 200,
+"important": 184,
 "inlinehack": 0,
 "rootstack": 598,
-"small": 17
+"small": 1
 },
 "src/blocks/styles/0005-ds-tokens.css": {
 "hex": 0,
@@ -169,17 +169,17 @@
 },
 "src/blocks/styles/0170-root.css": {
 "hex": 13,
-"important": 344,
+"important": 343,
 "inlinehack": 12,
 "rootstack": 336,
-"small": 9
+"small": 8
 },
 "src/blocks/styles/0180-pk-yhero.css": {
 "hex": 110,
-"important": 315,
+"important": 314,
 "inlinehack": 80,
 "rootstack": 0,
-"small": 23
+"small": 19
 },
 "src/blocks/styles/0240-pk-btns.css": {
 "hex": 1,
@@ -204,10 +204,10 @@
 },
 "src/blocks/styles/0270-pk-btn-nov14.css": {
 "hex": 0,
-"important": 14,
+"important": 13,
 "inlinehack": 0,
-"rootstack": 164,
-"small": 1
+"rootstack": 163,
+"small": 0
 },
 "src/blocks/styles/0280-pk-hit-css.css": {
 "hex": 0,
@@ -655,7 +655,7 @@
 "important": 0,
 "inlinehack": 0,
 "rootstack": 0,
-"small": 2
+"small": 1
 },
 "src/blocks/styles/1490-pk-lnt1.css": {
 "hex": 3,

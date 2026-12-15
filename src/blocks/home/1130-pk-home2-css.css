@@ -1212,7 +1212,7 @@
   }
 }
 
-@media (max-width:389px) {
+@media (max-width:767px) {
   html:root:root:root #root header button[aria-label="Pickathon home"] > img {
     height: 38px !important;
   }
@@ -3033,3 +3033,65 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 /* Summer camp text sits in from the card edges like the band cards: 16px on phone-size cards, 22px from 340px wide */
 @container pkcard (max-width:339.98px) { html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xlo { padding: 0 16px 18px !important; } }
 @container pkcard (min-width:340px) { html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xlo { padding: 0 22px 24px !important; } }
+
+/* ===== Dec 15: Home tightened to the shared design language (Design Studio -246, mock home_before_after_dec15.png; Zale OK 03:10) ===== */
+/* 1. One chapter start: panel 3's numeral and title match panels 1 and 2 (same font and size); dates read like the lead line;
+      on the photo the title comes first, dates under it, the press quote at the foot in smaller type with the press name. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ph { display: flex !important; flex-direction: column !important; justify-content: flex-end !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; z-index: 1 !important; order: 1; margin: 0 16px 10px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl .d { font-size: 19px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq { position: relative !important; inset: auto !important; order: 2; z-index: 1 !important; background: none !important; padding: 0 16px 16px !important; margin: 0 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq blockquote { font: italic 400 16px/1.35 "Bricolage Grotesque", system-ui, sans-serif !important; color: #F2EDE3 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq figcaption { font-size: 14px !important; margin-top: 4px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ph:after { background: linear-gradient(180deg, rgba(21,17,15,0) 30%, rgba(21,17,15,.9) 100%) !important; }
+@media (min-width:768px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl { margin: 0 24px 12px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl b { font-size: 105.6px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl .t { font-size: 48px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-ttl .d { font-size: 28px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq { padding: 0 24px 22px !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-pq blockquote { font-size: 20px !important; max-width: 30em; }
+}
+/* 2. Cards on the shared card: one label line ("Discovery · 2014"), no corner year or genre, blurb in cream, the center card never dimmed,
+      the play ring clear of the words. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-yt, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-y, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-gen { display: none !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-k { display: block !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-cls { color: #D6B54A !important; letter-spacing: .08em !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-bl, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xb2 { color: #F2EDE3 !important; opacity: 1 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-ccw:not(:has(.is-mid)) .h2-cc { opacity: 1 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc .h2-ring { top: 36% !important; }
+/* 3. One button shape: 48px, 8px corners, no wrap; gold outline for the one action, cream outline for the second. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-two > .pk-bkb.pk-bkb { height: 48px !important; min-height: 48px !important; border-radius: 8px !important; white-space: nowrap !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-two > .pk-bkb.pri { background: transparent !important; }
+/* 4. Day tiles: dark tiles, a gold ring and gold words on the picked day, Wednesday dashed as the add-on; only the picked pass keeps
+      the gold box (16px corners); Wednesday early arrival / Friday-Sunday and Patron become plain rows with hairlines. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile { background: #1C191A !important; color: #F2EDE3 !important; border: 1px solid rgba(242,237,227,.22) !important; box-shadow: none !important; outline: none !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile:first-child { border-style: dashed !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile.on { border: 2px solid #D6B54A !important; color: #F2CF62 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-tile.on * { color: #F2CF62 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-cp { border: 2px solid #D6B54A !important; border-radius: 16px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-up, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-alt { background: transparent !important; border: 0 !important; border-top: 1px solid rgba(242,237,227,.16) !important; border-radius: 0 !important; box-shadow: none !important; padding: 12px 4px !important; margin: 0 !important; }
+/* 5. One bottom bar, 64px: "1 item · $270.90 ^" on the left, the gold Continue on the right. */
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar.t7-hbar { min-height: 64px !important; padding-top: 8px !important; padding-bottom: 8px !important; background: #15110F !important; border-top: 1px solid rgba(242,237,227,.12) !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 4px !important; height: 48px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord > span { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 8px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-pri { height: 48px !important; min-height: 48px !important; border-radius: 8px !important; background: #D6B54A !important; border-color: #D6B54A !important; color: #15110F !important; white-space: nowrap !important; }
+/* 6. Nothing lands under the header: scroll padding on the phone scroller and the page, panels clear the header when jumped to. */
+#pk-scroll-phone { scroll-padding-top: var(--pk-hdrh, 80px); }
+html { scroll-padding-top: var(--pk-hdrh, 89px); }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-bt { scroll-margin-top: var(--pk-hdrh, 80px); }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .r { display: flex !important; align-items: center !important; gap: 12px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord { flex: none !important; width: auto !important; max-width: none !important; min-width: 0 !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord small, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord b { white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; max-width: none !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord small { text-transform: uppercase; letter-spacing: .06em; font-size: 14px !important; }
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-pri { flex: 1 1 auto !important; width: auto !important; }
+/* phones: blurbs stay at three lines (Design Studio: 2-3 lines on the photo) and the ring sits higher, clear of the words */
+@media (max-width:767px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc-bl, html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-xcs .h2-xb2 { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; overflow: hidden !important; }
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 .h2-s5 .h2-cc .h2-ring { top: 28% !important; }
+}
+/* narrow phones: the bar's item line sits above the price so Continue never clips */
+@media (max-width:767px) {
+  html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-ord > span { flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; }
+}
+html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-bar .t7-pri { min-width: max-content !important; }

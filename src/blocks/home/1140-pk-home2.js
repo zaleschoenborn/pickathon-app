@@ -358,7 +358,10 @@ window.pkClimbRank = function (C, dd) {
         y;
       if (ph && ph.offsetHeight) {
         /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
-        y = p.scrollTop + ph.getBoundingClientRect().top - pt - 8;
+        /* Dec 15 (Design Studio -246, fix 6): the header no longer tucks on Home (Dec 14), so the photo lands just under the header */
+        var hd0 = document.querySelector('#root header'),
+          hb0 = hd0 ? Math.max(0, hd0.getBoundingClientRect().bottom) : 0;
+        y = p.scrollTop + ph.getBoundingClientRect().top - Math.max(pt, hb0) - 8;
       } else {
         /* Dec 14: the section title sat under the header on desktop; clear the header's real height */
         var hd = document.querySelector('#root header'),
@@ -1796,13 +1799,9 @@ window.pkClimbRank = function (C, dd) {
           '">' +
           '<span class="h2-cc-k">' +
           (function (k) {
+            /* Dec 15 (Design Studio -246, fix 2; card line rulings Dec 14): one label line, class and bare year ("Discovery · 2014"); the genre and the corner year leave the card */
             var pr = String(k).split(/\s*·\s*/);
-            return (
-              '<span class="h2-cc-cls">' +
-              esc(pr[0]) +
-              '</span>' +
-              (pr[1] ? '<span class="h2-cc-gen">' + esc(pr.slice(1).join(' · ')) + '</span>' : '')
-            );
+            return '<span class="h2-cc-cls ds-card-label">' + esc(pr[0]) + ' · ' + esc(a.y) + '</span>';
           })(a.kind) +
           '<span class="h2-cc-y">' +
           esc(a.y) +
