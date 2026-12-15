@@ -278,7 +278,7 @@
     }, 3000);
   }
   function covOff() {
-    if (!covEl || !covEl.classList.contains('on')) return;
+    if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-stl'))) return;
     clearTimeout(covT);
     /* a beat after "playing", so the first real frame is on screen before the picture fades */
     covT = setTimeout(function () {
@@ -390,7 +390,7 @@
       if (tt !== null) lastT = tt;
       if (done) {
         ended = true;
-        step(1);
+        step(1, 1);
         return;
       }
     }
@@ -412,14 +412,14 @@
       if (Date.now() > guard) covPause();
     }
     if (Q.length < 2) return;
-    if (d.event === 'onStateChange' && d.info === 0) step(1);
+    if (d.event === 'onStateChange' && d.info === 0) step(1, 1);
     else if (d.event === 'onError') {
       if (++er >= 4) {
         if (capEl) capEl.textContent = 'These clips would not load. Try again in a moment.';
         return;
       }
-      step(1);
-    } else if (d.event === 'finish') step(1);
+      step(1, 1);
+    } else if (d.event === 'finish') step(1, 1);
     else if (d.event === 'ready' && String(e.origin).indexOf('vimeo') >= 0) {
       try {
         fr.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'finish' }), '*');
@@ -455,6 +455,27 @@
     try { return !!document.createElement('video').canPlayType('application/vnd.apple.mpegurl'); } catch (x) { return false; }
   }
   /* our own video element: ONE for the whole visit, so the sound the visitor turned on stays on from song to song */
+  /* Dec 15 (Zale "Yes, one shelf for all", design_studio-247): an act with no video opens the same player and the same pull-down shelf.
+     Its photo stands in the window with no play ring (no photo: charcoal with the year glow); whatever was playing stops. */
+  function stillPlay(t) {
+    Object.keys(engs).forEach(function (q) { park(engs[q]); });
+    if (fr) park(fr);
+    clearTimeout(stT);
+    clearTimeout(covT);
+    started = false;
+    ended = true;
+    if (box) box.classList.add('pk-vo-stl');
+    if (covEl) {
+      covEl.style.backgroundImage = t.th ? 'url("' + String(t.th).replace(/"/g, '%22') + '")' : '';
+      covEl.style.backgroundPosition = t.po || '';
+      covEl.classList.toggle('none', !t.th);
+      covEl.classList.remove('pz', 'off');
+      covEl.classList.add('on');
+    }
+    if (sndEl) sndEl.hidden = true;
+    PH.paused = true;
+    fill(t);
+  }
   function playNv(S, t, mu) {
     Object.keys(engs).forEach(function (q) { if (q !== 'nv') park(engs[q]); });
     box.querySelectorAll('iframe').forEach(function (n) { if (!n._k) n.remove(); });
@@ -470,8 +491,8 @@
       nvEl.preload = 'auto';
       nvEl._k = 'nv';
       nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; });
-      nvEl.addEventListener('ended', function () { if (Q.length > 1) step(1); });
-      nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1); });
+      nvEl.addEventListener('ended', function () { if (Q.length > 1) step(1, 1); });
+      nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1, 1); });
       nvEl.addEventListener('volumechange', function () {
         if (!nvEl.muted && muted) { muted = false; sessMuted = false; soundOn = true; sndK.nv = true; if (sndEl) sndEl.hidden = true; }
       });
@@ -520,7 +541,7 @@
       step(-1);
     }
   }
-  function step(d) {
+  function step(d, auto) {
     if (!o || !Q.length) return;
     if (d < 0 && i === 0) return;
     /* Dec 10 (Zale: play goes year by year): the last video of an artist's year moves on to their next Pickathon */
@@ -535,6 +556,8 @@
       }
     }
     i = (i + d + Q.length) % Q.length;
+    /* Dec 15 (design_studio-247): an act with nothing to play sits in the list as a still; playing on by itself passes it */
+    if (auto) { var g0 = 0; while (Q[i] && Q[i].still && g0++ < Q.length) i = (i + 1) % Q.length; if (Q[i] && Q[i].still) return; }
     play();
   }
   function sndOK() {
@@ -558,6 +581,11 @@
       mu = true; /* once this browser has blocked sound, later songs start muted at once instead of waiting 4 s each time (review r1 B1) */
     var t = Q[i],
       S = src(t.u);
+    if (t && t.still) {
+      stillPlay(t);
+      return;
+    }
+    if (box) box.classList.remove('pk-vo-stl');
     if (!S) {
       if (Q.length > 1) step(1);
       return;
@@ -1140,7 +1168,9 @@
       LNC.replace(/:host\b/g, ':root') +
       '\nhtml,body{margin:0;background:#2B2628;overflow:hidden;color:#F2EDE3;font-family:' + (getComputedStyle(host).fontFamily || 'system-ui,sans-serif').replace(/[<>]/g, '') + '}.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
       '.ap2-hero,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
-      '.ap2{padding-top:2px!important}.shelf{margin-top:18px!important}</style></head><body><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +
+      '.ap2{padding-top:2px!important}.shelf{margin-top:18px!important}' +
+      /* Dec 15 (design_studio-247 #2, #4): no circle back to the page you came from, and Share only on the video corner */
+      '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style></head><body><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div></body></html>';
     var fit = function () {
@@ -2474,11 +2504,14 @@
       /* the site's back arrow: white on a dark disc, 52px tap */
       P + ' .pk-vo-bk{position:absolute;left:6px;top:6px;z-index:5;width:52px;height:52px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}',
       P + ' .pk-vo-bk i{width:40px;height:40px;border-radius:50%;background:rgba(8,10,7,.62);display:flex;align-items:center;justify-content:center}',
+      P + ' .pk-vo-shr{left:auto;right:6px}',
+      '.pk-vo:not(.pk-vo-ph) .pk-vo-shr{display:none!important}',
       P + ' .pk-vo-bk svg{width:24px;height:24px}',
       P + ' .pk-vo-bk:focus-visible i,' + P + ' .pk-vo-dh:focus-visible i{outline:2px solid #F2CF62;outline-offset:2px}',
       /* band and song on the video, nothing else; shows with each new video, back on a touch */
       P + ' .pk-vo-pc{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(8,10,7,0),rgba(8,10,7,.78));pointer-events:none;opacity:0;transition:opacity .5s}',
       P + ' .pk-vo-pc.on{opacity:1}',
+      P + ' .pk-vo-pc i.k{display:block;margin:0 0 6px;font:800 12px/1.2 system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62;text-shadow:0 1px 4px rgba(0,0,0,.7)}',
       P + ' .pk-vo-pc b:not(#pkz#pkz){display:block;font:400 30px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3;text-shadow:0 2px 6px rgba(0,0,0,.6)}',
       P + ' .pk-vo-pc s{display:block;margin-top:4px;text-decoration:none;font:600 16px/1.25 system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 4px rgba(0,0,0,.7)}',
       /* the handle that pulls the video down into the dock */
@@ -2600,6 +2633,8 @@
       /* Dec 15 00:08: the cover over the frame (see covShow). Fades out .45s; appears fast (.18s) so a switch reads as one cut */
       '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .45s ease}',
       '.pk-vo-cov.on{opacity:1;transition:opacity .18s ease}',
+      '.pk-vo-stl .pk-vo-cov.on{transition:none}.pk-vo-stl .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
+      '.pk-vo-stl iframe,.pk-vo-stl video{visibility:hidden}',
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
       '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
       '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
@@ -2758,6 +2793,19 @@
         phBack();
       };
       box.appendChild(bk);
+      /* Dec 15 (design_studio-245 #2, -247 #4): share lives on the video's top right corner, once; the notes no longer carry their own */
+      var shb = phEl('button', 'pk-vo-bk pk-vo-shr');
+      shb.type = 'button';
+      shb.setAttribute('aria-label', 'Share');
+      shb.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></i>';
+      shb.onclick = function (e) {
+        e.stopPropagation();
+        var a = (meta(Q[i] || {}).a || (Q[i] || {}).a || '').toString(),
+          u = location.origin + location.pathname + (a ? '#/artist/' + a.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : location.hash);
+        try { if (navigator.share) return navigator.share({ title: a ? a + ' at Pickathon' : 'Pickathon', url: u }).catch(function () {}); } catch (x) {}
+        try { navigator.clipboard.writeText(u); } catch (x) {}
+      };
+      box.appendChild(shb);
       var dh = phEl('button', 'pk-vo-dh');
       dh.type = 'button';
       dh.setAttribute('aria-label', 'Pull the video down to keep it playing while you look around');
@@ -3001,11 +3049,13 @@
       if (box.style.backgroundImage !== bg1) box.style.backgroundImage = bg1;   /* Dec 15: set once per episode, never again (flicker) */
     }
     PH.cap.textContent = '';
+    /* Dec 15 (design_studio-247 #3): the gold "Fri 11 am · Cherry Hill" kicker over the name for lineup acts; a still keeps its caption */
+    if (q.kick) PH.cap.appendChild(phEl('i', 'k', q.kick));
     PH.cap.appendChild(phEl('b', '', M.a || ''));
     if (M.song) PH.cap.appendChild(phEl('s', '', M.song));
     PH.cap.classList.add('on');
     clearTimeout(PH.capT);
-    PH.capT = setTimeout(function () {
+    if (!q.still) PH.capT = setTimeout(function () {
       if (PH.cap) PH.cap.classList.remove('on');
     }, 6000);
     var cb = PH.cb;
@@ -3561,7 +3611,9 @@
       LNC +
       '\n.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
       '.ap2-hero,.shelf,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
-      '.ap2{padding-top:4px!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
+      '.ap2{padding-top:4px!important}' +
+      /* Dec 15 (design_studio-247 #2, #4): no circle back to the page you came from, and Share only on the video corner */
+      '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
     if (!document.querySelector('link[href="lx/fonts.css"]')) {

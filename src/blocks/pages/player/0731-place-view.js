@@ -1161,6 +1161,8 @@
   /* Dec 14 (Zale 12:40): the same still for an act with nothing to play, opened from the Lineup page's Schedule. o = { n, i, ak, kick, jump } */
   window.__pkActStill = function (o) {
     load();
+    /* Dec 15 (design_studio-247: one shelf for every act; the pinned-photo page is retired): the act opens in the lineup player */
+    if (window.__pkRadio) return window.__pkRadio([{ still: true, c: o.n, k: null, a: o.n, s: '', y: '', th: o.i || '', po: '', ep: 0, vn: 'The 2027 Lineup', kick: o.kick || '' }], 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: 1, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, 0);
     still({ n: o.n, i: o.i || '', ak: o.ak || '', kick: o.kick || '', jump: o.jump || null, key: '' }, false);
   };
   window.__pkPlaceClose = close;
@@ -1225,6 +1227,8 @@
       if (k >= 0) return P.go(k);
       var r = allRows('*').filter(function (x) { return canon(x.n) === canon(name); })[0];
       if (!r) return;
+      /* Dec 15 (design_studio-247): no video = the same player and shelf, the act's still in the window */
+      if (!r.u && P.add) return P.add({ still: true, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup', kick: dayName(r.day) + ' ' + r.t + (r.pl ? ' \u00b7 ' + r.pl : '') });
       if (!r.u) return still(r, true);
       if (P.add) return P.add({ u: r.u, c: r.n + ' \u00b7 Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
       playFrom([r], 0, true);

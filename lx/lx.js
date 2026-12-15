@@ -400,13 +400,20 @@ function pkPick(box, opt) {
   // Only inside the live app (window.__pkVideo); the standalone mockup plays the single clip.
   // Dec 13 (Zale, lineup player): a card on the 2027 lineup is an episode. Tapping it opens the shared player on the lineup season at that
   // act, with its liner notes straight up (no read-more). Acts without a promo video keep opening their notes page for now.
+  // Dec 15 (Zale "Yes, one shelf for all", design_studio-247): every act on the lineup is an episode. An act with a promo plays it; an act
+  // without one sits in the list as a still (its photo in the window, no play ring) with the same pull-down shelf and notes.
+  function luIt(x) {
+    var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '';
+    if (!x.dataset.u) return { still: true, c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk };
+    return { u: x.dataset.u, c: an + ' · Promo', k: null, a: an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk };
+  }
   docOn('click', function (e) {
     if (!window.__pkRadio) return;
-    var c = lxT(e).closest('.ss-lu27 .ss-c[data-u]'); if (!c || lxT(e).closest('.pk-star1')) return;
+    var c = lxT(e).closest('.ss-lu27 .ss-c[data-an]'); if (!c || lxT(e).closest('.pk-star1')) return;
     var lu27 = c.closest('.ss-lu27');
-    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-u]')).filter(function (x) { return !x.hidden; });
+    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden; });
     var i0 = cs.indexOf(c); if (i0 < 0) return;
-    var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
+    var L27 = cs.map(luIt);
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
   }, true);
@@ -420,8 +427,8 @@ function pkPick(box, opt) {
     var op27 = c.closest('.ss-27, .o27r');
     if (op27 && window.__pkRadio) {
       var lu27 = op27.parentNode && op27.parentNode.querySelector('.ss-lu27');
-      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-u]')).filter(function (x) { return !x.hidden; }) : [];
-      var L27 = cs.map(function (x) { var im = x.querySelector('img'); return { u: x.dataset.u, c: x.dataset.an + ' · Promo', k: null, a: x.dataset.an, s: 'Promo', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }; });
+      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden; }) : [];
+      var L27 = cs.map(luIt);
       if (L27.length) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
@@ -432,8 +439,8 @@ function pkPick(box, opt) {
         if (st0) {
           i0 = -1; L27.forEach(function (x, i) { if (i0 < 0 && cn(x.a) === cn(st0)) i0 = i; });
           if (i0 < 0) {
-            var hc = Array.prototype.filter.call(lu27.querySelectorAll('.ss-c[data-u]'), function (x) { return cn(x.dataset.an) === cn(st0); })[0];
-            if (hc) { var im0 = hc.querySelector('img'); L27.unshift({ u: hc.dataset.u, c: hc.dataset.an + ' · Promo', k: null, a: hc.dataset.an, s: 'Promo', y: hc.dataset.ay || '', th: im0 ? im0.src : '', po: im0 ? im0.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup' }); }
+            var hc = Array.prototype.filter.call(lu27.querySelectorAll('.ss-c[data-an]'), function (x) { return cn(x.dataset.an) === cn(st0); })[0];
+            if (hc) L27.unshift(luIt(hc));
             i0 = 0;
           }
         }
@@ -811,6 +818,11 @@ function pkPick(box, opt) {
     try { PH27 = JSON.parse((lu.querySelector('.lu27ph') || {}).textContent || '{}'); Object.keys(PH27).forEach(function (k) { PH27[k] = String(PH27[k]).replace(/^img\//, 'tools/lineup_2027_r1/img/'); }); } catch (x) {}   // build.py writes img/...; the page is served from the site root (port.py moves card src the same way)
     var LUC = { music: '#D9B53A', djs: '#86B4D8', comedy: '#E39A78', literary: '#B3A4E0', family: '#97C893', wellness: '#79C7BC', curation: '#DDA6BF' };
     var SPOT = { 'coyote-crafts': 'coyote', 'coyote-workshop': 'coyote', 'coyote-stage': 'coyote', 'cedarwood': 'coyote', 'feeding-nest': 'coyote', 'trackers': 'coyote', 'refuge': 'refuge' };
+    // Dec 15 (design_studio-247 #3): the gold "Fri 11 am · Cherry Hill" kicker over an act's name in its shelf (first set of the weekend)
+    window.__lu27Kick = function (nm) { try { var D = D27(); if (!D) return ''; var ak = ''; Object.keys(D.artists || {}).forEach(function (k) { if (!ak && D.artists[k].n === nm) ak = k; });
+      var z = (D.sets || []).filter(function (x) { return x.a === ak; }).sort(function (a, b) { return a.s < b.s ? -1 : 1; })[0]; if (!z) return '';
+      var st = (D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {}, hd = D.hoods && st.h && D.hoods[st.h];
+      return [dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]).toLowerCase(), hd ? hd.n : (st.n || '')].filter(Boolean).join(' \u00b7 '); } catch (x) { return ''; } };
     function D27() { var a = window.__pkApp, st = (a && a.state) || window.__pkSt || {}; return st.data || null; }
     function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function mn(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return 0; var h = +m[1]; return (h < 6 ? h + 24 : h) * 60 + +m[2]; }
@@ -925,7 +937,7 @@ function pkPick(box, opt) {
       // Dec 15 (Zale: "I can only click on the name, not anywhere on the tile"): the whole tile opens the act; only the star does its own thing
       sch.addEventListener('click', function (e) { if (lxT(e).closest('.pkpl-star')) return; var b = lxT(e).closest('[data-l27p]'), tl = !b && lxT(e).closest('.pkpl-sgc'); if (tl) b = tl.querySelector('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
         // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
-        var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm && x.dataset.u; })[0];
+        var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm; })[0];
         if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
         // Dec 14 12:40 (Zale): a schedule row opens the act exactly as the Lineup list does; no video = its photo full screen and the same
         // liner notes (the place view's still, 0731), whatever plays keeps playing
