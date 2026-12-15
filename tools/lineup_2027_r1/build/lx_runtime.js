@@ -133,6 +133,15 @@
   function pkPeek(L, h, p) { var t = p ? { th: wiurl(p[0]), po: p[1] } : null; (L || []).forEach(function (q) { if (!t && q.th && q.th.indexOf('ytimg') < 0) t = q; }); t = t || (L || [])[0] || {}; return { n: (L || []).length, h: h || '', th: t.th || '', po: t.po || '' }; }
   function aPill(A, cur) { return { ys: A.ys.slice().reverse(), cur: cur, peek: function (y) { return pkPeek(A.by[y], (WE.yt || {})[A.slug + '|' + y]); }, pick: function (y) { return aSeason(A, y); } }; }
   function aSeason(A, y) { return { list: A.by[y], label: A.name + ' · Pickathon ' + y, yr: A.ys.length > 1 ? aPill(A, y) : null, ctx: aCtx(A, y) }; }
+  /* Dec 15 03:00 (Zale, design_studio-245 #1): an artist's player is ONE list of every playable video, oldest summer first, with a small
+     year mark where the year changes; no season picker (most acts have 1-3 videos). q.ym carries the year for the mark. */
+  function aRun(A, y) {
+    var L = [];
+    A.ys.forEach(function (yy) { A.by[yy].forEach(function (t) { L.push(Object.assign({}, t, { ym: String(yy) })); }); });
+    var c = aCtx(A, y), a0 = A.ys[0], a1 = A.ys[A.ys.length - 1];
+    c.after = null; c.run = A.ys.length > 1 ? 'Pickathon ' + a0 + '\u2013' + a1 : 'Pickathon ' + a0; c.ym = A.ys.length > 1;
+    return { list: L, label: A.name + ' at Pickathon', yr: null, ctx: c };
+  }
   /* the page asks: start this artist's videos, at a year, at a video */
   window.__pkArtistPlay = function (sl, year, u, sn) {
     weLoad(function () {
@@ -145,7 +154,8 @@
           var own = nn && String(t.vn || '').toLowerCase().replace(/\s*sessions?$/, '') === nn;
           if (!hit || (own && !hit.own && (!year || String(yy) === String(year)))) hit = { y: yy, i: i, own: own }; } }); });
         if (hit) { y = hit.y; i0 = hit.i; } }
-      var r = aSeason(A, y);
+      var r = aRun(A, y);
+      A.ys.forEach(function (yy) { if (String(yy) < String(y)) i0 += A.by[yy].length; });   /* the tapped video's place in the whole run */
       window.__pkRadio(r.list, r.label, true, r.yr, r.ctx, i0);
     });
   };
