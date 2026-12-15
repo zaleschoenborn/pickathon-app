@@ -54,10 +54,18 @@
   cursor: pointer;
 }
 
+/* TEXT LINKS (Zale Dec 15): a link that takes you somewhere is cream, bold, with an arrow, no underline, and a full 44px tap area ("The Farm ->"). Gold is only for the one action on a screen (Get tickets, Sign in, Continue), which is a button. Inside a sentence use .ds-link-inline: cream with an underline so it still reads as a link. */
 .ds-link {
-  padding: 0; border: 0; background: transparent; color: var(--ds-gold);
-  font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--ds-target);
+  padding: 0; border: 0; background: transparent; color: var(--ds-text);
+  font: inherit; font-weight: 700; text-decoration: none;
   cursor: pointer;
+}
+.ds-link::after { content: "\2192"; font-weight: 700; }
+.ds-link:focus-visible, .ds-link-inline:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+.ds-link-inline {
+  padding: 0; border: 0; background: transparent; color: var(--ds-text);
+  font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 
 /* Bottom tab bar of the installed app: 5 tabs, icon over label, gold bar on the current one. Label is 14px (text floor). */
