@@ -1572,6 +1572,14 @@
       upLab.hidden = true;
       upEl.hidden = false;
       var sq0 = window.__lu27Sentence ? window.__lu27Sentence() : { lu: 'Music' };
+      var P0 = { Q: Q, i: i, lu: sq0.lu === 'Everything' ? '' : sq0.lu, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); },
+        add: function (q) { Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play(); } };
+      /* Dec 15 00:07 (Zale): the same grid as the Lineup page (places with icons down the left, hours across), not the Farm list */
+      if (window.__lu27Grid && window.__pkLuTap) {
+        upEl.classList.remove('pk-vo-eps', 'pkpv-in');
+        window.__lu27Grid(upEl, { act: (Q[i] || {}).a || '', go: function (nm) { window.__pkLuTap(nm, P0); } });
+        return;
+      }
       window.__pkLuSched(upEl, { Q: Q, i: i, lu: sq0.lu === 'Everything' ? '' : sq0.lu, go: function (idx) { if (idx === i) return; sessMuted = false; i = idx; play(); },
         /* an act outside the picked style joins the lineup's list right after the one playing, and plays */
         add: function (q) { Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play(); } });
@@ -2541,6 +2549,7 @@
       P + ' .pk-vo-cb.lu.l2 .cs u{display:block;height:3px;border-radius:2px;background:rgba(242,237,227,.12);text-decoration:none;overflow:hidden}',
       P + ' .pk-vo-cb.lu.l2 .cs u i{display:block;height:100%;width:0;background:#F2CF62;transition:width .15s linear}',
       P + ' .pk-vo-cb.lu.l2 .pr{display:none}',
+      P + ' .pk-vo-upw:has(.pk-vo-lug) .pk-vo-eh{display:none}',   /* the schedule grid needs no "Season · N episodes" header */
       P + ' .pk-vo-all{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 32px);margin:4px 16px 14px;padding:12px 44px 12px 16px;border-radius:16px;border:1px solid #5A5254;background:rgba(242,207,98,.06);color:#F4EFE6;text-align:left;cursor:pointer;position:relative}',
       P + ' .pk-vo-hd:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
       P + ' .pk-vo-all b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F4EFE6}',

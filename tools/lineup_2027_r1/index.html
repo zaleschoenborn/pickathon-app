@@ -4399,6 +4399,31 @@ function pkPick(box, opt) {
       if (v === 'sch') { if (dd) dd.hidden = true; drawSch(); }
       else { var on1 = chips.filter(function (c) { return c.classList.contains('on') && c.dataset.lu && !c.classList.contains('sx'); }), f = on1.length === 1 ? on1[0] : on1.length > 1 ? null : chips[0];   /* Dec 14: Everything carries over between the views */ chips.forEach(function (c) { var i = c.querySelector('i'); c.hidden = c.classList.contains('sx'); c.classList.toggle('on', c === f); c.setAttribute('aria-selected', c === f ? 'true' : 'false'); c.removeAttribute('aria-pressed'); if (i) i.textContent = cards.filter(function (x) { return x.dataset.lu === c.dataset.lu; }).length; }); apply(); }
     }
+    // Dec 15 00:07 (Zale: the player's Schedule showed the Farm list, "not the right schedule"): the player draws THIS page's grid, the same
+    // day strip, hour ruler and places with their icons down the left, through one call. __lu27Grid(host, {act, go(name, el)}) draws into a
+    // light-DOM host; the CSS is copied once from this page's own sheet (every pkpl-sg*/pkpl-gsb* rule, rescoped under .pk-vo-lug), so the
+    // two never drift. The playing act's set is lit and scrolled to; a tap calls go with the act's name.
+    if (lu.classList.contains('ss-lu27') && sch && sgb) window.__lu27Grid = function (host, o) {
+      o = o || {};
+      try { if (!document.getElementById('pk-lug-css')) {
+        var r0 = lu.getRootNode(), shs = [].slice.call((r0 && r0.styleSheets) || []).concat([].slice.call((r0 && r0.adoptedStyleSheets) || [])), out = [];
+        var resc = function (sel) { return sel.split(',').filter(function (s) { return /pkpl-(sg|gsb)/.test(s); }).map(function (s) { return '.pk-vo-lug ' + s.replace(/\.ss-lu27(\.sb)?\s+/g, '').replace(/^\s*\.sgb\s+/, '').trim(); }).join(','); };
+        var walk = function (rules, acc) { [].forEach.call(rules, function (r) { if (r.selectorText) { var s = resc(r.selectorText); if (s) acc.push(s + '{' + r.style.cssText + '}'); } else if (r.media && r.cssRules) { var a2 = []; walk(r.cssRules, a2); if (a2.length) acc.push('@media ' + r.media.mediaText + '{' + a2.join('') + '}'); } }); };
+        shs.forEach(function (sh) { try { walk(sh.cssRules, out); } catch (x) {} });
+        var st = document.createElement('style'); st.id = 'pk-lug-css';
+        st.textContent = out.join('\n') + '\n.pk-vo-lug{display:block;width:100%;color:#F2EDE3}.pk-vo-lug .pkpl-gsbd{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0;padding:0 16px!important}.pk-vo-lug .pkpl-sgc{cursor:pointer}';
+        document.head.appendChild(st);
+      } } catch (x) {}
+      var D = D27(), nm0 = o.act || '';
+      if (D && nm0) rows27().some(function (q) { var A = (D.artists || {})[q.z.a] || {}; if ((A.n || q.z.a) === nm0) { SD = q.z.d; SHL = String(q.z.id); return true; } return false; });
+      host.textContent = '';
+      var w = document.createElement('div'), bar = document.createElement('div'), gr = document.createElement('div');
+      w.className = 'pk-vo-lug'; bar.className = 'sgb'; w.appendChild(bar); w.appendChild(gr); host.appendChild(w);
+      var s0 = sch, b0 = sgb; sch = gr; sgb = bar;
+      try { drawSch(); } finally { sch = s0; sgb = b0; }
+      bar.addEventListener('click', function (e) { var b = e.target.closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; window.__lu27Grid(host, { go: o.go }); });
+      gr.addEventListener('click', function (e) { if (e.target.closest('.pkpl-star')) return; var c = e.target.closest('.pkpl-sgc'), b = c && c.querySelector('[data-l27p]'); if (!b || !o.go) return; e.preventDefault(); e.stopPropagation(); o.go(b.textContent, b); });
+    };
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = e.target.closest('[data-gd]'); if (!b) return; SD = b.dataset.gd; SHL = ''; drawSch(); });
