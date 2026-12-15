@@ -2924,7 +2924,10 @@
       var p0 = phEl('span', 'q');
       var a1 = phEl('i', '', sq.lu); a1.setAttribute('data-pk', 'lu'); p0.appendChild(a1);
       p0.appendChild(document.createTextNode(' in '));
-      var a2 = phEl('i', '', sq.st); a2.setAttribute('data-pk', 'st'); p0.appendChild(a2);
+      /* Dec 15 (Zale option 1 + short names): on the phone bar a style shows Lineup's short name (work/lineup/style_short_names_v1.csv,
+         lineup-262); the full name stays in the picker list and the label */
+      var STS = { 'Country & Americana': 'Country', 'Rock, punk & psych': 'Rock', 'Pop & electronic': 'Pop', 'Folk & songwriters': 'Folk', 'Jazz & global': 'Jazz/Global', 'Soul, blues & hip-hop': 'Soul', 'Bluegrass & string band': 'Bluegrass' };
+      var a2 = phEl('i', '', STS[sq.st] || sq.st); a2.setAttribute('data-pk', 'st'); a2.setAttribute('aria-label', 'Style: ' + sq.st); p0.appendChild(a2);
       cb.appendChild(p0);
       /* Lineup / Schedule, the same tabs as the page (Zale 20:47) */
       var tg = phEl('span', 'tg');
