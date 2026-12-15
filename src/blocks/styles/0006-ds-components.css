@@ -243,3 +243,50 @@ button.ds-sheet-grab::before { top: 18px; }
   background: var(--ds-bg-raised); color: var(--ds-text-2); font-size: var(--ds-fs-label); line-height: var(--ds-lh-body);
 }
 .ds-msg-error { border-color: var(--ds-error); }
+
+/* FILTER SENTENCE (Zale Dec 14 21:04, "the sentence everywhere, places included"): one browse-filter look sitewide. The retired yellow chip is not used for filters.
+   A pick reads as a word in a sentence, not a button: gold display type, uppercase, a 2px underline at half gold, a small caret. 44px tall tap area.
+   Markup: <button class="ds-pick" aria-expanded="false">Music <span class="ds-pick-caret" aria-hidden="true">▾</span></button>; when something is chosen add
+   <button class="ds-pick-x" aria-label="Clear">✕</button> after it. Join words ("in") are plain text between picks in a .ds-pick-row. The row is one live region (aria-live polite).
+   The caret is 14px (the text floor), not smaller. Choices open as a drawer or inline list; the list rows are .ds-pick-opt (44px). */
+.ds-pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--ds-s2); color: var(--ds-text-2); font-size: var(--ds-fs-body); line-height: var(--ds-lh-tight); }
+.ds-pick {
+  position: relative; display: inline-flex; align-items: center; gap: var(--ds-s2);
+  min-height: var(--ds-target); padding: 0 1px; border: 0; border-radius: 0; background: none;
+  color: var(--ds-gold); font: 400 19px/1 var(--ds-font-display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
+}
+.ds-pick::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: rgba(242,207,98,.5); }
+.ds-pick:hover::after, .ds-pick[aria-expanded="true"]::after { background: var(--ds-gold); }
+.ds-pick:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+.ds-pick-caret { font-size: 14px; color: rgba(242,207,98,.85); }
+.ds-pick-x {
+  display: inline-grid; place-items: center; width: var(--ds-target); min-height: var(--ds-target); margin-left: -4px; padding: 0; border: 0; background: none;
+  color: rgba(242,237,227,.7); font-size: 16px; cursor: pointer;
+}
+.ds-pick-opt { display: flex; align-items: center; width: 100%; min-height: var(--ds-target); padding: 0 14px; border: 0; border-radius: var(--ds-r-chip); background: none; color: var(--ds-text); font: 700 var(--ds-fs-btn)/1.2 var(--ds-font); text-align: left; cursor: pointer; }
+.ds-pick-opt:hover { background: var(--ds-hover); }
+.ds-pick-opt[aria-pressed="true"] { color: var(--ds-gold); }
+
+/* DATE STRIP: the days of a schedule, heading its panel. Small weekday over a big date number; the picked day reads cream with a gold weekday and a 3px gold bar under it. No buttons, no white fill. */
+.ds-daystrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); padding: 0 var(--ds-s4); background: var(--ds-bg-deep); border-top: 1px solid var(--ds-line); border-bottom: 1px solid var(--ds-line); }
+.ds-day {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 58px; padding: 0; border: 0; border-radius: 0; background: none; color: rgba(242,237,227,.5); cursor: pointer;
+}
+.ds-day-wk { font: 700 var(--ds-fs-label)/1 var(--ds-font); letter-spacing: .12em; text-transform: uppercase; }
+.ds-day-n { font: 400 22px/1 var(--ds-font-display); letter-spacing: .02em; }
+.ds-day[aria-pressed="true"] { color: var(--ds-text); }
+.ds-day[aria-pressed="true"] .ds-day-wk { color: var(--ds-gold); }
+.ds-day[aria-pressed="true"]::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -1px; height: 3px; background: var(--ds-gold); }
+.ds-day:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: -2px; }
+
+/* LABELED TABS (Lineup | Schedule, Schedule | Art): icon and word, never icon alone; the one you are on has a 3px gold underline. 44px tall. */
+.ds-wtabs { display: flex; align-items: stretch; gap: var(--ds-s4); }
+.ds-wtab {
+  position: relative; display: inline-flex; align-items: center; gap: var(--ds-s2); min-height: var(--ds-target); padding: 0 2px; border: 0; background: none;
+  color: rgba(242,237,227,.6); font: 700 var(--ds-fs-btn)/1 var(--ds-font); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+}
+.ds-wtab svg { width: 18px; height: 18px; flex: none; }
+.ds-wtab[aria-pressed="true"], .ds-wtab[aria-current="page"] { color: var(--ds-text); }
+.ds-wtab[aria-pressed="true"]::after, .ds-wtab[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ds-gold); }
+.ds-wtab:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
