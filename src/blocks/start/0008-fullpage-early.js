@@ -38,6 +38,19 @@
     if (window.innerWidth < 768 && /^#\/tickets\/./.test(location.hash)) H.classList.add('tk7-step-tuck');
   } catch (e) {}
   decide();
+  /* Dec 15 (design_home-166 #5): remember the page you came from, so a page that scrolls itself on arrival (Home's Tickets
+     section) can land at once instead of sliding down from the top */
+  window.__pkPrevHash = '';
+  addEventListener(
+    'hashchange',
+    function (e) {
+      try {
+        window.__pkPrevHash = String(e.oldURL || '').split('#')[1] || '/';
+        window.__pkPrevAt = Date.now();
+      } catch (x) {}
+    },
+    true
+  );
   addEventListener('hashchange', decide, true);
   addEventListener('popstate', decide, true);
   /* the app moves between pages with history.pushState / replaceState, which fire no event: check right after each */
@@ -45,7 +58,14 @@
     try {
       var f = history[k];
       history[k] = function () {
-        var r = f.apply(this, arguments);
+        var oh = location.hash,
+          r = f.apply(this, arguments);
+        try {
+          if (location.hash !== oh) {
+            window.__pkPrevHash = oh.replace(/^#/, '') || '/';
+            window.__pkPrevAt = Date.now();
+          }
+        } catch (e) {}
         try {
           decide();
         } catch (e) {}

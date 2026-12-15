@@ -1327,9 +1327,34 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   announce() {
+    /* Dec 15 (user_testing-9 note 7): the tab title follows the heading you can see. Hidden copies (Home's ticket panel) were
+       read first, and a ticket step draws its own heading after this runs; look again once the step has drawn. */
+    if (!window.__pkVisH1) {
+      window.__pkVisH1 = function () {
+        var L = document.querySelectorAll('#root h1, main h1');
+        for (var i = 0; i < L.length; i++) {
+          try {
+            if (L[i].checkVisibility ? L[i].checkVisibility() : L[i].offsetParent) return L[i];
+          } catch (e) {}
+        }
+        return L[0] || null;
+      };
+      window.__pkRetitle = function () {
+        try {
+          var h = window.__pkVisH1(),
+            t = h ? (h.textContent || '').trim() : '',
+            n = (t ? t.slice(0, 60) + ' · ' : '') + 'Pickathon';
+          if (document.title !== n) document.title = n;
+        } catch (e) {}
+      };
+      addEventListener('hashchange', function () {
+        setTimeout(window.__pkRetitle, 700);
+      });
+    }
+    setTimeout(window.__pkRetitle, 700);
     setTimeout(function () {
       try {
-        var h = document.querySelector('#root h1, main h1');
+        var h = window.__pkVisH1 ? window.__pkVisH1() : document.querySelector('#root h1, main h1');
         var t = h ? (h.textContent || '').trim() : '';
         document.title = (t ? t.slice(0, 60) + ' · ' : '') + 'Pickathon';
         if (h) {

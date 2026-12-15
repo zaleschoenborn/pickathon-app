@@ -386,11 +386,21 @@ window.pkClimbRank = function (C, dd) {
         a.p.scrollTop = a.y;
       }
     };
-    requestAnimationFrame(function () {
+    /* Dec 15 (design_home-166 #5): arriving from another page (a ticket step, Lineup...), land at once: no hero flash and no
+       800ms slide (layout shift 0.34 in the app). The smooth slide stays for a tap on Home itself. */
+    var fromOther = Date.now() - (window.__pkPrevAt || 0) < 1500 && /^\/?[a-z0-9]/i.test(String(window.__pkPrevHash || ''));
+    window.__pkPrevHash = '';
+    if (fromOther) {
+      go(false);
       requestAnimationFrame(function () {
-        go(true);
+        if (!moved) go(false);
       });
-    });
+    } else
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          go(true);
+        });
+      });
     setTimeout(function () {
       if (!moved) go(false);
     }, 1100);
