@@ -923,9 +923,20 @@ function pkPick(box, opt) {
       } } catch (x) {}
       var D = D27(), nm0 = o.act || '';
       if (D && nm0) rows27().some(function (q) { var A = (D.artists || {})[q.z.a] || {}; if ((A.n || q.z.a) === nm0) { SD = q.z.d; SHL = String(q.z.id); return true; } return false; });
+      // Dec 15 08:13 (Zale: no redraws): the same picked lineup keeps its grid; only the gold ring moves to the act now playing, and the
+      // grid slides to it if it is off screen. The whole grid (137 tiles, their photos) is drawn once per lineup choice.
+      var gsig = JSON.stringify(window.__lu27Sentence ? window.__lu27Sentence() : '') + '|' + swOn().join(',');
+      var ex = host.querySelector('.pk-vo-lug');
+      if (ex && ex._sig === gsig) {
+        [].forEach.call(ex.querySelectorAll('.pkpl-sgc.hl'), function (x) { x.classList.remove('hl'); });
+        var hc = SHL && ex.querySelector('.pkpl-sgc[data-sid="' + SHL + '"]');
+        if (hc) { hc.classList.add('hl'); var sc = hc.closest('.pkpl-sgg') || hc.parentNode; while (sc && sc !== ex && sc.scrollWidth <= sc.clientWidth + 2) sc = sc.parentNode;
+          if (sc && sc !== ex) { var cr = hc.getBoundingClientRect(), gr0 = sc.getBoundingClientRect(); if (cr.left < gr0.left + 60 || cr.right > gr0.right) sc.scrollTo({ left: sc.scrollLeft + cr.left - gr0.left - 80, behavior: 'smooth' }); } }
+        return;
+      }
       host.textContent = '';
       var w = document.createElement('div'), bar = document.createElement('div'), gr = document.createElement('div');
-      w.className = 'pk-vo-lug'; bar.className = 'sgb'; w.appendChild(bar); w.appendChild(gr); host.appendChild(w);
+      w.className = 'pk-vo-lug'; w._sig = gsig; bar.className = 'sgb'; w.appendChild(bar); w.appendChild(gr); host.appendChild(w);
       var s0 = sch, b0 = sgb; sch = gr; sgb = bar;
       try { drawSch(); } finally { sch = s0; sgb = b0; }
       bar.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; if (bar._pkGo) bar._pkGo(b.dataset.gd); });

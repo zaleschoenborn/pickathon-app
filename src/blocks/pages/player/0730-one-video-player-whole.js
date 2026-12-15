@@ -1009,6 +1009,7 @@
       } catch (x) {}
       return;
     }
+    upEl._sig = '';
     upEl.textContent = '';
     var n2 = Math.min(Q.length - 1, 10);
     upLab.hidden = upEl.hidden = n2 < 1;
@@ -1675,8 +1676,48 @@
       if (capOv) capOv.classList.remove('on');
     }, 10000);
   }
+  /* Dec 15 08:13 (Zale: "is anything redrawn or jerky?"): a change of episode used to wipe and rebuild every tile (35 tiles, 37 images,
+     twice on open), so the row blinked and lost its place. Now the same list keeps its tiles and only the playing marks move. */
+  function epSig() {
+    return [(shm && shm.key) || '', Q.length, phOn() ? 1 : 0, shm && shm.artist && PH.k && PH.tm[PH.k] ? 1 : 0, Q.map(function (q) { return q.u || q.a || ''; }).join('\n')].join('|');
+  }
+  function epMark() {
+    var PHT = phOn(), art = !!(shm && shm.artist);
+    [].forEach.call(upEl.querySelectorAll('button[data-ix]'), function (b) {
+      var idx = +b.getAttribute('data-ix'), on = idx === i, ov = b.querySelector('.ov');
+      if (on) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+      var nw = b.querySelector(':scope > .now');
+      if (on && !nw) {
+        nw = document.createElement('span');
+        nw.className = 'now';
+        nw.textContent = 'Playing';
+        b.insertBefore(nw, ov);
+      } else if (!on && nw) nw.remove();
+      if (!ov) return;
+      var u = ov.querySelector(':scope > u');
+      if (!art) {
+        if (u) {
+          u.textContent = PHT ? (on ? 'Now playing' : 'E' + (idx + 1)) : 'Episode ' + (idx + 1);
+          u.className = PHT && on ? 'nw' : '';
+        }
+      } else if (PHT && on && !u) {
+        u = document.createElement('u');
+        u.className = 'nw';
+        u.textContent = 'Now playing';
+        ov.insertBefore(u, ov.firstChild);
+      } else if (u && !on) u.remove();
+    });
+  }
   function epList() {
-    upEl.textContent = '';
+    var plain = !(shm && shm.key === 'lu27' && PH.v === 'sch') && !(shm && shm.place && shm.place.list) && !(shm && shm.episodes_view === 'list');
+    if (plain && upEl._sig && upEl._sig === epSig() && upEl.querySelector('button[data-ix]')) {
+      epMark();
+      return;
+    }
+    upEl._sig = '';
+    /* the lineup's schedule grid relights in place (no wipe) when the act changes; __lu27Grid decides whether it must redraw */
+    if (!(shm && shm.key === 'lu27' && PH.v === 'sch' && upEl.querySelector('.pk-vo-lug'))) upEl.textContent = '';
     if (shm && shm.key === 'lu27' && PH.v === 'sch' && window.__pkLuSched) {
       upLab.hidden = true;
       upEl.hidden = false;
@@ -1750,6 +1791,7 @@
       /* Dec 15 (design_studio-245): an artist's run is one list; a small gold year mark stands where the summer changes */
       if (shm && shm.artist && shm.ym && q.ym && (idx === 0 || (Q[idx - 1] || {}).ym !== q.ym)) upEl.appendChild(phEl('span', 'ds-yearmark pk-vo-ym', q.ym));
       b.type = 'button';
+      b.setAttribute('data-ix', idx);
       if (idx === i) b.setAttribute('aria-current', 'true');
       b.setAttribute('aria-label', 'Episode ' + (idx + 1) + ': ' + (m.a || '') + (m.song ? ', ' + m.song : ''));
       var pic = document.createElement('span');
@@ -1825,6 +1867,7 @@
       };
       upEl.appendChild(b);
     });
+    upEl._sig = epSig();
     epRow();
   }
   function epRow() {
@@ -2342,7 +2385,7 @@
     uw.className = 'pk-vo-upw';
     uw.appendChild(upLab);
     uw.appendChild(upEl);
-    col.appendChild(x);
+    (box.parentNode === col ? col.insertBefore(x, box) : col.appendChild(x));
     /* Dec 14 01:49 (Zale: "can you do both?"): sideways, a Full screen button beside the X where the browser allows a page to go full
        screen (Android, iPad, computers). iPhone Safari does not let a page do it; there the video's own full-screen button does, and
        the installed app has no Safari bar at all. */
@@ -2359,16 +2402,19 @@
           else (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
         } catch (e) {}
       };
-      col.appendChild(fsb);
+      (box.parentNode === col ? col.insertBefore(fsb, box) : col.appendChild(fsb));
     }
     if (castOK()) {
       castLoad();
       var cl = document.createElement('google-cast-launcher');
       cl.className = 'pk-vo-cst';
       cl.setAttribute('aria-label', 'Play on TV');
-      col.appendChild(cl);
+      (box.parentNode === col ? col.insertBefore(cl, box) : col.appendChild(cl));
     }
-    col.appendChild(box);
+    /* Dec 15 (smoothness pass, Zale: "switched seasons and it didn't play"): the video box stays where it is when a new list opens.
+       Re-appending it moved it in the page, and moving a frame reloads it: the video restarted from its old address, the switch
+       command was lost, and 2.6 s later a fresh frame was built (a black blink, then the cover again). */
+    if (box.parentNode !== col) col.appendChild(box);
     stripEl = document.createElement('div');
     stripEl.className = 'pk-vo-strip';
     stripEl.hidden = true;
@@ -2544,7 +2590,7 @@
       P + ' .pk-vo-eps .ov .ser img{display:none}',
       /* sheets: they open under the pinned video */
       /* Dec 12 10:38 (Zale: the pull-ups read dark on dark): warm charcoal cards that float off the black player, 24px round tops, one thin border, a soft shadow */
-      '.pk-vo-sh2{position:fixed;left:0;right:0;bottom:0;top:calc(var(--pkVH,56vw) + 6px);z-index:7;display:flex;flex-direction:column;background:#2B2628;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -14px 36px rgba(0,0,0,.65);overflow:hidden;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}',
+      '.pk-vo-sh2{position:fixed;left:0;right:0;bottom:0;top:var(--pkVH,56vw);z-index:7;display:flex;flex-direction:column;background:#2B2628;border:1px solid #5A5254;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -14px 36px rgba(0,0,0,.65);overflow:hidden;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}',
       '.pk-vo-sh2.open{transform:none;visibility:visible}',
       '.pk-vo-sh2.pk-vo-ss{top:var(--pkVH,56vw);background:#080A07;border:0;border-radius:0;box-shadow:none;transform:none;opacity:0;transition:opacity .2s}',
       '.pk-vo-sh2.pk-vo-ss.open{opacity:1}',
@@ -2941,6 +2987,7 @@
     col.appendChild(mi);
     setTimeout(phVH, 0);
     setTimeout(phVH, 300);
+    if (!PH.vhR) { PH.vhR = 1; window.addEventListener('resize', function () { requestAnimationFrame(phVH); }, { passive: true }); }   /* rotation and the phone's toolbar: the shelf stays flush with the video */
   }
   /* Dec 13 (Zale): pause / play from the now-playing shelf */
   function phPP(btn) {
@@ -2999,13 +3046,17 @@
   function phPullDown(sc, sheet, close) {
     var y0 = 0,
       on = false,
+      inSc = true,
       dy = 0,
       tgt = sheet;
     sc.style.overscrollBehaviorY = 'contain';
     tgt.addEventListener(
       'touchstart',
       function (e) {
-        on = sc.scrollTop <= 0 && !(e.target && e.target.closest && e.target.closest('.pk-vo-hd'));
+        /* Dec 15 (smoothness pass): a pull that starts on the sheet's header (outside the scroller) always pulls the sheet, even when the
+           notes are scrolled down; before, a scrolled sheet ignored a pull on its header, so it felt stuck */
+        inSc = sc.contains(e.target) || (e.composedPath && e.composedPath().indexOf(sc) >= 0);
+        on = (!inSc || sc.scrollTop <= 0) && !(e.target && e.target.closest && e.target.closest('.pk-vo-hd'));
         y0 = e.touches[0].clientY;
         dy = 0;
       },
@@ -3016,9 +3067,9 @@
       function (e) {
         if (!on) return;
         dy = e.touches[0].clientY - y0;
-        if (dy <= 0 || sc.scrollTop > 0) {
+        if (dy <= 0 || (inSc && sc.scrollTop > 0)) {
           sheet.style.transform = '';
-          if (dy < -8 || sc.scrollTop > 0) on = false;
+          if (dy < -8 || (inSc && sc.scrollTop > 0)) on = false;
           return;
         }
         e.preventDefault();
@@ -3224,9 +3275,11 @@
     }
     PH.shf.hidden = !k;
     if (k) {
+      /* keep the same picture element when the picture is the same (no blink in the shelf header on every episode) */
+      var im0 = PH.shf.querySelector(':scope > img'), src1 = PH.shfImg && PH.shfImg[k] ? PH.shfImg[k] : q.th || '';
       PH.shf.textContent = '';
-      var im = phEl('img');
-      im.src = PH.shfImg && PH.shfImg[k] ? PH.shfImg[k] : q.th || '';
+      var im = im0 && im0.getAttribute('src') === src1 ? im0 : phEl('img');
+      if (im !== im0) im.src = src1;
       im.alt = '';
       if (q.po && !(PH.shfImg && PH.shfImg[k])) im.style.objectPosition = q.po;
       PH.shf.appendChild(im);
