@@ -346,3 +346,49 @@ button.ds-sheet-grab::before { top: 18px; }
 .ds-sbar-year { flex: none; font: 600 var(--ds-fs-label)/1 var(--ds-font); color: var(--ds-text-2); }
 .ds-sbar-x { flex: none; display: grid; place-items: center; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; background: none; color: var(--ds-text); font-size: 22px; cursor: pointer; }
 .ds-sbar-season:focus-visible, .ds-sbar-x:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+
+/* TILE PARTS (Zale Dec 15). Play ring: the one video marker, centered across and in the upper part of the tile so the words at the foot never run under it.
+   Words on a tile are capped: artist 2 lines, song 1 line, series line 1 line. Place icon: a 30px dark disc, top left, on set tiles inside an artist's year card.
+   Blank tile: a set with no photo gets the place's own icon large on charcoal with a soft glow of that year's color (set --ds-tile-glow), never a fake photo. */
+.ds-card-play { position: absolute; left: 50%; top: 36%; z-index: 2; width: 52px; height: 52px; margin: -26px 0 0 -26px; border: 3px solid rgba(255,255,255,.95); border-radius: 50%; background: rgba(21,17,15,.35); pointer-events: none; }
+.ds-card-play::after { content: ""; position: absolute; left: 18px; top: 13px; border-left: 16px solid rgba(255,255,255,.95); border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.ds-card-tile .ds-card-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ds-card-tile .ds-card-blurb, .ds-card-tile .ds-card-series { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ds-card-series { display: flex; align-items: center; gap: 6px; font: 400 var(--ds-fs-label)/1.2 var(--ds-font); color: var(--ds-text-2); }
+.ds-card-series img, .ds-card-series svg { width: 18px; height: 18px; flex: none; }
+.ds-card-place { position: absolute; left: var(--ds-s2); top: var(--ds-s2); z-index: 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(21,17,15,.6); }
+.ds-card-place img { width: 24px; height: 24px; }
+.ds-card-blank { border: 1px solid var(--ds-line-soft); background: radial-gradient(circle at 50% 36%, var(--ds-tile-glow, rgba(126,160,196,.42)), rgba(43,38,40,0) 62%), var(--ds-bg-raised); }
+.ds-card-blank-ic { position: absolute; left: 50%; top: 36%; width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+
+/* YEAR MARK in an artist's episode row (Zale Dec 15: one list, year dividers, no season picker for an artist): a small gold year standing between tiles. */
+.ds-yearmark { flex: none; align-self: stretch; display: flex; align-items: flex-end; padding: 0 2px var(--ds-s3); border-left: 2px solid var(--ds-line); font: 400 20px/1 var(--ds-font-display); letter-spacing: .03em; color: var(--ds-gold); writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* ROUND BUTTON ON A VIDEO: back arrow top left, share top right, 44px dark disc. */
+.ds-vbtn { position: absolute; top: 14px; z-index: 3; display: grid; place-items: center; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; border-radius: 50%; background: rgba(21,17,15,.55); color: var(--ds-text); cursor: pointer; }
+.ds-vbtn svg { width: 22px; height: 22px; }
+.ds-vbtn-l { left: 14px; }
+.ds-vbtn-r { right: 14px; }
+.ds-vbtn:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+
+/* STAR: save an act (or a 2027 schedule set). 44px, cream outline; gold fill when aria-pressed="true". On an act's notes it sits at the right of the title. */
+.ds-star { display: grid; place-items: center; width: var(--ds-target); height: var(--ds-target); padding: 0; border: 0; background: none; color: var(--ds-text); cursor: pointer; }
+.ds-star svg { width: 24px; height: 24px; }
+.ds-star path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.ds-star[aria-pressed="true"] { color: var(--ds-gold); }
+.ds-star[aria-pressed="true"] path { fill: var(--ds-gold); }
+.ds-star:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+
+/* LISTEN + SOCIALS row on an act's notes: Listen is the one gold action, carrying the chosen service's icon; social links are small muted icons (no labels). Spotify is not repeated as a social icon. */
+.ds-actrow { display: flex; align-items: center; gap: var(--ds-s1); }
+.ds-listen { display: inline-flex; align-items: center; gap: var(--ds-s2); min-height: var(--ds-target); margin-right: var(--ds-s2); padding: 0 16px 0 10px; border: var(--ds-border) solid var(--ds-gold); border-radius: var(--ds-r-chip); background: none; color: var(--ds-gold); font: 700 var(--ds-fs-btn)/1 var(--ds-font); text-decoration: none; cursor: pointer; }
+.ds-listen svg { width: 22px; height: 22px; flex: none; }
+.ds-soc { display: grid; place-items: center; width: var(--ds-target); height: var(--ds-target); color: var(--ds-text-2); }
+.ds-soc svg { width: 21px; height: 21px; }
+.ds-listen:focus-visible, .ds-soc:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+
+/* CHOICE ROW in a drawer (first-time "Where do you listen?"): 56px outlined row, icon then word; the remembered pick gets a gold outline. */
+.ds-choice { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; margin-bottom: 10px; padding: 0 14px; border: 1px solid var(--ds-line-strong); border-radius: var(--ds-r-media); background: none; color: var(--ds-text); font: 700 17px/1.2 var(--ds-font); text-align: left; cursor: pointer; }
+.ds-choice svg { width: 28px; height: 28px; flex: none; }
+.ds-choice[aria-pressed="true"] { border: var(--ds-border) solid var(--ds-gold); }
+.ds-choice:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
