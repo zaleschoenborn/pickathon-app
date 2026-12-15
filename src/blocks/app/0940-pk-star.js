@@ -89,7 +89,7 @@
         localStorage.setItem(MK, JSON.stringify(s));
       } catch (e) {}
       var a = A();
-      if (a && a.setState && (window.__pkSY || '2026') === '2027') a.setState({ stars: s });
+      if (a && a.setState && (window.__pkFY ? window.__pkFY() : window.__pkSY || '2026') === '2027') a.setState({ stars: s });
     } else if (kind === 'past') {
       var a2 = A(),
         y = (x && x.y) || '';
@@ -118,6 +118,11 @@
           m2['a:' + x.a] = true;
           put(MK, m2);
         }
+        /* Dec 15 (user_testing-11): keep My Pickathon's live copy in step with the saved act star */
+        try {
+          var ap2 = A();
+          if (ap2 && ap2.setState && x && x.a && isMus(x.l) && (window.__pkFY ? window.__pkFY() : '') === '2027') ap2.setState({ stars: J(MK, {}) });
+        } catch (e) {}
       }
       put(SSK, q);
     } else if (kind === 'guide') {
