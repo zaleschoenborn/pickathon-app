@@ -3214,11 +3214,11 @@ function wluMenu(at) {
   m.innerHTML = Object.keys(WLUN).filter(function (k) { return have[k]; }).map(function (k) { return '<button type="button" role="option" data-wluk="' + k + '" aria-selected="' + (k === WLU) + '"' + (k === WLU ? ' class="on"' : '') + '>' + WLUN[k] + '</button>'; }).join('');
   at.parentNode.appendChild(m);
 }
-/* Dec 15 02:13 (Zale: shelves by category, like Netflix): after the music shelves, one smaller shelf per lineup (Comedy, Readings, People),
+/* Dec 15 02:13 (Zale: shelves by category, like Netflix): after the music shelves, one smaller shelf per lineup (Comedy, Readings, People; lines from copy_review-117),
    each holding only its own shows; a lineup with no shows has no shelf */
 function catRows(tile) {
   var mor = idx('more').concat(idx('orig').filter(function (i) { return SH[i].t !== 'Curation Series'; })), out = '';
-  [['comedy', 'Comedy', 'Stand-up and sketches from the farm'], ['literary', 'Readings', 'Stories and poems, read on the farm'], ['people', 'People', 'The people who make it']].forEach(function (c) {
+  [['comedy', 'Comedy', 'Stand-up from the Lucky Barn'], ['literary', 'Readings', 'Authors, poets and storytellers on Sunday morning'], ['people', 'People', 'The people who make the weekend']].forEach(function (c) {
     var L = mor.filter(function (i) { return SHLU[SH[i].t] === c[0]; });
     if (L.length) out += '<section class="sx-sec sx-small" data-lu="' + c[0] + '">' + rowHead(c[1], c[2]) + rail(L.map(tile)) + '</section>';
   });
