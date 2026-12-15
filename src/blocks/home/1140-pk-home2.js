@@ -684,9 +684,11 @@ window.pkClimbRank = function (C, dd) {
     XPF = 'Architecture';
     h +=
       '<div class="h2-bt h2-bt-s3"><p class="h2-btn" aria-hidden="true">2</p><h2 class="h2-bth" id="h2-h3">Summer camp for your soul</h2></div><section class="h2-s h2-s3 h2-xcs" aria-labelledby="h2-h3">' +
-      '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl">' +
+      '<div class="h2-s5head h2-s5head-x"><div><p class="h2-btl"><span class="h2-lp">' +
       esc(XINTRO[0]) +
-      '</p><p class="h2-xfacts" data-h2="xfx"></p></div>' + /* Dec 14 (Zale): the second line (XINTRO[1]) left Home: the Art, Food and Music cards say it, and the photos get the room */
+      '</span><span class="h2-ld">' +
+      esc(XINTRO_D) +
+      '</span></p><p class="h2-xfacts" data-h2="xfx"></p></div>' + /* Dec 14 (Zale): the second line (XINTRO[1]) left Home: the Art, Food and Music cards say it, and the photos get the room */
       '<div class="h2-cc-nav"><button type="button" class="h2-pill h2-s5top h2-anb" data-h2="allhoods">Explore the Farm</button></div></div>' +
       '<div class="h2-xchips" data-h2="xrow" role="group" aria-label="Experiences">' +
       XPO.map(function (t) {
@@ -3284,47 +3286,49 @@ window.pkClimbRank = function (C, dd) {
       'Architecture',
       '@i/farm27/pho-0044521.webp|50% 55%',
       'Art',
-      'Every neighborhood is built by hand, from woven branches to old fishing nets, and many are new each summer.',
+      'Every neighborhood is built by hand, from woven branches to old fishing nets, many new.',
     ],
     [
       'Food',
       '@i/xp4-food-curation.jpg|50% 45%' /* PHO-0039569, Zale 5; he liked it over the seated Curation shot (Dec 10 17:12) */,
       'Food',
-      'Lunch from Northwest kitchens at the Market. On Curation nights, a chef and an artist cook by the creek.',
+      'Northwest kitchens at the Market. On Curation nights, a chef and artist cook by the creek.',
     ],
     [
       'Music',
       '@i/xp-music-woods-3.jpg|50% 55%',
       'Music',
-      'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood. Find your band.',
+      'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood.',
     ],
     [
       'Family',
       "Kids' Music All Weekend",
       'Family',
-      'Kids get their own festival at Coyote: a stage, forts in the woods and a Sunday puppet parade.',
+      'Kids get their own festival at Coyote: a stage, forts in the woods and a puppet parade.',
     ],
     [
       'Wellness',
       'Vinyasa Before the Music',
       'Wellness',
-      'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music starts.',
+      'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music.',
     ],
     [
       'DJs',
       'Dance Under the Lights',
       'DJs',
-      'After the last band, the dancing moves under strings of lights at the Windmill and onto the forest floor.',
+      'After the last band, dancing moves under the Windmill’s lights and onto the forest floor.',
     ],
     [
       'Camping',
       'Earn Your View',
       'Camping',
-      'Unzip the tent under giant ferns or high on the hillside, and the music is a short walk away.',
+      'Pitch your tent under giant ferns or high on the hillside, a short walk from the music.',
     ],
   ];
+  /* Dec 15: card lines and lead from Copy Review (copy_review-137, 84-90 characters so they fit three lines on phones) */
+  var XINTRO_D = 'Not a field with rented stages. A forest town, built by hand.';
   var XINTRO = [
-    'Not a field with rented stages. A place built by hand in a forest, and you live in it all weekend.',
+    'Not a field with rented stages. A place built by hand in a forest, yours all weekend.',
     'Yoga in a barn in the morning, a new band by noon, dinner by the creek, dancing under lights at night.',
   ];
   function xcN(e) {

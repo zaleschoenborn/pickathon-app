@@ -908,7 +908,7 @@
         up =
           '<button type="button" class="t7-up" data-a="go4"><span>Make it all four days: the 4-Day Pass, tent camping included</span><b>+' +
           money(unit('p4') - p.each) +
-          ' each</b></button>';
+          ' a person</b></button>';
       else if (!on.dthu && !sold('p3') && unit('p3') > p.each) {
         var need = ['dfri', 'dsat', 'dsun']
           .filter(function (d) {
@@ -922,13 +922,13 @@
           (need.length ? 'Add ' + need.join(' and ') + ' and it’s the 3-Day Pass' : 'Get the 3-Day Pass') +
           ', tent camping included</span><b>+' +
           money(unit('p3') - p.each) +
-          ' each</b></button>';
+          ' a person</b></button>';
       }
     } else if (p && p.k === 'p4' && !U.pat && !on.w)
       up =
         '<button type="button" class="t7-up" data-a="day" data-id="w"><span>Add Wednesday early arrival</span><b>+' +
         money(unit('early')) +
-        ' each</b></button>';
+        ' a person</b></button>';
     var wb = back
       ? '<div class="t7-wb"><b>' +
         (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') +
@@ -1263,11 +1263,14 @@
         lab = 'Continue: ' + (far === 'plan' ? 'checkout' : NAMES[far].toLowerCase()) + ' →';
       }
     } else {
-      box =
-        '<div class="t7-ord t7-ord0"><span><small>4-Day · 1 adult</small><b>' +
-        (sold('p4') || !p4 ? '—' : money(p4)) +
-        '</b></span></div>';
-      act = ok ? 'data-a="next"' : 'data-a="start4"';
+      /* Dec 15 (Zale, from user_testing-9): before a day is picked the bar no longer shows a 4-Day price nobody chose. It asks
+         for the days, Continue waits, and the first tap fills it in place (nothing moves). Replaces the Dec 10 "one adult on the 4-Day". */
+      box = ok
+        ? '<div class="t7-ord t7-ord0"><span><small>4-Day · 1 adult</small><b>' +
+          (sold('p4') || !p4 ? '—' : money(p4)) +
+          '</b></span></div>'
+        : '<div class="t7-ord t7-ord0 t7-ask"><span><small>Tickets</small><b>Tap the days you’re coming</b></span></div>';
+      act = ok ? 'data-a="next"' : 'disabled aria-disabled="true"';
     }
     return (
       '<div class="t7-bar t7-hbar"><div class="r">' +
@@ -1873,6 +1876,9 @@
             ''
           )) +
       gearNote(r, g) +
+      (!!g && (g !== 'later' || U.open.go === 'later' || veh)
+        ? ''
+        : '<p class="t7-why t7-need">Pick how you’re getting there, or tap Not sure yet.</p>') +
       '</div>' +
       bar('Continue', !!g && (g !== 'later' || U.open.go === 'later' || veh))
     );
@@ -2251,9 +2257,11 @@
           c = k < i ? 'dn' : k === i ? 'now' : k <= far ? 'dn rc' : '';
         if (s === 'stay' && !camps(r))
           return (
-            '<li class="t7-sp off" title="Day tickets don’t include camping"><span>' +
+            '<li class="t7-sp off" title="Day tickets don’t include camping" aria-label="' +
             nm +
-            '</span><small>Day tickets</small></li>'
+            ': skipped, day tickets don’t include camping"><span style="text-decoration:none">' +
+            nm +
+            '</span></li>'
           ); /* Dec 9 (Zale): day-only orders skip Sleep; show it grayed so the skip makes sense */
         return (
           '<li class="t7-sp ' +
@@ -3260,7 +3268,9 @@
         adult: 'Each person gets their own pass. At least one adult on every order.',
         teen: wk ? 'Teens are 13 to 17, at half the adult price.' : 'Day tickets are one price for everyone 13 and up.',
         kid: 'Kids 12 and under get in free.',
-        tent: 'Included with your pass: pitch your tent in the forest and walk to every stage. First come, first served.',
+        tent:
+          (partyN(r) > 1 ? 'The number is how many of you sleep in tents. ' : '') /* Dec 15, user_testing-9 note 5 */ +
+          'Included with your pass: pitch your tent in the forest and walk to every stage. First come, first served.',
         veh:
           'Sleep next to your car, van or RV: your site is its parking. ' +
           ['Car sites fit 16′×18′.', 'Van sites fit 16′–26′.', 'RV sites fit 26′–36′.'][U.vt || 0],
