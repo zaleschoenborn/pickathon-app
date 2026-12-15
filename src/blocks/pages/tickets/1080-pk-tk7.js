@@ -959,9 +959,11 @@
         : '';
     // Desktop (Zale, Dec 6): the question on the left, the answer in the right column (photo, then the pass, Add a day, Patron, Next)
     DB = {
-      none: !on.w && !DK.some(function (d) {
-        return on[d];
-      }) /* Dec 14: nothing picked yet (Home shows the press quote on the photo until a day is picked) */,
+      none:
+        !window.__pkTkTapped ||
+        (!on.w && !DK.some(function (d) {
+          return on[d];
+        })) /* Dec 14 (Zale): the press quote shows on Home's photo until a day is tapped in this visit; picks saved from an earlier visit don't hide it */,
       img: DAYIMG[look] || IMG.hero,
       cal: cal,
       dpanel: dpanel,
@@ -1137,7 +1139,7 @@
       H.classList.toggle('tk7-hbar-on', on);
       /* Dec 11 (Zale): in the installed app the tabs are the navigation, so at the ticket section the header tucks away as you scroll
          down and slides back the moment you pull up. A phone browser keeps its header (it has no tabs). */
-      var app = true /* Dec 14 (Zale): the phone browser too: reaching the ticket section locks into buying, header away */,
+      var app = false /* Dec 14 17:45 (Zale, after trying it on his iPhone): Home scrolls freely on phones; no header tuck or lock at the ticket section */,
         y = sc && sc !== document.body ? sc.scrollTop : window.scrollY,
         dy = y - fitY;
       fitY = y;
@@ -1160,7 +1162,7 @@
       if (!pauto && homeFit._dir < 0 && dy < -4) homeFit._pset = homeFit._pfoot = false;
       if (!pauto && homeFit._pset && homeFit._dir > 0 && dy > 4) homeFit._pfoot = true;
       clearTimeout(homeFit._psnap);
-      if (!pauto && homeFit._dir > 0 && !homeFit._pfoot && pt < vh * 0.35 && pt > -vh * 1.5 && Math.abs(pt) > 6)
+      if (false /* Dec 14 17:45: no settle on phones (Zale) */ && !pauto && homeFit._dir > 0 && !homeFit._pfoot && pt < vh * 0.35 && pt > -vh * 1.5 && Math.abs(pt) > 6)
         homeFit._psnap = setTimeout(function () {
           var p3 = ph.getBoundingClientRect().top - (sc && sc !== document.body ? sc.getBoundingClientRect().top : 0);
           if (homeFit._pfoot || !(p3 < vh * 0.35 && p3 > -vh * 1.5 && Math.abs(p3) > 6)) return;
@@ -3305,6 +3307,9 @@
       var hd = document.querySelector('#root header');
       if (hd && hd.offsetHeight) H.style.setProperty('--pk-hdrh', hd.offsetHeight + 'px');
     }
+    /* Dec 14 17:44 (Zale): the step holds still; the phone scroller doesn't bounce while a step is open (scrolls only if it can't fit) */
+    var psc = document.getElementById('pk-scroll-phone');
+    if (psc) psc.style.overscrollBehaviorY = want ? 'none' : '';
     if (want !== H.classList.contains('tk7-step-tuck')) {
       H.classList.toggle('tk7-step-tuck', want);
       setTimeout(stepFit, 280); /* the header slides; measure again when it has */
@@ -3320,6 +3325,8 @@
       );
       var pull = function (e, list) {
         if (tuckY == null || !list || !list[0]) return;
+        /* Dec 14 17:44 (Zale): in the installed app the step holds still: no pull to bring the header back (the tabs are there) */
+        if (!document.documentElement.classList.contains('pk-brw')) return;
         var dy = list[0].clientY - tuckY;
           if (dy > 40 && document.documentElement.classList.contains('tk7-step-tuck')) {
             U.hdrShow = true;
@@ -3526,6 +3533,7 @@
       id = b.getAttribute('data-id'),
       r = rec();
     if (a === 'day') {
+      window.__pkTkTapped = 1; /* Dec 14: a day tapped in this visit; Home's press quote steps aside */
       U.look = id;
       U.on = U.on || {};
       if (U.on[id]) {

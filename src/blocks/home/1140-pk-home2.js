@@ -4432,6 +4432,7 @@ window.pkClimbRank = function (C, dd) {
   }
   function pnScroll() {
     clearTimeout(pnT);
+    if (window.innerWidth < 1200) return; /* Dec 14 17:45 (Zale, on his iPhone): phones and tablets scroll freely; the settle is for wheel and keys */
     if (Date.now() < pnAuto) return;
     pnT = setTimeout(pnSettle, 220);
   }
@@ -4452,8 +4453,8 @@ window.pkClimbRank = function (C, dd) {
   function pnFit(scr) {
     var desk = window.innerWidth >= 1200;
     [
-      ['5', '.h2-s5', '.h2-cc', 380, 340 /* phones 340 (Zale Dec 14, short phones in the app) */],
-      ['3', '.h2-s3', '.h2-xcb2', desk ? 360 : 495, 495],
+      ['5', '.h2-s5', '.h2-cc', 380, 260 /* phones 260: Zale Dec 14 18:06, shrink as needed so each panel fits */],
+      ['3', '.h2-s3', '.h2-xcb2', desk ? 360 : 280, 280 /* Zale Dec 14 18:06: the panel fits the phone; replaces the Nov 22 495px photo floor */],
     ].forEach(function (q) {
       var sec = root.querySelector(q[1]),
         box = sec && sec.querySelector(q[2]);
