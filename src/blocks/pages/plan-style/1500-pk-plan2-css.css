@@ -3327,3 +3327,18 @@ html body #root#root#root#root#root#root .pl2 .pl-crumb-b span { font-size: inhe
   letter-spacing: 0;
   cursor: pointer;
 }
+
+/* DESIGN SWEEP (design_studio-256/-257, Dec 15) */
+/* 1. Choice tiles: the small line sits right under the title in every tile; spare height goes below */
+html body #root#root#root#root#root#root .pl2 .pl-ask-c { justify-content: flex-start !important; }
+/* 2. Plan's main buttons take the one button shape: 8px corners, 48px tall (no pill) */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root .pl2 .pk-cta.pl-btn.pl-btn { border-radius: 8px !important; min-height: 48px !important; }
+/* 3. Tablet (700-1199): not a stretched phone. The hub and the step pages read as one centered column; the step tiles go three across when there are three or more */
+@media (min-width: 700px) and (max-width: 1199px) {
+  html body #root#root#root#root#root#root .pl2 .pl-page { max-width: 760px !important; margin-left: auto !important; margin-right: auto !important; }
+  html body #root#root#root#root#root#root .pl2 .pl-guide > :not(.pl-hero) { max-width: 696px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+  html body #root#root#root#root#root#root .pl2 .pl-guide .pl-rail { flex-wrap: wrap !important; overflow: visible !important; }
+  html body #root#root#root#root#root#root .pl2 .pl-guide .pl-hero-t { padding-left: max(0px, calc((100vw - 696px) / 2 - 32px)) !important; padding-right: max(0px, calc((100vw - 696px) / 2 - 32px)) !important; }
+  html body #root#root#root#root#root#root .pl2 .pl-guide .pl-rail { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #root#root#root#root#root#root .pl2 .pl-page .pl-asks { max-width: none !important; }
+}

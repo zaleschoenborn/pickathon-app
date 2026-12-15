@@ -1222,8 +1222,8 @@
   var PAGES = {
     arrive: {
       n: 3,
-      t: 'Getting here and home',
-      line: 'How you get to the farm, through the gate, and home again.',
+      t: 'Getting here',   // design_studio-256: "Going home" is its own step
+      line: 'How you get to the farm and through the gate.',
       fact: {
         k: 'Where to park',
         t: '19208 SE Foster Rd',
