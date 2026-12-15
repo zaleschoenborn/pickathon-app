@@ -4003,6 +4003,7 @@ window.pkClimbRank = function (C, dd) {
         if (raf) return;
         raf = requestAnimationFrame(function () {
           raf = 0;
+          if (r.getClientRects().length && (r.scrollLeft > 0 || r._pkSl == null)) r._pkSl = r.scrollLeft;
           if (r.getAttribute('data-h2') === 'hcards') xpLock(r);
           markMid(r);
         });
@@ -5165,10 +5166,38 @@ window.pkClimbRank = function (C, dd) {
   }, 120); /* only while the poster is on screen */
   /* Nov 15 (speed): leaving Home pauses its photos that are still downloading, so the page you opened (the map, Tickets) is not queued
      behind them. Each paused photo keeps its address on itself and gets it back the moment you return to Home. */
+  /* Dec 15 (Zale's smoothness test): Home is hidden while you visit another page, and the browser then resets each card row's
+     sideways scroll to 0, so coming back showed a dimmed edge card (phone) or an empty gap (desktop). Save each row's position on
+     the way out and put it back the moment Home shows again, before you can see it. */
+  function rowsKeep(save) {
+    if (!root) return;
+    [].forEach.call(root.querySelectorAll('[data-h2="cards"],[data-h2="hcards"]'), function (r) {
+      if (save) {
+        if (r.getClientRects().length) r._pkSl = r.scrollLeft;
+        return;
+      }
+      if (r._pkSl == null) return;
+      var x = r._pkSl;
+      var put = function () {
+        if (!r.getClientRects().length || Math.abs(r.scrollLeft - x) < 2) return;
+        var sb = r.style.scrollBehavior;
+        r.style.scrollBehavior = 'auto';
+        r.scrollLeft = x;
+        r.style.scrollBehavior = sb;
+        try { markMid(r); } catch (e) {}
+      };
+      put();
+      requestAnimationFrame(put);
+      setTimeout(put, 80);
+      setTimeout(put, 300);
+    });
+  }
+  window.addEventListener('pk-route-out', function () { rowsKeep(1); });
   function holdPics() {
     try {
       var home = !location.hash.replace(/^#\/?/, '');
       if (home) {
+        rowsKeep(0);
         [].forEach.call(document.querySelectorAll('img[data-pkh-src]'), function (im) {
           var ss = im.getAttribute('data-pkh-ss'),
             s = im.getAttribute('data-pkh-src');
@@ -5180,6 +5209,7 @@ window.pkClimbRank = function (C, dd) {
         return;
       }
       if (!root) return;
+      rowsKeep(1);
       [].forEach.call(root.querySelectorAll('img[src]'), function (im) {
         if (im.complete || im.hasAttribute('data-pkh-src')) return;
         im.setAttribute('data-pkh-src', im.getAttribute('src') || '');
