@@ -48,11 +48,27 @@ try:
     _sf = sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stream', 'style_picker_by_act_year_v*.csv')), key=lambda f: int(_re2.search(r'_v(\d+)\.csv$', f).group(1)))
     if _sf:
         for _r in _csv.DictReader(open(_sf[-1], encoding='utf-8-sig')):
-            _STY[(_canon(_r['act']), str(_r['year']).strip())] = [x for x in _r['styles'].split('|') if x]
+            _v = [x for x in _r['styles'].split('|') if x]; _yy = str(_r['year']).strip()
+            _STY[(_canon(_r['act']), _yy)] = _v
+            if _r.get('art_id'): _STY[(_r['art_id'].strip(), _yy)] = _v
+    # site name -> ART through the shared lookup (ids_draft/ART_NAME_LOOKUP_v1.csv, Project rule 8); ambiguous keys never attach
+    import unicodedata as _ud2, html as _h2
+    def _akey(x):
+        x = _ud2.normalize('NFKD', _h2.unescape(str(x))).encode('ascii', 'ignore').decode().lower()
+        return _re2.sub(r'[^a-z0-9]', '', _re2.sub(r'\bthe\b', '', x.replace('&', 'and')))
+    _N2A = {}
+    _lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stream', 'ART_NAME_LOOKUP_v1.csv')
+    if os.path.exists(_lf):
+        for _r in _csv.DictReader(open(_lf, encoding='utf-8-sig')):
+            if _r.get('ambiguous') == 'yes': continue
+            _N2A.setdefault(_r['key'], set()).add(_r['art_id'])
 except Exception as _e: print('style picker', _e)
 _STY_MISS = set()
 def sty(n, y):
     v = _STY.get((_canon(n), str(y)))
+    if v is None:
+        _a = _N2A.get(_akey(n), set())
+        if len(_a) == 1: v = _STY.get((next(iter(_a)), str(y)))
     if v is None: _STY_MISS.add((n, str(y))); return []
     return sorted(v, key=lambda x: STY7.index(x) if x in STY7 else 99)
 def season_page(y):
