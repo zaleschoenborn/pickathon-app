@@ -652,7 +652,30 @@
   }
   /* Dec 14 13:20 (Zale C): an act with nothing to play opens like any act: its photo full screen (no play button) and the same liner notes
      as the Lineup page, pulled up. Whatever plays keeps playing in the dock. Back returns to where the tap came from. */
-  function still(r, fromPlayer) {
+  /* Dec 15 21:43 (Zale: "Liner-notes pop-up: design_lineup_watch's version for the Farm and desktop", then "Merge and switch the Farm"):
+     an act tapped here opens the site's one liner-notes pop-up (window.__pkShelf in 0730): the drawer on a phone, the 440px column on
+     desktop. Whatever plays keeps playing. A "When and where" row moves this place to that day and row, or the page that opened it decides
+     (r.jump). An act with no notes keeps the old picture-and-bio pop-up below. Edited by design_lineup_watch at Zale's ask; design_farm told. */
+  function still(r, fromPlayer, tries) {
+    if (window.__pkShelf) {
+      var onSet = function (dn, t0, sn) {
+        if (r.jump) return r.jump(dn, t0, sn);
+        var d = D(),
+          day = (d.days.filter(function (x) { return x.n === dn; })[0] || {}).id,
+          st = (d.stages.filter(function (x) { return x.n === sn; })[0] || {}).h;
+        if (fromPlayer && window.__pkDock) window.__pkDock(true);
+        if (st) open(st, { day: day, keep: 1, focus: r.key, chip: 'all' });
+      };
+      window.__pkShelf(r.n, { img: r.i || '', onSet: onSet }).then(function (ok) {
+        if (ok === true) return;
+        if (ok === 'wait' && (tries || 0) < 4) return setTimeout(function () { still(r, fromPlayer, (tries || 0) + 1); }, 600);
+        stillOld(r, fromPlayer);
+      }, function () { stillOld(r, fromPlayer); });
+      return;
+    }
+    stillOld(r, fromPlayer);
+  }
+  function stillOld(r, fromPlayer) {
     css();
     var n = now();
     if (n && n.open && !n.dock && window.__pkDock) window.__pkDock(true);
