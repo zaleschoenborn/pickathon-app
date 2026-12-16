@@ -264,6 +264,10 @@
       '.pkpv-bn p{margin:10px 0 0;font:500 15px/1.45 ' + F + ';color:#E8E2D5}',
       '.pkpv-bn .k2{margin-top:18px;font:800 14px/1 ' + F + ';letter-spacing:.12em;text-transform:uppercase;color:#A9A294}',
       '.pkpv-tm{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #3F383A}',
+      '.pkpv-tmb{width:100%;background:none;border:0;border-bottom:1px solid #3F383A;color:inherit;text-align:left;cursor:pointer}.pkpv-tmb:after{content:"\u203a";margin-left:auto;font:400 26px/1 serif;color:#CFC9BC}',
+      '.pkpv-jr .ln2{display:block;margin-top:4px;font:400 14px/1.35 ' + F + ';color:#CFC9BC}.pkpv-bl{font:600 17px/1.4 ' + F + '!important;color:#F2EDE3!important}',
+      '.pkpv-ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.pkpv-ba>div{padding:12px;border:1px solid #3F383A;border-radius:10px}.pkpv-ba small{display:block;font:700 12px/1.2 ' + F + ';letter-spacing:.1em;text-transform:uppercase;color:#CFC9BC;margin-bottom:6px}.pkpv-ba b{font:700 15px/1.3 ' + F + '}',
+      '.pkpv-st2{font:400 16px/1.5 ' + F + ';color:#E8E2D6}.pkpv-vy{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #3F383A}.pkpv-vy b{flex:0 0 64px;font:700 14px/1.3 ' + F + ';color:#CFC9BC}.pkpv-vy span{font:400 15px/1.35 ' + F + '}',
       '.pkpv-tm .av{width:44px;height:44px;border-radius:50%;background:#352F31;border:1px solid #5A5254;display:grid;place-items:center;font:800 14px/1 ' + F + ';color:#F2CF62;flex:none}',
       '.pkpv-tm b{display:block;font:750 16px/1.2 ' + F + '}.pkpv-tm em{display:block;margin-top:3px;font:600 14px/1.2 ' + F + ';font-style:normal;color:#CFC9BC}',
       '.pkpv-ds{margin-top:10px;padding:12px;border-radius:12px;background:#352F31;border:1px solid #5A5254}.pkpv-ds b{display:block;font:750 16px/1.2 ' + F + '}.pkpv-ds span{display:block;margin-top:5px;font:500 14.5px/1.4 ' + F + ';color:#E8E2D5}',
@@ -878,6 +882,11 @@
     } catch (e) {}
   }
   function back() {
+    if (S.pa) {
+      S.pa = null;
+      draw();
+      return;
+    }
     if (S.b) {
       S.b = null;
       draw();
@@ -1151,7 +1160,7 @@
         T.push({ n: m ? m[1] : x, r: m ? m[2].replace(/^lead$/, 'Design lead').replace(/^./, function (c) { return c.toUpperCase(); }) : 'Design' });
       });
     String(b.bu || '')
-      .split(/,\s*/)
+      .split(/[,;]\s*/)
       .forEach(function (x) {
         x = x.trim();
         if (x && !T.some(function (t) { return t.n === x; })) T.push({ n: x, r: 'Built it' });
@@ -1161,12 +1170,42 @@
   }
   /* Dec 15 (Pickathon History journey files): a build card carries the place's name that year when it differs from today's (Treeline
      Stage under Cherry Hill, Mt Hood and Starlight under the Paddock, Workshop Barn under Lucky) */
+  /* Dec 15 (Copy Review partners draft 1; Zale 17:50 'build it now'): partner shelves and build one-liners, from window.__pkplPartners */
+  function nrm(s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(the|inc|llc|co)\b/g, '').replace(/\s+/g, ' ').trim(); }
+  function partnerOf(n) {
+    var PP = (window.__pkplPartners || {}).p || {}, A = { psu: 'portland state university school of architecture', 'portland state': 'portland state university school of architecture', 'portland state university': 'portland state university school of architecture' }, k = nrm(n);
+    if (/^psu\b|^portland state\b/.test(k)) k = 'portland state university school of architecture'; k = A[k] || k; if (!k) return null;
+    for (var id in PP) { var m = nrm(PP[id].n); if (m === k || (k.length >= 8 && (m.indexOf(k) === 0 || k.indexOf(m) === 0))) return Object.assign({ id: id }, PP[id]); }
+    return null;
+  }
+  function buildLine(b) {
+    var L = (window.__pkplPartners || {}).lines || [], a = nrm(pnm(b)), h = nrm(hood().n);
+    var r = L.filter(function (x) { var p = nrm(x.pl).replace(/ /g, ''); return String(x.y) === String(b.y) && (p === a.replace(/ /g, '') || p === h.replace(/ /g, '') || (p === 'treeline' && a.replace(/ /g, '').indexOf('treeline') >= 0)); })[0];
+    return r ? r.line : '';
+  }
+  function drawPartner(p) {
+    var h = hood(), b = S.b || {}, ph = (b.ph && b.ph[0]) || (h.ph[0] || {}).i || '';
+    var yr = p.years.length ? (p.years.length > 1 ? p.years[0] + '\u2013' + p.years[p.years.length - 1] : p.years[0]) : '';
+    var w = win(ph, 'Partner' + (yr ? ' \u00b7 ' + yr : ''), p.n, 0, 0);
+    el.appendChild(w);
+    var sh = E('div', 'pkpv-sh'), bn = E('div', 'pkpv-bn pkpv-pa');
+    if (p.hs) bn.appendChild(E('div', 's', p.hs));
+    if (p.hl) bn.appendChild(E('p', '', p.hl));
+    if (p.b || p.a) { var ba = E('div', 'pkpv-ba'); [['Before', p.bd, p.b], ['After', p.ad, p.a]].forEach(function (x) { if (!x[2]) return; var c = E('div'); c.appendChild(E('small', '', x[0] + (x[1] ? ' \u00b7 ' + x[1] : ''))); c.appendChild(E('b', '', x[2])); ba.appendChild(c); }); bn.appendChild(ba); }
+    if (p.story) bn.appendChild(E('p', 'pkpv-st2', p.story));
+    var V = p.visit || {}, vy = Object.keys(V).sort().reverse();
+    if (vy.length) { bn.appendChild(E('div', 'k2', 'What they built here')); vy.forEach(function (y) { var r = E('div', 'pkpv-vy'); r.appendChild(E('b', '', y)); r.appendChild(E('span', '', V[y])); bn.appendChild(r); }); }
+    if ((p.beats || []).length) { bn.appendChild(E('div', 'k2', 'Along the way')); p.beats.forEach(function (x) { var r = E('div', 'pkpv-vy'); r.appendChild(E('b', '', x[0])); r.appendChild(E('span', '', x[1])); bn.appendChild(r); }); }
+    sh.appendChild(bn);
+    el.appendChild(sh);
+  }
   function pnm(b) {
     return (b && b.pn) || hood().n;
   }
   function drawArt(keep) {
     var h = hood(),
       B = h.builds || [];
+    if (S.pa) return drawPartner(S.pa);
     if (S.b) return drawBuild(S.b);
     var top = (B.filter(function (b) { return b.ph && b.ph.length; })[0] || {}).ph;
     var b0 = B.filter(function (b) { return b.ph && b.ph.length; })[0] || {};
@@ -1188,6 +1227,8 @@
       j.appendChild(bd);
       j.appendChild(E('span', 'yr', b.y));
       j.appendChild(E('span', 'en', b.n || pnm(b) + ' ' + b.y));
+      var bl = buildLine(b);
+      if (bl) j.appendChild(E('span', 'ln2', bl));
       var by = [b.de, b.bu].filter(Boolean)[0];
       if (by) j.appendChild(E('span', 'by', by.replace(/\s*\([^)]*\)/g, '')));
       var bi = E('span', 'bi' + (b.ph && b.ph.length ? '' : ' none'));
@@ -1232,12 +1273,15 @@
       bn = E('div', 'pkpv-bn');
     bn.appendChild(E('h3', '', pnm(b) + ' ' + b.y));
     bn.appendChild(E('div', 's', b.n ? b.n : 'The ' + b.y + ' build'));
+    var bl2 = buildLine(b);
+    if (bl2) bn.appendChild(E('p', 'pkpv-bl', bl2));
     if (b.d) bn.appendChild(E('p', '', b.d));
     var T = team(b);
     if (T.length) {
       bn.appendChild(E('div', 'k2', 'Who made it'));
       T.forEach(function (t) {
-        var r = E('div', 'pkpv-tm');
+        var pa = partnerOf(t.n), r = E(pa ? 'button' : 'div', 'pkpv-tm' + (pa ? ' pkpv-tmb' : ''));
+        if (pa) { r.type = 'button'; r.onclick = function () { S.pa = pa; draw(); el.scrollTop = 0; }; }
         r.appendChild(E('span', 'av', initials(t.n) || '•'));
         var tx = E('div');
         tx.appendChild(E('b', '', t.n));
