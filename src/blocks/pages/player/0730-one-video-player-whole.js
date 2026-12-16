@@ -295,6 +295,12 @@
     if (!covEl || !fr) return;
     clearTimeout(covT);
     covEl._lift = 0;
+    /* Dec 16 (Zale): paused, the big intro comes back with the play ring, and play cross-fades into the video */
+    try {
+      var old = covEl.querySelector('.pk-vo-cvt');
+      if (old) old.remove();
+      if (phOn() && shm && !shm.artist && !shm.chan) covEl.appendChild(phIntro(i));
+    } catch (x) {}
     covEl.classList.add('on', 'pz');
   }
   function covResume() {
@@ -2472,6 +2478,19 @@
     else play();
     return true;
   }
+  /* Dec 16 (Zale): the intro on the picture, Episode N, the band, the song; the series name is already in the bar under the video.
+     It opens a series (cue) and comes back over our own Vimeo video when it is paused (YouTube's embed terms keep its own controls
+     visible, so a YouTube video is never covered). */
+  function phIntro(ix) {
+    var E = meta(Q[ix] || {}),
+      t = phEl('div', 'pk-vo-cvt');
+    t.appendChild(phEl('span', 'k', 'Episode ' + (ix + 1)));
+    var w = phEl('span', 'w');
+    if (E.a) w.appendChild(phEl('i', '', E.a));
+    if (E.song) w.appendChild(phEl('em', '', E.song));
+    t.appendChild(w);
+    return t;
+  }
   function phCue(c) {
     o.classList.add('pk-vo-cue');
     var cv = phEl('div', 'pk-vo-cv');
@@ -2487,13 +2506,7 @@
       if (po) im.style.objectPosition = po;
       cv.appendChild(im);
     }
-    var t = phEl('div', 'pk-vo-cvt');
-    /* the series name is already in the bar under the video, so it is not drawn here; the intro fades when play starts */
-    t.appendChild(phEl('span', 'k', 'Episode ' + (i + 1)));
-    var w = phEl('span', 'w');
-    if (E.a) w.appendChild(phEl('i', '', E.a));
-    if (E.song) w.appendChild(phEl('em', '', E.song));
-    t.appendChild(w);
+    var t = phIntro(i);
     phSync(Q[i]);
     cv.appendChild(t);
     var r = phEl('button', 'pk-vo-cvr');
@@ -2658,7 +2671,7 @@
       P + ' .pk-vo-stp i{flex:1}',
       /* episodes: 2 across, 4:5 */
       P + ' .pk-vo-upw{padding:16px 16px 0}',
-      P + ' .pk-vo-eps button[aria-current=true]{outline:0!important;box-shadow:inset 0 0 0 3px #F2CF62}',
+      P + ' .pk-vo-eps button[aria-current=true]{outline:0!important;box-shadow:inset 0 0 0 1.5px rgba(242,207,98,.6)}',
       /* year marks in an artist's one list: a full-width gold line on the phone's two-across grid */
       P + ' .pk-vo-eps .pk-vo-ym{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 -4px;font:400 20px/1 "Pickathon 2014",sans-serif;letter-spacing:.03em;color:#F2CF62}',
       P + ' .pk-vo-eps .pk-vo-ym::after{content:"";flex:1;height:2px;background:rgba(242,207,98,.35)}',
@@ -2772,7 +2785,7 @@
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
       '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
       '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
-      '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}',
+      '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,7,.85) 0,rgba(8,10,7,.25) 55%,rgba(8,10,7,.25) 100%)}',
       /* Dec 13 (Zale): the lineup's picker bar under the video and the now-playing shelf */
       /* Dec 13 20:53 (Zale: the combined bar looked messy): one clean line flush under the video, no box. The sentence on the left,
          a small Lineup / Schedule switch on the right (the chosen one shows its word), and a thin gold line along the bottom edge for your
