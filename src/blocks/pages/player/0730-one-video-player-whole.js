@@ -295,12 +295,6 @@
     if (!covEl || !fr) return;
     clearTimeout(covT);
     covEl._lift = 0;
-    /* Dec 16 (Zale): paused, the big intro comes back with the play ring, and play cross-fades into the video */
-    try {
-      var old = covEl.querySelector('.pk-vo-cvt');
-      if (old) old.remove();
-      if (phOn() && shm && !shm.artist && !shm.chan) covEl.appendChild(phIntro(i));
-    } catch (x) {}
     covEl.classList.add('on', 'pz');
   }
   function covResume() {
@@ -2752,6 +2746,10 @@
       '.pk-vo-shf .t span,.pk-vo-lnh .t span{display:block;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       '.pk-vo-shf .t b:not(#pkz#pkz),.pk-vo-lnh .t b:not(#pkz#pkz){display:block;margin-top:4px;font:400 22px/1 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;color:#F2EDE3}',
       '.pk-vo-lnh{display:flex;align-items:center;gap:14px;padding:0 16px 10px}',
+      '.pk-vo-lnh .t{flex:1;min-width:0}',
+      '.pk-vo-lnh .ctl{flex:none;display:flex;align-items:center;gap:2px}',
+      '.pk-vo-lnh .ctl .c{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#E6DFD3;cursor:pointer}',
+      '.pk-vo-lnh .ctl .c.pp{width:44px;height:44px;border:1.5px solid #F2CF62;color:#F2CF62}',
       /* Dec 14 (design_farm-159): a guide's place block and its episodes as a list with words */
       '.pk-vo-plb{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:14px 16px;background:#2B2628 center/cover;border-bottom:1px solid #3F383A}',
       '.pk-vo-plb img{width:40px;height:40px;flex:none;object-fit:contain}',
@@ -2785,7 +2783,7 @@
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
       '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
       '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
-      '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,7,.85) 0,rgba(8,10,7,.25) 55%,rgba(8,10,7,.25) 100%)}',
+      '.pk-vo-cov.pz:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}',
       /* Dec 13 (Zale): the lineup's picker bar under the video and the now-playing shelf */
       /* Dec 13 20:53 (Zale: the combined bar looked messy): one clean line flush under the video, no box. The sentence on the left,
          a small Lineup / Schedule switch on the right (the chosen one shows its word), and a thin gold line along the bottom edge for your
@@ -3123,7 +3121,7 @@
   /* keeps the now-playing bar's pause / play button true to what the video is doing (Vimeo has no controls of its own now) */
   function phPPsync() {
     if (!o) return;
-    [].forEach.call(o.querySelectorAll('.pk-vo-shf [data-ctl="pp"]'), function (b) {
+    [].forEach.call(o.querySelectorAll('.pk-vo-shf [data-ctl="pp"], .pk-vo-lnh [data-ctl="pp"]'), function (b) {
       var pz = !!PH.paused;
       if (b._pz === pz) return;
       b._pz = pz;
@@ -3859,6 +3857,26 @@
       t.appendChild(phEl('span', '', 'Liner notes'));
       t.appendChild(phEl('b', '', M.a || ''));
       h.appendChild(t);
+      /* Dec 16 (Zale): pulled up, the liner notes hid the shelf and its controls; the same previous / play-pause / next now sit in this
+         header, so play is in two places (here or on the shelf) and the video always has its controls */
+      if (Q.length > 1 || (PH.shf && PH.shf.querySelector('.ctl'))) {
+        var lc = phEl('span', 'ctl');
+        [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', PH.paused ? 'Play' : 'Pause', PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].forEach(function (c) {
+          var cb2 = phEl('button', 'c ' + c[0]);
+          cb2.type = 'button';
+          cb2.setAttribute('data-ctl', c[0]);
+          cb2.setAttribute('aria-label', c[1]);
+          cb2.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + c[2] + '</svg>';
+          cb2.onclick = function (e) {
+            e.stopPropagation();
+            if (c[0] === 'prev') step(-1);
+            else if (c[0] === 'next') step(1);
+            else phPP(cb2);
+          };
+          lc.appendChild(cb2);
+        });
+        h.appendChild(lc);
+      }
       ln.appendChild(h);
       /* Dec 14 08:21 (Zale: how do they click into an artist's past Pickathon performances from Watch?): one line under the name plays
          every video of theirs, year by year (session series included), in this same player */
