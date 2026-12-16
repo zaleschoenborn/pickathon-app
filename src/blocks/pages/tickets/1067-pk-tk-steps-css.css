@@ -98,3 +98,43 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sp.now > * { background: linear-gradient(var(--ds-gold), var(--ds-gold)) center bottom 4px / 100% 3px no-repeat !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-btn.t7-cko { border-radius: 8px !important; }
 }
+
+/* Dec 15 18:43 (Zale OK, draft 4 rethink). STYLE ONLY here; the two behavior parts wait on design_home's switch class.
+   Ungated: South/Willow side by side, slim seating rows, step names fade at the edges with the current one centered (Home's
+   scrollIntoView), the photo line clamps to two lines, Checkout gets the same photo. */
+#tk7 { --tk-tallest: 455px; }
+@media (max-width:767px) {
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camps { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp { display: block !important; margin: 0 !important; padding: 10px !important; border: 1px solid var(--ds-line) !important; border-radius: 8px !important; background: var(--ds-bg-raised) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp.on { border: 2px solid var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd img, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .wh, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .vs, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .pw { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd b, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { font-size: 15px !important; font-style: normal !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .hd em { color: var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .wh2 { display: block !important; margin: 4px 0 6px !important; font-size: 14px !important; color: var(--ds-text-2) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-camp .ft { display: flex !important; justify-content: flex-start !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbar { margin: 8px 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-vsw button { min-height: 44px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-cnt { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 48px !important; padding: 2px 0 !important; border-bottom: 1px solid var(--ds-line) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-cnt > span { font-size: 15px !important; white-space: nowrap !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls { padding: 0 12px !important; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-eb { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-p-plan .t7-q { padding-top: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-p-plan .t7-head { position: relative !important; height: var(--tk-ph) !important; margin: 0 -16px 12px !important; padding: 0 16px 14px !important;
+    display: flex !important; flex-direction: column !important; justify-content: flex-end !important;
+    background: linear-gradient(to bottom, rgba(21,17,15,0) 35%, rgba(21,17,15,.92)), url(i/ppl/hm-aug-woods.jpg) center / cover !important; }
+
+  /* GATED on html.tk7-full (design_home adds it once the × close ships):
+     the app's tab bar hides inside the steps, the bar drops to the bottom edge, the step names leave room for the ×. */
+  html.tk7-full.tk7-step-tuck nav[aria-label="App"] { display: none !important; }
+  html.tk7-full.tk7-step-tuck #tk7 { --tk-low: 84px; }
+  html.tk7-full.tk7-step-tuck:not(.pk-brw) #tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar { bottom: 0 !important; padding-bottom: calc(10px + env(safe-area-inset-bottom,0px)) !important; }
+  html.tk7-full #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { padding-right: 60px !important; }
+  /* the close × is the round arrow's twin, top right */
+  .pk-tkx { position: fixed; z-index: 2147483001; top: calc(12px + env(safe-area-inset-top,0px)); right: calc(12px + env(safe-area-inset-right,0px)); width: 44px; height: 44px;
+    border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; background: rgba(8,10,7,.62); color: var(--ds-text); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; }
+  .pk-tkx svg { width: 20px; height: 20px; }
+  html:not(.tk7-full) .pk-tkx { display: none; }
+  /* GATED on html.tk7-story: the story moves onto the photo line, so the story block under the tiles goes (it stays in the info panel) */
+  html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-why, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
+}
