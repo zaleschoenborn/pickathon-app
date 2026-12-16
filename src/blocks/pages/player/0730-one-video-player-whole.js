@@ -3881,6 +3881,10 @@
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
+    /* an About that fits in three lines needs no "More" */
+    setTimeout(function () {
+      [].forEach.call(root.querySelectorAll('.ap2n-abt'), function (x) { if (x.scrollHeight <= x.clientHeight + 2) x.parentNode.classList.add('short'); });
+    }, 120);
     if (!document.querySelector('link[href="lx/fonts.css"]')) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
@@ -3890,6 +3894,18 @@
     root.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      var mo = t.closest('[data-more]');
+      if (mo) {   /* Dec 15 (design_studio-319): About opens past three lines, and "See all times" shows the rest of a subject's sets */
+        e.preventDefault();
+        e.stopPropagation();
+        var bx = mo.closest('.ap2n-ab, .ap2n-pls');
+        if (bx) {
+          bx.classList.add('open');
+          var rest = bx.querySelector('.ap2n-rest');
+          if (rest) rest.hidden = false;
+        }
+        return;
+      }
       var shb = t.closest('[data-ashare]');
       if (shb) {
         e.preventDefault();

@@ -201,38 +201,19 @@ for _f in sorted(os.listdir(os.path.join(ROOT, 'lx/a')))[:400]:
     for _m in re.finditer(r'<span class="ap2f-b[^"]*"><img src="([^"]+)" alt=""><small>(\d{4})</small>', _t): BADGE.setdefault(_m.group(2), _m.group(1))
     if str(d.get('year')) in BADGE: break
 DORD = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
-def ww_rows(SS):
-    """one row per place; a place's same times on several days read 'Every day · 8 am & 8 pm' or 'Thu–Sat · 9 am'"""
-    by = {}
-    for s in sorted(SS, key=lambda x: x['s']):
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nmshelf as NM
+def nm_sets(SS):
+    out = []
+    for s in SS:
         st = ST.get(s['st']) or {}
         dy = DY.get(fday(s)) or {}
-        by.setdefault(s['st'], []).append((dy.get('n', '')[:3], dy, s, st))
-    out = []
-    for sid, rs in by.items():
-        days = []
-        for d3, dy, s, st in rs:
-            if not days or days[-1][0] != d3: days.append([d3, dy, s, []])
-            t = t12(s['s'][11:16])
-            if t not in days[-1][3]: days[-1][3].append(t)
-        groups = []
-        for dd in days:
-            if groups and groups[-1][1] == dd[3]: groups[-1][0].append(dd)
-            else: groups.append([[dd], dd[3]])
-        if len(groups) > 1 and all(g[1] == groups[0][1] for g in groups): groups = [[[dd for g in groups for dd in g[0]], groups[0][1]]]
-        for ds, tms in groups:
-            d3s = [dd[0] for dd in ds]; idx = [DORD.get(x, 9) for x in d3s]
-            dl = 'Every day' if d3s == ['Thu', 'Fri', 'Sat', 'Sun'] else ('%s&ndash;%s' % (d3s[0], d3s[-1]) if len(d3s) >= 3 and idx == list(range(idx[0], idx[0] + len(idx))) else ', '.join(d3s))
-            tl = ' &amp; '.join(tms) if len(tms) <= 3 else '%d times a day' % len(tms)
-            d0, dy0, s0, st0 = ds[0][0], ds[0][1], ds[0][2], rs[0][3]
-            hh = d['hoods'].get(st0.get('h') or '') or {}
-            grp = len(d3s) > 1 or len(tms) > 1
-            lab = ('<b>%s</b><span>%s</span>' % (dl, tl)) if grp else '%s %s' % (E_(dy0.get('n', '')), tms[0])
-            out.append((DORD.get(d0, 9), s0['s'], ('<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s'
-                '<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>') % (' grp' if grp else '', E_(dy0.get('n', '')), s0['s'][11:16], E_(st0.get('n', '')), lab,
-                ('<img class="ap2-pe" src="%s" alt="">' % E_(hh['icw'])) if hh.get('icw') else '', E_(hh.get('n') or st0.get('n', '')), E_((dy0.get('f') or '').split(',')[0]))))
-    out.sort()
-    return ''.join(x[2] for x in out)
+        hh = d['hoods'].get(st.get('h') or '') or {}
+        out.append({'d3': dy.get('n', '')[:3], 'day': dy.get('n', ''), 'start': s['s'][11:16], 't': t12(s['s'][11:16]), 'stage': st.get('n', ''),
+                    'place': hh.get('n') or st.get('n', ''), 'icon_html': ('<img class="ap2-pe" src="%s" alt="">' % E_(hh['icw'])) if hh.get('icw') else '',
+                    'dayfull': (dy.get('f') or '').split(',')[0]})
+    return out
 by_act = {}
 for s in d['sets']:
     by_act.setdefault(s['a'], []).append(s)
@@ -245,7 +226,8 @@ for ak, SS in by_act.items():
     sl = slug(n)
     if not sl: continue
     yr = str(d.get('year'))
-    rows = ww_rows(SS)
+    sets_ = nm_sets(SS)
+    rows = NM.group_rows(sets_)
     bf = a.get('bf') or ([a['b']] if a.get('b') else [])
     bio = ''.join('<p class="pv-bio">%s</p>' % E_(t) for t in bf[:3] if t and not re.match(r'^\S+\.(com|info|org)|Instagram|Facebook', t))
     ol = ('<p class="pv-ol">%s</p>' % E_(a['ol'])) if a.get('ol') else ''
@@ -254,21 +236,15 @@ for ak, SS in by_act.items():
         w = 'Instagram' if 'instagram' in u else 'Facebook' if 'facebook' in u else 'Bandcamp' if 'bandcamp' in u else 'Spotify' if 'spotify' in u else 'SoundCloud' if 'soundcloud' in u else 'Website'
         lk += '<a class="ap2-sc" href="%s" target="_blank" rel="noopener" title="%s" aria-label="%s on %s">%s<span>%s</span></a>' % (E_(u), w, E_(n), w, SVG.get(w, SVG['Website']), w)
     lu = LUW.get(SS[0]['l'], '')
-    hook = (a.get('ol') or '').strip()
     soc = ''.join(re.sub(r'<span>.*?</span>', '', x) for x in re.findall(r'<a class="ap2-sc".*?</a>', lk))
-    bimg = BADGE.get(yr)
-    badge = '<span class="ap2f-b one">%s<small>%s</small></span>' % (('<img src="%s" alt="">' % bimg) if bimg else '<i></i>', yr)
+    def badge(y):
+        bi = BADGE.get(y)
+        return '<span class="ap2f-b">%s<small>%s</small></span>' % (('<img src="%s" alt="">' % bi) if bi else '<i></i>', y)
+    C = NM.copy_row(n, sl) or {}
+    about = C.get('about') or '\n'.join(t for t in bf[:3] if t and not re.match(r'^\S+\.(com|info|org)|Instagram|Facebook', t))
+    tp, tl = NM.top(n, lu, C.get('hero_short') or a.get('ol') or '', about, [yr], rows, yr, soc, C.get('beats') or '', badge, [x['place'] for x in sets_])
     page = ('<main id="a-%s" class="screen" style="--paper:#FFFEF2;--ink:#253143;--ink2:#B25E0A;--acc:#BACD32;--mat:#CD6C0C">'
-            '<section class="ap2 ap2f"><div class="ap2-top">'
-            '<p class="ap2f-k">%s%s</p>%s'
-            '<div class="ap2f-one"><span class="ap2f-bb"></span>%s<span class="ap2f-ba"></span></div>'
-            '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>'
-            '%s%s</div></section></main>') % (
-        sl, E_(n), (' &middot; ' + E_(lu)) if lu else '',
-        ('<h2 class="ap2f-hook%s">%s</h2>' % (' long' if len(hook.split()) > 6 else '', E_(hook))) if hook else '',
-        badge, yr, rows,
-        ('<div class="ap2f-act"><span class="ap2f-soc">%s</span></div>' % soc) if soc else '',
-        ('<div class="ap2f-story">%s</div>' % bio.replace('<p class="pv-bio">', '<p>')) if bio else '')
+            '<section class="ap2 ap2f ap2n"><div class="ap2-top">%s</div>%s</section></main><style>%s</style>') % (sl, tp, tl, NM.CSS)
     open(os.path.join(ROOT, 'lx/a/' + sl + '.html'), 'w', encoding='utf-8').write(page)
     IX['names'][sl] = n
     IX['fold'].setdefault(fold(n), sl)

@@ -1614,6 +1614,9 @@ def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
 # (hook, before/after ledger, story, a bold line per visit, timeline beats). Where an act has a row, the notes are built from it alone.
 _SHC = {}
 _SHLU = None
+import sys as _sys
+_sys.path.insert(0, ROOT)
+import nmshelf as _NMS
 import glob as _glob
 _SHA = {}
 for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_copy_*.csv')):
@@ -2722,42 +2725,14 @@ if STREAM_HOME:
             if os.path.exists(ROOT + ic): h += '<button type="button" class="ap2-yj" data-ayj="%s" aria-label="Pickathon %s"><img src="%s" alt=""></button>' % (y_, y_, img(ic, 120, fmt='PNG'))
         h += '</span></div></div></section>'
         return h
-    def _ww_rows(raw, DN):
-        """Dec 15 22:14 (Zale: eight 'Thu 8 am · The Refuge' rows in a row take the whole page): one row per place, its times merged.
-        The same times on several days read 'Every day · 8 am & 8 pm' or 'Thu–Sat · 9 am'; a row opens that place on its first day."""
-        dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
-        fest = sorted({(r_[0] or '')[:3] for r_ in raw if r_[0]}, key=lambda x_: dord.get(x_, 9))
-        allf = ['Thu', 'Fri', 'Sat', 'Sun']
-        uniq = sorted(set(raw), key=lambda r_: (dord.get((r_[0] or '')[:3], 9), r_[1]))
-        by = {}
-        for r_ in uniq: by.setdefault(r_[3], []).append(r_)
-        rows = []
-        for sg, rs in by.items():
-            days = []
-            for r_ in rs:
-                d3 = (r_[0] or '')[:3]
-                if not days or days[-1][0] != d3: days.append([d3, r_[0], []])
-                if r_[2] and r_[2] not in days[-1][2]: days[-1][2].append(r_[2])
-            groups = []   # runs of days with the same times
-            for dd in days:
-                if groups and groups[-1][1] == dd[2]: groups[-1][0].append(dd)
-                else: groups.append([[dd], dd[2]])
-            same = len(groups) > 1 and all(g_[1] == groups[0][1] for g_ in groups)
-            if same: groups = [[[dd for g_ in groups for dd in g_[0]], groups[0][1]]]
-            for ds, tms in groups:
-                d3s = [dd[0] for dd in ds]
-                idx = [dord.get(x_, 9) for x_ in d3s]
-                if len(d3s) >= 4 and d3s == allf: dl = 'Every day'
-                elif len(d3s) >= 3 and idx == list(range(idx[0], idx[0] + len(idx))): dl = '%s&ndash;%s' % (d3s[0], d3s[-1])
-                else: dl = ', '.join(d3s)
-                tl = ' &amp; '.join(E(t_) for t_ in tms) if len(tms) <= 3 else '%d times a day' % len(tms)
-                r0 = [r_ for r_ in rs if (r_[0] or '')[:3] == d3s[0]][0]
-                lab = '<b>%s</b><span>%s</span>' % (dl, tl) if len(d3s) > 1 or len(tms) > 1 else E(((r0[0] or '') + ' ' + (r0[2] or '')).strip())
-                row = '<a class="ap2-pr%s%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
-                    ' sec' if r0[6] else '', ' grp' if (len(d3s) > 1 or len(tms) > 1) else '', E(r0[0]), E(r0[1]), E(sg), lab, r0[4], E(r0[5]), E(DN.get(d3s[0], d3s[0])))
-                rows.append((r0[0], r0[1], row))
-        rows.sort(key=lambda x_: (dord.get((x_[0] or '')[:3], 9), x_[1]))
-        return rows
+    def _lu_word(name):
+        global _SHLU
+        if '_SHLU' not in globals() or _SHLU is None:
+            _SHLU = {}
+            for r_ in csv.DictReader(open(_CT, encoding='utf-8-sig')):
+                for n_ in (r_.get('act') or '', r_.get('lineup_act') or ''):
+                    if n_ and r_.get('lineup'): _SHLU.setdefault(_nk(n_), r_['lineup'])
+        return _SHLU.get(_nk(name)) or _lu_of(name) or 'Music'
     def _lu_of(name):
         """the act's lineup word: the class table first, then the current lineup lists (Wellness, Family, Comedy, DJs...), then Music"""
         global _LUBYN
@@ -2912,22 +2887,43 @@ if STREAM_HOME:
                     _s2 = {'woods': 'woods_stage', 'the_slab': 'slab', 'slab_stage': 'slab', 'the_edge': 'edge', 'the_pumphouse': 'pumphouse', 'mt_hood_stage': 'mountain_stage', 'mt_hood': 'mountain_stage'}.get(_s2, _s2)
                     _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _s2
                 _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
-                _sets.append((_dy, _st, _t, _sg, _ic, _hd.get('n') or _sg, _sec))
-        _sets = _ww_rows(_sets, _DN)
+                _sets.append({'d3': _dy[:3], 'day': _dy, 'start': _st, 't': _t, 'stage': _sg, 'place': _hd.get('n') or _sg, 'icon_html': _ic, 'sec': _sec, 'dayfull': _DN.get(_dy[:3], _dy)})
+        _places = [x_['place'] for x_ in _sets]
+        _sets = _NMS.group_rows({(x_['day'], x_['start'], x_['stage']): x_ for x_ in _sets}.values())
         if _C:
             # Dec 15 (Zale approved the final shelf 10:45; design_studio-272): hook, journey strip or one-visit row, Before/After ledger,
             # Listen (the one gold action) with small social icons, Play all, Copy's story, then the journey. Past artists: no schedule.
             _top = _shelf_top(_C, name, slug, yrs, n_vid, old, _pills, _shr)
-            if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">At Pickathon 2027</h3>%s</div>' % ''.join(x_[2] for x_ in _sets))
+            if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', _NMS.when_where(_sets, '2027', 'At Pickathon 2027'))
             h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick">The journey</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         else:
             # Dec 15 22:14 (Zale: "it doesn't matter which subject it is ... highlight what the lineup is"): every act, music or not, gets the
             # same frame: name · lineup, its one line, the visit strip or one-visit badge, When and where, Play all, then the journey. With no
             # Copy row the story stays in the journey (the old page's words), so nothing is said twice.
-            _C0 = {'hero_short': _ol_of(name)}
-            _top = _shelf_top(_C0, name, slug, yrs, n_vid, old, _pills, _shr)
-            if _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets)))
-            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick">The journey</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
+            _lu0 = _lu_word(name)
+            _NC = _NMS.copy_row(name, slug) if _lu0 != 'Music' else None
+            if _lu0 != 'Music':
+                # Dec 15 (design_studio-319): a subject that isn't a band gets the same shelf with less: hook, grouped times, About in three
+                # lines, its years, a timeline only with two dated beats; year cards only where they hold sets or videos
+                def _bdg(y_):
+                    ic_ = 'ext/icons/y%s-icon.png' % y_[2:]
+                    return '<span class="ap2f-b">%s<small>%s</small></span>' % (('<img src="%s" alt="">' % img(ic_, 120, fmt='PNG')) if os.path.exists(ROOT + ic_) else '<i></i>', y_)
+                _S0 = _AP2_STORY.get(slug) or {}
+                _ab = (_NC or {}).get('about') or '\n'.join(_re.sub(r'<[^>]+>', '', p_) for p_ in (_S0.get('pre') or []) + (_S0.get('post') or []))
+                _soc = ''.join(_re.sub(r'<span>.*?</span>', '', p_) for p_ in _pills if 'spotify' not in p_.lower())
+                _tp, _tl = _NMS.top(name, _lu0, (_NC or {}).get('hero_short') or _ol_of(name), _ab, yrs, _sets, _ly, _soc, (_NC or {}).get('beats') or '', _bdg, _places)
+                if n_vid:
+                    _ys = ' &middot; '.join(yrs) if len(yrs) <= 5 else '%s&ndash;%s' % (yrs[0], yrs[-1])
+                    _tp += ('<button class="ap2f-all" type="button" data-aplay="%s"><span><b>Play all %d Pickathon video%s</b><small>%s</small></span><i aria-hidden="true">&rsaquo;</i></button>') % (slug, n_vid, '' if n_vid == 1 else 's', _ys)
+                _yc = ''.join(ycards[y_].replace('<li class="ap2-s" ', '<li class="ap2-s" data-sy="%s" ' % y_, 1) for y_ in yrs if 'class="ap2-ts"' in ycards.get(y_, ''))
+                h2 += '<section class="ap2 ap2f ap2n"><div class="ap2-top">%s</div>%s%s</section>' % (_tp, _tl, ('<p class="ap2-kick">At Pickathon</p><ol class="ap2-line-l">%s</ol>' % _yc) if _yc else '')
+            else:
+                # Dec 15 22:14 (Zale: "it doesn't matter which subject it is ... highlight what the lineup is"): a band with no Copy row gets the
+                # same frame (name · lineup, its one line, the visit strip or badge, When and where, Play all), then its journey
+                _C0 = {'hero_short': _ol_of(name)}
+                _top = _shelf_top(_C0, name, slug, yrs, n_vid, old, _pills, _shr)
+                if _sets: _top = _top.replace('<!--sets-->', _NMS.when_where(_sets, _ly))
+                h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick">The journey</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
         if yl:
             def _yl_card(m):
