@@ -2475,26 +2475,25 @@
   function phCue(c) {
     o.classList.add('pk-vo-cue');
     var cv = phEl('div', 'pk-vo-cv');
-    if (c.hero) {
+    /* Dec 16 (Zale: "make sure you have the right episodes in the right season in the right series 100%"): the thumbnail and the intro
+       come from the episode that will play (Q[i]), never from the series' cover photo, so the picture, the band, the song and the
+       Episode number always match the "Now playing" tile. */
+    var E = meta(Q[i] || {}),
+      po = (Q[i] || {}).po;
+    if (E.th) {
       var im = document.createElement('img');
       im.alt = '';
-      im.src = c.hero;
-      if (c.heroPo) im.style.objectPosition = c.heroPo;
+      im.src = E.th;
+      if (po) im.style.objectPosition = po;
       cv.appendChild(im);
     }
     var t = phEl('div', 'pk-vo-cvt');
-    /* Dec 16 (Zale): the opening is the playing size, with the one episode's intro on its thumbnail: Episode N, the band, the song.
-       The series name is already in the bar under it, so it is not drawn here. The intro fades when play starts. */
-    if (c.heroA) {
-      var en = 0;
-      for (var k = 0; k < Q.length; k++) if (Q[k] && String(Q[k].a || '').toLowerCase() === String(c.heroA).toLowerCase()) { en = k + 1; break; }
-      if (en) t.appendChild(phEl('span', 'k', 'Episode ' + en));
-      var w = phEl('span', 'w');
-      w.appendChild(phEl('i', '', c.heroA));
-      var sm = [c.heroS, c.heroY ? 'Pickathon ' + c.heroY : ''].filter(Boolean).join(' \u00b7 ');
-      if (sm) w.appendChild(phEl('em', '', sm));
-      t.appendChild(w);
-    }
+    /* the series name is already in the bar under the video, so it is not drawn here; the intro fades when play starts */
+    t.appendChild(phEl('span', 'k', 'Episode ' + (i + 1)));
+    var w = phEl('span', 'w');
+    if (E.a) w.appendChild(phEl('i', '', E.a));
+    if (E.song) w.appendChild(phEl('em', '', E.song));
+    t.appendChild(w);
     phSync(Q[i]);
     cv.appendChild(t);
     var r = phEl('button', 'pk-vo-cvr');
