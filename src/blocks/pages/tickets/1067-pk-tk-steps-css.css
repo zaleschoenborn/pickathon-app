@@ -1,0 +1,100 @@
+/* Dec 15 (Zale 17:51-18:04): ticket steps in the shared design language. Owned by design_studio (style only).
+   design_home keeps the photos, the words that change per tile and the info guide; nothing here changes markup or behavior.
+   PHOTO: one constant height on every step of a phone, sized for the tallest step (Sleep with Vehicle camping open, with
+   Car/Van/RV and South/Willow: 495px measured Dec 15 with this file), so the photo never jumps between steps and nothing scrolls.
+   Floor 184px: on short phones (360x740) the tallest steps scroll a little instead of the title running into the step names.
+   --tk-low is what sits under the content: the checkout bar (+ the app tab bar in the installed app). */
+#tk7 { --tk-tallest: 495px; --tk-low: 84px; }
+html:not(.pk-brw) #tk7 { --tk-low: 156px; }
+#tk7 { --tk-ph: clamp(184px, calc(100svh - var(--tk-low) - var(--tk-tallest)), 340px); }
+
+/* TILES (every size): dark, hairline, 8px corners; the looked-at tile gets a 2px gold ring and a gold name. Never cream-filled. */
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 { background: var(--ds-bg-raised) !important; border: 1px solid var(--ds-line) !important; border-radius: 8px !important; box-shadow: none !important; color: var(--ds-text) !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 * { color: var(--ds-text) !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .t7-tk { background: transparent !important; color: inherit !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .ft, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .ft * { color: var(--ds-text-2) !important; font-style: normal !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk { border: 2px solid var(--ds-gold) !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk .nm { color: var(--ds-gold) !important; }
+
+/* STEPPERS (every size): 44px, 8px corners, cream outline, no fill; at zero the minus dims. */
+#tk7#tk7#tk7#tk7#tk7#tk7 [aria-label="Fewer"], #tk7#tk7#tk7#tk7#tk7#tk7 [aria-label="More"] {
+  width: 44px !important; height: 44px !important; min-width: 44px !important; border-radius: 8px !important; box-shadow: none !important;
+  border: 2px solid var(--ds-text) !important; background: transparent !important; color: var(--ds-text) !important;
+  font: 600 22px/1 var(--ds-font) !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 [aria-label="Fewer"][disabled], #tk7#tk7#tk7#tk7#tk7#tk7 [aria-label="More"][disabled] { border-color: var(--ds-line) !important; color: var(--ds-text-3) !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-st .n { color: var(--ds-text) !important; }
+
+/* BUTTONS (every size): the one action is gold with 8px corners, 48px; no pills. */
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-btn.t7-pri { border-radius: 8px !important; min-height: 48px !important; background: var(--ds-gold) !important; color: var(--ds-text-on-gold) !important; border: 0 !important; font-weight: 750 !important; }
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-quiet { display: inline-flex !important; align-items: center !important; min-height: 44px !important; color: var(--ds-text) !important; font-weight: 650 !important; }
+
+@media (max-width:767px) {
+  /* Nothing above the photo: the step names ride on its top edge beside the round back arrow (0008 .pk-tkbk), over a soft fade. */
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-mid { position: relative !important; padding-top: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q { padding-top: 0 !important; margin-top: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { position: absolute !important; z-index: 5 !important; top: 0 !important; left: 0 !important; right: 0 !important; margin: 0 !important; border: 0 !important;
+    padding: calc(10px + env(safe-area-inset-top,0px)) 8px 20px 64px !important; background: linear-gradient(to bottom, rgba(21,17,15,.74), rgba(21,17,15,0)) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls { gap: 10px !important; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls::-webkit-scrollbar { display: none; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp { flex: 0 0 auto !important; white-space: nowrap !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp * { color: var(--ds-text) !important; font: 650 14px/1 var(--ds-font) !important;
+    min-height: 44px !important; display: inline-flex !important; align-items: center !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp:not(.dn):not(.now), #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp:not(.dn):not(.now) * { color: rgba(242,237,227,.62) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp.now, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp.now * { color: var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-sp.now { background: linear-gradient(var(--ds-gold), var(--ds-gold)) center bottom 8px / 100% 3px no-repeat !important; }
+  html.tk7-step-tuck #root #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { padding-left: 64px !important; }
+
+  /* The photo: constant height (see --tk-ph), words bottom left: question, one cream line, then the gold "more about" link. */
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero { height: var(--tk-ph) !important; min-height: 0 !important; max-height: none !important; flex: 0 0 auto !important; margin: 0 !important; border-radius: 0 !important; position: relative !important; background-size: cover !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(21,17,15,0) 30%, rgba(21,17,15,.55) 62%, rgba(21,17,15,.94) 100%); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .tx { position: absolute !important; left: 16px !important; right: 16px !important; top: auto !important; bottom: 50px !important; z-index: 2; display: flex !important; flex-direction: column-reverse !important; gap: 4px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero h1 { font-size: clamp(22px, 6.8vw, 30px) !important; line-height: 1.02 !important; margin: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-eb { display: block !important; font: 600 15px/1.3 var(--ds-font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ds-text) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-plink { position: absolute !important; left: 16px !important; right: auto !important; top: auto !important; bottom: 4px !important; z-index: 3; height: 44px !important; min-height: 44px !important;
+    padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--ds-gold) !important; font: 700 15px/1 var(--ds-font) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-plink .ps { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-plink .pl { display: inline !important; color: var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-tl { margin-top: 12px !important; }
+
+  /* One back control on phones: the round arrow on the photo; the bars keep only the order and the action. */
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-bk, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hbar .t7-bk { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .r { gap: 12px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-pri { flex: 1 1 auto !important; max-width: none !important; }
+  /* Checkout already shows the total and Pay on its card. */
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-p-plan .t7-bar { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-p-plan .t7-q { padding-top: calc(60px + env(safe-area-inset-top,0px)) !important; }
+
+  /* THE INFO PANEL ("What a pass includes" and the rest): a page over the step, same photo height and the same round back arrow
+     in the same spot (its own ‹ goes, the sitewide one closes it through history). It stops above the bars so Continue stays. */
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet { bottom: var(--tk-low) !important; border-radius: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .grab, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .x0.bk { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-hero { height: var(--tk-ph) !important; min-height: 0 !important; position: relative !important; background-size: cover !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(21,17,15,.45) 0%, rgba(21,17,15,0) 30%, rgba(21,17,15,.55) 62%, rgba(21,17,15,.94) 100%); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-tx { position: absolute !important; z-index: 2; left: 16px !important; right: 16px !important; bottom: 14px !important; top: auto !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-tx .ebs { font: 800 14px/1.2 var(--ds-font) !important; letter-spacing: 1px !important; text-transform: uppercase !important; color: var(--ds-text-2) !important; margin: 0 0 4px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-tx h2 { font-size: clamp(24px, 7.6vw, 32px) !important; line-height: 1.02 !important; margin: 0 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .in { padding: 16px 16px 24px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .lead2 { font-size: 17px !important; line-height: 1.45 !important; margin: 0 0 8px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-sec h3 { font: 800 14px/1.2 var(--ds-font) !important; letter-spacing: 1px !important; text-transform: uppercase !important; color: var(--ds-text-2) !important; margin: 18px 0 8px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-facts li { font-size: 16px !important; line-height: 1.4 !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sheet .pv-link { display: inline-flex !important; align-items: center !important; min-height: 44px !important; color: var(--ds-gold) !important; font-weight: 700 !important; }
+  html.tk7-step-tuck .pk-tkbk { z-index: 2147483001 !important; }
+}
+
+/* Tablet and desktop: header stays, the order column stays on the right. Same photo idea: one constant height, words bottom left,
+   the "more about" link as gold text under them; step names as tabs (gold with an underline), not pills. */
+@media (min-width:768px) {
+  #tk7 { --tk-ph: clamp(240px, calc(100svh - 96px - 72px - var(--tk-tallest)), 440px); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero { height: var(--tk-ph) !important; min-height: 0 !important; border-radius: 8px !important; position: relative !important; background-size: cover !important; overflow: hidden !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(21,17,15,0) 35%, rgba(21,17,15,.55) 65%, rgba(21,17,15,.94) 100%); }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .tx { position: absolute !important; left: 24px !important; right: 24px !important; top: auto !important; bottom: 56px !important; z-index: 2; text-align: left !important; display: flex !important; flex-direction: column-reverse !important; gap: 6px !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero h1 { font-size: clamp(30px, 3.4vw, 44px) !important; line-height: 1 !important; margin: 0 !important; text-align: left !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-eb { display: block !important; font: 600 17px/1.3 var(--ds-font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ds-text) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-plink { position: absolute !important; left: 24px !important; right: auto !important; top: auto !important; bottom: 8px !important; z-index: 3; height: 44px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--ds-gold) !important; font: 700 16px/1 var(--ds-font) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-plink .ps { display: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .t7-plink .pl { display: inline !important; color: var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sp, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sp > * { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sp.now, #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sp.now > * { color: var(--ds-gold) !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-sp.now > * { background: linear-gradient(var(--ds-gold), var(--ds-gold)) center bottom 4px / 100% 3px no-repeat !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-btn.t7-cko { border-radius: 8px !important; }
+}
