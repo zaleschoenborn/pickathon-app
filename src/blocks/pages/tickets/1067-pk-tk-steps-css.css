@@ -122,7 +122,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-p-plan .t7-q { padding-top: 0 !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-p-plan .t7-head { position: relative !important; height: var(--tk-ph) !important; margin: 0 -16px 12px !important; padding: 0 16px 14px !important;
     display: flex !important; flex-direction: column !important; justify-content: flex-end !important;
-    background: linear-gradient(to bottom, rgba(21,17,15,0) 35%, rgba(21,17,15,.92)), url(i/ppl/hm-aug-woods.jpg) center / cover !important; }
+    background: linear-gradient(to bottom, rgba(21,17,15,0) 35%, rgba(21,17,15,.92)), url(../i/ppl/hm-aug-woods.jpg) center / cover !important; }
 
   /* GATED on html.tk7-full (design_home adds it once the × close ships):
      the app's tab bar hides inside the steps, the bar drops to the bottom edge, the step names leave room for the ×. */
@@ -138,3 +138,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   /* GATED on html.tk7-story: the story moves onto the photo line, so the story block under the tiles goes (it stays in the info panel) */
   html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-why, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
 }
+
+/* Dec 15 late: a waiting Continue (nothing chosen yet) is a gold outline, same as Home's, never a full gold that does nothing. */
+#tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-pri[disabled], #tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-pri[aria-disabled="true"] {
+  background: transparent !important; border: 2px solid rgba(242,207,98,.5) !important; color: rgba(242,207,98,.85) !important; opacity: 1 !important; }
