@@ -279,7 +279,7 @@
     }, 3000);
   }
   function covOff() {
-    if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-stl'))) return;
+    if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-still'))) return;
     clearTimeout(covT);
     /* a beat after "playing", so the first real frame is on screen before the picture fades */
     covT = setTimeout(function () {
@@ -465,7 +465,7 @@
     clearTimeout(covT);
     started = false;
     ended = true;
-    if (box) box.classList.add('pk-vo-stl');
+    if (box) box.classList.add('pk-vo-still');
     if (covEl) {
       covEl.style.backgroundImage = t.th ? 'url("' + String(t.th).replace(/"/g, '%22') + '")' : '';
       covEl.style.backgroundPosition = t.po || '';
@@ -586,7 +586,7 @@
       stillPlay(t);
       return;
     }
-    if (box) box.classList.remove('pk-vo-stl');
+    if (box) box.classList.remove('pk-vo-still');
     if (!S) {
       if (Q.length > 1) step(1);
       return;
@@ -2680,8 +2680,8 @@
       /* Dec 15 00:08: the cover over the frame (see covShow). Fades out .45s; appears fast (.18s) so a switch reads as one cut */
       '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .45s ease}',
       '.pk-vo-cov.on{opacity:1;transition:opacity .18s ease}',
-      '.pk-vo-stl .pk-vo-cov.on{transition:none}.pk-vo-stl .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
-      '.pk-vo-stl iframe,.pk-vo-stl video{visibility:hidden}',
+      '.pk-vo-still .pk-vo-cov.on{transition:none}.pk-vo-still .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
+      '.pk-vo-still iframe,.pk-vo-still video{visibility:hidden}',
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
       '.pk-vo-covp{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.28);color:#fff;font-style:normal;opacity:0;transition:opacity .2s}',
       '.pk-vo-cov.pz .pk-vo-covp{opacity:1}',
@@ -2741,6 +2741,7 @@
       P + ' .pk-vo-upw:has(.pk-vo-lug) .pk-vo-eh{display:none}',   /* the schedule grid needs no "Season · N episodes" header */
       P + ' .pk-vo-all{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:calc(100% - 32px);margin:4px 16px 14px;padding:12px 44px 12px 16px;border-radius:16px;border:1px solid #5A5254;background:rgba(242,207,98,.06);color:#F4EFE6;text-align:left;cursor:pointer;position:relative}',
       P + ' .pk-vo-hd:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
+      P + ' .pk-vo-ln.pk-vo-hasall .pk-vo-all{display:none}',   /* Dec 15 (combo test): the final shelf has its own Play all; never two rows with different counts */
       P + ' .pk-vo-all b{font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F4EFE6}',
       P + ' .pk-vo-all span{font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2CF62;letter-spacing:.02em}',
       P + ' .pk-vo-all:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2.5px solid #F2CF62;border-right:2.5px solid #F2CF62;transform:rotate(45deg)}',
@@ -2873,11 +2874,25 @@
         if (dh._dr) return;
         phDock(true);
       };
+      /* Dec 15 19:38 (Zale: no jumping): pulling the video down moves the whole player with the finger, like a sheet (before, only the
+         video moved over the list, the title bar vanished and the player then snapped into the dock). Let go past 90px and it glides
+         the rest of the way down and lands in the dock; short of that it glides back. */
       phDrag(dh, function (dy) {
-        return dy > 0 ? dy * 0.5 : 0;
-      }, function (dy) {
-        if (dy > 50) phDock(true);
-      }, box);
+        return dy > 0 ? dy : 0;
+      }, function (dy, t) {
+        var sh0 = dy > 90;
+        t.style.transition = 'transform .22s cubic-bezier(.2,.7,.3,1), opacity .22s';
+        t.style.transform = sh0 ? 'translateY(' + Math.round(window.innerHeight * 0.6) + 'px)' : '';
+        if (sh0) t.style.opacity = '0';
+        setTimeout(function () {
+          t.style.transition = 'none';
+          if (sh0) phDock(true);
+          t.style.transform = '';
+          t.style.opacity = '';
+          requestAnimationFrame(function () { t.style.transition = ''; });
+        }, 230);
+        return true;
+      }, o);
       box.appendChild(dh);
       PH.cap = phEl('div', 'pk-vo-pc');
       PH.cap.setAttribute('aria-live', 'polite');
@@ -3042,8 +3057,11 @@
     var up = function () {
       if (!dn) return;
       dn = false;
-      (tgt || h).style.transform = '';
-      if (h._dr) end(dy);
+      var t0 = tgt || h;
+      /* an end() that returns true finishes the motion itself (no snap back first) */
+      if (!(h._dr && end(dy, t0) === true)) t0.style.transform = '';
+      else return setTimeout(function () { h._dr = false; }, 0);
+      if (false) end(dy);
       setTimeout(function () {
         h._dr = false;
       }, 0);
@@ -3094,8 +3112,21 @@
       if (!on) return;
       on = false;
       sheet.classList.remove('drag');
+      if (dy > 80) {
+        /* glide on down from the finger, then close (no snap back up first) */
+        sheet.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
+        sheet.style.transform = 'translateY(100%)';
+        setTimeout(function () {
+          sheet.style.transition = 'none';
+          close();
+          sheet.style.transform = '';
+          requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.style.transition = ''; }); });
+        }, 210);
+        return;
+      }
+      sheet.style.transition = 'transform .18s ease-out';
       sheet.style.transform = '';
-      if (dy > 80) close();
+      setTimeout(function () { sheet.style.transition = ''; }, 200);
     };
     tgt.addEventListener('touchend', end);
     tgt.addEventListener('touchcancel', end);
@@ -3583,6 +3614,7 @@
     if (!name) return;
     wep().then(function (D) {
       if (!D || !PH.ln || PH.ln !== ln) return;
+      if (ln.classList.contains('pk-vo-hasall')) return;
       var L = artList(D, name);
       if (L.length < 2) return;
       var ys = [];
@@ -3617,8 +3649,18 @@
       };
       phDrag(hd, function (dy) {
         return dy > 0 ? dy : 0;
-      }, function (dy) {
-        if (dy > 60) phLiner(false);
+      }, function (dy, t) {
+        /* glide on from where the finger let go (no snap back up before closing) */
+        var sh0 = dy > 60;
+        t.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
+        t.style.transform = sh0 ? 'translateY(100%)' : '';
+        setTimeout(function () {
+          t.style.transition = 'none';
+          if (sh0) phLiner(false);
+          t.style.transform = '';
+          requestAnimationFrame(function () { requestAnimationFrame(function () { t.style.transition = ''; }); });
+        }, 210);
+        return true;
       }, ln);
       ln.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       ln.appendChild(hd);
@@ -3671,6 +3713,7 @@
   }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
+    try { var lnh = host.closest && host.closest('.pk-vo-ln'); if (lnh) lnh.classList.toggle('pk-vo-hasall', String(html).indexOf('ap2f-all') >= 0); } catch (e) {}
     root.innerHTML =
       '<style>' +
       LNC +
