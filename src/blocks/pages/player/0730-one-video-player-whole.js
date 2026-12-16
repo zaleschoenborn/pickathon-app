@@ -2566,7 +2566,7 @@
   var PHV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   (function () {
     var s0 = document.createElement('style');
-    s0.textContent = '.pk-vo:not(.pk-vo-dsk) .pk-vo-shf .pk-vo-nxd{display:none!important}';
+    s0.textContent = '.pk-vo:not(.pk-vo-dsk) .pk-vo-shf .pk-vo-nxd{display:none!important}.pk-vo:not(.pk-vo-dsk) .pk-vo-cb>img.lg{display:none!important}';
     (document.head || document.documentElement).appendChild(s0);
   })();
   function dskCss() {
@@ -2625,13 +2625,14 @@
       P + ' .pk-vo-ln::-webkit-scrollbar{display:none}',
       P + ' .pk-vo-ln:not(.open){display:none!important}',
       P + ' .pk-vo-ln .pk-vo-sb,' + P + ' .pk-vo-ln .pk-vo-lnx{background:none!important;padding:16px 0 0!important}',
-      /* the 2027 Lineup's bar (sentence + Lineup/Schedule switch) stays a full-width line under the video on the left;
-         the right side is then the now-playing row and the notes */
-      P + ':has(.pk-vo-cb.l2) .pk-vo-cb.l2:not(#pkz#pkz){order:2;position:relative!important;top:auto!important;right:auto!important;width:100%!important;height:auto!important;padding:0!important;border-bottom:0!important;z-index:auto!important}',
-      P + ':has(.pk-vo-cb.l2) .pk-vo-shf{top:var(--pkG)!important}',
-      P + ':has(.pk-vo-cb.l2) .pk-vo-ln{top:calc(var(--pkG) + ' + SHH + ')!important}',
-      P + ':has(.pk-vo-cb.l2) .pk-vo-upw{order:3}',
-      P + ':has(.pk-vo-cb.l2) .pk-vo-fr{width:min(100%,calc((100vh - var(--pkG) * 2 - 380px) * 16 / 9))!important}',
+      /* the 2027 Lineup on desktop: its series bar is the 2027 lockup with the Lineup's own picker under it (the sentence and the
+         Lineup / Schedule switch), the same place the Season control sits for a series; then now playing and the notes */
+      P + ':has(.pk-vo-cb.l2) .pk-vo-cb.l2:not(#pkz#pkz#pkz){height:214px!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:0 0 12px!important}',
+      P + ' .pk-vo-cb.l2>img.lg{display:block!important;width:auto!important;height:72px!important;max-width:100%;object-fit:contain;object-position:left center;margin:0 0 8px;flex:none}',
+      P + ' .pk-vo-cb.l2 .q:not(#pkz#pkz#pkz){margin-top:0!important;white-space:normal!important;overflow:visible!important;height:auto!important;line-height:1.6!important}',
+      P + ':has(.pk-vo-cb.l2) .pk-vo-eh{display:none!important}',
+      P + ':has(.pk-vo-cb.l2) .pk-vo-shf{top:calc(var(--pkG) + 214px)!important}',
+      P + ':has(.pk-vo-cb.l2) .pk-vo-ln{top:calc(var(--pkG) + 214px + ' + SHH + ')!important}',
       /* an artist's own list has no series bar: the stack moves up */
       P + '.pk-vo-art .pk-vo-cb{display:none!important}',
       P + '.pk-vo-art .pk-vo-shf{top:var(--pkG)!important}',
@@ -3405,6 +3406,8 @@
       /* Dec 13 20:46 (Zale): under the video sits only the lineup's picker bar (the same sentence as the page), with your place in the
          lineup; the name lives on the video (fading title) and on the now-playing shelf */
       cb.classList.add('lu');
+      /* Dec 16 (Zale 07:31): on desktop the 2027 lockup heads the right side, like a series' logo and name; hidden on the phone */
+      var lg = phEl('img', 'lg'); lg.src = 'tools/lineup_2027_r1/img/87f9c75c69d1.png'; lg.alt = shm.show || 'Pickathon 2027'; cb.appendChild(lg);
       var sq = window.__lu27Sentence ? window.__lu27Sentence() : { lu: 'Music', st: 'every style' };
       var p0 = phEl('span', 'q');
       var a1 = phEl('i', '', sq.lu); a1.setAttribute('data-pk', 'lu'); p0.appendChild(a1);
