@@ -380,3 +380,10 @@
 #arc .sx-lab2 > .sx-ocr{position:absolute;left:10px;right:10px;top:10px;z-index:2;font-size:11px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 #arc .sx-lab2::after{content:'';position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(14,12,11,.55),rgba(14,12,11,0));z-index:1;pointer-events:none}
 #arc .sx-oser{text-overflow:ellipsis}
+
+/* Dec 15 23:54 (Zale: no play buttons on Stages, Summers, Sessions, A Concert A Day, Comedy, Readings, People): every playable tile carries
+   the centered ring, the same one the episode tiles use; a tall stage tile keeps it above its words */
+#arc .sx-yr-p{position:relative}
+#arc .sx-stg .sx-ring{top:38%}
+#arc .sx-show .sx-ring,#arc .sx-ac .sx-ring,#arc .sx-yr-p .sx-ring{z-index:2}
+#arc .sx-mini .sx-ring{z-index:2;top:42%}

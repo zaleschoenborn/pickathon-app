@@ -201,7 +201,7 @@ function tileWrap(cls, i, inner, under) {
 }
 function showTile(i, sub, under) {
   var s = SH[i];
-  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t">' + serIcon(s.t) + '<span class="sx-d sx-show-n">' + esc(s.t) + '</span>' + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv && TILEPV ? '<span class="sx-pg"><i></i></span>' : '') + '</span>', under ? sub : '');
+  return tileWrap('sx-show', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-show-t">' + serIcon(s.t) + '<span class="sx-d sx-show-n">' + esc(s.t) + '</span>' + (under ? '' : '<span class="sx-show-s">' + esc(sub) + '</span>') + '</span>' + (s.pv && TILEPV ? '<span class="sx-pg"><i></i></span>' : '') + RING + '</span>', under ? sub : '');   /* Dec 15 23:54 (Zale): a play ring on every playable tile */
 }
 function rowHead(t, sub, right) { return '<div class="sx-rh"><div><h2 class="sx-d sx-h2">' + esc(t) + '</h2>' + (sub ? '<p class="sx-sub">' + esc(sub) + '</p>' : '') + '</div>' + (right || '') + '</div>'; }
 function rail(items) { return '<div class="sx-rail">' + items.join('') + '</div>'; }
@@ -246,15 +246,15 @@ function chanRow(id) { var c = chanOf(id), ix = chanPick(id, 14); if (!ix.length
   return '<section class="sx-sec">' + rowHead(c.t, c.sub ? c.sub.split(/[:.]/)[0] : '', '<button type="button" class="sx-btn sx-all" data-ch="' + id + '">See all</button>') + rail(ix.map(epTile)) + '</section>'; }
 function firstLine(t) { var m = String(t || '').match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : String(t || ''); }
 function stageTile(i) { var s = SH[i];
-  return tileWrap('sx-stg', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-stg-t">' + serIcon(s.t) + '<span class="sx-d sx-stg-n">' + esc(s.t) + '</span><span class="sx-stg-k">' + esc(seasonsTxt(s)) + '</span>' + (s.ln ? '<span class="sx-stg-l">' + esc(firstLine(s.ln)) + '</span>' : '') + '</span></span>'); }
+  return tileWrap('sx-stg', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-stg-t">' + serIcon(s.t) + '<span class="sx-d sx-stg-n">' + esc(s.t) + '</span><span class="sx-stg-k">' + esc(seasonsTxt(s)) + '</span>' + (s.ln ? '<span class="sx-stg-l">' + esc(firstLine(s.ln)) + '</span>' : '') + '</span>' + RING + '</span>'); }
 function summers() { var Y = D.yrs || []; if (!Y.length) return '';
   return '<section class="sx-sec">' + rowHead('Summers', 'Every Pickathon since 1999, one summer at a time') + rail(Y.map(function (r) {
-    return '<a class="sx-yr" href="' + (r[3] || '#/' + r[0]) + '" aria-label="Pickathon ' + r[0] + (r[2] ? ', ' + esc(r[2]) : '') + '"><span class="sx-yr-p"><img loading="lazy" alt="" src="' + esc(r[1]) + '"></span><span class="sx-yr-t"><b class="sx-d">Summer ' + r[0] + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</span></a>'; })) + '</section>'; }
+    return '<a class="sx-yr" href="' + (r[3] || '#/' + r[0]) + '" aria-label="Pickathon ' + r[0] + (r[2] ? ', ' + esc(r[2]) : '') + '"><span class="sx-yr-p"><img loading="lazy" alt="" src="' + esc(r[1]) + '">' + RING + '</span><span class="sx-yr-t"><b class="sx-d">Summer ' + r[0] + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</span></a>'; })) + '</section>'; }
 var ACADLEAD = ['Tyler Childers', 'Charles Bradley & His Extraordinaires', 'Nathaniel Rateliff & The Night Sweats', 'Jeff Tweedy', 'Dinosaur Jr.', 'Andrew Bird', 'Viagra Boys', 'Phil Lesh & The Terrapin Family Band', 'Shakey Graves', 'Drive-By Truckers', 'Thee Oh Sees', 'Phosphorescent', 'The War and Treaty', 'Tank and the Bangas', 'Warpaint'];
 function acadList() { return (D.acad || []).slice().sort(function (a, b) { var x = ACADLEAD.indexOf(a[1]), y = ACADLEAD.indexOf(b[1]); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || b[2] - a[2]; }); }   /* Zale Dec 9: the big names lead, then newest first */
 function acadRow() { var A = acadList(); if (!A.length) return '';
   return '<section class="sx-sec">' + rowHead('A Concert A Day', A.length + ' full sets from the archive') + rail(A.map(function (r, p) {
-    return '<button type="button" class="sx-ac" data-acad="' + p + '" aria-label="Play the full set: ' + esc(r[1]) + ', ' + r[2] + '"><span class="sx-ph sx-media">' + pic(r[3], r[4]) + '<span class="sx-shade"></span><span class="sx-ac-t"><span class="sx-ok">Full set · ' + r[2] + '</span><span class="sx-d sx-ac-n">' + esc(r[1]) + '</span></span></span></button>'; })) + '</section>'; }
+    return '<button type="button" class="sx-ac" data-acad="' + p + '" aria-label="Play the full set: ' + esc(r[1]) + ', ' + r[2] + '"><span class="sx-ph sx-media">' + pic(r[3], r[4]) + '<span class="sx-shade"></span><span class="sx-ac-t"><span class="sx-ok">Full set · ' + r[2] + '</span><span class="sx-d sx-ac-n">' + esc(r[1]) + '</span></span>' + RING + '</span></button>'; })) + '</section>'; }
 function curation() { var i = shIx('Curation Series'); if (i < 0) return ''; var s = SH[i];
   return '<section class="sx-sec sx-feat"><button type="button" class="sx-feat-b" data-show="' + i + '" aria-label="Curation Series"><span class="sx-ph sx-media">' + pic('y:Qqlzz9WsuVo/maxres2', '50% 40%') + '<span class="sx-shade"></span>' + RING + '</span><span class="sx-feat-t"><span class="sx-ok">The long-form film</span><span class="sx-d sx-feat-n">Curation Series</span><span class="sx-feat-l">' + esc(firstLine(s.ln || s.sub) || 'Portland chefs and the musicians they cook for, at a table on the farm.') + '</span></span></button></section>'; }
 /* Dec 14 12:40 (Zale, journey spec "One lineup selector everywhere"): Watch has the same yellow lineup chip as the Lineup page and the place
@@ -308,7 +308,7 @@ function hHome() {
     + chanRow('leg')
     + curation()
     + chanRow('deep')
-    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span></span>'); })
+    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span>' + RING + '</span>'); })
     + '<div class="sx-styrow"></div><div class="sx-end"></div>';
 }
 function channelList(id) {
