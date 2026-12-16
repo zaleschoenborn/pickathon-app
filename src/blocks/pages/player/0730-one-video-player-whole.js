@@ -15,6 +15,7 @@
     covEl = null,
     covT = 0,
     fr = null,
+    scrEl = null,
     capEl = null,
     navEl = null,
     kickEl = null,
@@ -190,7 +191,7 @@
         s:
           'https://player.vimeo.com/video/' +
           vm[1] +
-          '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0&unmute_button=0' +
+          '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false&vimeo_logo=0&unmute_button=0&controls=0' +   /* Dec 15 (video rules, Zale OK 20:00): our bar drives our own Vimeo videos (Pro plan) */
           (h ? '&h=' + h : '') +
           (st ? '#t=' + st + 's' : ''),
       };
@@ -270,6 +271,7 @@
   function covShow(th) {
     if (!covEl) return;
     clearTimeout(covT);
+    covEl._lift = 0;
     if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
     covEl.classList.remove('pz', 'off');
     covEl.classList.add('on');
@@ -280,15 +282,19 @@
   }
   function covOff() {
     if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-still'))) return;
+    if (covEl._lift) return;   /* a lift is already on its way: the host's repeated "playing" reports must not keep pushing it back */
+    covEl._lift = 1;
     clearTimeout(covT);
-    /* a beat after "playing", so the first real frame is on screen before the picture fades */
+    /* a beat after "playing", so the first real frame is on screen before the picture fades (video rules Dec 15: ~400 ms, then a .3 s fade) */
     covT = setTimeout(function () {
+      covEl._lift = 0;
       covEl.classList.remove('on', 'pz');
-    }, 220);
+    }, 400);
   }
   function covPause() {
     if (!covEl || !fr) return;
     clearTimeout(covT);
+    covEl._lift = 0;
     covEl.classList.add('on', 'pz');
   }
   function covResume() {
@@ -298,6 +304,10 @@
       fr.contentWindow.postMessage(JSON.stringify({ method: 'play' }), '*');
     } catch (x) {}
     covEl.classList.remove('pz');
+    clearTimeout(covT);
+    covEl._lift = 0;
+    PH.paused = false;
+    phPPsync();
     started = false;
     covT = setTimeout(function () {
       if (!started) covEl.classList.add('pz');
@@ -410,7 +420,24 @@
       d.event === 'pause' ||
       (d.event === 'ended' && Q.length < 2)
     ) {
-      if (Date.now() > guard) covPause();
+      /* Dec 15 (video rules): YouTube's own controls and links stay visible while it is paused or ended (its embed terms); only our own
+         Vimeo videos get the cover and our play ring back */
+      if (Date.now() > guard && !(fr && fr._k === 'y')) covPause();
+      PH.paused = true;
+      phPPsync();
+    }
+    if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; phPPsync(); }
+    /* our scrubber follows Vimeo's clock */
+    if ((d.event === 'timeupdate' || d.event === 'playProgress') && d.data && scrEl) {
+      var dd = +d.data.duration || 0, ss = +d.data.seconds || 0;
+      if (dd > 0) { scrEl._d = dd; if (!scrEl._drag) scrEl.style.setProperty('--p', String(Math.min(1, ss / dd))); }
+    }
+    if (d.event === 'ready' && String(e.origin).indexOf('vimeo') >= 0) {
+      try {
+        ['finish', 'play', 'pause', 'timeupdate'].forEach(function (v) {
+          fr.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: v }), '*');
+        });
+      } catch (x) {}
     }
     if (Q.length < 2) return;
     if (d.event === 'onStateChange' && d.info === 0) step(1, 1);
@@ -421,12 +448,6 @@
       }
       step(1, 1);
     } else if (d.event === 'finish') step(1, 1);
-    else if (d.event === 'ready' && String(e.origin).indexOf('vimeo') >= 0) {
-      try {
-        fr.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'finish' }), '*');
-        fr.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'play' }), '*');
-      } catch (x) {}
-    }
   }
   var HLS = {}, nvEl = null;
   try {
@@ -463,6 +484,7 @@
     if (fr) park(fr);
     clearTimeout(stT);
     clearTimeout(covT);
+    if (covEl) covEl._lift = 0;
     started = false;
     ended = true;
     if (box) box.classList.add('pk-vo-still');
@@ -590,6 +612,11 @@
     if (!S) {
       if (Q.length > 1) step(1);
       return;
+    }
+    if (box) {
+      box.classList.toggle('pk-vo-yt', !!S.y && !S.nv);
+      box.classList.toggle('pk-vo-vm', !S.y && !S.sp && !S.nv);
+      if (scrEl) scrEl.style.setProperty('--p', '0');
     }
     if (S.nv) {
       if (covEl) covEl.classList.remove('on', 'pz');
@@ -2245,6 +2272,7 @@
         covResume();
       });
       box.appendChild(covEl);
+      scrMake();
       sndEl = document.createElement('button');
       sndEl.type = 'button';
       sndEl.className = 'pk-vo-snd';
@@ -2510,6 +2538,22 @@
       return false;
     }
   }
+  /* Dec 15 20:00 (Zale OK, design_studio-314): desktop and tablet landscape use the same pieces as the phone, laid out side by side:
+     video large on the left with the now-playing row and Up next under it, the liner notes as a 440px column on the right that
+     scrolls on its own. Nothing drawers up. Tablet portrait keeps the phone layout. */
+  function dskMQ() {
+    try {
+      return window.innerWidth >= 900 && window.innerHeight >= 521 && window.innerWidth > window.innerHeight;
+    } catch (e) {
+      return false;
+    }
+  }
+  function phAny() {
+    return phMQ() || (window.innerHeight >= 521 && window.innerWidth > 899 && window.innerWidth <= 1100 && window.innerHeight > window.innerWidth) || dskMQ();
+  }
+  function dskOn() {
+    return !!o && o.classList.contains('pk-vo-dsk');
+  }
   function phOn() {
     return !!o && o.classList.contains('pk-vo-ph');
   }
@@ -2520,6 +2564,39 @@
     return e;
   }
   var PHV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  (function () {
+    var s0 = document.createElement('style');
+    s0.textContent = '.pk-vo:not(.pk-vo-dsk) .pk-vo-shf .pk-vo-nxd{display:none!important}';
+    (document.head || document.documentElement).appendChild(s0);
+  })();
+  function dskCss() {
+    if (document.getElementById('pk-vo-dsk-css')) return;
+    var s = document.createElement('style'), P = '.pk-vo.pk-vo-ph.pk-vo-dsk';
+    s.id = 'pk-vo-dsk-css';
+    s.textContent = [
+      P + '{--pkLW:440px;--pkG:clamp(20px,2.4vw,40px)}',
+      P + ' .pk-vo-col{box-sizing:border-box!important;padding:var(--pkG) calc(var(--pkLW) + var(--pkG) * 2) 64px var(--pkG)!important;max-width:none!important}',
+      P + ' .pk-vo-fr{position:relative!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;border-radius:10px!important;max-height:calc(100vh - 200px);margin:0 auto}',
+      P + ' .pk-vo-dh,' + P + ' .pk-vo-pc,' + P + ' .pk-vo-hd,' + P + ' .pk-vo-shf>img+span~.pk-vo-shc,' + P + ' .pk-vo-shf>i{display:none!important}',
+      P + ' .pk-vo-shf{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;margin:14px 0 6px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;cursor:default}',
+      P + ' .pk-vo-ln{position:fixed!important;top:var(--pkG)!important;right:var(--pkG)!important;bottom:var(--pkG)!important;left:auto!important;width:var(--pkLW)!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;transition:none!important;border-radius:12px!important;overflow:auto!important;overscroll-behavior:contain;visibility:visible!important;opacity:1!important}',
+      P + ' .pk-vo-ln:not(.open){display:none!important}',
+      P + ' .pk-vo-col{display:flex!important;flex-direction:column}',
+      P + ' .pk-vo-fr{order:1}' + P + ' .pk-vo-shf{order:2}' + P + ' .pk-vo-cb{order:3;position:relative!important;top:auto!important}' + P + ' .pk-vo-upw{order:4}' + P + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-vo-shf):not(.pk-vo-cb):not(.pk-vo-upw){order:5}',
+      P + ' .pk-vo-shf:not([hidden]){display:flex!important}',
+      P + ' .pk-vo-ln .pk-vo-lnh{display:none!important}',
+      P + ' .pk-vo-shf::before,' + P + ' .pk-vo-shf::after,' + P + ' .pk-vo-shf .pk-vo-lnw,' + P + ' .pk-vo-shf .pk-vo-nxp,' + P + '.pk-vo-art .pk-vo-cb{display:none!important}',
+      P + ' .pk-vo-shf .pk-vo-nxd{display:block!important}',
+      P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{writing-mode:horizontal-tb!important;transform:none!important;border-left:0!important;padding:8px 0 0!important;align-self:auto!important}',
+      P + ' .pk-vo-up.pk-vo-eps,' + P + ' .pk-vo-up.pk-vo-eps.pk-vo-ymr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;scroll-snap-type:none!important;gap:14px!important;padding:0!important;cursor:auto!important}',
+      P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{grid-column:1/-1}',
+      P + ' .pk-vo-arr{display:none!important}',
+      P + ' .pk-vo-upw,' + P + ' .pk-vo-up.pk-vo-eps{width:100%!important;max-width:none!important;box-sizing:border-box!important;align-self:stretch!important}',
+      P + ' .pk-vo-up.pk-vo-eps>button{aspect-ratio:16/10!important;height:auto!important;min-height:0!important;flex:none!important}',
+      '@media (min-width:1600px){' + P + ' .pk-vo-up.pk-vo-eps,' + P + ' .pk-vo-up.pk-vo-eps.pk-vo-ymr{grid-template-columns:repeat(4,minmax(0,1fr))!important}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
   function phCss() {
     if (document.getElementById('pk-vo-ph-css')) return;
     var s = document.createElement('style');
@@ -2678,8 +2755,13 @@
       '.pk-vo-ln .pk-vo-sb{padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}',
       '.pk-vo-ln.open~.pk-vo-shf,.pk-vo-ss.open~.pk-vo-shf{display:none}',
       /* Dec 15 00:08: the cover over the frame (see covShow). Fades out .45s; appears fast (.18s) so a switch reads as one cut */
-      '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .45s ease}',
+      '.pk-vo-cov{position:absolute;inset:0;z-index:2;background:#000 center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity .3s ease}',
       '.pk-vo-cov.on{opacity:1;transition:opacity .18s ease}',
+      '.pk-vo-vtap,.pk-vo-scr{display:none}.pk-vo-vm .pk-vo-vtap{display:block;position:absolute;inset:0 0 22px;z-index:1}',
+      '.pk-vo-vm .pk-vo-scr{display:block;position:absolute;left:0;right:0;bottom:0;height:22px;z-index:3;cursor:pointer;touch-action:none;outline:0}',
+      '.pk-vo-scr:before,.pk-vo-scr i{content:"";position:absolute;left:0;bottom:0;height:3px;transition:height .15s}.pk-vo-scr:before{right:0;background:rgba(242,237,227,.22)}',
+      '.pk-vo-scr i{width:calc(var(--p,0) * 100%);background:#F2CF62}.pk-vo-scr:hover:before,.pk-vo-scr:hover i,.pk-vo-scr:focus-visible:before,.pk-vo-scr:focus-visible i{height:6px}',
+      '.pk-vo-dock .pk-vo-scr{pointer-events:none}',
       '.pk-vo-still .pk-vo-cov.on{transition:none}.pk-vo-still .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
       '.pk-vo-still iframe,.pk-vo-still video{visibility:hidden}',
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
@@ -2766,7 +2848,7 @@
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-col{padding:0!important}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-col>*:not(.pk-vo-fr):not(.pk-vo-mini){display:none!important}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr{position:absolute!important;left:8px;top:8px!important;width:107px!important;height:60px;border-radius:6px!important;box-shadow:none!important}',
-      '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr>*:not(iframe){display:none!important}',
+      '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr>*:not(iframe):not(.pk-vo-cov){display:none!important}.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-cov .pk-vo-covp{display:none!important}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr iframe{pointer-events:none}',
       '.pk-vo-mini{display:none}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-mini{display:flex;align-items:center;height:76px;padding-left:124px}',
@@ -2838,7 +2920,10 @@
     phDock(false);
     PH.k = '';
     PH.cb = null;
-    o.classList.toggle('pk-vo-ph', !!shm && phMQ());
+    o.classList.toggle('pk-vo-ph', !!shm && phAny());
+    o.classList.toggle('pk-vo-dsk', !!shm && dskMQ());
+    o.classList.toggle('pk-vo-art', !!shm && !!shm.artist);
+    if (dskOn()) dskCss();
     if (!shm) return;
     if (phOn()) o.scrollTop = 0;
     phCss();
@@ -3016,6 +3101,69 @@
     setTimeout(phVH, 300);
     if (!PH.vhR) { PH.vhR = 1; window.addEventListener('resize', function () { requestAnimationFrame(phVH); }, { passive: true }); }   /* rotation and the phone's toolbar: the shelf stays flush with the video */
   }
+  /* keeps the now-playing bar's pause / play button true to what the video is doing (Vimeo has no controls of its own now) */
+  function phPPsync() {
+    if (!o) return;
+    [].forEach.call(o.querySelectorAll('.pk-vo-shf [data-ctl="pp"]'), function (b) {
+      var pz = !!PH.paused;
+      if (b._pz === pz) return;
+      b._pz = pz;
+      b.setAttribute('aria-label', pz ? 'Play' : 'Pause');
+      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>';
+    });
+  }
+  /* Dec 15 (video rules, Zale OK 20:00): our own Vimeo videos play with Vimeo's controls off, so the video carries our scrubber along its
+     bottom edge and a tap on the picture pauses. YouTube keeps its own controls and gets neither. */
+  function scrMake() {
+    if (scrEl || !box) return;
+    scrEl = document.createElement('div');
+    scrEl.className = 'pk-vo-scr';
+    scrEl.setAttribute('role', 'slider');
+    scrEl.setAttribute('aria-label', 'Seek');
+    scrEl.tabIndex = 0;
+    scrEl.innerHTML = '<i></i>';
+    var seek = function (x) {
+      var r = scrEl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (x - r.left) / (r.width || 1)));
+      scrEl.style.setProperty('--p', String(f));
+      return f;
+    };
+    var go = function (f) {
+      if (!fr || fr._k !== 'v' || !scrEl._d) return;
+      try { fr.contentWindow.postMessage(JSON.stringify({ method: 'setCurrentTime', value: f * scrEl._d }), '*'); } catch (x) {}
+    };
+    scrEl.addEventListener('pointerdown', function (e) {
+      e.stopPropagation();
+      scrEl._drag = true;
+      try { scrEl.setPointerCapture(e.pointerId); } catch (x) {}
+      seek(e.clientX);
+    });
+    scrEl.addEventListener('pointermove', function (e) { if (scrEl._drag) seek(e.clientX); });
+    var up = function (e) {
+      if (!scrEl._drag) return;
+      scrEl._drag = false;
+      go(seek(e.clientX));
+    };
+    scrEl.addEventListener('pointerup', up);
+    scrEl.addEventListener('pointercancel', function () { scrEl._drag = false; });
+    scrEl.addEventListener('keydown', function (e) {
+      if (!scrEl._d || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      var f = (+scrEl.style.getPropertyValue('--p') || 0) + (e.key === 'ArrowRight' ? 10 : -10) / scrEl._d;
+      f = Math.max(0, Math.min(1, f));
+      scrEl.style.setProperty('--p', String(f));
+      go(f);
+    });
+    scrEl.addEventListener('click', function (e) { e.stopPropagation(); });
+    box.appendChild(scrEl);
+    var tap = document.createElement('div');
+    tap.className = 'pk-vo-vtap';
+    tap.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!fr || fr._k !== 'v' || PH.paused) return;
+      phPP(o.querySelector('.pk-vo-shf [data-ctl="pp"]'));
+    });
+    box.appendChild(tap);
+  }
   /* Dec 13 (Zale): pause / play from the now-playing shelf */
   function phPP(btn) {
     if (!fr) return;
@@ -3027,6 +3175,7 @@
       if (fr._k === 'y') w.postMessage(JSON.stringify({ event: 'command', func: PH.paused ? 'pauseVideo' : 'playVideo', args: [] }), '*');
       else w.postMessage(JSON.stringify({ method: PH.paused ? 'pause' : 'play' }), '*');
     } catch (x) {}
+    if (!PH.paused && covEl && covEl.classList.contains('pz')) covEl.classList.remove('on', 'pz');
     if (btn) {
       btn.setAttribute('aria-label', PH.paused ? 'Play' : 'Pause');
       btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>';
@@ -3311,9 +3460,10 @@
     }
     if (k !== PH.k) {
       PH.k = k;
-      phLiner(false);
+      phLiner(false, 1);
       PH.ln.textContent = '';
       PH.lnH = null;
+      if (k && dskOn()) setTimeout(function () { if (PH.k === k && dskOn()) phLiner(true); }, 0);
       if (art && PH.tm[k] && phOn()) epList();   /* set times known from an earlier visit to these liner notes */
     }
     PH.shf.hidden = !k;
@@ -3334,11 +3484,14 @@
            pull it up (or tap the name) for the liner notes */
         var kk = phEl('span', 'k');
         kk.appendChild(phEl('em', '', 'Now'));
-        kk.appendChild(document.createTextNode('Liner notes'));
+        kk.appendChild(phEl('span', 'pk-vo-lnw', 'Liner notes'));
         st.appendChild(kk);
         st.appendChild(phEl('b', '', M.a || ''));
         var nx = Q.length > 1 ? Q[(i + 1) % Q.length] || {} : null;
-        if (nx && nx.a) st.appendChild(phEl('small', '', 'Next \u00b7 ' + nx.a));
+        if (nx && nx.a) st.appendChild(phEl('small', 'pk-vo-nxp', 'Next \u00b7 ' + nx.a));
+        /* desktop now-playing line (design_studio-314): place · year · Next: the next video's name */
+        var dl = [q.vn, q.y].filter(Boolean).join(' \u00b7 '), nn = nx ? (nx.a && nx.a !== M.a ? nx.a : nx.s || nx.a || '') : '';
+        if (dl || nn) st.appendChild(phEl('small', 'pk-vo-nxd', dl + (dl && nn ? ' \u00b7 ' : '') + (nn ? 'Next: ' + nn : '')));
         PH.shf.appendChild(st);
         var ctl = phEl('span', 'ctl');
         [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', 'Pause', '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].forEach(function (c) {
@@ -3565,9 +3718,10 @@
       return v[0];
     });
   }
-  function phLiner(op) {
+  function phLiner(op, force) {
     var ln = PH.ln;
     if (!ln) return;
+    if (!op && !force && dskOn() && PH.k) return;   /* desktop: the notes column never closes */
     if (!op) {
       if (ln.classList.contains('open')) {
         ln.classList.remove('open');
@@ -3580,6 +3734,7 @@
     phVH();
     phLnBuild();
     ln.classList.add('open');
+    if (dskOn()) return;
     setTimeout(function () {
       try {
         ln.querySelector('.pk-vo-hd').focus({ preventScroll: true });
@@ -3707,7 +3862,7 @@
     if (!window.__lu27Jump) return false;
     var ok = window.__lu27Jump(r.getAttribute('data-sday') || '', r.getAttribute('data-sstart') || '', r.getAttribute('data-sstage') || '');
     if (!ok) return false;
-    if (phOn()) phDock(true);
+    if (phOn() && !dskOn()) phDock(true);
     else close();
     return true;
   }
@@ -3792,9 +3947,22 @@
       o.classList.add('pk-vo-dock');
       o.setAttribute('aria-modal', 'false');
       unlock();
+      /* Dec 15 (video rules, Zale OK 20:00): YouTube may not play smaller than 200 x 200, so the small player pauses it and shows our
+         still; opening the player again plays on. Our own Vimeo videos keep playing small. */
+      PH.dkYT = false;
+      if (fr && fr._k === 'y' && fr.contentWindow) {
+        try { fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch (x) {}
+        PH.dkYT = !PH.paused;
+        PH.paused = true;
+        if (covEl) { clearTimeout(covT); covEl._lift = 0; covEl.classList.add('on'); covEl.classList.remove('pz'); }
+        phPPsync();
+        if (mi) { var sp0 = mi.querySelector('span'); if (sp0) sp0.textContent = 'Paused \u00b7 tap to play'; }
+      }
     } else {
       o.classList.remove('pk-vo-dock');
       o.setAttribute('aria-modal', 'true');
+      if (PH.dkYT) { PH.dkYT = false; covResume(); }
+      else if (fr && fr._k === 'y' && covEl && covEl.classList.contains('on') && !covEl.classList.contains('pz')) covEl.classList.add('pz');
       if (!sv && !o.classList.contains('pk-vo-idle')) lock();
       setTimeout(phVH, 50);
     }
@@ -3814,7 +3982,13 @@
   );
   window.addEventListener('resize', function () {
     if (!o || o.classList.contains('pk-vo-idle') || !shm) return;
-    var want = phMQ();
+    var want = phAny(), dw = want && dskMQ();
+    if (dw !== dskOn()) {
+      o.classList.toggle('pk-vo-dsk', dw);
+      if (dw) dskCss();
+      if (dw) { phDock(false); phSheet(false); if (PH.k) phLiner(true); }
+      else phLiner(false, 1);
+    }
     /* Dec 14 01:52 (Zale): a minimized video stays minimized when the phone turns sideways (no jump to full screen) */
     if (!want && o.classList.contains('pk-vo-dock') && window.innerHeight <= 520) return;
     if (want !== phOn()) {
