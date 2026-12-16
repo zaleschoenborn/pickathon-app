@@ -2483,12 +2483,12 @@
       cv.appendChild(im);
     }
     var t = phEl('div', 'pk-vo-cvt');
-    /* Dec 12 22:08 (Zale): the series is the subject of the opening: its name, big, on the series' own photo; no band, no song.
-       The bar under it reads the season until something plays. */
-    if (c.kick) t.appendChild(phEl('span', 'k', c.kick));
-    t.appendChild(phEl('b', '', c.show || ''));
-    /* Dec 12 22:45 (Zale): the photo is a moment from one episode, so it names that band and song */
+    /* Dec 16 (Zale): the opening is the playing size, with the one episode's intro on its thumbnail: Episode N, the band, the song.
+       The series name is already in the bar under it, so it is not drawn here. The intro fades when play starts. */
     if (c.heroA) {
+      var en = 0;
+      for (var k = 0; k < Q.length; k++) if (Q[k] && String(Q[k].a || '').toLowerCase() === String(c.heroA).toLowerCase()) { en = k + 1; break; }
+      if (en) t.appendChild(phEl('span', 'k', 'Episode ' + en));
       var w = phEl('span', 'w');
       w.appendChild(phEl('i', '', c.heroA));
       var sm = [c.heroS, c.heroY ? 'Pickathon ' + c.heroY : ''].filter(Boolean).join(' \u00b7 ');
@@ -2511,7 +2511,12 @@
   function phUncue() {
     o.classList.remove('pk-vo-cue');
     var cv = box && box.querySelector('.pk-vo-cv');
-    if (cv) cv.remove();
+    if (cv) {
+      cv.style.transition = 'opacity .3s';
+      cv.style.opacity = '0';
+      cv.style.pointerEvents = 'none';
+      setTimeout(function () { if (cv.parentNode) cv.remove(); }, 320);
+    }
     try {
       o.scrollTop = 0;
       window.scrollTo(0, 0);
@@ -2609,21 +2614,20 @@
       P + ' .pk-vo-col{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 calc(112px + env(safe-area-inset-bottom,0px))}',
       P + ' .pk-vo-x,' + P + ' .pk-vo-low,' + P + ' .pk-vo-strip,' + P + ' .pk-vo-upl,' + P + ' .pk-vo-arr,' + P + ' .pk-vo-cst,' + P + ' .pk-vo-capov{display:none!important}',
       /* a cued series: a taller opening like a year page (the episodes peek below), no sticky, the cover photo with the play ring */
-      P + '.pk-vo-cue .pk-vo-fr{position:relative!important;height:58vh!important;aspect-ratio:auto!important}',
       P + '.pk-vo-cue .pk-vo-dh,' + P + '.pk-vo-cue .pk-vo-pc,' + P + '.pk-vo-cue .pk-vo-shf{display:none!important}',
-      P + '.pk-vo-cue .pk-vo-cb{top:env(safe-area-inset-top,0px)}',
       P + ' .pk-vo-cv{position:absolute;inset:0;z-index:4;background:#0e0c0c}',
       P + ' .pk-vo-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
       P + ' .pk-vo-cv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,7,.92) 0,rgba(8,10,7,.25) 45%,rgba(8,10,7,.15) 70%,rgba(8,10,7,.5) 100%)}',
-      P + ' .pk-vo-cvt{position:absolute;left:20px;right:20px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:6px}',
+      P + ' .pk-vo-cvt{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:6px}',
       P + ' .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
       P + ' .pk-vo-cvt b{font:400 40px/1 ' + D + ';letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.45)}',
       P + ' .pk-vo-cvt b:not(#pkz#pkz){display:block;font:400 44px/.98 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6;text-shadow:0 2px 14px rgba(0,0,0,.5)}',
-      P + ' .pk-vo-cvt .w{display:flex;flex-direction:column;gap:2px;margin-top:8px}',
+      P + ' .pk-vo-cvt .w{display:flex;flex-direction:column;gap:2px;margin-top:2px}',
+      P + ' .pk-vo-cvt .w i:not(#pkz#pkz){font-size:22px!important}',
       P + ' .pk-vo-cvt .w i:not(#pkz#pkz){font:400 22px/1.05 ' + D + '!important;font-style:normal!important;letter-spacing:.03em;text-transform:uppercase;color:#F4EFE6}',
       P + ' .pk-vo-cvt .w em{font:500 16px/1.3 system-ui,sans-serif;font-style:normal;color:#D8D2C6}',
-      P + ' .pk-vo-cvr{position:absolute;left:50%;top:44%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:3px solid #fff;background:rgba(8,10,7,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
-      P + ' .pk-vo-cvr svg{width:40px;height:40px;margin-left:5px}',
+      P + ' .pk-vo-cvr{position:absolute;left:50%;top:40%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff;background:rgba(8,10,7,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
+      P + ' .pk-vo-cvr svg{width:30px;height:30px;margin-left:4px}',
       P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000!important;background:#000 center/cover no-repeat}',
       /* the site's back arrow: white on a dark disc, 52px tap */
       P + ' .pk-vo-bk{position:absolute;left:6px;top:6px;z-index:5;width:52px;height:52px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}',
