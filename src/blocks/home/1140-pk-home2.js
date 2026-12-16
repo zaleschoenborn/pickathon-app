@@ -3296,46 +3296,46 @@ window.pkClimbRank = function (C, dd) {
       'Architecture',
       '@i/farm27/pho-0044521.webp|50% 55%',
       'Art',
-      'Every neighborhood is built by hand, from woven branches to old fishing nets, many new.',
+      'Every neighborhood built by hand, from branches to old nets.',
     ],
     [
       'Food',
       '@i/xp4-food-curation.jpg|50% 45%' /* PHO-0039569, Zale 5; he liked it over the seated Curation shot (Dec 10 17:12) */,
       'Food',
-      'Northwest kitchens at the Market. On Curation nights, a chef and artist cook by the creek.',
+      'Northwest kitchens and chef-and-artist dinners by the creek.',
     ],
     [
       'Music',
       '@i/xp-music-woods-3.jpg|50% 55%',
       'Music',
-      'Afternoon into night: stages in the forest, in old barns, on a meadow facing Mt. Hood.',
+      'Stages in the forest, old barns, a meadow facing Mt. Hood.',
     ],
     [
       'Family',
       "Kids' Music All Weekend",
       'Family',
-      'Kids get their own festival at Coyote: a stage, forts in the woods and a puppet parade.',
+      'Kids get their own festival: a stage, forts, puppet parade.',
     ],
     [
       'Wellness',
       'Vinyasa Before the Music',
       'Wellness',
-      'Morning yoga in a barn, a sound bath at the Refuge, a cedar shower before the music.',
+      'Barn yoga, a sound bath, a cedar shower before the music.',
     ],
     [
       'DJs',
       'Dance Under the Lights',
       'DJs',
-      'After the last band, dancing moves under the Windmill’s lights and onto the forest floor.',
+      'After the last band, dancing under the Windmill’s lights.',
     ],
     [
       'Camping',
       'Earn Your View',
       'Camping',
-      'Pitch your tent under giant ferns or high on the hillside, a short walk from the music.',
+      'Tents under giant ferns or up the hill, near the music.',
     ],
   ];
-  /* Dec 15: card lines and lead from Copy Review (copy_review-137, 84-90 characters so they fit three lines on phones) */
+  /* Dec 15: card lines from Copy Review (copy_review-159, 60 characters or fewer so they fit three lines on every phone; Zale's pick); lead from copy_review-137 */
   var XINTRO_D = 'Not a field with rented stages. A forest town, built by hand.';
   var XINTRO = [
     'Not a field with rented stages. A place built by hand in a forest, yours all weekend.',
@@ -3398,7 +3398,7 @@ window.pkClimbRank = function (C, dd) {
       lab: 'The Farm',
       t: 'See It All',
       y: '',
-      b: 'Every neighborhood and everything to do, on one map of the farm.',
+      b: 'Every neighborhood and everything to do, on one map.', /* copy_review-183 */
       img: 'farmmap/home-map-trails.webp',
       pos: '50% 30%',
     });
@@ -4284,20 +4284,21 @@ window.pkClimbRank = function (C, dd) {
   }
   /* ---------- 1. the hero: a slow crossfade through data.homeHero (architecture, crowd, performance; best first) ---------- */
   /* the build 5174 gallery (982fdcb, home reel), shuffled once per visit; data.homeHero is no longer used on Home */
+  /* Dec 15 (Zale OK 13:20, photo_catalog-379): Lucky Barn packed replaces the second hammock ; Cherry Hill at night 2023 (PHO-0050760, band under the lit arches) replaces the Clinton Fearon close-up (Zale's pick, 15:2x); sharper 2026 copies of the Grove hammock and Galaxy Barn shots */
   /* Zale, Nov 15: the best 11 hero shots (crowd, performers, place), each with its own phone crop focus */
   var REEL = [
     { i: 'i/r3-hood-windmill.jpg', p: '60% 50%' },
     { i: 'ss/ss172-dc5d584e.jpg', p: '45% 50%' },
     { i: 'i/r3-home-hero.jpg', p: '78% 50%' },
-    { i: 'ss/ss304-01b3f087.jpg', p: '45% 50%' },
-    { i: 'ss/ss254-3461ba26.jpg', p: '65% 50%' },
-    { i: 'ss/ss193-2744e4f3.jpg', p: '38% 50%' },
+    { i: 'i/hh-grove-hammock-2026.jpg', p: '45% 50%' },
+    { i: 'i/hh-cherry-arches-2023.jpg', p: '50% 50%' },
+    { i: 'i/hh-galaxy-piss-2026.jpg', p: '38% 50%' },
     { i: 'i/p746.jpg', p: '50% 50%' },
     { i: 'i/318.jpg', p: '50% 50%' },
     { i: 'court-fish-night-2025-a.jpg', p: '60% 50%' },
     { i: 'i/p563.jpg', p: '42% 50%' },
     { i: 'i/p775.jpg', p: '50% 50%' },
-    { i: 'i/p573.jpg', p: '32% 50%' },
+    { i: 'i/hh-lucky-onlies-2026.jpg', p: '45% 50%' },
   ];
   var HSH = null;
   function heroes() {

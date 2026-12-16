@@ -8,10 +8,10 @@
 },
 "src/blocks/home/1130-pk-home2-css.css": {
 "hex": 45,
-"important": 528,
+"important": 525,
 "inlinehack": 0,
 "rootstack": 257,
-"small": 7
+"small": 6
 },
 "src/blocks/pages/about/1590-pk-about1-css.css": {
 "hex": 5,
@@ -43,9 +43,9 @@
 },
 "src/blocks/pages/plan-style/1500-pk-plan2-css.css": {
 "hex": 27,
-"important": 1071,
+"important": 1088,
 "inlinehack": 0,
-"rootstack": 371,
+"rootstack": 400,
 "small": 0
 },
 "src/blocks/pages/tickets/1050-pk-tk2-css.css": {
@@ -182,10 +182,10 @@
 "small": 19
 },
 "src/blocks/styles/0240-pk-btns.css": {
-"hex": 1,
-"important": 62,
+"hex": 0,
+"important": 60,
 "inlinehack": 7,
-"rootstack": 25,
+"rootstack": 23,
 "small": 0
 },
 "src/blocks/styles/0250-pk-noPill.css": {

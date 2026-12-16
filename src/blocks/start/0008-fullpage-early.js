@@ -74,3 +74,80 @@
     } catch (e) {}
   });
 })();
+
+/* Dec 15 (Zale's Dec 14 ruling, design_home-175): the ticket steps get the sitewide round back arrow at top left on phones,
+   where the header tucks away. It returns to the page you entered tickets from; your picks stay saved. No X, no logo bar;
+   the step's own Back button stays as it is. */
+(function () {
+  var TK = /^#\/tickets\/./,
+    entry = '',
+    btn = null;
+  function isTk(h) {
+    return TK.test(h || '');
+  }
+  function note(oldH, newH) {
+    if (isTk(newH) && !isTk(oldH) && !/^#\/tickets\/?$/.test(oldH || '')) entry = (oldH || '#/').replace(/^#?/, '#') || '#/';
+  }
+  function show() {
+    try {
+      var on = isTk(location.hash) && window.innerWidth < 768;
+      if (on && !btn) {
+        if (!document.getElementById('pk-tkbk-css')) {
+          var st = document.createElement('style');
+          st.id = 'pk-tkbk-css';
+          st.textContent =
+            '.pk-tkbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}' +
+            '.pk-tkbk svg{width:22px;height:22px}.pk-tkbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}' +
+            'html:not(.tk7-step-tuck) .pk-tkbk{display:none}' +
+            /* the step names start after the arrow */
+            '@media (max-width:767px){html.tk7-step-tuck #root #tk7 .t7-prog{padding-left:48px!important}}';
+          (document.head || document.documentElement).appendChild(st);
+        }
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pk-tkbk';
+        btn.setAttribute('aria-label', 'Back');
+        btn.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+        btn.addEventListener('click', function () {
+          var to = entry || '#/';
+          entry = '';
+          try {
+            if (window.__pkGo && /^#\/?$/.test(to)) window.__pkGo('home', {});
+            else location.hash = to;
+          } catch (x) {
+            location.hash = to;
+          }
+        });
+        (document.body || document.documentElement).appendChild(btn);
+      }
+      if (btn) btn.hidden = !on;
+    } catch (e) {}
+  }
+  var last = location.hash;
+  function check() {
+    var h = location.hash;
+    if (h !== last) {
+      note(last, h);
+      last = h;
+    }
+    show();
+  }
+  addEventListener('hashchange', check);
+  addEventListener('popstate', check);
+  addEventListener('resize', show);
+  ['pushState', 'replaceState'].forEach(function (k) {
+    try {
+      var f = history[k];
+      history[k] = function () {
+        var r = f.apply(this, arguments);
+        try {
+          check();
+        } catch (e) {}
+        return r;
+      };
+    } catch (e) {}
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+  else show();
+})();

@@ -7,13 +7,13 @@
   var A = [
     { i: 'i/r3-hood-windmill.jpg', p: '60% 50%' },
     { i: 'i/r3-home-hero.jpg', p: '78% 50%' },
-    { i: 'ss/ss304-01b3f087.jpg', p: '45% 50%' },
-    { i: 'ss/ss254-3461ba26.jpg', p: '65% 50%' },
-    { i: 'ss/ss193-2744e4f3.jpg', p: '38% 50%' },
+    { i: 'i/hh-grove-hammock-2026.jpg', p: '45% 50%' },
+    { i: 'i/hh-cherry-arches-2023.jpg', p: '50% 50%' },
+    { i: 'i/hh-galaxy-piss-2026.jpg', p: '38% 50%' },
     { i: 'i/p746.jpg', p: '50% 50%' },
     { i: 'i/318.jpg', p: '50% 50%' },
     { i: 'court-fish-night-2025-a.jpg', p: '60% 50%' },
-    { i: 'i/p573.jpg', p: '32% 50%' },
+    { i: 'i/hh-lucky-onlies-2026.jpg', p: '45% 50%' },
   ];
   for (var k = A.length - 1; k > 0; k--) {
     var j = Math.floor(Math.random() * (k + 1)),

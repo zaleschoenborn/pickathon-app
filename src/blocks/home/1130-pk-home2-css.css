@@ -1241,18 +1241,14 @@
     line-height: 1.3 !important;
   }
   html:root:root #root [role=dialog][aria-label="Cookie choices"] p a {
-    padding: 6px 0 !important;
-    margin: -6px 0 !important;
+    padding: 13px 0 !important; /* Dec 15 (design_studio-282): a 44px tap area; the text line keeps its height */
+    margin: -13px 0 !important;
   }
   html:root:root #root [role=dialog][aria-label="Cookie choices"] > div {
     flex-direction: row !important;
     gap: 6px !important;
   }
-  html:root:root #root [role=dialog][aria-label="Cookie choices"] button {
-    min-height: 36px !important;
-    padding: 0 12px !important;
-    font-size: 12px !important;
-  }
+  /* Dec 15: the old 36px/12px button rule is gone; 0240 styles the cookie buttons (design_studio-282) */
 }
 
 /* Gate 1 fix 8 (D6): Home keeps its look but matches specs/buttons.md sizes: 50px phone/tablet, 56px desktop, 2px borders.
@@ -2860,7 +2856,7 @@ html body:not(#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1#g1
 
 .pkh2 .h2-s.h2-s0 {
   height: calc(var(--scr) + var(--ckh,0px));
-  padding-bottom: calc(var(--ckh,0px) * .6);
+  padding-bottom: calc(var(--ckh,0px) + 8px); /* Dec 15 (design_studio-282): GET TICKETS clears the cookie strip */
 }
 
 /* Dec 10 (Zale, Ben's Figma decision 3; design_studio-154): Home's page headings sit on the design-system steps.
