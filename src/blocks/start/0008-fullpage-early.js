@@ -85,8 +85,16 @@
   function isTk(h) {
     return TK.test(h || '');
   }
+  var depth = 0;
   function note(oldH, newH) {
-    if (isTk(newH) && !isTk(oldH) && !/^#\/tickets\/?$/.test(oldH || '')) entry = (oldH || '#/').replace(/^#?/, '#') || '#/';
+    if (isTk(newH) && !isTk(oldH)) {
+      if (!/^#\/tickets\/?$/.test(oldH || '')) entry = (oldH || '#/').replace(/^#?/, '#') || '#/';
+      depth = 0;
+    } else if (isTk(newH) && isTk(oldH)) depth = Math.max(0, depth + (stepIx(newH) > stepIx(oldH) ? 1 : -1));
+  }
+  function stepIx(h) {
+    var s = (String(h || '').match(/^#\/tickets\/([a-z]+)/) || [])[1] || '';
+    return ['days', 'who', 'sleep', 'stay', 'travel', 'go', 'extras', 'plan'].indexOf(s);
   }
   function show() {
     try {
@@ -98,9 +106,8 @@
           st.textContent =
             '.pk-tkbk{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(8,10,7,.62);color:#F2EDE3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}' +
             '.pk-tkbk svg{width:22px;height:22px}.pk-tkbk:focus-visible{outline:2px solid #F2CF62;outline-offset:2px}' +
-            'html:not(.tk7-step-tuck) .pk-tkbk{display:none}' +
-            /* the step names start after the arrow */
-            '@media (max-width:767px){html.tk7-step-tuck #root #tk7 .t7-prog{padding-left:48px!important}}';
+            'html:not(.tk7-step-tuck) .pk-tkbk{display:none}';
+          /* the step names make room for it in 1067 (Design Studio) */
           (document.head || document.documentElement).appendChild(st);
         }
         btn = document.createElement('button');
@@ -110,8 +117,15 @@
         btn.innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
         btn.addEventListener('click', function () {
+          /* Dec 15 (Zale 17:48, design_studio-300): one step back, like browser back. From Days, the first step, it leaves
+             tickets to the page you came from (Home on a cold load), picks kept. */
+          if (!/^#\/tickets\/days/.test(location.hash) && depth > 0) {
+            history.back();
+            return;
+          }
           var to = entry || '#/';
           entry = '';
+          depth = 0;
           try {
             if (window.__pkGo && /^#\/?$/.test(to)) window.__pkGo('home', {});
             else location.hash = to;
