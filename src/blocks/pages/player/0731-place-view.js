@@ -186,6 +186,22 @@
       '.pkpv-cap{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}',
       '.pkpv-cap small{display:block;font:700 14px/1 ' + F + ';letter-spacing:.1em;text-transform:uppercase;color:#F2CF62}',
       '.pkpv-cap b:not(#pkz#pkz){display:block;margin-top:6px;font:400 21px/1.05 ' + P + '!important;letter-spacing:.03em;text-transform:uppercase}',
+      /* guide slides: the photo fills the top of the window and fades to charcoal; the words sit on the fade, under the picture */
+      '.pkpv-win.pkpv-gw{display:flex;flex-direction:column;height:auto!important;max-height:none!important;background:#2B2628}',
+      '.pkpv-win.pkpv-gw .pkpv-gal{position:relative;inset:auto;flex:none;height:62vw;max-height:440px;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent);mask-image:linear-gradient(180deg,#000 74%,transparent)}',
+      '.pkpv-win.pkpv-gw:after{background:linear-gradient(180deg,rgba(15,13,11,.35),rgba(15,13,11,0) 18%)}',
+      '.pkpv-win.pkpv-gw .pkpv-cap{position:relative;left:auto;right:auto;bottom:auto;margin:-26px 16px 0;padding-bottom:14px}',
+      '.pkpv-win.pkpv-gw .pkpv-cap small{font-size:12px;color:#C9C2B5;letter-spacing:.12em}',
+      '.pkpv-win.pkpv-gw .pkpv-cap b:not(#pkz#pkz){font-size:26px!important;line-height:1.02!important;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+      '.pkpv-win.pkpv-gw .pkpv-ln{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+      '.pkpv-ln{margin:8px 0 0;font:400 15px/1.35 ' + F + ';color:#E8E1D5;max-width:34em}',
+      '.pkpv-band{margin:0;padding:4px 16px 12px;background:#2B2628;font:400 15px/1.4 ' + F + ';color:#C9C2B5}',
+      '.pkpv-gr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 12px 12px;background:#2B2628}.pkpv-gr::-webkit-scrollbar{display:none}',
+      '.pkpv-gi{flex:0 0 auto;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px;border:0;background:none;color:#F2EDE3;cursor:pointer}',
+      '.pkpv-gi i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1E1A1B;box-shadow:inset 0 0 0 1px rgba(242,237,227,.18)}',
+      '.pkpv-gi svg{width:22px;height:22px}',
+      '.pkpv-gi span{font:700 12.5px/1.1 ' + F + ';color:#C9C2B5;white-space:nowrap}',
+      '.pkpv-gi.show i,.pkpv-gi.on i{box-shadow:0 0 0 2px #F2EDE3!important;background:#2B2628}.pkpv-gi.on span,.pkpv-gi.show span{color:#F2EDE3}',
       '.pkpv-dots{display:flex;gap:5px;margin-bottom:4px;flex:none}.pkpv-dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,239,230,.4)}.pkpv-dots i.on{background:#F4EFE6}',
       '.pkpv-hd{display:flex;align-items:center;gap:12px;padding:16px 16px 6px;background:#2B2628}',
       '.pkpv-ps{padding:6px 0 10px;background:#2B2628}.pkpv-psh{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}',
@@ -389,6 +405,70 @@
     w.appendChild(row);
     return w;
   }
+  /* Dec 15 17:26 (Zale; Design Studio -289 item 6, design_farm-241): the place card is the reverse of the guide card. The Schedule | Art
+     tabs are retired; the picker is the place's guides as icons (stand-ins until Artwork's set), the one showing ringed in cream. Tapping
+     one shows that guide here (its photos in the window, its sets or builds below); tapping it again goes back to everything. */
+  var GIC = {
+    music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    art: '<path d="M12 4 3 20h18z"/><path d="M12 10l-3.5 6h7z"/>',
+    literary: '<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>',
+    djs: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/>',
+    family: '<circle cx="8" cy="7" r="2.5"/><circle cx="16.5" cy="9.5" r="2"/><path d="M4 20v-4a4 4 0 0 1 8 0v4M13 20v-3a3.5 3.5 0 0 1 7 0v3"/>',
+    food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-2.5 5-2.5 8h3V21"/>',
+    drinks: '<path d="M7 3h10l-1.5 17h-7z"/><path d="M7.5 8h9"/>',
+    comedy: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
+    wellness: '<path d="M12 20c-5-2.5-7-6-7-10 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-2 7.5-7 10z"/>',
+    craft: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
+    curation: '<path d="M4 11h16v2a8 8 0 0 1-16 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>'
+  };
+  function guideList() {
+    var h = hood(),
+      L = lineupsOf(allRows(S.id)),
+      out = [];
+    L.forEach(function (x) {
+      if (x.l === 'music') out.unshift({ k: 'music', n: x.n || 'Music' });
+      else out.push({ k: x.l, n: x.n || GW[x.l] || x.l });
+    });
+    if ((h.builds || []).length) out.splice(out[0] && out[0].k === 'music' ? 1 : 0, 0, { k: 'art', n: 'Art' });
+    return out;
+  }
+  function guideRow(onPick) {
+    var G = guideList(),
+      row = E('div', 'pkpv-gr');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'What is here');
+    if (G.length < 2) return row;
+    var cur = S.tab === 'art' ? 'art' : S.chip !== 'all' ? S.chip : '';
+    G.forEach(function (g) {
+      var b = E('button', 'pkpv-gi' + (g.k === cur ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-g', g.k);
+      b.setAttribute('aria-pressed', String(g.k === cur));
+      b.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GIC[g.k] || GIC.music) + '</svg></i>';
+      b.appendChild(E('span', '', g.n));
+      b.onclick = function (e) {
+        e.stopPropagation();
+        onPick(g.k === cur ? '' : g.k);
+      };
+      row.appendChild(b);
+    });
+    return row;
+  }
+  function pickGuide(k) {
+    S.b = null;
+    if (k === 'art') {
+      S.tab = 'art';
+      S.chip = 'all';
+    } else {
+      S.tab = 'sched';
+      S.chip = k || 'all';
+    }
+    draw();
+  }
+  function band() {
+    var h = hood();
+    return h.hook ? E('p', 'pkpv-band', h.hook) : null;
+  }
   function bar(onTab) {
     var b = E('div', 'pkpv-bar');
     b.setAttribute('role', 'tablist');
@@ -471,7 +551,8 @@
       menu(c, L, redraw);
     };
     pk.appendChild(c);
-    p.appendChild(pk);
+    /* Dec 15: the guide icons now pick what to see; the "Everything ▾" word stays only where a place has no guide row */
+    if (guideList().length < 2) p.appendChild(pk);
     p.appendChild(dy);
     return p;
   }
@@ -625,11 +706,14 @@
       cb.textContent = '';
       cb.appendChild(head());
       cb.appendChild(
-        bar(function (t) {
-          if (t === 'art') {
+        guideRow(function (k) {
+          if (k === 'art') {
             if (window.__pkDock) window.__pkDock(true);
             open(S.id, { tab: 'art' });
+            return;
           }
+          S.chip = k || 'all';
+          relist();
         })
       );
       cb.appendChild(pegs(viewRows(), relist));
@@ -822,6 +906,28 @@
       });
       if (one.length) return one;
     }
+    /* the place's guides, one slide each (newest first): label "<Guide> at <Place> · year", the example as the big line, what that guide is
+       like here as the short line. Copy Review's slide lines replace these stand-ins when they land (window.pkplPlaceWords[id][guide]). */
+    var W = ((window.pkplPlaceWords || {})[S.id]) || {},
+      XT = {},
+      R0 = allRows(S.id);
+    try {
+      tiles(R0, lineupsOf(R0)).forEach(function (o) { XT[o.l] = o; });
+    } catch (e) {}
+    var first = function (s0) { return String(s0 || '').split(/(?<=[.!?])\s/)[0]; };
+    var slides = [];
+    guideList().forEach(function (gd) {
+      var w0 = W[gd.k] || {}, sl = null;
+      if (gd.k === 'art') {
+        var b = (h.builds || []).filter(function (x) { return x.cover || (x.ph || []).length; })[0];
+        if (b) sl = { i: b.cover || b.ph[0], y: b.y, po: '', k: 'art', big: w0.big || b.n || '', line: w0.line || first(b.d) };
+      } else {
+        var ph = (g[gd.k] || []).slice().sort(function (a, c) { return String(c.y).localeCompare(String(a.y)); })[0];
+        if (ph) sl = { i: ph.i, y: ph.y, po: ph.po || '', k: gd.k, big: w0.big || (XT[gd.k] || {}).t || gd.n, line: w0.line || (XT[gd.k] || {}).k || '' };
+      }
+      if (sl) { sl.lab = (gd.k === 'art' ? 'Art' : gd.n) + ' at ' + (/^the /i.test(h.n) ? h.n : 'The ' + h.n) + (sl.y ? ' \u00b7 ' + sl.y : ''); slides.push(sl); }
+    });
+    if (S.chip === 'all' && S.tab !== 'art' && slides.length > 1) return slides;
     var Y = {},
       out = [];
     (h.builds || []).forEach(function (b) {
@@ -885,6 +991,7 @@
     var cap = w.querySelector('.pkpv-cap'),
       sm = cap.querySelector('small'),
       bg = cap.querySelector('b'),
+      ln = cap.firstChild.appendChild(E('p', 'pkpv-ln')),
       dd = E('div', 'pkpv-dots'),
       nd = Math.min(G.length, 6);
     for (var j = 0; j < nd; j++) dd.appendChild(E('i'));
@@ -896,9 +1003,12 @@
         if (k === at) return;
         at = k;
         var p = G[k];
-        sm.textContent = p.bn ? 'The ' + p.y + ' build' : (p.k === 'art' ? 'Art' : GW[p.k] || '') + ' \u00b7 ' + p.y;
+        sm.textContent = p.lab || (p.bn ? 'The ' + p.y + ' build' : (p.k === 'art' ? 'Art' : GW[p.k] || '') + ' \u00b7 ' + p.y);
         /* the build's own name; else a past year's own name for the ground ("Treeline Stage" in 2016 is Cherry Hill today) */
-        bg.textContent = p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
+        bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
+        ln.textContent = p.line || '';
+        ln.hidden = !p.line;
+        if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;
         Array.prototype.forEach.call(dd.children, function (x, i) {
           x.className = i === on ? 'on' : '';
@@ -908,6 +1018,16 @@
       requestAnimationFrame(paint);
     }, { passive: true });
     paint();
+    if (G[0] && G[0].lab && G.length > 1) {
+      w.classList.add('pkpv-gw');
+      var stop = function () { clearInterval(w._rt); };
+      tr.addEventListener('touchstart', stop, { passive: true });
+      tr.addEventListener('pointerdown', stop, { passive: true });
+      w._rt = setInterval(function () {
+        if (!document.body.contains(w)) return clearInterval(w._rt);
+        tr.scrollTo({ left: ((at + 1) % G.length) * tr.clientWidth, behavior: at + 1 >= G.length ? 'auto' : 'smooth' });
+      }, 5200);
+    }
     return w;
   }
   /* Dec 14 13:20 (Zale B): a day in the life = the experiences at this place at a time of day, each with a photo of that experience here
@@ -964,11 +1084,11 @@
     el.appendChild(winGal(gallery(L)));
     var sh = E('div', 'pkpv-sh');
     sh.appendChild(head());
-    var ps0 = pastSets();
-    if (ps0) sh.appendChild(ps0);
-    sh.appendChild(bar(draw));
-    if (h.hook) sh.appendChild(E('p', 'pkpv-hook', h.hook));
-    if (L.length > 1) {
+    sh.appendChild(guideRow(pickGuide));
+    var bd0 = band();
+    if (bd0) sh.appendChild(bd0);
+    /* Dec 15 17:29 (Zale, design_farm-243): no Past sets row on the place card; the window carries the place's photos */
+    if (false) {
       sh.appendChild(E('div', 'pkpv-k', 'A day in the life · tap to filter'));
       var tl = E('div', 'pkpv-tiles');
       tiles(R, L).forEach(function (x) {
@@ -1046,12 +1166,16 @@
       B = h.builds || [];
     if (S.b) return drawBuild(S.b);
     var top = (B.filter(function (b) { return b.ph && b.ph.length; })[0] || {}).ph;
-    el.appendChild(win((top && top[0]) || (h.ph[0] || {}).i || '', h.n + ' · Art', 'Built new every year', 0, 0));
+    var b0 = B.filter(function (b) { return b.ph && b.ph.length; })[0] || {};
+    var wa = win((top && top[0]) || (h.ph[0] || {}).i || '', 'Art at ' + (/^the /i.test(h.n) ? h.n : 'The ' + h.n) + (b0.y ? ' \u00b7 ' + b0.y : ''), b0.n || 'Built new every year', 0, 0);
+    if (b0.d) { var l0 = E('p', 'pkpv-ln', String(b0.d).split(/(?<=[.!?])\s/)[0]); wa.querySelector('.pkpv-cap > div').appendChild(l0); }
+    /* the same frame as the guide slides: the build photo on top, the words under it */
+    var ph0 = (top && top[0]) || (h.ph[0] || {}).i || '';
+    if (ph0) { var gl0 = E('div', 'pkpv-gal'), sl0 = E('div', 'pkpv-sl'), im0 = E('img'); im0.alt = ''; im0.src = ph0; sl0.appendChild(im0); gl0.appendChild(sl0); wa.style.backgroundImage = ''; wa.insertBefore(gl0, wa.firstChild); wa.classList.add('pkpv-gw'); }
+    el.appendChild(wa);
     var sh = E('div', 'pkpv-sh');
     sh.appendChild(head());
-    var ps0 = pastSets();
-    if (ps0) sh.appendChild(ps0);
-    sh.appendChild(bar(draw));
+    sh.appendChild(guideRow(pickGuide));
     var eps = E('div', 'pkpv-eps');
     B.forEach(function (b) {
       var j = E('button', 'pkpv-jr');
