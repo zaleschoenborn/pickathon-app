@@ -824,6 +824,7 @@
       true
     );
     var bio = function () {
+      if (r.pa) return paPaint(host, r.pa);
       var a = (D().artists || {})[r.ak] || {};
       [a.ol].concat(a.bf || (a.b ? [a.b] : [])).forEach(function (x) {
         if (x && !/^\S+\.(com|info|org)|Instagram|Facebook/.test(x)) host.appendChild(E('p', '', x));
@@ -882,11 +883,6 @@
     } catch (e) {}
   }
   function back() {
-    if (S.pa) {
-      S.pa = null;
-      draw();
-      return;
-    }
     if (S.b) {
       S.b = null;
       draw();
@@ -1183,12 +1179,9 @@
     var r = L.filter(function (x) { var p = nrm(x.pl).replace(/ /g, ''); return String(x.y) === String(b.y) && (p === a.replace(/ /g, '') || p === h.replace(/ /g, '') || (p === 'treeline' && a.replace(/ /g, '').indexOf('treeline') >= 0)); })[0];
     return r ? r.line : '';
   }
-  function drawPartner(p) {
-    var h = hood(), b = S.b || {}, ph = (b.ph && b.ph[0]) || (h.ph[0] || {}).i || '';
-    var yr = p.years.length ? (p.years.length > 1 ? p.years[0] + '\u2013' + p.years[p.years.length - 1] : p.years[0]) : '';
-    var w = win(ph, 'Partner' + (yr ? ' \u00b7 ' + yr : ''), p.n, 0, 0);
-    el.appendChild(w);
-    var sh = E('div', 'pkpv-sh'), bn = E('div', 'pkpv-bn pkpv-pa');
+  /* a partner is a subject like any act: its shelf is the same liner-notes shelf; until the shared shelf holds it, Copy's partner lines fill it */
+  function paPaint(host, p) {
+    var bn = E('div', 'pkpv-bn pkpv-pa');
     if (p.hs) bn.appendChild(E('div', 's', p.hs));
     if (p.hl) bn.appendChild(E('p', '', p.hl));
     if (p.b || p.a) { var ba = E('div', 'pkpv-ba'); [['Before', p.bd, p.b], ['After', p.ad, p.a]].forEach(function (x) { if (!x[2]) return; var c = E('div'); c.appendChild(E('small', '', x[0] + (x[1] ? ' \u00b7 ' + x[1] : ''))); c.appendChild(E('b', '', x[2])); ba.appendChild(c); }); bn.appendChild(ba); }
@@ -1196,8 +1189,7 @@
     var V = p.visit || {}, vy = Object.keys(V).sort().reverse();
     if (vy.length) { bn.appendChild(E('div', 'k2', 'What they built here')); vy.forEach(function (y) { var r = E('div', 'pkpv-vy'); r.appendChild(E('b', '', y)); r.appendChild(E('span', '', V[y])); bn.appendChild(r); }); }
     if ((p.beats || []).length) { bn.appendChild(E('div', 'k2', 'Along the way')); p.beats.forEach(function (x) { var r = E('div', 'pkpv-vy'); r.appendChild(E('b', '', x[0])); r.appendChild(E('span', '', x[1])); bn.appendChild(r); }); }
-    sh.appendChild(bn);
-    el.appendChild(sh);
+    host.appendChild(bn);
   }
   function pnm(b) {
     return (b && b.pn) || hood().n;
@@ -1205,7 +1197,6 @@
   function drawArt(keep) {
     var h = hood(),
       B = h.builds || [];
-    if (S.pa) return drawPartner(S.pa);
     if (S.b) return drawBuild(S.b);
     var top = (B.filter(function (b) { return b.ph && b.ph.length; })[0] || {}).ph;
     var b0 = B.filter(function (b) { return b.ph && b.ph.length; })[0] || {};
@@ -1280,8 +1271,9 @@
     if (T.length) {
       bn.appendChild(E('div', 'k2', 'Who made it'));
       T.forEach(function (t) {
-        var pa = partnerOf(t.n), r = E(pa ? 'button' : 'div', 'pkpv-tm' + (pa ? ' pkpv-tmb' : ''));
-        if (pa) { r.type = 'button'; r.onclick = function () { S.pa = pa; draw(); el.scrollTop = 0; }; }
+        var pa = partnerOf(t.n), r = E('button', 'pkpv-tm pkpv-tmb');
+        r.type = 'button';
+        r.onclick = function () { still({ n: pa ? pa.n : t.n, i: ph[0] || '', kick: 'Design-build \u00b7 ' + pnm(b) + ' ' + b.y + ' \u00b7 ' + t.r, pa: pa, key: '' }); };   /* Zale 17:53: a partner is a subject on the design-build listing; tapping it opens its shelf, the same as an act */
         r.appendChild(E('span', 'av', initials(t.n) || '•'));
         var tx = E('div');
         tx.appendChild(E('b', '', t.n));
