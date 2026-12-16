@@ -2722,6 +2722,57 @@ if STREAM_HOME:
             if os.path.exists(ROOT + ic): h += '<button type="button" class="ap2-yj" data-ayj="%s" aria-label="Pickathon %s"><img src="%s" alt=""></button>' % (y_, y_, img(ic, 120, fmt='PNG'))
         h += '</span></div></div></section>'
         return h
+    def _ww_rows(raw, DN):
+        """Dec 15 22:14 (Zale: eight 'Thu 8 am · The Refuge' rows in a row take the whole page): one row per place, its times merged.
+        The same times on several days read 'Every day · 8 am & 8 pm' or 'Thu–Sat · 9 am'; a row opens that place on its first day."""
+        dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
+        fest = sorted({(r_[0] or '')[:3] for r_ in raw if r_[0]}, key=lambda x_: dord.get(x_, 9))
+        allf = ['Thu', 'Fri', 'Sat', 'Sun']
+        uniq = sorted(set(raw), key=lambda r_: (dord.get((r_[0] or '')[:3], 9), r_[1]))
+        by = {}
+        for r_ in uniq: by.setdefault(r_[3], []).append(r_)
+        rows = []
+        for sg, rs in by.items():
+            days = []
+            for r_ in rs:
+                d3 = (r_[0] or '')[:3]
+                if not days or days[-1][0] != d3: days.append([d3, r_[0], []])
+                if r_[2] and r_[2] not in days[-1][2]: days[-1][2].append(r_[2])
+            groups = []   # runs of days with the same times
+            for dd in days:
+                if groups and groups[-1][1] == dd[2]: groups[-1][0].append(dd)
+                else: groups.append([[dd], dd[2]])
+            same = len(groups) > 1 and all(g_[1] == groups[0][1] for g_ in groups)
+            if same: groups = [[[dd for g_ in groups for dd in g_[0]], groups[0][1]]]
+            for ds, tms in groups:
+                d3s = [dd[0] for dd in ds]
+                idx = [dord.get(x_, 9) for x_ in d3s]
+                if len(d3s) >= 4 and d3s == allf: dl = 'Every day'
+                elif len(d3s) >= 3 and idx == list(range(idx[0], idx[0] + len(idx))): dl = '%s&ndash;%s' % (d3s[0], d3s[-1])
+                else: dl = ', '.join(d3s)
+                tl = ' &amp; '.join(E(t_) for t_ in tms) if len(tms) <= 3 else '%d times a day' % len(tms)
+                r0 = [r_ for r_ in rs if (r_[0] or '')[:3] == d3s[0]][0]
+                lab = '<b>%s</b><span>%s</span>' % (dl, tl) if len(d3s) > 1 or len(tms) > 1 else E(((r0[0] or '') + ' ' + (r0[2] or '')).strip())
+                row = '<a class="ap2-pr%s%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
+                    ' sec' if r0[6] else '', ' grp' if (len(d3s) > 1 or len(tms) > 1) else '', E(r0[0]), E(r0[1]), E(sg), lab, r0[4], E(r0[5]), E(DN.get(d3s[0], d3s[0])))
+                rows.append((r0[0], r0[1], row))
+        rows.sort(key=lambda x_: (dord.get((x_[0] or '')[:3], 9), x_[1]))
+        return rows
+    def _lu_of(name):
+        """the act's lineup word: the class table first, then the current lineup lists (Wellness, Family, Comedy, DJs...), then Music"""
+        global _LUBYN
+        if '_LUBYN' not in globals() or _LUBYN is None:
+            _LUBYN = {}
+            _A = d.get('artists') or {}
+            for l_ in d.get('lineups') or []:
+                for m_ in l_.get('m') or []:
+                    a_ = _A.get(m_) or {}
+                    if a_.get('n'): _LUBYN.setdefault(_nk(a_['n']), l_.get('n') or '')
+        return _LUBYN.get(_nk(name)) or ''
+    def _ol_of(name):
+        for a_ in (d.get('artists') or {}).values():
+            if a_.get('n') and _nk(a_['n']) == _nk(name): return (a_.get('ol') or '').strip()
+        return ''
     def _shelf_top(C, name, slug, yrs, n_vid, old, pills, shr):
         global _SHLU
         if '_SHLU' not in globals() or _SHLU is None:
@@ -2729,12 +2780,12 @@ if STREAM_HOME:
             for r_ in csv.DictReader(open(_CT, encoding='utf-8-sig')):
                 for n_ in (r_.get('act') or '', r_.get('lineup_act') or ''):
                     if n_ and r_.get('lineup'): _SHLU.setdefault(_nk(n_), r_['lineup'])
-        lu = _SHLU.get(_nk(name)) or 'Music'
+        lu = _SHLU.get(_nk(name)) or _lu_of(name) or 'Music'
         star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
         hook = C.get('hero_short', '').strip()
         nw = len(hook.split())
         t = '<p class="ap2f-k">%s &middot; %s</p>%s' % (E(name), E(lu), star.group(0) if star else '')
-        t += '<h2 class="ap2f-hook%s">%s</h2>' % (' long' if nw > 6 else '', E(hook))
+        if hook: t += '<h2 class="ap2f-hook%s">%s</h2>' % (' long' if nw > 6 else '', E(hook))
         bd, bt, ad, at = (C.get('before_date') or '').strip(), (C.get('before') or '').strip(), (C.get('after_date') or '').strip(), (C.get('after') or '').strip()
         def badge(y_, cls=''):
             ic = 'ext/icons/y%s-icon.png' % y_[2:]
@@ -2861,11 +2912,8 @@ if STREAM_HOME:
                     _s2 = {'woods': 'woods_stage', 'the_slab': 'slab', 'slab_stage': 'slab', 'the_edge': 'edge', 'the_pumphouse': 'pumphouse', 'mt_hood_stage': 'mountain_stage', 'mt_hood': 'mountain_stage'}.get(_s2, _s2)
                     _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _s2
                 _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
-                _row = '<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
-                    ' sec' if _sec else '', E(_dy), E(_st), E(_sg), E((_dy + ' ' + _t).strip()), _ic, E(_hd.get('n') or _sg), E(_DN.get(_dy[:3], _dy)))
-                _sets.append((_dy, _st, _row))
-        _dord = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
-        _sets = sorted({x_[2]: x_ for x_ in _sets}.values(), key=lambda x_: (_dord.get(x_[0][:3], 9), x_[1]))
+                _sets.append((_dy, _st, _t, _sg, _ic, _hd.get('n') or _sg, _sec))
+        _sets = _ww_rows(_sets, _DN)
         if _C:
             # Dec 15 (Zale approved the final shelf 10:45; design_studio-272): hook, journey strip or one-visit row, Before/After ledger,
             # Listen (the one gold action) with small social icons, Play all, Copy's story, then the journey. Past artists: no schedule.
@@ -2873,8 +2921,13 @@ if STREAM_HOME:
             if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">At Pickathon 2027</h3>%s</div>' % ''.join(x_[2] for x_ in _sets))
             h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick">The journey</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         else:
-            if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
-            h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
+            # Dec 15 22:14 (Zale: "it doesn't matter which subject it is ... highlight what the lineup is"): every act, music or not, gets the
+            # same frame: name · lineup, its one line, the visit strip or one-visit badge, When and where, Play all, then the journey. With no
+            # Copy row the story stays in the journey (the old page's words), so nothing is said twice.
+            _C0 = {'hero_short': _ol_of(name)}
+            _top = _shelf_top(_C0, name, slug, yrs, n_vid, old, _pills, _shr)
+            if _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets)))
+            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick">The journey</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
         yl = _re.search(r'<section class="shelf yl">.*?</section>', old, _re.S)
         if yl:
             def _yl_card(m):

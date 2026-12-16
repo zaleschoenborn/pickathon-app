@@ -192,6 +192,47 @@ SVG = {'Spotify': _SV % '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.
        'SoundCloud': _SV % '<path d="M3 15v2M6 12v5M9 10v7M12 8v9h7a3 3 0 0 0 0-6 5 5 0 0 0-7-3"/>'}
 PVCSS = ('<style>.pv-ol{margin:14px 0 0;font:700 14px/1.35 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;color:#F2CF62}'
          '.pv-bio{margin:10px 0 0;font:500 16px/1.5 var(--sans,inherit);color:#E8E2D5}</style>')
+# Dec 15 22:14 (Zale): every subject gets the same frame as a music act (name · lineup, its one line, the year badge, When and where with a
+# place's repeated sets on one row, links, story); the year badge is the one the lineup build already uses for that year
+BADGE = {}
+for _f in sorted(os.listdir(os.path.join(ROOT, 'lx/a')))[:400]:
+    try: _t = open(os.path.join(ROOT, 'lx/a', _f), encoding='utf-8').read()
+    except Exception: continue
+    for _m in re.finditer(r'<span class="ap2f-b[^"]*"><img src="([^"]+)" alt=""><small>(\d{4})</small>', _t): BADGE.setdefault(_m.group(2), _m.group(1))
+    if str(d.get('year')) in BADGE: break
+DORD = {'Wed': 0, 'Thu': 1, 'Fri': 2, 'Sat': 3, 'Sun': 4}
+def ww_rows(SS):
+    """one row per place; a place's same times on several days read 'Every day · 8 am & 8 pm' or 'Thu–Sat · 9 am'"""
+    by = {}
+    for s in sorted(SS, key=lambda x: x['s']):
+        st = ST.get(s['st']) or {}
+        dy = DY.get(fday(s)) or {}
+        by.setdefault(s['st'], []).append((dy.get('n', '')[:3], dy, s, st))
+    out = []
+    for sid, rs in by.items():
+        days = []
+        for d3, dy, s, st in rs:
+            if not days or days[-1][0] != d3: days.append([d3, dy, s, []])
+            t = t12(s['s'][11:16])
+            if t not in days[-1][3]: days[-1][3].append(t)
+        groups = []
+        for dd in days:
+            if groups and groups[-1][1] == dd[3]: groups[-1][0].append(dd)
+            else: groups.append([[dd], dd[3]])
+        if len(groups) > 1 and all(g[1] == groups[0][1] for g in groups): groups = [[[dd for g in groups for dd in g[0]], groups[0][1]]]
+        for ds, tms in groups:
+            d3s = [dd[0] for dd in ds]; idx = [DORD.get(x, 9) for x in d3s]
+            dl = 'Every day' if d3s == ['Thu', 'Fri', 'Sat', 'Sun'] else ('%s&ndash;%s' % (d3s[0], d3s[-1]) if len(d3s) >= 3 and idx == list(range(idx[0], idx[0] + len(idx))) else ', '.join(d3s))
+            tl = ' &amp; '.join(tms) if len(tms) <= 3 else '%d times a day' % len(tms)
+            d0, dy0, s0, st0 = ds[0][0], ds[0][1], ds[0][2], rs[0][3]
+            hh = d['hoods'].get(st0.get('h') or '') or {}
+            grp = len(d3s) > 1 or len(tms) > 1
+            lab = ('<b>%s</b><span>%s</span>' % (dl, tl)) if grp else '%s %s' % (E_(dy0.get('n', '')), tms[0])
+            out.append((DORD.get(d0, 9), s0['s'], ('<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s'
+                '<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>') % (' grp' if grp else '', E_(dy0.get('n', '')), s0['s'][11:16], E_(st0.get('n', '')), lab,
+                ('<img class="ap2-pe" src="%s" alt="">' % E_(hh['icw'])) if hh.get('icw') else '', E_(hh.get('n') or st0.get('n', '')), E_((dy0.get('f') or '').split(',')[0]))))
+    out.sort()
+    return ''.join(x[2] for x in out)
 by_act = {}
 for s in d['sets']:
     by_act.setdefault(s['a'], []).append(s)
@@ -204,16 +245,7 @@ for ak, SS in by_act.items():
     sl = slug(n)
     if not sl: continue
     yr = str(d.get('year'))
-    rows = ''
-    for s in sorted(SS, key=lambda x: x['s']):
-        st = ST.get(s['st']) or {}
-        hh = d['hoods'].get(st.get('h') or '') or {}
-        dy = DY.get(fday(s)) or {}
-        rows += ('<a class="ap2-pr" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s %s</span>%s'
-                 '<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>') % (
-            E_(dy.get('n', '')), s['s'][11:16], E_(st.get('n', '')), E_(dy.get('n', '')), t12(s['s'][11:16]),
-            ('<img class="ap2-pe" src="%s" alt="">' % E_(hh['icw'])) if hh.get('icw') else '', E_(hh.get('n') or st.get('n', '')),
-            E_((dy.get('f') or '').split(',')[0]))
+    rows = ww_rows(SS)
     bf = a.get('bf') or ([a['b']] if a.get('b') else [])
     bio = ''.join('<p class="pv-bio">%s</p>' % E_(t) for t in bf[:3] if t and not re.match(r'^\S+\.(com|info|org)|Instagram|Facebook', t))
     ol = ('<p class="pv-ol">%s</p>' % E_(a['ol'])) if a.get('ol') else ''
@@ -221,10 +253,22 @@ for ak, SS in by_act.items():
     for u in (a.get('x') or [])[:4]:
         w = 'Instagram' if 'instagram' in u else 'Facebook' if 'facebook' in u else 'Bandcamp' if 'bandcamp' in u else 'Spotify' if 'spotify' in u else 'SoundCloud' if 'soundcloud' in u else 'Website'
         lk += '<a class="ap2-sc" href="%s" target="_blank" rel="noopener" title="%s" aria-label="%s on %s">%s<span>%s</span></a>' % (E_(u), w, E_(n), w, SVG.get(w, SVG['Website']), w)
+    lu = LUW.get(SS[0]['l'], '')
+    hook = (a.get('ol') or '').strip()
+    soc = ''.join(re.sub(r'<span>.*?</span>', '', x) for x in re.findall(r'<a class="ap2-sc".*?</a>', lk))
+    bimg = BADGE.get(yr)
+    badge = '<span class="ap2f-b one">%s<small>%s</small></span>' % (('<img src="%s" alt="">' % bimg) if bimg else '<i></i>', yr)
     page = ('<main id="a-%s" class="screen" style="--paper:#FFFEF2;--ink:#253143;--ink2:#B25E0A;--acc:#BACD32;--mat:#CD6C0C">'
-            '<section class="ap2"><div class="ap2-top"><div class="ap2-soc"><button class="ap2-sc ap2-shr" type="button" data-ashare="%s" data-an="%s" title="Share" aria-label="Share %s">%s<span>Share</span></button>%s</div>'
-            '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div></div>'
-            '<p class="ap2-kick">%s</p>%s%s</section></main>' + PVCSS) % (sl, sl, E_(n), E_(n), SH, lk, yr, rows, LUW.get(SS[0]['l'], ''), ol, bio)
+            '<section class="ap2 ap2f"><div class="ap2-top">'
+            '<p class="ap2f-k">%s%s</p>%s'
+            '<div class="ap2f-one"><span class="ap2f-bb"></span>%s<span class="ap2f-ba"></span></div>'
+            '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>'
+            '%s%s</div></section></main>') % (
+        sl, E_(n), (' &middot; ' + E_(lu)) if lu else '',
+        ('<h2 class="ap2f-hook%s">%s</h2>' % (' long' if len(hook.split()) > 6 else '', E_(hook))) if hook else '',
+        badge, yr, rows,
+        ('<div class="ap2f-act"><span class="ap2f-soc">%s</span></div>' % soc) if soc else '',
+        ('<div class="ap2f-story">%s</div>' % bio.replace('<p class="pv-bio">', '<p>')) if bio else '')
     open(os.path.join(ROOT, 'lx/a/' + sl + '.html'), 'w', encoding='utf-8').write(page)
     IX['names'][sl] = n
     IX['fold'].setdefault(fold(n), sl)
