@@ -1806,6 +1806,8 @@
         };
         upEl.appendChild(b);
       });
+      epRow();
+      if (upEl.parentNode && upEl.parentNode._upd) setTimeout(upEl.parentNode._upd, 0);
       return;
     }
     if (upEl.classList.contains('pk-vo-el')) {
@@ -2584,16 +2586,30 @@
       P + ' .pk-vo-col{display:flex!important;flex-direction:column}',
       P + ' .pk-vo-fr{order:1}' + P + ' .pk-vo-shf{order:2}' + P + ' .pk-vo-cb{order:3;position:relative!important;top:auto!important}' + P + ' .pk-vo-upw{order:4}' + P + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-vo-shf):not(.pk-vo-cb):not(.pk-vo-upw){order:5}',
       P + ' .pk-vo-shf:not([hidden]){display:flex!important}',
-      P + ' .pk-vo-ln .pk-vo-lnh{display:none!important}',
+      /* Dec 15 23:00 (Zale's desktop photos): the notes keep their top line (photo, Liner notes, the name), pinned while the notes scroll */
+      P + ' .pk-vo-ln{display:flex!important;flex-direction:column;overflow:hidden!important}',
+      P + ' .pk-vo-ln .pk-vo-lnh{display:flex!important;flex:none;position:relative;padding:16px 18px 12px!important;margin:0!important;border-bottom:1px solid rgba(242,237,227,.1)}',
+      P + ' .pk-vo-ln .pk-vo-sb{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain}',
+      P + ' .pk-vo-ln .pk-vo-all{flex:none}',
+      P + '.pk-vo-1s .pk-vo-cb{display:none!important}',
       P + ' .pk-vo-shf::before,' + P + ' .pk-vo-shf::after,' + P + ' .pk-vo-shf .pk-vo-lnw,' + P + ' .pk-vo-shf .pk-vo-nxp,' + P + '.pk-vo-art .pk-vo-cb{display:none!important}',
       P + ' .pk-vo-shf .pk-vo-nxd{display:block!important}',
-      P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{writing-mode:horizontal-tb!important;transform:none!important;border-left:0!important;padding:8px 0 0!important;align-self:auto!important}',
-      P + ' .pk-vo-up.pk-vo-eps,' + P + ' .pk-vo-up.pk-vo-eps.pk-vo-ymr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;scroll-snap-type:none!important;gap:14px!important;padding:0!important;cursor:auto!important}',
-      P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{grid-column:1/-1}',
-      P + ' .pk-vo-arr{display:none!important}',
+
+      /* Dec 15 23:00 (Zale: "can they slide left and right versus going down?", then "Every Up next row"): one row that slides sideways,
+         three and a bit cards across so the next one peeks, arrows at the ends, drag or swipe; the playing one lit */
+      P + ' .pk-vo-epw{position:relative}',
+      P + ' .pk-vo-up.pk-vo-eps,' + P + ' .pk-vo-up.pk-vo-eps.pk-vo-ymr,' + P + ' .pk-vo-up.pk-vo-el{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:14px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 8px!important;cursor:grab}',
+      P + ' .pk-vo-up::-webkit-scrollbar{display:none}',
+      P + ' .pk-vo-up.pk-vo-eps>button,' + P + ' .pk-vo-up.pk-vo-el>button.pk-vo-elr{flex:0 0 auto!important;width:calc((100% - 42px) / 3.25)!important;scroll-snap-align:start}',
+      P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{flex:none!important}',
+      P + ' .pk-vo-up.pk-vo-el>button.pk-vo-elr{flex-direction:column;gap:10px;padding:0 0 4px!important;border:0!important;box-shadow:none!important;background:transparent!important}',
+      P + ' .pk-vo-up.pk-vo-el .pk-vo-elr .p{width:100%!important;height:auto!important;aspect-ratio:16/10}',
+      P + ' .pk-vo-up.pk-vo-el .pk-vo-elr .tx b{font-size:16px}',
+      P + ' .pk-vo-arr{display:flex!important;align-items:center;justify-content:center;position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,17,15,.82);color:#F2EDE3;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.4)}',
+      P + ' .pk-vo-arr[hidden]{display:none!important}' + P + ' .pk-vo-arr.l{left:-10px}' + P + ' .pk-vo-arr.r{right:-10px}',
       P + ' .pk-vo-upw,' + P + ' .pk-vo-up.pk-vo-eps{width:100%!important;max-width:none!important;box-sizing:border-box!important;align-self:stretch!important}',
-      P + ' .pk-vo-up.pk-vo-eps>button{aspect-ratio:16/10!important;height:auto!important;min-height:0!important;flex:none!important}',
-      '@media (min-width:1600px){' + P + ' .pk-vo-up.pk-vo-eps,' + P + ' .pk-vo-up.pk-vo-eps.pk-vo-ymr{grid-template-columns:repeat(4,minmax(0,1fr))!important}}'
+      P + ' .pk-vo-up.pk-vo-eps>button{aspect-ratio:16/10!important;height:auto!important;min-height:0!important}',
+      '@media (min-width:1600px){' + P + ' .pk-vo-up.pk-vo-eps>button,' + P + ' .pk-vo-up.pk-vo-el>button.pk-vo-elr{width:calc((100% - 56px) / 4.25)!important}}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -2925,6 +2941,7 @@
     o.classList.toggle('pk-vo-ph', !!shm && phAny());
     o.classList.toggle('pk-vo-dsk', !!shm && dskMQ());
     o.classList.toggle('pk-vo-art', !!shm && !!shm.artist);
+    o.classList.toggle('pk-vo-1s', !!shm && shm.episodes_view === 'list');
     if (dskOn()) dskCss();
     if (!shm) return;
     if (phOn()) o.scrollTop = 0;
@@ -3447,7 +3464,7 @@
     }
     if (uw && !uw.querySelector('.pk-vo-eh') && !shm.place) {
       var eh = phEl('div', 'pk-vo-eh');
-      eh.appendChild(phEl('span', '', (art && shm.run ? shm.run : y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
+      eh.appendChild(phEl('span', '', (art && shm.run ? shm.run : y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (shm.episodes_view === 'list' ? (n === 1 ? ' place' : ' places') : art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
       if (shm.cr) eh.appendChild(phEl('span', 'cr', shm.cr));   /* Dec 12: partner credit (copy_review-24), Watch passes it in the season context */
       if (shm.h) eh.appendChild(phEl('p', '', shm.h));
       uw.insertBefore(eh, uw.firstChild);
@@ -3877,6 +3894,8 @@
       '\n.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
       '.ap2-hero,.shelf,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
       '.ap2{padding-top:4px!important}' +
+      /* Dec 15 23:00: the notes are a phone-width column even on a wide screen (the site's wide-page gutter left 64px empty) */
+      '.phone>main>*:not(#pkz#pkz#pkz#pkz),.ap2:not(#pkz#pkz#pkz#pkz){padding-left:18px!important;padding-right:18px!important;max-width:none!important}' +
       /* Dec 15 (design_studio-247 #2, #4): no circle back to the page you came from, and Share only on the video corner */
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
