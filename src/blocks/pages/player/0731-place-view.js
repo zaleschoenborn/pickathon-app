@@ -920,10 +920,12 @@
       var w0 = W[gd.k] || {}, sl = null;
       if (gd.k === 'art') {
         var b = (h.builds || []).filter(function (x) { return x.cover || (x.ph || []).length; })[0];
-        if (b) sl = { i: b.cover || b.ph[0], y: b.y, po: '', k: 'art', big: w0.big || b.n || '', line: w0.line || first(b.d) };
+        if (w0.i) { var bY = (h.builds || []).filter(function (x) { return String(x.y) === String(w0.y); })[0] || {}; sl = { i: w0.i, y: w0.y, po: w0.p || '', k: 'art', big: w0.big || bY.n || '', line: w0.line || first(bY.d) }; }   /* Dec 15 (design_farm): the build photo the Art guide shows for this place (Photos' pick), never a crowd shot */
+        else if (b) sl = { i: b.cover || b.ph[0], y: b.y, po: '', k: 'art', big: w0.big || b.n || '', line: w0.line || first(b.d) };
       } else {
         var ph = (g[gd.k] || []).slice().sort(function (a, c) { return String(c.y).localeCompare(String(a.y)); })[0];
-        if (ph) sl = { i: ph.i, y: ph.y, po: ph.po || '', k: gd.k, big: w0.big || (XT[gd.k] || {}).t || gd.n, line: w0.line || (XT[gd.k] || {}).k || '' };
+        if (w0.i) sl = { i: w0.i, y: w0.y, po: w0.p || '', k: gd.k, big: w0.big || gd.n, line: w0.line || '' };   /* the guide's own slide for this place */
+        else if (ph) sl = { i: ph.i, y: ph.y, po: ph.po || '', k: gd.k, big: w0.big || (XT[gd.k] || {}).t || gd.n, line: w0.line || (XT[gd.k] || {}).k || '' };
       }
       if (sl) { sl.lab = (gd.k === 'art' ? 'Art' : gd.n) + ' at ' + (/^the /i.test(h.n) ? h.n : 'The ' + h.n) + (sl.y ? ' \u00b7 ' + sl.y : ''); slides.push(sl); }
     });
@@ -932,6 +934,7 @@
       out = [];
     (h.builds || []).forEach(function (b) {
       var p =
+        (W.art && W.art.i && String(W.art.y) === String(b.y) && W.art.i) ||   /* Dec 15 (design_farm): the Art guide's build photo for this place-year leads */
         b.cover ||   /* Photo Catalog's eye-picked build photo for that year */
         (b.ph || []).filter(function (u) {
           return /pk-pb-/.test(u);
