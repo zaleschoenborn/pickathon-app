@@ -637,7 +637,7 @@
         if (inPlayer) relist();
         else draw();
       };
-    if (!inPlayer) host.appendChild(pegs(rows, redraw));
+    if (!inPlayer) return schedAll(host, redraw);   /* Dec 15 (Zale 23:17): the place calendar runs Thu to Sun as one scroll */
     var cur = (LUN[S.chip] || '') && S.chip !== 'all' ? LUN[S.chip] : '';
     var dh = E('div', 'pkpv-dh');
     dh.appendChild(E('b', '', (D().days.filter(function (d) { return d.id === S.day; })[0] || {}).f ? (D().days.filter(function (d) { return d.id === S.day; })[0].f || '').split(',')[0] : ''));
@@ -676,6 +676,42 @@
       }
     });
     if (!rows.length) host.appendChild(E('p', 'pkpv-hook', 'Nothing here on this day.'));
+  }
+  /* Dec 15 (Zale 23:17, design_farm-248): one scroll through the weekend. Each day has its header; the day pegs follow the scroll and a tap
+     on a peg glides to that day. Same as the Lineup's one-weekend schedule. */
+  function schedAll(host, redraw) {
+    var R = allRows(S.id), D9 = daysOf(R), nm = nowName(), cur = (LUN[S.chip] || '') && S.chip !== 'all' ? LUN[S.chip] : '';
+    var pg = pegs([], redraw), heads = [];
+    host.appendChild(pg);
+    var btns = function () { return Array.prototype.slice.call(pg.querySelectorAll('.pkpv-days button')); };
+    var scroller = function () { var n = host; while (n && n !== document.body) { var o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 2) return n; n = n.parentElement; } return document.scrollingElement; };
+    var mark = function (id) { S.day = id; var ix = D9.map(function (d) { return d.id; }).indexOf(id); btns().forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === ix)); b.classList.toggle('on', i === ix); }); };
+    btns().forEach(function (b, i) { b.onclick = function (e) { e.stopPropagation(); var hd = heads[i]; if (!hd) return; var sc = scroller(), top = hd.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - pg.offsetHeight - 4; try { sc.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (x) { sc.scrollTop = top; } mark(D9[i].id); }; });
+    var PL = [];
+    D9.forEach(function (d) {
+      var rows = R.filter(function (r) { return r.day === d.id && (S.chip === 'all' || r.l === S.chip); });
+      var dh = E('div', 'pkpv-dh');
+      dh.setAttribute('data-day', d.id);
+      dh.appendChild(E('b', '', (d.f || d.n || '').split(',')[0]));
+      dh.appendChild(E('span', '', (cur ? cur + ' · ' : '') + (rows.length ? span(rows) : 'Nothing here this day')));
+      host.appendChild(dh);
+      heads.push(dh);
+      rows.forEach(function (r) {
+        PL.push(r);
+        var b = rowEl(r, !!nm && r.n === nm);
+        b.onclick = function (e) { e.stopPropagation(); playFrom(PL, PL.indexOf(r), true); };
+        host.appendChild(b);
+        if (S.focus && r.key === S.focus) { S.focus = ''; setTimeout(function () { try { b.scrollIntoView({ block: 'center' }); } catch (x) {} }, 60); }
+      });
+    });
+    setTimeout(function () {
+      var sc = scroller(); if (!sc) return;
+      var ix = D9.map(function (d) { return d.id; }).indexOf(S.day);
+      if (ix > 0 && heads[ix]) { var top = heads[ix].getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - pg.offsetHeight - 4; sc.scrollTop = Math.max(0, top); }
+      var on = function () { if (!host.isConnected) return sc.removeEventListener('scroll', on); var lim = pg.getBoundingClientRect().bottom + 140, k = 0; heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= lim) k = i; }); if (D9[k] && D9[k].id !== S.day) mark(D9[k].id); };
+      sc.addEventListener('scroll', on, { passive: true });
+      if (ix >= 0) mark(S.day);
+    }, 80);
   }
   function qItem(r) {
     var h = hood();
