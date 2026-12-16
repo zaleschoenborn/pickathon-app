@@ -2762,6 +2762,8 @@
       '.pk-vo-scr:before,.pk-vo-scr i{content:"";position:absolute;left:0;bottom:0;height:3px;transition:height .15s}.pk-vo-scr:before{right:0;background:rgba(242,237,227,.22)}',
       '.pk-vo-scr i{width:calc(var(--p,0) * 100%);background:#F2CF62}.pk-vo-scr:hover:before,.pk-vo-scr:hover i,.pk-vo-scr:focus-visible:before,.pk-vo-scr:focus-visible i{height:6px}',
       '.pk-vo-dock .pk-vo-scr{pointer-events:none}',
+      /* YouTube's own title and control bar stay clear: our caption shows over a YouTube frame only while our cover is up */
+      '.pk-vo-yt .pk-vo-pc{opacity:0!important;pointer-events:none!important;transition:opacity .2s}.pk-vo-yt .pk-vo-cov.on~.pk-vo-pc{opacity:1!important}',
       '.pk-vo-still .pk-vo-cov.on{transition:none}.pk-vo-still .pk-vo-cov.none{background:radial-gradient(120% 90% at 50% 40%,var(--ds-tile-glow,rgba(104,132,160,.38)) 0,rgba(38,33,34,0) 70%),#262122!important}',
       '.pk-vo-still iframe,.pk-vo-still video{visibility:hidden}',
       '.pk-vo-cov.pz{pointer-events:auto;cursor:pointer}',
@@ -2848,7 +2850,7 @@
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-col{padding:0!important}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-col>*:not(.pk-vo-fr):not(.pk-vo-mini){display:none!important}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr{position:absolute!important;left:8px;top:8px!important;width:107px!important;height:60px;border-radius:6px!important;box-shadow:none!important}',
-      '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr>*:not(iframe):not(.pk-vo-cov){display:none!important}.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-cov .pk-vo-covp{display:none!important}',
+      '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr>*:not(iframe):not(.pk-vo-cov){display:none!important}.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-cov .pk-vo-covp{display:flex!important;opacity:1!important;width:34px!important;height:34px!important;margin:-17px 0 0 -17px!important}.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-cov .pk-vo-covp svg{width:16px;height:16px}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr iframe{pointer-events:none}',
       '.pk-vo-mini{display:none}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-mini{display:flex;align-items:center;height:76px;padding-left:124px}',
