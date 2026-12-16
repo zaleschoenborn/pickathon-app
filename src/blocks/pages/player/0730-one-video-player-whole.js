@@ -3036,7 +3036,9 @@
     PH.shf.hidden = true;
     PH.shf.onclick = function (e) {
       if (PH.shf._dr) return;
-      var c = e && e.target && e.target.closest ? e.target.closest('[data-ctl]') : null;
+      if (Date.now() - (PH.shf._ctlT || 0) < 700) return;   /* already handled on pointerup */
+      var c = (e && e.target && e.target.closest ? e.target.closest('[data-ctl]') : null) || PH.shf._ctl;
+      PH.shf._ctl = null;
       if (c) {
         var w = c.getAttribute('data-ctl');
         if (w === 'prev') step(-1);
@@ -3052,6 +3054,10 @@
       var y0 = 0, dn = false, dy = 0, H = 0, ln = PH.ln;
       h.style.touchAction = 'none';
       h.addEventListener('pointerdown', function (e) {
+        /* Dec 15 23:56 (Zale: "the play button doesn't work"): the pointer capture below turned every click into a click on the shelf
+           itself, so previous / play-pause / next never reached their buttons. A press on a control is remembered and never starts a pull. */
+        h._ctl = e.target && e.target.closest ? e.target.closest('[data-ctl]') : null;
+        if (h._ctl || dskOn()) { dn = false; return; }
         dn = true; dy = 0; h._dr = false; y0 = e.clientY;
         try { h.setPointerCapture(e.pointerId); } catch (x) {}
       });
@@ -3079,6 +3085,19 @@
       };
       h.addEventListener('pointerup', up);
       h.addEventListener('pointercancel', up);
+      /* the controls act on pointerup: on phones a second tap on the same button sometimes gets no click at all */
+      h.addEventListener('pointerup', function (e) {
+        var c = h._ctl;
+        h._ctl = null;
+        if (!c) return;
+        var u = document.elementFromPoint(e.clientX, e.clientY);
+        if (!u || !c.contains(u)) return;
+        h._ctlT = Date.now();
+        var w = c.getAttribute('data-ctl');
+        if (w === 'prev') step(-1);
+        else if (w === 'next') step(1);
+        else phPP(c);
+      });
     })(PH.shf);
     col.appendChild(PH.shf);
     var mi = phEl('div', 'pk-vo-mini');
@@ -3178,10 +3197,9 @@
       else w.postMessage(JSON.stringify({ method: PH.paused ? 'pause' : 'play' }), '*');
     } catch (x) {}
     if (!PH.paused && covEl && covEl.classList.contains('pz')) covEl.classList.remove('on', 'pz');
-    if (btn) {
-      btn.setAttribute('aria-label', PH.paused ? 'Play' : 'Pause');
-      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>';
-    }
+    /* the icon changes only through phPPsync, which keeps the button's own state, so a later "playing" or "paused" report from the
+       host never swaps the icon under a finger that is pressing it (a swapped node loses the tap's click) */
+    phPPsync();
   }
   /* a drag on a handle: mv(dy) says how far the panel follows, end(dy) decides; a tap stays a tap */
   function phDrag(h, mv, end, tgt) {
