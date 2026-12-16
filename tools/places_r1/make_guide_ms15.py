@@ -1,0 +1,85 @@
+"""Dec 15 (Design Studio -280/-284, Copy -175, Photos df224): Mission and Sustainability guide data for the Farm template.
+Reads the staged Copy and Photos CSVs, writes i/gms27/<pho>.webp and tools/places_r1/guide_ms15.json.
+Mission rows: Copy's six 2026 Mission listings (only builds with a second life or training).
+Sustainability rows: the six practices in Copy's practice card file, photos from Photos df224 (practice kind)."""
+import csv, json, os, re
+from PIL import Image
+
+UP = '/mnt/user-data/uploads/_catalogs/work/'
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(ROOT, 'i', 'gms27')
+os.makedirs(OUT, exist_ok=True)
+
+HOOD = {'Windmill': 'windmill', 'Paddock': 'paddock', 'Grove': 'grove', 'Lucky Barn': 'lucky', 'Market': 'market', 'Cherry Hill': 'cherryhill'}
+
+
+def pct(s, d):
+    m = re.findall(r'[\d.]+', s or '')
+    return '%d%% %d%%' % (round(float(m[0]) * 100), round(float(m[1]) * 100)) if len(m) >= 2 else d
+
+
+def web(pho):
+    src = UP + 'photo_catalog/df224_dec15/img/' + pho + '.jpg'
+    if not os.path.exists(src):
+        return None
+    dst = os.path.join(OUT, pho.lower() + '.webp')
+    if not os.path.exists(dst):
+        im = Image.open(src).convert('RGB'); im.thumbnail((1200, 1200)); im.save(dst, 'WEBP', quality=78)
+    return 'i/gms27/' + pho.lower() + '.webp'
+
+
+words = {r['pho_id']: r for r in csv.DictReader(open(UP + 'copy_review/farm/guide_photo_words_dec15_draft1.csv'))}
+pics = list(csv.DictReader(open(UP + 'photo_catalog/df224_dec15/df224_photos_per_listing_draft1.csv')))
+KORD = {'destination': 0, 'training': 1, 'build': 2, 'festival': 3, 'practice': 0}
+
+
+def slides(place, fb_label, fb_big, fb_short, n=6):
+    rows = [r for r in pics if r['place'] == place and r['pho_id']]
+    rows.sort(key=lambda r: (KORD.get(r['kind'], 9), int(r['order'] or 9)))
+    out, seen = [], set()
+    for r in rows:
+        if r['pho_id'] in seen:
+            continue
+        i = web(r['pho_id'])
+        if not i:
+            continue
+        seen.add(r['pho_id'])
+        w = words.get(r['pho_id'], {})
+        out.append({'pho': r['pho_id'], 'i': i, 'p': pct(r['focus_wide'], '50% 40%'), 'pt': pct(r['focus_tall'], '50% 50%'), 'kind': r['kind'], 'y': r['year'],
+                    'k': w.get('label') or fb_label, 'a': w.get('big_line') or fb_big, 'w': w.get('short_line') or fb_short})
+        if len(out) >= n:
+            break
+    return out
+
+
+mission = []
+for r in csv.DictReader(open(UP + 'copy_review/farm/mission_words_dec15_draft1.csv')):
+    lives = []
+    for part in (r['second_lives'] or '').split(';'):
+        bits = [b.strip() for b in part.split('|')]
+        if len(bits) >= 3 and bits[0]:
+            lives.append({'who': bits[0], 'what': bits[1], 'st': bits[2]})
+    S = slides(r['place'], r['place'] + ' · Mission', r['headline'], r['training_line'] or (r['story'].split('. ')[0] + '.'))
+    mission.append({'h': HOOD.get(r['place']), 'ply': r['ply_id'], 'n': r['place'], 'y': r['year'], 'tag': r['cause_tag'], 'head': r['headline'],
+                    'train': r['training_line'], 'story': r['story'], 'lives': lives, 'build': r['build_line'], 'slides': S})
+
+# Copy Review, sustainability_practice_cards_dec15_draft1.md (lines carried as written; Copy owns them)
+PR = [
+    ('single', 'Nothing single-use', 'Nothing single-use', 2010, "We don't hand out anything made to be thrown away. Bring nothing you'd need to.", []),
+    ('water', 'Free water', 'Free water everywhere', 2009, 'Water is free, all weekend. Fill the steel cup at any station.', []),
+    ('shade', 'Shade & sun', 'Shade & sun', 2022, 'Hot and sunny? Shade all day in the Woods, the Grove and the Windmill; Cherry Hill at 5, the Paddock at 6.', ['woods', 'grove', 'windmill', 'lucky', 'galaxy', 'cherryhill', 'paddock']),
+    ('ride', 'Getting here', 'Getting here', 2006, 'Leave the car. Ride the shuttle or bike in.', []),
+    ('power', 'Clean power', 'Clean power', 2006, 'Solar on the farm, cleaner fuel in the generators.', []),
+    ('second', 'Second-life builds', 'Second-life builds', 2025, 'As much of what we build as possible goes on to a partner or a mission.', []),
+]
+practices = []
+for pid, src, name, since, line, hoods in PR:
+    S = slides(src, 'Sustainability · Since %d' % since, name, line, n=2)
+    practices.append({'id': pid, 'n': name, 'tn': src, 'since': since, 'line': line, 'hoods': hoods, 'slides': S})
+
+G = {'Mission': {'band': 'Mission', 'line': 'Every build here goes on to a second life: homes, classrooms, a flower market.', 'rows': mission},
+     'Sustainability': {'band': 'Sustainability', 'line': "Less trash, free water, shade and a ride in. What we've learned to do since 2006.", 'rows': practices}}
+json.dump(G, open(os.path.join(HERE, 'guide_ms15.json'), 'w'), separators=(',', ':'))
+print('mission', [(m['n'], len(m['slides'])) for m in mission])
+print('practices', [(p['n'], len(p['slides'])) for p in practices])
