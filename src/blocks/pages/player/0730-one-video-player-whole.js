@@ -42,6 +42,7 @@
     curYr = null,
     VS = [],
     VD = 0,
+    POPT = 0,
     LEFT = null,
     epEl = null,
     engs = {},
@@ -2796,11 +2797,22 @@
       o.style.setProperty('--pkVH', Math.round(r.bottom) + 'px');
     } catch (e) {}
   }
+  /* Dec 15 19:26 (Zale: "got stuck here with no back"): Back steps history, but when the step it expects never comes (another page
+     part replaced the history state, or the player's steps were used up), nothing happened. Now, if no step of ours arrives within
+     0.45 s, Back closes the player itself. */
   function phBack() {
     sessMuted = false;
     if (VD > 0) {
+      var t0 = POPT;
       try {
         history.back();
+        setTimeout(function () {
+          if (POPT === t0 && o && !o.classList.contains('pk-vo-idle')) {
+            VD = 0;
+            VS = [];
+            close(true);
+          }
+        }, 450);
         return;
       } catch (e) {}
     }
@@ -3851,6 +3863,7 @@
       var d = (ev.state && ev.state.pkvo) || 0,
         open = !!o && !o.classList.contains('pk-vo-idle');
       if (open && d < VD) {
+        POPT++;
         skipApp();
         VD = d;
         if (d > 0 && VS.length) {
