@@ -387,3 +387,16 @@
 #arc .sx-stg .sx-ring{top:38%}
 #arc .sx-show .sx-ring,#arc .sx-ac .sx-ring,#arc .sx-yr-p .sx-ring{z-index:2}
 #arc .sx-mini .sx-ring{z-index:2;top:42%}
+/* Dec 16 (Zale 06:56, Design Studio -339): measured on phone and desktop. 14px floor on every tile line, and no name, song, series or
+   stage line is cut with an ellipsis: lines wrap upward over the photo's dark foot instead */
+#arc .sx-ok,#arc .sx-ok.sx-ocr,#arc .sx-lab2>.sx-ocr,#arc .sx-ac-t .sx-ok,#arc .sx-feat-t .sx-ok{font-size:14px!important}
+#arc .sx-ov .sx-oser,#arc .sx-lab2 .sx-oser,#arc .sx-oser{font-size:14px!important}
+#arc .sx-os,#arc .sx-lab2 .sx-ov .sx-os{font-size:14px!important}
+#arc .sx-stg-k{font-size:14px!important;letter-spacing:.1em}
+#arc .sx-stg-l{font-size:14px!important;line-height:1.35}
+#arc .sx-yr-t span{font-size:14px!important}
+#arc .sx-tn,#arc .sx-ov .sx-tn,#arc .sx-os,#arc .sx-ov .sx-os,#arc .sx-oser,#arc .sx-ov .sx-oser,#arc .sx-ov .sx-ocr,#arc .sx-stg-l{display:block!important;-webkit-line-clamp:unset!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#arc .sx-ov{max-height:none}
+#arc .sx-et{width:clamp(180px,13.6vw,210px)}
+#arc .sx-et .sx-ring{top:24%}
+
