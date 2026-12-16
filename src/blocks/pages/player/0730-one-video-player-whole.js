@@ -2848,6 +2848,7 @@
       P + ' .pk-vo-cb.lu.sr{min-height:64px}',
       P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 var(--nmfs,24px)/1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
       P + ' .pk-vo-cb.lu.sr .q{white-space:normal;overflow:visible;text-overflow:clip}',
+      P + ' .pk-vo-cb.lu.sr .q .sub:not(#pkz#pkz){display:block;margin-top:2px;font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:none;color:rgba(244,239,230,.65)}',
       P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;margin-left:12px;min-height:44px;padding:0 0 0 14px;border:0;border-left:1px solid rgba(244,239,230,.18);background:none;color:#F4EFE6}',
       P + ' .pk-vo-cb.lu.sr .sp em{font:600 14px/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,230,.65)}',
       P + ' .pk-vo-cb.lu.sr .sp b:not(#pkz#pkz){font:400 20px/1.1 ' + D + '!important;letter-spacing:.02em;color:#F2CF62;border-bottom:2px solid #F2CF62;padding-bottom:1px}',
@@ -3424,6 +3425,8 @@
         /* 30px when it fits beside the season control, else 24px, else two lines at 22px */
         nmI.style.setProperty('--nmfs', nmT.length <= 9 ? '30px' : nmT.length <= 13 ? '24px' : '22px');
         p1.appendChild(nmI);
+        /* Dec 16 (Zale): "5 episodes" sits under the series name; the year is already the season control on the right, so it is not repeated */
+        p1.appendChild(phEl('span', 'sub', n + (n === 1 ? ' episode' : ' episodes')));
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
            year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
         if (y && (shm.seasons || 0) <= 1) {
@@ -3471,10 +3474,12 @@
     }
     if (uw && !uw.querySelector('.pk-vo-eh') && !shm.place) {
       var eh = phEl('div', 'pk-vo-eh');
-      eh.appendChild(phEl('span', '', (art && shm.run ? shm.run : y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
+      /* Dec 16 (Zale): a series drops the "Season 2024 · 5 episodes" heading and the blurb (the count moved under the name; the blurb lives
+         in the season list); only the partner credit stays */
+      if (art || shm.place) eh.appendChild(phEl('span', '', (art && shm.run ? shm.run : y ? (art ? 'Pickathon ' : 'Season ') + y : shm.show || '') + ' \u00b7 ' + n + (art || !y ? (n === 1 ? ' video' : ' videos') : n === 1 ? ' episode' : ' episodes')));
       if (shm.cr) eh.appendChild(phEl('span', 'cr', shm.cr));   /* Dec 12: partner credit (copy_review-24), Watch passes it in the season context */
-      if (shm.h) eh.appendChild(phEl('p', '', shm.h));
-      uw.insertBefore(eh, uw.firstChild);
+      if (shm.h && art) eh.appendChild(phEl('p', '', shm.h));
+      if (eh.firstChild) uw.insertBefore(eh, uw.firstChild);
     }
     /* the liner-notes shelf follows the act on screen */
     var k = phAct(M.a, M.y);
