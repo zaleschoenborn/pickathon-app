@@ -1615,9 +1615,24 @@ def _nk(s): return _re.sub(r'[^a-z0-9]', '', (s or '').lower())
 _SHC = {}
 _SHLU = None
 import glob as _glob
+_SHA = {}
 for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_copy_*.csv')):
     for _r in csv.DictReader(open(_shf, encoding='utf-8')):
-        if _r.get('act') and _r.get('hero_short'): _SHC[_nk(_r['act'])] = _r
+        if not _r.get('hero_short'): continue
+        if _r.get('act'): _SHC[_nk(_r['act'])] = _r
+        for _a in (_r.get('art_id') or '').split(';'):
+            if _a.strip(): _SHA[_a.strip()] = _r
+# Dec 15 (copy_review-190, Project rule 8): join Copy's rows on the ART, through the shared name lookup; the name is only the fallback
+_LKA = {}
+for _r in csv.DictReader(open(ROOT + 'stream/ART_NAME_LOOKUP_v1.csv', encoding='utf-8-sig')):
+    if (_r.get('ambiguous') or '').strip() or not _r.get('art_id'): continue
+    for _k in {_nk(_r.get('name_as_written')), _nk(_r.get('key'))}:
+        if _k: _LKA.setdefault(_k, _r['art_id'].strip())
+def _shc(name, slug=''):
+    for k_ in (_nk(name), _nk(slug), _nk(_re.sub('^the', '', _nk(slug)))):
+        a_ = _LKA.get(k_)
+        if a_ and a_ in _SHA: return _SHA[a_]
+    return _SHC.get(_nk(name))
 _ATL = {}
 _CPF = ROOT + 'ledger/career_points.csv'
 _CPOFF = {'award_won': '-10', 'award_nom': '-10', 'list': '-12', 'after': '-10', 'award': '-10', 'chart': '-12'}
@@ -2620,7 +2635,7 @@ if STREAM_HOME:
         """Dec 10 (Zale: liner notes on one line): gray before the first Pickathon, green after; thicker at each room step (diamonds at clubs, halls, theaters,
         amphitheaters, arenas); each summer a card on the line; one award mark; every other moment a plain dated line. No class words."""
         key = _nk(name); P = list(_ATL.get(key) or _ATL.get(slug) or []); L = _ALN.get(key) or _ALN.get(slug) or []
-        C = _SHC.get(key)
+        C = _shc(name, slug)
         if C:   # Copy's beats are the whole timeline: no room steps, no trimming, the story lives above
             try: _bt = json.loads(C.get('beats') or '[]')
             except Exception: _bt = []
@@ -2736,7 +2751,7 @@ if STREAM_HOME:
         else:
             # one visit: Before · [badge] · After in one row
             l_ = ('<span class="ap2f-bb"><b>%s</b>%s</span>' % (E(bd) or 'Before', E(bt))) if bt else '<span class="ap2f-bb"></span>'
-            r_ = ('<span class="ap2f-ba"><b>%s</b>%s</span>' % (E(ad) or 'After', E(at))) if at else '<span class="ap2f-ba"></span>'
+            r_ = ('<span class="ap2f-ba"><b>%s</b>%s</span>' % (E(ad) or 'After', E(at))) if at and 'HOLD' not in at.upper() else '<span class="ap2f-ba"></span>'
             t += '<div class="ap2f-one">%s%s%s</div>' % (l_, badge(yrs[0], ' one'), r_)
         t += '<!--sets-->'
         # Listen is the one gold action; the social links sit beside it as small icons (no labels, Spotify not repeated)
@@ -2800,7 +2815,7 @@ if STREAM_HOME:
             tl = _ap2_sets(name, slug, y_, yev, yfs, hero_pic)
             _nt = len(_re.findall(r'class="ap2-t(?: [^"]*)?"', tl or '')); _nv = sum(int(x_) for x_ in _re.findall(r'(\d+) videos?<', tl or ''))
             _meta = ('<span class="ap2-meta2">%d set%s%s</span>' % (_nt, '' if _nt == 1 else 's', (' &middot; %d video%s' % (_nv, '' if _nv == 1 else 's')) if _nv else '')) if _nt else ''
-            _C = _SHC.get(_nk(name))
+            _C = _shc(name, slug)
             if _C:
                 try: _vl = json.loads(_C.get('visit_lines') or '{}').get(y_, '')
                 except Exception: _vl = ''
@@ -2825,7 +2840,7 @@ if STREAM_HOME:
             _top += '<div class="ap2-soc">%s%s</div>' % (''.join(_pills[:6]), _shr)
         # Dec 13 (Zale): "When and where" as on the Farm: day and time, the place's emblem, its name, "See the Friday schedule". Hidden stages
         # (data.json secretStages: the Edge, the Slab, the Pumphouse) are marked so the 2027 lineup can hold them back; past years show every set.
-        _C = _SHC.get(_nk(name))
+        _C = _shc(name, slug)
         _ly = yrs[-1]; _sets = []
         _SH = {_slug(x_['n']): x_['h'] for x_ in d.get('stages', [])}
         _SEC = {_slug(x_['n'].replace('The ', '')) for x_ in d.get('secretStages', [])} | {_slug(x_['id']) for x_ in d.get('secretStages', [])}
