@@ -1726,7 +1726,7 @@
       var u = ov.querySelector(':scope > u');
       if (!art) {
         if (u) {
-          u.textContent = PHT ? (on ? 'Now playing' : 'E' + (idx + 1)) : 'Episode ' + (idx + 1);
+          u.textContent = PHT ? (on ? 'Now playing' : 'Episode ' + (idx + 1)) : 'Episode ' + (idx + 1);
           u.className = PHT && on ? 'nw' : '';
         }
       } else if (PHT && on && !u) {
@@ -1859,7 +1859,7 @@
       var PHT = phOn();   /* Dec 12 phone: "E3", and NOW PLAYING in the number spot */
       if (!(shm && shm.artist)) {
         var u = document.createElement('u');
-        u.textContent = PHT ? (idx === i ? 'Now playing' : 'E' + (idx + 1)) : 'Episode ' + (idx + 1);
+        u.textContent = PHT ? (idx === i ? 'Now playing' : 'Episode ' + (idx + 1)) : 'Episode ' + (idx + 1);
         if (PHT && idx === i) u.className = 'nw';
         ov.appendChild(u);
       } else if (PHT && idx === i) {
@@ -2796,11 +2796,11 @@
       P + ' .pk-vo-cb.lu .tg .tb.on:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:#F2CF62}',
       P + ' .pk-vo-cb.lu .pr{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,239,230,.1)}',
       P + ' .pk-vo-cb.lu .pr i{display:block;height:2px;background:#F2CF62}',
-      P + ' .pk-vo-cb.lu.sr img{width:26px;height:26px;object-fit:contain;flex:none;border-radius:0}',
+      P + ' .pk-vo-cb.lu.sr img{width:48px;height:48px;object-fit:contain;flex:none;border-radius:0}',
       P + ' .pk-vo-cb.lu.sr img.av{border-radius:50%;object-fit:cover}',
       P + ' .pk-vo-cb.lu.sr .q{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       P + ' .pk-vo-cb.lu.sr .q i:not(#pkz#pkz){display:inline;position:static;width:auto;height:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}',
-      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6;font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em}',
+      P + ' .pk-vo-cb.lu.sr .q i.nm:not(#pkz#pkz){color:#F4EFE6;font:400 var(--nmfs,24px)/1 ' + D + '!important;letter-spacing:.03em}',
       P + ' .pk-vo-cb.lu.sr .q i.yr:not(#pkz#pkz){color:#F2CF62}',
       P + ' .pk-vo-cb.lu.sr .q i:after{content:none}',
       P + ' .pk-vo-cb.lu.sr .q i.pk:after{content:"\\25BE"}',
@@ -2830,12 +2830,12 @@
       P + ' .pk-vo-all span{font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2CF62;letter-spacing:.02em}',
       P + ' .pk-vo-all:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2.5px solid #F2CF62;border-right:2.5px solid #F2CF62;transform:rotate(45deg)}',
       P + ' .pk-vo-cb.lu.sr{min-height:64px}',
-      P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 22px/1.1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
-      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:38px;padding:0 14px 0 16px;border-radius:999px;border:1.5px solid rgba(242,207,98,.75);background:rgba(242,207,98,.08);font:700 14px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#F4EFE6}',
-      P + ' .pk-vo-cb.lu.sr .sp b{color:#F2CF62;font-weight:800;font-size:16px}',
-      P + ' .pk-vo-cb.lu.sr .sp em{font-style:normal;color:#F4EFE6;font-weight:700}',
-      P + ' .pk-vo-cb.lu.sr .sp em:before{content:"\\00B7";margin-right:7px;color:#F2CF62}',
-      P + ' .pk-vo-cb.lu.sr .sp:after{content:"\\25BE";color:#F2CF62;margin-left:1px;font-size:13px}',
+      P + ' .pk-vo-cb.lu.sr .q:not(#pkz#pkz){font:400 var(--nmfs,24px)/1 ' + D + '!important;letter-spacing:.03em;text-transform:uppercase}',
+      P + ' .pk-vo-cb.lu.sr .q{white-space:normal;overflow:visible;text-overflow:clip}',
+      P + ' .pk-vo-cb.lu.sr .sp{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;margin-left:12px;min-height:44px;padding:0 0 0 14px;border:0;border-left:1px solid rgba(244,239,230,.18);background:none;color:#F4EFE6}',
+      P + ' .pk-vo-cb.lu.sr .sp em{font:600 14px/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,230,.65)}',
+      P + ' .pk-vo-cb.lu.sr .sp b:not(#pkz#pkz){font:400 20px/1.1 ' + D + '!important;letter-spacing:.02em;color:#F2CF62;border-bottom:2px solid #F2CF62;padding-bottom:1px}',
+      P + ' .pk-vo-cb.lu.sr .sp b:after{content:"\\25BE";font-size:11px;margin-left:6px}',
       '.pk-vo-shf.lu{gap:12px;padding-right:10px}',
       '.pk-vo-shf.lu .t{flex:1;min-width:0}',
       '.pk-vo-shf.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
@@ -3401,7 +3401,13 @@
         p1.appendChild(phEl('i', 'nm', (shm.show || M.a || '') + ' at Pickathon'));
       } else {
         /* Dec 14 07:52 (Zale): the series by its own name, like the Farm (On The Farm, Slab, Pumphouse), bigger; the season pill is the call to action */
-        p1.appendChild(phEl('i', 'nm', String(shm.show || '').replace(/\s+(Sessions|Series)$/i, '')));
+        /* Dec 16 (design_studio, Zale's approved Dec 15 02:03 mock; -338 #1): the series name in display type on up to two lines, never cut */
+        var nmT = String(shm.show || '').replace(/\s+(Sessions|Series|Stage)$/i, ''),
+          nmI = phEl('i', 'nm');
+        nmI.textContent = nmT;
+        /* 30px when it fits beside the season control, else 24px, else two lines at 22px */
+        nmI.style.setProperty('--nmfs', nmT.length <= 9 ? '30px' : nmT.length <= 13 ? '24px' : '22px');
+        p1.appendChild(nmI);
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
            year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
         if (y && (shm.seasons || 0) <= 1) {
@@ -3411,9 +3417,11 @@
       }
       cb.appendChild(p1);
       if (!art && y && (shm.seasons || 0) > 1) {
+        /* Dec 16 (-338 #3): the season control is quiet, a small "Season" over the gold year with a thin underline and caret,
+           behind a hairline divider; no count, no pill (sitewide .ds-sbar-season look) */
         var sp = phEl('span', 'sp');
+        sp.appendChild(phEl('em', '', 'Season'));
         sp.appendChild(phEl('b', '', y));
-        sp.appendChild(phEl('em', '', shm.seasons + ' seasons'));
         cb.appendChild(sp);
       }
       /* Dec 14 08:08 (Zale): the gold line under the bar only showed which episode of the list was playing and read as a stuck
