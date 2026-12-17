@@ -34,8 +34,10 @@ pics = list(csv.DictReader(open(UP + 'photo_catalog/df224_dec15/df224_photos_per
 KORD = {'destination': 0, 'training': 1, 'build': 2, 'festival': 3, 'practice': 0}
 
 
-def slides(place, fb_label, fb_big, fb_short, n=6):
-    rows = [r for r in pics if r['place'] == place and r['pho_id']]
+def slides(place, fb_label, fb_big, fb_short, n=6, year=None):
+    # Dec 17 (Zale 13:28): Mission rows are build-years (any year); a row's build and festival photos come from its own year,
+    # its destination and training photos from any year (a second life is shot after the festival)
+    rows = [r for r in pics if r['place'] == place and r['pho_id'] and (not year or r['kind'] in ('destination', 'training') or not r.get('year') or r['year'] == year)]
     rows.sort(key=lambda r: (KORD.get(r['kind'], 9), int(r['order'] or 9)))
     out, seen = [], set()
     for r in rows:
@@ -60,7 +62,7 @@ for r in csv.DictReader(open(UP + 'copy_review/farm/mission_words_dec15_draft1.c
         bits = [b.strip() for b in part.split('|')]
         if len(bits) >= 3 and bits[0]:
             lives.append({'who': bits[0], 'what': bits[1], 'st': bits[2]})
-    S = slides(r['place'], r['place'] + ' · Mission', r['headline'], r['training_line'] or (r['story'].split('. ')[0] + '.'))
+    S = slides(r['place'], r['place'] + ' · Mission', r['headline'], r['training_line'] or (r['story'].split('. ')[0] + '.'), year=r['year'] or None)
     mission.append({'h': HOOD.get(r['place']), 'ply': r['ply_id'], 'n': r['place'], 'y': r['year'], 'tag': r['cause_tag'], 'head': r['headline'],
                     'train': r['training_line'], 'story': r['story'], 'lives': lives, 'build': r['build_line'], 'slides': S})
 
