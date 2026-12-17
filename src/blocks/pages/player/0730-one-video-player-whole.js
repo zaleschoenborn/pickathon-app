@@ -3269,6 +3269,7 @@
     tro: '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6M10 17h4"/>',
     bld: '<path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/>', cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
     tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/>',
+    fest: '<path d="M5 21V4M5 4h12l-3 4 3 4H5"/>', tour: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a4 4 0 000-8h-4a4 4 0 010-8h6"/>',
     ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/>',
     sp: '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.4c2-.5 4-.3 5.6.6"/>',
     yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
@@ -3491,6 +3492,30 @@
      two by rank in each year (Copy's wording first). The line thickens only on a first rise. */
   var DCK = { origin: 'pin', album: 'rec', record: 'rec', chart: 'rank', list: 'rank', tv: 'tv', award_won: 'win', award_nom: 'nom', award: 'win' };
   var DCM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* Zale Dec 17 12:01: the icon says what the beat is (a record, an award, a chart, TV, a festival, a headline room, a tour) */
+  function dcKindOf(b) {
+    var x = (b.copy_text || b.text || ''), k = b.kind;
+    if (/^award/.test(k) || /\b(grammy|award|nominat|won best|emerging artist|americana music association)\b/i.test(x)) return /nominat/i.test(x) || k === 'award_nom' ? 'nom' : 'win';
+    if (k === 'chart' || k === 'list' || /\b(billboard|no\. ?\d|#\d|chart|riaa|gold|platinum|year-end|best of)\b/i.test(x)) return 'rank';
+    if (k === 'tv' || /\b(tiny desk|late night|tonight show|conan|colbert|fallon|kimmel|letterman|jools|austin city limits tv|on [A-Z][a-z]+ with)\b/i.test(x)) return 'tv';
+    if (k === 'album' || k === 'record' || /\b(released|album|ep\b|lp\b|single|debut record|self-released)\b/i.test(x)) return 'rec';
+    if (k === 'fest' || /\bfestival\b/i.test(x)) return 'fest';
+    if (/\btour\b/i.test(x)) return 'tour';
+    if (/\b(headlin|sold out|sold-out)\b/i.test(x)) return 'hl';
+    return 'pin';
+  }
+  /* Zale Dec 17 12:01: support slots and ordinary tours are noise for an act with plenty of data; co-headline and headline tours stay,
+     an "announced" line goes when the release itself is on the line within a year */
+  function dcSkip(b, all) {
+    var x = (b.copy_text || b.text || '');
+    if (/\b(support(ing|ed)? (slot|act|tour)|supporting|opening for|opened for|as (the )?support)\b/i.test(x) && !/co-?headlin/i.test(x)) return true;
+    if (/\btour\b/i.test(x) && !/^released\b/i.test(x) && !/\b(co-?headlin|headlin|arena|stadium|amphitheat)/i.test(x)) return true;
+    if (/^announced\b/i.test(x)) {
+      var y = +String(b.date || b.y).slice(0, 4);
+      if (all.some(function (o) { return o !== b && /^released\b/i.test(o.copy_text || o.text || '') && Math.abs(+String(o.date || o.y).slice(0, 4) - y) <= 1; })) return true;
+    }
+    return false;
+  }
   function dcTLIdx() {
     if (!DC.tix) DC.tix = fetch('lx/tl/_index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return DC.tix;
@@ -3506,8 +3531,9 @@
     var rooms = (T.rooms || []).filter(function (r) { return r.first; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var tierAt = function (d) { var t = 0; rooms.forEach(function (r) { if (r.date.slice(0, 7) <= String(d).slice(0, 7)) t = Math.max(t, (+r.tier || 0) + 1); }); return t; };
     var all = [], per = {};
-    (T.beats || []).forEach(function (b) {
-      if (b.dup_of) return;
+    var B0 = (T.beats || []).filter(function (b) { return !b.dup_of; });
+    B0.forEach(function (b) {
+      if (b.kind !== 'pickathon' && dcSkip(b, B0)) return;
       var y = String(b.y || String(b.date || '').slice(0, 4));
       if (b.kind === 'pickathon') {
         var fb = F.beats.filter(function (x) { return x.kind === 'pk' && x.y === y; })[0] || { ph: [] };
@@ -3515,8 +3541,8 @@
         all.push({ d: b.date || y, o: 0, b: { kind: 'pk', y: y, logo: fb.logo || 'i/y' + y.slice(2) + '-lockup.webp', wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
         return;
       }
-      var keep = b.kind === 'origin' || /^award/.test(b.kind);
-      var it = { d: b.date || y, o: 1, r: +b.rank || 9, keep: keep, cp: !!b.copy_text, b: { kind: DCK[b.kind] || 'pin', y: b.m ? DCM[b.m - 1] + ' ' + y : y, tx: b.copy_text || b.text, fut: !!b.future } };
+      var kk = dcKindOf(b), keep = b.kind === 'origin' || /^(rec|win|nom|rank)$/.test(kk);   /* records, awards and charts always stay (Zale 12:01) */
+      var it = { d: b.date || y, o: 1, r: +b.rank || 9, keep: keep, cp: !!b.copy_text, b: { kind: kk, y: b.m ? DCM[b.m - 1] + ' ' + y : y, tx: b.copy_text || b.text, fut: !!b.future } };
       (per[y] = per[y] || []).push(it);
       all.push(it);
     });
@@ -3761,7 +3787,7 @@
       tog.hidden = !F.beats.length;
       dcTL(F, nm);
       dcMore(F, nm, WD);
-    }).catch(function () {});
+    }).catch(function (e) { try { console.warn('pk-dc', e); } catch (x) {} });
   }
   function dcNotes(on, quiet) {
     if (!PH.dc) return;
@@ -3776,7 +3802,7 @@
   }
   /* the timeline: one continuous line that thickens and brightens with the rooms, two columns balanced, wrapping bottom-left to top-right */
   function dcTL(F, nm) {
-    var tl = PH.dc.querySelector('.pk-dc-tl'), IK = { pin: 'pin', rec: 'rec', r: 'rec', rank: 'star', nom: 'tro', win: 'tro', tv: 'tv', tier: 'bld' };
+    var tl = PH.dc.querySelector('.pk-dc-tl'), IK = { pin: 'pin', rec: 'rec', r: 'rec', rank: 'star', nom: 'tro', win: 'tro', tv: 'tv', tier: 'bld', hl: 'bld', fest: 'fest', tour: 'tour' };
     var nowY = new Date().getFullYear(), html = '', bf = 0;
     F.beats.forEach(function (b) {
       if (b.kind === 'pk') {
