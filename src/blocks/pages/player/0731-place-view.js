@@ -355,6 +355,17 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:min(58vh,520px)!important;min-height:340px!important;border-radius:24px 24px 0 0!important;overflow:hidden!important;background-color:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(21,17,15,.7),rgba(21,17,15,0))}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(21,17,15,.8)!important;border:1.5px solid rgba(242,237,227,.6)!important;box-shadow:0 2px 12px rgba(0,0,0,.5)!important;color:#F2EDE3!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      '/* Dec 17 (Zale via Studio -480): phone schedule rows get more love: photo 42% of the row, time and lineup on it, name, style in gold, one line, balanced */ ',
+      '@media (max-width:899px){html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar{display:grid!important;grid-template-columns:42% 1fr!important;column-gap:16px!important;align-items:center!important;padding:14px 16px!important;min-height:0!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p{width:100%!important;height:auto!important;aspect-ratio:4/3!important;border-radius:14px!important;background-size:cover!important;background-position:center 30%!important;position:relative!important;overflow:hidden!important}',
+      "html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p:after{content:'';position:absolute;inset:45% 0 0 0;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.78))}",
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p b{position:absolute!important;left:10px!important;bottom:22px!important;z-index:1;font:800 17px/1 Bricolage Grotesque,system-ui,sans-serif!important;color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p em{position:absolute!important;left:10px!important;bottom:8px!important;z-index:1;font:800 11px/1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.12em!important;color:#F2CF62!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p i{position:absolute!important;left:50%!important;top:42%!important;transform:translate(-50%,-50%)!important;z-index:1}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx b{font:800 19px/1.15 Bricolage Grotesque,system-ui,sans-serif!important;color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx em{font:700 14px/1.2 Bricolage Grotesque,system-ui,sans-serif!important;color:#F2CF62!important;font-style:normal!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx small{font:400 14px/1.35 Bricolage Grotesque,system-ui,sans-serif!important;color:#CFC9BC!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb svg{width:22px!important;height:22px!important;stroke:#F2EDE3!important;stroke-width:2.2!important}',   /* Zale 13:29: back and share always visible */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{left:0!important;right:0!important;bottom:0!important;padding:70px 20px 58px!important;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.5) 45%,rgba(21,17,15,.7) 100%)!important;z-index:3}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap > div{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}',
@@ -1609,7 +1620,7 @@
   };
   /* Dec 15 (design_farm-166/-168): the same first rows the place's Schedule shows, as data, so the Farm's half card and this sheet never
      disagree. __pkPlaceRows(id, {day, chip, n}) -> Promise of {day, days:[{id, f}], chips:[{l, n}], rows:[{t, n, a, s, i, l, kind, g,
-     key, u}]}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
+     key, u, ol}], days[].hours}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
   window.__pkPlaceRows = function (id, o) {
     o = o || {};
     return load().then(function () {
@@ -1625,10 +1636,14 @@
       return {
         day: day,
         chip: chip,
-        days: Ds.map(function (x) { return { id: x.id, f: x.f || '' }; }),
+        days: Ds.map(function (x) {   /* Dec 17 (Studio -480): each day's hours for the shown lineup (Music when Everything), e.g. "6 PM to 1 AM" */
+          var dr = R.filter(function (r) { return r.day === x.id && (chip === 'all' ? r.l === 'music' : r.l === chip); });
+          if (!dr.length) dr = R.filter(function (r) { return r.day === x.id; });
+          return { id: x.id, f: x.f || '', hours: dr.length ? span(dr) : '' };
+        }),
         chips: lineupsOf(R).map(function (x) { return { l: x.l, n: x.n }; }),
         rows: rows.map(function (r) {
-          return { t: r.t, n: r.n, a: r.ak, s: r.s, i: r.i, l: r.l, kind: r.kind, g: r.g, key: r.key, u: r.u };
+          return { t: r.t, n: r.n, a: r.ak, s: r.s, ol: r.ol || '', i: r.i, l: r.l, kind: r.kind, g: r.g, key: r.key, u: r.u };
         }),
       };
     });
