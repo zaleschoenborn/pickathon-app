@@ -497,8 +497,14 @@
     }
     [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
     frame(); addEventListener('resize', frame);
+    // Dec 16 20:40 (Zale, approved 2018 mock): lower left under the year lockup, the act on the photo: style, name, its one-line story
+    function fillNow(pc) { var nw = op.querySelector('.ss-now'); if (!nw || !pc) return; var nm = pc.dataset.n || '', cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+      var cd = Array.prototype.filter.call((op.closest('main') || document).querySelectorAll('.ss-q .ss-c[data-an]'), function (x) { return cn(x.dataset.an) === cn(nm); })[0];
+      var st = cd ? cd.querySelector('.ss-cx > span') : null;
+      nw.classList.add('sw'); setTimeout(function () { nw.querySelector('small').textContent = cd ? (cd.dataset.g || '').split('|')[0] : ''; nw.querySelector('strong').textContent = nm.toUpperCase(); nw.querySelector('p').textContent = st ? st.textContent : ''; nw.classList.remove('sw'); }, nw._on ? 700 : 0); nw._on = 1; }
+    fillNow(ph[c]);
     if (ph.length > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches))
-      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on');
+      iv = setInterval(function () { if (!op.isConnected) { clearInterval(iv); return; } ph[c].classList.remove('on'); c = (c + 1) % ph.length; ph[c].classList.add('on'); fillNow(ph[c]); var rg0 = op.querySelector('.ss-ring'); if (rg0) rg0.setAttribute('data-start', ph[c].dataset.n || '');
         // Dec 13 (Zale): the 2027 opening names whoever is on the photo (style and name), every 4 s, and Play starts the lineup at that act
         if (op.classList.contains('o27')) { var cp = op.querySelector('.o27cap'), rg = op.querySelector('.o27v .ss-ring'), ds = op.querySelectorAll('.o27dots i');
           if (cp) { var pc = ph[c]; cp.classList.add('sw');   // the name lands with its photo (the photo fades over 1.6 s)
@@ -526,9 +532,9 @@
     var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
     function apply() {
       // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
-      var on = chips.filter(function (c) { return c.classList.contains('on'); })[0], L = on ? on.dataset.lu : '', g = sel && (!L || L === 'music') ? sel.value : '';
+      var on = chips.filter(function (c) { return c.classList.contains('on'); })[0], L = on ? on.dataset.lu : '', g = sel && (!L || L === 'music') ? sel.value : '', G = sel && (!L || L === 'music') ? (sel.dataset.m ? sel.dataset.m.split('|') : (g ? [g] : [])) : [];
       if (dd) dd.hidden = !!L && L !== 'music';
-      cards.forEach(function (x) { x.hidden = (!!L && x.dataset.lu !== L) || (!!g && (x.dataset.g || '').split('|').indexOf(g) < 0); });
+      cards.forEach(function (x) { x.hidden = (!!L && x.dataset.lu !== L) || (G.length > 0 && !G.some(function (g1) { return (x.dataset.g || '').split('|').indexOf(g1) >= 0; })); });
       if (ring) { var v = vis().filter(function (x) { return x.dataset.u; }); if (v.length) { ring.setAttribute('data-q', v.map(function (x) { return x.dataset.u + '|' + x.dataset.an + ' · Pickathon ' + (L ? '2027' : y); }).join(';;')); ring.setAttribute('data-clip', v[0].dataset.u); } }
       prog();
     }
@@ -802,6 +808,72 @@
       try { if (window.__pkStar) [].forEach.call(pp.querySelectorAll('[data-pkstar]'), function (b) { b.setAttribute('aria-pressed', window.__pkStar.has('set', b.getAttribute('data-id')) ? 'true' : 'false'); }); } catch (x) {}
       pp.classList.add('on'); var px0 = pp.querySelector('.lu27px'); if (px0) px0.focus({ preventScroll: true });
     }
+
+    // Dec 16 20:45 (Zale: build the LOCKED pinned bar and filter, spec year_page_fixes_dec16 "LOCKED 15:35" and "CHANGED 16:05"; mocks
+    // lineup_bar_breathing_dec16_draft1 and music_two_styles_dec16_draft1). One bar for 2027 and past years. Row 1: year mark, the Lineup |
+    // Schedule switch (2027 only), the round filter button with its count badge. Row 2: what is on, "N of M"; the progress line under it.
+    // The old controls stay in the page, hidden, and do the work underneath (chips, the style select, the view tabs).
+    (function () {
+      var y27 = lu.classList.contains('ss-lu27'), yr = y27 ? '2027' : (lu.dataset.y || ''), bdg = op && op.querySelector('.ss-bdg');
+      var IF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>', IP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>', IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+      var B = document.createElement('div'); B.className = 'lub' + (y27 ? ' y27' : '');
+      B.innerHTML = '<div class="lub1"><span class="lub-y">' + (bdg ? '<img src="' + bdg.getAttribute('src') + '" alt="">' : '') + '<b>' + yr + '</b></span>' +
+        (y27 && vw ? '<div class="lub-sw" role="tablist" aria-label="View"><i class="lub-pl"></i><button type="button" role="tab" data-v="lu" aria-selected="true">' + IP + '<span>Lineup</span></button><button type="button" role="tab" data-v="sch" aria-selected="false">' + IC + '<span>Schedule</span></button></div>' : '') +
+        '<button type="button" class="lub-f" aria-expanded="false" aria-label="Filter">' + IF + '<i class="lub-n"></i></button></div>' +
+        '<div class="lub2"><button type="button" class="lub-t"></button><span class="lub-c"></span></div><div class="lub-pr"><i></i></div>' +
+        '<div class="lub-dd" hidden><p class="lub-h lub-hl"></p><div class="lub-g lub-l"></div><p class="lub-h lub-hs">Music styles &middot; pick any <button type="button" class="lub-clr">Clear</button></p><div class="lub-g lub-s"></div><button type="button" class="lub-go"></button></div>';
+      lu.insertBefore(B, lu.firstChild); lu.classList.add('lubon');
+      if (sgb) B.insertBefore(sgb, B.querySelector('.lub-dd'));   // Schedule's day line lives in the bar
+      var dd = B.querySelector('.lub-dd'), fb = B.querySelector('.lub-f'), GL = B.querySelector('.lub-l'), GS = B.querySelector('.lub-s'), go = B.querySelector('.lub-go'), tx = B.querySelector('.lub-t'), cnt = B.querySelector('.lub-c'), pr = B.querySelector('.lub-pr i');
+      var STY = sel ? Array.prototype.slice.call(sel.options).map(function (o) { return o.value; }).filter(Boolean) : [];
+      var PL = '', PS = [];   // picks inside the open panel
+      function curV() { return y27 && lu.classList.contains('sch') ? 'sch' : 'lu'; }
+      function curL() { var c = chips.filter(function (c) { return c.classList.contains('on'); })[0]; return c ? c.dataset.lu : 'music'; }
+      function curS() { return sel && sel.dataset.m ? sel.dataset.m.split('|') : []; }
+      function nm(c) { return (c.firstChild && c.firstChild.textContent || c.textContent).trim(); }
+      function luCards(L) { return cards.filter(function (x) { return !y27 || (x.dataset.lu || 'music') === L; }); }
+      function nOf(L, S) { return luCards(L).filter(function (x) { return !S.length || S.some(function (g) { return (x.dataset.g || '').split('|').indexOf(g) >= 0; }); }).length; }
+      function paint() {
+        var v = curV(), L = curL(), S = curS(), on = chips.filter(function (c) { return c.classList.contains('on') && !c.hidden; });
+        var ln = y27 ? (chips.filter(function (c) { return c.dataset.lu === L; }).map(nm)[0] || 'Music') : 'Music';
+        if (v === 'sch') { tx.textContent = on.length === chips.filter(function (c) { return !c.hidden; }).length ? 'Everything' : (on.length > 2 ? on.length + ' lineups' : on.map(nm).join(', ')); }
+        else tx.textContent = ln + ' \u00b7 ' + (L === 'music' && S.length ? (S.length > 2 ? S.length + ' styles' : S.map(function (g) { return g.split(/[ ,&]/)[0]; }).join(', ')) : 'All styles');
+        var nb = v === 'sch' ? (on.length < chips.filter(function (c) { return !c.hidden; }).length ? on.length : 0) : 1 + (L === 'music' ? S.length : 0);
+        var n = B.querySelector('.lub-n'); n.textContent = nb || ''; fb.classList.toggle('lit', !!nb);
+        B.querySelectorAll('.lub-sw button').forEach(function (b) { var o = b.dataset.v === v; b.classList.toggle('on', o); b.setAttribute('aria-selected', o ? 'true' : 'false'); });
+        var sw = B.querySelector('.lub-sw'); if (sw) sw.classList.toggle('r', v === 'sch');
+        var vb = lu.querySelector('.ss-pg b'), vt = lu.querySelector('.ss-pg i');
+        cnt.textContent = v === 'sch' ? '' : (vb ? vb.textContent : '1') + ' of ' + (vt ? vt.textContent : '');
+        pr.style.width = v === 'sch' ? '0' : (fl ? fl.style.width : '0');
+      }
+      function panel() {
+        var v = curV(), hs = B.querySelector('.lub-hs');
+        B.querySelector('.lub-hl').textContent = v === 'sch' ? 'Lineups to show' : 'Pick a lineup';
+        GL.innerHTML = y27 ? chips.filter(function (c) { return !c.hidden; }).map(function (c) { var o = v === 'sch' ? c.classList.contains('on') : c.dataset.lu === PL; return '<button type="button" class="lub-ch' + (o ? ' on' : '') + (v === 'sch' ? ' ck' : '') + '" data-l="' + c.dataset.lu + '"><span>' + nm(c) + '</span><i>' + luCards(c.dataset.lu).length + '</i></button>'; }).join('') : '<button type="button" class="lub-ch on" data-l="music"><span>Music</span><i>' + cards.length + '</i></button>';
+        var showS = v !== 'sch' && PL === 'music' && STY.length; hs.hidden = GS.hidden = !showS;
+        GS.innerHTML = showS ? '<button type="button" class="lub-ch' + (PS.length ? '' : ' on') + '" data-s=""><span>All styles</span><i>' + luCards('music').length + '</i></button>' + STY.map(function (g) { return '<button type="button" class="lub-ch' + (PS.indexOf(g) >= 0 ? ' on' : '') + '" data-s="' + g.replace(/"/g, '&quot;') + '"><span>' + g + '</span><i>' + nOf('music', [g]) + '</i></button>'; }).join('') : '';
+        go.textContent = v === 'sch' ? 'Show the schedule' : 'Show ' + nOf(PL, PL === 'music' ? PS : []) + ' artists';
+      }
+      function open(o) { dd.hidden = !o; fb.setAttribute('aria-expanded', o ? 'true' : 'false'); B.classList.toggle('dd', o); lu.classList.toggle('lubdim', o); if (o) { PL = curL(); PS = curS(); panel(); } }
+      fb.addEventListener('click', function () { open(dd.hidden); });
+      tx.addEventListener('click', function () { open(true); });
+      GL.addEventListener('click', function (e) { var b = e.target.closest('.lub-ch'); if (!b) return;
+        if (curV() === 'sch') { var c = chips.filter(function (c) { return c.dataset.lu === b.dataset.l; })[0]; if (c) c.click(); panel(); paint(); return; }
+        PL = b.dataset.l; if (PL !== 'music') PS = []; panel(); });
+      GS.addEventListener('click', function (e) { var b = e.target.closest('.lub-ch'); if (!b) return; var g = b.dataset.s;
+        if (!g) PS = []; else { var k = PS.indexOf(g); if (k >= 0) PS.splice(k, 1); else PS.push(g); } panel(); });
+      B.querySelector('.lub-clr').addEventListener('click', function () { PS = []; panel(); });
+      go.addEventListener('click', function () {
+        if (curV() !== 'sch') { if (y27) chips.forEach(function (c) { var o = c.dataset.lu === PL; c.classList.toggle('on', o); c.setAttribute('aria-selected', o ? 'true' : 'false'); });
+          if (sel) { sel.dataset.m = PL === 'music' ? PS.join('|') : ''; sel.value = ''; sel.dispatchEvent(new Event('change')); } else apply(); }
+        open(false); paint(); var t = lu.getBoundingClientRect().top + scrollY - 140; if (scrollY > t) scrollTo({ top: t });
+      });
+      B.querySelectorAll('.lub-sw button').forEach(function (b) { b.addEventListener('click', function () { var t = vw && vw.querySelector('[data-v="' + b.dataset.v + '"]'); if (t) t.click(); setTimeout(paint, 0); }); });
+      document.addEventListener('click', function (e) { if (!dd.hidden && (e.composedPath ? e.composedPath().indexOf(B) < 0 : !B.contains(e.target))) open(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dd.hidden) open(false); });
+      var pg = lu.querySelector('.ss-pg'); if (pg && window.MutationObserver) new MutationObserver(paint).observe(pg, { subtree: true, childList: true, characterData: true, attributes: true });
+      paint();
+    })();
     document.addEventListener('scroll', prog, { passive: true, capture: true }); prog();
   });
   (function () {

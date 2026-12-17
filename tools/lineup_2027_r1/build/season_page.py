@@ -38,6 +38,7 @@ try:
         for _r in csv.DictReader(open(ROOT + 'stream/' + _fs[-1], encoding='utf-8-sig')):
             if _r['show'].strip() == 'Summers' and (_r.get('hook') or '').strip(): _YHK[_r['season'].strip()] = _r['hook'].strip()
 except Exception as _e: print('year hooks', _e)
+_SS_NOW = '<div class="ss-now" aria-live="polite"><small></small><strong></strong><p></p></div>'
 _SS_RING = '<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></svg>'
 # Dec 15 (Zale, Dec 14: Lineup's seven music styles, every year): the style words come only from Lineup's file
 # (stream/style_picker_by_act_year_v<N>.csv, newest), matched by year and the act's exact name; never folded from genre tags here.
@@ -131,23 +132,23 @@ def season_page(y):
         out, yy = {}, 0.0
         for n in sorted(names, key=lambda k: rank[k]):
             out[n] = yy
-            if vis(n): yy += (z[n] if scale == 1 else 16 + (z[n] - 20) * .6) * LH
+            if vis(n): yy += (z[n] if scale == 1 else 16 + (z[n] - 20) * .45) * LH
         return out, yy
     nrk = nr if measured else tr
     dT, dHt = tops(tr, zT, 1, lambda n: True); dN, dHn = tops(nrk, zN, 1, lambda n: True)
-    pT, pHt = tops(tr, zT, .6, lambda n: tr[n] < 4); pN, pHn = tops(nrk, zN, .6, lambda n: nrk[n] < 4)
+    pT, pHt = tops(tr, zT, .6, lambda n: tr[n] < 6); pN, pHn = tops(nrk, zN, .6, lambda n: nrk[n] < 6)
     sp = ''
     for n in names:
         up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0
-        pmax = 16 + (max(zT[n], zN[n]) - 20) * .6
+        pmax = 16 + (max(zT[n], zN[n]) - 20) * .45
         sp += ('<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" '
                'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
-            ' up' if up else '', ' xt' if tr[n] >= 4 else '', ' xn' if nrk[n] >= 4 else '', _aslug(n), E(n), y,
+            ' up' if up else '', ' xt' if tr[n] >= 6 else '', ' xn' if nrk[n] >= 6 else '', _aslug(n), E(n), y,
             min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (max(dHt, dHn), max(pHt, pHn))
     more = len(music) - len(names)
-    tvn = ('<div class="sstv"><small>THE %s BILL, THEN AND NOW</small>'
-           '<div class="ssl"><b class="t0" data-s="0">%s</b><span class="trk" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i class="fl"></i><i class="kn"></i></span><b class="t1" data-s="1">TODAY</b></div></div>') % (y, y, y) if measured else (
+    tvn = ('<div class="sstv"><small>THEN AND NOW</small>'
+           '<div class="ssl"><b class="t0" data-s="0">%s BILL</b><span class="trk" role="slider" tabindex="0" aria-label="Slide from %s to today" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i class="fl"></i><i class="kn"></i></span><b class="t1" data-s="1">TODAY</b></div></div>') % (y, y) if measured else (
            '<div class="sstv"><small>THE %s BILL</small><p>As the poster printed it.</p></div>' % y)
     dates = (P.get('dates') or '').upper().replace(', %s' % y, '').replace(' %s' % y, '')
     h = header('', '', chip=y)
@@ -157,12 +158,12 @@ def season_page(y):
     _hk = _rm = ''
     h += ('<section class="ss-op%s" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="%s" role="button" tabindex="0" aria-label="Play the summer of %s">%s</span>'
-          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s%s<em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em>%s</div>'
-          '<div class="ss-r">%s<div class="ssns" %s>%s</div><span class="ssmore">%sAND %d MORE</span></div><i class="ss-st"></i></section>') % (
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s</div>'
+          '<div class="ss-r">%s<div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
-          badge, y, y, ('<span>%s &middot; PENDARVIS FARM</span>' % E(dates.split(' · ')[0].split(' &middot; ')[0])) if dates else '', ('<p class="ss-hk2">%s</p>' % E(_hk)) if _hk else '', len(acts), '<button type="button" class="ss-rd">Read the summer</button>' if _rm else '', tvn, nsh, sp, '', max(0, more))
+          badge, y, y, _SS_NOW, tvn, nsh, sp)
     if _rm:
         h += ('<dialog class="ss-dlg" aria-label="The summer of %s" style="--s1:%s;--s2:%s;--s3:%s"><i class="ss-dst"></i><button type="button" class="ss-x" aria-label="Close">&times;</button>'
               '<small>THE SUMMER OF %s</small><h3>%s</h3><p>%s</p></dialog>') % (y, st[0], st[1], st[2], y, E(_hk), E(_rm))
@@ -285,25 +286,25 @@ def lineup27_page(y):
     # photos), nothing starts by itself, the ring plays the lineup, the lockup lower left and the lineup on the right; no then and now,
     # the names are static in billing order (sizes step down, 20px floor). Phone shows the top four, clear of the ring.
     _zs = [44, 38, 34, 30, 27, 25, 23, 22, 21, 20]
-    _ph = lambda z: 16 + (z - 20) * .6
+    _ph = lambda z: 16 + (z - 20) * .45
     sp, yy, yp_ = '', 0.0, 0.0
     for i_, n in enumerate(top):
         z = _zs[i_] if i_ < len(_zs) else 20
         sp += ('<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
-            ' xt xn' if i_ >= 4 else '', _aslug(n), E(n), y, min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * z + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * _ph(z) + 1)), z, z, yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
+            ' xt xn' if i_ >= 6 else '', _aslug(n), E(n), y, min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * z + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * _ph(z) + 1)), z, z, yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
         yy += z * 1.18
-        if i_ < 4: yp_ += _ph(z) * 1.18
+        if i_ < 6: yp_ += _ph(z) * 1.18
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (yy, yp_)
     _bd27 = img('i/y27-circle.webp', 320, fmt='PNG') if loc('i/y27-circle.webp') else img('logo27-bat-only.png', 320, fmt='PNG')
     st27 = ['#D6B54A', '#C49BEA', '#86BDF0']
     h += ('<section class="ss-op ss-27" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
           '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon 2027">2027</b></div></div>'
-          '<span>AUGUST 5&ndash;8 &middot; PENDARVIS FARM</span><em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
-          '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div><span class="ssmore">AND %d MORE</span></div><i class="ss-st"></i></section>') % (
+          '%s</div>'
+          '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
           y, st27[0], st27[1], st27[2],
           ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i_ == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n'])) for i_, x in enumerate(rot)),
-          E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING, _bd27, len(playable), nsh, sp, more)
+          E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING, _bd27, _SS_NOW, nsh, sp)
     RCOL = ''
     _have = set(t for x in order for t in (x['ga'] or '').split('|') if t)
     gs = [t for t in STY7 if t in _have]
