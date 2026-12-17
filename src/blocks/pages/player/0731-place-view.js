@@ -374,7 +374,7 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.on i,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi[aria-pressed=true] i{background:#F2EDE3!important;color:#15110F!important;border-color:#F2EDE3!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.on span,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi[aria-pressed=true] span{color:#F2EDE3!important}'
 ,
-      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-sl{position:absolute!important;inset:0!important;height:100%!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal{position:absolute!important;inset:0!important;height:100%!important}','html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-sl{position:relative!important;inset:auto!important;height:100%!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-sl img{width:100%!important;height:100%!important;object-fit:cover!important}',
       'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:calc(55vh - 104px)!important;min-height:250px!important}',
       'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:none!important}',
@@ -387,7 +387,10 @@
       'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px!important;margin-top:8px!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:66px!important}',
       'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:62px!important}',
-      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:calc(58vh - 96px)!important}'
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:calc(58vh - 96px)!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.show{border-color:rgba(242,237,227,.85)!important;background:rgba(242,237,227,.14)!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.show i{background:#F2EDE3!important;color:#15110F!important;border-color:#F2EDE3!important;transition:background .35s,color .35s}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.show span{color:#F2EDE3!important}'
     ].join('');
     document.head.appendChild(c17);
 
@@ -1122,6 +1125,7 @@
         ln.hidden = !p.line;
         if (PV17) { bg.textContent = h.n + (S.tab === 'art' ? ' Art' : S.chip && S.chip !== 'all' ? ' ' + (GW[S.chip] || S.chip) : ''); ln.textContent = (S.tab === 'art' ? '' : S.chip && S.chip !== 'all' && window.__pkGuideLine ? window.__pkGuideLine(S.chip, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
         if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
+        if (PV17 && el) { var gk9 = p.bn || p.k === 'art' ? 'art' : p.k; Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { var on9 = x.getAttribute('data-g') === gk9; x.classList.toggle('show', on9); if (on9) { var rw9 = x.parentElement, l9 = x.offsetLeft - rw9.scrollLeft, r9 = l9 + x.offsetWidth; if (l9 < 8 || r9 > rw9.clientWidth - 8) { try { rw9.scrollTo({ left: Math.max(0, x.offsetLeft - (l9 < 8 ? 20 : rw9.clientWidth - x.offsetWidth - 20)), behavior: 'smooth' }); } catch (e9) {} } } }); }   /* Dec 17 03:27 (Zale): the button for the photo on screen lights up and the row nudges just enough to show it */
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;
         Array.prototype.forEach.call(dd.children, function (x, i) {
           x.className = i === on ? 'on' : '';
@@ -1131,7 +1135,8 @@
       requestAnimationFrame(paint);
     }, { passive: true });
     paint();
-    if (G[0] && G[0].lab && G.length > 1) {
+    if (PV17) setTimeout(function () { at = -1; paint(); }, 0);   /* light the first photo's button once the row exists */
+    if (G[0] && (G[0].lab || PV17) && G.length > 1) {
       w.classList.add('pkpv-gw');
       var stop = function () { clearInterval(w._rt); };
       tr.addEventListener('touchstart', stop, { passive: true });
