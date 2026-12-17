@@ -3486,6 +3486,49 @@
     });
     return F;
   }
+  /* Dec 17 (Zale 10:12, -462/-464): the uncut timeline (lx/tl/<ART>.json, design_lineup_watch's tl_feed) and the card does the choosing.
+     Rule v1: repeats out; every Pickathon visit, the origin, every first step up in room size, every award; other beats keep the best
+     two by rank in each year (Copy's wording first). The line thickens only on a first rise. */
+  var DCK = { origin: 'pin', album: 'rec', record: 'rec', chart: 'rank', list: 'rank', tv: 'tv', award_won: 'win', award_nom: 'nom', award: 'win' };
+  var DCM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dcTLIdx() {
+    if (!DC.tix) DC.tix = fetch('lx/tl/_index.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return DC.tix;
+  }
+  function dcTLLoad(sl) {
+    return dcTLIdx().then(function (I) {
+      var a = I[sl];
+      if (!a) return null;
+      return fetch('lx/tl/' + a + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    });
+  }
+  function dcFromTL(T, F) {
+    var rooms = (T.rooms || []).filter(function (r) { return r.first; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var tierAt = function (d) { var t = 0; rooms.forEach(function (r) { if (r.date.slice(0, 7) <= String(d).slice(0, 7)) t = Math.max(t, (+r.tier || 0) + 1); }); return t; };
+    var all = [], per = {};
+    (T.beats || []).forEach(function (b) {
+      if (b.dup_of) return;
+      var y = String(b.y || String(b.date || '').slice(0, 4));
+      if (b.kind === 'pickathon') {
+        var fb = F.beats.filter(function (x) { return x.kind === 'pk' && x.y === y; })[0] || { ph: [] };
+        var ph = b.photo ? [{ s: b.photo, p: '' }].concat(fb.ph.filter(function (x) { return x.s !== b.photo; })) : fb.ph;
+        all.push({ d: b.date || y, o: 0, b: { kind: 'pk', y: y, logo: fb.logo || 'i/y' + y.slice(2) + '-lockup.webp', wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
+        return;
+      }
+      var keep = b.kind === 'origin' || /^award/.test(b.kind);
+      var it = { d: b.date || y, o: 1, r: +b.rank || 9, keep: keep, cp: !!b.copy_text, b: { kind: DCK[b.kind] || 'pin', y: b.m ? DCM[b.m - 1] + ' ' + y : y, tx: b.copy_text || b.text, fut: !!b.future } };
+      (per[y] = per[y] || []).push(it);
+      all.push(it);
+    });
+    Object.keys(per).forEach(function (y) {
+      per[y].filter(function (x) { return !x.keep; }).sort(function (a, b) { return (b.cp - a.cp) || (a.r - b.r); }).slice(2).forEach(function (x) { x.cut = 1; });
+    });
+    rooms.forEach(function (r) {
+      all.push({ d: r.date, o: 2, b: { kind: 'tier', tier: r.word, venue: r.venue, y: r.date.slice(0, 4) } });
+    });
+    all = all.filter(function (x) { return !x.cut; }).sort(function (a, b) { var da = String(a.d).slice(0, 7), db = String(b.d).slice(0, 7); return da < db ? -1 : da > db ? 1 : a.o - b.o; });
+    return all.map(function (x) { x.b.t = tierAt(x.d); return x.b; });
+  }
   function dcFeed(k) {
     if (DC.feed[k]) return Promise.resolve(DC.feed[k]);
     return phLnLoad(k).then(function (html) { DC.feed[k] = dcParse(html); return DC.feed[k]; });
@@ -3692,9 +3735,11 @@
     DC.k = k;
     var lead = PH.dc.querySelector('.lead'), facts = PH.dc.querySelector('.pk-dc-facts'), tog = PH.dc.querySelector('.pk-dc-tog');
     if (!k) { lead.textContent = ''; facts.textContent = ''; tog.hidden = true; PH.dc.querySelector('.pk-dc-tl').hidden = true; return; }
-    Promise.all([dcFeed(k), wep()]).then(function (v) {
+    var sl0 = k.replace(/^a\//, '').replace(/-y\d{4}$/, '');
+    Promise.all([dcFeed(k), wep(), dcTLLoad(sl0)]).then(function (v) {
       if (PH.k !== k || !PH.dc) return;
-      var F = v[0], WD = v[1] || {}, sl = k.replace(/^a\//, '').replace(/-y\d{4}$/, '');
+      var F = v[0], WD = v[1] || {}, sl = sl0;
+      if (v[2] && v[2].beats && v[2].beats.length && !F.tl) { F.tl = 1; F.beats = dcFromTL(v[2], F); }
       if (ov && !q.g && F.kick) ov.querySelector('.k').textContent = F.kick;
       /* the hook: Watch's line for the act (first sentence cream, the turn in gold), else the shelf's own hook */
       var hk = (WD.line && WD.line[sl]) || F.hook || '', m0 = DC.hk = hk, m = /^(.+?[.!?])\s+(.+)$/.exec(hk), h = '';
@@ -3746,9 +3791,10 @@
           '<span>' + dcEsc(b.cap ? b.cap : cap) + '</span></span></li>';
         return;
       }
-      var fut = /^\d{4}$/.test(b.y) && +b.y > nowY, ic = fut ? 'cal' : IK[b.kind] || 'pin';
+      var fut = b.fut || (/^\d{4}$/.test(b.y) && +b.y > nowY), ic = fut ? 'cal' : IK[b.kind] || 'pin';
       if (b.kind === 'tier') {
-        html += '<li data-t="' + b.t + '"><span class="nd">' + dcSvg('bld') + '</span><i>First ' + dcEsc(b.tier.toLowerCase()) + '</i><span class="tier">' + dcSvg('bld') + dcEsc(b.tier) + '</span></li>';
+        html += '<li data-t="' + b.t + '">' + '<span class="nd">' + dcSvg('bld') + '</span>' + (b.y ? '<b>' + dcEsc(b.y) + '</b>' : '') +
+          '<i>' + (b.venue ? dcEsc(b.venue) : 'First ' + dcEsc(b.tier.toLowerCase())) + '</i><span class="tier">' + dcSvg('bld') + dcEsc(b.tier) + '</span></li>';
         return;
       }
       html += '<li data-t="' + b.t + '" class="' + (b.kind === 'win' || b.kind === 'nom' ? 'w' : '') + (fut ? ' fut' : '') + '"><span class="nd">' + dcSvg(ic) + '</span>' +
