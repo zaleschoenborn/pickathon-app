@@ -59,12 +59,19 @@ for g in ('Mission', 'Sustainability'):
     G[g] = {'band': band.get(g, ''), 'lines': {}, 'slides': []}
 # Dec 17 03:42 (Zale): Woods Art is a night shot of the woven build (the build's own 2026 cover), not people at a counter
 for _s in G.get('Architecture', {}).get('slides', []):
-    if _s.get('pl') == 'Woods': _s.update({'pho': 'PHO-0044799', 'i': 'i/gr27/pho-0044799.webp', 'y': '2026', 'p': '50% 50%', 'pt': '50% 50%', 'who': 'The Womack Sisters'})   # Zale 03:52: Art at a stage = scenic money shot (stage lit, huge crowd, the forest) at a high-magnitude set, not a repeat
+    if _s.get('pl') == 'Woods': _s.update({'pho': 'PHO-0044799', 'i': 'i/gr27/pho-0044799.webp', 'y': '2026', 'p': '50% 72%', 'pt': '50% 72%', 'who': 'The Womack Sisters'})   # Zale 03:52: Art at a stage = scenic money shot (stage lit, huge crowd, the forest) at a high-magnitude set, not a repeat
 # Dec 17 04:16 (Zale): Art stays in the majors; Kaleidoscope (Lucky 2026) belongs to Mission, not Art; Grove 2026 frog at night
 _keep = {'Lucky Barn', 'Grove', 'Market', 'Paddock', 'Woods', 'Cherry Hill', 'Courtyard'}
 if 'Architecture' in G:
     G['Architecture']['slides'] = [z for z in G['Architecture']['slides'] if z.get('slot') == 'hero' or (z.get('pl') in _keep and z.get('pl') != 'Lucky Barn')]
     for _s in G['Architecture']['slides']:
         if _s.get('pl') == 'Grove' and _s.get('slot') != 'hero': _s.update({'pho': 'PHO-0042206', 'i': 'i/gr27/pho-0042206.webp', 'y': '2026', 'p': '50% 45%', 'pt': '50% 45%'})
+# Dec 17 08:59 (Zale): Art starts at the Paddock (2025 night, lit forms over the crowd, cropped to the forms); the Bramble is one slide, not the lead
+if 'Architecture' in G:
+    _S = G['Architecture']['slides']; _h = [z for z in _S if z.get('slot') == 'hero']
+    _l = dict(_h[0]) if _h else None
+    if _l: _l.update({'slot': 'place', 'p': '62% 45%', 'pt': '62% 45%'})
+    _r = {z['pl']: z for z in _S if z.get('slot') != 'hero'}
+    G['Architecture']['slides'] = [{'pho': 'PHO-0039349', 'i': 'i/gr27/pho-0039349.webp', 'p': '34% 50%', 'pt': '34% 50%', 'y': '2025', 'pl': 'Paddock', 'slot': 'hero', 'who': ''}] + [_r[k] for k in ('Grove', 'Market', 'Woods', 'Cherry Hill', 'Courtyard') if k in _r] + ([_l] if _l else [])
 json.dump(G, open(os.path.join(HERE, 'guide_rot15.json'), 'w'), separators=(',', ':'))
 print({g: len(v['slides']) for g, v in G.items()})
