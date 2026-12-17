@@ -3134,15 +3134,15 @@
       '.pk-vo-mini button:focus-visible{outline:2px solid #F2CF62;outline-offset:-3px}',
       /* Dec 17 14:02-14:04 (Zale): the now-playing bar is smoked glass over the tiles (deep charcoal, about 75%, strong blur) with a
          cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
-      '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.62);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
+      '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.42);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
       '.pk-vo-shf:not(#pkz):before{top:10px;width:40px;margin-left:-20px;background:rgba(242,237,227,.55)}',
       '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
       '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
       '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
       '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
       '.pk-vo-shf.lu .ctl .c svg{width:20px;height:20px}',
-      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(43,38,40,calc(.62 + .38 * var(--pkF,1)));transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .25s;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
-      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:#2B2628;border-radius:0;box-shadow:none}',
+      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(43,38,40,calc(.42 + .46 * var(--pkF,1)));transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .25s;-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
+      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:rgba(43,38,40,.88);border-radius:0;box-shadow:none}',
       /* Dec 17 15:34 (Zale: "what about when it's all the way up?"): docked under the video the sheet squares its corners (the gold line
          under the video is its top edge); reading down, the header slims to one line with a hairline and a soft shadow, the same edge
          as anything that slides under a fixed bar */
