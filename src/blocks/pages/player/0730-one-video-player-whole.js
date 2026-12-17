@@ -3149,10 +3149,11 @@
       '.pk-vo-ln .pk-vo-lnx:not(#pkz){background:none}',
       '.pk-vo-ln .pk-vo-lnh{position:relative;z-index:2;transition:padding .2s}',
       '.pk-vo-ln .pk-vo-lnh img{transition:width .2s,height .2s}',
-      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh{box-shadow:0 1px 0 rgba(242,237,227,.12),0 10px 14px -10px rgba(0,0,0,.7);padding-bottom:8px!important}',
-      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh img{width:36px!important;height:36px!important}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh{box-shadow:0 1px 0 rgba(242,237,227,.12),0 10px 14px -10px rgba(0,0,0,.7);padding-top:2px!important;padding-bottom:10px!important}',
+      /* Dec 17 15:47 (Zale: the slim header's name was cut and sat off center): the picture goes (the video above already shows it), so the whole name fits; the title font sits high, so it gets a little optical lift */
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh img{display:none!important}',
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t span{display:none!important}',
-      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t b:not(#pkz#pkz){font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t b:not(#pkz#pkz){margin:0!important;padding-top:3px;font-size:16.5px!important;letter-spacing:.03em!important;line-height:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       /* Dec 17 15:42 (Zale: the handle sits lower once it's up): one grabber, 36x5, 8px from the top edge, closed, pulling, docked and reading; it never moves */
       '.pk-vo-ln .pk-vo-hd:not(#pkz){margin-top:0;height:auto;padding:0 0 11px;display:block}',
       '.pk-vo-ln .pk-vo-hd:not(#pkz) i{width:36px;height:5px;margin:8px auto 0;background:rgba(242,237,227,.55)}',
@@ -3638,6 +3639,7 @@
   function dcKindOf(b) {
     var x = (b.copy_text || b.text || ''), k = b.kind;
     if (/^award/.test(k) || /\b(grammy|award|nominat|won best|emerging artist|americana music association)\b/i.test(x)) return /nominat/i.test(x) || k === 'award_nom' ? 'nom' : 'win';
+    if (k === 'list' && /\b(comes out|released?|out on)\b/i.test(x)) return 'rec';   /* a release that sits on a list row is still a record */
     if (k === 'chart' || k === 'list' || /\b(billboard|no\. ?\d|#\d|chart|riaa|gold|platinum|year-end|best of)\b/i.test(x)) return 'rank';
     if (k === 'tv' || /\b(tiny desk|late night|tonight show|conan|colbert|fallon|kimmel|letterman|jools|austin city limits tv|on [A-Z][a-z]+ with)\b/i.test(x)) return 'tv';
     if (k === 'album' || k === 'record' || /\b(released|album|ep\b|lp\b|single|debut record|self-released)\b/i.test(x)) return 'rec';
@@ -5310,6 +5312,67 @@
     else close();
     return true;
   }
+  /* Dec 17 15:48 (Zale: the phone timeline "doesn't have a finish, right to today"): the phone notes' line came from the shelf feed,
+     which trims the story after the festival. On the phone it now uses the same uncut timeline as the desktop card (lx/tl, the same
+     choosing rule: records, awards and charts always; two other beats a year; first reach of each room size), keeps the feed's own
+     Pickathon year cards in place, and ends with a finish mark at Today. */
+  var TLMK = {
+    rec: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.1" fill="currentColor"/></svg>',
+    win: '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.8" fill="currentColor"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    nom: '<svg viewBox="0 0 20 20"><circle cx="10" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 11.6 5.6 18l4.4-2.2 4.4 2.2-1.6-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    rank: '<svg viewBox="0 0 20 20"><path d="M4 16V12M10 16V8M16 16V4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+    tv: '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    pin: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>'
+  };
+  function phTLMerge(root, k) {
+    if (dskOn() || dskMQ()) return;
+    dcTLLoad(String(k || '').replace(/^a\//, '')).then(function (T) {
+      var ol = root.querySelector('ol.ap2-line-l');
+      if (!T || !ol || ol._tl) return;
+      var it = dcFromTL(T, { beats: [] });
+      var pk = {};
+      [].forEach.call(ol.querySelectorAll(':scope > li.ap2-s'), function (li) { pk[li.getAttribute('data-sy')] = li; });
+      var pys = Object.keys(pk).sort(), first = pys[0] || '9999';
+      var old = ol.querySelectorAll(':scope > li.ap2-m').length, add = it.filter(function (b) { return b.kind !== 'pk' && b.kind !== 'tier'; }).length;
+      if (add < old) return;   /* never show less than the feed did */
+      var E = function (x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var sty = function (b) { var y = String(b.y || '').slice(-4); return '--w:' + (2 + 0.5 * (b.t || 0)) + ';--lc:' + (y >= first ? '#4f8a4a' : '#6b655e'); };
+      var out = [], used = {}, last = null, seenRec = {};
+      /* one record line per release month (an "album" row and a "record" row can describe the same release) */
+      it = it.filter(function (b) { if (b.kind !== 'rec') return true; var key = b.y; if (seenRec[key]) { if (String(b.tx).length > String(seenRec[key].tx).length) seenRec[key].tx = b.tx; return false; } seenRec[key] = b; return true; });
+      it.forEach(function (b) {
+        if (b.kind === 'pk') {
+          var li = pk[b.y];
+          if (li && !used[b.y]) { used[b.y] = 1; out.push(li.outerHTML); }
+          return;
+        }
+        if (b.kind === 'tier') {
+          out.push('<li class="ap2-d" style="' + sty(b) + '" title="' + E(b.venue) + '"><i class="ap2-dm" aria-hidden="true"></i><span>' + E(b.tier) + '</span></li>');
+          return;
+        }
+        var kk = TLMK[b.kind] ? b.kind : 'pin', big = /^(rec|win|nom|rank|tv)$/.test(kk), parts = String(b.y || '').split(' ');
+        var yr = parts.pop(), mo = parts.join(' ');
+        out.push('<li class="ap2-m ' + (big ? 'big' : 'q') + (kk === 'win' || kk === 'nom' ? ' aw' : '') + (b.fut ? ' fut' : '') + '" style="' + sty(b) + '"><i class="ap2-mk mk-' + kk + '" aria-hidden="true">' + TLMK[kk] + '</i>' +
+          '<span class="ap2-md">' + (mo ? '<small>' + E(mo) + '</small>' : '') + '<b>' + E(yr) + '</b></span><p>' + E(b.tx) + '</p></li>');
+        last = b;
+      });
+      Object.keys(pk).forEach(function (y) { if (!used[y]) out.push(pk[y].outerHTML); });
+      /* the finish: the line ends on a gold mark at Today */
+      var lw = it.length ? it[it.length - 1] : null;
+      out.push('<li class="ap2-m ap2-end" style="--w:' + (2 + 0.5 * ((lw && lw.t) || 0)) + ';--lc:#4f8a4a"><i class="ap2-mk mk-end" aria-hidden="true"></i><span class="ap2-md"><b>Today</b></span></li>');
+      ol.innerHTML = out.join('');
+      ol._tl = 1;
+      if (!root.querySelector('#pk-tl-end')) {
+        var st = document.createElement('style');
+        st.id = 'pk-tl-end';
+        st.textContent = '.ap2-line-l>li.ap2-end{padding-bottom:6px;min-height:28px}.ap2-line-l>li.ap2-end:before{bottom:auto;height:10px}' +
+          '.ap2-line-l>li.ap2-end .ap2-mk.mk-end:not(#pkz){width:16px!important;height:16px!important;margin-left:-8px!important;top:8px!important;left:-26px!important;border-radius:50%;background:#F2CF62!important;box-shadow:0 0 0 4px rgba(242,207,98,.18)!important}' +
+          '.ap2-line-l>li.ap2-end .ap2-md{top:6px}.ap2-line-l>li.ap2-end .ap2-md b{font-size:16px!important;letter-spacing:.04em}' +
+          '.ap2-line-l>li.fut p{color:#CFC7B8!important}';
+        root.appendChild(st);
+      }
+    });
+  }
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     try { var lnh = host.closest && host.closest('.pk-vo-ln'); if (lnh) lnh.classList.toggle('pk-vo-hasall', String(html).indexOf('ap2f-all') >= 0); } catch (e) {}
@@ -5326,6 +5389,7 @@
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
+    try { phTLMerge(root, PH.k); } catch (e) {}
     if (!document.querySelector('link[href="lx/fonts.css"]')) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
