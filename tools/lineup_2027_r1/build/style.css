@@ -2496,7 +2496,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f .ap2f-hook{margin:0 0 24px!important;font:800 22px/1.2 var(--sans,system-ui,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;color:#F2EDE3!important;max-width:24em}
 .ap2f .ap2-line-l{padding-left:100px!important;margin:0!important}
 .ap2f .ap2-line-l .ap2-md{left:-100px!important;width:50px!important;text-align:left!important}
-.ap2f li.ap2-m .ap2-mk{width:36px!important;height:36px!important;margin-left:-18px!important;top:-6px!important;box-shadow:0 0 0 1.5px #5A5254!important;background:#2B2628!important}
+.ap2f li.ap2-m .ap2-mk{left:-33px!important;width:36px!important;height:36px!important;margin-left:-18px!important;top:-6px!important;box-shadow:0 0 0 1.5px #5A5254!important;background:#2B2628!important}
 .ap2f li.ap2-m .ap2-md small{font:700 14px/1.1 var(--sans,system-ui,sans-serif)!important;color:#A39C90!important}
 .ap2f li.ap2-m .ap2-md b{font-size:18px!important;color:#F2CF62!important}
 .ap2f li.ap2-m p,.ap2f li.ap2-m.q p,.ap2f li.ap2-m.big p{font:400 16px/1.4 var(--sans,system-ui,sans-serif)!important;color:#F2EDE3!important}
@@ -2519,3 +2519,11 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f .ap2f-soc{display:flex;flex-wrap:wrap;gap:12px}
 .ap2f .ap2f-soc a{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;border-radius:50%!important;border:1.5px solid #5A5254!important;background:none!important;color:#F2EDE3!important}
 .ap2f .ap2f-soc a svg{width:22px;height:22px}
+
+/* Dec 16 20:05 (Zale: "if these are supposed to be records it doesn't look like it, things are off center, not on the axis"): every beat sits
+   dead on the spine (center = the line); a record beat is a black disc with grooves and a gold label; other icons read at 18px */
+.ap2f li.ap2-d .ap2-dm,.ap2f li.ap2-s>.ap2-ic{left:-33px!important}
+.ap2f li.ap2-m .ap2-mk svg{width:18px!important;height:18px!important;color:#E6DFD3}
+.ap2f li.ap2-m .ap2-mk.mk-pin svg{width:10px!important;height:10px!important}
+.ap2f li.ap2-m .ap2-mk.mk-rec{background:radial-gradient(circle,#F2CF62 0 4px,#14110F 4.5px 6px,transparent 6.5px),repeating-radial-gradient(circle,#14110F 0 1.5px,#2E2A2B 2px 3px)!important;box-shadow:0 0 0 1.5px #5A5254!important}
+.ap2f li.ap2-m .ap2-mk.mk-rec svg{display:none!important}

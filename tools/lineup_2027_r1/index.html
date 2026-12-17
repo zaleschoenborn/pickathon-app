@@ -2496,7 +2496,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f .ap2f-hook{margin:0 0 24px!important;font:800 22px/1.2 var(--sans,system-ui,sans-serif)!important;letter-spacing:0!important;text-transform:none!important;color:#F2EDE3!important;max-width:24em}
 .ap2f .ap2-line-l{padding-left:100px!important;margin:0!important}
 .ap2f .ap2-line-l .ap2-md{left:-100px!important;width:50px!important;text-align:left!important}
-.ap2f li.ap2-m .ap2-mk{width:36px!important;height:36px!important;margin-left:-18px!important;top:-6px!important;box-shadow:0 0 0 1.5px #5A5254!important;background:#2B2628!important}
+.ap2f li.ap2-m .ap2-mk{left:-33px!important;width:36px!important;height:36px!important;margin-left:-18px!important;top:-6px!important;box-shadow:0 0 0 1.5px #5A5254!important;background:#2B2628!important}
 .ap2f li.ap2-m .ap2-md small{font:700 14px/1.1 var(--sans,system-ui,sans-serif)!important;color:#A39C90!important}
 .ap2f li.ap2-m .ap2-md b{font-size:18px!important;color:#F2CF62!important}
 .ap2f li.ap2-m p,.ap2f li.ap2-m.q p,.ap2f li.ap2-m.big p{font:400 16px/1.4 var(--sans,system-ui,sans-serif)!important;color:#F2EDE3!important}
@@ -2519,6 +2519,14 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f .ap2f-soc{display:flex;flex-wrap:wrap;gap:12px}
 .ap2f .ap2f-soc a{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;border-radius:50%!important;border:1.5px solid #5A5254!important;background:none!important;color:#F2EDE3!important}
 .ap2f .ap2f-soc a svg{width:22px;height:22px}
+
+/* Dec 16 20:05 (Zale: "if these are supposed to be records it doesn't look like it, things are off center, not on the axis"): every beat sits
+   dead on the spine (center = the line); a record beat is a black disc with grooves and a gold label; other icons read at 18px */
+.ap2f li.ap2-d .ap2-dm,.ap2f li.ap2-s>.ap2-ic{left:-33px!important}
+.ap2f li.ap2-m .ap2-mk svg{width:18px!important;height:18px!important;color:#E6DFD3}
+.ap2f li.ap2-m .ap2-mk.mk-pin svg{width:10px!important;height:10px!important}
+.ap2f li.ap2-m .ap2-mk.mk-rec{background:radial-gradient(circle,#F2CF62 0 4px,#14110F 4.5px 6px,transparent 6.5px),repeating-radial-gradient(circle,#14110F 0 1.5px,#2E2A2B 2px 3px)!important;box-shadow:0 0 0 1.5px #5A5254!important}
+.ap2f li.ap2-m .ap2-mk.mk-rec svg{display:none!important}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -4104,13 +4112,15 @@ function pkPick(box, opt) {
   }
   document.addEventListener('click', function (e) {
     if (!window.__pkRadio) return;
-    var c = e.target.closest('.ss-lu27 .ss-c[data-an]'); if (!c || e.target.closest('.pk-star1')) return;
-    var lu27 = c.closest('.ss-lu27');
-    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden; });
+    var c = e.target.closest('.ss-lu .ss-c[data-an], .ss-lu27 .ss-c[data-an]'); if (!c || e.target.closest('.pk-star1')) return;
+    var lu27 = c.closest('.ss-lu27, .ss-lu'), y27 = lu27.classList.contains('ss-lu27');
+    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && (y27 || x.dataset.u || x === c); });
     var i0 = cs.indexOf(c); if (i0 < 0) return;
-    var L27 = cs.map(luIt);
+    // Dec 16 19:45 (Zale): a past summer's lineup opens the same one player as 2027: that year's lineup as the season, its acts as the episodes
+    var yy = y27 ? '2027' : (c.dataset.ay || ''), sl = y27 ? 'The 2027 Lineup' : 'Pickathon ' + yy;
+    var L27 = cs.map(function (x) { var o = luIt(x); o.vn = sl; if (!y27 && o.c) o.c = o.a + (o.u ? ' \u00b7 Pickathon ' + yy : ''); if (!y27) o.s = ''; return o; });
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
+    window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
   }, true);
   document.addEventListener('click', function (e) {
     if (!window.__pkVideo) return;
@@ -4119,11 +4129,12 @@ function pkPick(box, opt) {
     if (c.hasAttribute('data-aplay') && window.__pkArtistPlay) { e.preventDefault(); e.stopPropagation(); window.__pkArtistPlay(c.getAttribute('data-aplay'), c.getAttribute('data-ay') || '', c.getAttribute('data-u') || c.getAttribute('data-clip'), c.getAttribute('data-sn') || ''); return; }
     // Dec 12 19:20 (Zale): the 2027 lineup plays each artist's promo video in the shared player, as a season of its own (phone: pinned video,
     // context bar, episodes, liner notes); the cards' bio photos are the episode pictures. 2026 is the stand-in until 2027 lands.
-    var op27 = c.closest('.ss-27, .o27r');
+    var op27 = c.closest('.ss-27, .o27r') || (c.closest('.ss-op[data-y]') && (c.closest('main') || document).querySelector('.ss-lu') ? c.closest('.ss-op[data-y]') : null);
     if (op27 && window.__pkRadio) {
-      var lu27 = op27.parentNode && op27.parentNode.querySelector('.ss-lu27');
-      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden; }) : [];
-      var L27 = cs.map(luIt);
+      var lu27 = (op27.parentNode && op27.parentNode.querySelector('.ss-lu27')) || (op27.closest('main') || document).querySelector('.ss-lu27, .ss-lu'), y27 = !!(lu27 && lu27.classList.contains('ss-lu27'));
+      var yy = y27 ? '2027' : (op27.getAttribute('data-y') || ''), sl = y27 ? 'The 2027 Lineup' : 'Pickathon ' + yy;
+      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && (y27 || x.dataset.u); }) : [];
+      var L27 = cs.map(function (x) { var o = luIt(x); o.vn = sl; if (!y27) { o.c = o.a + ' \u00b7 Pickathon ' + yy; o.s = ''; } return o; });
       if (L27.length) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
@@ -4139,7 +4150,7 @@ function pkPick(box, opt) {
             i0 = 0;
           }
         }
-        window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
+        window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
         return;
       }
     }

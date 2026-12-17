@@ -429,13 +429,15 @@ function pkPick(box, opt) {
   }
   docOn('click', function (e) {
     if (!window.__pkRadio) return;
-    var c = lxT(e).closest('.ss-lu27 .ss-c[data-an]'); if (!c || lxT(e).closest('.pk-star1')) return;
-    var lu27 = c.closest('.ss-lu27');
-    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden; });
+    var c = lxT(e).closest('.ss-lu .ss-c[data-an], .ss-lu27 .ss-c[data-an]'); if (!c || lxT(e).closest('.pk-star1')) return;
+    var lu27 = c.closest('.ss-lu27, .ss-lu'), y27 = lu27.classList.contains('ss-lu27');
+    var cs = Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && (y27 || x.dataset.u || x === c); });
     var i0 = cs.indexOf(c); if (i0 < 0) return;
-    var L27 = cs.map(luIt);
+    // Dec 16 19:45 (Zale): a past summer's lineup opens the same one player as 2027: that year's lineup as the season, its acts as the episodes
+    var yy = y27 ? '2027' : (c.dataset.ay || ''), sl = y27 ? 'The 2027 Lineup' : 'Pickathon ' + yy;
+    var L27 = cs.map(function (x) { var o = luIt(x); o.vn = sl; if (!y27 && o.c) o.c = o.a + (o.u ? ' \u00b7 Pickathon ' + yy : ''); if (!y27) o.s = ''; return o; });
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
+    window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
   }, true);
   docOn('click', function (e) {
     if (!window.__pkVideo) return;
@@ -444,11 +446,12 @@ function pkPick(box, opt) {
     if (c.hasAttribute('data-aplay') && window.__pkArtistPlay) { e.preventDefault(); e.stopPropagation(); window.__pkArtistPlay(c.getAttribute('data-aplay'), c.getAttribute('data-ay') || '', c.getAttribute('data-u') || c.getAttribute('data-clip'), c.getAttribute('data-sn') || ''); return; }
     // Dec 12 19:20 (Zale): the 2027 lineup plays each artist's promo video in the shared player, as a season of its own (phone: pinned video,
     // context bar, episodes, liner notes); the cards' bio photos are the episode pictures. 2026 is the stand-in until 2027 lands.
-    var op27 = c.closest('.ss-27, .o27r');
+    var op27 = c.closest('.ss-27, .o27r') || (c.closest('.ss-op[data-y]') && (c.closest('main') || document).querySelector('.ss-lu') ? c.closest('.ss-op[data-y]') : null);
     if (op27 && window.__pkRadio) {
-      var lu27 = op27.parentNode && op27.parentNode.querySelector('.ss-lu27');
-      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden; }) : [];
-      var L27 = cs.map(luIt);
+      var lu27 = (op27.parentNode && op27.parentNode.querySelector('.ss-lu27')) || (op27.closest('main') || document).querySelector('.ss-lu27, .ss-lu'), y27 = !!(lu27 && lu27.classList.contains('ss-lu27'));
+      var yy = y27 ? '2027' : (op27.getAttribute('data-y') || ''), sl = y27 ? 'The 2027 Lineup' : 'Pickathon ' + yy;
+      var cs = lu27 ? Array.prototype.slice.call(lu27.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && (y27 || x.dataset.u); }) : [];
+      var L27 = cs.map(function (x) { var o = luIt(x); o.vn = sl; if (!y27) { o.c = o.a + ' \u00b7 Pickathon ' + yy; o.s = ''; } return o; });
       if (L27.length) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         // Dec 13: Play on the photo starts at the act shown. Dec 15 (Zale: "played the wrong video"): read the act from the photo that is
@@ -464,7 +467,7 @@ function pkPick(box, opt) {
             i0 = 0;
           }
         }
-        window.__pkRadio(L27, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
+        window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
         return;
       }
     }

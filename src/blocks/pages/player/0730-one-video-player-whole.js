@@ -710,8 +710,10 @@
       fill(t);
       return;
     }
+    /* Dec 16 20:00 (Zale: "I hear another video behind it if I've gone through several unplayed"): a frame that never started may not
+       hear the pause (YouTube drops commands before it is ready) and starts later behind the new video, so it is removed, not parked */
     Object.keys(engs).forEach(function (q) {
-      if (q === kk || S.sp) {
+      if (q === kk || S.sp || (engs[q] === fr && !started)) {
         engs[q].remove();
         delete engs[q];
       } else park(engs[q]);
@@ -1202,7 +1204,7 @@
       ':root{' + vars + '}' +
       LNC.replace(/:host\b/g, ':root') +
       '\nhtml,body{margin:0;background:#2B2628;overflow:hidden;color:#F2EDE3;font-family:' + (getComputedStyle(host).fontFamily || 'system-ui,sans-serif').replace(/[<>]/g, '') + '}.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
-      '.ap2-hero,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
+      '.ap2-hero,.ap2-next,.ap2:not(.ap2f) .ap2-kick,.shelf.yl .sub,.shelf.yl .seeall,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
       '.ap2{padding-top:2px!important}.shelf{margin-top:18px!important}' +
       /* Dec 15 (design_studio-247 #2, #4): no circle back to the page you came from, and Share only on the video corner */
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style></head><body><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +
@@ -2239,6 +2241,12 @@
     return '';
   }
   function show(list, label, nm, yr, ctx, i0) {
+    /* Dec 16 19:45 (Zale: "it brings up the old player that's not even used anymore"): every play opens the one player. A list with no
+       series of its own (A Concert A Day, a reel, a single clip) becomes a one-season series named by its label */
+    if (!ctx && list && list.length) {
+      var ay = String(yr || '').match(/\d{4}/) || String(label || '').match(/(?:19|20)\d\d/) || String((list[0] && list[0].y) || '').match(/\d{4}/);
+      ctx = { key: 'q:' + (label || (list[0] && list[0].u) || ''), show: label || (list[0] && list[0].a) || 'Pickathon', y: ay ? ay[0] : '', episodes: list.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, auto: 1 };
+    }
     curLab = label || '';
     curYr = yr || null;
     warm();
@@ -2669,6 +2677,8 @@
       M + ' .pk-vo-sh2.pk-vo-ln{top:var(--pkVH,56vw)!important;background:#2B2628!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s!important}',
       M + ' .pk-vo-sh2.pk-vo-ln.open{opacity:1;visibility:visible;transition:opacity .2s!important}',
       M + ' .pk-vo-eps{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}',
+      /* Dec 16 20:10 (Zale: "it doesn't scroll"): the phone player is a page; the video stays pinned on top while the tiles scroll under it */
+      M + ':not(.pk-vo-dock){overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
       /* desktop: list column left, video right */
       P + '{--pkLW:500px}',
       P + ' .pk-vo-col{padding:var(--pkG) var(--pkG) var(--pkG) calc(var(--pkLW) + var(--pkG) * 2)!important;justify-content:flex-start!important}',
@@ -2678,8 +2688,7 @@
       P + ' .pk-vo-cb{left:var(--pkG)!important;right:auto!important}',
       P + ' .pk-vo-upw{position:fixed!important;left:var(--pkG)!important;top:calc(var(--pkG) + 104px)!important;bottom:0!important;width:var(--pkLW)!important;flex:none!important;z-index:5}',
       P + ':has(.pk-vo-cb.l2) .pk-vo-upw,' + P + ':has(.pk-vo-cb.l2) .pk-vo-ln{top:calc(var(--pkG) + 214px)!important}',
-      P + '.pk-vo-art .pk-vo-upw,' + P + '.pk-vo-art .pk-vo-ln{top:var(--pkG)!important}',
-      P + ' .pk-vo-up.pk-vo-eps:not(#pkz#pkz#pkz){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;align-content:start!important;gap:12px!important;height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;padding:0 0 var(--pkG)!important;scroll-snap-type:none!important}',
+      P + ' .pk-vo-up.pk-vo-eps:not(#pkz#pkz#pkz){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-rows:none!important;grid-auto-rows:max-content!important;align-items:start!important;align-content:start!important;gap:12px!important;height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;padding:0 0 var(--pkG)!important;scroll-snap-type:none!important}',
       P + ' .pk-vo-up.pk-vo-eps>button:not(#pkz#pkz#pkz){width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/5!important}',
       P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{grid-column:1/-1;align-self:start!important;padding:8px 0 0!important}',
       P + ' .pk-vo-ln{left:var(--pkG)!important;right:auto!important;top:calc(var(--pkG) + 104px)!important;width:var(--pkLW)!important;z-index:9!important;background:#2B2628!important;border-radius:8px 8px 0 0!important}',
@@ -2755,7 +2764,7 @@
       P + ':has(.pk-vo-cb.l2) .pk-vo-shf{top:calc(var(--pkG) + 214px)!important}',
       P + ':has(.pk-vo-cb.l2) .pk-vo-ln{top:calc(var(--pkG) + 214px + ' + SHH + ')!important}',
       /* an artist's own list has no series bar: the stack moves up */
-      P + '.pk-vo-art .pk-vo-cb{display:none!important}',
+      /* Dec 16 20:00 (Zale): an artist's series keeps its series title top left like every other series */
       P + '.pk-vo-art .pk-vo-shf{top:var(--pkG)!important}',
       P + '.pk-vo-art .pk-vo-ln{top:calc(var(--pkG) + ' + SHH + ')!important}',
       /* the season picker: the phone's tiles, over the right side under the series bar; Season becomes its x */
@@ -4124,7 +4133,9 @@
       /* Dec 16 (draft 11): on desktop the notes sit on the page black, not a card, so the notes' charcoal follows */
       ((dskOn() || dskMQ()) ? String(LNC).replace(/#2b2829/gi, '#080a07').replace(/43,\s*40,\s*41/g, '8,10,7') + '\n.phone:not(.lu27) section.ap2:not(#pkz),.phone:not(.lu27) .screen>.ap2:not(#pkz){padding-left:0!important;padding-right:0!important}' : LNC) +
       '\n.phone{max-width:none;margin:0;padding:0;min-height:0;background:transparent}.screen{display:block;background:transparent}' +
-      '.ap2-hero,.shelf,.ap2-next,.ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
+      '.ap2-hero,.shelf:not(.yl),.shelf.yl .sub,.shelf.yl .seeall,.ap2-next,.ap2:not(.ap2f) .ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
+      /* Dec 16 (Zale): If you like sits at the foot like Follow: a quiet label, then a row of 4:5 tiles */
+      '.shelf.yl{margin:8px 16px 48px!important;padding:24px 0 0!important;border-top:1px solid #3A3436}.shelf.yl .sh-h{padding:0!important;margin:0 0 12px!important}.shelf.yl .kick{display:none!important}.shelf.yl h2{margin:0!important;font:700 14px/1.2 system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#A39C90!important}.shelf.yl .swipe{padding:0!important;gap:10px!important}.shelf.yl .swipe>.card.tt{width:132px!important;height:165px!important}.shelf.yl .card .cwhen{font:700 12px/1.2 system-ui,sans-serif!important;letter-spacing:.08em!important}.shelf.yl .card .cname{font-size:15px!important;line-height:1.1!important}' +
       '.ap2{padding-top:4px!important}' +
       /* Dec 15 (design_studio-247 #2, #4): no circle back to the page you came from, and Share only on the video corner */
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
@@ -4161,6 +4172,16 @@
         phLiner(false);
         phFrom();
         window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || '', ap.getAttribute('data-sn') || '');
+        return;
+      }
+      /* Dec 16 (Zale): "If you like" at the foot of the notes: tapping an act plays that act's series */
+      var yc = t.closest('.shelf.yl .card[data-art]');
+      if (yc && window.__pkArtistPlay) {
+        e.preventDefault();
+        e.stopPropagation();
+        phLiner(false);
+        phFrom();
+        window.__pkArtistPlay(yc.getAttribute('data-art'), yc.getAttribute('data-ay') || '', '', '');
         return;
       }
       var a = t.closest('a[href="#"],[data-go]');
