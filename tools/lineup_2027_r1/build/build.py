@@ -2282,8 +2282,8 @@ for _nm, _s, _ys in _ARC['names']:
     _ARC['visits'][_s] = _vs
 # Series: shows from the Video Ledger (series_name), most watched first; old place names wait for Festival History's roll-up
 _SER_LU = {'Spoken': 'words', 'Imagine': 'words', 'Laugh': 'comedy', 'Seriously?': 'comedy'}   # Dec 5: Family program held (its videos are mislabeled bands; Video Catalog row)
-_SER_MUSIC = ['A Concert A Day', 'Live and Breathing', 'KEXP at Pickathon', 'Slab Sessions', 'Pumphouse Sessions', 'Edge Sessions', 'On The Farm Sessions',
-              'Luna Sessions', 'Old Growth Sessions', 'Logging Road Sessions', 'Natural Beardy Sessions', 'Curation Series']
+_SER_MUSIC = ['A Concert A Day', 'Live and Breathing', 'Bunny Glade', 'Slab Sessions', 'Pumphouse Sessions', 'Edge Sessions', 'On The Farm Sessions',
+              'Luna Sessions', 'Old Growth Sessions', 'Natural Beardy Sessions', 'Curation Series']
 _VTH = {}; _VW = {}
 for _v in d['videos']:
     _u = _vurl(_v).split('&')[0] if _vurl(_v) else ''
@@ -2396,7 +2396,7 @@ if STREAM_HOME:
     # Dec 10 (Zale): the artist player and the "More from <series>" swap read one compact file: every Watch episode with its show and artist,
     # the shows' lines and season texts, the A Concert A Day full sets, and each act-year's story opening (the year text on the season card).
     _SERM = {'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken',
-             'Logging Road Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
+             'Old Growth Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
              'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage'}
     _war, _wmap = [], {}
     def _wa(i):
