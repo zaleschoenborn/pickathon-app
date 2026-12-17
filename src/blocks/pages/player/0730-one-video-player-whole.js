@@ -3412,6 +3412,14 @@
       R + ' .pk-dc-rm p{margin:0 0 8px;font-size:17px;line-height:1.55;color:rgba(242,237,227,.85)}',
       R + ' .pk-dc-rm p.th{color:var(--dcCr);font-weight:600}',
       R + ' .pk-dc-rm p.th span{color:var(--dcGt);margin-right:10px;font-weight:800}',
+      R + ' .pk-dc-eps button.pk-dc-off{display:none!important}',
+      R + ' .pk-dc-eps:has(.pk-dc-sea) .pk-dc-yr{display:none!important}',
+      R + ' .pk-dc-sea{position:relative;display:flex;flex-direction:column;gap:2px;padding:0 20px 0 18px;border-left:1px solid rgba(242,237,227,.25);cursor:pointer}',
+      R + ' .pk-dc-sea .l{font:500 14px/1.2 ' + B + ';color:var(--dcMut)}',
+      R + ' .pk-dc-sea b{position:relative;font:400 26px/1.1 ' + D + '!important;color:var(--dcGt);border-bottom:2px solid var(--dcGt);padding-right:22px}',
+      R + ' .pk-dc-sea b::after{content:"";position:absolute;right:2px;top:50%;margin-top:-3px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--dcGt)}',
+      R + ' .pk-dc-sea select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}',
+      R + ' .pk-dc-sea:focus-within b{outline:2px solid var(--dcGt);outline-offset:3px}',
       R + ' .pk-dc-yr{position:absolute;right:12px;top:10px;z-index:5;font:700 12px/1 ' + B + ';letter-spacing:.1em;color:var(--dcCr);background:rgba(21,17,15,.7);padding:5px 8px;border-radius:5px}',
       R + ' .pk-dc-eps .pk-vo-up .lnb,' + R + ' .pk-dc-eps .pk-vo-up [class*="liner"]{display:none!important}',
       R + ' .pk-dc-eps.fold .pk-vo-up.pk-vo-eps{max-height:780px!important;overflow:hidden!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent)}',
@@ -3539,8 +3547,34 @@
         bk.onclick = function () { var p = PH.dcPrev; PH.dcPrev = null; if (p) { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); dcTop(); } };
         ah.appendChild(bk);
       }
+      /* Dec 17 09:40 (Zale): an artist with 10 or more videos in any one year gets a Season picker, next to the title like a series */
+      var YC = {}, YS = [];
+      Q.forEach(function (x) { var y = String((x && x.y) || ''); if (!y) return; if (!YC[y]) { YC[y] = 0; YS.push(y); } YC[y]++; });
+      YS.sort();
+      var big = YS.some(function (y) { return YC[y] >= 10; }), cnt = phEl('span', 'cnt');
+      DC.sea = '';
+      if (big && YS.length > 1) {
+        var sp = phEl('label', 'pk-dc-sea'), sb = phEl('b'), sel = document.createElement('select');
+        sp.appendChild(phEl('span', 'l', 'Season'));
+        sp.appendChild(sb);
+        sel.setAttribute('aria-label', 'Season');
+        YS.forEach(function (y) { var op = document.createElement('option'); op.value = y; op.textContent = y + ' \u00b7 ' + YC[y] + (YC[y] === 1 ? ' video' : ' videos'); sel.appendChild(op); });
+        sp.appendChild(sel);
+        PH.dcSea = function (y) {
+          y = String(y || '');
+          if (!YC[y]) y = YS[YS.length - 1];
+          DC.sea = y;
+          sel.value = y;
+          sb.textContent = y;
+          cnt.textContent = YC[y] + (YC[y] === 1 ? ' video' : ' videos');
+          dcSeaApply();
+        };
+        sel.onchange = function () { PH.dcSea(sel.value); };
+        ah.appendChild(sp);
+      } else PH.dcSea = null;
       ah.appendChild(phEl('span', 'lbl', 'All their Pickathon videos'));
-      ah.appendChild(phEl('span', 'cnt', Q.length + (Q.length === 1 ? ' video' : ' videos')));
+      cnt.textContent = Q.length + (Q.length === 1 ? ' video' : ' videos');
+      ah.appendChild(cnt);
       E.appendChild(ah);
     } else if (PH.cb) {
       /* a place series (Galaxy Barn and every stage the same): its read-me and this season's theme above the Season picker */
@@ -3565,14 +3599,16 @@
           var q2 = Q[+b.getAttribute('data-ix')] || {};
           if (q2.y && !b.querySelector('.pk-dc-yr')) b.appendChild(phEl('span', 'pk-dc-yr', String(q2.y)));
         });
+        dcSeaApply();
       };
+      if (PH.dcSea) PH.dcSea((Q[i] || {}).y);
       yrs();
       if (DC.mo) DC.mo.disconnect();
       DC.mo = new MutationObserver(yrs);
       DC.mo.observe(uw, { childList: true, subtree: true });
     }
     var lu = shm && shm.key === 'lu27';
-    if ((lu && Q.length > 15) || (shm && shm.artist && Q.length > 9)) {
+    if ((lu && Q.length > 15) || (shm && shm.artist && Q.length > 9 && !DC.sea)) {
       E.classList.add('fold');
       var mb = phEl('div', 'more'), m2 = phEl('button', 'pk-dc-btn');
       m2.type = 'button';
@@ -3589,6 +3625,14 @@
     if (!DC.tick) DC.tick = setInterval(dcTick, 500);
     dcWake();
     DC.k = '';
+  }
+  function dcSeaApply() {
+    var uw = PH.dc && PH.dc.querySelector('.pk-vo-upw');
+    if (!uw) return;
+    [].forEach.call(uw.querySelectorAll('button[data-ix]'), function (b) {
+      var y = String((Q[+b.getAttribute('data-ix')] || {}).y || '');
+      b.classList.toggle('pk-dc-off', !!DC.sea && y !== DC.sea);
+    });
   }
   function dcTop() { try { o.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { o.scrollTop = 0; } }
   function dcWake() {
@@ -3642,6 +3686,7 @@
       }
       if (bits.length) now.innerHTML += (now.innerHTML ? ' \u00b7 ' : '') + dcEsc(bits.join(' \u00b7 '));
     }
+    if (PH.dcSea && DC.sea && q.y && String(q.y) !== DC.sea) PH.dcSea(q.y);
     var k = PH.k;
     if (k === DC.k) return;
     DC.k = k;
