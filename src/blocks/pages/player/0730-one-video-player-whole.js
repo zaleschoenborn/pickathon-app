@@ -3445,6 +3445,25 @@
       R + ' .pk-dc-bt .bw{margin-top:10px;text-decoration:none}',
       R + ' .pk-dc-eps.has-bt .pk-vo-cb .sp{display:none!important}',
       R + ' .pk-dc-bt{position:relative}' + R + ' .pk-dc-bt::after{content:"";position:absolute;right:0;top:28px;width:60px;height:200px;background:linear-gradient(90deg,transparent,var(--dcCard));pointer-events:none}',
+      R + ' .pk-dc-pl .pk-vo-upw,' + R + ' .pk-dc-pl .pk-vo-cb .pkpv-pegs,' + R + ' .pk-dc-pl .pk-vo-cb .pkpv-days{display:none!important}',
+      R + ' .pk-dc-days{display:grid;grid-template-columns:repeat(var(--dn,4),minmax(0,1fr));gap:20px;margin-top:4px}',
+      R + ' .pk-dc-days .col{display:flex;flex-direction:column;gap:18px;min-width:0}',
+      R + ' .pk-dc-days .dh{display:flex;align-items:baseline;gap:8px;padding:0 0 10px;border-bottom:2px solid var(--dcGold)}',
+      R + ' .pk-dc-days .dh b{font:700 15px/1 ' + B + ';letter-spacing:.16em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-days .dh span{font:400 26px/1 ' + D + '!important;color:var(--dcCr)}',
+      R + ' .pk-dc-days .dh i{margin-left:auto;font:600 13px/1 ' + B + ';font-style:normal;color:var(--dcMut)}',
+      R + ' .pk-dc-days .st{display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
+      R + ' .pk-dc-days .st .ph{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#2a2527;box-shadow:0 0 0 1.5px rgba(242,237,227,.08)}',
+      R + ' .pk-dc-days .st .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}',
+      R + ' .pk-dc-days .st .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(21,17,15,.85))}',
+      R + ' .pk-dc-days .st .ph em{position:absolute;left:12px;bottom:10px;z-index:2;font:400 24px/1 ' + D + '!important;font-style:normal;color:#FFFEF2}',
+      R + ' .pk-dc-days .st .ph u{display:none;position:absolute;left:10px;top:10px;z-index:2;padding:5px 9px;border-radius:5px;background:var(--dcGt);color:#1C191A;font:800 12px/1 ' + B + ';letter-spacing:.12em;text-decoration:none}',
+      R + ' .pk-dc-days .st.on .ph{box-shadow:0 0 0 3px var(--dcGt)}' + R + ' .pk-dc-days .st.on .ph u{display:block}' + R + ' .pk-dc-days .st.on .pk-dc-ring{display:none}',
+      R + ' .pk-dc-days .st:hover .ph{box-shadow:0 0 0 2px var(--dcCr)}',
+      R + ' .pk-dc-days .st .pk-dc-ring{position:absolute;left:50%;top:44%;z-index:2;margin:0;transform:translate(-50%,-50%)}',
+      R + ' .pk-dc-days .st>b{display:block;margin:10px 0 3px;font:800 18px/1.2 ' + B + ';color:var(--dcCr)}',
+      R + ' .pk-dc-days .st>i{display:block;font:700 14px/1.3 ' + B + ';font-style:normal;color:var(--dcGt)}',
+      R + ' .pk-dc-days .st>small{display:block;margin-top:3px;font:500 14px/1.4 ' + B + ';color:var(--dcMut)}',
       R + ' .pk-dc-yr{position:absolute;right:12px;top:10px;z-index:5;font:700 12px/1 ' + B + ';letter-spacing:.1em;color:var(--dcCr);background:rgba(21,17,15,.7);padding:5px 8px;border-radius:5px}',
       R + ' .pk-dc-eps .pk-vo-up .lnb,' + R + ' .pk-dc-eps .pk-vo-up [class*="liner"]{display:none!important}',
       R + ' .pk-dc-eps.fold .pk-vo-up.pk-vo-eps{max-height:780px!important;overflow:hidden!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent)}',
@@ -3702,6 +3721,7 @@
       DC.mo.observe(uw, { childList: true, subtree: true });
     }
     var lu = shm && shm.key === 'lu27';
+    if (shm && shm.place && /^place:/.test(shm.key || '') && window.__pkPlaceRows) dcDays(E, shm.key.slice(6));
     if ((lu && Q.length > 15) || (shm && shm.artist && Q.length > 9 && !DC.sea)) {
       E.classList.add('fold');
       var mb = phEl('div', 'more'), m2 = phEl('button', 'pk-dc-btn');
@@ -3761,6 +3781,49 @@
     });
     var bw = rm.querySelector('.bw');
     if (bw) bw.onclick = function () { close(); };
+  }
+  /* Zale Dec 17 13:54: a place's schedule on desktop reads like a printed schedule: Thu to Sun as four columns side by side, each day's
+     sets down in time order; a real photo with the time on it, then the act, its style in gold and one line. The playing set is outlined.
+     Rows come from the place card's own data (__pkPlaceRows, design_farm), so the Farm and the card never disagree. */
+  function dcDays(E, pid) {
+    E.classList.add('pk-dc-pl');
+    var G = phEl('div', 'pk-dc-days');
+    E.appendChild(G);
+    var nm = function () { return (Q[i] || {}).a || ''; };
+    window.__pkPlaceRows(pid, {}).then(function (info) {
+      if (!info || !info.days || !info.days.length) { E.classList.remove('pk-dc-pl'); G.remove(); return; }
+      return Promise.all(info.days.map(function (d) { return window.__pkPlaceRows(pid, { day: d.id }); })).then(function (all) {
+        G.style.setProperty('--dn', info.days.length);
+        info.days.forEach(function (d, k) {
+          var rows = (all[k] && all[k].rows) || [], col = phEl('div', 'col'), f = d.f || d.id;
+          var m = /^(\w{3})\w*,?\s+\w+\s+(\d+)/.exec(f);
+          col.innerHTML = '<div class="dh"><b>' + dcEsc(f.split(',')[0]) + '</b><i>' + rows.length + (rows.length === 1 ? ' set' : ' sets') + '</i></div>';
+          rows.forEach(function (r) {
+            var b = phEl('button', 'st' + (r.n === nm() ? ' on' : ''));
+            b.type = 'button';
+            b.setAttribute('data-n', r.n);
+            b.setAttribute('aria-label', r.n + ', ' + (m ? m[1] : '') + ' ' + r.t + (r.u ? ', play' : ''));
+            b.innerHTML = '<span class="ph">' + (r.i ? '<img src="' + dcEsc(r.i) + '" alt="" loading="lazy">' : '') +
+              '<u>Playing</u>' + (r.u ? '<span class="pk-dc-ring sm ds-card-play" aria-hidden="true"></span>' : '') + '<em>' + dcEsc(r.t) + '</em></span>' +
+              '<b>' + dcEsc(r.n) + '</b>' + (r.g ? '<i>' + dcEsc(r.g) + '</i>' : '') + (r.ol ? '<small>' + dcEsc(r.ol) + '</small>' : '');
+            b.onclick = function () {
+              var k2 = -1;
+              Q.forEach(function (q, x) { if (k2 < 0 && (q._k === r.key || q.a === r.n)) k2 = x; });
+              if (k2 >= 0) { if (k2 !== i) { sessMuted = false; i = k2; play(); } return; }
+              var q = r.u ? { u: r.u, a: r.n, c: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: shm.show || '', _k: r.key }
+                : { still: true, a: r.n, c: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: shm.show || '', _k: r.key, kick: (m ? m[1] + ' ' : '') + r.t };
+              Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play();
+            };
+            col.appendChild(b);
+          });
+          G.appendChild(col);
+        });
+      });
+    }).catch(function () {});
+  }
+  function dcDaysMark() {
+    var n = (Q[i] || {}).a || '';
+    [].forEach.call(document.querySelectorAll('.pk-dc-days .st'), function (b) { b.classList.toggle('on', b.getAttribute('data-n') === n); });
   }
   function dcSeaApply() {
     var uw = PH.dc && PH.dc.querySelector('.pk-vo-upw');
@@ -3823,6 +3886,7 @@
       if (bits.length) now.innerHTML += (now.innerHTML ? ' \u00b7 ' : '') + dcEsc(bits.join(' \u00b7 '));
     }
     if (PH.dcSea && DC.sea && q.y && String(q.y) !== DC.sea) PH.dcSea(q.y);
+    dcDaysMark();
     var k = PH.k;
     if (k === DC.k) return;
     DC.k = k;
