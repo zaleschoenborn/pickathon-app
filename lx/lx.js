@@ -1054,7 +1054,7 @@ function pkPick(box, opt) {
       // lockup has scrolled away
       window.addEventListener('hashchange', function () { document.documentElement.classList.remove('pk-lu27pin'); });
       try {
-        var hv = lu.parentNode && lu.parentNode.querySelector('.o27v');
+        var hv = lu.parentNode && (lu.parentNode.querySelector('.o27v') || lu.parentNode.querySelector('.ss-op'));
         if (hv && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { SB.classList.toggle('pin', !x.isIntersecting); document.documentElement.classList.toggle('pk-lu27pin', !x.isIntersecting && SB.isConnected); }); }, { threshold: 0 }).observe(hv);
       } catch (e) {}
       window.__lu27Sentence = function () { return { lu: luL(), st: (sel && sel.value) || 'All styles', v: V }; };

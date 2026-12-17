@@ -281,15 +281,30 @@ def lineup27_page(y):
     more = max(0, nm - len(top))
     lk = img('logo27-bat.png', 700, fmt='PNG')   # Dec 13 16:55 (Zale): the bat comes back: the site's 2027 bat lockup
     wm = lk   # Dec 13: Travis's year wordmark (2027 over ON), gold; the bat stays in the header lockup
-    h += ('<div class="o27w"><section class="ss-op ss-27 o27" data-y="%s"><div class="o27v">%s'
-          '<ul class="o27hl ph-only" aria-label="Headliners">%s<li class="o27m">AND %d MORE</li></ul>'
+    # Dec 16 18:55 (Zale): the 2027 Lineup opens exactly like a past summer: the same rotating photos (the top of the poster's promo
+    # photos), nothing starts by itself, the ring plays the lineup, the lockup lower left and the lineup on the right; no then and now,
+    # the names are static in billing order (sizes step down, 20px floor). Phone shows the top four, clear of the ring.
+    _zs = [44, 38, 34, 30, 27, 25, 23, 22, 21, 20]
+    _ph = lambda z: 16 + (z - 20) * .6
+    sp, yy, yp_ = '', 0.0, 0.0
+    for i_, n in enumerate(top):
+        z = _zs[i_] if i_ < len(_zs) else 20
+        sp += ('<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
+            ' xt xn' if i_ >= 4 else '', _aslug(n), E(n), y, min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * z + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * _ph(z) + 1)), z, z, yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
+        yy += z * 1.18
+        if i_ < 4: yp_ += _ph(z) * 1.18
+    nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (yy, yp_)
+    _bd27 = img('i/y27-circle.webp', 320, fmt='PNG') if loc('i/y27-circle.webp') else img('logo27-bat-only.png', 320, fmt='PNG')
+    st27 = ['#D6B54A', '#C49BEA', '#86BDF0']
+    h += ('<section class="ss-op ss-27" data-y="%s" style="--s1:%s;--s2:%s;--s3:%s">%s<div class="ss-fd"></div>'
           '<span class="ring xl ss-ring" data-clip="%s" data-q="%s" data-qt="Pickathon 2027" data-start="%s" role="button" tabindex="0" aria-label="Play the 2027 lineup">%s</span>'
-          '<div class="o27cap"><img class="o27wm ph-only" src="%s" alt="Pickathon 2027"><small>%s</small><b>%s</b><p class="o27ln">%s</p></div></div></section>') % (
-          y, ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s" data-g="%s" data-f="%s" data-c="%s">' % (' on' if i == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), E(x['g']), fpos(x['p'], FOC).replace('%', ''), E(_CATCH.get(_canon(x['n']), ''))) for i, x in enumerate(rot)),
-          hl, max(0, nm - min(8, len(top))), E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING,
-          wm, E(rot[0]['g'] if rot else ''), E(rot[0]['n'].upper() if rot else ''), E(_CATCH.get(_canon(rot[0]['n']), '') if rot else ''))
-    RCOL = ('<aside class="o27r dk-only"><img class="o27rwm" src="%s" alt="Pickathon 2027"><p class="o27d">AUGUST 5&ndash;8, 2027 &middot; PENDARVIS FARM</p>'
-            '<ul class="o27hl">%s<li class="o27m">AND %d MORE</li></ul></aside></div>') % (lk, hl2, more2)
+          '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon 2027">2027</b></div></div>'
+          '<span>AUGUST 5&ndash;8 &middot; PENDARVIS FARM</span><em>PLAY ALL %d ARTISTS &middot; ONE SONG EACH</em></div>'
+          '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div><span class="ssmore">AND %d MORE</span></div><i class="ss-st"></i></section>') % (
+          y, st27[0], st27[1], st27[2],
+          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i_ == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n'])) for i_, x in enumerate(rot)),
+          E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING, _bd27, len(playable), nsh, sp, more)
+    RCOL = ''
     _have = set(t for x in order for t in (x['ga'] or '').split('|') if t)
     gs = [t for t in STY7 if t in _have]
     cnt = {k: sum(1 for x in acts if x['lu'] == k) for k, _ in _LU27}
