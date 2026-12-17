@@ -6,7 +6,7 @@
    --tk-low is what sits under the content: the checkout bar (+ the app tab bar in the installed app). */
 #tk7 { --tk-tallest: 495px; --tk-low: 84px; }
 html:not(.pk-brw) #tk7 { --tk-low: 156px; }
-#tk7 { --tk-ph: clamp(184px, calc(100svh - var(--tk-low) - var(--tk-tallest)), 340px); }
+#tk7 { --tk-ph: clamp(224px, calc(100svh - var(--tk-low) - var(--tk-tallest)), 340px); }
 
 /* TILES (every size): dark, hairline, 8px corners; the looked-at tile gets a 2px gold ring and a gold name. Never cream-filled. */
 #tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 { background: var(--ds-bg-raised) !important; border: 1px solid var(--ds-line) !important; border-radius: 8px !important; box-shadow: none !important; color: var(--ds-text) !important; }
@@ -32,7 +32,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   /* Nothing above the photo: the step names ride on its top edge beside the round back arrow (0008 .pk-tkbk), over a soft fade. */
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-mid { position: relative !important; padding-top: 0 !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q { padding-top: 0 !important; margin-top: 0 !important; }
-  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { position: absolute !important; z-index: 5 !important; top: 0 !important; left: 0 !important; right: 0 !important; margin: 0 !important; border: 0 !important;
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { position: absolute !important; z-index: 5 !important; top: 0 !important; left: -16px !important; right: -16px !important; margin: 0 !important; border: 0 !important;
     padding: calc(10px + env(safe-area-inset-top,0px)) 8px 20px 64px !important; background: linear-gradient(to bottom, rgba(21,17,15,.74), rgba(21,17,15,0)) !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls { gap: 10px !important; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls::-webkit-scrollbar { display: none; }
@@ -45,7 +45,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   html.tk7-step-tuck #root #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { padding-left: 64px !important; }
 
   /* The photo: constant height (see --tk-ph), words bottom left: question, one cream line, then the gold "more about" link. */
-  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero { height: var(--tk-ph) !important; min-height: 0 !important; max-height: none !important; flex: 0 0 auto !important; margin: 0 !important; border-radius: 0 !important; position: relative !important; background-size: cover !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero { height: var(--tk-ph) !important; min-height: 0 !important; max-height: none !important; flex: 0 0 auto !important; margin: 0 -16px !important; border-radius: 0 !important; position: relative !important; background-size: cover !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(21,17,15,0) 30%, rgba(21,17,15,.55) 62%, rgba(21,17,15,.94) 100%); }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .tx { position: absolute !important; left: 16px !important; right: 16px !important; top: auto !important; bottom: 50px !important; z-index: 2; display: flex !important; flex-direction: column-reverse !important; gap: 4px !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero h1 { font-size: clamp(22px, 6.8vw, 30px) !important; line-height: 1.02 !important; margin: 0 !important; }
@@ -137,4 +137,12 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   html:not(.tk7-full) .pk-tkx { display: none; }
   /* GATED on html.tk7-story: the story moves onto the photo line, so the story block under the tiles goes (it stays in the info panel) */
   html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-why, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
+}
+
+/* Dec 17 (Site Build, design_studio-445/-447, Zale 04:12-04:14): on phones the photo and step names now run edge to edge
+   (margin/left/right -16px above, matching the Plan step), the photo floor is 224px so a two-line question clears the step
+   names, and inside the steps the tucked header stays hidden and the page does not rubber-band (no cream bar on pull-down). */
+@media (max-width:767px) {
+  html.tk7-step-tuck, html.tk7-step-tuck body, html.tk7-step-tuck #pk-scroll-phone { overscroll-behavior-y: none; }
+  html.tk7-step-tuck #root header { visibility: hidden; }
 }

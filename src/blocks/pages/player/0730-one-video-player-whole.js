@@ -4360,6 +4360,13 @@
       if (jr) {
         e.preventDefault();
         e.stopPropagation();
+        if (host._onSet) {
+          var cb = host._onSet;
+          lsClose(true);
+          cb(jr.getAttribute('data-sday') || '', jr.getAttribute('data-sstart') || '', jr.getAttribute('data-sstage') || '');
+          return;
+        }
+        if (LS.on && LS.host === host) lsClose(true);
         lnJump(jr);
         return;
       }
@@ -4368,6 +4375,7 @@
         e.preventDefault();
         e.stopPropagation();
         sessMuted = false;
+        if (LS.on && LS.host === host) lsClose(true);
         phLiner(false);
         phFrom();
         window.__pkArtistPlay(ap.getAttribute('data-aplay'), ap.getAttribute('data-ay') || '', ap.getAttribute('data-u') || '', ap.getAttribute('data-sn') || '');
@@ -4637,6 +4645,172 @@
       else if (phOn()) phLiner(true);
     } catch (x) {}
   };
+  /* Dec 15 21:22 (Zale: "Liner-notes pop-up: design_lineup_watch's version for the Farm and desktop"): one liner-notes pop-up for the whole
+     site, the same drawer the player uses. window.__pkShelf(name, opts) opens it over whatever page you are on: on a phone (and tablet
+     portrait) a drawer pulled up from the bottom, handle and Back close it; on desktop and tablet landscape the 440px notes column slides
+     in from the right, X, Esc or a click outside close it. Whatever plays keeps playing; you land back on the same card, same scroll.
+     opts.onSet(day, start, stage): the page decides where a "When and where" row takes you. Resolves true, or false when the act has no
+     notes (the page keeps its own fallback). */
+  var LS = { on: false, el: null, host: null, k: '', from: null, hs: 0 };
+  function lsCss() {
+    if (document.getElementById('pk-ls-css')) return;
+    var st = document.createElement('style');
+    st.id = 'pk-ls-css';
+    var D = '"Pickathon 2014",sans-serif';
+    st.textContent = [
+      '.pk-ls{position:fixed;inset:0;z-index:2147482990;pointer-events:none}',
+      '.pk-ls-sc{position:absolute;inset:0;background:rgba(8,10,7,.55);opacity:0;transition:opacity .22s ease}',
+      '.pk-ls.on{pointer-events:auto}.pk-ls.on .pk-ls-sc{opacity:1}',
+      '.pk-ls-p{position:absolute;left:0;right:0;bottom:0;top:calc(52px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:#2B2628;color:#F2EDE3;border-radius:16px 16px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5);transform:translateY(102%);transition:transform .28s cubic-bezier(.2,.7,.3,1);overflow:hidden}',
+      '.pk-ls.on .pk-ls-p{transform:none}.pk-ls-p.drag{transition:none}',
+      '.pk-ls-hd{display:block;flex:none;width:100%;height:28px;margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;position:relative}',
+      '.pk-ls-hd i{position:absolute;left:50%;top:10px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(242,237,227,.4)}',
+      '.pk-ls-h{display:flex;align-items:center;gap:12px;flex:none;padding:0 16px 10px}',
+      '.pk-ls-h img{width:48px;height:48px;border-radius:6px;object-fit:cover;flex:none;background:#1c1a1b}.pk-ls-h img[src=""]{display:none}',
+      '.pk-ls-h span{display:flex;flex-direction:column;min-width:0}',
+      '.pk-ls-h small{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-ls-h b:not(#pkz#pkz){font:400 22px/1.05 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-ls-x{display:none;position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(8,10,7,.45);color:#F2EDE3;place-items:center;cursor:pointer;z-index:2}',
+      '.pk-ls.dk .pk-ls-b{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}',
+      '.pk-ls-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}',
+      '.pk-ls button:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}.pk-ls-p:focus{outline:0}',
+      /* desktop and tablet landscape: the 440px column, as in the player */
+      '.pk-ls.dsk .pk-ls-p{left:auto;top:24px;right:24px;bottom:24px;width:440px;border-radius:12px;transform:translateX(calc(100% + 32px))}',
+      '.pk-ls.dsk.on .pk-ls-p{transform:none}',
+      '.pk-ls.dsk .pk-ls-hd{display:none}.pk-ls.dsk .pk-ls-x{display:grid}.pk-ls.dsk .pk-ls-h{padding:18px 60px 12px 20px}',
+      '@media (prefers-reduced-motion:reduce){.pk-ls-p,.pk-ls-sc{transition:none!important}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+  function lsMake() {
+    if (LS.el) return LS.el;
+    lsCss();
+    var w = phEl('div', 'pk-ls');
+    w.setAttribute('role', 'dialog');
+    w.setAttribute('aria-modal', 'true');
+    w.setAttribute('aria-label', 'Liner notes');
+    w.hidden = true;
+    var sc = phEl('div', 'pk-ls-sc');
+    sc.onclick = function () { lsClose(); };
+    var pn = phEl('div', 'pk-ls-p');
+    pn.tabIndex = -1;
+    var hd = phEl('button', 'pk-ls-hd');
+    hd.type = 'button';
+    hd.setAttribute('aria-label', 'Close the liner notes');
+    hd.appendChild(phEl('i'));
+    hd.onclick = function () { if (!hd._dr) lsClose(); };
+    phDrag(hd, function (dy) { return dy > 0 ? dy : 0; }, function (dy, t) {
+      var sh0 = dy > 60;
+      t.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
+      t.style.transform = sh0 ? 'translateY(102%)' : '';
+      setTimeout(function () {
+        t.style.transition = '';
+        t.style.transform = '';
+        if (sh0) lsClose(false, true);
+      }, 210);
+      return true;
+    }, pn);
+    var x = phEl('button', 'pk-ls-x');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Close the liner notes');
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.onclick = function () { lsClose(); };
+    var h = phEl('div', 'pk-ls-h'), im = phEl('img'), tt = phEl('span');
+    im.alt = '';
+    tt.appendChild(phEl('small', '', 'Liner notes'));
+    tt.appendChild(phEl('b'));
+    h.appendChild(im);
+    h.appendChild(tt);
+    var b = phEl('div', 'pk-ls-b');
+    pn.appendChild(hd);
+    pn.appendChild(x);
+    pn.appendChild(h);
+    pn.appendChild(b);
+    w.appendChild(sc);
+    w.appendChild(pn);
+    phPullDown(b, pn, function () { lsClose(false, true); });
+    document.body.appendChild(w);
+    LS.el = w;
+    return w;
+  }
+  function lsClose(quiet, now) {
+    if (!LS.on || !LS.el) return;
+    var w = LS.el, pn = w.querySelector('.pk-ls-p');
+    LS.on = false;
+    w.classList.remove('on');
+    if (LS.lock) { document.documentElement.style.overflow = LS.lock[0]; document.body.style.overflow = LS.lock[1]; LS.lock = null; }
+    if (now && pn) { pn.style.transition = 'none'; }
+    setTimeout(function () {
+      if (!LS.on) { w.hidden = true; if (pn) pn.style.transition = ''; }
+    }, now ? 0 : 300);
+    if (LS.host) LS.host._onSet = null;
+    try { if (LS.from && LS.from.isConnected) LS.from.focus({ preventScroll: true }); } catch (x) {}
+    LS.from = null;
+    /* our history step goes too (Back already took it when Back closed us) */
+    if (LS.hs && history.state && history.state.pkls === LS.hs) {
+      if (!quiet) { LS.skip = LS.hs; try { history.back(); } catch (x) {} }
+      /* closed to go somewhere (a set plays, a schedule row): the next page pushes its own step right away, so ours is only unmarked */
+      else try { var s1 = Object.assign({}, history.state); delete s1.pkls; history.replaceState(s1, ''); } catch (x) {}
+    }
+    LS.hs = 0;
+  }
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || {};
+    if (LS.skip && st.pkls !== LS.skip) { LS.skip = 0; return; }
+    if (LS.on && st.pkls !== LS.hs) { LS.hs = 0; lsClose(true); }
+  });
+  window.addEventListener('keydown', function (e) {
+    if (LS.on && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); lsClose(); }
+  }, true);
+  window.addEventListener('resize', function () {
+    if (LS.el) LS.el.classList.toggle('dsk', dskMQ());
+  });
+  window.__pkShelf = function (name, opts) {
+    opts = opts || {};
+    var k = '';
+    try { k = window.__lxKey ? window.__lxKey('act', { n: name, y: opts.y || '' }) || '' : ''; } catch (x) {}
+    if (k === 'wait') return Promise.resolve('wait');
+    if (!k) return Promise.resolve(false);
+    var w = lsMake(), pn = w.querySelector('.pk-ls-p'), b = w.querySelector('.pk-ls-b');
+    w.classList.toggle('dsk', dskMQ());
+    try { w.classList.toggle('dk', !!(window.__pkNow && window.__pkNow().dock)); } catch (x) {}
+    w.querySelector('.pk-ls-h b').textContent = name;
+    var im = w.querySelector('.pk-ls-h img');
+    im.src = (PH.shfImg && PH.shfImg[k]) || opts.img || '';
+    if (LS.k !== k || !LS.host) {
+      b.textContent = '';
+      LS.host = phEl('div', 'pk-ls-x2');
+      b.appendChild(LS.host);
+      LS.k = k;
+    }
+    LS.host._onSet = typeof opts.onSet === 'function' ? opts.onSet : null;
+    b.scrollTop = 0;
+    if (!LS.on) {
+      LS.from = document.activeElement;
+      w.hidden = false;
+      void pn.offsetWidth;
+      LS.on = true;
+      requestAnimationFrame(function () { w.classList.add('on'); });
+      if (!w.classList.contains('dsk')) {
+        LS.lock = [document.documentElement.style.overflow, document.body.style.overflow];
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      }
+      try {
+        LS.hs = Date.now();
+        history.pushState(Object.assign({}, history.state || {}, { pkls: LS.hs }), '');
+      } catch (x) { LS.hs = 0; }
+      setTimeout(function () { try { pn.focus({ preventScroll: true }); } catch (x) {} }, 320);
+    }
+    var host = LS.host;
+    return phLnLoad(k).then(function (html) {
+      if (LS.host !== host) return true;
+      phLnPaint(host, html);
+      if (PH.shfImg && PH.shfImg[k]) im.src = PH.shfImg[k];
+      return true;
+    }, function () { lsClose(true); return false; });
+  };
+  window.__pkShelfClose = function () { lsClose(); };
   window.__pkLiner = function (name, host) {
     var k = '';
     try {
