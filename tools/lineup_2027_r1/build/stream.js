@@ -95,7 +95,7 @@ function pic(im, po, lazy, cls) {
 /* the episode picture: photo, else a designed tile with the show's name */
 /* Dec 9 (Zale, copy_review-24): content partners get a credit on the card, where the class word used to sit; words are Copy Review's */
 function credit(sh, y) { var t = SH[sh] ? SH[sh].t : '', n = +y;
-  if (t === 'KEXP at Pickathon') return 'With KEXP';
+  if (t === 'Bunny Glade' || (t === 'Old Growth Sessions' && n === 2015)) return 'With KEXP';
   if ((t === 'Pumphouse Sessions' && n >= 2010 && n <= 2015) || (t === 'Edge Sessions' && n === 2015)) return 'With Live and Breathing';
   if (t === 'On The Farm Sessions' && n >= 2011 && n <= 2013) return 'With Natural Beardy';
   return ''; }

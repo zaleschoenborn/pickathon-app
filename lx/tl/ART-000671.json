@@ -8,12 +8,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/kendalllujan.html"
  },
  "counts": {
-  "beats": 4,
+  "beats": 5,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 2,
@@ -104,6 +104,23 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2027-12-31",
+   "y": 2027,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "A second album, My Heart Needs Love, is set for February 2027.",
+   "copy_text": "",
+   "source": "RET:02467",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.eventim.de/en/eventseries/live-at-lost-kendall-lujan-4249248/",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

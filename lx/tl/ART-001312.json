@@ -8,8 +8,8 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/vistahouse.html"
  },
  "counts": {
@@ -85,7 +85,7 @@
    "rank": 3,
    "checked": "yes",
    "text": "Five weeks after the farm they headlined Mississippi Studios' Local Love Letter series on Sept 9 2026, playing songs from They'll See Light.",
-   "copy_text": "Headlining Mississippi Studios' Local Love Letter",
+   "copy_text": "Headlines Local Love Letter, Mississippi Studios",
    "source": "RET:02224",
    "from": "career_points",
    "dup_of": "",

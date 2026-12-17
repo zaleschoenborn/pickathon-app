@@ -8,12 +8,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/rumbotumba.html"
  },
  "counts": {
-  "beats": 5,
+  "beats": 6,
   "repeats": 0,
   "rooms": 4,
   "first_reach": 2,
@@ -118,6 +118,23 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "A West Coast run around the farm: Icicle Creek Center in Leavenworth (July 18), Orcas Center (July 26) and The Freight in Berkeley (Sept 9, 2026).",
+   "copy_text": "",
+   "source": "RET:02478",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.songkick.com/de/concerts/43297945-rumbo-tumba-at-icicle-creek-center-for-the-arts",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

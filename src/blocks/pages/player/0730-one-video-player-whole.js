@@ -396,8 +396,11 @@
       ready = Date.now();
     /* Dec 5: YouTube's embed no longer sends onStateChange here, only infoDelivery, so the end of a clip was never seen and the run stopped. Advance on playerState 0, or when the clock reaches the end (or wraps back to the start from the end). Ignored for 2.5 s after a clip loads so stale messages from the old clip cannot skip one. */ var inf =
       d.event === 'infoDelivery' && d.info && typeof d.info === 'object' ? d.info : null;
-    if (inf && Q.length > 1 && String(e.origin).indexOf('youtube') >= 0) {
+    if (inf && String(e.origin).indexOf('youtube') >= 0) {
       if (inf.duration > 0) dur = inf.duration;
+      if (typeof inf.currentTime === 'number' && Q.length < 2) lastT = inf.currentTime;
+    }
+    if (inf && Q.length > 1 && String(e.origin).indexOf('youtube') >= 0) {
       var tt = typeof inf.currentTime === 'number' ? inf.currentTime : null,
         done = false;
       if (Date.now() > guard && !ended) {
@@ -1731,6 +1734,14 @@
         nw.textContent = 'Playing';
         b.insertBefore(nw, ov);
       } else if (!on && nw) nw.remove();
+      /* Dec 17 14:01 (Zale; the Dec 15 rule: a play ring dead center on every tile that plays): every episode but the playing one */
+      var rg = b.querySelector(':scope > .pk-vo-epr');
+      if (!on && !rg && !b.querySelector('.ds-card-play,.pk-dc-ring')) {
+        rg = document.createElement('span');
+        rg.className = 'ds-card-play pk-vo-epr';
+        rg.setAttribute('aria-hidden', 'true');
+        b.insertBefore(rg, ov);
+      } else if (on && rg) rg.remove();
       /* Dec 16 (Zale 17:44-18:04, one player): the playing tile dims and carries Liner notes; there is no pull-up shelf */
       var lb = b.querySelector(':scope > .pk-vo-lnb');
       if (on && PH.k && !lb) {
@@ -2522,7 +2533,10 @@
     } catch (e) {}
     /* Dec 12 20:15 (Zale: a series opens like a year page): on a phone a series can arrive cued: its cover photo fills a taller opening
        with the play ring, the episodes peek below, nothing plays until the ring or an episode is tapped */
-    if (ctx && ctx.cue && phOn()) phCue(ctx);
+    /* Dec 17 14:01 (Zale picked "silent loop, then you tap"): a series opened fresh from Watch (phone or desktop) opens cued: the season's silent clip (or its picture) under one Play; the first tap plays with sound. A season picked inside an
+       open player, or a chosen video, plays at once. */
+    var cueD = !live && !(i0 > 0) && ctx && /^ser:/.test(ctx.key || '');
+    if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     else play();
     return true;
   }
@@ -2539,9 +2553,45 @@
     t.appendChild(w);
     return t;
   }
+  /* the silent preview clips (Video Catalog), by video: lx/pv_clips.json from tools/desk_card/pv_index.py */
+  var PVC = null;
+  function pvLoad() {
+    if (!PVC) { PVC = fetch('lx/pv_clips.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); PVC.then(function (d) { PVC._d = d || {}; }); }
+    return PVC;
+  }
+  function pvKey(u) {
+    u = String(u || '');
+    var m = u.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/embed\/)([\w-]{11})/);
+    if (m) return 'Y' + m[1];
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+    return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : '';
+  }
+  try { pvLoad(); } catch (x) {}
+  /* loops the clip on the cued opening: muted, no controls, over the episode's own picture (same song, Zale Dec 7 17:30) */
+  function phCueClip(cv, nm) {
+    if (!nm || !cv.isConnected) return;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return; } catch (x) {}
+    var v = document.createElement('video');
+    v.className = 'pk-vo-cvv';
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true; v.setAttribute('playsinline', '');
+    v.loop = true; v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', ''); v.tabIndex = -1;
+    var im = cv.querySelector('img');
+    if (im && im.style.objectPosition) v.style.objectPosition = im.style.objectPosition;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    v.src = 'tools/lineup_2027_r1/previews/' + nm + '.mp4';
+    cv.insertBefore(v, im ? im.nextSibling : cv.firstChild);
+    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
+  }
   function phCue(c) {
     o.classList.add('pk-vo-cue');
     var cv = phEl('div', 'pk-vo-cv');
+    /* the opening sits on an episode that has a clip, when the season has one (the picture, intro and clip are the same song) */
+    var cl = null;
+    if (PVC && PVC._d) {
+      var D0 = PVC._d, k0 = D0[pvKey((Q[i] || {}).u)];
+      if (k0) cl = k0;
+      else for (var qq = 0; qq < Q.length; qq++) { var kq = D0[pvKey(Q[qq].u)]; if (kq) { i = qq; cl = kq; break; } }
+    }
     /* Dec 16 (Zale: "make sure you have the right episodes in the right season in the right series 100%"): the thumbnail and the intro
        come from the episode that will play (Q[i]), never from the series' cover photo, so the picture, the band, the song and the
        Episode number always match the "Now playing" tile. */
@@ -2580,6 +2630,19 @@
       cv.appendChild(nb);
     });
     box.appendChild(cv);
+    PH.paused = true;
+    var ix0 = i, pp0 = box.querySelector('[data-dc="pp"]');
+    if (pp0) { pp0._pz = true; pp0.setAttribute('aria-label', 'Play'); pp0.innerHTML = dcSvg('pl'); }
+    if (cl) phCueClip(cv, cl);
+    else if (!(PVC && PVC._d)) pvLoad().then(function (d) {
+      /* the clips arrived after the opening was drawn: draw it again on the episode that has one (same song, same picture) */
+      if (!cv.isConnected || i !== ix0 || !o.classList.contains('pk-vo-cue')) return;
+      d = d || {}; PVC._d = d;
+      if (!Q.some(function (q) { return d[pvKey(q.u)]; })) return;
+      cv.remove();
+      phCue(c);
+      try { if (upEl) epMark(); } catch (x) {}
+    });
   }
   function phUncue() {
     o.classList.remove('pk-vo-cue');
@@ -2807,6 +2870,14 @@
       P + '.pk-vo-cue .pk-vo-dh,' + P + '.pk-vo-cue .pk-vo-pc,' + P + '.pk-vo-cue .pk-vo-shf{display:none!important}',
       P + ' .pk-vo-cv{position:absolute;inset:0;z-index:4;background:#0e0c0c}',
       P + ' .pk-vo-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+      P + ' .pk-vo-cv video.pk-vo-cvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}',
+      P + ' .pk-vo-cv video.pk-vo-cvv.on{opacity:1}',
+      '.pk-vo .pk-vo-eps button>.pk-vo-epr:not(#pkz){top:40%;z-index:3;transform:scale(.82)}',
+      /* desktop card: its own overlay already names the episode and carries the controls, so the cue keeps only the center Play */
+      '.pk-vo.pk-vo-dc .pk-vo-cvt,.pk-vo.pk-vo-dc .pk-vo-covn{display:none!important}',
+      '.pk-vo.pk-vo-dc .pk-vo-cvr:not(#pkz){top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-width:2.5px;background:rgba(8,10,7,.3)}',
+      '.pk-vo.pk-vo-dc .pk-vo-cvr:not(#pkz) svg{width:38px;height:38px}',
+      '.pk-vo.pk-vo-dc .pk-vo-cv::after{background:linear-gradient(0deg,rgba(8,10,7,.85) 0,rgba(8,10,7,.2) 40%,rgba(8,10,7,0) 70%)}',
       P + ' .pk-vo-cv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,7,.92) 0,rgba(8,10,7,.25) 45%,rgba(8,10,7,.15) 70%,rgba(8,10,7,.5) 100%)}',
       P + ' .pk-vo-cvt{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:6px}',
       P + ' .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
@@ -3061,6 +3132,22 @@
       '.pk-vo-mini .up span{font:600 14px/1.2 system-ui,sans-serif;color:#B9B3A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.pk-vo-mini .x{flex:none;width:52px;height:52px;margin-right:6px;padding:0;border:0;background:none;color:#F2EDE3;display:flex;align-items:center;justify-content:center;cursor:pointer}',
       '.pk-vo-mini button:focus-visible{outline:2px solid #F2CF62;outline-offset:-3px}',
+      /* Dec 17 14:02-14:04 (Zale): the now-playing bar is smoked glass over the tiles (deep charcoal, about 75%, strong blur) with a
+         cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
+      '.pk-vo-shf:not(#pkz){background:rgba(31,27,28,.74);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
+      '.pk-vo-shf:not(#pkz):before{top:10px;width:40px;margin-left:-20px;background:rgba(242,237,227,.55)}',
+      '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
+      '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
+      '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
+      '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
+      '.pk-vo-shf.lu .ctl .c svg{width:20px;height:20px}',
+      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(31,27,28,calc(.74 + .26 * var(--pkF,1)));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
+      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:#1F1B1C}',
+      '.pk-vo-ln .pk-vo-hd i{width:40px;background:rgba(242,237,227,.55)}',
+      /* Dec 17 14:01 (Zale): a thin gold line along the bottom of every video (YouTube too), which is also the clean edge the tiles slide under */
+      '.pk-vo-prl{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(242,237,227,.2);pointer-events:none}',
+      '.pk-vo-prl i{display:block;height:100%;width:0;background:#F2CF62;transition:width .5s linear}',
+      '.pk-vo-vm .pk-vo-prl,.pk-vo-dc .pk-vo-prl,.pk-vo-dock .pk-vo-prl{display:none}',
       '@media (prefers-reduced-motion:reduce){.pk-vo-sh2,.pk-vo-pc{transition:none}}',
     ].join('');
     document.head.appendChild(s);
@@ -3407,10 +3494,10 @@
       R + ' .pk-dc-eps .pk-vo-up.pk-vo-eps>.pk-vo-ym{display:none!important}',
       R + '.pk-vo-art .pk-dc-eps .pk-vo-up.pk-vo-eps{grid-template-columns:repeat(3,minmax(0,1fr))!important}',
       R + '.pk-vo-art .pk-dc-eps .pk-vo-up.pk-vo-eps>button{aspect-ratio:16/9!important}',
-      R + ' .pk-dc-rm{margin:0 0 22px;max-width:46em}',
+      R + ' .pk-dc-rm{margin:0 0 22px}',
       R + ' .pk-dc-rm .k{display:block;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
       R + ' .pk-dc-rm b{display:block;margin:8px 0 10px;font:400 40px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
-      R + ' .pk-dc-rm p{margin:0 0 8px;font-size:17px;line-height:1.55;color:rgba(242,237,227,.85)}',
+      R + ' .pk-dc-rm p{max-width:46em;margin:0 0 8px;font-size:17px;line-height:1.55;color:rgba(242,237,227,.85)}',
       R + ' .pk-dc-rm p.th{color:var(--dcCr);font-weight:600}',
       R + ' .pk-dc-rm p.th span{color:var(--dcGt);margin-right:10px;font-weight:800}',
       R + ' .pk-dc-eps button.pk-dc-off{display:none!important}',
@@ -3421,6 +3508,49 @@
       R + ' .pk-dc-sea b::after{content:"";position:absolute;right:2px;top:50%;margin-top:-3px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--dcGt)}',
       R + ' .pk-dc-sea select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}',
       R + ' .pk-dc-sea:focus-within b{outline:2px solid var(--dcGt);outline-offset:3px}',
+      R + ' .pk-dc-bt{margin:22px 0 6px}',
+      R + ' .pk-dc-bt>.k{display:block;margin:0 0 12px;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
+      R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:0 0 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
+
+      R + ' .pk-dc-bt .bd{position:relative;flex:0 0 280px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
+      R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:168px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
+      R + ' .pk-dc-bt .bd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+      R + ' .pk-dc-bt .bd.on .ph{box-shadow:0 0 0 3px var(--dcGt)}',
+      R + ' .pk-dc-bt div.bd{cursor:default}' + R + ' .pk-dc-bt .bd.nf .ph{opacity:.7}' + R + ' .pk-dc-bt .bd .nfl{font-style:italic}',
+      R + ' .pk-dc-bt button.bd:hover .ph{box-shadow:0 0 0 2px var(--dcCr)}',
+
+
+      R + ' .pk-dc-bt .bd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(21,17,15,.9))}',
+      R + ' .pk-dc-bt .bd .ov{position:absolute;left:14px;right:12px;bottom:12px;z-index:3;color:var(--dcCr)}',
+      R + ' .pk-dc-bt .bd .ov i{display:block;font:700 12px/1.2 ' + B + ';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-bt .bd .ov b{display:block;margin-top:4px;font:400 22px/1.05 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
+      R + ' .pk-dc-bt .bd .ov small{display:block;margin-top:4px;font:500 13px/1.3 ' + B + ';font-style:italic;color:var(--dcMut)}',
+      R + ' .pk-dc-bt .bd .pk-dc-ring{position:absolute;left:50%;top:34%;z-index:3;margin:0;transform:translate(-50%,-50%)}',
+      R + ' .pk-dc-bt .ms{position:relative;flex:0 0 150px;padding:80px 4px 0 0;font:500 14px/1.35 ' + B + ';color:rgba(242,237,227,.8)}',
+      R + ' .pk-dc-bt .ms i{position:absolute;z-index:1;left:0;top:54px;width:17px;height:17px;border-radius:50%;background:var(--dcCard);border:3px solid var(--dcGold);box-sizing:border-box}',
+      R + ' .pk-dc-bt .ms b{display:block;font:400 20px/1 ' + D + '!important;color:var(--dcCr);margin-bottom:4px}',
+      R + ' .pk-dc-bt .bw{margin-top:10px;text-decoration:none}',
+      R + ' .pk-dc-eps.has-bt .pk-vo-cb .sp{display:none!important}',
+      R + ' .pk-dc-bt{position:relative}' + R + ' .pk-dc-bt::after{content:"";position:absolute;right:0;top:28px;width:60px;height:200px;background:linear-gradient(90deg,transparent,var(--dcCard));pointer-events:none}',
+      R + ' .pk-dc-pl .pk-vo-upw,' + R + ' .pk-dc-pl .pk-vo-cb .pkpv-pegs,' + R + ' .pk-dc-pl .pk-vo-cb .pkpv-days{display:none!important}',
+      R + ' .pk-dc-days{display:grid;grid-template-columns:repeat(var(--dn,4),minmax(0,1fr));gap:20px;margin-top:4px}',
+      R + ' .pk-dc-days .col{display:flex;flex-direction:column;gap:18px;min-width:0}',
+      R + ' .pk-dc-days .dh{display:flex;align-items:baseline;gap:8px;padding:0 0 10px;border-bottom:2px solid var(--dcGold)}',
+      R + ' .pk-dc-days .dh b{font:700 15px/1 ' + B + ';letter-spacing:.16em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-days .dh span{font:400 26px/1 ' + D + '!important;color:var(--dcCr)}',
+      R + ' .pk-dc-days .dh i{margin-left:auto;font:600 13px/1 ' + B + ';font-style:normal;color:var(--dcMut)}',
+      R + ' .pk-dc-days .st{display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
+      R + ' .pk-dc-days .st .ph{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#2a2527;box-shadow:0 0 0 1.5px rgba(242,237,227,.08)}',
+      R + ' .pk-dc-days .st .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}',
+      R + ' .pk-dc-days .st .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(21,17,15,.85))}',
+      R + ' .pk-dc-days .st .ph em{position:absolute;left:12px;bottom:10px;z-index:2;font:400 24px/1 ' + D + '!important;font-style:normal;color:#FFFEF2}',
+      R + ' .pk-dc-days .st .ph u{display:none;position:absolute;left:10px;top:10px;z-index:2;padding:5px 9px;border-radius:5px;background:var(--dcGt);color:#1C191A;font:800 12px/1 ' + B + ';letter-spacing:.12em;text-decoration:none}',
+      R + ' .pk-dc-days .st.on .ph{box-shadow:0 0 0 3px var(--dcGt)}' + R + ' .pk-dc-days .st.on .ph u{display:block}' + R + ' .pk-dc-days .st.on .pk-dc-ring{display:none}',
+      R + ' .pk-dc-days .st:hover .ph{box-shadow:0 0 0 2px var(--dcCr)}',
+      R + ' .pk-dc-days .st .pk-dc-ring{position:absolute;left:50%;top:44%;z-index:2;margin:0;transform:translate(-50%,-50%)}',
+      R + ' .pk-dc-days .st>b{display:block;margin:10px 0 3px;font:800 18px/1.2 ' + B + ';color:var(--dcCr)}',
+      R + ' .pk-dc-days .st>i{display:block;font:700 14px/1.3 ' + B + ';font-style:normal;color:var(--dcGt)}',
+      R + ' .pk-dc-days .st>small{display:block;margin-top:3px;font:500 14px/1.4 ' + B + ';color:var(--dcMut)}',
       R + ' .pk-dc-yr{position:absolute;right:12px;top:10px;z-index:5;font:700 12px/1 ' + B + ';letter-spacing:.1em;color:var(--dcCr);background:rgba(21,17,15,.7);padding:5px 8px;border-radius:5px}',
       R + ' .pk-dc-eps .pk-vo-up .lnb,' + R + ' .pk-dc-eps .pk-vo-up [class*="liner"]{display:none!important}',
       R + ' .pk-dc-eps.fold .pk-vo-up.pk-vo-eps{max-height:780px!important;overflow:hidden!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent)}',
@@ -3531,7 +3661,7 @@
     var rooms = (T.rooms || []).filter(function (r) { return r.first; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var tierAt = function (d) { var t = 0; rooms.forEach(function (r) { if (r.date.slice(0, 7) <= String(d).slice(0, 7)) t = Math.max(t, (+r.tier || 0) + 1); }); return t; };
     var all = [], per = {};
-    var B0 = (T.beats || []).filter(function (b) { return !b.dup_of; });
+    var B0 = (T.beats || []).filter(function (b) { return !b.dup_of && b.printable !== false && b.printable !== 'no'; });   /* unconfirmed dates wait for Artist Classification (design_lineup_watch-278) */
     B0.forEach(function (b) {
       if (b.kind !== 'pickathon' && dcSkip(b, B0)) return;
       var y = String(b.y || String(b.date || '').slice(0, 4));
@@ -3576,6 +3706,9 @@
         if (!b) return;
         e.stopPropagation();
         var w = b.getAttribute('data-dc');
+        /* a cued opening (silent loop): play, previous and next all leave the loop and start the real video with sound */
+        var cued = o.classList.contains('pk-vo-cue');
+        if (cued && (w === 'pp' || w === 'prev' || w === 'next')) { phUncue(); PH.paused = false; if (w === 'pp') play(); else step(w === 'prev' ? -1 : 1); dcWake(); return; }
         if (w === 'prev') step(-1);
         else if (w === 'next') step(1);
         else if (w === 'pp') phPP(b);
@@ -3656,6 +3789,7 @@
           var se = (S.sea || {})[String(shm.y || '')] || {};
           rm.innerHTML = '<span class="k">Series</span><b>' + dcEsc(S.t) + '</b>' + (S.ln ? '<p>' + dcEsc(S.ln) + '</p>' : '') +
             (se.h ? '<p class="th"><span>' + dcEsc(String(shm.y)) + '</span>' + dcEsc(se.h) + '</p>' : '');
+          dcBuilds(rm, S, D);
         });
       }
       E.appendChild(PH.cb);
@@ -3677,6 +3811,7 @@
       DC.mo.observe(uw, { childList: true, subtree: true });
     }
     var lu = shm && shm.key === 'lu27';
+    if (shm && shm.place && /^place:/.test(shm.key || '') && window.__pkPlaceRows) dcDays(E, shm.key.slice(6));
     if ((lu && Q.length > 15) || (shm && shm.artist && Q.length > 9 && !DC.sea)) {
       E.classList.add('fold');
       var mb = phEl('div', 'more'), m2 = phEl('button', 'pk-dc-btn');
@@ -3694,6 +3829,91 @@
     if (!DC.tick) DC.tick = setInterval(dcTick, 500);
     dcWake();
     DC.k = '';
+  }
+  /* Zale Dec 17 11:56: a place series' timeline is its builds, one per season (concept name, photo, makers), with its milestones on the
+     same line; picking a build picks that season's episodes. Data: watch_eps sh[].sea[y].build and sh[].beats (Pickathon History). */
+  function dcBuilds(rm, S, D) {
+    var ys = Object.keys(S.sea || {}).sort();
+    if (ys.length < 2) return;
+    var si = (D.sh || []).indexOf(S), cur = String(shm.y || ''), TH = {};
+    (D.e || []).forEach(function (e) { if (e[3] === si && e[5] && !TH[e[2]]) TH[e[2]] = [e[5], e[6] || '']; });
+    var src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/maxres2.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
+    /* Zale Dec 17 13:25: a row of season covers, every season with a strong photo (the build photo, else the season's cover pick, else a
+       film still); a season with no picture at all stays out of the row. Milestones live in the description, not on the row. */
+    var cov = function (y) { var s = S.sea[y] || {}, b = s.build || {}; return b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : s.cover ? [src(s.cover[0]), s.cover[1] || '50% 40%'] : TH[y] ? [src(TH[y][0]), TH[y][1]] : null; };
+    var items = ys.filter(function (y) { return cov(y); }).map(function (y) { return { y: y, b: S.sea[y].build }; });
+    if (!items.some(function (it) { return it.b; }) || items.length < 2) return;
+    var h = '<div class="pk-dc-bt"><span class="k">Seasons</span><div class="row">';
+    items.forEach(function (it) {
+      var b = it.b || {}, ph = cov(it.y);
+      var ep = !!TH[it.y], tg = ep ? 'button type="button"' : 'div';   /* a build year with no films shows, but picks nothing */
+      h += '<' + tg + ' class="bd' + (it.y === cur ? ' on' : '') + (ep ? '' : ' nf') + '" data-y="' + dcEsc(it.y) + '"' + (it.y === cur ? ' aria-current="true"' : '') + '>' +
+        '<span class="ph">' + (ph ? '<img src="' + dcEsc(ph[0]) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph[1]) + '">' : '') +
+        (ep ? '<span class="pk-dc-ring sm ds-card-play" aria-hidden="true"></span>' : '') +
+        '<span class="ov"><i>' + (it.y === cur ? 'Now playing \u00b7 ' : '') + 'Season ' + dcEsc(it.y) + '</i>' +
+        (b.concept_name ? '<b>' + dcEsc(b.concept_name) + '</b>' : '') + (ep ? '' : '<small>No films this year</small>') + '</span></span>' +
+        '</' + tg.split(' ')[0] + '>';
+    });
+    h += '</div><a class="pk-dc-btn bw" href="#/build">Build the next one</a></div>';
+    rm.insertAdjacentHTML('beforeend', h);
+    var EP = rm.closest('.pk-dc-eps');
+    if (EP) EP.classList.add('has-bt');   /* the builds pick the season: the old Season picker steps aside (Zale 11:56) */
+    var row = rm.querySelector('.pk-dc-bt .row'), on = row.querySelector('.bd.on');
+    if (on) setTimeout(function () { row.scrollLeft = Math.max(0, on.offsetLeft - 40); }, 30);
+    [].forEach.call(row.querySelectorAll('button.bd'), function (bt) {
+      bt.onclick = function () {
+        var y = bt.getAttribute('data-y');
+        if (y === String(shm.y || '')) return;
+        var keep = o.scrollTop;
+        if (window.__pkWatchShowPlay) window.__pkWatchShowPlay(S.t, y, '');
+        setTimeout(function () { if (o) o.scrollTop = keep; }, 60);
+      };
+    });
+    var bw = rm.querySelector('.bw');
+    if (bw) bw.onclick = function () { close(); };
+  }
+  /* Zale Dec 17 13:54: a place's schedule on desktop reads like a printed schedule: Thu to Sun as four columns side by side, each day's
+     sets down in time order; a real photo with the time on it, then the act, its style in gold and one line. The playing set is outlined.
+     Rows come from the place card's own data (__pkPlaceRows, design_farm), so the Farm and the card never disagree. */
+  function dcDays(E, pid) {
+    E.classList.add('pk-dc-pl');
+    var G = phEl('div', 'pk-dc-days');
+    E.appendChild(G);
+    var nm = function () { return (Q[i] || {}).a || ''; };
+    window.__pkPlaceRows(pid, {}).then(function (info) {
+      if (!info || !info.days || !info.days.length) { E.classList.remove('pk-dc-pl'); G.remove(); return; }
+      return Promise.all(info.days.map(function (d) { return window.__pkPlaceRows(pid, { day: d.id }); })).then(function (all) {
+        G.style.setProperty('--dn', info.days.length);
+        info.days.forEach(function (d, k) {
+          var rows = (all[k] && all[k].rows) || [], col = phEl('div', 'col'), f = d.f || d.id;
+          var m = /^(\w{3})\w*,?\s+\w+\s+(\d+)/.exec(f);
+          col.innerHTML = '<div class="dh"><b>' + dcEsc(f.split(',')[0]) + '</b><i>' + rows.length + (rows.length === 1 ? ' set' : ' sets') + '</i></div>';
+          rows.forEach(function (r) {
+            var b = phEl('button', 'st' + (r.n === nm() ? ' on' : ''));
+            b.type = 'button';
+            b.setAttribute('data-n', r.n);
+            b.setAttribute('aria-label', r.n + ', ' + (m ? m[1] : '') + ' ' + r.t + (r.u ? ', play' : ''));
+            b.innerHTML = '<span class="ph">' + (r.i ? '<img src="' + dcEsc(r.i) + '" alt="" loading="lazy">' : '') +
+              '<u>Playing</u>' + (r.u ? '<span class="pk-dc-ring sm ds-card-play" aria-hidden="true"></span>' : '') + '<em>' + dcEsc(r.t) + '</em></span>' +
+              '<b>' + dcEsc(r.n) + '</b>' + (r.g ? '<i>' + dcEsc(r.g) + '</i>' : '') + (r.ol ? '<small>' + dcEsc(r.ol) + '</small>' : '');
+            b.onclick = function () {
+              var k2 = -1;
+              Q.forEach(function (q, x) { if (k2 < 0 && (q._k === r.key || q.a === r.n)) k2 = x; });
+              if (k2 >= 0) { if (k2 !== i) { sessMuted = false; i = k2; play(); } return; }
+              var q = r.u ? { u: r.u, a: r.n, c: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: shm.show || '', _k: r.key }
+                : { still: true, a: r.n, c: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: shm.show || '', _k: r.key, kick: (m ? m[1] + ' ' : '') + r.t };
+              Q.splice(i + 1, 0, q); sessMuted = false; i = i + 1; play();
+            };
+            col.appendChild(b);
+          });
+          G.appendChild(col);
+        });
+      });
+    }).catch(function () {});
+  }
+  function dcDaysMark() {
+    var n = (Q[i] || {}).a || '';
+    [].forEach.call(document.querySelectorAll('.pk-dc-days .st'), function (b) { b.classList.toggle('on', b.getAttribute('data-n') === n); });
   }
   function dcSeaApply() {
     var uw = PH.dc && PH.dc.querySelector('.pk-vo-upw');
@@ -3756,6 +3976,7 @@
       if (bits.length) now.innerHTML += (now.innerHTML ? ' \u00b7 ' : '') + dcEsc(bits.join(' \u00b7 '));
     }
     if (PH.dcSea && DC.sea && q.y && String(q.y) !== DC.sea) PH.dcSea(q.y);
+    dcDaysMark();
     var k = PH.k;
     if (k === DC.k) return;
     DC.k = k;
@@ -4093,31 +4314,49 @@
         else phPP(c);
         return;
       }
-      phLiner(true);
+      /* Dec 17 14:04 (Zale: "it's very sharp and sudden"): a plain tap on the bar does nothing; only the handle, the words
+         "Liner notes" or the keyboard open the notes; pulling is the way up */
+      var tg = e && e.target && e.target.closest ? e.target : null, hz = false;
+      try { var rb = PH.shf.getBoundingClientRect(); hz = !!(e && e.clientY && e.clientY - rb.top < 26); } catch (x) {}
+      if (e && e.detail === 0) return phLiner(true);
+      if (PH.shf._near) return;
+      if (hz || (tg && tg.closest('.pk-vo-lnw,.pk-vo-hdl'))) phLiner(true);
     };
     /* Dec 13 20:07 (Zale): pulling the shelf up brings the liner notes up with the finger, the real notes already in it, and lets go
        smoothly into place (or back down if the pull was short) */
     (function (h) {
-      var y0 = 0, dn = false, dy = 0, H = 0, ln = PH.ln;
+      var y0 = 0, dn = false, dy = 0, H = 0, B = 0, ln = PH.ln, vy = 0, lt = 0, ly = 0;
       h.style.touchAction = 'none';
       h.addEventListener('pointerdown', function (e) {
+        /* Dec 17 14:04 (Zale): thumb room around previous / play / next; a press near them never starts a pull or opens the notes */
+        h._near = false;
+        try { var cr = h.querySelector('.ctl').getBoundingClientRect(); h._near = e.clientX > cr.left - 18; } catch (x) {}
         /* Dec 15 23:56 (Zale: "the play button doesn't work"): the pointer capture below turned every click into a click on the shelf
            itself, so previous / play-pause / next never reached their buttons. A press on a control is remembered and never starts a pull. */
         h._ctl = e.target && e.target.closest ? e.target.closest('[data-ctl]') : null;
-        if (h._ctl || dskOn()) { dn = false; return; }
-        dn = true; dy = 0; h._dr = false; y0 = e.clientY;
+        if (h._ctl || h._near || dskOn()) { dn = false; return; }
+        dn = true; dy = 0; h._dr = false; y0 = e.clientY; vy = 0; lt = e.timeStamp; ly = e.clientY;
         try { h.setPointerCapture(e.pointerId); } catch (x) {}
       });
       h.addEventListener('pointermove', function (e) {
         if (!dn) return;
         dy = e.clientY - y0;
-        if (!h._dr && dy < -6) {
+        var dt = e.timeStamp - lt;
+        if (dt > 0) { vy = .7 * vy + .3 * ((e.clientY - ly) / dt); lt = e.timeStamp; ly = e.clientY; }
+        if (!h._dr && dy < -10) {
           h._dr = true;
           phSheet(false); phVH(); phLnBuild();
           H = ln.getBoundingClientRect().height || innerHeight * .7;
+          B = h.getBoundingClientRect().height || 92;
           ln.classList.add('drag'); ln.style.visibility = 'visible';
+          h.classList.add('pk-vo-lift');
         }
-        if (h._dr) ln.style.transform = 'translateY(' + Math.max(0, H + Math.min(0, dy)) + 'px)';
+        /* the notes' top edge starts where the bar's top edge is and follows the finger one to one */
+        if (h._dr) {
+          var tY = Math.max(0, H - B + Math.min(0, dy));
+          ln.style.transform = 'translateY(' + tY + 'px)';
+          ln.style.setProperty('--pkF', String(Math.min(1, Math.max(0, 1 - tY / Math.max(1, H - B)))));
+        }
       });
       var up = function () {
         if (!dn) return;
@@ -4125,8 +4364,18 @@
         if (h._dr) {
           ln.classList.remove('drag');
           void ln.offsetWidth;
-          ln.style.transform = ''; ln.style.visibility = '';
-          if (dy < -40) phLiner(true);
+          /* let go past a third of the way, or with a flick up, and it glides open; otherwise it eases back into the bar */
+          var go = dy < -(H - B) / 3 || (vy < -.45 && dy < -24);
+          if (go) { ln.style.transform = ''; ln.style.visibility = ''; ln.style.removeProperty('--pkF'); phLiner(true); h.classList.remove('pk-vo-lift'); }
+          else {
+            ln.style.transition = 'transform .24s cubic-bezier(.2,.8,.2,1)';
+            ln.style.transform = 'translateY(' + (H - B) + 'px)';
+            setTimeout(function () {
+              h.classList.remove('pk-vo-lift');
+              ln.style.transition = 'none'; ln.style.transform = ''; ln.style.visibility = ''; ln.style.removeProperty('--pkF');
+              requestAnimationFrame(function () { ln.style.transition = ''; });
+            }, 240);
+          }
         }
         setTimeout(function () { h._dr = false; }, 0);
       };
@@ -4178,6 +4427,24 @@
     setTimeout(phVH, 300);
     if (!PH.vhR) { PH.vhR = 1; window.addEventListener('resize', function () { requestAnimationFrame(phVH); }, { passive: true }); }   /* rotation and the phone's toolbar: the shelf stays flush with the video */
     if (dcOn()) dcBuild();
+    phProg();
+  }
+  function phProg() {
+    if (!box || box.querySelector(':scope > .pk-vo-prl')) return;
+    var pl = phEl('div', 'pk-vo-prl');
+    pl.appendChild(phEl('i'));
+    box.appendChild(pl);
+    clearInterval(PH.prT);
+    PH.prT = setInterval(function () {
+      if (!o || !pl.isConnected) { clearInterval(PH.prT); return; }
+      var p = 0;
+      try {
+        if (nvEl && nvEl.isConnected && nvEl.duration > 0) p = nvEl.currentTime / nvEl.duration;
+        else if (scrEl && scrEl.isConnected && scrEl.style.getPropertyValue('--p')) p = +scrEl.style.getPropertyValue('--p') || 0;
+        else if (dur > 0) p = lastT / dur;
+      } catch (x) {}
+      pl.firstChild.style.width = Math.max(0, Math.min(100, p * 100)).toFixed(2) + '%';
+    }, 500);
   }
   /* keeps the now-playing bar's pause / play button true to what the video is doing (Vimeo has no controls of its own now) */
   function phPPsync() {
@@ -4304,6 +4571,9 @@
       on = false,
       inSc = true,
       dy = 0,
+      vy = 0,
+      lt = 0,
+      ly = 0,
       tgt = sheet;
     sc.style.overscrollBehaviorY = 'contain';
     tgt.addEventListener(
@@ -4315,6 +4585,9 @@
         on = (!inSc || sc.scrollTop <= 0) && !(e.target && e.target.closest && e.target.closest('.pk-vo-hd'));
         y0 = e.touches[0].clientY;
         dy = 0;
+        vy = 0;
+        ly = y0;
+        lt = e.timeStamp;
       },
       { passive: true }
     );
@@ -4323,6 +4596,8 @@
       function (e) {
         if (!on) return;
         dy = e.touches[0].clientY - y0;
+        var dt = e.timeStamp - lt;
+        if (dt > 0) { vy = .7 * vy + .3 * ((e.touches[0].clientY - ly) / dt); lt = e.timeStamp; ly = e.touches[0].clientY; }
         if (dy <= 0 || (inSc && sc.scrollTop > 0)) {
           sheet.style.transform = '';
           if (dy < -8 || (inSc && sc.scrollTop > 0)) on = false;
@@ -4338,11 +4613,15 @@
       if (!on) return;
       on = false;
       sheet.classList.remove('drag');
-      if (dy > 80) {
-        /* glide on down from the finger, then close (no snap back up first) */
-        sheet.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
-        sheet.style.transform = 'translateY(100%)';
+      if (dy > 80 || (vy > .45 && dy > 24)) {
+        /* glide on down from the finger, then close (no snap back up first); Dec 17 14:04: the liner notes settle back into the
+           now-playing bar (their top edge lands where the bar's top is), a flick down counts too */
+        var bar = sheet === PH.ln && PH.shf && !PH.shf.hidden ? PH.shf.getBoundingClientRect().height : 0;
+        sheet.style.transition = 'transform .22s cubic-bezier(.2,.7,.3,1)';
+        sheet.style.transform = bar ? 'translateY(' + Math.max(0, sheet.getBoundingClientRect().height - bar) + 'px)' : 'translateY(100%)';
+        if (bar) PH.shf.classList.add('pk-vo-lift');
         setTimeout(function () {
+          if (bar) PH.shf.classList.remove('pk-vo-lift');
           sheet.style.transition = 'none';
           close();
           sheet.style.transform = '';
@@ -4609,7 +4888,7 @@
           ctl.appendChild(b);
         });
         PH.shf.appendChild(ctl);
-        PH.paused = false;
+        PH.paused = !!(o && o.classList.contains('pk-vo-cue'));   /* a cued opening is waiting for Play */
       } else {
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
@@ -4904,17 +5183,22 @@
       hd.type = 'button';
       hd.setAttribute('aria-label', 'Close the liner notes');
       hd.appendChild(phEl('i'));
-      hd.onclick = function () {
-        if (!hd._dr) phLiner(false);
+      hd.onclick = function (e) {
+        /* Dec 17 14:04 (Zale: a tap at the top snapped it shut): only a tap on the handle itself closes it; the band around it is for pulling */
+        if (hd._dr) return;
+        try { var r0 = hd.getBoundingClientRect(); if (e && e.detail !== 0 && Math.abs(e.clientX - (r0.left + r0.width / 2)) > 60) return; } catch (x) {}
+        phLiner(false);
       };
       phDrag(hd, function (dy) {
         return dy > 0 ? dy : 0;
       }, function (dy, t) {
         /* glide on from where the finger let go (no snap back up before closing) */
-        var sh0 = dy > 60;
+        var sh0 = dy > 60, bar = sh0 && PH.shf && !PH.shf.hidden ? PH.shf.getBoundingClientRect().height : 0;
         t.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
-        t.style.transform = sh0 ? 'translateY(100%)' : '';
+        t.style.transform = sh0 ? (bar ? 'translateY(' + Math.max(0, t.getBoundingClientRect().height - bar) + 'px)' : 'translateY(100%)') : '';
+        if (bar) PH.shf.classList.add('pk-vo-lift');
         setTimeout(function () {
+          if (bar) PH.shf.classList.remove('pk-vo-lift');
           t.style.transition = 'none';
           if (sh0) phLiner(false);
           t.style.transform = '';

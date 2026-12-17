@@ -118,6 +118,13 @@ def build(art, name, slug, pts, rooms, copy):
         y, m = r['year'], r['month']
         beats.append({'date': date_of(y, m), 'y': int(y), 'm': int(m) if m else None, 'kind': r['kind'], 'rank': int(r['rank']),
                       'checked': r['checked'], 'text': r['text'], 'copy_text': '', 'source': r['fact_id'], 'from': 'career_points', 'dup_of': ''})
+    UP = os.path.join(HERE, 'ledger', 'upcoming.csv')
+    if os.path.exists(UP):                    # unconfirmed future dates: in the feed, never printable until a second source confirms
+        for r in csv.DictReader(open(UP, encoding='utf-8')):
+            if r['art_id'] != art: continue
+            y, m = int(r['date'][:4]), (int(r['date'][5:7]) if len(r['date']) >= 7 else None)
+            beats.append({'date': r['date'], 'y': y, 'm': m, 'kind': 'after', 'rank': 3, 'checked': 'no', 'printable': False, 'text': r['text'],
+                          'copy_text': '', 'source': r['fact_id'], 'from': 'upcoming', 'dup_of': '', 'url': r['url']})
     C = copy.get(art)
     cs = []                                  # Copy's own lines for this subject: beats, then the dated before/after ledger
     if C:

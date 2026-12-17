@@ -9,12 +9,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/jonnysdayout.html"
  },
  "counts": {
-  "beats": 5,
+  "beats": 6,
   "repeats": 0,
   "rooms": 3,
   "first_reach": 2,
@@ -135,6 +135,23 @@
    "copy_date": "2026",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Played Live Wire Radio at the Alberta Rose Theatre in Portland, where the host called their debut album JDO a record he could not recommend highly enough.",
+   "copy_text": "",
+   "source": "RET:02532",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.livewireradio.org/episodes/737",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

@@ -8,8 +8,8 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/rachelbaiman.html"
  },
  "counts": {
@@ -44,7 +44,7 @@
    "rank": 1,
    "checked": "yes",
    "text": "Won Instrumental Recorded Performance of the Year, IBMA",
-   "copy_text": "IBMA Instrumental Recorded Performance of the Year",
+   "copy_text": "An IBMA award for instrumental recording",
    "source": "AWD:AWDM02586",
    "from": "career_points",
    "dup_of": "",

@@ -11,15 +11,15 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/shakeygraves.html"
  },
  "counts": {
-  "beats": 28,
+  "beats": 29,
   "repeats": 1,
-  "rooms": 13,
-  "first_reach": 5,
+  "rooms": 12,
+  "first_reach": 4,
   "with_copy_text": 9
  },
  "beats": [
@@ -577,6 +577,23 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2027-07-03",
+   "y": 2027,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Listed to play Spruce Meadows (ATCO Field) in Calgary on July 3, 2027.",
+   "copy_text": "",
+   "source": "RET:UPC1-0003",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://concertful.com/tour/shakey-graves",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [
@@ -662,28 +679,19 @@
    "art_id": "ART-001063"
   },
   {
-   "date": "2020-02-21",
-   "tier": 4,
-   "word": "Arenas",
-   "venue": "Allstate Arena",
-   "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-001063"
-  },
-  {
-   "date": "2020-10-23",
+   "date": "2020-02-29",
    "tier": 2,
    "word": "Theaters",
-   "venue": "Pulse Power Stage on the Lawn, White Oak Music Hall",
+   "venue": "Hard Rock Hotel & Casino",
    "first": false,
    "kind": "year_tier",
    "art_id": "ART-001063"
   },
   {
-   "date": "2022-09-05",
+   "date": "2022-09-29",
    "tier": 3,
    "word": "Amphitheaters",
-   "venue": "Red Rocks Amphitheatre",
+   "venue": "Meadow Brook Amphitheatre",
    "first": false,
    "kind": "year_tier",
    "art_id": "ART-001063"

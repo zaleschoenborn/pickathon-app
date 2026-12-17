@@ -9,8 +9,8 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/foxygen.html"
  },
  "counts": {
@@ -127,7 +127,7 @@
    "rank": 4,
    "checked": "yes",
    "text": "We Are the 21st Century Ambassadors of Peace & Magic came out 22 Jan 2013 on Jagjaguwar, produced by Richard Swift after a week-long session at his National Freedom studio.",
-   "copy_text": "21st Century Ambassadors, produced by Richard Swift",
+   "copy_text": "21st Century Ambassadors, with Richard Swift",
    "source": "RET:01787",
    "from": "career_points",
    "dup_of": "",

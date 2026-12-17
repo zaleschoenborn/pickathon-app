@@ -8,8 +8,8 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/annaelizabeth.html"
  },
  "counts": {
@@ -132,7 +132,7 @@
    "rank": 3,
    "checked": "yes",
    "text": "Their Smithsonian Folkways debut, The Invisible Comes to Us, out March 30 2018, set old Vermont ballads beside brass, synths, Jim White's drums and Susan Alcorn's pedal steel.",
-   "copy_text": "The Invisible Comes to Us, on Smithsonian Folkways",
+   "copy_text": "The Invisible Comes to Us, on Folkways",
    "source": "RET:02135",
    "from": "career_points",
    "dup_of": "",

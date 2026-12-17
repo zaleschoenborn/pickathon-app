@@ -8,8 +8,8 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/whitedenim.html"
  },
  "counts": {
@@ -196,7 +196,7 @@
    "rank": 3,
    "checked": "yes",
    "text": "Corsicana Lemonade (Oct 29, 2013) was partly produced by Wilco's Jeff Tweedy and was their first album on both the US and UK charts.",
-   "copy_text": "Corsicana Lemonade, partly produced by Jeff Tweedy",
+   "copy_text": "Corsicana Lemonade, with Jeff Tweedy",
    "source": "RET:01294",
    "from": "career_points",
    "dup_of": "",

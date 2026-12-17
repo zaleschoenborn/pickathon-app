@@ -8,12 +8,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/saroc.html"
  },
  "counts": {
-  "beats": 8,
+  "beats": 9,
   "repeats": 0,
   "rooms": 8,
   "first_reach": 2,
@@ -163,6 +163,23 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "NOTHING FOUND between the visit and Nov 28; a European tour is scheduled for December 4 to 21, 2026.",
+   "copy_text": "",
+   "source": "RET:02551",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://rhymesayers.com/pages/sa-roc",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [
