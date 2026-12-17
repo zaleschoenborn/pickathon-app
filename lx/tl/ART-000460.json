@@ -1,0 +1,709 @@
+{
+ "art_id": "ART-000460",
+ "name": "Fruit Bats",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2010,
+  2011,
+  2015,
+  2016,
+  2019,
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/fruitbats.html"
+ },
+ "counts": {
+  "beats": 25,
+  "repeats": 2,
+  "rooms": 16,
+  "first_reach": 4,
+  "with_copy_text": 8
+ },
+ "beats": [
+  {
+   "date": "2001",
+   "y": 2001,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Eric D. Johnson's project; debut Echolocation came out in 2001, and he also played guitar with Califone and The Shins.",
+   "copy_text": "Echolocation, the debut",
+   "source": "RET:01676",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2001",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2003-04",
+   "y": 2003,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mouthfuls on Sub Pop",
+   "copy_text": "",
+   "source": "ALB-001177",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005-07",
+   "y": 2005,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Spelled in Bones on Sub Pop",
+   "copy_text": "",
+   "source": "ALB-000739",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-08",
+   "y": 2009,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Ruminant Band on Sub Pop",
+   "copy_text": "",
+   "source": "ALB-000031",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-10",
+   "y": 2009,
+   "m": 10,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Late Show with Craig Ferguson",
+   "copy_text": "",
+   "source": "EV:RM0010418",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Banjo alone in the Workshop Barn",
+   "copy_text": "Banjo alone in the Workshop Barn",
+   "source": "lineup:fruitbats:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f4ff5bd49f13.jpg",
+   "play": "YUW7bzddzk6g",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/f4ff5bd49f13.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 6 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "My Unusual Friend",
+     "photo": "https://i.ytimg.com/vi/UW7bzddzk6g/maxres2.jpg",
+     "play": "YUW7bzddzk6g"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Tripper out on Sub Pop",
+   "copy_text": "Tripper out on Sub Pop",
+   "source": "lineup:fruitbats:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5ac495eabdb1.jpg",
+   "play": "V28122073/65c25adcb7",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Fri 5:15 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 3 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/5ac495eabdb1.jpg",
+     "play": "V28122073/65c25adcb7"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Tony The Tripper",
+     "photo": "https://i.ytimg.com/vi/OvCRap00U4I/maxres3.jpg",
+     "play": "YOvCRap00U4I"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Tripper, their fifth album, came out in 2011 on Sub Pop; Johnson then paused the band and made an EDJ solo record in 2014.",
+   "copy_text": "",
+   "source": "RET:01677",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:fruitbats:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b859491fdae5.jpg",
+   "play": "YSKpSnlhGabM",
+   "sets": [
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/b859491fdae5.jpg",
+     "play": "YSKpSnlhGabM"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/bee057249646.jpg",
+     "play": "V140125737/dccceca6e6"
+    },
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Humbug Mountain Song",
+     "photo": "tools/lineup_2027_r1/img/9659402be866.jpg",
+     "play": "Ylql7pzOBtfY"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Queen of Eyes",
+     "photo": "tools/lineup_2027_r1/img/cdc04a7b54fb.jpg",
+     "play": "Y6eb1pLgl5_g"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Fest",
+     "photo": "tools/lineup_2027_r1/img/2d6cb3a46201.jpg",
+     "play": "V140123100/a908a5769c"
+    },
+    {
+     "stage": "Logging Road Sessions",
+     "when": "Humbug Mountain Song",
+     "photo": "",
+     "play": "Ylql7pzOBtfY"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Absolute Loser",
+   "copy_text": "Back with Absolute Loser",
+   "source": "lineup:fruitbats:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/543ca1f7f6e4.jpg",
+   "play": "YhQbs5bNltM0",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Sat 1:05 am, late",
+     "photo": "tools/lineup_2027_r1/img/543ca1f7f6e4.jpg",
+     "play": "YhQbs5bNltM0"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/7714c01f25aa.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Absolute Loser",
+     "photo": "tools/lineup_2027_r1/img/4458118182e2.jpg",
+     "play": "YmYPRZ7Q-amg"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Baby Bluebird",
+     "photo": "https://i.ytimg.com/vi/BylaA2U3W2g/maxres2.jpg",
+     "play": "YBylaA2U3W2g"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Absolute Loser made year-end lists at Paste",
+   "copy_text": "Absolute Loser brings the band back",
+   "source": "YE:2010:ART-000460:ALB-001131:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0010452",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Gold Past Life, his first for Merge",
+   "copy_text": "Gold Past Life, his first for Merge",
+   "source": "lineup:fruitbats:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/95892e64e540.jpg",
+   "play": "V395056402/a412120841",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/95892e64e540.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 5:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Ocean",
+     "photo": "https://i.ytimg.com/vi/lrsVgYyN_r4/maxresdefault.jpg",
+     "play": "V395056402/a412120841"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Charted Heatseekers and Independent",
+   "copy_text": "",
+   "source": "EV:RM0058654",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Gold Past Life (2019, Merge) was named No Depression's number 7 album of 2019 — the same year as the festival — and charted on Heatseekers and Independent Albums",
+   "copy_text": "",
+   "source": "EV:RM0058692",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Gold Past Life made year-end lists at The Wild Honey Pie",
+   "copy_text": "",
+   "source": "YE:2010:ART-000460:ALB-002187:2019",
+   "from": "career_points",
+   "dup_of": "EV:RM0058692",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Gold Past Life, Fruit Bats' first album on Merge Records, came out on June 21, 2019.",
+   "copy_text": "",
+   "source": "RET:D14e-0015",
+   "from": "career_points",
+   "dup_of": "EV:RM0058692",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-09",
+   "y": 2020,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Siamese Dream on Merge",
+   "copy_text": "",
+   "source": "ALB-002864",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-03",
+   "y": 2021,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Pet Parade on Merge",
+   "copy_text": "",
+   "source": "ALB-003017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-03",
+   "y": 2021,
+   "m": 3,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Seth Meyers",
+   "copy_text": "",
+   "source": "EV:RM0010479",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-04",
+   "y": 2023,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released A River Running to Your Heart on Merge",
+   "copy_text": "",
+   "source": "ALB-004184",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Music at the Curation dinner",
+   "copy_text": "Music at the Curation dinner",
+   "source": "lineup:fruitbats:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/503cce9c6eb6.jpg",
+   "play": "YIl-Hp21elmM",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/503cce9c6eb6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Sun 10 pm",
+     "photo": "tools/lineup_2027_r1/img/8004a0ffe1ca.jpg",
+     "play": "YIl-Hp21elmM"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released Baby Man, a largely solo album, on Merge Records, and toured solo that fall.",
+   "copy_text": "",
+   "source": "RET:REC1-0006",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced the full-band album The Landfill on Merge Records, due June 12, with a North American tour.",
+   "copy_text": "The Landfill, his twelfth album",
+   "source": "RET:REC1-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Landfill, reviewed by Rolling Stone and Spin in June 2026, is his 12th album as Fruit Bats.",
+   "copy_text": "",
+   "source": "RET:01680",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2001-10-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Irving Plaza",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2001-10-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Schubas Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2001-10-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Schubas Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2002-04-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Graceland",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2006-04-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Black Cat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2012-05-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Pin!",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2013-11-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Aladdin Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2015-10-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "SF Masonic Auditorium",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2016-12-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cat's Cradle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2018-02-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "One Eyed Jacks",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2019-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2021-10-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Terrapin Crossroads",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2022-04-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "First Avenue",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2023-10-13",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Laurence Frost Amphitheater, Stanford University",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2024-05-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Wilma",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2026-10-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Salt Shed",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000460"
+  }
+ ]
+}
