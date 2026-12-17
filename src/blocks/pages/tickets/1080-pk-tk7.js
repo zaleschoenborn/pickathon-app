@@ -701,7 +701,7 @@
       '<button type="button" class="t7-ord" data-a="cart"><span><small>' +
       (U.door === 'trip' ? 'Trip estimate' : 'Your order' + (n ? ' · ' + n + (n === 1 ? ' item' : ' items') : '')) +
       '</small><b>' +
-      (n ? o.totalS : nod ? '—' : '$0') +
+      (n ? o.totalS : '—') + /* Dec 17 (User Testing): "$0" before any pick read as a price */
       '</b></span><i aria-hidden="true">⌃</i></button>' +
       (nextTo === 'none'
         ? ''
