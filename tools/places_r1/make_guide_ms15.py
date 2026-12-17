@@ -77,7 +77,8 @@ if os.path.exists(HER):
                 ('Galaxy Courtyard', '2024'): ('PHO-0031230', '60% 45%'), ('Cherry Hill', '2024'): ('PHO-0025621', '55% 50%')}
     old = {(m['n'], m['y']): m for m in mission}
     hero_rows = [r for r in csv.DictReader(open(HER, encoding='utf-8-sig')) if r['downstream_status'] in ('DELIVERED', 'IN PROGRESS')]
-    hero_rows.sort(key=lambda r: (0 if r['hero_pick'] else 1, -int(r['year'] or 0)))
+    HORDER = [('Treeline', '2017'), ('Grove', '2025'), ('Paddock', '2026'), ('Grove', '2026'), ('Windmill', '2026'), ('Cherry Hill', '2026'), ('Treeline', '2019')]   # Pickathon History -205 (Zale Go 14:55)
+    hero_rows.sort(key=lambda r: (HORDER.index((r['place'], r['year'])) if (r['place'], r['year']) in HORDER else 99, -int(r['year'] or 0)))
     out = []
     for r in hero_rows:
         pl, y = r['place'], r['year']
@@ -112,7 +113,7 @@ for pid, src, name, since, line, hoods in PR:
     S = slides(src, 'Sustainability · Since %d' % since, name, line, n=2)
     practices.append({'id': pid, 'n': name, 'tn': src, 'since': since, 'line': line, 'hoods': hoods, 'slides': S})
 
-G = {'Mission': {'band': 'Mission', 'line': 'Every build here goes on to a second life: homes, classrooms, a flower market.', 'rows': mission},
+G = {'Mission': {'band': 'Mission', 'line': 'Every stage gets a second life.', 'rows': mission},
      'Sustainability': {'band': 'Sustainability', 'line': "Less trash, free water, shade and a ride in. What we've learned to do since 2006.", 'rows': practices}}
 json.dump(G, open(os.path.join(HERE, 'guide_ms15.json'), 'w'), separators=(',', ':'))
 print('mission', [(m['n'], len(m['slides'])) for m in mission])
