@@ -1,0 +1,351 @@
+{
+ "art_id": "ART-000490",
+ "name": "Gregory Alan Isakov",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2014
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/gregoryalanisakov.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 1,
+  "rooms": 11,
+  "first_reach": 5,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Rust Colored Stones",
+   "copy_text": "",
+   "source": "ALB-005651",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-11",
+   "y": 2009,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released This Empty Northern Hemisphere on Suitcase Town",
+   "copy_text": "",
+   "source": "ALB-001144",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-07",
+   "y": 2013,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The Weatherman, his third album, was recorded over a year and a half in Nederland, Colorado.",
+   "copy_text": "",
+   "source": "RET:01844",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-07",
+   "y": 2013,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The Weatherman, recorded over a year and a half near Nederland, Colorado, came out on his own Suitcase Town Music in July 2013.",
+   "copy_text": "The Weatherman comes out",
+   "source": "RET:02026",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after The Weatherman",
+   "copy_text": "A year after The Weatherman",
+   "source": "lineup:gregoryalanisakov:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6e449197bd90.jpg",
+   "play": "YZQuwcLswIGs",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/6e449197bd90.jpg",
+     "play": "YZQuwcLswIGs"
+    },
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Sat 6:10 pm",
+     "photo": "tools/lineup_2027_r1/img/d735ef687d57.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "The Stable Song",
+     "photo": "https://i.ytimg.com/vi/TfwbguyBQJw/maxres2.jpg",
+     "play": "YTfwbguyBQJw"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "She Always Takes It Black",
+     "photo": "tools/lineup_2027_r1/img/59c77e487662.jpg",
+     "play": "V114685354/b7f8a32a26"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0027305",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Evening Machines made year-end lists at PopMatters",
+   "copy_text": "Evening Machines, a Grammy nominee",
+   "source": "YE:2014:ART-000490:ALB-001946:2018",
+   "from": "career_points",
+   "dup_of": "RET:01845",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Evening Machines drew an 8.6 from Paste.",
+   "copy_text": "",
+   "source": "RET:01845",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-01",
+   "y": 2020,
+   "m": 1,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Evening Machines, made in his barn studio, earned his first Grammy nomination, Best Folk Album in 2020; Patty Griffin won.",
+   "copy_text": "",
+   "source": "RET:02059",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Appaloosa Bones reviewed at Sputnikmusic.",
+   "copy_text": "Appaloosa Bones comes out after Evening Machines",
+   "source": "RET:01846",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Two sold-out nights at Red Rocks Amphitheatre, Sep 1-2 2024 (Passenger special guest)",
+   "copy_text": "",
+   "source": "EV:RM0027346",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0027353",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Red Rocks two nights Aug 31-Sep 1 2025 and Radio City Music Hall with the Colorado Symphony, second night added",
+   "copy_text": "",
+   "source": "EV:RM0027352",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-04-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "World Cafe Live - Upstairs",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2007-04-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Stone Church Music Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2008-04-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Boulder Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2008-04-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Boulder Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2014-07-17",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2015-03-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ogden Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2015-03-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ogden Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2020-02-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Strings Music Pavilion",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2021-12-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Arlene Schnitzer Concert Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2022-07-17",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Rogers Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000490"
+  },
+  {
+   "date": "2023-08-20",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "McMenamins Edgefield Amphitheater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000490"
+  }
+ ]
+}

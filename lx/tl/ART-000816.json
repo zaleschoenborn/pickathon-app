@@ -1,0 +1,293 @@
+{
+ "art_id": "ART-000816",
+ "name": "Mexican Institute of Sound",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/mexicaninstituteofsound.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 17,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Méjico Máxico",
+   "copy_text": "",
+   "source": "ALB-002868",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "The project of Mexico City DJ and producer Camilo Lara, who began it for remixes and mixtapes; debut Méjico Máxico came out in 2006. Lara also worked on music for Pixar's Coco.",
+   "copy_text": "Méjico Máxico, the debut",
+   "source": "RET:02497",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2006",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-04",
+   "y": 2009,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Soy Sauce",
+   "copy_text": "",
+   "source": "ALB-001123",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-02",
+   "y": 2021,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Distrito Federal",
+   "copy_text": "",
+   "source": "ALB-003049",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A stage, a dinner, a shared set",
+   "copy_text": "A stage, a dinner, a shared set",
+   "source": "lineup:mexicaninstituteofsound:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b916fcc8395a.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Fri 8 pm",
+     "photo": "tools/lineup_2027_r1/img/b916fcc8395a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Curation",
+     "when": "Sat 7:30 pm",
+     "photo": "tools/lineup_2027_r1/img/d9dca95d4a8a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sun 7 pm",
+     "photo": "tools/lineup_2027_r1/img/5322674af6b0.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ruido Tovar, a joint album with Colombia's Meridian Brothers (with Beck on it), came out May 22, 2026, about two months before the farm, tracing Mexican tropical music of 1972 to 1982.",
+   "copy_text": "Ruido Tovar comes out, made with Meridian Brothers",
+   "source": "RET:02498",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2006-05-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Foro Sol",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2006-05-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Foro Sol",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2008-11-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Roxy Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2008-11-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Roxy Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2009-06-27",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Foro Sol",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2010-03-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Anthology",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2011-01-27",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Foro Corona",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2011-04-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "KOKO",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2013-09-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trees",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2015-07-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Harbourfront Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2017-07-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Dabadaba",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2018-03-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "O2 Shepherd's Bush Empire",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2019-09-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Café Central",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2024-04-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Elsewhere",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2025-08-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Sala Villanos",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2026-10-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  },
+  {
+   "date": "2027-05-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Jazz Cafe",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000816"
+  }
+ ]
+}

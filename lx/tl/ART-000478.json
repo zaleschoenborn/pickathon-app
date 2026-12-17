@@ -1,0 +1,165 @@
+{
+ "art_id": "ART-000478",
+ "name": "Glitterfox",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/glitterfox.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Second in Willamette Week's best new bands",
+   "copy_text": "Second in Willamette Week's best new bands",
+   "copy_date": "2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Three weeks before decoder",
+   "copy_text": "Three weeks before decoder",
+   "source": "lineup:glitterfox:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/019af4df67da.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/019af4df67da.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/d9dabd83a1cf.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun 2 pm",
+     "photo": "tools/lineup_2027_r1/img/713a768574ac.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released decoder on Jealous Butcher",
+   "copy_text": "decoder, on Jealous Butcher",
+   "source": "ALB-006182",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The band ends; its singer starts out alone",
+   "copy_text": "The band ends; its singer starts out alone",
+   "copy_date": "Aug 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2021-04-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alberta Street Pub",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000478"
+  },
+  {
+   "date": "2021-06-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alberta Street Pub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000478"
+  },
+  {
+   "date": "2024-03-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mcmenamins Spanish Ballroom At Elk Temple",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000478"
+  },
+  {
+   "date": "2025-05-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Levitt Pavilion SteelStacks",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000478"
+  },
+  {
+   "date": "2025-10-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Aladdin Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000478"
+  },
+  {
+   "date": "2026-01-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Wild Buffalo House Of Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000478"
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "art_id": "ART-001083",
+ "name": "Sinkane",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sinkane.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2008-05",
+   "y": 2008,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Color Voice",
+   "copy_text": "",
+   "source": "ALB-000670",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Ahmed Gallab's project, a Sudanese-American multi-instrumentalist who toured with Yeasayer, Caribou and Of Montreal before leading his own band.",
+   "copy_text": "",
+   "source": "RET:01484",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-10",
+   "y": 2012,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mars on DFA",
+   "copy_text": "",
+   "source": "ALB-000640",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Musical director of the William Onyeabor tribute shows",
+   "copy_text": "Musical director of the William Onyeabor tribute shows",
+   "copy_date": "2014",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Mean Love made year-end lists at Grantland and Rough Trade",
+   "copy_text": "",
+   "source": "YE:2015:ART-001083:ALB-000584:2014",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-09",
+   "y": 2014,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Mean Love (Sep 2, 2014, DFA) mixes Sudanese rhythms with soul, country and reggae from 15 reviews.",
+   "copy_text": "Mean Love, on DFA",
+   "source": "RET:01485",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after Mean Love",
+   "copy_text": "A year after Mean Love",
+   "source": "lineup:sinkane:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/87939bf9cab3.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Meadow Stage",
+     "when": "Sat 6:10 pm",
+     "photo": "tools/lineup_2027_r1/img/87939bf9cab3.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 6:20 pm",
+     "photo": "tools/lineup_2027_r1/img/2c8116f92340.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Life & Livin’ It made year-end lists at Piccadilly Records and Rough Trade",
+   "copy_text": "",
+   "source": "YE:2015:ART-001083:ALB-001353:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-02",
+   "y": 2017,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Life & Livin' It followed in February 2017 on City Slang.",
+   "copy_text": "Life & Livin' It, on City Slang",
+   "source": "RET:01488",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-05",
+   "y": 2019,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Dépaysé on City Slang",
+   "copy_text": "",
+   "source": "ALB-002153",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-04",
+   "y": 2024,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released We Belong on City Slang",
+   "copy_text": "",
+   "source": "ALB-004887",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "He's Gone announced, with Mdou Moctar",
+   "copy_text": "He's Gone announced, with Mdou Moctar",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-03-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cameo Gallery",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2012-10-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2012-10-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2012-12-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Parc Expo Rennes Aéroport",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2016-08-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Harbourfront Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2018-06-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Theatre, Mr. Smalls",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2023-09-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Public Records",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2024-06-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Shrine Ballroom, Shrine Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2025-08-28",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Hollywood Bowl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001083"
+  },
+  {
+   "date": "2026-04-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "SPACE",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001083"
+  }
+ ]
+}

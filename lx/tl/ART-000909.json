@@ -1,0 +1,237 @@
+{
+ "art_id": "ART-000909",
+ "name": "Orkesta Mendoza",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/orkestamendoza.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Tucson band founded in 2009 by Sergio Mendoza, born in Nogales, as a one-off tribute to Cuban mambo king Pérez Prado that was too much fun to stop.",
+   "copy_text": "",
+   "source": "RET:00896",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Albums: Mambo Mexicano, La Rienda (2014), ¡Vamos A Guarachar! (2016), La Caminadora (2018); played WOMEX 2014.",
+   "copy_text": "",
+   "source": "RET:00897",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-10",
+   "y": 2016,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released ¡Vamos A Guarachar!",
+   "copy_text": "¡Vamos A Guarachar!",
+   "source": "ALB-001374",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The La Caminadora year",
+   "copy_text": "The La Caminadora year",
+   "source": "lineup:orkestamendoza:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/735e1d7ea519.jpg",
+   "play": "Y-rYMJdmsT1k",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/735e1d7ea519.jpg",
+     "play": "Y-rYMJdmsT1k"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/6cef901934fb.jpg",
+     "play": "YGIP0isWr4N8"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Cuando Yo La Conocí",
+     "photo": "tools/lineup_2027_r1/img/cb884109d638.jpg",
+     "play": "YqyIzkb14Ouw"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "In 2018 Sergio Mendoza's Tucson band was still touring Vamos a Guarachar!, including WOMAD, while new songs for its next album would not click.",
+   "copy_text": "",
+   "source": "RET:02202",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Curandero, on Glitterbeat",
+   "copy_text": "Curandero, on Glitterbeat",
+   "copy_date": "2020",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Curandero (Glitterbeat, 2020) earned a Songlines Best Group nomination in 2021.",
+   "copy_text": "Curandero earns a Songlines Best Group nomination",
+   "source": "RET:00898",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-04-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Alte Feuerwache",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2012-04-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Alte Feuerwache",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2015-11-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "ABClub, Ancienne Belgique",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2015-12-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Crescent Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2016-05-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Ampere / Muffatwerk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2016-10-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2019-12-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Valley Bar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2020-05-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Korjaamo Culture Factory / Kulttuuritehdas Korjaamo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000909"
+  },
+  {
+   "date": "2024-12-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Crescent Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000909"
+  }
+ ]
+}

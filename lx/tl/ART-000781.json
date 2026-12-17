@@ -1,0 +1,244 @@
+{
+ "art_id": "ART-000781",
+ "name": "Mapache",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/mapache.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 1,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2017-10",
+   "y": 2017,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mapache on Innovative Leisure, Calico Discos",
+   "copy_text": "",
+   "source": "ALB-001892",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-10",
+   "y": 2017,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-titled debut came out Oct 6, 2017 on Spiritual Pajamas; the Lonesome LA Cowboy EP followed in 2019.",
+   "copy_text": "Self-titled debut album",
+   "source": "RET:01267",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A debut album, months old",
+   "copy_text": "A debut album, months old",
+   "source": "lineup:mapache:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/40d19ad91ea5.jpg",
+   "play": "YQmJreDapcxM",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Thu 10:15 pm",
+     "photo": "tools/lineup_2027_r1/img/40d19ad91ea5.jpg",
+     "play": "YQmJreDapcxM"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 6:40 pm",
+     "photo": "tools/lineup_2027_r1/img/02a49501567b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Cactus Flower",
+     "photo": "tools/lineup_2027_r1/img/340d96879f76.jpg",
+     "play": "YioRwSTYKKl0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Lonesome LA Cowboy EP comes out",
+   "copy_text": "The Lonesome LA Cowboy EP comes out",
+   "copy_date": "2019",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "From Liberty Street (Mar 20, 2020) was their Yep Roc debut, produced by Dan Horne and recorded at the Los Angeles house it is named for; Roscoe's Dream followed Jun 10, 2022 on Innovative Leisure.",
+   "copy_text": "From Liberty Street, on Yep Roc",
+   "source": "RET:01269",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Roscoe's Dream made year-end lists at Double J",
+   "copy_text": "",
+   "source": "YE:2018:ART-000781:ALB-003920:2022",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-06",
+   "y": 2022,
+   "m": 6,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Roscoe's Dream comes out on Innovative Leisure",
+   "copy_text": "Roscoe's Dream comes out on Innovative Leisure",
+   "copy_date": "Jun 2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Swinging Stars on Redeye Records",
+   "copy_text": "",
+   "source": "ALB-004591",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-10-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Duffy's Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2017-10-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "SOHO RESTAURANT & MUSIC CLUB",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2018-12-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2018-12-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2019-07-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Showcase Lounge, Higher Ground",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2022-07-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Washington's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2022-10-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Memorial Union Terrace, UW Madison",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000781"
+  },
+  {
+   "date": "2024-06-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bowery Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000781"
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "art_id": "ART-001344",
+ "name": "William Tyler",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015,
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/williamtyler.html"
+ },
+ "counts": {
+  "beats": 15,
+  "repeats": 2,
+  "rooms": 12,
+  "first_reach": 4,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "1979",
+   "y": 1979,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born Dec 25, 1979 in Nashville; instrumental guitarist whose debut Behold the Spirit came out in 2010; he and his wife ran the Nashville venue The Stone Fox from 2012 to 2016.",
+   "copy_text": "",
+   "source": "RET:01443",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Behold The Spirit made year-end lists at American Songwriter",
+   "copy_text": "",
+   "source": "YE:2015:ART-001344:ALB-000174:2010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Impossible Truth was his Merge debut and Modern Country followed in 2016; NPR called the new one tighter, richer in production and more focused melodically.",
+   "copy_text": "",
+   "source": "RET:01444",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Impossible Truth made year-end lists at Spin",
+   "copy_text": "",
+   "source": "YE:2015:ART-001344:ALB-000330:2013",
+   "from": "career_points",
+   "dup_of": "RET:01028",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-03",
+   "y": 2013,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Impossible Truth, his Merge debut and second solo album, came out March 19, 2013, produced by Mark Nevers.",
+   "copy_text": "Impossible Truth, his Merge debut",
+   "source": "RET:01028",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:williamtyler:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f75017531246.jpg",
+   "play": "Ytx77qPXnH1U",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 5:10 pm",
+     "photo": "tools/lineup_2027_r1/img/f75017531246.jpg",
+     "play": "Ytx77qPXnH1U"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 6:40 pm",
+     "photo": "tools/lineup_2027_r1/img/5459914840d2.jpg",
+     "play": "YQla7lF5FHYo"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Waltz of the Circassian Beauties",
+     "photo": "https://i.ytimg.com/vi/u7MRdYhj3zI/maxresdefault.jpg",
+     "play": "Yu7MRdYhj3zI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Modern Country made year-end lists at Magnet, Pitchfork and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2015:ART-001344:ALB-001159:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with the Modern Country Band",
+   "copy_text": "Back with the Modern Country Band",
+   "source": "lineup:williamtyler:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/75fff31cc9af.jpg",
+   "play": "Y_EGJgGBdazQ",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Thu 1:05 am, late",
+     "photo": "tools/lineup_2027_r1/img/75fff31cc9af.jpg",
+     "play": "Y_EGJgGBdazQ"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/73ef18a5396c.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Goes West made year-end lists at Drift, Loud and Quiet and Thrillist",
+   "copy_text": "Goes West comes out",
+   "source": "YE:2015:ART-001344:ALB-002049:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "New Vanitas made year-end lists at The FADER",
+   "copy_text": "",
+   "source": "YE:2015:ART-001344:ALB-002805:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Made a duo album with Marisa Anderson, Lost Futures, in 2021.",
+   "copy_text": "Lost Futures, a duo record with Marisa Anderson",
+   "source": "RET:01030",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Time Indefinite, his next record, comes out",
+   "copy_text": "Time Indefinite, his next record, comes out",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Time Indefinite made year-end lists at MOJO",
+   "copy_text": "",
+   "source": "YE:2015:ART-001344:ALB-005841:2025",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released 41 Longfield Street Late '80s on Eat Your Own Ears",
+   "copy_text": "",
+   "source": "ALB-006132",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0038124",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-03-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Great Scott",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2011-10-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Leaf",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2013-07-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fox Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2013-08-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2013-09-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2016-11-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2017-06-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Oslo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2018-08-19",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Santa Barbara Bowl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2019-04-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trix",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2020-03-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Saturn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2023-05-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Meetfactory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  },
+  {
+   "date": "2026-09-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Barrel House Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001344"
+  }
+ ]
+}

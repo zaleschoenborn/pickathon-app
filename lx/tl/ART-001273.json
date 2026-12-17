@@ -1,0 +1,546 @@
+{
+ "art_id": "ART-001273",
+ "name": "Town Mountain",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2009,
+  2010,
+  2016,
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/townmountain.html"
+ },
+ "counts": {
+  "beats": 22,
+  "repeats": 1,
+  "rooms": 12,
+  "first_reach": 3,
+  "with_copy_text": 7
+ },
+ "beats": [
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Town Mountain starts in Asheville",
+   "copy_text": "Town Mountain starts in Asheville",
+   "copy_date": "2005",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Asheville, North Carolina band formed in 2005 by Robert Greer (vocals, guitar) and Jesse Langlais (banjo) out of casual picking parties; named for a local landmark; none came up in the bluegrass-competition world.",
+   "copy_text": "",
+   "source": "RET:00159",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Asheville bluegrass band formed in 2005 by Robert Greer and Jesse Langlais, with a honky-tonk streak.",
+   "copy_text": "",
+   "source": "RET:00553",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Original Bluegrass and Roots came first; they won the Rockygrass Band Competition in Colorado; Steady Operator (2011) and Leave the Bottle (2012) followed on Pinecastle.",
+   "copy_text": "",
+   "source": "RET:00160",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Albums Original Bluegrass and Roots and Heroes & Heretics (2008) before Leave the Bottle on Pinecastle (2012).",
+   "copy_text": "",
+   "source": "RET:00238",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Asheville, North Carolina bluegrass and honky-tonk string band formed in the late 2000s; debut album Original Bluegrass and Roots.",
+   "copy_text": "",
+   "source": "RET:00421",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm weekend",
+   "copy_text": "Their first farm weekend",
+   "source": "lineup:townmountain:2009",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f0d72a860ae1.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Fir Meadow Stage",
+     "when": "Sun 11 am",
+     "photo": "tools/lineup_2027_r1/img/f0d72a860ae1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Friday night in the Galaxy Barn",
+   "copy_text": "Friday night in the Galaxy Barn",
+   "source": "lineup:townmountain:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 8:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 11 am",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2011-05",
+   "y": 2011,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Town Mountain's first label album, Steady Operator, came out on Pinecastle Records.",
+   "copy_text": "",
+   "source": "RET:D14i-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "IBMA Emerging Artist of the Year nominations in 2014 and 2017; Leave the Bottle was produced by bassist Mike Bub.",
+   "copy_text": "",
+   "source": "RET:00161",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won 2013 IBMA Momentum Awards: Band of the Year; Robert Greer took Vocalist of the Year.",
+   "copy_text": "",
+   "source": "RET:00239",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Town Mountain won Band of the Year at the 2013 IBMA Momentum Awards, and singer Robert Greer won Vocalist of the Year.",
+   "copy_text": "",
+   "source": "RET:00291",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Two IBMA Emerging Artist of the Year nominations (2014, 2017).",
+   "copy_text": "",
+   "source": "RET:00555",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Southern Crescent that year",
+   "copy_text": "Southern Crescent that year",
+   "source": "lineup:townmountain:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/35f1a8b49555.jpg",
+   "play": "YUuoRjY2Hf2M",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 2:40 pm",
+     "photo": "tools/lineup_2027_r1/img/35f1a8b49555.jpg",
+     "play": "YUuoRjY2Hf2M"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/678cb37a952f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Coming Back to You",
+     "photo": "https://i.ytimg.com/vi/PZJWvEdlMR8/maxres1.jpg",
+     "play": "V209826337/7d0aba9f1e"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "2016 album Southern Crescent charted in the top ten; later signed to New West.",
+   "copy_text": "",
+   "source": "RET:00240",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Southern Crescent, then New Freedom Blues (Oct 26 2018, produced by Caleb Klauder at Echo Mountain Studios), their sixth album.",
+   "copy_text": "",
+   "source": "RET:00422",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Southern Crescent charted in the top ten; the band later signed with New West.",
+   "copy_text": "",
+   "source": "RET:00554",
+   "from": "career_points",
+   "dup_of": "RET:00422",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-06",
+   "y": 2016,
+   "m": 6,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Grand Ole Opry debut Jun 2016 and Ryman debut as support on a three-night Greensky Bluegrass run",
+   "copy_text": "",
+   "source": "EV:RM0043855",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Made with Caleb Klauder",
+   "copy_text": "Made with Caleb Klauder",
+   "source": "lineup:townmountain:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/82b82e9307ff.jpg",
+   "play": "https://www.youtube.com/watch?v=RJ9L3OHXMC8",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 4:50 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 2:40 pm",
+     "photo": "tools/lineup_2027_r1/img/82b82e9307ff.jpg",
+     "play": "https://www.youtube.com/watch?v=RJ9L3OHXMC8"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/qhJ04evbtpk/maxres3.jpg",
+     "play": "YqhJ04evbtpk"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Lines in the Levee (New West Records, Oct 7 2022); American Songwriter gave it four of five stars.",
+   "copy_text": "",
+   "source": "RET:00424",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Seventh LP Lines in the Levee came out on New West in 2022.",
+   "copy_text": "Lines in the Levee comes out",
+   "source": "RET:00556",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Town Mountain announced on Instagram in August 2025 that, after two decades and just over 1,500 shows, they would step away from touring after a fall run; the last show was October 26, 2025 at Ardmore Music Hall, Ardmore, PA.",
+   "copy_text": "Announce they will stop touring",
+   "source": "RET:02294",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2005-05-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2005-05-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2007-02-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Freight",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2007-02-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Freight",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2008-09-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2009-11-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Randy Wood Guitars",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2010-05-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Orange Peel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2011-06-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Bottleneck",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2013-07-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Top Hat Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2014-12-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Isis Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2015-01-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Terminal West",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001273"
+  },
+  {
+   "date": "2016-05-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Minglewood Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001273"
+  }
+ ]
+}

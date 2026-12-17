@@ -1,0 +1,247 @@
+{
+ "art_id": "ART-000570",
+ "name": "Jake Xerxes Fussell",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/jakexerxesfussell.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2015-01",
+   "y": 2015,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Jake Xerxes Fussell on Paradise of Bachelors",
+   "copy_text": "A self-titled debut on Paradise of Bachelors",
+   "source": "ALB-000755",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "What In The Natural World made year-end lists at Rough Trade and Uncut",
+   "copy_text": "",
+   "source": "YE:2022:ART-000570:ALB-001445:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Out of Sight made year-end lists at MOJO and Uncut",
+   "copy_text": "",
+   "source": "YE:2022:ART-000570:ALB-002184:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Noon at the Grove",
+   "copy_text": "Noon at the Grove",
+   "source": "lineup:jakexerxesfussell:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/92def99c5ea9.jpg",
+   "play": "YuPOnE3kmALE",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 4 pm",
+     "photo": "tools/lineup_2027_r1/img/92def99c5ea9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/549cdf8442d2.jpg",
+     "play": "YuPOnE3kmALE"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0065086",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Good and Green Again made year-end lists at MOJO and Uncut",
+   "copy_text": "Good and Green Again",
+   "source": "YE:2022:ART-000570:ALB-003522:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "When I'm Called made year-end lists at Stereogum and The New Yorker",
+   "copy_text": "When I'm Called, on Fat Possum",
+   "source": "YE:2022:ART-000570:ALB-005118:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Old Beloved Path made year-end lists at MOJO and Uncut",
+   "copy_text": "The Old Beloved Path comes out on Fat Possum",
+   "source": "YE:2022:ART-000570:ALB-007305:2026",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-05-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Union Pool",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2015-05-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Union Pool",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2017-06-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Mass MoCA",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2019-03-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Terminal West",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2022-08-11",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Gallivan Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2022-08-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grinders KC",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2023-04-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2024-05-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Grey Eagle at The Outpost",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000570"
+  },
+  {
+   "date": "2027-03-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Miracle Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000570"
+  }
+ ]
+}

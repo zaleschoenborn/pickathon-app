@@ -1,0 +1,454 @@
+{
+ "art_id": "ART-000262",
+ "name": "Courtney Marie Andrews",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017,
+  2019,
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/courtneymarieandrews.html"
+ },
+ "counts": {
+  "beats": 17,
+  "repeats": 1,
+  "rooms": 10,
+  "first_reach": 4,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "2011-12",
+   "y": 2011,
+   "m": 12,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released No One's Slate is Clean",
+   "copy_text": "",
+   "source": "ALB-001806",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Honest Life made year-end lists at American Songwriter, Paste and Rolling Stone",
+   "copy_text": "Honest Life, on the year-end lists",
+   "source": "YE:2017:ART-000262:ALB-001276:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Honest Life on the lists",
+   "copy_text": "Honest Life on the lists",
+   "source": "lineup:courtneymarieandrews:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/56291943dd48.jpg",
+   "play": "Y1Y5T0J39vUo",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/56291943dd48.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/a8a991b0816c.jpg",
+     "play": "Y1Y5T0J39vUo"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Table for One",
+     "photo": "https://i.ytimg.com/vi/SY997vHQf5A/maxres3.jpg",
+     "play": "YSY997vHQf5A"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Two Cold Nights in Buffalo",
+     "photo": "https://i.ytimg.com/vi/KCs0MAXSUkE/maxresdefault.jpg",
+     "play": "YKCs0MAXSUkE"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Nine months on the road, across five continents",
+   "copy_text": "Nine months on the road, across five continents",
+   "copy_date": "2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Honest Life made year-end lists at Rough Trade",
+   "copy_text": "",
+   "source": "YE:2017:ART-000262:ALB-001276:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Emerging Act of the Year and International Artist of the Year, Americana Music Association",
+   "copy_text": "",
+   "source": "AWD:AWDM01738",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "May Your Kindness Remain made year-end lists at Albumism, Double J and Fopp",
+   "copy_text": "",
+   "source": "YE:2017:ART-000262:ALB-001737:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "May Your Kindness Remain",
+   "copy_text": "May Your Kindness Remain",
+   "source": "lineup:courtneymarieandrews:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0b1556749432.jpg",
+   "play": "Y8rCl9AZErrU",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/0b1556749432.jpg",
+     "play": "Y8rCl9AZErrU"
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 3:50 pm",
+     "photo": "tools/lineup_2027_r1/img/7bd23883a359.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Burlap String",
+     "photo": "https://i.ytimg.com/vi/JOA1MfJickQ/maxres2.jpg",
+     "play": "YJOA1MfJickQ"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0046793",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0046794",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Old Flowers, her next album, comes out",
+   "copy_text": "Old Flowers, her next album, comes out",
+   "copy_date": "2020",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Old Flowers made year-end lists at Albumism, Good Morning America and Magnet",
+   "copy_text": "",
+   "source": "YE:2017:ART-000262:ALB-002555:2020",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "A Grammy nomination for Best Americana Album at the 63rd ceremony, for Old Flowers — verified at the primary source, which lists one nomination and no wins (grammy.com)",
+   "copy_text": "",
+   "source": "EV:RM0058137",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Loose Future made year-end lists at Albumism, Good Morning America and Norman Records",
+   "copy_text": "",
+   "source": "YE:2017:ART-000262:ALB-003924:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Loose Future in hand",
+   "copy_text": "Loose Future in hand",
+   "source": "lineup:courtneymarieandrews:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8b1d9f069e98.jpg",
+   "play": "V862470913/5a591a4060",
+   "sets": [
+    {
+     "stage": "On The Farm",
+     "when": "Fri 4:30 pm",
+     "photo": "tools/lineup_2027_r1/img/8b1d9f069e98.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/0c62a2a78748.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/9b5ae0409695.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/bdbac104836b.jpg",
+     "play": "V862470913/5a591a4060"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced spring tour dates supporting her album Valentine, including a stop at New York's Bowery Ballroom on April 20.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0203",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-01",
+   "y": 2026,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Valentine on Loose Future, Thirty Tigers",
+   "copy_text": "",
+   "source": "ALB-006582",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2008-12-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Modified Arts",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2008-12-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Modified Arts",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2009-07-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Loft",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2017-09-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2017-11-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Fillmore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2019-08-24",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "McMenamins Edgefield Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2020-06-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Omeara",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2021-09-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2024-08-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Little Saint",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000262"
+  },
+  {
+   "date": "2026-05-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tonhalle München, Werksviertel Mitte",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000262"
+  }
+ ]
+}

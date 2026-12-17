@@ -1,0 +1,267 @@
+{
+ "art_id": "ART-000516",
+ "name": "Helena Deland",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/helenadeland.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 1,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born in Vancouver, raised in Quebec City and based in Montreal; released her Drawing Room EP in 2016 on Chivi Chivi.",
+   "copy_text": "Drawing Room EP",
+   "source": "RET:01050",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the Altogether Unaccompanied series on Luminelle Recordings in 2018: Vol. I & II in March and Vol. III & IV on Oct 19. Luminelle was started by Gorilla vs. Bear's Chris Cantalini.",
+   "copy_text": "",
+   "source": "RET:01051",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "From the Series of Songs \"Altogether Unaccompanied\" Vol. I & II made year-end lists at Exclaim! and Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2019:ART-000516:ALB-002012:2018",
+   "from": "career_points",
+   "dup_of": "YE:2019:ART-000516:ALB-002029:2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "From the Series of Songs \"Altogether Unaccompanied\" Vol. III & IV made year-end lists at Exclaim! and Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2019:ART-000516:ALB-002029:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Four volumes just finished",
+   "copy_text": "Four volumes just finished",
+   "source": "lineup:helenadeland:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/15a8a1e5b539.jpg",
+   "play": "V377612280/3245f3cd0a",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Fri 2:10 pm",
+     "photo": "tools/lineup_2027_r1/img/15a8a1e5b539.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/ddd46c87e392.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/8d2e112a02b6.jpg",
+     "play": "V377612280/3245f3cd0a"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Her first full-length, Someone New, came out in 2020 on Luminelle.",
+   "copy_text": "Someone New, her first full-length album, comes out",
+   "source": "RET:01053",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Someone New made year-end lists at Exclaim!, Gorilla vs. Bear and NBHAP",
+   "copy_text": "",
+   "source": "YE:2019:ART-000516:ALB-002771:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Polaris long list",
+   "copy_text": "Polaris long list",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Goodnight Summerland made year-end lists at BrooklynVegan",
+   "copy_text": "",
+   "source": "YE:2019:ART-000516:ALB-004614:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-02-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rockwood Music Hall Stage 3",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2017-10-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Third Man Records Cass Corridor",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2018-03-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Echoplex",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2019-09-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Into the Great Wide Open",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2019-10-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "La Gaité Lyrique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2022-03-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2023-11-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2024-02-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Oslo Hackney",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000516"
+  },
+  {
+   "date": "2027-04-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Theatre Outremont",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000516"
+  }
+ ]
+}

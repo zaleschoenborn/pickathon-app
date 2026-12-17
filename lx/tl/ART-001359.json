@@ -1,0 +1,223 @@
+{
+ "art_id": "ART-001359",
+ "name": "Yemen Blues",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/yemenblues.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Founded in 2010 by Israeli singer Ravid Kahalani (born 1978 to a Yemenite family) with bassist Omer Avital; Kahalani had sung for five years with Idan Raichel's project.",
+   "copy_text": "Kahalani and Avital found the band",
+   "source": "RET:00413",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2010",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Insaniya comes out",
+   "copy_text": "Insaniya comes out",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Yemen Blues (2011) and Insaniya; DownBeat review of Insaniya December 2016.",
+   "copy_text": "",
+   "source": "RET:00414",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Insaniya year",
+   "copy_text": "The Insaniya year",
+   "source": "lineup:yemenblues:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b8bdbaf296ef.jpg",
+   "play": "YHplsuuY-na4",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/b8bdbaf296ef.jpg",
+     "play": "YHplsuuY-na4"
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 1:05 am, late",
+     "photo": "tools/lineup_2027_r1/img/02c7296a8789.jpg",
+     "play": "Y0yAU68CkezI"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Ton Sourire",
+     "photo": "https://i.ytimg.com/vi/-kil5sGENRc/maxres1.jpg",
+     "play": "Y-kil5sGENRc"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Only Love Remains (Kartel Music Group); in-studio at WNYC Soundcheck, Sept 16 2024.",
+   "copy_text": "In studio at WNYC Soundcheck",
+   "source": "RET:00415",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Club dates in Berlin and New York",
+   "copy_text": "Club dates in Berlin and New York",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-02-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Old Town School Of Folk Music",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2011-03-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2011-03-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2012-11-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Royce Hall Auditorium",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2014-02-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Venue Nightclub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2018-01-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Luckman Fine Arts Complex",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2020-03-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Joe's Pub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2024-09-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001359"
+  },
+  {
+   "date": "2026-11-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zebulon",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001359"
+  }
+ ]
+}

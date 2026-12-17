@@ -1,0 +1,217 @@
+{
+ "art_id": "ART-001157",
+ "name": "The Be Good Tanyas",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 11,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Blue Horse came out in 2000 in Canada and 2001 in the U.S., followed by Chinatown (2003) and Hello Love (2006); the band went on hiatus in 2007.",
+   "copy_text": "Blue Horse comes out in Canada",
+   "source": "RET:00080",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2000",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Roots & Traditional Album of the Year: Group (2003, Juno",
+   "copy_text": "",
+   "source": "AWD:AWDM00048",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2003-03",
+   "y": 2003,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Chinatown on Nettwerk",
+   "copy_text": "",
+   "source": "ALB-001720",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006-10",
+   "y": 2006,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hello Love on Nettwerk",
+   "copy_text": "Hello Love comes out",
+   "source": "ALB-000782",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2006",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The band goes on hiatus after Hello Love",
+   "copy_text": "The band goes on hiatus after Hello Love",
+   "copy_date": "2007",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Obadiah, Frazey Ford's solo debut, comes out",
+   "copy_text": "Obadiah, Frazey Ford's solo debut, comes out",
+   "copy_date": "2010",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2001-09-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Cedar Cultural Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2001-10-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Railway Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2002-04-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Ozark Folk Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2002-07-06",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "De Montfort Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2002-07-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Forum Melbourne",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2003-02-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Butterworth Hall, Warwick Arts Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2006-11-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Usher Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2007-01-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2011-08-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2012-02-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Alix Goolden Performance Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  },
+  {
+   "date": "2013-01-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Stables",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001157"
+  }
+ ]
+}

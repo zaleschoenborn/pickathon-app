@@ -1,0 +1,267 @@
+{
+ "art_id": "ART-001017",
+ "name": "Rosali",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022,
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/rosali.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "2018-07",
+   "y": 2018,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Trouble Anyway",
+   "copy_text": "",
+   "source": "ALB-001915",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "No Medium made year-end lists at Uncut",
+   "copy_text": "No Medium, with Mowed Sound",
+   "source": "YE:2022:ART-001017:ALB-003157:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Her first farm visit",
+   "copy_text": "Her first farm visit",
+   "source": "lineup:rosali:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6ea18a5b2f17.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/6ea18a5b2f17.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Curation",
+     "when": "Sat 9:30 am",
+     "photo": "tools/lineup_2027_r1/img/43f3094960e8.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/f4ebf616b086.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Merge signs her to a record deal",
+   "copy_text": "Merge signs her to a record deal",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Bite Down made year-end lists at A.V. Club, BrooklynVegan and Paste",
+   "copy_text": "Bite Down comes out on Merge",
+   "source": "YE:2022:ART-001017:ALB-004842:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-12",
+   "y": 2024,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Shared her 2024 year-end album picks following the release of Bite Down on Merge Records.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0685",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Saturday night on the Paddock",
+   "copy_text": "Saturday night on the Paddock",
+   "source": "lineup:rosali:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/cb5243718ab8.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Sat 8 pm",
+     "photo": "tools/lineup_2027_r1/img/cb5243718ab8.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sat 11 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/f050e38ec403.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Other Side, on Merge",
+   "copy_text": "Other Side, on Merge",
+   "copy_date": "Apr 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-09-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Union Pool",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2016-09-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Union Pool",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2019-05-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Islington Assembly Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2019-05-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Islington Assembly Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2020-03-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Johnny Brenda's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2021-12-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Senate",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2024-04-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Eulogy",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001017"
+  },
+  {
+   "date": "2024-08-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Majestic Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001017"
+  }
+ ]
+}

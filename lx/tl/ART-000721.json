@@ -1,0 +1,170 @@
+{
+ "art_id": "ART-000721",
+ "name": "Leroy From The North",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/leroyfromthenorth.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "A country-rock power trio led by Eli Wulfmeier with drummer Jason Ganberg and bassist Adam Arcos; it started as a loose project, put out an EP in 2019 and opened for acts from Midland to Our Lady Peace.",
+   "copy_text": "",
+   "source": "RET:02484",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-06",
+   "y": 2023,
+   "m": 6,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Leroy From The North is Michigan-born guitarist Eli Wulfmeier's band; in California he played guitar in Dorothy and toured with Shelby Lynne and Sam Morrow, and played for Nikki Lane, before his debut album Toughen Up in June 2023.",
+   "copy_text": "Toughen Up",
+   "source": "RET:D15b-0008",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-06",
+   "y": 2023,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut album Toughen Up (June 23, 2023), made with Grammy-winning producer Eric Corne, then My Favorite Gun, written after touring with Silverada and Whitey Morgan.",
+   "copy_text": "",
+   "source": "RET:02485",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A darker, spacier record on the way",
+   "copy_text": "A darker, spacier record on the way",
+   "source": "lineup:leroyfromthenorth:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/1fc3c51d3240.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Edge",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/1fc3c51d3240.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/d95fba87a287.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 3 pm",
+     "photo": "tools/lineup_2027_r1/img/a3c56a91e825.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Headline the Troubadour and the Bijou",
+   "copy_text": "Headline the Troubadour and the Bijou",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-07-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Pappy And Harriet's Pioneertown Palace",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000721"
+  },
+  {
+   "date": "2016-07-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Pappy And Harriet's Pioneertown Palace",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000721"
+  },
+  {
+   "date": "2022-10-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lincoln Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000721"
+  },
+  {
+   "date": "2022-10-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lincoln Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000721"
+  },
+  {
+   "date": "2023-02-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Troubadour",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000721"
+  }
+ ]
+}

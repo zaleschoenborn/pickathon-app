@@ -1,0 +1,236 @@
+{
+ "art_id": "ART-000742",
+ "name": "Liz Vice",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/lizvice.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "1983",
+   "y": 1983,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland-born (Feb 9 1983); she never set out to sing and came to music through a church gospel collective, first wanting acting and film.",
+   "copy_text": "",
+   "source": "RET:00633",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-10",
+   "y": 2011,
+   "m": 10,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Performed onstage for the first time in October 2011 opening for Josh Garrels at the Aladdin Theater in Portland as part of Wounded Healer.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1481",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Weeks before There&#x27;s a Light",
+   "copy_text": "Weeks before There&#x27;s a Light",
+   "source": "lineup:lizvice:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0e6af4c3ef9e.jpg",
+   "play": "YM5PpjTjDvVY",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 8:30 pm",
+     "photo": "tools/lineup_2027_r1/img/0e6af4c3ef9e.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain Stage",
+     "when": "Sun 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/99b3c89a9f91.jpg",
+     "play": "YM5PpjTjDvVY"
+    },
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Truly Today",
+     "photo": "tools/lineup_2027_r1/img/55112d7690fb.jpg",
+     "play": "Yrs1-7nL8ZWE"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Truly Today",
+     "photo": "tools/lineup_2027_r1/img/27752ef50c2d.jpg",
+     "play": "YXIWocOMA1oM"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Enfold Me",
+     "photo": "tools/lineup_2027_r1/img/c25b274a78f0.jpg",
+     "play": "YxR8M3-NR7ac"
+    },
+    {
+     "stage": "Logging Road Sessions",
+     "when": "Truly Today",
+     "photo": "tools/lineup_2027_r1/img/d1bbecfa39b3.jpg",
+     "play": "YXIWocOMA1oM"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, There's a Light, released nationally September 25, 2015 on Ramseur Records.",
+   "copy_text": "",
+   "source": "RET:D11d-0048",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-09",
+   "y": 2015,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut There's a Light came out Sept 25 2015 and reached the R&B albums chart.",
+   "copy_text": "There's a Light, on the R&B chart",
+   "source": "RET:00634",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-09",
+   "y": 2017,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mercury & Lightning on Capitol, Lionhawk Records",
+   "copy_text": "",
+   "source": "ALB-001855",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-06",
+   "y": 2018,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Save Me came June 1 2018 on her own label; NPR's First Listen praised its mindfulness.",
+   "copy_text": "Save Me, on her own label",
+   "source": "RET:00636",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2018",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-09-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "McMenamins White Eagle Saloon",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000742"
+  },
+  {
+   "date": "2015-09-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "McMenamins White Eagle Saloon",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000742"
+  },
+  {
+   "date": "2015-12-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Wonder Ballroom",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000742"
+  },
+  {
+   "date": "2016-09-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000742"
+  },
+  {
+   "date": "2018-04-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "State Theatre of Ithaca",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000742"
+  },
+  {
+   "date": "2018-12-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Apollo Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000742"
+  },
+  {
+   "date": "2019-11-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Star Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000742"
+  }
+ ]
+}

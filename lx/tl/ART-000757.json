@@ -1,0 +1,487 @@
+{
+ "art_id": "ART-000757",
+ "name": "Lost Bayou Ramblers",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2009,
+  2012,
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/lostbayouramblers.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 24,
+  "first_reach": 8,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Cajun band formed in 1999 by brothers André and Louis Michot of Pilette, Louisiana; their 2001 debut was Pilette Breakdown.",
+   "copy_text": "",
+   "source": "RET:01158",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Live: Á la Blue Moon, a Grammy nominee",
+   "copy_text": "Live: Á la Blue Moon, a Grammy nominee",
+   "copy_date": "2008",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Best Zydeco or Cajun Music Album, Grammy",
+   "copy_text": "",
+   "source": "AWD:AWDM00284",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:lostbayouramblers:2009",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/242673a8b2ca.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/242673a8b2ca.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Workshop Barn",
+     "when": "Sun 5 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 8:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Beasts of the Southern Wild year",
+   "copy_text": "The Beasts of the Southern Wild year",
+   "source": "lineup:lostbayouramblers:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/55bd6604ae18.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 10 pm",
+     "photo": "tools/lineup_2027_r1/img/55bd6604ae18.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 11:45 am",
+     "photo": "tools/lineup_2027_r1/img/ac76730d7379.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Music for Beasts of the Southern Wild",
+   "copy_text": "Music for Beasts of the Southern Wild",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-09",
+   "y": 2017,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Kalenda came out Sept 26, 2017 on Rice Pump and was nominated for the Best Regional Roots Music Album Grammy.",
+   "copy_text": "",
+   "source": "RET:01159",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The year Kalenda won a Grammy",
+   "copy_text": "The year Kalenda won a Grammy",
+   "source": "lineup:lostbayouramblers:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d2cda9872213.jpg",
+   "play": "YELixDFmUqQY",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 3:10 pm",
+     "photo": "tools/lineup_2027_r1/img/d2cda9872213.jpg",
+     "play": "YELixDFmUqQY"
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 12:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Si J&#x27;aurais des Ailes",
+     "photo": "https://i.ytimg.com/vi/qM1cdmn_To4/maxresdefault.jpg",
+     "play": "YqM1cdmn_To4"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018-01",
+   "y": 2018,
+   "m": 1,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Grammy.com lists the band as the winner of Best Regional Roots Music Album at the 2018 Grammys for Kalenda.",
+   "copy_text": "",
+   "source": "RET:01160",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "They were nominated again in 2024 for Live: Orpheum Theater NOLA with the Louisiana Philharmonic.",
+   "copy_text": "",
+   "source": "RET:01161",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-02",
+   "y": 2024,
+   "m": 2,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "2024 Grammy for Best Regional Roots Music Album with the Louisiana Philharmonic Orchestra, Live: Orpheum Theater NOLA (tie).",
+   "copy_text": "",
+   "source": "RET:00250",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Touring Louisiana and Texas that fall",
+   "copy_text": "Touring Louisiana and Texas that fall",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2005-02-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Dragon's Den",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2005-02-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Dragon's Den",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2005-02-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Dragon's Den",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2005-02-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Dragon's Den",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2011-07-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2011-07-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2011-07-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2011-07-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2013-10-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Julie Rogers Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2013-10-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Julie Rogers Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2016-12-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "One Eyed Jacks",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2016-12-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "One Eyed Jacks",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2017-08-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2017-08-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2019-03-30",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Lakefront Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2019-03-30",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Lakefront Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2020-03-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "World Cafe Live",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2020-03-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "World Cafe Live",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2021-05-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2021-05-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2022-10-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2023-07-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2026-08-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "FitzGerald's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  },
+  {
+   "date": "2026-08-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "FitzGerald's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000757"
+  }
+ ]
+}

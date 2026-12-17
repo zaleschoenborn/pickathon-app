@@ -1,0 +1,207 @@
+{
+ "art_id": "ART-000386",
+ "name": "Dylan Earl",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/dylanearl.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born half Cajun in Lake Charles, Louisiana; after Hurricane Katrina he finished school at Subiaco, Arkansas, and now makes country in Fayetteville with the Gar Hole Records crew.",
+   "copy_text": "",
+   "source": "RET:02457",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-09",
+   "y": 2017,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released New Country to Be",
+   "copy_text": "",
+   "source": "ALB-003190",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-03",
+   "y": 2023,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released I Saw The Arkansas",
+   "copy_text": "I Saw the Arkansas, on Paste's list",
+   "source": "ALB-004304",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A record with Willi Carlisle and Jess Harp",
+   "copy_text": "A record with Willi Carlisle and Jess Harp",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Admitted he did not realize he was a depressed child until arriving in Arkansas after leaving Louisiana at age 15.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2064",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Level-Headed Even Smile (Gar Hole, Sept 19, 2025): PopMatters heard a Merle Haggard-style delivery; Country Universe called it the best new album of its week.",
+   "copy_text": "",
+   "source": "RET:02458",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released album Level-Headed Even Smile via Gar Hole Records.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2065",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Country from Fayetteville",
+   "copy_text": "Country from Fayetteville",
+   "source": "lineup:dylanearl:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0e700fe1d2d8.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/0e700fe1d2d8.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 7 pm",
+     "photo": "tools/lineup_2027_r1/img/bfe311518942.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Scotland, Norway and Stockholm",
+   "copy_text": "Scotland, Norway and Stockholm",
+   "copy_date": "Oct 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2021-04-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hi-Dive",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000386"
+  },
+  {
+   "date": "2021-09-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kung Fu Necktie",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000386"
+  },
+  {
+   "date": "2023-03-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "George's Majestic Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000386"
+  }
+ ]
+}

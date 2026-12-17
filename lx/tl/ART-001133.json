@@ -1,0 +1,205 @@
+{
+ "art_id": "ART-001133",
+ "name": "Sweeping Promises",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sweepingpromises.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The duo moves from Arkansas to Boston",
+   "copy_text": "The duo moves from Arkansas to Boston",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Hunger For A Way Out made year-end lists at Gorilla vs. Bear",
+   "copy_text": "Hunger for a Way Out, on Feel It",
+   "source": "YE:2022:ART-001133:ALB-002777:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "My Eraser, filmed at the Slab",
+   "copy_text": "My Eraser, filmed at the Slab",
+   "source": "lineup:sweepingpromises:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/77e8394f3f8b.jpg",
+   "play": "V750520230/9f83e8edeb",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 5 pm",
+     "photo": "tools/lineup_2027_r1/img/77e8394f3f8b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun 2 pm",
+     "photo": "tools/lineup_2027_r1/img/031e0bc783bf.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/3cb4ce958905.jpg",
+     "play": "V750520230/9f83e8edeb"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Good Living Is Coming for You made year-end lists at BrooklynVegan, Exclaim! and God Is In The TV",
+   "copy_text": "",
+   "source": "YE:2022:ART-001133:ALB-004384:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-06",
+   "y": 2023,
+   "m": 6,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Good Living, on Feel It and Sub Pop",
+   "copy_text": "Good Living, on Feel It and Sub Pop",
+   "copy_date": "Jun 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released You Say I Romanticize on Sub Pop",
+   "copy_text": "You Say I Romanticize comes out on Sub Pop",
+   "source": "ALB-007147",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2021-09-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "miniBar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001133"
+  },
+  {
+   "date": "2021-11-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Market Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001133"
+  },
+  {
+   "date": "2023-08-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001133"
+  },
+  {
+   "date": "2023-08-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001133"
+  },
+  {
+   "date": "2024-05-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "L'Aéronef",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001133"
+  },
+  {
+   "date": "2025-02-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Bottleneck",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001133"
+  },
+  {
+   "date": "2026-11-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "First Unitarian Church",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001133"
+  }
+ ]
+}

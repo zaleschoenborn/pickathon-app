@@ -1,0 +1,274 @@
+{
+ "art_id": "ART-000928",
+ "name": "Paul Cauthen",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/paulcauthen.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born 1985 or 1986 in Tyler, East Texas, to a religious family; began in a duo with David Beck while living in San Marcos.",
+   "copy_text": "",
+   "source": "RET:00388",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Have Mercy EP (June 22 2018, recorded live in Dallas with the Texas Gentlemen); My Gospel was No. 23 on Rolling Stone's top 40 country records of 2016; Room 41 followed Sept 6 2019.",
+   "copy_text": "My Gospel, Rolling Stone's top 40",
+   "source": "RET:00389",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "My Gospel made year-end lists at Noisey, Rolling Stone and Stereogum",
+   "copy_text": "",
+   "source": "YE:2018:ART-000928:ALB-001327:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0054781",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Six weeks after the Opry",
+   "copy_text": "Six weeks after the Opry",
+   "source": "lineup:paulcauthen:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f34e33683586.jpg",
+   "play": "Yrm5UZ0Ov9O0",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/f34e33683586.jpg",
+     "play": "Yrm5UZ0Ov9O0"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/4197adf08043.jpg",
+     "play": "Yay4N57FeCiI"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Have Mercy",
+     "photo": "https://i.ytimg.com/vi/LliifBO92tk/maxres3.jpg",
+     "play": "YLliifBO92tk"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018-06",
+   "y": 2018,
+   "m": 6,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "On June 22 2018, six weeks before the farm, he made his Grand Ole Opry solo debut the same day his Have Mercy EP came out.",
+   "copy_text": "Opry debut the day Have Mercy comes out",
+   "source": "RET:02188",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Room 41 made year-end lists at Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2018:ART-000928:ALB-002340:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-09",
+   "y": 2019,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The year after, he released Room 41 (Sep 6 2019, Lightning Rod), named for the Dallas hotel room where he lived while writing it.",
+   "copy_text": "Room 41, on Lightning Rod",
+   "source": "RET:02177",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Country Coming Down made year-end lists at Rolling Stone",
+   "copy_text": "Country Coming Down, on Thirty Tigers",
+   "source": "YE:2018:ART-000928:ALB-003816:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Book of Paul",
+   "copy_text": "",
+   "source": "ALB-006926",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-07-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cheatham Street Warehouse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2014-12-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cheatham Street Warehouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2014-12-27",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2015-02-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Minglewood Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2015-02-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "George's Majestic Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2016-07-23",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Glen Helen Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2020-02-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neighborhood Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000928"
+  },
+  {
+   "date": "2021-09-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Buckhead Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000928"
+  }
+ ]
+}

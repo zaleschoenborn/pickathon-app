@@ -1,0 +1,101 @@
+{
+ "art_id": "ART-000963",
+ "name": "PRESIDIO",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/presidio.html"
+ },
+ "counts": {
+  "beats": 3,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Telepathy EP, their first release, comes out",
+   "copy_text": "The Telepathy EP, their first release, comes out",
+   "copy_date": "2020",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Willamette Week profiled PRESIDIO in August 2024 ahead of Intra-Psychedelia, their Holocene night pairing music with Portland psychedelic therapists, where they released two singles.",
+   "copy_text": "Willamette Week profile, before Intra-Psychedelia",
+   "source": "RET:D14k-0015",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Friday afternoon at the Farmhouse",
+   "copy_text": "Friday afternoon at the Farmhouse",
+   "source": "lineup:presidio:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0134f328d325.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Farmhouse",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/0134f328d325.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-03-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Moxi Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000963"
+  },
+  {
+   "date": "2020-03-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Moxi Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000963"
+  }
+ ]
+}

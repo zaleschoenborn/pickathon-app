@@ -1,0 +1,39 @@
+{
+ "art_id": "ART-000956",
+ "name": "Shiloh Mae",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 1,
+  "repeats": 0,
+  "rooms": 0,
+  "first_reach": 0,
+  "with_copy_text": 1
+ },
+ "beats": [
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A concert at Clay Street Studios, Portland",
+   "copy_text": "A concert at Clay Street Studios, Portland",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": []
+}

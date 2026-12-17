@@ -1,0 +1,426 @@
+{
+ "art_id": "ART-000639",
+ "name": "Julia Jacklin",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017,
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/juliajacklin.html"
+ },
+ "counts": {
+  "beats": 16,
+  "repeats": 1,
+  "rooms": 13,
+  "first_reach": 4,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "1990",
+   "y": 1990,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born August 30 1990 in the Blue Mountains, New South Wales, Australia.",
+   "copy_text": "",
+   "source": "RET:00355",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1990-08",
+   "y": 1990,
+   "m": 8,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Australian singer-songwriter born Aug 30, 1990, from the Blue Mountains; she quit a job at an essential-oil factory to focus on music.",
+   "copy_text": "",
+   "source": "RET:01089",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Don't Let the Kids Win made year-end lists at Double J, Drift and FasterLouder",
+   "copy_text": "",
+   "source": "YE:2017:ART-000639:ALB-001234:2016",
+   "from": "career_points",
+   "dup_of": "RET:01090",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-10",
+   "y": 2016,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Don't Let the Kids Win came out Oct 7, 2016 on Polyvinyl, Transgressive and Liberation, produced by Ben Edwards; it reached No. 42 on the ARIA albums chart.",
+   "copy_text": "Her debut, produced by Ben Edwards",
+   "source": "RET:01090",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Her debut on the 2016 lists",
+   "copy_text": "Her debut on the 2016 lists",
+   "source": "lineup:juliajacklin:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/9b60bd9aec15.jpg",
+   "play": "Y5CRp7XGeEhE",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 2:40 pm",
+     "photo": "tools/lineup_2027_r1/img/9b60bd9aec15.jpg",
+     "play": "Y5CRp7XGeEhE"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 6:40 pm",
+     "photo": "tools/lineup_2027_r1/img/e1623b7dd431.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Leadlight",
+     "photo": "https://i.ytimg.com/vi/A63CidnmEdQ/maxres2.jpg",
+     "play": "YA63CidnmEdQ"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0048883",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0048884",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Crushing, out that February",
+   "copy_text": "Crushing, out that February",
+   "source": "lineup:juliajacklin:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 8:10 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 10:15 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Crushing came out in 2019 and Pre Pleasure in 2022; she has four studio albums.",
+   "copy_text": "",
+   "source": "RET:01092",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Crushing made year-end lists at Consequence of Sound, Crack Magazine and Double J",
+   "copy_text": "",
+   "source": "YE:2017:ART-000639:ALB-002052:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0048915",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-02",
+   "y": 2019,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Crushing, February 22 2019 (Polyvinyl, Transgressive, Liberation), her second album.",
+   "copy_text": "",
+   "source": "RET:00356",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-02",
+   "y": 2019,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Julia Jacklin's second album, Crushing, came out on Polyvinyl.",
+   "copy_text": "Crushing, called her breakthrough, comes out",
+   "source": "RET:D14i-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "PRE PLEASURE made year-end lists at A.V. Club, Albumism and Consequence of Sound",
+   "copy_text": "",
+   "source": "YE:2017:ART-000639:ALB-003878:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-08",
+   "y": 2022,
+   "m": 8,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Pre Pleasure (Aug 2022) reached No. 2 in Australia and won the ARIA Best Adult Contemporary Album",
+   "copy_text": "Pre Pleasure, her third album, comes out",
+   "source": "EV:RM0059130",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Gem made year-end lists at MOJO and Uncut",
+   "copy_text": "The Gem, on MOJO's best of the year",
+   "source": "YE:2017:ART-000639:ALB-007222:2026",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-09-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Northcote Social Club",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2014-09-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Northcote Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2017-05-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2017-05-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Metro Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2017-05-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Metro Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2018-11-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Omeara",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2019-12-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Forum",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2020-12-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Vanguard",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2022-11-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Roundhouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2023-03-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Powerstation",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2025-08-08",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "McMenamins Edgefield Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2025-08-08",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "McMenamins Edgefield Amphitheater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  },
+  {
+   "date": "2026-11-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Riviera Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000639"
+  }
+ ]
+}

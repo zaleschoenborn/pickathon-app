@@ -1,0 +1,426 @@
+{
+ "art_id": "ART-000675",
+ "name": "Kevin Morby",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015,
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/kevinmorby.html"
+ },
+ "counts": {
+  "beats": 17,
+  "repeats": 2,
+  "rooms": 10,
+  "first_reach": 4,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "His debut Harlem River came out in 2013; Singing Saw, his third album and first on Dead Oceans, came out 15 Apr 2016, produced by Sam Cohen at Isokon in Woodstock. from 20 reviews.",
+   "copy_text": "",
+   "source": "RET:01817",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Former Woods bassist and co-founder of The Babies, he left New York in 2013 and settled in Los Angeles's Mount Washington neighborhood.",
+   "copy_text": "Leaves New York and Woods behind",
+   "source": "RET:01139",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Former Woods bassist and co-founder of The Babies; he left New York for Mount Washington, Los Angeles in 2013.",
+   "copy_text": "",
+   "source": "RET:01816",
+   "from": "career_points",
+   "dup_of": "RET:01139",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-10",
+   "y": 2014,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Still Life on Woodsist",
+   "copy_text": "",
+   "source": "ALB-000656",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:kevinmorby:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e53d14561a20.jpg",
+   "play": "YBZuRAa3k7fc",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1:20 pm",
+     "photo": "tools/lineup_2027_r1/img/e53d14561a20.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/ee89a723bb64.jpg",
+     "play": "YBZuRAa3k7fc"
+    },
+    {
+     "stage": "Logging Road Sessions",
+     "when": "Miles, Miles, Miles",
+     "photo": "tools/lineup_2027_r1/img/28a02e9bc877.jpg",
+     "play": "YSmrCO4C9-Q8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Singing Saw",
+   "copy_text": "Back with Singing Saw",
+   "source": "lineup:kevinmorby:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5d7f2885e194.jpg",
+   "play": "YbEWL-aIM3cM",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Thu 10:40 pm",
+     "photo": "tools/lineup_2027_r1/img/5d7f2885e194.jpg",
+     "play": "YbEWL-aIM3cM"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 3:10 pm",
+     "photo": "tools/lineup_2027_r1/img/c547f8490f58.jpg",
+     "play": "YLJF5vpl50eo"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/18fad90a4334.jpg",
+     "play": "V220526467/071890a507"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "If You Leave and if You Marry",
+     "photo": "https://i.ytimg.com/vi/BISS5XHh3-k/maxres2.jpg",
+     "play": "YBISS5XHh3-k"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0034441",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Singing Saw made year-end lists at BrooklynVegan, Gigwise and MOJO",
+   "copy_text": "",
+   "source": "YE:2015:ART-000675:ALB-001093:2016",
+   "from": "career_points",
+   "dup_of": "RET:01140",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-04",
+   "y": 2016,
+   "m": 4,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Singing Saw, his third solo album and first for Dead Oceans, came out April 15, 2016, produced by Sam Cohen at Isokon Studios in Woodstock, NY.",
+   "copy_text": "Singing Saw comes out on Dead Oceans",
+   "source": "RET:01140",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "City Music made year-end lists at Digital Trends, FLOOD'S Best Albums of and Gigwise",
+   "copy_text": "City Music comes out",
+   "source": "YE:2015:ART-000675:ALB-001441:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Oh My God made year-end lists at Paste, Q Magazine and The Wild Honey Pie",
+   "copy_text": "",
+   "source": "YE:2015:ART-000675:ALB-002147:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0034509",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Sundowner made year-end lists at Les Inrocks, NBHAP and Our Culture",
+   "copy_text": "",
+   "source": "YE:2015:ART-000675:ALB-002794:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "This Is a Photograph made year-end lists at Far Out Magazine, MAGNET and MondoSonoro",
+   "copy_text": "",
+   "source": "YE:2015:ART-000675:ALB-007922:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0034611",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-05",
+   "y": 2023,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released More Photographs (A Continuum) on Dead Oceans",
+   "copy_text": "",
+   "source": "ALB-004373",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Little Wide Open on Dead Oceans",
+   "copy_text": "Little Wide Open, produced by Aaron Dessner",
+   "source": "ALB-006862",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-02-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2014-08-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Underground Arts",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2014-09-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Pusterviksbaren",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2014-09-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2016-09-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Theatre at Ace Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2018-08-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Scala",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2019-06-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "O2 Shepherd's Bush Empire",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2024-08-01",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2025-09-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Box",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000675"
+  },
+  {
+   "date": "2026-06-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "History",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000675"
+  }
+ ]
+}

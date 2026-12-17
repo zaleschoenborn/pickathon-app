@@ -1,0 +1,255 @@
+{
+ "art_id": "ART-000080",
+ "name": "Bella White",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022,
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/bellawhite.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 2,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "2020-09",
+   "y": 2020,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Just Like Leaving was self-released, recorded in Vermont and produced by Patrick M'Gonigle.",
+   "copy_text": "Just Like Leaving, self-released",
+   "source": "RET:01900",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-05",
+   "y": 2021,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Signed to Rounder, which reissued the debut worldwide.",
+   "copy_text": "Rounder signs her and reissues the debut",
+   "source": "RET:01901",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Grove and the Woods",
+   "copy_text": "The Grove and the Woods",
+   "source": "lineup:bellawhite:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5c1cb3942395.jpg",
+   "play": "YZIxr8hJiFVg",
+   "sets": [
+    {
+     "stage": "Grove",
+     "when": "Sat 4 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/5c1cb3942395.jpg",
+     "play": "YZIxr8hJiFVg"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/120026d982f6.jpg",
+     "play": "V797417290/ad52c23bba"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Gutted",
+     "photo": "tools/lineup_2027_r1/img/f0a523520023.jpg",
+     "play": "Y0NcsN-Z-LOo"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0063004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-04",
+   "y": 2023,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Second album Among Other Things on Rounder.",
+   "copy_text": "",
+   "source": "RET:01903",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Paddock, Woods and a Pumphouse session",
+   "copy_text": "Paddock, Woods and a Pumphouse session",
+   "source": "lineup:bellawhite:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b562dbae1535.jpg",
+   "play": "Y5ilAPaexiyU",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/b562dbae1535.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11 am",
+     "photo": "tools/lineup_2027_r1/img/ef8b051231e1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Sat 3 pm",
+     "photo": "https://i.ytimg.com/vi/5ilAPaexiyU/maxres3.jpg",
+     "play": "Y5ilAPaexiyU"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Five for Silver EP comes out",
+   "copy_text": "The Five for Silver EP comes out",
+   "copy_date": "Aug 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released A Sign In The Weather on Rounder",
+   "copy_text": "A Sign in the Weather, on Rounder",
+   "source": "ALB-006943",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-11-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe Nine",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000080"
+  },
+  {
+   "date": "2019-11-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe Nine",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000080"
+  },
+  {
+   "date": "2022-08-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hill Country Barbecue Market",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000080"
+  },
+  {
+   "date": "2022-09-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Terminal West",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000080"
+  },
+  {
+   "date": "2023-05-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Brooklyn Made",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000080"
+  },
+  {
+   "date": "2025-11-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Granada Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000080"
+  }
+ ]
+}

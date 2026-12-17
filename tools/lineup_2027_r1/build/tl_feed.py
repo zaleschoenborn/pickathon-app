@@ -157,7 +157,8 @@ def build(art, name, slug, pts, rooms, copy):
                       'copy_text': v['caption'], 'source': 'lineup:%s:%s' % (slug, y), 'from': 'shelf', 'dup_of': '',
                       'photo': v['photo'], 'play': v['play'], 'sets': v['sets']})
     for b in beats:
-        b['when'] = 'pickathon' if b['kind'] == 'pickathon' else ('future' if b['date'] > TODAY[:len(b['date'])] and b['date'] > TODAY[:4] else 'past')
+        b['date'] = str(b['date'])
+        b['when'] = 'pickathon' if b['kind'] == 'pickathon' else ('future' if b['kind'] not in ('award_nom','award_won','award') and b['date'] > TODAY[:len(b['date'])] and b['date'] > TODAY[:4] else 'past')
         b['future'] = b['when'] == 'future'
     beats.sort(key=lambda b: (b['date'], b['kind'] != 'pickathon', b['rank']))
     rm = []

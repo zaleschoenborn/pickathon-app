@@ -1,0 +1,255 @@
+{
+ "art_id": "ART-000416",
+ "name": "Esther Rose",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/estherrose.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2017-06",
+   "y": 2017,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released This Time Last Night",
+   "copy_text": "",
+   "source": "ALB-005191",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-08",
+   "y": 2019,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released You Made It This Far on Father/Daughter",
+   "copy_text": "",
+   "source": "ALB-002203",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-03",
+   "y": 2021,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released How Many Times on Father/Daughter",
+   "copy_text": "",
+   "source": "ALB-003032",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-04",
+   "y": 2023,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Safe to Run on New West",
+   "copy_text": "Safe to Run makes Paste's year list",
+   "source": "ALB-004303",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Her fifth album, Want, came out May 2, 2025 on New West; a deluxe edition followed May 8, 2026.",
+   "copy_text": "Want, her fifth album, on New West",
+   "source": "RET:02530",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "London and the Latitude festival in Suffolk",
+   "copy_text": "London and the Latitude festival in Suffolk",
+   "copy_date": "Jul 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-12",
+   "y": 2025,
+   "m": 12,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Want, Esther Rose's fifth album, came out on New West on May 2, 2025, and made Stereogum's 10 best country albums of 2025; her 2023 album Safe to Run had been on Paste's best country, folk and Americana list.",
+   "copy_text": "",
+   "source": "RET:D14l-0020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Want, a year out",
+   "copy_text": "Want, a year out",
+   "source": "lineup:estherrose:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/221435f555d6.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Sat 11 am",
+     "photo": "tools/lineup_2027_r1/img/221435f555d6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/6356b62fd289.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-09-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Schubas Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2016-09-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Schubas Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2017-09-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Englert Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2017-09-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Englert Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2018-07-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Basement",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2019-05-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Rustic",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2023-04-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Variety Playhouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2024-01-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Moe's Alley",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2025-03-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "George's Majestic Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  },
+  {
+   "date": "2026-09-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Crystal Ballroom, Somerville Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000416"
+  }
+ ]
+}

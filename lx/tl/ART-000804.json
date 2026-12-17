@@ -1,0 +1,205 @@
+{
+ "art_id": "ART-000804",
+ "name": "McTuff",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/mctuff.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Seattle organ trio led by Hammond B3 player Joe Doria, formed in 2008 as a tribute to organists Jimmy Smith and Jack McDuff; the early band had guitarist Andy Coe and drummer D'Vonne Lewis, often with saxophonist Skerik.",
+   "copy_text": "Joe Doria forms the organ trio",
+   "source": "RET:00956",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2008",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Albums: OG McTuff Vol. 1, McTuff Vol. 2: After the Show (2011), then Vol. 3: The Root with drummer Tarik Abouzeid.",
+   "copy_text": "OG McTuff Vol. 1",
+   "source": "RET:00957",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Billed with Skerik on saxophone",
+   "copy_text": "Billed with Skerik on saxophone",
+   "source": "lineup:mctuff:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/50aa8893dce2.jpg",
+   "play": "YFr4ojE2IXks",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1:20 am, late",
+     "photo": "tools/lineup_2027_r1/img/50aa8893dce2.jpg",
+     "play": "YFr4ojE2IXks"
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 12:30 pm",
+     "photo": "tools/lineup_2027_r1/img/63883c87c548.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/22f255d6a128.jpg",
+     "play": "V237995781/0cf5cd7230"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017-10",
+   "y": 2017,
+   "m": 10,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Joe Doria's Seattle organ trio played the Earshot Jazz Festival on Oct 18 2017 at the Nectar Lounge, with Skerik and guitarist Will Bernard.",
+   "copy_text": "",
+   "source": "RET:02154",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-02",
+   "y": 2026,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "KNKX recorded a studio session in 2026 and said the trio has given the Northwest two decades of grooves.",
+   "copy_text": "A KNKX studio session",
+   "source": "RET:00959",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A reunion with Crack Sabbath at Nectar Lounge",
+   "copy_text": "A reunion with Crack Sabbath at Nectar Lounge",
+   "copy_date": "Aug 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-10-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000804"
+  },
+  {
+   "date": "2007-10-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000804"
+  },
+  {
+   "date": "2014-11-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000804"
+  },
+  {
+   "date": "2014-11-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000804"
+  },
+  {
+   "date": "2015-08-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Nectar Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000804"
+  },
+  {
+   "date": "2016-12-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hifi music hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000804"
+  },
+  {
+   "date": "2017-02-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "High Dive",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000804"
+  }
+ ]
+}

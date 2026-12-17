@@ -1,0 +1,246 @@
+{
+ "art_id": "ART-001095",
+ "name": "Sneaks",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sneaks.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Eva Moolchan of Washington, D.C.; started Sneaks while studying at the Maryland Institute College of Art in Baltimore.",
+   "copy_text": "",
+   "source": "RET:00816",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Gymnastics made year-end lists at Sound Opinions",
+   "copy_text": "Gymnastics, reissued",
+   "source": "YE:2019:ART-001095:ALB-001296:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-03",
+   "y": 2017,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released It's a Myth on Merge",
+   "copy_text": "It's a Myth comes out on Merge",
+   "source": "ALB-001449",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Highway Hypnosis, that January",
+   "copy_text": "Highway Hypnosis, that January",
+   "source": "lineup:sneaks:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/caec5a895285.jpg",
+   "play": "V395064008/9df86253c9",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 7:40 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 6:40 pm",
+     "photo": "tools/lineup_2027_r1/img/caec5a895285.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/74e6dbffdc4b.jpg",
+     "play": "V395064008/9df86253c9"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "The Way It Goes",
+     "photo": "https://i.ytimg.com/vi/g2uYpxc3ebk/maxres2.jpg",
+     "play": "Yg2uYpxc3ebk"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Highway Hypnosis made year-end lists at NME",
+   "copy_text": "",
+   "source": "YE:2019:ART-001095:ALB-002048:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-01",
+   "y": 2019,
+   "m": 1,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Highway Hypnosis (Merge), Jan 25, 2019; earlier It's a Myth (2017) and the reissued Gymnastics (2016).",
+   "copy_text": "",
+   "source": "RET:00817",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Happy Birthday made year-end lists at Rough Trade",
+   "copy_text": "",
+   "source": "YE:2019:ART-001095:ALB-002775:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-08",
+   "y": 2020,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Happy Birthday (Merge), Aug 21, 2020.",
+   "copy_text": "Happy Birthday, on Merge",
+   "source": "RET:00819",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-08",
+   "y": 2020,
+   "m": 8,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Sneaks (Eva Moolchan) released Happy Birthday on Merge, made with engineer Carlos Hernandez and producer Jacknife Lee.",
+   "copy_text": "",
+   "source": "RET:D14i-0010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-06-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Casa Del Popolo",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001095"
+  },
+  {
+   "date": "2016-06-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Casa Del Popolo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001095"
+  },
+  {
+   "date": "2017-06-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Villain",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001095"
+  },
+  {
+   "date": "2018-03-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Buckhead Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001095"
+  },
+  {
+   "date": "2018-03-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Buckhead Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001095"
+  },
+  {
+   "date": "2019-10-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Black Cat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001095"
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "art_id": "ART-001010",
+ "name": "Robert Ellis",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2012
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/robertellis.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 12,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Houston, Texas native who made his name in Houston with a self-released 2009 debut, The Great Rearranger, before New West signed him in 2011.",
+   "copy_text": "The Great Rearranger comes out, self-released",
+   "source": "RET:01778",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Photographs (New West) mixed acoustic folk songs with up-tempo country; American Songwriter picked it as one of its top 50 albums of 2011.",
+   "copy_text": "Photographs, on New West",
+   "source": "RET:01779",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Photographs made year-end lists at American Songwriter",
+   "copy_text": "",
+   "source": "YE:2012:ART-001010:ALB-000244:2011",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "An Americana emerging act",
+   "copy_text": "An Americana emerging act",
+   "source": "lineup:robertellis:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 2:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 11:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "copy_text": "",
+   "source": "AWD:AWDM00663",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0018605",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Lights from the Chemical Plant made year-end lists at American Songwriter, Esquire and Paste",
+   "copy_text": "",
+   "source": "YE:2012:ART-001010:ALB-000524:2014",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0018633",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-02",
+   "y": 2014,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "He moved to Nashville and released The Lights From the Chemical Plant on New West on 11 Feb 2014.",
+   "copy_text": "The Lights from the Chemical Plant",
+   "source": "RET:01781",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0018642",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Robert Ellis made year-end lists at American Songwriter and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2012:ART-001010:ALB-001145:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Texas Piano Man made year-end lists at MondoSonoro, Paste and Rolling Stone",
+   "copy_text": "Texas Piano Man, his next record, comes out",
+   "source": "YE:2012:ART-001010:ALB-002091:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-05",
+   "y": 2023,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Yesterday’s News",
+   "copy_text": "",
+   "source": "ALB-004416",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-07-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cactus Café, University of Texas",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2011-07-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fitzgerald's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2011-07-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fitzgerald's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2012-04-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2012-04-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2014-12-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2015-05-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hi-Dive",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2016-06-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "F.M. Kirby Center For Perf. Arts",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2018-10-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Columbus Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2020-01-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Kessler Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2023-10-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trix",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  },
+  {
+   "date": "2024-10-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001010"
+  }
+ ]
+}

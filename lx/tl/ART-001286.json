@@ -1,0 +1,187 @@
+{
+ "art_id": "ART-001286",
+ "name": "TV Priest",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/tvpriest.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "London post-punk quartet formed in 2019 (Charlie Drinkwater, Alex Sprogis, Nic Bueth, Ed Kelland); they signed to Sub Pop after playing a single gig, in an industrial freezer in November 2019.",
+   "copy_text": "Form in London, sign to Sub Pop",
+   "source": "RET:00971",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Uppers made year-end lists at God Is In The TV and Louder Than War Albums of the Year",
+   "copy_text": "",
+   "source": "YE:2022:ART-001286:ALB-002780:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-02",
+   "y": 2021,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Uppers came out Feb 5, 2021 on Sub Pop. My Other People followed June 17, 2022.",
+   "copy_text": "Uppers, their Sub Pop debut",
+   "source": "RET:00972",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "One in the morning, the Galaxy Barn",
+   "copy_text": "One in the morning, the Galaxy Barn",
+   "source": "lineup:tvpriest:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8cc7515ead14.jpg",
+   "play": "YH6J9bH0X6N8",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/8cc7515ead14.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/57295143908f.jpg",
+     "play": "YH6J9bH0X6N8"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/a8d64370b326.jpg",
+     "play": "V767461137/1c3bb4fc47"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022-06",
+   "y": 2022,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released My Other People on Sub Pop",
+   "copy_text": "My Other People comes out on Sub Pop",
+   "source": "ALB-003810",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Cartoons in 2026 on AMK / Kartel.",
+   "copy_text": "Cartoons, on Kartel",
+   "source": "RET:ON9a-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Nov 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-10-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Shacklewell Arms",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001286"
+  },
+  {
+   "date": "2020-10-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Prince Albert",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001286"
+  },
+  {
+   "date": "2022-11-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Scala",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001286"
+  },
+  {
+   "date": "2022-11-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Tetris",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001286"
+  },
+  {
+   "date": "2024-11-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Lexington",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001286"
+  }
+ ]
+}

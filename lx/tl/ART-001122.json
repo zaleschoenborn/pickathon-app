@@ -1,0 +1,252 @@
+{
+ "art_id": "ART-001122",
+ "name": "Summer Cannibals",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/summercannibals.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland band led by Jessica Boudreaux, named after a Patti Smith song; Willamette Week and the Portland Mercury called them one of the city's best new bands.",
+   "copy_text": "",
+   "source": "RET:00613",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut album No Makeup on their own New Moss Records, released August 6 2013.",
+   "copy_text": "",
+   "source": "RET:D11d-0080",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "No Makeup and Show Us Your Mind (2015) came out on their own New Moss label; Full of It followed on Kill Rock Stars May 27 2016.",
+   "copy_text": "",
+   "source": "RET:00614",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Show Us Your Mind summer",
+   "copy_text": "The Show Us Your Mind summer",
+   "source": "lineup:summercannibals:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b16833ae005c.jpg",
+   "play": "YGN681sNoQwQ",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 4:40 pm",
+     "photo": "tools/lineup_2027_r1/img/b16833ae005c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 2 pm",
+     "photo": "tools/lineup_2027_r1/img/da2ac16ff32c.jpg",
+     "play": "YGN681sNoQwQ"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Simple Life",
+     "photo": "tools/lineup_2027_r1/img/553b3b0fe8ea.jpg",
+     "play": "Y_rdtctVLsYA"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Talk Over Me",
+     "photo": "https://i.ytimg.com/vi/cW6P8t_H4iU/maxres3.jpg",
+     "play": "YcW6P8t_H4iU"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Full of It",
+     "photo": "tools/lineup_2027_r1/img/dfbe2726c838.jpg",
+     "play": "YQoNbGR96fl0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Second album Show Us Your Mind, recorded with Larry Crane, released March 3 2015.",
+   "copy_text": "Show Us Your Mind, on New Moss",
+   "source": "RET:D11d-0081",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Toured nationally with the Thermals in 2016; Wikipedia lists the band as active 2012 to 2023.",
+   "copy_text": "",
+   "source": "RET:00616",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Touring the country with the Thermals",
+   "copy_text": "Touring the country with the Thermals",
+   "copy_date": "2016",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-05",
+   "y": 2016,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Full of It on Kill Rock Stars",
+   "copy_text": "Full of It, on Kill Rock Stars",
+   "source": "ALB-001175",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Can't Tell Me No on Tiny Engines",
+   "copy_text": "",
+   "source": "ALB-002221",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2006-05-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Firebird",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001122"
+  },
+  {
+   "date": "2006-05-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Firebird",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001122"
+  },
+  {
+   "date": "2015-03-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Palace",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001122"
+  },
+  {
+   "date": "2017-06-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "McMenamins Crystal Ballroom",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001122"
+  },
+  {
+   "date": "2019-06-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Sessions Music Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001122"
+  },
+  {
+   "date": "2020-03-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Fawcett Hall at Alma Mater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001122"
+  }
+ ]
+}

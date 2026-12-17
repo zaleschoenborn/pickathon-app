@@ -1,0 +1,207 @@
+{
+ "art_id": "ART-001256",
+ "name": "Tim Darcy",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/timdarcy.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Saturday Night year",
+   "copy_text": "The Saturday Night year",
+   "source": "lineup:timdarcy:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8bab0572ac81.jpg",
+   "play": "YokGxnmBtfFI",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 3:10 pm",
+     "photo": "tools/lineup_2027_r1/img/8bab0572ac81.jpg",
+     "play": "YokGxnmBtfFI"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 4:20 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0050632",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Saturday Night made year-end lists at Crack Magazine",
+   "copy_text": "",
+   "source": "YE:2017:ART-001256:ALB-001367:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born in Arizona, he moved via Colorado and New Hampshire to Montreal, where he met the rest of the post-punk band Ought and fronts it.",
+   "copy_text": "",
+   "source": "RET:01343",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-02",
+   "y": 2017,
+   "m": 2,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Montreal post-punk band Ought made two albums with him out front, More Than Any Other Day (2014) and Sun Coming Down (2015), before his solo Saturday Night (Jagjaguwar, Feb. 17, 2017).",
+   "copy_text": "Saturday Night, on Jagjaguwar",
+   "source": "RET:02125",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-02",
+   "y": 2017,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Solo debut Saturday Night came out Feb 17, 2017 on Jagjaguwar, recorded on nights and weekends in a studio storage room while Ought made Sun Coming Down.",
+   "copy_text": "",
+   "source": "RET:01344",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-02",
+   "y": 2018,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "After his solo tour he went back to Ought for Room Inside the World (Merge, Feb 16 2018); when Ought ended he and bassist Ben Stidworthy started Cola.",
+   "copy_text": "",
+   "source": "RET:02160",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Cola, a Montreal post-punk band, with Ben Stidworthy",
+   "copy_text": "Cola, a Montreal post-punk band, with Ben Stidworthy",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Ought splits quietly",
+   "copy_text": "Ought splits quietly",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-05-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Roundhouse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001256"
+  },
+  {
+   "date": "2017-06-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hemlock Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001256"
+  },
+  {
+   "date": "2017-06-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Resident",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001256"
+  }
+ ]
+}

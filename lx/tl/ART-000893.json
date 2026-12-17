@@ -1,0 +1,286 @@
+{
+ "art_id": "ART-000893",
+ "name": "Nubya Garcia",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/nubyagarcia.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 11,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0065676",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Source made year-end lists at Albumism, BrooklynVegan and Clash",
+   "copy_text": "",
+   "source": "YE:2022:ART-000893:ALB-002742:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Mercury Prize shortlist for Source",
+   "copy_text": "Mercury Prize shortlist for Source",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "a record made year-end lists at BBC Radio 6 Music",
+   "copy_text": "",
+   "source": "YE:2022:ART-000893::2021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "One in the morning at Cherry Hill",
+   "copy_text": "One in the morning at Cherry Hill",
+   "source": "lineup:nubyagarcia:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/4a7357b52132.jpg",
+   "play": "V749750473/5f001b635f",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/4a7357b52132.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sat 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/094fb0bedebc.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/d78444099316.jpg",
+     "play": "V749750473/5f001b635f"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022-01",
+   "y": 2022,
+   "m": 1,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "By January 2022 she was finally back on tour after two years of pandemic delays; that March she opened for Khruangbin at Radio City Music Hall.",
+   "copy_text": "",
+   "source": "RET:02405",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-03",
+   "y": 2022,
+   "m": 3,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opens for Khruangbin at Radio City",
+   "copy_text": "Opens for Khruangbin at Radio City",
+   "copy_date": "Mar 2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "ODYSSEY made year-end lists at MOJO, Stereogum and The Line of Best Fit",
+   "copy_text": "ODYSSEY, on Concord",
+   "source": "YE:2022:ART-000893:ALB-005215:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-01",
+   "y": 2026,
+   "m": 1,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated for Best Jazz Act at the 2026 MOBO Awards (ceremony March 26, 2026, Manchester).",
+   "copy_text": "Nominated for Best Jazz Act at the MOBOs",
+   "source": "RET:ON7a-0262",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-05-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jazz Cafe",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2017-08-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Ronnie Scott's Jazz Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2018-05-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Leeds Town Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2018-11-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "De Oosterpoort",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2019-06-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Elbphilharmonie",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2019-06-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Elbphilharmonie",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2020-05-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trinity Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2021-02-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "De Roma",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2023-05-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Niceto Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2024-11-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Monk Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  },
+  {
+   "date": "2025-02-22",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Konzerthaus",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000893"
+  }
+ ]
+}

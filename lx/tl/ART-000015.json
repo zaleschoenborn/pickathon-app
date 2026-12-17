@@ -1,0 +1,300 @@
+{
+ "art_id": "ART-000015",
+ "name": "Acid King",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/acidking.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 16,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1993",
+   "y": 1993,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "A San Francisco stoner metal band formed in 1993 by singer and guitarist Lori S., who came up in Chicago-area punk; the band is named for Ricky Kasso, the \"Acid King\" of a 1984 Long Island murder case.",
+   "copy_text": "Lori S. starts Acid King in San Francisco",
+   "source": "RET:02491",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1993",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1995-08",
+   "y": 1995,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Zoroaster on Sympathy for the Record Industry",
+   "copy_text": "",
+   "source": "ALB-000648",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999-01",
+   "y": 1999,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Busse Woods on Man's Ruin",
+   "copy_text": "Busse Woods",
+   "source": "ALB-000650",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1999",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "A pioneer of the stoner-doom sound, with opening slots for The Obsessed, Sleep and Hawkwind in the 1990s and a place in The Encyclopedia of Heavy Metal and the A to Z of Doom, Gothic & Stoner Metal (both 2003).",
+   "copy_text": "",
+   "source": "RET:02492",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-04",
+   "y": 2015,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Middle of Nowhere, Center of Everywhere on Svart",
+   "copy_text": "",
+   "source": "ALB-000742",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Middle of Nowhere, Center of Everywhere (Svart, 2015) ended a ten-year gap between albums; Beyond Vision followed in 2023, marking the band's 30th year.",
+   "copy_text": "Beyond Vision brings in keyboards and synths",
+   "source": "RET:02493",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Busse Woods, played whole",
+   "copy_text": "Busse Woods, played whole",
+   "source": "lineup:acidking:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2058c668d9b0.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 11 pm",
+     "photo": "tools/lineup_2027_r1/img/2058c668d9b0.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/a717c1f34225.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/7ca01e39436b.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1994-02-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "1994-02-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "1996-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alligator Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "1996-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alligator Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2006-09-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2006-10-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Slim's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2007-02-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Funhouse, El Corazón",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2009-08-06",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Arena Wien",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2011-04-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bloom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2015-10-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Riot Room",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2016-10-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Stage 112",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2017-08-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Barby Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2023-11-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Brick by Brick",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2024-09-13",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Underground Arts",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2025-07-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Harlow's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  },
+  {
+   "date": "2026-06-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Z-Bau",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000015"
+  }
+ ]
+}

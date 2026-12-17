@@ -1,0 +1,308 @@
+{
+ "art_id": "ART-000145",
+ "name": "Bruce Molsky",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2011,
+  2012
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/brucemolsky.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "1955",
+   "y": 1955,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born in 1955 in the Bronx; discovered old-time music while studying engineering at Cornell from 1972, moved south in 1976 and learned from Mt. Airy fiddler Tommy Jarrell; became a full-time musician after turning 40.",
+   "copy_text": "",
+   "source": "RET:01218",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1976",
+   "y": 1976,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Moves south to learn from Tommy Jarrell",
+   "copy_text": "Moves south to learn from Tommy Jarrell",
+   "copy_date": "1976",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1989",
+   "y": 1989,
+   "m": null,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Take Me As I Am",
+   "copy_text": "",
+   "source": "ALB-002391",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Grammy nomination, Best Traditional Folk Album, 45th Grammys for Fiddlers 4 with Darol Anger",
+   "copy_text": "",
+   "source": "EV:RM0016809",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:brucemolsky:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ff525cf2f20d.jpg",
+   "play": "V31301253/9236ae6163",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 6:15 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 9 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 2:30 pm",
+     "photo": "tools/lineup_2027_r1/img/ff525cf2f20d.jpg",
+     "play": "V31301253/9236ae6163"
+    },
+    {
+     "stage": "Workshop Barn",
+     "when": "Sun 6:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back the next summer",
+   "copy_text": "Back the next summer",
+   "source": "lineup:brucemolsky:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/lYh0LyhTj_Q/maxres1.jpg",
+   "play": "YlYh0LyhTj_Q",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Sat 6:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 4:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 7 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "I Get My Whiskey From Rockingham",
+     "photo": "https://i.ytimg.com/vi/lYh0LyhTj_Q/maxres1.jpg",
+     "play": "YlYh0LyhTj_Q"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0012946",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "On Mark Knopfler's Tracker",
+   "copy_text": "On Mark Knopfler's Tracker",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-01",
+   "y": 2015,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released 1865 on Harmonia Mundi",
+   "copy_text": "",
+   "source": "ALB-000830",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Molsky's Mountain Drifters released Closing the Gap in 2019.",
+   "copy_text": "Closing the Gap, with his Mountain Drifters",
+   "source": "RET:01221",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2003-03-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2003-03-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2006-09-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2007-02-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasgow Royal Concert Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2007-04-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Sage Gateshead",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2008-06-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2018-10-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Eden Court Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000145"
+  },
+  {
+   "date": "2020-10-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Caffe Lena",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000145"
+  }
+ ]
+}

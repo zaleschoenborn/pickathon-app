@@ -1,0 +1,155 @@
+{
+ "art_id": "ART-001182",
+ "name": "The Easy Leaves",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 2
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Santa Rosa, California duo of Kevin Carducci and Sage Fifield, formed in 2008, with harmonies in the Louvin and Everly brother tradition.",
+   "copy_text": "Carducci and Fifield start the duo",
+   "source": "RET:00640",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2008",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-titled debut in 2009 and American Times in 2012; a video for the latter reached CMT.",
+   "copy_text": "",
+   "source": "RET:00641",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "American Times, a video on CMT",
+   "copy_text": "American Times, a video on CMT",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-06",
+   "y": 2016,
+   "m": 6,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "In June 2016 Sage Fifield and Kevin Carducci released Fresno at Santa Rosa's Railroad Square Music Festival, then spent the year touring the country.",
+   "copy_text": "",
+   "source": "RET:02117",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Sonoma duo of Sage Fifield and Kevin Carducci released The Wheels on Omega Records in October 2018.",
+   "copy_text": "",
+   "source": "RET:02081",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-01-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "HopMonk Tavern - Sebastopol",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001182"
+  },
+  {
+   "date": "2010-01-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "HopMonk Tavern - Sebastopol",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001182"
+  },
+  {
+   "date": "2014-01-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001182"
+  },
+  {
+   "date": "2015-01-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001182"
+  },
+  {
+   "date": "2015-11-27",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Fox Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001182"
+  },
+  {
+   "date": "2016-09-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "HopMonk Tavern Sebastopol",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001182"
+  }
+ ]
+}

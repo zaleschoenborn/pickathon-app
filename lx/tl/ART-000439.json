@@ -1,0 +1,230 @@
+{
+ "art_id": "ART-000439",
+ "name": "Florry",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024,
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/florry.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2018-11",
+   "y": 2018,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Brown Bunny on Sister Polygon",
+   "copy_text": "",
+   "source": "ALB-002064",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Bedroom singles while a student at Temple",
+   "copy_text": "Bedroom singles while a student at Temple",
+   "copy_date": "2019",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-08",
+   "y": 2021,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Big Fall on 12XU",
+   "copy_text": "",
+   "source": "ALB-003369",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Holey Bible on Dear Life",
+   "copy_text": "The Holey Bible, on Dear Life",
+   "source": "ALB-004544",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first visit",
+   "copy_text": "Their first visit",
+   "source": "lineup:florry:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7f787e2279c3.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Sat 8 pm",
+     "photo": "tools/lineup_2027_r1/img/7f787e2279c3.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun 4 pm",
+     "photo": "tools/lineup_2027_r1/img/03926df7817c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sun 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/52b0668ab42f.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Sounds Like... made year-end lists at BrooklynVegan, Paste and Slant Magazine",
+   "copy_text": "",
+   "source": "YE:2024:ART-000439:ALB-005953:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Florry's Sounds Like... came out on Dear Life on May 23, 2025; Paste gave it a 90 and the Philadelphia Inquirer's Dan DeLuca put it in his top ten of 2025.",
+   "copy_text": "Sounds Like..., Steven Hyden's No. 3",
+   "source": "RET:D14l-0021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Sounds Like...",
+   "copy_text": "Back with Sounds Like...",
+   "source": "lineup:florry:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/12c740ee0a75.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/12c740ee0a75.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 11 pm",
+     "photo": "tools/lineup_2027_r1/img/3dd850af8c59.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/bda49c3abfb1.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-03-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kung Fu Necktie",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000439"
+  },
+  {
+   "date": "2022-03-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kung Fu Necktie",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000439"
+  },
+  {
+   "date": "2022-12-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000439"
+  },
+  {
+   "date": "2024-05-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote Zaal, Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000439"
+  }
+ ]
+}

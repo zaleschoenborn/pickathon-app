@@ -1,0 +1,376 @@
+{
+ "art_id": "ART-000249",
+ "name": "Colter Wall",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/colterwall.html"
+ },
+ "counts": {
+  "beats": 14,
+  "repeats": 0,
+  "rooms": 12,
+  "first_reach": 5,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "1995",
+   "y": 1995,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born Jun 27, 1995 in Swift Current, Saskatchewan; worked cattle before music and studied at the University of Saskatchewan.",
+   "copy_text": "",
+   "source": "RET:01447",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Steve Earle's best singer-songwriter in years",
+   "copy_text": "Steve Earle's best singer-songwriter in years",
+   "copy_date": "2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Colter Wall made year-end lists at Rolling Stone and Stereogum",
+   "copy_text": "",
+   "source": "YE:2018:ART-000249:ALB-001493:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A late set in the Galaxy Barn",
+   "copy_text": "A late set in the Galaxy Barn",
+   "source": "lineup:colterwall:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/247d97e39783.jpg",
+   "play": "YE7_k9X9SFOg",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/247d97e39783.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/da90605251d0.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Railroad Bill",
+     "photo": "https://i.ytimg.com/vi/E7_k9X9SFOg/maxres1.jpg",
+     "play": "YE7_k9X9SFOg"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "When the Work&#x27;s All Done This Fall",
+     "photo": "https://i.ytimg.com/vi/guWeziT4rnc/maxresdefault.jpg",
+     "play": "YguWeziT4rnc"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Songs of the Plains made year-end lists at American Songwriter, Digital Trends and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2018:ART-000249:ALB-001980:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Songs of the Plains (Oct 12, 2018, Thirty Tigers) is his second album, produced by Dave Cobb, mixing originals and traditional songs about the Canadian plains.",
+   "copy_text": "",
+   "source": "RET:01448",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "From Swift Current, Saskatchewan (pop. 16,000), his last full-time job before music was working cattle; Songs of the Plains was cut at RCA Studio A with Dave Cobb.",
+   "copy_text": "Songs of the Plains, cut at RCA Studio A",
+   "source": "RET:02335",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-09",
+   "y": 2019,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released a 7-inch single of cowboy covers, Ian Tyson's \"Bob Fudge\" and Mike Beck's \"Happy Reunion\", as Colter Wall and the Scary Prairie Boys.",
+   "copy_text": "A 7-inch of cowboy covers",
+   "source": "RET:T15d14-0014",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-08",
+   "y": 2020,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Western Swing & Waltzes and Other Punchy Songs on La Honda Records, Thirty Tigers",
+   "copy_text": "",
+   "source": "ALB-002700",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Majestic Detroit, Van Buren Phoenix, Ryman Nashville listed (tour later postponed)",
+   "copy_text": "",
+   "source": "EV:RM0052638",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-07",
+   "y": 2023,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Fourth album Little Songs came out Jul 14, 2023.",
+   "copy_text": "",
+   "source": "RET:01451",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Now headlining amphitheaters, not rooms of hundreds",
+   "copy_text": "Now headlining amphitheaters, not rooms of hundreds",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Memories and Empties debuted No. 136 Billboard 200, No. 4 UK Country, Nov 14 2025",
+   "copy_text": "",
+   "source": "EV:RM0052660",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Memories and Empties on La Honda Records, RCA",
+   "copy_text": "",
+   "source": "ALB-006496",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-04-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Adelphia Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2016-12-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Exchange",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2017-07-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Palace Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2017-09-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neighborhood Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2017-11-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Rustic",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2020-02-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Soul Kitchen",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2021-10-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Sylvee",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2024-09-29",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "KettleHouse Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2024-10-11",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "FirstBank Amphitheater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2025-01-17",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Moda Center, Rose Quarter",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2025-01-17",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Moda Center, Rose Quarter",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  },
+  {
+   "date": "2026-01-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "John T. Floore Country Store",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000249"
+  }
+ ]
+}

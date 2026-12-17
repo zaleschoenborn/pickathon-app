@@ -1,0 +1,418 @@
+{
+ "art_id": "ART-001052",
+ "name": "Sean Hayes",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2008,
+  2010
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/seanhayes.html"
+ },
+ "counts": {
+  "beats": 17,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1969",
+   "y": 1969,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born in New York City on Aug 27, 1969 and raised in Greensboro, North Carolina; played traditional American and Irish music in the band Boys of Bluehill before settling in San Francisco in the 1990s.",
+   "copy_text": "",
+   "source": "RET:00178",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Conan O'Brien",
+   "copy_text": "",
+   "source": "EV:RM0006407",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-released albums: A Thousand Tiny Pieces (1999, Snail Blue), Lunar Lust (2002), Alabama Chicken (2004), Big Black Hole and the Little Baby Star (2006).",
+   "copy_text": "",
+   "source": "RET:00179",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Saturday Night Live",
+   "copy_text": "",
+   "source": "EV:RM0006409",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Flowering Spade was one of his self-released albums NPR profiled; later Be Like Water.",
+   "copy_text": "",
+   "source": "RET:00287",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:seanhayes:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 9:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Workshop Barn",
+     "when": "Sat noon",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 3 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadows",
+     "when": "Sat 9:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008-06",
+   "y": 2008,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released @#%&*! Smilers on SuperEgo",
+   "copy_text": "",
+   "source": "ALB-000073",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back two years later",
+   "copy_text": "Back two years later",
+   "source": "lineup:seanhayes:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 3:15 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 6 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Run Wolves Run came out in 2010 and Before We Turn to Dust in 2012.",
+   "copy_text": "",
+   "source": "RET:00182",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Best Musical Theater Album, Grammy",
+   "copy_text": "",
+   "source": "AWD:AWDM00210",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Late Show with Craig Ferguson",
+   "copy_text": "",
+   "source": "EV:RM0006427",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-04",
+   "y": 2012,
+   "m": 4,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Conan",
+   "copy_text": "",
+   "source": "EV:RM0006430",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-05",
+   "y": 2016,
+   "m": 5,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Show with Stephen Colbert",
+   "copy_text": "",
+   "source": "EV:RM0006442",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-12",
+   "y": 2018,
+   "m": 12,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Late Show with James Corden",
+   "copy_text": "",
+   "source": "EV:RM0006446",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-11",
+   "y": 2019,
+   "m": 11,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Seth Meyers",
+   "copy_text": "",
+   "source": "EV:RM0006448",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Ninth full-length, his first in five years, after moving to Sonoma County.",
+   "copy_text": "His ninth album, from Sonoma County",
+   "source": "RET:00288",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Bright on Bright, his tenth album",
+   "copy_text": "Bright on Bright, his tenth album",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2004-04-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Evening Muse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2004-04-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Evening Muse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2006-01-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2010-04-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2011-11-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2013-09-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2015-09-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mystic Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2016-09-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Columbus Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2017-10-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Moe's Alley",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001052"
+  },
+  {
+   "date": "2019-05-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001052"
+  }
+ ]
+}

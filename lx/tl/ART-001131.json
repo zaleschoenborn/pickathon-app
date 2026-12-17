@@ -1,0 +1,217 @@
+{
+ "art_id": "ART-001131",
+ "name": "SUSTO",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/susto.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Charleston, South Carolina band fronted by Justin Osborne; first self-titled album in 2014, then & I'm Fine Today on Jan 13, 2017.",
+   "copy_text": "Their first self-titled album comes out",
+   "source": "RET:01093",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The &amp; I&#x27;m Fine Today year",
+   "copy_text": "The &amp; I&#x27;m Fine Today year",
+   "source": "lineup:susto:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d0b5fdf2531a.jpg",
+   "play": "YD_-ItmSlm34",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Thu 4:50 pm",
+     "photo": "tools/lineup_2027_r1/img/d0b5fdf2531a.jpg",
+     "play": "YD_-ItmSlm34"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1:40 pm",
+     "photo": "tools/lineup_2027_r1/img/6ac497ff4171.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Dream Girl",
+     "photo": "https://i.ytimg.com/vi/rC8rLF5n3vU/maxres3.jpg",
+     "play": "YrC8rLF5n3vU"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Cosmic Cowboy",
+     "photo": "tools/lineup_2027_r1/img/7732c746e9d3.jpg",
+     "play": "Yp7OcuwxuMeM"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "& I'm Fine Today took over two years, with friends and College of Charleston students adding instruments; Elmore scored it 88.",
+   "copy_text": "& I'm Fine Today comes out",
+   "source": "RET:01094",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Third album Ever Since I Lost My Mind came out on Rounder; My Entire Life followed in 2023.",
+   "copy_text": "",
+   "source": "RET:01096",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0050184",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-07",
+   "y": 2023,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released My Entire Life on New West",
+   "copy_text": "My Entire Life, on New West",
+   "source": "ALB-004536",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Osborne's Charleston residency of full-album sets",
+   "copy_text": "Osborne's Charleston residency of full-album sets",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-06-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Axe & Fiddle",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001131"
+  },
+  {
+   "date": "2014-07-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Elbo Room",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001131"
+  },
+  {
+   "date": "2015-11-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Gas Monkey Live",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001131"
+  },
+  {
+   "date": "2016-04-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Scoot Inn",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001131"
+  },
+  {
+   "date": "2016-11-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Southland Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001131"
+  },
+  {
+   "date": "2026-11-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Venice West",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001131"
+  }
+ ]
+}

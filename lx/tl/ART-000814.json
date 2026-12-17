@@ -1,0 +1,316 @@
+{
+ "art_id": "ART-000814",
+ "name": "Meridian Brothers",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023,
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/meridianbrothers.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1998",
+   "y": 1998,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A solo cassette project",
+   "copy_text": "A solo cassette project",
+   "copy_date": "1998",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-09",
+   "y": 2012,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Desesperanza on Soundway",
+   "copy_text": "",
+   "source": "ALB-001703",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-04",
+   "y": 2014,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Salvadora Robot",
+   "copy_text": "",
+   "source": "ALB-001055",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-11",
+   "y": 2015,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Los Suicidas on Soundway",
+   "copy_text": "",
+   "source": "ALB-001054",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-09",
+   "y": 2017,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released ¿Dónde Estás María?",
+   "copy_text": "",
+   "source": "ALB-001627",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Cumbia Siglo XXI made year-end lists at The Needle Drop",
+   "copy_text": "",
+   "source": "YE:2023:ART-000814:ALB-002694:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Meridian Brothers & El Grupo Renacimiento made year-end lists at KCRW and The Needle Drop",
+   "copy_text": "",
+   "source": "YE:2023:ART-000814:ALB-003993:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:meridianbrothers:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2899c8927a63.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Fri 10 pm",
+     "photo": "tools/lineup_2027_r1/img/2899c8927a63.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Fri 1 am, late",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/a04665a4d673.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0069087",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-07",
+   "y": 2024,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mi Latinoam​é​rica Sufre on Ansonia",
+   "copy_text": "",
+   "source": "ALB-005216",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Ruido Tovar",
+   "copy_text": "Back with Ruido Tovar",
+   "source": "lineup:meridianbrothers:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5322674af6b0.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Sun 7 pm",
+     "photo": "tools/lineup_2027_r1/img/5322674af6b0.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/0a58a1a50228.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Chupame El Dedo, Bogotá",
+   "copy_text": "Chupame El Dedo, Bogotá",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Ruido Tovar, Eblis Álvarez's collaboration with Camilo Lara's Mexican Institute of Sound, an homage to 1970s Mexican cumbia with Beck on two tracks, came out on Ansonia Records on May 22, 2026.",
+   "copy_text": "",
+   "source": "RET:D14l-0015",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-04-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cargo",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000814"
+  },
+  {
+   "date": "2013-06-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rotown",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000814"
+  },
+  {
+   "date": "2022-03-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Doornroosje",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000814"
+  },
+  {
+   "date": "2022-03-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Patronaat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000814"
+  },
+  {
+   "date": "2024-07-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Lena Horne Bandshell",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000814"
+  },
+  {
+   "date": "2025-07-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Sala Villanos",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000814"
+  }
+ ]
+}

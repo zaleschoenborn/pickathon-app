@@ -1,0 +1,226 @@
+{
+ "art_id": "ART-000740",
+ "name": "Little Sue & Lynn Conover",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  1999,
+  2000,
+  2003
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/littlesuelynnconover.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 2,
+  "with_copy_text": 7
+ },
+ "beats": [
+  {
+   "date": "1992",
+   "y": 1992,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Susannah Weaver, who records as Little Sue, moved to Portland in 1992 and became a mainstay of the city's alt-country scene.",
+   "copy_text": "",
+   "source": "RET:00113",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1997",
+   "y": 1997,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Susannah Jean Weaver, from West Virginia, based in Portland; debut Chimneys & Fishes backed by three members of Golden Delicious.",
+   "copy_text": "",
+   "source": "RET:02246",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The very first Pickathon",
+   "copy_text": "The very first Pickathon",
+   "source": "lineup:littlesuelynnconover:1999",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Her second album, Crow, produced by Gregg Williams and released on Cravedog Records, was called one of the best country albums of 1999; The Long Goodbye followed in 2002 and Baby Knows Better in 2008.",
+   "copy_text": "Crow, one of the year's best country",
+   "source": "RET:00114",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1999",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back the next summer",
+   "copy_text": "Back the next summer",
+   "source": "lineup:littlesuelynnconover:2000",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Set",
+     "when": "Sat 6 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A fourth visit",
+   "copy_text": "A fourth visit",
+   "source": "lineup:littlesuelynnconover:2003",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Set",
+     "when": "Fri 7 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Baby Knows Better comes out",
+   "copy_text": "Baby Knows Better comes out",
+   "copy_date": "2008",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Her sixth album, New Light, came out in spring 2013, and she was inducted into the Oregon Music Hall of Fame on Oct. 12, 2019.",
+   "copy_text": "New Light, crowdfunded for local groups",
+   "source": "RET:00115",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Gold, her 7th album",
+   "copy_text": "Gold, her seventh album of originals",
+   "source": "EV:RM0000141",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2008-11-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "McMenamins Mission Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000740"
+  },
+  {
+   "date": "2008-11-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "McMenamins Mission Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000740"
+  },
+  {
+   "date": "2019-01-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Laurelthirst Public House",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000740"
+  },
+  {
+   "date": "2019-01-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Laurelthirst Public House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000740"
+  }
+ ]
+}

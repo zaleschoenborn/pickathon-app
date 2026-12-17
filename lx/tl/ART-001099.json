@@ -1,0 +1,369 @@
+{
+ "art_id": "ART-001099",
+ "name": "Son Little",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2014
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sonlittle.html"
+ },
+ "counts": {
+  "beats": 14,
+  "repeats": 0,
+  "rooms": 12,
+  "first_reach": 4,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2010-01",
+   "y": 2010,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Colossus on RJ's Electrical Connections",
+   "copy_text": "",
+   "source": "ALB-000446",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Months before The Things I Forgot",
+   "copy_text": "Months before The Things I Forgot",
+   "source": "lineup:sonlittle:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a8020bc0c3c9.jpg",
+   "play": "Yex3VR3vBWF4",
+   "sets": [
+    {
+     "stage": "Tree Line Stage",
+     "when": "Sat 5:20 pm",
+     "photo": "tools/lineup_2027_r1/img/a8020bc0c3c9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/1164208862ec.jpg",
+     "play": "Yex3VR3vBWF4"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Cross My Heart",
+     "photo": "https://i.ytimg.com/vi/zUbobl2BYLM/maxres2.jpg",
+     "play": "YzUbobl2BYLM"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Aaron Livingston, born in Los Angeles and settled in Philadelphia, first drew notice singing with The Roots and RJD2 before recording as Son Little.",
+   "copy_text": "",
+   "source": "RET:01596",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-11",
+   "y": 2014,
+   "m": 11,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The Things I Forgot EP (Nov 10, 2014, Anti-) came first; the self-titled debut LP followed Oct 16, 2015, with.",
+   "copy_text": "",
+   "source": "RET:01597",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0029589",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "His self-titled debut, nu-soul",
+   "copy_text": "His self-titled debut, nu-soul",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0029590",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-10",
+   "y": 2015,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Son Little on Anti-",
+   "copy_text": "",
+   "source": "ALB-001015",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Grammy for Best American Roots Performance (2016, credit belongs to Staples's record)",
+   "copy_text": "",
+   "source": "EV:RM0029596",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "New Magic followed in 2017 and aloha (Anti-) in January 2020; Flood gave aloha 7/10.",
+   "copy_text": "New Magic comes out on Anti-",
+   "source": "RET:01599",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "aloha made year-end lists at Double J",
+   "copy_text": "",
+   "source": "YE:2014:ART-001099:ALB-002411:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-09",
+   "y": 2022,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Like Neptune on Anti-",
+   "copy_text": "",
+   "source": "ALB-004033",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "In Orbit, then a long tour",
+   "copy_text": "In Orbit, then a long tour",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Cityfolk on Anti-",
+   "copy_text": "",
+   "source": "ALB-006768",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-12-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Soda Bar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2013-12-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Soda Bar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2015-06-10",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Merriweather Post Pavilion",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2015-09-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Ritz",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2015-09-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Ritz",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2016-04-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2016-06-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bowery Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2017-10-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2018-04-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Charleston Pour House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2019-09-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Washington's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2021-07-25",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Levitt Pavilion Denver",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  },
+  {
+   "date": "2022-02-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001099"
+  }
+ ]
+}

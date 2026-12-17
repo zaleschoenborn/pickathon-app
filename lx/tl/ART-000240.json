@@ -1,0 +1,269 @@
+{
+ "art_id": "ART-000240",
+ "name": "Clinton Fearon",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/clintonfearon.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 16,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "1987",
+   "y": 1987,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Settles in Seattle and starts over as a bandleader",
+   "copy_text": "Settles in Seattle and starts over as a bandleader",
+   "copy_date": "1987",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1987",
+   "y": 1987,
+   "m": null,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Born in Jamaica, he joined The Gladiators at 19 as bassist, singer and songwriter and spent 18 years in the band, writing classics like \"Chatty Chatty Mouth\"; he settled in Seattle after their 1987 American tour.",
+   "copy_text": "",
+   "source": "RET:02434",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1993",
+   "y": 1993,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "In Seattle he formed the Boogie Brown Band with local musicians in 1993-94; he now splits his time between Seattle and France.",
+   "copy_text": "",
+   "source": "RET:02435",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Clinton Fearon released Jah Is Love, his 15th album, recorded in France and produced with his wife Catherine, on June 6, 2025; Daily Reggae named it its 2025 album of the year.",
+   "copy_text": "Jah Is Love, Daily Reggae's album of the year",
+   "source": "RET:D14l-0017",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Gladiators songs, on the farm",
+   "copy_text": "The Gladiators songs, on the farm",
+   "source": "lineup:clintonfearon:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/1147fad7f563.jpg",
+   "play": "V1245302044/7d20d42922",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 1 pm",
+     "photo": "tools/lineup_2027_r1/img/1147fad7f563.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/e34cff06bea7.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sat 9 pm",
+     "photo": "tools/lineup_2027_r1/img/7a672d1f3755.jpg",
+     "play": "V1245302044/7d20d42922"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2003-11-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Showbox",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2003-11-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Showbox",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2005-08-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2006-01-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Chop Suey",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2006-01-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Chop Suey",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2012-10-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Chato'do",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2013-09-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Nectar Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2014-10-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "La Cigale",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2016-05-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Café de la Danse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2019-10-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Rocher De Palmer",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2020-03-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "JazzBones",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2022-11-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "ESPACE JULIEN",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2023-08-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Wild Buffalo House Of Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2024-10-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le kilowatt",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2025-11-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "New Morning",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  },
+  {
+   "date": "2026-05-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Atabal Biarritz",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000240"
+  }
+ ]
+}

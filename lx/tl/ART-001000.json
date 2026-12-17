@@ -1,0 +1,171 @@
+{
+ "art_id": "ART-001000",
+ "name": "Rich Ruth",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/richruth.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Steps off the road to compose ambient music",
+   "copy_text": "Steps off the road to compose ambient music",
+   "copy_date": "2018",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I Survived, It's Over made year-end lists at Uncut",
+   "copy_text": "I Survived, It's Over, on Uncut's list",
+   "source": "YE:2023:ART-001000:ALB-003967:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Excellent psych jazz prog on Cherry Hill",
+   "copy_text": "Excellent psych jazz prog on Cherry Hill",
+   "source": "lineup:richruth:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6aba3885263b.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/6aba3885263b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/2d4e50bcb7bb.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/60ed48fdf126.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-04",
+   "y": 2024,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Rich Ruth said that after spending a large portion of the previous 12 years touring and recording, none of the process has gotten easier.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0337",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-06",
+   "y": 2024,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Water Still Flows on Third Man Records.",
+   "copy_text": "Water Still Flows, on Third Man",
+   "source": "RET:C88a-0010",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2024",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-12-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Gold-Diggers, Los Angeles",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001000"
+  },
+  {
+   "date": "2022-12-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Gold-Diggers, Los Angeles",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001000"
+  },
+  {
+   "date": "2023-11-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cat's Cradle",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001000"
+  },
+  {
+   "date": "2023-11-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cat's Cradle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001000"
+  },
+  {
+   "date": "2026-01-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Prince Albert",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001000"
+  }
+ ]
+}

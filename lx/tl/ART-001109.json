@@ -1,0 +1,129 @@
+{
+ "art_id": "ART-001109",
+ "name": "Sprig of That",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sprigofthat.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The tabla, fiddle and guitar trio forms",
+   "copy_text": "The tabla, fiddle and guitar trio forms",
+   "copy_date": "2018",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Tabla and fiddle on the farm",
+   "copy_text": "Tabla and fiddle on the farm",
+   "source": "lineup:sprigofthat:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b14e35f88462.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Sat 11 am",
+     "photo": "tools/lineup_2027_r1/img/b14e35f88462.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Sat 1:30 pm",
+     "photo": "tools/lineup_2027_r1/img/132411f74ae1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 2 pm",
+     "photo": "tools/lineup_2027_r1/img/0cdab64cbd0d.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Their 2023 release 'bloom' was produced by Wes Corbett; an earlier record, Eight Threads (2021), set songs by Minnesota composers.",
+   "copy_text": "bloom, produced by Wes Corbett",
+   "source": "RET:01968",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Blue Ox Music Festival",
+   "copy_text": "The Blue Ox Music Festival",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-01-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Cedar Cultural Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001109"
+  },
+  {
+   "date": "2020-01-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Cedar Cultural Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001109"
+  }
+ ]
+}

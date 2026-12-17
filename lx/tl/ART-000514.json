@@ -1,0 +1,491 @@
+{
+ "art_id": "ART-000514",
+ "name": "Heartless Bastards",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2010,
+  2012,
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/heartlessbastards.html"
+ },
+ "counts": {
+  "beats": 16,
+  "repeats": 1,
+  "rooms": 17,
+  "first_reach": 4,
+  "with_copy_text": 7
+ },
+ "beats": [
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Formed in Cincinnati in 2003 as a recording project of Erika Wennerstrom; moved to Austin in 2007.",
+   "copy_text": "",
+   "source": "RET:01166",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005-02",
+   "y": 2005,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Stairs and Elevators on Fat Possum",
+   "copy_text": "",
+   "source": "ALB-000263",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006-08",
+   "y": 2006,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released All This Time on Fat Possum",
+   "copy_text": "",
+   "source": "ALB-000262",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The move from Cincinnati to Austin",
+   "copy_text": "The move from Cincinnati to Austin",
+   "copy_date": "2007",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0010688",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Taped Austin City Limits for PBS",
+   "copy_text": "",
+   "source": "EV:RM0010702",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Mountain made year-end lists at NPR Listeners Pick The Best Music of",
+   "copy_text": "",
+   "source": "YE:2010:ART-000514:ALB-000003:2009",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:heartlessbastards:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/9e6f76f07082.jpg",
+   "play": "YIBl-sKUEkWs",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 9:45 pm",
+     "photo": "tools/lineup_2027_r1/img/9e6f76f07082.jpg",
+     "play": "YIBl-sKUEkWs"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1 am, late",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Arrow year",
+   "copy_text": "The Arrow year",
+   "source": "lineup:heartlessbastards:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/dd4dd53a1422.jpg",
+   "play": "V63302735/598562f61c",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Fri 8:45 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 am, late",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/dd4dd53a1422.jpg",
+     "play": "V63302735/598562f61c"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Restless Ones, their fifth album and second on Partisan, came out June 16, 2015; Arrow (Feb 14, 2012) was their breakthrough.",
+   "copy_text": "Arrow, the loud breakthrough, comes out",
+   "source": "RET:01078",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2012",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-02",
+   "y": 2012,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Arrow, their fourth album, came out Feb 14, 2012.",
+   "copy_text": "",
+   "source": "RET:01167",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-04",
+   "y": 2012,
+   "m": 4,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Conan",
+   "copy_text": "",
+   "source": "EV:RM0010723",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Restless Ones, all over the farm",
+   "copy_text": "Restless Ones, all over the farm",
+   "source": "lineup:heartlessbastards:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/783bc535e6ab.jpg",
+   "play": "V154356324/9caa2761d2",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 9:20 pm",
+     "photo": "tools/lineup_2027_r1/img/783bc535e6ab.jpg",
+     "play": "V154356324/9caa2761d2"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 8 pm",
+     "photo": "tools/lineup_2027_r1/img/4752a4bb2cbb.jpg",
+     "play": "Yh5w9Nmynlbc"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Pocket Full Of Thirst",
+     "photo": "https://i.ytimg.com/vi/RpglPVHeMv8/maxres3.jpg",
+     "play": "YRpglPVHeMv8"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Gates of Dawn",
+     "photo": "https://i.ytimg.com/vi/ZPSGJ6ZnODs/maxres2.jpg",
+     "play": "YdEen-UnpgVw"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015-06",
+   "y": 2015,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Restless Ones on Partisan",
+   "copy_text": "Restless Ones comes out on Partisan",
+   "source": "ALB-000812",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "A Beautiful Life came out in 2021 on Sweet Unknown Records.",
+   "copy_text": "A Beautiful Life, Wennerstrom's solo record",
+   "source": "RET:01080",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "A Beautiful Life made year-end lists at RIFF",
+   "copy_text": "",
+   "source": "YE:2010:ART-000514:ALB-003232:2021",
+   "from": "career_points",
+   "dup_of": "RET:01080",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2003-08-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Comet",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2003-10-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Southgate House Revival",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2005-06-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Aggie Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2005-06-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2005-06-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2006-11-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "World Cafe Live",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2007-06-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2009-08-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Red Butte Garden",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2011-07-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Juanita's Cantina Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2013-09-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2014-07-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Shitty Barn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2015-12-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2021-11-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Wilma",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2023-08-04",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Levitt Pavilion Denver",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2024-06-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Acorn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2025-05-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Empire Control Room & Garage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  },
+  {
+   "date": "2026-12-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000514"
+  }
+ ]
+}

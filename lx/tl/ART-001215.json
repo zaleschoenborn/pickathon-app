@@ -1,0 +1,98 @@
+{
+ "art_id": "ART-001215",
+ "name": "The Rumble",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 3,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 2
+ },
+ "beats": [
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Earned their first Grammy nomination for Best Regional Roots Music Album for Live at the Maple Leaf.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1006",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Ain't No Dying, on GroundUP Music",
+   "copy_text": "Ain't No Dying, on GroundUP Music",
+   "copy_date": "Aug 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-11",
+   "y": 2026,
+   "m": 11,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A third Grammy nomination",
+   "copy_text": "A third Grammy nomination",
+   "copy_date": "Nov 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-03-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001215"
+  },
+  {
+   "date": "2022-03-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001215"
+  },
+  {
+   "date": "2023-06-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Ludlow Garage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001215"
+  }
+ ]
+}

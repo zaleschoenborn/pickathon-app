@@ -1,0 +1,296 @@
+{
+ "art_id": "ART-000571",
+ "name": "Jalen Ngonda",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/jalenngonda.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 3,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "From Wheaton, Maryland, he moved to Liverpool in 2014 to study at LIPA after the school found his SoundCloud; in 2017 he was a student there, five years before signing to Daptone.",
+   "copy_text": "",
+   "source": "RET:02314",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Six years before his debut",
+   "copy_text": "Six years before his debut",
+   "source": "lineup:jalenngonda:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/59f77e35571a.jpg",
+   "play": "YD5AAM3OzzcE",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/59f77e35571a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Mon 1:05 am, late",
+     "photo": "tools/lineup_2027_r1/img/a6d2e0672116.jpg",
+     "play": "YD5AAM3OzzcE"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "We Fell Out of Love",
+     "photo": "https://i.ytimg.com/vi/3r1Y4BGWdYM/maxresdefault.jpg",
+     "play": "Y3r1Y4BGWdYM"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "I Need You",
+     "photo": "https://i.ytimg.com/vi/Xj6kIjFaPD4/maxres2.jpg",
+     "play": "YXj6kIjFaPD4"
+    },
+    {
+     "stage": "Curation Series",
+     "when": "with Jalen Ngonda",
+     "photo": "tools/lineup_2027_r1/img/6c256730afbe.jpg",
+     "play": "Y6JO7BdQHe78"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "The Maryland-born singer, in Liverpool since 2014 to study at LIPA, played the Newport Folk Festival and the Montreal Jazz Festival in 2017, still without a label.",
+   "copy_text": "",
+   "source": "RET:02129",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut Come Around and Love Me came out on Daptone in 2023; second album Doctrine of Love followed.",
+   "copy_text": "Come Around and Love Me, on Daptone",
+   "source": "RET:00814",
+   "from": "career_points",
+   "dup_of": "EV:RM0048448",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, Come Around and Love Me, released September 8, 2023 on Daptone Records.",
+   "copy_text": "",
+   "source": "RET:D11d-0041",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Come Around And Love Me made year-end lists at Passion of the Weiss",
+   "copy_text": "",
+   "source": "YE:2017:ART-000571:ALB-004628:2023",
+   "from": "career_points",
+   "dup_of": "EV:RM0048448",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born near Washington, D.C., and later based in London/Liverpool; soul singer who joined Daptone Records.",
+   "copy_text": "",
+   "source": "RET:00813",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-09",
+   "y": 2023,
+   "m": 9,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Come Around and Love Me, Sep 2023: UK #68, Elton John named title track a 2023 favorite",
+   "copy_text": "",
+   "source": "EV:RM0048448",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Glastonbury West Holts Aug 2024 then The Park Jun 2025",
+   "copy_text": "",
+   "source": "EV:RM0048467",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-01",
+   "y": 2025,
+   "m": 1,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Show with Stephen Colbert",
+   "copy_text": "",
+   "source": "EV:RM0048456",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Doctrine of Love made year-end lists at MOJO and Uncut",
+   "copy_text": "",
+   "source": "YE:2017:ART-000571:ALB-006919:2026",
+   "from": "career_points",
+   "dup_of": "RET:02315",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Doctrine of Love, his second Daptone album, came in June 2026: higher energy and faster tempos, built for the stage.",
+   "copy_text": "Doctrine of Love, his second album",
+   "source": "RET:02315",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-07-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Servant Jazz Quarters (SJQ)",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000571"
+  },
+  {
+   "date": "2016-07-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Servant Jazz Quarters (SJQ)",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000571"
+  },
+  {
+   "date": "2019-05-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Boiler Shop",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000571"
+  },
+  {
+   "date": "2019-05-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Boiler Shop",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000571"
+  },
+  {
+   "date": "2024-06-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Théâtre Antique de Vienne",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000571"
+  },
+  {
+   "date": "2025-10-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "O2 Apollo Manchester",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000571"
+  }
+ ]
+}

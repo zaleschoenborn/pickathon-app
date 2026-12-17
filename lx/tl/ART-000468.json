@@ -1,0 +1,217 @@
+{
+ "art_id": "ART-000468",
+ "name": "Gabe Lee",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/gabelee.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Farmland was his debut and Honky Tonk Hell came March 13, 2020; the title track was co-written with Marcus King.",
+   "copy_text": "Farmland, his debut album, comes out",
+   "source": "RET:01063",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Nashville native and son of Taiwanese immigrants, one of few Asian-American songwriters in Nashville's Americana scene.",
+   "copy_text": "",
+   "source": "RET:01062",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Honky Tonk Hell made year-end lists at Rolling Stone",
+   "copy_text": "Honky Tonk Hell, co-written with Marcus King",
+   "source": "YE:2022:ART-000468:ALB-002552:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Three sets, a Pumphouse session",
+   "copy_text": "Three sets, a Pumphouse session",
+   "source": "lineup:gabelee:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/bcf8d2417179.jpg",
+   "play": "V801387290/5c94434f20",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/bcf8d2417179.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 4 pm",
+     "photo": "tools/lineup_2027_r1/img/a6fe2a13cc9e.jpg",
+     "play": "V801387290/5c94434f20"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/037888a96f3f.jpg",
+     "play": "V764345857/405692d97e"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Hometown Kid, recorded at Nashville's Farmland Studio, followed in 2022 (Holler 9/10); Drink the River came in 2023.",
+   "copy_text": "The Hometown Kid gets a 9 from Holler",
+   "source": "RET:01065",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Hometown Kid made year-end lists at Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2022:ART-000468:ALB-004095:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Drink The River made year-end lists at Rolling Stone",
+   "copy_text": "Drink the River, Rolling Stone's No. 11",
+   "source": "YE:2022:ART-000468:ALB-004527:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-10",
+   "y": 2024,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Recorded an AEA Sessions live set in Nashville for The Bluegrass Situation during AmericanaFest 2024.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2050",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-02-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Basement",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000468"
+  },
+  {
+   "date": "2020-03-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Local 506",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000468"
+  },
+  {
+   "date": "2021-10-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Granada Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000468"
+  },
+  {
+   "date": "2023-07-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "George's Majestic Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000468"
+  },
+  {
+   "date": "2025-09-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beat Kitchen",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000468"
+  }
+ ]
+}

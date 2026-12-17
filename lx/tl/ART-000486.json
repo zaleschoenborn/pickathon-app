@@ -1,0 +1,156 @@
+{
+ "art_id": "ART-000486",
+ "name": "Grandparents",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/grandparents.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland psych-pop band formed in 2009 after sharing a house with members of White Fang.",
+   "copy_text": "The band forms in a shared Portland house",
+   "source": "RET:00646",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A Slab session on the farm",
+   "copy_text": "A Slab session on the farm",
+   "source": "lineup:grandparents:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/bd636222b95a.jpg",
+   "play": "Yg3Al_646xss",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 9:20 pm",
+     "photo": "tools/lineup_2027_r1/img/bd636222b95a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 3:30 pm",
+     "photo": "tools/lineup_2027_r1/img/37066a16ae4b.jpg",
+     "play": "Yg3Al_646xss"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Germans",
+     "photo": "tools/lineup_2027_r1/img/a53988cd9ad3.jpg",
+     "play": "YL5TnMXNVYFk"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "You",
+     "photo": "https://i.ytimg.com/vi/JsvefWUX0CA/maxres3.jpg",
+     "play": "YJsvefWUX0CA"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Kids in the Alley",
+     "photo": "https://i.ytimg.com/vi/s3nukfRYy1s/maxres1.jpg",
+     "play": "Yc2_uS7vqoWc"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015-03",
+   "y": 2015,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Kids in the Alley came out on cassette March 10 2015; Sincerely, Bagman followed in 2015 on StrangeLight.",
+   "copy_text": "Kids in the Alley, on cassette",
+   "source": "RET:00647",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-10",
+   "y": 2015,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Months after the farm, the Portland six-piece put out its debut album, Sincerely, Bagman, on Strange Light Records (October 23, 2015).",
+   "copy_text": "",
+   "source": "RET:02076",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-12",
+   "y": 2015,
+   "m": 12,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A Slab Sessions video from the farm",
+   "copy_text": "A Slab Sessions video from the farm",
+   "copy_date": "Dec 2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-04-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rontoms",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000486"
+  },
+  {
+   "date": "2012-04-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rontoms",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000486"
+  }
+ ]
+}

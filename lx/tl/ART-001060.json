@@ -1,0 +1,471 @@
+{
+ "art_id": "ART-001060",
+ "name": "Shabazz Palaces",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2013,
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/shabazzpalaces.html"
+ },
+ "counts": {
+  "beats": 18,
+  "repeats": 1,
+  "rooms": 14,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Seattle project founded in 2009 by Ishmael Butler of Digable Planets, who first appeared as Palaceer Lazaro; Sub Pop signed them in Sept 2010, its first hip-hop signing.",
+   "copy_text": "",
+   "source": "RET:01175",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Seattle duo of Ishmael Butler (Butterfly of Digable Planets) and multi-instrumentalist Tendai Maraire, signed to Sub Pop.",
+   "copy_text": "",
+   "source": "RET:01618",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Shabazz Palaces made year-end lists at Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-000176:2010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Of Light made year-end lists at Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-000177:2010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-09",
+   "y": 2010,
+   "m": 9,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Sub Pop signs them, its first hip-hop act",
+   "copy_text": "Sub Pop signs them, its first hip-hop act",
+   "copy_date": "Sep 2010",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Black Up made year-end lists at Cokemachineglow, Complex and Consequence of Sound",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-000194:2011",
+   "from": "career_points",
+   "dup_of": "RET:01176",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-06",
+   "y": 2011,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Black Up came out June 28, 2011 on Sub Pop.",
+   "copy_text": "Black Up, on Sub Pop",
+   "source": "RET:01176",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:shabazzpalaces:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/9c6ae07f6368.jpg",
+   "play": "V86798519/c59482ba07",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 8 pm",
+     "photo": "tools/lineup_2027_r1/img/9c6ae07f6368.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/a0bbb9b8e867.jpg",
+     "play": "V86798519/c59482ba07"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Lese Majesty made year-end lists at Clash, Double J and FACT Magazine",
+   "copy_text": "Lese Majesty comes out",
+   "source": "YE:2013:ART-001060:ALB-000558:2014",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-07",
+   "y": 2014,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Lese Majesty (Jul 29, 2014, Sub Pop) is the second album, after 2011's Black Up from 36 reviews.",
+   "copy_text": "",
+   "source": "RET:01619",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back two years later",
+   "copy_text": "Back two years later",
+   "source": "lineup:shabazzpalaces:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ff98dccee53d.jpg",
+   "play": "YXC0YpK9UOR4",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Fri 12:30 am, late",
+     "photo": "tools/lineup_2027_r1/img/ff98dccee53d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Meadow Stage",
+     "when": "Sat 8:40 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/aa2e62ee49e3.jpg",
+     "play": "YXC0YpK9UOR4"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/a2ab85a8c7cc.jpg",
+     "play": "YXC0YpK9UOR4"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0023648",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Quazarz: Born on a Gangster Star made year-end lists at Bandcamp Daily and MOJO",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-001483:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Quazarz vs. The Jealous Machines made year-end lists at MOJO",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-001494:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-08",
+   "y": 2018,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Butler and Maraire represented the Black Constellation collective at KEXP's Sub Pop 30 celebration on Aug 2, 2018.",
+   "copy_text": "",
+   "source": "RET:01621",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Don of Diamond Dreams made year-end lists at Gorilla vs. Bear, Sound Opinions and Variety",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-002538:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Robed in Rareness made year-end lists at BrooklynVegan and Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2013:ART-001060:ALB-004601:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released It’s A Style Sport on Sub Pop",
+   "copy_text": "It's A Style Sport, their eighth",
+   "source": "ALB-007375",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-01-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neumos",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2010-01-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neumos",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2010-07-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "HopMonk Tavern - Sebastopol",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2010-09-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Moore Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2012-11-06",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "La Coopérative de Mai",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2013-04-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fine Line Music Cafe",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2014-09-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Vega",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2015-12-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neptune Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2016-09-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2017-09-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Union Transfer",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2022-04-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Melkweg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2023-02-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Babel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2025-03-22",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Broad",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  },
+  {
+   "date": "2026-10-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Truman",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001060"
+  }
+ ]
+}

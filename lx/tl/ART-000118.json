@@ -1,0 +1,297 @@
+{
+ "art_id": "ART-000118",
+ "name": "Bonny Light Horseman",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/bonnylighthorseman.html"
+ },
+ "counts": {
+  "beats": 11,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 4,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Months before their first album",
+   "copy_text": "Months before their first album",
+   "source": "lineup:bonnylighthorseman:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/1795c7f7f9f0.jpg",
+   "play": "V374752465/d68030a4f8",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Thu 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/1795c7f7f9f0.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/0da3baa516ea.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Jane Jane",
+     "photo": "https://i.ytimg.com/vi/earnR8SBDzw/maxres1.jpg",
+     "play": "V374752465/d68030a4f8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "They formed in 2018 for an invitation to play Eaux Claires with no songs written; that summer's Newport Folk set was only their fourth or fifth gig together.",
+   "copy_text": "Newport Folk, about their fifth show together",
+   "source": "RET:02368",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Before the trio, Anaïs Mitchell wrote Hadestown, which won eight Tony Awards including Best Musical in June 2019; Eric D. Johnson led Fruit Bats and Josh Kaufman played and produced for The National and Bob Weir.",
+   "copy_text": "Hadestown wins eight Tonys that June",
+   "source": "RET:D14a-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, Bonny Light Horseman, released January 24, 2020 on 37d03d Records.",
+   "copy_text": "",
+   "source": "RET:D11d-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Bonny Light Horseman made year-end lists at BrooklynVegan, Gaffa (Sweden) and MOJO",
+   "copy_text": "",
+   "source": "YE:2019:ART-000118:ALB-002497:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-02",
+   "y": 2020,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Their self-titled debut entered Billboard's Emerging Artists chart at No. 46.",
+   "copy_text": "",
+   "source": "RET:02370",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Two Grammy nominations at the 2021 ceremony — Best Folk Album for the debut and Best American Roots Performance for \"Deep In Love\"",
+   "copy_text": "Grammy nominee, Best Folk Album",
+   "source": "EV:RM0057686",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Grammy Award for Best Folk Album (for Bonny Light Horseman) and Best Contemporary Folk Album, Grammy",
+   "copy_text": "",
+   "source": "AWD:AWDM02239",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0057627",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Rolling Golden Holy made year-end lists at Rough Trade UK and Under the Radar",
+   "copy_text": "",
+   "source": "YE:2019:ART-000118:ALB-003910:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Keep Me On Your Mind/See You Free made year-end lists at Rough Trade UK, Uncut and musicOMH",
+   "copy_text": "",
+   "source": "YE:2019:ART-000118:ALB-005087:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-01-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rockwood Music Hall Stage 2",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2019-01-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rockwood Music Hall Stage 2",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2021-09-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cincinnati Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2021-09-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cincinnati Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2022-02-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tarrytown Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2022-04-03",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "The Pavilion at Toyota Music Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2022-10-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neptune Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2024-11-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Vicar Street",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000118"
+  },
+  {
+   "date": "2025-09-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Orange Peel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000118"
+  }
+ ]
+}

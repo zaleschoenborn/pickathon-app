@@ -1,0 +1,154 @@
+{
+ "art_id": "ART-000284",
+ "name": "Daniel Villarreal",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/danielvillarreal.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Panamá 77 made year-end lists at Treble",
+   "copy_text": "Panamá 77, on International Anthem",
+   "source": "YE:2024:ART-000284:ALB-003792:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Lados B, on Pitchfork's best jazz list",
+   "copy_text": "Lados B, on Pitchfork's best jazz list",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Paddock at midnight, the Edge, Galaxy Barn",
+   "copy_text": "Paddock at midnight, the Edge, Galaxy Barn",
+   "source": "lineup:danielvillarreal:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/bmQLbVHOPL8/maxres2.jpg",
+   "play": "YbmQLbVHOPL8",
+   "sets": [
+    {
+     "stage": "Edge",
+     "when": "Fri 7 pm",
+     "photo": "https://i.ytimg.com/vi/bmQLbVHOPL8/maxres2.jpg",
+     "play": "YbmQLbVHOPL8"
+    },
+    {
+     "stage": "Paddock",
+     "when": "Fri midnight",
+     "photo": "tools/lineup_2027_r1/img/d11114b9effb.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 9 pm",
+     "photo": "tools/lineup_2027_r1/img/f0688b81b0ac.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-10",
+   "y": 2024,
+   "m": 10,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "BRIC JazzFest in Brooklyn, with Makaya McCraven",
+   "copy_text": "BRIC JazzFest in Brooklyn, with Makaya McCraven",
+   "copy_date": "Oct 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-07",
+   "y": 2026,
+   "m": 7,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A free night at the Pritzker Pavilion",
+   "copy_text": "A free night at the Pritzker Pavilion",
+   "copy_date": "Jul 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-07-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Thalia Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000284"
+  },
+  {
+   "date": "2022-07-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Thalia Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000284"
+  },
+  {
+   "date": "2025-12-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Promontory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000284"
+  }
+ ]
+}

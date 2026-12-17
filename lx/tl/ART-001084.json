@@ -1,0 +1,334 @@
+{
+ "art_id": "ART-001084",
+ "name": "Sir Richard Bishop",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sirrichardbishop.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 12,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "1979",
+   "y": 1979,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Guitarist who founded the experimental band Sun City Girls with his brother Alan and drummer Charles Gocher in Phoenix, Arizona.",
+   "copy_text": "",
+   "source": "RET:00926",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1998",
+   "y": 1998,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "First solo album Salvador Kali came out on John Fahey's Revenant label; for Drag City he made Polytheistic Fragments (2007), The Freak of Araby (2009) and Tangier Sessions (2015).",
+   "copy_text": "Salvador Kali, on John Fahey's Revenant",
+   "source": "RET:00927",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1998",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Sun City Girls ended in 2007 and the brothers said they would not use the name again; Bishop took up solo touring in 2005. Later Drag City albums: Oneiric Formulary (2020), Hillbilly Ragas (2025).",
+   "copy_text": "",
+   "source": "RET:00928",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Sun City Girls come to an end",
+   "copy_text": "Sun City Girls come to an end",
+   "copy_date": "2007",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Polytheistic Fragments made year-end lists at No Ripcord",
+   "copy_text": "",
+   "source": "YE:2016:ART-001084:ALB-001355:2007",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-05",
+   "y": 2009,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Freak of Araby on Drag City",
+   "copy_text": "",
+   "source": "ALB-001431",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Intermezzo made year-end lists at The Quietus",
+   "copy_text": "",
+   "source": "YE:2016:ART-001084:ALB-000320:2012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Tangier Sessions made year-end lists at The Vinyl Factory",
+   "copy_text": "Tangier Sessions, on Drag City",
+   "source": "YE:2016:ART-001084:ALB-000778:2015",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Solo guitar on the farm",
+   "copy_text": "Solo guitar on the farm",
+   "source": "lineup:sirrichardbishop:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7485c59f23e9.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/7485c59f23e9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/aeaeb663068b.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2020-04",
+   "y": 2020,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The former Sun City Girls guitarist returned in April 2020 with Oneiric Formulary on Drag City, his first solo record in five years.",
+   "copy_text": "Oneiric Formulary, on Drag City",
+   "source": "RET:02107",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hillbilly Ragas on Drag City",
+   "copy_text": "",
+   "source": "ALB-006439",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-07",
+   "y": 2026,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hillbilly Erotica on Drag City",
+   "copy_text": "",
+   "source": "ALB-007256",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2005-03-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Forum Melbourne",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2005-03-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Powerhouse Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2005-03-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Powerhouse Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2007-03-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fabrik Hamburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2007-03-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fabrik Hamburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2008-06-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Brattle Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2009-06-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2013-01-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2014-08-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Los Globos",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2015-05-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Control Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2025-10-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Folken",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  },
+  {
+   "date": "2026-06-24",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Shrine Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001084"
+  }
+ ]
+}

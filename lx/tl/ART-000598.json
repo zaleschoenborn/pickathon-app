@@ -1,0 +1,325 @@
+{
+ "art_id": "ART-000598",
+ "name": "Jessica Lea Mayfield",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2008
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/jessicaleamayfield.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 18,
+  "first_reach": 5,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A teenager with her debut",
+   "copy_text": "A teenager with her debut",
+   "source": "lineup:jessicaleamayfield:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Fir Meadows",
+     "when": "Sat 6:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Heartsong Cabaret",
+     "when": "Sat 12:15 am, late",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun noon",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadows",
+     "when": "Sun 6:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008-09",
+   "y": 2008,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released With Blasphemy So Heartfelt",
+   "copy_text": "With Blasphemy So Heartfelt",
+   "source": "ALB-001127",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2008",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Tell Me made year-end lists at American Songwriter",
+   "copy_text": "Tell Me, on Nonesuch",
+   "source": "YE:2008:ART-000598:ALB-000187:2011",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0005519",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Make My Head Sing made year-end lists at American Songwriter",
+   "copy_text": "Make My Head Sing comes out on ATO",
+   "source": "YE:2008:ART-000598:ALB-000545:2014",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-03",
+   "y": 2015,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Seth Avett & Jessica Lea Mayfield Sing Elliott Smith on Ramseur",
+   "copy_text": "",
+   "source": "ALB-000733",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Sorry Is Gone made year-end lists at Rolling Stone",
+   "copy_text": "Sorry Is Gone, praised by Paste",
+   "source": "YE:2008:ART-000598:ALB-001636:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2008-04-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "McMenamins Crystal Ballroom",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2008-07-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Launchpad",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2008-09-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2009-07-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "First Avenue",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2009-07-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Loft",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2010-06-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2011-07-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Fox Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2011-10-27",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Rupp Arena at Central Bank Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2012-08-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "recordBar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2014-06-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Anderson Japanese Gardens",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2016-06-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "HI-FI, Murphy Arts Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2017-05-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Theatre, Mr. Smalls",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2019-12-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2020-03-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Hard Rock Hotel & Casino",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2021-11-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Ruins",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2022-07-14",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Levitt Pavilion Denver",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2022-08-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Goldfield Trading Post",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  },
+  {
+   "date": "2023-04-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Resident",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000598"
+  }
+ ]
+}

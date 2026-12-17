@@ -1,0 +1,698 @@
+{
+ "art_id": "ART-000704",
+ "name": "Langhorne Slim",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2007,
+  2008,
+  2010,
+  2012,
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/langhorneslim.html"
+ },
+ "counts": {
+  "beats": 23,
+  "repeats": 0,
+  "rooms": 22,
+  "first_reach": 4,
+  "with_copy_text": 8
+ },
+ "beats": [
+  {
+   "date": "2005-04",
+   "y": 2005,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released When the Sun's Gone Down on Narnack",
+   "copy_text": "",
+   "source": "ALB-000829",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:langhorneslim:2007",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 8 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mt. View Stage",
+     "when": "Sat 5:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 am, late",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back the next summer",
+   "copy_text": "Back the next summer",
+   "source": "lineup:langhorneslim:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View",
+     "when": "Fri 7 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 4:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 12:45 am, late",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Letterman 2008, Conan 2013 and 2015",
+   "copy_text": "",
+   "source": "EV:RM0004378",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "His self-titled album comes out on Kemado",
+   "copy_text": "His self-titled album comes out on Kemado",
+   "copy_date": "2008",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Langhorne Slim made year-end lists at Paste",
+   "copy_text": "",
+   "source": "YE:2007:ART-000704:ALB-000082:2008",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0004362",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0004366",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-09",
+   "y": 2009,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Be Set Free (Sept 29, 2009, Kemado) was recorded in Portland, produced by Decemberists' Chris Funk and mixed by Tucker Martine.",
+   "copy_text": "",
+   "source": "RET:01169",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A third visit",
+   "copy_text": "A third visit",
+   "source": "lineup:langhorneslim:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/fde596b85053.jpg",
+   "play": "YuNcw7dlVwuM",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1 am, late",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 4:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 6:45 pm",
+     "photo": "tools/lineup_2027_r1/img/fde596b85053.jpg",
+     "play": "YuNcw7dlVwuM"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "I Ain&#x27;t Proud",
+     "photo": "https://i.ytimg.com/vi/zQAhOSe7gm0/maxres1.jpg",
+     "play": "YzQAhOSe7gm0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A fourth visit",
+   "copy_text": "A fourth visit",
+   "source": "lineup:langhorneslim:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/soPk6YoV9oE/maxres3.jpg",
+   "play": "YsoPk6YoV9oE",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Sat 5:15 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 8:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Bad Luck",
+     "photo": "https://i.ytimg.com/vi/soPk6YoV9oE/maxres3.jpg",
+     "play": "YsoPk6YoV9oE"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Again, Tonight",
+     "photo": "https://i.ytimg.com/vi/bsNZew_PAHU/maxres1.jpg",
+     "play": "YbsNZew_PAHU"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012-06",
+   "y": 2012,
+   "m": 6,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "The Way We Move (Jun 2012) Billboard 200 #194, Top New Artists #5",
+   "copy_text": "",
+   "source": "EV:RM0010825",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-06",
+   "y": 2012,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Way We Move",
+   "copy_text": "",
+   "source": "ALB-001207",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-03",
+   "y": 2013,
+   "m": 3,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Conan",
+   "copy_text": "",
+   "source": "EV:RM0004383",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-03",
+   "y": 2013,
+   "m": 3,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Conan appearances Mar 25 2013 and Aug 19 2015 (Rolling Stone called the 2015 one 'jubilant')",
+   "copy_text": "",
+   "source": "EV:RM0017895",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His fifth visit",
+   "copy_text": "His fifth visit",
+   "source": "lineup:langhorneslim:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8619eaa6d22d.jpg",
+   "play": "https://www.youtube.com/watch?v=Qe1Airkjd58",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 6:20 pm",
+     "photo": "tools/lineup_2027_r1/img/8619eaa6d22d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain Stage",
+     "when": "Sun 6:20 pm",
+     "photo": "tools/lineup_2027_r1/img/11b224a89ccd.jpg",
+     "play": "https://www.youtube.com/watch?v=Qe1Airkjd58"
+    },
+    {
+     "stage": "Logging Road Sessions",
+     "when": "Changes",
+     "photo": "https://i.ytimg.com/vi/JNcnnT0zbqo/hqdefault.jpg",
+     "play": "Y9EttNpByRg0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Sean Scolnick from Langhorne, Pennsylvania, outside Philadelphia, who fronts Langhorne Slim & The Law.",
+   "copy_text": "",
+   "source": "RET:01605",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-08",
+   "y": 2015,
+   "m": 8,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The Spirit Moves (Aug 7, 2015, Dualtone) is his fifth LP and second with the Law, following 2012's The Way We Move.",
+   "copy_text": "",
+   "source": "RET:01606",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-08",
+   "y": 2017,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Dualtone reissued The Spirit Moves in the UK in August 2017 for a tour.",
+   "copy_text": "",
+   "source": "RET:01609",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-11",
+   "y": 2017,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Lost at Last Vol. 1 earned a 9.1 from Paste.",
+   "copy_text": "",
+   "source": "RET:01171",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-01",
+   "y": 2021,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Strawberry Mansion on Dualtone",
+   "copy_text": "",
+   "source": "ALB-002963",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Playing The Daily Show with Jordan Klepper",
+   "copy_text": "Playing The Daily Show with Jordan Klepper",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-01",
+   "y": 2026,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Dreamin' Kind on Dualtone",
+   "copy_text": "The Dreamin' Kind, on Dualtone",
+   "source": "ALB-006563",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2002-01-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tin Angel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2002-01-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tin Angel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2004-01-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2004-01-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2005-09-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Maxwell's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2006-08-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2007-01-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Triple Rock Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2008-05-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2008-11-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2009-11-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2013-04-26",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "First Avenue",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2014-06-20",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Azura Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2014-06-20",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Azura Amphitheater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2015-10-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Orange Peel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2018-07-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "JJ's LIVE",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2019-05-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Washington's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2020-02-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Hard Rock Hotel & Casino",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2021-08-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Thalia Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2022-11-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2024-07-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tellus 360",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2025-07-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Pine Creek Lodge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  },
+  {
+   "date": "2026-04-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Elm",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000704"
+  }
+ ]
+}

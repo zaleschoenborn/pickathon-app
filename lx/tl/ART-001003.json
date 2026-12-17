@@ -1,0 +1,174 @@
+{
+ "art_id": "ART-001003",
+ "name": "Riddy Arman",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/riddyarman.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2021-09",
+   "y": 2021,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Riddy Arman on La Honda Records",
+   "copy_text": "",
+   "source": "ALB-003412",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-09",
+   "y": 2021,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Her self-titled debut album came out on September 10, 2021 on La Honda Records (the Colter Wall and Vincent Neil Emerson label) with Thirty Tigers, produced by Bronson Tew and recorded in Portland.",
+   "copy_text": "Her debut, on La Honda",
+   "source": "RET:01946",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-07",
+   "y": 2022,
+   "m": 7,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "GRAMMY.com feature Jul 19 2022 called it a 'powerful debut album'",
+   "copy_text": "",
+   "source": "EV:RM0069674",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Ranch songs on the farm",
+   "copy_text": "Ranch songs on the farm",
+   "source": "lineup:riddyarman:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/bcb0e8a3920b.jpg",
+   "play": "V862559447/9ae3348d55",
+   "sets": [
+    {
+     "stage": "On The Farm",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/bcb0e8a3920b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 2 pm",
+     "photo": "tools/lineup_2027_r1/img/6729c05e025d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11 am",
+     "photo": "tools/lineup_2027_r1/img/8f56b2c0c33d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/27257844d2c2.jpg",
+     "play": "V862559447/9ae3348d55"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023-10",
+   "y": 2023,
+   "m": 10,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "On tour with Nick Shoulders that October",
+   "copy_text": "On tour with Nick Shoulders that October",
+   "copy_date": "Oct 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-03",
+   "y": 2024,
+   "m": 3,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening for Neko Case in Bozeman",
+   "copy_text": "Opening for Neko Case in Bozeman",
+   "copy_date": "Mar 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2021-11-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "7th St Entry",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001003"
+  },
+  {
+   "date": "2021-12-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001003"
+  },
+  {
+   "date": "2021-12-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hi-Dive",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001003"
+  }
+ ]
+}

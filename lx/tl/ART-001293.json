@@ -1,0 +1,216 @@
+{
+ "art_id": "ART-001293",
+ "name": "Ultimate Painting",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/ultimatepainting.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "London duo of Jack Cooper (Mazes) and James Hoare (Veronica Falls), formed in 2014 after their bands toured together.",
+   "copy_text": "Formed after their bands tour together",
+   "source": "RET:00789",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-10",
+   "y": 2014,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Ultimate Painting on Trouble in Mind",
+   "copy_text": "",
+   "source": "ALB-000631",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Green Lanes made year-end lists at Gigwise",
+   "copy_text": "",
+   "source": "YE:2016:ART-001293:ALB-000879:2015",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Dusk year",
+   "copy_text": "The Dusk year",
+   "source": "lineup:ultimatepainting:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0b7b0dec96a2.jpg",
+   "play": "YIQLOnW8WIBE",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 8:10 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sat 2:10 pm",
+     "photo": "tools/lineup_2027_r1/img/0b7b0dec96a2.jpg",
+     "play": "YIQLOnW8WIBE"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Song For Brian Jones",
+     "photo": "tools/lineup_2027_r1/img/5a1f7c032539.jpg",
+     "play": "Yjj36m3gukaM"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Third album Dusk came out on Trouble in Mind after two earlier records.",
+   "copy_text": "Dusk, on Trouble in Mind",
+   "source": "RET:00790",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Dusk made year-end lists at Bandcamp Daily and Piccadilly Records",
+   "copy_text": "",
+   "source": "YE:2016:ART-001293:ALB-001231:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-02",
+   "y": 2018,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "In February 2018 Cooper announced the band was over and the Bella Union album Up! was never released; he blamed an irreconcilable breakdown with Hoare.",
+   "copy_text": "Cooper announces the band is over",
+   "source": "RET:00791",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-02",
+   "y": 2018,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Broke up and cancelled the release of their album Up! after Jack Cooper cited an irreconcilable breakdown with bandmate James Hoare following a period of inactivity in 2017.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1897",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-08-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Castle Hotel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001293"
+  },
+  {
+   "date": "2014-08-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Windmill",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001293"
+  },
+  {
+   "date": "2015-01-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Loft.",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001293"
+  },
+  {
+   "date": "2016-11-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Barracuda",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001293"
+  },
+  {
+   "date": "2017-07-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "DC9 Nightclub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001293"
+  }
+ ]
+}

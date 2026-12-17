@@ -1,0 +1,246 @@
+{
+ "art_id": "ART-000659",
+ "name": "Kassi Valazza",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022,
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/kassivalazza.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 4,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "2019-05",
+   "y": 2019,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Dear Dead Days",
+   "copy_text": "Dear Dead Days",
+   "source": "ALB-002697",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Her first farm visit",
+   "copy_text": "Her first farm visit",
+   "source": "lineup:kassivalazza:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5aa1fa25a9c8.jpg",
+   "play": "YccvwgCAZELk",
+   "sets": [
+    {
+     "stage": "Grove",
+     "when": "Thu 2 pm",
+     "photo": "tools/lineup_2027_r1/img/5aa1fa25a9c8.jpg",
+     "play": "YccvwgCAZELk"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1 pm",
+     "photo": "tools/lineup_2027_r1/img/6eac66a3e39e.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Early Morning Rising",
+     "photo": "tools/lineup_2027_r1/img/c1c770177802.jpg",
+     "play": "V764722055/48617aede8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Kassi Valazza Knows Nothing made year-end lists at whynow",
+   "copy_text": "",
+   "source": "YE:2022:ART-000659:ALB-004443:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-02",
+   "y": 2024,
+   "m": 2,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Moves from Portland to New Orleans",
+   "copy_text": "Moves from Portland to New Orleans",
+   "copy_date": "Feb 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The goodbye record, home",
+   "copy_text": "The goodbye record, home",
+   "source": "lineup:kassivalazza:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f756c3e15a35.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/f756c3e15a35.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/4aa31de081ab.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Uncut's best albums of the year",
+   "copy_text": "Uncut's best albums of the year",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "From Newman Street made year-end lists at Uncut",
+   "copy_text": "From Newman Street, on Loose",
+   "source": "YE:2022:ART-000659:ALB-006002:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-01-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alberta Street Pub",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2019-03-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alberta Street Pub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2023-05-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Goldfield Trading Post",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2023-10-30",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "London Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2023-11-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Patronaat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2024-06-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Shank Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2025-06-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Poppodium 013",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000659"
+  },
+  {
+   "date": "2025-06-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "De Oosterpoort",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000659"
+  }
+ ]
+}

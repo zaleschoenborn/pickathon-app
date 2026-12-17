@@ -1,0 +1,330 @@
+{
+ "art_id": "ART-001309",
+ "name": "Vieux Farka Touré",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/vieuxfarkatour.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 16,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1981-03",
+   "y": 1981,
+   "m": 3,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born March 12, 1981 in Niafunké, Mali, son of guitar master Ali Farka Touré; his father discouraged music, and he first studied percussion at Bamako's Institut National des Arts while secretly playing guitar.",
+   "copy_text": "",
+   "source": "RET:01178",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-titled debut included his father's last recorded playing alongside kora master Toumani Diabaté; second album Fondo followed in 2011.",
+   "copy_text": "",
+   "source": "RET:01179",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007-02",
+   "y": 2007,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Vieux Farka Touré on World Village",
+   "copy_text": "",
+   "source": "ALB-000057",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Fondo made year-end lists at Amazon Editors and MOJO",
+   "copy_text": "Fondo, on MOJO's best of the year",
+   "source": "YE:2013:ART-001309:ALB-000101:2009",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-05",
+   "y": 2011,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Secret",
+   "copy_text": "The Secret, with Dave Matthews and Derek Trucks",
+   "source": "ALB-001014",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-09",
+   "y": 2015,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Touristes on Six Degrees",
+   "copy_text": "",
+   "source": "ALB-001059",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-06",
+   "y": 2022,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Les Racines (June 10, 2022, World Circuit) returned to desert-blues roots; The Guardian called it exquisite.",
+   "copy_text": "",
+   "source": "RET:01181",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Edge at one in the morning",
+   "copy_text": "The Edge at one in the morning",
+   "source": "lineup:vieuxfarkatour:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ccac915bea84.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/ccac915bea84.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sat 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/28be97e5374c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sun 7 pm",
+     "photo": "tools/lineup_2027_r1/img/b0081fb5cffb.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-05",
+   "y": 2024,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Reviewed by The Guardian for a headline concert at the Barbican in London.",
+   "copy_text": "Headlining the Barbican in London",
+   "source": "RET:C88a-0006",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2024",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-02-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "World Cafe Live",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2007-02-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Harbourfront Centre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2007-07-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Montalvo Arts Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2007-07-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Detroit Institute of Arts (DIA)",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2010-11-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "L'Observatoire",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2012-05-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Savoy-teatteri",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2013-11-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "De Roma",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2014-07-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Los Globos",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2015-09-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Mass MoCA",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2016-10-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2019-10-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "F.M. Kirby Center For Perf. Arts",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2020-03-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le 106",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2021-11-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Lodge Room",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2022-11-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Barby Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2023-11-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Melkweg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  },
+  {
+   "date": "2027-03-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Rocher De Palmer - Grande Salle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001309"
+  }
+ ]
+}

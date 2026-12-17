@@ -1,0 +1,145 @@
+{
+ "art_id": "ART-001212",
+ "name": "The Relatives",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1970",
+   "y": 1970,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Dallas gospel, funk and psychedelic soul band formed in 1970 by brothers Rev. Gean West and Rev. Tommie West; they fused church harmony with fuzzed-up funk.",
+   "copy_text": "The brothers form the group in Dallas",
+   "source": "RET:01230",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1970",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Faded into obscurity after the 1970s until Austin record hunters Noel and Charisse Waggener tracked them down; a 2009 reunion show at the Continental Club in Austin led to the 2013 comeback album The Electric Word on Yep Roc.",
+   "copy_text": "A reunion show at the Continental Club",
+   "source": "RET:01231",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0025058",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "award_won",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won Critics' Poll Artist Deserving More Attention, Living Blues",
+   "copy_text": "",
+   "source": "AWD:AWDM00897",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-02",
+   "y": 2015,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Rev. Gean West died Feb 2015 at age 78 while the second album was being recorded; Goodbye World came out in 2016 on Luv N' Haight and was his last recording. Tommie West died in March 2024.",
+   "copy_text": "Rev. Gean West dies",
+   "source": "RET:01234",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-01",
+   "y": 2025,
+   "m": 1,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Don't Let Me Fall, from the Numero Group",
+   "copy_text": "Don't Let Me Fall, from the Numero Group",
+   "copy_date": "Jan 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2009-05-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mercy Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001212"
+  },
+  {
+   "date": "2009-05-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mercy Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001212"
+  },
+  {
+   "date": "2012-09-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Moody Performance Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001212"
+  }
+ ]
+}

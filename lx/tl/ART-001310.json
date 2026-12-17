@@ -1,0 +1,242 @@
+{
+ "art_id": "ART-001310",
+ "name": "Vincent Neil Emerson",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/vincentneilemerson.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2019-10",
+   "y": 2019,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Fried Chicken & Evil Women",
+   "copy_text": "",
+   "source": "ALB-002980",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A self-titled record, produced by Rodney Crowell",
+   "copy_text": "A self-titled record, produced by Rodney Crowell",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0074497",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-06",
+   "y": 2021,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Vincent Neil Emerson on Thirty Tigers, La Honda Records",
+   "copy_text": "",
+   "source": "ALB-003240",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-06",
+   "y": 2021,
+   "m": 6,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Shared that he tried writing 'Learning to Drown' four or five times before stopping trying to force it, and noted the struggle of maintaining relationships while away touring.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0899",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Golden Crystal Kingdom made year-end lists at PopMatters",
+   "copy_text": "",
+   "source": "YE:2024:ART-001310:ALB-004732:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "On the Farm, Cherry Hill, the Woods",
+   "copy_text": "On the Farm, Cherry Hill, the Woods",
+   "source": "lineup:vincentneilemerson:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d08f36732f53.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "On The Farm",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/d08f36732f53.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/3f7aba40925f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11:15 pm",
+     "photo": "tools/lineup_2027_r1/img/c798a877023c.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Blue Stars on La Honda Records",
+   "copy_text": "Blue Stars, on La Honda Records",
+   "source": "ALB-006978",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-08-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trees",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2016-12-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Club Dada",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2016-12-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Club Dada",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2017-09-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lola's Saloon",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2018-07-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Rustic",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2018-12-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tower Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2019-04-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Blue Light",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001310"
+  },
+  {
+   "date": "2022-10-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mesa Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001310"
+  }
+ ]
+}

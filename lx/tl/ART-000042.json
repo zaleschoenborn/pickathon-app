@@ -1,0 +1,129 @@
+{
+ "art_id": "ART-000042",
+ "name": "Andrew Alli",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/andrewalli.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Starts Last Night's Blues Band with Charles Hibbler",
+   "copy_text": "Starts Last Night's Blues Band with Charles Hibbler",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-12",
+   "y": 2016,
+   "m": 12,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Richmond harmonica player, who picked up the instrument at 20 after hearing a busker, was featured in Living Blues' Breaking Out column in December 2016.",
+   "copy_text": "Living Blues' Breaking Out column",
+   "source": "RET:02205",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Dec 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The harmonica comes to the farm",
+   "copy_text": "The harmonica comes to the farm",
+   "source": "lineup:andrewalli:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/4b09a910ba30.jpg",
+   "play": "YBvA7HYHVE5w",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/4b09a910ba30.jpg",
+     "play": "YBvA7HYHVE5w"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/2400cfedfc90.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Hard Workin&#x27; Man",
+     "photo": "https://i.ytimg.com/vi/cRnN3Zbc0vg/maxres3.jpg",
+     "play": "YcRnN3Zbc0vg"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Living Blues Critics' Poll award",
+   "copy_text": "Living Blues Critics' Poll award",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2024-10-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Holland America Line - MS Eurodam",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000042"
+  },
+  {
+   "date": "2024-11-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Holland America Line - MS Eurodam",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000042"
+  }
+ ]
+}

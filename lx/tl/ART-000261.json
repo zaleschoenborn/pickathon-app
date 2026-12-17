@@ -1,0 +1,97 @@
+{
+ "art_id": "ART-000261",
+ "name": "Courtney Granger",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/courtneygranger.html"
+ },
+ "counts": {
+  "beats": 2,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 2
+ },
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "An interview about Cajun and Creole roots",
+   "copy_text": "An interview about Cajun and Creole roots",
+   "source": "lineup:courtneygranger:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/fd429510e4e4.jpg",
+   "play": "YD2jspY0ToZU",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/fd429510e4e4.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 2:40 pm",
+     "photo": "tools/lineup_2027_r1/img/b0ef3e89cb92.jpg",
+     "play": "YD2jspY0ToZU"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Today I Started Loving You Again",
+     "photo": "tools/lineup_2027_r1/img/92f7ba7128a8.jpg",
+     "play": "V257220885/db90ecdce2"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "He dies, four years after the farm",
+   "copy_text": "He dies, four years after the farm",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-10-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hideaway on Lee",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000261"
+  },
+  {
+   "date": "2020-10-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hideaway on Lee",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000261"
+  }
+ ]
+}

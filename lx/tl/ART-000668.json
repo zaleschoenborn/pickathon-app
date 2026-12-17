@@ -1,0 +1,271 @@
+{
+ "art_id": "ART-000668",
+ "name": "Kelsey Waldon",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/kelseywaldon.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 11,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I've Got a Way made year-end lists at American Songwriter",
+   "copy_text": "I've Got a Way comes out",
+   "source": "YE:2017:ART-000668:ALB-001244:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after I&#x27;ve Got a Way",
+   "copy_text": "A year after I&#x27;ve Got a Way",
+   "source": "lineup:kelseywaldon:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/bd08f9d0310c.jpg",
+   "play": "Y8hXCQ1GSnJ0",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sat 3:50 pm",
+     "photo": "tools/lineup_2027_r1/img/bd08f9d0310c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 6:10 pm",
+     "photo": "tools/lineup_2027_r1/img/851f94be9476.jpg",
+     "play": "Y8hXCQ1GSnJ0"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Lived and Let Go",
+     "photo": "https://i.ytimg.com/vi/iDOl4W5gEnY/maxres2.jpg",
+     "play": "YiDOl4W5gEnY"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017-04",
+   "y": 2017,
+   "m": 4,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Kentucky Life on KET profiled the Monkey's Eyebrow, Kentucky, songwriter in an episode aired April 15 2017; late that year she tracked White Noise/White Lines.",
+   "copy_text": "",
+   "source": "RET:02138",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "White Noise / White Lines made year-end lists at Albumism, Paste and Rolling Stone",
+   "copy_text": "White Noise / White Lines",
+   "source": "YE:2017:ART-000668:ALB-002370:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-05",
+   "y": 2019,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "On May 28 2019, John Prine announced from the Grand Ole Opry stage that she had signed to his Oh Boy Records, the label's first signing in 15 years.",
+   "copy_text": "",
+   "source": "RET:02139",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Emerging Act of the Year, Americana Music Association",
+   "copy_text": "The Americana Music Association names her an emerging act",
+   "source": "AWD:AWDM01791",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "No Regular Dog made year-end lists at Albumism, Rolling Stone and The Washington Post",
+   "copy_text": "",
+   "source": "YE:2017:ART-000668:ALB-003998:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Every Ghost made year-end lists at Rolling Stone",
+   "copy_text": "Every Ghost, on Oh Boy Records",
+   "source": "YE:2017:ART-000668:ALB-006213:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-06-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The High Watt",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2012-06-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The High Watt",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2015-05-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hill Country Barbecue Market",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2017-03-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2019-06-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Blue Ridge Music Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2019-11-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Rustic",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2020-03-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "3rd and Lindsley",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2022-08-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2022-08-20",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "The Cynthia Woods Mitchell Pavilion",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2023-09-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  },
+  {
+   "date": "2026-10-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Brighton Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000668"
+  }
+ ]
+}

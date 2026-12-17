@@ -1,0 +1,372 @@
+{
+ "art_id": "ART-000131",
+ "name": "Brent Cobb",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/brentcobb.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 2,
+  "rooms": 14,
+  "first_reach": 4,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Shine on Rainy Day made year-end lists at Rolling Stone",
+   "copy_text": "Shine On Rainy Day, a Grammy nominee",
+   "source": "YE:2017:ART-000131:ALB-001319:2016",
+   "from": "career_points",
+   "dup_of": "RET:01884",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-10",
+   "y": 2016,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Shine On Rainy Day, produced by Dave Cobb, came out on Low Country Sound/Elektra; it peaked at 17 on Top Country Albums.",
+   "copy_text": "",
+   "source": "RET:01884",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "An Americana emerging-act nominee",
+   "copy_text": "An Americana emerging-act nominee",
+   "source": "lineup:brentcobb:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/daf2350c5338.jpg",
+   "play": "Y1sUkUZOxkpY",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/daf2350c5338.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 10:15 pm",
+     "photo": "tools/lineup_2027_r1/img/1a7b9af70eb4.jpg",
+     "play": "Y1sUkUZOxkpY"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Ain&#x27;t a Road Too Long",
+     "photo": "https://i.ytimg.com/vi/O3fd18hcJGg/maxres2.jpg",
+     "play": "YO3fd18hcJGg"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0046513",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Shine on Rainy Day made year-end lists at The Independent",
+   "copy_text": "",
+   "source": "YE:2017:ART-000131:ALB-001319:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-06",
+   "y": 2017,
+   "m": 6,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Conan",
+   "copy_text": "",
+   "source": "EV:RM0046514",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Grammy nomination for Best Americana Album for Shine On Rainy Day (nomination, not a win).",
+   "copy_text": "",
+   "source": "RET:01886",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Providence Canyon made year-end lists at PopMatters, Rolling Stone and The Independent",
+   "copy_text": "",
+   "source": "YE:2017:ART-000131:ALB-001859:2018",
+   "from": "career_points",
+   "dup_of": "RET:01887",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-05",
+   "y": 2018,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Providence Canyon came out on Low Country Sound/Elektra.",
+   "copy_text": "Providence Canyon comes out",
+   "source": "RET:01887",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Keep ‘Em on They Toes made year-end lists at Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2017:ART-000131:ALB-002807:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-01",
+   "y": 2022,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released And Now, Let's Turn to Page… on Ol' Buddy Records",
+   "copy_text": "",
+   "source": "ALB-003668",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Southern Star made year-end lists at PopMatters and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2017:ART-000131:ALB-004661:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-07",
+   "y": 2025,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Ain't Rocked In A While on Ol' Buddy Records, Thirty Tigers",
+   "copy_text": "Ain't Rocked In A While comes out",
+   "source": "ALB-006203",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-10-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Lyric Oxford",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2010-10-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Lyric Oxford",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2012-06-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Exit/In",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2012-06-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Exit/In",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2017-06-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Terminal West",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2017-09-07",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Nationwide Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2018-05-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2018-10-26",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Thompson-Boling Arena, University of Tennessee",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2019-09-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lincoln Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2021-05-06",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cain's Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2022-10-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Infinity Hall Hartford",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2023-08-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lincoln Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2024-08-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  },
+  {
+   "date": "2026-03-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Grog Shop",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000131"
+  }
+ ]
+}

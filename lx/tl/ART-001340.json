@@ -1,0 +1,252 @@
+{
+ "art_id": "ART-001340",
+ "name": "Wild Pink",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/wildpink.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Wild Pink made year-end lists at The Alternative",
+   "copy_text": "",
+   "source": "YE:2025:ART-001340:ALB-001418:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Yolk in the Fur made year-end lists at BLARE, Stereogum and The Alternative",
+   "copy_text": "Yolk in the Fur on Stereogum's best",
+   "source": "YE:2025:ART-001340:ALB-001858:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "A Billion Little Lights made year-end lists at Chorus.fm, Our Culture and The Alternative",
+   "copy_text": "",
+   "source": "YE:2025:ART-001340:ALB-002847:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "John Ross shared publicly that he was diagnosed with fast-moving cancer that had spread to his lymph nodes and underwent surgery and regular scan monitoring around the making of ILYSM.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "ILYSM made year-end lists at Consequence of Sound, Northern Transmissions Best Albums of and Paste",
+   "copy_text": "",
+   "source": "YE:2025:ART-001340:ALB-003982:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Strawberry Eraser made year-end lists at Paste",
+   "copy_text": "",
+   "source": "YE:2025:ART-001340:ALB-005032:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Dulling The Horns made year-end lists at Consequence, Northern Transmissions and PopMatters",
+   "copy_text": "Dulling the Horns",
+   "source": "YE:2025:ART-001340:ALB-005329:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Sunday evening in the Galaxy Barn",
+   "copy_text": "Sunday evening in the Galaxy Barn",
+   "source": "lineup:wildpink:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/4b7e8b517378.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/4b7e8b517378.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/6878b98889a5.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Still Coming Down on Fire Talk",
+   "copy_text": "Still Coming Down, on Fire Talk",
+   "source": "ALB-007165",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-01-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Pianos",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2015-01-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Pianos",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2022-11-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Konzerthaus Schüür",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2024-12-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Ardmore Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2025-02-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Shrine Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2026-09-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Botanique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2026-09-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001340"
+  },
+  {
+   "date": "2027-04-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Empty Bottle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001340"
+  }
+ ]
+}

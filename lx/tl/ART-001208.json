@@ -1,0 +1,90 @@
+{
+ "art_id": "ART-001208",
+ "name": "The Packway Handle Band",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 3,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2001",
+   "y": 2001,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Bluegrass quintet from Athens, Georgia, formed in 2001; original members Josh Erwin, Tom Baker and Michael Paynter grew up together.",
+   "copy_text": "The quintet forms in Athens, Georgia",
+   "source": "RET:00001",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2001",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Second at Telluride's band competition",
+   "copy_text": "Second at Telluride's band competition",
+   "copy_date": "2004",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-09",
+   "y": 2015,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "They toured with Kid Rock and Foreigner; that tour ended in September 2015.",
+   "copy_text": "A tour with Kid Rock and Foreigner ends",
+   "source": "RET:00110",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2015",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2008-04-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Eddie's Attic",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001208"
+  },
+  {
+   "date": "2008-08-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Eddie's Attic",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001208"
+  }
+ ]
+}

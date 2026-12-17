@@ -1,0 +1,158 @@
+{
+ "art_id": "ART-000657",
+ "name": "Karma Rivera",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/karmarivera.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "By now she is rapping for good",
+   "copy_text": "By now she is rapping for good",
+   "copy_date": "2014",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland rapper of Puerto Rican descent who moved from Chicago to Vancouver, Wash. as a teenager; she did not pick up a mic until 20 and has rapped since 2014.",
+   "copy_text": "",
+   "source": "RET:00456",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-03",
+   "y": 2018,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut album I Need to Start a Garden came out March 2018 and led to a months-long US and Europe tour, per Portland Monthly.",
+   "copy_text": "I Need to Start a Garden",
+   "source": "RET:00457",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after her debut",
+   "copy_text": "A year after her debut",
+   "source": "lineup:karmarivera:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/72a4a81ba943.jpg",
+   "play": "V387083697",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 1 pm",
+     "photo": "tools/lineup_2027_r1/img/72a4a81ba943.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun noon",
+     "photo": "tools/lineup_2027_r1/img/b481948c43cf.jpg",
+     "play": "V387083697"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "A Game",
+     "photo": "https://i.ytimg.com/vi/R2MvasArNn4/maxres1.jpg",
+     "play": "V368372402"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut full-length Priceless, with an Alberta Abbey release show on Oct 3, 2025.",
+   "copy_text": "",
+   "source": "RET:00458",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Karma Rivera released her debut album, Priceless, a 13-track record executive produced by Hendrick Valera, after a release show at the Alberta Abbey in October.",
+   "copy_text": "",
+   "source": "RET:D14i-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-12-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Doug Fir Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000657"
+  },
+  {
+   "date": "2017-12-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Doug Fir Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000657"
+  }
+ ]
+}

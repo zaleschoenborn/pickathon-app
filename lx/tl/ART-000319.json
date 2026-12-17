@@ -1,0 +1,171 @@
+{
+ "art_id": "ART-000319",
+ "name": "Dirty Martini",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2005
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/dirtymartini.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The debut year",
+   "copy_text": "The debut year",
+   "source": "lineup:dirtymartini:2005",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Set",
+     "when": "Sat 4 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2005-02",
+   "y": 2005,
+   "m": 2,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Three Portland singer-songwriters, Lara Michell, Stephanie Schneiderman and McKinley, named the band after the drink from their first gig; the self-titled debut came out February 8, 2005 on Pampelmoose, from a 2004 live show.",
+   "copy_text": "Their self-titled debut",
+   "source": "RET:02570",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2005",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The three form Swan Sovereign",
+   "copy_text": "The three form Swan Sovereign",
+   "copy_date": "2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-02",
+   "y": 2024,
+   "m": 2,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening a Swan Sovereign show at Mendelssohns",
+   "copy_text": "Opening a Swan Sovereign show at Mendelssohns",
+   "copy_date": "Feb 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2005-09-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2005-09-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2008-09-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2008-09-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2009-10-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2013-07-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Pioneer Courthouse Square",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2013-07-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Pioneer Courthouse Square",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000319"
+  },
+  {
+   "date": "2014-11-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Slipper Room",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000319"
+  }
+ ]
+}

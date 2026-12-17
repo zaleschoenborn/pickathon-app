@@ -1,0 +1,315 @@
+{
+ "art_id": "ART-001071",
+ "name": "Sheer Mag",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sheermag.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 2,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Philadelphia rock band formed in 2014 that built a following on 7-inch EPs and avoided press until their debut album.",
+   "copy_text": "",
+   "source": "RET:01002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "II made year-end lists at Exclaim!",
+   "copy_text": "",
+   "source": "YE:2018:ART-001071:ALB-000842:2015",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Coachella 2016 lineup",
+   "copy_text": "",
+   "source": "EV:RM0055551",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "III made year-end lists at Exclaim! and Time Out New York",
+   "copy_text": "",
+   "source": "YE:2018:ART-001071:ALB-001130:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-05",
+   "y": 2016,
+   "m": 5,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Seth Meyers",
+   "copy_text": "",
+   "source": "EV:RM0055552",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Need to Feel Your Love made year-end lists at BLARE, Baeble Music and Exclaim!",
+   "copy_text": "",
+   "source": "YE:2018:ART-001071:ALB-001495:2017",
+   "from": "career_points",
+   "dup_of": "RET:01003",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-07",
+   "y": 2017,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Need to Feel Your Love, their debut, came out July 14, 2017 on Wilsuns Recording Company, produced by Hart Seely; The Guardian, NME and DIY each gave it five stars.",
+   "copy_text": "Need to Feel Your Love, five stars thrice",
+   "source": "RET:01003",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Waking the hammock crowd",
+   "copy_text": "Waking the hammock crowd",
+   "source": "lineup:sheermag:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/40beab7383b6.jpg",
+   "play": "YgxWYEf1HwXY",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/40beab7383b6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/1a014755ac8b.jpg",
+     "play": "YgxWYEf1HwXY"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "A Distant Call made year-end lists at Noisey and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2018:ART-001071:ALB-002256:2019",
+   "from": "career_points",
+   "dup_of": "RET:01005",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "A Distant Call, their second LP, was announced June 19, 2019; the title track of the debut served as Bernie Sanders's walkout song at a rally.",
+   "copy_text": "A Distant Call, their second album, comes out",
+   "source": "RET:01005",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0055634",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Playing Favorites made year-end lists at Slant Magazine and The Forty-Five",
+   "copy_text": "Playing Favorites on Third Man",
+   "source": "YE:2018:ART-001071:ALB-004745:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2024",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-10-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "UFO Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2014-10-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Now That's Class",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2016-03-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paper Tiger",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2016-08-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "El Corazón",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2018-07-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Terminal 5",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2019-11-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Depart",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2020-08-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Anchor Rock Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2021-10-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Intuition Ale Works",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2024-08-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  },
+  {
+   "date": "2025-07-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Foundry, The Fillmore Philadelphia",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001071"
+  }
+ ]
+}

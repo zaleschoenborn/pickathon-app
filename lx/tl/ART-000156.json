@@ -1,0 +1,239 @@
+{
+ "art_id": "ART-000156",
+ "name": "Cahalen Morrison & Eli West",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2011,
+  2013,
+  2014
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/cahalenmorrisoneliwest.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 5,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:cahalenmorrisoneliwest:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/ZBvdSQa6U5k/maxres2.jpg",
+   "play": "YZBvdSQa6U5k",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 9 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Sun 4:15 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Fleeting Like The Days",
+     "photo": "https://i.ytimg.com/vi/ZBvdSQa6U5k/maxres2.jpg",
+     "play": "YZBvdSQa6U5k"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "All for the Sake of Day",
+     "photo": "https://i.ytimg.com/vi/9zwy3O6bNNU/maxres3.jpg",
+     "play": "Y9zwy3O6bNNU"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back two years later",
+   "copy_text": "Back two years later",
+   "source": "lineup:cahalenmorrisoneliwest:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/vqHojJ4Ly2E/maxres3.jpg",
+   "play": "YvqHojJ4Ly2E",
+   "sets": [
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Livin&#x27; In America",
+     "photo": "https://i.ytimg.com/vi/vqHojJ4Ly2E/maxres3.jpg",
+     "play": "YvqHojJ4Ly2E"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Natural Thing To Do",
+     "photo": "https://i.ytimg.com/vi/a0nHYNvQ_q0/maxres2.jpg",
+     "play": "Ya0nHYNvQ_q0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Swing My Hammer year",
+   "copy_text": "The Swing My Hammer year",
+   "source": "lineup:cahalenmorrisoneliwest:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/c6W9S25HCfc/maxres1.jpg",
+   "play": "Yc6W9S25HCfc",
+   "sets": [
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "The Flower of Muscle Shoals",
+     "photo": "https://i.ytimg.com/vi/c6W9S25HCfc/maxres1.jpg",
+     "play": "Yc6W9S25HCfc"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "I'll Swing My Hammer comes out, self-released",
+   "copy_text": "I'll Swing My Hammer comes out, self-released",
+   "copy_date": "2014",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Seattle old-time and bluegrass duo; Morrison is from the Southwest and Eli West from the Pacific Northwest. Morrison plays clawhammer banjo, West plays guitar.",
+   "copy_text": "",
+   "source": "RET:01236",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-01-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2011-01-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Swallow Hill Music Association",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2011-11-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Green Note",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2011-11-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Prince Albert",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2013-02-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Chautauqua Auditorium",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2013-02-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Chautauqua Auditorium",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2020-02-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasgow Royal Concert Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2020-02-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasgow Royal Concert Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000156"
+  },
+  {
+   "date": "2022-06-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Hug & Pint",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000156"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "art_id": "ART-000803",
+ "name": "McKinley Dixon",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/mckinleydixon.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2016-03",
+   "y": 2016,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Who Taught You To Hate Yourself?",
+   "copy_text": "",
+   "source": "ALB-001226",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "For My Mama and Anyone Who Look Like Her made year-end lists at Consequence of Sound and Gigwise",
+   "copy_text": "For My Mama and Anyone Who Look Like Her",
+   "source": "YE:2024:ART-000803:ALB-003068:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Beloved! Paradise! Jazz​!​? made year-end lists at BrooklynVegan, Consequence and Paste",
+   "copy_text": "Beloved! Paradise! Jazz!?, a Libera nominee",
+   "source": "YE:2024:ART-000803:ALB-004287:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-11",
+   "y": 2023,
+   "m": 11,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Playing Pitchfork's festival in London that November",
+   "copy_text": "Playing Pitchfork's festival in London that November",
+   "copy_date": "Nov 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Slab, Galaxy Barn, Cherry Hill",
+   "copy_text": "The Slab, Galaxy Barn, Cherry Hill",
+   "source": "lineup:mckinleydixon:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f9871bc6349b.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Sat 4:30 pm",
+     "photo": "tools/lineup_2027_r1/img/f9871bc6349b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/455f0d64123a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sun 7 pm",
+     "photo": "tools/lineup_2027_r1/img/93c99686cde0.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Magic, Alive! made year-end lists at BrooklynVegan, Consequence and EARMILK",
+   "copy_text": "",
+   "source": "YE:2024:ART-000803:ALB-005865:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Magic, Alive! on City Slang.",
+   "copy_text": "Magic, Alive!, The Independent's No. 2",
+   "source": "RET:P15b-0048",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-04-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Monkey House",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000803"
+  },
+  {
+   "date": "2019-07-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Aquarium",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000803"
+  },
+  {
+   "date": "2021-11-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neumos",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000803"
+  },
+  {
+   "date": "2021-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hollywood Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000803"
+  },
+  {
+   "date": "2023-05-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "One Church Brighton",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000803"
+  },
+  {
+   "date": "2025-10-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Debaser Strand",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000803"
+  }
+ ]
+}

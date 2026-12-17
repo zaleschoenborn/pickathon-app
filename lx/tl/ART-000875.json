@@ -1,0 +1,194 @@
+{
+ "art_id": "ART-000875",
+ "name": "Nathan Bowles",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015,
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/nathanbowles.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 2,
+  "with_copy_text": 2
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Banjo player and percussionist who plays in Black Twig Pickers and Pelt and has backed Steve Gunn; Nansemond came out in 2014.",
+   "copy_text": "",
+   "source": "RET:01614",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:nathanbowles:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/cf14b391b0e6.jpg",
+   "play": "Y0AiEWshKUe8",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 1:50 pm",
+     "photo": "tools/lineup_2027_r1/img/cf14b391b0e6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 12:40 pm",
+     "photo": "tools/lineup_2027_r1/img/24788cc4ae89.jpg",
+     "play": "Y0AiEWshKUe8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015-02",
+   "y": 2015,
+   "m": 2,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nansemond (Paradise of Bachelors, November 2014), his second solo album, was reviewed by Relix in February 2015, a winter of Brooklyn shows.",
+   "copy_text": "",
+   "source": "RET:02073",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-09",
+   "y": 2016,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Whole & Cloven (Sep 2, 2016, Paradise of Bachelors) is his third solo album and second for the North Carolina label.",
+   "copy_text": "",
+   "source": "RET:01615",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Plainly Mistaken",
+   "copy_text": "",
+   "source": "ALB-001979",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-04",
+   "y": 2021,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Keys on Drag City",
+   "copy_text": "",
+   "source": "ALB-003036",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back eleven years on",
+   "copy_text": "Back eleven years on",
+   "source": "lineup:nathanbowles:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/898159a1133c.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/898159a1133c.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-09-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fletcher Opera Theater, Duke Energy Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000875"
+  },
+  {
+   "date": "2013-09-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fletcher Opera Theater, Duke Energy Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000875"
+  },
+  {
+   "date": "2015-07-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "3S Artspace",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000875"
+  },
+  {
+   "date": "2015-07-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "3S Artspace",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000875"
+  }
+ ]
+}

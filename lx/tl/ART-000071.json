@@ -1,0 +1,225 @@
+{
+ "art_id": "ART-000071",
+ "name": "Bad Livers",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2008
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/badlivers.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1990-03",
+   "y": 1990,
+   "m": 3,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Austin band formed around March 1990 as the Danny Barnes Trio: Danny Barnes (banjo), Mark Rubin (bass, tuba), Ralph White III (fiddle, accordion).",
+   "copy_text": "",
+   "source": "RET:00196",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1992-08",
+   "y": 1992,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Delusions of Banjer on Quarterstick",
+   "copy_text": "Delusions of Banjer, on Quarterstick",
+   "source": "ALB-000626",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1992",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1997-02",
+   "y": 1997,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hogs on the Highway",
+   "copy_text": "",
+   "source": "ALB-000625",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2000-02",
+   "y": 2000,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Blood & Mood",
+   "copy_text": "Blood and Mood, the original lineup's last",
+   "source": "ALB-001196",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2000",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A reunion year on the farm",
+   "copy_text": "A reunion year on the farm",
+   "source": "lineup:badlivers:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View",
+     "when": "Sat 10 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Barnes and Rubin, with Bob Grant, played a few reunion shows in 2008, 2009 and 2014.",
+   "copy_text": "",
+   "source": "RET:00198",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "More reunion shows",
+   "copy_text": "More reunion shows",
+   "copy_date": "2009",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1991-02-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Saxon Pub",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1991-02-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Saxon Pub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1992-12-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1992-12-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1993-04-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trees",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1993-04-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trees",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1995-11-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1996-05-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Rockefeller's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000071"
+  },
+  {
+   "date": "1997-09-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Maintenance Shop",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000071"
+  }
+ ]
+}

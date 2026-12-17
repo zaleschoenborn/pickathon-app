@@ -1,0 +1,226 @@
+{
+ "art_id": "ART-000272",
+ "name": "D.K. Harrell",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/dkharrell.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born D'Kieran Harrell in Ruston, Louisiana in 1998, a self-taught guitarist; his first gig was at the B.B. King Museum in Indianola, Mississippi, in 2019, where he played one of King's Lucille guitars.",
+   "copy_text": "",
+   "source": "RET:02452",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Right Man wins best emerging artist",
+   "copy_text": "The Right Man wins best emerging artist",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-06",
+   "y": 2023,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "His debut, The Right Man (Little Village, June 30, 2023), cut at Kid Andersen's Greaseland studio, was the second most-played blues album on US radio in 2023.",
+   "copy_text": "",
+   "source": "RET:02453",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Alligator Records signs him to a deal",
+   "copy_text": "Alligator Records signs him to a deal",
+   "copy_date": "Mar 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Signed to Alligator Records in March 2025; his label debut, Talkin' Heavy, came out June 20, 2025.",
+   "copy_text": "Talkin' Heavy, on Alligator",
+   "source": "RET:02454",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Carrying the blues forward",
+   "copy_text": "Carrying the blues forward",
+   "source": "lineup:dkharrell:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/622a7d5c98cd.jpg",
+   "play": "V1245305215/baeffa33cf",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/622a7d5c98cd.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/eefe2499ed08.jpg",
+     "play": "V1245305215/baeffa33cf"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/aa4b24b8950a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-02",
+   "y": 2026,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released B.B. King's Blues Summit 100 on Keeping the Blues Alive",
+   "copy_text": "",
+   "source": "ALB-006553",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Talkin' Heavy, D.K. Harrell's Alligator Records debut, won both Album of the Year and Contemporary Blues Album at the 47th Blues Music Awards in Memphis.",
+   "copy_text": "Blues Music Award, Album of the Year",
+   "source": "RET:D14k-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2025-08-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jammin Java",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000272"
+  },
+  {
+   "date": "2025-08-31",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Nickel Plate District Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000272"
+  },
+  {
+   "date": "2025-11-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zonnehuis",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000272"
+  },
+  {
+   "date": "2026-03-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Jergel's Rhythm Grille",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000272"
+  },
+  {
+   "date": "2026-09-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paramount Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000272"
+  },
+  {
+   "date": "2026-10-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Poppodium de Bosuil",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000272"
+  }
+ ]
+}

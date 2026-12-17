@@ -1,0 +1,178 @@
+{
+ "art_id": "ART-000697",
+ "name": "Lady",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2013
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/lady.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Duo of R&B singers Nicole Wray, from Portsmouth, Virginia, and London's Terri Walker, who met in New York in 2009 and bonded over classic soul.",
+   "copy_text": "",
+   "source": "RET:01118",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Backing vocals on tour for Lee Fields",
+   "copy_text": "Backing vocals on tour for Lee Fields",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The debut year",
+   "copy_text": "The debut year",
+   "source": "lineup:lady:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.vimeocdn.com/video/452298377-a2247b36ac8b04286db5d51f1728be67ee43b69b025d0a8a4a68e8932e5fc647-d_1280x720.jpg",
+   "play": "YFE8lbKgtjyc",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 5 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 11:20 pm",
+     "photo": "https://i.vimeocdn.com/video/452298377-a2247b36ac8b04286db5d51f1728be67ee43b69b025d0a8a4a68e8932e5fc647-d_1280x720.jpg",
+     "play": "YFE8lbKgtjyc"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Self-titled first album, Lady, released March 13, 2013 on Truth & Soul Records, after the singles Money (late 2012) and Get Ready.",
+   "copy_text": "",
+   "source": "RET:D11d-0046",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-03",
+   "y": 2013,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-titled debut came out in March 2013 on Truth & Soul, backed by the Truth & Soul house band; they toured as Lee Fields and the Expressions' backing vocalists in 2012.",
+   "copy_text": "Their debut, on Truth & Soul",
+   "source": "RET:01119",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-09",
+   "y": 2016,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Walker left, and Wray continued as Lady Wray with Queen Alone on Big Crown, Sept 23, 2016.",
+   "copy_text": "Queen Alone, as Lady Wray",
+   "source": "RET:01121",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Cover Girl comes out, from Lady Wray",
+   "copy_text": "Cover Girl comes out, from Lady Wray",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-03-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Milkboy Philly",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000697"
+  },
+  {
+   "date": "2012-03-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Milkboy Philly",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000697"
+  },
+  {
+   "date": "2013-11-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Howard Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000697"
+  }
+ ]
+}

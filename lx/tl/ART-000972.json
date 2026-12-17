@@ -1,0 +1,355 @@
+{
+ "art_id": "ART-000972",
+ "name": "Pure Bathing Culture",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2013
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/purebathingculture.html"
+ },
+ "counts": {
+  "beats": 14,
+  "repeats": 2,
+  "rooms": 9,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland dream-pop duo of Sarah Versprille and Daniel Hindman, who also toured with Vetiver; they moved from Brooklyn to Portland and formed in 2011.",
+   "copy_text": "",
+   "source": "RET:01122",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Self-titled EP released in 2012; the band is a Portland duo formed in 2011.",
+   "copy_text": "",
+   "source": "RET:D11d-0068",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Pure Bathing Culture made year-end lists at Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2013:ART-000972:ALB-000310:2012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Weeks before Moon Tides",
+   "copy_text": "Weeks before Moon Tides",
+   "source": "lineup:purebathingculture:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/85ecea54e810.jpg",
+   "play": "V81690243/33f183c5b4",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 12:40 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 4:40 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/85ecea54e810.jpg",
+     "play": "V81690243/33f183c5b4"
+    },
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Ivory Coast",
+     "photo": "https://i.ytimg.com/vi/CukaND7hGY4/maxres1.jpg",
+     "play": "YCukaND7hGY4"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Ivory Coast",
+     "photo": "https://i.ytimg.com/vi/HZF3Hl7YdP4/maxres2.jpg",
+     "play": "YHZF3Hl7YdP4"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, Moon Tides, released August 20, 2013 in the US on Partisan (August 19 in the UK on Memphis Industries).",
+   "copy_text": "Moon Tides, on Partisan",
+   "source": "RET:D11d-0067",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Moon Tides made year-end lists at Gorilla vs. Bear, Stereogum and musicOMH",
+   "copy_text": "",
+   "source": "YE:2013:ART-000972:ALB-000414:2013",
+   "from": "career_points",
+   "dup_of": "RET:01123",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-06",
+   "y": 2013,
+   "m": 6,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Stereogum's Band to Watch",
+   "copy_text": "Stereogum's Band to Watch",
+   "copy_date": "Jun 2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-08",
+   "y": 2013,
+   "m": 8,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Moon Tides came out Aug 20, 2013 on Partisan, recorded in ten days at Richard Swift's studio.",
+   "copy_text": "",
+   "source": "RET:01123",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Sold-out UK headline shows in Manchester and London 2015",
+   "copy_text": "",
+   "source": "EV:RM0023456",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Pray for Rain, their second album, comes out",
+   "copy_text": "Pray for Rain, their second album, comes out",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Pray For Rain made year-end lists at Gorilla vs. Bear",
+   "copy_text": "",
+   "source": "YE:2013:ART-000972:ALB-000953:2015",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Opened for Death Cab for Cutie and The Shins 2017 (support slots, not headline)",
+   "copy_text": "",
+   "source": "EV:RM0023456",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-04",
+   "y": 2019,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Night Pass",
+   "copy_text": "",
+   "source": "ALB-002207",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "I Said What I Said, on Father/Daughter",
+   "copy_text": "I Said What I Said, on Father/Daughter",
+   "copy_date": "Nov 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-05-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neumos",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2012-07-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2012-09-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Old Church",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2013-03-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Loft",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2014-11-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2016-03-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "First Avenue",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2016-03-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "First Avenue",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2017-06-01",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Ogden Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000972"
+  },
+  {
+   "date": "2018-08-24",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000972"
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "art_id": "ART-000865",
+ "name": "My Bubba",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016,
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/mybubba.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Swedish-Icelandic duo: Bubba Tomasdottir answered an ad for a room in My Larsdotter's Copenhagen apartment and they began singing together that day.",
+   "copy_text": "",
+   "source": "RET:00503",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut How It's Done in Italy; Goes Abroader (2014, produced by Noah Georgeson); Big Bad Good (April 15, 2016).",
+   "copy_text": "",
+   "source": "RET:00504",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-04",
+   "y": 2014,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Goes Abroader on Fake Diamond Records",
+   "copy_text": "Goes Abroader, produced by Noah Georgeson",
+   "source": "ALB-005696",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0042422",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Big Bad Good year",
+   "copy_text": "The Big Bad Good year",
+   "source": "lineup:mybubba:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/dc20c626968e.jpg",
+   "play": "YK8vUJpycukg",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/dc20c626968e.jpg",
+     "play": "YK8vUJpycukg"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 4:50 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Big Bad Good",
+     "photo": "https://i.ytimg.com/vi/h4dwrl9pClo/hqdefault.jpg",
+     "play": "Y7iUVBZjmuhk"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "O My Stars",
+     "photo": "tools/lineup_2027_r1/img/c304e3538782.jpg",
+     "play": "Yvh6GOGbLnU8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016-04",
+   "y": 2016,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Big Bad Good on Tone Tree",
+   "copy_text": "Big Bad Good comes out that April",
+   "source": "ALB-001164",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:mybubba:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/Y6cCy8qmoWs/maxres2.jpg",
+   "play": "YY6cCy8qmoWs",
+   "sets": [
+    {
+     "stage": "Edge Sessions",
+     "when": "You&#x27;re Gonna Make Me Lonesome When You Go",
+     "photo": "https://i.ytimg.com/vi/Y6cCy8qmoWs/maxres2.jpg",
+     "play": "YY6cCy8qmoWs"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Sofdu unga astin min",
+     "photo": "",
+     "play": "Y1R-xoDDyHHM"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Poem Found in the Pocket of an Amazon",
+     "photo": "https://i.ytimg.com/vi/-Gtib85Xb3s/maxres1.jpg",
+     "play": "Y-Gtib85Xb3s"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A single on Third Man Records",
+   "copy_text": "A single on Third Man Records",
+   "copy_date": "2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Played WOMADelaide in Australia in 2018.",
+   "copy_text": "WOMADelaide in Australia",
+   "source": "RET:00506",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-01-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "EKKO",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2011-06-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "White Trash Fast Food",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2011-06-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "White Trash Fast Food",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2013-11-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Le Cargo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2014-10-26",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cirque Royal / Koninklijk Circus",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2014-10-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Admiralspalast",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2015-11-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Iron City",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000865"
+  },
+  {
+   "date": "2016-11-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000865"
+  }
+ ]
+}

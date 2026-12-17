@@ -1,0 +1,330 @@
+{
+ "art_id": "ART-000487",
+ "name": "Greensky Bluegrass",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/greenskybluegrass.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 16,
+  "first_reach": 5,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Five friends start the band in Kalamazoo",
+   "copy_text": "Five friends start the band in Kalamazoo",
+   "copy_date": "2000",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Formed in Kalamazoo, Michigan, around Halloween 2000 when guitarist Dave Bruzza and banjoist Michael Bont began playing bluegrass together and mandolinist Paul Hoffman joined their sessions.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0420",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0075633",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-09",
+   "y": 2014,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released If Sorrows Swim",
+   "copy_text": "",
+   "source": "ALB-000694",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-09",
+   "y": 2016,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Shouted, Written Down & Quoted",
+   "copy_text": "",
+   "source": "ALB-001308",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-01",
+   "y": 2019,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released All for Money",
+   "copy_text": "",
+   "source": "ALB-002116",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Two sets back to back on the Paddock",
+   "copy_text": "Two sets back to back on the Paddock",
+   "source": "lineup:greenskybluegrass:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/1b48c5721a94.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Edge",
+     "when": "Thu 4:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Thu 8 pm",
+     "photo": "tools/lineup_2027_r1/img/1b48c5721a94.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Thu 10 pm",
+     "photo": "tools/lineup_2027_r1/img/3865162c94bd.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Headlined Red Rocks Amphitheatre Sep 13 2025, the band's 20th Red Rocks show, with Margo Price",
+   "copy_text": "Headline Red Rocks with Margo Price",
+   "source": "EV:RM0075645",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "XXV, Oct 31 2025, No. 1 on US Grass",
+   "copy_text": "XXV, No. 1 on the bluegrass chart",
+   "source": "EV:RM0075646",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2006-08-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Purple Fiddle",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2006-09-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "City Opera House",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2006-11-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Wild Buffalo House Of Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2007-11-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2009-09-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Riviera Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2009-09-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Riviera Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2010-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Cabooze",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2013-05-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Minglewood Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2016-07-23",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2017-09-23",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2018-08-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Red Butte Garden Amphitheatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2019-09-14",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2020-01-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Anthem",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2021-09-18",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2023-07-01",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Andrew J. Brady Music Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000487"
+  },
+  {
+   "date": "2025-02-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Anthem",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000487"
+  }
+ ]
+}

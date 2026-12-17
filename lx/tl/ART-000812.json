@@ -1,0 +1,169 @@
+{
+ "art_id": "ART-000812",
+ "name": "mercury",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/mercury.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 3,
+  "with_copy_text": 2
+ },
+ "beats": [
+  {
+   "date": "2023-10",
+   "y": 2023,
+   "m": 10,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "mercury, Maddie Kerr's Nashville rock project, signed with Big Loud Records' rock imprint Big Loud Rock and released its label debut single, Trying, on October 27, 2023.",
+   "copy_text": "",
+   "source": "RET:D15e-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Three sets over the weekend",
+   "copy_text": "Three sets over the weekend",
+   "source": "lineup:mercury:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+   "play": "V1245567516/574bfd81a1",
+   "sets": [
+    {
+     "stage": "Pumphouse",
+     "when": "Sat 11:30 am",
+     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+     "play": "V1245567516/574bfd81a1"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 3 pm",
+     "photo": "tools/lineup_2027_r1/img/cbc4ab384cac.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun 4 pm",
+     "photo": "tools/lineup_2027_r1/img/ba7eff0d3389.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Signed with Big Loud Rock and announced her debut album The Real Thing, The Determiner (produced by Alex Farrar) ahead of a 2026 release.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1084",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-11",
+   "y": 2026,
+   "m": 11,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The single Mess, and a run with holywatr",
+   "copy_text": "The single Mess, and a run with holywatr",
+   "copy_date": "Nov 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2027-02",
+   "y": 2027,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "mercury announced her debut album, The Real Thing, The Determiner, on Big Loud Rock for February 2027.",
+   "copy_text": "",
+   "source": "RET:D15e-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "future",
+   "future": true
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-05-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Playhouse, Whitley Bay",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000812"
+  },
+  {
+   "date": "2020-05-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Playhouse, Whitley Bay",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000812"
+  },
+  {
+   "date": "2020-10-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Palace Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000812"
+  },
+  {
+   "date": "2022-07-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000812"
+  },
+  {
+   "date": "2022-07-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000812"
+  }
+ ]
+}

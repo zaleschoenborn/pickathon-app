@@ -1,0 +1,198 @@
+{
+ "art_id": "ART-000719",
+ "name": "Leo Rondeau",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2013
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/leorondeau.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 1,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Down at the End of the Bar earned a Songwriter of the Year nomination from the Academy of Texas Music; Take It and Break It came out March 2013.",
+   "copy_text": "Down at the End of the Bar, a nominee",
+   "source": "RET:00460",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Months after Take It and Break It",
+   "copy_text": "Months after Take It and Break It",
+   "source": "lineup:leorondeau:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/9e968fb4e9bd.jpg",
+   "play": "V81690241/aa96304167",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 3 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1:20 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/9e968fb4e9bd.jpg",
+     "play": "V81690241/aa96304167"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Resistance In My Blood",
+     "photo": "https://i.ytimg.com/vi/Sh8FHiVD9ck/maxres2.jpg",
+     "play": "YSh8FHiVD9ck"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/602abbde4177.jpg",
+     "play": "V87253927/028a7ce201"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013-03",
+   "y": 2013,
+   "m": 3,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Take It and Break It comes out",
+   "copy_text": "Take It and Break It comes out",
+   "copy_date": "Mar 2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "ALB-002982",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-06",
+   "y": 2013,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Take It And Break It",
+   "copy_text": "",
+   "source": "ALB-002982",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-03",
+   "y": 2019,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Right On Time",
+   "copy_text": "",
+   "source": "ALB-002981",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-11",
+   "y": 2026,
+   "m": 11,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Back at the White Horse",
+   "copy_text": "Back at the White Horse",
+   "copy_date": "Nov 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2009-10-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Sam's Burger Joint Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000719"
+  },
+  {
+   "date": "2009-11-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Purple Fiddle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000719"
+  },
+  {
+   "date": "2015-06-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Scoot Inn",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000719"
+  },
+  {
+   "date": "2015-06-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Scoot Inn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000719"
+  },
+  {
+   "date": "2016-07-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Hi Hat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000719"
+  }
+ ]
+}

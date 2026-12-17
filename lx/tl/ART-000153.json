@@ -1,0 +1,410 @@
+{
+ "art_id": "ART-000153",
+ "name": "C.W. Stoneking",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2009,
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/cwstoneking.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 1,
+  "rooms": 20,
+  "first_reach": 5,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "1974-03",
+   "y": 1974,
+   "m": 3,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Australian blues singer-songwriter born March 15, 1974 in Katherine, Northern Territory; plays old-style country blues on National guitar and tenor banjo.",
+   "copy_text": "",
+   "source": "RET:00913",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006-09",
+   "y": 2006,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released King hokum",
+   "copy_text": "",
+   "source": "ALB-005239",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008-09",
+   "y": 2008,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Jungle Blues on King Hokum Records",
+   "copy_text": "",
+   "source": "ALB-002813",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:cwstoneking:2009",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8ce919fbaf7a.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Fri 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/8ce919fbaf7a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadow Stage",
+     "when": "Sat 8:45 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 7:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Jungle Blues won the ARIA for Best Blues and Roots Album in 2009, and Gon' Boogaloo won the same category at the 2015 ARIA Music Awards.",
+   "copy_text": "Jungle Blues, an ARIA winner",
+   "source": "RET:00914",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Gon' Boogaloo made year-end lists at Double J",
+   "copy_text": "",
+   "source": "YE:2009:ART-000153:ALB-000736:2014",
+   "from": "career_points",
+   "dup_of": "RET:00915",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-10",
+   "y": 2014,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Gon' Boogaloo came out in Australia in October 2014, six years after Jungle Blues, and in the U.S. in June 2016; it switched from his National guitar to an electric Jazzmaster.",
+   "copy_text": "",
+   "source": "RET:00915",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Gon' Boogaloo wins the same ARIA category",
+   "copy_text": "Gon' Boogaloo wins the same ARIA category",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back on his first American tour",
+   "copy_text": "Back on his first American tour",
+   "source": "lineup:cwstoneking:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f287af9ca220.jpg",
+   "play": "YUJJiTXzVRG8",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/f287af9ca220.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/ce93a760ff51.jpg",
+     "play": "YUJJiTXzVRG8"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "On a Desert Isle",
+     "photo": "https://i.ytimg.com/vi/TiLcQJX0pEU/maxres2.jpg",
+     "play": "YTiLcQJX0pEU"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Jungle Man",
+     "photo": "https://i.ytimg.com/vi/2Wbrnh-Rbqo/maxresdefault.jpg",
+     "play": "Y2Wbrnh-Rbqo"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A 23-date European tour",
+   "copy_text": "A 23-date European tour",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2001-06-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Old Bar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2001-08-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Old Bar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2004-06-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2004-06-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2007-10-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Metro Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2007-10-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Metro Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2008-12-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Governor Hindmarsh Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2010-09-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Kulturzentrum Schlachthof Wiesbaden",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2012-07-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "OLT Rivierenhof",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2013-06-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Sydney Opera House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2016-07-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "OLT Rivierenhof",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2018-08-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Newcastle Entertainment Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2018-09-01",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Hordern Pavilion",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2018-09-12",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "RAC Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2019-11-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Metropool",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2021-03-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Imperial Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2022-07-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Princess Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2023-01-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Eltham Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2025-09-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Tivoli",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  },
+  {
+   "date": "2026-08-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Governor Hindmarsh Hotel (The Gov)",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000153"
+  }
+ ]
+}

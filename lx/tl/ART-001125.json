@@ -1,0 +1,191 @@
+{
+ "art_id": "ART-001125",
+ "name": "Sunday Valley",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2011
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/sundayvalley.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 0,
+  "first_reach": 0,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Lexington, Kentucky band formed by Sturgill Simpson in 2004; played locally through 2008, then Simpson moved to Nashville and Utah before reviving it in 2010 as a trio with Gerald Evans (bass) and Edgar Purdom III (drums).",
+   "copy_text": "Sturgill Simpson forms the band",
+   "source": "RET:00296",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2004",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The set Simpson credits with his start",
+   "copy_text": "The set Simpson credits with his start",
+   "source": "lineup:sundayvalley:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ac8800863f17.jpg",
+   "play": "V28735540/ce45b0d17a",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Sat 2 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/ac8800863f17.jpg",
+     "play": "V28735540/ce45b0d17a"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Never Go To Town Again",
+     "photo": "https://i.ytimg.com/vi/aU19dWpeWTg/maxres3.jpg",
+     "play": "YaU19dWpeWTg"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The band's lone studio album, To the Wind and On to Heaven, came out in 2011 and is missing from streaming services.",
+   "copy_text": "",
+   "source": "RET:00297",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The band broke up in 2012, renamed Sturgill Simpson & The High Top Mountain Boys, and Simpson's solo debut High Top Mountain came out in 2013.",
+   "copy_text": "",
+   "source": "RET:00300",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The band breaks up, a year after the farm",
+   "copy_text": "The band breaks up, a year after the farm",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Simpson's High Top Mountain",
+   "copy_text": "Simpson's High Top Mountain",
+   "copy_date": "2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "moment",
+   "rank": 1,
+   "checked": "no",
+   "text": "Won Best Country Album, nominated Album of the Year at the 59th Grammys",
+   "copy_text": "",
+   "source": "EV:RM0015467",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Opened for Dead & Company in Golden Gate Park Aug 2025",
+   "copy_text": "",
+   "source": "EV:RM0015470",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Red Rocks Sept 2025",
+   "copy_text": "",
+   "source": "EV:RM0015470",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": []
+}

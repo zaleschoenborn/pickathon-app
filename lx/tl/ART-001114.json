@@ -1,0 +1,458 @@
+{
+ "art_id": "ART-001114",
+ "name": "Steve Gunn",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2014,
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/stevegunn.html"
+ },
+ "counts": {
+  "beats": 17,
+  "repeats": 2,
+  "rooms": 13,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2009-11",
+   "y": 2009,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Boerum Palace on Three Lobed Recordings",
+   "copy_text": "",
+   "source": "ALB-002196",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0029651",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Time Off made year-end lists at Urban Outfitters",
+   "copy_text": "",
+   "source": "YE:2014:ART-001114:ALB-000399:2013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Just as his solo career took off",
+   "copy_text": "Just as his solo career took off",
+   "source": "lineup:stevegunn:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7d96b8162820.jpg",
+   "play": "Yzhmb8hWfNtM",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 5 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sat 12:30 am, late",
+     "photo": "tools/lineup_2027_r1/img/7d96b8162820.jpg",
+     "play": ""
+    },
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Wildwood",
+     "photo": "https://i.ytimg.com/vi/zhmb8hWfNtM/maxres3.jpg",
+     "play": "Yzhmb8hWfNtM"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Way Out Weather",
+     "photo": "https://i.ytimg.com/vi/eyB-jRQSbdI/maxres2.jpg",
+     "play": "YeyB-jRQSbdI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Way Out Weather made year-end lists at Double J, Grantland and MAGNET",
+   "copy_text": "Way Out Weather, on Paradise of Bachelors",
+   "source": "YE:2014:ART-001114:ALB-000599:2014",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-06",
+   "y": 2014,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released FRKWYS Vol. 11: Cantos de Lisboa on RVNG",
+   "copy_text": "",
+   "source": "ALB-000588",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-02",
+   "y": 2015,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Seasonal Hire on Thrill Jockey",
+   "copy_text": "",
+   "source": "ALB-000759",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Eyes on the Lines made year-end lists at BrooklynVegan, Drift and MOJO",
+   "copy_text": "",
+   "source": "YE:2014:ART-001114:ALB-001150:2016",
+   "from": "career_points",
+   "dup_of": "RET:01832",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-06",
+   "y": 2016,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Eyes on the Lines was his first album for Matador, following 2014's Way Out Weather.",
+   "copy_text": "Eyes on the Lines, on Matador",
+   "source": "RET:01832",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back three years later",
+   "copy_text": "Back three years later",
+   "source": "lineup:stevegunn:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e034b9429697.jpg",
+   "play": "V232896450/ea90c380ff",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/e034b9429697.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 2:10 pm",
+     "photo": "tools/lineup_2027_r1/img/7e1a3e3fb732.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/1d83d4af8c48.jpg",
+     "play": "V232896450/ea90c380ff"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Park Bench Smile",
+     "photo": "tools/lineup_2027_r1/img/148b6605c257.jpg",
+     "play": "YOVF6Cckzx1E"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Unseen In Between made year-end lists at Drift, MOJO and Uncut",
+   "copy_text": "",
+   "source": "YE:2014:ART-001114:ALB-002038:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Other You made year-end lists at MOJO, Uncut and Under the Radar",
+   "copy_text": "",
+   "source": "YE:2014:ART-001114:ALB-003253:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0029765",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-03",
+   "y": 2023,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Reflections Vol. 1: Let the Moon Be a Planet on RVNG",
+   "copy_text": "",
+   "source": "ALB-004194",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Daylight Daylight comes out on No Quarter",
+   "copy_text": "Daylight Daylight comes out on No Quarter",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Daylight Daylight made year-end lists at Uncut and Under the Radar",
+   "copy_text": "",
+   "source": "YE:2014:ART-001114:ALB-006430:2025",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Music for Writers on Three Lobed Recordings",
+   "copy_text": "",
+   "source": "ALB-006206",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-10-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Nightlight",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2010-10-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kung Fu Necktie",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2013-09-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2015-06-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Werkstätten- & Kulturhaus (WUK)",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2015-06-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Palace",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2017-04-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zonnehuis",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2019-03-27",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Arena Wien",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2019-09-17",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "London Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2020-04-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "High Noon Saloon",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2021-12-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Terminal West",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2023-04-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote Zaal, Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2024-04-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trix Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  },
+  {
+   "date": "2026-11-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Grand",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001114"
+  }
+ ]
+}

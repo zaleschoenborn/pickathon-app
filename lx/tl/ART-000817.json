@@ -1,0 +1,183 @@
+{
+ "art_id": "ART-000817",
+ "name": "Mic Capes",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/miccapes.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Rise and Grind, Concrete Dreams (2016) and Sheesh (2017, with producer Drae Slapz).",
+   "copy_text": "Rise and Grind, his first record",
+   "source": "RET:00724",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2012",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "St. Johns, Portland rapper who started recording in 2012; Willamette Week named him rapper of the year in 2015.",
+   "copy_text": "",
+   "source": "RET:00723",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Willamette Week's rapper of the year",
+   "copy_text": "Willamette Week's rapper of the year",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-02",
+   "y": 2016,
+   "m": 2,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Mississippi Studios headline Feb 11 2016",
+   "copy_text": "",
+   "source": "EV:RM0049599",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The year of Sheesh",
+   "copy_text": "The year of Sheesh",
+   "source": "lineup:miccapes:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/441c147758ac.jpg",
+   "play": "Y3OA9rd4lbvw",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 10 pm",
+     "photo": "tools/lineup_2027_r1/img/441c147758ac.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/924729ce862e.jpg",
+     "play": "Y3OA9rd4lbvw"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "No More",
+     "photo": "tools/lineup_2027_r1/img/9e4a2b644bb6.jpg",
+     "play": "YKe3POpvqmmQ"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2021-07",
+   "y": 2021,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released fourth studio project 'In Spite Of…'.",
+   "copy_text": "",
+   "source": "RET:ON7a-0071",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "SHEESH II: With All Due Respect...",
+   "copy_text": "SHEESH II: With All Due Respect...",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-02-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000817"
+  },
+  {
+   "date": "2016-02-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000817"
+  },
+  {
+   "date": "2017-11-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Roseland Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000817"
+  }
+ ]
+}

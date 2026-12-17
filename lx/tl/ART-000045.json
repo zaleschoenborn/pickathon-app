@@ -1,0 +1,159 @@
+{
+ "art_id": "ART-000045",
+ "name": "Andrew Marlin",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/andrewmarlin.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Buried in a Cape, an instrumental record",
+   "copy_text": "Buried in a Cape, an instrumental record",
+   "copy_date": "2018",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Solo, the Watchhouse weekend",
+   "copy_text": "Solo, the Watchhouse weekend",
+   "source": "lineup:andrewmarlin:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c7c0cca6b057.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/c7c0cca6b057.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Curation",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/7b65c42d3f71.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023-11",
+   "y": 2023,
+   "m": 11,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Nominated, as a member of Mighty Poplar, for the Grammy for Best Bluegrass Album (Mighty Poplar) at the 66th Grammy Awards.",
+   "copy_text": "A Grammy nomination for Mighty Poplar",
+   "source": "RET:C88a-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Nov 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Watchhouse releases Rituals, their eighth album",
+   "copy_text": "Watchhouse releases Rituals, their eighth album",
+   "copy_date": "May 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2018-12-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Evening Muse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000045"
+  },
+  {
+   "date": "2018-12-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Evening Muse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000045"
+  },
+  {
+   "date": "2023-06-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Ramkat",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000045"
+  },
+  {
+   "date": "2023-06-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Haw River Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000045"
+  },
+  {
+   "date": "2024-11-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Ark",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000045"
+  },
+  {
+   "date": "2026-05-13",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Bijou Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000045"
+  }
+ ]
+}

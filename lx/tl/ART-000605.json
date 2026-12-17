@@ -1,0 +1,354 @@
+{
+ "art_id": "ART-000605",
+ "name": "Joan Shelley",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/joanshelley.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 1,
+  "rooms": 13,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "2014-09",
+   "y": 2014,
+   "m": 9,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Electric Ursa (September 30, 2014), her first for No Quarter, recorded in Louisville; Pitchfork called it her \"absolute arrival.\".",
+   "copy_text": "",
+   "source": "RET:02086",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A treasured farm visitor",
+   "copy_text": "A treasured farm visitor",
+   "source": "lineup:joanshelley:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5011ffb19da1.jpg",
+   "play": "Yoi_KA8T3GFE",
+   "sets": [
+    {
+     "stage": "Meadow Stage",
+     "when": "Fri 5:10 pm",
+     "photo": "tools/lineup_2027_r1/img/5011ffb19da1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 2:10 pm",
+     "photo": "tools/lineup_2027_r1/img/78ba6296ccfd.jpg",
+     "play": "Yoi_KA8T3GFE"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Brighter Than The Blues",
+     "photo": "https://i.ytimg.com/vi/fp45ArROd4w/maxres2.jpg",
+     "play": "Yfp45ArROd4w"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Fest",
+     "photo": "tools/lineup_2027_r1/img/527b5011c904.jpg",
+     "play": "V139986340/4f7e9fa3ee"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0033958",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Louisville, Kentucky singer-songwriter; she lives a block from guitarist Nathan Salsburg in the Clifton neighborhood.",
+   "copy_text": "",
+   "source": "RET:01681",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-09",
+   "y": 2015,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Over and Even, her third solo album, came out in September 2015 on No Quarter, recorded in a cold Kentucky barn with Daniel Martin Moore producing; Will Oldham sings a duet.",
+   "copy_text": "Over and Even, on No Quarter",
+   "source": "RET:01682",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Joan Shelley made year-end lists at NPR Music and Q Magazine",
+   "copy_text": "",
+   "source": "YE:2015:ART-000605:ALB-001444:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-04",
+   "y": 2017,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Her 2017 self-titled album was cut at Wilco's Loft in Chicago, with Spencer Tweedy on drums; Paste said Over and Even was among 2015's best.",
+   "copy_text": "Joan Shelley, cut at Wilco's Loft",
+   "source": "RET:01684",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Like The River Loves The Sea made year-end lists at Fopp, Paste and Q Magazine",
+   "copy_text": "",
+   "source": "YE:2015:ART-000605:ALB-002324:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "a record made year-end lists at God Is In The TV, MOJO and The Philadelphia Inquirer",
+   "copy_text": "",
+   "source": "YE:2015:ART-000605::2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Mood Ring made year-end lists at Paste",
+   "copy_text": "",
+   "source": "YE:2015:ART-000605:ALB-005502:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Real Warmth, recorded in Toronto, comes out",
+   "copy_text": "Real Warmth, recorded in Toronto, comes out",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Real Warmth made year-end lists at Uncut",
+   "copy_text": "",
+   "source": "YE:2015:ART-000605:ALB-006358:2025",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-02-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zanzabar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2013-02-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zanzabar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2015-03-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Rote Fabrik",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2015-09-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Bomhard Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2016-03-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2016-03-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2017-07-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Kessler Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2018-04-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "McCarter Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2019-12-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Stoughton Opera House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2020-06-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2021-05-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Deaf Institute",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2024-09-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  },
+  {
+   "date": "2025-10-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Public Records",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000605"
+  }
+ ]
+}

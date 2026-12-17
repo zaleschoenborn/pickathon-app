@@ -1,0 +1,443 @@
+{
+ "art_id": "ART-000191",
+ "name": "Charlie Parr",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2011,
+  2014
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/charlieparr.html"
+ },
+ "counts": {
+  "beats": 14,
+  "repeats": 0,
+  "rooms": 17,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "1967",
+   "y": 1967,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born in Austin, Minnesota, raised in Hollandale, and began his music career in Duluth.",
+   "copy_text": "",
+   "source": "RET:00332",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2002",
+   "y": 2002,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut recordings came in 2002 (1922 and Criminals and Sinners), made in Duluth; he kept Duluth as home base for the next decade.",
+   "copy_text": "1922 and Criminals and Sinners",
+   "source": "RET:00333",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2002",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2002",
+   "y": 2002,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Duluth, Minnesota folk-blues singer who began recording in 2002 with Criminals & Sinners; plays resonator guitar and open-back banjo.",
+   "copy_text": "",
+   "source": "RET:01125",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008-11",
+   "y": 2008,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Roustabout on Misplaced Music",
+   "copy_text": "",
+   "source": "ALB-002427",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-11",
+   "y": 2010,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released When the Devil Goes Blind on Nero's Neptune",
+   "copy_text": "",
+   "source": "ALB-000858",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:charlieparr:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/r2oHsVNCHtc/maxres1.jpg",
+   "play": "Yr2oHsVNCHtc",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Fri 6:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 5:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 1 am, late",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Midnight Has Come &amp; Gone",
+     "photo": "https://i.ytimg.com/vi/r2oHsVNCHtc/maxres1.jpg",
+     "play": "Yr2oHsVNCHtc"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Mastodon",
+     "photo": "",
+     "play": "YpqXJm_yrUCA"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Keep Your Hands on the Plow (traditional songs, Duluth musicians incl. his wife) came out Dec 2011; later Red House albums and Smithsonian Folkways 2021.",
+   "copy_text": "Keep Your Hands on the Plow",
+   "source": "RET:00337",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Dec 2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-02",
+   "y": 2013,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Barnswallow, his eleventh studio album, came out in February 2013, engineered by Tom Herbers.",
+   "copy_text": "",
+   "source": "RET:01126",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back three years later",
+   "copy_text": "Back three years later",
+   "source": "lineup:charlieparr:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 12:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Tree Line Stage",
+     "when": "Sun 3:40 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Signed with Red House Records in 2015 and released Stumpjumper (2015, produced with Phil Cook) and Dog (2017); Sing Out! named Stumpjumper a best of 2015.",
+   "copy_text": "",
+   "source": "RET:01127",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-08",
+   "y": 2019,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Charlie Parr",
+   "copy_text": "",
+   "source": "ALB-002326",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Smithsonian Folkways releases one of his albums",
+   "copy_text": "Smithsonian Folkways releases one of his albums",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-03",
+   "y": 2024,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Little Sun on Smithsonian Folkways, Folkways",
+   "copy_text": "",
+   "source": "ALB-004884",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Rooming House on Smithsonian Folkways",
+   "copy_text": "",
+   "source": "ALB-007480",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2005-08-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jackpot Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2005-08-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jackpot Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2007-02-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "First Avenue",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2007-04-13",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Metro",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2007-04-13",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Metro",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2011-11-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bush Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2013-04-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Orpheum Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2016-09-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hook & Ladder Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2017-09-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Higher Ground",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2018-11-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Palace Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2019-12-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Rialto Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2021-11-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Palace Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2022-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Commonwealth Room",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2023-11-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2024-07-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Driftless Music Gardens",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2026-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Meyer Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  },
+  {
+   "date": "2027-03-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Stoughton Opera House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000191"
+  }
+ ]
+}

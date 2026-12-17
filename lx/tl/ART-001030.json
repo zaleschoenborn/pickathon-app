@@ -1,0 +1,486 @@
+{
+ "art_id": "ART-001030",
+ "name": "Sam Amidon",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015,
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/samamidon.html"
+ },
+ "counts": {
+  "beats": 17,
+  "repeats": 0,
+  "rooms": 16,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "beats": [
+  {
+   "date": "1981-06",
+   "y": 1981,
+   "m": 6,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born June 3, 1981 in Brattleboro, Vermont, to folk-singing parents Peter and Mary Alice Amidon, who had performed with Bread and Puppet Theater.",
+   "copy_text": "",
+   "source": "RET:01046",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007-01",
+   "y": 2007,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released All Is Well on Bedroom Community",
+   "copy_text": "",
+   "source": "ALB-001169",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007-02",
+   "y": 2007,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released But This Chicken Proved False Hearted on Plug Research",
+   "copy_text": "",
+   "source": "ALB-002906",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I See the Sign made year-end lists at MOJO",
+   "copy_text": "",
+   "source": "YE:2015:ART-001030:ALB-000130:2010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "His Nonesuch run started with Bright Sunny South, then Lily-O (2014) and The Following Mountain (2017); the latter was the first with all original songs.",
+   "copy_text": "",
+   "source": "RET:01047",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Bright Sunny South made year-end lists at eMusic",
+   "copy_text": "",
+   "source": "YE:2015:ART-001030:ALB-000367:2013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Vermont-born singer, fiddler and banjoist who reimagines traditional folk songs; his Nonesuch debut was Bright Sunny South on May 14, 2013.",
+   "copy_text": "Bright Sunny South, his Nonesuch debut",
+   "source": "RET:01480",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0035619",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-09",
+   "y": 2014,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Lily-O (Sep 30, 2014, Nonesuch) was made with guitarist Bill Frisell; NPR said he approaches the genre with adventure, not reverence.",
+   "copy_text": "Lily-O, made with Bill Frisell, comes out",
+   "source": "RET:01481",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first weekend here",
+   "copy_text": "His first weekend here",
+   "source": "lineup:samamidon:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/0b372882a868.jpg",
+   "play": "Y19Wm3S86fco",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 12:40 pm",
+     "photo": "tools/lineup_2027_r1/img/0b372882a868.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 5:10 pm",
+     "photo": "tools/lineup_2027_r1/img/34c199e606ef.jpg",
+     "play": "Y19Wm3S86fco"
+    },
+    {
+     "stage": "KEXP at Pickathon",
+     "when": "Your Lone Journey",
+     "photo": "tools/lineup_2027_r1/img/6c101c9f64da.jpg",
+     "play": "YZvhrZibqG-Q"
+    },
+    {
+     "stage": "Logging Road Sessions",
+     "when": "Down The Line",
+     "photo": "tools/lineup_2027_r1/img/6ef2d0da1087.jpg",
+     "play": "YHuE7pa2FQk0"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017-05",
+   "y": 2017,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Following Mountain on Nonesuch",
+   "copy_text": "The Following Mountain, all his own songs",
+   "source": "ALB-001496",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Touring his own songs",
+   "copy_text": "Touring his own songs",
+   "source": "lineup:samamidon:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/80977fe74c2e.jpg",
+   "play": "V320073084",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/80977fe74c2e.jpg",
+     "play": "V320073084"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 6:30 pm",
+     "photo": "tools/lineup_2027_r1/img/abc01c57e9b3.jpg",
+     "play": "YPilu0fd6ni8"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/ab5778778ce7.jpg",
+     "play": "YtskhVVtdAJM"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Black Jack Grove",
+     "photo": "https://i.ytimg.com/vi/tskhVVtdAJM/maxres3.jpg",
+     "play": "YtskhVVtdAJM"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "In 2018 he toured The Following Mountain, his first album of his own songs, from Big Ears to an October run across the UK.",
+   "copy_text": "",
+   "source": "RET:02195",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-10",
+   "y": 2020,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Sam Amidon on Nonesuch",
+   "copy_text": "",
+   "source": "ALB-002819",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-10",
+   "y": 2020,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "A self-titled Nonesuch album of nine traditional-song takes came out Oct 23, 2020.",
+   "copy_text": "A self-titled Nonesuch album",
+   "source": "RET:01049",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Salt River made year-end lists at Loud And Quiet Albums of the Year",
+   "copy_text": "",
+   "source": "YE:2015:ART-001030:ALB-005680:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-02",
+   "y": 2026,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Willows on PLATOON LTD",
+   "copy_text": "",
+   "source": "ALB-006888",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2006-04-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Stone",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2006-04-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Stone",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2008-05-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Patronaat",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2009-02-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cirque Royal / Koninklijk Circus",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2009-11-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Auditorio M.A.R.C.O.",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2010-11-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Roepaen",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2011-05-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cork Opera House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2012-05-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Vicar Street",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2014-04-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cactus Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2017-05-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ordway Center For The Perf. Arts",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2018-09-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Holland Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2020-10-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kings Place",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2021-07-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "MS Rheinfantasie Monheim",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2023-05-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ancienne Belgique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2024-03-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Poisson Rouge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  },
+  {
+   "date": "2026-02-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Guildhall Arts Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001030"
+  }
+ ]
+}

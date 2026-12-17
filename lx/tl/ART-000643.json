@@ -1,0 +1,337 @@
+{
+ "art_id": "ART-000643",
+ "name": "Jupiter & Okwess",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/jupiterokwess.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "1963",
+   "y": 1963,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Jupiter Bokondji was born in Kinshasa Dec 16 1963; he came to wider notice in the 2006 documentary Jupiter's Dance.",
+   "copy_text": "",
+   "source": "RET:00587",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The documentary Jupiter's Dance is released",
+   "copy_text": "The documentary Jupiter's Dance is released",
+   "copy_date": "2006",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "WOMAD 2012, Glastonbury 2013",
+   "copy_text": "",
+   "source": "EV:RM0059187",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Hotel Univers, their first album, comes out",
+   "copy_text": "Hotel Univers, their first album, comes out",
+   "copy_date": "2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Hotel Univers and Kin Sonic (2017) with Damon Albarn, Warren Ellis and Robert Del Naja guesting.",
+   "copy_text": "",
+   "source": "RET:00588",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-07",
+   "y": 2017,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Kin Sonic",
+   "copy_text": "Kin Sonic, with Damon Albarn",
+   "source": "ALB-001551",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Kin Sonic made year-end lists at PopMatters and The New York Times",
+   "copy_text": "",
+   "source": "YE:2019:ART-000643:ALB-001551:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Saturday night on the Treeline",
+   "copy_text": "Saturday night on the Treeline",
+   "source": "lineup:jupiterokwess:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e5d2d8052058.jpg",
+   "play": "YjHBUCs7yQSA",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 10 pm",
+     "photo": "tools/lineup_2027_r1/img/e5d2d8052058.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/aab7fb26d666.jpg",
+     "play": "YjHBUCs7yQSA"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Ekombe",
+     "photo": "https://i.ytimg.com/vi/4KDGY-Hv_2c/maxres3.jpg",
+     "play": "V368634322"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Na Kozonga made year-end lists at MondoSonoro",
+   "copy_text": "",
+   "source": "YE:2019:ART-000643:ALB-003161:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-04",
+   "y": 2021,
+   "m": 4,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Jupiter & Okwess released Na Kozonga, with guests including the Preservation Hall Jazz Band horns, Ana Tijoux and Marcelo D2.",
+   "copy_text": "Na Kozonga",
+   "source": "RET:D14i-0006",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Their career peak was 2023: Coachella in April, Bonnaroo, Lincoln Center, the Kennedy Center Millennium Stage, Paradiso, the Boulder Theater, The Roxy and Lee's Palace",
+   "copy_text": "",
+   "source": "EV:RM0059240",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-04",
+   "y": 2023,
+   "m": 4,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Performed at Coachella April 2023",
+   "copy_text": "",
+   "source": "EV:RM0059226",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-01",
+   "y": 2025,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Ekoya on Airfono",
+   "copy_text": "",
+   "source": "ALB-005801",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-03-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "ABClub, Ancienne Belgique",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2017-03-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "ABClub, Ancienne Belgique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2017-03-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Tetris",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2018-06-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Théâtre antique de Fourvière",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2018-10-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Boston University",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2019-07-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2020-06-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Cedar Cultural Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2022-12-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Espace 93 Victor Hugo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2024-07-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Rooftop, Elsewhere",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  },
+  {
+   "date": "2026-10-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hiroshima Mon Amour",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000643"
+  }
+ ]
+}

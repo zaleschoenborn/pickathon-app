@@ -1,0 +1,131 @@
+{
+ "art_id": "ART-000005",
+ "name": "1939 Ensemble",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/1939ensemble.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 3
+ },
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Drums and vibes on the farm",
+   "copy_text": "Drums and vibes on the farm",
+   "source": "lineup:1939ensemble:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/49cafc1f4bee.jpg",
+   "play": "YQAhMakentwA",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/49cafc1f4bee.jpg",
+     "play": "YQAhMakentwA"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 2:50 pm",
+     "photo": "tools/lineup_2027_r1/img/81e25d9b261a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018-01",
+   "y": 2018,
+   "m": 1,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Their Beats & Saints EP came out in January 2018, then New Cinema, their fourth release, mixed by Tortoise's John McEntire, later in 2018.",
+   "copy_text": "",
+   "source": "RET:02151",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-01",
+   "y": 2018,
+   "m": 1,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Beats & Saints EP came out on Jealous Butcher in January 2018, with a release show at Mississippi Studios on Jan 12, 2018.",
+   "copy_text": "Beats & Saints, on Jealous Butcher",
+   "source": "RET:01195",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "José Medeles in the stage production The Foggy Dew",
+   "copy_text": "José Medeles in the stage production The Foggy Dew",
+   "copy_date": "Oct 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-04-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000005"
+  },
+  {
+   "date": "2011-06-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bunk Bar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000005"
+  },
+  {
+   "date": "2017-04-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000005"
+  }
+ ]
+}

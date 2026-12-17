@@ -1,0 +1,256 @@
+{
+ "art_id": "ART-000274",
+ "name": "DakhaBrakha",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/dakhabrakha.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "beats": [
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Kyiv quartet formed in 2004 at the Dakh Contemporary Arts Center as a theater music project of director Vladyslav Troitskyi; they call their sound \"ethno-chaos.\".",
+   "copy_text": "Music for a Kyiv theater",
+   "source": "RET:00892",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2004",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Played NPR's Tiny Desk in April 2015 and globalFEST in 2014; KEXP live session April 23, 2017.",
+   "copy_text": "",
+   "source": "RET:00893",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-04",
+   "y": 2015,
+   "m": 4,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "NPR Tiny Desk April 2015",
+   "copy_text": "Play a Tiny Desk concert for NPR",
+   "source": "EV:RM0052804",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Filling concert halls across North America",
+   "copy_text": "Filling concert halls across North America",
+   "copy_date": "2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Four sets, and a staff favorite",
+   "copy_text": "Four sets, and a staff favorite",
+   "source": "lineup:dakhabrakha:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d69f2344c684.jpg",
+   "play": "YUfBqptcgwfc",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 11 pm",
+     "photo": "tools/lineup_2027_r1/img/d69f2344c684.jpg",
+     "play": "YUfBqptcgwfc"
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 7:10 pm",
+     "photo": "tools/lineup_2027_r1/img/33bca3a3e6cd.jpg",
+     "play": "YhNECFTqolHo"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018-07",
+   "y": 2018,
+   "m": 7,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "The Kyiv quartet called off its whole spring 2018 US tour for family reasons, then came back that summer, playing City Winery DC on July 23.",
+   "copy_text": "",
+   "source": "RET:02197",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Awarded Ukraine's Shevchenko National Prize in 2020.",
+   "copy_text": "Shevchenko National Prize",
+   "source": "RET:00894",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-04",
+   "y": 2022,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Toured the U.S. in April 2022 weeks after Russia's invasion; NPR reported the band calls itself an ambassador of free Ukraine.",
+   "copy_text": "",
+   "source": "RET:00895",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-05-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "4AD Muziekclub",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2012-05-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "4AD Muziekclub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2013-04-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Moriska Paviljongen",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2014-08-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Capitol Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2014-11-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Palais Montcalm",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2016-05-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Walton Arts Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2017-11-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Music Center at Strathmore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2020-01-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Café de la Danse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2021-05-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "International Center of Culture and Arts (October Palace)",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  },
+  {
+   "date": "2027-02-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Webster Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000274"
+  }
+ ]
+}

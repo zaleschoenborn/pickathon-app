@@ -1,0 +1,297 @@
+{
+ "art_id": "ART-001345",
+ "name": "Willie Watson",
+ "built": "2026-12-17",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2014
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "shelf_page": "lx/a/williewatson.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 13,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "beats": [
+  {
+   "date": "1998",
+   "y": 1998,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born September 23 1979 in Watkins Glen, New York; co-founded Old Crow Medicine Show (1998 to 2000, Boone, NC), left in 2011.",
+   "copy_text": "",
+   "source": "RET:00406",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Folk Singer summer",
+   "copy_text": "The Folk Singer summer",
+   "source": "lineup:williewatson:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f6dae5d6a269.jpg",
+   "play": "YKkbisHcW2Ko",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/f6dae5d6a269.jpg",
+     "play": "YKkbisHcW2Ko"
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/d4402ad109dd.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut solo album Folk Singer Vol. 1 on Acony Records, produced by David Rawlings.",
+   "copy_text": "",
+   "source": "RET:D11d-0133",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Folk Singer, Vol. 1 made year-end lists at Uncut",
+   "copy_text": "",
+   "source": "YE:2014:ART-001345:ALB-000708:2014",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0031125",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-05",
+   "y": 2014,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Folk Singer Vol. 1 (Acony, May 6 2014), produced by David Rawlings at Woodland Sound in Nashville in two two-day sessions.",
+   "copy_text": "Folk Singer Vol. 1, produced by David Rawlings",
+   "source": "RET:00407",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Folksinger Vol. 2 (Acony, Sept 15 2017); plays in Dave Rawlings Machine; Newport Folk appearances.",
+   "copy_text": "Folk Singer Vol. 2",
+   "source": "RET:00409",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A self-titled album of original songs",
+   "copy_text": "A self-titled album of original songs",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-09",
+   "y": 2024,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Willie Watson on Little Operation Records, Thirty Tigers",
+   "copy_text": "",
+   "source": "ALB-005446",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-03-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bootleg Bar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2013-03-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bootleg Bar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2014-07-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cat's Cradle",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2014-07-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cat's Cradle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2015-07-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Weesner Amphitheater, Minnesota Zoo",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2015-07-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Weesner Amphitheater, Minnesota Zoo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2016-10-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Jefferson Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2019-12-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Felton Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2020-10-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Ardmore Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2023-12-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ryman Auditorium",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2024-12-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Ardmore Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2025-11-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bluebird Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  },
+  {
+   "date": "2026-08-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Ventura Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001345"
+  }
+ ]
+}
