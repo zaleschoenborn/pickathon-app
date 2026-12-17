@@ -1695,7 +1695,7 @@
     if (!isle) { lastHood = ''; return; }
     if (!data()) return;
     if (!M) makeMap();
-    if (landedOnFarm() && !M._wel) { M._wel = 1; var D0 = data() || {}, XW = (D0.xpWords && D0.xpWords.home) || {}, t0 = top(), hn0 = t0.r === 'hood' && D0.hoods && D0.hoods[t0.h] ? D0.hoods[t0.h].n : '';
+    if (false && landedOnFarm() && !M._wel) { M._wel = 1;   /* Dec 17 14:18 (Zale): no welcome pop-up; the Farm opens straight on the map and the half-height guide, whose front page carries the line */ var D0 = data() || {}, XW = (D0.xpWords && D0.xpWords.home) || {}, t0 = top(), hn0 = t0.r === 'hood' && D0.hoods && D0.hoods[t0.h] ? D0.hoods[t0.h].n : '';
       var wl = document.createElement('section'); wl.className = 'pkpl-welcome'; wl.setAttribute('aria-label', 'Welcome to Pickathon');
       wl.innerHTML = '<button type="button" class="pkpl-wx" aria-label="Close">\u00d7</button><p class="pkpl-wk"><img src="logo27-gold.png" alt="">' + esc(M0W.welcomeKick || 'Pickathon · Aug 5–8, 2027 · Happy Valley, Oregon') + '</p><h2>' + esc(M0W.welcomeHead || 'Summer camp for your soul') + '</h2><p class="pkpl-wl">' + esc(M0W.welcome || XW.campIntro || 'Each year, Pickathon builds a city of neighborhoods. Then it\u2019s gone.') + '</p><div class="pkpl-wb"><button type="button" class="pk-cta pri" data-w="in">' + esc(hn0 ? 'Step inside ' + hn0 : 'Explore the farm') + '</button></div>';   /* Zale Dec 2 (design_home-89): no Tickets button on the welcome card */
       M.el.appendChild(wl); document.body.classList.add('pkpl-welc');
