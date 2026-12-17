@@ -65,7 +65,7 @@ _keep = {'Lucky Barn', 'Grove', 'Market', 'Paddock', 'Woods', 'Cherry Hill', 'Co
 if 'Architecture' in G:
     G['Architecture']['slides'] = [z for z in G['Architecture']['slides'] if z.get('slot') == 'hero' or (z.get('pl') in _keep and z.get('pl') != 'Lucky Barn')]
     for _s in G['Architecture']['slides']:
-        if _s.get('pl') == 'Grove' and _s.get('slot') != 'hero': _s.update({'pho': 'PHO-0042206', 'i': 'i/gr27/pho-0042206.webp', 'y': '2026', 'p': '50% 45%', 'pt': '50% 45%'})
+        if _s.get('pl') == 'Grove' and _s.get('slot') != 'hero': _s.update({'pho': 'PHO-0042202', 'i': 'i/gr27/pho-0042202.webp', 'y': '2026', 'p': '55% 55%', 'pt': '55% 55%'})   # Zale 09:03: the lattice from the side; the frog is the Grove's art installation, not its Art lead
 # Dec 17 08:59 (Zale): Art starts at the Paddock (2025 night, lit forms over the crowd, cropped to the forms); the Bramble is one slide, not the lead
 if 'Architecture' in G:
     _S = G['Architecture']['slides']; _h = [z for z in _S if z.get('slot') == 'hero']
