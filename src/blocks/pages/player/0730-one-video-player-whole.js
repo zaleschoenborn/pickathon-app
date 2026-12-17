@@ -2889,7 +2889,7 @@
       P + ' .pk-vo-cvt .w em{font:500 16px/1.3 system-ui,sans-serif;font-style:normal;color:#D8D2C6}',
       P + ' .pk-vo-cvr{position:absolute;left:50%;top:40%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff;background:rgba(8,10,7,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
       P + ' .pk-vo-cvr svg{width:30px;height:30px;margin-left:4px}',
-      P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000!important;background:#000 center/cover no-repeat}',
+      P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000,0 12px 16px -10px rgba(0,0,0,.75)!important;background:#000 center/cover no-repeat}',
       /* the site's back arrow: white on a dark disc, 52px tap */
       P + ' .pk-vo-bk{position:absolute;left:6px;top:6px;z-index:5;width:52px;height:52px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}',
       P + ' .pk-vo-bk i{width:44px;height:44px;box-sizing:border-box;border:1.5px solid rgba(242,237,227,.6);box-shadow:0 2px 12px rgba(0,0,0,.5);border-radius:50%;background:rgba(21,17,15,.8);display:flex;align-items:center;justify-content:center}',
@@ -3134,15 +3134,27 @@
       '.pk-vo-mini button:focus-visible{outline:2px solid #F2CF62;outline-offset:-3px}',
       /* Dec 17 14:02-14:04 (Zale): the now-playing bar is smoked glass over the tiles (deep charcoal, about 75%, strong blur) with a
          cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
-      '.pk-vo-shf:not(#pkz){background:rgba(31,27,28,.74);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
+      '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.62);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
       '.pk-vo-shf:not(#pkz):before{top:10px;width:40px;margin-left:-20px;background:rgba(242,237,227,.55)}',
       '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
       '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
       '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
       '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
       '.pk-vo-shf.lu .ctl .c svg{width:20px;height:20px}',
-      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(31,27,28,calc(.74 + .26 * var(--pkF,1)));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
-      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:#1F1B1C}',
+      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(43,38,40,calc(.62 + .38 * var(--pkF,1)));transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .25s;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
+      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:#2B2628;border-radius:0;box-shadow:none}',
+      /* Dec 17 15:34 (Zale: "what about when it's all the way up?"): docked under the video the sheet squares its corners (the gold line
+         under the video is its top edge); reading down, the header slims to one line with a hairline and a soft shadow, the same edge
+         as anything that slides under a fixed bar */
+      '.pk-vo-ln .pk-vo-lnx:not(#pkz){background:none}',
+      '.pk-vo-ln .pk-vo-lnh{position:relative;z-index:2;transition:padding .2s}',
+      '.pk-vo-ln .pk-vo-lnh img{transition:width .2s,height .2s}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh{box-shadow:0 1px 0 rgba(242,237,227,.12),0 10px 14px -10px rgba(0,0,0,.7);padding-bottom:8px!important}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh img{width:36px!important;height:36px!important}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t span{display:none!important}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t b:not(#pkz#pkz){font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-hd{height:16px}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-hd i{margin-top:6px}',
       '.pk-vo-ln .pk-vo-hd i{width:40px;background:rgba(242,237,227,.55)}',
       /* Dec 17 14:01 (Zale): a thin gold line along the bottom of every video (YouTube too), which is also the clean edge the tiles slide under */
       '.pk-vo-prl{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(242,237,227,.2);pointer-events:none}',
@@ -5264,6 +5276,7 @@
          every video of theirs, year by year (session series included), in this same player */
       if (!(shm && shm.artist)) artLine(ln, M.a || '');
       var sb = phEl('div', 'pk-vo-sb');
+      sb.addEventListener('scroll', function () { var on = sb.scrollTop > 48; if (ln.classList.contains('pk-vo-lnsm') !== on) ln.classList.toggle('pk-vo-lnsm', on); }, { passive: true });
       phPullDown(sb, ln, function () {
         phLiner(false);
       });
