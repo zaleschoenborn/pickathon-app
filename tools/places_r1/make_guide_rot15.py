@@ -57,5 +57,8 @@ for r in csv.DictReader(open(UP + 'photo_catalog/df222_dec15/df232_guide_rotatio
         {'pho': r['pho_id'], 'i': i, 'p': f[0], 'pt': f[1], 'y': r['year'], 'pl': r['place'], 'slot': r['slot'], 'who': (perf.get(r['pho_id']) or {}).get('perf', '')})
 for g in ('Mission', 'Sustainability'):
     G[g] = {'band': band.get(g, ''), 'lines': {}, 'slides': []}
+# Dec 17 03:42 (Zale): Woods Art is a night shot of the woven build (the build's own 2026 cover), not people at a counter
+for _s in G.get('Architecture', {}).get('slides', []):
+    if _s.get('pl') == 'Woods': _s.update({'pho': 'PHO-0044149', 'i': 'i/farm27/pho-0044149.webp', 'p': '48% 45%', 'pt': '48% 45%'})
 json.dump(G, open(os.path.join(HERE, 'guide_rot15.json'), 'w'), separators=(',', ':'))
 print({g: len(v['slides']) for g, v in G.items()})
