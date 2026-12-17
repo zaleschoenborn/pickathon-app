@@ -1,0 +1,154 @@
+<!doctype html><meta charset="utf-8"><title>Player card, finished, draft 16</title>
+<style>
+@font-face{font-family:B;src:url(bri.woff2)}@font-face{font-family:P;src:url(pk.woff2)}
+:root{--card:#1C191A;--deep:#15110F;--gold:#D6B54A;--gt:#F2CF62;--cr:#F2EDE3;--mut:rgba(242,237,227,.62);--line:rgba(242,237,227,.1)}
+*{box-sizing:border-box}html,body{margin:0}body{background:#2B2628 url(bg.png) top center/1440px auto no-repeat;color:var(--cr);font:400 16px/1.45 B,sans-serif}
+.dim{position:fixed;inset:0;background:rgba(12,10,10,.74)}
+.sc{position:relative;padding:32px 0 60px}
+.cardw{position:relative;width:1120px;margin:0 auto;background:var(--card);border-radius:16px;overflow:clip;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.x{position:absolute;top:18px;right:18px;z-index:6;width:44px;height:44px;border-radius:50%;background:rgba(21,17,15,.7);display:grid;place-items:center}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.x svg{width:20px;color:var(--cr)}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid>img{width:100%;height:100%;object-fit:cover;display:block}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(21,17,15,.92))}
+.ov{position:absolute;left:36px;right:36px;bottom:30px;z-index:3;display:flex;align-items:flex-end;gap:12px}
+.ov .tt{flex:1}.ov .k{display:block;font:700 14px B;letter-spacing:.14em;text-transform:uppercase;color:var(--gt)}
+.ov .n{display:block;font:400 60px/1 P;letter-spacing:.02em;margin:6px 0 16px}
+.ov .row{display:flex;gap:10px;align-items:center}.ov .now{margin-left:8px;font:600 15px B;color:rgba(242,237,227,.85)}.ov .now b{color:var(--gt)}
+.c{width:48px;height:48px;border-radius:50%;background:rgba(21,17,15,.5);border:1.5px solid rgba(242,237,227,.5);display:grid;place-items:center;color:var(--cr)}.c svg{width:20px}.c.pp svg{fill:currentColor;stroke:none;width:18px}
+.pr{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(242,237,227,.18);z-index:4}.pr i{display:block;width:34%;height:100%;background:var(--gold)}
+/* the middle: intro */
+.intro{display:grid;grid-template-columns:1fr 300px;gap:64px;padding:40px 48px 10px}
+.lead .hook{margin:0 0 18px;font:800 30px/1.2 B;max-width:none;color:var(--cr);letter-spacing:-.01em}.hook em{font-style:normal;color:var(--gt)}
+.lead p{margin:0 0 14px;font-size:18px;line-height:1.62;color:rgba(242,237,227,.88);max-width:36em}
+.facts{border-top:2px solid var(--gold);padding-top:14px}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}.facts b{display:block;font:700 12px B;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.facts span{font-size:16px;color:var(--cr)}
+.fol{display:flex;gap:10px;padding-top:16px}.fol span{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(242,237,227,.35);display:grid;place-items:center;color:var(--cr)}.fol svg{width:20px}
+/* timeline */
+.tlw{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px 80px;padding:34px 48px 0;margin-top:22px;border-top:1px solid var(--line)}
+.tlh{grid-column:1/-1;margin:0 0 4px;display:flex;align-items:baseline;gap:16px}.tlh b{font:700 13px B;letter-spacing:.16em;color:var(--gt);text-transform:uppercase}.tlh span{color:var(--mut);font-size:15px}
+.sp{list-style:none;margin:0;padding:0 0 0 34px;position:relative}
+.sp li{position:relative;padding:0 0 26px;font-size:16px;line-height:1.42;color:rgba(242,237,227,.9)}
+.sp li:before{content:"";position:absolute;left:-34px;top:0;bottom:0;border-left:3px solid var(--ln)}
+.sp li:last-child:before{bottom:auto;height:12px}
+.sp li:after{content:"";position:absolute;left:-41px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2.5px solid var(--ln)}
+.sp li.dot:before{border-left-style:dotted}
+.sp li>b{display:block;font:700 14px B;letter-spacing:.06em;color:var(--cr);margin-bottom:3px}
+.sp li>i{display:block;font-style:normal}.sp li>i.w{color:var(--gt);font-weight:700}
+.sp li>em{display:inline-block;margin-top:8px;font:700 11px B;letter-spacing:.14em;text-transform:uppercase;color:var(--ln);border:1.5px solid var(--ln);border-radius:999px;padding:3px 10px}
+.c0{--ln:rgba(242,237,227,.3)}.c1{--ln:#9C8656}.c2{--ln:#B9A05E}.c3{--ln:#D6B54A}.c4{--ln:#E9C85E}.c5{--ln:#F2CF62}
+.sp .pk{--ln:var(--gold)}.sp .pk:after{background:var(--gold)}.sp .pk>b{color:var(--gt)}
+.sp .pk .im{height:170px;border-radius:12px;overflow:hidden;position:relative;margin-top:8px}.sp .pk .im img{width:100%;height:100%;object-fit:cover}
+.sp .pk .im span{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(21,17,15,.92));font:600 15px/1.3 B}
+.pr2{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:rgba(21,17,15,.35);display:grid;place-items:center}.pr2 svg{width:14px;fill:#fff;stroke:none;margin-left:2px}
+svg.cn{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(214,181,74,.14);color:var(--gt);font:700 14px B;letter-spacing:.08em;text-transform:uppercase}.btn svg{width:16px}
+.endrow{grid-column:1/-1;display:flex;justify-content:center;padding:28px 0 0}
+/* if you like */
+.iyl{padding:34px 48px 40px;border-top:1px solid var(--line);margin-top:26px}.iyl h4{margin:0 0 16px;font:700 13px B;letter-spacing:.16em;color:var(--gt);text-transform:uppercase}
+.iyl .row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.iyl{margin-top:30px}
+.t{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5}.iyl .t{aspect-ratio:16/11}.t img{width:100%;height:100%;object-fit:cover}
+.t:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(21,17,15,.92))}
+.t .o{position:absolute;left:12px;right:10px;bottom:11px;z-index:2}.t .o i{display:block;font:700 11px B;letter-spacing:.1em;text-transform:uppercase;color:var(--gt);font-style:normal}
+.t .o b{display:block;font:400 19px/1.05 P;letter-spacing:.02em}
+.t .pl2{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;width:50px;height:50px;border-radius:50%;border:2.5px solid #fff;background:rgba(21,17,15,.3);display:grid;place-items:center}.t .pl2 svg{width:18px;fill:#fff;stroke:none;margin-left:3px}
+/* bar + acts */
+.bar{background:var(--card);padding:20px 48px 10px;border-top:1px solid var(--line)}
+.r1{display:flex;align-items:center;gap:16px}.lk{height:44px}
+.sw{display:flex;border:1.5px solid rgba(242,237,227,.4);border-radius:999px;padding:3px}.sw span{padding:10px 20px;border-radius:999px;font:700 14px B;letter-spacing:.08em;color:var(--mut)}.sw span.on{background:var(--cr);color:#2B2628}
+.flt{margin-left:auto;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(242,237,227,.4);display:flex;align-items:center;gap:10px;font:700 14px B;letter-spacing:.08em}.flt em{color:var(--gold);font-style:normal}.flt svg{width:14px}
+.r2{margin-top:10px;font:600 14px B;color:var(--mut)}.r2 b{color:var(--cr)}.plb{height:3px;background:rgba(242,237,227,.14);margin-top:6px}.plb i{display:block;width:4%;height:100%;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:18px 48px 48px}
+.grid .t.on{outline:3px solid var(--gold);outline-offset:-3px}.grid .t .now,.grid .t .nx{position:absolute;top:10px;left:10px;z-index:3;font:700 11px B;letter-spacing:.1em;background:var(--gt);color:#2B2628;padding:4px 8px;border-radius:5px}.grid .t .nx{background:rgba(21,17,15,.75);color:var(--cr)}
+
+.sp .pk:after{display:none}.sp .pk .yl{position:absolute;left:-52px;top:-6px;width:38px;height:38px;border-radius:50%;background:var(--card);z-index:2}.sp .pk .yl img{width:100%;height:100%;object-fit:contain}
+.sp .pk>b{font:700 15px B;color:var(--gt);letter-spacing:.06em}.sp .pk .cap{display:block;font-style:normal;color:rgba(242,237,227,.85);margin:2px 0 0}
+.sp .pk .im{height:190px}.sp .pk .im:after{content:"";position:absolute;inset:0;background:rgba(21,17,15,.18)}
+.sp .pk .im .pc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:rgba(21,17,15,.35);display:grid;place-items:center}.sp .pk .im .pc svg{width:24px;fill:#fff;stroke:none;margin-left:4px}
+.sp .pk .dts{display:flex;gap:6px;margin-top:8px}.sp .pk .dts i{width:7px;height:7px;border-radius:50%;background:rgba(242,237,227,.3)}.sp .pk .dts i:first-child{background:var(--gold)}
+/* episodes */
+.eps{border-top:1px solid var(--line);padding:26px 48px 8px}
+.eh{display:flex;align-items:center;gap:16px}.eh .lk{height:44px}
+.ttl{font:400 30px/1 P;letter-spacing:.02em}.ttl small{display:block;font:700 12px B;letter-spacing:.14em;color:var(--gt);margin-bottom:6px}
+.sea{display:flex;gap:8px;margin-left:auto}.sea span{height:44px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(242,237,227,.4);display:flex;align-items:center;font:700 14px B;letter-spacing:.08em}.sea span.on{background:var(--cr);color:#2B2628;border-color:var(--cr)}
+.back{height:44px;padding:0 18px 0 12px;border-radius:999px;border:1.5px solid rgba(242,237,227,.4);display:flex;align-items:center;gap:6px;font:700 13px B;letter-spacing:.08em;margin-right:8px}.back svg{width:16px}
+.eg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:18px 0 0;position:relative}
+.eg.fade{max-height:620px;overflow:hidden}.eg.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,var(--card));z-index:4}
+.e16{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 0 0}
+.v{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden}.v img{width:100%;height:100%;object-fit:cover}.v:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(21,17,15,.9))}
+.v .o{position:absolute;left:14px;bottom:12px;z-index:2;font:600 15px B}.v .o b{display:block;font:700 12px B;letter-spacing:.12em;color:var(--gt);text-transform:uppercase}
+.v.on{outline:3px solid var(--gold);outline-offset:-3px}.v .now{position:absolute;top:10px;left:10px;z-index:3;font:700 11px B;letter-spacing:.1em;background:var(--gt);color:#2B2628;padding:4px 8px;border-radius:5px}
+.v .pl2{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:2;width:50px;height:50px;border-radius:50%;border:2.5px solid #fff;background:rgba(21,17,15,.3);display:grid;place-items:center}.v .pl2 svg{width:18px;fill:#fff;stroke:none;margin-left:3px}
+.lab{position:absolute;left:-62px;top:24px;font:700 11px B;letter-spacing:.14em;color:var(--gt);transform:rotate(-90deg);transform-origin:left top;white-space:nowrap}
+
+/* timeline v18 */
+.tlw{gap:28px 96px!important}
+.tlh b{font-size:14px!important}.tlh span{font-size:17px!important}
+.sp{padding:0 0 0 64px!important}
+.sp li{padding:0 0 34px!important;font-size:18px!important;line-height:1.45!important}
+.sp li:before,.sp li:after{display:none!important}
+.sp li>b{font:800 22px/1.1 B!important;letter-spacing:0!important;color:var(--cr)!important;margin-bottom:6px!important}
+.sp li>i{display:block;font-style:normal;color:rgba(242,237,227,.88)}.sp li>i.w{color:var(--gt)!important;font-weight:700}
+.sp li em{font-style:italic;color:var(--cr)}
+.nd{position:absolute;left:-64px;top:-6px;width:40px;height:40px;border-radius:50%;background:var(--card);border:3px solid var(--tc);display:grid;place-items:center;color:var(--tc);z-index:3}
+.nd svg{width:20px}
+.sp .pk .nd.yl{left:-74px;top:-16px;width:60px;height:60px;border:0;background:var(--card);padding:0;border-radius:50%}.sp .pk .nd.yl img{width:60px;height:60px;object-fit:contain}
+.tier{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--tc);color:#1C191A;font:800 12px B;letter-spacing:.14em;text-transform:uppercase}.tier svg{width:16px}
+.sp .pk>b{color:var(--gt)!important}.sp .pk .cap{font-size:17px;color:rgba(242,237,227,.85)}
+.sp .pk .im{height:230px!important;margin-top:12px!important;border-radius:14px!important;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.sp .pk .im span.pc{width:72px;height:72px}
+.sp .pk .dts{margin-top:10px}
+li[data-t="0"]{--tc:rgba(242,237,227,.45)}li[data-t="1"]{--tc:#8E7A4E}li[data-t="2"]{--tc:#B39A58}li[data-t="3"]{--tc:#D1B04C}li[data-t="4"]{--tc:#E7C356}li[data-t="5"]{--tc:#F6D466}
+svg.cn{z-index:1}
+
+.sp li.pk{padding-bottom:30px!important}
+.sp .pk .im{position:relative;z-index:2;margin:0 0 0 -44px!important;height:290px!important;border-radius:0 14px 14px 0!important}
+.sp .pk .im:after{background:linear-gradient(90deg,rgba(21,17,15,.55),transparent 45%),linear-gradient(transparent 40%,rgba(21,17,15,.88))!important}
+.sp .pk .nd.yl{left:-74px!important;top:115px!important;width:60px!important;height:60px!important;box-shadow:0 0 0 5px var(--card)}
+.sp .pk .im .lw img{width:auto!important;height:54px!important;object-fit:contain!important}.sp .pk .im span.pc{top:40%!important}.sp .pk .im .lw span{position:static!important;padding:0!important;background:none!important}.sp .pk .nd.yl{z-index:4!important}.sp .pk .lw{position:absolute;left:56px;bottom:18px;right:120px;z-index:3}.sp .pk .lw img{height:38px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.sp .pk .lw span{display:block;margin-top:6px;font:600 16px/1.3 B;color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.sp .pk .im .dts{position:absolute;right:16px;bottom:20px;z-index:3;margin:0!important}
+
+.sp .pk .im{height:300px!important;border-radius:16px!important}
+.sp .pk .nd.yl{top:120px!important}
+.sp .pk .im span.pc{left:50%!important;top:50%!important;width:68px!important;height:68px!important;margin:-34px 0 0 -34px!important;transform:none!important;border:3px solid rgba(255,255,255,.95)!important;background:rgba(21,17,15,.35)!important;display:block!important;padding:0!important}
+.sp .pk .im span.pc svg{display:none}
+.sp .pk .im span.pc:after{content:"";position:absolute;left:25px;top:18px;border-left:24px solid rgba(255,255,255,.95);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.sp .pk .im img.z{position:absolute;width:140%!important;height:auto!important;left:-112px;top:-20px;object-fit:fill!important}
+.sp .pk .im{margin-left:-24px!important;box-shadow:0 0 0 1.5px rgba(214,181,74,.75),0 14px 34px rgba(0,0,0,.45)!important}.sp .pk .lw{left:46px!important}
+li[data-t="5"]{--tc:#F6D466}
+.sp li.fut>b{color:var(--gt)!important}.tier.fut{background:transparent!important;color:var(--gt)!important;border:1.5px dashed var(--gt)}
+.ah{display:flex;align-items:center;gap:16px}.ah .lbl{font:700 13px B;letter-spacing:.16em;color:var(--gt);text-transform:uppercase}.ah .cnt{color:var(--mut);font:600 15px B;margin-left:auto}
+.e16 .v .yr{position:absolute;right:12px;top:10px;z-index:3;font:700 12px B;letter-spacing:.1em;background:rgba(21,17,15,.7);padding:4px 8px;border-radius:5px}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px 0 0}
+.sum .v img{filter:brightness(.8)}.sum .v img.lk2{width:auto!important;object-fit:contain;position:absolute;left:18px;top:16px;z-index:3;height:44px}
+.sub{margin:30px 0 0;font:700 13px B;letter-spacing:.16em;color:var(--gt);text-transform:uppercase}
+</style>
+<div class="dim"></div><div class="sc"><div class="cardw">
+<span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+<div class="vid"><img src="s1.jpg"><div class="ov"><div class="tt"><span class="k">Soul, blues &amp; hip-hop</span><span class="n">LAKE STREET DIVE</span>
+<div class="row"><span class="c"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="c pp"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span><span class="c"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><span class="now">Video <b>1</b> of 6 · 2012 · Starlight Stage · Sat</span></div></div>
+<span class="c"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6"/></svg></span><span class="c"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></div><div class="pr"><i></i></div></div>
+<div class="intro"><div class="lead"><p class="hook">Small clubs in 2012. <em>Then amphitheaters and a Grammy race.</em></p>
+<p>They met at the New England Conservatory in Boston, four jazz students who wanted to play pop songs. For years they toured in a van, playing rooms that held a hundred people on a good night.</p>
+<p>In 2012 almost nobody at the farm knew their name. They played three sets that weekend, a late Saturday on the Starlight Stage among them, and by Sunday the crowd did. They came back the next summer for three more.</p>
+<p>The record they made that year sat on a shelf for more than a year while a contract was untangled. When Bad Self Portraits finally came out, the rooms got bigger every tour, from halls to theaters to Red Rocks. In 2025 they were up for a Grammy, and Rachael Price still sings like the band is playing a hundred-seat club.</p></div>
+<div class="facts"><div><b>At Pickathon</b><span>2012 · 2013</span></div><div><b>Stages</b><span>Starlight, Woods, Galaxy Barn, Workshop Barn, Fir Meadows, Pickathon Cafe</span></div><div><b>From</b><span>Boston, Massachusetts</span></div><div class="fol"><span><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.4c2-.5 4-.3 5.6.6"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span></div></div></div>
+<div class="tlw"><div class="tlh"><b>The road so far</b><span>From a Boston conservatory to Madison Square Garden</span></div><div class="lc"><ul class="sp" id="L"></ul></div><div class="rc"><ul class="sp" id="R"><li data-t="0"><span class="nd"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.7-6-10a6 6 0 0112 0c0 4.3-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><b>2004</b><i>Four jazz students start a band at the New England Conservatory in Boston</i></li><li data-t="1"><span class="nd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/></svg></span><b>2010</b><i>First album, <em>Lake Street Dive</em>, on Signature Sounds</i><span class="tier"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg>Clubs</span></li><li class="pk" data-t="1"><span class="nd yl"><img src="../i/y12-circle.webp"></span><div class="im"><img class="z" src="lp2.jpg"><span class="pc"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><div class="lw"><img src="y12-words.png" alt="Pickathon 2012"><span>Three sets · a late Saturday on the Starlight Stage</span></div><div class="dts"><i></i></div></div></li><li class="pk" data-t="1"><span class="nd yl"><img src="../i/y13-circle.webp"></span><div class="im"><img src="lp1.jpg" style="object-position:60% 35%"><span class="pc"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><div class="lw"><img src="y13-words.png" alt="Pickathon 2013"><span>Three more · Woods Stage, Pickathon Cafe, Galaxy Barn</span></div><div class="dts"><i></i><i></i><i></i></div></div></li><li data-t="2"><span class="nd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/></svg></span><b>2014</b><i><em>Bad Self Portraits</em>, held up a year by a contract</i><i>Americana nomination · Duo/Group of the Year</i><span class="tier"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg>Halls</span></li><li data-t="2"><span class="nd"><svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg></span><b>2016</b><i><em>Side Pony</em> on Nonesuch</i><i>On Paste’s 50 best albums of the year</i></li><li data-t="3"><span class="nd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/></svg></span><b>2018</b><i><em>Free Yourself Up</em></i><i>Headline debut at Red Rocks</i><span class="tier"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg>Theaters</span></li><li data-t="4"><span class="nd"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg></span><b>2021</b><i>First amphitheater tour</i><span class="tier"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg>Amphitheaters</span></li><li data-t="5"><span class="nd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/></svg></span><b>2024</b><i><em>Good Together</em></i><i>Headlines Madison Square Garden</i><span class="tier"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-5h6v5"/></svg>Arenas</span></li><li data-t="5"><span class="nd"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 12v4M8.5 20h7M10 16h4v4h-4z"/></svg></span><b>2025</b><i class="w">Grammy nomination · Best Traditional Pop Vocal Album</i></li><li data-t="5"><span class="nd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/></svg></span><b>2026</b><i>“You’re Never Around,” their first new song in two years</i></li><li data-t="5" class="fut"><span class="nd"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Feb 19, 2027</b><i><em>What About Flamingos?</em> · their ninth album, recorded live, on their own label</i><span class="tier fut"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Coming</span></li></ul></div>
+<div class="endrow"><span class="btn">Close liner notes <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></div></div>
+<div class="eps"><div class="ah"><span class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>2027 LINEUP</span><span class="lbl">All their Pickathon videos</span><span class="cnt">6 videos</span></div><div class="e16"><div class="v on"><span class="now">PLAYING</span><span class="yr">2012</span><img src="lp2.jpg" style="object-position:35% 30%"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Sat · Starlight Stage</b>Late Saturday set</div></div><div class="v"><span class="yr">2012</span><img src="s0.jpg" style="object-position:50% 40%"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Sun · Workshop Barn</b>Workshop session</div></div><div class="v"><span class="yr">2012</span><img src="s2.jpg" style="object-position:50% 40%"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Sun · Fir Meadows Stage</b>Sunday afternoon</div></div><div class="v"><span class="yr">2013</span><img src="lp1.jpg" style="object-position:60% 35%"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Fri · Woods Stage</b>In the woods</div></div><div class="v"><span class="yr">2013</span><img src="../i/y13-lakestreetdive.jpg" style="object-position:50% 40%"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Sun · Pickathon Cafe</b>Cafe set</div></div><div class="v"><span class="yr">2013</span><img src="lp0.jpg" style="object-position:50% 40%"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Sun · Galaxy Barn</b>Sunday night</div></div></div>
+<p class="sub">Their Pickathon summers</p><div class="sum"><div class="v"><img src="lsd12.jpg"><img class="lk2" src="../i/y12-lockup.webp"><div class="o"><b>Summer series</b>Everyone who played Pickathon 2012</div></div><div class="v"><img src="lp0.jpg"><img class="lk2" src="../i/y13-lockup.webp"><div class="o"><b>Summer series</b>Everyone who played Pickathon 2013</div></div></div></div><div class="iyl"><h4>Keep exploring Pickathon</h4><div class="row"><div class="v"><img src="../i/y13-shakeygraves.jpg"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Playlist</b>Country at Pickathon</div></div><div class="v"><img src="../i/pk-galaxy-03.jpg"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Series</b>Galaxy Barn</div></div><div class="v"><img src="lp2.jpg"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Series</b>Starlight Stage</div></div><div class="v"><img src="../i/y13-kurtvile.jpg"><i class="pl2"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i><div class="o"><b>Playlist</b>Soul at Pickathon</div></div></div></div></div></div><script>
+(function(){var L=document.getElementById('L'),R=document.getElementById('R');
+for(var k=0;k<40;k++){var f=R.firstElementChild;if(!f)break;var a=L.offsetHeight,c=R.offsetHeight,h=f.offsetHeight;if(Math.abs((a+h)-(c-h))>=Math.abs(a-c))break;L.appendChild(f)}
+var w=document.querySelector('.tlw'),wb=w.getBoundingClientRect(),lc=document.querySelector('.lc').getBoundingClientRect(),rc=document.querySelector('.rc').getBoundingClientRect();
+var cols={'#8E7A4E':0},TC=['rgba(242,237,227,.45)','#8E7A4E','#B39A58','#D1B04C','#E7C356','#F6D466'],TW=[2,4,6,8,10,12];
+var nodes=[].slice.call(document.querySelectorAll('.sp li')).map(function(li){var n=li.querySelector('.nd').getBoundingClientRect();var cl=(L.contains(li)?L:R).getBoundingClientRect();return {x:cl.left+20-wb.left,y:n.top+n.height/2-wb.top,t:+li.dataset.t,col:L.contains(li)?0:1,li:li}});
+var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','cn');sv.setAttribute('width',wb.width);sv.setAttribute('height',wb.height);
+function seg(d,t,dash){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',TC[t]);p.setAttribute('stroke-width',TW[t]);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');if(dash)p.setAttribute('stroke-dasharray','0.1 '+(TW[t]+6));sv.appendChild(p)}
+var mx=(lc.right+rc.left)/2-wb.left;
+for(var i=0;i<nodes.length-1;i++){var a=nodes[i],b=nodes[i+1],t=b.t;
+ if(a.col==b.col){seg('M'+a.x+' '+a.y+' L'+b.x+' '+b.y,t,a.t==0)}
+ else{var yb=L.getBoundingClientRect().bottom-wb.top+10,r=28;seg('M'+a.x+' '+a.y+' L'+a.x+' '+(yb-r)+' Q'+a.x+' '+yb+' '+(a.x+r)+' '+yb+' L'+(mx-r)+' '+yb+' Q'+mx+' '+yb+' '+mx+' '+(yb-r)+' L'+mx+' '+(b.y+r)+' Q'+mx+' '+b.y+' '+(mx+r)+' '+b.y+' L'+b.x+' '+b.y,t,false)}}
+w.appendChild(sv)})();
+</script>
