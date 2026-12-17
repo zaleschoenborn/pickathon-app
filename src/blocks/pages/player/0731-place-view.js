@@ -354,7 +354,8 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz){background:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:min(58vh,520px)!important;min-height:340px!important;border-radius:24px 24px 0 0!important;overflow:hidden!important;background-color:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(21,17,15,.7),rgba(21,17,15,0))}',
-      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:38px!important;height:38px!important;border-radius:50%!important;background:rgba(21,17,15,.42)!important;border:1px solid rgba(242,237,227,.22)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(21,17,15,.8)!important;border:1.5px solid rgba(242,237,227,.6)!important;box-shadow:0 2px 12px rgba(0,0,0,.5)!important;color:#F2EDE3!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb svg{width:22px!important;height:22px!important;stroke:#F2EDE3!important;stroke-width:2.2!important}',   /* Zale 13:29: back and share always visible */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{left:0!important;right:0!important;bottom:0!important;padding:70px 20px 58px!important;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.5) 45%,rgba(21,17,15,.7) 100%)!important;z-index:3}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap > div{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small{grid-column:1 / -1;font:800 14px/1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.14em!important;color:#F2EDE3!important;margin:0 0 8px!important;text-transform:none!important}',
@@ -1010,7 +1011,7 @@
       tag = function (x, k) {
         return { i: x.i, y: x.y, n: x.n || '', po: x.po || '', k: k };
       };
-    if (S.chip !== 'all') {
+    if (S.chip !== 'all' && !(((window.pkplPlaceGal17 || {})[S.id] || {})[S.chip] || []).length) {
       var one = (g[S.chip] || []).map(function (x) {
         return tag(x, S.chip);
       });
@@ -1039,7 +1040,22 @@
       }
       if (sl) { sl.lab = (gd.k === 'art' ? 'Art' : gd.n) + ' at ' + (/^the /i.test(h.n) ? h.n : 'The ' + h.n) + (sl.y ? ' \u00b7 ' + sl.y : ''); slides.push(sl); }
     });
-    if (S.chip === 'all' && S.tab !== 'art' && slides.length > 1) return slides;
+    /* Dec 17 (Zale): opened from the map, show breadth first: one photo per lineup, then a second lap with each lineup's next photo,
+       up to five laps; a thin lineup (Food, Drinks) drops out of later laps. Laps 2-5 come only from Design: Farm's curated gallery. */
+    var G17 = (window.pkplPlaceGal17 || {})[S.id] || {};
+    if (S.chip === 'all' && S.tab !== 'art' && (slides.length > 1 || (slides.length && Object.keys(G17).length))) {
+      var u17 = {}, q17 = {}, lap1 = slides.slice();
+      lap1.forEach(function (s0) { var L0 = (G17[s0.k] || [])[0]; if (L0 && L0.lead) { s0.i = L0.i; s0.y = L0.y || s0.y; s0.po = L0.p || ''; } u17[s0.i] = 1; });   /* a curated lead replaces the stand-in first photo */
+      lap1.forEach(function (s0) { q17[s0.k] = (G17[s0.k] || []).filter(function (x) { return x.i && !u17[x.i]; }); });
+      for (var lp = 1; lp < 5; lp++) lap1.forEach(function (s0) { var x = q17[s0.k].shift(); if (x) { u17[x.i] = 1; slides.push({ i: x.i, y: x.y, po: x.p || '', k: s0.k, big: s0.big, line: s0.line, lab: s0.lab.replace(/ \u00b7 \d{4}$/, '') + (x.y ? ' \u00b7 ' + x.y : '') }); } });
+      return slides;
+    }
+    var c17 = S.tab === 'art' ? 'art' : S.chip;
+    if (c17 !== 'all' && (G17[c17] || []).length) {   /* opened from a guide: that lineup's own photos, its guide slide first */
+      var f17 = slides.filter(function (s0) { return s0.k === c17; })[0], o17 = f17 ? [f17] : [];
+      G17[c17].forEach(function (x) { if (!f17 || x.i !== f17.i) o17.push({ i: x.i, y: x.y, po: x.p || '', k: c17, big: f17 ? f17.big : '', line: f17 ? f17.line : '' }); });
+      return o17.slice(0, 5);
+    }
     var Y = {},
       out = [];
     (h.builds || []).forEach(function (b) {
@@ -1188,6 +1204,35 @@
       return o;
     });
   }
+  /* Dec 17 13:35 (Zale): on a phone, the photo starts big and shrinks as you scroll to a video-player strip at the top; the schedule rides
+     up under its bottom edge, the lineup buttons slide under it, the words fade, and the day strip locks just below it. One scroll
+     listener; it writes styles only when a value changes. */
+  function pv17Shrink() {
+    if (!el || window.innerWidth >= 900) return;
+    var w = el.querySelector('.pkpv-win'); if (!w) return;
+    var g = w.querySelector('.pkpv-gal'), cap = w.querySelector('.pkpv-cap'), gr = el.querySelector('.pkpv-gr'), pg = el.querySelector('.pkpv-pegs');
+    if (!w.__h0) {
+      var H0 = Math.round(w.getBoundingClientRect().height), HM = Math.round(Math.min(el.clientWidth, 520) * 9 / 16);
+      if (!H0 || H0 <= HM + 40) return;
+      w.__h0 = H0; w.__hm = HM;
+      var sp = E('div', 'pkpv-sp17'); sp.style.height = (H0 - HM) + 'px'; sp.setAttribute('aria-hidden', 'true');
+      w.parentNode.insertBefore(sp, w.nextSibling);
+      w.style.setProperty('height', HM + 'px', 'important'); w.style.setProperty('min-height', '0', 'important');
+      w.style.setProperty('overflow', 'visible', 'important'); w.style.setProperty('z-index', '6', 'important');
+      if (pg) { pg.style.setProperty('top', HM + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
+      w.__last = -1;
+    }
+    var H0b = w.__h0, HMb = w.__hm, s = Math.max(0, Math.min(el.scrollTop, H0b - HMb)), gh = H0b - s;
+    if (s === w.__last) return; w.__last = s;
+    if (g) { g.style.setProperty('height', gh + 'px', 'important'); g.style.setProperty('bottom', 'auto', 'important'); }
+    w.querySelectorAll('.pkpv-sl').forEach(function (x) { x.style.setProperty('height', gh + 'px', 'important'); });
+    if (cap) { cap.style.setProperty('top', 'auto', 'important'); cap.style.setProperty('bottom', (HMb - gh) + 'px', 'important'); cap.style.opacity = String(Math.max(0, 1 - s / ((H0b - HMb) * 0.6))); cap.style.pointerEvents = s > 20 ? 'none' : ''; }
+    if (gr) gr.style.setProperty('z-index', gh > HMb + 60 ? '7' : '1', 'important');
+  }
+  function pv17Hook() {
+    if (!el || el.__pv17) return; el.__pv17 = 1;
+    var q = 0; el.addEventListener('scroll', function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; pv17Shrink(); }); }, { passive: true });
+  }
   var PV17 = true;   /* Dec 17 03:08 (Zale): place card in the guide-card style (design_farm builds it) */
   function draw() {
     if (!el) return;
@@ -1202,6 +1247,7 @@
       })[0];
     el.appendChild(winGal(gallery(L)));
     var sh = E('div', 'pkpv-sh');
+    if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }
     if (!PV17) sh.appendChild(head());
     sh.appendChild(guideRow(pickGuide));
     var bd0 = PV17 ? null : band();
@@ -1306,6 +1352,7 @@
     return (b && b.pn) || hood().n;
   }
   function drawArt(keep) {
+    if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }
     var h = hood(),
       B = h.builds || [];
     if (S.b) return drawBuild(S.b);
