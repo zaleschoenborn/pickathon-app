@@ -348,6 +348,40 @@
       .join('')
       .replace(/(^|\})(\.pkpv[\w-]*)/g, '$1$2:not(#pkz#pkz)');
     document.head.appendChild(c);
+    var c17 = E('style');   /* Dec 17 03:08 (Zale): the place card in the guide-card style: photo hero, words on the photo, lineup buttons on its bottom edge, then the weekend */
+    c17.id = 'pkpv-css17';
+    c17.textContent = [
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz){background:#15110F!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:min(58vh,520px)!important;min-height:340px!important;border-radius:24px 24px 0 0!important;overflow:hidden!important;background-color:#15110F!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(21,17,15,.7),rgba(21,17,15,0))}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:38px!important;height:38px!important;border-radius:50%!important;background:rgba(21,17,15,.42)!important;border:1px solid rgba(242,237,227,.22)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{left:0!important;right:0!important;bottom:0!important;padding:70px 20px 58px!important;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.5) 45%,rgba(21,17,15,.7) 100%)!important;z-index:3}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap > div{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small{grid-column:1 / -1;font:800 14px/1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.14em!important;color:#F2EDE3!important;margin:0 0 8px!important;text-transform:none!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-emb{width:44px;height:44px;object-fit:contain;grid-column:1}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-cap > div > b{grid-column:2;font:400 30px/1 "Pickathon 2014",sans-serif!important;letter-spacing:.03em!important;text-transform:uppercase;color:#F2EDE3!important;padding-top:.14em;margin:0!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-cap > div:not(:has(.pkpv-emb)) > b{grid-column:1 / -1}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{grid-column:1 / -1;font:400 16px/1.42 Bricolage Grotesque,system-ui,sans-serif!important;color:rgba(242,237,227,.92)!important;margin:10px 0 0!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-dots{display:none!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-sh{background:#15110F!important;margin-top:0!important;padding-top:0!important;border-radius:0!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{position:relative;z-index:5;margin:-50px 0 6px!important;padding:0 20px 12px!important;display:flex!important;gap:8px!important;overflow-x:auto;scrollbar-width:none;background:linear-gradient(to bottom,rgba(21,17,15,.6) 0,rgba(21,17,15,.85) 40px,#15110F 80px)!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr::-webkit-scrollbar{display:none}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi{flex:0 0 74px!important;display:flex!important;flex-direction:column;align-items:center;gap:5px;padding:8px 2px 7px!important;border-radius:16px!important;border:1px solid rgba(242,237,227,.16)!important;background:rgba(21,17,15,.55)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi i{display:flex!important;align-items:center;justify-content:center;width:48px!important;height:48px!important;border-radius:50%!important;border:1.5px solid rgba(242,237,227,.85)!important;background:none!important;color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi i svg{width:24px!important;height:24px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi span{font:700 10.5px/1.1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase;color:rgba(242,237,227,.62)!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.on,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi[aria-pressed=true]{border-color:rgba(242,237,227,.85)!important;background:rgba(242,237,227,.14)!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.on i,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi[aria-pressed=true] i{background:#F2EDE3!important;color:#15110F!important;border-color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi.on span,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gi[aria-pressed=true] span{color:#F2EDE3!important}'
+,
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-sl{position:absolute!important;inset:0!important;height:100%!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-sl img{width:100%!important;height:100%!important;object-fit:cover!important}',
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:calc(55vh - 104px)!important;min-height:250px!important}',
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:none!important}',
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:52px!important}'
+    ].join('');
+    document.head.appendChild(c17);
+
   }
 
   /* ---------- pieces ---------- */
@@ -441,7 +475,7 @@
       row = E('div', 'pkpv-gr');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'What is here');
-    if (G.length < 2) return row;
+    if (G.length < (PV17 ? 1 : 2)) return row;
     var cur = S.tab === 'art' ? 'art' : S.chip !== 'all' ? S.chip : '';
     G.forEach(function (g) {
       var b = E('button', 'pkpv-gi' + (g.k === cur ? ' on' : ''));
@@ -1055,8 +1089,9 @@
       tr.appendChild(sl);
     });
     w.insertBefore(tr, w.firstChild);
-    var cap = w.querySelector('.pkpv-cap'),
-      sm = cap.querySelector('small'),
+    var cap = w.querySelector('.pkpv-cap');
+    if (PV17 && h.ic && !cap.querySelector('.pkpv-emb')) { var em9 = E('img', 'pkpv-emb'); em9.alt = ''; em9.src = h.ic; cap.firstChild.insertBefore(em9, cap.firstChild.querySelector('b')); }
+    var sm = cap.querySelector('small'),
       bg = cap.querySelector('b'),
       ln = cap.firstChild.appendChild(E('p', 'pkpv-ln')),
       dd = E('div', 'pkpv-dots'),
@@ -1071,10 +1106,12 @@
         at = k;
         var p = G[k];
         sm.textContent = p.lab || (p.bn ? 'The ' + p.y + ' build' : (p.k === 'art' ? 'Art' : GW[p.k] || '') + ' \u00b7 ' + p.y);
+        if (PV17) { sm.textContent = p.y || ''; }
         /* the build's own name; else a past year's own name for the ground ("Treeline Stage" in 2016 is Cherry Hill today) */
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';
         ln.hidden = !p.line;
+        if (PV17) { bg.textContent = h.n + (S.tab === 'art' ? ' Art' : S.chip && S.chip !== 'all' ? ' ' + (GW[S.chip] || S.chip) : ''); ln.textContent = h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
         if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;
         Array.prototype.forEach.call(dd.children, function (x, i) {
@@ -1137,6 +1174,7 @@
       return o;
     });
   }
+  var PV17 = true;   /* Dec 17 03:08 (Zale): place card in the guide-card style (design_farm builds it) */
   function draw() {
     if (!el) return;
     var keep = el.scrollTop;
@@ -1150,9 +1188,9 @@
       })[0];
     el.appendChild(winGal(gallery(L)));
     var sh = E('div', 'pkpv-sh');
-    sh.appendChild(head());
+    if (!PV17) sh.appendChild(head());
     sh.appendChild(guideRow(pickGuide));
-    var bd0 = band();
+    var bd0 = PV17 ? null : band();
     if (bd0) sh.appendChild(bd0);
     /* Dec 15 17:29 (Zale, design_farm-243): no Past sets row on the place card; the window carries the place's photos */
     if (false) {
@@ -1483,7 +1521,7 @@
           P.Q.forEach(function (q, x) { if (k < 0 && canon(q.a) === canon(r.n)) k = x; });
           if (k >= 0) return P.go(k);
           if (!r.u) return still(r, true);
-          if (P.add) return P.add({ u: r.u, c: r.n + ' · Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
+          if (P.add) return P.add({ u: r.u, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
           playFrom([r], 0, true);
         };
         host.appendChild(b);
@@ -1504,7 +1542,7 @@
       /* Dec 15 (design_studio-247): no video = the same player and shelf, the act's still in the window */
       if (!r.u && P.add) return P.add({ still: true, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup', kick: dayName(r.day) + ' ' + r.t + (r.pl ? ' \u00b7 ' + r.pl : '') });
       if (!r.u) return still(r, true);
-      if (P.add) return P.add({ u: r.u, c: r.n + ' \u00b7 Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
+      if (P.add) return P.add({ u: r.u, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
       playFrom([r], 0, true);
     });
   };
