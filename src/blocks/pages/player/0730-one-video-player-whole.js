@@ -595,6 +595,7 @@
     return !!(k0 && sndK[k0] && engs[k0] && engs[k0].isConnected);
   }
   function play(mu) {
+    if (o && o.classList.contains('pk-vo-pg')) setTimeout(pgTitle, 0);
     if (o && o.classList.contains('pk-vo-cue')) phUncue();
     if (castOn()) {
       castGo();
@@ -3122,21 +3123,35 @@
     st.textContent = [
       R + '{top:var(--pk-hdrh,72px)!important;bottom:0!important;height:auto!important;background:#2B2628!important}',
       R + ' .pk-vo-col{display:block!important;position:relative!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 40px 80px!important;box-sizing:border-box!important;max-width:1440px!important;margin:0 auto!important;width:100%!important}',
-      R + ' .pk-vo-fr{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:min(100%,calc((100vh - var(--pk-hdrh,72px) - 250px) * 16 / 9))!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;margin:24px auto 0!important;border-radius:14px!important;transition:width .35s ease;box-shadow:0 18px 50px rgba(0,0,0,.35)!important;z-index:2}',
-      R + ' .pk-vo-ln{position:absolute!important;top:24px!important;right:40px!important;left:auto!important;bottom:auto!important;transform:none!important;width:' + W + 'px!important;height:var(--pgH,450px)!important;max-height:none!important;display:none!important;overflow:hidden auto!important;border-radius:0 14px 14px 0!important;border-left:1px solid rgba(242,237,227,.1)!important;background:#1C191A!important;box-shadow:0 18px 50px rgba(0,0,0,.35)!important;z-index:3}',
+      R + ' .pk-vo-fr{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:var(--pgV,960px)!important;max-width:none!important;height:var(--pgH,540px)!important;aspect-ratio:auto!important;margin:24px 0 0 var(--pgL,0px)!important;border-radius:0!important;box-shadow:none!important;transition:margin-left .35s ease;z-index:2}',
+      R + ' .pk-vo-col::before{content:"";position:absolute;top:24px;left:40px;right:40px;height:var(--pgH,540px);background:#15110F;border-radius:14px;z-index:0}',
+      R + ' .pk-vo-ln{position:absolute!important;top:24px!important;left:calc(40px + var(--pgLo,0px) + var(--pgV,960px))!important;right:auto!important;bottom:auto!important;transform:none!important;width:var(--pgN,400px)!important;height:var(--pgH,540px)!important;max-height:none!important;display:none!important;overflow:hidden auto!important;border-radius:0 14px 14px 0!important;border:0!important;background:#1C191A!important;box-shadow:none!important;z-index:3}',
       R + ' .pk-vo-lnc,' + R + ' .pk-vo-lnb{display:none!important}',
+      R + ' .pk-vo-ln .pk-vo-lnh{display:none!important}',
+      R + ' .pk-vo-col::after{content:none!important}',
+      R + ' .pk-vo-ln>*{border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:transparent!important}',
       /* Dec 17 01:50 (Zale): the notes are a mode, not always on. Closed: the video runs full width. "Liner notes" on the video's
          top-right slides them in and the video scoots left; the choice is remembered from act to act. */
-      R + '.pk-vo-pgln .pk-vo-fr{width:calc(100% - ' + W + 'px)!important;margin:24px 0 0!important;border-radius:14px 0 0 14px!important}',
+      R + '.pk-vo-pgln .pk-vo-fr{margin-left:var(--pgLo,0px)!important}',
       R + '.pk-vo-pgln .pk-vo-ln{display:block!important;visibility:visible!important;opacity:1!important}',
-      R + ' .pk-vo-pgnb{position:absolute;top:16px;right:72px;z-index:8;height:44px;padding:0 18px;border:1.5px solid rgba(242,237,227,.55);border-radius:6px;background:rgba(21,17,15,.55);color:#F2EDE3;font:700 15px/1 inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}',
+      R + ' .pk-vo-pgti{position:relative;z-index:2;display:flex;align-items:flex-end;gap:16px;margin:14px 0 0;min-height:56px}',
+      R + ' .pk-vo-pgti .t{flex:1;min-width:0}',
+      R + ' .pk-vo-pgti .s{display:block;font:700 15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D6B54A;margin:0 0 4px}',
+      R + ' .pk-vo-pgti .n{display:block;font:800 34px/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      R + ' .pk-vo-pgti .pv,' + R + ' .pk-vo-pgti .nx{flex:none;width:48px;height:48px;border:1.5px solid rgba(242,237,227,.4);border-radius:50%;background:transparent;color:#F2EDE3;display:grid;place-items:center;cursor:pointer}',
+      R + ' .pk-vo-pgti svg{width:20px;height:20px}',
+      R + ' .pk-vo-pgnb{flex:none;height:48px;padding:0 20px;border:1.5px solid rgba(242,237,227,.55);border-radius:6px;background:rgba(21,17,15,.55);color:#F2EDE3;font:700 15px/1 inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}',
       R + '.pk-vo-pgln .pk-vo-pgnb{border-color:#D6B54A;color:#F2CF62;background:rgba(214,181,74,.16)}',
-      R + '.pk-vo-pgmini .pk-vo-pgnb{display:none!important}',
-      R + ' .pk-vo-cb{position:sticky!important;top:0!important;left:auto!important;right:auto!important;transform:none!important;width:100%!important;height:auto!important;min-height:0!important;margin:28px 0 0!important;z-index:60!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:18px!important;padding:16px 0 12px!important;background:#2B2628!important;border:0!important;border-radius:0!important;box-shadow:0 1px 0 rgba(242,237,227,.08)!important;isolation:isolate}',
-      R + ' .pk-vo-cb>img.lg{order:1;width:auto!important;height:56px!important;flex:none}',
-      R + ' .pk-vo-cb .tg{order:2;flex:1 1 auto!important;width:auto!important;height:58px!important;margin:0!important}',
-      R + ' .pk-vo-cb .tg .tb{font-size:17px!important}',
-      R + ' .pk-vo-cb .q{order:3;flex:0 0 auto!important;display:flex!important;align-items:center;height:58px!important;line-height:1!important;margin:0!important;padding:0 26px!important;border:1.5px solid rgba(242,237,227,.4)!important;border-radius:999px!important;font-size:17px!important;white-space:nowrap!important}',
+      
+      R + ' .pk-vo-cb{position:sticky!important;top:0!important;left:auto!important;right:auto!important;transform:none!important;width:100%!important;height:auto!important;min-height:0!important;margin:10px 0 0!important;z-index:60!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:18px!important;padding:10px 0 8px!important;background:#2B2628!important;border:0!important;border-radius:0!important;box-shadow:0 1px 0 rgba(242,237,227,.08)!important;isolation:isolate}',
+      R + ' .pk-vo-cb>img.lg{order:1;width:auto!important;height:48px!important;flex:none}',
+      R + ' .pk-vo-cb .tg{order:2;flex:0 0 280px!important;width:280px!important;height:48px!important;margin:0 auto 0 8px!important}',
+      R + ' .pk-vo-cb .tg .tb{font-size:15px!important}',
+      R + ' .pk-vo-cb .q{order:3;flex:0 0 auto!important;display:flex!important;align-items:center;height:48px!important;line-height:1!important;margin:0!important;padding:0 22px!important;border:1.5px solid rgba(242,237,227,.4)!important;border-radius:999px!important;font-size:0!important;white-space:nowrap!important;color:#F2EDE3!important}',
+      R + ' .pk-vo-cb .q i{font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-style:normal!important;color:#F2EDE3!important;text-decoration:none!important;border:0!important;padding:0!important;background:none!important}',
+      R + ' .pk-vo-cb .q i+i::before{content:"·";margin:0 10px;color:#D6B54A}',
+      R + ' .pk-vo-cb .q i::after{display:none!important}',
+      R + ' .pk-vo-cb .q::after{content:"";width:9px;height:9px;margin:-4px 0 0 12px;border:solid #F2EDE3;border-width:0 2px 2px 0;transform:rotate(45deg)}',
       R + ' .pk-vo-cb .cs{order:4;flex:1 0 100%!important;margin:2px 0 0!important}',
       R + ' .pk-vo-upw{position:static!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:16px 0 0!important;padding:0!important;display:block!important}',
       R + ' .pk-vo-upw::after{content:none!important}',
@@ -3144,6 +3159,8 @@
       R + ' .pk-vo-up>button{width:auto!important;height:auto!important;aspect-ratio:4/5!important;margin:0!important}',
       R + ' .pk-vo-pgar{position:absolute;top:50%;z-index:7;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:rgba(21,17,15,.55);color:#F2EDE3;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}',
       R + ' .pk-vo-fr:hover .pk-vo-pgar,' + R + ' .pk-vo-pgar:focus-visible{opacity:1}',
+      R + ' .pk-vo-pgov{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:48px 28px 22px;background:linear-gradient(transparent,rgba(21,17,15,.8));font:800 28px/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3;opacity:0;transition:opacity .25s;pointer-events:none}',
+      R + ' .pk-vo-fr:hover .pk-vo-pgov{opacity:1}' + R + '.pk-vo-pgmini .pk-vo-pgov{display:none}',
       R + ' .pk-vo-pgar.l{left:16px}' + R + ' .pk-vo-pgar.r{right:16px}' + R + ' .pk-vo-pgar svg{width:22px;height:22px}',
       /* scrolled: the video tucks into the bar's left corner and keeps playing; the lockup steps aside */
       R + '.pk-vo-pgmini .pk-vo-fr{position:fixed!important;top:calc(var(--pgT,88px) + 18px)!important;left:max(40px,calc((100vw - 1440px) / 2 + 40px))!important;width:176px!important;height:99px!important;aspect-ratio:auto!important;margin:0!important;border-radius:8px!important;z-index:70!important}',
@@ -3157,11 +3174,21 @@
     if (!o || !o.classList.contains('pk-vo-pg')) return;
     var col = o.querySelector('.pk-vo-col'), fr = o.querySelector('.pk-vo-fr');
     if (!col || !fr) return;
-    var hset = function () { if (!o.classList.contains('pk-vo-pgmini')) o.style.setProperty('--pgH', fr.getBoundingClientRect().height + 'px'); };
+    /* Dec 17 02:10 (Zale: YouTube theater band): one dark band the width of the page; the video keeps its size, centered when the
+       notes are closed and slid to the band's left edge when open, the notes filling the rest. Nothing shrinks or jumps. */
+    var hset = function () {
+      if (o.classList.contains('pk-vo-pgmini')) return;
+      var wc = col.clientWidth - 80, top = col.getBoundingClientRect().top,
+        hb = Math.max(300, window.innerHeight - top - 24 - 70 - 210),
+        v = Math.round(Math.min(wc - 360, hb * 16 / 9)), h = Math.round(v * 9 / 16), n = Math.min(520, wc - v),
+        lo = Math.round((wc - v - n) / 2);
+      o.style.setProperty('--pgV', v + 'px'); o.style.setProperty('--pgH', h + 'px'); o.style.setProperty('--pgN', n + 'px');
+      o.style.setProperty('--pgL', Math.round((wc - v) / 2) + 'px'); o.style.setProperty('--pgLo', lo + 'px');
+    };
     hset();
+    if (!o._pgRz) { o._pgRz = 1; window.addEventListener('resize', hset, { passive: true }); }
     o.style.setProperty('--pgT', Math.round(col.getBoundingClientRect().top) + 'px');
-    if (!o._pgRO && window.ResizeObserver) { o._pgRO = new ResizeObserver(hset); o._pgRO.observe(fr); }
-    if (!fr.querySelector('.pk-vo-pgar')) [['l', -1, 'M15 5l-7 7 7 7', 'Previous act'], ['r', 1, 'M9 5l7 7-7 7', 'Next act']].forEach(function (a) {
+    if (0) [['l', -1, 'M15 5l-7 7 7 7', 'Previous act'], ['r', 1, 'M9 5l7 7-7 7', 'Next act']].forEach(function (a) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pk-vo-pgar ' + a[0]; b.setAttribute('aria-label', a[3]);
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + a[2] + '"/></svg>';
@@ -3181,15 +3208,28 @@
         sp.style.height = mini ? h + 'px' : '0';
       }, { passive: true });
     }
-    if (!fr.querySelector('.pk-vo-pgnb')) {
-      var nb = document.createElement('button');
-      nb.type = 'button'; nb.className = 'pk-vo-pgnb'; nb.textContent = 'Liner notes';
-      nb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pgNotes(!o.classList.contains('pk-vo-pgln'), 1); });
-      fr.appendChild(nb);
+    if (!col.querySelector('.pk-vo-pgti')) {
+      var ti = document.createElement('div');
+      ti.className = 'pk-vo-pgti';
+      ti.innerHTML = '<div class="t"><span class="s"></span><span class="n"></span></div>' +
+        '<button type="button" class="pv" aria-label="Previous act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        '<button type="button" class="nx" aria-label="Next act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+        '<button type="button" class="pk-vo-pgnb" aria-pressed="false">Liner notes</button>';
+      ti.querySelector('.pv').addEventListener('click', function () { step(-1); });
+      ti.querySelector('.nx').addEventListener('click', function () { step(1); });
+      ti.querySelector('.pk-vo-pgnb').addEventListener('click', function () { pgNotes(!o.classList.contains('pk-vo-pgln'), 1); });
+      fr.parentNode.insertBefore(ti, fr.nextSibling);
     }
+    pgTitle();
     var on = false;
     try { on = localStorage.getItem('pk-pg-notes') === '1'; } catch (e) {}
     pgNotes(on, 0);
+  }
+  function pgTitle() {
+    if (!o || !o.classList.contains('pk-vo-pg')) return;
+    var q = Q[i] || {}, nm = q.c || '', ti = o.querySelector('.pk-vo-pgti'), ov = o.querySelector('.pk-vo-pgov');
+    if (ti) { ti.querySelector('.s').textContent = q.g || ''; ti.querySelector('.n').textContent = nm; }
+    if (ov) ov.textContent = nm;
   }
   function pgNotes(on, save) {
     o.classList.toggle('pk-vo-pgln', !!on);
@@ -3197,6 +3237,16 @@
     if (nb) nb.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (save) { try { localStorage.setItem('pk-pg-notes', on ? '1' : '0'); } catch (e) {} }
     try { if (on && !o.querySelector('.pk-vo-ln.open')) phLiner(true, 1); } catch (e) {}
+    if (on) [0, 300, 1200].forEach(function (t) { setTimeout(pgFlat, t); });
+  }
+  /* the notes render in their own shadow page drawn as a phone card; on the desktop band they sit flat in the panel */
+  function pgFlat() {
+    var x = o && o.querySelector('.pk-vo-lnx'), r = x && x.shadowRoot;
+    if (!r || r.getElementById('pk-pg-flat')) return;
+    var st = document.createElement('style');
+    st.id = 'pk-pg-flat';
+    st.textContent = '.phone{border:0!important;border-radius:0!important;box-shadow:none!important;width:auto!important;max-width:none!important;margin:0!important}';
+    r.appendChild(st);
   }
   function phBuild() {
     if (!o) return;
