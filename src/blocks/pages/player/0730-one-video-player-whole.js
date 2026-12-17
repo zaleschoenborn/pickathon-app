@@ -1752,7 +1752,8 @@
       var u = ov.querySelector(':scope > u');
       if (!art) {
         if (u) {
-          u.textContent = PHT ? (on ? 'Now playing' : 'Episode ' + (idx + 1)) : 'Episode ' + (idx + 1);
+          u.textContent = PHT && on ? 'Now playing' : luTag(Q[idx], idx);
+          u.hidden = !u.textContent;
           u.className = PHT && on ? 'nw' : '';
         }
       } else if (PHT && on && !u) {
@@ -1762,6 +1763,11 @@
         ov.insertBefore(u, ov.firstChild);
       } else if (u && !on) u.remove();
     });
+  }
+  /* Dec 17 00:40 (Zale): on a lineup the tiles are acts, not episodes: the small line is the act's style, never "Episode N" */
+  function luTag(q, idx) {
+    if (shm && /^lu/.test(shm.key || '')) return (q && q.g) || '';
+    return 'Episode ' + (idx + 1);
   }
   function epList() {
     var plain = !(shm && shm.key === 'lu27' && PH.v === 'sch') && !(shm && shm.place && shm.place.list) && !(shm && shm.episodes_view === 'list');
@@ -1885,7 +1891,8 @@
       var PHT = phOn();   /* Dec 12 phone: "E3", and NOW PLAYING in the number spot */
       if (!(shm && shm.artist)) {
         var u = document.createElement('u');
-        u.textContent = PHT ? (idx === i ? 'Now playing' : 'Episode ' + (idx + 1)) : 'Episode ' + (idx + 1);
+        u.textContent = PHT && idx === i ? 'Now playing' : luTag(q, idx);
+        if (!u.textContent) u.hidden = true;
         if (PHT && idx === i) u.className = 'nw';
         ov.appendChild(u);
       } else if (PHT && idx === i) {
@@ -3564,7 +3571,9 @@
       cb.appendChild(tg);
       /* Dec 14 23:42 (design_studio-231): two lines, and on the Lineup view an "Act N of M" strip that follows the list as you scroll */
       cb.classList.add('l2');
-      if ((PH.v || 'lu') === 'lu') {
+      /* Dec 17 00:40 (Zale, LOCKED Dec 16 rule "row 2 never changes between views"): the strip stays in both views. Lineup: Act N of M,
+         the gold line fills as the list scrolls. Schedule: the day you are looking at, the gold line is where you are in the weekend. */
+      {
         var cs = phEl('span', 'cs'),
           ct = phEl('span', 'ct'),
           cu = document.createElement('u'),
@@ -3581,6 +3590,12 @@
               lst = sc2.querySelector('.pk-vo-up'),
               tb = bar && bar.querySelector('.cs');
             if (!bar || !lst || !tb) return;
+            if ((PH.v || 'lu') === 'sch') {
+              var gg = sc2.querySelector('.pk-vo-lug .pkpl-sgg'), dl = sc2.querySelector('.pk-vo-lug .pkpl-sgd');
+              tb.querySelector('.ct').textContent = dl && dl.textContent ? dl.textContent : 'The weekend';
+              tb.querySelector('i').style.width = gg && gg.scrollWidth > gg.clientWidth ? Math.round(Math.min(1, gg.scrollLeft / (gg.scrollWidth - gg.clientWidth)) * 100) + '%' : '0%';
+              return;
+            }
             var ts = lst.children,
               top = bar.getBoundingClientRect().bottom + 4,
               bot = sc2.getBoundingClientRect().bottom,
@@ -3597,10 +3612,12 @@
           };
           if (!sc2._pkCs) {
             sc2._pkCs = csUpd;
-            sc2.addEventListener('scroll', function () { if (sc2._pkRaf) return; sc2._pkRaf = requestAnimationFrame(function () { sc2._pkRaf = 0; sc2._pkCs(); }); }, { passive: true });
+            /* capture: the list (desktop left column) and the schedule grid scroll inside the player, and scroll does not bubble */
+            sc2.addEventListener('scroll', function () { if (sc2._pkRaf) return; sc2._pkRaf = requestAnimationFrame(function () { sc2._pkRaf = 0; sc2._pkCs(); }); }, { passive: true, capture: true });
           }
           sc2._pkCs = csUpd;
           setTimeout(csUpd, 60);
+          setTimeout(csUpd, 600);
         }
       }
       cb.setAttribute('aria-label', 'Explore ' + sq.lu + ' in ' + sq.st + ', ' + (i + 1) + ' of ' + Q.length + '. Change what plays');

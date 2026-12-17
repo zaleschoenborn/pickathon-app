@@ -1261,7 +1261,7 @@
           P.Q.forEach(function (q, x) { if (k < 0 && canon(q.a) === canon(r.n)) k = x; });
           if (k >= 0) return P.go(k);
           if (!r.u) return still(r, true);
-          if (P.add) return P.add({ u: r.u, c: r.n + ' · Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
+          if (P.add) return P.add({ u: r.u, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
           playFrom([r], 0, true);
         };
         host.appendChild(b);
@@ -1282,7 +1282,7 @@
       /* Dec 15 (design_studio-247): no video = the same player and shelf, the act's still in the window */
       if (!r.u && P.add) return P.add({ still: true, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup', kick: dayName(r.day) + ' ' + r.t + (r.pl ? ' \u00b7 ' + r.pl : '') });
       if (!r.u) return still(r, true);
-      if (P.add) return P.add({ u: r.u, c: r.n + ' \u00b7 Promo', k: null, a: r.n, s: 'Promo', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
+      if (P.add) return P.add({ u: r.u, c: r.n, k: null, a: r.n, s: '', y: '', th: r.i, po: '', ep: 0, vn: 'The 2027 Lineup' });
       playFrom([r], 0, true);
     });
   };
