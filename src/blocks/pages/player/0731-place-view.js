@@ -383,7 +383,11 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win.pkpv-gw .pkpv-gal{-webkit-mask-image:none!important;mask-image:none!important;max-height:none!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-cap{position:absolute!important;margin:0!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win.pkpv-gw .pkpv-cap small{font-size:14px!important;color:#F2EDE3!important}',
-      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-cap > div > b{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}'
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-cap > div > b{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}',
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px!important;margin-top:8px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:66px!important}',
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:62px!important}',
+      'html.pkpl-pvh body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:calc(58vh - 96px)!important}'
     ].join('');
     document.head.appendChild(c17);
 
@@ -1116,7 +1120,7 @@
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';
         ln.hidden = !p.line;
-        if (PV17) { bg.textContent = h.n + (S.tab === 'art' ? ' Art' : S.chip && S.chip !== 'all' ? ' ' + (GW[S.chip] || S.chip) : ''); ln.textContent = h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
+        if (PV17) { bg.textContent = h.n + (S.tab === 'art' ? ' Art' : S.chip && S.chip !== 'all' ? ' ' + (GW[S.chip] || S.chip) : ''); ln.textContent = (S.tab === 'art' ? '' : S.chip && S.chip !== 'all' && window.__pkGuideLine ? window.__pkGuideLine(S.chip, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
         if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;
         Array.prototype.forEach.call(dd.children, function (x, i) {
