@@ -296,6 +296,12 @@
     clearTimeout(covT);
     covEl._lift = 0;
     covEl.classList.add('on', 'pz');
+    /* Dec 16 (Zale 17:59): every pause brings the episode intro back (Episode N, band, song) */
+    try {
+      var old = covEl.querySelector('.pk-vo-cvt');
+      if (old) old.remove();
+      if (shm && Q.length) covEl.appendChild(phIntro(i));
+    } catch (x) {}
   }
   function covResume() {
     if (!fr || !fr.contentWindow) return;
@@ -1722,6 +1728,24 @@
         nw.textContent = 'Playing';
         b.insertBefore(nw, ov);
       } else if (!on && nw) nw.remove();
+      /* Dec 16 (Zale 17:44-18:04, one player): the playing tile dims and carries Liner notes; there is no pull-up shelf */
+      var lb = b.querySelector(':scope > .pk-vo-lnb');
+      if (on && PH.k && !lb) {
+        lb = document.createElement('span');
+        lb.className = 'pk-vo-lnb';
+        lb.setAttribute('role', 'button');
+        lb.setAttribute('tabindex', '0');
+        lb.textContent = 'Liner notes';
+        var lgo = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          phLiner(true, 1);
+        };
+        lb.addEventListener('click', lgo);
+        lb.addEventListener('pointerup', function (e) { e.stopPropagation(); });
+        lb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') lgo(e); });
+        b.appendChild(lb);
+      } else if ((!on || !PH.k) && lb) lb.remove();
       if (!ov) return;
       var u = ov.querySelector(':scope > u');
       if (!art) {
@@ -2265,6 +2289,20 @@
       covEl.className = 'pk-vo-cov';
       covEl.setAttribute('aria-hidden', 'true');
       covEl.innerHTML = '<i class="pk-vo-covp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>';
+      /* Dec 16 (Zale 17:59-18:04, one player): paused or not yet started, our intro sits on the frame with previous · play · next */
+      ['prev', 'next'].forEach(function (d) {
+        var nb = document.createElement('button');
+        nb.type = 'button';
+        nb.className = 'pk-vo-covn ' + d;
+        nb.setAttribute('aria-label', d === 'prev' ? 'Previous' : 'Next');
+        nb.innerHTML = d === 'prev' ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>';
+        nb.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          step(d === 'prev' ? -1 : 1);
+        });
+        covEl.appendChild(nb);
+      });
       covEl.addEventListener('click', function (e) {
         if (!covEl.classList.contains('pz')) return;
         e.preventDefault();
@@ -2512,6 +2550,19 @@
       play();
     };
     cv.appendChild(r);
+    if (Q.length > 1) ['prev', 'next'].forEach(function (d) {
+      var nb = phEl('button', 'pk-vo-covn ' + d);
+      nb.type = 'button';
+      nb.setAttribute('aria-label', d === 'prev' ? 'Previous' : 'Next');
+      nb.innerHTML = d === 'prev' ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>';
+      nb.onclick = function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        phUncue();
+        step(d === 'prev' ? -1 : 1);
+      };
+      cv.appendChild(nb);
+    });
     box.appendChild(cv);
   }
   function phUncue() {
@@ -2580,6 +2631,65 @@
     s0.textContent = '.pk-vo:not(.pk-vo-dsk) .pk-vo-shf .pk-vo-nxd{display:none!important}.pk-vo:not(.pk-vo-dsk) .pk-vo-cb>img.lg{display:none!important}';
     (document.head || document.documentElement).appendChild(s0);
   })();
+  /* Dec 16 (Zale 17:44-18:08): ONE PLAYER EVERYWHERE (spec: work/design_studio/year_page_fixes_dec16_draft1.md, "ONE PLAYER EVERYWHERE").
+     Phone: video on top, the bar, the tiles; no pull-up shelf; the playing tile carries Liner notes, which open under the video and
+     close with an X. Desktop: the list column on the LEFT (500px: bar, tiles), the video fills the right; Liner notes cover the list
+     column. Our intro with previous · play · next sits on the video before it starts and whenever it is paused. */
+  function oneCss() {
+    if (document.getElementById('pk-vo-one-css')) return;
+    var s = document.createElement('style'),
+      A = '.pk-vo.pk-vo-ph.pk-one',
+      M = '.pk-vo.pk-vo-ph.pk-one:not(.pk-vo-dsk)',
+      P = '.pk-vo.pk-vo-ph.pk-vo-dsk.pk-one',
+      D = '"Pickathon 2014",sans-serif';
+    s.id = 'pk-vo-one-css';
+    s.textContent = [
+      /* both: no shelf, no drag handle on the notes, no controls in the notes header (they live on the video) */
+      A + ' .pk-vo-shf{display:none!important}',
+      A + ' .pk-vo-ln .pk-vo-hd,' + A + ' .pk-vo-lnh .ctl{display:none!important}',
+      A + ' .pk-vo-lnh{position:sticky;top:0;z-index:3;display:flex!important;align-items:center;gap:12px;padding:12px 4px 12px 16px!important;background:#2B2628}',
+      A + ' .pk-vo-lnc{flex:none;width:48px;height:48px;margin-left:auto;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;cursor:pointer}',
+      A + ' .pk-vo-lnc:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}',
+      /* the playing tile: dimmed, Now playing, and the Liner notes button where the ring would be */
+      A + ' .pk-vo-eps>button[aria-current=true]::after{border:2px solid rgba(242,207,98,.55)!important}',
+      A + ' .pk-vo-eps>button[aria-current=true] img{filter:brightness(.5)}',
+      A + ' .pk-vo-lnb{position:absolute;left:50%;top:42%;z-index:6;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #F2CF62;border-radius:999px;background:rgba(21,17,15,.72);color:#F2CF62;font:700 15px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer}',
+      A + ' .pk-vo-lnb:focus-visible{outline:2px solid #F2CF62;outline-offset:3px}',
+      /* our controls on the video: previous and next either side of the ring, only while paused or before the start */
+      '.pk-vo-covn{position:absolute;top:50%;z-index:3;width:48px;height:48px;margin-top:-24px;display:none;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;cursor:pointer;pointer-events:auto}',
+      '.pk-vo-covn.prev{left:calc(50% - 104px)}.pk-vo-covn.next{left:calc(50% + 56px)}',
+      '.pk-vo-cov.pz .pk-vo-covn,.pk-vo-cv .pk-vo-covn{display:grid}',
+      '.pk-vo-cov .pk-vo-cvt{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .2s}',
+      '.pk-vo-cov.pz .pk-vo-cvt{opacity:1}',
+      '.pk-vo-cov .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+      '.pk-vo-cov .pk-vo-cvt .w i{display:block;font:400 28px/1 ' + D + ';font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6}',
+      '.pk-vo-cov .pk-vo-cvt .w em{display:block;font:500 16px/1.3 system-ui,sans-serif;font-style:normal;color:#E6DFD3}',
+      '.pk-vo-cov.pz:before{background:linear-gradient(0deg,rgba(8,10,7,.85) 0,rgba(8,10,7,.2) 55%,rgba(8,10,7,.2) 100%)!important}',
+      /* phone: the notes are a page under the video (like the season list), not a sheet */
+      M + ' .pk-vo-sh2.pk-vo-ln{top:var(--pkVH,56vw)!important;background:#2B2628!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s!important}',
+      M + ' .pk-vo-sh2.pk-vo-ln.open{opacity:1;visibility:visible;transition:opacity .2s!important}',
+      M + ' .pk-vo-eps{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}',
+      /* desktop: list column left, video right */
+      P + '{--pkLW:500px}',
+      P + ' .pk-vo-col{padding:var(--pkG) var(--pkG) var(--pkG) calc(var(--pkLW) + var(--pkG) * 2)!important;justify-content:flex-start!important}',
+      P + ' .pk-vo-col::after{right:auto!important;left:calc(var(--pkLW) + var(--pkG) * 1.5)!important}',
+      P + ' .pk-vo-fr{width:min(100%,calc((100vh - var(--pkG) * 2) * 16 / 9))!important}',
+      P + ' .pk-vo-eh,' + P + ' .pk-vo-arr,' + P + ' .pk-vo-upw::after{display:none!important}',
+      P + ' .pk-vo-cb{left:var(--pkG)!important;right:auto!important}',
+      P + ' .pk-vo-upw{position:fixed!important;left:var(--pkG)!important;top:calc(var(--pkG) + 104px)!important;bottom:0!important;width:var(--pkLW)!important;flex:none!important;z-index:5}',
+      P + ':has(.pk-vo-cb.l2) .pk-vo-upw,' + P + ':has(.pk-vo-cb.l2) .pk-vo-ln{top:calc(var(--pkG) + 214px)!important}',
+      P + '.pk-vo-art .pk-vo-upw,' + P + '.pk-vo-art .pk-vo-ln{top:var(--pkG)!important}',
+      P + ' .pk-vo-up.pk-vo-eps:not(#pkz#pkz#pkz){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;align-content:start!important;gap:12px!important;height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;padding:0 0 var(--pkG)!important;scroll-snap-type:none!important}',
+      P + ' .pk-vo-up.pk-vo-eps>button:not(#pkz#pkz#pkz){width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/5!important}',
+      P + ' .pk-vo-up.pk-vo-eps>.pk-vo-ym{grid-column:1/-1;align-self:start!important;padding:8px 0 0!important}',
+      P + ' .pk-vo-ln{left:var(--pkG)!important;right:auto!important;top:calc(var(--pkG) + 104px)!important;width:var(--pkLW)!important;z-index:9!important;background:#2B2628!important;border-radius:8px 8px 0 0!important}',
+      P + ' .pk-vo-ln .pk-vo-sb{padding:0!important}',
+      P + ' .pk-vo-ln .pk-vo-lnx{padding:0 20px!important}',
+      P + ' .pk-vo-ln .pk-vo-lnh:not(#pkz#pkz#pkz){display:flex!important}',
+      '.pk-vo.pk-vo-dsk.pk-one .pk-vo-sh2.pk-vo-ss{left:var(--pkG)!important;right:auto!important;width:var(--pkLW)!important}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(s);
+  }
   function dskCss() {
     if (document.getElementById('pk-vo-dsk-css')) return;
     var s = document.createElement('style'), P = '.pk-vo.pk-vo-ph.pk-vo-dsk';
@@ -2998,6 +3108,8 @@
     o.classList.toggle('pk-vo-dsk', !!shm && dskMQ());
     o.classList.toggle('pk-vo-art', !!shm && !!shm.artist);
     if (dskOn()) dskCss();
+    o.classList.toggle('pk-one', !!shm && phAny());
+    if (shm && phAny()) oneCss();
     if (!shm) return;
     if (phOn()) o.scrollTop = 0;
     phCss();
@@ -3565,11 +3677,15 @@
       k = '';
     }
     if (k !== PH.k) {
+      var lnWas = PH.ln.classList.contains('open');
       PH.k = k;
       phLiner(false, 1);
       PH.ln.textContent = '';
       PH.lnH = null;
-      if (k && dskOn()) setTimeout(function () { if (PH.k === k && dskOn()) phLiner(true); }, 0);
+      /* Dec 16 (Zale 17:44-18:04, one player): the notes open only from the playing tile's Liner notes; if they are open when the
+         act changes, they stay open on the new act */
+      if (k && lnWas) setTimeout(function () { if (PH.k === k) phLiner(true); }, 0);
+      try { if (upEl) epMark(); } catch (e) {}
       if (art && PH.tm[k] && phOn()) epList();   /* set times known from an earlier visit to these liner notes */
     }
     PH.shf.hidden = !k;
@@ -3827,7 +3943,6 @@
   function phLiner(op, force) {
     var ln = PH.ln;
     if (!ln) return;
-    if (!op && !force && dskOn() && PH.k) return;   /* desktop: the notes column never closes */
     if (!op) {
       if (ln.classList.contains('open')) {
         ln.classList.remove('open');
@@ -3954,6 +4069,15 @@
         });
         h.appendChild(lc);
       }
+      var lx = phEl('button', 'pk-vo-lnc');
+      lx.type = 'button';
+      lx.setAttribute('aria-label', 'Close the liner notes');
+      lx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      lx.onclick = function (e) {
+        e.stopPropagation();
+        phLiner(false, 1);
+      };
+      h.appendChild(lx);
       ln.appendChild(h);
       /* Dec 14 08:21 (Zale: how do they click into an artist's past Pickathon performances from Watch?): one line under the name plays
          every video of theirs, year by year (session series included), in this same player */
