@@ -3538,7 +3538,7 @@
       if (b.kind === 'pickathon') {
         var fb = F.beats.filter(function (x) { return x.kind === 'pk' && x.y === y; })[0] || { ph: [] };
         var ph = b.photo ? [{ s: b.photo, p: '' }].concat(fb.ph.filter(function (x) { return x.s !== b.photo; })) : fb.ph;
-        all.push({ d: b.date || y, o: 0, b: { kind: 'pk', y: y, logo: fb.logo || 'i/y' + y.slice(2) + '-lockup.webp', wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
+        all.push({ d: y + '-08', o: 0, b: { kind: 'pk',   /* the festival is in early August: a year-only visit sorts there (Zale 12:18) */ y: y, logo: fb.logo || 'i/y' + y.slice(2) + '-lockup.webp', wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
         return;
       }
       var kk = dcKindOf(b), keep = b.kind === 'origin' || /^(rec|win|nom|rank)$/.test(kk);   /* records, awards and charts always stay (Zale 12:01) */
