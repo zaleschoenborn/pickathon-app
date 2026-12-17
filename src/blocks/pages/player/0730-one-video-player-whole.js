@@ -3352,21 +3352,21 @@
       R + ' .pk-dc-tl .tier.fut{background:transparent;color:var(--dcGt);border:1.5px dashed var(--dcGt)}',
       R + ' .pk-dc-tl li[data-t="0"]{--tc:rgba(242,237,227,.45)}' + R + ' .pk-dc-tl li[data-t="1"]{--tc:#8E7A4E}' + R + ' .pk-dc-tl li[data-t="2"]{--tc:#B39A58}' +
         R + ' .pk-dc-tl li[data-t="3"]{--tc:#D1B04C}' + R + ' .pk-dc-tl li[data-t="4"]{--tc:#E7C356}' + R + ' .pk-dc-tl li[data-t="5"]{--tc:#F6D466}',
-      R + ' .pk-dc-tl li.pk{padding-bottom:30px}',
-      R + ' .pk-dc-tl li.pk .nd{left:-70px;top:43px;width:52px;height:52px;border:0;padding:0;box-shadow:0 0 0 5px var(--dcCard);z-index:4}',
+      R + ' .pk-dc-tl li.pk{display:flex;align-items:center;gap:20px;padding-bottom:30px}',
+      R + ' .pk-dc-tl li.pk .nd{left:-70px;top:47px;width:52px;height:52px;border:0;padding:0;box-shadow:0 0 0 5px var(--dcCard);z-index:4}',
       R + ' .pk-dc-tl li.pk .nd img{width:52px;height:52px;object-fit:contain;border-radius:50%}',
-      R + ' .pk-dc-tl .im{position:relative;display:block;width:calc(100% + 24px);margin:0 0 0 -24px;height:150px;padding:0;border:0;border-radius:12px;overflow:hidden;z-index:2;background:#000;box-shadow:0 0 0 1.5px rgba(214,181,74,.75),0 14px 34px rgba(0,0,0,.45);cursor:pointer;text-align:left;color:var(--dcCr)}',
+      R + ' .pk-dc-tl .im{position:relative;display:block;flex:none;width:260px;margin:0 0 0 -24px;height:146px;padding:0;border:0;border-radius:12px;overflow:hidden;z-index:2;background:#000;box-shadow:0 0 0 1.5px rgba(214,181,74,.75),0 14px 34px rgba(0,0,0,.45);cursor:pointer;text-align:left;color:var(--dcCr)}',
       R + ' .pk-dc-tl div.im{cursor:default}',
       R + ' .pk-dc-tl .im>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
-      R + ' .pk-dc-tl .im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,15,.55),transparent 45%),linear-gradient(transparent 40%,rgba(21,17,15,.88))}',
-      R + ' .pk-dc-tl .im .lw{position:absolute;left:40px;right:84px;bottom:12px;z-index:3}',
-      R + ' .pk-dc-tl .im .lw .wmk{display:block;width:89px;height:35px;background:no-repeat right center/auto 35px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}',
-      R + ' .pk-dc-tl .im .lw .wm{display:block;font:400 30px/1 ' + D + ';letter-spacing:.04em;color:#FFFEF2;text-shadow:0 2px 8px rgba(0,0,0,.6)}',
-      R + ' .pk-dc-tl .im .lw span{display:block;margin-top:4px;font:600 14px/1.3 ' + B + ';color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.7)}',
-      R + ' .pk-dc-tl .im .dts{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:6px}',
+      R + ' .pk-dc-tl .im::after{content:"";position:absolute;inset:0;background:rgba(21,17,15,.15)}',
+      R + ' .pk-dc-tl .lw{display:block;flex:1;min-width:0}',
+      R + ' .pk-dc-tl .lw .wmk{display:block;width:89px;height:35px;background:no-repeat right center/auto 35px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}',
+      R + ' .pk-dc-tl .lw .wm{display:block;font:400 30px/1 ' + D + ';letter-spacing:.04em;color:#FFFEF2;text-shadow:0 2px 8px rgba(0,0,0,.6)}',
+      R + ' .pk-dc-tl .lw span{display:block;margin-top:6px;font:500 17px/1.4 ' + B + ';color:rgba(242,237,227,.88)}',
+      R + ' .pk-dc-tl .im .dts{position:absolute;left:0;right:0;justify-content:center;bottom:10px;z-index:3;display:flex;gap:6px}',
       R + ' .pk-dc-tl .im .dts i{width:7px;height:7px;border-radius:50%;background:rgba(242,237,227,.35)}',
       R + ' .pk-dc-tl .im .dts i:first-child{background:var(--dcGold)}',
-      R + ' .ds-card-play.pk-dc-ring{position:absolute;left:auto;right:18px;top:18px;z-index:3;margin:0;transform:none}' + R + ' .pk-dc-tl .im .pk-dc-ring{width:48px;height:48px;border-width:2.5px}' + R + ' .pk-dc-tl .im .pk-dc-ring::after{left:17px;top:12px;border-left-width:17px;border-top-width:10px;border-bottom-width:10px}',
+      R + ' .ds-card-play.pk-dc-ring{position:absolute;left:50%;top:50%;z-index:3;margin:0;transform:translate(-50%,-50%)}' + R + ' .pk-dc-tl .im .pk-dc-ring{width:48px;height:48px;border-width:2.5px}' + R + ' .pk-dc-tl .im .pk-dc-ring::after{left:17px;top:12px;border-left-width:17px;border-top-width:10px;border-bottom-width:10px}',
       R + ' .pk-dc-ring{width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:rgba(21,17,15,.35);box-sizing:border-box}',
       R + ' .pk-dc-ring::after{content:"";position:absolute;left:24px;top:17px;border-left:24px solid rgba(255,255,255,.95);border-top:14px solid transparent;border-bottom:14px solid transparent}',
       R + ' .pk-dc-ring.sm{width:50px;height:50px;border-width:2.5px}' + R + ' .pk-dc-ring.sm::after{left:18px;top:12.5px;border-left-width:17px;border-top-width:10px;border-bottom-width:10px}',
@@ -3741,10 +3741,9 @@
         html += '<li class="pk" data-t="' + b.t + '"><span class="nd">' + (b.logo ? '<img src="' + dcEsc(b.logo) + '" alt="">' : '') + '</span>' +
           '<' + tag + ' class="im">' + (ph.s ? '<img src="' + dcEsc(ph.s) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph.p || '50% 35%') + '">' : '') +
           (b.u ? '<span class="pk-dc-ring ds-card-play" aria-hidden="true"></span>' : '') +
-          '<span class="lw">' + (+b.y >= 2006 ? '<i class="wmk" role="img" aria-label="Pickathon ' + dcEsc(b.y) + '" style="background-image:url(i/y' + dcEsc(String(b.y).slice(2)) + '-lockup.webp)"></i>' : '<span class="wm">Pickathon ' + dcEsc(b.y) + '</span>') +
-          '<span>' + dcEsc(b.cap ? b.cap : cap) + (b.cap && cap !== b.cap ? '' : '') + '</span></span>' +
           (b.ph.length > 1 ? '<span class="dts">' + b.ph.slice(0, 5).map(function () { return '<i></i>'; }).join('') + '</span>' : '') +
-          '</' + tag.split(' ')[0] + '></li>';
+          '</' + tag.split(' ')[0] + '><span class="lw">' + (+b.y >= 2006 ? '<i class="wmk" role="img" aria-label="Pickathon ' + dcEsc(b.y) + '" style="background-image:url(i/y' + dcEsc(String(b.y).slice(2)) + '-lockup.webp)"></i>' : '<span class="wm">Pickathon ' + dcEsc(b.y) + '</span>') +
+          '<span>' + dcEsc(b.cap ? b.cap : cap) + '</span></span></li>';
         return;
       }
       var fut = /^\d{4}$/.test(b.y) && +b.y > nowY, ic = fut ? 'cal' : IK[b.kind] || 'pin';
