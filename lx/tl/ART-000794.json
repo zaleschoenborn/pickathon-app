@@ -12,8 +12,8 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/marthascanlan.html"
  },
  "counts": {
@@ -32,7 +32,7 @@
    "rank": 7,
    "checked": "yes",
    "text": "As singer of the Tennessee old-time band the Reeltime Travelers she was on T Bone Burnett's soundtrack for the 2003 film Cold Mountain; she also won the Chris Austin songwriting contest at MerleFest.",
-   "copy_text": "Cold Mountain soundtrack, with the Reeltime Travelers",
+   "copy_text": "On the Cold Mountain soundtrack",
    "source": "RET:02586",
    "from": "career_points",
    "dup_of": "",

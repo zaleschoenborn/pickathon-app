@@ -9,12 +9,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/sgtpapers.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 9,
   "repeats": 0,
   "rooms": 6,
   "first_reach": 3,
@@ -179,6 +179,40 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "The Hermosillo brothers' duo put out Propaganda in 2026, with the single En Automatico, and booked California dates for late October.",
+   "copy_text": "",
+   "source": "RET:02212",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://codamusic.me/artists/sgt-papers/",
+   "when": "future",
+   "future": true
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Released the two-track single Propaganda.",
+   "copy_text": "",
+   "source": "RET:02542",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://music.apple.com/us/album/propaganda/6818294771",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

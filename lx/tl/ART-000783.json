@@ -8,12 +8,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/marcosvalle.html"
  },
  "counts": {
-  "beats": 17,
+  "beats": 19,
   "repeats": 0,
   "rooms": 15,
   "first_reach": 3,
@@ -285,6 +285,40 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Played Rock The Mountain in Petropolis, Brazil, alongside Jorge Ben Jor and Paulinho da Viola.",
+   "copy_text": "",
+   "source": "RET:02526",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.concertarchives.org/bands/marcos-valle",
+   "when": "future",
+   "future": true
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Played Deseo Club in Buenos Aires.",
+   "copy_text": "",
+   "source": "RET:02527",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.eventworld.com/marcos-valle-tickets/performer/20036",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

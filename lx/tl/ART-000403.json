@@ -9,12 +9,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/emilynenni.html"
  },
  "counts": {
-  "beats": 7,
+  "beats": 8,
   "repeats": 0,
   "rooms": 7,
   "first_reach": 3,
@@ -172,6 +172,23 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-18",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Continued touring with upcoming shows listed for December 18, 2026, in Austin, Texas, and festival dates in 2027.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0721",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.emilynenni.com/",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

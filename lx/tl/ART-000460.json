@@ -13,12 +13,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/fruitbats.html"
  },
  "counts": {
-  "beats": 25,
+  "beats": 27,
   "repeats": 2,
   "rooms": 16,
   "first_reach": 4,
@@ -558,18 +558,43 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2027-01-10",
+   "y": 2027,
+   "m": 1,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Listed to play New Cross Inn in London on Jan 10, 2027, billed as The Unholy Trinity: Bats! Rats! Eels!.",
+   "copy_text": "",
+   "source": "RET:UPC1-0001",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://readdork.com/artists/fruit-bats/tickets",
+   "when": "future",
+   "future": true
+  },
+  {
+   "date": "2027-04-22",
+   "y": 2027,
+   "m": 4,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Listed for a spring 2027 U.S. run from April 22 to May 2, including Charlottesville, Asheville, Charlotte and Knoxville.",
+   "copy_text": "",
+   "source": "RET:UPC1-0002",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.jambase.com/band/fruit-bats/tour-dates",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [
-  {
-   "date": "2001-10-01",
-   "tier": 1,
-   "word": "Halls",
-   "venue": "Irving Plaza",
-   "first": true,
-   "kind": "first_reach",
-   "art_id": "ART-000460"
-  },
   {
    "date": "2001-10-26",
    "tier": 0,
@@ -589,19 +614,19 @@
    "art_id": "ART-000460"
   },
   {
-   "date": "2002-04-13",
-   "tier": 2,
-   "word": "Theaters",
-   "venue": "Graceland",
+   "date": "2006-04-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neumos",
    "first": true,
    "kind": "first_reach",
    "art_id": "ART-000460"
   },
   {
-   "date": "2006-04-26",
+   "date": "2006-04-06",
    "tier": 1,
    "word": "Halls",
-   "venue": "Black Cat",
+   "venue": "Neumos",
    "first": false,
    "kind": "year_tier",
    "art_id": "ART-000460"
@@ -622,6 +647,15 @@
    "venue": "Aladdin Theater",
    "first": false,
    "kind": "year_tier",
+   "art_id": "ART-000460"
+  },
+  {
+   "date": "2015-10-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "SF Masonic Auditorium",
+   "first": true,
+   "kind": "first_reach",
    "art_id": "ART-000460"
   },
   {

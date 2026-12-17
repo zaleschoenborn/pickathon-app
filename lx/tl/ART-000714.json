@@ -8,12 +8,12 @@
  ],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": "lx/a/laurielewis.html"
  },
  "counts": {
-  "beats": 18,
+  "beats": 19,
   "repeats": 0,
   "rooms": 12,
   "first_reach": 4,
@@ -218,8 +218,8 @@
    "kind": "copy_after",
    "rank": 3,
    "checked": "copy",
-   "text": "A Grammy nomination for the Hazel and Alice Sessions",
-   "copy_text": "A Grammy nomination for the Hazel and Alice Sessions",
+   "text": "A Grammy nod for the Hazel and Alice Sessions",
+   "copy_text": "A Grammy nod for the Hazel and Alice Sessions",
    "copy_date": "2017",
    "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
    "from": "copy_after",
@@ -302,6 +302,23 @@
    "dup_of": "",
    "when": "past",
    "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "A new album, Skippin' and Flyin', came out in 2026, a thank-you to Bill Monroe recorded at her own studio in Berkeley.",
+   "copy_text": "",
+   "source": "RET:00043",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://laurielewis.com/discography/skippin-and-flyin/",
+   "when": "future",
+   "future": true
   }
  ],
  "rooms": [

@@ -6,8 +6,8 @@
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
  },
  "counts": {
@@ -177,7 +177,7 @@
    "rank": 1,
    "checked": "yes",
    "text": "Won Contemporary Album of the Year at the 2012 Canadian Folk Music Awards for The Place I Left Behind.",
-   "copy_text": "A Canadian Folk award for The Place I Left Behind",
+   "copy_text": "Canadian Folk award, The Place I Left Behind",
    "source": "RET:00248",
    "from": "career_points",
    "dup_of": "",

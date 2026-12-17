@@ -6,17 +6,35 @@
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",
-  "room_steps": "room_steps_all_dec17_v2.csv sha c140b118",
-  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 239f7e4e",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
   "shelf_page": ""
  },
  "counts": {
-  "beats": 0,
+  "beats": 1,
   "repeats": 0,
   "rooms": 0,
   "first_reach": 0,
   "with_copy_text": 0
  },
- "beats": [],
+ "beats": [
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "NOTHING FOUND after the visit; named in Pickathon's June 11 Farmhouse Stage announcement.",
+   "copy_text": "",
+   "source": "RET:02559",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://pickathon.com/2026/06/the-new-farmhouse-stage-a-love-letter-to-portland/",
+   "when": "future",
+   "future": true
+  }
+ ],
  "rooms": []
 }
