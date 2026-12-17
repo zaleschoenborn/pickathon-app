@@ -2653,10 +2653,13 @@
     s.id = 'pk-vo-one-css';
     s.textContent = [
       /* both: no shelf, no drag handle on the notes, no controls in the notes header (they live on the video) */
-      A + ' .pk-vo-shf{display:none!important}',
-      A + ' .pk-vo-ln .pk-vo-hd,' + A + ' .pk-vo-lnh .ctl{display:none!important}',
-      A + ' .pk-vo-lnh{position:sticky;top:0;z-index:3;display:flex!important;align-items:center;gap:12px;padding:12px 4px 12px 16px!important;background:#2B2628}',
-      A + ' .pk-vo-lnc{flex:none;width:48px;height:48px;margin-left:auto;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;cursor:pointer}',
+      /* Dec 16 20:35 (Zale): the phone keeps its pull-up shelf with the controls in it; only desktop drops the shelf */
+      P + ' .pk-vo-shf{display:none!important}',
+      P + ' .pk-vo-ln .pk-vo-hd,' + P + ' .pk-vo-lnh .ctl{display:none!important}',
+      M + ' .pk-vo-lnb,' + M + ' .pk-vo-lnc{display:none!important}',
+      M + ' .pk-vo-cb{position:relative!important;top:auto!important}',
+      P + ' .pk-vo-lnh{position:sticky;top:0;z-index:3;display:flex!important;align-items:center;gap:12px;padding:12px 4px 12px 16px!important;background:#2B2628}',
+      P + ' .pk-vo-lnc{flex:none;width:48px;height:48px;margin-left:auto;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;cursor:pointer}',
       A + ' .pk-vo-lnc:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}',
       /* the playing tile: dimmed, Now playing, and the Liner notes button where the ring would be */
       A + ' .pk-vo-eps>button[aria-current=true]::after{border:2px solid rgba(242,207,98,.55)!important}',
@@ -2673,10 +2676,7 @@
       '.pk-vo-cov .pk-vo-cvt .w i{display:block;font:400 28px/1 ' + D + ';font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#F4EFE6}',
       '.pk-vo-cov .pk-vo-cvt .w em{display:block;font:500 16px/1.3 system-ui,sans-serif;font-style:normal;color:#E6DFD3}',
       '.pk-vo-cov.pz:before{background:linear-gradient(0deg,rgba(8,10,7,.85) 0,rgba(8,10,7,.2) 55%,rgba(8,10,7,.2) 100%)!important}',
-      /* phone: the notes are a page under the video (like the season list), not a sheet */
-      M + ' .pk-vo-sh2.pk-vo-ln{top:var(--pkVH,56vw)!important;background:#2B2628!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s!important}',
-      M + ' .pk-vo-sh2.pk-vo-ln.open{opacity:1;visibility:visible;transition:opacity .2s!important}',
-      M + ' .pk-vo-eps{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}',
+      M + ' .pk-vo-eps{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}',
       /* Dec 16 20:10 (Zale: "it doesn't scroll"): the phone player is a page; the video stays pinned on top while the tiles scroll under it */
       M + ':not(.pk-vo-dock){overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
       /* desktop: list column left, video right */
