@@ -3424,10 +3424,9 @@
       R + ' .pk-dc-bt{margin:22px 0 6px}',
       R + ' .pk-dc-bt>.k{display:block;margin:0 0 12px;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
       R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:0 0 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
-      R + ' .pk-dc-bt .bd::before,' + R + ' .pk-dc-bt .ms::before{content:"";position:absolute;left:-14px;right:0;top:61px;height:3px;background:rgba(214,181,74,.55);z-index:0}',
-      R + ' .pk-dc-bt .row>:first-child::before{left:0}',
-      R + ' .pk-dc-bt .bd{position:relative;flex:0 0 220px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
-      R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:124px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
+
+      R + ' .pk-dc-bt .bd{position:relative;flex:0 0 236px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
+      R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:140px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
       R + ' .pk-dc-bt .bd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
       R + ' .pk-dc-bt .bd.on .ph{box-shadow:0 0 0 3px var(--dcGt)}',
       R + ' .pk-dc-bt div.bd{cursor:default}' + R + ' .pk-dc-bt .bd.nf .ph{opacity:.7}' + R + ' .pk-dc-bt .bd .nfl{font-style:italic}',
@@ -3724,14 +3723,14 @@
     var si = (D.sh || []).indexOf(S), cur = String(shm.y || ''), TH = {};
     (D.e || []).forEach(function (e) { if (e[3] === si && e[5] && !TH[e[2]]) TH[e[2]] = [e[5], e[6] || '']; });
     var src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/maxres2.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
-    var items = ys.filter(function (y) { return S.sea[y].build || TH[y]; }).map(function (y) { return { y: y, b: S.sea[y].build }; });
-    if (!items.some(function (it) { return it.b; })) return;
-    (S.beats || []).forEach(function (m) { if (!S.sea[String(m.y)] || !S.sea[String(m.y)].build) items.push({ y: String(m.y), m: m }); });   /* a build card already tells its own year */
-    items.sort(function (a, b) { return a.y === b.y ? (a.m ? -1 : 1) : a.y < b.y ? -1 : 1; });
-    var h = '<div class="pk-dc-bt"><span class="k">The builds</span><div class="row">';
+    /* Zale Dec 17 13:25: a row of season covers, every season with a strong photo (the build photo, else the season's cover pick, else a
+       film still); a season with no picture at all stays out of the row. Milestones live in the description, not on the row. */
+    var cov = function (y) { var s = S.sea[y] || {}, b = s.build || {}; return b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : s.cover ? [src(s.cover[0]), s.cover[1] || '50% 40%'] : TH[y] ? [src(TH[y][0]), TH[y][1]] : null; };
+    var items = ys.filter(function (y) { return cov(y); }).map(function (y) { return { y: y, b: S.sea[y].build }; });
+    if (!items.some(function (it) { return it.b; }) || items.length < 2) return;
+    var h = '<div class="pk-dc-bt"><span class="k">Seasons</span><div class="row">';
     items.forEach(function (it) {
-      if (it.m) { h += '<div class="ms"><i></i><b>' + dcEsc(it.y) + '</b><span>' + dcEsc(it.m.text) + '</span></div>'; return; }
-      var b = it.b || {}, ph = b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : TH[it.y] ? [src(TH[it.y][0]), TH[it.y][1]] : null;
+      var b = it.b || {}, ph = cov(it.y);
       var ep = !!TH[it.y], tg = ep ? 'button type="button"' : 'div';   /* a build year with no films shows, but picks nothing */
       h += '<' + tg + ' class="bd' + (it.y === cur ? ' on' : '') + (ep ? '' : ' nf') + '" data-y="' + dcEsc(it.y) + '"' + (it.y === cur ? ' aria-current="true"' : '') + '>' +
         '<span class="ph">' + (ph ? '<img src="' + dcEsc(ph[0]) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph[1]) + '">' : '') + '</span>' +
