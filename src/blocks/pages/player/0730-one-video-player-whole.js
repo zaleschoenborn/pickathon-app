@@ -2833,7 +2833,7 @@
       P + ' .pk-vo-pc b:not(#pkz#pkz){display:block;font:400 30px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3;text-shadow:0 2px 6px rgba(0,0,0,.6)}',
       P + ' .pk-vo-pc s{display:block;margin-top:4px;text-decoration:none;font:600 16px/1.25 system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 4px rgba(0,0,0,.7)}',
       /* the handle that pulls the video down into the dock */
-      P + ' .pk-vo-dh{position:absolute;left:50%;top:0;z-index:5;transform:translateX(-50%);width:96px;height:44px;padding:0;border:0;background:none;display:flex;align-items:flex-start;justify-content:center;padding-top:9px;cursor:grab;touch-action:none}',
+      P + ' .pk-vo-dh{position:absolute;left:76px;right:76px;top:0;z-index:5;transform:none;width:auto;height:64px;padding:0;border:0;background:none;display:flex;align-items:flex-start;justify-content:center;padding-top:9px;cursor:grab;touch-action:none}',
       P + ' .pk-vo-dh i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(242,237,227,.75);box-shadow:0 1px 4px rgba(0,0,0,.6)}',
       /* the context bar: pinned with the video; the whole bar opens the series view */
       P + ' .pk-vo-cb{position:sticky;top:var(--pkVH,56vw);z-index:5;display:flex;align-items:center;gap:14px;width:100%;min-height:88px;margin:0;padding:12px 16px 16px;border:0;border-radius:0;background:#0F0D0B;color:#F2EDE3;text-align:left;cursor:pointer;box-sizing:border-box}',
@@ -3051,6 +3051,9 @@
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr{position:absolute!important;left:8px;top:8px!important;width:107px!important;height:60px;border-radius:6px!important;box-shadow:none!important}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr>*:not(iframe):not(.pk-vo-cov){display:none!important}.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-cov .pk-vo-covp{display:flex!important;opacity:1!important;width:34px!important;height:34px!important;margin:-17px 0 0 -17px!important}.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-cov .pk-vo-covp svg{width:16px;height:16px}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-fr iframe{pointer-events:none}',
+      '.pk-vo.pk-vo-ph.pk-vo-pulling{overflow:hidden!important;box-shadow:0 -10px 40px rgba(0,0,0,.5)}',
+      '.pk-vo.pk-vo-ph .pk-vo-col>*:not(.pk-vo-fr){transition:opacity .25s}',
+      '.pk-vo.pk-vo-ph.pk-vo-gliding .pk-vo-col>*:not(.pk-vo-fr){opacity:0}',
       '.pk-vo-mini{display:none}',
       '.pk-vo.pk-vo-ph.pk-vo-dock .pk-vo-mini{display:flex;align-items:center;height:76px;padding-left:124px}',
       '.pk-vo-mini .up{flex:1;min-width:0;height:76px;padding:0 8px 0 0;border:0;background:none;color:#F2EDE3;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px}',
@@ -3262,7 +3265,7 @@
     /* Dec 17 01:45 (Zale, drafts 6-9 approved, "2027 Lineup first"): on desktop the 2027 Lineup player IS the page: the video and the
        liner notes as one piece at one height, the Lineup bar pinned under them (lockup, stretched Lineup | Schedule, filter), the acts
        full width below; the video tucks into the bar's corner when scrolled away. Past summers and Watch series follow in this frame. */
-    o.classList.toggle('pk-vo-pg', !!shm && dskMQ() && shm.key === 'lu27');
+    o.classList.toggle('pk-vo-pg', false && !!shm && dskMQ() && shm.key === 'lu27');   /* off until the Netflix-style card (Zale's drafts 10-22, Dec 17) replaces it */
     if (o.classList.contains('pk-vo-pg')) { pgCss(); setTimeout(pgSetup, 60); setTimeout(pgSetup, 700); }
     if (!shm) return;
     if (phOn()) o.scrollTop = 0;
@@ -3302,22 +3305,54 @@
       /* Dec 15 19:38 (Zale: no jumping): pulling the video down moves the whole player with the finger, like a sheet (before, only the
          video moved over the list, the title bar vanished and the player then snapped into the dock). Let go past 90px and it glides
          the rest of the way down and lands in the dock; short of that it glides back. */
-      phDrag(dh, function (dy) {
-        return dy > 0 ? dy : 0;
-      }, function (dy, t) {
-        var sh0 = dy > 90;
-        t.style.transition = 'transform .22s cubic-bezier(.2,.7,.3,1), opacity .22s';
-        t.style.transform = sh0 ? 'translateY(' + Math.round(window.innerHeight * 0.6) + 'px)' : '';
-        if (sh0) t.style.opacity = '0';
-        setTimeout(function () {
-          t.style.transition = 'none';
-          if (sh0) phDock(true);
-          t.style.transform = '';
-          t.style.opacity = '';
-          requestAnimationFrame(function () { t.style.transition = ''; });
-        }, 230);
-        return true;
-      }, o);
+      /* Dec 17 04:11 (Zale: the pull-down "doesn't really do it"): the whole player follows the finger, easing smaller and rounding its
+         corners as it goes, like Apple Music; a pull past 90px or a quick flick glides it the rest of the way to the bottom, where the
+         small player takes over in the same spot. Short of that it glides back. The grip is the whole top strip of the video. */
+      (function (h) {
+        var y0 = 0, t0 = 0, dn = false, dy = 0, H = 1;
+        var put = function (d, anim) {
+          var p = Math.min(1, d / (H * 0.6));
+          o.style.transition = anim ? 'transform .28s cubic-bezier(.2,.7,.3,1), border-radius .28s' : 'none';
+          o.style.transformOrigin = '50% 0';
+          o.style.transform = d ? 'translateY(' + d + 'px) scale(' + (1 - 0.08 * p).toFixed(3) + ')' : '';
+          o.style.borderRadius = d ? Math.round(18 * Math.min(1, p * 3)) + 'px' : '';
+          o.classList.toggle('pk-vo-pulling', d > 0);
+        };
+        h.addEventListener('pointerdown', function (e) {
+          dn = true; dy = 0; h._dr = false; y0 = e.clientY; t0 = Date.now(); H = window.innerHeight;
+          try { h.setPointerCapture(e.pointerId); } catch (x) {}
+        });
+        h.addEventListener('pointermove', function (e) {
+          if (!dn) return;
+          dy = Math.max(0, e.clientY - y0);
+          if (dy > 6) h._dr = true;
+          if (h._dr) put(dy);
+        });
+        var up = function () {
+          if (!dn) return;
+          dn = false;
+          if (!h._dr) return;
+          var v = dy / Math.max(1, Date.now() - t0);
+          if (dy > 90 || (dy > 24 && v > 0.55)) {
+            var tb = parseFloat(getComputedStyle(o).getPropertyValue('--pkTab')) || 0;
+            o.classList.add('pk-vo-gliding');
+            put(Math.max(dy, H - 76 - tb), true);
+            setTimeout(function () {
+              o.style.transition = 'none';
+              phDock(true);
+              o.classList.remove('pk-vo-gliding', 'pk-vo-pulling');
+              o.style.transform = ''; o.style.borderRadius = '';
+              requestAnimationFrame(function () { o.style.transition = ''; });
+            }, 290);
+          } else {
+            put(0, true);
+            setTimeout(function () { o.style.transition = ''; o.classList.remove('pk-vo-pulling'); }, 300);
+          }
+          setTimeout(function () { h._dr = false; }, 0);
+        };
+        h.addEventListener('pointerup', up);
+        h.addEventListener('pointercancel', up);
+      })(dh);
       box.appendChild(dh);
       PH.cap = phEl('div', 'pk-vo-pc');
       PH.cap.setAttribute('aria-live', 'polite');
@@ -3442,9 +3477,18 @@
     var up = phEl('button', 'up');
     up.type = 'button';
     up.setAttribute('aria-label', 'Open the player');
-    up.onclick = function () {
+    var mOpen = function () {
       phDock(false);
+      try { o.animate([{ transform: 'translateY(55%)', borderRadius: '18px' }, { transform: 'none', borderRadius: '0' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' }); } catch (x) {}
     };
+    up.onclick = function () { if (up._dr) return; mOpen(); };
+    (function () {
+      var y0 = 0, dn = false;
+      up.addEventListener('pointerdown', function (e) { dn = true; up._dr = false; y0 = e.clientY; try { up.setPointerCapture(e.pointerId); } catch (x) {} });
+      up.addEventListener('pointermove', function (e) { if (dn && y0 - e.clientY > 8) up._dr = true; });
+      up.addEventListener('pointerup', function (e) { if (dn && y0 - e.clientY > 30) mOpen(); dn = false; setTimeout(function () { up._dr = false; }, 0); });
+      up.addEventListener('pointercancel', function () { dn = false; });
+    })();
     var mx = phEl('button', 'x');
     mx.type = 'button';
     mx.setAttribute('aria-label', 'Close video');
