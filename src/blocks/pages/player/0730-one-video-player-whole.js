@@ -2730,7 +2730,7 @@
       M + ' .pk-vo-lnb,' + M + ' .pk-vo-lnc{display:none!important}',
       M + ' .pk-vo-cb{position:relative!important;top:auto!important}',
       P + ' .pk-vo-lnh{position:sticky;top:0;z-index:3;display:flex!important;align-items:center;gap:12px;padding:12px 4px 12px 16px!important;background:#2B2628}',
-      P + ' .pk-vo-lnc{flex:none;width:48px;height:48px;margin-left:auto;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;cursor:pointer}',
+      P + ' .pk-vo-lnc{flex:none;order:-1;width:48px;height:48px;margin:0 -8px 0 -10px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;cursor:pointer}',
       A + ' .pk-vo-lnc:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}',
       /* the playing tile: dimmed, Now playing, and the Liner notes button where the ring would be */
       A + ' .pk-vo-eps>button[aria-current=true]::after{border:2px solid rgba(242,207,98,.55)!important}',
@@ -2892,10 +2892,10 @@
       P + ' .pk-vo-fr{position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:6;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:0 -80px 0 0 #000!important;background:#000 center/cover no-repeat}',
       /* the site's back arrow: white on a dark disc, 52px tap */
       P + ' .pk-vo-bk{position:absolute;left:6px;top:6px;z-index:5;width:52px;height:52px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}',
-      P + ' .pk-vo-bk i{width:40px;height:40px;border-radius:50%;background:rgba(8,10,7,.62);display:flex;align-items:center;justify-content:center}',
+      P + ' .pk-vo-bk i{width:44px;height:44px;box-sizing:border-box;border:1.5px solid rgba(242,237,227,.6);box-shadow:0 2px 12px rgba(0,0,0,.5);border-radius:50%;background:rgba(21,17,15,.8);display:flex;align-items:center;justify-content:center}',
       P + ' .pk-vo-shr{left:auto;right:6px}',
       '.pk-vo:not(.pk-vo-ph) .pk-vo-shr{display:none!important}',
-      P + ' .pk-vo-bk svg{width:24px;height:24px}',
+      P + ' .pk-vo-bk svg{width:22px;height:22px;stroke-width:2.2}',
       P + ' .pk-vo-bk:focus-visible i,' + P + ' .pk-vo-dh:focus-visible i{outline:2px solid #F2CF62;outline-offset:2px}',
       /* band and song on the video, nothing else; shows with each new video, back on a touch */
       P + ' .pk-vo-pc{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(8,10,7,0),rgba(8,10,7,.78));pointer-events:none;opacity:0;transition:opacity .5s}',
@@ -2937,7 +2937,7 @@
       '.pk-vo-sh2.open{transform:none;visibility:visible}',
       '.pk-vo-sh2.pk-vo-ss{top:var(--pkVH,56vw);background:#080A07;border:0;border-radius:0;box-shadow:none;transform:none;opacity:0;transition:opacity .2s}',
       '.pk-vo-sh2.pk-vo-ss.open{opacity:1}',
-      '.pk-vo-ssx{position:absolute;right:6px;top:6px;z-index:2;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;display:flex;align-items:center;justify-content:center;cursor:pointer}',
+      '.pk-vo-ssx{position:absolute;left:6px;top:6px;z-index:2;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;color:#F2EDE3;display:flex;align-items:center;justify-content:center;cursor:pointer}',
       '.pk-vo-ssx:focus-visible{outline:2px solid #F2CF62;outline-offset:-4px}',
       '.pk-vo-ss .pk-vo-sb{padding-top:14px}',
       '.pk-vo-ss .pk-vo-ssh{padding-right:48px}',
@@ -3380,7 +3380,7 @@
       R + ' .pk-vo-col::after,' + R + ' .pk-vo-col::before{display:none!important}',
       R + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-dc){display:none!important}',
       R + ' .pk-vo-fr{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;margin:0!important;border-radius:0!important;transform:none!important;background-color:#000!important}',
-      R + ' .pk-vo-fr>.pk-vo-bk,' + R + ' .pk-vo-fr>.pk-vo-dh,' + R + ' .pk-vo-fr>.pk-vo-pc,' + R + ' .pk-vo-fr>.pk-vo-shb,' + R + ' .pk-vo-fr>button:not(.pk-dc-c):not(.pk-vo-snd):not([class*="cov"]){display:none!important}',
+      R + ' .pk-vo-fr>.pk-vo-bk,' + R + ' .pk-vo-fr>.pk-vo-dh,' + R + ' .pk-vo-fr>.pk-vo-pc,' + R + ' .pk-vo-fr>.pk-vo-shb,' + R + ' .pk-vo-fr>button:not(.pk-dc-c):not(.pk-dc-x):not(.pk-vo-snd):not([class*="cov"]){display:none!important}',
       R + ' .pk-vo-cov .pk-vo-covn,' + R + ' .pk-dc-eps .pk-vo-lnb,' + R + ' .pk-vo-fr>.pk-vo-snd,' + R + ' .pk-vo-fr>.pk-vo-capov,' + R + ' .pk-vo-fr>.pk-vo-pc{display:none!important}',
       /* the overlay on the video */
       R + ' .pk-dc-ov{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:1;transition:opacity .35s}',
@@ -3400,8 +3400,8 @@
       R + ' .pk-dc-c svg{width:20px;height:20px}',
       R + ' .pk-dc-pr{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(242,237,227,.18);z-index:21;pointer-events:none}',
       R + ' .pk-dc-pr i{display:block;width:0;height:100%;background:var(--dcGold);transition:width .5s linear}',
-      R + ' .pk-dc-x{position:absolute;top:18px;right:18px;z-index:22;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(21,17,15,.7);display:grid;place-items:center;color:var(--dcCr);cursor:pointer}',
-      R + ' .pk-dc-x svg{width:20px;height:20px}',
+      R + ' .pk-dc-x{position:absolute;top:18px;right:18px;z-index:22;width:44px;height:44px;padding:0;border:1.5px solid rgba(242,237,227,.6);box-shadow:0 2px 12px rgba(0,0,0,.5);border-radius:50%;background:rgba(21,17,15,.8);display:grid;place-items:center;color:var(--dcCr);cursor:pointer}',
+      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
       /* the middle */
       R + ' .pk-dc{display:block;color:var(--dcCr);font:400 16px/1.45 ' + B + '}',
       R + ' .pk-dc-mid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding:40px 48px 34px}',
@@ -3724,8 +3724,19 @@
       x.type = 'button';
       x.setAttribute('aria-label', 'Close');
       x.innerHTML = dcSvg('x');
-      x.onclick = function (e) { e.stopPropagation(); close(); };
+      x.onclick = function (e) { e.stopPropagation(); close(); };   /* the X drops every stacked player at once (Zale Dec 17 13:49) */
       box.appendChild(x);
+      var bk0 = phEl('button', 'pk-dc-x pk-dc-bk');
+      bk0.type = 'button';
+      bk0.setAttribute('aria-label', 'Back');
+      bk0.innerHTML = dcSvg('l');
+      bk0.onclick = function (e) {
+        e.stopPropagation();
+        /* back goes one step: to the player this one came from (an artist's set back to the series), else the page underneath */
+        var pb = PH.dc && PH.dc.querySelector('.pk-dc-back');
+        if (PH.dcPrev && pb) pb.click(); else phBack();
+      };
+      box.insertBefore(bk0, x);
     }
     var uw = col.querySelector('.pk-vo-upw'), old = col.querySelector('.pk-dc');
     if (uw) col.appendChild(uw);
@@ -4231,10 +4242,11 @@
           if (dy > 90 || (dy > 24 && v > 0.55)) {
             var tb = parseFloat(getComputedStyle(o).getPropertyValue('--pkTab')) || 0;
             o.classList.add('pk-vo-gliding');
-            put(Math.max(dy, H - 76 - tb), true);
+            /* Dec 17 13:49 (Zale): a swipe down on the phone player closes the whole stack of players and lands on the page under it */
+            put(H, true);
             setTimeout(function () {
               o.style.transition = 'none';
-              phDock(true);
+              close();
               o.classList.remove('pk-vo-gliding', 'pk-vo-pulling');
               o.style.transform = ''; o.style.borderRadius = '';
               requestAnimationFrame(function () { o.style.transition = ''; });
@@ -4910,8 +4922,9 @@
     /* Dec 12 12:23 (Zale): the season list is a choice, not a pull-up; it sits on the player's black and closes with an X */
     var hd = phEl('button', 'pk-vo-ssx');
     hd.type = 'button';
-    hd.setAttribute('aria-label', 'Close the season list');
-    hd.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    hd.setAttribute('aria-label', 'Back');
+    /* Dec 17 13:29-13:49 (Zale, sitewide): no X on cards; back goes one step (here: the season list back to the player) */
+    hd.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
     hd.onclick = function () {
       phSheet(false);
     };
@@ -5239,13 +5252,13 @@
       }
       var lx = phEl('button', 'pk-vo-lnc');
       lx.type = 'button';
-      lx.setAttribute('aria-label', 'Close the liner notes');
-      lx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      lx.setAttribute('aria-label', 'Back');
+      lx.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
       lx.onclick = function (e) {
         e.stopPropagation();
         phLiner(false, 1);
       };
-      h.appendChild(lx);
+      h.insertBefore(lx, h.firstChild);   /* back on the left, one step: the notes back to the player (Dec 17 sitewide rule) */
       ln.appendChild(h);
       /* Dec 14 08:21 (Zale: how do they click into an artist's past Pickathon performances from Watch?): one line under the name plays
          every video of theirs, year by year (session series included), in this same player */
@@ -5630,14 +5643,14 @@
       '.pk-ls-h span{display:flex;flex-direction:column;min-width:0}',
       '.pk-ls-h small{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
       '.pk-ls-h b:not(#pkz#pkz){font:400 22px/1.05 ' + D + '!important;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.pk-ls-x{display:none;position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(8,10,7,.45);color:#F2EDE3;place-items:center;cursor:pointer;z-index:2}',
+      '.pk-ls-x{display:none;position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(242,237,227,.6);background:rgba(21,17,15,.8);box-shadow:0 2px 12px rgba(0,0,0,.5);color:#F2EDE3;place-items:center;cursor:pointer;z-index:2}',
       '.pk-ls.dk .pk-ls-b{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}',
       '.pk-ls-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 0 calc(24px + env(safe-area-inset-bottom,0px))}',
       '.pk-ls button:focus-visible{outline:2px solid #F2CF62;outline-offset:-2px}.pk-ls-p:focus{outline:0}',
       /* desktop and tablet landscape: the 440px column, as in the player */
       '.pk-ls.dsk .pk-ls-p{left:auto;top:24px;right:24px;bottom:24px;width:440px;border-radius:12px;transform:translateX(calc(100% + 32px))}',
       '.pk-ls.dsk.on .pk-ls-p{transform:none}',
-      '.pk-ls.dsk .pk-ls-hd{display:none}.pk-ls.dsk .pk-ls-x{display:grid}.pk-ls.dsk .pk-ls-h{padding:18px 60px 12px 20px}',
+      '.pk-ls.dsk .pk-ls-hd{display:none}.pk-ls.dsk .pk-ls-x{display:grid}.pk-ls.dsk .pk-ls-h{padding:18px 20px 12px 64px}',
       '@media (prefers-reduced-motion:reduce){.pk-ls-p,.pk-ls-sc{transition:none!important}}'
     ].join('');
     document.head.appendChild(st);
@@ -5672,8 +5685,8 @@
     }, pn);
     var x = phEl('button', 'pk-ls-x');
     x.type = 'button';
-    x.setAttribute('aria-label', 'Close the liner notes');
-    x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.setAttribute('aria-label', 'Back');
+    x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
     x.onclick = function () { lsClose(); };
     var h = phEl('div', 'pk-ls-h'), im = phEl('img'), tt = phEl('span');
     im.alt = '';
