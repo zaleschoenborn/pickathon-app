@@ -3425,15 +3425,20 @@
       R + ' .pk-dc-bt>.k{display:block;margin:0 0 12px;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
       R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:0 0 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
 
-      R + ' .pk-dc-bt .bd{position:relative;flex:0 0 236px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
-      R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:140px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
+      R + ' .pk-dc-bt .bd{position:relative;flex:0 0 280px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
+      R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:168px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
       R + ' .pk-dc-bt .bd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
       R + ' .pk-dc-bt .bd.on .ph{box-shadow:0 0 0 3px var(--dcGt)}',
       R + ' .pk-dc-bt div.bd{cursor:default}' + R + ' .pk-dc-bt .bd.nf .ph{opacity:.7}' + R + ' .pk-dc-bt .bd .nfl{font-style:italic}',
       R + ' .pk-dc-bt button.bd:hover .ph{box-shadow:0 0 0 2px var(--dcCr)}',
-      R + ' .pk-dc-bt .bd b{display:block;margin:10px 0 2px;font:400 22px/1 ' + D + '!important;color:var(--dcGt)}',
-      R + ' .pk-dc-bt .bd em{display:block;font:700 16px/1.25 ' + B + ';font-style:normal;color:var(--dcCr)}',
-      R + ' .pk-dc-bt .bd small{display:block;margin-top:4px;font:500 13px/1.35 ' + B + ';color:var(--dcMut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+
+
+      R + ' .pk-dc-bt .bd .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(21,17,15,.9))}',
+      R + ' .pk-dc-bt .bd .ov{position:absolute;left:14px;right:12px;bottom:12px;z-index:3;color:var(--dcCr)}',
+      R + ' .pk-dc-bt .bd .ov i{display:block;font:700 12px/1.2 ' + B + ';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-bt .bd .ov b{display:block;margin-top:4px;font:400 22px/1.05 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
+      R + ' .pk-dc-bt .bd .ov small{display:block;margin-top:4px;font:500 13px/1.3 ' + B + ';font-style:italic;color:var(--dcMut)}',
+      R + ' .pk-dc-bt .bd .pk-dc-ring{position:absolute;left:50%;top:34%;z-index:3;margin:0;transform:translate(-50%,-50%)}',
       R + ' .pk-dc-bt .ms{position:relative;flex:0 0 150px;padding:80px 4px 0 0;font:500 14px/1.35 ' + B + ';color:rgba(242,237,227,.8)}',
       R + ' .pk-dc-bt .ms i{position:absolute;z-index:1;left:0;top:54px;width:17px;height:17px;border-radius:50%;background:var(--dcCard);border:3px solid var(--dcGold);box-sizing:border-box}',
       R + ' .pk-dc-bt .ms b{display:block;font:400 20px/1 ' + D + '!important;color:var(--dcCr);margin-bottom:4px}',
@@ -3733,9 +3738,11 @@
       var b = it.b || {}, ph = cov(it.y);
       var ep = !!TH[it.y], tg = ep ? 'button type="button"' : 'div';   /* a build year with no films shows, but picks nothing */
       h += '<' + tg + ' class="bd' + (it.y === cur ? ' on' : '') + (ep ? '' : ' nf') + '" data-y="' + dcEsc(it.y) + '"' + (it.y === cur ? ' aria-current="true"' : '') + '>' +
-        '<span class="ph">' + (ph ? '<img src="' + dcEsc(ph[0]) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph[1]) + '">' : '') + '</span>' +
-        '<b>' + dcEsc(it.y) + '</b><em>' + dcEsc(b.concept_name || (b.name_options ? 'Name to come' : '')) + '</em>' +
-        (b.makers && !/not held/.test(b.makers) ? '<small>' + dcEsc(b.makers.split(';')[0]) + '</small>' : '') + (ep ? '' : '<small class="nfl">No films this year</small>') + '</' + tg.split(' ')[0] + '>';
+        '<span class="ph">' + (ph ? '<img src="' + dcEsc(ph[0]) + '" alt="" loading="lazy" style="object-position:' + dcEsc(ph[1]) + '">' : '') +
+        (ep ? '<span class="pk-dc-ring sm ds-card-play" aria-hidden="true"></span>' : '') +
+        '<span class="ov"><i>' + (it.y === cur ? 'Now playing \u00b7 ' : '') + 'Season ' + dcEsc(it.y) + '</i>' +
+        (b.concept_name ? '<b>' + dcEsc(b.concept_name) + '</b>' : '') + (ep ? '' : '<small>No films this year</small>') + '</span></span>' +
+        '</' + tg.split(' ')[0] + '>';
     });
     h += '</div><a class="pk-dc-btn bw" href="#/build">Build the next one</a></div>';
     rm.insertAdjacentHTML('beforeend', h);
