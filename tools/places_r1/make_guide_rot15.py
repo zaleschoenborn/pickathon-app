@@ -60,5 +60,11 @@ for g in ('Mission', 'Sustainability'):
 # Dec 17 03:42 (Zale): Woods Art is a night shot of the woven build (the build's own 2026 cover), not people at a counter
 for _s in G.get('Architecture', {}).get('slides', []):
     if _s.get('pl') == 'Woods': _s.update({'pho': 'PHO-0044799', 'i': 'i/gr27/pho-0044799.webp', 'y': '2026', 'p': '50% 50%', 'pt': '50% 50%', 'who': 'The Womack Sisters'})   # Zale 03:52: Art at a stage = scenic money shot (stage lit, huge crowd, the forest) at a high-magnitude set, not a repeat
+# Dec 17 04:16 (Zale): Art stays in the majors; Kaleidoscope (Lucky 2026) belongs to Mission, not Art; Grove 2026 frog at night
+_keep = {'Lucky Barn', 'Grove', 'Market', 'Paddock', 'Woods', 'Cherry Hill', 'Courtyard'}
+if 'Architecture' in G:
+    G['Architecture']['slides'] = [z for z in G['Architecture']['slides'] if z.get('slot') == 'hero' or (z.get('pl') in _keep and z.get('pl') != 'Lucky Barn')]
+    for _s in G['Architecture']['slides']:
+        if _s.get('pl') == 'Grove' and _s.get('slot') != 'hero': _s.update({'pho': 'PHO-0042206', 'i': 'i/gr27/pho-0042206.webp', 'y': '2026', 'p': '50% 45%', 'pt': '50% 45%'})
 json.dump(G, open(os.path.join(HERE, 'guide_rot15.json'), 'w'), separators=(',', ':'))
 print({g: len(v['slides']) for g, v in G.items()})
