@@ -3135,7 +3135,7 @@
       /* Dec 17 14:02-14:04 (Zale): the now-playing bar is smoked glass over the tiles (deep charcoal, about 75%, strong blur) with a
          cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
       '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.42);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
-      '.pk-vo-shf:not(#pkz):before{top:10px;width:40px;margin-left:-20px;background:rgba(242,237,227,.55)}',
+      '.pk-vo-shf:not(#pkz):before{top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.55)}',
       '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
       '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
       '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
@@ -3153,9 +3153,9 @@
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh img{width:36px!important;height:36px!important}',
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t span{display:none!important}',
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t b:not(#pkz#pkz){font-size:18px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.pk-vo-ln.pk-vo-lnsm .pk-vo-hd{height:16px}',
-      '.pk-vo-ln.pk-vo-lnsm .pk-vo-hd i{margin-top:6px}',
-      '.pk-vo-ln .pk-vo-hd i{width:40px;background:rgba(242,237,227,.55)}',
+      /* Dec 17 15:42 (Zale: the handle sits lower once it's up): one grabber, 36x5, 8px from the top edge, closed, pulling, docked and reading; it never moves */
+      '.pk-vo-ln .pk-vo-hd:not(#pkz){margin-top:0;height:auto;padding:0 0 11px;display:block}',
+      '.pk-vo-ln .pk-vo-hd:not(#pkz) i{width:36px;height:5px;margin:8px auto 0;background:rgba(242,237,227,.55)}',
       /* Dec 17 14:01 (Zale): a thin gold line along the bottom of every video (YouTube too), which is also the clean edge the tiles slide under */
       '.pk-vo-prl{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(242,237,227,.2);pointer-events:none}',
       '.pk-vo-prl i{display:block;height:100%;width:0;background:#F2CF62;transition:width .5s linear}',
