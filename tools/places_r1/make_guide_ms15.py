@@ -66,6 +66,38 @@ for r in csv.DictReader(open(UP + 'copy_review/farm/mission_words_dec15_draft1.c
     mission.append({'h': HOOD.get(r['place']), 'ply': r['ply_id'], 'n': r['place'], 'y': r['year'], 'tag': r['cause_tag'], 'head': r['headline'],
                     'train': r['training_line'], 'story': r['story'], 'lives': lives, 'build': r['build_line'], 'slides': S})
 
+# Dec 17 (Zale 13:28; Pickathon History -202 mission_heroes_dec17_draft1.csv): the Mission guide tells hero stories across every year,
+# downstream first, then students and workforce. Hero picks lead, then other DELIVERED / IN PROGRESS rows; PLANNED rows stay out
+# until delivered. A row shows only with a photo of the build itself (BUILDPIC); 2026 rows keep Photos df224 build/destination slides
+# and Copy's words until Copy's hero draft lands.
+HER = UP + 'pickathon_history/mission/mission_heroes_dec17_draft1.csv'
+if os.path.exists(HER):
+    HOOD2 = dict(HOOD, **{'Galaxy Courtyard': 'courtyard', 'Farmhouse': 'farmhouse', 'Refuge': 'refuge'})
+    BUILDPIC = {('Grove', '2025'): ('PHO-0032868', '50% 55%'), ('Windmill', '2025'): ('PHO-0032951', '50% 45%'),
+                ('Galaxy Courtyard', '2024'): ('PHO-0031230', '60% 45%'), ('Cherry Hill', '2024'): ('PHO-0025621', '55% 50%')}
+    old = {(m['n'], m['y']): m for m in mission}
+    hero_rows = [r for r in csv.DictReader(open(HER, encoding='utf-8-sig')) if r['downstream_status'] in ('DELIVERED', 'IN PROGRESS')]
+    hero_rows.sort(key=lambda r: (0 if r['hero_pick'] else 1, -int(r['year'] or 0)))
+    out = []
+    for r in hero_rows:
+        pl, y = r['place'], r['year']
+        first = (r['became_and_serves'] or '').split(';')[0].strip().rstrip('.') + '.'
+        if (pl, y) in old:
+            m = dict(old[(pl, y)]); m['hero'] = r['hero_pick']; m['status'] = r['downstream_status']; m['head'] = first
+            m['slides'] = [dict(z, w=first, a=r['build_name'] or z.get('a')) if z.get('kind') != 'destination' or (z.get('w') or '').startswith('As much') else z for z in m['slides']]   # outcome first, not the partner (Zale 13:28)
+            out.append(m); continue
+        if (pl, y) not in BUILDPIC:
+            continue
+        pho, foc = BUILDPIC[(pl, y)]
+        S = [{'pho': pho, 'i': 'i/gms27/' + pho.lower() + '.webp', 'p': foc, 'pt': foc, 'kind': 'build', 'y': y,
+              'k': pl.replace('Galaxy ', '') + ' \u00b7 ' + y, 'a': r['build_name'] or pl, 'w': first}]
+        out.append({'h': HOOD2.get(pl), 'ply': r['ply_id'], 'n': pl.replace('Galaxy ', ''), 'y': y, 'tag': r['story_type'], 'head': first,
+                    'train': r['training'], 'story': (r['became_and_serves'] + ' ' + (r['where_now'] or '')).strip(), 'lives': [],
+                    'build': r['build_name'], 'slides': S, 'hero': r['hero_pick'], 'status': r['downstream_status']})
+    for m in mission:
+        if (m['n'], m['y']) not in {(o['n'], o['y']) for o in out}: out.append(m)
+    mission = out
+
 # Copy Review, sustainability_practice_cards_dec15_draft1.md (lines carried as written; Copy owns them)
 PR = [
     ('single', 'Nothing single-use', 'Nothing single-use', 2010, "We don't hand out anything made to be thrown away. Bring nothing you'd need to.", []),
