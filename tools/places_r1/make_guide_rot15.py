@@ -75,6 +75,6 @@ if 'Architecture' in G:
     G['Architecture']['slides'] = [{'pho': 'PHO-0039349', 'i': 'i/gr27/pho-0039349.webp', 'p': '34% 50%', 'pt': '34% 50%', 'y': '2025', 'pl': 'Paddock', 'slot': 'hero', 'who': ''}] + [_r[k] for k in ('Grove', 'Market', 'Woods', 'Cherry Hill', 'Courtyard') if k in _r] + ([_l] if _l else [])
 if 'Architecture' in G:
     for _s in G['Architecture']['slides']:
-        if _s.get('pl') == 'Market': _s.update({'pho': 'PHO-0044093', 'i': 'i/gr27/pho-0044093.webp', 'y': '2026', 'p': '45% 66%', 'pt': '45% 66%', 'who': ''})   # Zale 09:04: Mountains of Sound 2026 from inside, looking up the ring
+        if _s.get('pl') == 'Market': _s.update({'pho': 'PHO-0041292', 'i': 'i/gr27/pho-0041292.webp', 'y': '2026', 'p': '22% 60%', 'pt': '22% 60%', 'who': ''})   # Zale 09:11: needs people and energy, not the DJs guide shot, not Home's outside view: crowd and DJ inside the lit ring
 json.dump(G, open(os.path.join(HERE, 'guide_rot15.json'), 'w'), separators=(',', ':'))
 print({g: len(v['slides']) for g, v in G.items()})

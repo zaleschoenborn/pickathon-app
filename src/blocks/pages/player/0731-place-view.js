@@ -1010,7 +1010,7 @@
       tag = function (x, k) {
         return { i: x.i, y: x.y, n: x.n || '', po: x.po || '', k: k };
       };
-    if (S.chip !== 'all') {
+    if (S.chip !== 'all' && !(((window.pkplPlaceGal17 || {})[S.id] || {})[S.chip] || []).length) {
       var one = (g[S.chip] || []).map(function (x) {
         return tag(x, S.chip);
       });
@@ -1039,7 +1039,22 @@
       }
       if (sl) { sl.lab = (gd.k === 'art' ? 'Art' : gd.n) + ' at ' + (/^the /i.test(h.n) ? h.n : 'The ' + h.n) + (sl.y ? ' \u00b7 ' + sl.y : ''); slides.push(sl); }
     });
-    if (S.chip === 'all' && S.tab !== 'art' && slides.length > 1) return slides;
+    /* Dec 17 (Zale): opened from the map, show breadth first: one photo per lineup, then a second lap with each lineup's next photo,
+       up to five laps; a thin lineup (Food, Drinks) drops out of later laps. Laps 2-5 come only from Design: Farm's curated gallery. */
+    var G17 = (window.pkplPlaceGal17 || {})[S.id] || {};
+    if (S.chip === 'all' && S.tab !== 'art' && (slides.length > 1 || (slides.length && Object.keys(G17).length))) {
+      var u17 = {}, q17 = {}, lap1 = slides.slice();
+      lap1.forEach(function (s0) { var L0 = (G17[s0.k] || [])[0]; if (L0 && L0.lead) { s0.i = L0.i; s0.y = L0.y || s0.y; s0.po = L0.p || ''; } u17[s0.i] = 1; });   /* a curated lead replaces the stand-in first photo */
+      lap1.forEach(function (s0) { q17[s0.k] = (G17[s0.k] || []).filter(function (x) { return x.i && !u17[x.i]; }); });
+      for (var lp = 1; lp < 5; lp++) lap1.forEach(function (s0) { var x = q17[s0.k].shift(); if (x) { u17[x.i] = 1; slides.push({ i: x.i, y: x.y, po: x.p || '', k: s0.k, big: s0.big, line: s0.line, lab: s0.lab.replace(/ \u00b7 \d{4}$/, '') + (x.y ? ' \u00b7 ' + x.y : '') }); } });
+      return slides;
+    }
+    var c17 = S.tab === 'art' ? 'art' : S.chip;
+    if (c17 !== 'all' && (G17[c17] || []).length) {   /* opened from a guide: that lineup's own photos, its guide slide first */
+      var f17 = slides.filter(function (s0) { return s0.k === c17; })[0], o17 = f17 ? [f17] : [];
+      G17[c17].forEach(function (x) { if (!f17 || x.i !== f17.i) o17.push({ i: x.i, y: x.y, po: x.p || '', k: c17, big: f17 ? f17.big : '', line: f17 ? f17.line : '' }); });
+      return o17.slice(0, 5);
+    }
     var Y = {},
       out = [];
     (h.builds || []).forEach(function (b) {
