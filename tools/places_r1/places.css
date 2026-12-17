@@ -3097,3 +3097,6 @@ html body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root
 
 /* Dec 17 03:23 (Zale): with a place open, only the map and its round buttons sit behind the place card */
 html.pkpl-pvon body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map > .pkpl-ps,html.pkpl-pvon body.pkpl-v2p:not(.pkpl-wide) #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-map > .pkpl-psh2{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s}
+
+/* Dec 17 04:04 (Zale: back left, share right, no X): the place card has its own back, so the extra desktop close goes */
+html body .pkpl-pvx{display:none!important}
