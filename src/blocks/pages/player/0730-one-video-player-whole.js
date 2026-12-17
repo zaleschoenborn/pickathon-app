@@ -396,8 +396,11 @@
       ready = Date.now();
     /* Dec 5: YouTube's embed no longer sends onStateChange here, only infoDelivery, so the end of a clip was never seen and the run stopped. Advance on playerState 0, or when the clock reaches the end (or wraps back to the start from the end). Ignored for 2.5 s after a clip loads so stale messages from the old clip cannot skip one. */ var inf =
       d.event === 'infoDelivery' && d.info && typeof d.info === 'object' ? d.info : null;
-    if (inf && Q.length > 1 && String(e.origin).indexOf('youtube') >= 0) {
+    if (inf && String(e.origin).indexOf('youtube') >= 0) {
       if (inf.duration > 0) dur = inf.duration;
+      if (typeof inf.currentTime === 'number' && Q.length < 2) lastT = inf.currentTime;
+    }
+    if (inf && Q.length > 1 && String(e.origin).indexOf('youtube') >= 0) {
       var tt = typeof inf.currentTime === 'number' ? inf.currentTime : null,
         done = false;
       if (Date.now() > guard && !ended) {
@@ -1731,6 +1734,14 @@
         nw.textContent = 'Playing';
         b.insertBefore(nw, ov);
       } else if (!on && nw) nw.remove();
+      /* Dec 17 14:01 (Zale; the Dec 15 rule: a play ring dead center on every tile that plays): every episode but the playing one */
+      var rg = b.querySelector(':scope > .pk-vo-epr');
+      if (!on && !rg && !b.querySelector('.ds-card-play,.pk-dc-ring')) {
+        rg = document.createElement('span');
+        rg.className = 'ds-card-play pk-vo-epr';
+        rg.setAttribute('aria-hidden', 'true');
+        b.insertBefore(rg, ov);
+      } else if (on && rg) rg.remove();
       /* Dec 16 (Zale 17:44-18:04, one player): the playing tile dims and carries Liner notes; there is no pull-up shelf */
       var lb = b.querySelector(':scope > .pk-vo-lnb');
       if (on && PH.k && !lb) {
@@ -2522,7 +2533,10 @@
     } catch (e) {}
     /* Dec 12 20:15 (Zale: a series opens like a year page): on a phone a series can arrive cued: its cover photo fills a taller opening
        with the play ring, the episodes peek below, nothing plays until the ring or an episode is tapped */
-    if (ctx && ctx.cue && phOn()) phCue(ctx);
+    /* Dec 17 14:01 (Zale picked "silent loop, then you tap"): a series opened fresh from Watch (phone or desktop) opens cued: the season's silent clip (or its picture) under one Play; the first tap plays with sound. A season picked inside an
+       open player, or a chosen video, plays at once. */
+    var cueD = !live && !(i0 > 0) && ctx && /^ser:/.test(ctx.key || '');
+    if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     else play();
     return true;
   }
@@ -2539,9 +2553,45 @@
     t.appendChild(w);
     return t;
   }
+  /* the silent preview clips (Video Catalog), by video: lx/pv_clips.json from tools/desk_card/pv_index.py */
+  var PVC = null;
+  function pvLoad() {
+    if (!PVC) { PVC = fetch('lx/pv_clips.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); PVC.then(function (d) { PVC._d = d || {}; }); }
+    return PVC;
+  }
+  function pvKey(u) {
+    u = String(u || '');
+    var m = u.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/embed\/)([\w-]{11})/);
+    if (m) return 'Y' + m[1];
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+    return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : '';
+  }
+  try { pvLoad(); } catch (x) {}
+  /* loops the clip on the cued opening: muted, no controls, over the episode's own picture (same song, Zale Dec 7 17:30) */
+  function phCueClip(cv, nm) {
+    if (!nm || !cv.isConnected) return;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return; } catch (x) {}
+    var v = document.createElement('video');
+    v.className = 'pk-vo-cvv';
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true; v.setAttribute('playsinline', '');
+    v.loop = true; v.setAttribute('aria-hidden', 'true'); v.setAttribute('disablepictureinpicture', ''); v.tabIndex = -1;
+    var im = cv.querySelector('img');
+    if (im && im.style.objectPosition) v.style.objectPosition = im.style.objectPosition;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    v.src = 'tools/lineup_2027_r1/previews/' + nm + '.mp4';
+    cv.insertBefore(v, im ? im.nextSibling : cv.firstChild);
+    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
+  }
   function phCue(c) {
     o.classList.add('pk-vo-cue');
     var cv = phEl('div', 'pk-vo-cv');
+    /* the opening sits on an episode that has a clip, when the season has one (the picture, intro and clip are the same song) */
+    var cl = null;
+    if (PVC && PVC._d) {
+      var D0 = PVC._d, k0 = D0[pvKey((Q[i] || {}).u)];
+      if (k0) cl = k0;
+      else for (var qq = 0; qq < Q.length; qq++) { var kq = D0[pvKey(Q[qq].u)]; if (kq) { i = qq; cl = kq; break; } }
+    }
     /* Dec 16 (Zale: "make sure you have the right episodes in the right season in the right series 100%"): the thumbnail and the intro
        come from the episode that will play (Q[i]), never from the series' cover photo, so the picture, the band, the song and the
        Episode number always match the "Now playing" tile. */
@@ -2580,6 +2630,19 @@
       cv.appendChild(nb);
     });
     box.appendChild(cv);
+    PH.paused = true;
+    var ix0 = i, pp0 = box.querySelector('[data-dc="pp"]');
+    if (pp0) { pp0._pz = true; pp0.setAttribute('aria-label', 'Play'); pp0.innerHTML = dcSvg('pl'); }
+    if (cl) phCueClip(cv, cl);
+    else if (!(PVC && PVC._d)) pvLoad().then(function (d) {
+      /* the clips arrived after the opening was drawn: draw it again on the episode that has one (same song, same picture) */
+      if (!cv.isConnected || i !== ix0 || !o.classList.contains('pk-vo-cue')) return;
+      d = d || {}; PVC._d = d;
+      if (!Q.some(function (q) { return d[pvKey(q.u)]; })) return;
+      cv.remove();
+      phCue(c);
+      try { if (upEl) epMark(); } catch (x) {}
+    });
   }
   function phUncue() {
     o.classList.remove('pk-vo-cue');
@@ -2807,6 +2870,14 @@
       P + '.pk-vo-cue .pk-vo-dh,' + P + '.pk-vo-cue .pk-vo-pc,' + P + '.pk-vo-cue .pk-vo-shf{display:none!important}',
       P + ' .pk-vo-cv{position:absolute;inset:0;z-index:4;background:#0e0c0c}',
       P + ' .pk-vo-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+      P + ' .pk-vo-cv video.pk-vo-cvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}',
+      P + ' .pk-vo-cv video.pk-vo-cvv.on{opacity:1}',
+      '.pk-vo .pk-vo-eps button>.pk-vo-epr:not(#pkz){top:40%;z-index:3;transform:scale(.82)}',
+      /* desktop card: its own overlay already names the episode and carries the controls, so the cue keeps only the center Play */
+      '.pk-vo.pk-vo-dc .pk-vo-cvt,.pk-vo.pk-vo-dc .pk-vo-covn{display:none!important}',
+      '.pk-vo.pk-vo-dc .pk-vo-cvr:not(#pkz){top:46%;width:88px;height:88px;margin:-44px 0 0 -44px;border-width:2.5px;background:rgba(8,10,7,.3)}',
+      '.pk-vo.pk-vo-dc .pk-vo-cvr:not(#pkz) svg{width:38px;height:38px}',
+      '.pk-vo.pk-vo-dc .pk-vo-cv::after{background:linear-gradient(0deg,rgba(8,10,7,.85) 0,rgba(8,10,7,.2) 40%,rgba(8,10,7,0) 70%)}',
       P + ' .pk-vo-cv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,7,.92) 0,rgba(8,10,7,.25) 45%,rgba(8,10,7,.15) 70%,rgba(8,10,7,.5) 100%)}',
       P + ' .pk-vo-cvt{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:6px}',
       P + ' .pk-vo-cvt .k{font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
@@ -3061,6 +3132,22 @@
       '.pk-vo-mini .up span{font:600 14px/1.2 system-ui,sans-serif;color:#B9B3A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.pk-vo-mini .x{flex:none;width:52px;height:52px;margin-right:6px;padding:0;border:0;background:none;color:#F2EDE3;display:flex;align-items:center;justify-content:center;cursor:pointer}',
       '.pk-vo-mini button:focus-visible{outline:2px solid #F2CF62;outline-offset:-3px}',
+      /* Dec 17 14:02-14:04 (Zale): the now-playing bar is smoked glass over the tiles (deep charcoal, about 75%, strong blur) with a
+         cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
+      '.pk-vo-shf:not(#pkz){background:rgba(31,27,28,.74);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
+      '.pk-vo-shf:not(#pkz):before{top:10px;width:40px;margin-left:-20px;background:rgba(242,237,227,.55)}',
+      '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
+      '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
+      '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
+      '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
+      '.pk-vo-shf.lu .ctl .c svg{width:20px;height:20px}',
+      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(31,27,28,calc(.74 + .26 * var(--pkF,1)));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
+      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:#1F1B1C}',
+      '.pk-vo-ln .pk-vo-hd i{width:40px;background:rgba(242,237,227,.55)}',
+      /* Dec 17 14:01 (Zale): a thin gold line along the bottom of every video (YouTube too), which is also the clean edge the tiles slide under */
+      '.pk-vo-prl{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(242,237,227,.2);pointer-events:none}',
+      '.pk-vo-prl i{display:block;height:100%;width:0;background:#F2CF62;transition:width .5s linear}',
+      '.pk-vo-vm .pk-vo-prl,.pk-vo-dc .pk-vo-prl,.pk-vo-dock .pk-vo-prl{display:none}',
       '@media (prefers-reduced-motion:reduce){.pk-vo-sh2,.pk-vo-pc{transition:none}}',
     ].join('');
     document.head.appendChild(s);
@@ -3619,6 +3706,9 @@
         if (!b) return;
         e.stopPropagation();
         var w = b.getAttribute('data-dc');
+        /* a cued opening (silent loop): play, previous and next all leave the loop and start the real video with sound */
+        var cued = o.classList.contains('pk-vo-cue');
+        if (cued && (w === 'pp' || w === 'prev' || w === 'next')) { phUncue(); PH.paused = false; if (w === 'pp') play(); else step(w === 'prev' ? -1 : 1); dcWake(); return; }
         if (w === 'prev') step(-1);
         else if (w === 'next') step(1);
         else if (w === 'pp') phPP(b);
@@ -4224,31 +4314,49 @@
         else phPP(c);
         return;
       }
-      phLiner(true);
+      /* Dec 17 14:04 (Zale: "it's very sharp and sudden"): a plain tap on the bar does nothing; only the handle, the words
+         "Liner notes" or the keyboard open the notes; pulling is the way up */
+      var tg = e && e.target && e.target.closest ? e.target : null, hz = false;
+      try { var rb = PH.shf.getBoundingClientRect(); hz = !!(e && e.clientY && e.clientY - rb.top < 26); } catch (x) {}
+      if (e && e.detail === 0) return phLiner(true);
+      if (PH.shf._near) return;
+      if (hz || (tg && tg.closest('.pk-vo-lnw,.pk-vo-hdl'))) phLiner(true);
     };
     /* Dec 13 20:07 (Zale): pulling the shelf up brings the liner notes up with the finger, the real notes already in it, and lets go
        smoothly into place (or back down if the pull was short) */
     (function (h) {
-      var y0 = 0, dn = false, dy = 0, H = 0, ln = PH.ln;
+      var y0 = 0, dn = false, dy = 0, H = 0, B = 0, ln = PH.ln, vy = 0, lt = 0, ly = 0;
       h.style.touchAction = 'none';
       h.addEventListener('pointerdown', function (e) {
+        /* Dec 17 14:04 (Zale): thumb room around previous / play / next; a press near them never starts a pull or opens the notes */
+        h._near = false;
+        try { var cr = h.querySelector('.ctl').getBoundingClientRect(); h._near = e.clientX > cr.left - 18; } catch (x) {}
         /* Dec 15 23:56 (Zale: "the play button doesn't work"): the pointer capture below turned every click into a click on the shelf
            itself, so previous / play-pause / next never reached their buttons. A press on a control is remembered and never starts a pull. */
         h._ctl = e.target && e.target.closest ? e.target.closest('[data-ctl]') : null;
-        if (h._ctl || dskOn()) { dn = false; return; }
-        dn = true; dy = 0; h._dr = false; y0 = e.clientY;
+        if (h._ctl || h._near || dskOn()) { dn = false; return; }
+        dn = true; dy = 0; h._dr = false; y0 = e.clientY; vy = 0; lt = e.timeStamp; ly = e.clientY;
         try { h.setPointerCapture(e.pointerId); } catch (x) {}
       });
       h.addEventListener('pointermove', function (e) {
         if (!dn) return;
         dy = e.clientY - y0;
-        if (!h._dr && dy < -6) {
+        var dt = e.timeStamp - lt;
+        if (dt > 0) { vy = .7 * vy + .3 * ((e.clientY - ly) / dt); lt = e.timeStamp; ly = e.clientY; }
+        if (!h._dr && dy < -10) {
           h._dr = true;
           phSheet(false); phVH(); phLnBuild();
           H = ln.getBoundingClientRect().height || innerHeight * .7;
+          B = h.getBoundingClientRect().height || 92;
           ln.classList.add('drag'); ln.style.visibility = 'visible';
+          h.classList.add('pk-vo-lift');
         }
-        if (h._dr) ln.style.transform = 'translateY(' + Math.max(0, H + Math.min(0, dy)) + 'px)';
+        /* the notes' top edge starts where the bar's top edge is and follows the finger one to one */
+        if (h._dr) {
+          var tY = Math.max(0, H - B + Math.min(0, dy));
+          ln.style.transform = 'translateY(' + tY + 'px)';
+          ln.style.setProperty('--pkF', String(Math.min(1, Math.max(0, 1 - tY / Math.max(1, H - B)))));
+        }
       });
       var up = function () {
         if (!dn) return;
@@ -4256,8 +4364,18 @@
         if (h._dr) {
           ln.classList.remove('drag');
           void ln.offsetWidth;
-          ln.style.transform = ''; ln.style.visibility = '';
-          if (dy < -40) phLiner(true);
+          /* let go past a third of the way, or with a flick up, and it glides open; otherwise it eases back into the bar */
+          var go = dy < -(H - B) / 3 || (vy < -.45 && dy < -24);
+          if (go) { ln.style.transform = ''; ln.style.visibility = ''; ln.style.removeProperty('--pkF'); phLiner(true); h.classList.remove('pk-vo-lift'); }
+          else {
+            ln.style.transition = 'transform .24s cubic-bezier(.2,.8,.2,1)';
+            ln.style.transform = 'translateY(' + (H - B) + 'px)';
+            setTimeout(function () {
+              h.classList.remove('pk-vo-lift');
+              ln.style.transition = 'none'; ln.style.transform = ''; ln.style.visibility = ''; ln.style.removeProperty('--pkF');
+              requestAnimationFrame(function () { ln.style.transition = ''; });
+            }, 240);
+          }
         }
         setTimeout(function () { h._dr = false; }, 0);
       };
@@ -4309,6 +4427,24 @@
     setTimeout(phVH, 300);
     if (!PH.vhR) { PH.vhR = 1; window.addEventListener('resize', function () { requestAnimationFrame(phVH); }, { passive: true }); }   /* rotation and the phone's toolbar: the shelf stays flush with the video */
     if (dcOn()) dcBuild();
+    phProg();
+  }
+  function phProg() {
+    if (!box || box.querySelector(':scope > .pk-vo-prl')) return;
+    var pl = phEl('div', 'pk-vo-prl');
+    pl.appendChild(phEl('i'));
+    box.appendChild(pl);
+    clearInterval(PH.prT);
+    PH.prT = setInterval(function () {
+      if (!o || !pl.isConnected) { clearInterval(PH.prT); return; }
+      var p = 0;
+      try {
+        if (nvEl && nvEl.isConnected && nvEl.duration > 0) p = nvEl.currentTime / nvEl.duration;
+        else if (scrEl && scrEl.isConnected && scrEl.style.getPropertyValue('--p')) p = +scrEl.style.getPropertyValue('--p') || 0;
+        else if (dur > 0) p = lastT / dur;
+      } catch (x) {}
+      pl.firstChild.style.width = Math.max(0, Math.min(100, p * 100)).toFixed(2) + '%';
+    }, 500);
   }
   /* keeps the now-playing bar's pause / play button true to what the video is doing (Vimeo has no controls of its own now) */
   function phPPsync() {
@@ -4435,6 +4571,9 @@
       on = false,
       inSc = true,
       dy = 0,
+      vy = 0,
+      lt = 0,
+      ly = 0,
       tgt = sheet;
     sc.style.overscrollBehaviorY = 'contain';
     tgt.addEventListener(
@@ -4446,6 +4585,9 @@
         on = (!inSc || sc.scrollTop <= 0) && !(e.target && e.target.closest && e.target.closest('.pk-vo-hd'));
         y0 = e.touches[0].clientY;
         dy = 0;
+        vy = 0;
+        ly = y0;
+        lt = e.timeStamp;
       },
       { passive: true }
     );
@@ -4454,6 +4596,8 @@
       function (e) {
         if (!on) return;
         dy = e.touches[0].clientY - y0;
+        var dt = e.timeStamp - lt;
+        if (dt > 0) { vy = .7 * vy + .3 * ((e.touches[0].clientY - ly) / dt); lt = e.timeStamp; ly = e.touches[0].clientY; }
         if (dy <= 0 || (inSc && sc.scrollTop > 0)) {
           sheet.style.transform = '';
           if (dy < -8 || (inSc && sc.scrollTop > 0)) on = false;
@@ -4469,11 +4613,15 @@
       if (!on) return;
       on = false;
       sheet.classList.remove('drag');
-      if (dy > 80) {
-        /* glide on down from the finger, then close (no snap back up first) */
-        sheet.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
-        sheet.style.transform = 'translateY(100%)';
+      if (dy > 80 || (vy > .45 && dy > 24)) {
+        /* glide on down from the finger, then close (no snap back up first); Dec 17 14:04: the liner notes settle back into the
+           now-playing bar (their top edge lands where the bar's top is), a flick down counts too */
+        var bar = sheet === PH.ln && PH.shf && !PH.shf.hidden ? PH.shf.getBoundingClientRect().height : 0;
+        sheet.style.transition = 'transform .22s cubic-bezier(.2,.7,.3,1)';
+        sheet.style.transform = bar ? 'translateY(' + Math.max(0, sheet.getBoundingClientRect().height - bar) + 'px)' : 'translateY(100%)';
+        if (bar) PH.shf.classList.add('pk-vo-lift');
         setTimeout(function () {
+          if (bar) PH.shf.classList.remove('pk-vo-lift');
           sheet.style.transition = 'none';
           close();
           sheet.style.transform = '';
@@ -4740,7 +4888,7 @@
           ctl.appendChild(b);
         });
         PH.shf.appendChild(ctl);
-        PH.paused = false;
+        PH.paused = !!(o && o.classList.contains('pk-vo-cue'));   /* a cued opening is waiting for Play */
       } else {
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
@@ -5035,17 +5183,22 @@
       hd.type = 'button';
       hd.setAttribute('aria-label', 'Close the liner notes');
       hd.appendChild(phEl('i'));
-      hd.onclick = function () {
-        if (!hd._dr) phLiner(false);
+      hd.onclick = function (e) {
+        /* Dec 17 14:04 (Zale: a tap at the top snapped it shut): only a tap on the handle itself closes it; the band around it is for pulling */
+        if (hd._dr) return;
+        try { var r0 = hd.getBoundingClientRect(); if (e && e.detail !== 0 && Math.abs(e.clientX - (r0.left + r0.width / 2)) > 60) return; } catch (x) {}
+        phLiner(false);
       };
       phDrag(hd, function (dy) {
         return dy > 0 ? dy : 0;
       }, function (dy, t) {
         /* glide on from where the finger let go (no snap back up before closing) */
-        var sh0 = dy > 60;
+        var sh0 = dy > 60, bar = sh0 && PH.shf && !PH.shf.hidden ? PH.shf.getBoundingClientRect().height : 0;
         t.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
-        t.style.transform = sh0 ? 'translateY(100%)' : '';
+        t.style.transform = sh0 ? (bar ? 'translateY(' + Math.max(0, t.getBoundingClientRect().height - bar) + 'px)' : 'translateY(100%)') : '';
+        if (bar) PH.shf.classList.add('pk-vo-lift');
         setTimeout(function () {
+          if (bar) PH.shf.classList.remove('pk-vo-lift');
           t.style.transition = 'none';
           if (sh0) phLiner(false);
           t.style.transform = '';
