@@ -98,34 +98,52 @@ def season_page(y):
     badge = img(_ic, 320, fmt='PNG') if loc(_ic) else img(d['yearLogo'][y], 520, fmt='PNG')
     st = (list(P.get('stripe', [])) + [P.get('ink', '#C5AC38')] * 3)[:3]
     # then and now (Zale 16:15-16:18): the bill as billed that summer, then today; climbers gold with an up mark
-    measured = ranked and int(y) >= 2009 and any(x.get('mb') is not None for x in music)
-    # r96 rule: measured acts by at-festival magnitude, then the unmeasured ones in printed order (never dropped)
-    thenL = ([x['n'] for x in sorted([x for x in music if x.get('mb') is not None], key=lambda x: -x['mb'])] +
-             [x['n'] for x in music if x.get('mb') is None]) if measured else [x['n'] for x in music]
-    nowL = [x['n'] for x in sorted(music, key=lambda x: -(x.get('m') or 0))] if ranked else [x['n'] for x in music]
+    # Dec 16 (Zale 17:30-18:11; spec year_page_fixes_dec16_draft1.md "Then and now data"): as billed = the act's booking row room_dec,
+    # today = its newest point magnitude_dec, both from the live Class path by window file (CURRENT.md), extracted to
+    # stream/tn_booking_vs_now_all_v1.json. No booking row counts as 1. Gold + up mark when today - billed >= 1.0 (no today value, no gold).
+    # One shared size scale for both views (2.0 to the year's biggest value), names 20px to 50px on desktop; never a smaller name above a bigger one.
+    global _TN
+    if '_TN' not in globals():
+        try: _TN = json.load(open(ROOT + 'stream/tn_booking_vs_now_all_v1.json', encoding='utf-8'))['years']
+        except Exception: _TN = {}
+    _ty = {k.lower(): v for k, v in (_TN.get(str(y)) or {}).items()}
+    def _tv(n):
+        v = _ty.get(n.lower()) or _ty.get(_ORIG.get(n, n).lower())
+        return (v[0], v[1]) if v else (None, None)
+    measured = ranked and int(y) >= 2009 and any(_tv(x['n']) != (None, None) for x in music)
+    TB = {x['n']: (_tv(x['n'])[0] or 1.0) for x in music}
+    TNw = {x['n']: _tv(x['n'])[1] for x in music}
+    _po = {x['n']: i_ for i_, x in enumerate(music)}
+    thenL = [x['n'] for x in sorted(music, key=lambda x: (-TB[x['n']], _po[x['n']]))] if measured else [x['n'] for x in music]
+    nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
     names = []
-    for n in (thenL[:6] + (nowL[:6] if measured else thenL[6:8])):
+    for n in (thenL[:6] + (nowL[:6] if measured else thenL[6:8])):  # phone shows the top four (clear of the ring)
         if n not in names: names.append(n)
     tr = {n: (thenL.index(n) if n in thenL else 99) for n in names}; nr = {n: (nowL.index(n) if n in nowL else 99) for n in names}
-    # Dec 11 18:10 (Zale): tighter names that glide between then and now; each name carries its top in both views
-    def zt(r): return [30, 26, 23, 21, 19, 18, 17, 16][r] if r < 8 else 15
+    _vt = max([TB[n] for n in names] + [TNw[n] or 0 for n in names] + [2.5])
+    def _px(v): return int(round(max(20.0, min(50.0, 20 + (max(v or 2.0, 2.0) - 2.0) * 30.0 / (_vt - 2.0)))))
+    if measured:
+        zT = {n: _px(TB[n]) for n in names}; zN = {n: _px(TNw[n]) for n in names}
+    else:
+        zT = {n: [30, 26, 23, 21, 20, 20, 20, 20][tr[n]] if tr[n] < 8 else 20 for n in names}; zN = dict(zT)
     LH = 1.18
-    def tops(rank, scale, vis):
+    def tops(rank, z, scale, vis):
         out, yy = {}, 0.0
         for n in sorted(names, key=lambda k: rank[k]):
             out[n] = yy
-            if vis(n): yy += zt(rank[n]) * scale * LH
+            if vis(n): yy += (z[n] if scale == 1 else 16 + (z[n] - 20) * .6) * LH
         return out, yy
     nrk = nr if measured else tr
-    dT, dHt = tops(tr, 1, lambda n: True); dN, dHn = tops(nrk, 1, lambda n: True)
-    pT, pHt = tops(tr, .72, lambda n: tr[n] < 6); pN, pHn = tops(nrk, .72, lambda n: nrk[n] < 6)
+    dT, dHt = tops(tr, zT, 1, lambda n: True); dN, dHn = tops(nrk, zN, 1, lambda n: True)
+    pT, pHt = tops(tr, zT, .6, lambda n: tr[n] < 4); pN, pHn = tops(nrk, zN, .6, lambda n: nrk[n] < 4)
     sp = ''
     for n in names:
-        up = measured and tr[n] - nr[n] >= 3 and nr[n] < 6
+        up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0
+        pmax = 16 + (max(zT[n], zN[n]) - 20) * .6
         sp += ('<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" '
-               'style="--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
-            ' up' if up else '', ' xt' if tr[n] >= 6 else '', ' xn' if nrk[n] >= 6 else '', _aslug(n), E(n), y,
-            min(1.0, 330.0 / (len(_ORIG.get(n, n)) * 0.68 * .72 * max(zt(tr[n]), zt(nrk[n])) + 1)), zt(tr[n]), zt(nrk[n]), dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
+               'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
+            ' up' if up else '', ' xt' if tr[n] >= 4 else '', ' xn' if nrk[n] >= 4 else '', _aslug(n), E(n), y,
+            min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (max(dHt, dHn), max(pHt, pHn))
     more = len(music) - len(names)
     tvn = ('<div class="sstv"><small>THE %s BILL, THEN AND NOW</small>'
