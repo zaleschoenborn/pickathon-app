@@ -59,6 +59,6 @@ for g in ('Mission', 'Sustainability'):
     G[g] = {'band': band.get(g, ''), 'lines': {}, 'slides': []}
 # Dec 17 03:42 (Zale): Woods Art is a night shot of the woven build (the build's own 2026 cover), not people at a counter
 for _s in G.get('Architecture', {}).get('slides', []):
-    if _s.get('pl') == 'Woods': _s.update({'pho': 'PHO-0044149', 'i': 'i/farm27/pho-0044149.webp', 'p': '48% 45%', 'pt': '48% 45%'})
+    if _s.get('pl') == 'Woods': _s.update({'pho': 'PHO-0033550', 'i': 'i/gr27/pho-0033550.webp', 'y': '2025', 'p': '50% 45%', 'pt': '50% 45%'})   # Photos' find_media top night architecture hero for Woods
 json.dump(G, open(os.path.join(HERE, 'guide_rot15.json'), 'w'), separators=(',', ':'))
 print({g: len(v['slides']) for g, v in G.items()})
