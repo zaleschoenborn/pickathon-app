@@ -1,5 +1,5 @@
 """Dec 18 02:32 (Zale: "use the latest photos sent to you"). Photo Catalog's Zale-rated Farm sets
-(farm_photo_pointer_dec18.csv = work/photo_catalog/farm_sets_dec17/farm_guide_photo_pointer_dec18_draft1.csv,
+(farm_photo_pointer_dec18.csv = work/photo_catalog/farm_sets_dec17/farm_guide_photo_pointer_dec18_draft2.csv,
 built from the *_final_dec17/18.csv place sets) drive:
   - each guide's front-page photo (view=guide, rank 1) and second-lap photo (rank 2)   -> guide_photos_dec15.json hero
   - each guide's slide at a place (view=place_guide, rank 1)                            -> guide_rot15.json slides
@@ -47,7 +47,7 @@ for g, v in gr.items():
             if s.get('pho') in used: s['_dup'] = 1
             used.add(s.get('pho')); continue
         used.add(r['pho_id']); s.update({'pho': r['pho_id'], 'i': img(r['pho_id']), 'p': P, 'pt': P, 'y': r['year'], 'who': r['subject']}); n += 1
-        if s.get('slot') == 'hero': s['pl'] = PLN.get(r['place'], r['place'])   # the caption names where the hero photo was taken
+        if s.get('slot') == 'hero': s['pl'] = PLN.get(r['place'], r['place']).split(' (')[0]   # the caption names where the hero photo was taken
     v['slides'] = [z for z in v['slides'] if not z.pop('_dup', 0)]
 DROP = {'PHO-0032781', 'PHO-0041404'}   # Zale 21:17: not Trackers 2025 for Family; not the Windmill DJ daytime shot
 for g, v in gr.items(): v['slides'] = [z for z in v.get('slides', []) if z.get('pho') not in DROP]
