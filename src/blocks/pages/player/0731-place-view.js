@@ -1113,15 +1113,15 @@
     var G17 = (window.pkplPlaceGal17 || {})[S.id] || {};
     if (S.chip === 'all' && S.tab !== 'art' && (slides.length > 1 || (slides.length && Object.keys(G17).length))) {
       var u17 = {}, q17 = {}, lap1 = slides.slice();
-      lap1.forEach(function (s0) { var L0 = (G17[s0.k] || [])[0]; if (L0 && L0.lead) { s0.i = L0.i; s0.y = L0.y || s0.y; s0.po = L0.p || ''; } u17[s0.i] = 1; });   /* a curated lead replaces the stand-in first photo */
+      lap1.forEach(function (s0) { var L0 = (G17[s0.k] || [])[0]; if (L0 && L0.lead) { s0.i = L0.i; s0.y = L0.y || s0.y; s0.po = L0.p || ''; s0.who = L0.who || ''; } u17[s0.i] = 1; });   /* a curated lead replaces the stand-in first photo */
       lap1.forEach(function (s0) { q17[s0.k] = (G17[s0.k] || []).filter(function (x) { return x.i && !u17[x.i]; }); });
-      for (var lp = 1; lp < 5; lp++) lap1.forEach(function (s0) { var x = q17[s0.k].shift(); if (x) { u17[x.i] = 1; slides.push({ i: x.i, y: x.y, po: x.p || '', k: s0.k, big: s0.big, line: s0.line, lab: s0.lab.replace(/ \u00b7 \d{4}$/, '') + (x.y ? ' \u00b7 ' + x.y : '') }); } });
+      for (var lp = 1; lp < 5; lp++) lap1.forEach(function (s0) { var x = q17[s0.k].shift(); if (x) { u17[x.i] = 1; slides.push({ i: x.i, y: x.y, who: x.who || '', po: x.p || '', k: s0.k, big: s0.big, line: s0.line, lab: s0.lab.replace(/ \u00b7 \d{4}$/, '') + (x.y ? ' \u00b7 ' + x.y : '') }); } });
       return slides;
     }
     var c17 = S.tab === 'art' ? 'art' : S.chip;
     if (c17 !== 'all' && (G17[c17] || []).length) {   /* opened from a guide: that lineup's own photos, its guide slide first */
-      var f17 = slides.filter(function (s0) { return s0.k === c17; })[0], o17 = f17 ? [f17] : [];
-      G17[c17].forEach(function (x) { if (!f17 || x.i !== f17.i) o17.push({ i: x.i, y: x.y, po: x.p || '', k: c17, big: f17 ? f17.big : '', line: f17 ? f17.line : '' }); });
+      var f17 = slides.filter(function (s0) { return s0.k === c17; })[0], o17 = f17 ? [f17] : []; if (f17 && !f17.who) { var w17 = G17[c17].filter(function (x) { return x.i === f17.i; })[0]; if (w17) f17.who = w17.who || ''; }
+      G17[c17].forEach(function (x) { if (!f17 || x.i !== f17.i) o17.push({ i: x.i, y: x.y, who: x.who || '', po: x.p || '', k: c17, big: f17 ? f17.big : '', line: f17 ? f17.line : '' }); });
       return o17.slice(0, 5);
     }
     var Y = {},
@@ -1202,12 +1202,12 @@
         at = k;
         var p = G[k];
         sm.textContent = p.lab || (p.bn ? 'The ' + p.y + ' build' : (p.k === 'art' ? 'Art' : GW[p.k] || '') + ' \u00b7 ' + p.y);
-        if (PV17) { sm.textContent = ''; sm.classList.toggle('pkpv-yb', !!p.y); if (p.y) { var yb = E('img'); yb.alt = ''; yb.src = 'i/y' + String(p.y).slice(2) + '-poster.webp'; yb.onerror = function () { this.remove(); }; sm.appendChild(yb); sm.appendChild(E('span', '', (p.bn && p.k === 'art' ? 'Built ' : '') + p.y)); } }   /* Dec 18 14:24 (Zale): the liner-notes gallery style, that summer's badge + the year, so a swipe through the years reads the same everywhere */   /* Dec 18 (Zale 11:58, Studio -547 note 4): the year is when the photo was taken (or the build's summer), not 'the Farm in 2025' */
+        if (PV17) { sm.textContent = ''; sm.hidden = true; var wo = cap.querySelector('.pkpv-who'); if (!wo) { wo = E('span', 'pkpv-who'); var bb = cap.querySelector('b'); bb.parentNode.insertBefore(wo, bb.nextSibling); } var who9 = p.who || (p.bn && p.k === 'art' ? p.bn : ''); wo.textContent = [who9, p.y].filter(Boolean).join(' \u00b7 '); wo.hidden = !wo.textContent; }   /* Dec 18 15:04 (Zale): who was on stage and when, under the place name; no badge, no 'Photo 2025' */   /* Dec 18 14:24 (Zale): the liner-notes gallery style, that summer's badge + the year, so a swipe through the years reads the same everywhere */   /* Dec 18 (Zale 11:58, Studio -547 note 4): the year is when the photo was taken (or the build's summer), not 'the Farm in 2025' */
         /* the build's own name; else a past year's own name for the ground ("Treeline Stage" in 2016 is Cherry Hill today) */
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';
         ln.hidden = !p.line;
-        if (PV17) { var LB9 = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft' }, ck9 = S.tab === 'art' ? 'art' : S.chip && S.chip !== 'all' ? S.chip : (p.bn ? 'art' : p.k || ''); bg.textContent = h.n + (ck9 ? ' ' + (LB9[ck9] || GW[ck9] || ck9) : ''); ln.textContent = (ck9 === 'mission' ? p.line : '') || (ck9 && window.__pkGuideLine ? window.__pkGuideLine(ck9, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 03:32 (Zale): each photo in the rotation names its own lineup ('Woods Art') with that guide's line for the place */   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
+        if (PV17) { var LB9 = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft' }, ck9 = S.tab === 'art' ? 'art' : S.chip && S.chip !== 'all' ? S.chip : (p.bn ? 'art' : p.k || ''); bg.textContent = h.n; ln.textContent = (ck9 === 'mission' ? p.line : '') || (ck9 && window.__pkGuideLine ? window.__pkGuideLine(ck9, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 03:32 (Zale): each photo in the rotation names its own lineup ('Woods Art') with that guide's line for the place */   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
         if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
         if (PV17 && el) { var gk9 = p.bn || p.k === 'art' ? 'art' : p.k; Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { var on9 = x.getAttribute('data-g') === gk9; x.classList.toggle('show', on9); if (on9) { var rw9 = x.parentElement, l9 = x.offsetLeft - rw9.scrollLeft, r9 = l9 + x.offsetWidth; if (l9 < 8 || r9 > rw9.clientWidth - 8) { try { rw9.scrollTo({ left: Math.max(0, x.offsetLeft - (l9 < 8 ? 20 : rw9.clientWidth - x.offsetWidth - 20)), behavior: 'smooth' }); } catch (e9) {} } } }); }   /* Dec 17 03:27 (Zale): the button for the photo on screen lights up and the row nudges just enough to show it */
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;

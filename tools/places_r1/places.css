@@ -3213,3 +3213,8 @@ html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb im
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb span{font:400 20px/1 'Pickathon 2014',sans-serif!important;letter-spacing:.03em;color:#F2CF62!important;text-transform:none}
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb img{width:30px;height:38px;object-fit:cover;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.5)}
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb img{width:40px;height:35px;object-fit:contain;border-radius:0;box-shadow:none}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{display:block;margin-top:8px;font:600 15px/1.25 'Bricolage Grotesque',system-ui,sans-serif;color:rgba(242,237,227,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who[hidden]{display:none}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{flex:1 0 100%!important;width:100%!important;max-width:none!important;order:3}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{grid-column:1/-1!important;order:1!important;width:auto!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{order:2!important}
