@@ -2478,6 +2478,28 @@ if STREAM_HOME:
         for s_ in _wsh:
             if not _SESS.search(s_['t']) and w and _w2(s_['t']) == w: return s_['t']
         return place
+    _SS_CACHE = {}
+    def _same_shot(p1, p2):
+        """Dec 18: True when two local images show the same shot (ORB feature match), however each is cropped."""
+        k_ = (p1, p2) if p1 < p2 else (p2, p1)
+        if k_ in _SS_CACHE: return _SS_CACHE[k_]
+        r_ = False
+        try:
+            import cv2
+            fs_ = []
+            for p_ in (p1, p2):
+                if p_ not in _SS_CACHE:
+                    im_ = cv2.imread((REPO + 'tools/lineup_2027_r1/' + p_) if p_.startswith('img/') else (REPO + p_), 0)
+                    if im_ is None: raise ValueError(p_)
+                    sc_ = 480.0 / max(im_.shape)
+                    if sc_ < 1: im_ = cv2.resize(im_, None, fx=sc_, fy=sc_)
+                    _SS_CACHE[p_] = cv2.ORB_create(500).detectAndCompute(im_, None)[1]
+                fs_.append(_SS_CACHE[p_])
+            if fs_[0] is not None and fs_[1] is not None:
+                r_ = sum(1 for m_ in cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(fs_[0], fs_[1]) if m_.distance < 40) >= 45
+        except Exception as e_: print("same_shot err", p1, p2, e_); r_ = False
+        _SS_CACHE[k_] = r_
+        return r_
     def _ap2_sets(name, slug, y_, yev, yfs, hero_pic):
         """Dec 10 (Zale): one tile per set or session, never per video. The tile is where and when they played: the stage icon right above the
         stage name and the day and time. A set with video plays from its first song; its songs play first and a full set rides inside the tile
@@ -2598,8 +2620,15 @@ if STREAM_HOME:
             return None, None, 'type tile'
         out = ''
         pics = {}
+        _shots = []
         for g in sorted(allg, key=lambda g: 0 if (g['v'] or any(f_[2] and g['p'] and (_w2(f_[2]) & _w2(g['p'])) for f_ in fr_y)) else 1):
             pics[id(g)] = pic(g)   # tiles with their own photo or video pick first, so a borrowed photo never takes another set's own
+            # Dec 18 (Zale 12:16, Billy Strings 2015): a video frame and a photo of the same moment are different files, so the file-name check
+            # let both through. Compare the pictures themselves (feature match); the later tile falls to the type tile.
+            _u0 = pics[id(g)][0]
+            if _u0 and not _u0.startswith('http'):
+                if any(_same_shot(_u0, q_) for q_ in _shots): pics[id(g)] = (None, None, 'type tile')
+                else: _shots.append(_u0)
         for g in allg:
             nv = len(g['v']) + len(g['fs'])
             first = (g['v'][0][0] if g['v'] else (g['fs'][0][0] if g['fs'] else ''))
@@ -2770,14 +2799,27 @@ if STREAM_HOME:
         _spa = (_ART_BY_NAME.get(_slug(name)) or {}).get('sp')
         sp = _re.search(r'<a class="hear-b" href="([^"]+)" data-sp="([^"]+)"', old) or (_re.match(r'(.*)$', 'https://open.spotify.com/artist/' + _spa) if _spa else None)
         act = ''
-        if n_vid:
-            act += ('<button class="ap2f-all" type="button" data-aplay="%s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch all %d</span></button>') % (slug, n_vid)
         if sp and lu == 'Music': act += ('<a class="ap2f-ls" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke="none"/></svg><span>Listen</span></a>') % (sp.group(1), sp.group(len(sp.groups())))
         if act: t += '<div class="ap2f-act">%s</div>' % act
+        t += _shelf_follow(pills)   # Dec 18 (Zale 12:16): one Follow row at the end of the header
         return t
     def _shelf_follow(pills):
         ic = ''.join(_re.sub(r'<span>.*?</span>', '', p_) for p_ in pills)
         return ('<section class="ap2f-fol"><p class="ap2-kick">Follow</p><div class="ap2f-soc">%s</div></section>' % ic) if ic.strip() else ''
+    def _watch_pill(slug, n_vid):
+        """Dec 18 (Zale 12:16): the pill says what it is and sits on the act's own strip, at the start of the timeline."""
+        if not n_vid: return ''
+        return ('<button class="ap2f-all" type="button" data-aplay="%s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch all %d video%s</span></button>') % (slug, n_vid, '' if n_vid == 1 else 's')
+    def _fold_tl(tl):
+        """Dec 18 (Zale 12:16): the timeline ran so long that If you like was buried. Show the first Pickathon card and a beat after it
+        (at least four rows), then 'Read the whole story' (closed) holds the rest."""
+        parts = _re.split(r'(?=<li class="ap2-)', tl)
+        parts = [p_ for p_ in parts if p_]
+        fi = next((i_ for i_, p_ in enumerate(parts) if p_.startswith('<li class="ap2-s"')), 0)
+        cut = max(4, fi + 2)
+        if len(parts) <= cut + 1: return '<ol class="ap2-line-l">' + tl + '</ol>'
+        return ('<ol class="ap2-line-l">' + ''.join(parts[:cut]) + '</ol><details class="ap2f-rest"><summary><span class="o">Read the whole story</span><span class="c">Show less</span></summary>'
+                '<ol class="ap2-line-l ap2-line-2">' + ''.join(parts[cut:]) + '</ol></details>')
     def _ap2_body(slug, old):
         ev = [e_ for e_ in _we if e_[4] >= 0 and _war[e_[4]][1] == slug]
         fs = [f_ for f_ in _wf if f_[1] >= 0 and _war[f_[1]][1] == slug]
@@ -2880,7 +2922,7 @@ if STREAM_HOME:
             _top = _shelf_top(_C, name, slug, yrs, n_vid, old, _pills, _shr)
             if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">At Pickathon 2027</h3>%s</div>' % ''.join(x_[2] for x_ in _sets))
             _hk = (_C.get('hero_short') or '').strip()
-            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick ap2f-tk">Timeline</p>' + ('<h2 class="ap2f-hook">%s</h2>' % E(_hk) if _hk else '') + '<ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol>' + _shelf_follow(_pills) + '</section>'
+            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick ap2f-tk">Timeline</p>' + ('<h2 class="ap2f-hook">%s</h2>' % E(_hk) if _hk else '') + _watch_pill(slug, n_vid) + _fold_tl(_ap2_tl(name, slug, yrs, ycards)) + '</section>'
         else:
             if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
             h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
