@@ -94,7 +94,7 @@
     var s = document.createElement('style');
     s.id = 'pk-vo-css';
     s.textContent =
-      '.pk-vo:focus{outline:none}.pk-vo{position:fixed;inset:0;z-index:2147483000;background:#080A07;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:16px 16px 16px;box-sizing:border-box;overscroll-behavior:contain;color:#F2EDE3;font-family:system-ui,-apple-system,sans-serif}' +
+      '.pk-vo-spn{display:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn{display:flex;position:absolute;left:50%;top:50%;z-index:7;width:72px;height:72px;margin:-36px 0 0 -36px;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,12,11,.45);color:#F2EDE3;pointer-events:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(242,237,227,.22);border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn .8s linear infinite}.pk-vo-fr.pk-vo-ld>.pk-vo-spn svg{margin-left:3px}.pk-vo-fr.pk-vo-ld .pk-vo-covp,.pk-vo-fr.pk-vo-ld .ds-card-play{opacity:0!important}@keyframes pkvospn{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{animation-duration:2.4s}}.pk-vo:focus{outline:none}.pk-vo{position:fixed;inset:0;z-index:2147483000;background:#080A07;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:16px 16px 16px;box-sizing:border-box;overscroll-behavior:contain;color:#F2EDE3;font-family:system-ui,-apple-system,sans-serif}' +
       '.pk-vo-col{position:relative;width:min(960px,100%,calc((100vh - 372px)*16/9));width:min(960px,100%,calc((100dvh - 372px)*16/9));margin:auto 0}' +
       '.pk-vo-fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.55)}.pk-vo-fr.pk-sp{aspect-ratio:auto;height:352px;max-height:70vh;background:#121212}.pk-vo-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.pk-vo-snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:#F2CF62;color:#2B2628;font:700 17px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}.pk-vo-snd[hidden]{display:none}' +
       '.pk-vo-g{position:absolute;left:0;right:0;top:0;height:58px;z-index:2;background:transparent}' +
@@ -291,6 +291,17 @@
       covEl.classList.remove('on', 'pz');
     }, 400);
   }
+  var ldT = 0;
+  function ldOn() {
+    if (!box) return;
+    box.classList.add('pk-vo-ld');
+    clearTimeout(ldT);
+    ldT = setTimeout(ldOff, 15000);   /* never spin forever */
+  }
+  function ldOff() {
+    clearTimeout(ldT);
+    if (box) box.classList.remove('pk-vo-ld');
+  }
   function covPause() {
     if (!covEl || !fr) return;
     clearTimeout(covT);
@@ -422,6 +433,7 @@
     ) {
       started = true;
       er = 0;
+      ldOff();
       covOff();
     }
     if (
@@ -432,6 +444,7 @@
       /* Dec 15 (video rules): YouTube's own controls and links stay visible while it is paused or ended (its embed terms); only our own
          Vimeo videos get the cover and our play ring back */
       if (Date.now() > guard && !(fr && fr._k === 'y')) covPause();
+      if (Date.now() > guard) ldOff();
       PH.paused = true;
       phPPsync();
     }
@@ -522,7 +535,7 @@
       nvEl.controls = true;
       nvEl.preload = 'auto';
       nvEl._k = 'nv';
-      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; });
+      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; ldOff(); });
       nvEl.addEventListener('ended', function () { if (Q.length > 1) step(1, 1); });
       nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1, 1); });
       nvEl.addEventListener('volumechange', function () {
@@ -600,6 +613,7 @@
   function play(mu) {
     if (o && o.classList.contains('pk-vo-pg')) setTimeout(pgTitle, 0);
     if (o && o.classList.contains('pk-vo-cue')) phUncue();
+    try { ldOn(); } catch (x) {}
     if (castOn()) {
       castGo();
       return;
@@ -2316,6 +2330,13 @@
          it shows the next video's picture at once and fades away only when the host says the video is really playing, so you never see
          the old frame jump, a black box or the host's loading screen. Paused or ended, it covers the host's "more videos" strip with
          our own play ring (YouTube has no way to turn that strip off). */
+      /* Dec 17 22:30 (Zale: "make it feel kinetic"): from the tap until the video really plays, one turning ring around the play mark,
+         so nobody thinks it froze and taps again */
+      var spn = document.createElement('i');
+      spn.className = 'pk-vo-spn';
+      spn.setAttribute('aria-hidden', 'true');
+      spn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+      box.appendChild(spn);
       covEl = document.createElement('div');
       covEl.className = 'pk-vo-cov';
       covEl.setAttribute('aria-hidden', 'true');
