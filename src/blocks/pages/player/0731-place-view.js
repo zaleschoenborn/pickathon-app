@@ -1276,6 +1276,7 @@
   /* Dec 17 13:35 (Zale): on a phone, the photo starts big and shrinks as you scroll to a video-player strip at the top; the schedule rides
      up under its bottom edge, the lineup buttons slide under it, the words fade, and the day strip locks just below it. One scroll
      listener; it writes styles only when a value changes. */
+  window.__pkPlaceReflow = function () { if (!el) return; var w = el.querySelector('.pkpv-win'); if (w) w.__last = -1; pvHandle(); pv17Shrink(); };
   function pv17Shrink() {
     if (!el || window.innerWidth >= 900) return;
     var w = el.querySelector('.pkpv-win'); if (!w) return;
@@ -1291,7 +1292,10 @@
       if (pg) { pg.style.setProperty('top', HM + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
       w.__last = -1;
     }
-    var H0b = w.__h0, HMb = w.__hm, st0 = el.scrollTop, s = Math.max(0, Math.min(st0, H0b - HMb)), pull = st0 < 0 ? -st0 : 0, gh = H0b - s + pull;   /* Dec 17 20:52 (Zale): pulled down at the top, the photo grows from its center instead of sliding */
+    var hf = document.documentElement.classList, half9 = hf.contains('pkpl-pvh') && !hf.contains('pkpl-pvp') && !w.__hm;
+    var H0b = half9 ? Math.min(w.__h0, Math.max(200, Math.round((innerHeight - el.getBoundingClientRect().top) * 0.5))) : w.__h0;   /* Dec 18 14:06 (Zale): at half the photo is short so the schedule sits right under it; pulled up, it grows */
+    if (w.__hu !== H0b) { w.__hu = H0b; var sp9 = w.parentNode.querySelector('.pkpv-sp17'); if (sp9) sp9.style.height = (H0b - w.__hm) + 'px'; w.__last = -1; }
+    var HMb = w.__hm, st0 = el.scrollTop, s = Math.max(0, Math.min(st0, H0b - HMb)), pull = st0 < 0 ? -st0 : 0, gh = H0b - s + pull;   /* Dec 17 20:52 (Zale): pulled down at the top, the photo grows from its center instead of sliding */
     if (st0 === w.__last) return; w.__last = st0;
     if (!HMb) {   /* photo: slide it up and away (no banner); the day row pins at the top */
       if (g) { g.style.setProperty('height', (H0b + pull) + 'px', 'important'); g.style.setProperty('bottom', 'auto', 'important'); g.style.transform = 'translateY(' + (-s - pull) + 'px)'; }
@@ -1311,11 +1315,14 @@
     var L = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft', drinks: 'Drinks' };
     var k = S.tab === 'art' ? 'art' : S.tab === 'mission' ? 'mission' : (S.chip && S.chip !== 'all' ? S.chip : ''), w = L[k] || '';
     n = n || (hood() || {}).n || '';
-    if (!w) return sched ? n + ' \u00b7 Schedule' : n;
-    return n + ' \u00b7 ' + w + (sched && k !== 'art' && k !== 'mission' ? ' schedule' : '');
+    return n + ' \u00b7 ' + (w || 'Neighborhood');   /* Dec 18 14:06 (Zale): 'Paddock · Music', 'Paddock · Art', or 'Paddock · Neighborhood' with nothing picked */
   }
   function pvHandle() {   /* Dec 18 (Zale 11:58, Studio -547 note 3): the half card shows the same pull handle as the guide, with its word */
-    if (!el) return; if (!el.querySelector('.pkpv-hdl')) { var d = E('div', 'pkpv-hdl'); d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><span></span>'; el.appendChild(d); } var sp = el.querySelector('.pkpv-hdl span'); if (sp) sp.textContent = plWhat('', 1); }
+    if (!el) return; if (!el.querySelector('.pkpv-hdl')) { var d = E('div', 'pkpv-hdl'); d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><span class="pkpv-hn"></span>'; el.appendChild(d); }
+    var t9 = plWhat('', 0), h9 = hood() || {}, sp = el.querySelector('.pkpv-hdl .pkpv-hn');
+    if (sp && sp.__t !== t9 + h9.ic) { sp.__t = t9 + h9.ic; sp.innerHTML = ''; if (h9.ic) { var i9 = E('img'); i9.alt = ''; i9.src = h9.ic; sp.appendChild(i9); } sp.appendChild(E('b', '', t9)); }
+    var pb = el.querySelector('.pkpv-pn b'); if (pb && pb.textContent !== t9) pb.textContent = t9;
+    el.classList.toggle('pkpv-lk', S.tab === 'art' || S.tab === 'mission' || !!(S.chip && S.chip !== 'all')); }
   function pv17Hook() {
     pvHandle();
     if (!el || el.__pv17) return; el.__pv17 = 1;

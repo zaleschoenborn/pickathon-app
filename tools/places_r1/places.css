@@ -3193,3 +3193,18 @@ html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz)>*:not(.pkpv-h
 html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl{top:0!important;height:64px;flex-direction:column;justify-content:center;gap:10px;pointer-events:auto;cursor:pointer;filter:none}
 html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl span{font:400 17px/1 'Pickathon 2014',sans-serif!important;letter-spacing:.03em!important;text-transform:uppercase;color:#F2EDE3!important}
 }
+/* Dec 18 14:06 (Zale): one header look for the place card, same as the player bar and the shelf: emblem + 'Paddock · Music' in 22 display. Tall and half show only the pull bar; peek shows the bar and the name row. */
+@media (max-width:899px){
+html.pkpl-pvon .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl .pkpv-hn{display:none!important}
+html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl{gap:8px!important}
+html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl .pkpv-hn{display:flex!important;align-items:center;gap:10px;font:inherit!important;text-transform:none!important}
+html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl .pkpv-hn img{width:26px;height:26px;object-fit:contain}
+html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl .pkpv-hn b{font:400 22px/1.1 'Pickathon 2014',sans-serif!important;color:#F4EFE6!important;letter-spacing:.02em;white-space:nowrap}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn img{width:26px!important;height:26px!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn b{font:400 22px/1.1 'Pickathon 2014',sans-serif!important;color:#F4EFE6!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{max-height:140px;transition:max-height .3s ease,opacity .25s ease,padding .3s ease,margin .3s ease}
+html.pkpl-pvh:not(.pkpl-pvp) body .pkpv.pkpv-lk:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{max-height:0!important;opacity:0!important;overflow:hidden!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;pointer-events:none}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gal,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-sl,html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-sp17{transition:height .3s ease}
+}
+@media (max-width:899px){html.pkpl-pvh:not(.pkpl-pvp) body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:none!important}}   /* half: the short photo carries the name only; the line comes back when it grows */
+@media (max-width:899px){html.pkpl-pvon body #root .pkpl-gtop:not(#pkz#pkz#pkz#pkz#pkz#pkz){opacity:0!important}}   /* the guide's top shade sat over the place card's pinned name and dimmed it */
