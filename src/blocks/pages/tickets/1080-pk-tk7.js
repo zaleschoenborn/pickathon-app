@@ -1204,7 +1204,7 @@
         (DB.ok ? '' : '<div class="t8-k">Tap the days you’re coming</div>') +
         T.soldA +
         T.pass8 +
-        T.up.replace('class="t7-up"', 'class="t8x-up"') +
+        T.up.replace(/class="t7-up"/g, 'class="t8x-up"').replace(/<\/span><b>/g, '</span> <b>') /* Studio -542: never "Thursday+$99.75" */ +
         '<div class="t8-rows">' +
         T.wed8 +
         T.pat8 +
