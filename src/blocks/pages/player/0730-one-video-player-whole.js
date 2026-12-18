@@ -3489,10 +3489,10 @@
       R + ' .pk-dc-ov .now{margin-left:8px;font:600 15px/1.3 ' + B + ';color:rgba(242,237,227,.85)}',
       R + ' .pk-dc-ov .now b{color:var(--dcGt)}',
       /* Dec 18: YouTube keeps its own bar at the bottom (embed terms; its full screen stays reachable), so ours sits just above it, and
-         our gold line and full-screen button step aside for YouTube's */
+         our gold line steps aside for YouTube's red one; our full-screen button stays */
       R + ' .pk-vo-fr.pk-vo-yt:not(.pk-vo-ld) .pk-dc-ov .in{bottom:66px}',
       R + ' .pk-vo-fr.pk-vo-yt .pk-dc-ov::before{height:62%}',
-      R + ' .pk-vo-fr.pk-vo-yt .pk-dc-pr,' + R + ' .pk-vo-fr.pk-vo-yt [data-dc="fs"]{display:none}',
+      R + ' .pk-vo-fr.pk-vo-yt .pk-dc-pr{display:none}',   /* our full screen stays on YouTube too (Zale 01:45): it takes our bar along */
       R + ' .pk-dc-ov .now{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;white-space:nowrap}',
       R + ' .pk-dc-ov .now .si{width:26px;height:26px;border-radius:5px;flex:none}',
       R + ' .pk-dc-ov .now .sn{font:400 19px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
