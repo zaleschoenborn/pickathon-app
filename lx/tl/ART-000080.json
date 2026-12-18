@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000080",
  "name": "Bella White",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2022,
@@ -20,7 +20,14 @@
   "first_reach": 2,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Bella White's debut, Just Like Leaving, was self-released, recorded in Vermont and produced by Patrick M'Gonigle. She said she wants people her age to hear her music and think bluegrass is kind of cool.",
+  "p2": "In 2021 she signed to Rounder, which reissued the debut worldwide. She came to the farm in 2022.",
+  "p3": "Her second album, Among Other Things, came out on Rounder in 2023, and in 2024 she came back to the farm.",
+  "caption_2026": "Back on the farm in 2024.",
+  "title": "A self-released debut to Rounder and back to the farm.",
+  "file": "shelf_story_2026_chunk3_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2020-09",

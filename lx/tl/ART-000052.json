@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000052",
  "name": "Anna & Elizabeth",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Anna Roberts-Gevalt and Elizabeth LaPrelle had made two albums of old ballads, Sun to Sun in 2012 and Anna & Elizabeth in 2015. Their work has taken them to stages across the world, and they began telling the ballads with crankies, hand-cranked illustrated scrolls.",
+  "p2": "In 2017 they came to the farm, and that fall they toured the East Coast and Europe with the crankies.",
+  "p3": "The Invisible Comes to Us, their Smithsonian Folkways debut, came out March 30, 2018, setting old Vermont ballads beside brass, synths and drums. PopMatters called it enchantingly experimental.",
+  "caption_2026": "Their first year on the farm.",
+  "title": "Old ballads, hand-cranked scrolls and Smithsonian Folkways.",
+  "file": "shelf_story_2026_chunk3_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015",

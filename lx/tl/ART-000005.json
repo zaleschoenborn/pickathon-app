@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000005",
  "name": "1939 Ensemble",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "1939 Ensemble is a Portland band that lives at a crossroads, where its own Pickathon bio puts Tortoise, Merzbow, Milt Jackson and Slint on the same corner. They came to the farm in 2017.",
+  "p2": "Their Beats and Saints EP came out in January 2018 on Jealous Butcher, with a release show at Mississippi Studios on January 12.",
+  "p3": "New Cinema, their fourth release, followed later in 2018, mixed by John McEntire of Tortoise.",
+  "caption_2026": "The EP came out the next winter.",
+  "title": "Where Tortoise meets Merzbow and Slint.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2017",

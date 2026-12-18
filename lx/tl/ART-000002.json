@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000002",
  "name": "10 String Symphony",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "10 String Symphony began as a partnership of mutual admiration, a creative release valve for Rachel Baiman and Christian Sedelmyer, two five-string fiddle players. Baiman said the duo has no rules on what it can sound like; they want a full sound, the idea of a symphony.",
+  "p2": "Their debut, Weight of the World, came out in 2015, drew attention on NPR's All Songs Considered and reached number 3 on the Billboard Bluegrass chart. In 2016 they came to the farm.",
+  "p3": "Their third album, Generation Frustration, came out in July 2018, and that September they were featured on NPR's World Cafe Nashville.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Two fiddles, no rules and a full sound.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015",

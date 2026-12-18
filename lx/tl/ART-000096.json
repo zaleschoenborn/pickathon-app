@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000096",
  "name": "Black Belt Eagle Scout",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Katherine Paul grew up on the Swinomish reservation in Washington, in a family focused on native drumming and singing. In 2007 she moved to Portland for college and got involved with the Rock'n'Roll Camp for Girls.",
+  "p2": "Her debut as Black Belt Eagle Scout, Mother of My Children, came out on Good Cheer in 2017 and was reissued by Saddle Creek. It made two year-end lists in 2018.",
+  "p3": "At the Party with My Brown Friends, on Saddle Creek in 2019, was produced by Paul herself and made three lists. That summer she made her Pickathon debut.",
+  "caption_2026": "Her Pickathon debut.",
+  "title": "From the Swinomish reservation to Saddle Creek.",
+  "file": "shelf_story_2026_chunk4_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2016",

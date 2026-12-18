@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000009",
  "name": "A Giant Dog",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2015
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "A Giant Dog formed in Austin in 2008 around Sabrina Ellis, Andrew Cashen and Orville Neeley. Their first album, Fight, came out in 2012 on Tic Tac Totally Records, and Bone followed in 2013.",
+  "p2": "Ellis sent their music to Mac McCaughan of Merge, and that led to a Merge deal. They came to the farm in 2015, and Pile arrived in 2016. Ellis has said she would be a totally different artist without Cashen.",
+  "p3": "Toy followed on Merge in 2017, and in 2019 they covered Arcade Fire's Neon Bible in full.",
+  "caption_2026": "The year before Pile.",
+  "title": "Austin punk to Merge Records.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2008",

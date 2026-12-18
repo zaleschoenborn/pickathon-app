@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000030",
  "name": "Alice Gerrard",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2015
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Alice Gerrard won the International Bluegrass Music Association's Distinguished Achievement Award in 2001. In 2015 she came to the farm, the year Follow the Music was nominated for the Grammy for Best Folk Album.",
+  "p2": "In 2017 she and Hazel Dickens were nominated for the International Bluegrass Music Hall of Fame.",
+  "p3": "",
+  "caption_2026": "The year Follow the Music was nominated.",
+  "title": "A Grammy nomination for Follow the Music.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1960",
