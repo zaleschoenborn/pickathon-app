@@ -383,6 +383,12 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-dh span{font:600 15px/1.2 Bricolage Grotesque,system-ui,sans-serif!important;color:#CFC9BC!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p i{left:auto!important;right:8px!important;top:8px!important;transform:none!important;width:30px!important;height:30px!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p i svg{width:30px!important;height:30px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ms{padding:6px 0 40px}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc{padding:18px 20px;border-bottom:1px solid #3F383A;display:flex;flex-direction:column;gap:6px}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc small{font:800 12px/1 Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc b{font:700 18px/1.3 Bricolage Grotesque,system-ui,sans-serif;color:#F2EDE3}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc em{align-self:flex-start;font:700 12px/1 Bricolage Grotesque,system-ui,sans-serif;font-style:normal;color:#15110F;background:#F2CF62;border-radius:12px;padding:5px 9px}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc p{margin:0;font:400 15px/1.45 Bricolage Grotesque,system-ui,sans-serif;color:#CFC9BC}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb svg{width:22px!important;height:22px!important;stroke:#F2EDE3!important;stroke-width:2.2!important}',   /* Zale 13:29: back and share always visible */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{left:0!important;right:0!important;bottom:0!important;padding:70px 20px 58px!important;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.5) 45%,rgba(21,17,15,.7) 100%)!important;z-index:3}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap > div{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}',
@@ -498,6 +504,7 @@
     comedy: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
     wellness: '<path d="M12 20c-5-2.5-7-6-7-10 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-2 7.5-7 10z"/>',
     craft: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
+    mission: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
     curation: '<path d="M4 11h16v2a8 8 0 0 1-16 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>'
   };
   function guideList() {
@@ -509,6 +516,7 @@
       else out.push({ k: x.l, n: x.n || GW[x.l] || x.l });
     });
     if ((h.builds || []).length) out.splice(out[0] && out[0].k === 'music' ? 1 : 0, 0, { k: 'art', n: 'Art' });
+    if (window.__pkMission && window.__pkMission(S.id).length) out.splice(Math.min(out.length, out.some(function (x) { return x.k === 'art'; }) ? (out[0].k === 'music' ? 2 : 1) : 1), 0, { k: 'mission', n: 'Mission' });   /* Dec 17 18:20 (Zale): Mission beside Music and Art where the place has a hero story */
     return out;
   }
   function guideRow(onPick) {
@@ -517,7 +525,7 @@
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'What is here');
     if (G.length < (PV17 ? 1 : 2)) return row;
-    var cur = S.tab === 'art' ? 'art' : S.chip !== 'all' ? S.chip : '';
+    var cur = S.tab === 'art' ? 'art' : S.tab === 'mission' ? 'mission' : S.chip !== 'all' ? S.chip : '';
     G.forEach(function (g) {
       var b = E('button', 'pkpv-gi' + (g.k === cur ? ' on' : ''));
       b.type = 'button';
@@ -537,6 +545,9 @@
     S.b = null;
     if (k === 'art') {
       S.tab = 'art';
+      S.chip = 'all';
+    } else if (k === 'mission') {
+      S.tab = 'mission';
       S.chip = 'all';
     } else {
       S.tab = 'sched';
@@ -1175,7 +1186,7 @@
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';
         ln.hidden = !p.line;
-        if (PV17) { var LB9 = { art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft' }, ck9 = S.tab === 'art' ? 'art' : S.chip && S.chip !== 'all' ? S.chip : (p.bn ? 'art' : p.k || ''); bg.textContent = h.n + (ck9 ? ' ' + (LB9[ck9] || GW[ck9] || ck9) : ''); ln.textContent = (ck9 && S.chip === 'all' && S.tab !== 'art' ? p.line : '') || (ck9 && window.__pkGuideLine ? window.__pkGuideLine(ck9, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 03:32 (Zale): each photo in the rotation names its own lineup ('Woods Art') with that guide's line for the place */   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
+        if (PV17) { var LB9 = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft' }, ck9 = S.tab === 'art' ? 'art' : S.chip && S.chip !== 'all' ? S.chip : (p.bn ? 'art' : p.k || ''); bg.textContent = h.n + (ck9 ? ' ' + (LB9[ck9] || GW[ck9] || ck9) : ''); ln.textContent = (ck9 === 'mission' ? p.line : '') || (ck9 && window.__pkGuideLine ? window.__pkGuideLine(ck9, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 03:32 (Zale): each photo in the rotation names its own lineup ('Woods Art') with that guide's line for the place */   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
         if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
         if (PV17 && el) { var gk9 = p.bn || p.k === 'art' ? 'art' : p.k; Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { var on9 = x.getAttribute('data-g') === gk9; x.classList.toggle('show', on9); if (on9) { var rw9 = x.parentElement, l9 = x.offsetLeft - rw9.scrollLeft, r9 = l9 + x.offsetWidth; if (l9 < 8 || r9 > rw9.clientWidth - 8) { try { rw9.scrollTo({ left: Math.max(0, x.offsetLeft - (l9 < 8 ? 20 : rw9.clientWidth - x.offsetWidth - 20)), behavior: 'smooth' }); } catch (e9) {} } } }); }   /* Dec 17 03:27 (Zale): the button for the photo on screen lights up and the row nudges just enough to show it */
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;
@@ -1278,6 +1289,7 @@
     el.textContent = '';
     var h = hood();
     if (S.tab === 'art') return drawArt(keep);
+    if (S.tab === 'mission') return drawMission(keep);
     var R = allRows(S.id),
       L = lineupsOf(R),
       cur = L.filter(function (x) {
@@ -1388,6 +1400,28 @@
   }
   function pnm(b) {
     return (b && b.pn) || hood().n;
+  }
+  /* Dec 17 18:20 (Zale): the place's Mission: its hero stories, downstream first (where the materials went), then who learned by
+     building it, then the build; photos rotate in that order; each story below with its year, build and status */
+  function drawMission(keep) {
+    if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }
+    var M9 = (window.__pkMission && window.__pkMission(S.id)) || [], G = [];
+    M9.forEach(function (r) { (r.slides || []).forEach(function (z) { if (G.length < 8 && z.i) G.push({ i: z.i, y: r.y, po: z.p || '', k: 'mission', big: '', line: r.head || z.w || '', lab: '' }); }); });
+    el.appendChild(winGal(G));
+    var sh = E('div', 'pkpv-sh');
+    sh.appendChild(guideRow(pickGuide));
+    var ls = E('div', 'pkpv-ms');
+    M9.forEach(function (r) {
+      var c = E('div', 'pkpv-msc');
+      c.appendChild(E('small', '', r.y + (r.build ? ' \u00b7 ' + String(r.build).split(' \u00b7 ')[0] : '')));   /* the build's name, not its makers (Zale 13:28) */
+      c.appendChild(E('b', '', r.head || ''));
+      if (r.status && r.status !== 'DELIVERED') c.appendChild(E('em', '', r.status === 'IN PROGRESS' ? 'In progress' : 'Planned'));
+      if (r.train) c.appendChild(E('p', '', r.train));
+      ls.appendChild(c);
+    });
+    sh.appendChild(ls);
+    el.appendChild(sh);
+    el.scrollTop = keep || 0;
   }
   function drawArt(keep) {
     if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }

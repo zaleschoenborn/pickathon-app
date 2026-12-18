@@ -736,6 +736,7 @@
   }
   var GP15 = /*@GP15*/null || {};
   var GMS15 = /*@GMS15*/null || {};
+  window.__pkMission = function (id) { return (((GMS15.Mission || {}).rows) || []).filter(function (r) { return r.h === id; }); };   /* Dec 17 18:20 (Zale): the place card's Mission button reads this place's hero stories */
   var GHW15 = /*@GHW15*/null || {};   /* Dec 15 (Zale 13:23): the first slide of every guide is its hero, with Copy's words that explain the guide (work/copy_review/farm/guide_hero_words_*.csv via make_guide_hero_words.py); until then the guide's own lead */
   var GR15 = /*@GR15*/null || {};
   window.pkplPlaceGal17 = /*@PGAL17*/null || {};   /* Dec 17 (Zale): curated place galleries, place id -> lineup key -> up to 5 photos {i,y,p}; the place card shows them lap by lap */
