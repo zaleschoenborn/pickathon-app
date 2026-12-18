@@ -20,6 +20,7 @@
   "first_reach": 4,
   "with_copy_text": 6
  },
+ "story": null,
  "beats": [
   {
    "date": "2001",
@@ -155,8 +156,8 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Days of Heaven",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "tools/lineup_2027_r1/img/9af34bce594c.jpg",
      "play": "V48533418/bae1482ba4"
     },

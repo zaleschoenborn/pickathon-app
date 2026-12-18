@@ -19,6 +19,7 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
+ "story": null,
  "beats": [
   {
    "date": "2001",
@@ -92,7 +93,7 @@
      "play": "YfJ-4O1zeatg"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Kepler 62",
      "photo": "tools/lineup_2027_r1/img/062f6796a59c.jpg",
      "play": "YfJ-4O1zeatg"

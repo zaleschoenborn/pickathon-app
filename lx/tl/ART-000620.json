@@ -21,6 +21,7 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
+ "story": null,
  "beats": [
   {
    "date": "2003",
@@ -197,8 +198,8 @@
      "play": "Y2oOPoa_b3_o"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Tell Me That It Isn&#x27;t True",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/KwOmOt5Vbwg/maxres1.jpg",
      "play": "YKwOmOt5Vbwg"
     },

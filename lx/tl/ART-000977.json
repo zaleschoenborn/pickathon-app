@@ -19,6 +19,7 @@
   "first_reach": 3,
   "with_copy_text": 3
  },
+ "story": null,
  "beats": [
   {
    "date": "2008",
@@ -78,8 +79,8 @@
      "play": "Y4vDFOEEmteE"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Just Dust",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/aoKWrjpF7JE/maxres1.jpg",
      "play": "YaoKWrjpF7JE"
     }

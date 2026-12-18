@@ -20,6 +20,7 @@
   "first_reach": 4,
   "with_copy_text": 8
  },
+ "story": null,
  "beats": [
   {
    "date": "2000",
@@ -125,8 +126,8 @@
      "play": "YBpuzcPniY9o"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Workin&#x27; Woman Blues",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/ynsf3ykJDdA/maxres1.jpg",
      "play": "Yynsf3ykJDdA"
     },

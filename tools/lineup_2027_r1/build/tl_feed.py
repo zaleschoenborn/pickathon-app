@@ -47,6 +47,22 @@ RS = newest('stream/room_steps_*.csv')
 SC = newest('stream/shelf_copy_*.csv')
 
 
+def _rows(pat):
+    out = []
+    for f in sorted(glob.glob(os.path.join(HERE, pat))):
+        out += [(f, r) for r in csv.DictReader(open(f, encoding='utf-8-sig'))]
+    return out
+
+
+# Copy's new fields (Dec 18, copy_review-235): story_closed / story_p2 / story_p3 per ART, one new file per chunk; the newest chunk row for an ART wins
+STORY = {}
+for _f, _r in _rows('stream/shelf_story_*chunk*.csv'):
+    if _r.get('art_id'): STORY[_r['art_id']] = {'closed': _r['story_closed'], 'p2': _r['story_p2'], 'p3': _r['story_p3'], 'caption_2026': _r.get('caption_2026', ''),
+                                                  'title': _r.get('title', ''), 'file': os.path.basename(_f)}
+# a one-line caption Copy sets on a visit year (Fruit Bats 2015: filmed on the farm, off the lineup)
+VCAP = {(_r['art_id'], str(_r['year'])): _r['caption'] for _f, _r in _rows('stream/*visit_caption*.csv') if _r.get('caption', '').strip()}
+
+
 def date_of(y, m):
     return '%s-%02d' % (y, int(m)) if y and m else (y or '')
 
@@ -164,6 +180,9 @@ def build(art, name, slug, pts, rooms, copy):
                       'copy_text': v['caption'], 'source': 'lineup:%s:%s' % (slug, y), 'from': 'shelf', 'dup_of': '',
                       'photo': v['photo'], 'play': v['play'], 'sets': v['sets']})
     for b in beats:
+        if b['kind'] == 'pickathon' and (art, str(b['y'])) in VCAP and not b['copy_text']:
+            b['text'] = b['copy_text'] = VCAP[(art, str(b['y']))]; b['copy_from'] = 'visit_caption'
+    for b in beats:
         b['date'] = str(b['date'])
         b['when'] = 'pickathon' if b['kind'] == 'pickathon' else ('future' if b['kind'] not in ('award_nom','award_won','award') and b['date'] > TODAY[:len(b['date'])] and b['date'] > TODAY[:4] else 'past')
         b['future'] = b['when'] == 'future'
@@ -178,7 +197,7 @@ def build(art, name, slug, pts, rooms, copy):
                         'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
             'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),
                        'with_copy_text': sum(1 for b in beats if b['copy_text'])},
-            'beats': beats, 'rooms': rm}
+            'story': STORY.get(art), 'beats': beats, 'rooms': rm}
 
 
 def main():

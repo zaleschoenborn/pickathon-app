@@ -19,6 +19,7 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
+ "story": null,
  "beats": [
   {
    "date": "2011",
@@ -77,8 +78,8 @@
    "source": "lineup:purebathingculture:2013",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/85ecea54e810.jpg",
-   "play": "V81690243/33f183c5b4",
+   "photo": "https://i.ytimg.com/vi/CukaND7hGY4/maxres1.jpg",
+   "play": "YCukaND7hGY4",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
@@ -93,16 +94,16 @@
      "play": ""
     },
     {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/CukaND7hGY4/maxres1.jpg",
+     "play": "YCukaND7hGY4"
+    },
+    {
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/85ecea54e810.jpg",
      "play": "V81690243/33f183c5b4"
-    },
-    {
-     "stage": "KEXP at Pickathon",
-     "when": "Ivory Coast",
-     "photo": "https://i.ytimg.com/vi/CukaND7hGY4/maxres1.jpg",
-     "play": "YCukaND7hGY4"
     },
     {
      "stage": "On The Farm Sessions",

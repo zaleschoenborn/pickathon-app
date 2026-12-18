@@ -20,6 +20,7 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
+ "story": null,
  "beats": [
   {
    "date": "2007",
@@ -135,16 +136,16 @@
      "play": "YIzb9i3D-hE4"
     },
     {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/C_lRz1pbkJc/maxres2.jpg",
+     "play": "YC_lRz1pbkJc"
+    },
+    {
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/916e943b7e5f.jpg",
      "play": "V81717253"
-    },
-    {
-     "stage": "KEXP at Pickathon",
-     "when": "Never Again",
-     "photo": "https://i.ytimg.com/vi/C_lRz1pbkJc/maxres2.jpg",
-     "play": "YC_lRz1pbkJc"
     }
    ],
    "when": "pickathon",

@@ -22,8 +22,9 @@
   "repeats": 2,
   "rooms": 16,
   "first_reach": 4,
-  "with_copy_text": 8
+  "with_copy_text": 9
  },
+ "story": null,
  "beats": [
   {
    "date": "2001",
@@ -203,8 +204,8 @@
    "kind": "pickathon",
    "rank": 0,
    "checked": "yes",
-   "text": "",
-   "copy_text": "",
+   "text": "Filmed on the farm, off the lineup.",
+   "copy_text": "Filmed on the farm, off the lineup.",
    "source": "lineup:fruitbats:2015",
    "from": "shelf",
    "dup_of": "",
@@ -224,12 +225,6 @@
      "play": "V140125737/dccceca6e6"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Humbug Mountain Song",
-     "photo": "tools/lineup_2027_r1/img/9659402be866.jpg",
-     "play": "Ylql7pzOBtfY"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Queen of Eyes",
      "photo": "tools/lineup_2027_r1/img/cdc04a7b54fb.jpg",
@@ -242,12 +237,13 @@
      "play": "V140123100/a908a5769c"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Humbug Mountain Song",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/9659402be866.jpg",
      "play": "Ylql7pzOBtfY"
     }
    ],
+   "copy_from": "visit_caption",
    "when": "pickathon",
    "future": false
   },

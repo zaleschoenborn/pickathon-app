@@ -20,6 +20,7 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
+ "story": null,
  "beats": [
   {
    "date": "2009-11",
@@ -94,8 +95,8 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Wildwood",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/zhmb8hWfNtM/maxres3.jpg",
      "play": "Yzhmb8hWfNtM"
     },

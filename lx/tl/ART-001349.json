@@ -20,6 +20,7 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
+ "story": null,
  "beats": [
   {
    "date": "2005",
@@ -124,7 +125,7 @@
      "play": "YVmKalQ3k9zg"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Cotton Strands",
      "photo": "tools/lineup_2027_r1/img/f1d38e58fd51.jpg",
      "play": "YXe7rXM2ebKI"

@@ -20,6 +20,7 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
+ "story": null,
  "beats": [
   {
    "date": "1992-10",
@@ -79,12 +80,6 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "No More Paper Logs / Dust in a Baggie",
-     "photo": "https://i.ytimg.com/vi/qRM48vescjg/maxres2.jpg",
-     "play": "YqRM48vescjg"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Albino Skunk",
      "photo": "https://i.ytimg.com/vi/j5uRXugQAYY/maxres3.jpg",
@@ -93,8 +88,14 @@
     {
      "stage": "On The Farm Sessions",
      "when": "No More Paper Logs",
-     "photo": "tools/lineup_2027_r1/img/51b22264ef2c.jpg",
+     "photo": "https://i.ytimg.com/vi/ZU_OAC9pOZo/maxres2.jpg",
      "play": "V151718645/56f858a4dc"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "No More Paper Logs / Dust in a Baggie",
+     "photo": "https://i.ytimg.com/vi/-Aa5NREb318/maxres1.jpg",
+     "play": "YqRM48vescjg"
     }
    ],
    "when": "pickathon",

@@ -24,6 +24,14 @@
   "first_reach": 3,
   "with_copy_text": 9
  },
+ "story": {
+  "closed": "Alela Diane grew up in Nevada City, California, listening to her parents harmonize bluegrass songs in the kitchen. She says her first record, The Pirate's Gospel, took its title from a night of rowing a canoe across a dark lake, singing gospel songs with friends.",
+  "p2": "She self-released it in 2004. Holocene reissued it in 2006, and the UK followed in April 2007, with praise in The Times and NME. That summer she played the farm, and she came back in 2009, 2011 and 2012. To Be Still, on Rough Trade in 2009, landed on two year-end lists.",
+  "p3": "Cusp came out in February 2018, her first album in five years, written about motherhood after she nearly died giving birth to her daughter. She played the farm that summer. Her 2026 album, Who's Keeping Time?, made MOJO's list of the 75 best albums of the year, and she was back on the farm again.",
+  "caption_2026": "Back in 2026, with Who's Keeping Time? out.",
+  "title": "Six summers on the farm, from The Pirate's Gospel to Who's Keeping Time?",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
  "beats": [
   {
    "date": "1983",

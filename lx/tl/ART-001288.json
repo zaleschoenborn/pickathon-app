@@ -22,6 +22,7 @@
   "first_reach": 4,
   "with_copy_text": 7
  },
+ "story": null,
  "beats": [
   {
    "date": "1987",
@@ -202,8 +203,8 @@
      "play": "YPMfy9P1fA1w"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Crazy",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/vk-2qpnbnu4/maxres3.jpg",
      "play": "Yvk-2qpnbnu4"
     }
@@ -359,13 +360,7 @@
      "play": "YzhIU0fF_YRQ"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Orange Color Queen",
-     "photo": "https://i.ytimg.com/vi/IdJe74Ty5TM/maxres2.jpg",
-     "play": "YIdJe74Ty5TM"
-    },
-    {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Californian Hills",
      "photo": "https://i.ytimg.com/vi/SkIlGHGzIcw/maxres1.jpg",
      "play": "YSkIlGHGzIcw"
