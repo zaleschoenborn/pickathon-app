@@ -7,6 +7,17 @@ var $ = function (s, p) { return (p || el).querySelector(s); }, $$ = function (s
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fold(s) { try { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); } }
 var CW = { D: 'Discovery', L: 'Legend', C: 'Deep cut' }, E = D.e, SH = D.sh, AR = D.ar;
+/* Dec 18 (Zale 03:29: enough previews): Video Catalog's stage-show tile clips (video_catalog-177, watch_previews_dec18) and the Viagra Boys
+   hero clip (video_catalog-176, it existed under the YouTube twin id). Lineup & Watch carries these into stream data at its next build. */
+var SHPV = { 'Woods Stage': { v: 'VID-001604', u: 'Y5TuoDz3fLPo', c: 'Goth Babe · Encinitas · Pickathon 2022' },
+  'Paddock': { v: 'VID-001875', u: 'Y5QAwB6BnWmA', c: 'Being Dead · Van Goes · Pickathon 2025' },
+  'Grove': { v: 'VID-001567', u: 'YUQCR9p7qFRc', c: 'Deeper · Lake Song · Pickathon 2022' },
+  'Cherry Hill': { v: 'VID-002252', u: 'YAUc4VD8Z6RQ', c: 'S.G. Goodman · All My Love Is Coming Back To Me · Pickathon 2022' },
+  'Galaxy Barn': { v: 'VID-003905', u: 'V365095784', c: 'Viagra Boys · Down in the Basement · Pickathon 2019' },
+  'Lucky Barn': { v: 'VID-000965', u: 'Y0w5Y-ivIp8c', c: 'Billy Strings · Pickathon 2015' },
+  'Windmill': { v: 'VID-001730', u: 'V845154760/53a3d39231', c: 'Yasmin Williams · Guitka · Pickathon 2022' } };
+SH.forEach(function (s) { if (!s.pv && SHPV[s.t]) s.pv = SHPV[s.t]; });
+(D.h || []).forEach(function (h) { if (!h.pv && h.n === 'Viagra Boys') h.pv = 'hero_VID-002307'; });
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
 function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
 /* round 15 (Zale Dec 7 17:25): a video's picture comes from its own listing. A YouTube thumbnail is often the uploader's photo from
