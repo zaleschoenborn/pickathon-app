@@ -145,6 +145,16 @@
   function hood() {
     return (X && X.hoods[S.id]) || { n: S.id, hook: '', ic: '', ph: [], builds: [] };
   }
+  /* Dec 17 20:39 (Zale): a swipe on a Farm guide's photo stays in that place: more photos of the same place, guide and summer
+     (Design: Farm's curated set first, then the place's gallery, then that year's build photos for Art). Loads the place data on first call. */
+  window.__pkPlacePics = function (id, lk, y) {
+    if (!X) { load(); return null; }
+    var h = X.hoods[id] || {}, out = [], seen = {}, add = function (i, yy, po) { if (i && !seen[i] && (!y || String(yy) === String(y))) { seen[i] = 1; out.push({ i: i, y: yy, p: po || '' }); } };
+    ((((window.pkplPlaceGal17 || {})[id]) || {})[lk] || []).forEach(function (x) { add(x.i, x.y, x.p); });
+    (((h.gal || {})[lk]) || []).forEach(function (x) { add(x.i, x.y, x.po); });
+    if (lk === 'art') (h.builds || []).forEach(function (b) { [b.cover].concat(b.ph || []).forEach(function (i) { add(i, b.y, ''); }); });
+    return out;
+  };
   function dayName(id) {
     var x = (D().days || []).filter(function (d) {
       return d.id === id;
@@ -372,6 +382,9 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn img{width:30px;height:30px;object-fit:contain}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn b{font:400 17px/1.05 "Pickathon 2014",sans-serif;color:#F2EDE3;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn{display:flex}',
+      /* Dec 17 20:52 (Zale): once the photo starts to shrink it has a finished bottom edge, and the buttons slide under it */
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal.pkpv-g17e{box-shadow:0 1px 0 rgba(242,237,227,.14),0 14px 18px -10px rgba(0,0,0,.8)!important;overflow-y:hidden}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{will-change:clip-path}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs .pkpv-days{position:relative!important;flex:1 1 auto!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-day{min-height:52px!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-day b{font-size:18px!important}',
@@ -504,7 +517,7 @@
     comedy: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
     wellness: '<path d="M12 20c-5-2.5-7-6-7-10 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-2 7.5-7 10z"/>',
     craft: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
-    mission: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+    mission: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',   /* Dec 17 (Studio -495): the guide's Mission icon, one icon everywhere */
     curation: '<path d="M4 11h16v2a8 8 0 0 1-16 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>'
   };
   function guideList() {
@@ -1270,16 +1283,21 @@
       if (pg) { pg.style.setProperty('top', HM + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
       w.__last = -1;
     }
-    var H0b = w.__h0, HMb = w.__hm, s = Math.max(0, Math.min(el.scrollTop, H0b - HMb)), gh = H0b - s;
-    if (s === w.__last) return; w.__last = s;
-    if (g) { g.style.setProperty('height', gh + 'px', 'important'); g.style.setProperty('bottom', 'auto', 'important'); }
+    var H0b = w.__h0, HMb = w.__hm, st0 = el.scrollTop, s = Math.max(0, Math.min(st0, H0b - HMb)), pull = st0 < 0 ? -st0 : 0, gh = H0b - s + pull;   /* Dec 17 20:52 (Zale): pulled down at the top, the photo grows from its center instead of sliding */
+    if (st0 === w.__last) return; w.__last = st0;
+    if (g) { g.style.setProperty('height', gh + 'px', 'important'); g.style.setProperty('bottom', 'auto', 'important'); g.style.transform = pull ? 'translateY(' + (-pull) + 'px)' : ''; g.classList.toggle('pkpv-g17e', gh < H0b - 4); }
     w.querySelectorAll('.pkpv-sl').forEach(function (x) { x.style.setProperty('height', gh + 'px', 'important'); });
     if (cap) { cap.style.setProperty('top', 'auto', 'important'); cap.style.setProperty('bottom', (HMb - gh) + 'px', 'important'); cap.style.opacity = String(Math.max(0, 1 - s / ((H0b - HMb) * 0.6))); cap.style.pointerEvents = s > 20 ? 'none' : ''; }
-    if (gr) gr.style.setProperty('z-index', gh > HMb + 60 ? '7' : '1', 'important');
+    if (gr) { gr.style.setProperty('z-index', '7', 'important'); var cut = HMb - (gr.getBoundingClientRect().top - el.getBoundingClientRect().top); gr.style.clipPath = cut > 0 ? 'inset(' + Math.min(cut, gr.offsetHeight + 2) + 'px 0 0 0)' : ''; }   /* Dec 17 20:52 (Zale): the Music and Art buttons tuck smoothly under the photo's edge instead of snapping behind it */
     if (pg) pg.classList.toggle('pkpv-pg17', gh <= HMb + 24);   /* collapsed: the place name shows on the day row */
   }
   function pv17Hook() {
     if (!el || el.__pv17) return; el.__pv17 = 1;
+    var ax = null;   /* Dec 17 20:52 (Zale): the photo scooted left on a pull down: a mostly vertical drag locks the gallery's sideways scroll */
+    el.addEventListener('touchstart', function (e) { var gg = e.target.closest && e.target.closest('.pkpv-gal'); ax = gg && e.touches.length === 1 ? { g: gg, x: e.touches[0].clientX, y: e.touches[0].clientY, d: '' } : null; }, { passive: true });
+    el.addEventListener('touchmove', function (e) { if (!ax || ax.d) return; var dx = Math.abs(e.touches[0].clientX - ax.x), dy = Math.abs(e.touches[0].clientY - ax.y); if (dx < 6 && dy < 6) return; ax.d = dy > dx ? 'y' : 'x'; if (ax.d === 'y') ax.g.style.overflowX = 'hidden'; }, { passive: true });
+    var axEnd = function () { if (ax && ax.d === 'y') { var gg = ax.g; setTimeout(function () { gg.style.overflowX = ''; }, 60); } ax = null; };
+    el.addEventListener('touchend', axEnd, { passive: true }); el.addEventListener('touchcancel', axEnd, { passive: true });
     var q = 0; el.addEventListener('scroll', function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; pv17Shrink(); }); }, { passive: true });
   }
   var PV17 = true;   /* Dec 17 03:08 (Zale): place card in the guide-card style (design_farm builds it) */
@@ -1477,20 +1495,15 @@
   function drawBuild(b) {
     var h = hood(),
       ph = b.ph && b.ph.length ? b.ph : [(h.ph[0] || {}).i || ''];
-    var w = win(ph[S.bi % ph.length], pnm(b) + ' · ' + b.y, b.n || pnm(b) + ' ' + b.y, ph.length, S.bi % ph.length);
-    w.style.height = 'min(110vw,560px)';
-    w.style.maxHeight = 'none';
-    w.style.position = 'relative';
-    w.onclick = function (e) {
-      if (e.target.closest('.pkpv-cb')) return;
-      S.bi = (S.bi + 1) % ph.length;
-      w.style.backgroundImage = 'url("' + ph[S.bi] + '")';
-      var d = w.querySelectorAll('.pkpv-dots i');
-      Array.prototype.forEach.call(d, function (x, k) {
-        x.className = k === S.bi ? 'on' : '';
-      });
-    };
+    var w = win('', pnm(b) + ' · ' + b.y, b.n || pnm(b) + ' ' + b.y, ph.length, S.bi % ph.length);
+    /* Dec 17 20:57 (Zale: the Fractal Forest page was "scary bad", a photo strip over a black gap): the build's photos are the same
+       swipe gallery as the place card, so the photo shrinks to the banner as you scroll and the words sit low on it */
+    var gb = E('div', 'pkpv-gal');
+    ph.forEach(function (u) { var sl = E('div', 'pkpv-sl'), im = E('img'); im.alt = ''; im.src = u; im.decoding = 'async'; sl.appendChild(im); gb.appendChild(sl); });
+    w.insertBefore(gb, w.firstChild); w.classList.add('pkpv-gw');
+    gb.addEventListener('scroll', function () { var k = Math.round(gb.scrollLeft / Math.max(1, gb.clientWidth)); if (k === S.bi) return; S.bi = k; Array.prototype.forEach.call(w.querySelectorAll('.pkpv-dots i'), function (x, j) { x.className = j === k ? 'on' : ''; }); }, { passive: true });
     el.appendChild(w);
+    if (S.bi) requestAnimationFrame(function () { gb.scrollLeft = S.bi * gb.clientWidth; });
     var sh = E('div', 'pkpv-sh'),
       bn = E('div', 'pkpv-bn');
     bn.appendChild(E('h3', '', pnm(b) + ' ' + b.y));
