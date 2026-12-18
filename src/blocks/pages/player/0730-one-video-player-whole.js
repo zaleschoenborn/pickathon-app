@@ -3408,7 +3408,7 @@
       R + '::-webkit-scrollbar{display:none}',
       R + ' .pk-vo-col{position:relative!important;display:block!important;box-sizing:border-box!important;width:min(1120px,calc(100vw - 96px))!important;max-width:none!important;height:auto!important;min-height:0!important;margin:32px auto 64px!important;padding:0!important;background:var(--dcCard)!important;border-radius:16px!important;overflow:clip!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important;transform:none!important;top:auto!important;left:auto!important}',
       R + ' .pk-vo-col::after,' + R + ' .pk-vo-col::before{display:none!important}',
-      R + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-dc){display:none!important}',
+      R + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-dc):not(.pk-dc-tb){display:none!important}',
       R + ' .pk-vo-fr{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;margin:0!important;border-radius:0!important;transform:none!important;background-color:#000!important}',
       R + ' .pk-vo-fr>.pk-vo-bk,' + R + ' .pk-vo-fr>.pk-vo-dh,' + R + ' .pk-vo-fr>.pk-vo-pc,' + R + ' .pk-vo-fr>.pk-vo-shb,' + R + ' .pk-vo-fr>button:not(.pk-dc-c):not(.pk-dc-x):not(.pk-vo-snd):not([class*="cov"]){display:none!important}',
       R + ' .pk-vo-cov .pk-vo-covn,' + R + ' .pk-dc-eps .pk-vo-lnb,' + R + ' .pk-vo-fr>.pk-vo-snd,' + R + ' .pk-vo-fr>.pk-vo-capov,' + R + ' .pk-vo-fr>.pk-vo-pc{display:none!important}',
@@ -3431,7 +3431,7 @@
       R + ' .pk-dc-pr{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(242,237,227,.18);z-index:21;pointer-events:none}',
       R + ' .pk-dc-pr i{display:block;width:0;height:100%;background:var(--dcGold);transition:width .5s linear}',
       R + ' .pk-dc-x{position:absolute;top:18px;right:18px;z-index:22;width:44px;height:44px;padding:0;border:1.5px solid rgba(242,237,227,.6);box-shadow:0 2px 12px rgba(0,0,0,.5);border-radius:50%;background:rgba(21,17,15,.8);display:grid;place-items:center;color:var(--dcCr);cursor:pointer}',
-      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
+      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + '.pk-vo.pk-vo-dc .pk-dc-tb{position:sticky;top:0;height:0;z-index:30}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
       /* the middle */
       R + ' .pk-dc{display:block;color:var(--dcCr);font:400 16px/1.45 ' + B + '}',
       R + ' .pk-dc-mid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding:40px 48px 34px}',
@@ -3773,6 +3773,11 @@
         if (PH.dcPrev && pb) pb.click(); else phBack();
       };
       box.insertBefore(bk0, x);
+      /* Dec 17 20:25 (Zale, sitewide: back and close always there, not just at the top): they sit in a zero-height strip that sticks
+         to the top of the card, so they ride over the video at the top and stay in the card's top corners when it scrolls */
+      var tb0 = col.querySelector(':scope > .pk-dc-tb') || phEl('div', 'pk-dc-tb');
+      tb0.appendChild(bk0); tb0.appendChild(x);
+      col.insertBefore(tb0, col.firstChild);
     }
     var uw = col.querySelector('.pk-vo-upw'), old = col.querySelector('.pk-dc');
     if (uw) col.appendChild(uw);
