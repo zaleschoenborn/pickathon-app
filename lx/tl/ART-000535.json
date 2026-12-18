@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Humbird came to the farm in 2025. The year before, they made Right On, recorded live to tape with Shane Leonard, and it came out in April 2024. They toured on it through 2024, and Paste mentioned them in 2025.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Humbird, 2025",
+  "title": "A live-to-tape record, then the farm",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2017",

@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Hot 8 Brass Band was founded in New Orleans in 1995 by tuba player Bennie Pete with Jerome Jones and Harry Cook. Rock With the Hot 8, recorded in 2005, came out on Tru Thoughts in October 2007.",
+  "p2": "They are known for brass band takes on funk, hip hop and bounce. They came to the farm in 2012. The Life & Times of the Hot 8 Brass Band came out in late 2012 and was nominated for the 2014 Grammy for Best Regional Roots Music Album. They marked 20 years with Vicennial in 2015.",
+  "p3": "",
+  "caption_2026": "Hot 8 Brass Band, 2012",
+  "title": "A New Orleans brass band turns 20",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1995",

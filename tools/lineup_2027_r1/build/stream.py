@@ -457,6 +457,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             else: continue
         if pl_lab and show in STAGES: r = dict(r, _pl=pl_lab)
         raw[show].append(r)
+    TITLE = {}
     eps = []
     tiles = Counter()
     PICB = {}   # picture bucket per vid: 'b' a photo (by eye, hand-picked, set photo), 'c' a video still, 'd' designed
@@ -516,7 +517,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 _src = (v0[1] if (v0 and v0[1] and lev == 'hand-picked') else (_pr.get('set_photo') if lev == 'set_photo' else (_pr.get('video_still') or tu)))
                 PROV.append([r['vid'], show, r['year'], a, s, (_pr.get('place_that_year') or r.get('place_that_year') or ''), lev, _src, _pr.get('set_photo_pho_id', ''), pim and pim[:60]])
             except Exception: pass
-            tiles[b] += 1; PICB[r['vid']] = b
+            tiles[b] += 1; PICB[r['vid']] = b; TITLE[r['vid']] = r.get('video_title') or ''
             eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid'], r.get('_pl', '')])
     # Seriously?: a bare bit is a copy when the same season has it with its band
     DUPS = ('Seriously?', 'Spoken', 'Imagine')   # and a bare reading is a copy when the same person has it with its title
@@ -524,7 +525,11 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     n0 = len(eps); eps = [e for e in eps if not (e[9] in DUPS and not e[2] and (e[9], e[3], fold(e[1])) in withb)]
     st['skip duplicate (non-music)'] += n0 - len(eps)
     # order: show, season, episode_no
-    eps.sort(key=lambda e: (e[7], e[3], e[10]))
+    # Dec 18 (design_studio-534/-539): one episode order for every path. A published number in the title (SxxExx) leads; the rest follow in the ledger order.
+    def _tn(e):
+        m = re.search(r'S\d{1,2}\s*E(\d{1,3})', TITLE.get(e[11], ''), re.I)
+        return int(m.group(1)) if m else 1000 + (e[10] if isinstance(e[10], int) else 999)
+    eps.sort(key=lambda e: (e[7], e[3], _tn(e)))
     vid_ix = {e[11]: i for i, e in enumerate(eps)}
 
     # ---------- Dec 12 (Zale 10:52): no clapboard, logo, title-card, blurred or empty frame stands for a song. The frames eye-checked bad
