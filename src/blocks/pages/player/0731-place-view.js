@@ -1202,7 +1202,7 @@
         at = k;
         var p = G[k];
         sm.textContent = p.lab || (p.bn ? 'The ' + p.y + ' build' : (p.k === 'art' ? 'Art' : GW[p.k] || '') + ' \u00b7 ' + p.y);
-        if (PV17) { sm.textContent = p.y ? (p.bn && p.k === 'art' ? 'Built ' + p.y : 'Photo ' + p.y) : ''; }   /* Dec 18 (Zale 11:58, Studio -547 note 4): the year is when the photo was taken (or the build's summer), not 'the Farm in 2025' */
+        if (PV17) { sm.textContent = ''; sm.classList.toggle('pkpv-yb', !!p.y); if (p.y) { var yb = E('img'); yb.alt = ''; yb.src = 'i/y' + String(p.y).slice(2) + '-poster.webp'; yb.onerror = function () { this.remove(); }; sm.appendChild(yb); sm.appendChild(E('span', '', (p.bn && p.k === 'art' ? 'Built ' : '') + p.y)); } }   /* Dec 18 14:24 (Zale): the liner-notes gallery style, that summer's badge + the year, so a swipe through the years reads the same everywhere */   /* Dec 18 (Zale 11:58, Studio -547 note 4): the year is when the photo was taken (or the build's summer), not 'the Farm in 2025' */
         /* the build's own name; else a past year's own name for the ground ("Treeline Stage" in 2016 is Cherry Hill today) */
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';

@@ -3208,3 +3208,8 @@ html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gal,html body .pkpv:
 }
 @media (max-width:899px){html.pkpl-pvh:not(.pkpl-pvp) body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:none!important}}   /* half: the short photo carries the name only; the line comes back when it grows */
 @media (max-width:899px){html.pkpl-pvon body #root .pkpl-gtop:not(#pkz#pkz#pkz#pkz#pkz#pkz){opacity:0!important}}   /* the guide's top shade sat over the place card's pinned name and dimmed it */
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb{display:flex!important;align-items:center;gap:8px;margin-bottom:8px}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb img{width:32px;height:32px;object-fit:contain;flex:none}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb span{font:400 20px/1 'Pickathon 2014',sans-serif!important;letter-spacing:.03em;color:#F2CF62!important;text-transform:none}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb img{width:30px;height:38px;object-fit:cover;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small.pkpv-yb img{width:40px;height:35px;object-fit:contain;border-radius:0;box-shadow:none}
