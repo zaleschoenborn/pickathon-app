@@ -3137,3 +3137,21 @@ html body #pkpl .pkpl-ps.pkpl-xf:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pk
 /* Dec 17 21:18 (Zale): the Farm's play ring shows only on the welcome photo */
 html body #pkpl .pkpl-gcov.pkpl-fhome .pkpl-gplay:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){transition:opacity .4s ease}
 html body #pkpl .pkpl-gcov.pkpl-fhome:not(.pkpl-gwel) .pkpl-gplay:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){opacity:0!important;pointer-events:none!important}
+
+/* Dec 17 23:03 (Zale): the Music guide's stage clips play in the guide photo, silent and looping; one quiet sound button with the song credit */
+html body #pkpl .pkpl-gcov.pkpl-gxf>video.pkpl-gxv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;transition:opacity .8s ease;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 64%,rgba(0,0,0,.35) 80%,transparent 92%);mask-image:linear-gradient(to bottom,#000 0,#000 64%,rgba(0,0,0,.35) 80%,transparent 92%)}
+html body #pkpl .pkpl-gcov.pkpl-gxf>video.pkpl-gxv.pkpl-von:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){opacity:1}
+html body #pkpl .pkpl-gcov .pkpl-gsnd:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){position:absolute;right:14px;top:auto;bottom:calc(var(--pkrct,150px) + 14px);z-index:5;display:flex;align-items:center;gap:8px;height:44px;max-width:calc(100% - 28px);padding:0 14px 0 0;border-radius:22px;border:1.5px solid rgba(242,237,227,.6);background:rgba(21,17,15,.8);color:#F2EDE3;box-shadow:0 2px 12px rgba(0,0,0,.5);cursor:pointer;font:600 13px/1 inherit}
+html body #pkpl .pkpl-gcov .pkpl-gsnd[hidden]:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){display:none}
+html body #pkpl .pkpl-gsnd .pkpl-gsndi{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px}
+html body #pkpl .pkpl-gsnd svg{width:22px;height:22px}
+html body #pkpl .pkpl-gsnd .w1,html body #pkpl .pkpl-gsnd .w2{display:none}
+html body #pkpl .pkpl-gsnd.on .w1,html body #pkpl .pkpl-gsnd.on .w2{display:inline}
+html body #pkpl .pkpl-gsnd.on .x{display:none}
+html body #pkpl .pkpl-gsnd .pkpl-gsndc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0;opacity:0;transition:max-width .35s ease,opacity .35s ease}
+html body #pkpl .pkpl-gsnd.on .pkpl-gsndc{max-width:240px;opacity:1}
+html body #pkpl .pkpl-gsnd:not(.on):not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){padding:0;width:44px}
+html body #pkpl .pkpl-gcov.pkpl-gvon .pkpl-rct:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){position:relative;z-index:3}
+html body #pkpl .pkpl-gcov.pkpl-gvon>img.pkpl-gxi.on:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){z-index:0}
+/* the photo's year would be wrong over a clip from another summer; the sound pill carries the clip's year */
+html body #pkpl .pkpl-gcov.pkpl-gvon .pkpl-ryr:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){visibility:hidden}
