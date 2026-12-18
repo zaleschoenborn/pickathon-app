@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000230",
  "name": "Chris Acker",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Chris Acker worked shifts as a line cook alongside songwriting and recording. His album Famous Lunch made Paste's 100 best albums of 2024. He came to the farm in 2025.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "His one visit to the farm.",
+  "title": "A line cook's album on a 2024 list.",
+  "file": "shelf_story_2026_chunk8_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000375",
  "name": "Dr. Dog",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2009,
@@ -21,7 +21,14 @@
   "first_reach": 5,
   "with_copy_text": 7
  },
- "story": null,
+ "story": {
+  "closed": "Dr. Dog is a Philadelphia band formed around 1999 as an offshoot of an earlier project of Toby Leaman and Scott McMicken called Raccoon. We All Belong made Rolling Stone's top 50 albums of 2007.",
+  "p2": "They came to the farm in 2009, 2010 and 2012. Shame, Shame came out April 6, 2010 on Anti, made with an outside producer, and made three year-end lists.",
+  "p3": "Be the Void came out February 7, 2012, recorded in the band's own Philadelphia studio, and made three more. They later built their own studio and in-house label, and released Critical Equation in 2018 and Dr. Dog on July 19, 2024.",
+  "caption_2026": "Back on the farm in 2012.",
+  "title": "Three summers, then their own studio.",
+  "file": "shelf_story_2026_chunk13_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1999",

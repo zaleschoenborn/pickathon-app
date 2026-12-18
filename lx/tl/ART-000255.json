@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000255",
  "name": "Cory Henry",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Cory Henry's first solo album of original compositions, First Steps, came out July 21, 2014. As Snarky Puppy's keyboardist he shared Grammys in 2014 for Best R&B Performance and in 2015 for Best Contemporary Instrumental Album, Sylva.",
+  "p2": "The Revival, a live Hammond B-3 album recorded at the Greater Temple of Praise in Brooklyn, came out March 18, 2016, and NPR reviewed it that April. He came to the farm that year.",
+  "p3": "He was nominated for the Grammy for Best Progressive R&B Album in 2022 and 2023 and for Best Alternative Jazz Album in 2024. In 2025 Church won the Grammy for Best Roots Gospel Album.",
+  "caption_2026": "His one visit to the farm.",
+  "title": "From Snarky Puppy to a Grammy of his own.",
+  "file": "shelf_story_2026_chunk9_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

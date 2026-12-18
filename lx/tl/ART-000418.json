@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000418",
  "name": "Ex Cult",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Ex Cult is a Memphis band that began as Sex Cult and became Ex-Cult after a cease-and-desist letter. Ty Segall heard them at South by Southwest and produced their 2012 debut.",
+  "p2": "Midnight Passenger came out April 29, 2014 on Goner, recorded by Doug Easley, and Negative Growth followed in 2016 on In the Red. In 2015 singer Chris Shaw formed GØGGS with Ty Segall and Charlie Moothart, and Castle Face released the Cigarette Machine EP.",
+  "p3": "They came to the farm in 2017. By fall 2018 they had put out only a 7-inch on Germany's Red Lounge Records.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "A Memphis band that changed its name.",
+  "file": "shelf_story_2026_chunk15_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2012",

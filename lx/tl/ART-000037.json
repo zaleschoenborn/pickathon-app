@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000037",
  "name": "Alvvays",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Alvvays' self-titled debut made 15 year-end lists in 2014 and was shortlisted for the 2015 Polaris Prize. In 2016 they came to the farm. Antisocialites in 2017 made 23 lists.",
+  "p2": "It won the 2018 Juno Award for Alternative Album of the Year and was shortlisted for the Polaris again.",
+  "p3": "Blue Rev in 2022 made 41 year-end lists. It won the 2023 Juno for Alternative Album of the Year and was shortlisted for the Polaris, and in 2024 Belinda Says was nominated for a Grammy.",
+  "caption_2026": "Their first year on the farm.",
+  "title": "From a debut shortlist to two Juno wins.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2003",

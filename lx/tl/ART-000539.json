@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000539",
  "name": "I Draw Slow",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2013,
@@ -20,7 +20,14 @@
   "first_reach": 2,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "I Draw Slow is a Dublin roots band. Redhills was their second album in 2011, and White Wave Chapel, the third, came in early 2014. The Irish Times called it a kind of greengrass and something special.",
+  "p2": "They came to the farm in 2013 and again in 2016, the year they debuted on NPR's Mountain Stage in Charleston, West Virginia, playing songs from White Wave Chapel. Compass Records signed them in February 2017 and released the crowd-funded Turn Your Face to the Sun on April 21, 2017.",
+  "p3": "",
+  "caption_2026": "I Draw Slow, 2016",
+  "title": "A Dublin roots band, crowd-funded",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

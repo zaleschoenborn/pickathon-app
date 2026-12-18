@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000140",
  "name": "Briscoe",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Philip Lupton and Truett Heintzelman met as teenagers at a Hill Country summer camp and turned Lupton's high school band into a duo. Their debut, West of It All, came out September 15, 2023 on ATO Records, two weeks after they opened for Dave Matthews Band.",
+  "p2": "",
+  "p3": "Heat of July followed on ATO in 2025, written on the road while touring with Noah Kahan and Dave Matthews Band. In 2026 they came to the farm.",
+  "caption_2026": "Their first Pickathon.",
+  "title": "From a Hill Country camp to ATO Records.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2023",

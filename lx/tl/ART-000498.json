@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000498",
  "name": "Hailu Mergia",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2018
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Awesome Tapes From Africa reissued Hailu Mergia's 1985 solo album Shemonmuanaye in 2013 and Tche Belew, from 1977, in 2014. Lala Belu, in 2018, was his first studio album in 15 years. It made five year-end lists, including The Wire's, and he came to the farm that year.",
+  "p2": "Chris May of All About Jazz said Lala Belu may even be better than his illustrious 1970s predecessors. Yene Mircha came out in 2020 on Awesome Tapes From Africa.",
+  "p3": "Yene Mircha made Drift's records of the year for 2020.",
+  "caption_2026": "Hailu Mergia, 2018",
+  "title": "Reissued tapes, then a new studio album",
+  "file": "shelf_story_2026_chunk21_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1975",

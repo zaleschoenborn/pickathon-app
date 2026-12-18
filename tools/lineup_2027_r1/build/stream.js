@@ -7,6 +7,20 @@ var $ = function (s, p) { return (p || el).querySelector(s); }, $$ = function (s
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fold(s) { try { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); } catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); } }
 var CW = { D: 'Discovery', L: 'Legend', C: 'Deep cut' }, E = D.e, SH = D.sh, AR = D.ar;
+/* Dec 18 (Zale 03:29: enough previews): Video Catalog's stage-show tile clips (video_catalog-177, watch_previews_dec18) and the Viagra Boys
+   hero clip (video_catalog-176, it existed under the YouTube twin id). Lineup & Watch carries these into stream data at its next build. */
+var SHPV = { 'Woods Stage': { v: 'VID-001604', u: 'Y5TuoDz3fLPo', c: 'Goth Babe · Encinitas · Pickathon 2022' },
+  'Paddock': { v: 'VID-001875', u: 'Y5QAwB6BnWmA', c: 'Being Dead · Van Goes · Pickathon 2025' },
+  'Grove': { v: 'VID-001567', u: 'YUQCR9p7qFRc', c: 'Deeper · Lake Song · Pickathon 2022' },
+  'Cherry Hill': { v: 'VID-002252', u: 'YAUc4VD8Z6RQ', c: 'S.G. Goodman · All My Love Is Coming Back To Me · Pickathon 2022' },
+  'Galaxy Barn': { v: 'VID-003905', u: 'V365095784', c: 'Viagra Boys · Down in the Basement · Pickathon 2019' },
+  'Lucky Barn': { v: 'VID-000965', u: 'Y0w5Y-ivIp8c', c: 'Billy Strings · Pickathon 2015' },
+  'Windmill': { v: 'VID-001730', u: 'V845154760/53a3d39231', c: 'Yasmin Williams · Guitka · Pickathon 2022' },
+  'Treeline Stage': { v: 'VID-002441', u: 'YjTjc9Z0SzDU', c: 'Big Thief · Real Love · Pickathon 2017' },
+  'Starlight Stage': { v: 'VID-002397', u: 'Ye6ljiAT1FmY', c: 'Ty Segall · Caesar · Pickathon 2017' },
+  'Mt Hood Stage': { v: 'VID-001245', u: 'YkD1gH_fnQzk', c: 'Dinosaur Jr. · Goin Down · Pickathon 2017' } };
+SH.forEach(function (s) { if (!s.pv && SHPV[s.t]) s.pv = SHPV[s.t]; });
+(D.h || []).forEach(function (h) { if (!h.pv && h.n === 'Viagra Boys') h.pv = 'hero_VID-002307'; });
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
 function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
 /* round 15 (Zale Dec 7 17:25): a video's picture comes from its own listing. A YouTube thumbnail is often the uploader's photo from
@@ -62,7 +76,7 @@ function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" ari
 function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : ((SH[e[7]] || {}).t || '').replace(/^_$/, ''), si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-icon.png' : ''; })() }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
-  var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && (VIEW === 'show' || PHONE()) ? years(CUR.sh) : []);
+  var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && (VIEW === 'show' || POP()) ? years(CUR.sh) : []);
   if (ys.length < 2) return null;
   /* Dec 12 (Zale, phone season cards): peek at a season without switching to it: episode count, hook and a picture from its own episodes */
   var pkC = chan ? CHC.id : null, pkS = chan ? null : CUR.sh;
@@ -81,14 +95,21 @@ function seasonYr() {
     return { list: toL(ix), label: lab, yr: seasonYr(), ctx: seaCtx() };
   } };
 }
-function play(ix, label, yrOK) {
+function play(ix, label, yrOK, at) {
   var L = toL(ix);
   if (!L.length) return;
   if (NOW) stopPv(NOW);
-  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
+  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null, at || 0);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
 }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* Dec 18 (Zale 03:21: faces not centered in many crops): tile crops checked by face detection plus an eye on each one (Design Studio,
+   work/design_studio/face_crops_dec18). Only crops that hid or cut the lead's face are here; Video Catalog / Photo Catalog take these
+   into their poster crops at the next build (design_studio-525) and this map then goes. */
+var POFIX = { 'y:ZU_OAC9pOZo': '5% 50%', 'y:Q-NxgP_vDwE': '0% 40%', 'y:kjLYlRMBu70': '95% 30%', 'y:9rpgQBctLP4': '26% 40%', 'y:iHjl2ncwx04': '12% 55%',
+  'y:ca4gedDhgPM': '88% 43%', 'f1983f5549c7.jpg': '76% 40%', '09f556ae10d8.jpg': '50% 16%', '6ef2d0da1087.jpg': '50% 13%' };
+function pofix(im, po) { if (!im) return po; var k = im.slice(0, 2) === 'y:' ? im.split('/')[0] : im.split('/').pop(); return POFIX[k] || po; }
 function pic(im, po, lazy, cls) {
+  po = pofix(im, po);
   var yt = im && im.slice(0, 2) === 'y:';   /* YouTube stills are 4:3 with the video letterboxed: the yt class zooms the bars away */
   return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2).split('/')[0]) + '/mq2.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
 }
@@ -103,7 +124,8 @@ function thumb(e, lab) {
   var im = e[5];   /* lab (show and channel pages, round 11): the act's name lower left, the year upper right, in the display face like the Archive cards */
   /* Dec 9 later (Zale): Discovery, Legend and Deep cut name only the three collections (row titles, their pages, the player header); never on a tile, the hero or a season. Dec 9 (Zale): every episode tile carries its words on the picture, the same way everywhere: class, band, song, then the series with its logo; no year (the viewer picked it) */
   var ser = e[9] && e[9] !== '_' ? e[9] : SH[e[7]].t;
-  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? (credit(e[7], e[3]) ? '<span class="sx-ok sx-ocr">' + credit(e[7], e[3]) + '</span>' : '') + '<span class="sx-ov"><span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+  if (!ser || /^[\s_\-\u2013\u2014]*$/.test(ser)) ser = 'Pickathon ' + e[3];   /* Dec 18 (Zale 03:21): every tile names where it came from; with no series it names the summer */
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? ''   /* Dec 18 (Zale 03:21): no partner words on a video; the season line credits KEXP and the others */ + '<span class="sx-ov"><span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
 }
 /* a style filter (Styles sheet): channels and the style row use it */
 var STY = '';
@@ -178,9 +200,9 @@ function heroPic(h) {
 function hHero() {
   var h = HERO; if (!h) return '';
   var pv = h.pv && !NOPV && !(h.pvd && !HOVER0);   /* pvd: this hero's clip plays only with a hover pointer (desktop); phones show the picture */
-  return '<section class="sx-hero' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + h.pv + '"' : '') + '><button type="button" class="sx-hero-b sx-media" data-hero aria-label="Play ' + esc(h.n + (h.s ? ', ' + h.s : '') + ', ' + yl(h.y)) + '">' + (!h.st && h.pt ? heroPic(h) : h.st ? '<picture class="sx-still" style="--pw:' + h.st.wp + ';--pb:' + h.st.bp + ';--pt:' + h.st.tp + '"><source media="(max-width: 699px)" srcset="' + iurl(h.st.t) + '"><img fetchpriority="high" alt="" src="' + iurl(h.st.w) + '"></picture>' : pv ? pic(PVD + h.pv + '.jpg', '50% 50%', false) : pic(h.im, h.po, false)) + '<span class="sx-shade"></span>' + RING + '</button>' + (pv ? sndBtn('hero', 0, h.n) : '')
-    + '<div class="sx-hero-t" data-hero style="cursor:pointer"><p class="sx-kick sx-hk">' + serIcon(h.p) + '<span>' + esc(h.p) + '</span></p>' + '<h2 class="sx-d sx-hero-n">' + esc(h.n) + '</h2>'
-    + (h.s ? '<p class="sx-hero-s"><b>' + esc(h.s) + '</b></p>' : '')
+  return '<section class="sx-hero' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + h.pv + '"' : '') + '><button type="button" class="sx-hero-b sx-media" data-hero aria-label="Play ' + esc(h.n + (h.s ? ', ' + h.s : '') + ', ' + yl(h.y)) + '">' + (!h.st && h.pt ? heroPic(h) : h.st ? '<picture class="sx-still" style="--pw:' + h.st.wp + ';--pb:' + h.st.bp + ';--pt:' + h.st.tp + '"><source media="(max-width: 699px)" srcset="' + iurl(h.st.t) + '"><img fetchpriority="high" alt="" src="' + iurl(h.st.w) + '"></picture>' : pv ? pic(PVD + h.pv + '.jpg', '50% 50%', false) : pic(h.im, h.po, false)) + '<span class="sx-shade"></span>' + RING + (pv ? '<span class="sx-pg"><i></i></span>' : '') + '</button>' + (pv ? sndBtn('hero', 0, h.n) : '')
+    + '<div class="sx-hero-t" data-hero style="cursor:pointer"><p class="sx-kick sx-hk">' + serIcon(h.p) + '<span>' + esc(h.p) + '</span>' + (h.y && shIx(h.p) >= 0 ? '<i>Season ' + esc(h.y) + '</i>' : '') + '</p>' + '<h2 class="sx-d sx-hero-n">' + esc(h.n) + '</h2>'
+    + (h.s ? '<p class="sx-hero-s"><b>\u201c' + esc(h.s) + '\u201d</b></p>' : '')   /* songs in quotes, as in the player */
     + (h.l ? '<p class="sx-hero-l">' + esc(h.l) + '</p>' : '')
     + '</div></section>';   /* Dec 13 22:30 (Zale): no Play or More buttons; the ring on the photo (or a tap anywhere on the opening) plays it in its series */
 }
@@ -252,9 +274,14 @@ function summers() { var Y = D.yrs || []; if (!Y.length) return '';
     return '<a class="sx-yr" href="' + (r[3] || '#/' + r[0]) + '" aria-label="Pickathon ' + r[0] + (r[2] ? ', ' + esc(r[2]) : '') + '"><span class="sx-yr-p"><img loading="lazy" alt="" src="' + esc(r[1]) + '">' + '</span><span class="sx-yr-t"><b class="sx-d">Summer ' + r[0] + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</span></a>'; })) + '</section>'; }
 var ACADLEAD = ['Tyler Childers', 'Charles Bradley & His Extraordinaires', 'Nathaniel Rateliff & The Night Sweats', 'Jeff Tweedy', 'Dinosaur Jr.', 'Andrew Bird', 'Viagra Boys', 'Phil Lesh & The Terrapin Family Band', 'Shakey Graves', 'Drive-By Truckers', 'Thee Oh Sees', 'Phosphorescent', 'The War and Treaty', 'Tank and the Bangas', 'Warpaint'];
 function acadList() { return (D.acad || []).slice().sort(function (a, b) { var x = ACADLEAD.indexOf(a[1]), y = ACADLEAD.indexOf(b[1]); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || b[2] - a[2]; }); }   /* Zale Dec 9: the big names lead, then newest first */
+/* Dec 18 (Zale 03:21): a full set names the stage it was filmed on, read from Video Catalog's index (place that year, by YouTube id,
+   work/video_catalog/video_find_index.csv, 59 of 62 matched Dec 18 11:45Z). Never guessed: a set the index can't place says A Concert A Day.
+   Lineup & Watch: please move this into the stream data (acad row) at your next build (design_studio-523). */
+var ACPLACE = {"wNRndwGm9Xo":"Woods Stage","hDr9rLIlU9E":"Mountain View","qUvuWi3GSKk":"Workshop Barn","ne7mrqm6nOU":"Woods Stage","SItkG4LKcuo":"Woods Stage","wdLwhhX_6fE":"Woods Stage","wjPTM4lQzFw":"Woods Stage","Pin57NBk87E":"Galaxy Barn","KY5E-166Lh4":"Woods Stage","IBaOjTGREeU":"Galaxy Barn","G7jk_rBI8aM":"Treeline Stage","Qe1Airkjd58":"Mountain View","ZRFgyys4FQI":"Woods Stage","vLNtsyO3D7E":"Lucky Barn","SFBYwP_dD5U":"Galaxy Barn","qwD52F19sAg":"Lucky Barn","n8XXpg6UyBg":"Woods Stage","ZtCaqWXX04I":"Treeline Stage","lfuhPfinS7Y":"Lucky Barn","7FhHvJMZGEU":"Treeline Stage","fXhnEf7sZKc":"Galaxy Barn","Xe-sTQEioi0":"Galaxy Barn","e_qf3RUmuio":"Woods Stage","VEoUuFkZOlo":"Galaxy Barn","OweqgJ0iduQ":"Galaxy Barn","18YXapBOEwE":"Mt Hood Stage","w0RHUi5_UHk":"Lucky Barn","uY-vjskNr2o":"Treeline Stage","zux5Hdab7iQ":"Mt Hood Stage","OjQ3wiF66vk":"Mt Hood Stage","6s3rvxYGkrc":"Mt Hood Stage","vQrLTsCcARc":"Woods Stage","HW4wAGe2rtk":"Woods Stage","Bmrk8c-33JE":"Starlight Stage","zb-EZyHb98I":"Treeline Stage","WCBqeHjDByk":"Starlight Stage","s8qoBc6l1qk":"Galaxy Barn","TkOu3uvZdIk":"Woods Stage","DCK4sY9__-s":"Woods Stage","HNFwsrnXqDI":"Woods Stage","n8gi1Vq_-r4":"Starlight Stage","QInl7lvnOSc":"Woods Stage","FfoAVd_fPV8":"Lucky Barn","dJwLtOQeK6c":"Starlight Stage","0onWLT1Z8nc":"Woods Stage","YQROIqDhRGg":"Woods Stage","p37gpSlX5TY":"Treeline Stage","awWJCNfxizQ":"Galaxy Barn","ybAf-3Bh6zg":"Galaxy Barn","B783QCy8DM4":"Treeline Stage","gPAZpUXMrV4":"Woods Stage","ToQ2JvIOxkg":"Woods Stage","RntPwd14uV8":"Lucky Barn","j9uEa1tU3_o":"Woods Stage","uXewGimw90I":"Galaxy Barn","RJ9L3OHXMC8":"Woods Stage","JmZBEsfbOF8":"Galaxy Barn","yZXdywDvzB8":"Woods Stage","h3zWnuBNp3U":"Woods Stage"};
+function acadSer(r) { var id = String(r[0] || '').split('v=').pop(); return ACPLACE[id] || ''; }
 function acadRow() { var A = acadList(); if (!A.length) return '';
   return '<section class="sx-sec">' + rowHead('A Concert A Day', A.length + ' full sets from the archive') + rail(A.map(function (r, p) {
-    return '<button type="button" class="sx-ac" data-acad="' + p + '" aria-label="Play the full set: ' + esc(r[1]) + ', ' + r[2] + '"><span class="sx-ph sx-media">' + pic(r[3], r[4]) + '<span class="sx-shade"></span><span class="sx-ac-t"><span class="sx-ok">Full set · ' + r[2] + '</span><span class="sx-d sx-ac-n">' + esc(r[1]) + '</span></span>' + RING + '</span></button>'; })) + '</section>'; }
+    return '<button type="button" class="sx-ac" data-acad="' + p + '" aria-label="Play the full set: ' + esc(r[1]) + ', ' + r[2] + '"><span class="sx-ph sx-media">' + pic(r[3], r[4]) + '<span class="sx-shade"></span><span class="sx-ac-t"><span class="sx-oser sx-acser">' + serLogo(acadSer(r) || 'A Concert A Day') + esc(acadSer(r) || 'A Concert A Day') + '</span><span class="sx-ok">Full set · ' + r[2] + '</span><span class="sx-d sx-ac-n">' + esc(r[1]) + '</span></span>' + RING + '</span></button>'; })) + '</section>'; }
 function curation() { var i = shIx('Curation Series'); if (i < 0) return ''; var s = SH[i];
   return '<section class="sx-sec sx-feat"><button type="button" class="sx-feat-b" data-show="' + i + '" aria-label="Curation Series"><span class="sx-ph sx-media">' + pic('y:Qqlzz9WsuVo/maxres2', '50% 40%') + '<span class="sx-shade"></span>' + RING + '</span><span class="sx-feat-t"><span class="sx-ok">The long-form film</span><span class="sx-d sx-feat-n">Curation Series</span><span class="sx-feat-l">' + esc(firstLine(s.ln || s.sub) || 'Portland chefs and the musicians they cook for, at a table on the farm.') + '</span></span></button></section>'; }
 /* Dec 14 12:40 (Zale, journey spec "One lineup selector everywhere"): Watch has the same yellow lineup chip as the Lineup page and the place
@@ -308,7 +335,7 @@ function hHome() {
     + chanRow('leg')
     + curation()
     + chanRow('deep')
-    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span>' + RING + '</span>'); })
+    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-mini-t">' + serIcon(s.t) + '<span class="sx-mini-w"><span class="sx-d sx-mini-n">' + esc(s.t) + '</span><span class="sx-mini-s">' + esc(seasonsTxt(s)) + '</span></span></span>' + RING + '</span>'); })   /* Dec 18: the same mark, name and season count as Sessions and Stages */
     + '<div class="sx-styrow"></div><div class="sx-end"></div>';
 }
 function channelList(id) {
@@ -331,6 +358,9 @@ function styleRow() {
 var CUR = null;   /* {sh, y} */
 function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); });
   // Dec 13 23:14 (Zale): biggest acts first in every season, then a light sudoku so two of the same style don't sit side by side
+  /* Dec 18 (ds-540, L&W 057baf06): the season order (biggest first, then the style mix) is computed once at build time as D.en, the
+     episode number in its season; the Watch page, the player, shared links and the Farm all number from it */
+  if (D.en && D.en.length === E.length) { o.sort(function (a, b) { return (D.en[a] || 9999) - (D.en[b] || 9999); }); return o; }
   if (D.eo && o.length > 2) { var R = epRank(); o.sort(function (a, b) { return R[a] - R[b]; }); o = sudokuStyle(o); }
   return o; }
 var _epR = null;
@@ -426,6 +456,9 @@ var STACK = [];
    season context and leaves Watch where it was, so back (or the dock) returns to where the tap came from, never to the old show page. */
 var CUE = 0;   /* Dec 12 20:15: a series tile on a phone opens cued (year-page opening), not playing */
 function PHONE() { try { return matchMedia('(max-width:899px) and (min-height:521px)').matches; } catch (x) { return false; } }
+/* Dec 18 (Zale 03:21): the desktop player is now the series card (shows, seasons, episodes, back and X), so on every screen a show or an
+   episode opens straight in the player; the old in-page show page under it made Back land on a stale Galaxy Barn page */
+function POP() { return PHONE() || !!window.__pkRadio; }
 function snap() { return !VIEW ? { kind: '', top: getY() } : { kind: VIEW, sh: CUR && CUR.sh, y: CUR && CUR.y, ch: CHC && CHC.id, cy: CHC && CHC.y, ai: ARTI, q: inp.value, top: getY() }; }
 function back() {
   var s = STACK.pop();
@@ -440,7 +473,8 @@ function goEp(i) {
   var e = E[i]; if (!e) return;
   var sh = e[7], y = e[3];
   if (SH[sh].k === 'none') { play([i], ''); return; }
-  if (PHONE() && window.__pkRadio) { CUR = { sh: sh, y: y }; var ix0 = showEps(sh, y), p0 = Math.max(0, ix0.indexOf(i)); play(ix0.slice(p0).concat(ix0.slice(0, p0)), SH[sh].t + ' · ' + yl(y), true); return; }
+  /* Dec 18: the season plays in its own order from the tapped episode, so Episode 7 is Episode 7 whichever tile opened it */
+  if (POP() && window.__pkRadio) { CUR = { sh: sh, y: y }; var ix0 = showEps(sh, y), p0 = Math.max(0, ix0.indexOf(i)); play(ix0, SH[sh].t + ' · ' + yl(y), true, p0); return; }
   if (VIEW === 'show' && CUR && CUR.sh === sh) { if (CUR.y !== y) { CUR.y = y; drawSeason(); } }
   else { STACK.push(snap()); open('show', vShow(sh, y), drawSeason); }
   var ix = showEps(sh, y), p = ix.indexOf(i);
@@ -571,7 +605,7 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-she]'))) { e.preventDefault(); goEp(+b.getAttribute('data-she')); return; }
   if ((b = t.closest('.sx-tlv [data-ay]'))) { e.preventDefault(); e.stopPropagation(); tlPlay(+b.closest('[data-ai]').getAttribute('data-ai'), b.getAttribute('data-ay')); return; }
   if ((b = t.closest('[data-ch]'))) { e.preventDefault(); STACK.push(snap()); open('chan', vChan(b.getAttribute('data-ch')), drawChan); return; }
-  if ((b = t.closest('[data-show]'))) { e.preventDefault(); if (PHONE() && window.__pkRadio) { var sh9 = +b.getAttribute('data-show'); CUR = { sh: sh9, y: years(sh9)[0] }; CUE = 1; try { play(showEps(sh9, CUR.y), SH[sh9].t + ' · ' + yl(CUR.y), true); } finally { CUE = 0; } return; } STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
+  if ((b = t.closest('[data-show]'))) { e.preventDefault(); if (POP() && window.__pkRadio) { var sh9 = +b.getAttribute('data-show'); CUR = { sh: sh9, y: years(sh9)[0] }; CUE = 1; try { play(showEps(sh9, CUR.y), SH[sh9].t + ' · ' + yl(CUR.y), true); } finally { CUE = 0; } return; } STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y), true); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
@@ -592,7 +626,13 @@ el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var 
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
-function bleed() { var w = document.documentElement.clientWidth; $$('.sx-rail').forEach(function (rl) { var p = rl.parentElement; if (!p || !p.offsetWidth) return; rl.style.setProperty('--bleed', (w >= 1024 ? Math.max(0, Math.floor(w - p.getBoundingClientRect().right)) : 0) + 'px'); }); }
+/* Dec 18 (Zale 03:21: "a really awesome tight watch page"): on a desktop Watch runs the full width of the window, no charcoal panel at
+   the sides; the hero spans edge to edge and every row starts on one left edge and runs off the right edge of the window */
+function fullW() { var w = document.documentElement.clientWidth, ph = el.parentElement;
+  if (w < 1024 || !ph) { el.style.removeProperty('margin-left'); el.style.removeProperty('width'); el.style.removeProperty('max-width'); return; }
+  el.style.setProperty('margin-left', '0px', 'important'); var l = el.getBoundingClientRect().left;
+  el.style.setProperty('margin-left', (-Math.round(l)) + 'px', 'important'); el.style.setProperty('width', w + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); }
+function bleed() { var w = document.documentElement.clientWidth; fullW(); $$('.sx-rail').forEach(function (rl) { var p = rl.parentElement; if (!p || !p.offsetWidth) return; rl.style.setProperty('--bleed', (w >= 1024 ? Math.max(0, Math.floor(w - p.getBoundingClientRect().right)) : 0) + 'px'); }); }
 bleed(); docOn('resize', function () { bleed(); }); window.addEventListener('resize', bleed); setTimeout(bleed, 300);
 /* a YouTube still that has no 640 version falls back to the 480 one */
 /* a picture that fails: a YouTube still tries its 480 version once; anything else (or a second failure) becomes the designed tile */

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000110",
  "name": "Bobby Patterson",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2014
@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Bobby Patterson was born March 13, 1944 in Dallas, and he wrote and recorded Dallas soul in the 1960s and 1970s. He also hosted a soul radio show on KKDA from 1997 to 2012.",
+  "p2": "After a South by Southwest performance in March 2014 led to a deal, he released I Got More Soul! on Omnivore on July 22, 2014, recorded in Austin. He played the farm that summer.",
+  "p3": "In 2015 Living Blues critics named him Most Outstanding Blues Singer in their poll.",
+  "caption_2026": "Back on the farm in 2014.",
+  "title": "From Dallas soul to a 2014 comeback.",
+  "file": "shelf_story_2026_chunk6_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1944",

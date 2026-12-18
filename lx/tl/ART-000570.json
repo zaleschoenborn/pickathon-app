@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000570",
  "name": "Jake Xerxes Fussell",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Jake Xerxes Fussell's albums keep landing on year-end lists. What in the Natural World made Rough Trade's and Uncut's in 2017, Out of Sight made MOJO's and Uncut's in 2019, and Good and Green Again, on Paradise of Bachelors on January 21, 2022, made both again.",
+  "p2": "He came to the farm in 2022. When I'm Called made Stereogum's 50 best albums of 2024, and The Old Beloved Path made MOJO's 75 best of 2026.",
+  "p3": "",
+  "caption_2026": "Jake Xerxes Fussell, 2022",
+  "title": "Album after album on the year-end lists",
+  "file": "shelf_story_2026_chunk25_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015-01",

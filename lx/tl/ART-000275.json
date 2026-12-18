@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000275",
  "name": "Dale Watson",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2007,
@@ -21,7 +21,14 @@
   "first_reach": 5,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Dale Watson was born October 7, 1962 in Birmingham, Alabama, raised in Pasadena, Texas, and was playing professionally by his early teens. His debut album, Cheatin' Heart Attack, came out in 1995 on HighTone Records.",
+  "p2": "He came to the farm in 2007, 2009 and 2013. He was inducted into the Austin Music Hall of Fame in 2005, named Texas State Musician in 2007, and in 2014 founded the Ameripolitan Music Awards.",
+  "p3": "El Rancho Azul, in 2013, pushed him into the national spotlight with a summer appearance on Late Show with David Letterman and NPR coverage.",
+  "caption_2026": "Back on the farm in 2013.",
+  "title": "Three visits and a Hall of Fame.",
+  "file": "shelf_story_2026_chunk10_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1962",

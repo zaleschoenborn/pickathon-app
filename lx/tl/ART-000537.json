@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000537",
  "name": "Hurray for the Riff Raff",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2016,
@@ -20,7 +20,14 @@
   "first_reach": 4,
   "with_copy_text": 7
  },
- "story": null,
+ "story": {
+  "closed": "Alynda Segarra left the Puerto Rican Bronx at 17, traveled by freight train and settled in New Orleans, where Segarra formed Hurray for the Riff Raff. Small Town Heroes, in 2014 on ATO, widened their audience, and the Irish Times called it irresistible.",
+  "p2": "In 2016 Segarra played Roskilde in July and recorded The Navigator at Electric Lady Studios, produced by Paul Butler. It came out on ATO on March 10, 2017, and NPR said it repositions roots music as an anti-nostalgic tool.",
+  "p3": "They came to the farm in 2016 and in 2022. Life on Earth took five years to make.",
+  "caption_2026": "Hurray for the Riff Raff, 2016",
+  "title": "A freight train to New Orleans",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2007",

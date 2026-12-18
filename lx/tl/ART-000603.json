@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000603",
  "name": "JJUUJJUU",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2019,
@@ -20,7 +20,14 @@
   "first_reach": 4,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "JJUUJJUU is a rotating Los Angeles psych ensemble led by Phil Pirrone. Its first EP, FRST, came out in 2013, and the debut LP, Zionic Mud, in 2018. They toured opening for Primus, Mastodon, Kikagaku Moyo and Earthless, with festival dates that included Pickathon.",
+  "p2": "They came to the farm in 2019 and again in 2024, in what the band calls its busiest touring year. That April they played Coachella for the first time, then Primavera Sound and Green Man. They were live on KEXP in August 2024.",
+  "p3": "",
+  "caption_2026": "JJUUJJUU, 2024",
+  "title": "A Los Angeles psych band, back for its busiest year",
+  "file": "shelf_story_2026_chunk27_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000420",
  "name": "Ezra Furman",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2016,
@@ -20,7 +20,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Ezra Furman is a Chicago-born singer-songwriter who led Ezra Furman and the Harpoons until 2011 and signed to Bella Union in early 2015. Perpetual Motion People, the third solo album, came out July 10, 2015 in the U.S. and made seven year-end lists.",
+  "p2": "Furman came to the farm in 2016 and again in 2018. Transangelic Exodus came out February 9, 2018 on Bella Union, a concept record Furman called a half-true memoir, and made seven year-end lists.",
+  "p3": "",
+  "caption_2026": "Back on the farm in 2018.",
+  "title": "Two visits, two albums on seven lists.",
+  "file": "shelf_story_2026_chunk15_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2007-08",

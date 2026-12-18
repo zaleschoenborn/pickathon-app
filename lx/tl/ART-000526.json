@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000526",
  "name": "Hooveriii",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Hooveriii came to the farm in 2023, two years after Water for the Frogs made Louder Than War's albums of the year list for 2021. That fall they took an opening slot on Mudhoney's October and November US tour.",
+  "p2": "Stops included Le Poisson Rouge, Teragram Ballroom and the Crocodile.",
+  "p3": "",
+  "caption_2026": "Hooveriii, 2023",
+  "title": "From a year-end list to a Mudhoney tour",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2021",

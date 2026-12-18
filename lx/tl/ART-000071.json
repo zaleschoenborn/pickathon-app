@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000071",
  "name": "Bad Livers",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2008
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Bad Livers formed in Austin around March 1990 as the Danny Barnes Trio: Danny Barnes on banjo, Mark Rubin on bass and tuba, and Ralph White III on fiddle and accordion.",
+  "p2": "They came to the farm in 2008 after an eight-year hiatus, which Pickathon's own post greeted with open arms.",
+  "p3": "Barnes and Rubin, with Bob Grant, played a few reunion shows in 2008, 2009 and 2014.",
+  "caption_2026": "Their one return to the farm.",
+  "title": "From a banjo trio in Austin to a reunion.",
+  "file": "shelf_story_2026_chunk3_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1990-03",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000496",
  "name": "H.C. McEntire",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "H.C. McEntire is a Durham, North Carolina native who played in the punk band Bellafea, then fronted Mount Moriah before going solo. Her solo debut, Lionheart, came out on Merge in 2018, and Pitchfork and Paste both reviewed it.",
+  "p2": "Lionheart made two year-end lists, including God Is In The TV's album of the year. She came to the farm in 2019. Eno Axis followed on August 21, 2020, and Every Acre in 2023.",
+  "p3": "",
+  "caption_2026": "H.C. McEntire, 2019",
+  "title": "From Bellafea to a solo debut on Merge",
+  "file": "shelf_story_2026_chunk21_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2018",

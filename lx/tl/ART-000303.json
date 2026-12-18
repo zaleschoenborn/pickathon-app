@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000303",
  "name": "Dehlia Low",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2009
@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Dehlia Low is an Asheville, North Carolina band formed in late 2007 out of the local bluegrass jam scene, with no banjo. Their first two albums both landed in WNCW's top 20, of 2008 and 2009.",
+  "p2": "They came to the farm in 2009, the year of their second album, Tellico. In 2011 they signed to Rebel Records, and Ravens and Crows, produced by Travis Book, came out August 2.",
+  "p3": "In 2012 they announced a hiatus from the road.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "An Asheville band with no banjo.",
+  "file": "shelf_story_2026_chunk11_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2007",

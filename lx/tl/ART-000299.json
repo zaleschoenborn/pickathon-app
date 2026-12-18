@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000299",
  "name": "Deeper",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Deeper is a Chicago post-punk quartet around Nic Gohl, Drew McBride, Shiraz Bhatti and Kevin Fairbairn. Their self-titled debut came out in 2018, and Auto-Pain came out in early 2020 on Fire Talk.",
+  "p2": "Auto-Pain made Noisey's 100 best albums of 2020. In July 2022 they played the Pitchfork Music Festival in Chicago, and that year they came to the farm.",
+  "p3": "Careful!, their Sub Pop debut, was announced June 7, 2023 and made Consequence's top 50 albums of 2023. They played an NPR World Cafe mini-concert on March 12, 2024.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "A Chicago quartet, from Fire Talk to Sub Pop.",
+  "file": "shelf_story_2026_chunk11_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2018",

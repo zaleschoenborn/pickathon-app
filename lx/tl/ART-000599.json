@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000599",
  "name": "Jessica Pratt",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2013,
@@ -20,7 +20,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Jessica Pratt is a California singer-songwriter whose 2012 self-titled debut was recorded at home, with many songs from 2007. It made two year-end lists, including Stereogum's top 50. She came to the farm in 2013.",
+  "p2": "On Your Own Love Again, her second album and first for Drag City, came out in late January 2015, recorded at home in Los Angeles and San Francisco over about two years. It made 15 year-end lists, and she came back that year.",
+  "p3": "",
+  "caption_2026": "Jessica Pratt, 2015",
+  "title": "A home recording, then Drag City",
+  "file": "shelf_story_2026_chunk26_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2012",

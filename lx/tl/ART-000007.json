@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000007",
  "name": "79ers Gang",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [],
  "sources": {
@@ -17,7 +17,14 @@
   "first_reach": 6,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "In 2013 two rival Big Chiefs, Romeo Bougere of the 9th Ward Hunters and Jermaine Bossier of the 7th Ward Creole Hunters, put their differences aside and formed 79rs Gang, a Mardi Gras Indian funk band from New Orleans.",
+  "p2": "They came to the farm in 2022, after working with Win Butler of Arcade Fire, according to Pickathon's announcement that May. That year a KEXP crew filmed their set at Trans Musicales in Rennes, France.",
+  "p3": "In June 2023 the two Big Chiefs took their Mardi Gras Indian funk to Paris, and No Treble wrote up the KEXP videos from Rennes.",
+  "caption_2026": "Their first time on the farm.",
+  "title": "Two rival Big Chiefs, one funk band.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2020-05",

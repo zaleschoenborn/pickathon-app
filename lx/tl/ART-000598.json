@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000598",
  "name": "Jessica Lea Mayfield",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2008
@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Jessica Lea Mayfield's debut, With Blasphemy So Heartfelt, came out September 16, 2008, produced by Dan Auerbach. Pitchfork gave it 8.2 and Blurt named it best album of 2008. She came to the farm that year.",
+  "p2": "In 2011 the Americana Music Association nominated her for Emerging Act of the Year, and Tell Me made American Songwriter's top 50. Make My Head Sing made it in 2014, and Sorry Is Gone made Rolling Stone's 40 best country and Americana albums of 2017.",
+  "p3": "",
+  "caption_2026": "Jessica Lea Mayfield, 2008",
+  "title": "A debut produced by Dan Auerbach",
+  "file": "shelf_story_2026_chunk26_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2008",

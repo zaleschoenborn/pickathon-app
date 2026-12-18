@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000035",
  "name": "Altin Gün",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [],
  "sources": {
@@ -17,7 +17,14 @@
   "first_reach": 4,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Dutch bassist Jasper Verhulst fell for 1970s Turkish rock in Istanbul in 2015, on a trip with Jacco Gardner's band. He put out a call for Turkish musicians, and Altin Gun began in Amsterdam, playing Turkish folk and psych.",
+  "p2": "Gece, their second album, came out in April 2019 on Glitterbeat in Europe and ATO Records in the US, and they came to the farm that summer. It was nominated for the Grammy for Best Global Music Album at the 2020 Grammys.",
+  "p3": "Verhulst said of going full-time, \"We didn't expect anything from this.\" Yol and Alem followed in 2021, Ask in 2023 as their fifth album, and Garip on February 20, 2026 as their sixth.",
+  "caption_2026": "The summer Gece came out.",
+  "title": "From a bassist's Istanbul trip to a Grammy nomination.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015",

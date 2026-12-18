@@ -30,8 +30,19 @@
   function set(p) {
     if (!done && bar) bar.style.width = Math.max(parseFloat(bar.style.width) || 0, p) + '%';
   }
+  var gated = 0;
   function finish() {
     if (done) return;
+    /* Dec 18 (Zale picked B, design_studio-492 item 4): after a deploy the saved copy is the old build until the version check (0230)
+       reloads onto the new one; that showed the old page for a split second. Hold this screen until the check answers (at most 2.5 s;
+       offline or slow answers count as current). If a newer build is loading, the screen stays up through the reload. */
+    var g = window.__pkVerOk;
+    if (!gated && g && g.then) {
+      gated = 1;
+      var go = function (r) { if (r !== true) finish(); };
+      Promise.race([g, new Promise(function (r) { setTimeout(function () { r(false); }, 2500); })]).then(go, function () { go(false); });
+      return;
+    }
     done = 1;
     if (nf.parentNode) nf.parentNode.removeChild(nf);
     set(100);

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000556",
  "name": "Irreversible Entanglements",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Irreversible Entanglements' self-titled debut made The Wire's best releases of 2017. Who Sent You? made three year-end lists in 2020, including Stereogum's 10 best jazz albums, and Open the Gates made Treble's 50 best albums in 2021.",
+  "p2": "Protect Your Light made four lists in 2023, including MOJO's 75 best albums. In 2024 they came to the farm.",
+  "p3": "",
+  "caption_2026": "Irreversible Entanglements, 2024",
+  "title": "A jazz collective on four year-end lists",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2017",

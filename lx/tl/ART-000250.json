@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000250",
  "name": "Colton Turner",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Colton Turner is an Austin rockabilly and honky-tonk singer-songwriter, and his brother Zane plays guitar. He came to the farm in 2019 and was filmed for Pickathon's On the Farm series, season 7, episode 2, Who's Blue, which American Songwriter covered.",
+  "p2": "",
+  "p3": "By March 2022 he fronted The Mellows, who held the Sunday-night residency at Sagebrush in Austin.",
+  "caption_2026": "His one visit to the farm.",
+  "title": "Austin honky-tonk, filmed on the farm.",
+  "file": "shelf_story_2026_chunk8_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019",

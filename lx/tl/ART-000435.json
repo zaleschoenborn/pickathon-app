@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000435",
  "name": "Flat Mountain Girls",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2007
@@ -19,7 +19,14 @@
   "first_reach": 0,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Flat Mountain Girls is an old-time string band from Portland that began in 2001, when Rachel Gold and a bandmate met after both were new to the city. They released two albums, in 2003 and 2005, the second called Honey Take Your Whiskers Off.",
+  "p2": "Their third album, Idle Talk and Wicked Deeds, came out May 23, 2007, and they came to the farm that year.",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Old-time from Portland, on their third album.",
+  "file": "shelf_story_2026_chunk16_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2001",

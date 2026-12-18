@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000610",
  "name": "Joe Pug",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2009
@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Joe Pug came to the farm in 2009. In 2010 the Americana Music Association nominated him for Emerging Act of the Year, and for Instrumentalist of the Year in its honors.",
+  "p2": "On March 8, 2024 he announced Sketch of a Promised Departure, and in 2025 came Live at the Old Town School of Folk Music.",
+  "p3": "",
+  "caption_2026": "Joe Pug, 2009",
+  "title": "Emerging Act of the Year, one year later",
+  "file": "shelf_story_2026_chunk27_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2009",

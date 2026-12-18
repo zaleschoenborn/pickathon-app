@@ -151,7 +151,7 @@
       });
     })
     .catch(function () {});
-  window.__pkBuild = '20261218-5779';
+  window.__pkBuild = '20261218-5786';
   /* New builds reach returning visitors (QC Round 3.5, Nov 11). tools/stamp_build.py writes the build into __pkBuild, sw.js and version.json.
    On load and on every return to the page, version.json (no-store) and the service worker say whether a newer build is waiting or active;
    if so the page reloads on that return. Touching the page never blocks it; only an order in progress does: the checkout open, a ticket
@@ -387,7 +387,9 @@
     window.pkBuildCheck = check;
     window.pkBuildStale = stale;
     window.pkOrderBusy = busy;
-    check(true);
+    /* Dec 18 (Zale picked B): the loading screen waits for this first check (0001), so a returning visitor never sees the old build's
+       page for a moment before the reload onto the new one. Resolves true only when it is reloading. */
+    window.__pkVerOk = check(true);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) check(true);
     });

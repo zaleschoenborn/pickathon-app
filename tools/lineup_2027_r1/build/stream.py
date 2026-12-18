@@ -457,6 +457,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             else: continue
         if pl_lab and show in STAGES: r = dict(r, _pl=pl_lab)
         raw[show].append(r)
+    TITLE = {}
     eps = []
     tiles = Counter()
     PICB = {}   # picture bucket per vid: 'b' a photo (by eye, hand-picked, set photo), 'c' a video still, 'd' designed
@@ -516,7 +517,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 _src = (v0[1] if (v0 and v0[1] and lev == 'hand-picked') else (_pr.get('set_photo') if lev == 'set_photo' else (_pr.get('video_still') or tu)))
                 PROV.append([r['vid'], show, r['year'], a, s, (_pr.get('place_that_year') or r.get('place_that_year') or ''), lev, _src, _pr.get('set_photo_pho_id', ''), pim and pim[:60]])
             except Exception: pass
-            tiles[b] += 1; PICB[r['vid']] = b
+            tiles[b] += 1; PICB[r['vid']] = b; TITLE[r['vid']] = r.get('video_title') or ''
             eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid'], r.get('_pl', '')])
     # Seriously?: a bare bit is a copy when the same season has it with its band
     DUPS = ('Seriously?', 'Spoken', 'Imagine')   # and a bare reading is a copy when the same person has it with its title
@@ -1091,8 +1092,24 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # magnitude (an order built from the live class table at build time, not a stored value); the page mixes styles inside it
     def _sl(e): return ART[e[8]][1] if isinstance(e[8], int) and 0 <= e[8] < len(ART) else e[8]   # the act index turns back into its slug
     EO = sorted(range(len(eps)), key=lambda i: (-MAG.get((_sl(eps[i]), eps[i][3]), 0), i))
+    # Dec 18 (design_studio-540): one season order for every path = Zale's Dec 13 rule (biggest acts first, then a light style mix:
+    # take the first of the next 3 whose main style differs from the last). EN[i] = the episode number (1-based) of episode i in its
+    # show-season; watch_eps rows are written in this order and carry it, so a Watch tile, a shared link and the Farm path agree.
+    def _sty(i):
+        a = eps[i][8]
+        return (ART[a][8][0] or '') if isinstance(a, int) and 0 <= a < len(ART) and len(ART[a]) > 8 and ART[a][8] else ''
+    _R = {i: r for r, i in enumerate(EO)}; EN = [0] * len(eps); _grp = {}
+    for i, e in enumerate(eps): _grp.setdefault((e[7], e[3]), []).append(i)
+    for _g in _grp.values():
+        pool = sorted(_g, key=lambda i: _R[i]) if len(_g) > 2 else list(_g); o = []
+        while pool:
+            p = o[-1] if o else None; pick = 0
+            for j in range(min(len(pool), 3)):
+                if p is None or _sty(pool[j]) != _sty(p): pick = j; break
+            o.append(pool.pop(pick))
+        for n, i in enumerate(o): EN[i] = n + 1
     print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
-    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'gr': GR, 'ar': ART, 'sty': styles,
+    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'en': EN, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,

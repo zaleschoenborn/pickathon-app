@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000514",
  "name": "Heartless Bastards",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2010,
@@ -21,7 +21,14 @@
   "first_reach": 4,
   "with_copy_text": 7
  },
- "story": null,
+ "story": {
+  "closed": "Heartless Bastards formed in Cincinnati in 2003 as a recording project of Erika Wennerstrom, who moved to Austin in 2007. Arrow, on February 14, 2012, was their breakthrough. They came to the farm in 2010, 2012 and 2015.",
+  "p2": "Restless Ones, their fifth album and second on Partisan, came out June 16, 2015, and NPR said it gave Wennerstrom and company more room to roam. A Beautiful Life, in 2021, made RIFF's 108 best albums list.",
+  "p3": "",
+  "caption_2026": "Heartless Bastards, 2015",
+  "title": "Three visits, one breakthrough record",
+  "file": "shelf_story_2026_chunk22_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2003",

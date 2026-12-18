@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000627",
  "name": "Joshua Hedley",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2018
@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Joshua Hedley played the farm in 2018, the year Mr. Jukebox came out on Third Man Records on April 20. It made him only the second country artist the label signed, after Margo Price.",
+  "p2": "Four years later he moved to New West and released Neon Blue on April 22, 2022, a tribute to early-1990s country.",
+  "p3": "",
+  "caption_2026": "Mr. Jukebox year",
+  "title": "Third Man country",
+  "file": "shelf_story_2026_chunk28_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2017-10",
