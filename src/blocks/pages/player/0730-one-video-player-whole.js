@@ -94,7 +94,7 @@
     var s = document.createElement('style');
     s.id = 'pk-vo-css';
     s.textContent =
-      '.pk-vo:focus{outline:none}.pk-vo{position:fixed;inset:0;z-index:2147483000;background:#080A07;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:16px 16px 16px;box-sizing:border-box;overscroll-behavior:contain;color:#F2EDE3;font-family:system-ui,-apple-system,sans-serif}' +
+      '.pk-vo-spn{display:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn{display:flex;position:absolute;left:50%;top:50%;z-index:7;width:72px;height:72px;margin:-36px 0 0 -36px;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,12,11,.45);color:#F2EDE3;pointer-events:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(242,237,227,.22);border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn .8s linear infinite}.pk-vo-fr.pk-vo-ld>.pk-vo-spn svg{margin-left:3px}.pk-vo-fr.pk-vo-ld .pk-vo-covp,.pk-vo-fr.pk-vo-ld .ds-card-play{opacity:0!important}@keyframes pkvospn{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{animation-duration:2.4s}}.pk-vo:focus{outline:none}.pk-vo{position:fixed;inset:0;z-index:2147483000;background:#080A07;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:16px 16px 16px;box-sizing:border-box;overscroll-behavior:contain;color:#F2EDE3;font-family:system-ui,-apple-system,sans-serif}' +
       '.pk-vo-col{position:relative;width:min(960px,100%,calc((100vh - 372px)*16/9));width:min(960px,100%,calc((100dvh - 372px)*16/9));margin:auto 0}' +
       '.pk-vo-fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.55)}.pk-vo-fr.pk-sp{aspect-ratio:auto;height:352px;max-height:70vh;background:#121212}.pk-vo-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.pk-vo-snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:#F2CF62;color:#2B2628;font:700 17px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}.pk-vo-snd[hidden]{display:none}' +
       '.pk-vo-g{position:absolute;left:0;right:0;top:0;height:58px;z-index:2;background:transparent}' +
@@ -106,7 +106,7 @@
       '.pk-vo-idle{display:none!important}.pk-vo-bl{margin:0 0 8px;font-size:15px;line-height:1.4;color:#F3EEE2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pk-vo-bl:empty{display:none}.pk-vo-ctx{margin:0 0 10px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.78);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.pk-vo-fr iframe.pk-vo-park{visibility:hidden!important;pointer-events:none!important;opacity:0!important;clip-path:inset(50%)!important;z-index:-1}.pk-vo-yrs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.pk-vo-yrs::-webkit-scrollbar{display:none}.pk-vo-yrs button{flex:none;min-height:44px;min-width:56px;padding:0 14px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:transparent;color:#F2EDE3;font:700 15px system-ui,sans-serif;cursor:pointer}.pk-vo-yrs button[aria-pressed=true]{background:#F2EDE3;border-color:#F2EDE3;color:#12160F}.pk-vo-yrs button:focus-visible{outline:2px solid #F2B33D;outline-offset:2px}@media (orientation:landscape) and (max-height:520px){.pk-vo-yrs{flex-wrap:wrap}}' +
       '@media (orientation:landscape) and (max-height:520px){.pk-vo{align-items:center;padding:12px max(64px,calc(env(safe-area-inset-right,0px) + 24px)) 12px max(28px,calc(env(safe-area-inset-left,0px) + 12px))}.pk-vo-x{right:max(14px,env(safe-area-inset-right,0px))}.pk-vo-nav button{padding:0 12px;min-height:40px}.pk-vo-row{gap:8px}.pk-vo-col{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:16px;align-items:start;margin:0 auto}.pk-vo-low{margin-top:0;padding-top:34px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:none}.pk-vo-low::-webkit-scrollbar{display:none}.pk-vo-name{font-size:clamp(20px,3.4vw,28px)}.pk-vo-upl,.pk-vo-up{display:none}.pk-vo-fr.pk-sp{height:300px}.pk-vo-strip:not([hidden]),.pk-vo-shm .pk-vo-strip:not([hidden]){display:none!important}}' +
       /* Dec 11 (Zale, installed app on a Watch show page: the video slid over the X and there was no way out): on a phone held upright the video stops below its own bar for the X, so nothing can cover it */
-      '@media (max-width:899px) and (orientation:portrait){.pk-vo{padding-top:calc(72px + env(safe-area-inset-top,0px))}.pk-vo-x{top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:48px!important;height:48px!important;z-index:2147483600!important;transform:translateZ(0)}.pk-vo-fr{box-shadow:0 0 0 16px #080A07,-40px 0 0 16px #080A07,40px 0 0 16px #080A07,0 12px 24px -8px #080A07!important;border-radius:0!important}.pk-vo:before{content:"";position:fixed;left:0;right:0;top:0;height:calc(72px + env(safe-area-inset-top,0px));background:#080A07;z-index:5;pointer-events:none}}' +
+      '@media (max-width:899px) and (orientation:portrait){.pk-vo{padding-top:calc(72px + env(safe-area-inset-top,0px))}.pk-vo-x{top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;width:48px!important;height:48px!important;z-index:2147483600!important;transform:translateZ(0)}.pk-vo-fr{box-shadow:0 0 0 16px #080A07,-40px 0 0 16px #080A07,40px 0 0 16px #080A07,0 12px 24px -8px #080A07!important;border-radius:0!important}.pk-vo:before{content:"";position:fixed;left:0;right:0;top:0;height:calc(72px + env(safe-area-inset-top,0px));background:#080A07;z-index:5;pointer-events:none}.pk-vo.pk-vo-dock:before{display:none}}' +
       /* Dec 14 01:32 (Zale, iPhone turned sideways: the video sat in a corner beside an empty column): a phone on its side is a TV (unless the video is minimized: then it stays minimized). The
          video fills the screen edge to edge (as big as 16:9 fits), everything else hides, only the X stays; turn it back upright and
          the bar, shelf and liner notes return. */
@@ -291,6 +291,17 @@
       covEl.classList.remove('on', 'pz');
     }, 400);
   }
+  var ldT = 0;
+  function ldOn() {
+    if (!box) return;
+    box.classList.add('pk-vo-ld');
+    clearTimeout(ldT);
+    ldT = setTimeout(ldOff, 15000);   /* never spin forever */
+  }
+  function ldOff() {
+    clearTimeout(ldT);
+    if (box) box.classList.remove('pk-vo-ld');
+  }
   function covPause() {
     if (!covEl || !fr) return;
     clearTimeout(covT);
@@ -422,7 +433,19 @@
     ) {
       started = true;
       er = 0;
+      ldOff();
       covOff();
+      /* Dec 18 (Zale 21:27-21:48, iPhone: the second tap was needed): a switch that iOS refused with sound was started muted; now that
+         it is playing, its sound comes back without another tap */
+      if (fr && fr._unmute) {
+        var uf = fr;
+        uf._unmute = false;
+        try {
+          if (uf._k === 'y') uf.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+          else uf.contentWindow.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+        } catch (x) {}
+        setTimeout(function () { try { chkSnd(uf); } catch (x) {} }, 900);
+      }
     }
     if (
       (d.event === 'onStateChange' && (d.info === 2 || (d.info === 0 && Q.length < 2))) ||
@@ -432,6 +455,7 @@
       /* Dec 15 (video rules): YouTube's own controls and links stay visible while it is paused or ended (its embed terms); only our own
          Vimeo videos get the cover and our play ring back */
       if (Date.now() > guard && !(fr && fr._k === 'y')) covPause();
+      if (Date.now() > guard) ldOff();
       PH.paused = true;
       phPPsync();
     }
@@ -522,7 +546,7 @@
       nvEl.controls = true;
       nvEl.preload = 'auto';
       nvEl._k = 'nv';
-      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; });
+      nvEl.addEventListener('playing', function () { started = true; er = 0; PH.paused = false; ldOff(); });
       nvEl.addEventListener('ended', function () { if (Q.length > 1) step(1, 1); });
       nvEl.addEventListener('error', function () { if (++er < 4 && Q.length > 1) step(1, 1); });
       nvEl.addEventListener('volumechange', function () {
@@ -600,6 +624,7 @@
   function play(mu) {
     if (o && o.classList.contains('pk-vo-pg')) setTimeout(pgTitle, 0);
     if (o && o.classList.contains('pk-vo-cue')) phUncue();
+    try { ldOn(); } catch (x) {}
     if (castOn()) {
       castGo();
       return;
@@ -709,6 +734,22 @@
           play();
         }, ms);
       });
+      /* Dec 18 (Zale: the tap that opened the player is the consent; the next tap must play at once): iPhone and iPad won't start a
+         reused frame with sound from our message, so if it hasn't started in 1.2 s it starts muted (always allowed) and gets its
+         sound back as soon as it plays */
+      if (IOS) setTimeout(function () {
+        if (fr !== cur || started || cur._want !== want) return;
+        try {
+          if (S.y) {
+            cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+            cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+          } else {
+            cur.contentWindow.postMessage(JSON.stringify({ method: 'setMuted', value: true }), '*');
+            cur.contentWindow.postMessage(JSON.stringify({ method: 'play' }), '*');
+          }
+          cur._unmute = !muted;
+        } catch (x) {}
+      }, 1200);
       mg = Date.now() + 1800;
       chkSnd(cur);
       fill(t);
@@ -2277,6 +2318,10 @@
     }
     css();
     blLoad();
+    var wasVis = !!o && o.isConnected && o.getBoundingClientRect().height > 120 && !o.classList.contains('pk-vo-dock') && getComputedStyle(o).display !== 'none';
+    /* the card that opened the player, read before the player takes focus (for the phone grow-in) */
+    try { var ae0 = document.activeElement, ar0 = ae0 && ae0 !== document.body && !(o && o.contains(ae0)) ? ae0.getBoundingClientRect() : null;
+      window.__pkFocusR = ar0 && ar0.width > 40 && ar0.height > 30 && ar0.width * ar0.height < innerWidth * innerHeight * 0.6 ? { top: ar0.top, left: ar0.left, right: ar0.right, bottom: ar0.bottom } : null; } catch (x) {}
     var live = !!o && o.isConnected,
       keep = live && !o.classList.contains('pk-vo-idle');
     clearTimeout(idleT);
@@ -2312,6 +2357,13 @@
          it shows the next video's picture at once and fades away only when the host says the video is really playing, so you never see
          the old frame jump, a black box or the host's loading screen. Paused or ended, it covers the host's "more videos" strip with
          our own play ring (YouTube has no way to turn that strip off). */
+      /* Dec 17 22:30 (Zale: "make it feel kinetic"): from the tap until the video really plays, one turning ring around the play mark,
+         so nobody thinks it froze and taps again */
+      var spn = document.createElement('i');
+      spn.className = 'pk-vo-spn';
+      spn.setAttribute('aria-hidden', 'true');
+      spn.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+      box.appendChild(spn);
       covEl = document.createElement('div');
       covEl.className = 'pk-vo-cov';
       covEl.setAttribute('aria-hidden', 'true');
@@ -2528,6 +2580,7 @@
     try {
       phBuild();
     } catch (e) {}
+    if (!wasVis) phGrow();
     try {
       o.focus({ preventScroll: true });
     } catch (e) {}
@@ -2567,6 +2620,17 @@
     return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : '';
   }
   try { pvLoad(); } catch (x) {}
+  /* where the last tap landed, for the player's grow-in on phones */
+  if (!window.__pkTapRec) {
+    window.__pkTapRec = 1;
+    document.addEventListener('pointerdown', function (e) {
+      try {
+        var el = e.target && e.target.closest ? e.target.closest('button,a,[role=button],[data-pv],li,article,figure') || e.target : e.target;
+        var r = el.getBoundingClientRect();
+        if (r.width > 40 && r.height > 30 && r.width * r.height < innerWidth * innerHeight * 0.6) window.__pkLastTap = { t: Date.now(), r: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } };
+      } catch (x) {}
+    }, true);
+  }
   /* loops the clip on the cued opening: muted, no controls, over the episode's own picture (same song, Zale Dec 7 17:30) */
   function phCueClip(cv, nm) {
     if (!nm || !cv.isConnected) return;
@@ -3136,7 +3200,7 @@
          cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
       '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.30);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
       '.pk-vo-shf:not(#pkz):before{top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.55)}',
-      '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
+      '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0}',
       '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
       '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
       '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
@@ -3408,7 +3472,7 @@
       R + '::-webkit-scrollbar{display:none}',
       R + ' .pk-vo-col{position:relative!important;display:block!important;box-sizing:border-box!important;width:min(1120px,calc(100vw - 96px))!important;max-width:none!important;height:auto!important;min-height:0!important;margin:32px auto 64px!important;padding:0!important;background:var(--dcCard)!important;border-radius:16px!important;overflow:clip!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important;transform:none!important;top:auto!important;left:auto!important}',
       R + ' .pk-vo-col::after,' + R + ' .pk-vo-col::before{display:none!important}',
-      R + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-dc){display:none!important}',
+      R + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-dc):not(.pk-dc-tb){display:none!important}',
       R + ' .pk-vo-fr{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;margin:0!important;border-radius:0!important;transform:none!important;background-color:#000!important}',
       R + ' .pk-vo-fr>.pk-vo-bk,' + R + ' .pk-vo-fr>.pk-vo-dh,' + R + ' .pk-vo-fr>.pk-vo-pc,' + R + ' .pk-vo-fr>.pk-vo-shb,' + R + ' .pk-vo-fr>button:not(.pk-dc-c):not(.pk-dc-x):not(.pk-vo-snd):not([class*="cov"]){display:none!important}',
       R + ' .pk-vo-cov .pk-vo-covn,' + R + ' .pk-dc-eps .pk-vo-lnb,' + R + ' .pk-vo-fr>.pk-vo-snd,' + R + ' .pk-vo-fr>.pk-vo-capov,' + R + ' .pk-vo-fr>.pk-vo-pc{display:none!important}',
@@ -3431,7 +3495,7 @@
       R + ' .pk-dc-pr{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(242,237,227,.18);z-index:21;pointer-events:none}',
       R + ' .pk-dc-pr i{display:block;width:0;height:100%;background:var(--dcGold);transition:width .5s linear}',
       R + ' .pk-dc-x{position:absolute;top:18px;right:18px;z-index:22;width:44px;height:44px;padding:0;border:1.5px solid rgba(242,237,227,.6);box-shadow:0 2px 12px rgba(0,0,0,.5);border-radius:50%;background:rgba(21,17,15,.8);display:grid;place-items:center;color:var(--dcCr);cursor:pointer}',
-      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
+      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + '.pk-vo.pk-vo-dc .pk-dc-tb{position:sticky;top:0;height:0;z-index:30}' + '.pk-vo.pk-vo-dc .pk-dc-tb:before{content:"";position:absolute;left:0;right:0;top:0;height:80px;background:linear-gradient(#1C191A 55%,rgba(28,25,26,0));opacity:0;transition:opacity .2s;pointer-events:none}.pk-vo.pk-vo-dc.pk-dc-pin .pk-dc-tb:before{opacity:1}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
       /* the middle */
       R + ' .pk-dc{display:block;color:var(--dcCr);font:400 16px/1.45 ' + B + '}',
       R + ' .pk-dc-mid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding:40px 48px 34px}',
@@ -3447,6 +3511,9 @@
       R + ' .pk-dc-facts .fol a:hover{border-color:var(--dcGt);color:var(--dcGt)}',
       R + ' .pk-dc-facts .fol svg{width:20px;height:20px}',
       R + ' .pk-dc-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--dcGold);background:rgba(214,181,74,.14);color:var(--dcGt);font:700 14px/1 ' + B + ';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}',
+      /* Dec 18 (Zale Dec 17 21:46: "really terrible buttons"): Build the next one is a quiet outline link, not a gold pill */
+      R + ' .pk-dc-btn.bw{height:40px;padding:0 18px;border-color:rgba(242,237,227,.35);background:transparent;color:#F2EDE3;font-size:13px;margin-top:6px}' + R + ' .pk-dc-btn.bw:hover{border-color:#F2EDE3}',
+      '.pk-vo:not(.pk-vo-dc) .pk-vo-cb .sub .sy{display:none}',
       R + ' .pk-dc-btn:hover{background:rgba(214,181,74,.26)}',
       R + ' .pk-dc-btn svg{width:16px;height:16px}',
       R + ' .pk-dc-tog{display:flex;justify-content:center;padding:0 48px 34px}',
@@ -3489,7 +3556,7 @@
       R + ' .pk-dc-ring::after{content:"";position:absolute;left:24px;top:17px;border-left:24px solid rgba(255,255,255,.95);border-top:14px solid transparent;border-bottom:14px solid transparent}',
       R + ' .pk-dc-ring.sm{width:50px;height:50px;border-width:2.5px}' + R + ' .pk-dc-ring.sm::after{left:18px;top:12.5px;border-left-width:17px;border-top-width:10px;border-bottom-width:10px}',
       R + ' .pk-dc-tl svg.cn{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}',
-      R + ' .pk-dc-tl .end{display:flex;justify-content:center;padding:14px 0 34px}',
+      R + ' .pk-dc-tl .end{display:flex;justify-content:center;margin-top:28px;padding:28px 0 34px;border-top:1px solid rgba(242,237,227,.12)}',
       /* episodes */
       R + ' .pk-dc-eps{border-top:1px solid var(--dcLine);padding:26px 48px 40px}',
       R + ' .pk-dc-eps .ah{display:flex;align-items:center;gap:16px;margin:0 0 16px}',
@@ -3540,7 +3607,7 @@
       R + ' .pk-dc-sea:focus-within b{outline:2px solid var(--dcGt);outline-offset:3px}',
       R + ' .pk-dc-bt{margin:22px 0 6px}',
       R + ' .pk-dc-bt>.k{display:block;margin:0 0 12px;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
-      R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:0 0 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
+      R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:5px 5px 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
 
       R + ' .pk-dc-bt .bd{position:relative;flex:0 0 280px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
       R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:168px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
@@ -3773,6 +3840,18 @@
         if (PH.dcPrev && pb) pb.click(); else phBack();
       };
       box.insertBefore(bk0, x);
+      /* Dec 17 20:25 (Zale, sitewide: back and close always there, not just at the top): they sit in a zero-height strip that sticks
+         to the top of the card, so they ride over the video at the top and stay in the card's top corners when it scrolls */
+      var tb0 = col.querySelector(':scope > .pk-dc-tb') || phEl('div', 'pk-dc-tb');
+      tb0.appendChild(bk0); tb0.appendChild(x);
+      col.insertBefore(tb0, col.firstChild);
+      /* once the video has scrolled away, a soft band of the card's own color sits behind them, so they never sit on top of words */
+      if (!o._dcPin) {
+        o._dcPin = 1;
+        o.addEventListener('scroll', function () {
+          try { var on = box.getBoundingClientRect().bottom < 90; if (o.classList.contains('pk-dc-pin') !== on) o.classList.toggle('pk-dc-pin', on); } catch (x3) {}
+        }, { passive: true });
+      }
     }
     var uw = col.querySelector('.pk-vo-upw'), old = col.querySelector('.pk-dc');
     if (uw) col.appendChild(uw);
@@ -3887,7 +3966,8 @@
     var src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/maxres2.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
     /* Zale Dec 17 13:25: a row of season covers, every season with a strong photo (the build photo, else the season's cover pick, else a
        film still); a season with no picture at all stays out of the row. Milestones live in the description, not on the row. */
-    var cov = function (y) { var s = S.sea[y] || {}, b = s.build || {}; return b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : s.cover ? [src(s.cover[0]), s.cover[1] || '50% 40%'] : TH[y] ? [src(TH[y][0]), TH[y][1]] : null; };
+    /* Dec 18 (Zale Dec 17 22:19-22:21): the Watch page's season photo is the season cover everywhere; build photos stay with the build story */
+    var cov = function (y) { var s = S.sea[y] || {}, b = s.build || {}; return s.p ? [src(s.p[0]), s.p[1] || '50% 40%'] : s.cover ? [src(s.cover[0]), s.cover[1] || '50% 40%'] : b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : TH[y] ? [src(TH[y][0]), TH[y][1]] : null; };
     var items = ys.filter(function (y) { return cov(y); }).map(function (y) { return { y: y, b: S.sea[y].build }; });
     if (!items.some(function (it) { return it.b; }) || items.length < 2) return;
     var h = '<div class="pk-dc-bt"><span class="k">Seasons</span><div class="row">';
@@ -4332,7 +4412,15 @@
           return;
         }
         phDock(true);
-        setTimeout(function () { window.__lu27Pick(pk); }, 280);
+        setTimeout(function () {
+          /* Dec 17 19:34 (Zale: the picker "took me back to the homepage"): the page's lineup bar and its open picker land at the top of
+             the screen, above the docked player, so the choice is in front of you */
+          try {
+            var lh = document.getElementById('lx-host'), rt = lh && (lh.shadowRoot || lh), sb = rt && rt.querySelector('.lub');
+            if (sb) sb.scrollIntoView({ block: 'start' });
+          } catch (x) {}
+          setTimeout(function () { window.__lu27Pick(pk); }, 60);
+        }, 280);
         return;
       }
       if (shm && shm.artist) return;
@@ -4432,6 +4520,9 @@
       };
       h.addEventListener('pointerup', up);
       h.addEventListener('pointercancel', up);
+      /* Dec 17 19:31 (Zale: "all of a sudden the shelf disappeared"): if the phone takes the finger away mid-pull (a scroll, a system
+         gesture), the pull still ends and the bar comes back */
+      h.addEventListener('lostpointercapture', up);
       /* the controls act on pointerup: on phones a second tap on the same button sometimes gets no click at all */
       h.addEventListener('pointerup', function (e) {
         var c = h._ctl;
@@ -4827,7 +4918,11 @@
         nmI.style.setProperty('--nmfs', nmT.length <= 9 ? '30px' : nmT.length <= 13 ? '24px' : '22px');
         p1.appendChild(nmI);
         /* Dec 16 (Zale): "5 episodes" sits under the series name; the year is already the season control on the right, so it is not repeated */
-        p1.appendChild(phEl('span', 'sub', n + (n === 1 ? ' episode' : ' episodes')));
+        var sbE = phEl('span', 'sub');
+        /* Dec 18 (Zale Dec 17 21:46, desktop card: "4 episodes" read as "from this year"): the desktop card names the season it shows */
+        if (y) sbE.appendChild(phEl('span', 'sy', 'Season ' + y + ' \u00b7 '));
+        sbE.appendChild(document.createTextNode(n + (n === 1 ? ' episode' : ' episodes')));
+        p1.appendChild(sbE);
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
            year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
         if (y && (shm.seasons || 0) <= 1) {
@@ -4941,6 +5036,7 @@
         });
         PH.shf.appendChild(ctl);
         PH.paused = !!(o && o.classList.contains('pk-vo-cue'));   /* a cued opening is waiting for Play */
+        if (PH.shf && !(PH.ln && (PH.ln.classList.contains('open') || PH.ln.classList.contains('drag')))) PH.shf.classList.remove('pk-vo-lift');
       } else {
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
@@ -5165,6 +5261,7 @@
         ln.classList.remove('open');
         if (ln.contains(document.activeElement) && PH.shf && !PH.shf.hidden) PH.shf.focus({ preventScroll: true });
       }
+      if (PH.shf) setTimeout(function () { if (!ln.classList.contains('open') && !ln.classList.contains('drag')) PH.shf.classList.remove('pk-vo-lift'); }, 260);
       return;
     }
     if (!PH.k) return;
@@ -5361,6 +5458,31 @@
     tv: '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     pin: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>'
   };
+      /* Dec 17 20:33 (Zale: going from the Farm's Music guide into the full-page player "feels like a jerk"): on a phone the player
+         grows out of the card or tile you tapped (its rectangle opens to the full screen), so the change of view has intention */
+  function phGrow() {
+      try {
+        if (dskMQ() || !o.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var tp = window.__pkLastTap, r0 = tp && Date.now() - tp.t < 1500 ? tp.r : null;
+        /* first open: the player code loads after the tap, so fall back to the focused card, then to a soft rise */
+        if (!r0) r0 = window.__pkFocusR || null;
+        if (!r0) {
+          o.animate([{ transform: 'translateY(24px) scale(.97)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          return;
+        }
+        {
+          var W0 = innerWidth, H0 = innerHeight;
+          var ins = function (t, r, b, l, rad) { return 'inset(' + t + 'px ' + r + 'px ' + b + 'px ' + l + 'px round ' + rad + 'px)'; };
+          o.animate(
+            [
+              { clipPath: ins(Math.max(0, r0.top), Math.max(0, W0 - r0.right), Math.max(0, H0 - r0.bottom), Math.max(0, r0.left), 14), opacity: 0.85 },
+              { clipPath: ins(0, 0, 0, 0, 0), opacity: 1 }
+            ],
+            { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }
+          );
+        }
+      } catch (x) {}
+  }
   /* one line for the act's name in the bar and the open header: shrink from 19px to 14px before it would cut off (Dec 17 16:20) */
   function phFit(b) {
     if (!b || !b.isConnected) return;
@@ -5735,11 +5857,12 @@
     if (!ctx || ctx.key !== 'lu27') PH.v = '';   /* the lineup player's Lineup / Schedule page choice lasts while that player plays */
     show(list, label || '', nm, yr, ctx, i0);
     /* Dec 13 (Zale, lineup player): tapping an act brings its liner notes straight up; auto-advance never does */
+    /* Dec 18 (Zale Dec 17 21:42, replaces the Dec 13 phone half): on phone the shelf stays low when a video starts; people open it when
+       they want it. Desktop keeps its notes panel. */
     if (ctx && ctx.openLiner)
       setTimeout(function () {
         try {
           if (dkOn()) dkOpen(true);
-          else if (phOn()) phLiner(true);
         } catch (x) {}
       }, 900);
   };
@@ -5764,8 +5887,7 @@
      whatever plays keeps playing in the dock */
   window.__pkLinerOpen = function () {
     try {
-      if (dkOn()) dkOpen(true);
-      else if (phOn()) phLiner(true);
+      if (dkOn()) dkOpen(true);   /* phone: stays low (Zale Dec 17 21:42) */
     } catch (x) {}
   };
   /* Dec 15 21:22 (Zale: "Liner-notes pop-up: design_lineup_watch's version for the Farm and desktop"): one liner-notes pop-up for the whole
