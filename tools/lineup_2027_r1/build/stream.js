@@ -321,7 +321,7 @@ function hHome() {
     + chanRow('leg')
     + curation()
     + chanRow('deep')
-    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span>' + RING + '</span>'); })
+    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-mini-t">' + serIcon(s.t) + '<span class="sx-mini-w"><span class="sx-d sx-mini-n">' + esc(s.t) + '</span><span class="sx-mini-s">' + esc(seasonsTxt(s)) + '</span></span></span>' + RING + '</span>'); })   /* Dec 18: the same mark, name and season count as Sessions and Stages */
     + '<div class="sx-styrow"></div><div class="sx-end"></div>';
 }
 function channelList(id) {

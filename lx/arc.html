@@ -443,6 +443,19 @@
 #arc .sx .sx-hero .sx-hk>span{font:400 22px/1 var(--display,'Pickathon 2014',sans-serif)!important;letter-spacing:.03em;color:#F3EEE3}
 #arc .sx .sx-hero .sx-hk>i{font:800 13px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.14em;color:#E9C75A}
 @media (min-width:1024px){#arc .sx .sx-hero .sx-hk>span{font-size:28px!important}#arc .sx .sx-hero .sx-hk>i{font-size:14px}}
+/* comedy, readings and people tiles carry the same mark + name + seasons as Sessions and Stages */
+#arc .sx .sx-mini-t{position:absolute;left:12px;right:10px;bottom:10px;z-index:2;display:block;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#arc .sx .sx-mini-t .sx-mini-n{position:static;display:block;font-size:18px;line-height:1}
+#arc .sx .sx-mini-t .sx-mini-s{display:block;margin-top:4px;font:600 13px/1.2 var(--text,'Bricolage Grotesque',system-ui,sans-serif);color:#E8E2D6}
+#arc .sx .sx-mini-t .sx-hi{display:block;width:34px!important;height:34px!important;padding:5px;box-sizing:border-box;border-radius:8px;background:#15110F;margin-bottom:6px;object-fit:contain}
+#arc .sx-mini .sx-ring{top:36%}
+#arc .sx .sx-mini-t{display:flex;align-items:center;gap:9px}
+#arc .sx .sx-mini-t .sx-hi{margin:0;flex:none}
+#arc .sx .sx-mini-w{display:block;min-width:0}
+#arc .sx-mini .sx-ring{top:40%}
+#arc .sx-mini .sx-ring{top:34%;width:38px;height:38px;margin:-19px 0 0 -19px}
+#arc .sx-mini .sx-ring svg{width:18px;height:18px}
+#arc .sx .sx-mini-t .sx-mini-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
 
 /* the act timeline, from arc.css (round 11) */
 #arc .sx-tlv .ov{position:relative;display:block;width:min(70vw,280px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;color:var(--cream);background:#3b3335;container-type:inline-size}
@@ -869,7 +882,7 @@ function hHome() {
     + chanRow('leg')
     + curation()
     + chanRow('deep')
-    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-d sx-mini-n">' + esc(s.t) + '</span>' + RING + '</span>'); })
+    + catRows(function (i) { var s = SH[i]; return tileWrap('sx-mini', i, '<span class="sx-ph sx-media">' + pic(s.im, s.po) + '<span class="sx-shade"></span><span class="sx-mini-t">' + serIcon(s.t) + '<span class="sx-mini-w"><span class="sx-d sx-mini-n">' + esc(s.t) + '</span><span class="sx-mini-s">' + esc(seasonsTxt(s)) + '</span></span></span>' + RING + '</span>'); })   /* Dec 18: the same mark, name and season count as Sessions and Stages */
     + '<div class="sx-styrow"></div><div class="sx-end"></div>';
 }
 function channelList(id) {
