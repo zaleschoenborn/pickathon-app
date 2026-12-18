@@ -1315,7 +1315,7 @@
     var L = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft', drinks: 'Drinks' };
     var k = S.tab === 'art' ? 'art' : S.tab === 'mission' ? 'mission' : (S.chip && S.chip !== 'all' ? S.chip : ''), w = L[k] || '';
     n = n || (hood() || {}).n || '';
-    return n + ' \u00b7 ' + (w || 'Neighborhood');   /* Dec 18 14:06 (Zale): 'Paddock · Music', 'Paddock · Art', or 'Paddock · Neighborhood' with nothing picked */
+    return w ? n + ' \u00b7 ' + w : n;   /* Zale 14:24: nothing picked reads just 'Paddock' */   /* Dec 18 14:06 (Zale): 'Paddock · Music', 'Paddock · Art', or 'Paddock · Neighborhood' with nothing picked */
   }
   function pvHandle() {   /* Dec 18 (Zale 11:58, Studio -547 note 3): the half card shows the same pull handle as the guide, with its word */
     if (!el) return; if (!el.querySelector('.pkpv-hdl')) { var d = E('div', 'pkpv-hdl'); d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><span class="pkpv-hn"></span>'; el.appendChild(d); }
