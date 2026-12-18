@@ -57,6 +57,7 @@
     go: 'farmmap/h/farmhouse0.webp',
     extras: 'i/xc/kidsmusic.webp',
     plan: 'farmmap/h/willowcamp0.webp',
+    ckout: 'farmmap/h/market1.webp' /* Dec 17 (design_studio-497 e): Checkout's photo, the Market at golden hour */,
     tent: 'farmmap/h/lushcamp0.webp',
     willow: 'farmmap/h/willowcamp1.webp',
     south: 'farmmap/h/southcamp1.webp',
@@ -432,6 +433,23 @@
     'farmmap/h/curation3.webp': '50% 45%',
     'i/xc/comedycrowd.webp': '50% 25%',
   };
+  /* Dec 15: one short line per tile for the photo (copy_review-205, work/copy_review/tickets/ticket_step_lines_dec15_draft1.csv) */
+  var STORY = {
+    adult: 'Four days of music, woods and long summer nights.',
+    teen: 'Room to roam, new bands to find, and friends to find them with.',
+    kid: 'The Coyote is theirs: kids camp, games and their own stage.',
+    tent: 'Pitch your tent on the farm and wake up near the music.',
+    veh: 'Your van is your camp; the music is a short walk away.',
+    none: 'A real bed at night, back on the farm by the first set.',
+    drive: 'Park at the Welcome Lot, then walk or ride the shuttle in.',
+    shuttle: 'Ride MAX to Lents Town Center; the shuttle does the rest.',
+    bike: 'Ride in with the group; your gear rides along for you.',
+    drop: 'Get dropped at the Farmhouse entrance and walk right in.',
+    cur: 'A chef and an artist, one night, long tables hidden on the farm.',
+    dish: 'Your own steel cup and plate, washed and reused all weekend.',
+    give: 'Help fund builds that go on to serve neighbors after August.',
+  };
+  var DAYSTORY = 'Four days on a farm in the hills, every stage within a walk.';
   function hero(big, img, eb, h, lead, link) {
     if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>';
     return (
@@ -678,7 +696,34 @@
   }
   var BARX = null,
     VCHIPS = '';
+  /* Dec 17 (design_studio-497 a, Zale go 20:19): a waiting Continue is an outline, still tappable; a tap says what's missing */
+  function waitWhy(nod) {
+    return nod || U.step === 'days'
+      ? 'Pick your days first'
+      : U.step === 'stay' && U.lk && U.lk.stay === 'veh'
+        ? 'Pick a camp for your vehicle'
+        : { who: 'Add at least one adult', stay: 'Pick where you’ll sleep', go: 'Pick how you’ll get there' }[U.step] ||
+          'Pick one to continue';
+  }
+  function waitAttr(ok, nod) {
+    return ok ? '' : ' aria-disabled="true" data-why="' + esc(waitWhy(nod)) + '"';
+  }
+  function sayWhy(b) {
+    var box = b.closest('.t8-bar, .t8-oc, .t7-bar, .t7-hbar, .t7-snav, .t7h-r, .t7-side') || b.parentNode,
+      old = box.querySelector('.t7-wwhy, .t8-why');
+    if (old) old.remove();
+    var d = document.createElement('div');
+    d.className = box.closest('.t8-page') ? 't8-why' : 't7-wwhy';
+    d.setAttribute('role', 'status');
+    d.textContent = b.getAttribute('data-why') || 'Pick one to continue';
+    box.appendChild(d);
+    clearTimeout(sayWhy.t);
+    sayWhy.t = setTimeout(function () {
+      if (d.parentNode) d.remove();
+    }, 2600);
+  }
   function bar(nextLabel, ok, nextTo) {
+    if (t8on()) return bar8(nextLabel, ok, nextTo);
     BARX = { label: nextLabel, ok: ok, to: nextTo };
     var n = count(),
       o = ord(),
@@ -701,17 +746,18 @@
       '<button type="button" class="t7-ord" data-a="cart"><span><small>' +
       (U.door === 'trip' ? 'Trip estimate' : 'Your order' + (n ? ' · ' + n + (n === 1 ? ' item' : ' items') : '')) +
       '</small><b>' +
-      (n ? o.totalS : '—') + /* Dec 17 (User Testing): "$0" before any pick read as a price */
+      (n ? o.totalS : U.step === 'days' ? 'Tap your days' : '—') + /* Dec 17 (User Testing): "$0" before any pick read as a price; on Days the bar says what to do, like Home's */
       '</b></span><i aria-hidden="true">⌃</i></button>' +
       (nextTo === 'none'
         ? ''
         : '<button type="button" class="t7-btn t7-pri" data-a="' +
           (nextTo === 'checkout' ? 'checkout' : 'next') +
           '"' +
-          (ok ? '' : ' disabled') +
+          waitAttr(ok, nod) +
           '>' +
           nextLabel +
-          ' →</button>') +
+          (ok ? ' →' : '') +
+          '</button>') +
       '</div>' +
       (U.undo
         ? '<div class="t7-hint">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></div>'
@@ -987,11 +1033,112 @@
         ' · ' +
         (sold('p4') ? '4-Day sold out' : '4-Day ' + money(unit('p4'))),
     };
+    if (t8on()) {
+      /* Dec 18 rebuild: Thu to Sun as four day tiles (a cream ring when picked, never gold), the pass as a quiet block,
+         then Wednesday and the Patron Pass as check rows (design_studio-507: Patron's price in its line) */
+      var d4 = ['dthu', 'dfri', 'dsat', 'dsun']
+        .map(function (d) {
+          var pon = on[d] || U.pat;
+          return (
+            '<button type="button" class="t8-day' +
+            (pon ? ' on' : '') +
+            (gone[d] ? ' sold' : '') +
+            '" data-a="day" data-id="' +
+            d +
+            '" role="checkbox" aria-checked="' +
+            (pon ? 'true' : 'false') +
+            '"' +
+            (U.pat || gone[d] ? ' disabled' : '') +
+            '><span>' +
+            DL[d][0] +
+            '</span><b class="num">' +
+            DL[d][1] +
+            '</b>' +
+            (gone[d] ? '<small>Sold out</small>' : '') +
+            '</button>'
+          );
+        })
+        .join('');
+      var pw8 = U.pat || (p && p.k === 'pat'),
+        wk8 = p && (p.k === 'p3' || p.k === 'p4');
+      var pass8 =
+        p && p.k
+          ? '<div class="t8-pass"><div><p class="t8-k">Your pass</p><p class="t8-pn">' +
+            esc(p.name) +
+            '</p><p class="t8-pm">' +
+            esc(p.meta) +
+            '</p><p class="t8-pm">' +
+            (pw8 ? 'Any age, one per person.' : wk8 ? 'Teens ' + money(unit('teen')) + '. Kids 12 and under free.' : 'Kids 12 and under free.') +
+            '</p></div><div class="v"><b class="num">' +
+            money(p.each) +
+            '</b><small>' +
+            (pw8 ? 'per person' : wk8 ? 'per adult' : 'adults and teens') +
+            ', fee included</small></div></div>'
+          : '<div class="t8-pass none"><p class="t8-pm">' +
+            (o.roundName ? esc(o.roundName) + ': ' : '') +
+            (sold('p3') ? '3-Day sold out' : '3-Day ' + money(unit('p3'))) +
+            ' · ' +
+            (sold('p4') ? '4-Day sold out' : '4-Day ' + money(unit('p4'))) +
+            '. Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
+      var wed8 = gone.w
+        ? t8row({ id: 'w', ic: 'sun', k: 'so', t: 'Arrive Wednesday', l: 'Aug 4' })
+        : t8row({
+            id: 'w',
+            ic: 'sun',
+            k: 'chk',
+            a: 'day',
+            did: 'w',
+            on: !!(on.w || U.pat),
+            dis: U.pat,
+            t: 'Arrive Wednesday',
+            l: 'Aug 4 · +' + money(unit('early')) + ' a person',
+          });
+      var pat8 = sold('patron')
+        ? t8row({ id: 'pat', ic: 'star', k: 'so', t: 'Patron Pass', l: 'Backstage all weekend · any age' })
+        : t8row({
+            id: 'pat',
+            ic: 'star',
+            k: 'chk',
+            a: 'pat',
+            on: !!U.pat,
+            t: 'Patron Pass',
+            l: 'Backstage all weekend · any age · ' + money(unit('patron')),
+          });
+      return (
+        t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '') +
+        '<div class="t8-body t8-dq">' +
+        (back
+          ? '<div class="t7-wb"><b>' +
+            (U.door === 'trip' ? 'Pick up your plan.' : 'Pick up where you left off.') +
+            '</b><p>' +
+            esc(o.summary || '') +
+            ' · ' +
+            o.totalS +
+            '</p><div class="t7-two"><button type="button" class="t7-btn t7-pri" data-a="resume">' +
+            (U.door === 'trip' ? 'See your plan' : 'Finish your order') +
+            '</button><button type="button" class="t7-btn t7-sec" data-a="restart">Start over</button></div></div>'
+          : '') +
+        '<div class="t8-days" role="group" aria-label="Your days">' +
+        d4 +
+        '</div>' +
+        soldA +
+        pass8 +
+        (up && !(p && p.k === 'p4') ? up : '') +
+        '<div class="t8-rows t8-two">' +
+        wed8 +
+        pat8 +
+        '</div>' +
+        soldNote(on, gone) +
+        '<button type="button" class="t8-link" data-a="haspass">Already have a pass? Add camping, parking or meals</button>' +
+        '</div>' +
+        bar('Continue', !!(p && p.k))
+      );
+    }
     return (
       hero(
         true,
         DAYIMG[look] || IMG.hero,
-        U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'Aug 5–8 · Happy Valley, Oregon',
+        U.door === 'trip' ? 'Plan your trip · nothing is bought' : DAYSTORY,
         'When are you coming?',
         '',
         '' /* Dec 10 (Zale): day pop-ups off for now */
@@ -1053,12 +1200,14 @@
       '</div>' +
       '</div>' +
       '<div class="t7h-r">' +
+      /* Dec 15 (Zale OK 19:57, design_studio-315 #3): on the laptop the column opens by asking for the days until one is picked */
+      (DB.ok ? '' : '<p class="t7h-ask">Tap the days you’re coming</p>') +
       right +
       /* Dec 12 (Zale's laptop): Next uses the site's primary button, like the bar's; "Kids free" only when no Kids card says it */
       '<button type="button" class="t7-btn t7-pri t7h-next" data-a="next"' +
-      (DB.ok ? '' : ' disabled') +
+      waitAttr(DB.ok, 1) +
       '>Continue</button><p class="t7h-fine">' /* Dec 15 (Zale "Do it", Design Studio -246 fix 5): Continue */ +
-      'Fee included' /* Dec 14: "Kids free" is already said once above (the price line before a pick, the Kids card after) */ +
+      (DB.ok ? 'Fee included' : 'Pick your days first. Fee included.') /* Dec 14: "Kids free" is already said once above; Dec 15 (-315 #3): the waiting line says why */ +
       '</p></div></div>' +
       homeBar()
     );
@@ -1270,7 +1419,7 @@
           (sold('p4') || !p4 ? '—' : money(p4)) +
           '</b></span></div>'
         : '<div class="t7-ord t7-ord0 t7-ask"><span><small>Tickets</small><b>Tap the days you’re coming</b></span></div>';
-      act = ok ? 'data-a="next"' : 'disabled aria-disabled="true"';
+      act = ok ? 'data-a="next"' : 'data-a="next"' + waitAttr(false, 1);
     }
     return (
       '<div class="t7-bar t7-hbar"><div class="r">' +
@@ -1350,18 +1499,19 @@
       rows +
       '<!--gold-->' +
       nudge +
-      '<p class="t7-sum">Your group: <span>' +
-      people +
-      ((U.g || []).length
+      /* Dec 17 21:00 (Zale): one line under the People tiles; the group total lives in the bar */
+      ('' && people) +
+      ('' && (U.g || []).length
         ? ', plus ' +
           (U.g || []).reduce(function (a, g) {
             return a + (g.adult || 1) + (g.teen || 0) + (g.kid || 0);
           }, 0) +
           ' on other days'
         : '') +
-      ' · ' +
-      ord().totalS +
-      '</span></p><p class="t7-pass">' +
+      '' +
+      (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass)
+        ? '<p class="t7-pass">'
+        : '<p class="t7-pass" hidden>') +
       (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass)
         ? 'You picked <b>' +
           esc(labOn(U.on)) +
@@ -1390,12 +1540,27 @@
       r0 = rec(),
       day = kindOf(r0) === 'day',
       who0 = day ? 'Everyone 13 and up' : r0.adult === 2 ? 'Both adults' : 'All ' + r0.adult + ' adults',
+      /* Dec 17 (design_studio-497 c): two choice chips in the tile style replace the switch; the chosen one does nothing on tap */
+      chip = function (on, t) {
+        return (
+          '<button type="button" class="t7-gch' +
+          (on ? ' on' : '') +
+          '" role="radio" aria-checked="' +
+          on +
+          '"' +
+          (on ? '' : ' data-a="split"') +
+          '>' +
+          t +
+          '</button>'
+        );
+      },
       sw =
-        '<button type="button" class="t7-sw t7-sw-q" role="switch" aria-checked="' +
-        (G.length ? 'false' : 'true') +
-        '" data-a="split"><span class="k" aria-hidden="true"></span><span>' +
-        (G.length ? 'Some adults come on other days' : who0 + ' come ' + esc(dl || 'the same days')) +
-        '</span></button>';
+        '<div class="t7-gchs" role="radiogroup" aria-label="' +
+        esc(who0) +
+        '">' +
+        chip(!G.length, 'Everyone, ' + esc(dl || 'same days')) +
+        chip(!!G.length, 'Mixed days') /* Dec 18 (design_studio-507 #5): Copy to word it */ +
+        '</div>';
     if (!G.length) return sw;
     return (
       sw +
@@ -1713,6 +1878,57 @@
                 : 'Staying nearby';
     if (N === 1) SLINE = tn ? 'in a tent' : isV ? 'in the ' + vl : 'staying nearby';
     SLINE = '<p class="t7-sleepline"><b>' + (N === 1 ? 'You:' : 'Your group of ' + N + ':') + '</b> ' + SLINE + '</p>';
+    /* Dec 18 rebuild: Vehicle opens Car/Van/RV, then South and Willow as rows with their own steppers, indented under it */
+    var campRow = function (c, nm, where) {
+      var vid = VEH[c][vt],
+        so = sold(vid),
+        on = isV && cur === c,
+        ctl = on
+          ? r.sites > 1
+            ? st('n:sites', r.sites, 1, 6, nm + ' sites')
+            : st('n:sites', 1, 0, 6, nm + ' sites').replace('data-a="n:sites" data-d="-1"', 'data-a="pk:camp' + c.charAt(0) + '" data-d="-1"')
+          : st('pk:camp' + c.charAt(0), 0, 0, 1, nm + ' sites');
+      var pw =
+        vt && c === 'south'
+          ? ' · power included'
+          : '';
+      var row8 = so
+        ? t8row({ id: 'camp' + c, k: 'so', t: nm, l: where, ic: 'none' })
+        : t8row({
+            id: 'camp' + c,
+            k: 'cnt',
+            n: on ? r.sites : 0,
+            t: nm,
+            l: where + ' · ' + money(unit(vid)) + ' a ' + VN[vt].toLowerCase() + ' site' + pw,
+            ctl: ctl,
+          });
+      if (vt && c === 'willow' && !so)
+        row8 +=
+          '<button type="button" class="t8-chip t8-pw' +
+          (on && r.pwr ? ' on' : '') +
+          '" data-a="' +
+          (on ? 'pwr' : 'pwrw') +
+          '" aria-pressed="' +
+          (on && r.pwr ? 'true' : 'false') +
+          '">' +
+          (on && r.pwr ? 'Power added at Willow ✓' : 'Add power at Willow · +' + money(unit(vid + 'p'))) +
+          '</button>';
+      return row8;
+    };
+    var tentRow = function (lab) {
+      return N > 1 ? t8row({ id: 'tn', k: 'cnt', ic: 'tent', n: tn, t: lab, l: 'Out of your group of ' + N, ctl: st('tn', tn, 0, N, lab) }) : '';
+    };
+    NEST.veh =
+      '<div class="t8-seg" role="group" aria-label="Your vehicle">' +
+      VN.map(function (n, i) {
+        return '<button type="button" class="' + (i === vt ? 'on' : '') + '" data-a="vt" data-id="' + i + '" aria-pressed="' + (i === vt ? 'true' : 'false') + '">' + n + '</button>';
+      }).join('') +
+      '</div>' +
+      campRow('south', 'South Camp', 'By the main gate') +
+      campRow('willow', 'Willow Camp', 'Quieter, half a mile out') +
+      (isV ? tentRow('Also in tents') : '') +
+      '<p class="t8-note">Camping is first come, first served. Your spot is held when you check out.</p>';
+    NEST.tent = tentRow('People in tents');
     return (
       hero(false, '', 'Camping comes with your ' + (kd === 'pat' ? 'Patron Pass' : 'pass'), 'Where will you sleep?') +
       '<div class="t7-q">' +
@@ -1728,8 +1944,8 @@
         'veh',
         isV,
         'Vehicle camping',
-        soldAll ? 'Sold out. Tent camping is still included.' : 'Car, van or RV · Willow or South Camp',
-        'from ' +
+        soldAll ? 'Sold out. Tent camping is still included.' : t8on() ? 'Car, van or RV' : 'Car, van or RV · Willow or South Camp',
+        (t8on() ? 'From ' : 'from ') +
           money(
             Math.min.apply(
               null,
@@ -1740,13 +1956,14 @@
                 })
                 .map(unit)
             )
-          ),
+          ) +
+          (t8on() ? ' a site' : ''),
         vbody,
         soldAll
       ) +
       acc('none', r.sleep === 'none', 'Stay nearby', 'Sleep in a bed and come in each day', '', '') +
       '<button type="button" class="t7-quiet" data-a="panel" data-id="ada"><u>ADA camping and parking</u> <span aria-hidden="true">→</span></button></div>' +
-      bar('Continue', !!r.sleep)
+      bar('Continue', !!r.sleep && !(t8on() && U.lk && U.lk.stay === 'veh' && !isV))
     );
   }
   function gearNote(r, g) {
@@ -1804,6 +2021,25 @@
         'Your camp gear rides on the bus with you',
         'Driving too? Some of you can drive and some can ride',
       ]);
+    /* Dec 18 rebuild: with Drive picked, the car size opens under the row as the two-option chips */
+    if (!veh)
+      NEST.drive = day
+        ? '<p class="t8-note">Car or motorcycle up to 16′. Oversized parking (16′ to 24′) is sold for the weekend only.</p>'
+        : '<div class="t8-seg" role="group" aria-label="Your vehicle"><button type="button" class="' +
+          (r.big ? '' : 'on') +
+          '" data-a="big" data-id="0" aria-pressed="' +
+          (r.big ? 'false' : 'true') +
+          '">Up to 16′ · ' +
+          money(unit('wpark')) +
+          '</button><button type="button" class="' +
+          (r.big ? 'on' : '') +
+          '" data-a="big" data-id="1" aria-pressed="' +
+          (r.big ? 'true' : 'false') +
+          '"' +
+          (sold('opark') ? ' disabled' : '') +
+          '>16′ to 24′ · ' +
+          (sold('opark') ? 'sold out' : money(unit('opark'))) +
+          '</button></div>';
     var g = r.go,
       M = r.modes || [],
       hm = function (m) {
@@ -1843,10 +2079,12 @@
         : acc(
             'shuttle',
             hm('shuttle'),
-            'MAX + Pickathon Shuttle',
+            t8on() ? 'MAX and shuttle' : 'MAX + Pickathon Shuttle',
             sold('shuttle')
               ? 'Shuttle passes are sold out. Drive, bike or get dropped off.'
-              : 'From the airport, a train or a hotel. No car needed' + (r.kid ? '. Kids 12 and under ride free' : ''),
+              : t8on()
+                ? 'MAX to Lents, then our shuttle'
+                : 'From the airport, a train or a hotel. No car needed' + (r.kid ? '. Kids 12 and under ride free' : ''),
             money(unit('shuttle')) + ' a rider',
             shBody,
             sold('shuttle')
@@ -1855,15 +2093,15 @@
             'bike',
             hm('bike'),
             'Bike',
-            'About 11 miles on the Springwater Corridor',
+            t8on() ? 'Bicycle Pass and a corral' : 'About 11 miles on the Springwater Corridor',
             'Free',
             '<p class="t7-why">A free Bicycle Pass holds your spot in a secure, monitored corral at the front.</p>'
           ) +
           acc(
             'drop',
             hm('drop'),
-            'Drop-off or rideshare',
-            'At the Farmhouse entrance',
+            t8on() ? 'Drop-off' : 'Drop-off or rideshare',
+            t8on() ? 'In and out at the Farmhouse' : 'At the Farmhouse entrance',
             'Free',
             '<p class="t7-why">In and out only: your driver can’t park or wait on site. Follow the “Pickathon Drop-Off” signs to the Farmhouse.</p>'
           ) +
@@ -1951,6 +2189,31 @@
       xrow('tools', 'Fund the Tools', money(unit('tools'))) +
       xrow('student', 'Sponsor a Student', money(unit('student'))) +
       '</div>';
+    /* Dec 18 rebuild (Zale 23:30): each extra opens in place: one line on what it is, then its rows with + and − */
+    var x8 = function (id, t, sub) {
+      var q = (r.x || {})[id] || 0;
+      return sold(id)
+        ? t8row({ id: 'x' + id, k: 'so', t: t, l: sub })
+        : t8row({ id: 'x' + id, k: 'cnt', n: q, t: t, l: sub, ctl: st('x:' + id, q, 0, 12, t) });
+    };
+    NEST.cur =
+      '<p class="t8-note">Long tables hidden on the farm: a chef’s meal, course after course, then an artist plays for the room. One ticket per seat.</p>' +
+      (meals.length
+        ? meals
+            .map(function (m) {
+              return x8(m[0], m[1], m[2] + ' · ' + money(unit(m[0])) + ' a seat');
+            })
+            .join('')
+        : '<p class="t8-note">No seatings on your days.</p>');
+    NEST.dish =
+      '<p class="t8-note">The farm runs on reusable dishes. Pre-order yours and it’s waiting when you arrive.</p>' +
+      x8('cup', 'Souvenir cup', money(unit('cup'))) +
+      x8('plate', 'Souvenir plate', money(unit('plate'))) +
+      x8('coozie', 'Cup coozie', money(unit('coozie')));
+    NEST.give =
+      '<p class="t8-note">Chip in for the tools, and for the students who help build the neighborhoods each summer.</p>' +
+      x8('tools', 'Fund the Tools', money(unit('tools'))) +
+      x8('student', 'Sponsor a Student', money(unit('student')));
     return (
       hero(false, IMG.extras, 'All optional', 'Add to your weekend') +
       '<div class="t7-q t7-multi">' +
@@ -2146,8 +2409,97 @@
         ? '<div class="t7-open"><span><b>Getting there isn’t picked.</b> Parking and shuttle passes can sell out.</span>' +
           '<button type="button" class="t7-link" data-a="goto" data-id="go">Pick now</button></div>'
         : '';
+    if (t8on()) {
+      /* Dec 18 rebuild: the order card (total 28px, one full-width gold Pay, the small print in full); laptops move the order
+         and Pay into the right column and show the trip as four boxes, each with Edit */
+      var sum8 = [
+        ['who', 'Who', ans('who', r)],
+        camps(r) ? ['stay', 'Sleep', ans('stay', r)] : null,
+        ['go', 'Travel', ans('go', r).split(' · ')[0]],
+        ['extras', 'Extras', ans('extras', r)],
+      ]
+        .filter(Boolean)
+        .map(function (b) {
+          return (
+            '<div class="t8-box"><p class="t8-k">' +
+            b[1] +
+            '</p><p class="t8-bv">' +
+            esc(b[2]) +
+            '</p><button type="button" class="t8-link" data-a="goto" data-id="' +
+            b[0] +
+            '" aria-label="Edit ' +
+            b[1] +
+            '">Edit</button></div>'
+          );
+        })
+        .join('');
+      return (
+        t8hero(
+          buy ? IMG.ckout : IMG.plan,
+          buy ? 'Checkout' : 'Your plan',
+          esc(
+            buy
+              ? [ans('who', r), VEHID.test(r.sleep || '') && camps(r) ? (/^s/.test(r.sleep) ? 'South Camp' : 'Willow Camp') : r.sleep === 'tent' && camps(r) ? 'Tent camping' : r.sleep === 'none' ? 'Staying nearby' : '']
+                  .filter(Boolean)
+                  .join(' · ')
+              : U.door === 'trip'
+                ? 'An estimate. Nothing is bought until you tap Buy these tickets.'
+                : 'Saved. It’s in Plan your trip whenever you need it.'
+          ),
+          ''
+        ) +
+        '<div class="t8-body t8-cq">' +
+        open +
+        '<div class="t8-sum">' +
+        sum8 +
+        '</div>' +
+        '<div class="t8-ord"><div class="t8-hd2"><p class="t8-k">' +
+        (buy ? 'Your order' : 'Your estimate') +
+        '</p><button type="button" class="t8-link" data-a="cart">Edit</button></div><div class="t8-obox">' +
+        t8lines() +
+        '<div class="t8-tt"><span>Total, fee included</span><b class="num">' +
+        o.totalS +
+        '</b></div><button type="button" class="t8-go full" data-a="checkout"' +
+        (o.ready ? '' : ' disabled') +
+        '>' +
+        cta +
+        '</button>' +
+        payNote() +
+        t8fine(o, w) +
+        '</div></div>' +
+        (U.door === 'trip'
+          ? '<button type="button" class="t7-btn t7-sec" data-a="share">Send this plan to your group</button><p class="t7-fine" id="t7-shared" hidden></p>'
+          : '') +
+        (buy
+          ? '<button type="button" class="t8-link t8-wk" data-a="wknd">Your weekend: what to pack, getting there and home</button>'
+          : '<p class="t8-h">Your weekend</p>' + planSecs(r)) +
+        '</div>'
+      );
+    }
     return (
-      hero(false, IMG.plan, buy ? 'Your order, ready to pay' : 'Your trip, priced out', buy ? 'Checkout' : 'Your plan') +
+      /* Dec 17 (design_studio-497 e): Checkout gets the same photo frame as the steps, with the group on it; the order sits right under */
+      (buy
+        ? hero(
+            true,
+            IMG.ckout,
+            esc(
+              [
+                ans('who', r),
+                VEHID.test(r.sleep || '') && camps(r)
+                  ? /^s/.test(r.sleep) ? 'South Camp' : 'Willow Camp'
+                  : r.sleep === 'tent' && camps(r)
+                    ? 'Tent camping'
+                    : r.sleep === 'none'
+                      ? 'Staying nearby'
+                      : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')
+            ),
+            'Checkout',
+            ''
+          )
+        : hero(false, IMG.plan, 'Your trip, priced out', 'Your plan')) +
       '<div class="t7-q' +
       (buy ? ' t7-cq' : '') +
       '">' +
@@ -2248,7 +2600,9 @@
   function pills() {
     /* Dec 9 (prototype): every step named across the top, current outlined in gold, done plain, later dimmer; any done step is a button */
     var r = rec(),
-      i = STEPS.indexOf(U.step);
+      i = STEPS.indexOf(U.step),
+      /* Dec 17 (design_studio-497 b): when six names don't fit beside the arrow, the phone shows previous, current and next as whole words */
+      w0 = Math.max(0, Math.min(STEPS.length - 3, i - 1));
     return (
       '<ol class="t7-pls">' +
       STEPS.map(function (s, k) {
@@ -2257,7 +2611,7 @@
           c = k < i ? 'dn' : k === i ? 'now' : k <= far ? 'dn rc' : '';
         if (s === 'stay' && !camps(r))
           return (
-            '<li class="t7-sp off" title="Day tickets don’t include camping" aria-label="' +
+            '<li class="t7-sp off' + (k >= w0 && k < w0 + 3 ? ' w3' : '') + '" title="Day tickets don’t include camping" aria-label="' +
             nm +
             ': skipped, day tickets don’t include camping"><span style="text-decoration:none">' +
             nm +
@@ -2266,6 +2620,7 @@
         return (
           '<li class="t7-sp ' +
           c +
+          (k >= w0 && k < w0 + 3 ? ' w3' : '') +
           '"' +
           (k === i ? ' aria-current="step"' : '') +
           '>' +
@@ -2307,7 +2662,7 @@
         : '';
       var next =
         '<button type="button" class="t7-btn t7-pri t7-dnext" data-a="next"' +
-        (DP.ok ? '' : ' disabled') +
+        waitAttr(DP.ok, 1) +
         '>Continue</button>';
       if (!DP.ok)
         return (
@@ -2331,20 +2686,18 @@
       bx = BARX || {};
     var nav =
       '<div class="t7-snav">' +
-      (pv0
-        ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' +
-          pv0 +
-          '" aria-label="Previous step">←</button>'
-        : '') +
+      /* Dec 16 (Zale, design_studio-326): on laptops the way back is tapping a done step's name; no small ← in the order column */
+      ('' && pv0) +
       (bx.to === 'none'
         ? ''
         : '<button type="button" class="t7-btn t7-pri" data-a="' +
           (bx.to === 'checkout' ? 'checkout' : 'next') +
           '"' +
-          (bx.ok ? '' : ' disabled') +
+          waitAttr(bx.ok, !rec().pass && !count() && U.step !== 'days') +
           '>' +
           (bx.label || 'Next') +
-          ' →</button>') +
+          (bx.ok ? ' →' : '') +
+          '</button>') +
       '</div>';
     return (
       '<aside class="t7-side t7-oside" aria-label="Your order"><div class="t7-stop"><h2>' +
@@ -2357,7 +2710,8 @@
         : 'Your passes show up here, with the total.') +
       '</p>' +
       nav +
-      (n && bx.to !== 'checkout' && U.step !== 'checkout' && (U.step === 'plan' ? U.door === 'trip' : nextStep(U.step) !== 'plan')
+      /* Dec 17 (Zale): no "Checkout now" beside Continue on laptops; one gold action per step, Checkout stays one tap away in the step names */
+      (n && !(w === 'sale' && U.door !== 'trip') && bx.to !== 'checkout' && U.step !== 'checkout' && (U.step === 'plan' ? U.door === 'trip' : nextStep(U.step) !== 'plan')
         ? '<button type="button" class="t7-btn t7-cko" data-a="checkout"' +
           (o.ready ? '' : ' disabled') +
           '>' +
@@ -3077,6 +3431,8 @@
     cur: '<path d="M8 14h24M12 14v14M28 14v14M6 28h28"/><circle cx="20" cy="10" r="2"/>',
     dish: '<path d="M10 12h12l-1.5 16h-9zM26 18h6M29 14v16M24 30h10"/>',
     give: '<path d="M20 31s-11-6.5-11-14a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7.5-11 14-11 14z"/>',
+    sun: '<circle cx="20" cy="20" r="6"/><path d="M20 5v5M20 30v5M5 20h5M30 20h5M9.5 9.5l3.5 3.5M27 27l3.5 3.5M9.5 30.5l3.5-3.5M27 13l3.5-3.5"/>',
+    star: '<path d="M20 5l4.5 9.5 10.5 1.3-7.7 7.2 2 10.4L20 28.3 10.7 33.4l2-10.4L5 15.8l10.5-1.3z"/>',
   };
   /* Dec 10 (Zale): ways in add up instead of replacing each other. Drive counts cars, the shuttle counts riders,
      bike and drop-off are on or off; minus to zero takes that way out of the order */
@@ -3096,6 +3452,382 @@
     if (t.id === 'drive') return st('tv:drive', on ? r.car : 0, 0, 12, 'Cars');
     if (t.id === 'shuttle') return st('tv:shuttle', on ? Math.min(r.ride || full, full) : 0, 0, full, 'Riders');
     return st('tv:' + t.id, on ? 1 : 0, 0, 1, plain(t.t));
+  }
+  /* ---------- Dec 18 rebuild (Zale OK Dec 17 23:20, mock work/design_home/ticket_steps_mock_dec17_draft1; design_studio-507 pass):
+     ONE system for every step. Photo with the question, one line and a More link; under it ONE kind of choice row: full width,
+     icon, name, one line, and on the right a check circle (pick one), a stepper (count) or a chevron (opens in place).
+     A tap on a pick-one row picks it. Gold only for a picked check, the two-option chips and Continue/Pay; counter rows never turn gold.
+     Styles: 1068-pk-tk8-css.css only. Home's "Come this August" keeps the t7 markup. ---------- */
+  var NEST = {}; /* what opens in place under a picked row, by row id; each builder fills its own */
+  var STEPLINE = {
+    who: 'Everyone gets their own pass. Kids 12 and under are free.',
+    stay: 'Camping comes with your pass.',
+    go: 'Pick every way your group is coming in.',
+    extras: 'All optional. Add now or any time from My Pickathon.',
+  }; /* Dec 18: mock lines, waiting on Copy Review */
+  function t8on() {
+    return !(root && (root.classList.contains('t7-hm') || root.classList.contains('t7-layer')));
+  }
+  function t8st(html) {
+    /* the shared stepper, drawn as the round 40px rings (own class and labels, so no older stepper layer reaches it) */
+    return String(html)
+      .replace(/class="t7-st"/g, 'class="t8-st"')
+      .replace(/aria-label="Fewer"/g, 'aria-label="One fewer"')
+      .replace(/aria-label="More"/g, 'aria-label="One more"')
+      /* the sitewide main button[aria-pressed] layer (1180) paints any pressed button gold: step pages say checked instead */
+      .replace(/<button([^>]*?) aria-pressed="(true|false)"/g, function (x, a, v) {
+        return '<button' + a + (/ role="/.test(a) ? '' : ' role="checkbox"') + ' aria-checked="' + v + '"';
+      })
+      .replace(/class="([^"]*)"/g, function (x, c) {
+        /* every older t7 part inside a step page gets its t8x twin, so no older layer reaches it; 1068 styles the ones still used */
+        return 'class="' + c.replace(/\bt7-/g, 't8x-') + '"';
+      });
+  }
+  function t8ic(id) {
+    return PIC[id] ? '<svg class="t8-ic" viewBox="0 0 40 40" aria-hidden="true">' + PIC[id] + '</svg>' : '';
+  }
+  /* one choice row. k: 'chk' pick one or on/off, 'cnt' a count, 'opn' opens in place, 'so' sold out */
+  function t8row(o) {
+    var tx =
+      t8ic(o.ic || o.id) +
+      '<span class="t8-tx"><b>' +
+      o.t +
+      '</b>' +
+      (o.l ? '<small>' + o.l + '</small>' : '') +
+      '</span>';
+    if (o.k === 'cnt')
+      return '<div class="t8-row cnt' + (o.n ? ' has' : '') + '" data-row="' + o.id + '">' + tx + t8st(o.ctl) + '</div>';
+    if (o.k === 'so')
+      return '<div class="t8-row so" data-row="' + o.id + '">' + tx + '<span class="t8-so">Sold out</span></div>';
+    var attrs =
+      ' data-a="' + o.a + '"' + (o.did ? ' data-id="' + o.did + '"' : '') + (o.d != null ? ' data-d="' + o.d + '"' : '');
+    if (o.k === 'opn')
+      return (
+        '<button type="button" class="t8-row opn' +
+        (o.on ? ' on' : '') +
+        (o.open ? ' open' : '') +
+        '" data-row="' +
+        o.id +
+        '"' +
+        attrs +
+        ' aria-expanded="' +
+        (o.open ? 'true' : 'false') +
+        '">' +
+        tx +
+        '<span class="t8-chev" aria-hidden="true"></span></button>'
+      );
+    return (
+      '<button type="button" class="t8-row chk' +
+      (o.on ? ' on' : '') +
+      '" data-row="' +
+      o.id +
+      '"' +
+      attrs +
+      (o.radio ? ' role="radio" aria-checked="' : ' role="checkbox" aria-checked="') +
+      (o.on ? 'true' : 'false') +
+      '"' +
+      (o.dis ? ' disabled' : '') +
+      '>' +
+      tx +
+      '<span class="t8-ck" aria-hidden="true"></span></button>'
+    );
+  }
+  function t8line(t) {
+    return [t.p, t.pr].filter(Boolean).join(' · ');
+  }
+  /* the photo: question, one line, a small More link; the 3px progress line along its bottom edge */
+  /* Dec 18 (design_studio-507 #1): the title never sits on faces. These frames zoom in and slide so the people ride high and the
+     lower third (under the title) is calm; size is relative to the frame's width */
+  var T8BG = {
+    'farmmap/h/southcamp1.webp': ['150%', '50% 100%'],
+    'farmmap/h/welcomelot2.webp': ['135%', '55% 12%'],
+  };
+  function t8hero(img, title, line, more) {
+    var i = STEPS.indexOf(U.step),
+      skip = !camps(rec());
+    var segs = STEPS.map(function (s, k) {
+      if (s === 'stay' && skip) return '';
+      return '<i class="' + (k < i ? 'dn' : k === i ? 'now' : '') + '"></i>';
+    }).join('');
+    return (
+      '<div class="t8-hero" style="background-image:url(' +
+      img +
+      ');background-position:' +
+      (T8BG[img] ? T8BG[img][1] + ';background-size:' + T8BG[img][0] + ' auto' : HPOS[img] || '50% 35%') +
+      '">' +
+      '<div class="t8-cap"><h1>' +
+      title +
+      '</h1>' +
+      (line || more ? '<div class="ln"><p>' + (line || '') + '</p>' + (more || '') + '</div>' : '') +
+      '</div><div class="t8-prog" aria-hidden="true">' +
+      segs +
+      '</div></div>'
+    );
+  }
+  function t8more(id) {
+    var mk = MK[id];
+    /* short More links (mock), so the photo's line keeps its two lines; Copy Review to confirm */
+    var T8MORE = {
+      adult: 'What’s included',
+      teen: 'Teens',
+      kid: 'Kids at Pickathon',
+      tent: 'Tent camps',
+      veh: 'Camp maps',
+      none: 'Where to stay',
+      drive: 'Where to park',
+      shuttle: 'Shuttle stops',
+      bike: 'Biking in',
+      drop: 'Drop-off',
+      cur: 'Seatings',
+    };
+    return mk ? '<button type="button" class="t8-more" data-a="panel" data-id="' + mk[0] + '">' + (T8MORE[id] || mk[2]) + '</button>' : '';
+  }
+  /* the step's place on the phone: the name and "N of 6", right of the round back arrow; laptops get every name */
+  function t8strip() {
+    var r = rec(),
+      list = STEPS.filter(function (s) {
+        return !(s === 'stay' && !camps(r));
+      }),
+      i = list.indexOf(U.step),
+      far = (U.far = Math.max(U.far || 0, STEPS.indexOf(U.step))),
+      nm = function (s) {
+        return s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Checkout') : NAMES[s];
+      };
+    var names = list
+      .map(function (s) {
+        var k = STEPS.indexOf(s),
+          cur = s === U.step,
+          dn = !cur && k <= far;
+        return (
+          '<li class="' +
+          (cur ? 'now' : dn ? 'dn' : '') +
+          '"' +
+          (cur ? ' aria-current="step"' : '') +
+          '>' +
+          (dn
+            ? '<button type="button" data-a="goto" data-id="' + s + '" aria-label="Change ' + nm(s) + ': ' + esc(ans(s, r)) + '">' + nm(s) + '</button>'
+            : '<span>' + nm(s) + '</span>') +
+          '</li>'
+        );
+      })
+      .join('');
+    return (
+      '<nav class="t8-strip" aria-label="Ticket steps"><p class="t8-where"><b>' +
+      nm(U.step) +
+      '</b> · ' +
+      (i + 1) +
+      ' of ' +
+      list.length +
+      '</p><ol class="t8-names">' +
+      names +
+      '</ol></nav>'
+    );
+  }
+  function rowsWrap(h, c) {
+    var r = rec(),
+      L = (U.lk = U.lk || {}),
+      look = L[U.step];
+    var quiet = c.filter(function (t) {
+      return t.id === 'later';
+    })[0];
+    c = c.filter(function (t) {
+      return t.id !== 'later';
+    });
+    var veh = VEHID.test(r.sleep || ''),
+      isV = /^(willow|south)$/.test(campOf(r.sleep));
+    /* the row the photo speaks for: the one picked, else the first */
+    var cur =
+      c.filter(function (t) {
+        return t.id === look && (t.on || U.step === 'stay' || /^(cur|dish|give)$/.test(t.id));
+      })[0] ||
+      c.filter(function (t) {
+        return t.on;
+      })[0] ||
+      c[0];
+    var rows = c
+      .map(function (t) {
+        var nest = '',
+          o = { id: t.id, t: t.t, l: t.count ? t.p : t8line(t) };
+        if (t.so) o.k = 'so';
+        else if (U.step === 'stay') {
+          /* pick one: tent, vehicle (opens its camps) or nearby */
+          var vOpen = isV || look === 'veh';
+          o.k = 'chk';
+          o.a = 'sl';
+          o.did = t.id;
+          o.radio = 1;
+          o.on = t.id === 'veh' ? vOpen : t.id === 'tent' ? !vOpen && r.sleep === 'tent' : !vOpen && r.sleep === 'none';
+          if (o.on && NEST[t.id]) nest = NEST[t.id];
+        } else if (t.count) {
+          o.k = 'cnt';
+          o.n = t.n;
+          o.ctl = st('n:' + t.id, t.n, t.lo || 0, 12, plain(t.t));
+        } else if (U.step === 'go' && !veh && (t.id === 'drive' || t.id === 'shuttle')) {
+          o.k = 'cnt';
+          o.n = t.on;
+          o.ctl = tvCtl(t);
+          if (t.on && NEST[t.id]) nest = NEST[t.id];
+        } else if (U.step === 'go' && !veh && (t.id === 'bike' || t.id === 'drop')) {
+          o.k = 'chk';
+          o.a = 'tv:' + t.id;
+          o.d = t.on ? -1 : 1;
+          o.on = t.on;
+        } else if (/^(cur|dish|give)$/.test(t.id)) {
+          var opn = look === t.id;
+          o.k = 'opn';
+          o.a = 'xo';
+          o.did = t.id;
+          o.on = t.on;
+          o.open = opn;
+          if (opn) nest = NEST[t.id] || '';
+        } else {
+          o.k = 'chk';
+          o.a = 'pk:' + t.id;
+          o.d = t.on ? -1 : 1;
+          o.on = t.on;
+          if (t.on && NEST[t.id]) nest = NEST[t.id];
+        }
+        return t8row(o) + (nest ? '<div class="t8-sub">' + nest + '</div>' : '');
+      })
+      .join('');
+    var m = /<div class="t7-head"><div class="t7-eb">([\s\S]*?)<\/div><h1>([\s\S]*?)<\/h1><\/div>/.exec(h);
+    var line =
+      STORY[cur.id] && /^(stay|go)$/.test(U.step) && (cur.on || (U.step === 'stay' && look === cur.id)) ? STORY[cur.id] : STEPLINE[U.step] || (m ? m[1] : '');
+    if (U.step === 'who' && kindOf(r) === 'pat') line = m ? m[1] : line;
+    if (U.step === 'go' && veh) line = 'Your car parks at your camp site and stays all weekend.';
+    var hz = m ? t8hero(TIMG[cur.on || U.step === 'stay' ? cur.id : ''] || TIMG[c[0].id] || IMG.hero, m[2], esc(plain(line)), t8more(cur.id)) : '';
+    if (m) h = h.replace(m[0], '');
+    var gm = /<!--gold-->([\s\S]*?)<!--\/gold-->/.exec(h),
+      gold = gm ? gm[1] : '';
+    if (gm) h = h.replace(gm[0], '');
+    var ql = quiet
+      ? '<button type="button" class="t8-quiet" data-a="pk:later" data-d="' +
+        (quiet.on ? -1 : 1) +
+        '" aria-pressed="' +
+        (quiet.on ? 'true' : 'false') +
+        '">' +
+        (quiet.on ? 'Not sure yet ✓' : 'Not sure yet? Decide later') +
+        '</button>'
+      : '';
+    return (
+      hz +
+      h.replace('<div class="t7-q', '<div class="t8-body t7-q').replace(
+        '<!--t7tiles-->',
+        '<div class="t8-rows' + (U.step === 'go' || U.step === 'stay' ? ' t8-two' : '') + '" role="group" aria-label="Choices">' +
+          rows +
+          '</div>' +
+          ql +
+          (gold ? '<div class="t8-gold">' + gold + '</div>' : '')
+      )
+    );
+  }
+  /* the bar: total and "Fee included" on the left, Continue on the right (phones and tablets standing up) */
+  function bar8(nextLabel, ok, nextTo) {
+    BARX = { label: nextLabel, ok: ok, to: nextTo };
+    var n = count(),
+      o = ord(),
+      nod = !rec().pass && !n && U.step !== 'days';
+    if (nod) ok = false;
+    if (nextTo === 'none') return '';
+    return (
+      '<div class="t8-bar"><button type="button" class="t8-tot" data-a="cart" aria-label="Your order"><b class="num">' +
+      (n ? o.totalS : U.step === 'days' ? 'Tap your days' : '—') +
+      '</b><small>' +
+      (n ? (U.door === 'trip' ? 'Estimate · fee included' : 'Fee included') : U.step === 'days' ? 'Fee included in every price' : '') +
+      '</small></button><button type="button" class="t8-go' +
+      (ok ? '' : ' wait') +
+      '" data-a="' +
+      (nextTo === 'checkout' ? 'checkout' : 'next') +
+      '"' +
+      waitAttr(ok, nod) +
+      '>' +
+      nextLabel +
+      '</button>' +
+      (U.undo ? '<div class="t8-undo">Removed. <button type="button" data-a="undo">Undo</button></div>' : '') +
+      '</div>'
+    );
+  }
+  /* laptops: the order card on the right holds the lines, the total and the ONE gold button */
+  function side8() {
+    var o = ord(),
+      n = count(),
+      bx = BARX || {},
+      plan = U.step === 'plan',
+      w = K().when ? K().when() : 'sale',
+      buy = U.door !== 'trip';
+    var btn = plan
+      ? buy || w !== 'sale'
+        ? '<button type="button" class="t8-go full" data-a="checkout"' +
+          (o.ready ? '' : ' disabled') +
+          '>' +
+          (w === 'sale' ? (buy ? 'Pay securely' : 'Buy these tickets') : 'Save my order') +
+          '</button>'
+        : ''
+      : bx.to === 'none'
+        ? ''
+        : '<button type="button" class="t8-go full' +
+          (bx.ok ? '' : ' wait') +
+          '" data-a="' +
+          (bx.to === 'checkout' ? 'checkout' : 'next') +
+          '"' +
+          waitAttr(bx.ok, !rec().pass && !n && U.step !== 'days') +
+          '>' +
+          (bx.label || 'Continue') +
+          '</button>';
+    return (
+      '<aside class="t8-oc" aria-label="' +
+      (buy ? 'Your order' : 'Your estimate') +
+      '"><p class="t8-k">' +
+      (buy ? 'Your order' : 'Your estimate') +
+      '</p>' +
+      (n
+        ? '<div class="t8-lines">' + t8lines() + '</div><div class="t8-tt"><span>Total, fee included</span><b class="num">' + o.totalS + '</b></div>'
+        : '<p class="t8-empty">Pick your days to see your passes and the total here.</p>') +
+      btn +
+      (plan ? payNote() + t8fine(o, w) : n ? '<p class="t8-sm">Nothing is charged until you pay.</p>' : '') +
+      '</aside>'
+    );
+  }
+  function t8lines(withRm) {
+    var r = rec(),
+      lines = lineObjs();
+    if (
+      camps(r) &&
+      r.sleep === 'tent' &&
+      !lines.some(function (l) {
+        return /tent/i.test(l.n);
+      })
+    )
+      lines.push({ n: 'Tent camping', q: 1, amt: 0 });
+    if (
+      r.kid &&
+      !lines.some(function (l) {
+        return /kid/i.test(l.n);
+      })
+    )
+      lines.push({ n: 'Kids, 12 and under', q: r.kid, amt: 0 });
+    return lines
+      .map(function (l) {
+        return (
+          '<div class="t8-ol"><span>' +
+          esc(l.amt ? l.n : l.n.replace(/, free$/i, '')) +
+          (l.q > 1 ? ' × ' + l.q : '') +
+          '</span><b class="num">' +
+          (l.amt ? money(l.amt) : /tent|camp/i.test(l.n) ? 'Included' : 'Free') +
+          '</b></div>'
+        );
+      })
+      .join('');
+  }
+  function t8fine(o, w) {
+    return (
+      '<p class="t8-fine">' +
+      (w === 'sale' ? 'Card, Apple Pay or Google Pay.' + (o.hasPlan && o.plan ? ' Or pay over time: <b>' + esc(o.plan) + '</b>.' : '') + ' ' : '') +
+      (U.door === 'trip'
+        ? 'Prices include the 5% fee and can change between sale rounds.'
+        : 'All sales final. Send a pass to a friend any time from My Pickathon.') +
+      '</p>'
+    );
   }
   function tileWrap(h, c) {
     var L = (U.lk = U.lk || {}),
@@ -3193,6 +3925,12 @@
         (cf
           ? ' · ' + cf
           : ''); /* Dec 9 (Zale): the line over the question names the tile you are looking at, not a fixed slogan */
+    /* Dec 15 (draft 4, Zale OK 18:43; design_studio-309): the photo line tells the tile's short story (Copy Review,
+       copy_review-205); the fact stays on the tile. Until a line exists, the first sentence of the tile's own story. */
+    var story = STORY[cur.id] || (plain(cur.why || '').match(/^[^.!?]+[.!?]/) || [''])[0];
+    /* Dec 17 (Zale's audit): with a car, van or RV site the car parks at the camp, not the Welcome Lot */
+    if (cur.id === 'drive' && VEHID.test(rec().sleep || '')) story = 'Your car parks at your camp site and stays all weekend.';
+    if (story) ceb = story;
     /* Dec 11 (Zale): the photo asks the step's question until you tap a tile, then its title speaks to that choice */
     var TT = {
         adult: 'Adults, 18 and up',
@@ -3265,7 +4003,12 @@
       veh = VEHID.test(r.sleep || ''),
       tent = r.sleep === 'tent',
       H = {
-        adult: 'Each person gets their own pass. At least one adult on every order.',
+        /* Dec 17 21:00 (Zale): one line, words to Copy Review */
+        adult:
+          (r.teen && wk
+            ? 'Adults get the ' + passName(r) + ', teens the Teen Pass.'
+            : 'Everyone gets ' + (r.pass === 'd1' ? 'day tickets.' : 'the ' + passName(r) + '.')) +
+          ' At least one adult per order.',
         teen: wk ? 'Teens are 13 to 17, at half the adult price.' : 'Day tickets are one price for everyone 13 and up.',
         kid: 'Kids 12 and under get in free.',
         tent:
@@ -3306,13 +4049,46 @@
      pull down on the step to bring it back; the next step tucks it again. A phone browser has no tabs, so its header stays. */
   var tuckY = null;
   window.addEventListener('hashchange', function () {
-    if (!/^#\/tickets/.test(location.hash)) document.documentElement.classList.remove('tk7-step-tuck');
+    if (!/^#\/tickets/.test(location.hash)) {
+      document.documentElement.classList.remove('tk7-step-tuck');
+      tkFull(false, null);
+    }
   });
+  /* Dec 15 (draft 4, Zale OK 18:43; design_studio-309): on phones the steps are full screen (tk7-full hides the app tabs;
+     1067 drops the bar to the bottom). Dec 16 (Zale, -328): no close ×; the round arrow is the way out.
+     tk7-story moves the tile story onto the photo line. The current step name stays centered in the strip. */
+  var tkEntry = '';
+  function tkFull(on, R) {
+    var H = document.documentElement;
+    try {
+      if (on && !H.classList.contains('tk7-full')) {
+        var ph = window.__pkPrevHash;
+        if (ph != null && !/^\/?tickets/.test(ph)) tkEntry = '#' + (ph.charAt(0) === '/' ? ph : '/' + ph);
+      }
+      H.classList.toggle('tk7-full', !!on);
+      /* Dec 16 (Zale, design_studio-328): no close × on the phone steps; the round arrow steps back and leaves from Days */
+      var x = document.querySelector('.pk-tkx');
+      if (x) x.remove();
+      var st = !!(R && R.isConnected && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer'));
+      H.classList.toggle('tk7-story', st);
+      if (st) {
+        var nv = R.querySelector('.t7-prog .t7-pnav'),
+          ol = nv && nv.querySelector('.t7-pls');
+        if (nv && ol) {
+          nv.classList.remove('t7-pl3');
+          if (ol.scrollWidth > ol.clientWidth + 1) nv.classList.add('t7-pl3');
+        }
+        var cur = R.querySelector('.t7-prog .t7-sp.now');
+        if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+      }
+    } catch (e) {}
+  }
   function stepTuck(R) {
     var H = document.documentElement,
       /* Dec 13 (Zale): the phone browser tucks it too; Safari's bars leave too little room for a step otherwise */
       app = window.innerWidth < 768,
       want = !!(app && R && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer') && !U.hdrShow);
+    tkFull(!!(app && R && R.isConnected && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer')), R);
     if (want && !H.classList.contains('tk7-step-tuck')) {
       var hd = document.querySelector('#root header');
       if (hd && hd.offsetHeight) H.style.setProperty('--pk-hdrh', hd.offsetHeight + 'px');
@@ -3370,9 +4146,16 @@
     var R = document.getElementById('tk7');
     if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) {
       document.documentElement.classList.remove('tk7-step-tuck');
+      tkFull(false, null);
       return;
     }
     stepTuck(R);
+    if (R.querySelector('.t8-page')) {
+      /* Dec 18 rebuild: the photo is a fixed 264px (300px on laptops); the page scrolls, and its foot clears the bar by 16px */
+      var b8 = R.querySelector('.t8-bar');
+      R.style.setProperty('--t8-barh', (b8 && b8.getClientRects().length ? Math.round(b8.getBoundingClientRect().height) : 0) + 'px');
+      return;
+    }
     /* Dec 12 (Zale): tablet and desktop follow the phone's pattern too: the step fits its screen, the photo gives way */
     var big = window.innerWidth >= 768;
     var scs = [document.getElementById('pk-scroll-phone'), document.getElementById('pk-scroll-desk')].filter(function (e) {
@@ -3427,7 +4210,8 @@
   function stepHTML() {
     if (U.step === 'stay' && !camps(rec())) U.step = 'go';
     var fn = { days: days, who: who, stay: stay, go: getThere, extras: extras, plan: planStep }[U.step];
-    if (U.step === 'days' || U.step === 'plan') return fn();
+    if (U.step === 'days' || U.step === 'plan') return t8on() ? t8st(fn()) : fn();
+    NEST = {};
     COL = [];
     var h, c;
     try {
@@ -3436,6 +4220,7 @@
       c = COL;
       COL = null;
     }
+    if (t8on()) return t8st(c.length ? rowsWrap(h, c) : h);
     return c.length ? tileWrap(h, c) : h;
   }
   function toTop() {
@@ -3497,7 +4282,7 @@
     document.addEventListener(
       'touchmove',
       function (e) {
-        if (e.target && e.target.closest && e.target.closest('#tk7 .t7-bar') && e.cancelable) e.preventDefault();
+        if (e.target && e.target.closest && e.target.closest('#tk7 .t7-bar, #tk7 .t8-bar') && e.cancelable) e.preventDefault();
       },
       { passive: false }
     );
@@ -3535,6 +4320,26 @@
       setTimeout(function () {
         panel(RET);
       }, 60); /* Dec 9 (Zale): coming back from Coyote or the Farm lands on the panel they left, not just the step */
+    if (t8on()) {
+      var body8 = stepHTML();
+      /* the sitewide main p layers force body size on every paragraph, so a step page writes its lines as divs */
+      root.innerHTML = (
+        top +
+        '<div class="t8-page t8-p-' +
+        U.step +
+        '">' +
+        t8strip() +
+        '<div class="t8-grid"><div class="t8-main">' +
+        body8 +
+        '</div>' +
+        side8() +
+        '</div></div>'
+      )
+        .replace(/<p(\s|>)/g, '<div$1')
+        .replace(/<\/p>/g, '</div>');
+      if (sheetEl && U.cart) cartSheet();
+      return;
+    }
     root.innerHTML =
       top +
       '<div class="t7-page' +
@@ -3555,6 +4360,10 @@
     var a = b.getAttribute('data-a'),
       id = b.getAttribute('data-id'),
       r = rec();
+    if (b.getAttribute('aria-disabled') === 'true' && b.hasAttribute('data-why')) {
+      sayWhy(b);
+      return;
+    }
     if (a === 'day') {
       window.__pkTkTapped = 1; /* Dec 14: a day tapped in this visit; Home's press quote steps aside */
       U.look = id;
@@ -3626,6 +4435,34 @@
     if (b.closest && (b.closest('.t7-tl') || b.closest('.t7-tp') || b.closest('.t7-lkct')) && a !== 'panel') {
       U.tch = U.tch || {};
       U.tch[U.step] = 1;
+    }
+    /* Dec 18 rebuild: Sleep is pick one. Tent puts everyone in tents, Nearby nobody; Vehicle opens its camps in place */
+    if (a === 'sl') {
+      U.lk = U.lk || {};
+      U.lk.stay = id;
+      U.tch = U.tch || {};
+      U.tch.stay = 1;
+      if (id === 'tent') {
+        U.tents = partyN(r);
+        set({ sleep: 'tent' });
+        return;
+      }
+      if (id === 'none') {
+        U.tents = 0;
+        set({ sleep: 'none' });
+        return;
+      }
+      keep();
+      draw();
+      return;
+    }
+    /* Extras rows open in place (one at a time); a second tap closes */
+    if (a === 'xo') {
+      U.lk = U.lk || {};
+      U.lk.extras = U.lk.extras === id ? '' : id;
+      keep();
+      draw();
+      return;
     }
     if (a === 'lk') {
       U.lk = U.lk || {};
