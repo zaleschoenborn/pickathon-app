@@ -1,3 +1,4 @@
+import os
 """Dec 15 (Design Studio -289 draft 3, Zale Go 15:02): guide rotations for the Farm template.
 Photos df232 (hero, one per place, fills), focus from df222 / Photos -381, performer from the photo catalog,
 Copy's guide x place lines (-184), band lines (-182 short lines; Mission -181).
@@ -28,6 +29,13 @@ perf = json.load(open(UP + 'design_farm/rot_performers_dec15.json'))
 lines = {}
 for r in csv.DictReader(open(UP + 'copy_review/farm/guide_place_lines_dec15_draft1.csv')):
     lines.setdefault(GID.get(r['guide'], r['guide']), {})[r['place']] = r['line']
+# Dec 17 (Copy Review -228/-229): levels 4 lines approved (draft2); Zale 12:31 removed Literary at Coyote Stage and Camping at the Grove
+L2 = UP + 'copy_review/farm_place_lines_dec17_draft2.csv'
+REMOVE = {('Literary', 'Coyote Stage'), ('Camping', 'Grove')}
+if os.path.exists(L2):
+    for r in csv.DictReader(open(L2, encoding='utf-8-sig')):
+        if r['line'].strip(): lines.setdefault(GID.get(r['guide'], r['guide']), {})[r['place']] = r['line'].strip()
+for g, p9 in REMOVE: lines.get(GID.get(g, g), {}).pop(p9, None)
 band = {}
 for r in csv.DictReader(open(UP + 'copy_review/farm/guide_hero_words_dec15_draft1.csv')):
     band[GID.get(r['guide'], r['guide'])] = r['short_line']
@@ -76,5 +84,9 @@ if 'Architecture' in G:
 if 'Architecture' in G:
     for _s in G['Architecture']['slides']:
         if _s.get('pl') == 'Market': _s.update({'pho': 'PHO-0041303', 'i': 'i/gr27/pho-0041303.webp', 'y': '2026', 'p': '50% 55%', 'pt': '50% 55%', 'who': ''})   # Zale 09:16: see the whole structure, outside at night, not red; Zale 09:11: needs people and energy, not the DJs guide shot, not Home's outside view: crowd and DJ inside the lit ring
+for _s in G.get('Music', {}).get('slides', []):   # Photo Catalog -398: Zale's final Galaxy Barn set; cover Gel 2023, the mic out over a crowd-surfer
+    if _s.get('pl') == 'Galaxy Barn': _s.update({'pho': 'PHO-0018126', 'i': 'i/gr27/pho-0018126.webp', 'p': '38% 45%', 'pt': '38% 50%', 'y': '2023', 'who': 'Gel'})
+for g, p9 in REMOVE:
+    if GID.get(g, g) in G: G[GID.get(g, g)]['slides'] = [z for z in G[GID.get(g, g)]['slides'] if z.get('pl') != p9]
 json.dump(G, open(os.path.join(HERE, 'guide_rot15.json'), 'w'), separators=(',', ':'))
 print({g: len(v['slides']) for g, v in G.items()})
