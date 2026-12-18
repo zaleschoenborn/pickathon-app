@@ -2277,6 +2277,10 @@
     }
     css();
     blLoad();
+    var wasVis = !!o && o.isConnected && o.getBoundingClientRect().height > 120 && !o.classList.contains('pk-vo-dock') && getComputedStyle(o).display !== 'none';
+    /* the card that opened the player, read before the player takes focus (for the phone grow-in) */
+    try { var ae0 = document.activeElement, ar0 = ae0 && ae0 !== document.body && !(o && o.contains(ae0)) ? ae0.getBoundingClientRect() : null;
+      window.__pkFocusR = ar0 && ar0.width > 40 && ar0.height > 30 && ar0.width * ar0.height < innerWidth * innerHeight * 0.6 ? { top: ar0.top, left: ar0.left, right: ar0.right, bottom: ar0.bottom } : null; } catch (x) {}
     var live = !!o && o.isConnected,
       keep = live && !o.classList.contains('pk-vo-idle');
     clearTimeout(idleT);
@@ -2528,6 +2532,7 @@
     try {
       phBuild();
     } catch (e) {}
+    if (!wasVis) phGrow();
     try {
       o.focus({ preventScroll: true });
     } catch (e) {}
@@ -2567,6 +2572,17 @@
     return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : '';
   }
   try { pvLoad(); } catch (x) {}
+  /* where the last tap landed, for the player's grow-in on phones */
+  if (!window.__pkTapRec) {
+    window.__pkTapRec = 1;
+    document.addEventListener('pointerdown', function (e) {
+      try {
+        var el = e.target && e.target.closest ? e.target.closest('button,a,[role=button],[data-pv],li,article,figure') || e.target : e.target;
+        var r = el.getBoundingClientRect();
+        if (r.width > 40 && r.height > 30 && r.width * r.height < innerWidth * innerHeight * 0.6) window.__pkLastTap = { t: Date.now(), r: { top: r.top, left: r.left, right: r.right, bottom: r.bottom } };
+      } catch (x) {}
+    }, true);
+  }
   /* loops the clip on the cued opening: muted, no controls, over the episode's own picture (same song, Zale Dec 7 17:30) */
   function phCueClip(cv, nm) {
     if (!nm || !cv.isConnected) return;
@@ -5384,6 +5400,31 @@
     tv: '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     pin: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>'
   };
+      /* Dec 17 20:33 (Zale: going from the Farm's Music guide into the full-page player "feels like a jerk"): on a phone the player
+         grows out of the card or tile you tapped (its rectangle opens to the full screen), so the change of view has intention */
+  function phGrow() {
+      try {
+        if (dskMQ() || !o.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var tp = window.__pkLastTap, r0 = tp && Date.now() - tp.t < 1500 ? tp.r : null;
+        /* first open: the player code loads after the tap, so fall back to the focused card, then to a soft rise */
+        if (!r0) r0 = window.__pkFocusR || null;
+        if (!r0) {
+          o.animate([{ transform: 'translateY(24px) scale(.97)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          return;
+        }
+        {
+          var W0 = innerWidth, H0 = innerHeight;
+          var ins = function (t, r, b, l, rad) { return 'inset(' + t + 'px ' + r + 'px ' + b + 'px ' + l + 'px round ' + rad + 'px)'; };
+          o.animate(
+            [
+              { clipPath: ins(Math.max(0, r0.top), Math.max(0, W0 - r0.right), Math.max(0, H0 - r0.bottom), Math.max(0, r0.left), 14), opacity: 0.85 },
+              { clipPath: ins(0, 0, 0, 0, 0), opacity: 1 }
+            ],
+            { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }
+          );
+        }
+      } catch (x) {}
+  }
   /* one line for the act's name in the bar and the open header: shrink from 19px to 14px before it would cut off (Dec 17 16:20) */
   function phFit(b) {
     if (!b || !b.isConnected) return;
