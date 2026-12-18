@@ -642,11 +642,11 @@ function seasonYr() {
     return { list: toL(ix), label: lab, yr: seasonYr(), ctx: seaCtx() };
   } };
 }
-function play(ix, label, yrOK) {
+function play(ix, label, yrOK, at) {
   var L = toL(ix);
   if (!L.length) return;
   if (NOW) stopPv(NOW);
-  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
+  try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null, at || 0);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
 }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 /* Dec 18 (Zale 03:21: faces not centered in many crops): tile crops checked by face detection plus an eye on each one (Design Studio,
@@ -1017,7 +1017,8 @@ function goEp(i) {
   var e = E[i]; if (!e) return;
   var sh = e[7], y = e[3];
   if (SH[sh].k === 'none') { play([i], ''); return; }
-  if (POP() && window.__pkRadio) { CUR = { sh: sh, y: y }; var ix0 = showEps(sh, y), p0 = Math.max(0, ix0.indexOf(i)); play(ix0.slice(p0).concat(ix0.slice(0, p0)), SH[sh].t + ' · ' + yl(y), true); return; }
+  /* Dec 18: the season plays in its own order from the tapped episode, so Episode 7 is Episode 7 whichever tile opened it */
+  if (POP() && window.__pkRadio) { CUR = { sh: sh, y: y }; var ix0 = showEps(sh, y), p0 = Math.max(0, ix0.indexOf(i)); play(ix0, SH[sh].t + ' · ' + yl(y), true, p0); return; }
   if (VIEW === 'show' && CUR && CUR.sh === sh) { if (CUR.y !== y) { CUR.y = y; drawSeason(); } }
   else { STACK.push(snap()); open('show', vShow(sh, y), drawSeason); }
   var ix = showEps(sh, y), p = ix.indexOf(i);
