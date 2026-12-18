@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000068",
  "name": "B Boys",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "B Boys formed in Brooklyn in 2014 as a post-punk trio: Britton Walker, Brendon Avalos and Andrew Kerr. Walker and Avalos met in Denton, Texas, and Kerr is from Florida. They signed to Captured Tracks in 2015.",
+  "p2": "Their EP No Worry No Mind came in 2016, then Dada in 2017 and Dudu in 2018. Drummer Kerr has said he works Haitian and Latin American rhythms, like compas, cumbia and bossa nova, into the band.",
+  "p3": "They came to the farm in 2019, and on October 22 they released the single Bad Decisions on Captured Tracks.",
+  "caption_2026": "The summer before Bad Decisions.",
+  "title": "Brooklyn post-punk with compas and cumbia.",
+  "file": "shelf_story_2026_chunk3_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000024",
  "name": "Aldous Harding",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Aldous Harding is the stage name of New Zealand folk singer Hannah Harding, whose self-titled debut came out in 2014 on Flying Nun. Party, her 4AD debut, followed on May 19, 2017, produced by John Parish and recorded in Bristol.",
+  "p2": "It made 11 year-end lists, and that summer she came to the farm. A New Zealand press piece said overseas reaction beat the reaction at home.",
+  "p3": "Designer in 2019 made 23 lists and Warm Chris in 2022 made 17.",
+  "caption_2026": "The summer Party came out.",
+  "title": "From Flying Nun to 4AD and Bristol.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

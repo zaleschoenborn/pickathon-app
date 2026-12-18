@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000081",
  "name": "Ben Chapman",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Ben Chapman released Feet on Fire on Soundly Music on May 22, 2026, his second record with producer Anderson East. That summer he came to the farm. A Grateful Web feature recapped his 2026 Peach Jam performance with Marcus King and guests at The Basement East.",
+  "p2": "Chapman says he is ready for people to hear this version of himself, with a clear creative vision.",
+  "p3": "",
+  "caption_2026": "His first Pickathon.",
+  "title": "Feet on Fire, and a summer on the farm.",
+  "file": "shelf_story_2026_chunk4_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019-01",

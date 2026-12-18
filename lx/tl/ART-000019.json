@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000019",
  "name": "Adia Victoria",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Adia Victoria is from South Carolina, was raised Seventh-day Adventist, and started playing guitar at twenty-one. She moved to Nashville in 2010 and began playing solo in clubs and bars around town.",
+  "p2": "Her debut, Beyond the Bloodhounds, came out May 13, 2016 on Canvasback Music and takes its title from Harriet Jacobs's 1861 narrative. She said it encapsulates her twenties, with all the restlessness and self-reflection that implies. She came to the farm that year.",
+  "p3": "Silences followed on Atlantic in 2019. A Southern Gothic in 2021 made six year-end lists and brought her two Americana nominations in 2022, for Emerging Act and for Album of the Year.",
+  "caption_2026": "The year Beyond the Bloodhounds came out.",
+  "title": "From South Carolina to Nashville and an Americana nomination.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015",

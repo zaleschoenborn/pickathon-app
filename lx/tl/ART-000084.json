@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000084",
  "name": "Ben Seretan",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Ben Seretan's self-titled 2014 solo album became an unexpected minor hit in Italy. Youth Pastoral made Paste's list of the 50 best albums of 2020. Newly signed to Tiny Engines, he returned to guitar in 2024 with ALLORA, and in 2025 he came to the farm.",
+  "p2": "In 2026 Sunbeam of No Illusion, made with John Thayer, came out on AKP Recordings.",
+  "p3": "",
+  "caption_2026": "His first Pickathon.",
+  "title": "From an Italian minor hit to Tiny Engines.",
+  "file": "shelf_story_2026_chunk4_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

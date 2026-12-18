@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000014",
  "name": "AC Sapphire",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "AC Sapphire was raised in Pennsylvania, where she played in the family band Sisters3. She moved to Joshua Tree and then Portland, and began again as AC Sapphire with the 2020 EP Omni Present.",
+  "p2": "Desert Car came out July 16, 2022 on American Standard Time, with Victoria Williams singing backing vocals. In 2024 came Dec. 32nd, which KLOF Mag called more than a folk, indie rock or cosmic Americana act, with elements of all three.",
+  "p3": "In 2026 she came to the farm, where Pickathon's own bio calls her music a meta-modern version of Americana.",
+  "caption_2026": "Her first Pickathon.",
+  "title": "From a family band to Joshua Tree and Portland.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2020-02",

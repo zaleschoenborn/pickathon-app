@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000123",
  "name": "Boy Golden",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Boy Golden's album For Eden was nominated for Contemporary Roots Album of the Year in 2025. In 2026 he came to the farm. He was one of five nominees for Emerging Act of the Year at the 2026 Americana Honors and Awards, where Ken Pomeroy won, and took a Ryman stage in September 2026.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "His first Pickathon.",
+  "title": "For Eden, a Ryman stage and the farm.",
+  "file": "shelf_story_2026_chunk4_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2025",

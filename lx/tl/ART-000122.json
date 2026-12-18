@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000122",
  "name": "Bowerbirds",
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "rules": "tl_feed v1",
  "pickathon": [
   2012
@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Bowerbirds formed in Raleigh, North Carolina in 2006, when Phil Moore and Beth Tacular started after Moore's earlier band Ticonderoga ended. Their debut, Hymns for a Dark Horse, in 2007 led to a Dead Oceans deal after a John Darnielle review.",
+  "p2": "Upper Air followed in 2009, then The Clearing, which Under the Radar reviewed as backwoods Americana with better production but little growth since the debut. In 2012 they came to the farm.",
+  "p3": "In 2020 they returned with new songs after an eight-year break, and becalmyounglovers came out April 30, 2021 on Psychic Hotline.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "From Raleigh to Dead Oceans, then eight years quiet.",
+  "file": "shelf_story_2026_chunk4_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2006",
