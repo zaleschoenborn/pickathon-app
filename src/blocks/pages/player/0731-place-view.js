@@ -364,7 +364,7 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz){background:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:min(58vh,520px)!important;min-height:340px!important;border-radius:24px 24px 0 0!important;overflow:hidden!important;background-color:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(21,17,15,.7),rgba(21,17,15,0))}',
-      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(21,17,15,.8)!important;border:1.5px solid rgba(242,237,227,.6)!important;box-shadow:0 2px 12px rgba(0,0,0,.5)!important;color:#F2EDE3!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(8,10,7,.62) padding-box!important;border:2px solid transparent!important;box-shadow:none!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));color:#F2EDE3!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
       '/* Dec 17 (Zale via Studio -480): phone schedule rows get more love: photo 42% of the row, time and lineup on it, name, style in gold, one line, balanced */ ',
       '@media (max-width:899px){html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar{display:grid!important;grid-template-columns:42% 1fr!important;column-gap:16px!important;align-items:center!important;padding:14px 16px!important;min-height:0!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p{width:100%!important;height:auto!important;aspect-ratio:4/3!important;border-radius:14px!important;background-size:cover!important;background-position:center 30%!important;position:relative!important;overflow:hidden!important}',
@@ -402,7 +402,7 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc b{font:700 18px/1.3 Bricolage Grotesque,system-ui,sans-serif;color:#F2EDE3}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc em{align-self:flex-start;font:700 12px/1 Bricolage Grotesque,system-ui,sans-serif;font-style:normal;color:#15110F;background:#F2CF62;border-radius:12px;padding:5px 9px}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc p{margin:0;font:400 15px/1.45 Bricolage Grotesque,system-ui,sans-serif;color:#CFC9BC}',
-      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb svg{width:22px!important;height:22px!important;stroke:#F2EDE3!important;stroke-width:2.2!important}',   /* Zale 13:29: back and share always visible */
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb svg{width:20px!important;height:20px!important;stroke:#F2EDE3!important;stroke-width:2.2!important}',   /* Zale 13:29: back and share always visible */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{left:0!important;right:0!important;bottom:0!important;padding:70px 20px 58px!important;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.5) 45%,rgba(21,17,15,.7) 100%)!important;z-index:3}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap > div{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small{grid-column:1 / -1;font:800 14px/1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.14em!important;color:#F2EDE3!important;margin:0 0 8px!important;text-transform:none!important}',
@@ -1194,7 +1194,7 @@
         at = k;
         var p = G[k];
         sm.textContent = p.lab || (p.bn ? 'The ' + p.y + ' build' : (p.k === 'art' ? 'Art' : GW[p.k] || '') + ' \u00b7 ' + p.y);
-        if (PV17) { sm.textContent = p.y || ''; }
+        if (PV17) { sm.textContent = p.y ? (p.bn && p.k === 'art' ? 'Built ' + p.y : 'Photo ' + p.y) : ''; }   /* Dec 18 (Zale 11:58, Studio -547 note 4): the year is when the photo was taken (or the build's summer), not 'the Farm in 2025' */
         /* the build's own name; else a past year's own name for the ground ("Treeline Stage" in 2016 is Cherry Hill today) */
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';
