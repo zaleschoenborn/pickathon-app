@@ -358,6 +358,9 @@ function styleRow() {
 var CUR = null;   /* {sh, y} */
 function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); });
   // Dec 13 23:14 (Zale): biggest acts first in every season, then a light sudoku so two of the same style don't sit side by side
+  /* Dec 18 (ds-540, L&W 057baf06): the season order (biggest first, then the style mix) is computed once at build time as D.en, the
+     episode number in its season; the Watch page, the player, shared links and the Farm all number from it */
+  if (D.en && D.en.length === E.length) { o.sort(function (a, b) { return (D.en[a] || 9999) - (D.en[b] || 9999); }); return o; }
   if (D.eo && o.length > 2) { var R = epRank(); o.sort(function (a, b) { return R[a] - R[b]; }); o = sudokuStyle(o); }
   return o; }
 var _epR = null;
