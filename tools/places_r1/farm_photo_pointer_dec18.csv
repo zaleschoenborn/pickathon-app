@@ -76,22 +76,6 @@ place,Coyote,4,Coyote,Art,PHO-0034122,2025,,,Dylan VanWeelden,5
 place,Coyote,5,Coyote,Family,PHO-0030590,2024,,The Traveling Typist,Norm Eder,5
 place,Coyote,6,Coyote,Family,PHO-0034045,2025,Ants Ants Ants,Ants Ants Ants,Dylan VanWeelden,5
 place,Coyote,7,Coyote,Art,PHO-0032770,2025,,,Andy Meeks,5
-guide,Art,1,Welcome Lot (camp),Art,PHO-0049445,2026,,,Andy Meeks,5.0
-guide,Art,2,Lucky Barn,Art,PHO-0041281,2026,,,Andy Meeks,5.0
-guide,Art,3,The Bluff,Art,PHO-0026654,2024,Kassa Overall,,Jason Redmond,5.0
-guide,Art,4,Windmill,Art,PHO-0041392,2026,,,Andy Meeks,5.0
-guide,Art,5,Market,Art,PHO-0041312,2026,,,Andy Meeks,5.0
-guide,Art,6,Courtyard,Art,PHO-0033533,2025,,,Brooke Hoyer,5.0
-guide,Art,7,The Refuge,Art,PHO-0055234,2022,,,Risa Scott,5.0
-guide,Art,8,Coyote Stage,Art,PHO-0041221,2026,,,Andy Meeks,5.0
-guide,Art,9,Grove,Art,PHO-0043957,2026,Sgt. Papers,,Jaime Delacruz,5.0
-guide,Art,10,Paddock,Art,PHO-0021520,2023,,,Nehemiah Sliwoski,5.0
-guide,Art,11,Lush Camp,Art,PHO-0027723,2024,,,Julia Varga,5.0
-guide,Art,12,Coyote,Art,PHO-0034122,2025,,,Dylan VanWeelden,5.0
-guide,Art,13,Cherry Hill,Art,PHO-0025487,2024,,,Erin Riddle,5.0
-guide,Art,14,Woods,Art,PHO-0036287,2025,Taj Mahal,,Jason Redmond,5.0
-guide,Art,15,Galaxy Barn,Art,PHO-0045910,2026,Lyrics Born,,Norm Eder,5.0
-guide,Art,16,Curation,Art,PHO-0018868,2023,Andrew Marlin,,Heather Binns,5.0
 guide,Camping,1,Wild Camp,Camping,PHO-0030214,2024,,,Nikki Neumann,5.0
 guide,Camping,2,Lush Camp,Camping,PHO-0034639,2025,,,Erin Riddle,5.0
 guide,Camping,3,Lush Camp,Camping,PHO-0042062,2026,,,Brooke Hoyer,5.0
@@ -670,3 +654,19 @@ place_guide,Woods | Music,5,Woods,Music,PHO-0036285,2025,Taj Mahal,,Jason Redmon
 place_guide,Woods | Music,6,Woods,Music,PHO-0031037,2024,The Soul Rebels,,Norm Eder,5.0
 place_guide,Woods | Music,7,Woods,Music,PHO-0033827,2025,Ethnic Heritage Ensemble,,Brooke Hoyer,5.0
 place_guide,Woods | Sustainability,1,Woods,Sustainability,PHO-0045444,2026,,,Liz Devine,5.0
+guide,Art,1,Paddock,Art,PHO-0021520,2023,,,Nehemiah Sliwoski,5.0
+guide,Art,2,Galaxy Barn,Art,PHO-0045910,2026,Lyrics Born,,Norm Eder,5.0
+guide,Art,3,Woods,Art,PHO-0036287,2025,Taj Mahal,,Jason Redmond,5.0
+guide,Art,4,Cherry Hill,Art,PHO-0025487,2024,,,Erin Riddle,5.0
+guide,Art,5,Grove,Art,PHO-0043957,2026,Sgt. Papers,,Jaime Delacruz,5.0
+guide,Art,6,Windmill,Art,PHO-0041392,2026,,,Andy Meeks,5.0
+guide,Art,7,Courtyard,Art,PHO-0033533,2025,,,Brooke Hoyer,5.0
+guide,Art,8,Market,Art,PHO-0041312,2026,,,Andy Meeks,5.0
+guide,Art,9,The Refuge,Art,PHO-0055234,2022,,,Risa Scott,5.0
+guide,Art,10,Coyote,Art,PHO-0034122,2025,,,Dylan VanWeelden,5.0
+guide,Art,11,The Bluff,Art,PHO-0026654,2024,Kassa Overall,,Jason Redmond,5.0
+guide,Art,12,Coyote Stage,Art,PHO-0041221,2026,,,Andy Meeks,5.0
+guide,Art,13,Curation,Art,PHO-0018868,2023,Andrew Marlin,,Heather Binns,5.0
+guide,Art,14,Lucky Barn,Art,PHO-0041281,2026,,,Andy Meeks,5.0
+guide,Art,15,Welcome Lot (camp),Art,PHO-0049445,2026,,,Andy Meeks,5.0
+guide,Art,16,Lush Camp,Art,PHO-0027723,2024,,,Julia Varga,5.0

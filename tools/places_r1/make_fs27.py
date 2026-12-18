@@ -1,5 +1,5 @@
 """Dec 18 02:32 (Zale: "use the latest photos sent to you"). Photo Catalog's Zale-rated Farm sets
-(farm_photo_pointer_dec18.csv = work/photo_catalog/farm_sets_dec17/farm_guide_photo_pointer_dec18_draft2.csv,
+(farm_photo_pointer_dec18.csv = work/photo_catalog/farm_sets_dec17/farm_guide_photo_pointer_dec18_draft3.csv,
 built from the *_final_dec17/18.csv place sets) drive:
   - each guide's front-page photo (view=guide, rank 1) and second-lap photo (rank 2)   -> guide_photos_dec15.json hero
   - each guide's slide at a place (view=place_guide, rank 1)                            -> guide_rot15.json slides
