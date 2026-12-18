@@ -19,6 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
+ "story": {
+  "closed": "Izzy Hagerup makes gnarled, cello-laced indie rock under the name Prewn. Her bio says her second album, System, was never really designed for public consumption. Through the Window, her 2023 debut, was on BrooklynVegan's list of the year's 55 best albums.",
+  "p2": "System came out on Exploding In Sound on October 3, 2025, made the same list, and Stereogum put her among its 40 best new artists of 2025.",
+  "p3": "In 2026 she played the farm for the first time, and on August 4 she recorded a Live on KEXP studio session with songs from both albums and a newer one.",
+  "caption_2026": "First time on the farm, a year after System.",
+  "title": "Izzy Hagerup's gnarled, cello-laced indie rock.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
  "beats": [
   {
    "date": "2023",

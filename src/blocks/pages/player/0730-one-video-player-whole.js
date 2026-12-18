@@ -4734,8 +4734,10 @@
       var tg = e && e.target && e.target.closest ? e.target : null, hz = false;
       try { var rb = PH.shf.getBoundingClientRect(); hz = !!(e && e.clientY && e.clientY - rb.top < 26); } catch (x) {}
       if (e && e.detail === 0) return phLiner(true);
+      /* Dec 17 (User Testing): the thumb room around the controls starts 18px left of them and covered the right half of the
+         words "Liner notes", so a tap on the words often did nothing; a tap on the words or the handle always opens */
+      if (hz || (tg && tg.closest('.pk-vo-lnw,.pk-vo-hdl'))) return phLiner(true);
       if (PH.shf._near) return;
-      if (hz || (tg && tg.closest('.pk-vo-lnw,.pk-vo-hdl'))) phLiner(true);
     };
     /* Dec 13 20:07 (Zale): pulling the shelf up brings the liner notes up with the finger, the real notes already in it, and lets go
        smoothly into place (or back down if the pull was short) */

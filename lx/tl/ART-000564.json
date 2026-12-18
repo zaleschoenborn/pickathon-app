@@ -25,6 +25,7 @@
   "first_reach": 3,
   "with_copy_text": 10
  },
+ "story": null,
  "beats": [
   {
    "date": "1997",
@@ -263,8 +264,8 @@
    "play": "Yp2FcJaRWGZU",
    "sets": [
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Made a Penny",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/p2FcJaRWGZU/maxres2.jpg",
      "play": "Yp2FcJaRWGZU"
     },

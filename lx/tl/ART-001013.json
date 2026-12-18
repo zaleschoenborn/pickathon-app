@@ -19,6 +19,7 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
+ "story": null,
  "beats": [
   {
    "date": "1976",
@@ -124,7 +125,7 @@
      "play": ""
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "I&#x27;m Ready",
      "photo": "https://i.ytimg.com/vi/Gg7SjY32Iaw/maxres1.jpg",
      "play": "YGg7SjY32Iaw"

@@ -145,6 +145,16 @@
   function hood() {
     return (X && X.hoods[S.id]) || { n: S.id, hook: '', ic: '', ph: [], builds: [] };
   }
+  /* Dec 17 20:39 (Zale): a swipe on a Farm guide's photo stays in that place: more photos of the same place, guide and summer
+     (Design: Farm's curated set first, then the place's gallery, then that year's build photos for Art). Loads the place data on first call. */
+  window.__pkPlacePics = function (id, lk, y) {
+    if (!X) { load(); return null; }
+    var h = X.hoods[id] || {}, out = [], seen = {}, add = function (i, yy, po) { if (i && !seen[i] && (!y || String(yy) === String(y))) { seen[i] = 1; out.push({ i: i, y: yy, p: po || '' }); } };
+    ((((window.pkplPlaceGal17 || {})[id]) || {})[lk] || []).forEach(function (x) { add(x.i, x.y, x.p); });
+    (((h.gal || {})[lk]) || []).forEach(function (x) { add(x.i, x.y, x.po); });
+    if (lk === 'art') (h.builds || []).forEach(function (b) { [b.cover].concat(b.ph || []).forEach(function (i) { add(i, b.y, ''); }); });
+    return out;
+  };
   function dayName(id) {
     var x = (D().days || []).filter(function (d) {
       return d.id === id;
@@ -354,7 +364,45 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz){background:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{height:min(58vh,520px)!important;min-height:340px!important;border-radius:24px 24px 0 0!important;overflow:hidden!important;background-color:#15110F!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win:before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(21,17,15,.7),rgba(21,17,15,0))}',
-      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:38px!important;height:38px!important;border-radius:50%!important;background:rgba(21,17,15,.42)!important;border:1px solid rgba(242,237,227,.22)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb{width:44px!important;height:44px!important;border-radius:50%!important;background:rgba(21,17,15,.8)!important;border:1.5px solid rgba(242,237,227,.6)!important;box-shadow:0 2px 12px rgba(0,0,0,.5)!important;color:#F2EDE3!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:4!important}',
+      '/* Dec 17 (Zale via Studio -480): phone schedule rows get more love: photo 42% of the row, time and lineup on it, name, style in gold, one line, balanced */ ',
+      '@media (max-width:899px){html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar{display:grid!important;grid-template-columns:42% 1fr!important;column-gap:16px!important;align-items:center!important;padding:14px 16px!important;min-height:0!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p{width:100%!important;height:auto!important;aspect-ratio:4/3!important;border-radius:14px!important;background-size:cover!important;background-position:center 30%!important;position:relative!important;overflow:hidden!important}',
+      "html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p:after{content:'';position:absolute;inset:45% 0 0 0;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.78))}",
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p b{position:absolute!important;left:10px!important;bottom:22px!important;z-index:1;font:800 17px/1 Bricolage Grotesque,system-ui,sans-serif!important;color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p em{position:absolute!important;left:10px!important;bottom:8px!important;z-index:1;font:800 11px/1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.12em!important;color:#F2CF62!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p i{position:absolute!important;z-index:1}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx b{font:800 19px/1.15 Bricolage Grotesque,system-ui,sans-serif!important;color:#F2EDE3!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx em{font:700 14px/1.2 Bricolage Grotesque,system-ui,sans-serif!important;color:#F2CF62!important;font-style:normal!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .tx small{font:400 14px/1.35 Bricolage Grotesque,system-ui,sans-serif!important;color:#CFC9BC!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}',
+      '/* Dec 17 15:32-15:47 (Zale via Studio -485): name on the day row, sliding underline, clear day starts, edge under the bar, play ring off faces */ ',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs{display:flex!important;align-items:center!important;box-shadow:0 1px 0 rgba(242,237,227,.12),0 12px 16px -10px rgba(0,0,0,.75)!important;padding:0 8px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn{display:none;align-items:center;gap:8px;flex:0 0 auto;padding:0 8px 0 6px;max-width:38%}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn img{width:30px;height:30px;object-fit:contain}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn b{font:400 17px/1.05 "Pickathon 2014",sans-serif;color:#F2EDE3;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn{display:flex}',
+      /* Dec 17 20:52 (Zale): once the photo starts to shrink it has a finished bottom edge, and the buttons slide under it */
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal.pkpv-g17e{box-shadow:0 1px 0 rgba(242,237,227,.14),0 14px 18px -10px rgba(0,0,0,.8)!important;overflow-y:hidden}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{will-change:clip-path}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs .pkpv-days{position:relative!important;flex:1 1 auto!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-day{min-height:52px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-day b{font-size:18px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-day small{font-size:12px!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-day[aria-pressed=true]:after{display:none!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ul{position:absolute;left:0;bottom:-1px;height:3px;background:#F2CF62;border-radius:2px;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-dh{display:flex!important;align-items:baseline!important;gap:12px!important;padding:26px 16px 12px!important;background:#1C1816!important;border-top:1px solid rgba(242,207,98,.35)!important;border-bottom:1px solid #3F383A!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-dh b{font:400 26px/1 "Pickathon 2014",sans-serif!important;letter-spacing:.03em!important;color:#F2CF62!important;text-transform:uppercase}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-dh span{font:600 15px/1.2 Bricolage Grotesque,system-ui,sans-serif!important;color:#CFC9BC!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p i{left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;margin:0!important;transform:translate(-50%,-50%)!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ar > .p{background-position:center 12%!important}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-ms{padding:6px 0 40px}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc{padding:18px 20px;border-bottom:1px solid #3F383A;display:flex;flex-direction:column;gap:6px}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc small{font:800 12px/1 Bricolage Grotesque,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc b{font:700 18px/1.3 Bricolage Grotesque,system-ui,sans-serif;color:#F2EDE3}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc em{align-self:flex-start;font:700 12px/1 Bricolage Grotesque,system-ui,sans-serif;font-style:normal;color:#15110F;background:#F2CF62;border-radius:12px;padding:5px 9px}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-msc p{margin:0;font:400 15px/1.45 Bricolage Grotesque,system-ui,sans-serif;color:#CFC9BC}',
+      'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb svg{width:22px!important;height:22px!important;stroke:#F2EDE3!important;stroke-width:2.2!important}',   /* Zale 13:29: back and share always visible */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{left:0!important;right:0!important;bottom:0!important;padding:70px 20px 58px!important;background:linear-gradient(to bottom,rgba(21,17,15,0),rgba(21,17,15,.5) 45%,rgba(21,17,15,.7) 100%)!important;z-index:3}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap > div{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap small{grid-column:1 / -1;font:800 14px/1 Bricolage Grotesque,system-ui,sans-serif!important;letter-spacing:.14em!important;color:#F2EDE3!important;margin:0 0 8px!important;text-transform:none!important}',
@@ -469,6 +517,7 @@
     comedy: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>',
     wellness: '<path d="M12 20c-5-2.5-7-6-7-10 3 0 5.5 1.5 7 4 1.5-2.5 4-4 7-4 0 4-2 7.5-7 10z"/>',
     craft: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/>',
+    mission: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',   /* Dec 17 (Studio -495): the guide's Mission icon, one icon everywhere */
     curation: '<path d="M4 11h16v2a8 8 0 0 1-16 0z"/><path d="M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>'
   };
   function guideList() {
@@ -480,6 +529,7 @@
       else out.push({ k: x.l, n: x.n || GW[x.l] || x.l });
     });
     if ((h.builds || []).length) out.splice(out[0] && out[0].k === 'music' ? 1 : 0, 0, { k: 'art', n: 'Art' });
+    if (window.__pkMission && window.__pkMission(S.id).length) out.splice(Math.min(out.length, out.some(function (x) { return x.k === 'art'; }) ? (out[0].k === 'music' ? 2 : 1) : 1), 0, { k: 'mission', n: 'Mission' });   /* Dec 17 18:20 (Zale): Mission beside Music and Art where the place has a hero story */
     return out;
   }
   function guideRow(onPick) {
@@ -488,7 +538,7 @@
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'What is here');
     if (G.length < (PV17 ? 1 : 2)) return row;
-    var cur = S.tab === 'art' ? 'art' : S.chip !== 'all' ? S.chip : '';
+    var cur = S.tab === 'art' ? 'art' : S.tab === 'mission' ? 'mission' : S.chip !== 'all' ? S.chip : '';
     G.forEach(function (g) {
       var b = E('button', 'pkpv-gi' + (g.k === cur ? ' on' : ''));
       b.type = 'button';
@@ -508,6 +558,9 @@
     S.b = null;
     if (k === 'art') {
       S.tab = 'art';
+      S.chip = 'all';
+    } else if (k === 'mission') {
+      S.tab = 'mission';
       S.chip = 'all';
     } else {
       S.tab = 'sched';
@@ -729,9 +782,17 @@
     var R = allRows(S.id), D9 = daysOf(R), nm = nowName(), cur = (LUN[S.chip] || '') && S.chip !== 'all' ? LUN[S.chip] : '';
     var pg = pegs([], redraw), heads = [];
     host.appendChild(pg);
+    if (PV17) {   /* Dec 17 15:32-15:47 (Zale): the place name rides on the day row once the title fades; the gold underline slides between days */
+      var h17 = hood(), pn = E('div', 'pkpv-pn');
+      if (h17.ic) { var pi = E('img'); pi.alt = ''; pi.src = h17.ic; pn.appendChild(pi); }
+      pn.appendChild(E('b', '', h17.n || ''));
+      pg.insertBefore(pn, pg.firstChild);
+      var dys = pg.querySelector('.pkpv-days');
+      if (dys) { var ul = E('i', 'pkpv-ul'); dys.appendChild(ul); setTimeout(function () { var on0 = dys.querySelector('button[aria-pressed=true]'); if (on0) { ul.style.width = (on0.offsetWidth * 0.56) + 'px'; ul.style.transform = 'translateX(' + (on0.offsetLeft + on0.offsetWidth * 0.22) + 'px)'; } }, 0); }
+    }
     var btns = function () { return Array.prototype.slice.call(pg.querySelectorAll('.pkpv-days button')); };
     var scroller = function () { var n = host; while (n && n !== document.body) { var o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 2) return n; n = n.parentElement; } return document.scrollingElement; };
-    var mark = function (id) { S.day = id; var ix = D9.map(function (d) { return d.id; }).indexOf(id); btns().forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === ix)); b.classList.toggle('on', i === ix); }); };
+    var mark = function (id) { S.day = id; var ix = D9.map(function (d) { return d.id; }).indexOf(id); btns().forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === ix)); b.classList.toggle('on', i === ix); }); var ul = pg.querySelector('.pkpv-ul'), bb = btns()[ix]; if (ul && bb) { ul.style.width = (bb.offsetWidth * 0.56) + 'px'; ul.style.transform = 'translateX(' + (bb.offsetLeft + bb.offsetWidth * 0.22) + 'px)'; } };
     btns().forEach(function (b, i) { b.onclick = function (e) { e.stopPropagation(); var hd = heads[i]; if (!hd) return; var sc = scroller(), top = hd.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - pg.offsetHeight - 4; try { sc.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (x) { sc.scrollTop = top; } mark(D9[i].id); }; });
     var PL = [];
     D9.forEach(function (d) {
@@ -1010,7 +1071,7 @@
       tag = function (x, k) {
         return { i: x.i, y: x.y, n: x.n || '', po: x.po || '', k: k };
       };
-    if (S.chip !== 'all') {
+    if (S.chip !== 'all' && !(((window.pkplPlaceGal17 || {})[S.id] || {})[S.chip] || []).length) {
       var one = (g[S.chip] || []).map(function (x) {
         return tag(x, S.chip);
       });
@@ -1039,7 +1100,22 @@
       }
       if (sl) { sl.lab = (gd.k === 'art' ? 'Art' : gd.n) + ' at ' + (/^the /i.test(h.n) ? h.n : 'The ' + h.n) + (sl.y ? ' \u00b7 ' + sl.y : ''); slides.push(sl); }
     });
-    if (S.chip === 'all' && S.tab !== 'art' && slides.length > 1) return slides;
+    /* Dec 17 (Zale): opened from the map, show breadth first: one photo per lineup, then a second lap with each lineup's next photo,
+       up to five laps; a thin lineup (Food, Drinks) drops out of later laps. Laps 2-5 come only from Design: Farm's curated gallery. */
+    var G17 = (window.pkplPlaceGal17 || {})[S.id] || {};
+    if (S.chip === 'all' && S.tab !== 'art' && (slides.length > 1 || (slides.length && Object.keys(G17).length))) {
+      var u17 = {}, q17 = {}, lap1 = slides.slice();
+      lap1.forEach(function (s0) { var L0 = (G17[s0.k] || [])[0]; if (L0 && L0.lead) { s0.i = L0.i; s0.y = L0.y || s0.y; s0.po = L0.p || ''; } u17[s0.i] = 1; });   /* a curated lead replaces the stand-in first photo */
+      lap1.forEach(function (s0) { q17[s0.k] = (G17[s0.k] || []).filter(function (x) { return x.i && !u17[x.i]; }); });
+      for (var lp = 1; lp < 5; lp++) lap1.forEach(function (s0) { var x = q17[s0.k].shift(); if (x) { u17[x.i] = 1; slides.push({ i: x.i, y: x.y, po: x.p || '', k: s0.k, big: s0.big, line: s0.line, lab: s0.lab.replace(/ \u00b7 \d{4}$/, '') + (x.y ? ' \u00b7 ' + x.y : '') }); } });
+      return slides;
+    }
+    var c17 = S.tab === 'art' ? 'art' : S.chip;
+    if (c17 !== 'all' && (G17[c17] || []).length) {   /* opened from a guide: that lineup's own photos, its guide slide first */
+      var f17 = slides.filter(function (s0) { return s0.k === c17; })[0], o17 = f17 ? [f17] : [];
+      G17[c17].forEach(function (x) { if (!f17 || x.i !== f17.i) o17.push({ i: x.i, y: x.y, po: x.p || '', k: c17, big: f17 ? f17.big : '', line: f17 ? f17.line : '' }); });
+      return o17.slice(0, 5);
+    }
     var Y = {},
       out = [];
     (h.builds || []).forEach(function (b) {
@@ -1123,7 +1199,7 @@
         bg.textContent = p.big || p.bn || (p.n && p.n !== h.n ? p.n : '') || h.t || h.n;
         ln.textContent = p.line || '';
         ln.hidden = !p.line;
-        if (PV17) { var LB9 = { art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft' }, ck9 = S.tab === 'art' ? 'art' : S.chip && S.chip !== 'all' ? S.chip : (p.bn ? 'art' : p.k || ''); bg.textContent = h.n + (ck9 ? ' ' + (LB9[ck9] || GW[ck9] || ck9) : ''); ln.textContent = (ck9 && S.chip === 'all' && S.tab !== 'art' ? p.line : '') || (ck9 && window.__pkGuideLine ? window.__pkGuideLine(ck9, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 03:32 (Zale): each photo in the rotation names its own lineup ('Woods Art') with that guide's line for the place */   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
+        if (PV17) { var LB9 = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft' }, ck9 = S.tab === 'art' ? 'art' : S.chip && S.chip !== 'all' ? S.chip : (p.bn ? 'art' : p.k || ''); bg.textContent = h.n + (ck9 ? ' ' + (LB9[ck9] || GW[ck9] || ck9) : ''); ln.textContent = (ck9 === 'mission' ? p.line : '') || (ck9 && window.__pkGuideLine ? window.__pkGuideLine(ck9, S.id) : '') || h.hook || p.line || ''; ln.hidden = !ln.textContent; }   /* Dec 17 03:32 (Zale): each photo in the rotation names its own lineup ('Woods Art') with that guide's line for the place */   /* Dec 17 (Zale): the place card reads like the guide card: year, emblem + "Courtyard DJs", the place's line */
         if (p.lab && el) Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { x.classList.toggle('show', x.getAttribute('data-g') === p.k); });
         if (PV17 && el) { var gk9 = p.bn || p.k === 'art' ? 'art' : p.k; Array.prototype.forEach.call(el.querySelectorAll('.pkpv-gi'), function (x) { var on9 = x.getAttribute('data-g') === gk9; x.classList.toggle('show', on9); if (on9) { var rw9 = x.parentElement, l9 = x.offsetLeft - rw9.scrollLeft, r9 = l9 + x.offsetWidth; if (l9 < 8 || r9 > rw9.clientWidth - 8) { try { rw9.scrollTo({ left: Math.max(0, x.offsetLeft - (l9 < 8 ? 20 : rw9.clientWidth - x.offsetWidth - 20)), behavior: 'smooth' }); } catch (e9) {} } } }); }   /* Dec 17 03:27 (Zale): the button for the photo on screen lights up and the row nudges just enough to show it */
         var on = nd > 1 ? Math.round((k * (nd - 1)) / Math.max(1, G.length - 1)) : 0;
@@ -1143,6 +1219,7 @@
       tr.addEventListener('pointerdown', stop, { passive: true });
       w._rt = setInterval(function () {
         if (!document.body.contains(w)) return clearInterval(w._rt);
+        if (window.__pkFarmHeld) return;   /* Dec 17 15:30 (Zale): no rotation after the first touch on the Farm */
         tr.scrollTo({ left: ((at + 1) % G.length) * tr.clientWidth, behavior: at + 1 >= G.length ? 'auto' : 'smooth' });
       }, 5200);
     }
@@ -1188,6 +1265,41 @@
       return o;
     });
   }
+  /* Dec 17 13:35 (Zale): on a phone, the photo starts big and shrinks as you scroll to a video-player strip at the top; the schedule rides
+     up under its bottom edge, the lineup buttons slide under it, the words fade, and the day strip locks just below it. One scroll
+     listener; it writes styles only when a value changes. */
+  function pv17Shrink() {
+    if (!el || window.innerWidth >= 900) return;
+    var w = el.querySelector('.pkpv-win'); if (!w) return;
+    var g = w.querySelector('.pkpv-gal'), cap = w.querySelector('.pkpv-cap'), gr = el.querySelector('.pkpv-gr'), pg = el.querySelector('.pkpv-pegs');
+    if (!w.__h0) {
+      var H0 = Math.round(w.getBoundingClientRect().height), HM = w.querySelector('iframe, video') ? Math.round(Math.min(el.clientWidth, 520) * 9 / 16) : 100;   /* Zale 15:32: a photo shrinks to a 100px banner; a video stays 16:9, never cropped */
+      if (!H0 || H0 <= HM + 40) return;
+      w.__h0 = H0; w.__hm = HM;
+      var sp = E('div', 'pkpv-sp17'); sp.style.height = (H0 - HM) + 'px'; sp.setAttribute('aria-hidden', 'true');
+      w.parentNode.insertBefore(sp, w.nextSibling);
+      w.style.setProperty('height', HM + 'px', 'important'); w.style.setProperty('min-height', '0', 'important');
+      w.style.setProperty('overflow', 'visible', 'important'); w.style.setProperty('z-index', '6', 'important');
+      if (pg) { pg.style.setProperty('top', HM + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
+      w.__last = -1;
+    }
+    var H0b = w.__h0, HMb = w.__hm, st0 = el.scrollTop, s = Math.max(0, Math.min(st0, H0b - HMb)), pull = st0 < 0 ? -st0 : 0, gh = H0b - s + pull;   /* Dec 17 20:52 (Zale): pulled down at the top, the photo grows from its center instead of sliding */
+    if (st0 === w.__last) return; w.__last = st0;
+    if (g) { g.style.setProperty('height', gh + 'px', 'important'); g.style.setProperty('bottom', 'auto', 'important'); g.style.transform = pull ? 'translateY(' + (-pull) + 'px)' : ''; g.classList.toggle('pkpv-g17e', gh < H0b - 4); }
+    w.querySelectorAll('.pkpv-sl').forEach(function (x) { x.style.setProperty('height', gh + 'px', 'important'); });
+    if (cap) { cap.style.setProperty('top', 'auto', 'important'); cap.style.setProperty('bottom', (HMb - gh) + 'px', 'important'); cap.style.opacity = String(Math.max(0, 1 - s / ((H0b - HMb) * 0.6))); cap.style.pointerEvents = s > 20 ? 'none' : ''; }
+    if (gr) { gr.style.setProperty('z-index', '7', 'important'); var cut = HMb - (gr.getBoundingClientRect().top - el.getBoundingClientRect().top); gr.style.clipPath = cut > 0 ? 'inset(' + Math.min(cut, gr.offsetHeight + 2) + 'px 0 0 0)' : ''; }   /* Dec 17 20:52 (Zale): the Music and Art buttons tuck smoothly under the photo's edge instead of snapping behind it */
+    if (pg) pg.classList.toggle('pkpv-pg17', gh <= HMb + 24);   /* collapsed: the place name shows on the day row */
+  }
+  function pv17Hook() {
+    if (!el || el.__pv17) return; el.__pv17 = 1;
+    var ax = null;   /* Dec 17 20:52 (Zale): the photo scooted left on a pull down: a mostly vertical drag locks the gallery's sideways scroll */
+    el.addEventListener('touchstart', function (e) { var gg = e.target.closest && e.target.closest('.pkpv-gal'); ax = gg && e.touches.length === 1 ? { g: gg, x: e.touches[0].clientX, y: e.touches[0].clientY, d: '' } : null; }, { passive: true });
+    el.addEventListener('touchmove', function (e) { if (!ax || ax.d) return; var dx = Math.abs(e.touches[0].clientX - ax.x), dy = Math.abs(e.touches[0].clientY - ax.y); if (dx < 6 && dy < 6) return; ax.d = dy > dx ? 'y' : 'x'; if (ax.d === 'y') ax.g.style.overflowX = 'hidden'; }, { passive: true });
+    var axEnd = function () { if (ax && ax.d === 'y') { var gg = ax.g; setTimeout(function () { gg.style.overflowX = ''; }, 60); } ax = null; };
+    el.addEventListener('touchend', axEnd, { passive: true }); el.addEventListener('touchcancel', axEnd, { passive: true });
+    var q = 0; el.addEventListener('scroll', function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; pv17Shrink(); }); }, { passive: true });
+  }
   var PV17 = true;   /* Dec 17 03:08 (Zale): place card in the guide-card style (design_farm builds it) */
   function draw() {
     if (!el) return;
@@ -1195,6 +1307,7 @@
     el.textContent = '';
     var h = hood();
     if (S.tab === 'art') return drawArt(keep);
+    if (S.tab === 'mission') return drawMission(keep);
     var R = allRows(S.id),
       L = lineupsOf(R),
       cur = L.filter(function (x) {
@@ -1202,6 +1315,7 @@
       })[0];
     el.appendChild(winGal(gallery(L)));
     var sh = E('div', 'pkpv-sh');
+    if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }
     if (!PV17) sh.appendChild(head());
     sh.appendChild(guideRow(pickGuide));
     var bd0 = PV17 ? null : band();
@@ -1305,7 +1419,31 @@
   function pnm(b) {
     return (b && b.pn) || hood().n;
   }
+  /* Dec 17 18:20 (Zale): the place's Mission: its hero stories, downstream first (where the materials went), then who learned by
+     building it, then the build; photos rotate in that order; each story below with its year, build and status */
+  function drawMission(keep) {
+    if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }
+    var M9 = (window.__pkMission && window.__pkMission(S.id)) || [], G = [];
+    M9.forEach(function (r) { (r.slides || []).forEach(function (z) { if (G.length < 8 && z.i) G.push({ i: z.i, y: r.y, po: z.p || '', k: 'mission', big: '', line: r.head || z.w || '', lab: '' }); }); });
+    el.appendChild(winGal(G));
+    var sh = E('div', 'pkpv-sh');
+    sh.appendChild(guideRow(pickGuide));
+    var ls = E('div', 'pkpv-ms');
+    M9.forEach(function (r) {
+      var c = E('div', 'pkpv-msc');
+      c.appendChild(E('small', '', r.y + (r.build ? ' \u00b7 ' + String(r.build).split(' \u00b7 ')[0] : '')));   /* the build's name, not its makers (Zale 13:28) */
+      c.appendChild(E('b', '', r.head || ''));
+      if (r.status && r.status !== 'DELIVERED') c.appendChild(E('em', '', r.status === 'IN PROGRESS' ? 'In progress' : 'Planned'));
+      if (r.short) c.appendChild(E('p', '', r.short));
+      if (r.train) c.appendChild(E('p', '', r.train));
+      ls.appendChild(c);
+    });
+    sh.appendChild(ls);
+    el.appendChild(sh);
+    el.scrollTop = keep || 0;
+  }
   function drawArt(keep) {
+    if (PV17) { pv17Hook(); setTimeout(pv17Shrink, 0); setTimeout(pv17Shrink, 400); }
     var h = hood(),
       B = h.builds || [];
     if (S.b) return drawBuild(S.b);
@@ -1357,20 +1495,15 @@
   function drawBuild(b) {
     var h = hood(),
       ph = b.ph && b.ph.length ? b.ph : [(h.ph[0] || {}).i || ''];
-    var w = win(ph[S.bi % ph.length], pnm(b) + ' · ' + b.y, b.n || pnm(b) + ' ' + b.y, ph.length, S.bi % ph.length);
-    w.style.height = 'min(110vw,560px)';
-    w.style.maxHeight = 'none';
-    w.style.position = 'relative';
-    w.onclick = function (e) {
-      if (e.target.closest('.pkpv-cb')) return;
-      S.bi = (S.bi + 1) % ph.length;
-      w.style.backgroundImage = 'url("' + ph[S.bi] + '")';
-      var d = w.querySelectorAll('.pkpv-dots i');
-      Array.prototype.forEach.call(d, function (x, k) {
-        x.className = k === S.bi ? 'on' : '';
-      });
-    };
+    var w = win('', pnm(b) + ' · ' + b.y, b.n || pnm(b) + ' ' + b.y, ph.length, S.bi % ph.length);
+    /* Dec 17 20:57 (Zale: the Fractal Forest page was "scary bad", a photo strip over a black gap): the build's photos are the same
+       swipe gallery as the place card, so the photo shrinks to the banner as you scroll and the words sit low on it */
+    var gb = E('div', 'pkpv-gal');
+    ph.forEach(function (u) { var sl = E('div', 'pkpv-sl'), im = E('img'); im.alt = ''; im.src = u; im.decoding = 'async'; sl.appendChild(im); gb.appendChild(sl); });
+    w.insertBefore(gb, w.firstChild); w.classList.add('pkpv-gw');
+    gb.addEventListener('scroll', function () { var k = Math.round(gb.scrollLeft / Math.max(1, gb.clientWidth)); if (k === S.bi) return; S.bi = k; Array.prototype.forEach.call(w.querySelectorAll('.pkpv-dots i'), function (x, j) { x.className = j === k ? 'on' : ''; }); }, { passive: true });
     el.appendChild(w);
+    if (S.bi) requestAnimationFrame(function () { gb.scrollLeft = S.bi * gb.clientWidth; });
     var sh = E('div', 'pkpv-sh'),
       bn = E('div', 'pkpv-bn');
     bn.appendChild(E('h3', '', pnm(b) + ' ' + b.y));
@@ -1562,7 +1695,7 @@
   };
   /* Dec 15 (design_farm-166/-168): the same first rows the place's Schedule shows, as data, so the Farm's half card and this sheet never
      disagree. __pkPlaceRows(id, {day, chip, n}) -> Promise of {day, days:[{id, f}], chips:[{l, n}], rows:[{t, n, a, s, i, l, kind, g,
-     key, u}]}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
+     key, u, ol}], days[].hours}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
   window.__pkPlaceRows = function (id, o) {
     o = o || {};
     return load().then(function () {
@@ -1578,10 +1711,14 @@
       return {
         day: day,
         chip: chip,
-        days: Ds.map(function (x) { return { id: x.id, f: x.f || '' }; }),
+        days: Ds.map(function (x) {   /* Dec 17 (Studio -480): each day's hours for the shown lineup (Music when Everything), e.g. "6 PM to 1 AM" */
+          var dr = R.filter(function (r) { return r.day === x.id && (chip === 'all' ? r.l === 'music' : r.l === chip); });
+          if (!dr.length) dr = R.filter(function (r) { return r.day === x.id; });
+          return { id: x.id, f: x.f || '', hours: dr.length ? span(dr) : '' };
+        }),
         chips: lineupsOf(R).map(function (x) { return { l: x.l, n: x.n }; }),
         rows: rows.map(function (r) {
-          return { t: r.t, n: r.n, a: r.ak, s: r.s, i: r.i, l: r.l, kind: r.kind, g: r.g, key: r.key, u: r.u };
+          return { t: r.t, n: r.n, a: r.ak, s: r.s, ol: r.ol || '', i: r.i, l: r.l, kind: r.kind, g: r.g, key: r.key, u: r.u };
         }),
       };
     });

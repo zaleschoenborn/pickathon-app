@@ -20,6 +20,7 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
+ "story": null,
  "beats": [
   {
    "date": "1981-06",
@@ -170,13 +171,13 @@
    "source": "lineup:samamidon:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/0b372882a868.jpg",
+   "photo": "tools/lineup_2027_r1/img/6ef2d0da1087.jpg",
    "play": "Y19Wm3S86fco",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 12:40 pm",
-     "photo": "tools/lineup_2027_r1/img/0b372882a868.jpg",
+     "photo": "tools/lineup_2027_r1/img/6ef2d0da1087.jpg",
      "play": ""
     },
     {
@@ -186,15 +187,9 @@
      "play": "Y19Wm3S86fco"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Your Lone Journey",
-     "photo": "tools/lineup_2027_r1/img/6c101c9f64da.jpg",
-     "play": "YZvhrZibqG-Q"
-    },
-    {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Down The Line",
-     "photo": "tools/lineup_2027_r1/img/6ef2d0da1087.jpg",
+     "photo": "tools/lineup_2027_r1/img/6c101c9f64da.jpg",
      "play": "YHuE7pa2FQk0"
     }
    ],

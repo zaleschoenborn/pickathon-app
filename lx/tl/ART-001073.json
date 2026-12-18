@@ -22,6 +22,7 @@
   "first_reach": 4,
   "with_copy_text": 8
  },
+ "story": null,
  "beats": [
   {
    "date": "2007",
@@ -169,8 +170,8 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Sweeter Than The Scars",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/H4Wib5rJaS4/maxresdefault.jpg",
      "play": "YH4Wib5rJaS4"
     },

@@ -46,6 +46,21 @@ for f in [x for x in (newest('series_seasons_dec17_draft*.csv'), newest('series_
             b['photo_pho_id'] = r['photo_pho_id']; ph = web(r['photo_pho_id'])
             if ph: b['photo'] = ph; stats['photo'] += 1
         sea['build'] = b
+# Dec 18 (design_studio-479, pickathon_history-204): Zale's settled season names, by PLY id, win over any earlier or DRAFT name.
+# A season with no row here and no build keeps "Season YEAR" alone (Galaxy Barn 2006-19, Lucky Barn before 2024).
+cn = newest('concept_names_dec15*.csv'); applied = 0; cn_miss = []
+if cn:
+    PLYB = {b['ply_id']: (sh, y, b) for sh in d['sh'] for y, sea in sh['sea'].items() for b in [sea.get('build')] if b and b.get('ply_id')}
+    for r in csv.DictReader(open(cn, encoding='utf-8-sig')):
+        nm = r['concept_name'].strip()
+        if not nm: continue
+        hit = PLYB.get(r['ply_id'])
+        if hit:
+            hit[2]['concept_name'] = nm; hit[2].pop('name_options', None); applied += 1; continue
+        sh = IDX.get(SHOW.get(r['place'], r['place'])) or IDX.get(r['place'])
+        if not sh or r['year'] not in sh['sea']: cn_miss.append((r['place'], r['year'])); continue
+        b = sh['sea'][r['year']].setdefault('build', {'ply_id': r['ply_id'], 'makers': '', 'caption': ''}); b['concept_name'] = nm; b.pop('name_options', None); applied += 1
+stats['names_applied'] = applied; stats['names_no_season'] = sorted(set(cn_miss))
 bf = newest('series_beats_dec17_draft*.csv')
 if bf:
     for sh in d['sh']: sh.pop('beats', None)

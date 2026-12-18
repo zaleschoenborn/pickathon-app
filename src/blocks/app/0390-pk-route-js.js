@@ -231,7 +231,7 @@
       v = P.slice(1).join('/');
     if (k === 'artist' && v) {
       if (!y && d.artists && d.artists[v]) return { r: 'artist', x: { a: v } };
-      return { r: 'act', x: y ? { n: actName(d, y, v), y: y } : { n: actName(d, '', v) } };
+      return { r: 'act', x: y ? { n: actName(d, y, v), y: y } : { n: actName(d, '', v), noTm: true } };
     }
     if ((k === 'hood' || k === 'neighborhood') && v) {
       var id = hoodId(d, v);
