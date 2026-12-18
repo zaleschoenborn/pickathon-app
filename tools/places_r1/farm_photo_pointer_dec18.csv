@@ -1,0 +1,296 @@
+view,key,rank,place,lineup,pho_id,year,subject,listing,credit,zale
+place,Galaxy Barn,1,Galaxy Barn,Music,PHO-0012613,2019,Richard Swift Hex Band,,Todd Cooper,5.0
+place,Galaxy Barn,2,Galaxy Barn,DJs,PHO-0024776,2024,DJ Papi Fimbres,,Dylan VanWeelden,5.0
+place,Galaxy Barn,3,Galaxy Barn,Art,PHO-0041971,2026,,,Brooke Hoyer,5.0
+place,Galaxy Barn,4,Galaxy Barn,Music,PHO-0001832,2015,Ty Segall,,Drew Bandy,5.0
+place,Galaxy Barn,5,Galaxy Barn,Music,PHO-0002165,2015,Kamasi Washington,,Todd Cooper,5.0
+place,Galaxy Barn,6,Galaxy Barn,Music,PHO-0004353,2017,Alex Cameron,,Ramon Dompor,5.0
+place,Galaxy Barn,7,Galaxy Barn,Music,PHO-0000382,2014,The War on Drugs,,Drew Bandy,5.0
+place,Woods,1,Woods,Music,PHO-0002378,2016,Cory Henry,,Tim LaBarge,5.0
+place,Woods,2,Woods,Literary,PHO-0024601,2024,Spoken Word,,Brooke Hoyer,5.0
+place,Woods,3,Woods,Music,PHO-0012139,2019,Khruangbin,,Dylan VanWeelden,5.0
+place,Woods,4,Woods,Music,PHO-0008241,2018,The War and Treaty,,Jan Sonnenmair,5.0
+place,Woods,5,Woods,Music,PHO-0006201,2018,Built to Spill,,Tim LaBarge,5.0
+place,Woods,6,Woods,Music,PHO-0008920,2019,Fruit Bats,,Brud Giles,5.0
+place,Woods,7,Woods,Music,PHO-0007731,2018,Orkesta Mendoza,,Brud Giles,5.0
+place,Paddock,1,Paddock,Music,PHO-0033360,2025,Being Dead,,Brooke Hoyer,5.0
+place,Paddock,2,Paddock,Food,PHO-0041331,2026,,,Andy Meeks,5.0
+place,Paddock,3,Paddock,Art,PHO-0021520,2023,,,Nehemiah Sliwoski,5.0
+place,Paddock,4,Paddock,Other,PHO-0039234,2025,,,Paddock,5.0
+place,Paddock,5,Paddock,Craft,PHO-0032894,2025,,,Andy Meeks,5.0
+place,Paddock,6,Paddock,Mission,PHO-0039366,2025,,,Paddock,5.0
+place,Paddock,7,Paddock,Music,PHO-0040496,2025,Ocie Elliott,,Sara Northrup,5.0
+place,Cherry Hill,1,Cherry Hill,Music,PHO-0044371,2026,The Travelin' McCourys,,Jason Redmond,5.0
+place,Cherry Hill,2,Cherry Hill,Mission,PHO-0039033,2025,Frente Cumbiero,,Mark Stein,5.0
+place,Cherry Hill,3,Cherry Hill,Other,PHO-0040128,2025,,,Risa Scott,5.0
+place,Cherry Hill,4,Cherry Hill,Art,PHO-0040129,2025,,,Risa Scott,5.0
+place,Cherry Hill,5,Cherry Hill,Music,PHO-0045159,2026,The South Hill Experiment,,Ken Pappanduros,5.0
+place,Cherry Hill,6,Cherry Hill,Music,PHO-0019066,2023,Thee Sinseers,,Jaime Delacruz,5.0
+place,Cherry Hill,7,Cherry Hill,Music,PHO-0039048,2025,The Rumble,,Mark Stein,5.0
+place,Grove,1,Grove,,PHO-0050549,2025,,,DylanVanWeelden Johnny Franco Grove,5
+place,Grove,2,Grove,Mission,PHO-0042210,2026,,,Brooke Hoyer,5
+place,Grove,3,Grove,Drinks,PHO-0032958,2025,,,Andy Meeks,5
+place,Grove,4,Grove,Music,PHO-0032424,2024,New Constellations,,Teresa Meier,5
+place,Grove,5,Grove,Art,PHO-0043957,2026,Sgt. Papers,,Jaime Delacruz,5
+place,Grove,6,Grove,DJs,PHO-0019174,2023,Bri Drennon,,Jason Redmond,5
+place,Grove,7,Grove,Drinks,PHO-0041265,2026,,,Andy Meeks,5
+place,Courtyard,1,Courtyard,Art,PHO-0033533,2025,,,Brooke Hoyer,5
+place,Courtyard,2,Courtyard,DJs,PHO-0033542,2025,,,Brooke Hoyer,5
+place,Courtyard,3,Courtyard,Music,PHO-0044545,2026,K Marie,,Justin Kent,5
+place,Courtyard,4,Courtyard,Sustainability,PHO-0024975,2024,,,Dylan VanWeelden,5
+place,Courtyard,5,Courtyard,Wellness,PHO-0027684,2024,Flow Yoga with Danny Meza,,Julia Varga,5
+place,Courtyard,6,Courtyard,Sponsors,PHO-0019110,2023,Bobby D,,Jared Lichtenberg,5
+place,Courtyard,7,Courtyard,Art,PHO-0040318,2025,,,Sara Northrup,5
+place,Market,1,Market,Art,PHO-0041312,2026,,,Andy Meeks,5
+place,Market,2,Market,DJs,PHO-0049514,2026,,,Graeme Harrison,5
+place,Market,3,Market,Food,PHO-0025548,2024,,,Erin Riddle,5
+place,Market,4,Market,Craft,PHO-0033510,2025,,,Brooke Hoyer,5
+place,Market,5,Market,Drinks,PHO-0041295,2026,,,Andy Meeks,5
+place,Market,6,Market,Sustainability,PHO-0042320,2026,,,Brooke Hoyer,5
+place,Market,7,Market,Mission,PHO-0032844,2025,,,Andy Meeks,4
+place,Lucky Barn,1,Lucky Barn,Art,PHO-0041281,2026,,,Andy Meeks,5
+place,Lucky Barn,2,Lucky Barn,Music,PHO-0001359,2014,Lonnie Holley,,Dylan VanWeelden,5
+place,Lucky Barn,3,Lucky Barn,Comedy,PHO-0040433,2025,,,Sara Northrup,5
+place,Lucky Barn,4,Lucky Barn,Music,PHO-0001413,2015,Billy Strings,,Dylan Vanweelden,5
+place,Lucky Barn,5,Lucky Barn,Music,PHO-0002190,2015,The Quebe Sisters,,Tobin Copeland-Turner,5
+place,Lucky Barn,6,Lucky Barn,Music,PHO-0002878,2016,Hurray for the Riff Raff,,Jeremy Okai Davis,5
+place,Lucky Barn,7,Lucky Barn,Art,PHO-0032827,2025,,,Andy Meeks,5
+place,Windmill,1,Windmill,Drinks,PHO-0041427,2026,,,Andy Meeks,5
+place,Windmill,2,Windmill,Art,PHO-0041392,2026,,,Andy Meeks,5
+place,Windmill,3,Windmill,Mission,PHO-0042442,2026,,,Brooke Hoyer,5
+place,Windmill,4,Windmill,Music,PHO-0027941,2024,Two Runner,,Julia Varga,5
+place,Windmill,5,Windmill,DJs,PHO-0048439,2026,Wayward Girls Soul Club,,Teresa Meier,5
+place,Windmill,6,Windmill,Art,PHO-0041413,2026,,,Andy Meeks,5
+place,Windmill,7,Windmill,Art,PHO-0041425,2026,,,Andy Meeks,5
+place,The Refuge,1,The Refuge,Art,PHO-0055234,2022,,,Risa Scott,5
+place,The Refuge,2,The Refuge,Wellness,PHO-0033579,2025,,Harp Sound Bath with DASHKA,Brooke Hoyer,5
+place,The Refuge,3,The Refuge,Sponsors,PHO-0018680,2023,,,Grace Hefley,5
+place,The Refuge,4,The Refuge,Family,PHO-0048849,2026,,,Todd Stern,5
+place,The Refuge,5,The Refuge,Wellness,PHO-0044031,2026,,Sasha of Vanessa's Flower Shop - Classes & Adornment,Jaime Delacruz,5
+place,The Refuge,6,The Refuge,Art,PHO-0044638,2026,,13th Moon Soundbath Collective,Justin Kent,5
+place,The Refuge,7,The Refuge,Art,PHO-0014227,2022,,,Heather Binns,5
+place,Coyote,1,Coyote,Family,PHO-0034659,2025,,The Herbert Sherbet Show,Erin Riddle,5
+place,Coyote,2,Coyote,Art,PHO-0041221,2026,,,Andy Meeks,5
+place,Coyote,3,Coyote,Family,PHO-0025418,2024,,,Erin Riddle,5
+place,Coyote,4,Coyote,Art,PHO-0034122,2025,,,Dylan VanWeelden,5
+place,Coyote,5,Coyote,Family,PHO-0030590,2024,,The Traveling Typist,Norm Eder,5
+place,Coyote,6,Coyote,Family,PHO-0034045,2025,Ants Ants Ants,Ants Ants Ants,Dylan VanWeelden,5
+place,Coyote,7,Coyote,Art,PHO-0032770,2025,,,Andy Meeks,5
+guide,Art,1,Lucky Barn,Art,PHO-0041281,2026,,,Andy Meeks,5
+guide,Art,2,Windmill,Art,PHO-0041392,2026,,,Andy Meeks,5
+guide,Art,3,Market,Art,PHO-0041312,2026,,,Andy Meeks,5
+guide,Art,4,Courtyard,Art,PHO-0033533,2025,,,Brooke Hoyer,5
+guide,Art,5,The Refuge,Art,PHO-0055234,2022,,,Risa Scott,5
+guide,Art,6,Coyote,Art,PHO-0041221,2026,,,Andy Meeks,5
+guide,Art,7,Cherry Hill,Art,PHO-0040129,2025,,,Risa Scott,5.0
+guide,Art,8,Grove,Art,PHO-0043957,2026,Sgt. Papers,,Jaime Delacruz,5
+guide,Comedy,1,Lucky Barn,Comedy,PHO-0040433,2025,,,Sara Northrup,5
+guide,Comedy,2,Lucky Barn,Comedy,PHO-0040435,2025,,,Sara Northrup,5
+guide,Comedy,3,Lucky Barn,Comedy,PHO-0040451,2025,,,Sara Northrup,5
+guide,Comedy,4,Lucky Barn,Comedy,PHO-0040443,2025,,,Sara Northrup,5
+guide,Comedy,5,Lucky Barn,Comedy,PHO-0040456,2025,,,Sara Northrup,5
+guide,Craft,1,Market,Craft,PHO-0033510,2025,,,Brooke Hoyer,5
+guide,Craft,2,Paddock,Craft,PHO-0032894,2025,,,Andy Meeks,5.0
+guide,Craft,3,Market,Craft,PHO-0018403,2023,,,Erin Riddle,5
+guide,Craft,4,Market,Craft,PHO-0020472,2023,,,Mark Stein,5
+guide,Craft,5,Market,Craft,PHO-0018399,2023,,,Erin Riddle,5
+guide,Craft,6,Market,Craft,PHO-0025578,2024,,,Erin Riddle,5
+guide,Craft,7,Market,Craft,PHO-0025575,2024,,,Erin Riddle,5
+guide,DJs,1,Market,DJs,PHO-0049514,2026,,,Graeme Harrison,5
+guide,DJs,2,Windmill,DJs,PHO-0048439,2026,Wayward Girls Soul Club,,Teresa Meier,5
+guide,DJs,3,Courtyard,DJs,PHO-0033542,2025,,,Brooke Hoyer,5
+guide,DJs,4,Galaxy Barn,DJs,PHO-0024776,2024,DJ Papi Fimbres,,Dylan VanWeelden,5.0
+guide,DJs,5,Grove,DJs,PHO-0019174,2023,Bri Drennon,,Jason Redmond,5
+guide,DJs,6,Market,DJs,PHO-0041292,2026,,,Andy Meeks,5
+guide,DJs,7,Market,DJs,PHO-0048061,2026,DJ Dentside,,Teresa Meier,5
+guide,DJs,8,Market,DJs,PHO-0048085,2026,Prince Klassen,,Teresa Meier,5
+guide,Drinks,1,Windmill,Drinks,PHO-0041427,2026,,,Andy Meeks,5
+guide,Drinks,2,Grove,Drinks,PHO-0032958,2025,,,Andy Meeks,5
+guide,Drinks,3,Market,Drinks,PHO-0041295,2026,,,Andy Meeks,5
+guide,Drinks,4,Grove,Drinks,PHO-0041265,2026,,,Andy Meeks,5
+guide,Drinks,5,Grove,Drinks,PHO-0041266,2026,,,Andy Meeks,5
+guide,Drinks,6,Windmill,Drinks,PHO-0032934,2025,,,Andy Meeks,5
+guide,Family,1,Coyote,Family,PHO-0034659,2025,,The Herbert Sherbet Show,Erin Riddle,5
+guide,Family,2,The Refuge,Family,PHO-0048849,2026,,,Todd Stern,5
+guide,Family,3,Coyote,Family,PHO-0025418,2024,,,Erin Riddle,5
+guide,Family,4,Coyote,Family,PHO-0030590,2024,,The Traveling Typist,Norm Eder,5
+guide,Family,5,Coyote,Family,PHO-0034045,2025,Ants Ants Ants,Ants Ants Ants,Dylan VanWeelden,5
+guide,Family,6,Coyote,Family,PHO-0048680,2026,,Red Yarn,Todd Stern,5
+guide,Family,7,Coyote,Family,PHO-0027220,2024,,,Joe Duquette,5
+guide,Family,8,Coyote,Family,PHO-0048570,2026,,Puppet Parade!,Todd Cooper,5
+guide,Food,1,Paddock,Food,PHO-0041331,2026,,,Andy Meeks,5.0
+guide,Food,2,Market,Food,PHO-0025548,2024,,,Erin Riddle,5
+guide,Food,3,Market,Food,PHO-0034811,2025,,,Erin Riddle,5
+guide,Food,4,Market,Food,PHO-0025545,2024,,,Erin Riddle,5
+guide,Food,5,Market,Food,PHO-0025553,2024,,,Erin Riddle,5
+guide,Food,6,Paddock,Food,PHO-0042614,2026,Forty Feet Tall,,Charles Gullung,5.0
+guide,Literary,1,Woods,Literary,PHO-0024601,2024,Spoken Word,,Brooke Hoyer,5.0
+guide,Mission,1,Grove,Mission,PHO-0042210,2026,,,Brooke Hoyer,5
+guide,Mission,2,Windmill,Mission,PHO-0042442,2026,,,Brooke Hoyer,5
+guide,Mission,3,Cherry Hill,Mission,PHO-0039033,2025,Frente Cumbiero,,Mark Stein,5.0
+guide,Mission,4,Paddock,Mission,PHO-0039366,2025,,,Paddock,5.0
+guide,Mission,5,Market,Mission,PHO-0032844,2025,,,Andy Meeks,4
+guide,Mission,6,Cherry Hill,Mission,PHO-0047898,2026,,,Teresa Meier,5.0
+guide,Music,1,Woods,Music,PHO-0002378,2016,Cory Henry,,Tim LaBarge,5.0
+guide,Music,2,Galaxy Barn,Music,PHO-0012613,2019,Richard Swift Hex Band,,Todd Cooper,5.0
+guide,Music,3,Lucky Barn,Music,PHO-0001359,2014,Lonnie Holley,,Dylan VanWeelden,5
+guide,Music,4,Paddock,Music,PHO-0033360,2025,Being Dead,,Brooke Hoyer,5.0
+guide,Music,5,Cherry Hill,Music,PHO-0044371,2026,The Travelin' McCourys,,Jason Redmond,5.0
+guide,Music,6,Windmill,Music,PHO-0027941,2024,Two Runner,,Julia Varga,5
+guide,Music,7,Grove,Music,PHO-0032424,2024,New Constellations,,Teresa Meier,5
+guide,Music,8,Courtyard,Music,PHO-0044545,2026,K Marie,,Justin Kent,5
+guide,Other,1,Cherry Hill,Other,PHO-0040128,2025,,,Risa Scott,5.0
+guide,Other,2,Paddock,Other,PHO-0039234,2025,,,Paddock,5.0
+guide,Other,3,Cherry Hill,Other,PHO-0050641,2025,,,Noah Gullung,5.0
+guide,Sponsors,1,The Refuge,Sponsors,PHO-0018680,2023,,,Grace Hefley,5
+guide,Sponsors,2,Courtyard,Sponsors,PHO-0019110,2023,Bobby D,,Jared Lichtenberg,5
+guide,Sustainability,1,Courtyard,Sustainability,PHO-0024975,2024,,,Dylan VanWeelden,5
+guide,Sustainability,2,Market,Sustainability,PHO-0042320,2026,,,Brooke Hoyer,5
+guide,Wellness,1,The Refuge,Wellness,PHO-0033579,2025,,Harp Sound Bath with DASHKA,Brooke Hoyer,5
+guide,Wellness,2,Courtyard,Wellness,PHO-0027684,2024,Flow Yoga with Danny Meza,,Julia Varga,5
+guide,Wellness,3,The Refuge,Wellness,PHO-0044031,2026,,Sasha of Vanessa's Flower Shop - Classes & Adornment,Jaime Delacruz,5
+guide,Wellness,4,The Refuge,Wellness,PHO-0032907,2025,,Herb Shoppe Apothecary (untimed 2025),Andy Meeks,5
+guide,Wellness,5,The Refuge,Wellness,PHO-0032901,2025,,Wishing wall (amenity),Andy Meeks,5
+guide,Wellness,6,The Refuge,Wellness,PHO-0055226,2022,,Rest & relaxation (rest space),Risa Scott,5
+guide,Wellness,7,The Refuge,Wellness,PHO-0018454,2023,,Soundbath Immersion with Dana Hersh,Erin Riddle,5
+guide,Wellness,8,The Refuge,Wellness,PHO-0048846,2026,,Brianna Taylor - Somatic Movement,Todd Stern,5
+place_guide,Cherry Hill | Art,1,Cherry Hill,Art,PHO-0040129,2025,,,Risa Scott,5.0
+place_guide,Cherry Hill | Art,2,Cherry Hill,Art,PHO-0025487,2024,,,Erin Riddle,5.0
+place_guide,Cherry Hill | Art,3,Cherry Hill,Art,PHO-0025493,2024,,,Erin Riddle,5.0
+place_guide,Cherry Hill | Mission,1,Cherry Hill,Mission,PHO-0039033,2025,Frente Cumbiero,,Mark Stein,5.0
+place_guide,Cherry Hill | Mission,2,Cherry Hill,Mission,PHO-0047898,2026,,,Teresa Meier,5.0
+place_guide,Cherry Hill | Music,1,Cherry Hill,Music,PHO-0044371,2026,The Travelin' McCourys,,Jason Redmond,5.0
+place_guide,Cherry Hill | Music,2,Cherry Hill,Music,PHO-0045159,2026,The South Hill Experiment,,Ken Pappanduros,5.0
+place_guide,Cherry Hill | Music,3,Cherry Hill,Music,PHO-0019066,2023,Thee Sinseers,,Jaime Delacruz,5.0
+place_guide,Cherry Hill | Music,4,Cherry Hill,Music,PHO-0039048,2025,The Rumble,,Mark Stein,5.0
+place_guide,Cherry Hill | Music,5,Cherry Hill,Music,PHO-0046431,2026,Orquestra Pacifico Tropical,,Miri Stebivka,5.0
+place_guide,Cherry Hill | Other,1,Cherry Hill,Other,PHO-0040128,2025,,,Risa Scott,5.0
+place_guide,Cherry Hill | Other,2,Cherry Hill,Other,PHO-0050641,2025,,,Noah Gullung,5.0
+place_guide,Courtyard | Art,1,Courtyard,Art,PHO-0033533,2025,,,Brooke Hoyer,5
+place_guide,Courtyard | Art,2,Courtyard,Art,PHO-0040318,2025,,,Sara Northrup,5
+place_guide,Courtyard | Art,3,Courtyard,Art,PHO-0045404,2026,,,Liz Devine,5
+place_guide,Courtyard | Art,4,Courtyard,Art,PHO-0048739,2026,Dan Yaker,,Todd Stern,5
+place_guide,Courtyard | Art,5,Courtyard,Art,PHO-0041977,2026,,,Brooke Hoyer,5
+place_guide,Courtyard | DJs,1,Courtyard,DJs,PHO-0033542,2025,,,Brooke Hoyer,5
+place_guide,Courtyard | DJs,2,Courtyard,DJs,PHO-0044547,2026,K Marie,,Justin Kent,5
+place_guide,Courtyard | DJs,3,Courtyard,DJs,PHO-0030151,2024,DJ Papi Fimbres,,Nikki Neumann,5
+place_guide,Courtyard | DJs,4,Courtyard,DJs,PHO-0049570,2026,,,Nehemiah Sliwoski,5
+place_guide,Courtyard | DJs,5,Courtyard,DJs,PHO-0026329,2024,DJ Oscurita,,Jason Redmond,5
+place_guide,Courtyard | Music,1,Courtyard,Music,PHO-0044545,2026,K Marie,,Justin Kent,5
+place_guide,Courtyard | Music,2,Courtyard,Music,PHO-0018112,2023,DJ Explorateur,,Dylan VanWeelden,5
+place_guide,Courtyard | Sponsors,1,Courtyard,Sponsors,PHO-0019110,2023,Bobby D,,Jared Lichtenberg,5
+place_guide,Courtyard | Sustainability,1,Courtyard,Sustainability,PHO-0024975,2024,,,Dylan VanWeelden,5
+place_guide,Courtyard | Wellness,1,Courtyard,Wellness,PHO-0027684,2024,Flow Yoga with Danny Meza,,Julia Varga,5
+place_guide,Courtyard | Wellness,2,Courtyard,Wellness,PHO-0027683,2024,Flow Yoga with Danny Meza,,Julia Varga,5
+place_guide,Coyote | Art,1,Coyote,Art,PHO-0041221,2026,,,Andy Meeks,5
+place_guide,Coyote | Art,2,Coyote,Art,PHO-0034122,2025,,,Dylan VanWeelden,5
+place_guide,Coyote | Art,3,Coyote,Art,PHO-0032770,2025,,,Andy Meeks,5
+place_guide,Coyote | Art,4,Coyote,Art,PHO-0041219,2026,,,Andy Meeks,5
+place_guide,Coyote | Art,5,Coyote,Art,PHO-0041233,2026,,,Andy Meeks,5
+place_guide,Coyote | Family,1,Coyote,Family,PHO-0034659,2025,,The Herbert Sherbet Show,Erin Riddle,5
+place_guide,Coyote | Family,2,Coyote,Family,PHO-0025418,2024,,,Erin Riddle,5
+place_guide,Coyote | Family,3,Coyote,Family,PHO-0030590,2024,,The Traveling Typist,Norm Eder,5
+place_guide,Coyote | Family,4,Coyote,Family,PHO-0034045,2025,Ants Ants Ants,Ants Ants Ants,Dylan VanWeelden,5
+place_guide,Coyote | Family,5,Coyote,Family,PHO-0048680,2026,,Red Yarn,Todd Stern,5
+place_guide,Galaxy Barn | Art,1,Galaxy Barn,Art,PHO-0041971,2026,,,Brooke Hoyer,5.0
+place_guide,Galaxy Barn | Art,2,Galaxy Barn,Art,PHO-0044909,2026,,,Kaitlyn Taylor,5.0
+place_guide,Galaxy Barn | DJs,1,Galaxy Barn,DJs,PHO-0024776,2024,DJ Papi Fimbres,,Dylan VanWeelden,5.0
+place_guide,Galaxy Barn | Music,1,Galaxy Barn,Music,PHO-0012613,2019,Richard Swift Hex Band,,Todd Cooper,5.0
+place_guide,Galaxy Barn | Music,2,Galaxy Barn,Music,PHO-0001832,2015,Ty Segall,,Drew Bandy,5.0
+place_guide,Galaxy Barn | Music,3,Galaxy Barn,Music,PHO-0002165,2015,Kamasi Washington,,Todd Cooper,5.0
+place_guide,Galaxy Barn | Music,4,Galaxy Barn,Music,PHO-0004353,2017,Alex Cameron,,Ramon Dompor,5.0
+place_guide,Galaxy Barn | Music,5,Galaxy Barn,Music,PHO-0000382,2014,The War on Drugs,,Drew Bandy,5.0
+place_guide,Grove | Art,1,Grove,Art,PHO-0043957,2026,Sgt. Papers,,Jaime Delacruz,5
+place_guide,Grove | Art,2,Grove,Art,PHO-0041257,2026,,,Andy Meeks,5
+place_guide,Grove | Art,3,Grove,Art,PHO-0016337,2022,,,Todd Stern,5
+place_guide,Grove | Art,4,Grove,Art,PHO-0024198,2024,,,Brooke Hoyer,5
+place_guide,Grove | Art,5,Grove,Art,PHO-0018355,2023,GREASY,,Erin Riddle,5
+place_guide,Grove | DJs,1,Grove,DJs,PHO-0019174,2023,Bri Drennon,,Jason Redmond,5
+place_guide,Grove | Drinks,1,Grove,Drinks,PHO-0032958,2025,,,Andy Meeks,5
+place_guide,Grove | Drinks,2,Grove,Drinks,PHO-0041265,2026,,,Andy Meeks,5
+place_guide,Grove | Drinks,3,Grove,Drinks,PHO-0041266,2026,,,Andy Meeks,5
+place_guide,Grove | Mission,1,Grove,Mission,PHO-0042210,2026,,,Brooke Hoyer,5
+place_guide,Grove | Music,1,Grove,Music,PHO-0032424,2024,New Constellations,,Teresa Meier,5
+place_guide,Grove | Music,2,Grove,Music,PHO-0041276,2026,Taylor Kingman and The Electric Skeleton,,Andy Meeks,5
+place_guide,Grove | Music,3,Grove,Music,PHO-0042901,2026,Hogslop String Band,,Dylan VanWeelden,5
+place_guide,Grove | Music,4,Grove,Music,PHO-0017844,2023,Mikaela Davis,,Brooke Hoyer,5
+place_guide,Grove | Music,5,Grove,Music,PHO-0044060,2026,PISS,,Jaime Delacruz,5
+place_guide,Lucky Barn | Art,1,Lucky Barn,Art,PHO-0041281,2026,,,Andy Meeks,5
+place_guide,Lucky Barn | Art,2,Lucky Barn,Art,PHO-0032827,2025,,,Andy Meeks,5
+place_guide,Lucky Barn | Comedy,1,Lucky Barn,Comedy,PHO-0040433,2025,,,Sara Northrup,5
+place_guide,Lucky Barn | Comedy,2,Lucky Barn,Comedy,PHO-0040435,2025,,,Sara Northrup,5
+place_guide,Lucky Barn | Comedy,3,Lucky Barn,Comedy,PHO-0040451,2025,,,Sara Northrup,5
+place_guide,Lucky Barn | Comedy,4,Lucky Barn,Comedy,PHO-0040443,2025,,,Sara Northrup,5
+place_guide,Lucky Barn | Comedy,5,Lucky Barn,Comedy,PHO-0040456,2025,,,Sara Northrup,5
+place_guide,Lucky Barn | Music,1,Lucky Barn,Music,PHO-0001359,2014,Lonnie Holley,,Dylan VanWeelden,5
+place_guide,Lucky Barn | Music,2,Lucky Barn,Music,PHO-0001413,2015,Billy Strings,,Dylan Vanweelden,5
+place_guide,Lucky Barn | Music,3,Lucky Barn,Music,PHO-0002190,2015,The Quebe Sisters,,Tobin Copeland-Turner,5
+place_guide,Lucky Barn | Music,4,Lucky Barn,Music,PHO-0002878,2016,Hurray for the Riff Raff,,Jeremy Okai Davis,5
+place_guide,Lucky Barn | Music,5,Lucky Barn,Music,PHO-0001370,2014,Willie Watson,,Dylan VanWeelden,5
+place_guide,Market | Art,1,Market,Art,PHO-0041312,2026,,,Andy Meeks,5
+place_guide,Market | Art,2,Market,Art,PHO-0041303,2026,,,Andy Meeks,5
+place_guide,Market | Art,3,Market,Art,PHO-0018354,2023,GREASY,,Erin Riddle,5
+place_guide,Market | Art,4,Market,Art,PHO-0040802,2025,,,Tim LaBarge,5
+place_guide,Market | Art,5,Market,Art,PHO-0040130,2025,,,Risa Scott,4
+place_guide,Market | Craft,1,Market,Craft,PHO-0033510,2025,,,Brooke Hoyer,5
+place_guide,Market | Craft,2,Market,Craft,PHO-0018403,2023,,,Erin Riddle,5
+place_guide,Market | Craft,3,Market,Craft,PHO-0020472,2023,,,Mark Stein,5
+place_guide,Market | Craft,4,Market,Craft,PHO-0018399,2023,,,Erin Riddle,5
+place_guide,Market | Craft,5,Market,Craft,PHO-0025578,2024,,,Erin Riddle,5
+place_guide,Market | DJs,1,Market,DJs,PHO-0049514,2026,,,Graeme Harrison,5
+place_guide,Market | DJs,2,Market,DJs,PHO-0041292,2026,,,Andy Meeks,5
+place_guide,Market | DJs,3,Market,DJs,PHO-0048061,2026,DJ Dentside,,Teresa Meier,5
+place_guide,Market | DJs,4,Market,DJs,PHO-0048085,2026,Prince Klassen,,Teresa Meier,5
+place_guide,Market | DJs,5,Market,DJs,PHO-0041293,2026,,,Andy Meeks,5
+place_guide,Market | Drinks,1,Market,Drinks,PHO-0041295,2026,,,Andy Meeks,5
+place_guide,Market | Food,1,Market,Food,PHO-0025548,2024,,,Erin Riddle,5
+place_guide,Market | Food,2,Market,Food,PHO-0034811,2025,,,Erin Riddle,5
+place_guide,Market | Food,3,Market,Food,PHO-0025545,2024,,,Erin Riddle,5
+place_guide,Market | Food,4,Market,Food,PHO-0025553,2024,,,Erin Riddle,5
+place_guide,Market | Mission,1,Market,Mission,PHO-0032844,2025,,,Andy Meeks,4
+place_guide,Market | Sustainability,1,Market,Sustainability,PHO-0042320,2026,,,Brooke Hoyer,5
+place_guide,Paddock | Art,1,Paddock,Art,PHO-0021520,2023,,,Nehemiah Sliwoski,5.0
+place_guide,Paddock | Art,2,Paddock,Art,PHO-0029380,2024,,,Ken Pappanduros,5.0
+place_guide,Paddock | Art,3,Paddock,Art,PHO-0032875,2025,,,Andy Meeks,5.0
+place_guide,Paddock | Craft,1,Paddock,Craft,PHO-0032894,2025,,,Andy Meeks,5.0
+place_guide,Paddock | Food,1,Paddock,Food,PHO-0041331,2026,,,Andy Meeks,5.0
+place_guide,Paddock | Food,2,Paddock,Food,PHO-0042614,2026,Forty Feet Tall,,Charles Gullung,5.0
+place_guide,Paddock | Mission,1,Paddock,Mission,PHO-0039366,2025,,,Paddock,5.0
+place_guide,Paddock | Music,1,Paddock,Music,PHO-0033360,2025,Being Dead,,Brooke Hoyer,5.0
+place_guide,Paddock | Music,2,Paddock,Music,PHO-0040496,2025,Ocie Elliott,,Sara Northrup,5.0
+place_guide,Paddock | Music,3,Paddock,Music,PHO-0024816,2024,Elephant Revival,,Dylan VanWeelden,5.0
+place_guide,Paddock | Music,4,Paddock,Music,PHO-0042613,2026,Mexican Institute of Sound,,Charles Gullung,5.0
+place_guide,Paddock | Music,5,Paddock,Music,PHO-0024449,2024,Kassa Overall,,Brooke Hoyer,5.0
+place_guide,Paddock | Other,1,Paddock,Other,PHO-0039234,2025,,,Paddock,5.0
+place_guide,The Refuge | Art,1,The Refuge,Art,PHO-0055234,2022,,,Risa Scott,5
+place_guide,The Refuge | Art,2,The Refuge,Art,PHO-0044638,2026,,13th Moon Soundbath Collective,Justin Kent,5
+place_guide,The Refuge | Art,3,The Refuge,Art,PHO-0014227,2022,,,Heather Binns,5
+place_guide,The Refuge | Art,4,The Refuge,Art,PHO-0032903,2025,,,Andy Meeks,5
+place_guide,The Refuge | Art,5,The Refuge,Art,PHO-0018678,2023,,,Grace Hefley,5
+place_guide,The Refuge | Family,1,The Refuge,Family,PHO-0048849,2026,,,Todd Stern,5
+place_guide,The Refuge | Sponsors,1,The Refuge,Sponsors,PHO-0018680,2023,,,Grace Hefley,5
+place_guide,The Refuge | Wellness,1,The Refuge,Wellness,PHO-0033579,2025,,Harp Sound Bath with DASHKA,Brooke Hoyer,5
+place_guide,The Refuge | Wellness,2,The Refuge,Wellness,PHO-0044031,2026,,Sasha of Vanessa's Flower Shop - Classes & Adornment,Jaime Delacruz,5
+place_guide,The Refuge | Wellness,3,The Refuge,Wellness,PHO-0032907,2025,,Herb Shoppe Apothecary (untimed 2025),Andy Meeks,5
+place_guide,The Refuge | Wellness,4,The Refuge,Wellness,PHO-0032901,2025,,Wishing wall (amenity),Andy Meeks,5
+place_guide,The Refuge | Wellness,5,The Refuge,Wellness,PHO-0055226,2022,,Rest & relaxation (rest space),Risa Scott,5
+place_guide,Windmill | Art,1,Windmill,Art,PHO-0041392,2026,,,Andy Meeks,5
+place_guide,Windmill | Art,2,Windmill,Art,PHO-0041413,2026,,,Andy Meeks,5
+place_guide,Windmill | Art,3,Windmill,Art,PHO-0041425,2026,,,Andy Meeks,5
+place_guide,Windmill | Art,4,Windmill,Art,PHO-0033581,2025,,,Brooke Hoyer,5
+place_guide,Windmill | Art,5,Windmill,Art,PHO-0041416,2026,,,Andy Meeks,5
+place_guide,Windmill | DJs,1,Windmill,DJs,PHO-0048439,2026,Wayward Girls Soul Club,,Teresa Meier,5
+place_guide,Windmill | Drinks,1,Windmill,Drinks,PHO-0041427,2026,,,Andy Meeks,5
+place_guide,Windmill | Drinks,2,Windmill,Drinks,PHO-0032934,2025,,,Andy Meeks,5
+place_guide,Windmill | Mission,1,Windmill,Mission,PHO-0042442,2026,,,Brooke Hoyer,5
+place_guide,Windmill | Music,1,Windmill,Music,PHO-0027941,2024,Two Runner,,Julia Varga,5
+place_guide,Windmill | Music,2,Windmill,Music,PHO-0033395,2025,Cory Hanson,,Brooke Hoyer,5
+place_guide,Windmill | Music,3,Windmill,Music,PHO-0016792,2022,Yasmin Williams,,Nehemiah Sliwoski,5
+place_guide,Windmill | Music,4,Windmill,Music,PHO-0032384,2024,Jeffrey Martin,,Teresa Meier,5
+place_guide,Windmill | Music,5,Windmill,Music,PHO-0022055,2023,Sprig of That,,Norm Eder,5
+place_guide,Woods | Literary,1,Woods,Literary,PHO-0024601,2024,Spoken Word,,Brooke Hoyer,5.0
+place_guide,Woods | Music,1,Woods,Music,PHO-0002378,2016,Cory Henry,,Tim LaBarge,5.0
+place_guide,Woods | Music,2,Woods,Music,PHO-0012139,2019,Khruangbin,,Dylan VanWeelden,5.0
+place_guide,Woods | Music,3,Woods,Music,PHO-0008241,2018,The War and Treaty,,Jan Sonnenmair,5.0
+place_guide,Woods | Music,4,Woods,Music,PHO-0006201,2018,Built to Spill,,Tim LaBarge,5.0
+place_guide,Woods | Music,5,Woods,Music,PHO-0008920,2019,Fruit Bats,,Brud Giles,5.0
