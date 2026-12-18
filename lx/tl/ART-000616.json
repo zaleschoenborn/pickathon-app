@@ -21,7 +21,14 @@
   "first_reach": 0,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Johnny B. Connolly first played the farm in 2003, two years after Green Linnet signed him. His debut record, Bridgetown, was named for the town he adopted as his hometown.",
+  "p2": "He came back in 2004 and again in 2008, three visits in all. In 2014 he began touring with the band Solas, and he appears on their album All These Years.",
+  "p3": "",
+  "caption_2026": "Back three times",
+  "title": "Adopted hometown",
+  "file": "shelf_story_2026_chunk28_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1997",

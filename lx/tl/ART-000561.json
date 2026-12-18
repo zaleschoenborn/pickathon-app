@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "J.R.C.G., the name Justin R. Cruz Gallego plays under, released the album Ajo Sunshine on Castle Face Records in 2021. His Sub Pop debut, Grim Iconic...(Sadistic Mantra), followed in 2024, and Treble called it not a debut but a proper arrival.",
+  "p2": "He came to the farm in 2025, and in 2026 was listed on the Sled Island Music and Arts Festival lineup in Calgary.",
+  "p3": "",
+  "caption_2026": "J.R.C.G., 2025",
+  "title": "A proper arrival on Sub Pop",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2021",

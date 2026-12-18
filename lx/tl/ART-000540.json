@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Sara Watkins, Sarah Jarosz and Aoife O'Donovan began singing together at a 2014 Telluride Bluegrass Festival workshop, and first performed as a trio in January 2015 at Celtic Connections. They wrote their debut together and cut it at Peter Gabriel's Real World Studios near Bath.",
+  "p2": "See You Around came out February 16, 2018 on Rounder, produced by Ethan Johns, and made four year-end lists, including Paste's 50 best albums. They came to the farm that year, and the Americana Music Association named them Duo/Group of the Year.",
+  "p3": "",
+  "caption_2026": "I'm With Her, 2018",
+  "title": "Three voices from a Telluride workshop",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

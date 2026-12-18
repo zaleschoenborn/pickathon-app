@@ -21,7 +21,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Jolie Holland, a Texas-born songwriter, put out her debut, Catalpa, on November 11, 2003, and the San Francisco Chronicle named it one of that year's best albums. Two years later she played the farm for the first time.",
+  "p2": "She returned in 2008 and again in 2014, the year of Wine Dark Sea, her sixth solo album. It came out May 20 on Anti-, self-produced, and earned an 83 on Metacritic.",
+  "p3": "Wildflower Blues followed in 2017, after her three visits to the farm.",
+  "caption_2026": "Three visits, then Wildflower Blues",
+  "title": "Texas songwriter",
+  "file": "shelf_story_2026_chunk28_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2003",
