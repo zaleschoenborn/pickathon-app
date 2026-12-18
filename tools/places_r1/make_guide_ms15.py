@@ -87,6 +87,18 @@ if os.path.exists(HER):
             m = dict(old[(pl, y)]); m['hero'] = r['hero_pick']; m['status'] = r['downstream_status']; m['head'] = first
             m['slides'] = [dict(z, w=first, a=r['build_name'] or z.get('a')) if z.get('kind') != 'destination' or (z.get('w') or '').startswith('As much') else z for z in m['slides']]   # outcome first, not the partner (Zale 13:28)
             out.append(m); continue
+        if (pl, y) == ('Treeline', '2017'):   # Zale 18:41: the pods themselves (Treeline pod const, Oct-Nov 2017) and the July 29 build (Festival Setup)
+            S = [dict(i='i/gms27/' + f + '.webp', p=fo, pt=fo, kind=kd, y=yy, k='Treeline \u00b7 2017', a=r['build_name'] or 'A Roof for Later', w=ww) for f, fo, kd, yy, ww in [
+                ('tl17-pods', '50% 60%', 'destination', '2017', 'The trusses came back as sleeping pods for houseless veterans in Clackamas County.'),
+                ('tl17-podbuild', '50% 50%', 'destination', '2017', 'Volunteers raised the pod frames from the stage trusses that fall.'),
+                ('tl17-students', '50% 40%', 'training', '2017', r['training'] or 'PSU architecture students designed and built it.'),
+                ('tl17-rise', '50% 55%', 'build', '2017', 'Nearly 700 trusses rising in the meadow, July 2017.'),
+                ('tl17-tunnel', '50% 50%', 'build', '2017', 'Designed from the start to become the pods.'),
+                ('tl17-podframe', '50% 55%', 'destination', '2017', 'One truss, one pod frame.')]]
+            out.append({'h': None, 'ply': r['ply_id'], 'n': 'Treeline', 'y': y, 'tag': r['story_type'], 'head': first, 'train': r['training'],
+                        'story': (r['became_and_serves'] + ' ' + (r['where_now'] or '')).strip(), 'lives': [], 'build': r['build_name'], 'slides': S,
+                        'hero': r['hero_pick'], 'status': r['downstream_status']})
+            continue
         if (pl, y) not in BUILDPIC:
             continue
         pho, foc = BUILDPIC[(pl, y)]
