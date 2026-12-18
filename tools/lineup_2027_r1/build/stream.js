@@ -15,7 +15,10 @@ var SHPV = { 'Woods Stage': { v: 'VID-001604', u: 'Y5TuoDz3fLPo', c: 'Goth Babe 
   'Cherry Hill': { v: 'VID-002252', u: 'YAUc4VD8Z6RQ', c: 'S.G. Goodman · All My Love Is Coming Back To Me · Pickathon 2022' },
   'Galaxy Barn': { v: 'VID-003905', u: 'V365095784', c: 'Viagra Boys · Down in the Basement · Pickathon 2019' },
   'Lucky Barn': { v: 'VID-000965', u: 'Y0w5Y-ivIp8c', c: 'Billy Strings · Pickathon 2015' },
-  'Windmill': { v: 'VID-001730', u: 'V845154760/53a3d39231', c: 'Yasmin Williams · Guitka · Pickathon 2022' } };
+  'Windmill': { v: 'VID-001730', u: 'V845154760/53a3d39231', c: 'Yasmin Williams · Guitka · Pickathon 2022' },
+  'Treeline Stage': { v: 'VID-002441', u: 'YjTjc9Z0SzDU', c: 'Big Thief · Real Love · Pickathon 2017' },
+  'Starlight Stage': { v: 'VID-002397', u: 'Ye6ljiAT1FmY', c: 'Ty Segall · Caesar · Pickathon 2017' },
+  'Mt Hood Stage': { v: 'VID-001245', u: 'YkD1gH_fnQzk', c: 'Dinosaur Jr. · Goin Down · Pickathon 2017' } };
 SH.forEach(function (s) { if (!s.pv && SHPV[s.t]) s.pv = SHPV[s.t]; });
 (D.h || []).forEach(function (h) { if (!h.pv && h.n === 'Viagra Boys') h.pv = 'hero_VID-002307'; });
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
@@ -355,6 +358,9 @@ function styleRow() {
 var CUR = null;   /* {sh, y} */
 function showEps(sh, y) { var o = []; E.forEach(function (e, i) { if (e[7] === sh && (!y || e[3] === y)) o.push(i); });
   // Dec 13 23:14 (Zale): biggest acts first in every season, then a light sudoku so two of the same style don't sit side by side
+  /* Dec 18 (ds-540, L&W 057baf06): the season order (biggest first, then the style mix) is computed once at build time as D.en, the
+     episode number in its season; the Watch page, the player, shared links and the Farm all number from it */
+  if (D.en && D.en.length === E.length) { o.sort(function (a, b) { return (D.en[a] || 9999) - (D.en[b] || 9999); }); return o; }
   if (D.eo && o.length > 2) { var R = epRank(); o.sort(function (a, b) { return R[a] - R[b]; }); o = sudokuStyle(o); }
   return o; }
 var _epR = null;
