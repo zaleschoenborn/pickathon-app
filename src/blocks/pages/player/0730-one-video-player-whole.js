@@ -3134,15 +3134,30 @@
       '.pk-vo-mini button:focus-visible{outline:2px solid #F2CF62;outline-offset:-3px}',
       /* Dec 17 14:02-14:04 (Zale): the now-playing bar is smoked glass over the tiles (deep charcoal, about 75%, strong blur) with a
          cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
-      '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.42);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
+      '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.30);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
       '.pk-vo-shf:not(#pkz):before{top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.55)}',
       '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
       '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
       '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
       '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
       '.pk-vo-shf.lu .ctl .c svg{width:20px;height:20px}',
-      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(43,38,40,calc(.42 + .46 * var(--pkF,1)));transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .25s;-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
-      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:rgba(43,38,40,.88);border-radius:0;box-shadow:none}',
+      '.pk-vo-sh2.pk-vo-ln:not(#pkz){background:rgba(43,38,40,calc(.30 + .04 * var(--pkF,1)));transition:transform .32s cubic-bezier(.2,.8,.2,1),border-radius .25s;-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -14px 36px rgba(0,0,0,.55)}',
+      /* Dec 17 16:20 (Zale picked B): glass where the big type and buttons are, solid where the paragraphs start */
+      '.pk-vo-sh2.pk-vo-ln.open:not(#pkz){background:linear-gradient(rgba(43,38,40,.34) 0,rgba(43,38,40,.34) 96px,rgba(43,38,40,.94) 190px);border-radius:0;box-shadow:none}',
+      '.pk-vo-ln .pk-vo-lnh.lu:not(#pkz){gap:12px;padding:0 10px 12px 16px!important}',
+      /* the video right above already shows the picture; without the thumbnail the whole name fits on one line, in the bar and up top alike */
+      '.pk-vo-ln .pk-vo-lnh.lu img,.pk-vo.pk-vo-ph:not(.pk-vo-dsk) .pk-vo-shf.lu>img{display:none!important}',
+      '.pk-vo-ln .pk-vo-lnh.lu .t .k{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px!important}',
+      '.pk-vo-ln .pk-vo-lnh.lu .t .k em{font-style:normal;background:#F2CF62;color:#1D1A1B;border-radius:4px;padding:3px 5px;letter-spacing:.14em}',
+      '.pk-vo-ln .pk-vo-lnh.lu .t b:not(#pkz#pkz){font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-ln .pk-vo-lnh.lu .t b:not(#pkz#pkz),.pk-vo.pk-vo-ph:not(.pk-vo-dsk) .pk-vo-shf.lu .t b:not(#pkz#pkz){letter-spacing:.015em!important}',
+      '.pk-vo-ln .pk-vo-lnh.lu .t small{display:block;margin-top:4px;font:600 12.5px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#8F887E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-ln .pk-vo-lnh.lu .t small:empty{display:none}',
+      '.pk-vo-ln .pk-vo-lnh.lu .ctl{gap:6px}',
+      '.pk-vo-ln .pk-vo-lnh.lu .ctl .c{width:52px;height:52px}',
+      '.pk-vo-ln .pk-vo-lnh.lu .ctl .c.pp{border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
+      '.pk-vo-ln .pk-vo-lnh.lu .ctl .c svg{width:20px;height:20px}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t .k,.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t small{display:none!important}',
       /* Dec 17 15:34 (Zale: "what about when it's all the way up?"): docked under the video the sheet squares its corners (the gold line
          under the video is its top edge); reading down, the header slims to one line with a hairline and a soft shadow, the same edge
          as anything that slides under a fixed bar */
@@ -3153,7 +3168,7 @@
       /* Dec 17 15:47 (Zale: the slim header's name was cut and sat off center): the picture goes (the video above already shows it), so the whole name fits; the title font sits high, so it gets a little optical lift */
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh img{display:none!important}',
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t span{display:none!important}',
-      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t b:not(#pkz#pkz){margin:0!important;padding-top:3px;font-size:16.5px!important;letter-spacing:.03em!important;line-height:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t b:not(#pkz#pkz){margin:0!important;padding-top:3px;line-height:1!important}',
       /* Dec 17 15:42 (Zale: the handle sits lower once it's up): one grabber, 36x5, 8px from the top edge, closed, pulling, docked and reading; it never moves */
       '.pk-vo-ln .pk-vo-hd:not(#pkz){margin-top:0;height:auto;padding:0 0 11px;display:block}',
       '.pk-vo-ln .pk-vo-hd:not(#pkz) i{width:36px;height:5px;margin:8px auto 0;background:rgba(242,237,227,.55)}',
@@ -4381,6 +4396,7 @@
           B = h.getBoundingClientRect().height || 92;
           ln.classList.add('drag'); ln.style.visibility = 'visible';
           h.classList.add('pk-vo-lift');
+          phFitAll();
         }
         /* the notes' top edge starts where the bar's top edge is and follows the finger one to one */
         if (h._dr) {
@@ -4905,6 +4921,7 @@
         st.appendChild(phEl('b', '', M.a || ''));
         var nx = Q.length > 1 ? Q[(i + 1) % Q.length] || {} : null;
         if (nx && nx.a) st.appendChild(phEl('small', 'pk-vo-nxp', 'Next \u00b7 ' + nx.a));
+        try { var lnx2 = PH.ln && PH.ln.querySelector('.pk-vo-lnh .pk-vo-nxp'); if (lnx2) lnx2.textContent = nx && nx.a ? 'Next \u00b7 ' + nx.a : ''; } catch (x) {}
         /* desktop now-playing line (design_studio-314): place · year · Next: the next video's name */
         var dl = [q.vn, q.y].filter(Boolean).join(' \u00b7 '), nn = nx ? (nx.a && nx.a !== M.a ? nx.a : nx.s || nx.a || '') : '';
         if (dl || nn) st.appendChild(phEl('small', 'pk-vo-nxd', dl + (dl && nn ? ' \u00b7 ' : '') + (nn ? 'Next: ' + nn : '')));
@@ -4927,6 +4944,7 @@
       }
       PH.shf.appendChild(phEl('i', 'pk-vo-nostp'));   /* Dec 13 (Zale): no color band on a drawer; the year's colors live on the year cards */
       PH.shf.setAttribute('aria-label', 'Liner notes: ' + (M.a || ''));
+      requestAnimationFrame(phFitAll);
       phLnLoad(k);
     }
   }
@@ -5150,6 +5168,7 @@
     phVH();
     phLnBuild();
     ln.classList.add('open');
+    requestAnimationFrame(phFitAll);
     if (dskOn()) return;
     setTimeout(function () {
       try {
@@ -5246,9 +5265,17 @@
       im.alt = '';
       h.appendChild(im);
       var t = phEl('span', 't');
-      t.appendChild(phEl('span', '', 'Liner notes'));
+      /* Dec 17 16:20 (Zale: the bar and the pulled-up header should match): the same row as the now-playing bar, so pulling it up
+         changes nothing in the row itself: Now and Liner notes, the name on one line, who's next, the controls */
+      var kk2 = phEl('span', 'k');
+      kk2.appendChild(phEl('em', '', 'Now'));
+      kk2.appendChild(phEl('span', 'pk-vo-lnw', 'Liner notes'));
+      t.appendChild(kk2);
       t.appendChild(phEl('b', '', M.a || ''));
+      var nx2 = Q.length > 1 ? Q[(i + 1) % Q.length] || {} : null;
+      t.appendChild(phEl('small', 'pk-vo-nxp', nx2 && nx2.a ? 'Next \u00b7 ' + nx2.a : ''));
       h.appendChild(t);
+      h.classList.add('lu');
       /* Dec 16 (Zale): pulled up, the liner notes hid the shelf and its controls; the same previous / play-pause / next now sit in this
          header, so play is in two places (here or on the shelf) and the video always has its controls */
       if (Q.length > 1 || (PH.shf && PH.shf.querySelector('.ctl'))) {
@@ -5277,7 +5304,8 @@
         e.stopPropagation();
         phLiner(false, 1);
       };
-      h.insertBefore(lx, h.firstChild);   /* back on the left, one step: the notes back to the player (Dec 17 sitewide rule) */
+      h.insertBefore(lx, h.firstChild);
+      setTimeout(phFitAll, 0);   /* back on the left, one step: the notes back to the player (Dec 17 sitewide rule) */
       ln.appendChild(h);
       /* Dec 14 08:21 (Zale: how do they click into an artist's past Pickathon performances from Watch?): one line under the name plays
          every video of theirs, year by year (session series included), in this same player */
@@ -5329,6 +5357,16 @@
     tv: '<svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     pin: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>'
   };
+  /* one line for the act's name in the bar and the open header: shrink from 19px to 14px before it would cut off (Dec 17 16:20) */
+  function phFit(b) {
+    if (!b || !b.isConnected) return;
+    b.style.fontSize = '';
+    var f = 19;
+    while (f > 13 && b.scrollWidth > b.clientWidth + 1) { f -= 0.5; b.style.setProperty('font-size', f + 'px', 'important'); }
+  }
+  function phFitAll() {
+    try { [].forEach.call(o.querySelectorAll('.pk-vo-shf.lu .t b, .pk-vo-ln .pk-vo-lnh.lu .t b'), phFit); } catch (x) {}
+  }
   function phTLMerge(root, k) {
     if (dskOn() || dskMQ()) return;
     dcTLLoad(String(k || '').replace(/^a\//, '')).then(function (T) {
