@@ -330,8 +330,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7#tk7#tk7#tk7 .t7-camp.vt0 .ft .pw { display: none !important; }
   #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st { gap: 2px; }
   #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st button { width: 34px !important; height: 40px !important; min-height: 40px !important; }
-  /* Sleep: only the tile you're looking at shows its counter */
-  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n3 .t7-tile2:not(.lk) .ct { display: none !important; }
+  /* Dec 17 (Zale: "I am not seeing how many adults or teenagers I've added"): every chosen tile keeps its counter (the Dec 12 rule hid them on People too) */
   /* Extras: shorter tiles (no icons) */
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tile2, #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tile2 .t7-tk { min-height: 0 !important; height: auto !important; }
   /* Days: once days are picked, "Already have a pass?" steps aside */
@@ -677,8 +676,7 @@ html.pk-navb:not(.pk-brw).tk7h-on #pk-scroll-phone .pk-foot { display: none !imp
   #tk7#tk7#tk7#tk7#tk7 .t7-camp.vt0 .ft .pw { display: none !important; }
   #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st { gap: 2px; }
   #tk7#tk7#tk7#tk7#tk7 .t7-camp .ft .t7-st button { width: 34px !important; height: 40px !important; min-height: 40px !important; }
-  /* Sleep: only the tile you're looking at shows its counter */
-  #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-tl.t7-n3 .t7-tile2:not(.lk) .ct { display: none !important; }
+  /* Dec 17 (Zale: "I am not seeing how many adults or teenagers I've added"): every chosen tile keeps its counter (the Dec 12 rule hid them on People too) */
   /* Extras: shorter tiles (no icons) */
   #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tile2, #tk7#tk7:not(.t7-hm):not(.t7-layer) .t7-q.t7-multi .t7-tile2 .t7-tk { min-height: 0 !important; height: auto !important; }
   /* Days: once days are picked, "Already have a pass?" steps aside */

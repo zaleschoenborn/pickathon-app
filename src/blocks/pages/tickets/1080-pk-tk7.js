@@ -57,6 +57,7 @@
     go: 'farmmap/h/farmhouse0.webp',
     extras: 'i/xc/kidsmusic.webp',
     plan: 'farmmap/h/willowcamp0.webp',
+    ckout: 'farmmap/h/market1.webp' /* Dec 17 (design_studio-497 e): Checkout's photo, the Market at golden hour */,
     tent: 'farmmap/h/lushcamp0.webp',
     willow: 'farmmap/h/willowcamp1.webp',
     south: 'farmmap/h/southcamp1.webp',
@@ -432,6 +433,23 @@
     'farmmap/h/curation3.webp': '50% 45%',
     'i/xc/comedycrowd.webp': '50% 25%',
   };
+  /* Dec 15: one short line per tile for the photo (copy_review-205, work/copy_review/tickets/ticket_step_lines_dec15_draft1.csv) */
+  var STORY = {
+    adult: 'Four days of music, woods and long summer nights.',
+    teen: 'Room to roam, new bands to find, and friends to find them with.',
+    kid: 'The Coyote is theirs: kids camp, games and their own stage.',
+    tent: 'Pitch your tent on the farm and wake up near the music.',
+    veh: 'Your van is your camp; the music is a short walk away.',
+    none: 'A real bed at night, back on the farm by the first set.',
+    drive: 'Park at the Welcome Lot, then walk or ride the shuttle in.',
+    shuttle: 'Ride MAX to Lents Town Center; the shuttle does the rest.',
+    bike: 'Ride in with the group; your gear rides along for you.',
+    drop: 'Get dropped at the Farmhouse entrance and walk right in.',
+    cur: 'A chef and an artist, one night, long tables hidden on the farm.',
+    dish: 'Your own steel cup and plate, washed and reused all weekend.',
+    give: 'Help fund builds that go on to serve neighbors after August.',
+  };
+  var DAYSTORY = 'Four days on a farm in the hills, every stage within a walk.';
   function hero(big, img, eb, h, lead, link) {
     if (!big) return '<div class="t7-head"><div class="t7-eb">' + eb + '</div><h1>' + h + '</h1></div>';
     return (
@@ -678,6 +696,30 @@
   }
   var BARX = null,
     VCHIPS = '';
+  /* Dec 17 (design_studio-497 a, Zale go 20:19): a waiting Continue is an outline, still tappable; a tap says what's missing */
+  function waitWhy(nod) {
+    return nod || U.step === 'days'
+      ? 'Pick your days first'
+      : { who: 'Add at least one adult', stay: 'Pick where you’ll sleep', go: 'Pick how you’ll get there' }[U.step] ||
+          'Pick one to continue';
+  }
+  function waitAttr(ok, nod) {
+    return ok ? '' : ' aria-disabled="true" data-why="' + esc(waitWhy(nod)) + '"';
+  }
+  function sayWhy(b) {
+    var box = b.closest('.t7-bar, .t7-hbar, .t7-snav, .t7h-r, .t7-side') || b.parentNode,
+      old = box.querySelector('.t7-wwhy');
+    if (old) old.remove();
+    var d = document.createElement('div');
+    d.className = 't7-wwhy';
+    d.setAttribute('role', 'status');
+    d.textContent = b.getAttribute('data-why') || 'Pick one to continue';
+    box.appendChild(d);
+    clearTimeout(sayWhy.t);
+    sayWhy.t = setTimeout(function () {
+      if (d.parentNode) d.remove();
+    }, 2600);
+  }
   function bar(nextLabel, ok, nextTo) {
     BARX = { label: nextLabel, ok: ok, to: nextTo };
     var n = count(),
@@ -701,17 +743,18 @@
       '<button type="button" class="t7-ord" data-a="cart"><span><small>' +
       (U.door === 'trip' ? 'Trip estimate' : 'Your order' + (n ? ' · ' + n + (n === 1 ? ' item' : ' items') : '')) +
       '</small><b>' +
-      (n ? o.totalS : '—') + /* Dec 17 (User Testing): "$0" before any pick read as a price */
+      (n ? o.totalS : U.step === 'days' ? 'Tap your days' : '—') + /* Dec 17 (User Testing): "$0" before any pick read as a price; on Days the bar says what to do, like Home's */
       '</b></span><i aria-hidden="true">⌃</i></button>' +
       (nextTo === 'none'
         ? ''
         : '<button type="button" class="t7-btn t7-pri" data-a="' +
           (nextTo === 'checkout' ? 'checkout' : 'next') +
           '"' +
-          (ok ? '' : ' disabled') +
+          waitAttr(ok, nod) +
           '>' +
           nextLabel +
-          ' →</button>') +
+          (ok ? ' →' : '') +
+          '</button>') +
       '</div>' +
       (U.undo
         ? '<div class="t7-hint">Removed. <button type="button" class="t7-glink" data-a="undo">Undo</button></div>'
@@ -991,7 +1034,7 @@
       hero(
         true,
         DAYIMG[look] || IMG.hero,
-        U.door === 'trip' ? 'Plan your trip · nothing is bought' : 'Aug 5–8 · Happy Valley, Oregon',
+        U.door === 'trip' ? 'Plan your trip · nothing is bought' : DAYSTORY,
         'When are you coming?',
         '',
         '' /* Dec 10 (Zale): day pop-ups off for now */
@@ -1053,12 +1096,14 @@
       '</div>' +
       '</div>' +
       '<div class="t7h-r">' +
+      /* Dec 15 (Zale OK 19:57, design_studio-315 #3): on the laptop the column opens by asking for the days until one is picked */
+      (DB.ok ? '' : '<p class="t7h-ask">Tap the days you’re coming</p>') +
       right +
       /* Dec 12 (Zale's laptop): Next uses the site's primary button, like the bar's; "Kids free" only when no Kids card says it */
       '<button type="button" class="t7-btn t7-pri t7h-next" data-a="next"' +
-      (DB.ok ? '' : ' disabled') +
+      waitAttr(DB.ok, 1) +
       '>Continue</button><p class="t7h-fine">' /* Dec 15 (Zale "Do it", Design Studio -246 fix 5): Continue */ +
-      'Fee included' /* Dec 14: "Kids free" is already said once above (the price line before a pick, the Kids card after) */ +
+      (DB.ok ? 'Fee included' : 'Pick your days first. Fee included.') /* Dec 14: "Kids free" is already said once above; Dec 15 (-315 #3): the waiting line says why */ +
       '</p></div></div>' +
       homeBar()
     );
@@ -1270,7 +1315,7 @@
           (sold('p4') || !p4 ? '—' : money(p4)) +
           '</b></span></div>'
         : '<div class="t7-ord t7-ord0 t7-ask"><span><small>Tickets</small><b>Tap the days you’re coming</b></span></div>';
-      act = ok ? 'data-a="next"' : 'disabled aria-disabled="true"';
+      act = ok ? 'data-a="next"' : 'data-a="next"' + waitAttr(false, 1);
     }
     return (
       '<div class="t7-bar t7-hbar"><div class="r">' +
@@ -1350,18 +1395,19 @@
       rows +
       '<!--gold-->' +
       nudge +
-      '<p class="t7-sum">Your group: <span>' +
-      people +
-      ((U.g || []).length
+      /* Dec 17 21:00 (Zale): one line under the People tiles; the group total lives in the bar */
+      ('' && people) +
+      ('' && (U.g || []).length
         ? ', plus ' +
           (U.g || []).reduce(function (a, g) {
             return a + (g.adult || 1) + (g.teen || 0) + (g.kid || 0);
           }, 0) +
           ' on other days'
         : '') +
-      ' · ' +
-      ord().totalS +
-      '</span></p><p class="t7-pass">' +
+      '' +
+      (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass)
+        ? '<p class="t7-pass">'
+        : '<p class="t7-pass" hidden>') +
       (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass)
         ? 'You picked <b>' +
           esc(labOn(U.on)) +
@@ -1390,12 +1436,27 @@
       r0 = rec(),
       day = kindOf(r0) === 'day',
       who0 = day ? 'Everyone 13 and up' : r0.adult === 2 ? 'Both adults' : 'All ' + r0.adult + ' adults',
+      /* Dec 17 (design_studio-497 c): two choice chips in the tile style replace the switch; the chosen one does nothing on tap */
+      chip = function (on, t) {
+        return (
+          '<button type="button" class="t7-gch' +
+          (on ? ' on' : '') +
+          '" role="radio" aria-checked="' +
+          on +
+          '"' +
+          (on ? '' : ' data-a="split"') +
+          '>' +
+          t +
+          '</button>'
+        );
+      },
       sw =
-        '<button type="button" class="t7-sw t7-sw-q" role="switch" aria-checked="' +
-        (G.length ? 'false' : 'true') +
-        '" data-a="split"><span class="k" aria-hidden="true"></span><span>' +
-        (G.length ? 'Some adults come on other days' : who0 + ' come ' + esc(dl || 'the same days')) +
-        '</span></button>';
+        '<div class="t7-gchs" role="radiogroup" aria-label="' +
+        esc(who0) +
+        '">' +
+        chip(!G.length, 'Everyone, ' + esc(dl || 'same days')) +
+        chip(!!G.length, 'Different days per person') +
+        '</div>';
     if (!G.length) return sw;
     return (
       sw +
@@ -2147,7 +2208,29 @@
           '<button type="button" class="t7-link" data-a="goto" data-id="go">Pick now</button></div>'
         : '';
     return (
-      hero(false, IMG.plan, buy ? 'Your order, ready to pay' : 'Your trip, priced out', buy ? 'Checkout' : 'Your plan') +
+      /* Dec 17 (design_studio-497 e): Checkout gets the same photo frame as the steps, with the group on it; the order sits right under */
+      (buy
+        ? hero(
+            true,
+            IMG.ckout,
+            esc(
+              [
+                ans('who', r),
+                VEHID.test(r.sleep || '') && camps(r)
+                  ? /^s/.test(r.sleep) ? 'South Camp' : 'Willow Camp'
+                  : r.sleep === 'tent' && camps(r)
+                    ? 'Tent camping'
+                    : r.sleep === 'none'
+                      ? 'Staying nearby'
+                      : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')
+            ),
+            'Checkout',
+            ''
+          )
+        : hero(false, IMG.plan, 'Your trip, priced out', 'Your plan')) +
       '<div class="t7-q' +
       (buy ? ' t7-cq' : '') +
       '">' +
@@ -2248,7 +2331,9 @@
   function pills() {
     /* Dec 9 (prototype): every step named across the top, current outlined in gold, done plain, later dimmer; any done step is a button */
     var r = rec(),
-      i = STEPS.indexOf(U.step);
+      i = STEPS.indexOf(U.step),
+      /* Dec 17 (design_studio-497 b): when six names don't fit beside the arrow, the phone shows previous, current and next as whole words */
+      w0 = Math.max(0, Math.min(STEPS.length - 3, i - 1));
     return (
       '<ol class="t7-pls">' +
       STEPS.map(function (s, k) {
@@ -2257,7 +2342,7 @@
           c = k < i ? 'dn' : k === i ? 'now' : k <= far ? 'dn rc' : '';
         if (s === 'stay' && !camps(r))
           return (
-            '<li class="t7-sp off" title="Day tickets don’t include camping" aria-label="' +
+            '<li class="t7-sp off' + (k >= w0 && k < w0 + 3 ? ' w3' : '') + '" title="Day tickets don’t include camping" aria-label="' +
             nm +
             ': skipped, day tickets don’t include camping"><span style="text-decoration:none">' +
             nm +
@@ -2266,6 +2351,7 @@
         return (
           '<li class="t7-sp ' +
           c +
+          (k >= w0 && k < w0 + 3 ? ' w3' : '') +
           '"' +
           (k === i ? ' aria-current="step"' : '') +
           '>' +
@@ -2307,7 +2393,7 @@
         : '';
       var next =
         '<button type="button" class="t7-btn t7-pri t7-dnext" data-a="next"' +
-        (DP.ok ? '' : ' disabled') +
+        waitAttr(DP.ok, 1) +
         '>Continue</button>';
       if (!DP.ok)
         return (
@@ -2331,20 +2417,18 @@
       bx = BARX || {};
     var nav =
       '<div class="t7-snav">' +
-      (pv0
-        ? '<button type="button" class="t7-btn t7-bk" data-a="goto" data-id="' +
-          pv0 +
-          '" aria-label="Previous step">←</button>'
-        : '') +
+      /* Dec 16 (Zale, design_studio-326): on laptops the way back is tapping a done step's name; no small ← in the order column */
+      ('' && pv0) +
       (bx.to === 'none'
         ? ''
         : '<button type="button" class="t7-btn t7-pri" data-a="' +
           (bx.to === 'checkout' ? 'checkout' : 'next') +
           '"' +
-          (bx.ok ? '' : ' disabled') +
+          waitAttr(bx.ok, !rec().pass && !count() && U.step !== 'days') +
           '>' +
           (bx.label || 'Next') +
-          ' →</button>') +
+          (bx.ok ? ' →' : '') +
+          '</button>') +
       '</div>';
     return (
       '<aside class="t7-side t7-oside" aria-label="Your order"><div class="t7-stop"><h2>' +
@@ -2357,7 +2441,8 @@
         : 'Your passes show up here, with the total.') +
       '</p>' +
       nav +
-      (n && bx.to !== 'checkout' && U.step !== 'checkout' && (U.step === 'plan' ? U.door === 'trip' : nextStep(U.step) !== 'plan')
+      /* Dec 17 (Zale): no "Checkout now" beside Continue on laptops; one gold action per step, Checkout stays one tap away in the step names */
+      (n && !(w === 'sale' && U.door !== 'trip') && bx.to !== 'checkout' && U.step !== 'checkout' && (U.step === 'plan' ? U.door === 'trip' : nextStep(U.step) !== 'plan')
         ? '<button type="button" class="t7-btn t7-cko" data-a="checkout"' +
           (o.ready ? '' : ' disabled') +
           '>' +
@@ -3193,6 +3278,12 @@
         (cf
           ? ' · ' + cf
           : ''); /* Dec 9 (Zale): the line over the question names the tile you are looking at, not a fixed slogan */
+    /* Dec 15 (draft 4, Zale OK 18:43; design_studio-309): the photo line tells the tile's short story (Copy Review,
+       copy_review-205); the fact stays on the tile. Until a line exists, the first sentence of the tile's own story. */
+    var story = STORY[cur.id] || (plain(cur.why || '').match(/^[^.!?]+[.!?]/) || [''])[0];
+    /* Dec 17 (Zale's audit): with a car, van or RV site the car parks at the camp, not the Welcome Lot */
+    if (cur.id === 'drive' && VEHID.test(rec().sleep || '')) story = 'Your car parks at your camp site and stays all weekend.';
+    if (story) ceb = story;
     /* Dec 11 (Zale): the photo asks the step's question until you tap a tile, then its title speaks to that choice */
     var TT = {
         adult: 'Adults, 18 and up',
@@ -3265,7 +3356,12 @@
       veh = VEHID.test(r.sleep || ''),
       tent = r.sleep === 'tent',
       H = {
-        adult: 'Each person gets their own pass. At least one adult on every order.',
+        /* Dec 17 21:00 (Zale): one line, words to Copy Review */
+        adult:
+          (r.teen && wk
+            ? 'Adults get the ' + passName(r) + ', teens the Teen Pass.'
+            : 'Everyone gets ' + (r.pass === 'd1' ? 'day tickets.' : 'the ' + passName(r) + '.')) +
+          ' At least one adult per order.',
         teen: wk ? 'Teens are 13 to 17, at half the adult price.' : 'Day tickets are one price for everyone 13 and up.',
         kid: 'Kids 12 and under get in free.',
         tent:
@@ -3306,13 +3402,46 @@
      pull down on the step to bring it back; the next step tucks it again. A phone browser has no tabs, so its header stays. */
   var tuckY = null;
   window.addEventListener('hashchange', function () {
-    if (!/^#\/tickets/.test(location.hash)) document.documentElement.classList.remove('tk7-step-tuck');
+    if (!/^#\/tickets/.test(location.hash)) {
+      document.documentElement.classList.remove('tk7-step-tuck');
+      tkFull(false, null);
+    }
   });
+  /* Dec 15 (draft 4, Zale OK 18:43; design_studio-309): on phones the steps are full screen (tk7-full hides the app tabs;
+     1067 drops the bar to the bottom). Dec 16 (Zale, -328): no close ×; the round arrow is the way out.
+     tk7-story moves the tile story onto the photo line. The current step name stays centered in the strip. */
+  var tkEntry = '';
+  function tkFull(on, R) {
+    var H = document.documentElement;
+    try {
+      if (on && !H.classList.contains('tk7-full')) {
+        var ph = window.__pkPrevHash;
+        if (ph != null && !/^\/?tickets/.test(ph)) tkEntry = '#' + (ph.charAt(0) === '/' ? ph : '/' + ph);
+      }
+      H.classList.toggle('tk7-full', !!on);
+      /* Dec 16 (Zale, design_studio-328): no close × on the phone steps; the round arrow steps back and leaves from Days */
+      var x = document.querySelector('.pk-tkx');
+      if (x) x.remove();
+      var st = !!(R && R.isConnected && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer'));
+      H.classList.toggle('tk7-story', st);
+      if (st) {
+        var nv = R.querySelector('.t7-prog .t7-pnav'),
+          ol = nv && nv.querySelector('.t7-pls');
+        if (nv && ol) {
+          nv.classList.remove('t7-pl3');
+          if (ol.scrollWidth > ol.clientWidth + 1) nv.classList.add('t7-pl3');
+        }
+        var cur = R.querySelector('.t7-prog .t7-sp.now');
+        if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+      }
+    } catch (e) {}
+  }
   function stepTuck(R) {
     var H = document.documentElement,
       /* Dec 13 (Zale): the phone browser tucks it too; Safari's bars leave too little room for a step otherwise */
       app = window.innerWidth < 768,
       want = !!(app && R && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer') && !U.hdrShow);
+    tkFull(!!(app && R && R.isConnected && !R.classList.contains('t7-hm') && !R.classList.contains('t7-layer')), R);
     if (want && !H.classList.contains('tk7-step-tuck')) {
       var hd = document.querySelector('#root header');
       if (hd && hd.offsetHeight) H.style.setProperty('--pk-hdrh', hd.offsetHeight + 'px');
@@ -3370,6 +3499,7 @@
     var R = document.getElementById('tk7');
     if (!R || R.classList.contains('t7-hm') || R.classList.contains('t7-layer')) {
       document.documentElement.classList.remove('tk7-step-tuck');
+      tkFull(false, null);
       return;
     }
     stepTuck(R);
@@ -3555,6 +3685,10 @@
     var a = b.getAttribute('data-a'),
       id = b.getAttribute('data-id'),
       r = rec();
+    if (b.getAttribute('aria-disabled') === 'true' && b.hasAttribute('data-why')) {
+      sayWhy(b);
+      return;
+    }
     if (a === 'day') {
       window.__pkTkTapped = 1; /* Dec 14: a day tapped in this visit; Home's press quote steps aside */
       U.look = id;

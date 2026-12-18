@@ -7,8 +7,8 @@
 "small": 0
 },
 "src/blocks/home/1130-pk-home2-css.css": {
-"hex": 45,
-"important": 525,
+"hex": 54,
+"important": 586,
 "inlinehack": 0,
 "rootstack": 257,
 "small": 6
@@ -71,14 +71,14 @@
 },
 "src/blocks/pages/tickets/1066-pk-tk-hbar-css.css": {
 "hex": 27,
-"important": 721,
+"important": 719,
 "inlinehack": 0,
 "rootstack": 0,
 "small": 0
 },
 "src/blocks/pages/tickets/1067-pk-tk-steps-css.css": {
-"hex": 4,
-"important": 248,
+"hex": 26,
+"important": 309,
 "inlinehack": 0,
 "rootstack": 0,
 "small": 0

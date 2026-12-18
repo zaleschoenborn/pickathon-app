@@ -136,7 +136,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   .pk-tkx svg { width: 20px; height: 20px; }
   html:not(.tk7-full) .pk-tkx { display: none; }
   /* GATED on html.tk7-story: the story moves onto the photo line, so the story block under the tiles goes (it stays in the info panel) */
-  html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-why, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
+  html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-wwhy, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
 }
 
 /* Dec 17 (Site Build, design_studio-445/-447, Zale 04:12-04:14): on phones the photo and step names now run edge to edge
@@ -146,3 +146,83 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   html.tk7-step-tuck, html.tk7-step-tuck body, html.tk7-step-tuck #pk-scroll-phone { overscroll-behavior-y: none; }
   html.tk7-step-tuck #root header { visibility: hidden; }
 }
+
+/* ---- Dec 17 (design_home, Design Studio -497 a-f, Zale go 20:19) ---- */
+/* a. A waiting Continue is an outline until a pick: clear fill, 1.5px gold border, gold text at 60%, no arrow. It stays tappable and says what's missing. */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-btn.t7-pri[aria-disabled="true"] {
+  background: transparent !important; border: 1.5px solid #D6B54A !important; color: rgba(242,207,98,.6) !important;
+  opacity: 1 !important; box-shadow: none !important; cursor: pointer;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-wwhy {
+  font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: #F2CF62; margin-top: 8px; text-align: center;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-wwhy {
+  position: absolute; left: 16px; right: 16px; bottom: calc(100% + 8px); margin: 0; padding: 10px 14px;
+  background: #1C191A; border: 1px solid rgba(214,181,74,.55); border-radius: 8px; z-index: 5;
+}
+
+/* b. Step names never fade or cut. On a phone where six don't fit beside the arrow, previous, current and next show as whole words. */
+@media (max-width:999px) {
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 { -webkit-mask-image: none !important; mask-image: none !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-pls { overflow: visible !important; justify-content: flex-start; gap: 18px; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp:not(.w3) { display: none !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp { flex: 0 0 auto; margin: 0 !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp > button, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp > span {
+    font-size: 14px !important; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center;
+  }
+}
+
+/* c. Two choice chips in the tile style in place of the "all adults" switch */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-gchs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 4px; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-gch {
+  min-height: 44px; padding: 8px 10px; border-radius: 8px; background: #2B2628; border: 2px solid rgba(242,237,227,.14);
+  color: #F2EDE3; font: 700 14px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); text-align: center; cursor: pointer;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-gch.on { border-color: #D6B54A; color: #F2CF62; cursor: default; }
+
+/* d. Car, Van, RV: dark tiles like the step tiles, three across, 44px; no white pill */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox .t7-vsw[aria-label="Your vehicle"] {
+  display: grid !important; grid-template-columns: repeat(3,1fr) !important; gap: 8px !important; background: none !important;
+  border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vsw[aria-label="Your vehicle"] button, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw[aria-label="Your vehicle"] button, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw[aria-label="Your vehicle"] button {
+  min-height: 44px !important; height: auto !important; border-radius: 8px !important; background: #2B2628 !important;
+  border: 2px solid rgba(242,237,227,.14) !important; color: #F2EDE3 !important; box-shadow: none !important;
+  font: 700 15px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif) !important; opacity: 1 !important;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vsw[aria-label="Your vehicle"] button.on, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw[aria-label="Your vehicle"] button.on, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw[aria-label="Your vehicle"] button.on {
+  border-color: #D6B54A !important; color: #F2CF62 !important; background: #2B2628 !important;
+}
+
+/* e. Checkout: the order card sits right under the photo */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq { margin-top: 12px; }
+
+/* f. Laptop Checkout: the right column keeps "Your order"; the page column shows only how to pay */
+@media (min-width:1000px) {
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox .t7-ol, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox .t7-tt { display: none !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox { border: 0 !important; background: none !important; padding: 0 !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox > .t7-pri { margin-top: 0 !important; }
+}
+
+/* ---- Dec 17 21:00 (Zale, design review): gold means only "what you chose" and the one button to press ---- */
+/* One line on a chosen tile: a picked tile gets one 2px gold border; the tile you are only looking at gets a lighter fill, no ring */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 { outline: none !important; box-shadow: none !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) { border-color: rgba(242,237,227,.22) !important; background: #3A3436 !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) .nm, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) .ft, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) .ic { color: #F2EDE3 !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.on { border: 2px solid #D6B54A !important; }
+/* Step names: cream; the current one is bold cream with a thin gold underline */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav .t7-sp.now > span, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav .t7-sp.now > button { color: #F2EDE3 !important; text-decoration: underline 2px #D6B54A !important; text-underline-offset: 7px !important; }
+/* Links: cream with an arrow (sitewide link rule) */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-plink .pl, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-plink .pl span, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-plink .ps, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-glink, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-link, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-wkl { color: #F2EDE3 !important; }
+/* Numbers and names that aren't a choice: cream */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-ord b, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-oside .t7-stop b, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox em, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-alt:not(.on) b { color: #F2EDE3 !important; }
+/* The waiting hint: cream words on the dark chip */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-wwhy { color: #F2EDE3 !important; }
+/* Checkout's order card: a quiet frame, not a gold one */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox { border-color: rgba(242,237,227,.18) !important; }
+/* Sleep: no box inside a box; the vehicle tiles and camp cards sit on the page */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+/* + and − are tools, not choices: cream rings everywhere, so a chosen tile carries one gold line only */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-st button:not(:disabled) { border: 2px solid rgba(242,237,227,.55) !important; color: #F2EDE3 !important; box-shadow: none !important; outline: none !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-st button:disabled { border: 2px solid rgba(242,237,227,.14) !important; color: rgba(242,237,227,.3) !important; box-shadow: none !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-tt b, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-up:not(.on) b { color: #F2EDE3 !important; }
