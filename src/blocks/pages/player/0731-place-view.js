@@ -382,6 +382,10 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn img{width:30px;height:30px;object-fit:contain}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pn b{font:400 17px/1.05 "Pickathon 2014",sans-serif;color:#F2EDE3;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn{display:flex}',
+      '.pkpv-hdl{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:8;display:none;align-items:center;gap:8px;pointer-events:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}',
+      '.pkpv-hdl i{display:block;width:36px;height:4px;border-radius:2px;background:rgba(242,237,227,.7)}',
+      '.pkpv-hdl span{font:700 11px/1 ' + F + ';letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,227,.8)}',
+      'html.pkpl-pvh .pkpv-hdl{display:flex}',
       /* Dec 17 20:52 (Zale): once the photo starts to shrink it has a finished bottom edge, and the buttons slide under it */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal.pkpv-g17e{box-shadow:0 1px 0 rgba(242,237,227,.14),0 14px 18px -10px rgba(0,0,0,.8)!important;overflow-y:hidden}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{will-change:clip-path}',
@@ -1291,7 +1295,10 @@
     if (gr) { gr.style.setProperty('z-index', '7', 'important'); var cut = HMb - (gr.getBoundingClientRect().top - el.getBoundingClientRect().top); gr.style.clipPath = cut > 0 ? 'inset(' + Math.min(cut, gr.offsetHeight + 2) + 'px 0 0 0)' : ''; }   /* Dec 17 20:52 (Zale): the Music and Art buttons tuck smoothly under the photo's edge instead of snapping behind it */
     if (pg) pg.classList.toggle('pkpv-pg17', gh <= HMb + 24);   /* collapsed: the place name shows on the day row */
   }
+  function pvHandle() {   /* Dec 18 (Zale 11:58, Studio -547 note 3): the half card shows the same pull handle as the guide, with its word */
+    if (!el || el.querySelector('.pkpv-hdl')) return; var d = E('div', 'pkpv-hdl'); d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><span>Place</span>'; el.appendChild(d); }
   function pv17Hook() {
+    pvHandle();
     if (!el || el.__pv17) return; el.__pv17 = 1;
     var ax = null;   /* Dec 17 20:52 (Zale): the photo scooted left on a pull down: a mostly vertical drag locks the gallery's sideways scroll */
     el.addEventListener('touchstart', function (e) { var gg = e.target.closest && e.target.closest('.pkpv-gal'); ax = gg && e.touches.length === 1 ? { g: gg, x: e.touches[0].clientX, y: e.touches[0].clientY, d: '' } : null; }, { passive: true });
