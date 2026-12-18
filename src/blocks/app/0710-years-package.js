@@ -204,6 +204,7 @@ class Component extends DCLogic {
           if (!s0) return;
           var top = self.state.stack[self.state.stack.length - 1];
           if (!top || top.r !== 'hood' || document.querySelector('[aria-label="Farm slideshow"]')) return;
+          if (s0.el && s0.el.closest && s0.el.closest('.pkpv, #pkpl .pkpl-gcov')) return; /* Dec 17 20:39 (Zale, design_farm): a swipe on the place card or a guide photo stays in that place; never the next neighborhood */
           var t = e.changedTouches[0],
             dx = t.clientX - s0.x,
             dy = t.clientY - s0.y;
