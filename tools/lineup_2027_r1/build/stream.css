@@ -438,3 +438,8 @@
 /* Dec 18 (Zale 03:21: the Sessions logos on top look bad): every show and stage mark sits in the same dark rounded chip, full strength,
    one size, so the marks read as a family (the same chip the player's tiles use) */
 #arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:40px!important;height:40px!important;padding:6px;box-sizing:border-box;border-radius:9px;background:#15110F;opacity:1;filter:none;object-fit:contain;box-shadow:0 1px 6px rgba(0,0,0,.45);margin-bottom:8px}
+/* the hero's series lockup matches the player's bar: dark-chip mark, series name in title type, season in gold */
+#arc .sx .sx-hero .sx-hk .sx-hi{padding:7px;box-sizing:border-box;border-radius:9px;background:#15110F;width:46px!important;height:46px!important}
+#arc .sx .sx-hero .sx-hk>span{font:400 22px/1 var(--display,'Pickathon 2014',sans-serif)!important;letter-spacing:.03em;color:#F3EEE3}
+#arc .sx .sx-hero .sx-hk>i{font:800 13px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.14em;color:#E9C75A}
+@media (min-width:1024px){#arc .sx .sx-hero .sx-hk>span{font-size:28px!important}#arc .sx .sx-hero .sx-hk>i{font-size:14px}}
