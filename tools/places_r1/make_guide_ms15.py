@@ -110,6 +110,15 @@ if os.path.exists(HER):
     for m in mission:
         if (m['n'], m['y']) not in {(o['n'], o['y']) for o in out}: out.append(m)
     mission = out
+    # Copy Review -236: the hero words (label, big line = outcome for people, short line = the partner and detail); honest tense kept as written
+    MW = UP + 'copy_review/shelf/mission_words_dec17_draft2.csv'
+    if os.path.exists(MW):
+        W = {r['ply_id']: r for r in csv.DictReader(open(MW, encoding='utf-8-sig'))}
+        for m in mission:
+            w = W.get(m.get('ply') or '')
+            if not w: continue
+            m['head'] = w['big_line']; m['short'] = w['short_line']; m['tag'] = w['label'] or m.get('tag')
+            m['slides'] = [dict(z, w=w['big_line']) for z in m['slides']]
 
 # Copy Review, sustainability_practice_cards_dec15_draft1.md (lines carried as written; Copy owns them)
 PR = [
