@@ -3184,6 +3184,7 @@
       return;
     }
     document.documentElement.classList.remove('t7-sh');
+    if (sheetEl && sheetEl.classList.contains('t8-sheet')) U.cart = false;
     U.pkey = null;
     if (scrim) scrim.remove();
     if (sheetEl) sheetEl.remove();
@@ -3336,7 +3337,75 @@
     ['camping', 'Camping', ['tent', 'willow', 'south', 'none']],
     ['travel', 'Getting there', ['park', 'shuttle', 'bike', 'drop']],
   ];
+  /* Dec 18: the order pop-up (the bar's total, Edit) in the same sheet: every line with its count and Remove, the total, one gold button */
+  function cart8() {
+    var o = ord(),
+      r = rec(),
+      w = K().when ? K().when() : 'sale',
+      G = {},
+      order = ['Passes', 'Camping', 'Getting there', 'Extras'];
+    (K().order().lines ? lineObjs() : []).forEach(function (l) {
+      var g = groupOf(l);
+      (G[g] = G[g] || []).push(l);
+    });
+    var body =
+      '<h2 class="t8-sh">' +
+      (U.door === 'trip' ? 'Your estimate' : 'Your order') +
+      '</h2>' +
+      (U.undo ? '<div class="t8-cundo">Removed. <button type="button" data-a="undo">Undo</button></div>' : '') +
+      (count()
+        ? order
+            .filter(function (g) {
+              return G[g];
+            })
+            .map(function (g) {
+              return (
+                '<div class="t8-cg">' +
+                g +
+                '</div>' +
+                G[g]
+                  .map(function (l) {
+                    var c = lineCtl(l, r);
+                    return (
+                      '<div class="t8-ln"><div class="t8-lt"><b>' +
+                      esc(l.n) +
+                      (!c && l.q > 1 ? ' × ' + l.q : '') +
+                      '</b><small class="num">' +
+                      (l.amt ? money(l.amt) : l.id === 'tent' ? 'Included' : 'Free') +
+                      '</small><button type="button" class="t8-rm" data-a="rm" data-id="' +
+                      l.id +
+                      '" aria-label="Remove ' +
+                      esc(l.n) +
+                      '">Remove</button></div>' +
+                      (c ? t8st(c) : '') +
+                      '</div>'
+                    );
+                  })
+                  .join('')
+              );
+            })
+            .join('')
+        : '<div class="t8-lead">Nothing yet. Tap your days to start.</div>');
+    var foot =
+      '<div class="t8-ctt"><span>Total, fee included</span><b class="num">' +
+      o.totalS +
+      '</b></div>' +
+      (U.step === 'plan' || !count()
+        ? '<button type="button" class="t8-sgo" data-a="close">Done</button>'
+        : '<button type="button" class="t8-sgo" data-a="checkout"' +
+          (o.ready ? '' : ' disabled') +
+          '>' +
+          (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Go to checkout') : 'Save my order') +
+          '</button>');
+    return { head: '<div class="t8-tabs"></div>', body: body, foot: foot, label: 'Your order' };
+  }
   function panel8(key) {
+    if (key === '_cart') {
+      var c8 = cart8();
+      U.cart = true;
+      return t8open('_cart', c8.head, c8.body, c8.foot, c8.label);
+    }
+    U.cart = false;
     var gen = key === '_q' || /^_q:/.test(key),
       o = gen ? null : SH[key];
     if (!gen && !o) return;
@@ -3433,6 +3502,9 @@
         (o.link ? '<a class="t8-slink pv-link" data-ret="' + key + '" href="' + o.link[1] + '">' + o.link[0] + '</a>' : '');
       foot = t8act(key);
     }
+    return t8open(key, head, body, foot, gen ? 'Questions' : o.t);
+  }
+  function t8open(key, head, body, foot, label) {
     U.pkey = key;
     var hs = history.state || {};
     try {
@@ -3448,7 +3520,7 @@
       sheetEl.querySelector('.t8-shd').innerHTML = head + '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button>';
       sheetEl.querySelector('.t8-sbd').innerHTML = body;
       sheetEl.querySelector('.t8-sft').innerHTML = foot;
-      sheetEl.querySelector('.t8-sbd').scrollTop = 0;
+      if (key !== '_cart') sheetEl.querySelector('.t8-sbd').scrollTop = 0;
       U.pkey = keepK;
       return;
     }
@@ -3464,7 +3536,7 @@
     sheetEl.className = 't8-sheet';
     sheetEl.setAttribute('role', 'dialog');
     sheetEl.setAttribute('aria-modal', 'true');
-    sheetEl.setAttribute('aria-label', gen ? 'Questions' : o.t);
+    sheetEl.setAttribute('aria-label', label);
     sheetEl.innerHTML =
       '<div class="t8-grab" aria-hidden="true"></div><div class="t8-shd">' +
       head +
@@ -3631,6 +3703,7 @@
     );
   }
   function cartSheet() {
+    if (t8on()) return panel8('_cart');
     U.pkey = null;
     var o = ord(),
       w = K().when ? K().when() : 'sale';

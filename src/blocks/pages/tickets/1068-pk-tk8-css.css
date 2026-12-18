@@ -1452,3 +1452,130 @@ html .t8-sheet .t8-sgo {
     height: calc(100vh - 16px);
   }
 }
+
+/* ---------- the order pop-up (same sheet) ---------- */
+.t8-cg {
+  margin: 18px 2px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 227, 0.66);
+}
+.t8-ln {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(242, 237, 227, 0.14);
+}
+.t8-lt {
+  flex: 1;
+  min-width: 0;
+}
+.t8-lt b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.t8-lt small {
+  display: inline;
+  margin-right: 12px;
+  font-size: 14px;
+  color: rgba(242, 237, 227, 0.72);
+}
+html .t8-sheet .t8-rm {
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ds-text);
+  font: 700 14px var(--ds-font);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 237, 227, 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.t8-sheet .t8-st {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+html .t8-sheet .t8-st button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 0;
+  color: var(--ds-text);
+  cursor: pointer;
+}
+.t8-sheet .t8-st button::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(242, 237, 227, 0.45);
+}
+.t8-sheet .t8-st button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+}
+.t8-sheet .t8-st button[data-d='1']::after {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat, linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat;
+}
+html .t8-sheet .t8-st button[disabled] {
+  color: rgba(242, 237, 227, 0.28);
+  cursor: default;
+}
+.t8-sheet .t8-st button[disabled]::before {
+  border-color: rgba(242, 237, 227, 0.14);
+}
+.t8-sheet .t8-st .n {
+  width: 26px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.t8-ctt {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.t8-ctt span {
+  font-size: 15px;
+  color: rgba(242, 237, 227, 0.72);
+}
+.t8-ctt b {
+  font-size: 24px;
+  font-weight: 800;
+}
+.t8-cundo {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ds-bg-raised);
+  font-size: 15px;
+}
+html .t8-sheet .t8-cundo button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ds-text);
+  font: 800 15px var(--ds-font);
+  text-decoration: underline;
+  cursor: pointer;
+}
