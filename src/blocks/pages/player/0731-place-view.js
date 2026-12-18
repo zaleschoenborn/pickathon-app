@@ -1293,7 +1293,7 @@
       w.__last = -1;
     }
     var hf = document.documentElement.classList, half9 = hf.contains('pkpl-pvh') && !hf.contains('pkpl-pvp') && !w.__hm;
-    var H0b = half9 ? Math.min(w.__h0, Math.max(200, Math.round((innerHeight - el.getBoundingClientRect().top) * 0.5))) : w.__h0;   /* Dec 18 14:06 (Zale): at half the photo is short so the schedule sits right under it; pulled up, it grows */
+    var H0b = half9 ? Math.min(w.__h0, Math.max(200, Math.round(innerHeight * 0.56 - 60 - 50))) : w.__h0;   /* Dec 18 14:06 (Zale): at half the photo fills the card above the day row and the first schedule line (Zale 14:24: photo is key); pulled up, it grows */
     if (w.__hu !== H0b) { w.__hu = H0b; var sp9 = w.parentNode.querySelector('.pkpv-sp17'); if (sp9) sp9.style.height = (H0b - w.__hm) + 'px'; w.__last = -1; }
     var HMb = w.__hm, st0 = el.scrollTop, s = Math.max(0, Math.min(st0, H0b - HMb)), pull = st0 < 0 ? -st0 : 0, gh = H0b - s + pull;   /* Dec 17 20:52 (Zale): pulled down at the top, the photo grows from its center instead of sliding */
     if (st0 === w.__last) return; w.__last = st0;
