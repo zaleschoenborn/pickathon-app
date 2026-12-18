@@ -1628,10 +1628,19 @@ for _r in csv.DictReader(open(ROOT + 'stream/ART_NAME_LOOKUP_v1.csv', encoding='
     if (_r.get('ambiguous') or '').strip() or not _r.get('art_id'): continue
     for _k in {_nk(_r.get('name_as_written')), _nk(_r.get('key'))}:
         if _k: _LKA.setdefault(_k, _r['art_id'].strip())
+# Dec 18 (copy_review-235): Copy's new story fields (story_closed / p2 / p3) ride in stream/shelf_story_*chunk*.csv, one file per chunk, keyed by ART; the newest chunk wins.
+# They replace the older story in the shelf (closed paragraph first, then Read more); the same words ride in lx/tl/<ART>.json as `story`.
+_CHST = {}
+for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_story_*chunk*.csv')):
+    for _r in csv.DictReader(open(_shf, encoding='utf-8-sig')):
+        _t = '\n'.join(x_.strip() for x_ in (_r.get('story_closed'), _r.get('story_p2'), _r.get('story_p3')) if (x_ or '').strip())
+        if _r.get('art_id') and _t: _CHST[_r['art_id'].strip()] = _t
 def _shc(name, slug=''):
     for k_ in (_nk(name), _nk(slug), _nk(_re.sub('^the', '', _nk(slug)))):
         a_ = _LKA.get(k_)
-        if a_ and a_ in _SHA: return _SHA[a_]
+        if a_ and a_ in _SHA:
+            r_ = _SHA[a_]
+            return dict(r_, story=_CHST[a_]) if a_ in _CHST else r_
     return _SHC.get(_nk(name))
 _ATL = {}
 _CPF = ROOT + 'ledger/career_points.csv'
