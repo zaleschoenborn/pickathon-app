@@ -19,14 +19,7 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": {
-  "closed": "Lily Seabird played the farm in 2025. In 2026 Seabird announced the single Election Day on June 16 and released the album Lightspheres on Their Way on Lame-O Records, listed by The Line of Best Fit as October 2, 2026.",
-  "p2": "A UK tour around August and September 2026 was scheduled, with a headline show at The Lexington in London on September 3, and Treble Zine reviewed the record.",
-  "p3": "",
-  "caption_2026": "Lightspheres on Their Way",
-  "title": "2026 album",
-  "file": "shelf_story_2026_chunk33_dec18_draft1.csv"
- },
+ "story": null,
  "beats": [
   {
    "date": "2021-10",

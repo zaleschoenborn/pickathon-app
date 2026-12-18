@@ -21,14 +21,7 @@
   "first_reach": 4,
   "with_copy_text": 7
  },
- "story": {
-  "closed": "Laura Gibson was born on August 9, 1979, in Coquille, Oregon. A classically trained cellist, she moved to Portland after college and became part of the Hush Records folk scene.",
-  "p2": "She played the farm in 2008, 2009 and 2012. Beasts of Seasons, her 2009 album, got an NPR First Listen, and La Grande, her third solo album, came out on Barsuk in early 2012.",
-  "p3": "Gibson says she decided on a trip to La Grande that the record would err on the side of confidence and drop inhibitions.",
-  "caption_2026": "Cellist from Coquille",
-  "title": "La Grande",
-  "file": "shelf_story_2026_chunk32_dec18_draft1.csv"
- },
+ "story": null,
  "beats": [
   {
    "date": "1979",

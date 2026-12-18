@@ -19,14 +19,7 @@
   "first_reach": 2,
   "with_copy_text": 3
  },
- "story": {
-  "closed": "Leroy From The North is a country-rock power trio led by Michigan-born guitarist Eli Wulfmeier, with drummer Jason Ganberg and bassist Adam Arcos. It started as a loose project and put out an EP in 2019.",
-  "p2": "In California Wulfmeier played guitar in Dorothy and toured with Shelby Lynne and Sam Morrow, and he played for Nikki Lane. Their debut album, Toughen Up, came out on June 23, 2023, made with Grammy-winning producer Eric Corne. They played the farm in 2026.",
-  "p3": "",
-  "caption_2026": "Country-rock trio",
-  "title": "Toughen Up",
-  "file": "shelf_story_2026_chunk33_dec18_draft1.csv"
- },
+ "story": null,
  "beats": [
   {
    "date": "2019",

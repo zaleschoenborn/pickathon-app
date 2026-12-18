@@ -19,14 +19,7 @@
   "first_reach": 2,
   "with_copy_text": 5
  },
- "story": {
-  "closed": "Lady is a duo of R&B singers, Nicole Wray of Portsmouth, Virginia, and Terri Walker of London, who met in New York in 2009 and bonded over classic soul. In 2012 they toured as backing vocalists for Lee Fields and the Expressions.",
-  "p2": "Their self-titled debut came out on March 13, 2013, on Truth & Soul Records, after the singles Money and Get Ready. They played the farm that year, and NPR's Oliver Wang praised how their voices weave under and atop one another.",
-  "p3": "Walker later left, and Wray continued as Lady Wray, releasing Queen Alone on Big Crown on September 23, 2016.",
-  "caption_2026": "Two voices, one soul",
-  "title": "Lady on Truth & Soul",
-  "file": "shelf_story_2026_chunk32_dec18_draft1.csv"
- },
+ "story": null,
  "beats": [
   {
    "date": "2009",

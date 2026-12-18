@@ -19,14 +19,7 @@
   "first_reach": 4,
   "with_copy_text": 4
  },
- "story": {
-  "closed": "Laurie Lewis won the IBMA's Female Vocalist of the Year in 1992 and again in 1994. In 1994 her song Who Will Watch the Home Place also won Song of the Year.",
-  "p2": "She played the farm in 2001. In 1996 she and Tom Rozum were nominated for a Grammy for The Oak and the Laurel, and Laurie Lewis and Her Bluegrass Pals came out on Rounder in 1999, recorded in Menlo Park.",
-  "p3": "",
-  "caption_2026": "Bluegrass voice of 1992",
-  "title": "Two IBMA years",
-  "file": "shelf_story_2026_chunk33_dec18_draft1.csv"
- },
+ "story": null,
  "beats": [
   {
    "date": "1992",
