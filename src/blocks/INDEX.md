@@ -211,6 +211,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/tickets/1065-pk-tk-days-css.css` | with tickets | the Days step as tiles (Design Home, Dec 9 2026; rebuilt from Zale's Dec 8 approval: square 4px tiles, bold 2px cream outline on picked, only the looked-at tile cream, info panel always open, live pri |
 | `pages/tickets/1066-pk-tk-hbar-css.css` | with tickets | Dec 10 (Zale): Home's checkout bar, phone and app, from the start. |
 | `pages/tickets/1067-pk-tk-steps-css.css` | with tickets | Dec 15 (Zale 17:51-18:04): ticket steps in the shared design language. |
+| `pages/tickets/1068-pk-tk8-css.css` | with tickets | 1068: the ticket steps, rebuilt on ONE system (design_home, Dec 18 2026; Zale "Yes, build it" Dec 17 23:20; desktop OK Dec 18 00:00; design_studio-507 pass). |
 | `pages/tickets/1070-pk-tk2.js` | with tickets | Tickets, round 2 design (Nov 11 2026). |
 | `pages/tickets/1080-pk-tk7.js` | with tickets | the ticket flow as six steps (Design Home, Dec 4 2026, Zale's mocks f13). |
 | `pages/gifts/1090-pk-gx-css.css` | with gifts | Pickathon gifts and transfers (Nov 15). |
