@@ -3177,3 +3177,6 @@ html body.pkpl-v2p.pkpl-wide #pkpl .pkpl-psh2 .pkpl-srch:not(#pkz#pkz#pkz#pkz#pk
 /* Dec 18 (Zale 11:58, Studio -547 note 3): the pull handle says what it opens; one handle style, the word beside it */
 html body #pkpl .pkpl-psg:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){display:flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:120px}
 html body #pkpl .pkpl-psg .pkpl-psgl{font:700 11px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,227,.6)}
+/* Dec 18 (Zale 11:58, Studio -547 note 5): quieter map icons so the farm shows through: smaller, a touch lighter, only the lit place's, tents only for Camping */
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use{opacity:.85;filter:none}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use.pkpl-iout,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use.pkpl-itent{opacity:0}
