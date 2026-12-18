@@ -1884,15 +1884,20 @@
     if (!ut || !ut.querySelector(':scope > .sr')) { if (ut) ut.remove(); ut = phEl('span', 'ut'); ut.appendChild(phEl('b')); ut.appendChild(phEl('span', 'sg')); ut.appendChild(phEl('span', 'mt'));
       var sr0 = phEl('span', 'sr'); sr0.appendChild(phEl('img')); sr0.appendChild(phEl('i')); ut.insertBefore(sr0, ut.firstChild); b.appendChild(ut); }
     var srE = ut.querySelector(':scope > .sr'), srN = String(m.vn || (shm && !shm.artist && shm.show) || '').replace(/\s+(Sessions|Series|Stage)$/i, '');
+    /* inside one series the header already names it: the top line is the episode number instead (Netflix-style); lists that mix
+       series (an artist's videos, channels, Keep exploring) keep the series mark and name */
+    var one = shm && !shm.artist && !shm.chan && !/^lu/.test(shm.key || '');
+    if (one) srN = 'Episode ' + (idx + 1);
     srE.hidden = !srN; srE.children[1].textContent = srN;
-    var siI = srE.children[0]; if (q.si || m.si) { siI.src = q.si || m.si; siI.hidden = false; } else siI.hidden = true;
+    var siI = srE.children[0]; if (!one && (q.si || m.si)) { siI.src = q.si || m.si; siI.hidden = false; } else siI.hidden = true;
+    b.classList.toggle('one', !!one);
     var bd0 = b.querySelector('.tb > .bdg'); if (bd0) bd0.remove();
     ut = { children: [ut.querySelector(':scope > b'), ut.querySelector(':scope > .sg'), ut.querySelector(':scope > .mt')] };
     ut.children[0].textContent = m.a || String(q.c || '');
     var song = m.song && !/^pt\.? ?\d+$/i.test(m.song) ? '\u201c' + m.song + '\u201d' : '';
     /* no song held: a series tile leaves the line blank (line 3 already says the place); other lists show place and year */
     ut.children[1].textContent = song || (shm && (shm.artist || shm.chan) ? [m.vn || '', q.y || ''].filter(Boolean).join(' \u00b7 ') : '\u00a0');
-    ut.children[2].textContent = vtMeta(q, idx, on);
+    ut.children[2].textContent = one ? (on ? 'Now playing' : '') : vtMeta(q, idx, on);
     ut.children[2].classList.toggle('on', !!on);
   }
   /* Dec 17 00:40 (Zale): on a lineup the tiles are acts, not episodes: the small line is the act's style, never "Episode N" */
