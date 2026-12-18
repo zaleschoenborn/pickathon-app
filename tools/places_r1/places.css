@@ -3219,3 +3219,4 @@ html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{flex:1
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{grid-column:1/-1!important;order:1!important;width:auto!important}
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{order:2!important}
 @media (max-width:899px){html.pkpl-pvh:not(.pkpl-pvp) body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:16px!important}}   /* half: the name block sits just above the day row (Zale 15:11) */
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{grid-column:2/-1!important;margin-top:2px}
