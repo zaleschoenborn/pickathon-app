@@ -3652,6 +3652,11 @@
      an "announced" line goes when the release itself is on the line within a year */
   function dcSkip(b, all) {
     var x = (b.copy_text || b.text || '');
+    /* Dec 17 16:15 (Zale: "make a judgment call"): support slots and ordinary tours drop only for an act with plenty else to tell
+       (ten or more other beats, like Shakey Graves); for a thinner story a tour can be the main thing, so it stays */
+    var tourish = function (o) { var t = o.copy_text || o.text || ''; return /\btour\b|\bsupport(ing|ed)?\b|opening for|opened for/i.test(t) && !/^released\b/i.test(t); };
+    var rich = all.filter(function (o) { return o.kind !== 'pickathon' && !tourish(o); }).length >= 10;
+    if (!rich) return false;
     if (/\b(support(ing|ed)? (slot|act|tour)|supporting|opening for|opened for|as (the )?support)\b/i.test(x) && !/co-?headlin/i.test(x)) return true;
     if (/\btour\b/i.test(x) && !/^released\b/i.test(x) && !/\b(co-?headlin|headlin|arena|stadium|amphitheat)/i.test(x)) return true;
     if (/^announced\b/i.test(x)) {
@@ -5346,14 +5351,19 @@
           if (li && !used[b.y]) { used[b.y] = 1; out.push(li.outerHTML); }
           return;
         }
+        /* Dec 17 16:14 (Zale: "those icons don't look like the polished ones you made for Lake Street Dive"): the phone uses the desktop
+           card's own nodes: a ring colored by the room size reached, the site icon set inside, rooms as a gold pill */
+        var parts = String(b.y || '').split(' '), yr = parts.pop(), mo = parts.join(' ');
+        var md = '<span class="ap2-md">' + (mo ? '<small>' + E(mo) + '</small>' : '') + '<b>' + E(yr) + '</b></span>';
         if (b.kind === 'tier') {
-          out.push('<li class="ap2-d" style="' + sty(b) + '" title="' + E(b.venue) + '"><i class="ap2-dm" aria-hidden="true"></i><span>' + E(b.tier) + '</span></li>');
+          out.push('<li class="ap2-m pk-tl" data-t="' + (b.t || 0) + '" style="' + sty(b) + '"><i class="ap2-mk pk-nd" aria-hidden="true">' + dcSvg('bld') + '</i>' + md +
+            '<p>' + E(b.venue || '') + '</p><span class="pk-tier">' + dcSvg('bld') + E(b.tier) + '</span></li>');
           return;
         }
-        var kk = TLMK[b.kind] ? b.kind : 'pin', big = /^(rec|win|nom|rank|tv)$/.test(kk), parts = String(b.y || '').split(' ');
-        var yr = parts.pop(), mo = parts.join(' ');
-        out.push('<li class="ap2-m ' + (big ? 'big' : 'q') + (kk === 'win' || kk === 'nom' ? ' aw' : '') + (b.fut ? ' fut' : '') + '" style="' + sty(b) + '"><i class="ap2-mk mk-' + kk + '" aria-hidden="true">' + TLMK[kk] + '</i>' +
-          '<span class="ap2-md">' + (mo ? '<small>' + E(mo) + '</small>' : '') + '<b>' + E(yr) + '</b></span><p>' + E(b.tx) + '</p></li>');
+        var IK = { pin: 'pin', rec: 'rec', rank: 'star', nom: 'tro', win: 'tro', tv: 'tv', hl: 'bld', fest: 'fest', tour: 'tour' };
+        var ic = b.fut ? 'cal' : IK[b.kind] || 'pin';
+        out.push('<li class="ap2-m pk-tl' + (b.kind === 'win' || b.kind === 'nom' ? ' w' : '') + (b.fut ? ' fut' : '') + '" data-t="' + (b.t || 0) + '" style="' + sty(b) + '"><i class="ap2-mk pk-nd" aria-hidden="true">' + dcSvg(ic) + '</i>' +
+          md + '<p>' + E(b.tx) + '</p></li>');
         last = b;
       });
       Object.keys(pk).forEach(function (y) { if (!used[y]) out.push(pk[y].outerHTML); });
@@ -5368,7 +5378,15 @@
         st.textContent = '.ap2-line-l>li.ap2-end{padding-bottom:6px;min-height:28px}.ap2-line-l>li.ap2-end:before{bottom:auto;height:10px}' +
           '.ap2-line-l>li.ap2-end .ap2-mk.mk-end:not(#pkz){width:16px!important;height:16px!important;margin-left:-8px!important;top:8px!important;left:-26px!important;border-radius:50%;background:#F2CF62!important;box-shadow:0 0 0 4px rgba(242,207,98,.18)!important}' +
           '.ap2-line-l>li.ap2-end .ap2-md{top:6px}.ap2-line-l>li.ap2-end .ap2-md b{font-size:16px!important;letter-spacing:.04em}' +
-          '.ap2-line-l>li.fut p{color:#CFC7B8!important}';
+          '.ap2-line-l>li.fut p{color:#CFC7B8!important}' +
+          /* the desktop card's nodes, on the phone */
+          '.ap2-line-l>li.pk-tl[data-t="0"]{--tc:rgba(242,237,227,.45)}.ap2-line-l>li.pk-tl[data-t="1"]{--tc:#8E7A4E}.ap2-line-l>li.pk-tl[data-t="2"]{--tc:#B39A58}.ap2-line-l>li.pk-tl[data-t="3"]{--tc:#D1B04C}.ap2-line-l>li.pk-tl[data-t="4"]{--tc:#E7C356}.ap2-line-l>li.pk-tl[data-t="5"]{--tc:#F6D466}' +
+          '.ap2-line-l>li.pk-tl .ap2-mk.pk-nd:not(#pkz){width:36px!important;height:36px!important;margin-left:-18px!important;top:-6px!important;box-sizing:border-box;border-radius:50%;background:#2B2628!important;border:2.5px solid var(--tc);box-shadow:none!important;display:grid;place-items:center;color:var(--tc)}' +
+          '.ap2-line-l>li.pk-tl .pk-nd svg,.ap2-line-l>li.pk-tl .pk-tier svg{display:block!important;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
+          '.ap2-line-l>li.pk-tl p:not(#pkz){font:400 16px/1.42 var(--sans,system-ui,sans-serif)!important;color:rgba(242,237,227,.9)!important}' +
+          '.ap2-line-l>li.pk-tl.w p:not(#pkz){color:#F2CF62!important;font-weight:700!important}' +
+          '.ap2-line-l>li.pk-tl .pk-tier{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--tc);color:#1C191A;font:800 11.5px/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase}' +
+          '.ap2-line-l>li.pk-tl .pk-tier svg{width:14px;height:14px}';
         root.appendChild(st);
       }
     });
