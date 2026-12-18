@@ -1091,7 +1091,7 @@
             on: !!(on.w || U.pat),
             dis: U.pat,
             t: 'Arrive Wednesday',
-            l: 'Aug 4 · +' + money(unit('early')) + ' a person',
+            l: U.pat ? 'Aug 4 · included with the Patron Pass' : 'Aug 4 · +' + money(unit('early')) + ' a person',
           });
       var pat8 = sold('patron')
         ? t8row({ id: 'pat', ic: 'star', k: 'so', t: 'Patron Pass', l: 'Backstage all weekend · any age' })
@@ -1899,7 +1899,7 @@
             k: 'cnt',
             n: on ? r.sites : 0,
             t: nm,
-            l: where + ' · ' + money(unit(vid)) + ' a ' + VN[vt].toLowerCase() + ' site' + pw,
+            l: where + ' · ' + money(unit(vid)) + (vt === 2 ? ' an RV site' : ' a ' + VN[vt].toLowerCase() + ' site') + pw,
             ctl: ctl,
           });
       if (vt && c === 'willow' && !so)
@@ -3220,7 +3220,321 @@
     var f = sheetEl.querySelector('.x0');
     if (f) f.focus();
   }
+  /* ---------- Dec 18 info sheets (Zale OK Dec 18 00:30; mock work/design_home/ticket_info_sheet_mock_dec18_draft1):
+     phone: a half sheet over the dimmed step, grab handle, pull up for more, pull down / tap outside / X to close;
+     laptop: a 480px panel from the right. Top to bottom: sibling tabs, name and one line, three quick facts, photo and small map,
+     the questions as tap-to-open answers (the likeliest one open), one gold action for what you're reading.
+     Answers come only from the published panel facts (SH); Copy Review writes the final questions (T8Q drafts below). ---------- */
+  var T8Q = {
+    'What it’s like': 'What’s it like?',
+    'Two camps in the woods': 'Where do tents go?',
+    'Getting your gear in': 'How does my gear get in?',
+    'When you wake up': 'What’s at camp?',
+    'What to bring': 'What should I pack?',
+    'Breaking camp': 'How do I pack out?',
+    'Accessible camping and parking': 'Is it accessible?',
+    'Accessible parking': 'Is it accessible?',
+    'Room to spread out': 'How big is a spot?',
+    'Steps from the gate': 'How close is it?',
+    'Park once': 'When do I arrive, and can I leave?',
+    'Power and rules': 'Is there power?',
+    'The Welcome Lot': 'Where do I park?',
+    'Getting to the gate': 'How do I get to the gate?',
+    'Camping? Your gear': 'What about my camping gear?',
+    'How it works': 'How does it work?',
+    'Flying or coming by train': 'Flying or coming by train?',
+    'When it runs': 'When does it run?',
+    'Getting here': 'What’s the route?',
+    'Camping? Ride with the group': 'Can I bike with my gear?',
+    'Your driver can’t wait on site': 'Can my driver wait?',
+    'Getting dropped off': 'Where do I get dropped off?',
+    'Camping gear': 'What about my camping gear?',
+    'Our hotel partners': 'Where should I stay?',
+    'Coming in each day': 'How do I get in each day?',
+    'What your seat gets you': 'What does a seat include?',
+    'Arrange what you need': 'How do I arrange help?',
+    'A city that’s only here one weekend': 'What’s the weekend like?',
+    'Your pass covers': 'What does my pass cover?',
+    'Their own weekend': 'What do teens get?',
+    'Easy with kids': 'Can I bring the kids?',
+    'The day at a glance': 'What’s on that day?',
+  };
+  /* the likeliest question opens first */
+  var T8OPEN = { south: 'Power and rules', willow: 'Power and rules', tent: 'Getting your gear in', park: 'The Welcome Lot', none: 'Our hotel partners', drop: 'Your driver can’t wait on site' };
+  function t8facts(key) {
+    var r = rec(),
+      vt = U.vt || 0,
+      F = {
+        tent: [['Where', 'Lush and Wild Camps'], ['Price', 'Included'], ['Bring', 'Your own tent']],
+        south: [['Where', 'Across from the gate'], [VN[vt] + ' site', money(unit(VEH.south[vt]))], ['Power', vt ? 'Included' : 'Vans and RVs']],
+        willow: [['Where', 'Half a mile out'], [VN[vt] + ' site', money(unit(VEH.willow[vt]))], ['Power', vt ? 'Add-on' : 'Vans and RVs, add-on']],
+        none: [['Where', 'Hotels nearby'], ['Parking', 'Welcome Lot'], ['Shuttle', 'Until about 2 am']],
+        park: [['Where', '19208 SE Foster Rd'], ['Weekend', money(unit('wpark')) + ' a car'], ['Shuttle', 'Free, until 2 am']],
+        shuttle: [['From', 'Lents Town Center'], ['Pass', money(unit('shuttle')) + ' a rider'], ['Rides', 'Unlimited']],
+        bike: [['Route', 'Springwater Corridor'], ['Pass', 'Free'], ['Bikes', 'A corral at the gate']],
+        drop: [['Where', 'The Farmhouse'], ['Price', 'Free'], ['Waiting', 'No waiting on site']],
+        curation: [['Seat', money(unit('cfri'))], ['Length', 'About 90 minutes'], ['Tickets', 'One per seat']],
+      };
+    return F[key] || null;
+  }
+  function t8act(key) {
+    /* the ONE gold action: choose what you're reading, else back to tickets */
+    var r = rec(),
+      vt = U.vt || 0,
+      veh = VEHID.test(r.sleep || ''),
+      A = {
+        tent: ['sl', 'tent', '', 'Choose tent camping · included', r.sleep === 'tent' && !veh],
+        south: ['pk:camps', '', '1', 'Choose South Camp · ' + money(unit(VEH.south[vt])), campOf(r.sleep) === 'south'],
+        willow: ['pk:campw', '', '1', 'Choose Willow Camp · ' + money(unit(VEH.willow[vt])), campOf(r.sleep) === 'willow'],
+        none: ['sl', 'none', '', 'I’ll stay nearby', r.sleep === 'none'],
+        park: veh ? null : ['tv:drive', '', '1', 'Choose parking · ' + money(unit('wpark')) + ' a car', (r.modes || []).indexOf('drive') >= 0],
+        shuttle: veh ? null : ['tv:shuttle', '', '1', 'Choose the shuttle · ' + money(unit('shuttle')) + ' a rider', (r.modes || []).indexOf('shuttle') >= 0],
+        bike: veh ? null : ['tv:bike', '', '1', 'Choose biking in · free', (r.modes || []).indexOf('bike') >= 0],
+        drop: veh ? null : ['tv:drop', '', '1', 'Choose drop-off · free', (r.modes || []).indexOf('drop') >= 0],
+        curation: ['xo', 'cur', '', 'See the seatings', false],
+      }[key];
+    if (!A || A[4] || (key === 'south' || key === 'willow' ? U.step !== 'stay' : false))
+      return '<button type="button" class="t8-sgo" data-a="close">' + (A && A[4] ? 'Done' : 'Back to tickets') + '</button>';
+    return (
+      '<button type="button" class="t8-sgo" data-a="shgo" data-x="' +
+      A[0] +
+      '"' +
+      (A[1] ? ' data-xid="' + A[1] + '"' : '') +
+      (A[2] ? ' data-xd="' + A[2] + '"' : '') +
+      '>' +
+      A[3] +
+      '</button>'
+    );
+  }
+  function t8qs(secs, openT) {
+    return secs
+      .map(function (sc, i) {
+        var q = T8Q[sc[1]] || sc[1],
+          open = openT ? sc[1] === openT : i === 0;
+        return (
+          '<div class="t8-q' +
+          (open ? ' open' : '') +
+          '"><button type="button" class="t8-qh" data-a="qo" aria-expanded="' +
+          open +
+          '"><span>' +
+          q +
+          '</span><i aria-hidden="true"></i></button><div class="t8-qa">' +
+          sc[2]
+            .map(function (x) {
+              return '<div>' + x + '</div>';
+            })
+            .join('') +
+          '</div></div>'
+        );
+      })
+      .join('');
+  }
+  var T8TOP = [
+    ['all', 'All', ['adult', 'kids', 'tent', 'south', 'park', 'shuttle', 'ada']],
+    ['tickets', 'Tickets', ['adult', 'teen']],
+    ['kids', 'Kids', ['kids']],
+    ['camping', 'Camping', ['tent', 'willow', 'south', 'none']],
+    ['travel', 'Getting there', ['park', 'shuttle', 'bike', 'drop']],
+  ];
+  function panel8(key) {
+    var gen = key === '_q' || /^_q:/.test(key),
+      o = gen ? null : SH[key];
+    if (!gen && !o) return;
+    var head, body, foot;
+    if (gen) {
+      var top = key.split(':')[1] || 'all',
+        T = T8TOP.filter(function (t) {
+          return t[0] === top;
+        })[0] || T8TOP[0];
+      head =
+        '<div class="t8-tabs" role="tablist">' +
+        T8TOP.map(function (t) {
+          return (
+            '<button type="button" role="tab" aria-selected="' +
+            (t === T) +
+            '" class="' +
+            (t === T ? 'on' : '') +
+            '" data-a="panel" data-id="_q:' +
+            t[0] +
+            '">' +
+            t[1] +
+            '</button>'
+          );
+        }).join('') +
+        '</div>';
+      var all = [];
+      T[2].forEach(function (k) {
+        (SH[k] && SH[k].secs ? SH[k].secs : []).forEach(function (sc) {
+          if (
+            !all.some(function (x) {
+              return x[1] === sc[1] || T8Q[x[1]] === T8Q[sc[1]];
+            })
+          )
+            all.push(sc);
+        });
+      });
+      body =
+        '<h2 class="t8-sh">Questions?</h2>' +
+        '<label class="t8-srch"><span class="t8-vh">Search the questions</span><input type="search" data-q="1" placeholder="Search tickets, camping, kids…" autocomplete="off"></label>' +
+        '<div class="t8-qs">' +
+        t8qs(all, top === 'kids' ? 'Easy with kids' : null) +
+        '</div>' +
+        '<div class="t8-none" hidden>Nothing matches yet. Try another word.</div>';
+      foot = '<button type="button" class="t8-sgo" data-a="close">Back to tickets</button>';
+    } else {
+      var sib = o.sib ? SIBS[o.sib] : null;
+      head = sib
+        ? '<div class="t8-tabs" role="tablist">' +
+          sib
+            .map(function (s) {
+              return (
+                '<button type="button" role="tab" aria-selected="' +
+                (s[0] === key) +
+                '" class="' +
+                (s[0] === key ? 'on' : '') +
+                '" data-a="panel" data-id="' +
+                s[0] +
+                '">' +
+                s[1] +
+                '</button>'
+              );
+            })
+            .join('') +
+          '</div>'
+        : '<div class="t8-tabs"></div>';
+      var fx = t8facts(key);
+      body =
+        '<h2 class="t8-sh">' +
+        o.t +
+        '</h2><div class="t8-lead">' +
+        o.lead +
+        '</div>' +
+        (fx
+          ? '<div class="t8-facts">' +
+            fx
+              .map(function (f) {
+                return '<div><span>' + f[0] + '</span><b>' + f[1] + '</b></div>';
+              })
+              .join('') +
+            '</div>'
+          : '') +
+        '<div class="t8-pics' +
+        (o.map ? '' : ' one') +
+        '"><div style="background-image:url(' +
+        o.img +
+        ')" role="img" aria-label="' +
+        esc(o.t) +
+        '"></div>' +
+        (o.map ? '<div class="map" style="background-image:url(' + o.map + ')" role="img" aria-label="Map: ' + esc(plain(o.mapnote || o.t)) + '"></div>' : '') +
+        '</div>' +
+        '<div class="t8-qs">' +
+        t8qs(o.secs, T8OPEN[key]) +
+        '</div>' +
+        (o.link ? '<a class="t8-slink pv-link" data-ret="' + key + '" href="' + o.link[1] + '">' + o.link[0] + '</a>' : '');
+      foot = t8act(key);
+    }
+    U.pkey = key;
+    var hs = history.state || {};
+    try {
+      if (!U.shKeep) {
+        if (!hs.tk7sh) history.pushState({ tk7: U.step, tk7sh: key }, '', location.href);
+        else if (hs.tk7sh !== key) history.replaceState(Object.assign({}, hs, { tk7: hs.tk7 || U.step, tk7sh: key }), '', location.href);
+      }
+    } catch (e) {}
+    var keepK = U.pkey,
+      same = sheetEl && sheetEl.classList.contains('t8-sheet');
+    if (same) {
+      /* a tab inside the sheet swaps its contents in place, no new slide */
+      sheetEl.querySelector('.t8-shd').innerHTML = head + '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button>';
+      sheetEl.querySelector('.t8-sbd').innerHTML = body;
+      sheetEl.querySelector('.t8-sft').innerHTML = foot;
+      sheetEl.querySelector('.t8-sbd').scrollTop = 0;
+      U.pkey = keepK;
+      return;
+    }
+    closeSheet();
+    U.pkey = keepK;
+    opener = document.activeElement;
+    scrim = document.createElement('div');
+    scrim.className = 't8-dim';
+    scrim.addEventListener('click', function () {
+      closeSheet(true);
+    });
+    sheetEl = document.createElement('div');
+    sheetEl.className = 't8-sheet';
+    sheetEl.setAttribute('role', 'dialog');
+    sheetEl.setAttribute('aria-modal', 'true');
+    sheetEl.setAttribute('aria-label', gen ? 'Questions' : o.t);
+    sheetEl.innerHTML =
+      '<div class="t8-grab" aria-hidden="true"></div><div class="t8-shd">' +
+      head +
+      '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button></div><div class="t8-sbd">' +
+      body +
+      '</div><div class="t8-sft">' +
+      foot +
+      '</div>';
+    document.body.appendChild(scrim);
+    document.body.appendChild(sheetEl);
+    document.documentElement.classList.add('t7-sh');
+    sheetEl.addEventListener('click', onClick);
+    sheetEl.addEventListener('input', function (e) {
+      if (!e.target.getAttribute || !e.target.getAttribute('data-q')) return;
+      var v = e.target.value.trim().toLowerCase(),
+        n = 0;
+      [].slice.call(sheetEl.querySelectorAll('.t8-q')).forEach(function (q) {
+        var hit = !v || q.textContent.toLowerCase().indexOf(v) >= 0;
+        q.hidden = !hit;
+        if (hit) n++;
+      });
+      sheetEl.querySelector('.t8-none').hidden = n > 0;
+    });
+    document.addEventListener('keydown', escKey);
+    /* phones: drag the handle or the top down to close, up to see more */
+    var y0 = null,
+      dy = 0,
+      grabs = [sheetEl.querySelector('.t8-grab'), sheetEl.querySelector('.t8-shd')];
+    grabs.forEach(function (g) {
+      g.addEventListener(
+        'touchstart',
+        function (e) {
+          y0 = e.touches[0].clientY;
+          dy = 0;
+          sheetEl.style.transition = 'none';
+        },
+        { passive: true }
+      );
+      g.addEventListener(
+        'touchmove',
+        function (e) {
+          if (y0 == null) return;
+          dy = e.touches[0].clientY - y0;
+          if (dy > 0) sheetEl.style.transform = 'translateY(' + dy + 'px)';
+        },
+        { passive: true }
+      );
+      g.addEventListener('touchend', function () {
+        sheetEl.style.transition = '';
+        sheetEl.style.transform = '';
+        if (dy > 90) closeSheet(true);
+        else if (dy < -30) sheetEl.classList.add('up');
+        y0 = null;
+      });
+    });
+    sheetEl.querySelector('.t8-sbd').addEventListener(
+      'scroll',
+      function () {
+        if (this.scrollTop > 24) sheetEl.classList.add('up');
+      },
+      { passive: true }
+    );
+    requestAnimationFrame(function () {
+      if (sheetEl) sheetEl.classList.add('in');
+    });
+    var f = sheetEl.querySelector('.x0');
+    if (f) f.focus({ preventScroll: true });
+  }
   function panel(key) {
+    if (t8on()) return panel8(key);
     /* Dec 9 (Zale): the learn-more panel answers the visitor's questions: the photo and name stay at the top while the full story, every section and a small map scroll under it; choosing happens on the page, not here. */
     var o = SH[key];
     if (!o) return;
@@ -3555,6 +3869,7 @@
       ');background-position:' +
       (T8BG[img] ? T8BG[img][1] + ';background-size:' + T8BG[img][0] + ' auto' : HPOS[img] || '50% 35%') +
       '">' +
+      '<button type="button" class="t8-ask" data-a="panel" data-id="_q">Questions?</button>' +
       '<div class="t8-cap"><h1>' +
       title +
       '</h1>' +
@@ -4336,7 +4651,9 @@
         '</div></div>'
       )
         .replace(/<p(\s|>)/g, '<div$1')
-        .replace(/<\/p>/g, '</div>');
+        .replace(/<\/p>/g, '</div>')
+        .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
+        .replace(/<\/h3>/g, '</div>');
       if (sheetEl && U.cart) cartSheet();
       return;
     }
@@ -4787,6 +5104,25 @@
       panel('wknd');
       return;
     }
+    if (a === 'qo') {
+      var q8 = b.parentNode,
+        op8 = !q8.classList.contains('open');
+      q8.classList.toggle('open', op8);
+      b.setAttribute('aria-expanded', op8 ? 'true' : 'false');
+      return;
+    }
+    if (a === 'shgo') {
+      /* the sheet's one gold action: close it, then do what the matching row would do */
+      var f8 = document.createElement('button');
+      f8.setAttribute('data-a', b.getAttribute('data-x'));
+      if (b.getAttribute('data-xid')) f8.setAttribute('data-id', b.getAttribute('data-xid'));
+      if (b.getAttribute('data-xd')) f8.setAttribute('data-d', b.getAttribute('data-xd'));
+      closeSheet(true);
+      setTimeout(function () {
+        onClick({ target: f8 });
+      }, 80);
+      return;
+    }
     if (a === 'panel') {
       U.psites = 0;
       U.pveh = null;
@@ -4947,8 +5283,21 @@
     } /* one address per page: #/tickets/meals, /order, an empty order's /travel all settle on the page shown */
     if (el !== root || (want && want !== U.step)) {
       var moved = el === root;
+      /* Dec 18: the app's router can redraw the page just after an info sheet opens (an empty order on Days):
+         the same sheet comes straight back, its history entry kept */
+      var reSheet = el !== root && want === U.step && sheetEl && sheetEl.classList.contains('t8-sheet') ? U.pkey : null;
       root = el;
       closeSheet();
+      if (reSheet)
+        setTimeout(function () {
+          if (sheetEl || !root || !document.contains(root)) return;
+          U.shKeep = 1;
+          try {
+            history.replaceState(Object.assign({}, history.state || {}, { tk7: U.step, tk7sh: reSheet }), '', location.href);
+          } catch (e) {}
+          panel8(reSheet);
+          U.shKeep = 0;
+        }, 0);
       if (want) U.step = want;
       else if (window.__pkTixKeep && rec().pass) {
         /* Dec 12 (Zale): the Tickets tab (with its count) brings you back to the step you were on, not to People */
