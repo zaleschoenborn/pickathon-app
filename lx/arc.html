@@ -631,7 +631,14 @@ function play(ix, label, yrOK) {
   try { if (window.__pkRadio) window.__pkRadio(L, label || '', true, yrOK ? seasonYr() : null, yrOK ? seaCtx() : null);   /* nm: a Watch list plays exactly its songs, never other years' */ else if (window.__pkPlayVid) window.__pkPlayVid(L[0].u, L[0].c); } catch (x) {}
 }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* Dec 18 (Zale 03:21: faces not centered in many crops): tile crops checked by face detection plus an eye on each one (Design Studio,
+   work/design_studio/face_crops_dec18). Only crops that hid or cut the lead's face are here; Video Catalog / Photo Catalog take these
+   into their poster crops at the next build (design_studio-525) and this map then goes. */
+var POFIX = { 'y:ZU_OAC9pOZo': '5% 50%', 'y:Q-NxgP_vDwE': '0% 40%', 'y:kjLYlRMBu70': '95% 30%', 'y:9rpgQBctLP4': '26% 40%', 'y:iHjl2ncwx04': '12% 55%',
+  'y:ca4gedDhgPM': '88% 43%', 'f1983f5549c7.jpg': '76% 40%', '09f556ae10d8.jpg': '50% 16%', '6ef2d0da1087.jpg': '50% 13%' };
+function pofix(im, po) { if (!im) return po; var k = im.slice(0, 2) === 'y:' ? im.split('/')[0] : im.split('/').pop(); return POFIX[k] || po; }
 function pic(im, po, lazy, cls) {
+  po = pofix(im, po);
   var yt = im && im.slice(0, 2) === 'y:';   /* YouTube stills are 4:3 with the video letterboxed: the yt class zooms the bars away */
   return im ? '<img' + (lazy === false ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" src="' + esc(iurl(im)) + '"' + (yt ? ' data-fb="https://i.ytimg.com/vi/' + esc(im.slice(2).split('/')[0]) + '/mq2.jpg"' : '') + (po ? ' style="object-position:' + esc(po) + '"' : '') + ((cls || yt) ? ' class="' + ((cls || '') + (yt ? ' yt' : '')).trim() + '"' : '') + '>' : '';
 }
