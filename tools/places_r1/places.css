@@ -3131,3 +3131,6 @@ html body #pkpl .pkpl-gcov.pkpl-gxf>img.pkpl-gxi.on.pkpl-gnudge:not(#pkz#pkz#pkz
 /* Dec 17 20:57 (Zale): pulling the guide from half to full, the hero grows with the sheet instead of snapping after */
 html body #pkpl .pkpl-ps .pkpl-gcov.pkpl-greel:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){transition:padding-top .34s cubic-bezier(.2,.7,.3,1)!important}
 @media (prefers-reduced-motion:reduce){html body #pkpl .pkpl-gcov.pkpl-greel{transition:none!important}}
+/* Dec 17 20:33 (Zale, Studio -502): switching guides is a soft fade, not a jump cut */
+@keyframes pkplXf{from{opacity:.12}to{opacity:1}}
+html body #pkpl .pkpl-ps.pkpl-xf:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz):not(.pkq){animation:pkplXf .2s ease-out}
