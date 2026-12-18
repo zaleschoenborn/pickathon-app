@@ -20,6 +20,7 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
+ "story": null,
  "beats": [
   {
    "date": "2012-04",
@@ -162,16 +163,10 @@
      "play": "YAbExRhGtFn4"
     },
     {
-     "stage": "KEXP at Pickathon",
+     "stage": "Old Growth Sessions",
      "when": "Crazy Horse",
      "photo": "https://i.ytimg.com/vi/G3LyBDTbC-c/maxres2.jpg",
      "play": "YG3LyBDTbC-c"
-    },
-    {
-     "stage": "Logging Road Sessions",
-     "when": "Bossy",
-     "photo": "https://i.ytimg.com/vi/IWPnBGp8SjM/maxresdefault.jpg",
-     "play": "YIWPnBGp8SjM"
     }
    ],
    "when": "pickathon",

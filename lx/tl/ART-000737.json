@@ -19,6 +19,7 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
+ "story": null,
  "beats": [
   {
    "date": "1940-07",
@@ -85,7 +86,7 @@
      "play": "YsmEYYsx5lX4"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Walking With Freddie",
      "photo": "tools/lineup_2027_r1/img/c7a11b3a6240.jpg",
      "play": "YgMhf2TInO7k"

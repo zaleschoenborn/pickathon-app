@@ -23,6 +23,7 @@
   "first_reach": 4,
   "with_copy_text": 8
  },
+ "story": null,
  "beats": [
   {
    "date": "2005-04",
@@ -275,8 +276,8 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Bad Luck",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/soPk6YoV9oE/maxres3.jpg",
      "play": "YsoPk6YoV9oE"
     },
@@ -378,7 +379,7 @@
      "play": "https://www.youtube.com/watch?v=Qe1Airkjd58"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Changes",
      "photo": "https://i.ytimg.com/vi/JNcnnT0zbqo/hqdefault.jpg",
      "play": "Y9EttNpByRg0"

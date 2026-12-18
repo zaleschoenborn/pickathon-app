@@ -20,6 +20,14 @@
   "first_reach": 2,
   "with_copy_text": 2
  },
+ "story": {
+  "closed": "Nathan Bowles plays banjo and percussion in Black Twig Pickers and Pelt, and has backed Steve Gunn. Before he came to the farm in 2015, he made Pickathon a mixtape of the acts he was looking forward to hearing.",
+  "p2": "Nansemond, his second solo album, had come out on Paradise of Bachelors in November 2014, and Relix reviewed it that winter. The festival recorded him live for its Lucky Barn series. Whole & Cloven followed in 2016, his third solo album, and the first where, he said, the banjo guided things without being the central element.",
+  "p3": "He is a multi-instrumentalist and teacher in Durham, North Carolina, and in 2026 he came back to the farm, eleven years after his first set, with the trio Setting.",
+  "caption_2026": "Eleven years after his first set, back with a banjo and a new trio.",
+  "title": "An adventurous banjo player steeped in Appalachian music, on Paradise of Bachelors.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

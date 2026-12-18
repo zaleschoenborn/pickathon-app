@@ -22,6 +22,14 @@
   "first_reach": 4,
   "with_copy_text": 9
  },
+ "story": {
+  "closed": "Alejandro Rose-Garcia put out his first record himself on January 1, 2011, recorded at home with no promotion. It became one of Bandcamp's best-selling albums. On stage he played alone, picking guitar over a kick drum he made from an old suitcase.",
+  "p2": "Austin noticed. In February 2012 the mayor proclaimed Shakey Graves Day, and he has marked it every year since with pay-what-you-want music and a cheap club show. He first came to the farm in 2013 as a little-known one-man band, and came back in 2014. The year after that visit he won Emerging Artist of the Year at the Americana Honors & Awards at the Ryman in Nashville.",
+  "p3": "In 2018 he returned as a headliner for the festival's 20th year, playing both Saturday and Sunday. Ready or Not, with Sierra Ferrell, reached No. 15 on Adult Alternative airplay in 2023. He was back on the farm in 2026.",
+  "caption_2026": "Back on the farm in 2026 after headlining in 2018.",
+  "title": "From a suitcase drum in 2013 to headliner in 2018.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011-01",
@@ -103,16 +111,16 @@
      "play": ""
     },
     {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/sWODsz7NpQM/maxresdefault.jpg",
+     "play": "YsWODsz7NpQM"
+    },
+    {
      "stage": "Woods Stage",
      "when": "",
      "photo": "",
      "play": "Y5BOaL2Qns5M"
-    },
-    {
-     "stage": "KEXP at Pickathon",
-     "when": "Daisy Chains",
-     "photo": "https://i.ytimg.com/vi/sWODsz7NpQM/maxresdefault.jpg",
-     "play": "YsWODsz7NpQM"
     },
     {
      "stage": "Pumphouse Sessions",
@@ -173,8 +181,8 @@
      "play": "V104310043/cba32f527b"
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Full Performance",
+     "stage": "Bunny Glade",
+     "when": "",
      "photo": "https://i.ytimg.com/vi/5ExzcE7-xJk/maxres2.jpg",
      "play": "Y5ExzcE7-xJk"
     },

@@ -21,6 +21,7 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
+ "story": null,
  "beats": [
   {
    "date": "2002",
@@ -266,7 +267,7 @@
      "play": "Y_lb9CPJ8Lf4"
     },
     {
-     "stage": "KEXP at Pickathon",
+     "stage": "Old Growth Sessions",
      "when": "Keep Your Head Up High",
      "photo": "https://i.ytimg.com/vi/9GVtV8KFCX8/maxres2.jpg",
      "play": "Y9GVtV8KFCX8"

@@ -19,6 +19,7 @@
   "first_reach": 3,
   "with_copy_text": 3
  },
+ "story": null,
  "beats": [
   {
    "date": "1983",
@@ -62,13 +63,13 @@
    "source": "lineup:lizvice:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/0e6af4c3ef9e.jpg",
+   "photo": "tools/lineup_2027_r1/img/d1bbecfa39b3.jpg",
    "play": "YM5PpjTjDvVY",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 8:30 pm",
-     "photo": "tools/lineup_2027_r1/img/0e6af4c3ef9e.jpg",
+     "photo": "tools/lineup_2027_r1/img/d1bbecfa39b3.jpg",
      "play": ""
     },
     {
@@ -76,12 +77,6 @@
      "when": "Sun 11:20 am",
      "photo": "tools/lineup_2027_r1/img/99b3c89a9f91.jpg",
      "play": "YM5PpjTjDvVY"
-    },
-    {
-     "stage": "KEXP at Pickathon",
-     "when": "Truly Today",
-     "photo": "tools/lineup_2027_r1/img/55112d7690fb.jpg",
-     "play": "Yrs1-7nL8ZWE"
     },
     {
      "stage": "On The Farm Sessions",
@@ -96,9 +91,9 @@
      "play": "YxR8M3-NR7ac"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Truly Today",
-     "photo": "tools/lineup_2027_r1/img/d1bbecfa39b3.jpg",
+     "photo": "tools/lineup_2027_r1/img/55112d7690fb.jpg",
      "play": "YXIWocOMA1oM"
     }
    ],

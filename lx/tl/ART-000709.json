@@ -21,6 +21,7 @@
   "first_reach": 4,
   "with_copy_text": 7
  },
+ "story": null,
  "beats": [
   {
    "date": "1979",
@@ -193,8 +194,8 @@
    "source": "lineup:lauragibson:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3493b55483c4.jpg",
-   "play": "V48599897/5a0e4ae20e",
+   "photo": "https://i.ytimg.com/vi/8R2DhSzootE/maxres3.jpg",
+   "play": "Y8R2DhSzootE",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -215,16 +216,16 @@
      "play": ""
     },
     {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/8R2DhSzootE/maxres3.jpg",
+     "play": "Y8R2DhSzootE"
+    },
+    {
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/3493b55483c4.jpg",
      "play": "V48599897/5a0e4ae20e"
-    },
-    {
-     "stage": "KEXP at Pickathon",
-     "when": "La Grande",
-     "photo": "https://i.ytimg.com/vi/8R2DhSzootE/maxres3.jpg",
-     "play": "Y8R2DhSzootE"
     },
     {
      "stage": "Pumphouse Sessions",

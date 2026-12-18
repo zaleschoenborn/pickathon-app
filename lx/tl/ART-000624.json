@@ -20,6 +20,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
+ "story": {
+  "closed": "Jonny's Day Out is a five-piece rock band from Portland, Oregon, with quiet horns on one side and roaring guitars on the other. In 2025, a few months into life as a band, they were already on the farm.",
+  "p2": "They came back in 2026 for a second summer in a row. Their debut album, JDO, produced by Graham Johnson of quickly, quickly, had come out on June 18, and the Portland Mercury said it distilled their tough-to-define guitar-pop stylings.",
+  "p3": "Two months after the farm they played the Crystal Ballroom in Portland on September 25, and they booked the Roseland Theater for December 5.",
+  "caption_2026": "A second summer in a row, with their debut album JDO out.",
+  "title": "A Portland five-piece of quiet horns and roaring guitars.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
  "beats": [
   {
    "date": "2025",

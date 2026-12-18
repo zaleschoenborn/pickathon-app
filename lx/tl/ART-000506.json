@@ -19,6 +19,7 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
+ "story": null,
  "beats": [
   {
    "date": "2013",
@@ -79,7 +80,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/b782708edc8d.jpg",
-   "play": "YRBdn75lGjxs",
+   "play": "YIB-kWZQO-Eo",
    "sets": [
     {
      "stage": "Lucky Barn",
@@ -94,19 +95,13 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "It&#x27;s On You",
-     "photo": "https://i.ytimg.com/vi/RBdn75lGjxs/maxres1.jpg",
-     "play": "YRBdn75lGjxs"
-    },
-    {
      "stage": "Edge Sessions",
      "when": "Montreal Rock Band Somewhere",
      "photo": "tools/lineup_2027_r1/img/3741276b66b1.jpg",
      "play": "YIB-kWZQO-Eo"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "I Only Want To Be With You",
      "photo": "https://i.ytimg.com/vi/l0AQC41BHIg/maxres3.jpg",
      "play": "Yl0AQC41BHIg"

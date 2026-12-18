@@ -19,6 +19,7 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
+ "story": null,
  "beats": [
   {
    "date": "1998",
@@ -81,7 +82,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/3a60dcc482d7.jpg",
-   "play": "V48533417/5a578ca659",
+   "play": "YJh9CXnoDua4",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -96,16 +97,16 @@
      "play": ""
     },
     {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/Jh9CXnoDua4/maxres2.jpg",
+     "play": "YJh9CXnoDua4"
+    },
+    {
      "stage": "Set",
      "when": "",
      "photo": "tools/lineup_2027_r1/img/901312ba6466.jpg",
      "play": "V48533417/5a578ca659"
-    },
-    {
-     "stage": "KEXP at Pickathon",
-     "when": "You Won&#x27;t Be Satisfied",
-     "photo": "https://i.ytimg.com/vi/Jh9CXnoDua4/maxres2.jpg",
-     "play": "YJh9CXnoDua4"
     },
     {
      "stage": "Pumphouse Sessions",

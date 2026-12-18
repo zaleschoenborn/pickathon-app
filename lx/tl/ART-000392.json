@@ -19,6 +19,7 @@
   "first_reach": 2,
   "with_copy_text": 3
  },
+ "story": null,
  "beats": [
   {
    "date": "2011",
@@ -63,12 +64,6 @@
      "play": ""
     },
     {
-     "stage": "KEXP at Pickathon",
-     "when": "Corriente",
-     "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
-     "play": "YxKq_cRoK5d8"
-    },
-    {
      "stage": "Pumphouse Sessions",
      "when": "Sola Soy",
      "photo": "tools/lineup_2027_r1/img/020a221064f7.jpg",
@@ -81,9 +76,9 @@
      "play": "Y5_y8JmbwVfE"
     },
     {
-     "stage": "Logging Road Sessions",
+     "stage": "Old Growth Sessions",
      "when": "Sola Soy",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/1d13955f849e.jpg",
      "play": "YhzWWIRTbazI"
     }
    ],
