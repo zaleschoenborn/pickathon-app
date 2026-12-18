@@ -3220,3 +3220,10 @@ html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{grid-c
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{order:2!important}
 @media (max-width:899px){html.pkpl-pvh:not(.pkpl-pvp) body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap{padding-bottom:16px!important}}   /* half: the name block sits just above the day row (Zale 15:11) */
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-who{grid-column:2/-1!important;margin-top:2px}
+/* Dec 18 15:18 (Zale, proposed to Studio as the one sheet look): dark glass where a sheet meets the map, fading into solid charcoal where people read */
+@media (max-width:899px){
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){background:linear-gradient(rgba(43,38,40,.8) 0,rgba(43,38,40,.8) 72px,#2B2628 180px)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:0 -10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(242,237,227,.14)!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-sh{background:#2B2628!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17{background:rgba(43,38,40,.82)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:inset 0 -1px 0 rgba(242,237,227,.1)}
+html body.pkpl-v2p #root#root#root#root#root#root #pkpl .pkpl-ps{background:linear-gradient(rgba(43,38,40,.8) 0,rgba(43,38,40,.8) 72px,#2B2628 180px)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2)!important;backdrop-filter:blur(24px) saturate(1.2)!important;box-shadow:0 -10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(242,237,227,.14)!important}
+}
