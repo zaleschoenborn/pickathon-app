@@ -20,7 +20,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "The Hacienda Brothers were a Tucson western-soul band formed in 2002 by Chris Gaffney and Dave Gonzalez of the Paladins, who jammed together at a friend's 40th birthday party. What's Wrong With Right came out on Proper Records on June 27, 2006.",
+  "p2": "Their self-titled album came out in 2005. They came to the farm in 2005 and again in 2007, the year the Americana Music Association nominated them for Duo/Group of the Year. Arizona Motel followed in 2008. Chris Gaffney died April 17, 2008, and Gonzalez organized a farewell tour in his honor that summer.",
+  "p3": "",
+  "caption_2026": "Hacienda Brothers, 2007",
+  "title": "A Tucson western-soul band, back for 2007",
+  "file": "shelf_story_2026_chunk21_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2002",

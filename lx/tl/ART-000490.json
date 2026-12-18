@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Gregory Alan Isakov recorded The Weatherman near Nederland, Colorado, and put it out on his own Suitcase Town Music in July 2013. He came to the farm in 2014. Evening Machines, made in his barn studio, drew an 8.6 from Paste in 2018.",
+  "p2": "It earned his first Grammy nomination, for Best Folk Album, in 2020. On September 1 and 2, 2024 he played two nights at Red Rocks Amphitheatre.",
+  "p3": "This Empty Northern Hemisphere made a 2026 year-end list.",
+  "caption_2026": "Gregory Alan Isakov, 2014",
+  "title": "A barn studio in Colorado, then Red Rocks",
+  "file": "shelf_story_2026_chunk21_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2003",
