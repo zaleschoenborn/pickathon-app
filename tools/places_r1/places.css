@@ -3180,3 +3180,12 @@ html body #pkpl .pkpl-psg .pkpl-psgl{font:700 11px/1 'Bricolage Grotesque',sans-
 /* Dec 18 (Zale 11:58, Studio -547 note 5): quieter map icons so the farm shows through: smaller, a touch lighter, only the lit place's, tents only for Camping */
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use{opacity:.85;filter:none}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use.pkpl-iout,html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-ics use.pkpl-itent{opacity:0}
+/* Dec 18 13:25 (Zale picked): the place card has three heights and never covers the whole map. Tall leaves a strip of map with the place lit; half; peek shows just the name and buttons over most of the map */
+@media (max-width:899px){
+html.pkpl-pvon:not(.pkpl-pvh):not(.pkpl-pvp) .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){top:92px!important;border-radius:24px 24px 0 0!important;overflow:hidden auto!important;box-shadow:0 -10px 30px rgba(0,0,0,.5)!important;transition:top .32s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)!important}
+html.pkpl-pvh.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){top:calc(100% - 236px)!important;border-radius:24px 24px 0 0!important;overflow:hidden!important;box-shadow:0 -10px 30px rgba(0,0,0,.5)!important;transition:top .32s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)!important}
+html.pkpl-pvp .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cap .pkpv-ln{display:none!important}
+html.pkpl-pvon .pkpv .pkpv-hdl{display:flex!important}
+html.pkpl-pvon .pkpv:before{display:none!important}
+}
+@media (max-width:899px){html.pkpl-pvh.pkpl-pvp body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win{position:sticky!important;top:0!important}}   /* peek: the folded photo banner stays on top of the name and days */

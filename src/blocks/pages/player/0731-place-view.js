@@ -1624,6 +1624,7 @@
     });
   }
   window.__pkPlace = open;
+  window.__pkPlaceCur = function () { return { tab: S.tab, chip: S.chip, day: S.day }; };   /* Dec 18 13:25 (Zale): the Farm keeps your guide, lineup and day as you hop between places */
   /* Dec 14 (Zale 12:40): the same still for an act with nothing to play, opened from the Lineup page's Schedule. o = { n, i, ak, kick, jump } */
   window.__pkActStill = function (o) {
     load();
