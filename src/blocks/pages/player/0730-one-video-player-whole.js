@@ -3158,6 +3158,8 @@
       '.pk-vo-ln .pk-vo-lnh.lu .ctl .c.pp{border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
       '.pk-vo-ln .pk-vo-lnh.lu .ctl .c svg{width:20px;height:20px}',
       '.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t .k,.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh .t small{display:none!important}',
+      /* the glass top should show soft color, not ghost words: the series bar under it fades out while the notes are up */
+      '.pk-vo.pk-vo-ph:not(.pk-vo-dsk):has(.pk-vo-ln.open) .pk-vo-cb{opacity:0;transition:opacity .2s}',
       /* Dec 17 15:34 (Zale: "what about when it's all the way up?"): docked under the video the sheet squares its corners (the gold line
          under the video is its top edge); reading down, the header slims to one line with a hairline and a soft shadow, the same edge
          as anything that slides under a fixed bar */
@@ -5382,6 +5384,14 @@
       var sty = function (b) { var y = String(b.y || '').slice(-4); return '--w:' + (2 + 0.5 * (b.t || 0)) + ';--lc:' + (y >= first ? '#4f8a4a' : '#6b655e'); };
       var out = [], used = {}, last = null, seenRec = {};
       /* one record line per release month (an "album" row and a "record" row can describe the same release) */
+      /* a "their debut" or album line that repeats a record line within a year goes (Signal, Street Worms) */
+      var recs = it.filter(function (b) { return b.kind === 'rec'; });
+      var toks = function (t) { return (String(t).match(/\b[A-Z][\w'’]{3,}\b/g) || []).filter(function (w) { return !/^(Their|Debut|Released|Album|Record|Records|The|This|That|With|From|Came)$/.test(w); }); };
+      it = it.filter(function (b) {
+        if (b.kind === 'rec' || b.kind === 'pk' || b.kind === 'tier' || !/\b(debut|album|record|\bEP\b|their)\b/i.test(b.tx || '')) return true;
+        var yb = +String(b.y).slice(-4), tb = toks(b.tx);
+        return !recs.some(function (r) { var yr = +String(r.y).slice(-4); if (Math.abs(yr - yb) > 1) return false; var tr = toks(r.tx); return tb.some(function (w) { return tr.indexOf(w) >= 0; }); });
+      });
       it = it.filter(function (b) { if (b.kind !== 'rec') return true; var key = b.y; if (seenRec[key]) { if (String(b.tx).length > String(seenRec[key].tx).length) seenRec[key].tx = b.tx; return false; } seenRec[key] = b; return true; });
       it.forEach(function (b) {
         if (b.kind === 'pk') {
@@ -5415,7 +5425,7 @@
         st.id = 'pk-tl-end';
         st.textContent = '.ap2-line-l>li.ap2-end{padding-bottom:6px;min-height:28px}.ap2-line-l>li.ap2-end:before{bottom:auto;height:10px}' +
           '.ap2-line-l>li.ap2-end .ap2-mk.mk-end:not(#pkz){width:16px!important;height:16px!important;margin-left:-8px!important;top:8px!important;left:-26px!important;border-radius:50%;background:#F2CF62!important;box-shadow:0 0 0 4px rgba(242,207,98,.18)!important}' +
-          '.ap2-line-l>li.ap2-end .ap2-md{top:6px}.ap2-line-l>li.ap2-end .ap2-md b{font-size:16px!important;letter-spacing:.04em}' +
+          '.ap2-line-l>li.ap2-end>.ap2-md:not(#pkz):not(#pkz){top:8px}.ap2-line-l>li.ap2-end .ap2-md b{font-size:16px!important;letter-spacing:.04em}' +
           '.ap2-line-l>li.fut p{color:#CFC7B8!important}' +
           /* the desktop card's nodes, on the phone */
           '.ap2-line-l>li.pk-tl[data-t="0"]{--tc:rgba(242,237,227,.45)}.ap2-line-l>li.pk-tl[data-t="1"]{--tc:#8E7A4E}.ap2-line-l>li.pk-tl[data-t="2"]{--tc:#B39A58}.ap2-line-l>li.pk-tl[data-t="3"]{--tc:#D1B04C}.ap2-line-l>li.pk-tl[data-t="4"]{--tc:#E7C356}.ap2-line-l>li.pk-tl[data-t="5"]{--tc:#F6D466}' +
@@ -5441,6 +5451,11 @@
       /* Dec 16 (Zale): If you like sits at the foot like Follow: a quiet label, then a row of 4:5 tiles */
       '.shelf.yl{margin:8px 16px 48px!important;padding:24px 0 0!important;border-top:1px solid #3A3436}.shelf.yl .sh-h{padding:0!important;margin:0 0 12px!important}.shelf.yl .kick{display:none!important}.shelf.yl h2{margin:0!important;font:700 14px/1.2 system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#A39C90!important}.shelf.yl .swipe{padding:0!important;gap:10px!important}.shelf.yl .swipe>.card.tt{width:132px!important;height:165px!important}.shelf.yl .card .cwhen{font:700 12px/1.2 system-ui,sans-serif!important;letter-spacing:.08em!important}.shelf.yl .card .cname{font-size:15px!important;line-height:1.1!important}' +
       '.ap2{padding-top:4px!important}' +
+      /* Dec 17 16:37 (Zale: "those icons are not centered on the timeline"): every marker (events, rooms, the year badges, Today) sits
+         dead center on the line, in every story; the feed's own rules had the markers 7px left of it */
+      '.ap2-line-l>li>.ap2-mk:not(#pkz),.ap2-line-l>li>.ap2-ic:not(#pkz),.ap2-line-l>li>.ap2-dm:not(#pkz),.ap2-line-l>li>.ap2-awi:not(#pkz){left:-26px!important}' +
+      /* and the date beside each marker is centered on it: a year alone, or month over year */
+      '.ap2-line-l>li.ap2-m>.ap2-md:not(#pkz){top:3px}.ap2-line-l>li.ap2-m>.ap2-md:has(small):not(#pkz){top:-5px}' +
       /* Dec 15 (design_studio-247 #2, #4): no circle back to the page you came from, and Share only on the video corner */
       '.ap2-pr small{display:none!important}.ap2-pr{pointer-events:none;cursor:default}.ap2-shr,.ap2-share{display:none!important}</style><div class="phone' + (shm && shm.key === 'lu27' ? ' lu27' : '') + '">' +   /* Dec 13: the 2027 lineup holds back hidden-stage sets */
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
