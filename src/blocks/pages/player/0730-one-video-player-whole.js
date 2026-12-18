@@ -3607,9 +3607,11 @@
          width is always the video's width); the video and the series bar stay pinned at the top and everything scrolls under them */
       R + ' .pk-vo-col{width:var(--dcW,min(1120px,calc(100vw - 96px)))!important;overflow:visible!important;transition:width .32s cubic-bezier(.2,.8,.2,1)!important}',
       '@media (prefers-reduced-motion:reduce){' + R + ' .pk-vo-col{transition:none!important}}',
-      R + ' .pk-vo-col>.pk-vo-fr.pk-vo-fr{position:sticky!important;top:0!important;z-index:30!important}',
+      R + ' .pk-vo-col>.pk-vo-fr.pk-vo-fr{position:relative!important;top:auto!important;z-index:30!important}',   /* Dec 18 11:48: the video scrolls away (one-width card) */
       R + ' .pk-vo-col>.pk-dc-tb{z-index:40!important}',
       R + ' .pk-vo-col>.pk-dc-pb.pk-dc-pb{display:block!important;position:sticky!important}',
+      /* one-width card: once the video has gone, the slim bar IS the top band (back and X sit on it, left and right) */
+      R + '.pk-dc-nar .pk-dc-tb:before{display:none!important}' + R + '.pk-dc-nar .pk-dc-pb{z-index:31!important;top:0!important;padding-left:76px!important;padding-right:76px!important}' + '.pk-vo.pk-vo-dc.pk-dc-nar .pk-dc-tb{z-index:32!important}',
       R + ' .pk-dc-pb{position:sticky;top:var(--dcVH,0px);z-index:29;padding:10px var(--dcPX,48px);background:var(--dcCard);box-shadow:0 1px 0 rgba(242,237,227,.12),0 12px 16px -10px rgba(0,0,0,.75)}',
       R + ' .pk-dc-pb .hd{padding:12px 0 6px}' + R + '.pk-dc-nar .pk-dc-pb .hd{display:none}' + R + ':not(.pk-dc-nar) .pk-dc-pb .r1{display:none!important}',
       R + ' .pk-dc-pb .hk{display:flex;align-items:center;gap:10px}' + R + ' .pk-dc-pb .hk img{width:34px;height:34px;border-radius:7px;background:#000}' + R + ' .pk-dc-pb .hk b{font:400 20px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-pb .hk i{font:700 13px/1 ' + B + ';font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--dcGt)}',
@@ -4076,15 +4078,19 @@
           var wmax = Math.min(1120, vw - 96), wmin = Math.min(560, wmax, Math.round(vh * 0.36 * 16 / 9));
           /* Dec 18 03:0x (Zale: one smooth step, not pixel by pixel): past the episode header the card narrows in one 0.32 s move; back near
              the top it widens again (a gap between the two points so it never flickers); text never rewraps while you read */
+          /* Dec 18 11:48 (Zale "Go" on the outside review's top note: the card narrowing and the episodes reflowing read as the card
+             folding on itself): the card keeps ONE width for its whole life, like a Netflix card. The video scrolls away with the page;
+             once it has gone, the episode header folds into the slim bar pinned at the top (series, season and episode, band, song). */
           var st0 = o.scrollTop, was1 = o.classList.contains('pk-dc-nar');
-          var t = was1 ? (st0 < 40 ? 0 : 1) : (st0 > 160 ? 1 : 0);
+          var FR0 = o.querySelector('.pk-vo-col > .pk-vo-fr'), th = (FR0 ? FR0.offsetHeight : 400) + 90;
+          var t = was1 ? (st0 < th - 70 ? 0 : 1) : (st0 > th ? 1 : 0);
           o.classList.toggle('pk-dc-nar', t === 1);
-          var w = Math.round(wmax + (wmin - wmax) * t), C = o.querySelector('.pk-vo-col');
+          var w = wmax, C = o.querySelector('.pk-vo-col');
           if (!C) return;
           var PB = C.querySelector(':scope > .pk-dc-pb'), FR = C.querySelector(':scope > .pk-vo-fr');
           if (PB && FR && FR.nextElementSibling !== PB) C.insertBefore(PB, FR.nextSibling);   /* the bar always sits right under the video */
           C.style.setProperty('--dcW', w + 'px');
-          C.style.setProperty('--dcVH', Math.round(w * 9 / 16) + 'px');
+          C.style.setProperty('--dcVH', '0px');   /* the slim bar pins to the top edge; the video no longer stays */
           C.style.setProperty('--dcPX', (w < 700 ? 20 : w < 900 ? 32 : 48) + 'px');
                     var m = w >= 900 ? '' : w >= 700 ? 'pk-dc-mid' : 'pk-dc-one';
           if (m !== shM) {
