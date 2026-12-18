@@ -3483,10 +3483,21 @@
       R + ' .pk-dc-ov .in{position:absolute;left:36px;right:36px;bottom:30px;display:flex;align-items:flex-end;gap:12px}',
       R + ' .pk-dc-ov .tt{flex:1;min-width:0}',
       R + ' .pk-dc-ov .k{display:block;font:700 14px/1.2 ' + B + ';letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}',
-      R + ' .pk-dc-ov .n{display:block;font:400 60px/1 ' + D + '!important;letter-spacing:.02em;color:var(--dcCr);margin:6px 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}',
+      R + ' .pk-dc-ov .n{display:block;font:400 60px/1 ' + D + ';letter-spacing:.02em;color:var(--dcCr);margin:6px 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}',
+      R + ' .pk-dc-ov .n{font-family:' + D + '!important}',
       R + ' .pk-dc-ov .row{display:flex;gap:10px;align-items:center}',
       R + ' .pk-dc-ov .now{margin-left:8px;font:600 15px/1.3 ' + B + ';color:rgba(242,237,227,.85)}',
       R + ' .pk-dc-ov .now b{color:var(--dcGt)}',
+      /* Dec 18: YouTube keeps its own bar at the bottom (embed terms; its full screen stays reachable), so ours sits just above it, and
+         our gold line and full-screen button step aside for YouTube's */
+      R + ' .pk-vo-fr.pk-vo-yt:not(.pk-vo-ld) .pk-dc-ov .in{bottom:66px}',
+      R + ' .pk-vo-fr.pk-vo-yt .pk-dc-ov::before{height:62%}',
+      R + ' .pk-vo-fr.pk-vo-yt .pk-dc-pr,' + R + ' .pk-vo-fr.pk-vo-yt [data-dc="fs"]{display:none}',
+      R + ' .pk-dc-ov .now{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;white-space:nowrap}',
+      R + ' .pk-dc-ov .now .si{width:26px;height:26px;border-radius:5px;flex:none}',
+      R + ' .pk-dc-ov .now .sn{font:400 19px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}',
+      R + ' .pk-dc-ov .now .se{font:700 14px/1 ' + B + ';font-style:normal;color:var(--dcGt)}',
+      R + ' .pk-dc-ov .now em{font:500 15px/1 ' + B + ';font-style:normal;color:rgba(242,237,227,.85);overflow:hidden;text-overflow:ellipsis}',
       R + ' .pk-dc-c{pointer-events:auto;flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:rgba(21,17,15,.5);border:1.5px solid rgba(242,237,227,.5);display:grid;place-items:center;color:var(--dcCr);cursor:pointer}',
       R + ' .pk-dc-c:hover{border-color:var(--dcCr);background:rgba(21,17,15,.75)}',
       R + ' .pk-dc-c:focus-visible{outline:2px solid var(--dcGt);outline-offset:2px}',
@@ -3820,6 +3831,12 @@
         dcWake();
       });
       box.appendChild(ov);
+      box.addEventListener('mouseenter', function () { DC.in = true; dcWake(); });
+      box.addEventListener('mouseleave', function () {
+        DC.in = false;
+        clearTimeout(DC.hov);
+        DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 1000);
+      });
       var pr = phEl('div', 'pk-dc-pr');
       pr.appendChild(phEl('i'));
       box.appendChild(pr);
@@ -4051,11 +4068,15 @@
     });
   }
   function dcTop() { try { o.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { o.scrollTop = 0; } }
+  /* Dec 18 (Zale 01:38-01:41): one steady rule. The video frame keeps the mouse to itself, so moves over it never reach us (that was the
+     random on/off). The controls show the whole time the mouse is over the video, fade 1 s after it leaves, and stay up while paused;
+     elsewhere a mouse move wakes them for 3 s. */
   function dcWake() {
     if (!o) return;
     o.classList.remove('pk-dc-idle');
     clearTimeout(DC.hov);
-    DC.hov = setTimeout(function () { if (o && !PH.paused) o.classList.add('pk-dc-idle'); }, 3000);
+    if (DC.in) return;
+    DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 3000);
   }
   /* the gold line follows the clock; the pause button and the sound button follow the video */
   function dcTick() {
@@ -4101,6 +4122,18 @@
         if (q.vn || q.s) bits.push(q.vn || q.s);
       }
       if (bits.length) now.innerHTML += (now.innerHTML ? ' \u00b7 ' : '') + dcEsc(bits.join(' \u00b7 '));
+      /* Dec 18 (Zale 01:29-01:41, Netflix-style): in a series the bar says which show and which episode, like Netflix's
+         "Show  S2 · E3": series logo, series name, season and episode; the band is the big name above */
+      if (!lu && shm && !shm.artist && (M.vn || shm.show) && q.y && !q.still) {
+        var snm = String(M.vn || shm.show || '').replace(/\s+(Sessions|Series|Stage)$/i, '');
+        now.innerHTML = (M.si ? '<img class="si" src="' + dcEsc(M.si) + '" alt="">' : '') + '<b class="sn">' + dcEsc(snm) + '</b><i class="se">S' + dcEsc(String(q.y)) + ' \u00b7 E' + ni + '</i>' + (q.s ? '<em>' + dcEsc(q.s) + '</em>' : '');
+      }
+      /* the band's name fits on one line: 60px down to 30px, never cut off */
+      try {
+        var nE = ov.querySelector('.n'), fz = 60;
+        nE.style.fontSize = '';
+        while (fz > 30 && nE.scrollWidth > nE.clientWidth + 1) { fz -= 4; nE.style.setProperty('font-size', fz + 'px', 'important'); }
+      } catch (x) {}
     }
     if (PH.dcSea && DC.sea && q.y && String(q.y) !== DC.sea) PH.dcSea(q.y);
     dcDaysMark();
