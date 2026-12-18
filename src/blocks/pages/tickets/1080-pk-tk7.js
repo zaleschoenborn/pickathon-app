@@ -1033,7 +1033,7 @@
         ' · ' +
         (sold('p4') ? '4-Day sold out' : '4-Day ' + money(unit('p4'))),
     };
-    if (t8on()) {
+    {
       /* Dec 18 rebuild: Thu to Sun as four day tiles (a cream ring when picked, never gold), the pass as a quiet block,
          then Wednesday and the Patron Pass as check rows (design_studio-507: Patron's price in its line) */
       var d4 = ['dthu', 'dfri', 'dsat', 'dsun']
@@ -1104,6 +1104,9 @@
             t: 'Patron Pass',
             l: 'Backstage all weekend · any age · ' + money(unit('patron')),
           });
+      /* Dec 18 03:23 (Zale): Home's "Come this August" uses the same step one on every size */
+      DB.t8 = { d4: d4, pass8: pass8, up: up && !(p && p.k === 'p4') ? up : '', wed8: wed8, pat8: pat8, soldA: soldA };
+      if (t8on())
       return (
         t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '') +
         '<div class="t8-body t8-dq">' +
@@ -1186,6 +1189,35 @@
   function homeHTML() {
     days();
     if (!DB) return '<div class="t7h"><p class="t7-pl">Prices are loading…</p></div>';
+    if (DB.t8) {
+      /* Dec 18 03:23 (Zale): Home's ticket section is step one, the same on every size: four day tiles (cream ring), the pass as a
+         quiet block, Wednesday and Patron as rows, one Continue. Laptops hold it in the order card's look on the right. */
+      var T = DB.t8;
+      return (
+        '<div class="t7h t8h"><div class="t7h-l"><div class="t7h-ph" style="background-image:url(' +
+        DB.img +
+        ')" role="img" aria-label="Pickathon 2026 on the farm">' +
+        homeTitle() +
+        '</div><div class="t8-days" role="group" aria-label="Your days">' +
+        T.d4 +
+        '</div></div><div class="t7h-r t8h-r"><div class="t8-hcard">' +
+        (DB.ok ? '' : '<div class="t8-k">Tap the days you’re coming</div>') +
+        T.soldA +
+        T.pass8 +
+        T.up.replace('class="t7-up"', 'class="t8x-up"') +
+        '<div class="t8-rows">' +
+        T.wed8 +
+        T.pat8 +
+        '</div><button type="button" class="t8-go full t8h-next' +
+        (DB.ok ? '' : ' wait') +
+        '" data-a="next"' +
+        waitAttr(DB.ok, 1) +
+        '>Continue</button></div></div></div>' +
+        homeBar()
+      )
+        .replace(/<p(\s|>)/g, '<div$1')
+        .replace(/<\/p>/g, '</div>');
+    }
     var right = DB.ok
       ? DB.soldA + DB.res + DB.cp + DB.up + DB.alt
       : '<p class="t7h-pr">' + DB.price + '<br>Tent camping included · Kids free</p>' + DB.soldA + DB.alt;
@@ -1420,6 +1452,28 @@
           '</b></span></div>'
         : '<div class="t7-ord t7-ord0 t7-ask"><span><small>Tickets</small><b>Tap the days you’re coming</b></span></div>';
       act = ok ? 'data-a="next"' : 'data-a="next"' + waitAttr(false, 1);
+    }
+    if (DB && DB.t8) {
+      /* Dec 18: Home's phone bar in the steps' look: the total (or the ask) on the left, Continue on the right */
+      var wait8 = !n && !ok;
+      return (
+        '<div class="t7-bar t7-hbar"><div class="r t8h-bar">' +
+        (n
+          ? '<button type="button" class="t8-tot" data-a="cart" aria-label="Your order"><b class="num">' +
+            o.totalS +
+            '</b><small>' +
+            n +
+            (n === 1 ? ' item' : ' items') +
+            ' · fee included</small></button>'
+          : '<div class="t8-tot"><b>Tickets</b><small>' + (ok ? '4-Day ' + money(p4) + ' an adult' : 'Tap the days you’re coming') + '</small></div>') +
+        '<button type="button" class="t8-go' +
+        (wait8 ? ' wait' : '') +
+        '" ' +
+        act +
+        '>' +
+        lab.replace(/ →$/, '') +
+        '</button></div></div>'
+      );
     }
     return (
       '<div class="t7-bar t7-hbar"><div class="r">' +
@@ -3602,8 +3656,12 @@
     requestAnimationFrame(function () {
       if (sheetEl) sheetEl.classList.add('in');
     });
-    var f = sheetEl.querySelector('.x0');
-    if (f) f.focus({ preventScroll: true });
+    /* Studio -528: focus moves into the sheet (its title) for keyboards and screen readers, with no ring on the X for a tap */
+    var f = sheetEl.querySelector('.t8-sh') || sheetEl.querySelector('.x0');
+    if (f) {
+      f.setAttribute('tabindex', '-1');
+      f.focus({ preventScroll: true });
+    }
   }
   function panel(key) {
     if (t8on()) return panel8(key);

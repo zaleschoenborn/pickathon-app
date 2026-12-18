@@ -10,7 +10,8 @@
    - gold only for a picked check (2px border + filled check), the two-option chips and Continue/Pay; counts never turn gold
    - picked days get a cream ring and a bold day, not gold */
 
-#tk7 .t8-page {
+#tk7 .t8-page,
+#tk7.t7-hm {
   --t8-ink: var(--ds-text);
   --t8-mut: rgba(242, 237, 227, 0.68);
   --t8-row: var(--ds-bg-deep);
@@ -1115,7 +1116,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: min(78vh, 680px);
+  max-height: min(85vh, 720px);
   display: flex;
   flex-direction: column;
   background: var(--ds-bg-deep);
@@ -1132,6 +1133,10 @@
 }
 .t8-sheet.up {
   height: calc(100vh - 40px - env(safe-area-inset-top, 0px));
+  max-height: none;
+}
+.t8-sheet .t8-sh:focus {
+  outline: none;
 }
 .t8-sheet * {
   box-sizing: border-box;
@@ -1209,7 +1214,8 @@ html .t8-sheet .t8-x {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 .t8-sbd {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px 20px 20px;
@@ -1404,8 +1410,10 @@ html .t8-sheet .t8-sgo {
     box-shadow: -20px 0 50px rgba(0, 0, 0, 0.55);
     transform: translateX(100%);
   }
+  .t8-sheet,
   .t8-sheet.up {
     height: auto;
+    max-height: none;
   }
   .t8-grab {
     display: none;
@@ -1449,7 +1457,7 @@ html .t8-sheet .t8-sgo {
     height: 46px;
   }
   .t8-sheet {
-    height: calc(100vh - 16px);
+    max-height: calc(100vh - 16px);
   }
 }
 
@@ -1578,4 +1586,67 @@ html .t8-sheet .t8-cundo button {
   font: 800 15px var(--ds-font);
   text-decoration: underline;
   cursor: pointer;
+}
+
+
+/* ---------- Home's "Come this August" = step one (Zale Dec 18 03:23): same tiles, pass block, rows and Continue ---------- */
+#tk7.t7-hm .t8-days {
+  margin-top: 12px;
+}
+#tk7.t7-hm .t8-hcard {
+  margin-top: 14px;
+}
+#tk7.t7-hm .t8-hcard > .t8-k {
+  margin-bottom: 4px;
+}
+#tk7.t7-hm .t8-hcard .t8-pass {
+  margin-top: 6px;
+}
+#tk7.t7-hm .t8-hcard .t8-rows {
+  margin-top: 14px;
+}
+#tk7.t7-hm .t8h-next {
+  margin-top: 16px;
+}
+#tk7.t7-hm .t8h-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#tk7.t7-hm .t8h-bar .t8-go {
+  min-width: 150px;
+}
+@media (max-width: 767px) {
+  #tk7.t7-hm .t8h-next {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  #tk7.t7-hm .t8-hcard {
+    margin-top: 0;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--t8-row);
+    border: 1px solid var(--t8-hair);
+  }
+}
+/* tablets and small laptops: Home's ticket section stacks like the phone (the 380px column squeezed the photo to 224px at 1024) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  #tk7.t7-hm .t7h.t8h {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #tk7.t7-hm .t8h .t8-hcard {
+    margin-top: 16px;
+  }
+}
+/* the laptop card is narrow: the pass name, then its price under it */
+#tk7.t7-hm .t8-hcard .t8-pass {
+  flex-direction: column;
+  gap: 6px;
+}
+#tk7.t7-hm .t8-hcard .t8-pass .v {
+  text-align: left;
+}
+#tk7.t7-hm .t8-hcard .t8-pass .v small {
+  max-width: none;
 }
