@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Gabe Lee is a Nashville native and the son of Taiwanese immigrants, one of few Asian-American songwriters in Nashville's Americana scene. Farmland was his debut in 2019, and Honky Tonk Hell came March 13, 2020, with a title track co-written with Marcus King.",
+  "p2": "In 2022 he came to the farm, and The Hometown Kid, recorded at Nashville's Farmland Studio, followed the same year.",
+  "p3": "Drink the River came in 2023, and Rolling Stone put it on its list of the 25 best country and Americana albums of that year.",
+  "caption_2026": "Gabe Lee, 2022",
+  "title": "A Nashville songwriter comes to the farm",
+  "file": "shelf_story_2026_chunk18_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019",

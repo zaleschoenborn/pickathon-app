@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Britt Daniel of Spoon and Dan Boeckner of Wolf Parade and Handsome Furs started Divine Fits in 2011. A Thing Called Divine Fits, their only album, came out in 2012 on Merge and made eight year-end lists.",
+  "p2": "They came to the farm in 2013. After one album and a tour, both principals went back to other projects, and the band reunited for a one-off at a Boeckner show in Brooklyn.",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "One album, two bandleaders.",
+  "file": "shelf_story_2026_chunk12_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

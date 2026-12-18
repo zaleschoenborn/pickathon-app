@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Black Prairie is a Portland string band begun in 2007 by Decemberists members Chris Funk and Nate Query, with Jenny Conlee, Annalisa Tornfelt and Jon Neufeld. Their debut, Feast of the Hunters' Moon, was produced by Tucker Martine and came out on Sugar Hill.",
+  "p2": "They played the farm in 2010, the year American Songwriter gave the album four stars. A Tear in the Eye Is a Wound in the Heart followed, then Fortune, a turn to garage folk-rock.",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "A Decemberists side band on the farm.",
+  "file": "shelf_story_2026_chunk6_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2007",

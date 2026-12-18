@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Fust's Genevieve made The Alternative's top 55 albums of 2023. They came to the farm in 2024. Big Ugly made five year-end lists in 2025, including Paste's 50 best albums and TIME's 10 best, and their song Spangled made NPR Music's best songs of the year.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "An album on five year-end lists.",
+  "file": "shelf_story_2026_chunk17_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2021-05",

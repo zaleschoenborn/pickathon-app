@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Dehd's Flower of Devotion made four year-end lists in 2020, including Pitchfork's 50 best albums. Blue Skies made three in 2022. They came to the farm in 2023. Poetry made three year-end lists in 2024, among them PopMatters' 25 best rock albums.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Three albums, all on year-end lists.",
+  "file": "shelf_story_2026_chunk11_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019-05",

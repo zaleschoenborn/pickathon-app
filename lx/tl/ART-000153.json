@@ -20,7 +20,14 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "C.W. Stoneking is an Australian blues singer-songwriter, born March 15, 1974 in Katherine, Northern Territory, who plays old-style country blues on a National guitar. He played the farm in 2009, the year Jungle Blues won the ARIA for Best Blues and Roots Album.",
+  "p2": "Gon' Boogaloo came out in Australia in October 2014, six years after Jungle Blues, and won the same ARIA in 2015.",
+  "p3": "It reached the United States in June 2016, and he came back to the farm that summer on his first U.S. tour. NPR called his sound old-school Southern blues.",
+  "caption_2026": "Back on the farm in 2016.",
+  "title": "Two ARIAs for Best Blues and Roots Album.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1974-03",

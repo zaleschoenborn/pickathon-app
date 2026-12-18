@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Cordovas are led by songwriter Joe Firstman, a former Atlantic Records solo artist and house-band leader on Last Call with Carson Daly. They formed in 2011. That Santa Fe Channel, their ATO debut, came out August 10, 2018.",
+  "p2": "They came to the farm in 2019.",
+  "p3": "In 2023 Americana UK listed them in its top 20 albums of the year, and The Rose of Aces became their fifth album.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "From a late-night house band to ATO.",
+  "file": "shelf_story_2026_chunk8_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

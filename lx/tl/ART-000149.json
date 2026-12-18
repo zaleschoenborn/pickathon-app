@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Buddy Wynkoop is a Portland art-punk band that formed in a basement in the summer of 2019 and outlasted the pandemic. In 2026 they came to the farm for their first Pickathon.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their first Pickathon.",
+  "title": "A basement band from Portland.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019",

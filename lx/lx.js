@@ -1055,7 +1055,7 @@ function pkPick(box, opt) {
       });
       lu.getRootNode().addEventListener('click', function (e) { if (menu && !SB.contains(e.target)) close(); });
       docOn('click', function (e) { if (menu && !(e.composedPath && e.composedPath().indexOf(SB) >= 0)) close(); }, true);
-      window.addEventListener('scroll', function () { close(); }, { passive: true, capture: true });   /* the list never rides along over the cards */
+      var HOLD = 0; window.addEventListener('scroll', function () { if (Date.now() < HOLD) return; close(); }, { passive: true, capture: true });   /* the list never rides along over the cards */
       sgb.addEventListener('click', function () { setTimeout(paint, 0); });
       // "When and where" in the liner notes: open the schedule on that day with the set lit
       // Dec 13 (Zale 20:46-20:47): the player's picker bar under the video is this same sentence; it reads the picks here, and a tap on a
@@ -1072,7 +1072,9 @@ function pkPick(box, opt) {
         if (k === 'sch' || k === 'lu') { if (k === 'sch' || V === 'sch') { setView(k); paint(); } }
         if (k === 'sch') return;
         var b = SB.querySelector('[data-pk="' + (k === 'lu' ? 'lu' : 'st') + '"]') || SB.querySelector('[data-pk]');
-        if (b) { b.scrollIntoView({ block: 'nearest' }); open(b.dataset.pk, b); if (menu) menu.dataset.k = b.dataset.pk; }
+        /* Dec 18 (design_studio-492 item 3): the player docking and the scroll below fire scroll events that closed the menu the moment it opened.
+           Hold the scroll-close for a moment, let the dock settle, then open under the button where it really is. */
+        if (b) { HOLD = Date.now() + 1400; b.scrollIntoView({ block: 'nearest' }); setTimeout(function () { HOLD = Date.now() + 900; open(b.dataset.pk, b); if (menu) menu.dataset.k = b.dataset.pk; }, 220); }
       };
       window.__lu27Jump = function (day, start, stage) {
         var D = D27(); if (!D) return false;

@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Esther Rose's fifth album, Want, came out May 2, 2025 on New West and made Stereogum's 10 best country albums of 2025. A deluxe edition followed on May 8, 2026, and she came to the farm that summer.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Her first Pickathon, in 2026.",
+  "title": "Want, the fifth album.",
+  "file": "shelf_story_2026_chunk15_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2017-06",

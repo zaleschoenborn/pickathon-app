@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "GA-20 first hit the scene in 2018, and their debut album Lonely Soul came out on Colemine Records. Three records opened at number one on Billboard's Blues chart, the last being Crackdown in September 2022. That year they earned a Blues Music Award nomination, for Best Emerging Artist.",
+  "p2": "They played the farm in 2023. In 2026 they signed to New West and announced Blues Now, with Charlie Musselwhite.",
+  "p3": "Blues Now is nominated for a 2027 Grammy for Best Traditional Blues Album.",
+  "caption_2026": "GA-20, 2023",
+  "title": "Three Billboard blues debuts, then the farm",
+  "file": "shelf_story_2026_chunk18_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2018",

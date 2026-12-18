@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Grandparents is a Portland psych-pop band formed in 2009 after its members shared a house with members of White Fang. The cassette Kids in the Alley came out March 10, 2015, and the band came to the farm that year.",
+  "p2": "Months later the six-piece put out its debut album, Sincerely, Bagman, on Strange Light Records on October 23, 2015. A Treeline Series video of Kids In The Alley was published May 19, 2016.",
+  "p3": "",
+  "caption_2026": "Grandparents, 2015",
+  "title": "A Portland house band on the farm",
+  "file": "shelf_story_2026_chunk20_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2009",

@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Cloud Nothings' Attack on Memory made 27 year-end lists in 2012. They came to the farm in 2015. Life Without Sound, their fourth album and the first with guitarist Chris Brown, came out January 27, 2017 on Carpark and made eight year-end lists.",
+  "p2": "",
+  "p3": "The Shadow I Remember made two lists in 2021, and Final Summer made three in 2024.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "An album on 27 year-end lists.",
+  "file": "shelf_story_2026_chunk8_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

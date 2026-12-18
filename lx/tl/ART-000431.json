@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Feufollet's En Couleurs was nominated for the 2011 Grammy for Best Zydeco or Cajun Music Album. Two Universes came out March 24, 2015, their first album in five years, with Kelli Jones-Savoy replacing Anna Laura Edmiston.",
+  "p2": "Prends Courage, a career-spanning retrospective of unreleased recordings, came out in 2019.",
+  "p3": "They came to the farm in 2022.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "A Grammy nomination, then a retrospective.",
+  "file": "shelf_story_2026_chunk16_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Colter Wall was born June 27, 1995 in Swift Current, Saskatchewan, and worked cattle before music. He also studied at the University of Saskatchewan. His self-titled 2017 debut made two year-end lists, including Rolling Stone's, and Steve Earle told the Globe and Mail he was the best singer-songwriter he had come across in years.",
+  "p2": "",
+  "p3": "He came to the farm in 2018. Songs of the Plains, his second album, produced by Dave Cobb, came out October 12, 2018 on Thirty Tigers and made five year-end lists.",
+  "caption_2026": "His one visit to the farm.",
+  "title": "Cattle work in Swift Current, then Songs of the Plains.",
+  "file": "shelf_story_2026_chunk8_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1995",

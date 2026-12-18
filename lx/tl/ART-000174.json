@@ -20,7 +20,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Cass McCombs' Dropping the Writ made Prefix's best albums of 2007 and NME's 50 best of 2008. Catacombs made two year-end lists in 2009, including Pitchfork's. In 2011 two of his albums made year-end lists: Wit's End on four and Humor Risk on three.",
+  "p2": "He came to the farm in 2012.",
+  "p3": "Big Wheel and Others made three lists in 2013, including Paste's 50 best albums. He came back to the farm in 2016.",
+  "caption_2026": "Back on the farm in 2016.",
+  "title": "Two visits, four years apart.",
+  "file": "shelf_story_2026_chunk7_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2003-05",

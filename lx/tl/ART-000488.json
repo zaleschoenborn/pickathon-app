@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Greg Brown is an Iowa folk singer-songwriter, born in Ottumwa on July 2, 1949, and active since 1967. His first album, The Iowa Waltz, came out in 1981 on Red House. He was nominated for a Grammy for Best Traditional Folk Album in 1994 and again in 1999.",
+  "p2": "He played the farm in 2006, after 65 shows in 2006 on the national folk circuit. His last studio album was Hymns to What Is Left in 2012.",
+  "p3": "He stopped touring in 2019 and played two final shows in 2023. Ring Around the Moon, a book of songs, stories and photographs, was published April 30, 2024 by Ramshackle Press.",
+  "caption_2026": "Greg Brown, 2006",
+  "title": "An Iowa songwriter, 1967 to 2023",
+  "file": "shelf_story_2026_chunk20_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1949",
