@@ -3540,6 +3540,7 @@
      Phone is untouched: this runs only when the player is in its desktop mode. ===== */
   var DC = { k: '', open: false, feed: {}, tick: 0, hov: 0 };
   var DCI = {
+    sh: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none"/>',
     l: '<path d="M15 5l-7 7 7 7"/>', r: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     pz: '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/>', pl: '<path d="M7 4.5l12.5 7.5L7 19.5z" fill="currentColor" stroke="none"/>',
     snd: '<path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6"/>', mu: '<path d="M11 5L6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/>',
@@ -3557,6 +3558,36 @@
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/>',
     bc: '<path d="M3 17l5-10h13l-5 10z"/>', fb: '<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'
   };
+  /* Dec 18 (Zale 03:04 picks: Share this episode; Site Build -206: #/watch?s=&y=&u=, read here on load): a series episode shares a link
+     that opens Watch with that series, season and episode playing; anything else keeps the artist link */
+  function epLink() {
+    var q = Q[i] || {};
+    if (shm && !shm.artist && !shm.chan && shm.show && shm.key !== 'lu27' && q.u) return location.origin + location.pathname + '#/watch?s=' + encodeURIComponent(shm.show) + '&y=' + encodeURIComponent(q.y || shm.y || '') + '&u=' + encodeURIComponent(q.u);
+    return '';
+  }
+  function shareNow(title, u) {
+    try { if (navigator.share) { navigator.share({ title: title, url: u }).catch(function () {}); return; } } catch (x) {}
+    try { navigator.clipboard.writeText(u); } catch (x) {}
+    try { var t = document.createElement('div'); t.className = 'pk-vo-toast'; t.textContent = 'Link copied'; t.style.cssText = 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:2147483647;padding:10px 18px;border-radius:999px;background:#F2EDE3;color:#15110F;font:700 14px/1 system-ui,sans-serif'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1800); } catch (x) {}
+  }
+  (function () {
+    function fromHash() {
+      /* the router tidies #/watch?… to #/watch at once; the early shell keeps the address it replaced in __pkPrevHash */
+      var h0 = location.hash || '', pv = window.__pkPrevHash ? '#' + String(window.__pkPrevHash).replace(/^#?/, '') : '';
+      if (!/^#\/watch\?/.test(h0) && /^#\/watch\?/.test(pv) && Date.now() - (window.__pkPrevAt || 0) < 15000 && !fromHash.done) h0 = pv;
+      var m = /^#\/watch\?(.*)$/.exec(h0); if (!m) return;
+      if (fromHash.done === h0) return; fromHash.done = h0;
+      var p; try { p = new URLSearchParams(m[1]); } catch (x) { return; }
+      var sN = p.get('s'); if (!sN) return;
+      var y = p.get('y') || '', u = p.get('u') || '', n = 0;
+      (function go() {
+        if (window.__pkWatchShowPlay) window.__pkWatchShowPlay(sN, y, u).then(function (ok) { if (!ok && u) window.__pkWatchShowPlay(sN, y, ''); });
+        else if (++n < 60) setTimeout(go, 250);
+      })();
+    }
+    setTimeout(fromHash, 400);
+    addEventListener('hashchange', fromHash);
+  })();
   function dcSvg(k, c) { return '<svg class="' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (DCI[k] || '') + '</svg>'; }
   function dcOn() { return !!o && o.classList.contains('pk-vo-dc'); }
   function dcEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -3583,6 +3614,7 @@
       R + ' .pk-dc-pb .hd{padding:12px 0 6px}' + R + '.pk-dc-nar .pk-dc-pb .hd{display:none}' + R + ':not(.pk-dc-nar) .pk-dc-pb .r1{display:none!important}',
       R + ' .pk-dc-pb .hk{display:flex;align-items:center;gap:10px}' + R + ' .pk-dc-pb .hk img{width:34px;height:34px;border-radius:7px;background:#000}' + R + ' .pk-dc-pb .hk b{font:400 20px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-pb .hk i{font:700 13px/1 ' + B + ';font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--dcGt)}',
       R + ' .pk-dc-pb .hb{margin-top:14px;font:400 46px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr);overflow-wrap:anywhere}',
+      R + ' .pk-dc-pb .hd{position:relative}' + R + ' .pk-dc-pb .pk-dc-shr{position:absolute;right:0;top:0;margin:0;gap:8px}' + R + ' .pk-dc-pb .pk-dc-shr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' + R + '.pk-dc-one .pk-dc-pb .pk-dc-shr span,' + R + ' .pk-dc-pb .pk-dc-shr[hidden]{display:none}',
       R + ' .pk-dc-pb .hs{margin-top:8px;display:flex;gap:10px;align-items:baseline}' + R + ' .pk-dc-pb .hs u:empty{display:none}' + R + ' .pk-dc-pb .hs u{text-decoration:none;font:800 12px/1 ' + B + ';letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}' + R + ' .pk-dc-pb .hs em{font:500 15px/1.2 ' + B + ';font-style:normal;color:rgba(242,237,227,.75)}',
       R + ':not(.pk-dc-nar) .pk-dc-pb{position:relative!important;box-shadow:none;border-bottom:1px solid rgba(242,237,227,.12)}',
       R + ' .pk-dc-nxe{display:inline-flex!important;flex-direction:row!important;align-items:center!important;width:auto!important;padding:0 14px 0 5px!important;gap:8px;border-radius:999px!important}' + R + ' .pk-dc-nxe img{width:44px;height:32px;object-fit:cover;border-radius:6px}' + R + ' .pk-dc-nxe span{font:700 13px/1 ' + B + ';white-space:nowrap}' + R + ' .pk-dc-nxe[hidden]{display:none!important}',
@@ -3984,6 +4016,7 @@
         else if (w === 'next') step(1);
         else if (w === 'pp') phPP(b);
         else if (w === 'snd') { if (muted) unmute(); }
+        else if (w === 'share') { var lk = epLink(), q9 = Q[i] || {}; if (lk) shareNow((q9.a || 'Pickathon') + (shm && shm.show ? ' \u00b7 ' + shm.show : ''), lk); }
         else if (w === 'fs') { try { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen(); } catch (x) {} }
         dcWake();
       };
@@ -4027,7 +4060,7 @@
          the video): series logo and name, season and episode, band and song, then Next up */
       /* Dec 18 02:56 (Zale): at the top a real episode header (which show and episode, then the band big, then style and song); once the
          card narrows it folds into the one slim line. Next episode lives on the video's controls. */
-      pb.innerHTML = '<div class="hd"><div class="hk"><img alt=""><b></b><i></i></div><div class="hb"></div><div class="hs"><u></u><em></em></div></div>' +
+      pb.innerHTML = '<div class="hd"><button type="button" class="pk-dc-btn bw pk-dc-shr" data-dc="share">' + dcSvg('sh') + 'Share this episode</button><div class="hk"><img alt=""><b></b><i></i></div><div class="hb"></div><div class="hs"><u></u><em></em></div></div>' +
         '<div class="r1"><img alt=""><b></b><i class="se"></i><span class="wh"></span></div>';
       pb.addEventListener('click', function (e) {
         PH.dcAct(e);
@@ -4382,6 +4415,7 @@
         hk.querySelector('b').textContent = snm2;
         hk.querySelector('i').textContent = ser && q.y ? 'Season ' + q.y + (nq2.length > 1 ? ' \u00b7 Episode ' + ni2 : '') : q.y ? 'Pickathon ' + q.y : '';
         /* partner credit (KEXP, Live and Breathing, Natural Beardy) sits quietly after the season, never on a tile (Zale 03:21) */
+        var shr0 = pb.querySelector('.pk-dc-shr'); if (shr0) shr0.hidden = !epLink();
         var crE = hk.querySelector('u.cr') || hk.appendChild(phEl('u', 'cr')); crE.textContent = ser && shm.cr ? shm.cr : ''; crE.hidden = !crE.textContent;
         pb.querySelector('.hb').textContent = nm;
         pb.querySelector('.hs u').textContent = q.g || '';
@@ -4647,8 +4681,9 @@
       shb.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></i>';
       shb.onclick = function (e) {
         e.stopPropagation();
-        var a = (meta(Q[i] || {}).a || (Q[i] || {}).a || '').toString(),
-          u = location.origin + location.pathname + (a ? '#/artist/' + a.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : location.hash);
+        var a = (meta(Q[i] || {}).a || (Q[i] || {}).a || '').toString(), el0 = epLink();
+        if (el0) return shareNow(a ? a + ' at Pickathon' : 'Pickathon', el0);
+        var u = location.origin + location.pathname + (a ? '#/artist/' + a.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : location.hash);
         try { if (navigator.share) return navigator.share({ title: a ? a + ' at Pickathon' : 'Pickathon', url: u }).catch(function () {}); } catch (x) {}
         try { navigator.clipboard.writeText(u); } catch (x) {}
       };
