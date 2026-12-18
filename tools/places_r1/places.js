@@ -926,10 +926,10 @@
   /* Dec 17 21:27-23:03 (Zale): the Music guide's photo becomes each stage's own 10 s clip, silent and looping in place; it plays through,
      then the next stage. One small sound button turns the sound on right there (and holds the stage). Files are built into the site
      (i/loops27, ~1 MB each, Video Catalog's picks, cut to show the space). Reduced motion or Save-Data keep the photos. */
-  var LOOP27 = { woods: 'Goth Babe \u00b7 Encinitas \u00b7 2022', paddock: 'Being Dead \u00b7 Van Goes \u00b7 2025', grove: 'Kassi Valazza \u00b7 Song for a Season \u00b7 2022', cherryhill: 'S.G. Goodman \u00b7 All My Love Is Coming Back To Me \u00b7 2022', galaxy: 'Viagra Boys \u00b7 Down in the Basement \u00b7 2019', lucky: 'Billy Strings & Don Julin \u00b7 2015', windmill: 'Yasmin Williams \u00b7 Guitka \u00b7 2022' };
+  var LOOP27 = { woods: 'Goth Babe \u00b7 Encinitas \u00b7 2022', paddock: 'Being Dead \u00b7 Van Goes \u00b7 2025', grove: 'Deeper \u00b7 Lake Song \u00b7 2022', cherryhill: 'S.G. Goodman \u00b7 All My Love Is Coming Back To Me \u00b7 2022', galaxy: 'Viagra Boys \u00b7 Down in the Basement \u00b7 2019', lucky: 'Billy Strings & Don Julin \u00b7 2015', windmill: 'Yasmin Williams \u00b7 Guitka \u00b7 2022' };
   function gVidOk() { return M && M.xp === 'Music' && !calm() && !((navigator.connection || {}).saveData); }
   function gVidEl(cv, h) { var v = cv.querySelector('video.pkpl-gxv[data-h="' + h + '"]'); if (v) return v;
-    v = document.createElement('video'); v.className = 'pkpl-gxv'; v.setAttribute('data-h', h); v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'i/loops27/' + h + '.mp4'; v.setAttribute('aria-hidden', 'true');
+    v = document.createElement('video'); v.className = 'pkpl-gxv'; v.setAttribute('data-h', h); v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'i/loops27/' + h + (wide() ? '-w' : '-t') + '.mp4'; v.poster = 'i/loops27/' + h + '.webp';   /* phone: 720x1080 tall cut from 1080p; desktop: 1280x720 */ v.setAttribute('aria-hidden', 'true');
     v.addEventListener('playing', function () { if (v._want) v.classList.add('pkpl-von'); });
     v.addEventListener('ended', function () { if (!v._want) return; if (window.__pkFarmHeld || M._snd) { v.currentTime = 0; v.play().catch(function () {}); } else gStep(cv, 1); });
     cv.insertBefore(v, cv.querySelector('.pkpl-gsnd') || cv.querySelector('.pkpl-rct')); return v; }
