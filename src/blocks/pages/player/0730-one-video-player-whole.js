@@ -435,6 +435,17 @@
       er = 0;
       ldOff();
       covOff();
+      /* Dec 18 (Zale 21:27-21:48, iPhone: the second tap was needed): a switch that iOS refused with sound was started muted; now that
+         it is playing, its sound comes back without another tap */
+      if (fr && fr._unmute) {
+        var uf = fr;
+        uf._unmute = false;
+        try {
+          if (uf._k === 'y') uf.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+          else uf.contentWindow.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+        } catch (x) {}
+        setTimeout(function () { try { chkSnd(uf); } catch (x) {} }, 900);
+      }
     }
     if (
       (d.event === 'onStateChange' && (d.info === 2 || (d.info === 0 && Q.length < 2))) ||
@@ -723,6 +734,22 @@
           play();
         }, ms);
       });
+      /* Dec 18 (Zale: the tap that opened the player is the consent; the next tap must play at once): iPhone and iPad won't start a
+         reused frame with sound from our message, so if it hasn't started in 1.2 s it starts muted (always allowed) and gets its
+         sound back as soon as it plays */
+      if (IOS) setTimeout(function () {
+        if (fr !== cur || started || cur._want !== want) return;
+        try {
+          if (S.y) {
+            cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+            cur.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+          } else {
+            cur.contentWindow.postMessage(JSON.stringify({ method: 'setMuted', value: true }), '*');
+            cur.contentWindow.postMessage(JSON.stringify({ method: 'play' }), '*');
+          }
+          cur._unmute = !muted;
+        } catch (x) {}
+      }, 1200);
       mg = Date.now() + 1800;
       chkSnd(cur);
       fill(t);
@@ -3484,6 +3511,9 @@
       R + ' .pk-dc-facts .fol a:hover{border-color:var(--dcGt);color:var(--dcGt)}',
       R + ' .pk-dc-facts .fol svg{width:20px;height:20px}',
       R + ' .pk-dc-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--dcGold);background:rgba(214,181,74,.14);color:var(--dcGt);font:700 14px/1 ' + B + ';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}',
+      /* Dec 18 (Zale Dec 17 21:46: "really terrible buttons"): Build the next one is a quiet outline link, not a gold pill */
+      R + ' .pk-dc-btn.bw{height:40px;padding:0 18px;border-color:rgba(242,237,227,.35);background:transparent;color:#F2EDE3;font-size:13px;margin-top:6px}' + R + ' .pk-dc-btn.bw:hover{border-color:#F2EDE3}',
+      '.pk-vo:not(.pk-vo-dc) .pk-vo-cb .sub .sy{display:none}',
       R + ' .pk-dc-btn:hover{background:rgba(214,181,74,.26)}',
       R + ' .pk-dc-btn svg{width:16px;height:16px}',
       R + ' .pk-dc-tog{display:flex;justify-content:center;padding:0 48px 34px}',
@@ -3526,7 +3556,7 @@
       R + ' .pk-dc-ring::after{content:"";position:absolute;left:24px;top:17px;border-left:24px solid rgba(255,255,255,.95);border-top:14px solid transparent;border-bottom:14px solid transparent}',
       R + ' .pk-dc-ring.sm{width:50px;height:50px;border-width:2.5px}' + R + ' .pk-dc-ring.sm::after{left:18px;top:12.5px;border-left-width:17px;border-top-width:10px;border-bottom-width:10px}',
       R + ' .pk-dc-tl svg.cn{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}',
-      R + ' .pk-dc-tl .end{display:flex;justify-content:center;padding:14px 0 34px}',
+      R + ' .pk-dc-tl .end{display:flex;justify-content:center;margin-top:28px;padding:28px 0 34px;border-top:1px solid rgba(242,237,227,.12)}',
       /* episodes */
       R + ' .pk-dc-eps{border-top:1px solid var(--dcLine);padding:26px 48px 40px}',
       R + ' .pk-dc-eps .ah{display:flex;align-items:center;gap:16px;margin:0 0 16px}',
@@ -3577,7 +3607,7 @@
       R + ' .pk-dc-sea:focus-within b{outline:2px solid var(--dcGt);outline-offset:3px}',
       R + ' .pk-dc-bt{margin:22px 0 6px}',
       R + ' .pk-dc-bt>.k{display:block;margin:0 0 12px;font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
-      R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:0 0 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
+      R + ' .pk-dc-bt .row{position:relative;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:5px 5px 14px;scrollbar-width:thin;scrollbar-color:rgba(242,237,227,.25) transparent}',
 
       R + ' .pk-dc-bt .bd{position:relative;flex:0 0 280px;display:block;padding:0;border:0;background:none;text-align:left;color:var(--dcCr);cursor:pointer}',
       R + ' .pk-dc-bt .bd .ph{position:relative;z-index:1;display:block;height:168px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#2a2527,#1f1b1c);box-shadow:0 0 0 1.5px rgba(214,181,74,.35)}',
@@ -3936,7 +3966,8 @@
     var src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/maxres2.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
     /* Zale Dec 17 13:25: a row of season covers, every season with a strong photo (the build photo, else the season's cover pick, else a
        film still); a season with no picture at all stays out of the row. Milestones live in the description, not on the row. */
-    var cov = function (y) { var s = S.sea[y] || {}, b = s.build || {}; return b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : s.cover ? [src(s.cover[0]), s.cover[1] || '50% 40%'] : TH[y] ? [src(TH[y][0]), TH[y][1]] : null; };
+    /* Dec 18 (Zale Dec 17 22:19-22:21): the Watch page's season photo is the season cover everywhere; build photos stay with the build story */
+    var cov = function (y) { var s = S.sea[y] || {}, b = s.build || {}; return s.p ? [src(s.p[0]), s.p[1] || '50% 40%'] : s.cover ? [src(s.cover[0]), s.cover[1] || '50% 40%'] : b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : TH[y] ? [src(TH[y][0]), TH[y][1]] : null; };
     var items = ys.filter(function (y) { return cov(y); }).map(function (y) { return { y: y, b: S.sea[y].build }; });
     if (!items.some(function (it) { return it.b; }) || items.length < 2) return;
     var h = '<div class="pk-dc-bt"><span class="k">Seasons</span><div class="row">';
@@ -4885,7 +4916,11 @@
         nmI.style.setProperty('--nmfs', nmT.length <= 9 ? '30px' : nmT.length <= 13 ? '24px' : '22px');
         p1.appendChild(nmI);
         /* Dec 16 (Zale): "5 episodes" sits under the series name; the year is already the season control on the right, so it is not repeated */
-        p1.appendChild(phEl('span', 'sub', n + (n === 1 ? ' episode' : ' episodes')));
+        var sbE = phEl('span', 'sub');
+        /* Dec 18 (Zale Dec 17 21:46, desktop card: "4 episodes" read as "from this year"): the desktop card names the season it shows */
+        if (y) sbE.appendChild(phEl('span', 'sy', 'Season ' + y + ' \u00b7 '));
+        sbE.appendChild(document.createTextNode(n + (n === 1 ? ' episode' : ' episodes')));
+        p1.appendChild(sbE);
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
            year moves into a pill at the right, YEAR · N SEASONS, in the Lineup switch's look; one season keeps the year in the line */
         if (y && (shm.seasons || 0) <= 1) {
@@ -5820,11 +5855,12 @@
     if (!ctx || ctx.key !== 'lu27') PH.v = '';   /* the lineup player's Lineup / Schedule page choice lasts while that player plays */
     show(list, label || '', nm, yr, ctx, i0);
     /* Dec 13 (Zale, lineup player): tapping an act brings its liner notes straight up; auto-advance never does */
+    /* Dec 18 (Zale Dec 17 21:42, replaces the Dec 13 phone half): on phone the shelf stays low when a video starts; people open it when
+       they want it. Desktop keeps its notes panel. */
     if (ctx && ctx.openLiner)
       setTimeout(function () {
         try {
           if (dkOn()) dkOpen(true);
-          else if (phOn()) phLiner(true);
         } catch (x) {}
       }, 900);
   };
@@ -5849,8 +5885,7 @@
      whatever plays keeps playing in the dock */
   window.__pkLinerOpen = function () {
     try {
-      if (dkOn()) dkOpen(true);
-      else if (phOn()) phLiner(true);
+      if (dkOn()) dkOpen(true);   /* phone: stays low (Zale Dec 17 21:42) */
     } catch (x) {}
   };
   /* Dec 15 21:22 (Zale: "Liner-notes pop-up: design_lineup_watch's version for the Farm and desktop"): one liner-notes pop-up for the whole
