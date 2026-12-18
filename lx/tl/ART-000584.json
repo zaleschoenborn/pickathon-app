@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Jeffrey Martin recorded Thank God We Left the Garden in his Portland shack, and Americana Highways called it warm, earthy and welcoming. He came to the farm in 2024. His first live album, Alive, came out July 25, 2025 on Fluff and Gravy.",
+  "p2": "It was recorded at The Showdown in Portland. In 2026 he made his first Australian tour, including Port Fairy Folk Festival and Blue Mountains Music Festival.",
+  "p3": "",
+  "caption_2026": "Jeffrey Martin, 2024",
+  "title": "A Portland shack record, then Australia",
+  "file": "shelf_story_2026_chunk26_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014-08",

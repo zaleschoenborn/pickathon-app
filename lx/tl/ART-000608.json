@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Joanna Sternberg came to the farm in 2024. The year before, Joanna Sternberg's album I've Got Me made 12 year-end lists, including Beats Per Minute's top 50, BrooklynVegan's top 55 and Far Out Magazine's 50 best.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Joanna Sternberg, 2024",
+  "title": "An album on 12 year-end lists",
+  "file": "shelf_story_2026_chunk27_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019-07",

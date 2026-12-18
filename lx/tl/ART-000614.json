@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "John Haywood's banjo is on Tyler Childers' Long Violent History, the 2020 record that was Grammy-nominated for Childers. He came to the farm in 2024. In 2025 West Virginia Public Broadcasting's Inside Appalachia profiled both his banjo playing and his Whitesburg tattoo shop, The Parlor Room.",
+  "p2": "In 2026 he taught Advanced Banjo at the Cowan Creek Mountain Music School in Letcher County, Kentucky.",
+  "p3": "",
+  "caption_2026": "John Haywood, 2024",
+  "title": "A banjo player and a tattoo shop in Whitesburg",
+  "file": "shelf_story_2026_chunk27_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",
