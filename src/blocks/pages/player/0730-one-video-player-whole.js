@@ -3511,6 +3511,10 @@
       R + ' .pk-dc-pb .r1>b{flex:none;font:400 22px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:var(--dcCr)}',
       R + ' .pk-dc-pb .se{flex:none;font:700 13px/1 ' + B + ';font-style:normal;color:var(--dcGt);white-space:nowrap}',
       R + ' .pk-dc-pb .wh{flex:1;min-width:0;font:600 14px/1.2 ' + B + ';color:rgba(242,237,227,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      R + ' .pk-dc-pb .wh b{font:400 22px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr);margin-left:6px}' + R + ' .pk-dc-pb .wh em{font:500 14px/1 ' + B + ';font-style:normal;color:rgba(242,237,227,.75);margin-left:10px}',
+      /* Dec 18 02:36 (Zale: "all below, in the bar"): the video never carries the band name or series; only its controls, on hover */
+      R + ' .pk-vo-col:has(>.pk-dc-pb) .pk-dc-ov .k,' + R + ' .pk-vo-col:has(>.pk-dc-pb) .pk-dc-ov .n{display:none!important}',
+      R + ' .pk-vo-col:has(>.pk-dc-pb) .pk-dc-ov::before{height:30%!important}',
       R + ' .pk-dc-pb .nx{flex:none;display:flex;align-items:center;gap:8px;padding:0 0 0 12px;border:0;border-left:1px solid rgba(242,237,227,.12);background:none;color:var(--dcCr);cursor:pointer;text-align:left;max-width:200px}',
       R + ' .pk-dc-pb .nx img{width:56px;height:34px;object-fit:cover;border-radius:5px;flex:none}',
       R + ' .pk-dc-pb .nx u{display:block;text-decoration:none;font:800 9.5px/1.2 ' + B + ';letter-spacing:.14em;text-transform:uppercase;color:var(--dcMut)}',
@@ -4243,7 +4247,8 @@
         pb.querySelector('.r1 b').textContent = snm2;
         var nq2 = Q.filter(function (x) { return x && !x.still; }), ni2 = Q.slice(0, i + 1).filter(function (x) { return x && !x.still; }).length;
         pb.querySelector('.r1 .se').textContent = ser && q.y ? 'S' + q.y + ' \u00b7 E' + ni2 : q.y ? String(q.y) : '';
-        pb.querySelector('.r1 .wh').textContent = [nm, q.s ? '\u201c' + q.s + '\u201d' : ''].filter(Boolean).join(' \u00b7 ');
+        var whE = pb.querySelector('.r1 .wh'), sgT = q.s && !/^pt\.? ?\d+$/i.test(q.s) ? '\u201c' + q.s + '\u201d' : '';
+        whE.innerHTML = '<b>' + dcEsc(nm) + '</b>' + (sgT ? '<em>' + dcEsc(sgT) + '</em>' : '');
         var nx = Q[i + 1], nxb = pb.querySelector('.nx');
         if (nx && !nx.still) { nxb.hidden = false; nxb.querySelector('b').textContent = nx.a || nx.c || ''; var ni3 = nxb.querySelector('img'); if (nx.th) { ni3.src = nx.th; ni3.hidden = false; } else ni3.hidden = true; }
         else nxb.hidden = true;
