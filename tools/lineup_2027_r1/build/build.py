@@ -2412,7 +2412,10 @@ if STREAM_HOME:
         if i is None or i < 0 or i >= len(_SD['ar']): return -1
         if i not in _wmap: _wmap[i] = len(_war); _war.append([_SD['ar'][i][0], _SD['ar'][i][1]])
         return _wmap[i]
+    _EN = _SD.get('en') or []
     _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else '')] for e_ in _SD['e']]
+    for _k_, _r_ in enumerate(_we): _r_.append(_EN[_k_] if _k_ < len(_EN) else 0)   # Dec 18: episode number (ds-540)
+    _we.sort(key=lambda r_: (r_[3], r_[2], r_[-1] or 9999))   # one season order (stable: show, year, n)
     _wf = []
     _anm = {}
     for i_, a_ in enumerate(_SD['ar']): _anm.setdefault(a_[0], i_)

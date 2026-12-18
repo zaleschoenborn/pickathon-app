@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Improvement Movement came to the farm in 2025. In 2026 they released the studio album Your Perfect Real Life on ATO Records, then launched a fall North American tour to support it.",
+  "p2": "The tour ran through November, with stops in Milwaukee, Toronto, New York, Atlanta, Los Angeles, San Francisco, Portland and Seattle.",
+  "p3": "",
+  "caption_2026": "Improvement Movement, 2025",
+  "title": "From the farm to an ATO tour",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2016",
