@@ -3136,7 +3136,7 @@
          cream hairline on top; pulled up, the notes firm up to solid charcoal so the words read. Thumb-sized controls. */
       '.pk-vo-shf:not(#pkz){background:rgba(43,38,40,.30);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:0;box-shadow:inset 0 1px 0 rgba(242,237,227,.18),0 -10px 30px rgba(0,0,0,.35);transition:opacity .12s}',
       '.pk-vo-shf:not(#pkz):before{top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.55)}',
-      '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0;pointer-events:none}',
+      '.pk-vo-shf.pk-vo-lift:not(#pkz){opacity:0}',
       '.pk-vo-shf.lu .ctl:not(#pkz){gap:6px}',
       '.pk-vo-shf.lu .ctl .c:not(#pkz){width:52px;height:52px}',
       '.pk-vo-shf.lu .ctl .c.pp:not(#pkz){width:52px;height:52px;border:0;background:radial-gradient(circle,transparent 19px,#F2CF62 19.5px,#F2CF62 21px,transparent 21.5px)}',
@@ -4430,6 +4430,9 @@
       };
       h.addEventListener('pointerup', up);
       h.addEventListener('pointercancel', up);
+      /* Dec 17 19:31 (Zale: "all of a sudden the shelf disappeared"): if the phone takes the finger away mid-pull (a scroll, a system
+         gesture), the pull still ends and the bar comes back */
+      h.addEventListener('lostpointercapture', up);
       /* the controls act on pointerup: on phones a second tap on the same button sometimes gets no click at all */
       h.addEventListener('pointerup', function (e) {
         var c = h._ctl;
@@ -4939,6 +4942,7 @@
         });
         PH.shf.appendChild(ctl);
         PH.paused = !!(o && o.classList.contains('pk-vo-cue'));   /* a cued opening is waiting for Play */
+        if (PH.shf && !(PH.ln && (PH.ln.classList.contains('open') || PH.ln.classList.contains('drag')))) PH.shf.classList.remove('pk-vo-lift');
       } else {
       st.appendChild(phEl('span', '', 'Liner notes'));
       st.appendChild(phEl('b', '', M.a || ''));
@@ -5163,6 +5167,7 @@
         ln.classList.remove('open');
         if (ln.contains(document.activeElement) && PH.shf && !PH.shf.hidden) PH.shf.focus({ preventScroll: true });
       }
+      if (PH.shf) setTimeout(function () { if (!ln.classList.contains('open') && !ln.classList.contains('drag')) PH.shf.classList.remove('pk-vo-lift'); }, 260);
       return;
     }
     if (!PH.k) return;
