@@ -3431,7 +3431,7 @@
       R + ' .pk-dc-pr{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(242,237,227,.18);z-index:21;pointer-events:none}',
       R + ' .pk-dc-pr i{display:block;width:0;height:100%;background:var(--dcGold);transition:width .5s linear}',
       R + ' .pk-dc-x{position:absolute;top:18px;right:18px;z-index:22;width:44px;height:44px;padding:0;border:1.5px solid rgba(242,237,227,.6);box-shadow:0 2px 12px rgba(0,0,0,.5);border-radius:50%;background:rgba(21,17,15,.8);display:grid;place-items:center;color:var(--dcCr);cursor:pointer}',
-      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + '.pk-vo.pk-vo-dc .pk-dc-tb{position:sticky;top:0;height:0;z-index:30}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
+      R + ' .pk-dc-x svg{width:20px;height:20px}' + R + ' .pk-dc-bk{right:auto;left:18px}' + '.pk-vo.pk-vo-dc .pk-dc-tb{position:sticky;top:0;height:0;z-index:30}' + '.pk-vo.pk-vo-dc .pk-dc-tb:before{content:"";position:absolute;left:0;right:0;top:0;height:80px;background:linear-gradient(#1C191A 55%,rgba(28,25,26,0));opacity:0;transition:opacity .2s;pointer-events:none}.pk-vo.pk-vo-dc.pk-dc-pin .pk-dc-tb:before{opacity:1}' + R + ' .pk-dc-x svg{width:22px;height:22px}',
       /* the middle */
       R + ' .pk-dc{display:block;color:var(--dcCr);font:400 16px/1.45 ' + B + '}',
       R + ' .pk-dc-mid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding:40px 48px 34px}',
@@ -3778,6 +3778,13 @@
       var tb0 = col.querySelector(':scope > .pk-dc-tb') || phEl('div', 'pk-dc-tb');
       tb0.appendChild(bk0); tb0.appendChild(x);
       col.insertBefore(tb0, col.firstChild);
+      /* once the video has scrolled away, a soft band of the card's own color sits behind them, so they never sit on top of words */
+      if (!o._dcPin) {
+        o._dcPin = 1;
+        o.addEventListener('scroll', function () {
+          try { var on = box.getBoundingClientRect().bottom < 90; if (o.classList.contains('pk-dc-pin') !== on) o.classList.toggle('pk-dc-pin', on); } catch (x3) {}
+        }, { passive: true });
+      }
     }
     var uw = col.querySelector('.pk-vo-upw'), old = col.querySelector('.pk-dc');
     if (uw) col.appendChild(uw);
