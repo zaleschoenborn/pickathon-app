@@ -6015,7 +6015,8 @@
       var li = t.closest('[data-sy]'), im = t.querySelector('img'), tx = t.querySelector('.ap2-tx'), se = t.querySelector('.ap2-ser');
       var parts = tx ? [].map.call(tx.children, function (c) { return c.tagName === 'I' ? '' : c.textContent.trim(); }).filter(Boolean) : [];
       var u = t.getAttribute('data-u') || '', src = im ? im.getAttribute('src') : '';
-      if (/^Y/.test(u) && !/ytimg/.test(src)) src = 'https://i.ytimg.com/vi/' + u.slice(1) + '/maxres1.jpg';
+      /* Photo Catalog's pick for the listing comes first (Zale Dec 18 15:17); a video frame only when there is no photo */
+      if (!src && /^Y/.test(u)) src = 'https://i.ytimg.com/vi/' + u.slice(1) + '/maxres1.jpg';
       var mi = '';
       if (se) { var m = /url\(["']?([^"')]+)/.exec(se.getAttribute('style') || ''); mi = m ? m[1] : ''; }
       return { el: t, y: li ? li.getAttribute('data-sy') : '', u: u, src: src, pos: im ? im.style.objectPosition : '', mi: mi, a: parts[0] || '', b: (parts[1] || '').replace(/\s*\u00b7\s*\d+ videos?$/, '') };
@@ -6025,7 +6026,7 @@
     /* no two tiles share a picture: a repeated video frame moves to the next frame of that video */
     var used = {}, hp = root.querySelector('.ap2-hp'), hsrc = hp ? hp.getAttribute('src') : '';
     used[hsrc] = 1;
-    L.forEach(function (x) { var k = 0; while (used[x.src] && /maxres\d/.test(x.src) && k < 3) { x.src = x.src.replace(/maxres(\d)/, function (m, n) { return 'maxres' + (n % 3 + 1); }); k++; } used[x.src] = 1; });
+    L.forEach(function (x) { if (used[x.src] && /^Y/.test(x.u) && !/ytimg/.test(x.src)) x.src = 'https://i.ytimg.com/vi/' + x.u.slice(1) + '/maxres1.jpg'; var k = 0; while (used[x.src] && /maxres\d/.test(x.src) && k < 3) { x.src = x.src.replace(/maxres(\d)/, function (m, n) { return 'maxres' + (n % 3 + 1); }); k++; } used[x.src] = 1; });
     var yrs = []; L.forEach(function (x) { if (x.y && yrs.indexOf(x.y) < 0) yrs.push(x.y); });
     var kEl = root.querySelector('.ap2f-k'), sty = kEl ? kEl.textContent.split(' \u00b7 ').pop().trim() : '';
     var nm = (mh.querySelector('b') || {}).textContent || '', hk = (mh.querySelector('.mh') || {}).textContent || '';
