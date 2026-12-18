@@ -3501,11 +3501,18 @@
       R + ' .pk-vo-col::after,' + R + ' .pk-vo-col::before{display:none!important}',
       /* Dec 18 (Zale Dec 17 22:03-22:08, approved): as you scroll, the video shrinks in place and the whole card narrows with it (the reading
          width is always the video's width); the video and the series bar stay pinned at the top and everything scrolls under them */
-      R + ' .pk-vo-col{width:var(--dcW,min(1120px,calc(100vw - 96px)))!important;overflow:visible!important}',
+      R + ' .pk-vo-col{width:var(--dcW,min(1120px,calc(100vw - 96px)))!important;overflow:visible!important;transition:width .32s cubic-bezier(.2,.8,.2,1)!important}',
+      '@media (prefers-reduced-motion:reduce){' + R + ' .pk-vo-col{transition:none!important}}',
       R + ' .pk-vo-col>.pk-vo-fr.pk-vo-fr{position:sticky!important;top:0!important;z-index:30!important}',
       R + ' .pk-vo-col>.pk-dc-tb{z-index:40!important}',
       R + ' .pk-vo-col>.pk-dc-pb.pk-dc-pb{display:block!important;position:sticky!important}',
       R + ' .pk-dc-pb{position:sticky;top:var(--dcVH,0px);z-index:29;padding:10px var(--dcPX,48px);background:var(--dcCard);box-shadow:0 1px 0 rgba(242,237,227,.12),0 12px 16px -10px rgba(0,0,0,.75)}',
+      R + ' .pk-dc-pb .hd{padding:12px 0 6px}' + R + '.pk-dc-nar .pk-dc-pb .hd{display:none}' + R + ':not(.pk-dc-nar) .pk-dc-pb .r1{display:none!important}',
+      R + ' .pk-dc-pb .hk{display:flex;align-items:center;gap:10px}' + R + ' .pk-dc-pb .hk img{width:34px;height:34px;border-radius:7px;background:#000}' + R + ' .pk-dc-pb .hk b{font:400 20px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-pb .hk i{font:700 13px/1 ' + B + ';font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-pb .hb{margin-top:14px;font:400 46px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr);overflow-wrap:anywhere}',
+      R + ' .pk-dc-pb .hs{margin-top:8px;display:flex;gap:10px;align-items:baseline}' + R + ' .pk-dc-pb .hs u{text-decoration:none;font:800 12px/1 ' + B + ';letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}' + R + ' .pk-dc-pb .hs em{font:500 15px/1.2 ' + B + ';font-style:normal;color:rgba(242,237,227,.75)}',
+      R + ':not(.pk-dc-nar) .pk-dc-pb{position:relative!important;box-shadow:none;border-bottom:1px solid rgba(242,237,227,.12)}',
+      R + ' .pk-dc-nxe{display:inline-flex!important;flex-direction:row!important;align-items:center!important;width:auto!important;padding:0 14px 0 5px!important;gap:8px;border-radius:999px!important}' + R + ' .pk-dc-nxe img{width:44px;height:32px;object-fit:cover;border-radius:6px}' + R + ' .pk-dc-nxe span{font:700 13px/1 ' + B + ';white-space:nowrap}' + R + ' .pk-dc-nxe[hidden]{display:none!important}',
       R + ' .pk-dc-pb .r1{display:flex;align-items:center;gap:10px;min-width:0;height:44px}',
       R + ' .pk-dc-pb .r1>img{width:34px;height:34px;border-radius:7px;flex:none;background:#000}',
       R + ' .pk-dc-pb .r1>b{flex:none;font:400 22px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:var(--dcCr)}',
@@ -3629,6 +3636,9 @@
       R + ' .pk-dc-tl .end{display:flex;justify-content:center;margin-top:28px;padding:28px 0 34px;border-top:1px solid rgba(242,237,227,.12)}',
       /* episodes */
       R + ' .pk-dc-eps{border-top:1px solid var(--dcLine);padding:26px 48px 40px}',
+      R + ' .pk-dc-eps.pk-dc-s1{padding:24px var(--dcPX,48px) 8px;border-top:0}' + R + ' .pk-dc-s2{padding:0 var(--dcPX,48px) 26px}' + R + ' .pk-dc-s2 .pk-dc-bt{margin-top:10px}',
+      R + ' .pk-dc-ah{border-top:1px solid var(--dcLine);padding:30px var(--dcPX,48px) 0;font:800 12px/1 ' + B + ';letter-spacing:.16em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-ah+.pk-dc-mid{padding-top:16px!important}' + R + ' .pk-dc-rm .bw{margin-top:18px}',
       R + ' .pk-dc-eps .ah{display:flex;align-items:center;gap:16px;margin:0 0 16px}',
       R + ' .pk-dc-eps .ah .lbl{font:700 13px/1 ' + B + ';letter-spacing:.16em;color:var(--dcGt);text-transform:uppercase}',
       R + ' .pk-dc-eps .ah .cnt{margin-left:auto;color:var(--dcMut);font:600 15px/1 ' + B + '}',
@@ -3872,6 +3882,7 @@
         '<button type="button" class="pk-dc-c" data-dc="prev" aria-label="Previous">' + dcSvg('l') + '</button>' +
         '<button type="button" class="pk-dc-c" data-dc="pp" aria-label="Pause">' + dcSvg('pz') + '</button>' +
         '<button type="button" class="pk-dc-c" data-dc="next" aria-label="Next">' + dcSvg('r') + '</button><span class="now"></span></div></div>' +
+        '<button type="button" class="pk-dc-c pk-dc-nxe" data-dc="next" aria-label="Next episode"><img alt=""><span>Next episode</span></button>' +
         '<button type="button" class="pk-dc-c" data-dc="snd" aria-label="Sound">' + dcSvg('snd') + '</button>' +
         '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>';
       PH.dcAct = function (e) {
@@ -3927,7 +3938,10 @@
       var pb = col.querySelector(':scope > .pk-dc-pb') || phEl('div', 'pk-dc-pb');
       /* Dec 18 01:55 (Zale): ONE slim bar, no second row, no season pill (seasons live below), no big play button (the controls are on
          the video): series logo and name, season and episode, band and song, then Next up */
-      pb.innerHTML = '<div class="r1"><img alt=""><b></b><i class="se"></i><span class="wh"></span><button type="button" class="nx" data-dc="next"><img alt=""><span><u>Next up</u><b></b></span></button></div>';
+      /* Dec 18 02:56 (Zale): at the top a real episode header (which show and episode, then the band big, then style and song); once the
+         card narrows it folds into the one slim line. Next episode lives on the video's controls. */
+      pb.innerHTML = '<div class="hd"><div class="hk"><img alt=""><b></b><i></i></div><div class="hb"></div><div class="hs"><u></u><em></em></div></div>' +
+        '<div class="r1"><img alt=""><b></b><i class="se"></i><span class="wh"></span></div>';
       pb.addEventListener('click', function (e) {
         PH.dcAct(e);
       });
@@ -3940,8 +3954,11 @@
           if (!dcOn() || !o.isConnected) return;
           var vw = innerWidth, vh = innerHeight;
           var wmax = Math.min(1120, vw - 96), wmin = Math.min(560, wmax, Math.round(vh * 0.36 * 16 / 9));
-          var t = Math.min(1, Math.max(0, o.scrollTop / 420)); t = t * t * (3 - 2 * t);
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) t = t > 0.5 ? 1 : 0;
+          /* Dec 18 03:0x (Zale: one smooth step, not pixel by pixel): past the episode header the card narrows in one 0.32 s move; back near
+             the top it widens again (a gap between the two points so it never flickers); text never rewraps while you read */
+          var st0 = o.scrollTop, was1 = o.classList.contains('pk-dc-nar');
+          var t = was1 ? (st0 < 40 ? 0 : 1) : (st0 > 160 ? 1 : 0);
+          o.classList.toggle('pk-dc-nar', t === 1);
           var w = Math.round(wmax + (wmin - wmax) * t), C = o.querySelector('.pk-vo-col');
           if (!C) return;
           var PB = C.querySelector(':scope > .pk-dc-pb'), FR = C.querySelector(':scope > .pk-vo-fr');
@@ -3949,13 +3966,11 @@
           C.style.setProperty('--dcW', w + 'px');
           C.style.setProperty('--dcVH', Math.round(w * 9 / 16) + 'px');
           C.style.setProperty('--dcPX', (w < 700 ? 20 : w < 900 ? 32 : 48) + 'px');
-          C.style.setProperty('--dcH1', Math.round(36 * (1 - t) + 26 * t) + 'px');
-          C.style.setProperty('--dcLG', Math.round(48 * (1 - t) + 38 * t) + 'px');
-          var m = w >= 900 ? '' : w >= 700 ? 'pk-dc-mid' : 'pk-dc-one';
+                    var m = w >= 900 ? '' : w >= 700 ? 'pk-dc-mid' : 'pk-dc-one';
           if (m !== shM) {
             var was = shM; shM = m;
             var set = function () { o.classList.remove('pk-dc-mid', 'pk-dc-one'); if (m) o.classList.add(m); o.classList.remove('pk-dc-swap'); };
-            if (was !== '' || m !== '') { o.classList.add('pk-dc-swap'); setTimeout(set, 180); } else set();
+            set();
           }
         };
         o.addEventListener('scroll', function () { if (!shQ) { shQ = 1; requestAnimationFrame(shrink); } }, { passive: true });
@@ -4249,9 +4264,41 @@
         pb.querySelector('.r1 .se').textContent = ser && q.y ? 'S' + q.y + ' \u00b7 E' + ni2 : q.y ? String(q.y) : '';
         var whE = pb.querySelector('.r1 .wh'), sgT = q.s && !/^pt\.? ?\d+$/i.test(q.s) ? '\u201c' + q.s + '\u201d' : '';
         whE.innerHTML = '<b>' + dcEsc(nm) + '</b>' + (sgT ? '<em>' + dcEsc(sgT) + '</em>' : '');
-        var nx = Q[i + 1], nxb = pb.querySelector('.nx');
-        if (nx && !nx.still) { nxb.hidden = false; nxb.querySelector('b').textContent = nx.a || nx.c || ''; var ni3 = nxb.querySelector('img'); if (nx.th) { ni3.src = nx.th; ni3.hidden = false; } else ni3.hidden = true; }
-        else nxb.hidden = true;
+        var hk = pb.querySelector('.hk');
+        if (M.si) { hk.querySelector('img').src = M.si; hk.querySelector('img').hidden = false; } else hk.querySelector('img').hidden = true;
+        hk.querySelector('b').textContent = snm2;
+        hk.querySelector('i').textContent = ser && q.y ? 'Season ' + q.y + (nq2.length > 1 ? ' \u00b7 Episode ' + ni2 : '') : q.y ? 'Pickathon ' + q.y : '';
+        pb.querySelector('.hb').textContent = nm;
+        pb.querySelector('.hs u').textContent = q.g || '';
+        pb.querySelector('.hs em').textContent = sgT || '';
+        pb.querySelector('.hs').hidden = !(q.g || sgT);
+        /* Next episode on the video's controls */
+        var nx = Q[i + 1], nxe = box.querySelector('.pk-dc-nxe');
+        if (nxe) {
+          if (nx && !nx.still) { nxe.hidden = false; var nim = nxe.querySelector('img'); if (nx.th) { nim.src = nx.th; nim.hidden = false; } else nim.hidden = true; nxe.setAttribute('aria-label', 'Next episode: ' + (nx.a || nx.c || '')); }
+          else nxe.hidden = true;
+        }
+      }
+    } catch (x) {}
+    /* Dec 18 03:0x (Zale: episodes right under the header): this season's episodes, then the season covers, then About the band (the
+       liner notes), then the series story with Build the next one, then Keep exploring */
+    try {
+      var DD = PH.dc, up1 = DD.querySelector('.pk-vo-upw'), bt1 = DD.querySelector('.pk-dc-bt'), ep1 = DD.querySelector(':scope > .pk-dc-eps:not(.pk-dc-s1)'), mid1 = DD.querySelector('.pk-dc-mid'), ke1 = DD.querySelector('.pk-dc-ke');
+      if (up1 && ep1) {
+        var s1 = DD.querySelector(':scope > .pk-dc-s1') || phEl('div', 'pk-dc-eps pk-dc-s1');
+        if (up1.parentNode !== s1) s1.appendChild(up1);
+        DD.insertBefore(s1, DD.firstChild);
+        if (bt1) {
+          var s2 = DD.querySelector(':scope > .pk-dc-s2') || phEl('div', 'pk-dc-s2');
+          if (bt1.parentNode !== s2) s2.appendChild(bt1);
+          DD.insertBefore(s2, s1.nextSibling);
+          var bw1 = s2.querySelector('.bw'), rm1 = ep1.querySelector('.pk-dc-rm');
+          if (bw1 && rm1) rm1.appendChild(bw1);
+        }
+        var ah = DD.querySelector(':scope > .pk-dc-ah') || phEl('div', 'pk-dc-ah');
+        ah.textContent = 'About ' + nm;
+        if (mid1) DD.insertBefore(ah, mid1);
+        if (ke1) DD.insertBefore(ep1, ke1);
       }
     } catch (x) {}
     if (PH.dcSea && DC.sea && q.y && String(q.y) !== DC.sea) PH.dcSea(q.y);
