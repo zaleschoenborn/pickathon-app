@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Florist's Emily Alone made four year-end lists in 2019, including Pitchfork's 50 best albums. The self-titled Florist made six in 2022. They came to the farm in 2023. In 2025 they announced 10th-anniversary reissues of Holdly and The Birds Outside Sang, and Jellywish made three year-end lists.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Three albums on year-end lists.",
+  "file": "shelf_story_2026_chunk16_dec18_draft3.csv"
+ },
  "beats": [
   {
    "date": "2016",

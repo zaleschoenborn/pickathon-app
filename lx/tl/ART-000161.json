@@ -17,7 +17,14 @@
   "first_reach": 0,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Caleb Klauder and Reeb Willms played the farm in 2013, 2016 and 2018. Innocent Road, in September 2016, was Klauder's first country record in six years after surgery on his voice.",
+  "p2": "NPR Music's Songs We Love picked their There Goes My Love and called them two of the finest traditional musicians in America.",
+  "p3": "",
+  "caption_2026": "Back on the farm in 2018.",
+  "title": "Innocent Road, after vocal surgery.",
+  "file": "shelf_story_2026_chunk6_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2012",

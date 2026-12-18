@@ -20,7 +20,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Bruce Molsky was born in 1955 in the Bronx and discovered old-time music while studying engineering at Cornell, which he started in 1972. In 2003 he was part of Fiddlers 4, nominated for a Grammy for Best Traditional Folk Album.",
+  "p2": "He played the farm in 2011 and again in 2012. In 2015 he played banjo, fiddle and guitar on Mark Knopfler's album Tracker, and he tours with Andy Irvine and Dónal Lunny as Mozaik.",
+  "p3": "His band Molsky's Mountain Drifters released Closing the Gap in 2019.",
+  "caption_2026": "Back on the farm in 2012.",
+  "title": "From the Bronx to old-time fiddle.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1955",

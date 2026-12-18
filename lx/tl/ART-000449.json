@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Frankie and the Witch Fingers formed in Bloomington, Indiana and moved to Los Angeles in 2014. Permanent Records issued their second album in 2015, and ZAM came out in 2019.",
+  "p2": "Monsters Eating People Eating Monsters came out October 2, 2020 on Greenway and RAS. They came to the farm in 2022.",
+  "p3": "Data Doom followed in 2023, and Trash Classic arrived in 2025.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Bloomington to Los Angeles, four albums later.",
+  "file": "shelf_story_2026_chunk17_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2014",

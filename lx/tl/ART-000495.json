@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "GZA is a founding member of the Wu-Tang Clan. Liquid Swords peaked at number 9 on the Billboard 200 in 1995 and went Platinum in 2015. In 2022 he came to the farm, and told WTOP that May he had mostly been doing Liquid Swords with the band.",
+  "p2": "Legend of the Liquid Sword made Pitchfork's top 50 albums of 2002.",
+  "p3": "",
+  "caption_2026": "GZA, 2022",
+  "title": "The Wu-Tang founder brings Liquid Swords to the farm",
+  "file": "shelf_story_2026_chunk21_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1991-02",

@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "DIIV's debut, Oshin, came out in 2012 on Captured Tracks and made 17 year-end lists. They came to the farm in 2015. Is the Is Are, a 17-song double album, made eight year-end lists in 2016.",
+  "p2": "Deceiver made ten in 2019, and Frog in Boiling Water made eight in 2024.",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "A debut on 17 year-end lists.",
+  "file": "shelf_story_2026_chunk12_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2012",

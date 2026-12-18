@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Charley Crockett is a Texas country and blues singer, a descendant of Davy Crockett, from San Benito, Texas. He spent a decade busking in New Orleans, Memphis and New York, and began recording in 2015.",
+  "p2": "He came to the farm in 2018, and months later doctors found a heart defect and he had open-heart surgery.",
+  "p3": "Welcome to Hard Times came out July 31, 2020 on Son of Davy and Thirty Tigers, his eighth album, produced by Mark Neill with songs co-written by Dan Auerbach. In 2021 the Americana Music Association named him Emerging Artist of the Year.",
+  "caption_2026": "His one visit to the farm.",
+  "title": "A decade of busking, then Hard Times.",
+  "file": "shelf_story_2026_chunk7_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015",

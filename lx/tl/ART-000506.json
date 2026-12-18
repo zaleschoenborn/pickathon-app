@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Happyness formed in South London in 2013 around Jon Allan, Benji Compston and Ash Kenazi. Weird Little Birthday came out June 16, 2014 on Weird Smiling, and was reissued in March 2015 on Moshi Moshi and Bar/None with four bonus tracks. They came to the farm that year.",
+  "p2": "Write In followed in 2017 and made three year-end lists. Floatr came in 2020, when the band was down to a duo.",
+  "p3": "",
+  "caption_2026": "Happyness, 2015",
+  "title": "A South London trio, a record reissued",
+  "file": "shelf_story_2026_chunk22_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2013",

@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Dan Mangan's Nice, Nice, Very Nice was shortlisted for the Polaris Prize in 2010. In 2012 Oh Fortune won the Juno for Alternative Album of the Year and Mangan won the Juno for New Artist of the Year.",
+  "p2": "Oh Fortune was also on the Polaris longlist in 2012, and he was nominated for Songwriter of the Year.",
+  "p3": "His fifth full-length, More or Less, came out in 2018, and he came to the farm in 2019. Being Somewhere made the 2023 Polaris Prize short list, the year Debby Friday won.",
+  "caption_2026": "His one visit to the farm.",
+  "title": "A Juno-winning songwriter on the farm.",
+  "file": "shelf_story_2026_chunk10_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2005-10",

@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Cassandra Jenkins' An Overview on Phenomenal Nature made 24 year-end lists in 2021, including Albumism's 100 best albums. She came to the farm in 2022. My Light, My Destroyer, on Dead Oceans in July 2024, made 13 year-end lists.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Her one visit to the farm.",
+  "title": "A 2021 album on 24 year-end lists.",
+  "file": "shelf_story_2026_chunk7_dec18_draft3.csv"
+ },
  "beats": [
   {
    "date": "2017-04",

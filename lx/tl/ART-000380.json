@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "DUG is a Dublin folk duo of Lorkin O'Reilly and Jonny Pickett, formed in 2023. Their debut album, Have At It!, came out on September 19, 2025. In 2026 they came to the farm.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their first Pickathon, in 2026.",
+  "title": "A Dublin folk duo, formed in 2023.",
+  "file": "shelf_story_2026_chunk13_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2023",

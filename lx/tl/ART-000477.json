@@ -19,7 +19,14 @@
   "first_reach": 0,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Ginny Hawker is an Appalachian traditional singer, born in 1940. She met her husband Tracy Schwarz, of the New Lost City Ramblers, at a fiddle camp in 1988, and they performed together. In 2013 she made her Oregon debut at the farm on the new Pickathon Cafe stage.",
+  "p2": "Their album Good Songs for Hard Times came out in 2000, and Draw Closer followed on Rounder in 2004. Tracy Schwarz died March 29, 2025, at age 86.",
+  "p3": "",
+  "caption_2026": "Ginny Hawker, 2013",
+  "title": "An Appalachian singer's Oregon debut",
+  "file": "shelf_story_2026_chunk20_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1988",

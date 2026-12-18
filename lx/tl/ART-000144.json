@@ -20,7 +20,14 @@
   "first_reach": 10,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Brownout formed in Austin in 2003 as a Latin-funk side project of members of Grupo Fantasma. They came to the farm in 2011 and again in 2014. Brownout Presents Brown Sabbath came out June 24, 2014 on Ubiquity.",
+  "p2": "A second volume followed on October 28, 2016.",
+  "p3": "",
+  "caption_2026": "Back on the farm in 2014.",
+  "title": "A Latin-funk side project that went to Brown Sabbath.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2003",

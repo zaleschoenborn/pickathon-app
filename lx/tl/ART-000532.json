@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "House and Land is an Asheville, North Carolina duo, Sarah Louise Henson and Sally Anne Morgan of the Black Twig Pickers, who met when Henson opened for Morgan's band. Their self-titled debut came out on Thrill Jockey in June 2017.",
+  "p2": "Magnet ranked it number 25 among the albums of 2017. They came to the farm in 2018 and filmed a Lucky Barn session for The Bluegrass Situation. Across the Field followed in June 2019, also on Thrill Jockey, and Bandcamp Daily ran a feature on it.",
+  "p3": "",
+  "caption_2026": "House and Land, 2018",
+  "title": "A duo met at a show, then Thrill Jockey",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2017",
