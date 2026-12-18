@@ -1170,6 +1170,7 @@
       tr.addEventListener('pointerdown', stop, { passive: true });
       w._rt = setInterval(function () {
         if (!document.body.contains(w)) return clearInterval(w._rt);
+        if (window.__pkFarmHeld) return;   /* Dec 17 15:30 (Zale): no rotation after the first touch on the Farm */
         tr.scrollTo({ left: ((at + 1) % G.length) * tr.clientWidth, behavior: at + 1 >= G.length ? 'auto' : 'smooth' });
       }, 5200);
     }
