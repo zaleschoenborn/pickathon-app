@@ -5940,9 +5940,17 @@
       if (lu) {
         var ftx = ((PH.cb && PH.cb.querySelector('.r2 .tx')) || {}).textContent || '';
         var pl = /all styles/i.test(ftx) || !/\u00b7/.test(ftx) ? 'Pickathon 2027' : ftx.split('\u00b7').pop().trim();
-        var nq = Q.filter(function (x) { return x && !x.still; }).length || Q.length;
-        var lt = pl + ' \u00b7 ' + (i + 1) + ' of ' + nq;
-        if (up) { if (tb.textContent !== an) tb.textContent = an; if (te.textContent !== lt) te.innerHTML = '<span class="pl">' + pl.replace(/[&<>]/g, '') + ' \u00b7 </span>' + (i + 1) + ' of ' + nq; }
+        var nq = Q.filter(function (x) { return x && !x.still; }).length || Q.length, ni = i + 1;
+        /* Dec 19 (user_testing-29, L&W -336): one count on screen. The header counts the same list the Lineup bar does (every act in the
+           picked lineup, films or not), so "1 of 85" never sits over "1 of 45". Falls back to the playing list when the list isn't built. */
+        try {
+          var luRows = o.querySelector('.pk-vo-up'), luA = String((Q[i] || {}).a || '').toLowerCase();
+          if (luRows && luRows.children.length && luA) {
+            for (var lk = 0; lk < luRows.children.length; lk++) { if (luRows.children[lk].textContent.toLowerCase().indexOf(luA) >= 0) { ni = lk + 1; nq = luRows.children.length; break; } }
+          }
+        } catch (x) {}
+        var lt = pl + ' \u00b7 ' + ni + ' of ' + nq;
+        if (up) { if (tb.textContent !== an) tb.textContent = an; if (te.textContent !== lt) te.innerHTML = '<span class="pl">' + pl.replace(/[&<>]/g, '') + ' \u00b7 </span>' + ni + ' of ' + nq; }
         var luAv = b.querySelector('.av');
         if (up) { if (luAv.getAttribute('src') !== 'i/y27-bat.webp') luAv.setAttribute('src', 'i/y27-bat.webp'); }
         phUpNext(up);
