@@ -1738,26 +1738,49 @@
   window.__pkPlaceClose = close;
   /* Dec 18 23:02-23:40 (Zale; Studio -598/-599/-600): on desktop a place opens the shared pop-up card over a blurred Farm. Its top rotates the
      place's photos (who played + year) until a set is picked; below is the place's 2027 schedule. Only an X closes it. */
+  var HK = {};   /* artists' one-line hooks from their liner pages (Lineup & Watch owns them), fetched once */
+  function hookOf(n) {
+    var sl = String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+    if (!sl) return Promise.resolve('');
+    if (HK[sl] != null) return Promise.resolve(HK[sl]);
+    return fetch('lx/a/' + sl + '.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var m = /ap2f-hook">([^<]*)</.exec(t || ''), x = document.createElement('textarea'); x.innerHTML = m ? m[1] : ''; HK[sl] = x.value.trim(); return HK[sl];
+    }).catch(function () { HK[sl] = ''; return ''; });
+  }
   window.__pkPlaceDesk = function (id, o) {
     o = o || {}; css();
     return load().then(function () {
       if (!D() || !window.__pkRadio) return false;
       S.id = id; S.tab = 'sched'; S.b = null; if (o.chip) S.chip = o.chip; else S.chip = S.chip || 'all';
-      var R = allRows(id), Ds = daysOf(R);
-      if (o.day) S.day = o.day;
-      if (!Ds.some(function (x) { return x.id === S.day; })) S.day = Ds.length ? Ds[0].id : '';
-      if (S.chip !== 'all' && !R.some(function (r) { return r.l === S.chip; })) S.chip = 'all';
-      var PL = R.filter(function (r) { return r.u && (S.chip === 'all' || r.l === S.chip); });
-      if (!PL.length) PL = R.filter(function (r) { return r.u; });
-      var G = (window.pkplPlaceGal17 || {})[id] || {}, k = S.chip !== 'all' && G[S.chip] ? S.chip : (G.music ? 'music' : Object.keys(G)[0]);
-      var cov = (G[k] || []).slice(0, 12).map(function (x) { return { src: x.i, cap: [x.who || '', x.y || ''].filter(Boolean).join(' \u00b7 '), po: x.p || '50% 50%' }; });
-      if (!cov.length) cov = (hood().ph || []).slice(0, 12).map(function (x) { return { src: x.i || x, cap: x.y || '', po: x.p || '50% 50%' }; });
-      var c = ctx(false, null, false); c.key = 'plc:' + id; c.cover = cov; c.blur = 1; c.xonly = 1; c.show = hood().n;
-      if (!PL.length) return false;
-      window.__pkRadio(PL.map(qItem), hood().n, true, '2027', c, 0);
-      return true;
+      var R0 = allRows(id);
+      if (S.chip !== 'all' && !R0.some(function (r) { return r.l === S.chip; })) S.chip = 'all';
+      var R = R0.filter(function (r) { return S.chip === 'all' || r.l === S.chip; });
+      if (!R.length) return false;
+      var h = hood(), Ds = daysOf(R), DN = { Mon: 'MON', Tue: 'TUE', Wed: 'WED', Thu: 'THU', Fri: 'FRI', Sat: 'SAT', Sun: 'SUN' };
+      var dl = function (dayId) { var dt = new Date(dayId + 'T12:00:00'); return isNaN(dt) ? dayName(dayId) : dt.toLocaleDateString('en-US', { weekday: 'long' }); };
+      var dd = function (dayId) { var dt = new Date(dayId + 'T12:00:00'); return isNaN(dt) ? '' : (DN[dt.toLocaleDateString('en-US', { weekday: 'short' })] || '') + ' ' + dt.getDate(); };
+      var lw = S.chip !== 'all' ? (LUN[S.chip] || S.chip) : 'Schedule';
+      var G = (window.pkplPlaceGal17 || {})[id] || {}, gk = S.chip !== 'all' && G[S.chip] ? S.chip : (G.music ? 'music' : Object.keys(G)[0]);
+      var gl = (G[gk] || []).slice().sort(function (a, b) { return (b.lead ? 1 : 0) - (a.lead ? 1 : 0); });   /* the guide's photo (the act you just saw there) leads */
+      var cov = gl.slice(0, 12).map(function (x) { return { src: x.i, cap: [x.who || '', x.y || ''].filter(Boolean).join(' \u00b7 '), po: x.p || '50% 50%' }; });
+      return Promise.all(R.map(function (r) { return hookOf(r.n); })).then(function (H) {
+        var L = R.map(function (r, k) {
+          var q = qItem(r);
+          q.day = dl(r.day); q.dd = dd(r.day); q.tm = r.t; q.sty = (r.g || '').split(' \u00b7 ')[0]; q.frm = r.ol || ''; q.th = r.i; q.hl = H[k] || '';
+          if (!r.u) q.still = true;
+          return q;
+        });
+        var c = ctx(false, null, false);
+        c.key = 'plc:' + id; c.cover = cov; c.blur = 1; c.xonly = 1; c.show = h.n;
+        c.days = Ds.map(function (x) { var dr = R.filter(function (r) { return r.day === x.id; }); return { d: dl(x.id), dd: dd(x.id), span: lw + ' \u00b7 ' + span(dr) }; });
+        c.place = { nm: h.n, mk: 'i/emb27/' + id + '.svg', ln: o.line || h.hook || '', kk: (lw === 'Schedule' ? 'SCHEDULE' : lw.toUpperCase()) + ' \u00b7 2027' };
+        var i0 = 0; L.some(function (q, k) { if (q.u) { i0 = k; return true; } return false; });
+        window.__pkRadio(L, h.n, true, '2027', c, i0);
+        return true;
+      });
     });
   };
+
   /* Dec 15 (Zale: Schedule in the lineup player shrank the video and dropped him on the Lineup page): the lineup player's Schedule stays
      in the player. The page between the video and the bar becomes the whole lineup's schedule for the picked lineup: day pegs, then one
      row per set in time order with its place. A row whose act is in the playing list plays there (P.go); an act with nothing to play
