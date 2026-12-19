@@ -176,7 +176,11 @@
     st.textContent = '.pk-dbk{flex:0 0 auto;width:40px;height:40px;margin:0 14px 0 0;padding:0;border-radius:50%;border:1.5px solid rgba(242,237,227,.6);'
       + 'background:rgba(21,17,15,.8);box-shadow:0 2px 12px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;'
       + 'align-self:center;transition:border-color .15s}.pk-dbk:hover{border-color:#D4A945}.pk-dbk:focus-visible{outline:2px solid #D4A945;outline-offset:3px}'
-      + '.pk-dbk svg{width:20px;height:20px;display:block}';
+      + '.pk-dbk svg{width:20px;height:20px;display:block}'
+      /* Dec 19 (design_farm-370, Zale Dec 18 23:58 "I want to know kind of where it's going"): where the disc goes, shown on hover/focus */
+      + '.pk-dbk-l{position:absolute;left:0;top:calc(100% + 7px);white-space:nowrap;pointer-events:none;'
+      + 'font:700 .875rem/1 \"Bricolage Grotesque\",system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);'
+      + 'opacity:0;transition:opacity .15s}.pk-dbk:hover .pk-dbk-l,.pk-dbk:focus-visible .pk-dbk-l{opacity:1}';
     (document.head || document.documentElement).appendChild(st);
     function isHome() { var h = location.hash || ''; return !h || h === '#' || h === '#/' || /^#\/(home)?(\?|$)/.test(h); }
     function hdr() {
@@ -188,8 +192,28 @@
     function make() {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pk-dbk'; b.setAttribute('aria-label', 'Back');
-      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#F2EDE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#F2EDE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="pk-dbk-l" aria-hidden="true"></span>';
       return b;
+    }
+    /* the screen one step back: the entry under the top of the app's stack (Home when there is none), in the menu's words */
+    function dest() {
+      var e = null;
+      try { var A = window.__pkApp, s = (A && A.state && A.state.stack) || []; if (s.length > 1) e = s[s.length - 2]; } catch (x) {}
+      if (!e) return 'Home';
+      var r = e.r || '';
+      if (r === 'home' || r === 'why' || r === 'map') return 'Home';
+      if (r === 'lineup') return e.arch ? 'Archive' : 'Lineup';
+      if (r === 'hoods' || r === 'hood' || r === 'places') return 'The Farm';
+      if (r === 'act' && e.n) return String(e.n);
+      if (r === 'past' && e.y) return 'Pickathon ' + e.y;
+      var M = { watch: 'Watch', build: 'Build with us', getinv: 'Build with us', partners: 'Build with us', tickets: 'Tickets', mine: 'My Pickathon',
+        schedule: 'Schedule', info: 'Plan your trip', plan: 'Plan your trip', stories: 'Stories', search: 'Search', press: 'Press', about: 'About', aboutus: 'About' };
+      return M[r] || 'previous page';
+    }
+    function label(b) {
+      var n = dest(), l = b.querySelector('.pk-dbk-l');
+      if (l && l.textContent !== 'Back to ' + n) l.textContent = 'Back to ' + n;
+      if (b.getAttribute('aria-label') !== 'Back to ' + n) b.setAttribute('aria-label', 'Back to ' + n);
     }
     function goBack() {
         /* same as the phone back disc (0420): one step down the app's stack, else Home */
@@ -214,7 +238,7 @@
     function style(b) {
       /* inline with priority: the site's global button rules otherwise force 52px and no fill */
       var P = { width: '40px', height: '40px', 'min-width': '40px', 'min-height': '40px', padding: '0', margin: '0 14px 0 0', 'border-radius': '50%',
-        border: '1.5px solid rgba(242,237,227,.6)', background: 'rgba(21,17,15,.8)', 'box-shadow': '0 2px 12px rgba(0,0,0,.35)' };
+        border: '1.5px solid rgba(242,237,227,.6)', background: 'rgba(21,17,15,.8)', 'box-shadow': '0 2px 12px rgba(0,0,0,.35)', position: 'relative', overflow: 'visible' };
       for (var k in P) b.style.setProperty(k, P[k], 'important');
       b.addEventListener('mouseenter', function () { b.style.setProperty('border-color', '#D4A945', 'important'); });
       b.addEventListener('mouseleave', function () { b.style.setProperty('border-color', 'rgba(242,237,227,.6)', 'important'); });
@@ -224,6 +248,7 @@
       if (x && !(x.logo.getBoundingClientRect().width > 0)) x = null;   /* tablet header: the desktop logo is hidden */
       if (!on || !x) { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); return; }
       if (!btn) { btn = make(); style(btn); }
+      label(btn);
       if (btn.parentNode !== x.logo.parentNode || btn.nextSibling !== x.logo) x.logo.parentNode.insertBefore(btn, x.logo);
       if (!obs && window.MutationObserver) { obs = new MutationObserver(function () { if (!btn.isConnected) sync(); }); }
       if (obs) { obs.disconnect(); obs.observe(x.h, { childList: true, subtree: true }); }
