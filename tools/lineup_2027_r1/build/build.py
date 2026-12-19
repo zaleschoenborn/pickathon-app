@@ -1875,6 +1875,25 @@ if os.path.exists(ROOT + 'ext/settiles/set_tile_photos_dec11.csv'):
         if os.path.exists(ROOT + 'ext/settiles/%s.jpg' % _r['pho_id']):
             if _r['kind'].startswith('actyear_'): _PCAY.setdefault((_pcn(_r['act']), _r['year']), 'ext/settiles/%s.jpg' % _r['pho_id']); continue
             _PCSET[(_pcn(_r['act']), _r['year'], _pcn(_r['stage']))] = ('ext/settiles/%s.jpg' % _r['pho_id'], _r['kind'])
+# Dec 19 (ds-567/571, photo_catalog-413/415): tiles and hero from Photo Catalog's artist_photos (slot=set rank 1 = the tile pick, slot=portrait rank 1 = the hero), web copies named by PHO id
+_AP = {}; _APP = {}; _CROP = {}
+_apf = ROOT + '../../../work_ap/artist_photos_ALL.csv'
+_apf = os.environ.get('PK_ARTIST_PHOTOS', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/artist_photos/artist_photos_ALL.csv')
+_crf = os.environ.get('PK_PHOTO_CROP', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/site_scores_dec06/photo_crop_v1_draft1.csv')
+if os.path.exists(_apf):
+    for _r in csv.DictReader(open(_apf, encoding='utf-8-sig')):
+        if not os.path.exists(ROOT + 'ext/tilepho/%s.jpg' % _r['pho_id']): continue
+        if _r['slot'] == 'set': _AP.setdefault((_r['art_id'], _r['year']), []).append((int(_r['rank'] or 9), _r['pho_id'], _r['place']))
+        elif _r['slot'] == 'portrait': _APP.setdefault(_r['art_id'], []).append((int(_r['rank'] or 9), _r['pho_id']))
+if os.path.exists(_crf):
+    for _r in csv.DictReader(open(_crf, encoding='utf-8-sig')):
+        _CROP.setdefault(_r['pho_id'], {})[_r.get('shape') or ''] = '%s%% %s%%' % (_r.get('focus_x') or '50', _r.get('focus_y') or '35')
+def _crop(pho, want):
+    c_ = _CROP.get(pho) or {}
+    for k_ in ((want, 'tall', 'card') if want == 'tall' else (want, 'wide', 'card')):
+        if k_ in c_: return c_[k_]
+    return '50% 35%'
+_PHO_OF = {}
 _SCHED = {}
 _scf = sorted(_gl.glob(ROOT + 'ext/schedule/schedule_all_years_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
 if _scf:
@@ -2599,6 +2618,11 @@ if STREAM_HOME:
         fr_any = [f_ for yy in sorted(pool, key=lambda yy: abs(int(yy) - int(y_))) if yy != y_ for f_ in pool[yy] if os.path.exists(_src(f_[0]))]
         def pic(g):
             c_ = []
+            _art = _LKA.get(_nk(name))
+            for _rk, _ph, _pl in sorted(_AP.get((_art, y_), [])):
+                if _rk == 1 and (not g['p'] or not _pl or (_w2(_pl) & _w2(g['p']))) :
+                    _pu = img('ext/tilepho/%s.jpg' % _ph, 520); c_.append((_pu, _crop(_ph, 'tall'), 'catalog pick')); _PHO_OF[id(g)] = (_ph, _pu)
+                    break
             sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
             if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
             pc = _PCSET.get((_pcn(name), y_, _pcn(g['n']))) or _PCSET.get((_pcn(name), y_, _pcn(g['p'])))
@@ -2657,6 +2681,7 @@ if STREAM_HOME:
             # Dec 19 (ds-590): the tile's own data, so the player reads fields, not page text
             _song = (g['v'][0][1] if g['v'] and len(g['v'][0]) > 1 and g['v'][0][1] else '')
             _df = ' data-yr="%s" data-ser="%s" data-ser-name="%s" data-song="%s" data-vid="%s"' % (y_, E(_slug(g['n'])), E(g['n']), E(_song), E(first))
+            if _PHO_OF.get(id(g)) and _PHO_OF[id(g)][1] == u_: _df += ' data-pho="%s"' % _PHO_OF[id(g)][0]   # Dec 19 (ds-567): the PHO id of the tile photo
             if nv:
                 out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s"%s aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
                     cls, slug, y_, E(first), E(g['n']), _df, E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
@@ -2762,7 +2787,12 @@ if STREAM_HOME:
         star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
         sub = _re.search(r'<p class="hero-sub">(.*?)</p>', old, _re.S)
         h = mo + '<section class="ap2-hero">'
-        if pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
+        _hart = _LKA.get(_nk(name)); _hp = sorted(_APP.get(_hart, []))
+        if _hp:   # Dec 19 (ds-571): the best portrait (rank 1 first) with its wide crop; never a tile pick
+            _tp = {v_[0] for v_ in _PHO_OF.values()}
+            _hp = [x_ for x_ in _hp if x_[1] not in _tp] or _hp
+            h += '<img class="ap2-hp" src="%s" alt="" data-pho="%s" style="object-position:%s">' % (img('ext/tilepho/%s.jpg' % _hp[0][1], 1000), _hp[0][1], _crop(_hp[0][1], 'wide'))
+        elif pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
         h += '<div class="ap2-hfade"></div>' + (star.group(0) if star else '')
         h += '<div class="ap2-htx"><h1>%s</h1><p class="ap2-meta">%d Pickathon%s &middot; %s%s%s</p>' % (
             E(name), len(yrs), '' if len(yrs) == 1 else 's', yrs[0], ('&ndash;' + yrs[-1]) if len(yrs) > 1 else '', (' &middot; %d video%s' % (n_vid, '' if n_vid == 1 else 's')) if n_vid else '')
