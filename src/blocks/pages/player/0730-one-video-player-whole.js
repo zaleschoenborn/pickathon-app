@@ -4853,6 +4853,9 @@
     PH.cb.type = 'button';
     PH.cb.onclick = function (e) {
       if (shm && shm.place) return;
+      /* Dec 18 23:30 (Zale: clicking it 'just froze'): on the desktop card the phone season sheet never shows; open the season menu
+         that sits above the episodes instead */
+      if (dcOn() && !shm.artist && phDcMenu(true)) return;
       if (shm && shm.key === 'lu27' && window.__lu27Pick) {
         var t = e && e.target && e.target.closest ? e.target.closest('[data-pk]') : null;
         var pk = t ? t.getAttribute('data-pk') : 'st';
@@ -5418,6 +5421,7 @@
     }
     if (PH.ss.classList.contains('open')) phSeasons();
     var uw = upEl && upEl.parentNode;
+    try { phDcSea(uw); } catch (x) {}
     /* Dec 14 (design_farm-159/-161, Zale chose "series + list"): a guide episode shows off a place. Its place block (q.pl: name, year,
        line, icon, bg) sits under the video, above the episodes; the artist's liner notes stay one pull up in the shelf */
     if (uw) {
@@ -5522,6 +5526,81 @@
     }
   }
   /* the series view: series lockup and line, one picture card per season, then "Also playing this" */
+  /* Dec 18 23:27-23:30 (Zale): on the desktop card the season choice sits right above the episodes: "Season 2024 ▾" with the season's
+     headline and episode count beside it; the button opens a menu of every season (year, headline, episodes). */
+  function phDcSea(uw) {
+    var old = uw && uw.querySelector('.pk-dcsr');
+    if (!uw || !dcOn() || !shm || shm.artist || shm.place || !curYr || !curYr.ys || curYr.ys.length < 2) { if (old) old.remove(); return; }
+    var y = String(shm.y || '');
+    if (old && old._k === shm.show + '|' + y + '|' + Q.length) return;
+    if (old) old.remove();
+    var r = phEl('div', 'pk-dcsr');
+    r._k = shm.show + '|' + y + '|' + Q.length;
+    var b = phEl('button', 'pk-dcsb');
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'true');
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = 'Season ' + y + ' <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.onclick = function (e) { e.stopPropagation(); phDcMenu(); };
+    r.appendChild(b);
+    r.appendChild(phEl('span', 'h', Q.length + (Q.length === 1 ? ' episode' : ' episodes') + (shm.h ? ' \u00b7 ' + shm.h : '')));
+    uw.insertBefore(r, uw.firstChild);
+    phDcCss();
+  }
+  function phDcMenu(force) {
+    var uw = upEl && upEl.parentNode, r = uw && uw.querySelector('.pk-dcsr');
+    if (!r) return false;
+    var m = r.querySelector('.pk-dcsm'), b = r.querySelector('.pk-dcsb');
+    if (m) { m.remove(); b.setAttribute('aria-expanded', 'false'); if (!force) return true; }
+    if (force) { try { r.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }
+    m = phEl('div', 'pk-dcsm');
+    m.setAttribute('role', 'menu');
+    curYr.ys.map(String).slice().sort(function (a, c) { return +c - +a; }).forEach(function (y) {
+      var pk = null;
+      try { pk = curYr.peek ? curYr.peek(y) : null; } catch (x) {}
+      var cur = y === String(shm.y), it = phEl('button', 'it' + (cur ? ' on' : ''));
+      it.type = 'button';
+      it.setAttribute('role', 'menuitem');
+      it.appendChild(phEl('b', '', 'Season ' + y));
+      var n = cur ? Q.length : pk && pk.n;
+      var hl = (cur ? shm.h : pk && pk.h) || '';
+      it.appendChild(phEl('small', '', [n ? n + (n === 1 ? ' episode' : ' episodes') : '', hl].filter(Boolean).join(' \u00b7 ')));
+      it.onclick = function (e) {
+        e.stopPropagation();
+        m.remove();
+        if (cur) return;
+        var rr = null;
+        try { rr = curYr.pick(y); } catch (x) {}
+        if (rr && rr.list && rr.list.length) { sessMuted = false; show(rr.list, rr.label, true, rr.yr, rr.ctx); }
+      };
+      m.appendChild(it);
+    });
+    r.appendChild(m);
+    b.setAttribute('aria-expanded', 'true');
+    setTimeout(function () {
+      document.addEventListener('click', function cl(ev) { if (!m.contains(ev.target)) { m.remove(); b.setAttribute('aria-expanded', 'false'); } document.removeEventListener('click', cl, true); }, true);
+    }, 0);
+    return true;
+  }
+  function phDcCss() {
+    if (document.getElementById('pk-dcs-css')) return;
+    var st = document.createElement('style');
+    st.id = 'pk-dcs-css';
+    var P = '.pk-vo.pk-vo-dc:not(#pkz#pkz)';
+    st.textContent = [
+      P + ' .pk-dcsr{position:relative;display:flex;align-items:center;gap:18px;margin:6px 0 18px;flex-wrap:wrap}',
+      P + ' .pk-dcsb{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 16px/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;white-space:nowrap}',
+      P + ' .pk-dcsb svg{color:#F2CF62}',
+      P + ' .pk-dcsr>.h{font:600 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#CFC7B8;flex:1;min-width:240px}',
+      P + ' .pk-dcsm{position:absolute;left:0;top:52px;z-index:20;width:min(420px,90%);max-height:420px;overflow:auto;background:#2B2628;border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(242,237,227,.08);padding:8px 0}',
+      P + ' .pk-dcsm .it{display:block;width:100%;text-align:left;padding:11px 20px;background:none;border:0;color:#F2EDE3;cursor:pointer}',
+      P + ' .pk-dcsm .it:hover{background:rgba(242,237,227,.06)}',
+      P + ' .pk-dcsm .it b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif}',
+      P + ' .pk-dcsm .it.on b{color:#F2CF62}',
+      P + ' .pk-dcsm .it small{display:block;margin-top:3px;font:500 13px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#A89F92}'
+    ].join('');
+    document.head.appendChild(st);
+  }
   function phSeasons() {
     var ss = PH.ss,
       art = !!shm.artist,
