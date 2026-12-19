@@ -176,7 +176,10 @@
     st.textContent = '.pk-dbk{flex:0 0 auto;width:40px;height:40px;margin:0 14px 0 0;padding:0;border-radius:50%;border:1.5px solid rgba(242,237,227,.6);'
       + 'background:rgba(21,17,15,.8);box-shadow:0 2px 12px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;'
       + 'align-self:center;transition:border-color .15s}.pk-dbk:hover{border-color:#D4A945}.pk-dbk:focus-visible{outline:2px solid #D4A945;outline-offset:3px}'
-      + '.pk-dbk svg{width:20px;height:20px;display:block}';
+      + '.pk-dbk svg{width:20px;height:20px;display:block}'
+      + '.pk-dbk{position:relative;overflow:visible}.pk-dbk>.lb{position:absolute;left:0;top:calc(100% + 8px);transform:translateY(-3px);padding:6px 10px;border-radius:8px;background:rgba(21,17,15,.92);box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap;'
+      + 'font:700 13px/1 inherit;letter-spacing:.01em;color:#F2EDE3;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}'
+      + '.pk-dbk:hover>.lb,.pk-dbk:focus-visible>.lb{opacity:1;transform:translateY(0)}';
     (document.head || document.documentElement).appendChild(st);
     function isHome() { var h = location.hash || ''; return !h || h === '#' || h === '#/' || /^#\/(home)?(\?|$)/.test(h); }
     function hdr() {
@@ -219,12 +222,35 @@
       b.addEventListener('mouseenter', function () { b.style.setProperty('border-color', '#D4A945', 'important'); });
       b.addEventListener('mouseleave', function () { b.style.setProperty('border-color', 'rgba(242,237,227,.6)', 'important'); });
     }
+    /* Dec 19 (Zale Dec 18 23:58, design_farm-370): the back disc says where it goes. The entry under the top of the app stack, in the
+       menu's words; Home when the visitor arrived directly. Shown as a quiet label on hover and focus, always in the aria-label. */
+    var DN = { home: 'Home', lineup: 'Lineup', hoods: 'The Farm', farm: 'The Farm', neighborhoods: 'The Farm', watch: 'Watch', arc: 'Watch',
+      build: 'Build with us', tickets: 'Tickets', tix: 'Tickets', my: 'My Pickathon', about: 'About', plan: 'Plan your trip' };
+    function dest() {
+      try {
+        var A = window.__pkApp, s = (A && A.state && A.state.stack) || [];
+        if (s.length > 1) {
+          var e = s[s.length - 2] || {}, r = String(e.r || e.route || '');
+          if (e.a || e.n) return String(e.a || e.n);
+          if (/^y(ear)?$/.test(r) && e.y) return 'Pickathon ' + e.y;
+          return DN[r] || (r ? r.charAt(0).toUpperCase() + r.slice(1) : 'Home');
+        }
+      } catch (x) {}
+      return 'Home';
+    }
+    function label(b) {
+      var d = dest(), t = 'Back to ' + d, lb = b.querySelector('.lb');
+      if (!lb) { lb = document.createElement('span'); lb.className = 'lb'; lb.setAttribute('aria-hidden', 'true'); b.appendChild(lb); }
+      if (lb.textContent !== t) lb.textContent = t;
+      if (b.getAttribute('aria-label') !== t) b.setAttribute('aria-label', t);
+    }
     function sync() {
       var on = mq && mq.matches && !isHome(), x = hdr();
       if (x && !(x.logo.getBoundingClientRect().width > 0)) x = null;   /* tablet header: the desktop logo is hidden */
       if (!on || !x) { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); return; }
       if (!btn) { btn = make(); style(btn); }
       if (btn.parentNode !== x.logo.parentNode || btn.nextSibling !== x.logo) x.logo.parentNode.insertBefore(btn, x.logo);
+      label(btn);
       if (!obs && window.MutationObserver) { obs = new MutationObserver(function () { if (!btn.isConnected) sync(); }); }
       if (obs) { obs.disconnect(); obs.observe(x.h, { childList: true, subtree: true }); }
     }
