@@ -2406,7 +2406,11 @@ if STREAM_HOME:
     # the shows' lines and season texts, the A Concert A Day full sets, and each act-year's story opening (the year text on the season card).
     _SERM = {'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken',
              'Old Growth Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
-             'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage'}
+             'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage',
+             'Bunny Glade': 'bunny_glade', 'Luna Sessions': 'luna', 'Curation Series': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine'}   # Dec 19 (ds-590): vector marks
+    def _serico(k_):   # gold vector mark (no black box) when Artwork has one, else the old PNG
+        g_ = 'tools/lineup_2027_r1/img/series_svg/gold/%s.svg' % k_
+        return g_ if os.path.exists(REPO + g_) else 'tools/lineup_2027_r1/img/series/%s-icon.png' % k_
     _war, _wmap = [], {}
     def _wa(i):
         if i is None or i < 0 or i >= len(_SD['ar']): return -1
@@ -2421,7 +2425,7 @@ if STREAM_HOME:
     for i_, a_ in enumerate(_SD['ar']): _anm.setdefault(a_[0], i_)
     for f_ in (_SD.get('fulls') or _SD.get('acad') or []):   # Dec 11: every usable full set (fulls), A Concert A Day as before when absent
         if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]] + ([f_[5]] if len(f_) > 5 else []))
-    _wsh = [{'t': s_['t'], 'si': ('tools/lineup_2027_r1/img/series/%s-icon.png' % _SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
+    _wsh = [{'t': s_['t'], 'si': _serico(_SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
     _wyt = {}
     for (_ks_, _y_), _r_ in _STORIES.items():
         _t_ = (_r_.get('story') or '').strip()
@@ -2645,11 +2649,14 @@ if STREAM_HOME:
             th = ('<span class="ap2-th"><img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')"></span>' % (u_, po)) if u_ else ''
             cls = 'ap2-t' + (' hv' if nv else '') + ('' if u_ else ' ty')
             if not u_: th = ('<span class="ap2-tya" style="--m:url(%s)" aria-hidden="true"></span>' % g['ic']) if g['ic'] else '<span class="ap2-tya yic" aria-hidden="true"></span>'   # Dec 11 review: a type tile wears its stage mark large (else the year's icon), so it never reads as an empty slot
+            # Dec 19 (ds-590): the tile's own data, so the player reads fields, not page text
+            _song = (g['v'][0][1] if g['v'] and len(g['v'][0]) > 1 and g['v'][0][1] else '')
+            _df = ' data-yr="%s" data-ser="%s" data-ser-name="%s" data-song="%s" data-vid="%s"' % (y_, E(_slug(g['n'])), E(g['n']), E(_song), E(first))
             if nv:
-                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s" aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
-                    cls, slug, y_, E(first), E(g['n']), E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
+                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s"%s aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
+                    cls, slug, y_, E(first), E(g['n']), _df, E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
             else:
-                out += '<div class="%s">%s%s</div>' % (cls, th, tx)
+                out += '<div class="%s"%s>%s%s</div>' % (cls, _df, th, tx)
         return out
     # Dec 13: the marks and dates of the liner line (the Dec 3 icon set, cream; gold only for a win)
     _MK_SVG = {
@@ -2910,6 +2917,8 @@ if STREAM_HOME:
                     _s2 = re.sub(r'[^a-z0-9]+', '_', _sg.lower()).strip('_')
                     _s2 = {'woods': 'woods_stage', 'the_slab': 'slab', 'slab_stage': 'slab', 'the_edge': 'edge', 'the_pumphouse': 'pumphouse', 'mt_hood_stage': 'mountain_stage', 'mt_hood': 'mountain_stage'}.get(_s2, _s2)
                     _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _s2
+                _sv = _ser.replace('/series/', '/series_svg/').replace('-icon.png', '.svg')
+                if os.path.exists(REPO + _sv): _ser = _sv   # Dec 19: vector mark (currentColor mask)
                 _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
                 _row = '<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
                     ' sec' if _sec else '', E(_dy), E(_st), E(_sg), E((_dy + ' ' + _t).strip()), _ic, E(_hd.get('n') or _sg), E(_DN.get(_dy[:3], _dy)))
@@ -2991,7 +3000,7 @@ if STREAM_HOME:
                % (E(_lu), E(_NAMES[_k4]).upper(), _cards))
         ARTISTS[_k4] = _h4.replace('<a class="ap2-next"', _sh + '<a class="ap2-next"', 1); _n4 += 1
     print('If you like from their own lineup: %d pages' % _n4)
-    _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV
+    _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV; _wj['ef'] = ['data-vid', 'data-song', 'data-yr', 'data-ser', 'data-art', 'data-img', '', '', 'n']   # Dec 19 (ds-590): field names for each episode row; data-ser is the index into sh (its t is data-ser-name)
     json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
     with open('/tmp/sbw/artist_set_tiles_audit.csv', 'w', newline='', encoding='utf-8') as _fa:
