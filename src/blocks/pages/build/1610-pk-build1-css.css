@@ -188,7 +188,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: var(--ds-r-chip);
   border: 2px solid #6A6163;
   background: transparent;
   color: #F2EDE3;
@@ -242,7 +242,7 @@
   padding: 0;
   margin: 0;
   text-align: left;
-  border-radius: 12px;
+  border-radius: var(--ds-r-media);
   overflow: hidden;
   border: 1px solid #2A3125;
   background: #1A2017;
@@ -474,7 +474,7 @@ html.bd1-lock body {
   margin-top: 6px;
   min-height: 50px;
   padding: 0 14px;
-  border-radius: 6px;
+  border-radius: var(--ds-r-chip);
   border: 2px solid #6A6163;
   background: #1A2017;
   color: #F2EDE3;
@@ -528,7 +528,7 @@ html.bd1-lock body {
 .bd1 .bd-jc {
   padding: 22px 18px 24px;
   border: 1px solid #2A3125;
-  border-radius: 14px;
+  border-radius: var(--ds-r-box);
   background: #1A2017;
 }
 
@@ -551,7 +551,7 @@ html.bd1-lock body {
   min-height: 72px;
   padding: 12px 38px 13px 14px;
   border: 2px solid #6A6163;
-  border-radius: 14px;
+  border-radius: var(--ds-r-box);
   background: transparent;
   color: #F2EDE3;
   font: inherit;
@@ -649,7 +649,7 @@ html.bd1-lock body {
 .bd1 .bd-jchip {
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: var(--ds-r-chip);
   border: 2px solid #4A5243;
   background: transparent;
   color: #F2EDE3;
@@ -691,7 +691,7 @@ html.bd1-lock body {
 .bd1 .bd-jl textarea {
   min-height: 76px;
   padding: 12px 14px;
-  border-radius: 6px;
+  border-radius: var(--ds-r-chip);
   border: 1px solid var(--ds-line-strong);
   background: #12160F;
   color: #F2EDE3;
@@ -704,7 +704,7 @@ html.bd1-lock body {
 .bd1 .bd-jl input {
   height: 50px;
   padding: 0 14px;
-  border-radius: 6px;
+  border-radius: var(--ds-r-chip);
   border: 1px solid var(--ds-line-strong);
   background: #12160F;
   color: #F2EDE3;
