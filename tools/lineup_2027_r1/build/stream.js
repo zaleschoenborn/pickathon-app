@@ -661,6 +661,9 @@ el.addEventListener('mouseout', function (e) { var a = e.target.closest && e.tar
 docOn('scroll', function () { if (HC) hcOff(); }, true);
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
+/* Dec 19 (Zale 10:48): the player's series "Read more" opens that series' page here */
+window.__sxOpenShow = function (t, y) { var sh = -1; for (var k in SH) { if (SH[k] && SH[k].t === t) { sh = +k; break; } } if (sh < 0) return false;
+  var ys = years(sh); y = String(y || ''); if (ys.indexOf(y) < 0) y = ys[0]; CUR = { sh: sh, y: y }; STACK.push(snap()); open('show', vShow(sh, y), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return true; };
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
 /* Dec 18 (Zale 03:21: "a really awesome tight watch page"): on a desktop Watch runs the full width of the window, no charcoal panel at
    the sides; the hero spans edge to edge and every row starts on one left edge and runs off the right edge of the window */

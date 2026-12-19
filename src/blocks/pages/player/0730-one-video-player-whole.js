@@ -5643,7 +5643,7 @@
       var rm = phEl('button', 'rm', 'Read more');
       rm.type = 'button';
       rm.setAttribute('aria-label', 'Read more about ' + shm.show);
-      rm.onclick = function (e) { e.stopPropagation(); var u = '#/watch?s=' + encodeURIComponent(shm.show) + '&y=' + encodeURIComponent(y); try { close(); } catch (x) {} location.hash = u.replace(/^#/, ''); };
+      rm.onclick = function (e) { e.stopPropagation(); var t0 = shm.show; try { close(); } catch (x) {} setTimeout(function () { if (!(window.__sxOpenShow && window.__sxOpenShow(t0, y))) location.hash = '/watch'; }, 420); };
       sl.appendChild(rm);
       uw.insertBefore(sl, r);
       if (!document.getElementById('pk-dcsl-css')) { var st = document.createElement('style'); st.id = 'pk-dcsl-css';
