@@ -83,6 +83,13 @@
 "rootstack": 0,
 "small": 0
 },
+"src/blocks/pages/tickets/1068-pk-tk8-css.css": {
+"hex": 0,
+"important": 0,
+"inlinehack": 0,
+"rootstack": 0,
+"small": 0
+},
 "src/blocks/pages/tickets/1110-pk-co-css.css": {
 "hex": 19,
 "important": 26,
@@ -113,7 +120,7 @@
 },
 "src/blocks/styles/0006-ds-components.css": {
 "hex": 0,
-"important": 0,
+"important": 1,
 "inlinehack": 0,
 "rootstack": 0,
 "small": 0
