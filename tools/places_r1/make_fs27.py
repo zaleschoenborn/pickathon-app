@@ -42,7 +42,8 @@ for r in R:
 G17 = {}; n = 0
 for (pl, lu), rows in pg.items():
     rows.sort(key=lambda r: int(r['rank']))
-    G17.setdefault(PK[pl], {})[lu.lower()] = [dict({'i': img(r['pho_id']), 'y': r['year'], 'p': cp(r['pho_id']), 'who': r['subject'], 'by': r['credit']}, **({'lead': 1} if k == 0 else {})) for k, r in enumerate(rows[:5])]
+    seen9 = set(); rows = [r for r in rows if not (r['subject'] and lu == 'Music' and (r['subject'] in seen9 or seen9.add(r['subject'])))]   # Zale Dec 18 23:58: one photo per act in a place's music gallery
+    G17.setdefault(PK[pl], {})[lu.lower()] = [dict({'i': img(r['pho_id']), 'y': r['year'], 'p': cp(r['pho_id']), 'who': r['subject'], 'by': r['credit']}, **({'lead': 1} if k == 0 else {})) for k, r in enumerate(rows[:7])]   # Zale 23:58: 5 to 7 photos where the pointer has them
 json.dump(G17, open(os.path.join(H, 'place_gal17.json'), 'w'), separators=(',', ':'))
 gr = json.load(open(os.path.join(H, 'guide_rot15.json')))
 PLN = {'Galaxy Barn': 'Galaxy Barn', 'The Refuge': 'Refuge'}

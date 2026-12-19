@@ -847,6 +847,13 @@
      the one bar pins under it with play/pause, the schedule stays below as the episode list, the playing set lit. Full height goes to the
      very top while something plays; half and bar-only keep it going. */
   var IN = { sig: '', L: [] };
+  function galWrap(g) {   /* Dec 18 23:58 (Zale): swiping past the last photo goes round to the first, and back from the first to the last */
+    if (!g || g.__wrap) return; g.__wrap = 1; var x0 = 0, y0 = 0, at = 0;
+    g.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; at = g.scrollLeft; }, { passive: true });
+    g.addEventListener('touchend', function (e) { var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return;
+      var max = g.scrollWidth - g.clientWidth; if (max < 4) return;
+      if (dx < 0 && at >= max - 4) g.scrollTo({ left: 0, behavior: 'smooth' }); else if (dx > 0 && at <= 4) g.scrollTo({ left: max, behavior: 'smooth' }); }, { passive: true });
+  }
   function inVW() { return Math.round(Math.min(el ? el.clientWidth : innerWidth, 900) * 9 / 16); }
   function inPegs() { var pg = el && el.querySelector('.pkpv-pegs'); if (!pg) return; if (el.classList.contains('pkpv-play')) pg.style.setProperty('top', (inVW() + 72) + 'px', 'important'); else pg.style.setProperty('top', '72px', 'important'); }
   function inBar(paused) { var pp = el && el.querySelector('.pkpv-hdl .pp'); if (!pp) return; pp.hidden = false; pp.style.removeProperty('display'); pp.setAttribute('aria-label', paused ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
@@ -1224,7 +1231,7 @@
       w.querySelector('.pkpv-cap b').textContent = h.t || h.n;
       return w;
     }
-    var tr = E('div', 'pkpv-gal');
+    var tr = E('div', 'pkpv-gal'); galWrap(tr);
     G.forEach(function (p, j) {
       var sl = E('div', 'pkpv-sl'),
         im = E('img');
@@ -1608,7 +1615,7 @@
     var w = win('', pnm(b) + ' · ' + b.y, b.n || pnm(b) + ' ' + b.y, ph.length, S.bi % ph.length);
     /* Dec 17 20:57 (Zale: the Fractal Forest page was "scary bad", a photo strip over a black gap): the build's photos are the same
        swipe gallery as the place card, so the photo shrinks to the banner as you scroll and the words sit low on it */
-    var gb = E('div', 'pkpv-gal');
+    var gb = E('div', 'pkpv-gal'); galWrap(gb);
     ph.forEach(function (u) { var sl = E('div', 'pkpv-sl'), im = E('img'); im.alt = ''; im.src = u; im.decoding = 'async'; sl.appendChild(im); gb.appendChild(sl); });
     w.insertBefore(gb, w.firstChild); w.classList.add('pkpv-gw');
     gb.addEventListener('scroll', function () { var k = Math.round(gb.scrollLeft / Math.max(1, gb.clientWidth)); if (k === S.bi) return; S.bi = k; Array.prototype.forEach.call(w.querySelectorAll('.pkpv-dots i'), function (x, j) { x.className = j === k ? 'on' : ''; }); }, { passive: true });
