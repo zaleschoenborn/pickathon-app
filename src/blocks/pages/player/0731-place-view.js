@@ -1336,7 +1336,7 @@
      listener; it writes styles only when a value changes. */
   window.__pkPlaceReflow = function () { if (!el) return; var w = el.querySelector('.pkpv-win'); if (w) w.__last = -1; pvHandle(); pv17Shrink(); };
   function pv17Shrink() {
-    if (!el || window.innerWidth >= 900) return;
+    if (!el || (window.innerWidth >= 900 && !document.documentElement.classList.contains('pkpl-pvd'))) return;   /* Dec 19 00:25 (Zale): the desktop panel folds the same way: photo slides off, the bar and days pin */
     var w = el.querySelector('.pkpv-win'); if (!w) return;
     var g = w.querySelector('.pkpv-gal'), cap = w.querySelector('.pkpv-cap'), gr = el.querySelector('.pkpv-gr'), pg = el.querySelector('.pkpv-pegs');
     if (!w.__h0) {

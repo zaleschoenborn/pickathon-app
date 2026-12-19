@@ -3314,3 +3314,8 @@ html.pkpl-pvh.pkpl-pvp body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz
 @media (max-width:899px){.pkpv-grab .pkpv-gb{position:absolute;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(8,10,7,.62) padding-box;border:2px solid transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;color:#F2EDE3;padding:0;cursor:pointer}
 .pkpv-grab .pkpv-gb svg{width:20px;height:20px;stroke:#F2EDE3}
 .pkpv-grab .pkpv-gb.x{right:12px}.pkpv-grab .pkpv-gb.s{right:64px}}
+@media (min-width:900px){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{margin:14px 0 6px!important;background:none!important}}   /* Zale 00:25: on desktop the experience buttons sit under the photo, never on it */
+@media (min-width:900px){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{z-index:4!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn b{font:400 22px/1.1 'Pickathon 2014',sans-serif!important;color:#F2EDE3!important;text-transform:uppercase}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn img{width:26px!important;height:26px!important}}
+@media (min-width:900px){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs{position:sticky!important}}
