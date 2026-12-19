@@ -81,3 +81,17 @@
   #pl2 .pg-hd { left: 0 !important; right: 0 !important; padding: 0 20px !important; }
   #pl2 .pg-bar { padding-left: max(20px, calc((100vw - 720px) / 2 + 20px)) !important; padding-right: max(20px, calc((100vw - 720px) / 2 + 20px)) !important; }
 }
+
+/* steps hold still (design_home-178): on phones the photo gives way first, then the tiles tighten, so the step fits above the bar */
+@media (max-width: 699px) {
+  #pl2 .pg { --pg-ph: clamp(168px, calc(100svh - 560px), 300px); }
+  #pl2 .pg-tile { min-height: 72px !important; }
+  #pl2 .pg-t3 .pg-tile { min-height: 84px !important; }
+  #pl2 .pg-body { padding-top: 14px !important; }
+  #pl2 .pg-panel { margin-top: 12px !important; padding: 14px !important; }
+  #pl2 .pg-story { margin-bottom: 8px !important; }
+}
+@media (max-width: 699px) and (max-height: 760px) {
+  #pl2 .pg-q { font-size: 28px !important; }
+  #pl2 .pg-x { display: none !important; }
+}
