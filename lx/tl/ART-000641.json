@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Julianna Barwick, born in Louisiana and based in Brooklyn, builds ambient music from looped voice. Her first record, The Magic Place, came out in 2011 on the Asthmatic Kitty label.",
+  "p2": "Nepenthe followed on August 20, 2013, on Dead Oceans. She recorded it in Iceland with producer Alex Somers, and her mother sang on it. She played the farm in 2014.",
+  "p3": "",
+  "caption_2026": "Ambient from one voice",
+  "title": "Nepenthe in Iceland",
+  "file": "shelf_story_2026_chunk29_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2011",

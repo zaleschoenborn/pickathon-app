@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Julia Holter, a Los Angeles composer and songwriter, made Ekstasis in 2012 and signed to Domino the next year for Loud City Song. She played the farm in 2016, three years after that signing.",
+  "p2": "Aviary followed in 2018, and Holter described it as digging into her own subconscious.",
+  "p3": "",
+  "caption_2026": "Los Angeles composer",
+  "title": "Ekstasis to Aviary",
+  "file": "shelf_story_2026_chunk29_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2008",
@@ -167,7 +174,7 @@
     {
      "stage": "Woods Stage",
      "when": "Sun 1 pm",
-     "photo": "tools/lineup_2027_r1/img/4d2f19f208e9.jpg",
+     "photo": "",
      "play": ""
     }
    ],

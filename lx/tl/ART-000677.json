@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Kikagaku Moyo began as a Tokyo psychedelic band busking on the street in the summer of 2012. Its members started the Guruguru Brain label in 2015, and the band played the farm in 2018.",
+  "p2": "Masana Temples, their fourth album, came out on October 5, 2018, on Guruguru Brain, recorded in Lisbon with Bruno Pernadas. The band played its last show on December 3, 2022, at Meguro Persimmon Hall in Tokyo.",
+  "p3": "",
+  "caption_2026": "Busking in Tokyo",
+  "title": "Masana Temples",
+  "file": "shelf_story_2026_chunk31_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2012",
