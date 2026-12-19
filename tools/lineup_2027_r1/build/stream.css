@@ -98,7 +98,7 @@
 #arc .sx-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--gd);text-decoration:none}
 #arc .sx-link svg{width:18px;height:18px}
 #arc .sx-acts{display:flex;gap:10px;margin-top:18px}
-#arc .sx-acts .sx-btn{min-height:48px;padding:0 22px;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+#arc .sx-acts .sx-btn{min-height:48px;padding:0 22px;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;border-radius:999px}
 #arc .sx .sx-pri{background:var(--cr);color:var(--ink)!important;border-color:var(--cr)}
 #arc .sx-chips{display:flex;gap:8px;overflow-x:auto;margin:20px calc(-1 * var(--px)) 0;padding:0 var(--px);scrollbar-width:none}
 #arc .sx-chips::-webkit-scrollbar{display:none}
@@ -299,8 +299,8 @@
 .sx-hk .sx-hi{width:30px;height:30px;flex:none}
 .sx-hero-k{margin:12px 0 0}
 .sx-hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;pointer-events:auto}
-.sx-hero-btns .sx-btn{border-radius:6px;min-height:46px;padding:0 18px;font:800 13px system-ui,sans-serif;letter-spacing:.06em;background:rgba(14,12,11,.35)}
-.sx-hero-btns .sx-btn-pri{background:#F3EEE3;color:#14110e;border-color:#F3EEE3}
+.sx-hero-btns .sx-btn{border-radius:999px;min-height:46px;padding:0 20px;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:0;text-transform:none;background:rgba(21,17,15,.45);border-color:#5A5254}
+.sx-hero-btns .sx-btn-pri{background:rgba(21,17,15,.45);color:#F2CF62;border-color:#F2CF62}
 .sx-all{min-height:36px;padding:0 14px;font-size:12px}
 .sx-et{flex:none;width:clamp(150px,13.6vw,200px);display:block;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
 .sx-et .sx-ph{aspect-ratio:4/5;border-radius:10px}
@@ -328,12 +328,12 @@
 .sx-feat-t{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:2;max-width:460px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .sx-feat-n{font-size:clamp(38px,4vw,56px);line-height:.95;text-transform:uppercase}
 .sx-feat-l{font:500 16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;color:#D8D2C6}
-.sx-feat-t .sx-btn{border-radius:6px;font:800 13px system-ui,sans-serif;letter-spacing:.06em}
+.sx-feat-t .sx-btn{border-radius:999px;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:0;text-transform:none}
 .sx-small .sx-mini{flex:none;width:clamp(190px,17vw,240px);display:block}
 .sx-mini .sx-ph{aspect-ratio:16/9;border-radius:10px}
 .sx-mini-n{position:absolute;left:12px;bottom:10px;z-index:2;font-size:18px;text-transform:uppercase}
 .sx-small .sx-h2{font-size:20px}
-@media (max-width:699px){.sx-hero-btns .sx-btn{min-height:44px;padding:0 14px;font-size:12px}.sx-feat-b .sx-ph{height:440px}.sx-feat-b .sx-shade{background:linear-gradient(180deg,rgba(14,12,11,.1),rgba(14,12,11,.92) 70%)!important}.sx-feat-t{left:18px;right:18px;top:auto;bottom:20px;transform:none}.sx-stg-l{font-size:12.5px}}
+@media (max-width:699px){.sx-hero-btns .sx-btn{min-height:44px;padding:0 16px;font-size:15px}.sx-feat-b .sx-ph{height:440px}.sx-feat-b .sx-shade{background:linear-gradient(180deg,rgba(14,12,11,.1),rgba(14,12,11,.92) 70%)!important}.sx-feat-t{left:18px;right:18px;top:auto;bottom:20px;transform:none}.sx-stg-l{font-size:12.5px}}
 
 .sx-show-t .sx-hi{width:42px;height:42px;display:block;margin-bottom:6px}
 .sx-show .sx-show-n{text-transform:uppercase;line-height:.95}
@@ -400,3 +400,93 @@
 #arc .sx-et{width:clamp(180px,13.6vw,210px)}
 #arc .sx-et .sx-ring{top:24%}
 
+/* ===== Dec 18 (Zale 03:21, design_studio-519): the tight Watch page, desktop. Full window width; the hero spans the top edge to edge
+   with the search inside it; one left edge for every row; rows run off the window's right edge; Curation is a normal-height banner;
+   the hero's silent clip shows a thin progress line; series lockups read at a glance. ===== */
+#arc .sx-hero.is-pv .sx-pg{opacity:1}
+#arc .sx-hero .sx-pg{z-index:3;height:3px}
+#arc .sx-hero .sx-pg i{background:#F2CF62}
+@media (min-width:1024px){
+  #arc .sx{--px:clamp(40px,4.4vw,72px);padding-left:0!important;padding-right:0!important;position:relative}
+  #arc .sx-top{position:absolute;top:22px;left:var(--px);z-index:6;padding:0;background:none;border:0;width:min(400px,32vw)}
+  #arc .sx-sf{max-width:none;flex:1 1 auto;min-height:46px;background:rgba(21,17,15,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(243,238,227,.4)}
+  #arc .sx[data-view] .sx-top,#arc[data-view] .sx-top{position:relative;top:auto;left:auto;width:auto;padding:18px var(--px);background:var(--ink)}
+  #arc .sx .sx-hero{height:min(calc(100vh - 88px),48vw,860px);margin:0}
+  #arc .sx .sx-hero .sx-hero-b{border-radius:0}
+  #arc .sx .sx-hero .sx-shade{background:linear-gradient(180deg,rgba(27,23,24,.55) 0,rgba(27,23,24,0) 18%,rgba(27,23,24,0) 46%,rgba(27,23,24,.7) 74%,#1b1718 100%),linear-gradient(90deg,rgba(27,23,24,.6),rgba(27,23,24,0) 55%)}
+  #arc .sx .sx-hero .sx-hero-t{left:var(--px);right:auto;max-width:min(640px,48vw);bottom:clamp(40px,6vw,88px)}
+  #arc .sx .sx-hero .sx-ring{top:44%}
+  #arc .sx .sx-hero .sx-hk{display:flex;align-items:center;gap:12px;font-size:17px!important;letter-spacing:.14em}
+  #arc .sx .sx-hero .sx-hk .sx-hi{width:44px!important;height:44px!important;border-radius:8px}
+  #arc .sx .sx-hero .sx-hero-n{font-size:clamp(56px,6vw,96px)}
+  #arc .sx .sx-hero .sx-snd{top:24px;right:var(--px)}
+  #arc .sx-home .sx-hero+.sx-sec{margin-top:-24px;position:relative;z-index:2}
+  #arc .sx-rh,#arc .sx-styrow .sx-rh{padding-left:var(--px);padding-right:var(--px)}
+  #arc .sx-rail{padding-left:var(--px);scroll-padding:0 var(--px)}
+  #arc .sx-feat{padding:0 var(--px)}
+  #arc .sx-feat-b .sx-ph{height:clamp(220px,18vw,280px)}
+  #arc .sx-feat-t{left:40px}
+  #arc .sx-feat-n{font-size:clamp(30px,2.8vw,42px)}
+}
+/* one tile standard (Zale 03:21): the series line first, its mark big enough to read, then the band, then the song */
+#arc .sx .sx-ov .sx-oser{order:-1;display:flex!important;align-items:center;gap:7px;margin:0 0 4px;font:800 11.5px/1.2 system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A}
+#arc .sx .sx-ov .sx-oser .sx-sl{width:24px!important;height:24px!important;border-radius:5px;background:#000;padding:2px}
+#arc .sx .sx-ac-t .sx-acser{display:flex!important;align-items:center;gap:7px;margin:0 0 2px;font:800 12px/1.2 system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A}
+#arc .sx .sx-ac-t .sx-acser .sx-sl{width:24px!important;height:24px!important;border-radius:5px;background:#000;padding:2px}
+#arc .sx .sx-ac-t .sx-ok{color:#E8E2D6!important}
+@media (min-width:1024px){#arc .sx .sx-feat{margin-top:44px}}
+/* Dec 18 (Zale 03:21: the Sessions logos on top look bad): every show and stage mark sits in the same dark rounded chip, full strength,
+   one size, so the marks read as a family (the same chip the player's tiles use) */
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:40px!important;height:40px!important;padding:6px;box-sizing:border-box;border-radius:9px;background:#15110F;opacity:1;filter:none;object-fit:contain;box-shadow:0 1px 6px rgba(0,0,0,.45);margin-bottom:8px}
+/* the hero's series lockup matches the player's bar: dark-chip mark, series name in title type, season in gold */
+#arc .sx .sx-hero .sx-hk .sx-hi{padding:7px;box-sizing:border-box;border-radius:9px;background:#15110F;width:46px!important;height:46px!important}
+#arc .sx .sx-hero .sx-hk>span{font:400 22px/1 var(--display,'Pickathon 2014',sans-serif)!important;letter-spacing:.03em;color:#F3EEE3}
+#arc .sx .sx-hero .sx-hk>i{font:800 13px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.14em;color:#E9C75A}
+@media (min-width:1024px){#arc .sx .sx-hero .sx-hk>span{font-size:28px!important}#arc .sx .sx-hero .sx-hk>i{font-size:14px}}
+/* comedy, readings and people tiles carry the same mark + name + seasons as Sessions and Stages */
+#arc .sx .sx-mini-t{position:absolute;left:12px;right:10px;bottom:10px;z-index:2;display:block;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#arc .sx .sx-mini-t .sx-mini-n{position:static;display:block;font-size:18px;line-height:1}
+#arc .sx .sx-mini-t .sx-mini-s{display:block;margin-top:4px;font:600 13px/1.2 var(--text,'Bricolage Grotesque',system-ui,sans-serif);color:#E8E2D6}
+#arc .sx .sx-mini-t .sx-hi{display:block;width:34px!important;height:34px!important;padding:5px;box-sizing:border-box;border-radius:8px;background:#15110F;margin-bottom:6px;object-fit:contain}
+#arc .sx-mini .sx-ring{top:36%}
+#arc .sx .sx-mini-t{display:flex;align-items:center;gap:9px}
+#arc .sx .sx-mini-t .sx-hi{margin:0;flex:none}
+#arc .sx .sx-mini-w{display:block;min-width:0}
+#arc .sx-mini .sx-ring{top:40%}
+#arc .sx-mini .sx-ring{top:34%;width:38px;height:38px;margin:-19px 0 0 -19px}
+#arc .sx-mini .sx-ring svg{width:18px;height:18px}
+#arc .sx .sx-mini-t .sx-mini-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+
+/* Dec 18 23:35 (Zale): one standard for series marks on Watch: the gold vector mark sits IN FRONT of the series name, same as every
+   other view; no black box, no chip, never above the name on its own */
+#arc .sx .sx-sl,#arc .sx .sx-oser .sx-sl,#arc .sx .sx-ov .sx-oser .sx-sl,#arc .sx .sx-ac-t .sx-acser .sx-sl,#arc .sx .sx-lab2 .sx-oser .sx-sl{width:20px!important;height:20px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain}
+#arc .sx .sx-oser{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;gap:8px!important}
+#arc .sx .sx-show-t,#arc .sx .sx-stg-t{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+#arc .sx .sx-show-t>*:not(.sx-hi):not(.sx-show-n):not(.sx-stg-n),#arc .sx .sx-stg-t>*:not(.sx-hi):not(.sx-stg-n):not(.sx-show-n){grid-column:1/-1}
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi,#arc .sx .sx-hero .sx-hk .sx-hi,#arc .sx .sx-mini-t .sx-hi,.sx-hk .sx-hi{width:30px!important;height:30px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important;object-fit:contain}
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:34px!important;height:34px!important}
+
+/* Dec 18 23:38 (Zale picked "small year on the photo"): every Watch row tile names its summer small at the top left of the photo, like the liner-notes tiles */
+#arc .sx .sx-ph{position:relative}
+#arc .sx .sx-ph>.sx-yb{position:absolute;left:10px;top:8px;z-index:3;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+#arc .sx .sx-ph:has(>.sx-yb):before{content:"";position:absolute;inset:0 0 auto 0;height:28%;background:linear-gradient(rgba(12,10,11,.5),transparent);z-index:2;pointer-events:none}
+
+/* Dec 18 (Zale): the Summer hover card */
+#arc .sx-hc{position:fixed;z-index:60;width:400px;border-radius:14px;overflow:hidden;background:#2B2628;color:#F2EDE3;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(242,237,227,.08);opacity:0;transform:scale(.92);transition:opacity .18s ease,transform .18s ease;cursor:pointer}
+#arc .sx-hc.on{opacity:1;transform:none}
+#arc .sx-hc .m{position:relative;aspect-ratio:16/9;background:#000}
+#arc .sx-hc .m img,#arc .sx-hc .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arc .sx-hc .m video{opacity:0;transition:opacity .3s}#arc .sx-hc .m video.on{opacity:1}
+#arc .sx-hc .m:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(12,10,11,.6));pointer-events:none}
+#arc .sx-hc .g{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(242,237,227,.18);z-index:2}#arc .sx-hc .g i{display:block;height:100%;width:0;background:#F2CF62}
+#arc .sx-hc .mu{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(20,17,18,.45);display:grid;place-items:center;color:#F2EDE3;z-index:2}#arc .sx-hc .mu svg{width:16px;height:16px}
+#arc .sx-hc .cp{position:absolute;left:14px;right:56px;bottom:12px;z-index:2;font:600 13px/1.3 "Bricolage Grotesque",system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arc .sx-hc .b{position:relative;padding:16px 18px 18px 18px}
+#arc .sx-hc .pl{position:absolute;right:18px;top:16px;width:48px;height:48px;border-radius:50%;border:2.5px solid #F2CF62;background:rgba(21,17,15,.35);color:#F2CF62;display:grid;place-items:center;cursor:pointer;padding:0}#arc .sx-hc .pl svg{width:22px;height:22px;margin-left:3px}
+#arc .sx-hc .b .sx-d{display:block;font-size:26px;line-height:1;padding-right:60px;margin-top:4px}
+#arc .sx-hc .b p{margin:8px 60px 0 0;font:500 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:#E3DCCF}
+#arc .sx-hc .b em{display:block;margin-top:10px;font:800 12px/1.3 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}
+#arc .sx-hc.snd .mu{display:none}
+#arc .sx-hc .b .sx-d{cursor:pointer;text-decoration:none}#arc .sx-hc .b .sx-d:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#arc .sx-hc,#arc .sx-hc .m,#arc .sx-hc .b{display:block!important;box-sizing:border-box}#arc .sx-hc .m,#arc .sx-hc .b{width:100%!important;max-width:none!important}#arc .sx-hc .m{height:225px!important}
+#arc .sx-hc{padding:0!important;margin:0!important}

@@ -14,6 +14,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0001-pk-splash.js` | first screen | Loading screen (Zale, Dec 7 15:20 and 15:5x: "make this feel like there's something going on"; wordmark with a gold line). |
 | `start/0004-first-taps.js` | first screen | Taps on the instant first screen (Site Build, Dec 9; design_home-38: "Queue the tap and act on it once the app is ready. |
 | `start/0008-fullpage-early.js` | first screen | Zale Dec 14 (jerky pages): year, artist, Lineup and Watch pages are full screen below 900px (no site header). |
+| `start/0009-tix-pill.js` | first screen | Dec 18 (Site Build; Zale 16:43-17:05, design_studio-580/-584): ONE ticket control in the header. |
 | `start/0010-browser-banner-mode.js` | first screen | Nov 29 (Zale): a phone or tablet BROWSER (not the installed app) gets a menu button and a top app banner instead of the bottom tabs |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
@@ -211,6 +212,7 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/tickets/1065-pk-tk-days-css.css` | with tickets | the Days step as tiles (Design Home, Dec 9 2026; rebuilt from Zale's Dec 8 approval: square 4px tiles, bold 2px cream outline on picked, only the looked-at tile cream, info panel always open, live pri |
 | `pages/tickets/1066-pk-tk-hbar-css.css` | with tickets | Dec 10 (Zale): Home's checkout bar, phone and app, from the start. |
 | `pages/tickets/1067-pk-tk-steps-css.css` | with tickets | Dec 15 (Zale 17:51-18:04): ticket steps in the shared design language. |
+| `pages/tickets/1068-pk-tk8-css.css` | with tickets | 1068: the ticket steps, rebuilt on ONE system (design_home, Dec 18 2026; Zale "Yes, build it" Dec 17 23:20; desktop OK Dec 18 00:00; design_studio-507 pass). |
 | `pages/tickets/1070-pk-tk2.js` | with tickets | Tickets, round 2 design (Nov 11 2026). |
 | `pages/tickets/1080-pk-tk7.js` | with tickets | the ticket flow as six steps (Design Home, Dec 4 2026, Zale's mocks f13). |
 | `pages/gifts/1090-pk-gx-css.css` | with gifts | Pickathon gifts and transfers (Nov 15). |

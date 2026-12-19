@@ -7,7 +7,7 @@
   function pageSlug(n) { var s = slug(n); if (IDX.names[s]) return s; var f = fold(n); if (IDX.fold[f]) return IDX.fold[f]; f = f.replace(/^the/, ''); if (IDX.names[f]) return f; return IDX.fold[f] || ''; }
   function fetchText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); }
   function rerender() { try { if (window.__pkSet) window.__pkSet({}); } catch (e) {} }
-  var YRS = /^(199\d|20(0\d|1\d|2[2-6]))$/, IDXDEAD = 0;   /* the years that have a page (2020-21 had no festival); checked against the index once it arrives */
+  var YRS = /^(1999|20(0\d|1\d|2[2-6]))$/, IDXDEAD = 0, MISS = {};   /* Dec 17 (user_testing): 1990-98 matched and a missing year looped its fetch; MISS remembers fragments that 404 */   /* the years that have a page (2020-21 had no festival); checked against the index once it arrives */
   /* Dec 8 (Site Build, speed): the index (30 KB) and the style sheet (30 KB) are fetched when a Lineup, year or artist screen is asked for (__lxKey below),
      or quietly once Home has drawn, never during the first download. Home does not use them. */
   var STARTED = 0;
@@ -23,9 +23,13 @@
   }
   if (/^#\/(lineup|archive|\d{4})(\/[a-z-]*)?$/.test(location.hash)) (function () { var k = /^#\/lineup/.test(location.hash) ? 's27' : /^#\/archive/.test(location.hash) ? 'arc' : 'y' + location.hash.slice(2, 6); fetchText(BASE + k + '.html').then(function (h) { FR[k] = FR[k] || h; }).catch(function () {}); })();   // arriving on a Lineup page: start its fragment with the index, not after it
 
+  /* Dec 17 (user_testing, Zale): tell the app whether the index has arrived (1), failed (-1) or is still coming (0), so a page that
+     doesn't exist says so instead of blaming the visitor's connection */
+  window.__lxReady = function () { return IDX ? 1 : IDXDEAD ? -1 : 0; };
   /* which screen the current route shows, or '' to leave the route to the older page */
   var STAND = false;
-  window.__lxKey = function (R, cur, st) {
+  window.__lxKey = function (R, cur, st) { var k = lxKey0(R, cur, st); return k && MISS[k] ? '' : k; };
+  function lxKey0(R, cur, st) {
     if (R === 'lineup' || R === 'past' || R === 'act' || R === 'watch') start();
     /* Site Build Nov 22 (Zale: the old Lineup page flashed for ~0.8 s before the new one): the 2027 page and year pages are claimed at once
        (they don't need the index); an artist page holds an empty frame ('wait') until the index arrives, instead of drawing the old page */
@@ -38,7 +42,7 @@
     if (R === 'past') return (IDX ? IDX.years.indexOf(String(cur.y)) >= 0 : YRS.test(String(cur.y))) ? 'y' + cur.y : '';
     if (R === 'act') { if (!IDX) return IDXDEAD ? '' : 'wait'; var s = pageSlug(cur.n); if (s && cur.y && IDX.names[s + '-y' + cur.y]) s = s + '-y' + cur.y; return s ? 'a/' + s : ''; }   /* r121 (Dec 2): the year picks that visit's page (Shakey Graves 2026 opened his 2013 page) */
     return '';
-  };
+  }
 
   function scroller() { return document.getElementById('pk-scroll-phone') || document.scrollingElement; }
   function toTop() { try { var m = scroller(); if (m) m.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} }
@@ -1299,7 +1303,7 @@ function pkPick(box, opt) {
     Promise.all([need, ready]).then(function (v) {
       if (host.getAttribute('data-k') !== key || !host.isConnected) { rerender(); return; }
       paint(host, key, v[0], v[1]);
-    }).catch(function () { try { IDX = null; rerender(); } catch (e) {} });   // a fragment is missing: fall back to the older page
+    }).catch(function () { try { MISS[key] = 1; rerender(); } catch (e) {} });   // Dec 17 (user_testing): a missing fragment is remembered, so the page says it's missing once instead of fetching it again and again
   }
 
   function sync() {

@@ -350,12 +350,21 @@ window.pkClimbRank = function (C, dd) {
     var aim = function () {
       var t = document.getElementById('h2-h4'),
         sec = t && (t.closest('.h2-bt') || t),
-        ph = window.innerWidth < 768 && document.querySelector('#tk7.t7-hm .t7h-ph');
+        /* Dec 19 (design_studio-653): tablets stack like the phone (768-1199), so they aim at the photo too */
+        ph = window.innerWidth < 1200 && document.querySelector('#tk7.t7-hm .t7h-ph');
       if (!sec) return null;
       var p = inScroller(sec),
         se = document.scrollingElement || document.documentElement,
         pt = p === se ? 0 : p.getBoundingClientRect().top,
         y;
+      if (ph && ph.offsetHeight && window.innerWidth >= 768) {
+        /* Dec 19 (design_studio-653): on tablets the ticket panel is the end of the page and shorter than the screen, so the page
+           couldn't scroll its photo up to the header; let the panel reach one screen tall (inline, the old height rules carry !important) */
+        var s6 = ph.closest('.h2-s6'),
+          hd1 = document.querySelector('#root header'),
+          hh1 = hd1 ? Math.max(0, hd1.getBoundingClientRect().bottom) : 0;
+        if (s6) s6.style.setProperty('min-height', Math.round(window.innerHeight - hh1) + 'px', 'important');
+      }
       if (ph && ph.offsetHeight) {
         /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
         /* Dec 15 (Design Studio -246, fix 6): the header no longer tucks on Home (Dec 14), so the photo lands just under the header */
@@ -401,9 +410,14 @@ window.pkClimbRank = function (C, dd) {
           go(true);
         });
       });
-    setTimeout(function () {
-      if (!moved) go(false);
-    }, 1100);
+    /* Dec 19 (user_testing-27): a shared #/tickets link landed short, on the hero (desktop) or 190px into panel 2 (phone), because the
+       photos and reels above load after the first aim and push the panel down. Keep re-aiming while the page settles, until the
+       visitor scrolls, taps or types. */
+    [1100, 2000, 3200, 5000].forEach(function (ms) {
+      setTimeout(function () {
+        if (!moved) go(false);
+      }, ms);
+    });
     return true;
   }
 
@@ -517,6 +531,15 @@ window.pkClimbRank = function (C, dd) {
       drawButtons();
     } catch (x) {}
   });
+  /* Dec 18 (Zale 17:05; design_studio-587/-597, site_build-221): the desktop pill reads window.__pkTix() (0009):
+     "Tickets" / "Finish tickets" in gold, "My Pickathon" in quiet glass, with the tilted ticket glyph; it is never missing or tucked */
+  window.addEventListener('storage', function () {
+    try {
+      drawButtons();
+    } catch (x) {}
+  });
+  var TIXG =
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(-18deg)"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2z"/><path d="M15 6.5v1.6M15 11.2v1.6M15 15.9v1.6" stroke-linecap="round"/></svg>';
   function drawButtons() {
     var t = null;
     try {
@@ -553,8 +576,32 @@ window.pkClimbRank = function (C, dd) {
       }
       tl.hidden = !hl;
     }
-    var tb = document.getElementById('pk-tb2');
-    if (tb) {
+    var tb = document.getElementById('pk-tb2'),
+      TX = null;
+    try {
+      TX = window.__pkTix ? window.__pkTix() : null;
+    } catch (e) {}
+    if (tb && TX) {
+      var r2 = route(),
+        hide = r2 === 'tickets' || !!document.getElementById('pk-co');
+      tb.classList.add('pk-tb2w');
+      tb.classList.remove('is-tucked');
+      if (hide) tb.setAttribute('data-off', '');
+      else tb.removeAttribute('data-off');
+      var hx = hide
+        ? ''
+        : '<button type="button" class="pk-tb2 pk-tb2x is-' +
+          TX.state +
+          '" data-h2tix="1">' +
+          TIXG +
+          '<span>' +
+          esc(TX.label) +
+          '</span></button>';
+      if (tb._h !== hx) {
+        tb.innerHTML = hx;
+        tb._h = hx;
+      }
+    } else if (tb) {
       tb.classList.add('pk-tb2w');
       if (off) tb.setAttribute('data-off', '');
       else tb.removeAttribute('data-off');
@@ -1671,7 +1718,87 @@ window.pkClimbRank = function (C, dd) {
     if (t) return '“' + t + '”';
     return /^Listen/.test(a.vt || '') ? 'Listen' : '';
   }
+  var P8 = null;
+  function pick8(L) {
+    if (L.length <= 8) return L;
+    var names = L.map(function (x) {
+      return x.n;
+    });
+    if (!P8 || P8.some(function (n) {
+      return names.indexOf(n) < 0;
+    })) {
+      var OPN = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Big Thief'],
+        rest = names.slice(),
+        take = function (n) {
+          var j = rest.indexOf(n);
+          if (j >= 0) {
+            rest.splice(j, 1);
+            P8.push(n);
+          }
+        },
+        op = OPN.filter(function (n) {
+          return names.indexOf(n) >= 0;
+        });
+      P8 = [];
+      take('Geese');
+      if (op.length) take(op[Math.floor(Math.random() * op.length)]);
+      while (P8.length < 8 && rest.length) take(rest[Math.floor(Math.random() * rest.length)]);
+    }
+    return L.filter(function (x) {
+      return P8.indexOf(x.n) >= 0;
+    });
+  }
+  /* Dec 18 (design_studio-549): a tap plays the real Watch Discoveries channel, Lineup & Watch's list (lx/discoveries_list.json, also
+     window.__pkDiscList where their page runs), fetched once the row draws so the tap is instant. */
+  /* Dec 19 (design_studio-316, copy_review-207): Home's card lines are Copy Review's 60-character set (copy/disc_lines_60.json, from
+     work/copy_review/gen/lines_disc_60_dec15_draft1.json), so they fit three lines on every card with no "…". Fetched at start; if the
+     row is already drawn when they land, the lines are swapped in place. Acts not in the set keep their card line. */
+  var S60 = {};
+  try {
+    fetch('copy/disc_lines_60.json')
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (j) {
+        if (!j) return;
+        S60 = j;
+        var bx = root && $('.h2-s5', root);
+        if (bx)
+          $$('.h2-cc-bl[data-n]', bx).forEach(function (el) {
+            var t = S60[el.getAttribute('data-n')];
+            if (t && el.textContent !== t) el.textContent = t;
+          });
+      })
+      .catch(function () {});
+  } catch (e) {}
+  var DLJ = null,
+    DLP = null;
+  function discW() {
+    var W = window.__pkDiscList;
+    try {
+      if (typeof W === 'function') W = W();
+    } catch (e) {
+      W = null;
+    }
+    if (!W || !W.length) W = DLJ;
+    return (W || []).filter(function (v) {
+      return v && v.u;
+    });
+  }
+  function discLoad() {
+    if (!DLP)
+      DLP = fetch('lx/discoveries_list.json')
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          if (j && j.length) DLJ = j;
+        })
+        .catch(function () {});
+    return DLP;
+  }
   function drawBand() {
+    afterLoad(discLoad);
     if (!root) return;
     var L = bandList(),
       s = $('.h2-s5', root);
@@ -1735,6 +1862,9 @@ window.pkClimbRank = function (C, dd) {
     })();
     /* Zale, Nov 13: the card sits centered with the neighbors peeking on both sides and the row loops (card 30 peeks left of card 1).
        Two clones at each end; when a swipe settles on a clone, the row jumps silently to the real card. */
+    /* Dec 18 (Zale 12:16-12:22, design_studio-549): Home carries a fresh 8 each visit, picked at random from the full row: Geese stay (Zale Dec 2),
+       one of the opening names is always in, the other six are drawn; the 8 keep the row's ranked order. Picked once per visit. */
+    L = pick8(L);
     var A = sudoku(L.slice(0, NCARD)),
       K = Math.min(4, A.length),
       seq = [];
@@ -1820,7 +1950,9 @@ window.pkClimbRank = function (C, dd) {
           '</span></span><span class="h2-d h2-cc-n pkp-head">' +
           esc(a.n) +
           '</span>' +
-          (a.cl || HB[a.n] || a.line ? '<span class="h2-cc-bl">' + esc(a.cl || HB[a.n] || a.line) + '</span>' : '') +
+          (S60[a.n] || a.cl || HB[a.n] || a.line
+            ? '<span class="h2-cc-bl" data-n="' + esc(a.n) + '">' + esc(S60[a.n] || a.cl || HB[a.n] || a.line) + '</span>'
+            : '') +
           (cap ? '<span class="h2-cc-c">' + esc(cap) + '</span>' : '') +
           '</button>' +
           '<span class="h2-cc-yt" aria-hidden="true">' +
@@ -3857,12 +3989,30 @@ window.pkClimbRank = function (C, dd) {
         v.load();
       } catch (e) {}
       var c = v.closest('.h2-cc');
-      if (c) c.classList.remove('h2-cc-live');
+      if (c) c.classList.remove('h2-cc-live', 'h2-cc-done');
       v.remove();
     });
-    r.querySelectorAll('.h2-cc-mute').forEach(function (b) {
+    r.querySelectorAll('.h2-cc-mute,.h2-cc-snd').forEach(function (b) {
       b.remove();
     });
+  }
+  /* the sound button sits on the label line ("Discovery · 2017"), right edge, so it never covers the name or the then-and-now line */
+  function sndPlace(c) {
+    var m = c.querySelector('.h2-cc-snd'),
+      k = c.querySelector('.h2-cc-k');
+    if (!m || !k) return;
+    var cb = c.getBoundingClientRect(),
+      kb = k.getBoundingClientRect();
+    if (!kb.height) return;
+    m.style.top = Math.round(kb.top - cb.top + kb.height / 2 - 20) + 'px';
+  }
+  function hasSound(v) {
+    try {
+      if (v.audioTracks && v.audioTracks.length) return true;
+      if (v.mozHasAudio) return true;
+      if (v.webkitAudioDecodedByteCount > 0) return true;
+    } catch (e) {}
+    return false;
   }
   /* runs f once the page has finished loading (at once if it already has) */
   function afterLoad(f) {
@@ -3931,7 +4081,7 @@ window.pkClimbRank = function (C, dd) {
         v.className = 'h2-cc-pv';
         v.muted = true;
         v.defaultMuted = true;
-        v.loop = true;
+        v.loop = false; /* Dec 18 (design_studio-549/-552): three quiet passes, then it holds its last frame and the play ring comes back */
         v.playsInline = true;
         v.setAttribute('playsinline', '');
         v.setAttribute('muted', '');
@@ -3943,19 +4093,36 @@ window.pkClimbRank = function (C, dd) {
             im.src; /* the card's own photo stays the picture until the loop is really playing (Zale Dec 7 06:33) */
         }
         v.src = src;
+        var pass = 0;
         v.addEventListener('playing', function () {
           c.classList.add('h2-cc-live');
+          c.classList.remove('h2-cc-done');
+        });
+        v.addEventListener('ended', function () {
+          if (++pass < 3 || !v.muted) {
+            try {
+              v.currentTime = 0;
+              var p2 = v.play();
+              if (p2 && p2.catch) p2.catch(function () {});
+            } catch (x) {}
+          } else c.classList.add('h2-cc-done');
         });
         v.addEventListener('error', function () {
           pvOff(r);
         });
         ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
-        var m = document.createElement('span');
-        m.className = 'h2-cc-mute';
-        m.setAttribute('aria-hidden', 'true');
+        /* Dec 18 (design_studio-552, sitewide preview pattern): one 40px sound button, bottom right on the label line; it turns the
+           preview's sound on in place. A clip cut without sound (today's Home loops) opens the player at this episode with sound instead. */
+        var m = document.createElement('button');
+        m.type = 'button';
+        m.className = 'h2-cc-snd';
+        m.setAttribute('data-h2', 'psnd');
+        m.setAttribute('data-i', String(bi));
+        m.setAttribute('aria-label', 'Sound on: ' + a.n + ', Pickathon ' + (a.vy || a.y));
         m.innerHTML =
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
-        ph.appendChild(m);
+          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+        c.appendChild(m);
+        sndPlace(c);
         {
           try {
             var pp = v.play();
@@ -4080,17 +4247,68 @@ window.pkClimbRank = function (C, dd) {
         r._start = Math.max(0, L.indexOf(pick));
       }
       k += r._start;
+      if (r._edgeEnd) r._edgeEnd(1);
+      var st0 = r.getAttribute('data-h2') === 'cards' && !r._moved && window.innerWidth >= 1200;
+      if (st0 && !keep) k += 1; /* desktop opens with the opener as the first card on the left (design_studio-631) */
       if (keep) {
         var m = ccMid(r);
         k = m.i;
       }
       jumpTo(r, k);
+      if (st0) startEdge(r, k - 1);
     };
     if (window.requestAnimationFrame)
       requestAnimationFrame(function () {
         requestAnimationFrame(go);
       });
     else setTimeout(go, 30);
+  }
+  /* Dec 19 (design_studio-631): on desktop the reel loads with its first card fully in at the left edge, no left fade and no ‹ arrow;
+     the fade and the arrow come back the first time the reel moves (arrow, wheel, drag or swipe). The stylesheet's edge rules carry
+     !important, so the start state is set inline and removed on the first move. */
+  function startEdge(r, k0) {
+    var c0 = r.children[k0],
+      w = r.closest('.h2-ccw'),
+      al = w && w.querySelector('.h2-arl');
+    if (!c0) return;
+    r.style.setProperty('-webkit-mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    r.style.setProperty('mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    var dx = Math.round(r.getBoundingClientRect().left - c0.getBoundingClientRect().left);
+    if (dx > 0 && dx < 120) {
+      r.style.setProperty('scroll-snap-type', 'none', 'important');
+      r.style.setProperty('scroll-behavior', 'auto', 'important');
+      r.scrollLeft -= dx;
+      r.style.removeProperty('scroll-behavior');
+    }
+    if (al) al.style.setProperty('visibility', 'hidden', 'important');
+    var done = false,
+      end = function (silent) {
+        if (done) return;
+        done = true;
+        if (silent !== 1) r._moved = 1;
+        r._edgeEnd = null;
+        r.style.removeProperty('-webkit-mask-image');
+        r.style.removeProperty('mask-image');
+        r.style.removeProperty('scroll-snap-type');
+        if (al) al.style.removeProperty('visibility');
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+          r.removeEventListener(t, end);
+        });
+        r.removeEventListener('wheel', onWh);
+        if (w) w.removeEventListener('click', onArw, true);
+      },
+      onWh = function (e) {
+        if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0)) end(); /* a sideways wheel moves the reel; page scrolling doesn't */
+      },
+      onArw = function (e) {
+        if (e.target.closest && e.target.closest('.h2-arl,.h2-arr')) end();
+      };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+      r.addEventListener(t, end, { passive: true });
+    });
+    r.addEventListener('wheel', onWh, { passive: true });
+    if (w) w.addEventListener('click', onArw, true);
+    r._edgeEnd = end;
   }
   function loopFix(r) {
     var K = r._K || 0,
@@ -4447,7 +4665,7 @@ window.pkClimbRank = function (C, dd) {
   }
   function pnScroll() {
     clearTimeout(pnT);
-    if (window.innerWidth < 1200) return; /* Dec 14 17:45 (Zale, on his iPhone): phones and tablets scroll freely; the settle is for wheel and keys */
+    return; /* Dec 18 03:23 (Zale): Home scrolls freely on every size; no settle or lock on laptops either (was: wheel and keys at 1200+) */
     if (Date.now() < pnAuto) return;
     pnT = setTimeout(pnSettle, 220);
   }
@@ -4816,6 +5034,10 @@ window.pkClimbRank = function (C, dd) {
     if (!b) return;
     if (b.hasAttribute('data-h2tix')) {
       e.preventDefault();
+      if (window.__pkTix && b.classList.contains('pk-tb2x')) {
+        location.hash = window.__pkTix().href;
+        return;
+      }
       if (window.__pkTkSt && b.classList.contains('pk-tb2')) {
         location.hash = window.__pkTkSt.href;
         return;
@@ -4851,6 +5073,24 @@ window.pkClimbRank = function (C, dd) {
       toArchive(null);
       return;
     }
+    if (a === 'psnd') {
+      var sc = b.closest('.h2-cc'),
+        sv = sc && sc.querySelector('video.h2-cc-pv');
+      if (sv && hasSound(sv)) {
+        sv.muted = !sv.muted;
+        b.classList.toggle('is-on', !sv.muted);
+        b.setAttribute('aria-label', (sv.muted ? 'Sound on' : 'Sound off') + b.getAttribute('aria-label').replace(/^Sound o(n|ff)/, ''));
+        if (sv.paused) {
+          try {
+            sv.play();
+          } catch (x) {}
+        }
+        return;
+      }
+      var sp = sc && sc.querySelector('.h2-cc-ph');
+      if (sp) sp.click();
+      return;
+    }
     if (a === 'barch' || a === 'bph') {
       var sl = $('.h2-s5', root),
         ba = sl && sl._L && sl._L[+b.getAttribute('data-i')];
@@ -4869,9 +5109,7 @@ window.pkClimbRank = function (C, dd) {
            it, Home's own cards stand in, in Home order. */
         var bi = +b.getAttribute('data-i'),
           KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' },
-          W = (window.__pkDiscList || []).filter(function (v) {
-            return v && v.u;
-          }),
+          W = discW(),
           BL = [],
           i0 = -1;
         if (W.length) {
@@ -4881,6 +5119,8 @@ window.pkClimbRank = function (C, dd) {
           BL.forEach(function (v, k) {
             if (i0 < 0 && v.a === ba.n) i0 = k;
           });
+          /* the tapped episode plays the card's own song, so the preview and the sound match (Zale Dec 7); the rest is Watch's list as is */
+          if (i0 >= 0 && ba.vu && !/open\.spotify\.com/.test(ba.vu) && BL[i0].u !== ba.vu) BL[i0] = Object.assign({}, BL[i0], { u: ba.vu, y: ba.vy || ba.y, vn: '', si: '' });
           if (i0 < 0) {
             /* an act Watch doesn't carry: its Home set plays first, then Watch's list */
             BL.unshift({ u: ba.vu, a: ba.n, y: ba.vy || ba.y, s: '', c: ba.n, k: KC[ba.ctk] || '', th: ba.img || '', po: ba.p || '50% 40%' });
@@ -4978,9 +5218,7 @@ window.pkClimbRank = function (C, dd) {
     }
     if (a === 'watchdisc') {
       /* Watch's Discoveries playlist from its first episode; until Watch publishes the list, the Watch page itself */
-      var WD = (window.__pkDiscList || []).filter(function (v) {
-        return v && v.u;
-      });
+      var WD = discW();
       if (window.__pkRadio && WD.length)
         window.__pkRadio(
           WD.map(function (v) {
