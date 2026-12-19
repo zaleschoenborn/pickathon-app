@@ -37,7 +37,7 @@
     ['none', 'Stay nearby', 'Home or a hotel', 'i/pk-farmhouse-01.jpg', 'Sleep at home or nearby and come in each day. Day tickets have no camping.', ['Hotels and rentals nearby', 'Plan your way in each day', 'Drop-off at the Farmhouse entrance']],
   ];
   var TRAVEL = [
-    ['drive', 'Driving', 'Welcome Lot', 'i/pk-welcomelot-13.jpg', 'Park at the Welcome Lot, 19208 SE Foster Rd (don’t type “Pickathon” into your GPS). A free shuttle runs to the Farmhouse entrance until about 2 am, or walk the trail, about a mile.', ['Parking pass per car', 'Free shuttle to the gate', 'Or walk the trail']],
+    ['drive', 'Driving', 'Welcome Lot', 'i/pk-welcomelot-13.jpg', 'Park at the Welcome Lot, 19208 SE Foster Rd. A free shuttle runs to the Farmhouse entrance until about 2 am, or walk the trail, about a mile.', ['Don’t type “Pickathon” into your GPS', 'One parking pass per car']],
     ['shuttle', 'MAX + shuttle', 'No car needed', 'i/pk-welcomelot-01.jpg', 'Ride MAX to Lents Town Center, then the Pickathon Shuttle to the Farmhouse entrance. Your gear rides the bus with you.', ['From the airport, a train or a hotel', 'Shuttle ticket per rider over 12', 'Gear rides with you']],
     ['bike', 'Bike', 'Springwater Corridor', 'i/pk-farmhouse-24.jpg', 'Ride in on the Springwater Corridor. Group rides leave from Portland, and your gear rides the gear shuttle.', ['Free Bicycle Pass', 'A corral out front', 'Group rides from Portland']],
     ['drop', 'Drop-off', 'Rideshare or a friend', 'i/pk-farmhouse-01.jpg', 'A rideshare or a friend drops you at the Farmhouse entrance.', ['Farmhouse entrance', 'No parking pass needed', 'Same spot for pick-up']],
@@ -278,8 +278,7 @@
           return tile('travel', x[0], x[1], x[2], e.go === x[0], lk === x[0]);
         }).join('') +
         '</div>' +
-        (e.veh ? '<p class="pg-note">You’re bringing a vehicle to camp, so you’ll drive in.</p>' : '') +
-        panel(d[4], d[5]),
+        panel(d[4], d[5], e.veh ? '<p class="pg-note">You’re bringing a vehicle to camp, so you’ll drive in.</p>' : ''),
       ok: true,
     };
   }
@@ -307,7 +306,7 @@
         '</b>' +
         (total && !A.real() ? '<span>About ' + A.money(total) + ' for your group, fee included. Prices may change.</span>' : '') +
         '</p>' +
-        sec('Getting in', esc(t ? t[4] : ''), ['Every way in', 'step:arrive']) +
+        sec('Getting in', esc(t ? t[4] + (t[0] === 'drive' ? ' Don’t type “Pickathon” into your GPS.' : '') : ''), ['Every way in', 'step:arrive']) +
         sec('Settling in', esc(s ? s[4] : ''), ['Every way to stay', 'step:sleep']) +
         sec('What to bring', esc(bring.join(', ').replace(/, ([^,]*)$/, ', and $1')) + '. No fires, pets, generators or outside alcohol.', ['Everything before you go', 'step:pack']) +
         sec('Good to know', 'Food and drink are on the farm all weekend, and water is free. Bring a past Pickathon cup or dish, or buy a dish token once and take the dish home.' + (p.kid ? ' Coyote is the kids’ neighborhood.' : ''), ['Food, water, kids and access', 'step:farm']) +
