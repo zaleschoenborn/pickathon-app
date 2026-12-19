@@ -623,6 +623,42 @@ docOn('keydown', function (e) { if (e.key === 'Escape' && $('.sx-sheet')) closeS
 el.addEventListener('scroll', onScroll, true); docOn('scroll', onScroll, true);
 el.addEventListener('timeupdate', function (e) { var v = e.target; if (!v.classList || !v.classList.contains('sx-pv') || !v.duration) return; var g = v.parentNode.querySelector('.sx-pg i'); if (g) g.style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; }, true);
 el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var b = e.target.closest && e.target.closest('.sx-tile.sx-pvbox'); if (!b || b === HOV) return; HOV = b; clearTimeout(hT); hT = setTimeout(function () { if (HOV === b) startPv(b); }, 800); });
+/* Dec 18 23:44-23:51 (Zale approved the mock, dropped the extra button): hovering a Summer poster for half a second grows a card over it,
+   Netflix-style: that summer's lead video plays silently on top with a thin gold progress line and a sound-off mark, then one gold play
+   button (plays that video and on through its season), "SUMMER YEAR", the summer's line, and "N VIDEOS · top places". A click anywhere
+   else on the card opens the summer. Leaving the card shrinks it back to the poster. */
+var HC = null, hcT = 0;
+function hcPick(y, line) { var best = -1, img = -1, lf = fold(line || ''); for (var k0 = 0; k0 < E.length; k0++) { var b0 = fold(band(E[k0])); if (String(E[k0][3]) === String(y) && b0.length > 2 && lf.indexOf(b0) >= 0 && E[k0][5]) return k0; }   /* the act the summer's own line names leads */
+  for (var k = 0; k < E.length; k++) { if (String(E[k][3]) !== String(y)) continue; if ((D.pe || {})[k]) { best = k; break; } if (img < 0 && E[k][5]) img = k; } return best >= 0 ? best : img; }
+function hcOff() { clearTimeout(hcT); if (HC) { var c = HC; HC = null; c.classList.remove('on'); setTimeout(function () { c.remove(); }, 180); } }
+function hcOn(a) {
+  var y = (a.getAttribute('aria-label') || '').replace(/^Pickathon (\d{4}).*$/, '$1'); if (!/^\d{4}$/.test(y)) return;
+  var r = (D.yrs || []).filter(function (x) { return String(x[0]) === y; })[0] || [y, '', ''];
+  var k = hcPick(y, r[2]); var e = k >= 0 ? E[k] : null, n = 0, cnt = {};
+  for (var j = 0; j < E.length; j++) if (String(E[j][3]) === y) { n++; var t0 = (SH[E[j][7]] || {}).t; if (t0 && t0 !== '_') cnt[t0] = (cnt[t0] || 0) + 1; }
+  var top = Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).slice(0, 2);
+  var pv = k >= 0 ? (D.pe || {})[k] : '', im = e && e[5] ? iurl(e[5]) : '';
+  var ser = e ? ((e[9] && e[9] !== '_') ? e[9] : (SH[e[7]] || {}).t || '') : '';
+  var cap = e ? esc(band(e)) + (e[2] ? ' \u00b7 \u201c' + esc(e[2]) + '\u201d' : '') + (ser && ser !== '_' ? ' \u00b7 ' + esc(ser) : '') : '';
+  var c = document.createElement('div'); c.className = 'sx-hc'; c.setAttribute('data-y', y);
+  c.innerHTML = '<div class="m">' + (im ? '<img alt="" src="' + esc(im) + '"' + (e[6] ? ' style="object-position:' + esc(e[6]) + '"' : '') + '>' : '') + (pv ? '<video muted playsinline loop preload="auto" src="' + esc((pv.indexOf('hero_') === 0 ? 'tools/lineup_2027_r1/previews/' + pv : PVD + pv) + '.mp4') + '"></video>' : '') + '<span class="g"><i></i></span><span class="mu" aria-hidden="true">' + SND + '</span>' + (cap ? '<span class="cp">' + cap + '</span>' : '') + '</div>' +
+    '<div class="b"><button type="button" class="pl" aria-label="Play Summer ' + y + '" title="Play Summer ' + y + '"' + (k >= 0 ? ' data-ep="' + k + '"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>' +
+    '<b class="sx-d" title="Open Summer ' + y + '">Summer ' + y + '</b>' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + '<em>' + n + (n === 1 ? ' video' : ' videos') + (top.length ? ' \u00b7 ' + top.map(esc).join(' \u00b7 ') : '') + '</em></div>';
+  var R0 = a.getBoundingClientRect(), W = 400, L = Math.max(16, Math.min(innerWidth - W - 16, R0.left + R0.width / 2 - W / 2)), T = Math.max(76, R0.top + R0.height / 2 - 215);
+  c.style.left = Math.round(L) + 'px'; c.style.top = Math.round(T) + 'px';
+  /* Dec 18 23:59 (Zale): a click on the card starts the video with sound; only the summer's name opens the summer */
+  c.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); var nm = ev.target.closest('.sx-d'); hcOff(); if (nm) { var h = a.getAttribute('href'); if (h) location.hash = h.replace(/^#/, ''); return; } if (k >= 0) goEp(k); });
+  c.addEventListener('mouseleave', function (ev) { if (ev.relatedTarget && a.contains(ev.relatedTarget)) return; hcOff(); });
+  (el.shadowRoot || el).appendChild ? el.appendChild(c) : document.body.appendChild(c);
+  HC = c; requestAnimationFrame(function () { c.classList.add('on'); });
+  var v = c.querySelector('video'); if (v) { v.addEventListener('playing', function () { v.classList.add('on'); });
+    /* once the visitor has clicked anything on the site (entering Watch counts), the browser lets the clip play with sound */
+    var act = false; try { act = !!(navigator.userActivation && navigator.userActivation.hasBeenActive); } catch (x) {}
+    if (act) { v.muted = false; c.classList.add('snd'); } v.addEventListener('timeupdate', function () { if (v.duration) c.querySelector('.g i').style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; }); try { var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () { v.muted = true; c.classList.remove('snd'); try { v.play(); } catch (x) {} }); } catch (x) {} }
+}
+el.addEventListener('mouseover', function (e) { if (!HOVER) return; var a = e.target.closest && e.target.closest('a.sx-yr'); if (!a) return; if (HC && HC._a === a) return; clearTimeout(hcT); hcT = setTimeout(function () { hcOff(); hcOn(a); if (HC) HC._a = a; }, 500); });
+el.addEventListener('mouseout', function (e) { var a = e.target.closest && e.target.closest('a.sx-yr'); if (!a) return; var to = e.relatedTarget; if (to && (a.contains(to) || (HC && HC.contains(to)))) return; clearTimeout(hcT); if (HC && HC._a === a) hcOff(); });
+docOn('scroll', function () { if (HC) hcOff(); }, true);
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
