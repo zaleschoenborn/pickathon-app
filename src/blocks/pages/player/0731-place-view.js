@@ -386,10 +386,6 @@
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17{background:#1C1816!important;flex-wrap:wrap!important;z-index:9!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn{max-width:none!important;flex:1 0 100%!important;height:56px!important;justify-content:center!important;padding:0 60px!important;box-sizing:border-box!important}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-days{flex:1 0 100%!important}',
-      '.pkpv-hdl{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:8;display:none;align-items:center;gap:8px;pointer-events:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}',
-      '.pkpv-hdl i{display:block;width:36px;height:4px;border-radius:2px;background:rgba(242,237,227,.7)}',
-      '.pkpv-hdl span{font:700 11px/1 ' + F + ';letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,227,.8)}',
-      'html.pkpl-pvh .pkpv-hdl{display:flex}',
       /* Dec 17 20:52 (Zale): once the photo starts to shrink it has a finished bottom edge, and the buttons slide under it */
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win .pkpv-gal.pkpv-g17e{box-shadow:0 1px 0 rgba(242,237,227,.14),0 14px 18px -10px rgba(0,0,0,.8)!important;overflow-y:hidden}',
       'html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{will-change:clip-path}',
@@ -1289,11 +1285,11 @@
       w.parentNode.insertBefore(sp, w.nextSibling);
       w.style.setProperty('height', HM + 'px', 'important'); w.style.setProperty('min-height', '0', 'important');
       w.style.setProperty('overflow', 'visible', 'important'); w.style.setProperty('z-index', '6', 'important');
-      if (pg) { pg.style.setProperty('top', HM + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
+      if (pg) { pg.style.setProperty('top', (HM + (window.innerWidth < 900 ? 72 : 0)) + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
       w.__last = -1;
     }
     var hf = document.documentElement.classList, half9 = hf.contains('pkpl-pvh') && !hf.contains('pkpl-pvp') && !w.__hm;
-    var H0b = half9 ? Math.min(w.__h0, Math.max(200, Math.round(innerHeight * 0.56 - 60 - 50))) : w.__h0;   /* Dec 18 14:06 (Zale): at half the photo fills the card above the day row and the first schedule line (Zale 14:24: photo is key); pulled up, it grows */
+    var H0b = half9 ? Math.min(w.__h0, Math.max(200, Math.round(innerHeight * 0.56 - 72 - 60 - 50))) : w.__h0;   /* Dec 18 14:06 (Zale): at half the photo fills the card above the day row and the first schedule line (Zale 14:24: photo is key); pulled up, it grows */
     if (w.__hu !== H0b) { w.__hu = H0b; var sp9 = w.parentNode.querySelector('.pkpv-sp17'); if (sp9) sp9.style.height = (H0b - w.__hm) + 'px'; w.__last = -1; }
     var HMb = w.__hm, st0 = el.scrollTop, s = Math.max(0, Math.min(st0, H0b - HMb)), pull = st0 < 0 ? -st0 : 0, gh = H0b - s + pull;   /* Dec 17 20:52 (Zale): pulled down at the top, the photo grows from its center instead of sliding */
     if (st0 === w.__last) return; w.__last = st0;
@@ -1317,11 +1313,35 @@
     n = n || (hood() || {}).n || '';
     return w ? n + ' \u00b7 ' + w : n;   /* Zale 14:24: nothing picked reads just 'Paddock' */   /* Dec 18 14:06 (Zale): 'Paddock · Music', 'Paddock · Art', or 'Paddock · Neighborhood' with nothing picked */
   }
-  function pvHandle() {   /* Dec 18 (Zale 11:58, Studio -547 note 3): the half card shows the same pull handle as the guide, with its word */
-    if (!el) return; if (!el.querySelector('.pkpv-hdl')) { var d = E('div', 'pkpv-hdl'); d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i><span class="pkpv-hn"></span>'; el.appendChild(d); }
-    var t9 = plWhat('', 0), h9 = hood() || {}, sp = el.querySelector('.pkpv-hdl .pkpv-hn');
-    if (sp && sp.__t !== t9 + h9.ic) { sp.__t = t9 + h9.ic; sp.innerHTML = ''; if (h9.ic) { var i9 = E('img'); i9.alt = ''; i9.src = h9.ic; sp.appendChild(i9); } sp.appendChild(E('b', '', t9)); }
-    var pb = el.querySelector('.pkpv-pn b'); if (pb && pb.textContent !== t9) pb.textContent = t9;
+  function pvHandle() {   /* Dec 18 15:45 (Zale; Studio -569 ONE BAR): the place card starts with the sitewide bar at every height: 72px glass, handle on its
+     top edge, the place's mark and name, what's picked under it (key word gold), one gold ring on the right for the thumb (play this place's sets) */
+    if (!el) return;
+    var d = el.querySelector('.pkpv-hdl');
+    if (!d) {
+      d = E('div', 'pkpv-hdl'); d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0');
+      d.innerHTML = '<i class="g" aria-hidden="true"></i><img class="mk" alt=""><span class="tx"><b></b><small></small></span><button type="button" class="pp" aria-label="Play this place"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
+      el.insertBefore(d, el.firstChild);
+      d.querySelector('.pp').onclick = function (e) {
+        e.stopPropagation(); e.preventDefault();
+        var r = [].filter.call(el.querySelectorAll('.pkpv-ar'), function (x) { return /, play$/.test(x.getAttribute('aria-label') || ''); })[0];
+        if (r) r.click();
+      };
+    }
+    var h9 = hood() || {}, L = { mission: 'Mission', art: 'Art', music: 'Music', djs: 'DJs', literary: 'Readings', wellness: 'Wellness', family: 'Family', comedy: 'Comedy', food: 'Food', curation: 'Curation', craft: 'Craft', drinks: 'Drinks' };
+    var k = S.tab === 'art' ? 'art' : S.tab === 'mission' ? 'mission' : (S.chip && S.chip !== 'all' ? S.chip : ''), w = L[k] || '';
+    var kind = ({ stage: 'Stage neighborhood', around: 'Gathering neighborhood', camp: 'Camping neighborhood' })[h9.k || 'around'] || 'Neighborhood';
+    var key9 = (h9.n || '') + '|' + k + '|' + (h9.ic || '');
+    if (d.__k !== key9) {
+      d.__k = key9;
+      var mk = d.querySelector('.mk'); if (h9.ic) { mk.src = h9.ic; mk.hidden = false; } else mk.hidden = true;
+      d.querySelector('.tx b').textContent = h9.n || '';
+      var sm = d.querySelector('.tx small'); sm.innerHTML = '';
+      if (w) { sm.appendChild(E('em', '', w)); sm.appendChild(document.createTextNode(k === 'art' ? ' \u00b7 Builds by year' : k === 'mission' ? ' \u00b7 Stories' : ' \u00b7 Schedule')); }
+      else sm.textContent = kind;
+      d.setAttribute('aria-label', (h9.n || '') + (w ? ', ' + w : ''));
+    }
+    var has = [].some.call(el.querySelectorAll('.pkpv-ar'), function (x) { return /, play$/.test(x.getAttribute('aria-label') || ''); });
+    d.querySelector('.pp').hidden = !has || k === 'art';
     el.classList.toggle('pkpv-lk', S.tab === 'art' || S.tab === 'mission' || !!(S.chip && S.chip !== 'all')); }
   function pv17Hook() {
     pvHandle();
