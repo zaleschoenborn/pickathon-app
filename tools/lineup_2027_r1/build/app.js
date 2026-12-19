@@ -123,10 +123,10 @@
   // Dec 15 (Zale "Yes, one shelf for all", design_studio-247): every act on the lineup is an episode. An act with a promo plays it; an act
   // without one sits in the list as a still (its photo in the window, no play ring) with the same pull-down shelf and notes.
   function luIt(x) {
-    var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '';
-    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk };
+    var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '', sets = x.closest('.ss-lu27') && window.__lu27Sets ? window.__lu27Sets(an) : [];
+    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets };
     // Dec 17 00:40 (Zale): a lineup tile is not an episode and not a "Promo": it reads the act's style, the name, and the song when we hold it
-    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk };
+    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets };
   }
     // Dec 19 (ds-675, Zale 10:48-11:10): a filtered summer names its filter in the player's series spot ('Pickathon 2013 · Folk & songwriters')
   window.__luFlt = function (lu) { var sl = lu && lu.querySelector('.ss-sel'); if (!sl) return ''; var dd = lu.querySelector('.ss-dd'); if (dd && dd.hidden) return '';
@@ -557,6 +557,13 @@
       var st = (D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {}, hd = D.hoods && st.h && D.hoods[st.h];
       return [dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]).toLowerCase(), hd ? hd.n : (st.n || '')].filter(Boolean).join(' \u00b7 '); } catch (x) { return ''; } };
     function D27() { var a = window.__pkApp, st = (a && a.state) || window.__pkSt || {}; return st.data || null; }
+    // Dec 19 (phone_player_model_dec19, ds-677): every set an act plays, in weekend order, for the tile's on-photo line ('FRI 9:15 · Woods', '+1')
+    // and for Schedule with all their sets lit. Fields: id (the set id the stars use), d (date), day ('FRI'), t ('9:15 PM'), pl (neighborhood, else stage), lab.
+    window.__lu27Sets = function (nm) { try { var D = D27(); if (!D) return []; var ak = ''; Object.keys(D.artists || {}).forEach(function (k) { if (!ak && D.artists[k].n === nm) ak = k; });
+      if (!ak) return []; return (D.sets || []).filter(function (x) { return x.a === ak; }).sort(function (a, b) { return mn(a.s) + (a.d < b.d ? -1e5 : a.d > b.d ? 1e5 : 0) - mn(b.s); }).map(function (z) {
+        var st = (D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {}, hd = D.hoods && st.h && D.hoods[st.h], dy = String(dnL(z.d, 1)).toUpperCase(), t = t12((z.s || '').split(' ')[1]), pl = hd ? hd.n : (st.n || '');
+        return { id: z.id, d: z.d, day: dy, t: t, pl: pl, lab: [dy + ' ' + t.replace(/ [AP]M$/, ''), pl].filter(Boolean).join(' \u00b7 ') }; }); } catch (x) { return []; } };
+
     function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function mn(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return 0; var h = +m[1]; return (h < 6 ? h + 24 : h) * 60 + +m[2]; }
     // Dec 15 (Zale, filter bar draft 4): the day strip shows the date. While 2026 stands in for 2027, the 2027 dates show (Aug 5-8, Thu-Sun)
