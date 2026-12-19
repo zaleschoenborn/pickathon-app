@@ -456,3 +456,12 @@
 #arc .sx-mini .sx-ring{top:34%;width:38px;height:38px;margin:-19px 0 0 -19px}
 #arc .sx-mini .sx-ring svg{width:18px;height:18px}
 #arc .sx .sx-mini-t .sx-mini-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+
+/* Dec 18 23:35 (Zale): one standard for series marks on Watch: the gold vector mark sits IN FRONT of the series name, same as every
+   other view; no black box, no chip, never above the name on its own */
+#arc .sx .sx-sl,#arc .sx .sx-oser .sx-sl,#arc .sx .sx-ov .sx-oser .sx-sl,#arc .sx .sx-ac-t .sx-acser .sx-sl,#arc .sx .sx-lab2 .sx-oser .sx-sl{width:20px!important;height:20px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain}
+#arc .sx .sx-oser{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;gap:8px!important}
+#arc .sx .sx-show-t,#arc .sx .sx-stg-t{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+#arc .sx .sx-show-t>*:not(.sx-hi):not(.sx-show-n):not(.sx-stg-n),#arc .sx .sx-stg-t>*:not(.sx-hi):not(.sx-stg-n):not(.sx-show-n){grid-column:1/-1}
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi,#arc .sx .sx-hero .sx-hk .sx-hi,#arc .sx .sx-mini-t .sx-hi,.sx-hk .sx-hi{width:30px!important;height:30px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important;object-fit:contain}
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:34px!important;height:34px!important}

@@ -2336,6 +2336,7 @@
   function close(viaPop) {
     if (!o || o.classList.contains('pk-vo-idle')) return;
     try { document.documentElement.classList.remove('pk-dcblur'); o.classList.remove('pk-vo-xonly'); } catch (x) {}
+    try { (PH.bgv || []).forEach(function (v0) { if (v0.isConnected) { var p0 = v0.play(); if (p0 && p0.catch) p0.catch(function () {}); } }); PH.bgv = null; } catch (x) {}
     if (viaPop !== true && VD > 0) {
       skipApp();
       try {
@@ -2695,6 +2696,22 @@
        video goes, each captioned with who played and the year; nothing plays until a set (or the ring) is picked. Everything behind the
        card blurs and dims so the card is the only sharp thing, and the card carries only an X (back arrow leaves, X closes a layer). */
     document.documentElement.classList.toggle('pk-dcblur', !!(ctx && ctx.blur && !phOn()));
+    /* Dec 18 23:32 (Zale: Geese kept animating behind the Goth Babe card): the page's silent clips stop while the card is up, and go on
+       when it closes */
+    try {
+      if (!PH.bgvT) PH.bgvT = setInterval(function () {
+        if (!o || o.classList.contains('pk-vo-idle') || phOn()) return;
+        var R1 = [document], lh1 = document.getElementById('lx-host') || document.querySelector('.lx-host');
+        if (lh1 && lh1.shadowRoot) R1.push(lh1.shadowRoot);
+        R1.forEach(function (r1) { r1.querySelectorAll('video').forEach(function (v1) { if (!o.contains(v1) && !v1.paused) { try { v1.pause(); (PH.bgv = PH.bgv || []).push(v1); } catch (x) {} } }); });
+      }, 400);
+      if (!PH.bgv) {
+        PH.bgv = [];
+        var R0 = [document], lh0 = document.getElementById('lx-host') || document.querySelector('.lx-host');
+        if (lh0 && lh0.shadowRoot) R0.push(lh0.shadowRoot);
+        R0.forEach(function (r0) { r0.querySelectorAll('video').forEach(function (v0) { if (!o.contains(v0) && !v0.paused) { try { v0.pause(); PH.bgv.push(v0); } catch (x) {} } }); });
+      }
+    } catch (x) {}
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     if (ctx && ctx.cover && ctx.cover.length && !phOn() && !(i0 > 0)) phCover(ctx);
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
@@ -4066,7 +4083,17 @@
         '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>';
       PH.dcAct = function (e) {
         var b = e.target.closest && e.target.closest('[data-dc]');
-        if (!b) return;
+        /* Dec 18 23:33 (Zale: "this whole video is not clickable"): a click anywhere on the picture plays it, and on the playing video
+           pauses or plays it, like every video player; only the other controls and links keep their own job */
+        if (!b) {
+          if (e.target.closest && e.target.closest('button,a,input,[role=button]')) return;
+          e.stopPropagation();
+          if (o.classList.contains('pk-vo-cue')) { phUncue(); PH.paused = false; play(); dcWake(); return; }
+          var pp1 = box.querySelector('[data-dc="pp"]');
+          if (pp1) phPP(pp1);
+          dcWake();
+          return;
+        }
         e.stopPropagation();
         var w = b.getAttribute('data-dc');
         /* a cued opening (silent loop): play, previous and next all leave the loop and start the real video with sound */
@@ -4081,6 +4108,9 @@
         dcWake();
       };
       ov.addEventListener('click', PH.dcAct);
+      /* hover names every control (Zale 23:33: "it should have some label") */
+      ov.addEventListener('mouseover', function (e) { var c = e.target.closest && e.target.closest('button[aria-label]'); if (c) c.title = c.getAttribute('aria-label'); });
+      box.addEventListener('click', function (e) { if (dcOn() && o.classList.contains('pk-vo-cue') && e.target.closest && e.target.closest('.pk-vo-cv') && !e.target.closest('button')) { e.stopPropagation(); phUncue(); PH.paused = false; play(); } });
       box.appendChild(ov);
       box.addEventListener('mouseenter', function () { DC.in = true; dcWake(); });
       box.addEventListener('mouseleave', function () {
@@ -4470,8 +4500,16 @@
       /* Dec 18 (Zale 01:29-01:41, Netflix-style): in a series the bar says which show and which episode, like Netflix's
          "Show  S2 · E3": series logo, series name, season and episode; the band is the big name above */
       if (!lu && shm && !shm.artist && (M.vn || shm.show) && q.y && !q.still) {
-        var snm = String(M.vn || shm.show || '').replace(/\s+(Sessions|Series|Stage)$/i, '');
-        now.innerHTML = (M.si ? '<img class="si" src="' + dcEsc(phSvg(M.si, M.vn)) + '" alt="">' : '') + '<b class="sn">' + dcEsc(snm) + '</b><i class="se">S' + dcEsc(String(q.y)) + ' \u00b7 E' + ni + '</i>' + (q.s ? '<em>' + dcEsc(q.s) + '</em>' : '');
+        /* Dec 18 23:32 (Zale: the WOODS lockup sat misplaced by the controls, under a genre word): one standard, the series lockup ABOVE
+           the band (mark, full series name, "Season 2022 · Episode 1" in gold), the band big, the song in quotes under it */
+        var snm = String(M.vn || shm.show || '');
+        var kE = ov.querySelector('.k');
+        kE.innerHTML = (M.si ? '<img class="si" src="' + dcEsc(phSvg(M.si, M.vn)) + '" alt="">' : '') + '<b class="sn">' + dcEsc(snm) + '</b><i class="se">Season ' + dcEsc(String(q.y)) + (nq.length > 1 ? ' \u00b7 Episode ' + ni : '') + '</i>';
+        kE.classList.add('pk-lk');
+        phDcCss();
+        now.innerHTML = q.s && !/^pt\.? ?\d+$/i.test(q.s) ? '<em>\u201c' + dcEsc(q.s) + '\u201d</em>' : '';
+      } else {
+        var kE2 = ov.querySelector('.k'); if (kE2) kE2.classList.remove('pk-lk');
       }
       /* the band's name fits on one line: 60px down to 30px, never cut off */
       try {
@@ -4484,7 +4522,7 @@
       var pb = o.querySelector('.pk-dc-pb');
       if (pb) {
         var ser = shm && !shm.artist && shm.key !== 'lu27';
-        var snm2 = ser ? String(M.vn || shm.show || '').replace(/\s+(Sessions|Series|Stage)$/i, '') : (shm && shm.artist ? (shm.show || nm) + ' at Pickathon' : (shm && shm.show) || nm);
+        var snm2 = ser ? String(M.vn || shm.show || '') : (shm && shm.artist ? (shm.show || nm) + ' at Pickathon' : (shm && shm.show) || nm);
         var li2 = pb.querySelector('.r1 img');
         if (M.si) { li2.src = phSvg(M.si, M.vn); li2.hidden = false; } else li2.hidden = true;
         pb.querySelector('.r1 b').textContent = snm2;
@@ -5597,6 +5635,13 @@
       P + ' .pk-dcsm .it:hover{background:rgba(242,237,227,.06)}',
       P + ' .pk-dcsm .it b{display:block;font:700 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif}',
       P + ' .pk-dcsm .it.on b{color:#F2CF62}',
+      '.pk-vo.pk-vo-dc:not(#pkz#pkz) .pk-dc-nxe{display:none!important}',
+      '.pk-vo.pk-vo-cue:not(#pkz#pkz) .pk-vo-spn{display:none!important}',
+      '.pk-vo.pk-vo-dc:not(#pkz#pkz) .pk-vo-cv{cursor:pointer}',
+      '.pk-vo:not(#pkz#pkz) .k.pk-lk{display:flex!important;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;margin-bottom:8px}',
+      '.pk-vo:not(#pkz#pkz) .k.pk-lk .si{width:26px;height:26px;object-fit:contain;background:#15110F;border-radius:7px;padding:4px;box-sizing:content-box}',
+      '.pk-vo:not(#pkz#pkz) .k.pk-lk .sn{font:400 19px/1 "Pickathon 2014",sans-serif;color:#F2EDE3;letter-spacing:.01em}',
+      '.pk-vo:not(#pkz#pkz) .k.pk-lk .se{font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}',
       P + ' .pk-dcsm .it small{display:block;margin-top:3px;font:500 13px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#A89F92}'
     ].join('');
     document.head.appendChild(st);
