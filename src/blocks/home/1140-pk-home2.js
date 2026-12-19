@@ -4210,17 +4210,68 @@ window.pkClimbRank = function (C, dd) {
         r._start = Math.max(0, L.indexOf(pick));
       }
       k += r._start;
+      if (r._edgeEnd) r._edgeEnd(1);
+      var st0 = r.getAttribute('data-h2') === 'cards' && !r._moved && window.innerWidth >= 1200;
+      if (st0 && !keep) k += 1; /* desktop opens with the opener as the first card on the left (design_studio-631) */
       if (keep) {
         var m = ccMid(r);
         k = m.i;
       }
       jumpTo(r, k);
+      if (st0) startEdge(r, k - 1);
     };
     if (window.requestAnimationFrame)
       requestAnimationFrame(function () {
         requestAnimationFrame(go);
       });
     else setTimeout(go, 30);
+  }
+  /* Dec 19 (design_studio-631): on desktop the reel loads with its first card fully in at the left edge, no left fade and no ‹ arrow;
+     the fade and the arrow come back the first time the reel moves (arrow, wheel, drag or swipe). The stylesheet's edge rules carry
+     !important, so the start state is set inline and removed on the first move. */
+  function startEdge(r, k0) {
+    var c0 = r.children[k0],
+      w = r.closest('.h2-ccw'),
+      al = w && w.querySelector('.h2-arl');
+    if (!c0) return;
+    r.style.setProperty('-webkit-mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    r.style.setProperty('mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    var dx = Math.round(r.getBoundingClientRect().left - c0.getBoundingClientRect().left);
+    if (dx > 0 && dx < 120) {
+      r.style.setProperty('scroll-snap-type', 'none', 'important');
+      r.style.setProperty('scroll-behavior', 'auto', 'important');
+      r.scrollLeft -= dx;
+      r.style.removeProperty('scroll-behavior');
+    }
+    if (al) al.style.setProperty('visibility', 'hidden', 'important');
+    var done = false,
+      end = function (silent) {
+        if (done) return;
+        done = true;
+        if (silent !== 1) r._moved = 1;
+        r._edgeEnd = null;
+        r.style.removeProperty('-webkit-mask-image');
+        r.style.removeProperty('mask-image');
+        r.style.removeProperty('scroll-snap-type');
+        if (al) al.style.removeProperty('visibility');
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+          r.removeEventListener(t, end);
+        });
+        r.removeEventListener('wheel', onWh);
+        if (w) w.removeEventListener('click', onArw, true);
+      },
+      onWh = function (e) {
+        if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0)) end(); /* a sideways wheel moves the reel; page scrolling doesn't */
+      },
+      onArw = function (e) {
+        if (e.target.closest && e.target.closest('.h2-arl,.h2-arr')) end();
+      };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+      r.addEventListener(t, end, { passive: true });
+    });
+    r.addEventListener('wheel', onWh, { passive: true });
+    if (w) w.addEventListener('click', onArw, true);
+    r._edgeEnd = end;
   }
   function loopFix(r) {
     var K = r._K || 0,
