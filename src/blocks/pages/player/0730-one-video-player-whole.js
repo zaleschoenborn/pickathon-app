@@ -5704,7 +5704,7 @@
       if (up && box) { b.style.top = Math.round(box.getBoundingClientRect().bottom) + 'px'; b.style.bottom = 'auto'; }
       else { b.style.top = 'auto'; b.style.bottom = '0px'; }
       var nb = PH.cb && (PH.cb.querySelector('.nm') || PH.cb.querySelector('b')), im = PH.cb && PH.cb.querySelector('img');
-      var nm = nb ? nb.textContent.trim() : ((PH.M && PH.M.vn) || '');
+      var nm = INL && INL.lab ? INL.lab : nb ? nb.textContent.trim() : ((PH.M && PH.M.vn) || '');
       var k = phSvgSlug(im ? im.getAttribute('src') : '', nm), mk = b.querySelector('.mk');
       var mu = k ? 'url(tools/lineup_2027_r1/img/series_svg/' + k + '.svg)' : '';
       if (mk._u !== mu) { mk._u = mu; mk.style.webkitMaskImage = mu; mk.style.maskImage = mu; }
@@ -6604,7 +6604,7 @@
     inlCss();
     var re = !!INL;
     if (INL) cancelAnimationFrame(INL.raf);
-    INL = { host: host, hk: hk || {}, k: '', st: '', bo: (hk && hk.barBottom) || 0, nobar: false, raf: 0 };
+    INL = { host: host, hk: hk || {}, lab: String(label || '').split(' \u00b7 ')[0], k: '', st: '', bo: (hk && hk.barBottom) || 0, nobar: false, raf: 0 };
     var n0 = NOHP;
     NOHP = 1;
     try { show(list, label || '', nm, yr, ctx, i0); } finally { NOHP = n0; }
