@@ -517,6 +517,15 @@ window.pkClimbRank = function (C, dd) {
       drawButtons();
     } catch (x) {}
   });
+  /* Dec 18 (Zale 17:05; design_studio-587/-597, site_build-221): the desktop pill reads window.__pkTix() (0009):
+     "Tickets" / "Finish tickets" in gold, "My Pickathon" in quiet glass, with the tilted ticket glyph; it is never missing or tucked */
+  window.addEventListener('storage', function () {
+    try {
+      drawButtons();
+    } catch (x) {}
+  });
+  var TIXG =
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="transform:rotate(-18deg)"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2z"/><path d="M15 6.5v1.6M15 11.2v1.6M15 15.9v1.6" stroke-linecap="round"/></svg>';
   function drawButtons() {
     var t = null;
     try {
@@ -553,8 +562,32 @@ window.pkClimbRank = function (C, dd) {
       }
       tl.hidden = !hl;
     }
-    var tb = document.getElementById('pk-tb2');
-    if (tb) {
+    var tb = document.getElementById('pk-tb2'),
+      TX = null;
+    try {
+      TX = window.__pkTix ? window.__pkTix() : null;
+    } catch (e) {}
+    if (tb && TX) {
+      var r2 = route(),
+        hide = r2 === 'tickets' || !!document.getElementById('pk-co');
+      tb.classList.add('pk-tb2w');
+      tb.classList.remove('is-tucked');
+      if (hide) tb.setAttribute('data-off', '');
+      else tb.removeAttribute('data-off');
+      var hx = hide
+        ? ''
+        : '<button type="button" class="pk-tb2 pk-tb2x is-' +
+          TX.state +
+          '" data-h2tix="1">' +
+          TIXG +
+          '<span>' +
+          esc(TX.label) +
+          '</span></button>';
+      if (tb._h !== hx) {
+        tb.innerHTML = hx;
+        tb._h = hx;
+      }
+    } else if (tb) {
       tb.classList.add('pk-tb2w');
       if (off) tb.setAttribute('data-off', '');
       else tb.removeAttribute('data-off');
@@ -4816,6 +4849,10 @@ window.pkClimbRank = function (C, dd) {
     if (!b) return;
     if (b.hasAttribute('data-h2tix')) {
       e.preventDefault();
+      if (window.__pkTix && b.classList.contains('pk-tb2x')) {
+        location.hash = window.__pkTix().href;
+        return;
+      }
       if (window.__pkTkSt && b.classList.contains('pk-tb2')) {
         location.hash = window.__pkTkSt.href;
         return;
