@@ -3160,4 +3160,51 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   color: var(--ds-text);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+/* Dec 18 (design_studio-549/-552, sitewide preview pattern): while a card's silent preview plays, the play ring fades out; when the
+   preview ends (three passes) it holds its last frame and the ring fades back. The words stay bottom left the whole time. One 40px
+   sound button sits at the right end of the label line. */
+#pkh2 .h2-s5 .h2-ccw .h2-cc .h2-ring {
+  transition: opacity .4s var(--ds-ease, ease), background-color .2s linear;
+}
+
+#pkh2 .h2-s5 .h2-ccw .h2-cc.h2-cc-live:not(.h2-cc-done) .h2-ring {
+  opacity: 0;
+}
+
+#pkh2 .h2-s5 .h2-cc .h2-cc-snd {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  top: auto;
+  bottom: 120px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(20,17,18,.6);
+  color: var(--ds-text);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#pkh2 .h2-s5 .h2-cc .h2-cc-snd:hover {
+  background: rgba(20,17,18,.8);
+}
+
+#pkh2 .h2-s5 .h2-cc .h2-cc-snd:focus-visible {
+  outline: 2px solid var(--ds-gold);
+  outline-offset: 2px;
+}
+
+#pkh2 .h2-s5 .h2-cc .h2-cc-snd::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
 }
