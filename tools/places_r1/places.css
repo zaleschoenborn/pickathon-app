@@ -3325,3 +3325,15 @@ html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem{transition:background-colo
 html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem.show{background-color:rgba(242,237,227,.04)!important;border-color:rgba(242,237,227,.24)!important;box-shadow:inset 0 -3px 0 #F2CF62!important}
 html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem:hover,html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem:focus-visible{background-color:rgba(242,237,227,.18)!important;border-color:#F2EDE3!important;transform:translateY(-2px)}
 }
+/* Dec 19 00:44 (Zale): inside a place the experience buttons are the guide's square tiles (one set of controls: the same tile, icon and word as "Pick a guide"), clear of the photo, with the days in the same block */
+@media (min-width:900px){
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(72px,1fr))!important;gap:8px!important;margin:16px 20px 4px!important;padding:0!important;background:none!important;overflow:visible!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:0!important;height:100px!important;margin:0!important;padding:10px 4px 9px!important;border-radius:18px!important;border:1px solid rgba(242,237,227,.24)!important;background:rgba(242,237,227,.04)!important;box-shadow:none!important;color:#CFC9BC!important;transition:background-color .18s,border-color .18s,transform .18s!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi i{width:48px!important;height:48px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#F2EDE3!important;display:grid!important;place-items:center!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi i svg{width:44px!important;height:44px!important;stroke-width:1.6!important;color:#F2EDE3!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi span{font:800 11px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;color:#CFC9BC!important;white-space:nowrap!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.on{background:rgba(242,237,227,.16)!important;border-color:#F2EDE3!important;box-shadow:inset 0 -3px 0 #F2CF62!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.on span{color:#F2EDE3!important}
+html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.on i{background:none!important;color:#F2EDE3!important}
+}
+@media (min-width:900px) and (hover:hover){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi:hover{background:rgba(242,237,227,.18)!important;border-color:#F2EDE3!important;transform:translateY(-2px)}}
