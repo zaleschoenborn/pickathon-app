@@ -222,6 +222,8 @@ One folder per page group in src/pages.json: code and styles that load only when
 | `pages/tickets/1120-pk-checkout.js` | with tickets | Checkout, round 2 design (Nov 11 2026). |
 | `pages/plan-style/1500-pk-plan2-css.css` | with plan-style | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
 | `pages/plan/1510-pk-plan2.js` | with plan | Plan your trip, the More sheet and the short footer, round 2 design (Nov 11 2026). |
+| `pages/plan-style/1502-pk-plan-go-css.css` | with plan-style | Plan your trip step by step, on the ticket-step look (design_trip_info, Dec 19 overnight). |
+| `pages/plan/1512-pk-plan-go.js` | with plan | Plan your trip, step by step, on the ticket-step look (design_trip_info, Dec 19 overnight; Zale Dec 11, design_home-178). |
 | `pages/explore/1540-pk-way.js` | with explore | the way-finder (Nov 19 design plan, question 6; plan: flow/wayfinder/plan.md). |
 | `pages/about/1590-pk-about1-css.css` | with about | the About story page, draft 4 (Nov 24 2026). |
 | `pages/about/1600-pk-about1.js` | with about | the About story page, draft 4 (Nov 24 2026; shape approved by Zale Nov 24). |
