@@ -32,6 +32,7 @@
         return r.json();
       })
       .then(function (j) {
+        try { var BC9 = window.__pkBC || {}; Object.keys(j.hoods || {}).forEach(function (id) { var ac = (BC9[id] || {}).acov; if (!ac) return; (j.hoods[id].builds || []).forEach(function (b) { var v = ac[b.y]; if (!v) return; b.cover = v[0]; b.ph = [v[0]].concat((b.ph || []).filter(function (u) { return u !== v[0] && !/PHO-00(46376|21483|44149)/.test(u); })); }); }); } catch (e9) {}   /* Dec 19 (Zale 00:33): design_farm's eye-picked build photo leads each Art year (Photo Catalog asked to adopt); the wedding and the bridge are out */
         X = j;
         return j;
       })
@@ -152,7 +153,7 @@
     var h = X.hoods[id] || {}, out = [], seen = {}, add = function (i, yy, po) { if (i && !seen[i] && (!y || String(yy) === String(y))) { seen[i] = 1; out.push({ i: i, y: yy, p: po || '' }); } };
     ((((window.pkplPlaceGal17 || {})[id]) || {})[lk] || []).forEach(function (x) { add(x.i, x.y, x.p); });
     (((h.gal || {})[lk]) || []).forEach(function (x) { add(x.i, x.y, x.po); });
-    if (lk === 'art') (h.builds || []).forEach(function (b) { [b.cover].concat(b.ph || []).forEach(function (i) { add(i, b.y, ''); }); });
+    if (lk === 'art') (h.builds || []).forEach(function (b) { var av = ((((window.__pkBC || {})[id] || {}).acov || {})[b.y] || [])[0]; [av || b.cover].concat((b.ph || []).filter(function (u) { return !av || !/PHO-00(46376|21483|44149)/.test(u); })).forEach(function (i) { add(i, b.y, ''); }); });
     return out;
   };
   function dayName(id) {
@@ -1186,6 +1187,7 @@
       out = [];
     (h.builds || []).forEach(function (b) {
       var p =
+        ((((window.__pkBC || {})[S.id] || {}).acov || {})[b.y] || [])[0] ||   /* Dec 19 (Zale 00:33): the build itself, eye-picked per year */
         (W.art && W.art.i && String(W.art.y) === String(b.y) && W.art.i) ||   /* Dec 15 (design_farm): the Art guide's build photo for this place-year leads */
         b.cover ||   /* Photo Catalog's eye-picked build photo for that year */
         (b.ph || []).filter(function (u) {
