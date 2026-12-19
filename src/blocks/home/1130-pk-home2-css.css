@@ -3135,3 +3135,27 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-pri[aria-disabled="true"] { background: transparent !important; border: 1.5px solid #D6B54A !important; color: rgba(242,207,98,.6) !important; opacity: 1 !important; box-shadow: none !important; cursor: pointer; }
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7-hbar .t7-wwhy { position: absolute; left: 16px; right: 16px; bottom: calc(100% + 8px); margin: 0; padding: 10px 14px; background: #1C191A; border: 1px solid rgba(214,181,74,.55); border-radius: 8px; font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: #F2CF62; text-align: center; z-index: 5; }
 html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11):not(#g12):not(#g13):not(#g14):not(#g15):not(#g16):not(#g17):not(#g18):not(#g19):not(#g20):not(#g21):not(#g22):not(#g23):not(#g24):not(#g25):not(#g26) #pkh2#pkh2 #tk7#tk7.t7-hm .t7h-r .t7-wwhy { font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: #F2CF62; margin-top: 8px; }
+
+/* Dec 18 (design_studio-587/-597): the desktop pill reads __pkTix(): gold for Tickets / Finish tickets, quiet glass for My Pickathon */
+#root .pk-tb2.pk-tb2x {
+  gap: 8px;
+  padding: 0 18px 0 14px;
+  background: var(--ds-gold);
+  border-color: var(--ds-gold);
+  color: var(--ds-text-on-gold);
+}
+#root .pk-tb2.pk-tb2x:hover {
+  border-color: var(--ds-gold);
+}
+#root .pk-tb2.pk-tb2x svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#root .pk-tb2.pk-tb2x.is-mine {
+  background: rgba(20, 17, 18, 0.38);
+  border-color: rgba(242, 237, 227, 0.6);
+  color: var(--ds-text);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
