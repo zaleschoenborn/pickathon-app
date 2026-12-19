@@ -1736,6 +1736,28 @@
     still({ n: o.n, i: o.i || '', ak: o.ak || '', kick: o.kick || '', jump: o.jump || null, key: '' }, false);
   };
   window.__pkPlaceClose = close;
+  /* Dec 18 23:02-23:40 (Zale; Studio -598/-599/-600): on desktop a place opens the shared pop-up card over a blurred Farm. Its top rotates the
+     place's photos (who played + year) until a set is picked; below is the place's 2027 schedule. Only an X closes it. */
+  window.__pkPlaceDesk = function (id, o) {
+    o = o || {}; css();
+    return load().then(function () {
+      if (!D() || !window.__pkRadio) return false;
+      S.id = id; S.tab = 'sched'; S.b = null; if (o.chip) S.chip = o.chip; else S.chip = S.chip || 'all';
+      var R = allRows(id), Ds = daysOf(R);
+      if (o.day) S.day = o.day;
+      if (!Ds.some(function (x) { return x.id === S.day; })) S.day = Ds.length ? Ds[0].id : '';
+      if (S.chip !== 'all' && !R.some(function (r) { return r.l === S.chip; })) S.chip = 'all';
+      var PL = R.filter(function (r) { return r.u && (S.chip === 'all' || r.l === S.chip); });
+      if (!PL.length) PL = R.filter(function (r) { return r.u; });
+      var G = (window.pkplPlaceGal17 || {})[id] || {}, k = S.chip !== 'all' && G[S.chip] ? S.chip : (G.music ? 'music' : Object.keys(G)[0]);
+      var cov = (G[k] || []).slice(0, 12).map(function (x) { return { src: x.i, cap: [x.who || '', x.y || ''].filter(Boolean).join(' \u00b7 '), po: x.p || '50% 50%' }; });
+      if (!cov.length) cov = (hood().ph || []).slice(0, 12).map(function (x) { return { src: x.i || x, cap: x.y || '', po: x.p || '50% 50%' }; });
+      var c = ctx(false, null, false); c.key = 'plc:' + id; c.cover = cov; c.blur = 1; c.xonly = 1; c.show = hood().n;
+      if (!PL.length) return false;
+      window.__pkRadio(PL.map(qItem), hood().n, true, '2027', c, 0);
+      return true;
+    });
+  };
   /* Dec 15 (Zale: Schedule in the lineup player shrank the video and dropped him on the Lineup page): the lineup player's Schedule stays
      in the player. The page between the video and the bar becomes the whole lineup's schedule for the picked lineup: day pegs, then one
      row per set in time order with its place. A row whose act is in the playing list plays there (P.go); an act with nothing to play
