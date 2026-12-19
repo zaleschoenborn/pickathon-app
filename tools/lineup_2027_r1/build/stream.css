@@ -456,3 +456,37 @@
 #arc .sx-mini .sx-ring{top:34%;width:38px;height:38px;margin:-19px 0 0 -19px}
 #arc .sx-mini .sx-ring svg{width:18px;height:18px}
 #arc .sx .sx-mini-t .sx-mini-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+
+/* Dec 18 23:35 (Zale): one standard for series marks on Watch: the gold vector mark sits IN FRONT of the series name, same as every
+   other view; no black box, no chip, never above the name on its own */
+#arc .sx .sx-sl,#arc .sx .sx-oser .sx-sl,#arc .sx .sx-ov .sx-oser .sx-sl,#arc .sx .sx-ac-t .sx-acser .sx-sl,#arc .sx .sx-lab2 .sx-oser .sx-sl{width:20px!important;height:20px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain}
+#arc .sx .sx-oser{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;gap:8px!important}
+#arc .sx .sx-show-t,#arc .sx .sx-stg-t{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+#arc .sx .sx-show-t>*:not(.sx-hi):not(.sx-show-n):not(.sx-stg-n),#arc .sx .sx-stg-t>*:not(.sx-hi):not(.sx-stg-n):not(.sx-show-n){grid-column:1/-1}
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi,#arc .sx .sx-hero .sx-hk .sx-hi,#arc .sx .sx-mini-t .sx-hi,.sx-hk .sx-hi{width:30px!important;height:30px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important;object-fit:contain}
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:34px!important;height:34px!important}
+
+/* Dec 18 23:38 (Zale picked "small year on the photo"): every Watch row tile names its summer small at the top left of the photo, like the liner-notes tiles */
+#arc .sx .sx-ph{position:relative}
+#arc .sx .sx-ph>.sx-yb{position:absolute;left:10px;top:8px;z-index:3;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+#arc .sx .sx-ph:has(>.sx-yb):before{content:"";position:absolute;inset:0 0 auto 0;height:28%;background:linear-gradient(rgba(12,10,11,.5),transparent);z-index:2;pointer-events:none}
+
+/* Dec 18 (Zale): the Summer hover card */
+#arc .sx-hc{position:fixed;z-index:60;width:400px;border-radius:14px;overflow:hidden;background:#2B2628;color:#F2EDE3;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(242,237,227,.08);opacity:0;transform:scale(.92);transition:opacity .18s ease,transform .18s ease;cursor:pointer}
+#arc .sx-hc.on{opacity:1;transform:none}
+#arc .sx-hc .m{position:relative;aspect-ratio:16/9;background:#000}
+#arc .sx-hc .m img,#arc .sx-hc .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#arc .sx-hc .m video{opacity:0;transition:opacity .3s}#arc .sx-hc .m video.on{opacity:1}
+#arc .sx-hc .m:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(12,10,11,.6));pointer-events:none}
+#arc .sx-hc .g{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(242,237,227,.18);z-index:2}#arc .sx-hc .g i{display:block;height:100%;width:0;background:#F2CF62}
+#arc .sx-hc .mu{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(20,17,18,.45);display:grid;place-items:center;color:#F2EDE3;z-index:2}#arc .sx-hc .mu svg{width:16px;height:16px}
+#arc .sx-hc .cp{position:absolute;left:14px;right:56px;bottom:12px;z-index:2;font:600 13px/1.3 "Bricolage Grotesque",system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arc .sx-hc .b{position:relative;padding:16px 18px 18px 18px}
+#arc .sx-hc .pl{position:absolute;right:18px;top:16px;width:48px;height:48px;border-radius:50%;border:2.5px solid #F2CF62;background:rgba(21,17,15,.35);color:#F2CF62;display:grid;place-items:center;cursor:pointer;padding:0}#arc .sx-hc .pl svg{width:22px;height:22px;margin-left:3px}
+#arc .sx-hc .b .sx-d{display:block;font-size:26px;line-height:1;padding-right:60px;margin-top:4px}
+#arc .sx-hc .b p{margin:8px 60px 0 0;font:500 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:#E3DCCF}
+#arc .sx-hc .b em{display:block;margin-top:10px;font:800 12px/1.3 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62}
+#arc .sx-hc.snd .mu{display:none}
+#arc .sx-hc .b .sx-d{cursor:pointer;text-decoration:none}#arc .sx-hc .b .sx-d:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#arc .sx-hc,#arc .sx-hc .m,#arc .sx-hc .b{display:block!important;box-sizing:border-box}#arc .sx-hc .m,#arc .sx-hc .b{width:100%!important;max-width:none!important}#arc .sx-hc .m{height:225px!important}
+#arc .sx-hc{padding:0!important;margin:0!important}

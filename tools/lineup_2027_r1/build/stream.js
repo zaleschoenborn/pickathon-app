@@ -19,7 +19,7 @@ var SHPV = { 'Woods Stage': { v: 'VID-001604', u: 'Y5TuoDz3fLPo', c: 'Goth Babe 
   'Treeline Stage': { v: 'VID-002441', u: 'YjTjc9Z0SzDU', c: 'Big Thief · Real Love · Pickathon 2017' },
   'Starlight Stage': { v: 'VID-002397', u: 'Ye6ljiAT1FmY', c: 'Ty Segall · Caesar · Pickathon 2017' },
   'Mt Hood Stage': { v: 'VID-001245', u: 'YkD1gH_fnQzk', c: 'Dinosaur Jr. · Goin Down · Pickathon 2017' } };
-SH.forEach(function (s) { if (!s.pv && SHPV[s.t]) s.pv = SHPV[s.t]; });
+SH.forEach(function (s) { if (!s.pv && SHPV[s.t]) s.pv = SHPV[s.t]; if (s.pv && s.pv.v) { s.im = 'tools/lineup_2027_r1/previews/preview_' + s.pv.v + '.jpg'; s.po = '50% 40%'; } });   /* Dec 18 23:41 (Zale: the cover photos don't match the video underneath): a tile with a preview clip shows that clip's own frame, so the picture and the clip are the same set */
 (D.h || []).forEach(function (h) { if (!h.pv && h.n === 'Viagra Boys') h.pv = 'hero_VID-002307'; });
 var NONMUSIC = function (sh) { return SH[sh].k === 'orig' || SH[sh].k === 'more'; };
 function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v=' + u.slice(1) : u.charAt(0) === 'V' ? 'https://vimeo.com/' + u.slice(1) : u; }
@@ -64,16 +64,16 @@ function seaCtx() {
   var y = chan ? CHC.y : CUR.y, sea = chan ? (c.hk || {})[y] : (c.sea || {})[y];
   var nEp = 0; if (!chan) years(CUR.sh).forEach(function (yy) { nEp += showEps(CUR.sh, yy).length; }); else chanYears(CHC.id).forEach(function (yy) { nEp += chanEps(CHC.id, yy).length; });
   var yy = String(y || '').slice(-2), cov = (D.yrs || []).some(function (r) { return r[0] === String(y); }) ? 'tools/lineup_2027_r1/img/summers/y' + yy + '-summer-cover-600.webp' : '';
-  return { cue: CUE, hero: chan ? '' : ((c.hi || c.im) ? iurl(c.hi || c.im) : ''), heroPo: chan ? '' : (c.ph || c.po || ''), heroA: chan || c.he == null ? '' : band(E[c.he]), heroS: chan || c.he == null ? '' : (E[c.he][2] || ''), heroY: chan || c.he == null ? '' : (E[c.he][3] || ''),   /* the series' own photo (Zale 22:08: never an act on another stage) */ kick: chan ? '' : kicker(c), key: 'ser:' + c.t + '|' + y, cr: chan ? '' : credit(CUR.sh, y), link: seaLink, cover: cov, chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series/' + SERMARK[c.t] + '-icon.png' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
+  return { cue: CUE, hero: chan ? '' : ((c.hi || c.im) ? iurl(c.hi || c.im) : ''), heroPo: chan ? '' : (c.ph || c.po || ''), heroA: chan || c.he == null ? '' : band(E[c.he]), heroS: chan || c.he == null ? '' : (E[c.he][2] || ''), heroY: chan || c.he == null ? '' : (E[c.he][3] || ''),   /* the series' own photo (Zale 22:08: never an act on another stage) */ kick: chan ? '' : kicker(c), key: 'ser:' + c.t + '|' + y, cr: chan ? '' : credit(CUR.sh, y), link: seaLink, cover: cov, chan: chan, icon: chan ? '' : (SERMARK[c.t] ? 'tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[c.t] + '.svg' : ''), seasons: chan ? chanYears(CHC.id).length : years(CUR.sh).length, episodes: nEp, show: c.t, line: chan ? (c.sub || '').trim() : (c.ln || c.sub || ''), y: y, h: sea && sea.h || '', r: sea && sea.r || '', desc: sea && sea.h ? sea.h + (sea.r ? ' ' + sea.r : '') : '' };
 }
 /* Dec 9 (Zale: blank "Next" tiles under the player): every song carries its band, song, year and Watch picture, so Up Next never depends on the site's video list knowing the clip */
 /* Dec 9 (Zale): one episode format everywhere: class above the band, the band, the song, then the series it came from with the series logo (neighborhood icons for now; Artwork is gathering the series logos) */
 /* Travis's 2015 channel marks (Artwork, work/artwork/series_logos_dec09): img/series/<key>-icon.png and -lockup.png, cream for dark backgrounds */
-var SERMARK = { 'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken', 'Logging Road Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn', 'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage' };
+var SERMARK = { 'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken', 'Logging Road Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn', 'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage', 'Bunny Glade': 'bunny_glade', 'A Concert A Day': 'a_concert_a_day', 'Curation': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine', 'Old Growth': 'old_growth', 'Luna': 'luna' };
 function serLockup(t) { var k = SERMARK[t]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-lockup.png' : ''; }
 var SERLOGO = { slab: 'slab', pumphouse: 'pumphouse', galaxy: 'galaxy', lucky: 'lucky', woods: 'woods', windmill: 'windmill', grove: 'grove', paddock: 'paddock', cherryhill: 'cherry_hill', courtyard: 'courtyard', curation: 'curation', orchard: 'orchard', coyote: 'coyote', refuge: 'refuge' };
-function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" aria-hidden="true" src="img/series/' + SERMARK[n] + '-icon.png">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
-function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : ((SH[e[7]] || {}).t || '').replace(/^_$/, ''), si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series/' + k + '-icon.png' : ''; })() }; }); }
+function serLogo(n, alt) { if (SERMARK[n]) return '<img class="sx-sl" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[n] + '.svg">'; if (alt && SERMARK[alt]) n = alt; var k = String(n || '').toLowerCase().replace(/\s*(sessions?|stage|barn|series)\s*$/, '').replace(/[^a-z]/g, ''); var f = SERLOGO[k] || (window.__pkSerLogo || {})[n]; return f ? '<img class="sx-sl" alt="" aria-hidden="true" src="' + (f.indexOf('/') >= 0 ? f : 'nb-logos/pt-icon-' + f + '.png') + '">' : ''; }
+function toL(ix) { return ix.map(function (i) { var e = E[i]; return { u: vurl(e[0]), c: cap(e), k: null, a: band(e), s: e[2] || '', y: e[3] || '', th: e[5] ? iurl(e[5]) : '', po: e[6] || '', ep: 0, vn: e[9] && e[9] !== '_' ? e[9] : ((SH[e[7]] || {}).t || '').replace(/^_$/, ''), si: (function () { var t = (SH[e[7]] || {}).t, k = SERMARK[t] || SERMARK[e[9]]; return k ? 'tools/lineup_2027_r1/img/series_svg/gold/' + k + '.svg' : ''; })() }; }); }
 /* round 17 (Zale Dec 7 22:20): while a season plays, the player carries a season strip (years of this show or channel) so a viewer can move to another season without closing */
 function seasonYr() {
   var chan = VIEW === 'chan', ys = chan ? chanYears(CHC.id) : (CUR && (VIEW === 'show' || POP()) ? years(CUR.sh) : []);
@@ -125,7 +125,7 @@ function thumb(e, lab) {
   /* Dec 9 later (Zale): Discovery, Legend and Deep cut name only the three collections (row titles, their pages, the player header); never on a tile, the hero or a season. Dec 9 (Zale): every episode tile carries its words on the picture, the same way everywhere: class, band, song, then the series with its logo; no year (the viewer picked it) */
   var ser = e[9] && e[9] !== '_' ? e[9] : SH[e[7]].t;
   if (!ser || /^[\s_\-\u2013\u2014]*$/.test(ser)) ser = 'Pickathon ' + e[3];   /* Dec 18 (Zale 03:21): every tile names where it came from; with no series it names the summer */
-  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab ? ''   /* Dec 18 (Zale 03:21): no partner words on a video; the season line credits KEXP and the others */ + '<span class="sx-ov"><span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
+  return '<span class="sx-ph' + (im ? '' : ' sx-tt') + (lab ? ' sx-lab2' : '') + '">' + (im ? pic(im, e[6]) : '') + (lab && e[3] ? '<span class="sx-yb">' + esc(e[3]) + '</span>' : '') /* Dec 18 23:38 (Zale): the summer, small, top left on the photo */ + (lab ? ''   /* Dec 18 (Zale 03:21): no partner words on a video; the season line credits KEXP and the others */ + '<span class="sx-ov"><span class="sx-tn">' + esc(band(e)) + '</span>' + (e[2] ? '<span class="sx-os">' + esc(e[2]) + '</span>' : '') + '<span class="sx-oser">' + serLogo(SH[e[7]].t, ser) + esc(ser) + '</span></span>' : '<span class="sx-wm">' + esc(SH[e[7]].t) + '</span>') + RING + '</span>';
 }
 /* a style filter (Styles sheet): channels and the style row use it */
 var STY = '';
@@ -189,7 +189,7 @@ var HERO = (function () {
   window.__sxHero = i; return D.h[i] || D.h[0];
 })();
 /* the hero photo with its poster crops: tall crop on phones, wide from 700 px; a YouTube still loads at full size */
-function serIcon(t) { return SERMARK[t] ? '<img class="sx-hi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series/' + SERMARK[t] + '-icon.png">' : ''; }
+function serIcon(t) { return SERMARK[t] ? '<img class="sx-hi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[t] + '.svg">' : ''; }
 function shIx(t) { for (var i = 0; i < SH.length; i++) if (SH[i].t === t) return i; return -1; }
 var PLAYI = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
 function heroPic(h) {
@@ -381,7 +381,7 @@ function vShow(sh, y) {
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
-  return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + (SERMARK[s.t] ? '<img class="sx-shi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series/' + SERMARK[s.t] + '-icon.png">' : '') + esc(s.t) + '</h1>' + hl + '</div></section>'
+  return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + (SERMARK[s.t] ? '<img class="sx-shi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[s.t] + '.svg">' : '') + esc(s.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
     + '<div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div>'
@@ -623,6 +623,42 @@ docOn('keydown', function (e) { if (e.key === 'Escape' && $('.sx-sheet')) closeS
 el.addEventListener('scroll', onScroll, true); docOn('scroll', onScroll, true);
 el.addEventListener('timeupdate', function (e) { var v = e.target; if (!v.classList || !v.classList.contains('sx-pv') || !v.duration) return; var g = v.parentNode.querySelector('.sx-pg i'); if (g) g.style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; }, true);
 el.addEventListener('mouseover', function (e) { if (!HOVER || NOPV) return; var b = e.target.closest && e.target.closest('.sx-tile.sx-pvbox'); if (!b || b === HOV) return; HOV = b; clearTimeout(hT); hT = setTimeout(function () { if (HOV === b) startPv(b); }, 800); });
+/* Dec 18 23:44-23:51 (Zale approved the mock, dropped the extra button): hovering a Summer poster for half a second grows a card over it,
+   Netflix-style: that summer's lead video plays silently on top with a thin gold progress line and a sound-off mark, then one gold play
+   button (plays that video and on through its season), "SUMMER YEAR", the summer's line, and "N VIDEOS · top places". A click anywhere
+   else on the card opens the summer. Leaving the card shrinks it back to the poster. */
+var HC = null, hcT = 0;
+function hcPick(y, line) { var best = -1, img = -1, lf = fold(line || ''); for (var k0 = 0; k0 < E.length; k0++) { var b0 = fold(band(E[k0])); if (String(E[k0][3]) === String(y) && b0.length > 2 && lf.indexOf(b0) >= 0 && E[k0][5]) return k0; }   /* the act the summer's own line names leads */
+  for (var k = 0; k < E.length; k++) { if (String(E[k][3]) !== String(y)) continue; if ((D.pe || {})[k]) { best = k; break; } if (img < 0 && E[k][5]) img = k; } return best >= 0 ? best : img; }
+function hcOff() { clearTimeout(hcT); if (HC) { var c = HC; HC = null; c.classList.remove('on'); setTimeout(function () { c.remove(); }, 180); } }
+function hcOn(a) {
+  var y = (a.getAttribute('aria-label') || '').replace(/^Pickathon (\d{4}).*$/, '$1'); if (!/^\d{4}$/.test(y)) return;
+  var r = (D.yrs || []).filter(function (x) { return String(x[0]) === y; })[0] || [y, '', ''];
+  var k = hcPick(y, r[2]); var e = k >= 0 ? E[k] : null, n = 0, cnt = {};
+  for (var j = 0; j < E.length; j++) if (String(E[j][3]) === y) { n++; var t0 = (SH[E[j][7]] || {}).t; if (t0 && t0 !== '_') cnt[t0] = (cnt[t0] || 0) + 1; }
+  var top = Object.keys(cnt).sort(function (p, q) { return cnt[q] - cnt[p]; }).slice(0, 2);
+  var pv = k >= 0 ? (D.pe || {})[k] : '', im = e && e[5] ? iurl(e[5]) : '';
+  var ser = e ? ((e[9] && e[9] !== '_') ? e[9] : (SH[e[7]] || {}).t || '') : '';
+  var cap = e ? esc(band(e)) + (e[2] ? ' \u00b7 \u201c' + esc(e[2]) + '\u201d' : '') + (ser && ser !== '_' ? ' \u00b7 ' + esc(ser) : '') : '';
+  var c = document.createElement('div'); c.className = 'sx-hc'; c.setAttribute('data-y', y);
+  c.innerHTML = '<div class="m">' + (im ? '<img alt="" src="' + esc(im) + '"' + (e[6] ? ' style="object-position:' + esc(e[6]) + '"' : '') + '>' : '') + (pv ? '<video muted playsinline loop preload="auto" src="' + esc((pv.indexOf('hero_') === 0 ? 'tools/lineup_2027_r1/previews/' + pv : PVD + pv) + '.mp4') + '"></video>' : '') + '<span class="g"><i></i></span><span class="mu" aria-hidden="true">' + SND + '</span>' + (cap ? '<span class="cp">' + cap + '</span>' : '') + '</div>' +
+    '<div class="b"><button type="button" class="pl" aria-label="Play Summer ' + y + '" title="Play Summer ' + y + '"' + (k >= 0 ? ' data-ep="' + k + '"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>' +
+    '<b class="sx-d" title="Open Summer ' + y + '">Summer ' + y + '</b>' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + '<em>' + n + (n === 1 ? ' video' : ' videos') + (top.length ? ' \u00b7 ' + top.map(esc).join(' \u00b7 ') : '') + '</em></div>';
+  var R0 = a.getBoundingClientRect(), W = 400, L = Math.max(16, Math.min(innerWidth - W - 16, R0.left + R0.width / 2 - W / 2)), T = Math.max(76, R0.top + R0.height / 2 - 215);
+  c.style.left = Math.round(L) + 'px'; c.style.top = Math.round(T) + 'px';
+  /* Dec 18 23:59 (Zale): a click on the card starts the video with sound; only the summer's name opens the summer */
+  c.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); var nm = ev.target.closest('.sx-d'); hcOff(); if (nm) { var h = a.getAttribute('href'); if (h) location.hash = h.replace(/^#/, ''); return; } if (k >= 0) goEp(k); });
+  c.addEventListener('mouseleave', function (ev) { if (ev.relatedTarget && a.contains(ev.relatedTarget)) return; hcOff(); });
+  (el.shadowRoot || el).appendChild ? el.appendChild(c) : document.body.appendChild(c);
+  HC = c; requestAnimationFrame(function () { c.classList.add('on'); });
+  var v = c.querySelector('video'); if (v) { v.addEventListener('playing', function () { v.classList.add('on'); });
+    /* once the visitor has clicked anything on the site (entering Watch counts), the browser lets the clip play with sound */
+    var act = false; try { act = !!(navigator.userActivation && navigator.userActivation.hasBeenActive); } catch (x) {}
+    if (act) { v.muted = false; c.classList.add('snd'); } v.addEventListener('timeupdate', function () { if (v.duration) c.querySelector('.g i').style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; }); try { var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () { v.muted = true; c.classList.remove('snd'); try { v.play(); } catch (x) {} }); } catch (x) {} }
+}
+el.addEventListener('mouseover', function (e) { if (!HOVER) return; var a = e.target.closest && e.target.closest('a.sx-yr'); if (!a) return; if (HC && HC._a === a) return; clearTimeout(hcT); hcT = setTimeout(function () { hcOff(); hcOn(a); if (HC) HC._a = a; }, 500); });
+el.addEventListener('mouseout', function (e) { var a = e.target.closest && e.target.closest('a.sx-yr'); if (!a) return; var to = e.relatedTarget; if (to && (a.contains(to) || (HC && HC.contains(to)))) return; clearTimeout(hcT); if (HC && HC._a === a) hcOff(); });
+docOn('scroll', function () { if (HC) hcOff(); }, true);
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
@@ -636,7 +672,7 @@ function bleed() { var w = document.documentElement.clientWidth; fullW(); $$('.s
 bleed(); docOn('resize', function () { bleed(); }); window.addEventListener('resize', bleed); setTimeout(bleed, 300);
 /* a YouTube still that has no 640 version falls back to the 480 one */
 /* a picture that fails: a YouTube still tries its 480 version once; anything else (or a second failure) becomes the designed tile */
-function dropPic(t) { var ph = t.parentNode; if (ph && ph.tagName === 'PICTURE') { var pp = ph.parentNode; ph.remove(); ph = pp; } else t.remove(); if (ph && ph.classList) ph.classList.add('sx-tt'); }
+function dropPic(t) { if (t.classList && (t.classList.contains('sx-sl') || t.classList.contains('sx-hi'))) { t.remove(); return; } /* a mark that fails just goes; it never turns its label into a grey box */ var ph = t.parentNode; if (ph && ph.tagName === 'PICTURE') { var pp = ph.parentNode; ph.remove(); ph = pp; } else t.remove(); if (ph && ph.classList) ph.classList.add('sx-tt'); }
 el.addEventListener('error', function (e) { var t = e.target; if (!t || t.tagName !== 'IMG') return; if (t.getAttribute('data-fb') && t.src !== t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); return; } dropPic(t); }, true);
 /* YouTube answers a missing 1280 still with a 120x90 grey placeholder: treat it as a failure and take the bar-free 320 still */
 el.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.naturalWidth === 120 && t.getAttribute('data-fb')) { t.src = t.getAttribute('data-fb'); t.removeAttribute('data-fb'); } }, true);
