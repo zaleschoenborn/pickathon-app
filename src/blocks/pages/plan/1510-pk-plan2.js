@@ -1094,9 +1094,7 @@
               '">See it or change it</button>') +
           '</div>'
         : (when() === 'sale' ? '<p class="pl-wk-s">Tickets are running out.</p>' : '') +
-          '<p class="pl-wk-v">Tell us who’s coming. We’ll price your weekend and fit every answer below to it.</p><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-go="' +
-          tix('days') +
-          '">Price my trip</button></div>') +
+          '<p class="pl-wk-v">Tell us who’s coming. We’ll price your weekend and fit every answer below to it.</p><div class="pl-buy"><button type="button" class="pk-cta pri pl-btn" data-go="step:go:days">Plan my trip</button></div>') + // Dec 19 overnight: into the step-by-step plan (#/plan/go); its last page prices it in Tickets
       '</section>';
     var rail =
       '<nav class="pl-rail" aria-label="Chapters">' +
