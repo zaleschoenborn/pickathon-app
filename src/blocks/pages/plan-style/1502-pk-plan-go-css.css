@@ -96,3 +96,12 @@
   #pl2 .pg-x { display: none !important; }
 }
 #pl2 .pg-link { color: var(--ds-text, #F2EDE3) !important; text-decoration: underline !important; text-underline-offset: 3px !important; font-weight: 650 !important; cursor: pointer !important; display: inline-block !important; padding: 10px 0 !important; }
+/* desktop (1100+): tiles on the left, the info panel on the right, like the ticket steps; the plan page stays one reading column */
+@media (min-width: 1100px) {
+  #pl2 .pg:not([data-pg="plan"]) .pg-hd, #pl2 .pg:not([data-pg="plan"]) .pg-prog, #pl2 .pg:not([data-pg="plan"]) .pg-body { max-width: 1040px !important; }
+  #pl2 .pg:not([data-pg="plan"]) .pg-body { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 24px !important; align-items: start !important; }
+  #pl2 .pg:not([data-pg="plan"]) .pg-body > * { grid-column: 1 !important; }
+  #pl2 .pg:not([data-pg="plan"]) .pg-body > .pg-panel { grid-column: 2 !important; grid-row: 1 / span 3 !important; margin-top: 0 !important; }
+  #pl2 .pg:not([data-pg="plan"]) .pg-t4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #pl2 .pg:not([data-pg="plan"]) ~ .pg-bar, #pl2 .pg:not([data-pg="plan"]) .pg-bar { padding-left: max(20px, calc((100vw - 1040px) / 2 + 20px)) !important; padding-right: max(20px, calc((100vw - 1040px) / 2 + 20px)) !important; }
+}
