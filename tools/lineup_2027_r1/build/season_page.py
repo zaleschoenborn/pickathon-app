@@ -172,7 +172,7 @@ def season_page(y):
     h += ('<section class="ss-lu" data-y="%s"><h2 class="h-big">THE %s LINEUP</h2><div class="ss-bar"><label class="ss-dd"><small>Music in</small>'
           '<select class="ss-sel"><option value="">All styles</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div></section>') % (
-          y, y, ''.join('<option>%s</option>' % E(g) for g in gs), len(acts), len(acts),
+          y, y, ''.join('<option>%s</option>' % E(g) for g in gs), sum(1 for x in acts if x['u']), sum(1 for x in acts if x['u']),   # Dec 19 (ds-675): count what plays
           ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
               E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', img(x['p'], 480, 72), fpos(x['p'], FOC), E(x['n']), E(x['l'])) for x in order))
     return h
