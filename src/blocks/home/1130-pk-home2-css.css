@@ -3143,6 +3143,8 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   background: var(--ds-gold);
   border-color: var(--ds-gold);
   color: var(--ds-text-on-gold);
+  -webkit-user-select: none;
+  user-select: none;
 }
 #root .pk-tb2.pk-tb2x:hover {
   border-color: var(--ds-gold);
@@ -3158,6 +3160,8 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   color: var(--ds-text);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+}
+
 /* Dec 18 (design_studio-549/-552, sitewide preview pattern): while a card's silent preview plays, the play ring fades out; when the
    preview ends (three passes) it holds its last frame and the ring fades back. The words stay bottom left the whole time. One 40px
    sound button sits at the right end of the label line. */
