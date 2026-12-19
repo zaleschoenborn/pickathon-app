@@ -692,7 +692,7 @@ html.bd1-lock body {
   min-height: 76px;
   padding: 12px 14px;
   border-radius: 6px;
-  border: 1px solid #727D6B;
+  border: 1px solid var(--ds-line-strong);
   background: #12160F;
   color: #F2EDE3;
   font: inherit;
@@ -705,7 +705,7 @@ html.bd1-lock body {
   height: 50px;
   padding: 0 14px;
   border-radius: 6px;
-  border: 1px solid #727D6B;
+  border: 1px solid var(--ds-line-strong);
   background: #12160F;
   color: #F2EDE3;
   font: inherit;
