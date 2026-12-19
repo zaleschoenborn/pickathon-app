@@ -1736,6 +1736,27 @@ window.pkClimbRank = function (C, dd) {
   }
   /* Dec 18 (design_studio-549): a tap plays the real Watch Discoveries channel, Lineup & Watch's list (lx/discoveries_list.json, also
      window.__pkDiscList where their page runs), fetched once the row draws so the tap is instant. */
+  /* Dec 19 (design_studio-316, copy_review-207): Home's card lines are Copy Review's 60-character set (copy/disc_lines_60.json, from
+     work/copy_review/gen/lines_disc_60_dec15_draft1.json), so they fit three lines on every card with no "…". Fetched at start; if the
+     row is already drawn when they land, the lines are swapped in place. Acts not in the set keep their card line. */
+  var S60 = {};
+  try {
+    fetch('copy/disc_lines_60.json')
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (j) {
+        if (!j) return;
+        S60 = j;
+        var bx = root && $('.h2-s5', root);
+        if (bx)
+          $$('.h2-cc-bl[data-n]', bx).forEach(function (el) {
+            var t = S60[el.getAttribute('data-n')];
+            if (t && el.textContent !== t) el.textContent = t;
+          });
+      })
+      .catch(function () {});
+  } catch (e) {}
   var DLJ = null,
     DLP = null;
   function discW() {
@@ -1915,7 +1936,9 @@ window.pkClimbRank = function (C, dd) {
           '</span></span><span class="h2-d h2-cc-n pkp-head">' +
           esc(a.n) +
           '</span>' +
-          (a.cl || HB[a.n] || a.line ? '<span class="h2-cc-bl">' + esc(a.cl || HB[a.n] || a.line) + '</span>' : '') +
+          (S60[a.n] || a.cl || HB[a.n] || a.line
+            ? '<span class="h2-cc-bl" data-n="' + esc(a.n) + '">' + esc(S60[a.n] || a.cl || HB[a.n] || a.line) + '</span>'
+            : '') +
           (cap ? '<span class="h2-cc-c">' + esc(cap) + '</span>' : '') +
           '</button>' +
           '<span class="h2-cc-yt" aria-hidden="true">' +
