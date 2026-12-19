@@ -71,7 +71,8 @@
   function landedOnFarm() { var h = (FIRSTURL.split('#')[1] || ''); return /^\/(neighborhoods|hood\/)/.test(h); }   /* visitor r1: a bottom-tab tap resets the app's stack, so "first page" is read from the address the visitor arrived at */
   function farmFirst() { if (!landedOnFarm()) return false; var S = site().stack || []; for (var i = 0; i < S.length; i++) if (S[i].r !== 'hoods' && S[i].r !== 'hood') return false; return true; }
   function tixState() {   /* Studio -586 (Zale 17:05): 'own' = has tickets, 'cart' = an order started, '' = none */
-    try { if (window.__pkHasTix && window.__pkHasTix()) return 'own'; if (localStorage.getItem('pk27paid')) return 'own'; var o = JSON.parse(localStorage.getItem('pk27order') || 'null'); if (o && o.pass && o.pass !== 'none') return 'cart'; } catch (e) {}
+    try { var T9 = window.__pkTix && window.__pkTix(); if (T9 && T9.state) return T9.state === 'mine' ? 'own' : T9.state === 'cart' ? 'cart' : '';   /* Site Build -223: the shared ticket state */
+      if (window.__pkHasTix && window.__pkHasTix()) return 'own'; if (localStorage.getItem('pk27paid')) return 'own'; var o = JSON.parse(localStorage.getItem('pk27order') || 'null'); if (o && o.pass && o.pass !== 'none') return 'cart'; } catch (e) {}
     return ''; }
   function farmRet(h) {   /* the saved Farm spot from a ticket trip, used once, within the hour */
     try { var r = JSON.parse(sessionStorage.getItem('pkFarmRet') || 'null'); if (!r || r.hash !== h || Date.now() - r.t > 3600000) return null; sessionStorage.removeItem('pkFarmRet'); return r; } catch (e) { return null; } }
@@ -87,11 +88,12 @@
   if (!window.__pkFarmPop) { window.__pkFarmPop = 1; window.addEventListener('popstate', function () {   /* Back onto a guide step (co:1, the app router skips it) after leaving the Farm left the page blank: rebuild the Farm */
     var st = history.state || {}; if (!(st.co && st.pkplL) || !/^#\/(neighborhoods|farm|places)\/?$/.test(location.hash)) return;
     setTimeout(function () { if (document.getElementById('pkpl')) return; var a = app(); if (a && a.go) a.go('hoods', {}, true); }, 300); }); }
-  if (!window.__pkTixPaintOn) { window.__pkTixPaintOn = 1; ['hashchange', 'storage', 'focus', 'pageshow'].forEach(function (ev) { window.addEventListener(ev, function () { setTimeout(function () { if (M) tixPaint($('.pkpl-fb', M.el)); }, 60); }); }); document.addEventListener('visibilitychange', function () { if (M && !document.hidden) tixPaint($('.pkpl-fb', M.el)); }); }
+  if (!window.__pkTixPaintOn) { window.__pkTixPaintOn = 1; ['hashchange', 'storage', 'focus', 'pageshow', 'pk-tkst'].forEach(function (ev) { window.addEventListener(ev, function () { setTimeout(function () { if (M) tixPaint($('.pkpl-fb', M.el)); }, 60); }); }); document.addEventListener('visibilitychange', function () { if (M && !document.hidden) tixPaint($('.pkpl-fb', M.el)); }); }
   function tixGo() {   /* save exactly where they are on the Farm, then go: buy, finish the cart, or My Pickathon */
     try { var H = document.documentElement.classList; sessionStorage.setItem('pkFarmRet', JSON.stringify({ t: Date.now(), xp: (M && M.xp) || '', hash: location.hash, pv: H.contains('pkpl-pvon') ? (H.contains('pkpl-pvp') ? 'p' : H.contains('pkpl-pvh') ? 1 : 0) : null, ps: M ? M.ps : 1 })); } catch (e) {}
     var st = tixState();
     if (st === 'own') { go('mine'); return; }
+    var T8 = null; try { T8 = window.__pkTix && window.__pkTix(); } catch (e) {} if (st === 'cart' && T8 && T8.href) { location.hash = T8.href.replace(/^.*#/, '#'); return; }
     if (st === 'cart') { try { var far = localStorage.getItem('pk27step') || '', S2U = { who: 'who', stay: 'sleep', go: 'travel', extras: 'extras', plan: 'plan' }; if (S2U[far]) { location.hash = '#/tickets/' + S2U[far]; return; } } catch (e) {} }
     go('tickets'); }
   function tixPaint(fb) { var b = fb && $('[data-fb="tix"]', fb); if (!b) return; var st = tixState(); b.classList.toggle('pkpl-tix-own', st === 'own'); b.classList.toggle('pkpl-tix-cart', st === 'cart'); b.setAttribute('aria-label', st === 'own' ? 'My Pickathon' : st === 'cart' ? 'Finish your tickets' : 'Tickets'); }
