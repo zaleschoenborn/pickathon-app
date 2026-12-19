@@ -91,42 +91,16 @@
 
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root .bd1 .pk-cta.bd-cta {
   margin: 0 !important;
-  width: 100% !important;
-  min-height: 50px !important;
-  height: 50px !important;
-  padding: 0 28px !important;
-  border-radius: 6px !important;
   box-shadow: none !important;
   background: rgba(214,181,74,.18) !important;
-  border: 2px solid #D6B54A !important;
-  color: #F2CF62 !important;
-  font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
+  border-color: #D6B54A !important;
 }
 
 /* "Read the build stories": the shared secondary rectangle, same size as the primary */
 
 #root#root#root#root#root#root#root#root#root#root#root#root#root#root .bd1 .pk-cta.bd-more {
   margin: 0 !important;
-  width: 100% !important;
-  min-height: 50px !important;
-  height: 50px !important;
-  padding: 0 28px !important;
-  border-radius: 6px !important;
   box-shadow: none !important;
-  background: rgba(18,22,15,.26) !important;
-  border: 2px solid rgba(242,237,227,.88) !important;
-  color: #F2EDE3 !important;
-  font-family: "Bricolage Grotesque",system-ui,sans-serif !important;
-  font-size: 14px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
 }
 
 .bd1 .bd-mo {
@@ -409,7 +383,6 @@
   #root#root#root#root#root#root#root#root#root#root#root#root#root#root .bd1 .pk-cta.bd-cta,
   #root#root#root#root#root#root#root#root#root#root#root#root#root#root .bd1 .pk-cta.bd-more {
     width: auto !important;
-    padding: 0 32px !important;
   }
   .bd1 .bd-card {
     flex-basis: 44%;
@@ -432,11 +405,6 @@
   }
   #root .bd1 .bd-hx {
     font-size: 1.25rem;
-  }
-  #root#root#root#root#root#root#root#root#root#root#root#root#root#root .bd1 .pk-cta.bd-cta,
-  #root#root#root#root#root#root#root#root#root#root#root#root#root#root .bd1 .pk-cta.bd-more {
-    min-height: 56px !important;
-    height: 56px !important;
   }
   .bd1 .bd-sec {
     padding-top: 64px;
