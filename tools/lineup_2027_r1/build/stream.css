@@ -465,3 +465,8 @@
 #arc .sx .sx-show-t>*:not(.sx-hi):not(.sx-show-n):not(.sx-stg-n),#arc .sx .sx-stg-t>*:not(.sx-hi):not(.sx-stg-n):not(.sx-show-n){grid-column:1/-1}
 #arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi,#arc .sx .sx-hero .sx-hk .sx-hi,#arc .sx .sx-mini-t .sx-hi,.sx-hk .sx-hi{width:30px!important;height:30px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;margin:0!important;object-fit:contain}
 #arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:34px!important;height:34px!important}
+
+/* Dec 18 23:38 (Zale picked "small year on the photo"): every Watch row tile names its summer small at the top left of the photo, like the liner-notes tiles */
+#arc .sx .sx-ph{position:relative}
+#arc .sx .sx-ph>.sx-yb{position:absolute;left:10px;top:8px;z-index:3;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;color:#F2EDE3;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+#arc .sx .sx-ph:has(>.sx-yb):before{content:"";position:absolute;inset:0 0 auto 0;height:28%;background:linear-gradient(rgba(12,10,11,.5),transparent);z-index:2;pointer-events:none}
