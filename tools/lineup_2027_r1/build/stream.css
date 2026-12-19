@@ -98,7 +98,7 @@
 #arc .sx-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--gd);text-decoration:none}
 #arc .sx-link svg{width:18px;height:18px}
 #arc .sx-acts{display:flex;gap:10px;margin-top:18px}
-#arc .sx-acts .sx-btn{min-height:48px;padding:0 22px;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+#arc .sx-acts .sx-btn{min-height:48px;padding:0 22px;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;border-radius:999px}
 #arc .sx .sx-pri{background:var(--cr);color:var(--ink)!important;border-color:var(--cr)}
 #arc .sx-chips{display:flex;gap:8px;overflow-x:auto;margin:20px calc(-1 * var(--px)) 0;padding:0 var(--px);scrollbar-width:none}
 #arc .sx-chips::-webkit-scrollbar{display:none}
@@ -299,8 +299,8 @@
 .sx-hk .sx-hi{width:30px;height:30px;flex:none}
 .sx-hero-k{margin:12px 0 0}
 .sx-hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;pointer-events:auto}
-.sx-hero-btns .sx-btn{border-radius:6px;min-height:46px;padding:0 18px;font:800 13px system-ui,sans-serif;letter-spacing:.06em;background:rgba(14,12,11,.35)}
-.sx-hero-btns .sx-btn-pri{background:#F3EEE3;color:#14110e;border-color:#F3EEE3}
+.sx-hero-btns .sx-btn{border-radius:999px;min-height:46px;padding:0 20px;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:0;text-transform:none;background:rgba(21,17,15,.45);border-color:#5A5254}
+.sx-hero-btns .sx-btn-pri{background:rgba(21,17,15,.45);color:#F2CF62;border-color:#F2CF62}
 .sx-all{min-height:36px;padding:0 14px;font-size:12px}
 .sx-et{flex:none;width:clamp(150px,13.6vw,200px);display:block;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
 .sx-et .sx-ph{aspect-ratio:4/5;border-radius:10px}
@@ -328,12 +328,12 @@
 .sx-feat-t{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:2;max-width:460px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .sx-feat-n{font-size:clamp(38px,4vw,56px);line-height:.95;text-transform:uppercase}
 .sx-feat-l{font:500 16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;color:#D8D2C6}
-.sx-feat-t .sx-btn{border-radius:6px;font:800 13px system-ui,sans-serif;letter-spacing:.06em}
+.sx-feat-t .sx-btn{border-radius:999px;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:0;text-transform:none}
 .sx-small .sx-mini{flex:none;width:clamp(190px,17vw,240px);display:block}
 .sx-mini .sx-ph{aspect-ratio:16/9;border-radius:10px}
 .sx-mini-n{position:absolute;left:12px;bottom:10px;z-index:2;font-size:18px;text-transform:uppercase}
 .sx-small .sx-h2{font-size:20px}
-@media (max-width:699px){.sx-hero-btns .sx-btn{min-height:44px;padding:0 14px;font-size:12px}.sx-feat-b .sx-ph{height:440px}.sx-feat-b .sx-shade{background:linear-gradient(180deg,rgba(14,12,11,.1),rgba(14,12,11,.92) 70%)!important}.sx-feat-t{left:18px;right:18px;top:auto;bottom:20px;transform:none}.sx-stg-l{font-size:12.5px}}
+@media (max-width:699px){.sx-hero-btns .sx-btn{min-height:44px;padding:0 16px;font-size:15px}.sx-feat-b .sx-ph{height:440px}.sx-feat-b .sx-shade{background:linear-gradient(180deg,rgba(14,12,11,.1),rgba(14,12,11,.92) 70%)!important}.sx-feat-t{left:18px;right:18px;top:auto;bottom:20px;transform:none}.sx-stg-l{font-size:12.5px}}
 
 .sx-show-t .sx-hi{width:42px;height:42px;display:block;margin-bottom:6px}
 .sx-show .sx-show-n{text-transform:uppercase;line-height:.95}

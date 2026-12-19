@@ -405,3 +405,9 @@ button.ds-sheet-grab::before { top: 18px; }
 .ds-choice svg { width: 28px; height: 28px; flex: none; }
 .ds-choice[aria-pressed="true"] { border: var(--ds-border) solid var(--ds-gold); }
 .ds-choice:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+
+/* Dec 19 (Zale: the top-left corner gets you out, a back arrow or an X, never both): on desktop the header's back disc (.pk-dbk) is the
+   way back, so the old in-page "Back to Home" bar under the header hides whenever the disc is there. Phones keep it (no header disc). */
+@media (min-width: 1024px) {
+  html:has(.pk-dbk) .pk-backb { display: none !important; }   /* !important: the bar sets display inline */
+}
