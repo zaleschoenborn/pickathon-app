@@ -94,7 +94,7 @@
     var s = document.createElement('style');
     s.id = 'pk-vo-css';
     s.textContent =
-      '.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]{display:block!important;position:relative!important;height:auto!important;aspect-ratio:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;text-align:left!important;color:#F2EDE3!important;opacity:1!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb{position:relative!important;display:block!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/5!important;border-radius:10px!important;overflow:hidden!important;background:#000!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>img:not(.bdg){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important;filter:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb::after,.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]::after,.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]::before{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>.bdg{position:absolute!important;left:8px!important;top:8px!important;width:26px!important;height:26px!important;border-radius:6px!important;background:#000!important;z-index:2}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>.pk-vo-epr{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(.9)!important;margin:0!important;z-index:2}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ov,.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.now{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix][aria-current]>.tb{border:2px solid rgba(242,207,98,.9)!important;box-sizing:border-box!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut{display:block!important;padding:10px 2px 0!important;min-width:0}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>b{display:block!important;font:400 17px/1.05 "Pickathon 2014",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sg{display:block!important;margin-top:4px;font:500 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif!important;color:#E8E2D6!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.mt{display:block!important;margin-top:3px;font:700 11.5px/1.3 system-ui,sans-serif!important;color:#B9B3A6!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.mt.on{color:#F2CF62!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr{display:flex!important;align-items:center;gap:8px;margin:0 0 7px;min-width:0}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr[hidden]{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr>img{width:28px!important;height:28px!important;flex:none;border-radius:6px;background:#000;object-fit:contain}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr>img[hidden]{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr>i{font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>.bdg{display:none!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz){display:block!important;height:auto!important;padding:10px 16px 0!important;text-align:left!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.lg,.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.q,.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.tg,.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.av{display:none!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r1{display:flex!important;align-items:center;gap:6px}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .yb{display:flex!important;align-items:center;gap:6px;flex:none}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .yb img{display:block!important;position:static!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#F2EDE3;object-fit:cover}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .yb b{font:400 20px/1 "Pickathon 2014",sans-serif!important;color:#F2EDE3!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw{position:relative;display:flex!important;flex:none;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #5A5254;margin-left:6px}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb{display:flex!important;align-items:center;justify-content:center;gap:6px;height:42px;min-width:42px;padding:0 12px;border-radius:999px;color:rgba(242,237,227,.6)!important;font-style:normal!important;background:none!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb span{display:none!important;font:400 14px/1 "Pickathon 2014",sans-serif!important;text-transform:uppercase}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb.on{background:#F2CF62!important;color:#1C191A!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb.on span{display:inline!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .fb{margin-left:auto;width:44px;height:44px;flex:none;display:grid!important;place-items:center;border-radius:50%;border:1.5px solid #5A5254;color:#F2EDE3!important;font-style:normal!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2{display:flex!important;flex-wrap:wrap;align-items:baseline;margin-top:8px}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .tx{flex:1;min-width:0}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .cs{display:contents!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .cs .ct{order:2;flex:none;font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:rgba(242,237,227,.7)!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .cs u{order:3;flex:0 0 100%;margin:8px 0 10px!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .tx{display:block!important;font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#F2EDE3!important;text-decoration:none!important;border:0!important;padding:0!important}.pk-vo-cd{position:absolute;right:20px;bottom:76px;z-index:25;display:none;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:14px;background:rgba(21,17,15,.92);box-shadow:0 0 0 1px rgba(242,237,227,.18),0 10px 30px rgba(0,0,0,.5);color:#F2EDE3}.pk-vo-cd.on{display:flex}.pk-vo-cd img{width:96px;height:54px;object-fit:cover;border-radius:8px}.pk-vo-cd .t{display:flex;flex-direction:column;gap:3px;min-width:0}.pk-vo-cd u{text-decoration:none;font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-cd b{font:400 17px/1 "Pickathon 2014",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}.pk-vo-cd i{font:700 13px/1 system-ui,sans-serif;font-style:normal;color:#F2CF62}.pk-vo-cd button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(242,237,227,.4);background:none;color:#F2EDE3;font:700 13px/1 system-ui,sans-serif;cursor:pointer}.pk-vo-cd .go{background:#F2CF62;border-color:#F2CF62;color:#14110E}.pk-vo.pk-vo-ph:not(.pk-vo-dsk) .pk-vo-cd{left:12px;right:12px;bottom:12px}.pk-vo-spn{display:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn{display:flex;position:absolute;left:50%;top:50%;z-index:7;width:72px;height:72px;margin:-36px 0 0 -36px;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,12,11,.45);color:#F2EDE3;pointer-events:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(242,237,227,.22);border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn .8s linear infinite}.pk-vo-fr.pk-vo-ld>.pk-vo-spn svg{margin-left:3px}.pk-vo-fr.pk-vo-ld .pk-vo-covp,.pk-vo-fr.pk-vo-ld .ds-card-play{opacity:0!important}@keyframes pkvospn{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{animation-duration:2.4s}}.pk-vo:focus{outline:none}.pk-vo{position:fixed;inset:0;z-index:2147483000;background:#080A07;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:16px 16px 16px;box-sizing:border-box;overscroll-behavior:contain;color:#F2EDE3;font-family:system-ui,-apple-system,sans-serif}' +
+      '.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]{display:block!important;position:relative!important;height:auto!important;aspect-ratio:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;text-align:left!important;color:#F2EDE3!important;opacity:1!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb{position:relative!important;display:block!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:4/5!important;border-radius:10px!important;overflow:hidden!important;background:#000!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>img:not(.bdg){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important;filter:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb::after,.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]::after,.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]::before{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>.bdg{position:absolute!important;left:8px!important;top:8px!important;width:26px!important;height:26px!important;border-radius:6px!important;background:#000!important;z-index:2}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>.pk-vo-epr{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(.9)!important;margin:0!important;z-index:2}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ov,.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.now{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix][aria-current]>.tb{border:2px solid rgba(242,207,98,.9)!important;box-sizing:border-box!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut{display:block!important;padding:10px 2px 0!important;min-width:0}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>b{display:block!important;font:400 17px/1.05 "Pickathon 2014",sans-serif!important;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sg{display:block!important;margin-top:4px;font:500 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif!important;color:#E8E2D6!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.mt{display:block!important;margin-top:3px;font:700 11.5px/1.3 system-ui,sans-serif!important;color:#B9B3A6!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.mt.on{color:#F2CF62!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr{display:flex!important;align-items:center;gap:8px;margin:0 0 7px;min-width:0}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr[hidden]{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr>img{width:28px!important;height:28px!important;flex:none;border-radius:6px;background:#000;object-fit:contain}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr>img[hidden]{display:none!important}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.ut>.sr>i{font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-vo-up.pk-vo-vt:not(#pkz#pkz#pkz#pkz#pkz) button[data-ix]>.tb>.bdg{display:none!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz){display:block!important;height:auto!important;padding:10px 16px 0!important;text-align:left!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.lg,.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.q,.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.tg,.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz)>.av{display:none!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r1{display:flex!important;align-items:center;gap:6px}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .yb{display:flex!important;align-items:center;gap:6px;flex:none}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .yb img{display:block!important;position:static!important;width:34px!important;height:34px!important;border-radius:50%!important;background:#F2EDE3;object-fit:cover}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .yb b{font:400 20px/1 "Pickathon 2014",sans-serif!important;color:#F2EDE3!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw{position:relative;display:flex!important;flex:none;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #5A5254;margin-left:6px}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb{display:flex!important;align-items:center;justify-content:center;gap:6px;height:42px;min-width:42px;padding:0 12px;border-radius:999px;color:rgba(242,237,227,.6)!important;font-style:normal!important;background:none!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb span{display:none!important;font:400 14px/1 "Pickathon 2014",sans-serif!important;text-transform:uppercase}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb.on{background:#F2CF62!important;color:#1C191A!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .sw .tb.on span{display:inline!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .fb{margin-left:auto;width:44px;height:44px;flex:none;display:grid!important;place-items:center;border-radius:50%;border:1.5px solid #5A5254;color:#F2EDE3!important;font-style:normal!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2{display:flex!important;flex-wrap:wrap;align-items:baseline;margin-top:8px}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .tx{flex:1;min-width:0}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .cs{display:contents!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .cs .ct{order:2;flex:none;font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:rgba(242,237,227,.7)!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .cs u{order:3;flex:0 0 100%;margin:8px 0 10px!important}.pk-vo .pk-vo-cb.lu.nb:not(#pkz#pkz#pkz#pkz#pkz) .r2 .tx{display:block!important;font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#F2EDE3!important;text-decoration:none!important;border:0!important;padding:0!important}.pk-vo-cd{position:absolute;right:20px;bottom:76px;z-index:25;display:none;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:14px;background:rgba(21,17,15,.92);box-shadow:0 0 0 1px rgba(242,237,227,.18),0 10px 30px rgba(0,0,0,.5);color:#F2EDE3}.pk-vo-cd.on{display:flex}.pk-vo-cd img{width:96px;height:54px;object-fit:cover;border-radius:8px}.pk-vo-cd .t{display:flex;flex-direction:column;gap:3px;min-width:0}.pk-vo-cd u{text-decoration:none;font:800 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}.pk-vo-cd b{font:400 17px/1 "Pickathon 2014",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}.pk-vo-cd i{font:700 13px/1 system-ui,sans-serif;font-style:normal;color:#F2CF62}.pk-vo-cd button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(242,237,227,.4);background:none;color:#F2EDE3;font:700 13px/1 system-ui,sans-serif;cursor:pointer}.pk-vo-cd .go{background:#F2CF62;border-color:#F2CF62;color:#14110E}.pk-vo.pk-vo-ph:not(.pk-vo-dsk) .pk-vo-cd{left:12px;right:12px;bottom:12px}.pk-vo-spn{display:none}.pk-vo img[src*="series_svg/"]{background:none!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important;padding:0!important}.pk-eq{display:inline-flex;align-items:flex-end;gap:2px;width:13px;height:11px;margin-right:6px;vertical-align:-1px}.pk-eq>i{display:block;width:3px;height:30%;background:currentColor;border-radius:1px}.pk-vo.pk-vo-snding .pk-eq>i{animation:pkEq .9s ease-in-out infinite alternate}.pk-vo.pk-vo-snding .pk-eq>i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}.pk-vo.pk-vo-snding .pk-eq>i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}@keyframes pkEq{0%{height:25%}100%{height:100%}}@media (prefers-reduced-motion:reduce){.pk-vo.pk-vo-snding .pk-eq>i{animation:none;height:70%}}.pk-vo .pk-vo-cb .sub .epn{font-weight:700;color:#F2CF62}.pk-vo:not(.pk-vo-dc) .pk-vo-cb .sub .sy{display:none!important}.pk-vo .pk-vo-lnh.mast{align-items:flex-start!important;padding-top:14px!important;padding-bottom:14px!important}.pk-vo .pk-vo-lnh.mast>img{width:64px!important;height:80px!important;border-radius:10px!important;object-fit:cover}.pk-vo .pk-vo-lnh.mast .t .k{display:none!important}.pk-vo .pk-vo-lnh.mast .t b{font-size:24px!important;line-height:1!important;white-space:normal!important}.pk-vo .pk-vo-lnh.mast .t .mh{display:block;margin-top:6px;font:500 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:#E8E2D6}.pk-vo .pk-vo-lnh.mast .t .mh:empty,.pk-vo .pk-vo-lnh.mast .t .mm:empty{display:none}.pk-vo .pk-vo-lnh.mast .t .mm{display:block;margin-top:4px;font:700 12px/1.3 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;color:#F2CF62}.pk-vo .pk-vo-lnh.mast .t .wa{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 14px;border:1.5px solid rgba(242,237,227,.55);border-radius:999px;background:none;color:#F2EDE3;font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}.pk-vo .pk-vo-lnh.mast .t .wa[hidden]{display:none}.pk-vo .pk-bar{position:fixed;left:0;right:0;z-index:40;height:72px;display:flex;align-items:center;gap:12px;padding:12px 14px 6px 18px;box-sizing:border-box;color:#F2EDE3;cursor:pointer;touch-action:none;background:rgba(40,35,37,.58);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-radius:24px 24px 0 0;box-shadow:inset 0 1px 0 rgba(242,237,227,.16),0 -10px 30px rgba(0,0,0,.45)}.pk-vo .pk-bar[hidden]{display:none}.pk-vo .pk-bar.up{border-radius:0}.pk-vo .pk-bar>.g{position:absolute;left:50%;top:6px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.5)}.pk-vo .pk-bar>.mk{width:26px;height:26px;flex:none;background:#F2CF62;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}.pk-vo .pk-bar>.mk[hidden]{display:none}.pk-vo .pk-bar .tx{flex:1;min-width:0}.pk-vo .pk-bar .tx b:not(#pkz){display:block;font:400 22px/1 "Pickathon 2014",sans-serif!important;letter-spacing:.03em;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-bar .tx small:not(#pkz){display:block;margin-top:4px;font:600 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#CFC7B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-vo .pk-bar .tx em{font-style:normal;color:#F2CF62}.pk-vo .pk-bar:not(.up) .tx{display:flex;flex-direction:column-reverse}.pk-vo .pk-bar:not(.up) .tx small:not(#pkz){margin:0 0 5px;color:#F2CF62;font:800 12.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.16em;text-transform:uppercase}.pk-vo .pk-bar:not(.up) .tx u{display:none}.pk-vo .pk-bar .tx u{text-decoration:none}.pk-vo .pk-bar>.av{width:34px;height:34px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 25%;box-shadow:0 0 0 1.5px rgba(242,237,227,.35)}.pk-vo .pk-bar>.av[hidden]{display:none}.pk-vo .pk-bar>.mk,.pk-vo .pk-bar>.av,.pk-vo .pk-bar .tx{transition:opacity .2s}.pk-vo .pk-bar.up{box-shadow:inset 0 1px 0 rgba(242,237,227,.16)!important}.pk-vo .pk-bar.up:after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:linear-gradient(rgba(12,10,11,.55),rgba(12,10,11,0))}.pk-vo .pk-eq{display:none!important}.pk-vo .pk-bar .pp{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid #F2CF62;background:none;color:#F2CF62;cursor:pointer}.pk-vo.pk-baron:not(.pk-vo-dc) .pk-vo-ln .pk-vo-hd,.pk-vo.pk-baron:not(.pk-vo-dc) .pk-vo-ln .pk-vo-lnh{display:none!important}.pk-vo.pk-baron:not(.pk-vo-dc) .pk-vo-ln{padding-top:72px!important}.pk-vo.pk-baron:not(.pk-vo-dc) .pk-vo-col{padding-bottom:84px!important}.pk-vo:not(.pk-vo-dc) .pk-vo-ln:not(.pk-vo-lnsm) .pk-vo-lnh.mast.pk-lnk{display:none!important}.pk-vo-ln .pk-vo-lnh.lu.mast>img:not(#pkz){display:block!important;flex:none;width:64px!important;height:80px!important;border-radius:10px!important;object-fit:cover}.pk-vo-ln .pk-vo-lnh.lu.mast .t .wa:not(#pkz){text-transform:none!important;letter-spacing:0!important;color:#F2EDE3!important;font:700 14px/1 "Bricolage Grotesque",system-ui,sans-serif!important}.pk-vo-ln .pk-vo-lnh.lu.mast .t .mm:not(#pkz){color:#F2CF62!important;white-space:normal!important;font:700 12.5px/1.3 "Bricolage Grotesque",system-ui,sans-serif!important}.pk-vo-ln .pk-vo-lnh.lu.mast .t .mh:not(#pkz){white-space:normal!important}.pk-vo-ln .pk-vo-lnh.lu.mast .ctl .c:not(#pkz){width:44px;height:44px}.pk-vo-ln .pk-vo-lnh.lu.mast .t .wa>u{text-decoration:none}.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh.mast .t .wa,.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh.mast .t .mm,.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh.mast .t .mh,.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh.lu.mast>img:not(#pkz#pkz){display:none!important}.pk-vo-ln.pk-vo-lnsm .pk-vo-lnh.mast:not(#pkz){align-items:center!important}.pk-vo .pk-ph-pr{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(242,237,227,.18);z-index:22;pointer-events:none}.pk-vo .pk-ph-pr[hidden]{display:none}.pk-vo .pk-ph-pr i{display:block;height:100%;width:0;background:#F2CF62;transition:width .5s linear}.pk-vo-fr.pk-vo-ld>.pk-vo-spn{display:flex;position:absolute;left:50%;top:50%;z-index:7;width:72px;height:72px;margin:-36px 0 0 -36px;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,12,11,.45);color:#F2EDE3;pointer-events:none}.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(242,237,227,.22);border-top-color:#F2CF62;border-right-color:#F2CF62;animation:pkvospn .8s linear infinite}.pk-vo-fr.pk-vo-ld>.pk-vo-spn svg{margin-left:3px}.pk-vo-fr.pk-vo-ld .pk-vo-covp,.pk-vo-fr.pk-vo-ld .ds-card-play{opacity:0!important}@keyframes pkvospn{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.pk-vo-fr.pk-vo-ld>.pk-vo-spn:before{animation-duration:2.4s}}.pk-vo:focus{outline:none}.pk-vo{position:fixed;inset:0;z-index:2147483000;background:#080A07;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;scrollbar-width:none;padding:16px 16px 16px;box-sizing:border-box;overscroll-behavior:contain;color:#F2EDE3;font-family:system-ui,-apple-system,sans-serif}' +
       '.pk-vo-col{position:relative;width:min(960px,100%,calc((100vh - 372px)*16/9));width:min(960px,100%,calc((100dvh - 372px)*16/9));margin:auto 0}' +
       '.pk-vo-fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.55)}.pk-vo-fr.pk-sp{aspect-ratio:auto;height:352px;max-height:70vh;background:#121212}.pk-vo-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.pk-vo-snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:#F2CF62;color:#2B2628;font:700 17px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}.pk-vo-snd[hidden]{display:none}' +
       '.pk-vo-g{position:absolute;left:0;right:0;top:0;height:58px;z-index:2;background:transparent}' +
@@ -264,7 +264,7 @@
       vn: String(vn).replace(/\s*Sessions?$/i, ' Sessions'),
       song: songOf(t.s || (V && V.s) || '', a, vn),
       th: th,
-      si: String(t.si || ''),
+      si: phSvg(String(t.si || ''), vn),
     };
   }
 
@@ -1712,7 +1712,7 @@
     } catch (e) {}
     if (M.si) {
       var im = document.createElement('img');
-      im.src = M.si;
+      im.src = phSvg(M.si, M.vn);
       im.alt = '';
       im.setAttribute('aria-hidden', 'true');
       stripEl.appendChild(im);
@@ -1755,7 +1755,7 @@
       u.className = 'pk-vo-lk';
       if (M.si) {
         var li = document.createElement('img');
-        li.src = M.si;
+        li.src = phSvg(M.si, M.vn);
         li.alt = '';
         li.setAttribute('aria-hidden', 'true');
         u.appendChild(li);
@@ -1873,7 +1873,7 @@
   function vtMeta(q, idx, on) {
     var m = meta(q), nm = String(m.vn || (shm && shm.show) || '').replace(/\s+(Sessions|Series|Stage)$/i, ''), y = String(q.y || '');
     var se = shm && !shm.artist && !shm.chan && y ? 'S' + y + ' \u00b7 E' + (idx + 1) : y ? (shm && shm.artist ? '' : '') + y : '';
-    if (shm && (shm.artist || shm.chan)) se = y ? (m.vn ? 'Pickathon ' + y : 'Pickathon ' + y) : '';
+    if (shm && (shm.artist || shm.chan)) se = y && m.vn ? 'Pickathon ' + y : '';   /* with no series the top line already names the summer */
     var parts = [se];   /* Dec 18: the series is named on the tile's top line now */
     return (on ? 'Now playing \u00b7 ' : '') + parts.filter(Boolean).join(' \u00b7 ');
   }
@@ -1883,21 +1883,22 @@
        title type, then the song, then season and episode; the photo carries no badge */
     if (!ut || !ut.querySelector(':scope > .sr')) { if (ut) ut.remove(); ut = phEl('span', 'ut'); ut.appendChild(phEl('b')); ut.appendChild(phEl('span', 'sg')); ut.appendChild(phEl('span', 'mt'));
       var sr0 = phEl('span', 'sr'); sr0.appendChild(phEl('img')); sr0.appendChild(phEl('i')); ut.insertBefore(sr0, ut.firstChild); b.appendChild(ut); }
-    var srE = ut.querySelector(':scope > .sr'), srN = String(m.vn || (shm && !shm.artist && shm.show) || '').replace(/\s+(Sessions|Series|Stage)$/i, '');
+    var srE = ut.querySelector(':scope > .sr'), srN = String(m.vn || (shm && !shm.artist && !shm.chan && shm.show) || (q.y ? 'Pickathon ' + q.y : '')).replace(/\s+(Sessions|Series|Stage)$/i, '');   /* a channel (Discoveries) never names itself as the series: the stage where filmed, else the summer */
     /* inside one series the header already names it: the top line is the episode number instead (Netflix-style); lists that mix
        series (an artist's videos, channels, Keep exploring) keep the series mark and name */
     var one = shm && !shm.artist && !shm.chan && !/^lu/.test(shm.key || '');
     if (one) srN = 'Episode ' + (idx + 1);
     srE.hidden = !srN; srE.children[1].textContent = srN;
-    var siI = srE.children[0]; if (!one && (q.si || m.si)) { siI.src = q.si || m.si; siI.hidden = false; } else siI.hidden = true;
+    var siI = srE.children[0]; if (!one && (q.si || m.si)) { siI.src = phSvg(q.si || m.si, (shm && shm.show) || q.vn); siI.hidden = false; } else siI.hidden = true;
     b.classList.toggle('one', !!one);
     var bd0 = b.querySelector('.tb > .bdg'); if (bd0) bd0.remove();
     ut = { children: [ut.querySelector(':scope > b'), ut.querySelector(':scope > .sg'), ut.querySelector(':scope > .mt')] };
     ut.children[0].textContent = m.a || String(q.c || '');
     var song = m.song && !/^pt\.? ?\d+$/i.test(m.song) ? '\u201c' + m.song + '\u201d' : '';
     /* no song held: a series tile leaves the line blank (line 3 already says the place); other lists show place and year */
-    ut.children[1].textContent = song || (shm && (shm.artist || shm.chan) ? [m.vn || '', q.y || ''].filter(Boolean).join(' \u00b7 ') : '\u00a0');
+    ut.children[1].textContent = song || '\u00a0';   /* Dec 18 12:16: no song stays blank, never the year (the year is on the meta line) */
     ut.children[2].textContent = one ? (on ? 'Now playing' : '') : vtMeta(q, idx, on);
+    if (on) ut.children[2].insertAdjacentHTML('afterbegin', '<i class="pk-eq" aria-hidden="true"><i></i><i></i><i></i></i>');
     ut.children[2].classList.toggle('on', !!on);
   }
   /* Dec 17 00:40 (Zale): on a lineup the tiles are acts, not episodes: the small line is the act's style, never "Episode N" */
@@ -2016,7 +2017,7 @@
         sr.className = 'ser';
         if (q.si) {
           var si = document.createElement('img');
-          si.src = q.si;
+          si.src = phSvg(q.si, q.vn);
           si.alt = '';
           sr.appendChild(si);
         }
@@ -2054,7 +2055,7 @@
       }
       b.appendChild(ov);
       if (vtOn()) {
-        if (q.si) { var bdg = document.createElement('img'); bdg.className = 'bdg'; bdg.src = q.si; bdg.alt = ''; pic.appendChild(bdg); }
+        if (q.si) { var bdg = document.createElement('img'); bdg.className = 'bdg'; bdg.src = phSvg(q.si, q.vn); bdg.alt = ''; pic.appendChild(bdg); }
         vtFill(b, q, idx, idx === i);
       }
       b.onclick = function (e) {
@@ -3607,9 +3608,11 @@
          width is always the video's width); the video and the series bar stay pinned at the top and everything scrolls under them */
       R + ' .pk-vo-col{width:var(--dcW,min(1120px,calc(100vw - 96px)))!important;overflow:visible!important;transition:width .32s cubic-bezier(.2,.8,.2,1)!important}',
       '@media (prefers-reduced-motion:reduce){' + R + ' .pk-vo-col{transition:none!important}}',
-      R + ' .pk-vo-col>.pk-vo-fr.pk-vo-fr{position:sticky!important;top:0!important;z-index:30!important}',
+      R + ' .pk-vo-col>.pk-vo-fr.pk-vo-fr{position:relative!important;top:auto!important;z-index:30!important}',   /* Dec 18 11:48: the video scrolls away (one-width card) */
       R + ' .pk-vo-col>.pk-dc-tb{z-index:40!important}',
       R + ' .pk-vo-col>.pk-dc-pb.pk-dc-pb{display:block!important;position:sticky!important}',
+      /* one-width card: once the video has gone, the slim bar IS the top band (back and X sit on it, left and right) */
+      R + '.pk-dc-nar .pk-dc-tb:before{display:none!important}' + R + '.pk-dc-nar .pk-dc-pb{z-index:31!important;top:0!important;padding-left:76px!important;padding-right:76px!important}' + '.pk-vo.pk-vo-dc.pk-dc-nar .pk-dc-tb{z-index:32!important}',
       R + ' .pk-dc-pb{position:sticky;top:var(--dcVH,0px);z-index:29;padding:10px var(--dcPX,48px);background:var(--dcCard);box-shadow:0 1px 0 rgba(242,237,227,.12),0 12px 16px -10px rgba(0,0,0,.75)}',
       R + ' .pk-dc-pb .hd{padding:12px 0 6px}' + R + '.pk-dc-nar .pk-dc-pb .hd{display:none}' + R + ':not(.pk-dc-nar) .pk-dc-pb .r1{display:none!important}',
       R + ' .pk-dc-pb .hk{display:flex;align-items:center;gap:10px}' + R + ' .pk-dc-pb .hk img{width:34px;height:34px;border-radius:7px;background:#000}' + R + ' .pk-dc-pb .hk b{font:400 20px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-pb .hk i{font:700 13px/1 ' + B + ';font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--dcGt)}',
@@ -4076,15 +4079,19 @@
           var wmax = Math.min(1120, vw - 96), wmin = Math.min(560, wmax, Math.round(vh * 0.36 * 16 / 9));
           /* Dec 18 03:0x (Zale: one smooth step, not pixel by pixel): past the episode header the card narrows in one 0.32 s move; back near
              the top it widens again (a gap between the two points so it never flickers); text never rewraps while you read */
+          /* Dec 18 11:48 (Zale "Go" on the outside review's top note: the card narrowing and the episodes reflowing read as the card
+             folding on itself): the card keeps ONE width for its whole life, like a Netflix card. The video scrolls away with the page;
+             once it has gone, the episode header folds into the slim bar pinned at the top (series, season and episode, band, song). */
           var st0 = o.scrollTop, was1 = o.classList.contains('pk-dc-nar');
-          var t = was1 ? (st0 < 40 ? 0 : 1) : (st0 > 160 ? 1 : 0);
+          var FR0 = o.querySelector('.pk-vo-col > .pk-vo-fr'), th = (FR0 ? FR0.offsetHeight : 400) + 90;
+          var t = was1 ? (st0 < th - 70 ? 0 : 1) : (st0 > th ? 1 : 0);
           o.classList.toggle('pk-dc-nar', t === 1);
-          var w = Math.round(wmax + (wmin - wmax) * t), C = o.querySelector('.pk-vo-col');
+          var w = wmax, C = o.querySelector('.pk-vo-col');
           if (!C) return;
           var PB = C.querySelector(':scope > .pk-dc-pb'), FR = C.querySelector(':scope > .pk-vo-fr');
           if (PB && FR && FR.nextElementSibling !== PB) C.insertBefore(PB, FR.nextSibling);   /* the bar always sits right under the video */
           C.style.setProperty('--dcW', w + 'px');
-          C.style.setProperty('--dcVH', Math.round(w * 9 / 16) + 'px');
+          C.style.setProperty('--dcVH', '0px');   /* the slim bar pins to the top edge; the video no longer stays */
           C.style.setProperty('--dcPX', (w < 700 ? 20 : w < 900 ? 32 : 48) + 'px');
                     var m = w >= 900 ? '' : w >= 700 ? 'pk-dc-mid' : 'pk-dc-one';
           if (m !== shM) {
@@ -4341,6 +4348,24 @@
     DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 3000);
   }
   /* the gold line follows the clock; the pause button and the sound button follow the video */
+  /* Dec 18 12:16 (Zale, iPhone: "I don't see the progress bar on the bottom edge"): the phone player gets the same thin gold line
+     along the bottom of the video as the desktop card, always there, so you can see how far into the song you are */
+  function phTick() {
+    try {
+      if (!o || !o.isConnected || !box || !box.isConnected || dcOn() || !phOn()) return;
+      var ln = box.querySelector(':scope > .pk-ph-pr');
+      if (!ln) { ln = phEl('div', 'pk-ph-pr'); ln.appendChild(phEl('i')); box.appendChild(ln); }
+      var p = 0;
+      if (nvEl && nvEl.isConnected && nvEl.duration > 0) p = nvEl.currentTime / nvEl.duration;
+      else if (scrEl && scrEl.isConnected && scrEl.style.getPropertyValue('--p')) p = +scrEl.style.getPropertyValue('--p') || 0;
+      else if (dur > 0) p = lastT / dur;
+      ln.hidden = !(p > 0);
+      ln.firstChild.style.width = Math.max(0, Math.min(100, p * 100)).toFixed(2) + '%';
+    } catch (x) {}
+  }
+  /* the sound meter beside Now moves only while a video is playing with sound; paused or muted it rests flat */
+  setInterval(function () { try { if (o && o.isConnected) o.classList.toggle('pk-vo-snding', !PH.paused && !muted && !!started); } catch (x) {} }, 400);
+  setInterval(phTick, 500);
   function dcTick() {
     if (!dcOn() || o.classList.contains('pk-vo-idle')) return;
     var p = 0;
@@ -4389,7 +4414,7 @@
          "Show  S2 · E3": series logo, series name, season and episode; the band is the big name above */
       if (!lu && shm && !shm.artist && (M.vn || shm.show) && q.y && !q.still) {
         var snm = String(M.vn || shm.show || '').replace(/\s+(Sessions|Series|Stage)$/i, '');
-        now.innerHTML = (M.si ? '<img class="si" src="' + dcEsc(M.si) + '" alt="">' : '') + '<b class="sn">' + dcEsc(snm) + '</b><i class="se">S' + dcEsc(String(q.y)) + ' \u00b7 E' + ni + '</i>' + (q.s ? '<em>' + dcEsc(q.s) + '</em>' : '');
+        now.innerHTML = (M.si ? '<img class="si" src="' + dcEsc(phSvg(M.si, M.vn)) + '" alt="">' : '') + '<b class="sn">' + dcEsc(snm) + '</b><i class="se">S' + dcEsc(String(q.y)) + ' \u00b7 E' + ni + '</i>' + (q.s ? '<em>' + dcEsc(q.s) + '</em>' : '');
       }
       /* the band's name fits on one line: 60px down to 30px, never cut off */
       try {
@@ -4404,14 +4429,14 @@
         var ser = shm && !shm.artist && shm.key !== 'lu27';
         var snm2 = ser ? String(M.vn || shm.show || '').replace(/\s+(Sessions|Series|Stage)$/i, '') : (shm && shm.artist ? (shm.show || nm) + ' at Pickathon' : (shm && shm.show) || nm);
         var li2 = pb.querySelector('.r1 img');
-        if (M.si) { li2.src = M.si; li2.hidden = false; } else li2.hidden = true;
+        if (M.si) { li2.src = phSvg(M.si, M.vn); li2.hidden = false; } else li2.hidden = true;
         pb.querySelector('.r1 b').textContent = snm2;
         var nq2 = Q.filter(function (x) { return x && !x.still; }), ni2 = Q.slice(0, i + 1).filter(function (x) { return x && !x.still; }).length;
         pb.querySelector('.r1 .se').textContent = ser && q.y ? 'S' + q.y + ' \u00b7 E' + ni2 : q.y ? String(q.y) : '';
         var whE = pb.querySelector('.r1 .wh'), sgT = q.s && !/^pt\.? ?\d+$/i.test(q.s) ? '\u201c' + q.s + '\u201d' : '';
         whE.innerHTML = '<b>' + dcEsc(nm) + '</b>' + (sgT ? '<em>' + dcEsc(sgT) + '</em>' : '');
         var hk = pb.querySelector('.hk');
-        if (M.si) { hk.querySelector('img').src = M.si; hk.querySelector('img').hidden = false; } else hk.querySelector('img').hidden = true;
+        if (M.si) { hk.querySelector('img').src = phSvg(M.si, M.vn); hk.querySelector('img').hidden = false; } else hk.querySelector('img').hidden = true;
         hk.querySelector('b').textContent = snm2;
         hk.querySelector('i').textContent = ser && q.y ? 'Season ' + q.y + (nq2.length > 1 ? ' \u00b7 Episode ' + ni2 : '') : q.y ? 'Pickathon ' + q.y : '';
         /* partner credit (KEXP, Live and Breathing, Natural Beardy) sits quietly after the season, never on a tile (Zale 03:21) */
@@ -5308,7 +5333,10 @@
         var sbE = phEl('span', 'sub');
         /* Dec 18 (Zale Dec 17 21:46, desktop card: "4 episodes" read as "from this year"): the desktop card names the season it shows */
         if (y) sbE.appendChild(phEl('span', 'sy', 'Season ' + y + ' \u00b7 '));
-        sbE.appendChild(document.createTextNode(n + (n === 1 ? ' episode' : ' episodes')));
+        /* Dec 18 12:16 (Zale: "DISCOVERIES / 14 episodes" felt unfinished; "how many are in this playlist", "which one is this"): the line
+           under the name says where you are, Episode 3 of 14, in gold, and follows the list as it plays */
+        if (n > 1) { var ep0 = phEl('b', 'epn'); ep0.textContent = 'Episode ' + (i + 1) + ' of ' + n; sbE.appendChild(ep0); }
+        else sbE.appendChild(document.createTextNode('1 episode'));
         /* Dec 18 (Zale 03:21): partners (KEXP, Live and Breathing, Natural Beardy) are credited in the season line, never on a video tile */
         p1.appendChild(sbE);
         /* Dec 13 23:50 (Zale: "an obvious call to action to change the season", the tiny arrow wasn't it): with more than one season the
@@ -5402,7 +5430,7 @@
         /* Dec 13 20:42-20:46 (Zale): on the lineup the shelf is the now-playing bar: who's on, who's next, previous / pause / next;
            pull it up (or tap the name) for the liner notes */
         var kk = phEl('span', 'k');
-        kk.appendChild(phEl('em', '', 'Now'));
+        kk.appendChild((function () { var e0 = phEl('em', '', 'Now'); e0.insertAdjacentHTML('afterbegin', '<i class="pk-eq" aria-hidden="true"><i></i><i></i><i></i></i>'); return e0; })());
         kk.appendChild(phEl('span', 'pk-vo-lnw', 'Liner notes'));
         st.appendChild(kk);
         st.appendChild(phEl('b', '', M.a || ''));
@@ -5641,6 +5669,62 @@
       return v[0];
     });
   }
+  /* Dec 18 15:45 (Zale: "love it"): ONE BAR for the liner notes, the same piece minimized and pinned. Minimized it rides the bottom of
+     the screen over the playlist; with the notes up it locks under the video. 72px dark glass (Apple Maps weight), the handle on its top
+     edge, the series mark and name, the act and "Liner notes" under it, one play/pause on the right for the thumb. Tap or pull it to
+     open or close the notes. The notes' own handle and header give way to it. */
+  function phBar() {
+    try {
+      var on = !!o && o.isConnected && phOn() && !dcOn() && !dskOn() && !!PH.k && !!PH.ln;
+      if (o) o.classList.toggle('pk-baron', on);
+      if (!on) { if (PH.bar) PH.bar.hidden = true; return; }
+      var b = PH.bar;
+      if (!b || !b.isConnected) {
+        b = PH.bar = phEl('div', 'pk-bar');
+        b.setAttribute('role', 'button');
+        b.setAttribute('tabindex', '0');
+        b.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><img class="av" alt=""><span class="tx"><b></b><small><em></em><u> \u00b7 </u>Liner notes</small></span><button type="button" class="pp" aria-label="Pause"></button>';
+        o.appendChild(b);
+        var y0 = null, moved = false;
+        var tog = function () { if (PH.ln.classList.contains('open')) phLiner(false, 1); else phLiner(true); setTimeout(phBar, 30); };
+        b.addEventListener('pointerdown', function (e) { if (e.target.closest('.pp')) return; y0 = e.clientY; moved = false; });
+        b.addEventListener('pointermove', function (e) { if (y0 != null && Math.abs(e.clientY - y0) > 8) moved = true; });
+        b.addEventListener('pointerup', function (e) {
+          if (y0 == null) return;
+          var dy = e.clientY - y0, up = PH.ln.classList.contains('open');
+          y0 = null;
+          if (!moved || (up && dy > 30) || (!up && dy < -30)) tog();
+        });
+        b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+        b.querySelector('.pp').onclick = function (e) { e.stopPropagation(); phPP(this); setTimeout(phBar, 60); };
+      }
+      var up = PH.ln.classList.contains('open');
+      b.classList.toggle('up', up);
+      if (up && box) { b.style.top = Math.round(box.getBoundingClientRect().bottom) + 'px'; b.style.bottom = 'auto'; }
+      else { b.style.top = 'auto'; b.style.bottom = '0px'; }
+      var nb = PH.cb && (PH.cb.querySelector('.nm') || PH.cb.querySelector('b')), im = PH.cb && PH.cb.querySelector('img');
+      var nm = nb ? nb.textContent.trim() : ((PH.M && PH.M.vn) || '');
+      var k = phSvgSlug(im ? im.getAttribute('src') : '', nm), mk = b.querySelector('.mk');
+      var mu = k ? 'url(tools/lineup_2027_r1/img/series_svg/' + k + '.svg)' : '';
+      if (mk._u !== mu) { mk._u = mu; mk.style.webkitMaskImage = mu; mk.style.maskImage = mu; }
+      mk.hidden = !mu;
+      /* Dec 18 15:55 (Zale): minimized, the bar is the call to open his notes: his photo, his name, "Liner notes" in gold; up, it takes
+         over the series bar it covers: the series mark and name, then "<act> \u00b7 Liner notes" */
+      var tb = b.querySelector('.tx b'), te = b.querySelector('.tx em'), an = (PH.M && PH.M.a) || '';
+      var t1 = up ? nm : an, t2 = up ? an : '';
+      if (tb.textContent !== t1) tb.textContent = t1;
+      if (te.textContent !== t2) te.textContent = t2;
+      var av = b.querySelector('.av'), li = PH.ln.querySelector('.pk-vo-lnh img'), avs = (li && li.getAttribute('src')) || (PH.shfImg && PH.k && PH.shfImg[PH.k]) || (PH.M && PH.M.th) || '';
+      if (av.getAttribute('src') !== avs && avs) av.setAttribute('src', avs);
+      av.hidden = up || !avs;
+      if (!up) mk.hidden = true;
+      var pp = b.querySelector('.pp'), pz = !!PH.paused;
+      if (pp._pz !== pz) { pp._pz = pz; pp.setAttribute('aria-label', pz ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
+      b.setAttribute('aria-label', (up ? 'Close' : 'Open') + ' liner notes: ' + an);
+      b.hidden = false;
+    } catch (x) {}
+  }
+  setInterval(phBar, 250);
   function phLiner(op, force) {
     var ln = PH.ln;
     if (!ln) return;
@@ -5757,19 +5841,28 @@
       /* Dec 17 16:20 (Zale: the bar and the pulled-up header should match): the same row as the now-playing bar, so pulling it up
          changes nothing in the row itself: Now and Liner notes, the name on one line, who's next, the controls */
       var kk2 = phEl('span', 'k');
-      kk2.appendChild(phEl('em', '', 'Now'));
+      kk2.appendChild((function () { var e0 = phEl('em', '', 'Now'); e0.insertAdjacentHTML('afterbegin', '<i class="pk-eq" aria-hidden="true"><i></i><i></i><i></i></i>'); return e0; })());
       kk2.appendChild(phEl('span', 'pk-vo-lnw', 'Liner notes'));
       t.appendChild(kk2);
       t.appendChild(phEl('b', '', M.a || ''));
-      var nx2 = Q.length > 1 ? Q[(i + 1) % Q.length] || {} : null;
-      t.appendChild(phEl('small', 'pk-vo-nxp', nx2 && nx2.a ? 'Next \u00b7 ' + nx2.a : ''));
+      /* Dec 18 12:27 (Zale picked "Band masthead"): pulled up, the notes' header says who they are, not a second remote: the photo, the
+         name, the notes' own one line (the hook), the Pickathon line (2 Pickathons · 2015-2017) in gold, and Watch all as a clear pill;
+         playback shrinks to one play/pause. The words are read from the notes page when it paints. */
+      t.appendChild(phEl('em', 'mh', ''));
+      t.appendChild(phEl('small', 'mm', ''));
+      var wa = phEl('button', 'wa');
+      wa.type = 'button';
+      wa.hidden = true;
+      wa.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><u></u>';
+      wa.onclick = function (e) { e.stopPropagation(); try { var all = null; [].some.call(ln.querySelectorAll('*'), function (x) { if (x.shadowRoot) { all = x.shadowRoot.querySelector('.ap2f-all,[data-aplay]'); return !!all; } return false; }); if (all) all.click(); } catch (x2) {} };
+      t.appendChild(wa);
       h.appendChild(t);
-      h.classList.add('lu');
+      h.classList.add('lu', 'mast');
       /* Dec 16 (Zale): pulled up, the liner notes hid the shelf and its controls; the same previous / play-pause / next now sit in this
          header, so play is in two places (here or on the shelf) and the video always has its controls */
       if (Q.length > 1 || (PH.shf && PH.shf.querySelector('.ctl'))) {
         var lc = phEl('span', 'ctl');
-        [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', PH.paused ? 'Play' : 'Pause', PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].forEach(function (c) {
+        [['prev', 'Previous', '<path d="M6 5h2v14H6zM20 5v14L9 12z"/>'], ['pp', PH.paused ? 'Play' : 'Pause', PH.paused ? '<path d="M7 5v14l12-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'], ['next', 'Next', '<path d="M16 5h2v14h-2zM4 5v14l11-7z"/>']].filter(function (c) { return c[0] === 'pp'; }).forEach(function (c) {
           var cb2 = phEl('button', 'c ' + c[0]);
           cb2.type = 'button';
           cb2.setAttribute('data-ctl', c[0]);
@@ -5951,6 +6044,129 @@
       }
     });
   }
+  /* Dec 18 13:58 (Zale: the marks must be super crisp, not "a black stamp"): a place or series mark is drawn only from a vector file,
+     colored gold by CSS, no box; PH_MK lists the marks Artwork has delivered as SVG (design_studio-555) */
+  var PH_MK = {};
+  function phMark(png) {
+    var k = phSvgSlug(png, '');
+    return k ? 'tools/lineup_2027_r1/img/series_svg/' + k + '.svg' : '';
+  }
+  /* Dec 18 15:00 (Zale: the logos are made, make them whatever color you need): every series or stage mark is Artwork's vector file
+     (artwork/series_marks_svg, copied to img/series_svg), drawn in our gold; the old 96px PNG icons map to them by name, and shows
+     that never had an icon map by title */
+  function phSvgNames() { return ['a_concert_a_day', 'bunny_glade', 'curation', 'edge', 'experience', 'galaxy_barn', 'imagine', 'ingredients', 'interviews', 'laugh', 'logging_road', 'lucky_barn', 'luna', 'mountain_stage', 'my_pickathon', 'old_growth', 'on_the_farm', 'pumphouse', 'seriously', 'slab', 'spoken', 'starlight_stage', 'treeline_stage', 'woods_stage']; }
+  function phSvgTitles() { return { 'bunny glade': 'bunny_glade', 'luna sessions': 'luna', 'curation series': 'curation', 'curation': 'curation', 'laugh': 'laugh', 'imagine': 'imagine', 'a concert a day': 'a_concert_a_day', 'old growth sessions': 'old_growth', 'interviews': 'interviews', 'ingredients': 'ingredients', 'mt hood stage': 'mountain_stage', 'mt hood': 'mountain_stage' }; }
+  function phSvgSlug(si, title) {
+    var m = /series\/([a-z_]+)-icon\.png/.exec(si || '');
+    if (m && phSvgNames().indexOf(m[1]) >= 0) return m[1];
+    if (/series_svg\//.test(si || '')) return (/([a-z_]+)\.svg/.exec(si) || [])[1] || '';
+    return phSvgTitles()[String(title || '').toLowerCase().trim()] || '';
+  }
+  function phSvg(si, title) { var k = phSvgSlug(si, title); return k ? 'tools/lineup_2027_r1/img/series_svg/gold/' + k + '.svg' : (si || ''); }
+  function phLnShelf(root, mh) {
+    var ph = root.querySelector('.phone') || root.firstElementChild;
+    if (!ph || root.querySelector('.pk-mk')) return;
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var T = [].map.call(root.querySelectorAll('.ap2-t'), function (t) {
+      var li = t.closest('[data-sy]'), im = t.querySelector('img'), tx = t.querySelector('.ap2-tx'), se = t.querySelector('.ap2-ser');
+      var parts = tx ? [].map.call(tx.children, function (c) { return c.tagName === 'I' ? '' : c.textContent.trim(); }).filter(Boolean) : [];
+      var u = t.getAttribute('data-u') || '', src = im ? im.getAttribute('src') : '';
+      /* Photo Catalog's pick for the listing comes first (Zale Dec 18 15:17); a video frame only when there is no photo */
+      if (!src && /^Y/.test(u)) src = 'https://i.ytimg.com/vi/' + u.slice(1) + '/maxres1.jpg';
+      var mi = '';
+      if (se) { var m = /url\(["']?([^"')]+)/.exec(se.getAttribute('style') || ''); mi = m ? m[1] : ''; }
+      return { el: t, y: li ? li.getAttribute('data-sy') : '', u: u, src: src, pos: im ? im.style.objectPosition : '', mi: mi, a: parts[0] || '', b: (parts[1] || '').replace(/\s*\u00b7\s*\d+ videos?$/, '') };
+    });
+    var seen = {}, L = T.filter(function (x) { var k = x.y + '|' + x.a; if (!x.a || seen[k]) return false; seen[k] = 1; return true; });
+    L.sort(function (p, q) { return (+p.y || 0) - (+q.y || 0); });
+    /* no two tiles share a picture: a repeated video frame moves to the next frame of that video */
+    var used = {}, hp = root.querySelector('.ap2-hp'), hsrc = hp ? hp.getAttribute('src') : '';
+    used[hsrc] = 1;
+    L.forEach(function (x) { if (used[x.src] && /^Y/.test(x.u) && !/ytimg/.test(x.src)) x.src = 'https://i.ytimg.com/vi/' + x.u.slice(1) + '/maxres1.jpg'; var k = 0; while (used[x.src] && /maxres\d/.test(x.src) && k < 3) { x.src = x.src.replace(/maxres(\d)/, function (m, n) { return 'maxres' + (n % 3 + 1); }); k++; } used[x.src] = 1; });
+    var yrs = []; L.forEach(function (x) { if (x.y && yrs.indexOf(x.y) < 0) yrs.push(x.y); });
+    var kEl = root.querySelector('.ap2f-k'), sty = kEl ? kEl.textContent.split(' \u00b7 ').pop().trim() : '';
+    var nm = (mh.querySelector('b') || {}).textContent || '', hk = (mh.querySelector('.mh') || {}).textContent || '';
+    var yl = yrs.length ? 'Pickathon ' + (yrs.length > 2 ? yrs.slice(0, -1).join(', ') + ' & ' + yrs[yrs.length - 1] : yrs.join(' & ')) : ((mh.querySelector('.mm') || {}).textContent || '');
+    var nv = ((root.querySelector('.ap2f-all span') || {}).textContent || '').replace(/\D/g, '');
+    var d = document.createElement('div');
+    d.className = 'pk-mk';
+    var h = '<div class="hero">' + (hsrc ? '<img src="' + esc(hsrc) + '" alt="">' : '') + '<div class="t">' + (sty ? '<small>' + esc(sty) + '</small>' : '') + '<b>' + esc(nm) + '</b>' + (hk ? '<p>' + esc(hk) + '</p>' : '') + (yl ? '<u>' + esc(yl) + '</u>' : '') + '</div></div>';
+    if (L.length) {
+      h += '<div class="lh"><b>Their Pickathon</b><small>' + (nv ? nv + ' episode' + (nv === '1' ? '' : 's') : '') + '</small></div><div class="row">';
+      L.forEach(function (x, i) {
+        var song = '';
+        if (/session/i.test(x.a) && x.b) song = x.b.split(' / ')[0];
+        h += '<button type="button" class="tl' + (i && L[i - 1].y !== x.y ? ' ny' : '') + '" data-i="' + i + '" data-u="' + esc(x.u) + '"><span class="p">' + (x.src ? '<img src="' + esc(x.src) + '" alt="" loading="lazy" style="object-position:' + esc(x.pos || '50% 40%') + '">' : '') + (x.u ? '<span class="rg"></span>' : '') + (x.y ? '<span class="yr">' + esc(x.y) + '</span>' : '') + '</span><span class="sr">' + (phMark(x.mi) ? '<i class="mk" style="--i:url(' + esc(phMark(x.mi)) + ')"></i>' : '') + '<span>' + esc(x.a) + '</span></span><em class="sg" data-s="' + esc(song) + '">' + (song ? '\u201c' + esc(song) + '\u201d' : '') + '</em></button>';
+      });
+      h += '</div>';
+    }
+    d.innerHTML = h;
+    [].forEach.call(d.querySelectorAll('.tl'), function (b) {
+      b.onclick = function (e) { e.stopPropagation(); var x = L[+b.getAttribute('data-i')]; if (x && x.el && x.el.click) x.el.click(); };
+    });
+    /* songs for stage videos come from the Watch episodes file */
+    if (!WEP) WEP = fetch('lx/watch_eps.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+    WEP.then(function (w) {
+      if (!w || !w.e) return;
+      var SG = {};
+      w.e.forEach(function (e) { if (e[1]) SG[e[0]] = e[1]; });
+      [].forEach.call(d.querySelectorAll('.tl'), function (b) {
+        var em = b.querySelector('.sg'), s2 = SG[b.getAttribute('data-u')];
+        if (em && s2) em.textContent = '\u201c' + s2 + '\u201d';
+      });
+    });
+    ph.insertBefore(d, ph.firstChild);
+    /* Dec 18 15:40 (Zale: "you lost your story big headline, the hook, and we need this"): the hook leads the story again */
+    try {
+      var hkE = root.querySelector('.ap2f-hook'), stE = root.querySelector('.ap2f-story');
+      if (hkE && stE && stE.parentNode) { hkE.classList.add('pk-hk'); stE.parentNode.insertBefore(hkE, stE); }
+      /* Dec 18 16:32 (Zale + design ruling): the story shows its opening paragraph, then "Read more" opens the middle and the ending */
+      var sps = stE ? stE.querySelectorAll(':scope > p') : [];
+      if (sps.length > 1 && !stE.querySelector('.pk-rm')) {
+        stE.classList.add('pk-cl');
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'pk-rm';
+        rm.textContent = 'Read more';
+        rm.onclick = function (e) { e.stopPropagation(); stE.classList.remove('pk-cl'); rm.remove(); };
+        sps[0].insertAdjacentElement('afterend', rm);
+      }
+      var slA = (root.querySelector('[data-aplay]') || { getAttribute: function () { return ''; } }).getAttribute('data-aplay');
+      if (hkE) wep().then(function (w) {
+        var hk2 = (w && w.line && slA && w.line[slA]) || hkE.textContent.trim(), m2 = /^(.+?[.!?])\s+(.+)$/.exec(hk2);
+        hkE.innerHTML = m2 ? esc(m2[1]) + ' <em>' + esc(m2[2]) + '</em>' : esc(hk2);
+      });
+    } catch (e) {}
+    /* each Pickathon year in the timeline: one gold line that plays that year */
+    [].forEach.call(root.querySelectorAll('li.ap2-s'), function (li) {
+      var y = li.getAttribute('data-sy'), xs = L.filter(function (x) { return x.y === y; });
+      var st = xs.filter(function (x) { return !/session/i.test(x.a); }).map(function (x) { return x.a; }), ss = xs.length - st.length;
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'pk-yl';
+      c.innerHTML = 'Pickathon ' + esc(y) + ' <u>\u00b7 Play</u><span>' + esc(st.join(', ') + (ss ? (st.length ? ' and ' : '') + ss + ' session' + (ss > 1 ? 's' : '') : '')) + '</span>';
+      c.onclick = function (e) { e.stopPropagation(); if (xs[0] && xs[0].el && xs[0].el.click) xs[0].el.click(); };
+      li.appendChild(c);
+    });
+    /* the timeline opens closed, through their first Pickathon */
+    var tl = root.querySelector('.ap2-line-l');
+    if (tl && tl.querySelector('li.ap2-s')) {
+      /* the timeline feed fills in after this, so the cut is a style: every row after their first Pickathon hides */
+      var firstS = tl.querySelector('li.ap2-s'), hid = firstS && firstS.nextElementSibling ? 1 : 0;
+      if (hid) {
+        tl.classList.add('pk-tlc');
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'pk-tlall';
+        sb.textContent = 'See the whole timeline';
+        sb.onclick = function (e) { e.stopPropagation(); tl.classList.remove('pk-tlc'); sb.remove(); };
+        tl.parentNode.insertBefore(sb, tl.nextSibling);
+      }
+    }
+    if (root.host) root.host.classList.add('pk-lnk');
+    mh.classList.add('pk-lnk');
+  }
+
   function phLnPaint(host, html) {
     var root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     try { var lnh = host.closest && host.closest('.pk-vo-ln'); if (lnh) lnh.classList.toggle('pk-vo-hasall', String(html).indexOf('ap2f-all') >= 0); } catch (e) {}
@@ -5962,7 +6178,11 @@
       '.ap2-hero,.shelf:not(.yl),.shelf.yl .sub,.shelf.yl .seeall,.ap2-next,.ap2:not(.ap2f) .ap2-kick,.cstar,.lx-bk,.ap2-yt i{display:none!important}.ap2-yt{pointer-events:none}' +
       /* Dec 16 (Zale): If you like sits at the foot like Follow: a quiet label, then a row of 4:5 tiles */
       '.shelf.yl{margin:8px 16px 48px!important;padding:24px 0 0!important;border-top:1px solid #3A3436}.shelf.yl .sh-h{padding:0!important;margin:0 0 12px!important}.shelf.yl .kick{display:none!important}.shelf.yl h2{margin:0!important;font:700 14px/1.2 system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#A39C90!important}.shelf.yl .swipe{padding:0!important;gap:10px!important}.shelf.yl .swipe>.card.tt{width:132px!important;height:165px!important}.shelf.yl .card .cwhen{font:700 12px/1.2 system-ui,sans-serif!important;letter-spacing:.08em!important}.shelf.yl .card .cname{font-size:15px!important;line-height:1.1!important}' +
+      '.shelf.yl .swipe{gap:14px!important}.shelf.yl a.card.v45:not(#pkz){flex:0 0 160px!important;width:160px!important;height:auto!important;aspect-ratio:auto!important;background:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;display:flex!important;flex-direction:column;justify-content:flex-start}' +'.shelf.yl a.card.v45 .cbody,.shelf.yl a.card.v45 .cstar{display:none!important}.shelf.yl a.card.v45::before,.shelf.yl a.card.v45::after{display:none!important}' +'.shelf.yl a.card.v45 .ph{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#15110F}.shelf.yl a.card.v45 .ph img:not(#pkz){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +'.shelf.yl a.card.v45 .rg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid rgba(242,237,227,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F2EDE3;background:rgba(0,0,0,.25)}' +'.shelf.yl a.card.v45 .ut{display:block;padding:10px 2px 0;text-align:left}.shelf.yl a.card.v45 .ut i{display:block;margin-bottom:6px;font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +'.shelf.yl a.card.v45 .ut b{display:block;font:400 17px/1.05 "Pickathon 2014",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}.shelf.yl a.card.v45 .ut em{display:block;margin-top:4px;font:500 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:#E8E2D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shelf.yl a.card.v45 .ut small{display:block;margin-top:3px;font:700 12px/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:#B9B3A6}' +
       '.ap2{padding-top:4px!important}' +
+      ':host(.pk-lnm) .ap2f-act{display:none!important}' +
+      ':host(.pk-lnk) .ap2f-hook.pk-hk em{font-style:normal;color:#F2CF62}:host(.pk-lnk) .ap2f-story.pk-cl>p~p{display:none!important}:host(.pk-lnk) .pk-rm{display:inline-block;margin:2px 0 6px;padding:0;border:0;background:none;color:#F2CF62;font:700 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}:host(.pk-lnk) .ap2-top{padding-top:0!important;margin-top:0!important}:host(.pk-lnk) .ap2f{padding-top:8px!important}:host(.pk-lnk) .ap2f-hook.pk-hk{display:block!important;margin:0 0 12px!important;font:400 22px/1.12 "Pickathon 2014",sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#F2EDE3!important}' +
+      ':host(.pk-lnk) .ap2f-k,:host(.pk-lnk) .ap2-s .ap2-c{display:none!important}.pk-mk{position:relative;margin:0 0 clamp(16px,4.5vw,22px);padding-bottom:clamp(16px,4.5vw,22px);background:linear-gradient(#211C1D 0,#211C1D 400px,#2B2628 820px)}:host(.pk-lnk) .ap2,:host(.pk-lnk) .ap2f,:host(.pk-lnk) .ap2-top{border-top:0!important;box-shadow:none!important}.pk-mk .hero{position:relative;aspect-ratio:1/1.05;overflow:hidden;background:#000}.pk-mk .hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.pk-mk .hero:after{content:\"\";position:absolute;inset:0;background:linear-gradient(rgba(14,12,13,.35),transparent 20%,transparent 45%,rgba(33,28,29,.75) 75%,#211C1D)}.pk-mk .hero .t{position:absolute;z-index:2;left:18px;right:18px;bottom:18px}.pk-mk .hero small{display:block;margin:0 0 8px;font:800 13px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2EDE3}.pk-mk .hero b{display:block;font:400 40px/.95 "Pickathon 2014",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F2EDE3}.pk-mk .hero p{margin:10px 0 0;font:500 16px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3}.pk-mk .hero u{display:block;margin-top:6px;text-decoration:none;font:700 13px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.04em;color:#F2CF62}.pk-mk .lh{position:relative;display:flex;justify-content:space-between;align-items:baseline;margin:clamp(16px,4.5vw,22px) 16px 12px;padding-top:clamp(16px,4.5vw,22px);border-top:1px solid rgba(242,237,227,.14)}.pk-mk .lh b{font:700 17px/1.2 \"Bricolage Grotesque\",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#F2EDE3}.pk-mk .lh small{font:600 14px/1.2 \"Bricolage Grotesque\",system-ui,sans-serif;color:#A89F92}.pk-mk:after{content:\"\";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:rgba(242,237,227,.14)}.pk-mk .row{border:0!important;margin:0!important;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none;padding:0 16px}.pk-mk .row::-webkit-scrollbar{display:none}.pk-mk .tl{flex:0 0 150px;width:150px;min-width:0;padding:0;margin:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer}.pk-mk .tl.ny{margin-left:22px}.pk-mk .tl .p{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000}.pk-mk .tl .p img{width:100%;height:100%;object-fit:cover;display:block}.pk-mk .tl .rg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;box-sizing:border-box;border-radius:50%;border:2.5px solid rgba(255,255,255,.95);background:rgba(21,17,15,.35)}.pk-mk .tl .rg:after{content:\"\";position:absolute;left:15px;top:10.5px;border-left:13.5px solid rgba(255,255,255,.95);border-top:8.5px solid transparent;border-bottom:8.5px solid transparent}.pk-mk .tl .sr{display:flex;align-items:center;gap:8px;margin-top:10px}.pk-mk .tl .sr .mk{width:24px;height:24px;flex:none;background:#F2CF62;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}:host(.pk-lnk) .ap2-ser{display:none!important}.pk-mk .tl .sr span{flex:1 1 0;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:800 12px/1.2 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#E9C75A}.pk-mk .tl .sg{display:block;margin-top:6px;font:500 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;color:#F2EDE3}.pk-mk .tl .sg:empty{display:none}.pk-mk .tl small{display:block;margin-top:4px;font:700 12px "Bricolage Grotesque",system-ui,sans-serif;color:#A89F92}.pk-mk .tl .p:before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:44px;background:linear-gradient(rgba(0,0,0,.45),transparent);pointer-events:none}.pk-mk .tl .p .yr:not(#pkz){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;width:auto!important;height:auto!important;border-radius:0!important;display:block!important;position:absolute;z-index:2;left:10px;top:9px;font:700 13px \"Bricolage Grotesque\",system-ui,sans-serif;letter-spacing:.04em;color:#F2EDE3;text-shadow:0 1px 3px rgba(0,0,0,.5)}.pk-yl{display:block;width:100%;padding:9px 0 22px 4px;min-height:44px;border:0;background:none;text-align:left;cursor:pointer;font:700 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#F2CF62}.pk-yl u{text-decoration:none;font-weight:800}.pk-yl span{display:block;margin-top:3px;font:500 14px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:#CFC7B8}.ap2-line-l.pk-tlc>li.ap2-s~li{display:none!important}.ap2-line-l.pk-tlc{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}.pk-tlall{display:block;margin:4px 0 8px;padding:12px 18px;border:1.5px solid rgba(242,237,227,.55);border-radius:999px;background:none;color:#F2EDE3;font:700 14px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}' +
       /* Dec 17 16:37 (Zale: "those icons are not centered on the timeline"): every marker (events, rooms, the year badges, Today) sits
          dead center on the line, in every story; the feed's own rules had the markers 7px left of it */
       '.ap2-line-l>li>.ap2-mk:not(#pkz),.ap2-line-l>li>.ap2-ic:not(#pkz),.ap2-line-l>li>.ap2-dm:not(#pkz),.ap2-line-l>li>.ap2-awi:not(#pkz){left:-26px!important}' +
@@ -5973,6 +6193,61 @@
       html.replace(/<script[\s\S]*?<\/script>/g, '') +
       '</div>';
     try { phTLMerge(root, PH.k); } catch (e) {}
+    try {
+      var lnh0 = host.closest && host.closest('.pk-vo-ln'), mh = lnh0 && lnh0.querySelector('.pk-vo-lnh.mast');
+      if (mh) {
+        var hk0 = root.querySelector('.ap2f-hook'), me0 = root.querySelector('.ap2-meta'), al0 = root.querySelector('.ap2f-all span');
+        mh.querySelector('.mh').textContent = hk0 ? hk0.textContent.trim() : '';
+        mh.querySelector('.mm').textContent = me0 ? me0.textContent.replace(/\s*\u00b7\s*\d+ videos?$/i, '').trim() : '';
+        var wa0 = mh.querySelector('.wa'), n0 = al0 ? (/(\d+)/.exec(al0.textContent) || [])[1] : '';
+        if (wa0) { wa0.hidden = !n0; wa0.querySelector('u').textContent = n0 ? 'Watch all ' + n0 + ' videos' : ''; }
+        if (root.host) root.host.classList.add('pk-lnm');
+      }
+    } catch (e) {}
+    /* Dec 18 13:44 (Zale, liner notes draft 5 "Build it"): on the phone the notes open on one big photo that carries the header (style,
+       name, one line, the Pickathon years); under it "Their Pickathon", one tile per listing, oldest first, each the place or series
+       mark and name, the song in quotes, the year (no times, no badges; a gap where the year changes; no two tiles share a picture);
+       the timeline opens closed through their first Pickathon, each Pickathon year one gold line that plays it */
+    try { if (!dcOn() && mh) phLnShelf(root, mh); } catch (e) {}
+    /* Dec 18 12:16 (Zale: the If you like videos "don't follow any of your style guides"): each one becomes the site's one video tile,
+       4:5 photo clean, then under it the series where they were filmed, the band, their song in quotes, the summer */
+    try {
+      var ylc = root.querySelectorAll('.shelf.yl a.card');
+      if (ylc.length) {
+        if (!WEP) WEP = fetch('lx/watch_eps.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+        WEP.then(function (W) {
+          var AI = {};
+          if (W && W.ar) W.ar.forEach(function (a, k) { var nk = String(a[0] || '').toLowerCase(); if (!(nk in AI)) AI[nk] = k; });
+          [].forEach.call(ylc, function (c) {
+            if (c.classList.contains('v45')) return;
+            var an = c.getAttribute('data-an') || '', ay = c.getAttribute('data-ay') || '', ser = '', song = '';
+            var ai = AI[an.toLowerCase()];
+            if (W && ai != null) {
+              var best = null;
+              W.e.forEach(function (e) {
+                if (e[4] !== ai) return;
+                var sc = (String(e[2]) === ay ? 4 : 0) + (/Stage|Barn|Windmill|Paddock|Grove|Cherry/i.test((W.sh[e[3]] || {}).t || '') ? 2 : 0) + (e[1] ? 1 : 0);
+                if (!best || sc > best.sc) best = { sc: sc, e: e };
+              });
+              if (best) { ser = ((W.sh[best.e[3]] || {}).t || '').replace(/\s+(Sessions|Series)$/i, ''); if (/^[\s_\-]*$/.test(ser)) ser = ''; song = best.e[1] && !/^pt\.? ?\d+$/i.test(best.e[1]) ? best.e[1] : ''; if (!ay) ay = String(best.e[2] || ''); }
+            }
+            var img = c.querySelector(':scope > img'), ph = document.createElement('span');
+            ph.className = 'ph';
+            if (img) ph.appendChild(img);
+            ph.insertAdjacentHTML('beforeend', '<span class="rg" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>');
+            c.insertBefore(ph, c.firstChild);
+            var ut = document.createElement('span'), e2 = function (t, cl, x) { var z = document.createElement(t); if (cl) z.className = cl; z.textContent = x; return z; };
+            ut.className = 'ut';
+            ut.appendChild(e2('i', '', ser || (ay ? 'Pickathon ' + ay : '')));
+            ut.appendChild(e2('b', '', an));
+            ut.appendChild(e2('em', '', song ? '\u201c' + song + '\u201d' : '\u00a0'));
+            if (ser && ay) ut.appendChild(e2('small', '', 'Pickathon ' + ay));
+            c.appendChild(ut);
+            c.classList.add('v45');
+          });
+        });
+      }
+    } catch (e) {}
     if (!document.querySelector('link[href="lx/fonts.css"]')) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
