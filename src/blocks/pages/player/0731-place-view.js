@@ -1019,8 +1019,8 @@
     if (img) w.style.backgroundImage = 'url("' + img + '")';
     var bk = E('button', 'pkpv-cb l');
     bk.type = 'button';
-    bk.setAttribute('aria-label', 'Back');
-    bk.innerHTML = IC.back;
+    bk.setAttribute('aria-label', 'Close, back to the guide');
+    bk.innerHTML = window.innerWidth < 900 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : IC.back;   /* Dec 18 16:13 (Zale): inside the Farm an X steps back to the guide; the map's own back arrow leaves the Farm */
     bk.onclick = back;
     var sh = E('button', 'pkpv-cb r');
     sh.type = 'button';
