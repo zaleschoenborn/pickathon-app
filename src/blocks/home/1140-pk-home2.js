@@ -1671,7 +1671,66 @@ window.pkClimbRank = function (C, dd) {
     if (t) return '“' + t + '”';
     return /^Listen/.test(a.vt || '') ? 'Listen' : '';
   }
+  var P8 = null;
+  function pick8(L) {
+    if (L.length <= 8) return L;
+    var names = L.map(function (x) {
+      return x.n;
+    });
+    if (!P8 || P8.some(function (n) {
+      return names.indexOf(n) < 0;
+    })) {
+      var OPN = ['Black Pumas', 'Tyler Childers', 'Khruangbin', 'Billy Strings', 'Kamasi Washington', 'Leon Bridges', 'Mac DeMarco', 'Big Thief'],
+        rest = names.slice(),
+        take = function (n) {
+          var j = rest.indexOf(n);
+          if (j >= 0) {
+            rest.splice(j, 1);
+            P8.push(n);
+          }
+        },
+        op = OPN.filter(function (n) {
+          return names.indexOf(n) >= 0;
+        });
+      P8 = [];
+      take('Geese');
+      if (op.length) take(op[Math.floor(Math.random() * op.length)]);
+      while (P8.length < 8 && rest.length) take(rest[Math.floor(Math.random() * rest.length)]);
+    }
+    return L.filter(function (x) {
+      return P8.indexOf(x.n) >= 0;
+    });
+  }
+  /* Dec 18 (design_studio-549): a tap plays the real Watch Discoveries channel, Lineup & Watch's list (lx/discoveries_list.json, also
+     window.__pkDiscList where their page runs), fetched once the row draws so the tap is instant. */
+  var DLJ = null,
+    DLP = null;
+  function discW() {
+    var W = window.__pkDiscList;
+    try {
+      if (typeof W === 'function') W = W();
+    } catch (e) {
+      W = null;
+    }
+    if (!W || !W.length) W = DLJ;
+    return (W || []).filter(function (v) {
+      return v && v.u;
+    });
+  }
+  function discLoad() {
+    if (!DLP)
+      DLP = fetch('lx/discoveries_list.json')
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          if (j && j.length) DLJ = j;
+        })
+        .catch(function () {});
+    return DLP;
+  }
   function drawBand() {
+    afterLoad(discLoad);
     if (!root) return;
     var L = bandList(),
       s = $('.h2-s5', root);
@@ -1735,6 +1794,9 @@ window.pkClimbRank = function (C, dd) {
     })();
     /* Zale, Nov 13: the card sits centered with the neighbors peeking on both sides and the row loops (card 30 peeks left of card 1).
        Two clones at each end; when a swipe settles on a clone, the row jumps silently to the real card. */
+    /* Dec 18 (Zale 12:16-12:22, design_studio-549): Home carries a fresh 8 each visit, picked at random from the full row: Geese stay (Zale Dec 2),
+       one of the opening names is always in, the other six are drawn; the 8 keep the row's ranked order. Picked once per visit. */
+    L = pick8(L);
     var A = sudoku(L.slice(0, NCARD)),
       K = Math.min(4, A.length),
       seq = [];
@@ -3857,12 +3919,30 @@ window.pkClimbRank = function (C, dd) {
         v.load();
       } catch (e) {}
       var c = v.closest('.h2-cc');
-      if (c) c.classList.remove('h2-cc-live');
+      if (c) c.classList.remove('h2-cc-live', 'h2-cc-done');
       v.remove();
     });
-    r.querySelectorAll('.h2-cc-mute').forEach(function (b) {
+    r.querySelectorAll('.h2-cc-mute,.h2-cc-snd').forEach(function (b) {
       b.remove();
     });
+  }
+  /* the sound button sits on the label line ("Discovery · 2017"), right edge, so it never covers the name or the then-and-now line */
+  function sndPlace(c) {
+    var m = c.querySelector('.h2-cc-snd'),
+      k = c.querySelector('.h2-cc-k');
+    if (!m || !k) return;
+    var cb = c.getBoundingClientRect(),
+      kb = k.getBoundingClientRect();
+    if (!kb.height) return;
+    m.style.top = Math.round(kb.top - cb.top + kb.height / 2 - 20) + 'px';
+  }
+  function hasSound(v) {
+    try {
+      if (v.audioTracks && v.audioTracks.length) return true;
+      if (v.mozHasAudio) return true;
+      if (v.webkitAudioDecodedByteCount > 0) return true;
+    } catch (e) {}
+    return false;
   }
   /* runs f once the page has finished loading (at once if it already has) */
   function afterLoad(f) {
@@ -3931,7 +4011,7 @@ window.pkClimbRank = function (C, dd) {
         v.className = 'h2-cc-pv';
         v.muted = true;
         v.defaultMuted = true;
-        v.loop = true;
+        v.loop = false; /* Dec 18 (design_studio-549/-552): three quiet passes, then it holds its last frame and the play ring comes back */
         v.playsInline = true;
         v.setAttribute('playsinline', '');
         v.setAttribute('muted', '');
@@ -3943,19 +4023,36 @@ window.pkClimbRank = function (C, dd) {
             im.src; /* the card's own photo stays the picture until the loop is really playing (Zale Dec 7 06:33) */
         }
         v.src = src;
+        var pass = 0;
         v.addEventListener('playing', function () {
           c.classList.add('h2-cc-live');
+          c.classList.remove('h2-cc-done');
+        });
+        v.addEventListener('ended', function () {
+          if (++pass < 3 || !v.muted) {
+            try {
+              v.currentTime = 0;
+              var p2 = v.play();
+              if (p2 && p2.catch) p2.catch(function () {});
+            } catch (x) {}
+          } else c.classList.add('h2-cc-done');
         });
         v.addEventListener('error', function () {
           pvOff(r);
         });
         ph.insertBefore(v, im ? im.nextSibling : ph.firstChild);
-        var m = document.createElement('span');
-        m.className = 'h2-cc-mute';
-        m.setAttribute('aria-hidden', 'true');
+        /* Dec 18 (design_studio-552, sitewide preview pattern): one 40px sound button, bottom right on the label line; it turns the
+           preview's sound on in place. A clip cut without sound (today's Home loops) opens the player at this episode with sound instead. */
+        var m = document.createElement('button');
+        m.type = 'button';
+        m.className = 'h2-cc-snd';
+        m.setAttribute('data-h2', 'psnd');
+        m.setAttribute('data-i', String(bi));
+        m.setAttribute('aria-label', 'Sound on: ' + a.n + ', Pickathon ' + (a.vy || a.y));
         m.innerHTML =
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
-        ph.appendChild(m);
+          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+        c.appendChild(m);
+        sndPlace(c);
         {
           try {
             var pp = v.play();
@@ -4851,6 +4948,24 @@ window.pkClimbRank = function (C, dd) {
       toArchive(null);
       return;
     }
+    if (a === 'psnd') {
+      var sc = b.closest('.h2-cc'),
+        sv = sc && sc.querySelector('video.h2-cc-pv');
+      if (sv && hasSound(sv)) {
+        sv.muted = !sv.muted;
+        b.classList.toggle('is-on', !sv.muted);
+        b.setAttribute('aria-label', (sv.muted ? 'Sound on' : 'Sound off') + b.getAttribute('aria-label').replace(/^Sound o(n|ff)/, ''));
+        if (sv.paused) {
+          try {
+            sv.play();
+          } catch (x) {}
+        }
+        return;
+      }
+      var sp = sc && sc.querySelector('.h2-cc-ph');
+      if (sp) sp.click();
+      return;
+    }
     if (a === 'barch' || a === 'bph') {
       var sl = $('.h2-s5', root),
         ba = sl && sl._L && sl._L[+b.getAttribute('data-i')];
@@ -4869,9 +4984,7 @@ window.pkClimbRank = function (C, dd) {
            it, Home's own cards stand in, in Home order. */
         var bi = +b.getAttribute('data-i'),
           KC = { disc: 'Discovery', leg: 'Legend', dc: 'Deep cut' },
-          W = (window.__pkDiscList || []).filter(function (v) {
-            return v && v.u;
-          }),
+          W = discW(),
           BL = [],
           i0 = -1;
         if (W.length) {
@@ -4881,6 +4994,8 @@ window.pkClimbRank = function (C, dd) {
           BL.forEach(function (v, k) {
             if (i0 < 0 && v.a === ba.n) i0 = k;
           });
+          /* the tapped episode plays the card's own song, so the preview and the sound match (Zale Dec 7); the rest is Watch's list as is */
+          if (i0 >= 0 && ba.vu && !/open\.spotify\.com/.test(ba.vu) && BL[i0].u !== ba.vu) BL[i0] = Object.assign({}, BL[i0], { u: ba.vu, y: ba.vy || ba.y, vn: '', si: '' });
           if (i0 < 0) {
             /* an act Watch doesn't carry: its Home set plays first, then Watch's list */
             BL.unshift({ u: ba.vu, a: ba.n, y: ba.vy || ba.y, s: '', c: ba.n, k: KC[ba.ctk] || '', th: ba.img || '', po: ba.p || '50% 40%' });
@@ -4978,9 +5093,7 @@ window.pkClimbRank = function (C, dd) {
     }
     if (a === 'watchdisc') {
       /* Watch's Discoveries playlist from its first episode; until Watch publishes the list, the Watch page itself */
-      var WD = (window.__pkDiscList || []).filter(function (v) {
-        return v && v.u;
-      });
+      var WD = discW();
       if (window.__pkRadio && WD.length)
         window.__pkRadio(
           WD.map(function (v) {
