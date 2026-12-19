@@ -1318,7 +1318,8 @@
         rh = Math.max(rb ? rb.offsetHeight : 0, 150, fitRes);
       fitRes = rh;
       var h = Math.round(avail - ddh - rh - 12 - 12 - 12 - 16);
-      h = Math.max(180, Math.min(h, Math.round(window.innerWidth * 1.15)));
+      /* Dec 19 (user_testing-32): on a 360x740 phone the photo fell to 180px and the title, date and quote crowded it; 240px floor (Home scrolls freely, Dec 18) */
+      h = Math.max(240, Math.min(h, Math.round(window.innerWidth * 1.15)));
       /* sized with the header showing; while the header is tucked away the photo takes its room, growing as the header slides,
          so the days, prices and bar stay exactly where they are and no empty band opens at the bottom */
       if (!H.classList.contains('pk-hdr-tuck')) fitBase = h;
@@ -1475,7 +1476,7 @@
             n +
             (n === 1 ? ' item' : ' items') +
             ' · fee included</small></button>'
-          : '<div class="t8-tot"><b>Tickets</b><small>' + (ok ? '4-Day ' + money(p4) + ' an adult' : 'Tap the days you’re coming') + '</small></div>') +
+          : '<div class="t8-tot"><b>Tickets</b><small>' + (ok ? '4-Day ' + money(p4) + ' an adult' : window.innerWidth < 380 ? 'Pick your days' : 'Tap the days you’re coming') /* Dec 19 (user_testing-32): fits one line next to Continue on small phones */ + '</small></div>') +
         '<button type="button" class="t8-go' +
         (wait8 ? ' wait' : '') +
         '" ' +
