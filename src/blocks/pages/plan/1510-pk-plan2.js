@@ -2174,6 +2174,54 @@
     guideWire();
     return;
   }
+  var PLAN_API = {
+    want: function () {
+      return want;
+    },
+    set: function (k, v) {
+      want[k] = v;
+      persist(effective());
+    },
+    effective: function () {
+      return effective();
+    },
+    ctx: function () {
+      return gctx();
+    },
+    real: function () {
+      return orderNow().real;
+    },
+    when: when,
+    esc: esc,
+    ic: ic,
+    money: money,
+    total: tkTotal,
+    tix: tix,
+    feedLive: feedLive,
+    vehLine: vehLine,
+    party: function (o) {
+      var p0 = lsGet(LSP) || {};
+      if (o) {
+        p0.party = o;
+        lsSet(LSP, p0);
+        var on = orderNow();
+        if (!on.real) {
+          // the plan-only seed carries the party too, so Tickets opens on the same people (a real order is never touched)
+          var s0 = cleanO(on.raw);
+          s0.adult = o.adult;
+          s0.teen = o.teen;
+          s0.kid = o.kid;
+          s0.planOnly = true;
+          lsSet(LS, s0);
+        }
+      }
+      return p0.party || { adult: 2, teen: 0, kid: 0 };
+    },
+    go: function (to) {
+      go(to);
+    },
+  };
+  window.__pkPlanApi = PLAN_API; // 1512 draws itself with it when it loads after the first draw
   function draw(el) {
     root = el;
     readTix();
@@ -2182,6 +2230,13 @@
     want = startWant();
     var t = topEntry(),
       s = String(t.step || '');
+    if (s === 'go' && window.pkPlanGo) {
+      // Dec 19 overnight: the step-by-step Plan on the ticket-step look (1512-pk-plan-go.js); the guide above stays at #/plan
+      stepNow = '';
+      el.classList.add('pl-onstep');
+      window.pkPlanGo(el, PLAN_API, String(t.c || ''));
+      return;
+    }
     stepNow = STEPS.indexOf(s) >= 0 || s === 'pack' ? s : '';
     stepCase = String(t.c || '');
     picked = stepNow ? (stepCase === '?' ? '' : stepCase || answeredCase(stepNow)) : '';
