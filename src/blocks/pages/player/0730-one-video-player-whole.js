@@ -2721,7 +2721,7 @@
     } catch (x) {}
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
-    if (ctx && ctx.key === 'lu27' && phOn() && !dcOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
+    if (ctx && (ctx.key === 'lu27' || /^lu\d{4}$/.test(ctx.key || '')) && phOn() && !dcOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
     if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     else play();
@@ -2941,6 +2941,8 @@
   function phAny() {
     return phMQ() || (window.innerHeight >= 521 && window.innerWidth > 899 && window.innerWidth <= 1100 && window.innerHeight > window.innerWidth) || dskMQ();
   }
+  /* Dec 19 (Zale 10:48): a summer's lineup is about the band, like the 2027 Lineup: same now-playing look, its own playlist name */
+  function luNP() { return !!(shm && (shm.key === 'lu27' || /^lu\d{4}$/.test(shm.key || ''))); }
   function phMob() {
     return phAny() && !dskMQ();
   }
@@ -4230,7 +4232,7 @@
     PH.dc = W;
     W.querySelector('[data-dc="ln"]').onclick = function () { dcNotes(true); };
     /* the context's episodes: the player's own bar (2027 Lineup / Schedule + filter, or a series with its Season picker) and its list */
-    var E = W.querySelector('.pk-dc-eps'), lu0 = shm && shm.key === 'lu27';
+    var E = W.querySelector('.pk-dc-eps'), lu0 = luNP();
     if (shm && shm.artist) {
       var ah = phEl('div', 'ah');
       if (PH.dcPrev) {
@@ -4301,7 +4303,7 @@
       DC.mo = new MutationObserver(yrs);
       DC.mo.observe(uw, { childList: true, subtree: true });
     }
-    var lu = shm && shm.key === 'lu27';
+    var lu = luNP();
     if (shm && shm.place && /^(place|plc):/.test(shm.key || '') && window.__pkPlaceRows) dcDays(E, shm.key.replace(/^(place|plc):/, ''));
     if ((lu && Q.length > 15) || (shm && shm.artist && Q.length > 9 && !DC.sea)) {
       E.classList.add('fold');
@@ -4502,7 +4504,7 @@
     if (ov) {
       ov.querySelector('.k').textContent = q.g || (DC.feed[PH.k] && DC.feed[PH.k].kick) || '';
       ov.querySelector('.n').textContent = nm;
-      var now = ov.querySelector('.now'), lu = shm && shm.key === 'lu27';
+      var now = ov.querySelector('.now'), lu = luNP();
       now.innerHTML = '';
       var nq = Q.filter(function (x) { return x && !x.still; }), ni = Q.slice(0, i + 1).filter(function (x) { return x && !x.still; }).length;
       if (nq.length > 1 && !q.still) now.innerHTML = (lu ? 'Act ' : 'Video ') + '<b>' + ni + '</b> of ' + nq.length;
@@ -4537,7 +4539,7 @@
     try {
       var pb = o.querySelector('.pk-dc-pb');
       if (pb) {
-        var ser = shm && !shm.artist && shm.key !== 'lu27';
+        var ser = shm && !shm.artist && !luNP();
         var snm2 = ser ? String(M.vn || shm.show || '') : (shm && shm.artist ? (shm.show || nm) + ' at Pickathon' : (shm && shm.show) || nm);
         var li2 = pb.querySelector('.r1 img');
         if (M.si) { li2.src = phSvg(M.si, M.vn); li2.hidden = false; } else li2.hidden = true;
@@ -4552,6 +4554,11 @@
         if (M.si) { hk.querySelector('img').src = phSvg(M.si, M.vn); hk.querySelector('img').hidden = false; } else hk.querySelector('img').hidden = true;
         hk.querySelector('b').textContent = snm2;
         hk.querySelector('i').textContent = ser && q.y ? 'Season ' + q.y + (nq2.length > 1 ? ' \u00b7 Episode ' + ni2 : '') : q.y ? 'Pickathon ' + q.y : '';
+        if (luNP()) {   /* a summer or the 2027 Lineup: the playlist (with the visitor's filter) and the place in it, gold, like the phone bar */
+          var lt2 = ''; try { var tx2 = o.querySelector('.pk-vo-bar .tx em'); lt2 = tx2 ? tx2.textContent : ''; } catch (x) {}
+          hk.querySelector('i').textContent = /\d+ of \d+/.test(lt2) ? (lt2.match(/\d+ of \d+/) || [''])[0] : (nq2.length > 1 ? ni2 + ' of ' + nq2.length : '');
+          if (lt2 && /\u00b7/.test(lt2)) hk.querySelector('b').textContent = lt2.replace(/\s*\u00b7\s*\d+ of \d+\s*$/, '');
+        }
         /* partner credit (KEXP, Live and Breathing, Natural Beardy) sits quietly after the season, never on a tile (Zale 03:21) */
         var shr0 = pb.querySelector('.pk-dc-shr'); if (shr0) shr0.hidden = !epLink();
         var crE = hk.querySelector('u.cr') || hk.appendChild(phEl('u', 'cr')); crE.textContent = ser && shm.cr ? shm.cr : ''; crE.hidden = !crE.textContent;
@@ -4591,6 +4598,14 @@
         ah.textContent = 'About ' + nm;
         if (mid1) DD.insertBefore(ah, mid1);
         if (ke1) DD.insertBefore(ep1, ke1);
+        /* Dec 19 (Zale 10:48): a summer or the 2027 Lineup is about the band: its notes come right under the video, the lineup after them.
+           A Watch series stays Netflix-like (episodes first). */
+        if (luNP() && mid1) {
+          var tg1 = DD.querySelector(':scope > .pk-dc-tog'), aft = (tg1 && tg1.offsetParent !== null) ? tg1 : mid1;
+          DD.insertBefore(ah, DD.firstChild); DD.insertBefore(mid1, ah.nextSibling); if (tg1) DD.insertBefore(tg1, mid1.nextSibling);
+          DD.insertBefore(s1, (tg1 || mid1).nextSibling);
+          var s2b = DD.querySelector(':scope > .pk-dc-s2'); if (s2b) DD.insertBefore(s2b, s1.nextSibling);
+        }
       }
     } catch (x) {}
     if (PH.dcSea && DC.sea && q.y && String(q.y) !== DC.sea) PH.dcSea(q.y);
@@ -4743,7 +4758,7 @@
   function dcMore(F, nm, WD) {
     var ke = PH.dc.querySelector('.pk-dc-ke');
     if (!ke) return;
-    if (shm && shm.key === 'lu27') { ke.hidden = true; return; }
+    if (luNP()) { ke.hidden = true; return; }
     var T = [], SH = {};
     (WD.sh || []).forEach(function (s) { SH[s.t] = s; });
     F.years.forEach(function (y) {
@@ -5619,6 +5634,23 @@
     r.appendChild(b);
     r.appendChild(phEl('span', 'h', Q.length + (Q.length === 1 ? ' episode' : ' episodes') + (shm.h ? ' \u00b7 ' + shm.h : '')));
     uw.insertBefore(r, uw.firstChild);
+    /* Dec 19 (Zale 10:48): a Watch series leads, Netflix-like, with the series itself: its line and Read more (opens the series page),
+       then the season picker, then the episodes */
+    var oldL = uw.querySelector('.pk-dcsl'); if (oldL) oldL.remove();
+    if (/^ser:/.test(shm.key || '') && shm.line) {
+      var sl = phEl('p', 'pk-dcsl');
+      sl.appendChild(document.createTextNode(String(shm.line).trim() + ' '));
+      var rm = phEl('button', 'rm', 'Read more');
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Read more about ' + shm.show);
+      rm.onclick = function (e) { e.stopPropagation(); var u = '#/watch?s=' + encodeURIComponent(shm.show) + '&y=' + encodeURIComponent(y); try { close(); } catch (x) {} location.hash = u.replace(/^#/, ''); };
+      sl.appendChild(rm);
+      uw.insertBefore(sl, r);
+      if (!document.getElementById('pk-dcsl-css')) { var st = document.createElement('style'); st.id = 'pk-dcsl-css';
+        st.textContent = '.pk-vo .pk-dcsl{margin:0 0 16px;max-width:760px;font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:#CFC7B8}' +
+          '.pk-vo .pk-dcsl .rm{margin-left:4px;padding:0;border:0;background:none;color:#F2CF62;font:700 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}';
+        document.head.appendChild(st); }
+    }
     phDcCss();
   }
   function phDcMenu(force) {
@@ -5934,12 +5966,14 @@
       if (te.textContent !== t2) te.textContent = t2;
       /* Dec 19 00:15-00:20 (Zale): on the 2027 Lineup the bar is the season lockup: the 2027 mark, the playlist (your style filter, or
          Pickathon 2027) with your place in it in gold, then the band big; up next rides the bottom; a swipe on the video changes band */
-      var lu = !!(shm && shm.key === 'lu27');
+      var lu = luNP(), lu27 = !!(shm && shm.key === 'lu27');
       b.classList.toggle('lu', lu);
       if (o) o.classList.toggle('pk-lu', lu && up);
       if (lu) {
         var ftx = ((PH.cb && PH.cb.querySelector('.r2 .tx')) || {}).textContent || '';
-        var pl = /all styles/i.test(ftx) || !/\u00b7/.test(ftx) ? 'Pickathon 2027' : ftx.split('\u00b7').pop().trim();
+        var yl0 = lu27 ? 'Pickathon 2027' : (shm.show || ('Pickathon ' + (shm.y || '')));
+        if (!lu27 && shm.flt) ftx = shm.flt;   /* the summer page's own filter, when the page passes it */
+        var pl = /all styles/i.test(ftx) || !/\u00b7/.test(ftx) ? yl0 : (lu27 ? '' : yl0 + ' \u00b7 ') + ftx.split('\u00b7').pop().trim();
         var nq = Q.filter(function (x) { return x && !x.still; }).length || Q.length, ni = i + 1;
         /* Dec 19 (user_testing-29, L&W -336): one count on screen. The header counts the same list the Lineup bar does (every act in the
            picked lineup, films or not), so "1 of 85" never sits over "1 of 45". Falls back to the playing list when the list isn't built. */
@@ -5952,13 +5986,14 @@
         var lt = pl + ' \u00b7 ' + ni + ' of ' + nq;
         if (up) { if (tb.textContent !== an) tb.textContent = an; if (te.textContent !== lt) te.innerHTML = '<span class="pl">' + pl.replace(/[&<>]/g, '') + ' \u00b7 </span>' + ni + ' of ' + nq; }
         var luAv = b.querySelector('.av');
-        if (up) { if (luAv.getAttribute('src') !== 'i/y27-bat.webp') luAv.setAttribute('src', 'i/y27-bat.webp'); }
+        if (up && lu27) { if (luAv.getAttribute('src') !== 'i/y27-bat.webp') luAv.setAttribute('src', 'i/y27-bat.webp'); }
         phUpNext(up);
       } else phUpNext(false);
       var av = b.querySelector('.av'), li = PH.ln.querySelector('.pk-vo-lnh img'), avs = (li && li.getAttribute('src')) || (PH.shfImg && PH.k && PH.shfImg[PH.k]) || (PH.M && PH.M.th) || '';
-      if (av.getAttribute('src') !== avs && avs && !(up && shm && shm.key === 'lu27')) av.setAttribute('src', avs);
+      if (av.getAttribute('src') !== avs && avs && !(up && luNP())) av.setAttribute('src', avs);
       av.hidden = (up && !(shm && shm.key === 'lu27')) || !avs;
       if (up && shm && shm.key === 'lu27') { av.hidden = false; mk.hidden = true; }
+      if (up && luNP() && shm.key !== 'lu27') { av.hidden = true; mk.hidden = true; }
       if (!up) mk.hidden = true;
       var pp = b.querySelector('.pp'), pz = !!PH.paused;
       if (pp._pz !== pz) { pp._pz = pz; pp.setAttribute('aria-label', pz ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (pz ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
@@ -5988,7 +6023,7 @@
       o.appendChild(u);
       /* a swipe across the video moves through the playlist */
       var sx = null, sy = 0;
-      box.addEventListener('touchstart', function (e) { if (!(shm && shm.key === 'lu27')) return; var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+      box.addEventListener('touchstart', function (e) { if (!luNP()) return; var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
       box.addEventListener('touchend', function (e) { if (sx == null) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; if (Math.abs(dx) > 60 && Math.abs(dy) < 50) step(dx < 0 ? 1 : -1); }, { passive: true });
     }
     var n = Q.length, j = (i + 1) % n, k0 = 0;
@@ -6380,7 +6415,7 @@
     /* Dec 19 00:15-00:25 (Zale): on the 2027 Lineup the bar under the video names the band, so the notes open on one sentence, not a
        second photo and a second name: the hook big in two colors (cream, then gold after its last comma), one quiet line (style, then
        their Pickathon summers or "First Pickathon"), then their Pickathon (or, for a first-timer, straight to the story) */
-    if (shm && shm.key === 'lu27') {
+    if (luNP()) {
       d.classList.add('lu');
       var hkE = d.querySelector('.hero .t p') || d.querySelector('.hero p');
       var hk2 = hk || (hkE ? hkE.textContent : '');
