@@ -30,7 +30,7 @@ d['buildPage'] = {
     ["Businesses and private owners", "A patio, a stage, a gathering place you already need. You bring the budget."],
     ["Nonprofits and community groups with a budget", "It works the same way: a place your people will use for years."],
     ["Not sure who pays yet", "Tell us anyway. We can help line up a sponsor or community partner."]]},
-  "due": {"t": "Late proposals for {year} are open through Jan 15", "cta": "Start a project", "link": "How Creative Neighborhoods works", "page": "community"},
+  "due": {"t": "Final proposals for {year} are open now", "cta": "Start a project", "link": "How Creative Neighborhoods works", "page": "community"},
   "form": {
     "steps": [
       {"id": "kind", "q": "Who are you?", "o": [["biz", "A business or private owner"], ["np", "A nonprofit or community group"], ["pub", "A school or public agency"]]},
