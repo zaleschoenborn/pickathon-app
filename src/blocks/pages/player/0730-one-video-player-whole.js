@@ -4089,6 +4089,7 @@
         '<button type="button" class="pk-dc-c" data-dc="next" aria-label="Next">' + dcSvg('r') + '</button><span class="now"></span></div></div>' +
         '<button type="button" class="pk-dc-c pk-dc-nxe" data-dc="next" aria-label="Next episode"><img alt=""><span>Next episode</span></button>' +
         '<button type="button" class="pk-dc-c" data-dc="snd" aria-label="Sound">' + dcSvg('snd') + '</button>' +
+        '<button type="button" class="pk-dc-c pk-cast" data-dc="cast" aria-label="Play on TV (AirPlay or Cast)" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button>' +
         '<button type="button" class="pk-dc-c" data-dc="fs" aria-label="Full screen">' + dcSvg('fs') + '</button></div>';
       PH.dcAct = function (e) {
         var b = e.target.closest && e.target.closest('[data-dc]');
@@ -4113,6 +4114,7 @@
         else if (w === 'pp') phPP(b);
         else if (w === 'snd') { if (muted) unmute(); }
         else if (w === 'share') { var lk = epLink(), q9 = Q[i] || {}; if (lk) shareNow((q9.a || 'Pickathon') + (shm && shm.show ? ' \u00b7 ' + shm.show : ''), lk); }
+        else if (w === 'cast') phCast();
         else if (w === 'fs') { try { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen(); } catch (x) {} }
         dcWake();
       };
@@ -5097,6 +5099,15 @@
     }, 500);
   }
   /* keeps the now-playing bar's pause / play button true to what the video is doing (Vimeo has no controls of its own now) */
+  /* Dec 19 00:51-00:53 (Zale): a video that streams through our own player (Vimeo's stream link, lx/hls.json) can go to a TV: AirPlay on
+     Apple devices, Cast in Chrome (the browser's Remote Playback). A YouTube or Vimeo embed keeps its own player, so the button stays hidden. */
+  function phCastOk() { return !!(fr && fr.tagName === 'VIDEO' && (fr.webkitShowPlaybackTargetPicker || (fr.remote && fr.remote.prompt))); }
+  function phCast() {
+    if (!phCastOk()) return;
+    try { if (fr.webkitShowPlaybackTargetPicker) { fr.webkitShowPlaybackTargetPicker(); return; } } catch (x) {}
+    try { var p = fr.remote.prompt(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
+  }
+  setInterval(function () { try { var cb = box && box.querySelector('.pk-cast'); if (cb) cb.hidden = !phCastOk(); } catch (x) {} }, 1000);
   function phPPsync() {
     if (!o) return;
     [].forEach.call(o.querySelectorAll('.pk-vo-shf [data-ctl="pp"], .pk-vo-lnh [data-ctl="pp"]'), function (b) {
