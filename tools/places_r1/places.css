@@ -3294,3 +3294,23 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb .pkpl-tixd.pkpl-tix-cart .pkpl-tixdot{display:block}
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb .pkpl-tixd.pkpl-tix-own{background:rgba(20,17,18,.38)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;box-shadow:inset 0 0 0 1.5px #F2EDE3!important;color:#F2EDE3!important}
 }
+/* Dec 18 17:09-17:25 (Zale; Studio -593): the place card becomes the player on the phone */
+.pkpv-vh{display:none}
+@media (max-width:899px){
+html.pkpl-pvon.pkpl-pvplay:not(.pkpl-pvh) .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){top:0!important}
+html body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-vh{display:block;position:sticky;top:0;z-index:13;width:100%;aspect-ratio:16/9;background:#000;border-radius:24px 24px 0 0;overflow:hidden}
+html body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-vh>.g{position:absolute;left:50%;top:6px;z-index:3;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.75);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+html.pkpl-pvon body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl{top:56.25vw}
+html.pkpl-pvon body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl>.g{display:none}
+html body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-win,html body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-sp17,html body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{display:none!important}
+html.pkpl-pvh.pkpl-pvp body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-vh{display:none!important}
+html.pkpl-pvh.pkpl-pvp body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl{top:0}
+}
+@media (max-width:899px){.pkpv-grab{position:fixed;z-index:2147483100;height:30px;display:none;touch-action:none;cursor:grab}
+.pkpv-grab i{position:absolute;left:50%;top:6px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(242,237,227,.8);box-shadow:0 1px 4px rgba(0,0,0,.6)}}
+@media (min-width:900px){.pkpv-grab{display:none!important}}
+@media (max-width:899px){html.pkpl-pvplay body .pk-vo:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz)::before{display:none!important}}   /* inline player in the place card: no player backdrop over the map */
+@media (max-width:899px){html.pkpl-pvplay body .pk-vo .pk-vo-fr:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){box-shadow:none!important}}   /* the player's 80px black cap above the video stays off inside the place card */
+@media (max-width:899px){.pkpv-grab .pkpv-gb{position:absolute;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(8,10,7,.62) padding-box;border:2px solid transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;color:#F2EDE3;padding:0;cursor:pointer}
+.pkpv-grab .pkpv-gb svg{width:20px;height:20px;stroke:#F2EDE3}
+.pkpv-grab .pkpv-gb.x{right:12px}.pkpv-grab .pkpv-gb.s{right:64px}}

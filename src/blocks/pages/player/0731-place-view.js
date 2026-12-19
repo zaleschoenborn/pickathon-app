@@ -713,6 +713,7 @@
   function rowEl(r, on) {
     var b = E('button', 'pkpv-ar' + (on ? ' on' : ''));
     b.type = 'button';
+    if (r.key) b.setAttribute('data-k', r.key);
     b.setAttribute('aria-label', r.n + ', ' + dayName(r.day) + ' ' + r.t + (r.u ? ', play' : ', read'));
     var p = E('span', 'p');
     if (r.i) p.style.backgroundImage = 'url("' + r.i + '")';
@@ -842,9 +843,62 @@
     }
     return c;
   }
+  /* Dec 18 17:09-17:25 (Zale; Studio -593 inline mode): the place card IS the player on the phone. The video takes the top of the card,
+     the one bar pins under it with play/pause, the schedule stays below as the episode list, the playing set lit. Full height goes to the
+     very top while something plays; half and bar-only keep it going. */
+  var IN = { sig: '', L: [] };
+  function inVW() { return Math.round(Math.min(el ? el.clientWidth : innerWidth, 900) * 9 / 16); }
+  function inPegs() { var pg = el && el.querySelector('.pkpv-pegs'); if (!pg) return; if (el.classList.contains('pkpv-play')) pg.style.setProperty('top', (inVW() + 72) + 'px', 'important'); else pg.style.setProperty('top', '72px', 'important'); }
+  function inBar(paused) { var pp = el && el.querySelector('.pkpv-hdl .pp'); if (!pp) return; pp.hidden = false; pp.style.removeProperty('display'); pp.setAttribute('aria-label', paused ? 'Play' : 'Pause'); pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (paused ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; }
+  function inState(st) {
+    if (!el) return;
+    if (!st) { inEnd(); return; }
+    IN.st = st;
+    var k = (IN.L[st.i] || {})._k || '';
+    Array.prototype.forEach.call(el.querySelectorAll('.pkpv-ar'), function (x) { x.classList.toggle('on', !!k && x.getAttribute('data-k') === k); });
+    inBar(!!st.paused);
+  }
+  function inEnd() {
+    if (el) { el.classList.remove('pkpv-play'); Array.prototype.forEach.call(el.querySelectorAll('.pkpv-ar.on'), function (x) { x.classList.remove('on'); }); }
+    document.documentElement.classList.remove('pkpl-pvplay'); IN.sig = ''; inPegs();
+    var pp = el && el.querySelector('.pkpv-hdl .pp'); if (pp) pp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  }
+  window.__pkPlaceInlineStop = function () { try { if (window.__pkInline && window.__pkInline.on()) window.__pkInline.stop(); } catch (e) {} inEnd(); };
+  function inVh() { var vh = el.querySelector('.pkpv-vh'); if (!vh) { vh = E('div', 'pkpv-vh'); vh.innerHTML = '<i class="g" aria-hidden="true"></i>'; var hd = el.querySelector('.pkpv-hdl'); el.insertBefore(vh, hd || el.firstChild); } return vh; }
+  function inGrab() {   /* the handle on the video's top edge: the video frame sits above the card, so the grab strip lives above both */
+    var g = document.querySelector('.pkpv-grab');
+    if (!g) {
+      g = document.createElement('div'); g.className = 'pkpv-grab'; g.innerHTML = '<i aria-hidden="true"></i>';
+      [['x', 'Close, back to the guide', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', '.pkpv-cb.l'], ['s', 'Share', IC.share, '.pkpv-cb.r']].forEach(function (q) {   /* Studio -578 #2: X and share stay on the video's corner */
+        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pkpv-gb ' + q[0]; bt.setAttribute('aria-label', q[1]); bt.innerHTML = q[2];
+        bt.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var t = el && el.querySelector(q[3]); if (t) t.click(); }; g.appendChild(bt); });
+      document.body.appendChild(g); }
+    var tick = function () {
+      var vh = el && el.querySelector('.pkpv-vh'), on = !!(vh && el.classList.contains('pkpv-play') && vh.offsetHeight > 40 && !el.hidden);
+      g.style.display = on ? 'block' : 'none';
+      if (on) { var r = vh.getBoundingClientRect(); g.style.top = r.top + 'px'; g.style.left = r.left + 'px'; g.style.width = r.width + 'px'; }
+      if (IN.sig) requestAnimationFrame(tick); else g.style.display = 'none';
+    };
+    if (!g._run || !IN.sig) { g._run = 1; requestAnimationFrame(tick); }
+  }
+  function inKeep() {   /* a redraw of the card keeps the player: the video spot, the class, the lit row and the bar's play/pause */
+    if (!el || !IN.sig || !(window.__pkInline && window.__pkInline.on())) return;
+    el.classList.add('pkpv-play'); var vh = inVh(); if (window.__pkInline._h !== vh) { window.__pkInline._h = vh; window.__pkInline.host(vh); }
+    setTimeout(function () { inPegs(); if (IN.st) inState(IN.st); }, 0);
+  }
+  function inlinePlay(PL, i0, lin) {
+    var vh = inVh();
+    var L = PL.map(qItem), sig = L.map(function (x) { return x._k || x.u; }).join('|');
+    el.classList.add('pkpv-play'); document.documentElement.classList.add('pkpl-pvplay');
+    if (window.__pkInline && window.__pkInline.on() && IN.sig === sig) window.__pkInline.go(i0);
+    else { IN.sig = sig; if (window.__pkInline) window.__pkInline._h = vh; window.__pkRadioInline(vh, L, plWhat('', 0), true, null, ctx(false, PL[i0], lin), i0, { onState: inState, barBottom: 0 }); }
+    IN.L = L; el.scrollTop = 0; inPegs(); inGrab();
+    if (window.__pkPvTall) window.__pkPvTall();
+  }
   /* Next follows the list the person started from: the playable acts of this place, day and lineup, in schedule order, wrapping */
   function playFrom(PL, i0, lin) {
     if (!window.__pkRadio || i0 < 0) return;
+    if (window.innerWidth < 900 && window.__pkRadioInline && el && PL[i0] && PL[i0].u) { inlinePlay(PL, i0, lin); played = true; return; }   /* Dec 18 17:09 (Zale): on the phone the place card becomes the player; you never leave the Farm */
     var cue = !played && !(now() || {}).open && !!(PL[i0] && PL[i0].u);   /* a still never gets the play-ring cue */
     window.__pkRadio(PL.map(qItem), hood().n, true, null, ctx(cue, PL[i0], lin), i0);
     played = true;
@@ -1061,6 +1115,7 @@
     close();
   }
   function close() {
+    if (window.__pkPlaceInlineStop) window.__pkPlaceInlineStop();
     if (el) el.hidden = true;
     var rd = document.querySelector('.pkpv-st');
     if (rd) rd.remove();
@@ -1285,7 +1340,7 @@
       w.parentNode.insertBefore(sp, w.nextSibling);
       w.style.setProperty('height', HM + 'px', 'important'); w.style.setProperty('min-height', '0', 'important');
       w.style.setProperty('overflow', 'visible', 'important'); w.style.setProperty('z-index', '6', 'important');
-      if (pg) { pg.style.setProperty('top', (HM + (window.innerWidth < 900 ? 72 : 0)) + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
+      if (pg) { pg.style.setProperty('top', (HM + (window.innerWidth < 900 ? 72 : 0) + (el.classList.contains('pkpv-play') ? inVW() : 0)) + 'px', 'important'); pg.style.setProperty('z-index', '5', 'important'); }
       w.__last = -1;
     }
     var hf = document.documentElement.classList, half9 = hf.contains('pkpl-pvh') && !hf.contains('pkpl-pvp') && !w.__hm;
@@ -1320,9 +1375,10 @@
     if (!d) {
       d = E('div', 'pkpv-hdl'); d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0');
       d.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><span class="tx"><b></b><small></small></span><button type="button" class="pp" aria-label="Play this place"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
-      el.insertBefore(d, el.firstChild);
+      var vh0 = el.querySelector('.pkpv-vh'); el.insertBefore(d, vh0 ? vh0.nextSibling : el.firstChild);
       d.querySelector('.pp').onclick = function (e) {
         e.stopPropagation(); e.preventDefault();
+        if (el.classList.contains('pkpv-play') && window.__pkInline && window.__pkInline.on()) { inBar(window.__pkInline.pp()); return; }
         var r = [].filter.call(el.querySelectorAll('.pkpv-ar'), function (x) { return /, play$/.test(x.getAttribute('aria-label') || ''); })[0];
         if (r) r.click();
       };
@@ -1341,9 +1397,10 @@
       d.setAttribute('aria-label', (h9.n || '') + (w ? ', ' + w : ''));
     }
     var has = [].some.call(el.querySelectorAll('.pkpv-ar'), function (x) { return /, play$/.test(x.getAttribute('aria-label') || ''); });
-    d.querySelector('.pp').hidden = !has || k === 'art';
+    d.querySelector('.pp').hidden = !el.classList.contains('pkpv-play') && (!has || k === 'art');
     el.classList.toggle('pkpv-lk', S.tab === 'art' || S.tab === 'mission' || !!(S.chip && S.chip !== 'all')); }
   function pv17Hook() {
+    inKeep();
     pvHandle();
     if (!el || el.__pv17) return; el.__pv17 = 1;
     var ax = null;   /* Dec 17 20:52 (Zale): the photo scooted left on a pull down: a mostly vertical drag locks the gallery's sideways scroll */
