@@ -186,8 +186,9 @@
       sum = k === 'plan' ? partyLine(p) : tripLine() || partyLine(p);
     var btn;
     if (last) {
-      var real = A.real();
-      btn = real
+      var bought = A.real() && A.ctx().bought;
+      // a ticket holder adds paid picks (vehicle camping, parking) to the order; everyone else finishes in Tickets
+      btn = bought
         ? '<button type="button" class="pg-next" data-pg-go="' + esc(A.tix('extras')) + '">Add to my order</button>'
         : '<button type="button" class="pg-next" data-pg-go="' + esc(A.tix('plan')) + '">Go to tickets</button>';
     } else btn = '<button type="button" class="pg-next" data-pg-next' + (ok ? '' : ' aria-disabled="true"') + '>Continue</button>';
@@ -253,7 +254,21 @@
           .join('') +
         '</div>' +
         (A.vehLine() ? '<p class="pg-note">' + A.vehLine().replace(/^[\s,.]+/, '').replace(/^./, function (c) { return c.toUpperCase(); }) + '.</p>' : '');
-    var intro = A.real() ? '<p class="pg-have">Your tickets are in. ' + '<button type="button" class="pl-tlink" data-pg-go="route:mine">See them</button></p>' : '';
+    var intro = '';
+    if (A.real()) {
+      // the order already holds the days and the people (design_home-178: "Your tickets: 2 adults, Thu to Sun" + Change)
+      var g = A.ctx(),
+        dd = find(DAYS, g.pass),
+        who = partyLine({ adult: g.adult || 0, teen: g.teen || 0, kid: g.kid || 0 });
+      intro =
+        '<p class="pg-have">' +
+        esc((g.bought ? 'Your tickets: ' : 'Your order: ') + who + (dd ? ', ' + dd[1] : '')) +
+        ' <span role="button" tabindex="0" class="pg-link" data-pg-go="' +
+        esc(g.bought ? 'route:mine' : A.tix('days')) +
+        '">' +
+        (g.bought ? 'See them' : 'Change') +
+        '</span></p>';
+    }
     return {
       body:
         intro +
@@ -285,8 +300,9 @@
   function planStep() {
     var w = A.want(),
       e = A.effective(),
-      p = A.party(),
-      d = find(DAYS, w.len),
+      g0 = A.real() ? A.ctx() : null,
+      p = g0 ? { adult: g0.adult || 0, teen: g0.teen || 0, kid: g0.kid || 0 } : A.party(),
+      d = find(DAYS, g0 ? g0.pass : w.len),
       t = find(TRAVEL, e.go),
       sl = e.camp ? (e.sleep === 'rv' ? 'car' : e.sleep) : 'none',
       s = find(SLEEP, sl);
@@ -304,7 +320,7 @@
         '<p class="pg-lead"><b>' +
         esc((d ? d[2] : '') + ' · ' + partyLine(p)) +
         '</b>' +
-        (total && !A.real() ? '<span>About ' + A.money(total) + ' for your group, fee included. Prices may change.</span>' : '') +
+        (total && !(A.real() && A.ctx().bought) ? '<span>About ' + A.money(total) + ' for your group, fee included. Prices may change.</span>' : '') +
         '</p>' +
         sec('Getting in', esc(t ? t[4] + (t[0] === 'drive' ? ' Don’t type “Pickathon” into your GPS.' : '') : ''), ['Every way in', 'step:arrive']) +
         sec('Settling in', esc(s ? s[4] : ''), ['Every way to stay', 'step:sleep']) +

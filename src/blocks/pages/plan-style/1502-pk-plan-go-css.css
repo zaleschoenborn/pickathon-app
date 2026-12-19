@@ -95,3 +95,4 @@
   #pl2 .pg-q { font-size: 28px !important; }
   #pl2 .pg-x { display: none !important; }
 }
+#pl2 .pg-link { color: var(--ds-text, #F2EDE3) !important; text-decoration: underline !important; text-underline-offset: 3px !important; font-weight: 650 !important; cursor: pointer !important; display: inline-block !important; padding: 10px 0 !important; }
