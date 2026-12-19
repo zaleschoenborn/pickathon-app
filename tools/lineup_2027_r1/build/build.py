@@ -2419,6 +2419,11 @@ if STREAM_HOME:
     _EN = _SD.get('en') or []
     _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else '')] for e_ in _SD['e']]
     for _k_, _r_ in enumerate(_we): _r_.append(_EN[_k_] if _k_ < len(_EN) else 0)   # Dec 18: episode number (ds-540)
+    _drop = set(k_ for k_, r_ in enumerate(_we) if r_[4] >= 0 and _war[r_[4]][0] == 'Robbie Parker' and _SD['sh'][r_[3]]['t'] == 'Woods Stage')   # Dec 19 audit: Robbie Parker is a literary reading (LCT-D008), not a Woods Stage music episode
+    for k_, r_ in enumerate(_we):
+        if r_[1] in ('Fest',): r_[1] = ''   # Dec 19 audit: 'Fest' is a title fragment of 'Fest - On The Farm', not a song
+    _we = [r_ for k_, r_ in enumerate(_we) if k_ not in _drop]
+    print('watch audit: dropped %d non-music episodes' % len(_drop))
     _we.sort(key=lambda r_: (r_[3], r_[2], r_[-1] or 9999))   # one season order (stable: show, year, n)
     _wf = []
     _anm = {}
