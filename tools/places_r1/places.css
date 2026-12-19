@@ -3274,8 +3274,8 @@ html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root
 html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="back"]{display:grid!important;visibility:visible!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gbk{left:auto!important;right:12px!important}
 html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-psh2 .pkpl-gshr{right:64px!important}
-html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.l{left:auto!important;right:12px!important}
-html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.r{right:64px!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.l{left:12px!important;right:auto!important}
+html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.r{left:auto!important;right:12px!important}   /* Dec 19 00:49 (Zale via Studio -620): the X sits top left, where the back arrow would; share top right */
 }
 @media (max-width:899px){
 html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl>.mk{display:block;width:26px;height:26px;flex:none;background:#F2CF62;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
@@ -3313,7 +3313,7 @@ html.pkpl-pvh.pkpl-pvp body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz
 @media (max-width:899px){html.pkpl-pvplay body .pk-vo .pk-vo-fr:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){box-shadow:none!important}}   /* the player's 80px black cap above the video stays off inside the place card */
 @media (max-width:899px){.pkpv-grab .pkpv-gb{position:absolute;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(8,10,7,.62) padding-box;border:2px solid transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;color:#F2EDE3;padding:0;cursor:pointer}
 .pkpv-grab .pkpv-gb svg{width:20px;height:20px;stroke:#F2EDE3}
-.pkpv-grab .pkpv-gb.x{right:12px}.pkpv-grab .pkpv-gb.s{right:64px}}
+.pkpv-grab .pkpv-gb.x{left:12px}.pkpv-grab .pkpv-gb.s{right:12px}}
 @media (min-width:900px){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{margin:14px 0 6px!important;background:none!important}}   /* Zale 00:25: on desktop the experience buttons sit under the photo, never on it */
 @media (min-width:900px){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr{z-index:4!important}
 html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn b{font:400 22px/1.1 'Pickathon 2014',sans-serif!important;color:#F2EDE3!important;text-transform:uppercase}

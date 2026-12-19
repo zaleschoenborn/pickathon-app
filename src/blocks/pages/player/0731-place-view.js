@@ -1082,7 +1082,7 @@
     var bk = E('button', 'pkpv-cb l');
     bk.type = 'button';
     bk.setAttribute('aria-label', 'Close, back to the guide');
-    bk.innerHTML = window.innerWidth < 900 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : IC.back;   /* Dec 18 16:13 (Zale): inside the Farm an X steps back to the guide; the map's own back arrow leaves the Farm */
+    bk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';   /* Dec 19 00:49 (Zale, Studio -620): a layer closes with an X top left on every size; never an arrow and an X together */   /* Dec 18 16:13 (Zale): inside the Farm an X steps back to the guide; the map's own back arrow leaves the Farm */
     bk.onclick = back;
     var sh = E('button', 'pkpv-cb r');
     sh.type = 'button';
@@ -1585,7 +1585,7 @@
       bd.style.backgroundImage = 'url("i/y' + b.y.slice(2) + '-circle.webp")';
       j.appendChild(bd);
       j.appendChild(E('span', 'yr', b.y));
-      j.appendChild(E('span', 'en', b.n || pnm(b) + ' ' + b.y));
+      if (b.n) j.appendChild(E('span', 'en', b.n));   /* Dec 19 (decided overnight, Zale disliked 'Woods 2025'): a year with no build name shows the year and credit only, never 'Place YEAR' */
       var bl = buildLine(b);
       if (bl) j.appendChild(E('span', 'ln2', bl));
       var by = [b.de, b.bu].filter(Boolean)[0];
