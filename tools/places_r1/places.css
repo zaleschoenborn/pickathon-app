@@ -3319,3 +3319,9 @@ html.pkpl-pvh.pkpl-pvp body .pkpv.pkpv-play:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz
 html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn b{font:400 22px/1.1 'Pickathon 2014',sans-serif!important;color:#F2EDE3!important;text-transform:uppercase}
 html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs.pkpv-pg17 .pkpv-pn img{width:26px!important;height:26px!important}}
 @media (min-width:900px){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-pegs{position:sticky!important}}
+/* Dec 19 00:36 (Zale): desktop guide tiles. The tile the photo is showing is only marked, never looks pressed; hover lights a tile up. */
+@media (min-width:900px) and (hover:hover){
+html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem{transition:background-color .18s,border-color .18s,transform .18s}
+html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem.show{background-color:rgba(242,237,227,.04)!important;border-color:rgba(242,237,227,.24)!important;box-shadow:inset 0 -3px 0 #F2CF62!important}
+html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem:hover,html body #pkpl#pkpl#pkpl .pkpl-ps .pkpl-gpt.pkpl-gem:focus-visible{background-color:rgba(242,237,227,.18)!important;border-color:#F2EDE3!important;transform:translateY(-2px)}
+}
