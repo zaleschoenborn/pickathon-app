@@ -3337,3 +3337,14 @@ html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr 
 html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.on i{background:none!important;color:#F2EDE3!important}
 }
 @media (min-width:900px) and (hover:hover){html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi:hover{background:rgba(242,237,227,.18)!important;border-color:#F2EDE3!important;transform:translateY(-2px)}}
+/* Dec 19 00:58 (Zale: the guide's square tiles are the one standard): phone place tiles take the same look, sized for the swipe row */
+@media (max-width:899px){
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi{border-radius:18px!important;border:1px solid rgba(242,237,227,.24)!important;background:rgba(32,28,30,.72)!important;box-shadow:none!important;color:#CFC9BC!important;gap:6px!important}
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi i{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#F2EDE3!important;width:40px!important;height:40px!important;display:grid!important;place-items:center!important}
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi i svg{width:36px!important;height:36px!important;stroke-width:1.6!important;color:#F2EDE3!important}
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi span{font:800 11px/1.15 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;color:#CFC9BC!important}
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.on{background:rgba(72,64,66,.9)!important;border-color:#F2EDE3!important;box-shadow:inset 0 -3px 0 #F2CF62!important}
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.on span{color:#F2EDE3!important}
+}
+/* the tile whose photo is showing: marked only, never pressed (same as the guide row) */
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.show:not(.on),html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.show:not(.on){box-shadow:inset 0 -3px 0 #F2CF62!important}
