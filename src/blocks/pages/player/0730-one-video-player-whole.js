@@ -461,6 +461,13 @@
       phPPsync();
     }
     if ((d.event === 'onStateChange' && d.info === 1) || d.event === 'play') { PH.paused = false; phPPsync(); }
+    /* Dec 19 00:13 (Zale, iPhone: the video "wouldn't pause, resilient to pausing"): YouTube now reports its state only through
+       infoDelivery, so the player still thought a playing video was paused and the pause button sent "play". Follow the real state. */
+    if (d.event === 'infoDelivery' && d.info && (d.info.playerState === 1 || d.info.playerState === 2)) {
+      var pz1 = d.info.playerState === 2;
+      if (PH.paused !== pz1 && Date.now() > (PH.ppT || 0)) { PH.paused = pz1; phPPsync(); }
+    }
+    if (d.event === 'playProgress' && PH.paused && Date.now() > (PH.ppT || 0)) { PH.paused = false; phPPsync(); }
     /* our scrubber follows Vimeo's clock */
     if ((d.event === 'timeupdate' || d.event === 'playProgress') && d.data && scrEl) {
       var dd = +d.data.duration || 0, ss = +d.data.seconds || 0;
@@ -5151,6 +5158,7 @@
   function phPP(btn) {
     if (!fr) return;
     PH.paused = !PH.paused;
+    PH.ppT = Date.now() + 1200;   /* the host's late reports don't undo a tap */
     if (fr.tagName === 'VIDEO') {
       try { if (PH.paused) fr.pause(); else { var p4 = fr.play(); if (p4 && p4.catch) p4.catch(function () {}); } } catch (x) {}
     } else try {
