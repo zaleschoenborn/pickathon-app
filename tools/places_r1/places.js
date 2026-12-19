@@ -959,8 +959,8 @@
         pr.hidden = true; pr.style.setProperty('display', 'none', 'important');   /* Dec 18 17:09 (Zale): no play in the guide; music plays inside the place card */
       }
       var gx0 = $('.pkpl-psh2 .pkpl-gbk', M.el); if (gx0 && !gx0.__x) { gx0.__x = 1; gx0.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; gx0.setAttribute('aria-label', 'Close, back to all guides'); }   /* Dec 18 16:13 (Zale): an X steps back a layer inside the Farm */
-      $$('.pkpl-gcov:not(.pkpl-fhome) .pkpl-gdots', M.el).forEach(function (x) { [['display','flex'],['visibility','visible'],['top','auto'],['bottom','96px'],['left','auto'],['right','20px'],['transform','none'],['margin','0']].forEach(function (q) { x.style.setProperty(q[0], q[1], 'important'); }); });   /* Zale 17:14: dots at the end of the who line show you can swipe */
-      $$('.pkpl-gcov .pkpl-rw', M.el).forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });   /* Zale 15:28: the place's line waits for the tap through (inline: the guide's CSS stack outranks any rule) */
+      $$('.pkpl-gcov:not(.pkpl-fhome) .pkpl-gdots', M.el).forEach(function (x) { [['display','flex'],['visibility','visible'],['top','auto'],['bottom','68px'],['left','50%'],['right','auto'],['transform','translateX(-50%)'],['margin','0']].forEach(function (q) { x.style.setProperty(q[0], q[1], 'important'); }); });   /* Zale 17:14: dots at the end of the who line show you can swipe */
+      $$('.pkpl-gcov .pkpl-rw', M.el).forEach(function (x) { x.style.removeProperty('display'); });   /* Zale 17:19: the place's hero line comes back under the band */
       return;
     }
     var gl = M && $('.pkpl-psgl', M.el); if (gl) { var fh = $('.pkpl-gcov.pkpl-fhome', M.el); gl.textContent = !fh && M.xp ? (M.xp === 'Architecture' ? 'Art' : M.xp) + ' guide' : 'Farm guide'; }   /* Dec 18 13:46: the handle names what's inside */
