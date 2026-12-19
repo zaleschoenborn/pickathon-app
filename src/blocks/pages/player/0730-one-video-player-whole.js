@@ -2702,7 +2702,7 @@
     /* Dec 18 23:02-23:40 (Zale, desktop Farm): a place opens the desktop card on the place itself: its photos rotate slowly where the
        video goes, each captioned with who played and the year; nothing plays until a set (or the ring) is picked. Everything behind the
        card blurs and dims so the card is the only sharp thing, and the card carries only an X (back arrow leaves, X closes a layer). */
-    document.documentElement.classList.toggle('pk-dcblur', !!(ctx && ctx.blur && !phOn()));
+    document.documentElement.classList.toggle('pk-dcblur', !!(ctx && ctx.blur && !phMob()));
     /* Dec 18 23:32 (Zale: Geese kept animating behind the Goth Babe card): the page's silent clips stop while the card is up, and go on
        when it closes */
     try {
@@ -2722,7 +2722,7 @@
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
     if (ctx && ctx.key === 'lu27' && phOn() && !dcOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
-    if (ctx && ctx.cover && ctx.cover.length && !phOn() && !(i0 > 0)) phCover(ctx);
+    if (ctx && ctx.cover && ctx.cover.length && !phMob() && !(i0 > 0)) phCover(ctx);
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     else play();
     return true;
@@ -2887,7 +2887,8 @@
         'html.pk-dcblur .pk-vo.pk-vo-dc::before{background:transparent!important}',
         'html.pk-dcblur .pk-vo.pk-vo-dc{background:transparent!important}',
         'html.pk-dcblur .pk-vo:not(.pk-vo-dc){background:rgba(12,10,11,.35)!important}',
-        '.pk-vo.pk-vo-xonly .pk-vo-bk{display:none!important}'
+        '.pk-vo.pk-vo-xonly .pk-vo-bk{display:none!important}',
+        '.pk-vo.pk-vo-xonly:not(#pkz#pkz#pkz) .pk-vo-x{left:16px!important;right:auto!important;top:16px!important}'
       ].join('');
       document.head.appendChild(st);
     }
@@ -2939,6 +2940,9 @@
   }
   function phAny() {
     return phMQ() || (window.innerHeight >= 521 && window.innerWidth > 899 && window.innerWidth <= 1100 && window.innerHeight > window.innerWidth) || dskMQ();
+  }
+  function phMob() {
+    return phAny() && !dskMQ();
   }
   function dskOn() {
     return !!o && o.classList.contains('pk-vo-dsk');
