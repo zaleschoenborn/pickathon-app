@@ -5693,6 +5693,7 @@
           if (y0 == null) return;
           var dy = e.clientY - y0, up = PH.ln.classList.contains('open');
           y0 = null;
+          if (INL && !moved) { var nT = Date.now(); if (nT - (b._t1 || 0) < 320) { b._t1 = 0; tog(); } else b._t1 = nT; return; }
           if (!moved || (up && dy > 30) || (!up && dy < -30)) tog();
         });
         b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
@@ -6530,6 +6531,98 @@
       }, 900);
   };
   window.__pkVideo = show;
+  /* Dec 18 17:09-17:25 (Zale, design_farm -350/-351): the Farm place card BECOMES the player. Inline mode: the one player plays inside a
+     host element the page owns (the photo spot of the place card). The video frame follows the host's box every frame (the frame is never
+     moved in the page, so the video never reloads); nothing else of the player shows except the liner-notes shelf, whose bar rides the
+     bottom (act + Liner notes) and is pulled up with the thumb or double-tapped open (no single tap), pinned under the video. No page
+     change, no history step, no scroll lock. The page keeps its own bar, sheet heights and episode list, and drives play/pause and the
+     episode through the returned controls; hk.onState({i, q, paused}) tells it what plays so it can light its row.
+     When the host is hidden (sheet pulled to bar only) the frame keeps its last size, invisible, so the music keeps going. */
+  var INL = null;
+  function inlTick() {
+    if (!INL) return;
+    if (!o || !o.isConnected || o.classList.contains('pk-vo-idle')) { inlOff(true); return; }
+    var h = INL.host, r = h && h.isConnected ? h.getBoundingClientRect() : null, vis = !!r && r.height > 40 && r.width > 40 && r.bottom > 0 && r.top < innerHeight;
+    if (vis) {
+      var k = [r.left, r.top, r.width, r.height].map(Math.round).join(',');
+      if (k !== INL.k) {
+        INL.k = k;
+        o.style.setProperty('--iL', Math.round(r.left) + 'px');
+        o.style.setProperty('--iT', Math.round(r.top) + 'px');
+        o.style.setProperty('--iW', Math.round(r.width) + 'px');
+        o.style.setProperty('--iH', Math.round(r.height) + 'px');
+        o.style.setProperty('--iB', Math.round(r.bottom) + 'px');
+        try { o.style.setProperty('--iR', getComputedStyle(h).borderRadius || '0px'); } catch (x) {}
+      }
+    }
+    if (box) box.classList.toggle('pk-inh', !vis);
+    if (PH.bar) {
+      PH.bar.style.setProperty('--iBar', (INL.bo || 0) + 'px');
+      PH.bar.classList.toggle('pk-inoff', !!INL.nobar);
+    }
+    var q = Q[i] || null, st = i + '|' + (PH.paused ? 1 : 0) + '|' + (q ? q.u : '');
+    if (st !== INL.st) {
+      INL.st = st;
+      try { if (INL.hk && INL.hk.onState) INL.hk.onState({ i: i, q: q, paused: !!PH.paused }); } catch (x) {}
+    }
+    INL.raf = requestAnimationFrame(inlTick);
+  }
+  function inlOff(gone) {
+    if (!INL) return;
+    var hk = INL.hk;
+    cancelAnimationFrame(INL.raf);
+    INL = null;
+    if (o) { o.classList.remove('pk-vo-inl'); ['--iL', '--iT', '--iW', '--iH', '--iB', '--iR'].forEach(function (v) { o.style.removeProperty(v); }); }
+    if (box) box.classList.remove('pk-inh');
+    if (PH.bar) PH.bar.classList.remove('pk-inoff');
+    try { if (hk && hk.onState) hk.onState(null); } catch (x) {}
+    if (!gone) try { close(true); } catch (x) {}
+  }
+  function inlCss() {
+    if (document.getElementById('pk-inl-css')) return;
+    var st = document.createElement('style');
+    st.id = 'pk-inl-css';
+    var P = '.pk-vo.pk-vo-inl:not(#pkz#pkz#pkz)';
+    st.textContent = [
+      P + '{background:transparent!important;pointer-events:none!important;overflow:visible!important;padding:0!important}',
+      P + '>:not(.pk-vo-col):not(.pk-bar){display:none!important}',
+      P + ' .pk-vo-col{display:block!important;padding:0!important;background:none!important;pointer-events:none!important}',
+      P + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-vo-ln){display:none!important}',
+      P + ' .pk-vo-fr{position:fixed!important;left:var(--iL,0)!important;top:var(--iT,0)!important;width:var(--iW,100vw)!important;height:var(--iH,56vw)!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;border-radius:var(--iR,0)!important;overflow:hidden!important;transform:none!important;pointer-events:auto!important;z-index:30!important}',
+      P + ' .pk-vo-fr.pk-inh{opacity:0!important;pointer-events:none!important}',
+      P + ' .pk-vo-fr>.pk-vo-bk,' + P + ' .pk-vo-fr>.pk-vo-dh,' + P + ' .pk-vo-fr>.pk-vo-pc,' + P + ' .pk-vo-fr>.pk-vo-prl{display:none!important}',
+      P + ' .pk-vo-ln{top:var(--iB,56vw)!important;pointer-events:auto!important}',
+      P + ' .pk-bar{pointer-events:auto!important}',
+      P + ' .pk-bar:not(.up){bottom:var(--iBar,0px)!important}',
+      P + ' .pk-bar.pk-inoff:not(.up){display:none!important}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+  window.__pkRadioInline = function (host, list, label, nm, yr, ctx, i0, hk) {
+    if (!host || !list || !list.length) return null;
+    inlCss();
+    var re = !!INL;
+    if (INL) cancelAnimationFrame(INL.raf);
+    INL = { host: host, hk: hk || {}, k: '', st: '', bo: (hk && hk.barBottom) || 0, nobar: false, raf: 0 };
+    var n0 = NOHP;
+    NOHP = 1;
+    try { show(list, label || '', nm, yr, ctx, i0); } finally { NOHP = n0; }
+    if (!o) { INL = null; return null; }
+    o.classList.add('pk-vo-inl');
+    o.setAttribute('aria-modal', 'false');
+    if (!re) try { unlock(); } catch (x) {}
+    INL.raf = requestAnimationFrame(inlTick);
+    return window.__pkInline;
+  };
+  window.__pkInline = {
+    on: function () { return !!INL; },
+    pp: function () { try { phPP(PH.bar && PH.bar.querySelector('.pp')); } catch (x) {} return !!PH.paused; },
+    go: function (k) { if (!INL || !(k >= 0) || !Q[k]) return false; i = k; try { play(); } catch (x) {} return true; },
+    liner: function (on) { try { phLiner(!!on, 1); setTimeout(phBar, 30); } catch (x) {} },
+    bar: function (bottomPx, hide) { if (!INL) return; INL.bo = bottomPx || 0; INL.nobar = !!hide; },
+    host: function (el) { if (INL && el) { INL.host = el; INL.k = ''; } },
+    stop: function () { inlOff(false); }
+  };
   /* Dec 14 (place view, 0731): what plays now, minimize/open, and swap the playlist without restarting the video */
   window.__pkNow = function () {
     var on = !!o && o.isConnected && !o.classList.contains('pk-vo-idle');
