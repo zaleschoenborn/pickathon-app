@@ -3278,3 +3278,8 @@ html body.pkpl-v2p #root#root#root#root#root#root#root#root#root#root#root#root#
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.l{left:auto!important;right:12px!important}
 html body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-cb.r{right:64px!important}
 }
+@media (max-width:899px){
+html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-hdl>.mk{display:block;width:26px;height:26px;flex:none;background:#F2CF62;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only .pkpl-fbr{display:flex!important}
+html body #root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root#root #pkpl .pkpl-fb.pkpl-fb-only [data-fb="listen"]{display:none!important}
+}

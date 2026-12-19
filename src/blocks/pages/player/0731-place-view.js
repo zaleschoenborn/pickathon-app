@@ -1319,7 +1319,7 @@
     var d = el.querySelector('.pkpv-hdl');
     if (!d) {
       d = E('div', 'pkpv-hdl'); d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0');
-      d.innerHTML = '<i class="g" aria-hidden="true"></i><img class="mk" alt=""><span class="tx"><b></b><small></small></span><button type="button" class="pp" aria-label="Play this place"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
+      d.innerHTML = '<i class="g" aria-hidden="true"></i><i class="mk" aria-hidden="true"></i><span class="tx"><b></b><small></small></span><button type="button" class="pp" aria-label="Play this place"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
       el.insertBefore(d, el.firstChild);
       d.querySelector('.pp').onclick = function (e) {
         e.stopPropagation(); e.preventDefault();
@@ -1333,7 +1333,7 @@
     var key9 = (h9.n || '') + '|' + k + '|' + (h9.ic || '');
     if (d.__k !== key9) {
       d.__k = key9;
-      var mk = d.querySelector('.mk'); if (h9.ic) { mk.src = h9.ic; mk.hidden = false; } else mk.hidden = true;
+      var mk = d.querySelector('.mk'), mu = S.id ? 'url(i/emb27/' + S.id + '.svg)' : ''; mk.style.webkitMaskImage = mu; mk.style.maskImage = mu; mk.hidden = !mu;   /* Studio -578: Artwork's vector line emblem, filled gold */
       d.querySelector('.tx b').textContent = h9.n || '';
       var sm = d.querySelector('.tx small'); sm.innerHTML = '';
       if (w) { sm.appendChild(E('em', '', w)); sm.appendChild(document.createTextNode(k === 'art' ? ' \u00b7 Builds by year' : k === 'mission' ? ' \u00b7 Stories' : ' \u00b7 Schedule')); }
