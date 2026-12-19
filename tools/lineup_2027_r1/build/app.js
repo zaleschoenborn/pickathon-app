@@ -941,3 +941,26 @@ window.addEventListener('load',fitK);window.addEventListener('resize',fitK);docu
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+// Dec 19 (ds-654/662): the Lineup list never repeats the act the hero is showing. Marked at run time from the photo that is on now
+// (data-n), moved when the hero moves on. display:none keeps the card in the playlist and the count; the big first tile goes to the
+// first card that is still showing.
+(function () {
+  function cn(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function sync(lu) {
+    var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
+    var on = op.querySelector('.ss-ph.on'), n = cn(on && on.dataset.n), first = null;
+    lu.querySelectorAll('.ss-c[data-an]').forEach(function (c) {
+      var dup = !!n && cn(c.dataset.an) === n; c.classList.toggle('ss-dup', dup); c.classList.remove('ss-c1');
+      if (!first && !dup && !c.hidden && c.dataset.lu === 'music') first = c;
+    });
+    if (first) first.classList.add('ss-c1');
+  }
+  function init() {
+    document.querySelectorAll('.ss-lu27').forEach(function (lu) {
+      var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
+      sync(lu);
+      try { new MutationObserver(function () { sync(lu); }).observe(op, { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
