@@ -727,7 +727,7 @@
   min-width: 170px;
   height: 52px;
   padding: 0 24px;
-  border-radius: 6px;
+  border-radius: 999px; /* Dec 19 (design_studio-660): actions are round pills (Dec 6 button voice; Dec 5 ticket exception: solid gold) */
   background: var(--ds-gold);
   color: var(--ds-text-on-gold);
   font-size: 16px;
@@ -737,8 +737,8 @@
 }
 #tk7 .t8-go.wait {
   background: transparent;
-  border: 1.5px solid rgba(242, 237, 227, 0.55);
-  color: var(--ds-text);
+  border: 1.5px solid var(--ds-gold);
+  color: var(--ds-gold);
 }
 #tk7 .t8-go.full {
   display: block;
