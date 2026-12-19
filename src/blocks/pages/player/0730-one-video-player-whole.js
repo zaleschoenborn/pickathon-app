@@ -2722,7 +2722,7 @@
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
     if (ctx && ctx.key === 'lu27' && phOn() && !dcOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
-    if (ctx && ctx.cover && ctx.cover.length && !phMob() && !(i0 > 0)) phCover(ctx);
+    if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     else play();
     return true;
@@ -4302,7 +4302,7 @@
       DC.mo.observe(uw, { childList: true, subtree: true });
     }
     var lu = shm && shm.key === 'lu27';
-    if (shm && shm.place && /^place:/.test(shm.key || '') && window.__pkPlaceRows) dcDays(E, shm.key.slice(6));
+    if (shm && shm.place && /^(place|plc):/.test(shm.key || '') && window.__pkPlaceRows) dcDays(E, shm.key.replace(/^(place|plc):/, ''));
     if ((lu && Q.length > 15) || (shm && shm.artist && Q.length > 9 && !DC.sea)) {
       E.classList.add('fold');
       var mb = phEl('div', 'more'), m2 = phEl('button', 'pk-dc-btn');
@@ -4545,6 +4545,8 @@
         var nq2 = Q.filter(function (x) { return x && !x.still; }), ni2 = Q.slice(0, i + 1).filter(function (x) { return x && !x.still; }).length;
         pb.querySelector('.r1 .se').textContent = ser && q.y ? 'S' + q.y + ' \u00b7 E' + ni2 : q.y ? String(q.y) : '';
         var whE = pb.querySelector('.r1 .wh'), sgT = q.s && !/^pt\.? ?\d+$/i.test(q.s) ? '\u201c' + q.s + '\u201d' : '';
+        var plG = '';
+        if (shm && shm.place && (q.day || q.tm)) { sgT = [q.day, q.tm].filter(Boolean).join(' \u00b7 '); plG = q.sty || ''; }   /* a 2027 set: its day and time, plain, not a song; the place is named once above */
         whE.innerHTML = '<b>' + dcEsc(nm) + '</b>' + (sgT ? '<em>' + dcEsc(sgT) + '</em>' : '');
         var hk = pb.querySelector('.hk');
         if (M.si) { hk.querySelector('img').src = phSvg(M.si, M.vn); hk.querySelector('img').hidden = false; } else hk.querySelector('img').hidden = true;
@@ -4554,9 +4556,9 @@
         var shr0 = pb.querySelector('.pk-dc-shr'); if (shr0) shr0.hidden = !epLink();
         var crE = hk.querySelector('u.cr') || hk.appendChild(phEl('u', 'cr')); crE.textContent = ser && shm.cr ? shm.cr : ''; crE.hidden = !crE.textContent;
         pb.querySelector('.hb').textContent = nm;
-        pb.querySelector('.hs u').textContent = q.g || '';
+        pb.querySelector('.hs u').textContent = plG || q.g || '';
         pb.querySelector('.hs em').textContent = sgT || '';
-        pb.querySelector('.hs').hidden = !(q.g || sgT);
+        pb.querySelector('.hs').hidden = !(plG || q.g || sgT);
         /* Next episode on the video's controls */
         var nx = Q[i + 1], nxe = box.querySelector('.pk-dc-nxe');
         if (nxe) {
@@ -4569,7 +4571,12 @@
        liner notes), then the series story with Build the next one, then Keep exploring */
     try {
       var DD = PH.dc, up1 = DD.querySelector('.pk-vo-upw'), bt1 = DD.querySelector('.pk-dc-bt'), ep1 = DD.querySelector(':scope > .pk-dc-eps:not(.pk-dc-s1)'), mid1 = DD.querySelector('.pk-dc-mid'), ke1 = DD.querySelector('.pk-dc-ke');
-      if (up1 && ep1) {
+      if (ep1 && ep1.classList.contains('pk-dc-pl')) {   /* Zale Dec 18 23:58 (-359): on a place, the playing act's notes sit right under the video; the place's days follow */
+        if (up1) up1.style.display = 'none';
+        var ahp = DD.querySelector(':scope > .pk-dc-ah') || phEl('div', 'pk-dc-ah');
+        ahp.textContent = 'About ' + nm;
+        if (mid1) DD.insertBefore(ahp, mid1);
+      } else if (up1 && ep1) {
         var s1 = DD.querySelector(':scope > .pk-dc-s1') || phEl('div', 'pk-dc-eps pk-dc-s1');
         if (up1.parentNode !== s1) s1.appendChild(up1);
         DD.insertBefore(s1, DD.firstChild);
