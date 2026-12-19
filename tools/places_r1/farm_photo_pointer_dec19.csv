@@ -76,12 +76,6 @@ place,Coyote,4,Coyote,Art,PHO-0034122,2025,,,Dylan VanWeelden,5
 place,Coyote,5,Coyote,Family,PHO-0030590,2024,,The Traveling Typist,Norm Eder,5
 place,Coyote,6,Coyote,Family,PHO-0034045,2025,Ants Ants Ants,Ants Ants Ants,Dylan VanWeelden,5
 place,Coyote,7,Coyote,Art,PHO-0032770,2025,,,Andy Meeks,5
-guide,Camping,1,Wild Camp,Camping,PHO-0030214,2024,,,Nikki Neumann,5.0
-guide,Camping,2,Lush Camp,Camping,PHO-0034639,2025,,,Erin Riddle,5.0
-guide,Camping,3,Lush Camp,Camping,PHO-0042062,2026,,,Brooke Hoyer,5.0
-guide,Camping,4,Lush Camp,Camping,PHO-0014135,2022,,,Heather Binns,4.0
-guide,Camping,5,Lush Camp,Camping,PHO-0013531,2022,,,Bill Purcell,4.0
-guide,Camping,6,Lush Camp,Camping,PHO-0020580,2023,,,Mark Stein,4.0
 guide,Comedy,1,Lucky Barn,Comedy,PHO-0040433,2025,,,Sara Northrup,5.0
 guide,Comedy,2,Lucky Barn,Comedy,PHO-0040434,2025,,,Sara Northrup,5.0
 guide,Comedy,3,Lucky Barn,Comedy,PHO-0040435,2025,,,Sara Northrup,5.0
@@ -435,18 +429,6 @@ place_guide,Lucky Barn | Wellness,2,Lucky Barn,Wellness,PHO-0027634,2024,Deep St
 place_guide,Lucky Barn | Wellness,3,Lucky Barn,Wellness,PHO-0018585,2023,,,Erin Riddle,5.0
 place_guide,Lucky Barn | Wellness,4,Lucky Barn,Wellness,PHO-0027682,2024,Flow Yoga with Danny Meza,,Julia Varga,4.0
 place_guide,Lucky Barn | Wellness,5,Lucky Barn,Wellness,PHO-0018584,2023,,,Erin Riddle,4.0
-place_guide,Lush Camp | Art,1,Lush Camp,Art,PHO-0027723,2024,,,Julia Varga,5.0
-place_guide,Lush Camp | Art,2,Lush Camp,Art,PHO-0030099,2024,,,Mark Stein,4.0
-place_guide,Lush Camp | Art,3,Lush Camp,Art,PHO-0032978,2025,,,Andy Meeks,4.0
-place_guide,Lush Camp | Art,4,Lush Camp,Art,PHO-0025452,2024,,,Erin Riddle,4.0
-place_guide,Lush Camp | Art,5,Lush Camp,Art,PHO-0049507,2026,,,Graeme Harrison,4.0
-place_guide,Lush Camp | Art,6,Lush Camp,Art,PHO-0025455,2024,,,Erin Riddle,4.0
-place_guide,Lush Camp | Art,7,Lush Camp,Art,PHO-0025454,2024,,,Erin Riddle,4.0
-place_guide,Lush Camp | Camping,1,Lush Camp,Camping,PHO-0034639,2025,,,Erin Riddle,5.0
-place_guide,Lush Camp | Camping,2,Lush Camp,Camping,PHO-0042062,2026,,,Brooke Hoyer,5.0
-place_guide,Lush Camp | Camping,3,Lush Camp,Camping,PHO-0014135,2022,,,Heather Binns,4.0
-place_guide,Lush Camp | Camping,4,Lush Camp,Camping,PHO-0013531,2022,,,Bill Purcell,4.0
-place_guide,Lush Camp | Camping,5,Lush Camp,Camping,PHO-0020580,2023,,,Mark Stein,4.0
 place_guide,Market | Art,1,Market,Art,PHO-0041312,2026,,,Andy Meeks,5.0
 place_guide,Market | Art,2,Market,Art,PHO-0048058,2026,DJ Dentside,,Teresa Meier,5.0
 place_guide,Market | Art,3,Market,Art,PHO-0041303,2026,,,Andy Meeks,5.0
@@ -493,8 +475,6 @@ place_guide,Market | Sponsors,2,Market,Sponsors,PHO-0034814,2025,,,Erin Riddle,4
 place_guide,Market | Sponsors,3,Market,Sponsors,PHO-0033511,2025,,,Brooke Hoyer,4.0
 place_guide,Market | Sustainability,1,Market,Sustainability,PHO-0042320,2026,,,Brooke Hoyer,5.0
 place_guide,Market | Sustainability,2,Market,Sustainability,PHO-0025528,2024,,,Erin Riddle,4.0
-place_guide,Orchard | Art,1,Orchard,Art,PHO-0049453,2026,,,Andy Meeks,4.0
-place_guide,Orchard | Drinks,1,Orchard,Drinks,PHO-0046744,2026,,,Risa Scott,4.0
 place_guide,Paddock | Art,1,Paddock,Art,PHO-0021520,2023,,,Nehemiah Sliwoski,5.0
 place_guide,Paddock | Art,2,Paddock,Art,PHO-0029380,2024,,,Ken Pappanduros,5.0
 place_guide,Paddock | Art,3,Paddock,Art,PHO-0033984,2025,The Rumble,,Brooke Hoyer,5.0
@@ -505,33 +485,6 @@ place_guide,Paddock | Art,7,Paddock,Art,PHO-0040496,2025,Ocie Elliott,,Sara Nort
 place_guide,Paddock | Craft,1,Paddock,Craft,PHO-0032894,2025,,,Andy Meeks,5.0
 place_guide,Paddock | Food,1,Paddock,Food,PHO-0042614,2026,Forty Feet Tall,,Charles Gullung,5.0
 place_guide,Paddock | Food,2,Paddock,Food,PHO-0035665,2025,Being Dead,,Jaime Delacruz,4.0
-place_guide,Quail Trail | Art,1,Quail Trail,Art,PHO-0041450,2026,,,Andy Meeks,4.0
-place_guide,Quail Trail | Art,2,Quail Trail,Art,PHO-0054888,2022,,,(unknown photographer),4.0
-place_guide,Quail Trail | Art,3,Quail Trail,Art,PHO-0020822,2023,,,Mark Stein,4.0
-place_guide,Quail Trail | Art,4,Quail Trail,Art,PHO-0035147,2025,,,Erin Riddle,4.0
-place_guide,Quail Trail | Art,5,Quail Trail,Art,PHO-0035146,2025,,,Erin Riddle,4.0
-place_guide,Quail Trail | Art,6,Quail Trail,Art,PHO-0040936,2025,,,Todd Stern,4.0
-place_guide,Quail Trail | Family,1,Quail Trail,Family,PHO-0035147,2025,,,Erin Riddle,4.0
-place_guide,Quail Trail | Family,2,Quail Trail,Family,PHO-0035146,2025,,,Erin Riddle,4.0
-place_guide,Quail Trail | Family,3,Quail Trail,Family,PHO-0015884,2022,,,Rob Kerr,4.0
-place_guide,Quail Trail | Family,4,Quail Trail,Family,PHO-0040936,2025,,,Todd Stern,4.0
-place_guide,Quail Trail | Wellness,1,Quail Trail,Wellness,PHO-0042998,2026,,,Dylan VanWeelden,4.0
-place_guide,Quail Trail | Wellness,2,Quail Trail,Wellness,PHO-0035147,2025,,,Erin Riddle,4.0
-place_guide,Quail Trail | Wellness,3,Quail Trail,Wellness,PHO-0035146,2025,,,Erin Riddle,4.0
-place_guide,The Bluff | Art,1,The Bluff,Art,PHO-0026654,2024,Kassa Overall,,Jason Redmond,5.0
-place_guide,The Bluff | Art,2,The Bluff,Art,PHO-0049459,2026,,,Andy Meeks,5.0
-place_guide,The Bluff | Art,3,The Bluff,Art,PHO-0049458,2026,,,Andy Meeks,5.0
-place_guide,The Bluff | Art,4,The Bluff,Art,PHO-0049455,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Art,5,The Bluff,Art,PHO-0049454,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Art,6,The Bluff,Art,PHO-0049456,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Art,7,The Bluff,Art,PHO-0049457,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Drinks,1,The Bluff,Drinks,PHO-0049459,2026,,,Andy Meeks,5.0
-place_guide,The Bluff | Drinks,2,The Bluff,Drinks,PHO-0049458,2026,,,Andy Meeks,5.0
-place_guide,The Bluff | Drinks,3,The Bluff,Drinks,PHO-0049455,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Drinks,4,The Bluff,Drinks,PHO-0049454,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Drinks,5,The Bluff,Drinks,PHO-0049456,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Drinks,6,The Bluff,Drinks,PHO-0049457,2026,,,Andy Meeks,4.5
-place_guide,The Bluff | Music,1,The Bluff,Music,PHO-0026654,2024,Kassa Overall,,Jason Redmond,5.0
 place_guide,The Refuge | Art,1,The Refuge,Art,PHO-0055234,2022,,,Risa Scott,5.0
 place_guide,The Refuge | Art,2,The Refuge,Art,PHO-0044638,2026,,13th Moon Soundbath Collective,Justin Kent,5.0
 place_guide,The Refuge | Art,3,The Refuge,Art,PHO-0014227,2022,,,Heather Binns,5.0
@@ -555,7 +508,6 @@ place_guide,Welcome Lot (camp) | Art,3,Welcome Lot (camp),Art,PHO-0049444,2026,,
 place_guide,Welcome Lot (camp) | Art,4,Welcome Lot (camp),Art,PHO-0049443,2026,,,Andy Meeks,4.5
 place_guide,Welcome Lot (camp) | Sustainability,1,Welcome Lot (camp),Sustainability,PHO-0021483,2023,,,Nehemiah Sliwoski,5.0
 place_guide,Welcome Lot (camp) | Sustainability,2,Welcome Lot (camp),Sustainability,PHO-0021481,2023,,,Nehemiah Sliwoski,5.0
-place_guide,Wild Camp | Camping,1,Wild Camp,Camping,PHO-0030214,2024,,,Nikki Neumann,5.0
 place_guide,Windmill | Art,1,Windmill,Art,PHO-0041392,2026,,,Andy Meeks,5.0
 place_guide,Windmill | Art,2,Windmill,Art,PHO-0041413,2026,,,Andy Meeks,5.0
 place_guide,Windmill | Art,3,Windmill,Art,PHO-0041425,2026,,,Andy Meeks,5.0
@@ -671,3 +623,143 @@ place_guide,Courtyard | Music,4,Courtyard,Music,PHO-0018116,2023,DJ Explorateur,
 place_guide,Courtyard | Music,5,Courtyard,Music,PHO-0019106,2023,Bobby D,,,4.0
 place_guide,Courtyard | Music,6,Courtyard,Music,PHO-0044563,2026,Lyrics Born,,,4.0
 place_guide,Courtyard | Music,7,Courtyard,Music,PHO-0026329,2024,DJ Oscurita,,,5.0
+place,Lush Camp,1,Lush Camp,Art,PHO-0027723,2024,,,Julia Varga,5
+place,Lush Camp,2,Lush Camp,Camping,PHO-0034639,2025,,,Erin Riddle,5
+place,Lush Camp,3,Lush Camp,Camping,PHO-0042062,2026,,,Brooke Hoyer,5
+place,Lush Camp,4,Lush Camp,Wellness,PHO-0029607,2024,,,Liz Devine,5
+place,Lush Camp,5,Lush Camp,Camping,PHO-0013532,2022,,,Bill Purcell,5
+place,Lush Camp,6,Lush Camp,Camping,PHO-0034638,2025,,,Erin Riddle,5
+place,Lush Camp,7,Lush Camp,Camping,PHO-0018270,2023,,,Erin Riddle,5
+place_guide,Lush Camp | Art,1,Lush Camp,Art,PHO-0027723,2024,,,Julia Varga,5
+place_guide,Lush Camp | Camping,1,Lush Camp,Camping,PHO-0034639,2025,,,Erin Riddle,5
+place_guide,Lush Camp | Camping,2,Lush Camp,Camping,PHO-0042062,2026,,,Brooke Hoyer,5
+place_guide,Lush Camp | Camping,3,Lush Camp,Camping,PHO-0013532,2022,,,Bill Purcell,5
+place_guide,Lush Camp | Camping,4,Lush Camp,Camping,PHO-0034638,2025,,,Erin Riddle,5
+place_guide,Lush Camp | Camping,5,Lush Camp,Camping,PHO-0018270,2023,,,Erin Riddle,5
+place_guide,Lush Camp | Camping,6,Lush Camp,Camping,PHO-0046636,2026,,,Risa Scott,5
+place_guide,Lush Camp | Wellness,1,Lush Camp,Wellness,PHO-0029607,2024,,,Liz Devine,5
+place_guide,Lush Camp | Wellness,2,Lush Camp,Wellness,PHO-0055367,2022,,,(unknown photographer),5
+place,Wild Camp,1,Wild Camp,Camping,PHO-0030214,2024,,,Nikki Neumann,5
+place,Wild Camp,2,Wild Camp,,PHO-0021462,2023,,,Nehemiah Sliwoski,5
+place,Wild Camp,3,Wild Camp,Art,PHO-0035520,2025,,,Heather Binns,5
+place,Wild Camp,4,Wild Camp,,PHO-0032126,2024,,,Risa Scott,5
+place,Wild Camp,5,Wild Camp,,PHO-0054831,2022,,,(unknown photographer),4
+place,Wild Camp,6,Wild Camp,Camping,PHO-0050877,2023,,,Keagan O'Connor,4
+place,Wild Camp,7,Wild Camp,,PHO-0033569,2025,,,Brooke Hoyer,4
+place_guide,Wild Camp | Camping,1,Wild Camp,Camping,PHO-0030214,2024,,,Nikki Neumann,5
+place_guide,Wild Camp | Camping,2,Wild Camp,Camping,PHO-0050877,2023,,,Keagan O'Connor,4
+place_guide,Wild Camp | Art,1,Wild Camp,Art,PHO-0035520,2025,,,Heather Binns,5
+place,Welcome Lot,1,Welcome Lot,Sustainability,PHO-0021481,2023,,,Nehemiah Sliwoski,5
+place,Welcome Lot,2,Welcome Lot,Sustainability,PHO-0021483,2023,,,Nehemiah Sliwoski,5
+place,Welcome Lot,3,Welcome Lot,,PHO-0045408,2026,,,Liz Devine,5
+place,Welcome Lot,4,Welcome Lot,Art,PHO-0049444,2026,,,Andy Meeks,5
+place,Welcome Lot,5,Welcome Lot,Art,PHO-0049445,2026,,,Andy Meeks,5
+place,Welcome Lot,6,Welcome Lot,Art,PHO-0045407,2026,,,Liz Devine,5
+place,Welcome Lot,7,Welcome Lot,Art,PHO-0049443,2026,,,Andy Meeks,5
+place_guide,Welcome Lot | Sustainability,1,Welcome Lot,Sustainability,PHO-0021481,2023,,,Nehemiah Sliwoski,5
+place_guide,Welcome Lot | Sustainability,2,Welcome Lot,Sustainability,PHO-0021483,2023,,,Nehemiah Sliwoski,5
+place_guide,Welcome Lot | Art,1,Welcome Lot,Art,PHO-0049444,2026,,,Andy Meeks,5
+place_guide,Welcome Lot | Art,2,Welcome Lot,Art,PHO-0049445,2026,,,Andy Meeks,5
+place_guide,Welcome Lot | Art,3,Welcome Lot,Art,PHO-0045407,2026,,,Liz Devine,5
+place_guide,Welcome Lot | Art,4,Welcome Lot,Art,PHO-0049443,2026,,,Andy Meeks,5
+place,Quail Trail,1,Quail Trail,,PHO-0045418,2026,,,Liz Devine,5
+place,Quail Trail,2,Quail Trail,Art,PHO-0054888,2022,,,(unknown photographer),5
+place,Quail Trail,3,Quail Trail,Art,PHO-0020822,2023,,,Mark Stein,5
+place,Quail Trail,4,Quail Trail,,PHO-0024733,2024,,,Cordelia Campbell,5
+place,Quail Trail,5,Quail Trail,Family,PHO-0015884,2022,,,Rob Kerr,4
+place,Quail Trail,6,Quail Trail,Family,PHO-0040936,2025,,,Todd Stern,4
+place,Quail Trail,7,Quail Trail,Family,PHO-0035146,2025,,,Erin Riddle,4
+place_guide,Quail Trail | Art,1,Quail Trail,Art,PHO-0054888,2022,,,(unknown photographer),5
+place_guide,Quail Trail | Art,2,Quail Trail,Art,PHO-0020822,2023,,,Mark Stein,5
+place_guide,Quail Trail | Family,1,Quail Trail,Family,PHO-0015884,2022,,,Rob Kerr,4
+place_guide,Quail Trail | Family,2,Quail Trail,Family,PHO-0040936,2025,,,Todd Stern,4
+place_guide,Quail Trail | Family,3,Quail Trail,Family,PHO-0035146,2025,,,Erin Riddle,4
+place,The Bluff,1,The Bluff,Art,PHO-0026654,2024,Kassa Overall,,Jason Redmond,5
+place,The Bluff,2,The Bluff,Drinks,PHO-0049459,2026,,,Andy Meeks,5
+place,The Bluff,3,The Bluff,Drinks,PHO-0049458,2026,,,Andy Meeks,5
+place,The Bluff,4,The Bluff,Drinks,PHO-0049457,2026,,,Andy Meeks,5
+place,The Bluff,5,The Bluff,Art,PHO-0041247,2026,,,Andy Meeks,5
+place,The Bluff,6,The Bluff,Drinks,PHO-0049456,2026,,,Andy Meeks,4
+place,The Bluff,7,The Bluff,Art,PHO-0020532,2023,,,Mark Stein,4
+place_guide,The Bluff | Art,1,The Bluff,Art,PHO-0026654,2024,Kassa Overall,,Jason Redmond,5
+place_guide,The Bluff | Art,2,The Bluff,Art,PHO-0041247,2026,,,Andy Meeks,5
+place_guide,The Bluff | Art,3,The Bluff,Art,PHO-0020532,2023,,,Mark Stein,4
+place_guide,The Bluff | Drinks,1,The Bluff,Drinks,PHO-0049459,2026,,,Andy Meeks,5
+place_guide,The Bluff | Drinks,2,The Bluff,Drinks,PHO-0049458,2026,,,Andy Meeks,5
+place_guide,The Bluff | Drinks,3,The Bluff,Drinks,PHO-0049457,2026,,,Andy Meeks,5
+place_guide,The Bluff | Drinks,4,The Bluff,Drinks,PHO-0049456,2026,,,Andy Meeks,4
+place,Orchard,1,Orchard,Art,PHO-0049453,2026,,,Andy Meeks,5
+place,Orchard,2,Orchard,Art,PHO-0038948,2025,,,Mark Stein,5
+place,Orchard,3,Orchard,,PHO-0020562,2023,,,Mark Stein,4
+place_guide,Orchard | Art,1,Orchard,Art,PHO-0049453,2026,,,Andy Meeks,5
+place_guide,Orchard | Art,2,Orchard,Art,PHO-0038948,2025,,,Mark Stein,5
+guide,Camping,1,Wild Camp,Camping,PHO-0030214,2024,,,Nikki Neumann,5.0
+guide,Camping,2,Lush Camp,Camping,PHO-0034639,2025,,,Erin Riddle,5.0
+guide,Camping,3,Lush Camp,Camping,PHO-0042062,2026,,,Brooke Hoyer,5.0
+guide,Camping,4,Lush Camp,Camping,PHO-0014135,2022,,,Heather Binns,4.0
+guide,Camping,5,Lush Camp,Camping,PHO-0013531,2022,,,Bill Purcell,4.0
+guide,Camping,6,Lush Camp,Camping,PHO-0020580,2023,,,Mark Stein,4.0
+guide,Camping,7,Lush Camp,Camping,PHO-0013532,2022,,,Bill Purcell,5
+guide,Camping,8,Lush Camp,Camping,PHO-0034638,2025,,,Erin Riddle,5
+guide,Camping,9,Lush Camp,Camping,PHO-0018270,2023,,,Erin Riddle,5
+guide,Camping,10,Lush Camp,Camping,PHO-0046636,2026,,,Risa Scott,5
+guide,Camping,11,Wild Camp,Camping,PHO-0050877,2023,,,Keagan O'Connor,4
+art_year,Woods | 2026,1,Woods,Art,PHO-0041448,2026,design_farm eye pick (-362),,,
+art_year,Woods | 2025,1,Woods,Art,PHO-0032983,2025,design_farm eye pick (-362); cover 0032982,,,
+art_year,Woods | 2024,1,Woods,Art,PHO-0027723,2024,design_farm eye pick (-362),,,
+art_year,Woods | 2023,1,Woods,Art,PHO-0020859,2023,design_farm eye pick (-362),,,
+art_year,Woods | 2022,1,Woods,Art,PHO-0017292,2022,design_farm eye pick (-362),,,
+art_year,Woods | 2019,1,Woods,Art,PHO-0011446,2019,design_farm eye pick (-362),,,
+art_year,Woods | 2018,1,Woods,Art,PHO-0006249,2018,design_farm eye pick (-362),,,
+art_year,Woods | 2017,1,Woods,Art,PHO-0005069,2017,design_farm eye pick (-362),,,
+art_year,Woods | 2016,1,Woods,Art,PHO-0003224,2016,design_farm eye pick (-362),,,
+art_year,Woods | 2015,1,Woods,Art,PHO-0001941,2015,design_farm eye pick (-362),,,
+art_year,Paddock | 2026,1,Paddock,Art,PHO-0041345,2026,driftwood and shell installation in the meadow,,,
+art_year,Paddock | 2025,1,Paddock,Art,PHO-0032887,2025,timber towers with flower mandala,,,
+art_year,Paddock | 2024,1,Paddock,Art,PHO-0025466,2024,Portal Arts heron,,,
+art_year,Paddock | 2023,1,Paddock,Art,PHO-0018448,2023,Portal Arts red crab with people under it,,,
+art_year,Paddock | 2022,1,Paddock,Art,PHO-0017115,2022,Portal Arts snail lit at night,,,
+art_year,Cherry Hill | 2026,1,Cherry Hill,Art,PHO-0041191,2026,lit timber frame at night with people walking through,,,
+art_year,Cherry Hill | 2025,1,Cherry Hill,Art,PHO-0032753,2025,timber canopy over the crowd,,,
+art_year,Cherry Hill | 2024,1,Cherry Hill,Art,PHO-0025487,2024,lit vertical timber grid at night,,,
+art_year,Cherry Hill | 2023,1,Cherry Hill,Art,PHO-0020487,2023,curved timber frame at dusk (Zale 5),,,
+art_year,Cherry Hill | 2022,1,Cherry Hill,Art,PHO-0017319,2022,cable-spool towers with lights (Zale 5),,,
+art_year,Grove | 2026,1,Grove,Art,PHO-0047297,2026,the green frog (Portal Arts) in the trees,,,
+art_year,Grove | 2025,1,Grove,Art,PHO-0032819,2025,timber A-frame glowing at dusk,,,
+art_year,Grove | 2024,1,Grove,Art,PHO-0029378,2024,neon frame stage in the trees at night,,,
+art_year,Grove | 2023,1,Grove,Art,PHO-0050805,2023,string-web canopy at night,,,
+art_year,Grove | 2022,1,Grove,Art,PHO-0054862,2022,the silver UFO (Zale 5),,,
+art_year,Courtyard | 2026,1,Courtyard,Art,PHO-0041218,2026,timber lotus sculpture,,,
+art_year,Courtyard | 2025,1,Courtyard,Art,PHO-0040318,2025,lit rib tunnel (dragon) at night,,,
+art_year,Courtyard | 2023,1,Courtyard,Art,PHO-0020561,2023,starfield canopy gate at night,,,
+art_year,Courtyard | 2022,1,Courtyard,Art,PHO-0017136,2022,barn mural and benches (Zale 3; weak year),,,
+art_year,Courtyard | 2016,1,Courtyard,Art,PHO-0002933,2016,shade sails over the barns,,,
+art_year,Market | 2026,1,Market,Art,PHO-0047309,2026,Mountains of Sound II timber vessel (Zale 9),,,
+art_year,Market | 2025,1,Market,Art,PHO-0032844,2025,Mountains of Sound I white towers (Zale 4),,,
+art_year,Market | 2024,1,Market,Art,PHO-0025482,2024,lit A-frame among the tables at night,,,
+art_year,Market | 2022,1,Market,Art,PHO-0016338,2022,glowing orb installation (weak year),,,
+art_year,Lucky Barn | 2025,1,Lucky Barn,Art,PHO-0032831,2025,red-green lit timber A-frames at night (Zale 5),,,
+art_year,Lucky Barn | 2022,1,Lucky Barn,Art,PHO-0017409,2022,barn stage interior,,,
+art_year,Windmill | 2026,1,Windmill,Art,PHO-0041392,2026,timber gateway in the trees (Zale 5),,,
+art_year,Windmill | 2025,1,Windmill,Art,PHO-0033581,2025,painted mural screen (Zale 5),,,
+art_year,Windmill | 2024,1,Windmill,Art,PHO-0026146,2024,lit vertical stage wall at night (Zale 5),,,
+art_year,Windmill | 2023,1,Windmill,Art,PHO-0020577,2023,swan bar with the tent tops,,,
+art_year,Windmill | 2022,1,Windmill,Art,PHO-0055032,2022,disco ball stage in the trees,,,
+art_year,The Refuge | 2026,1,The Refuge,Art,PHO-0043625,2026,hanging flower crown in the canopy,,,
+art_year,The Refuge | 2025,1,The Refuge,Art,PHO-0032903,2025,red and white banner gate (Zale 5),,,
+art_year,The Refuge | 2024,1,The Refuge,Art,PHO-0026133,2024,indigo fabric canopy,,,
+art_year,The Refuge | 2023,1,The Refuge,Art,PHO-0018678,2023,starburst weaving in the branches (Zale 5),,,
+art_year,The Refuge | 2022,1,The Refuge,Art,PHO-0014219,2022,pom-pom curtain in the woods,,,
+art_year,The Refuge | 2019,1,The Refuge,Art,PHO-0010198,2019,woven branch tunnel,,,
+art_year,The Refuge | 2018,1,The Refuge,Art,PHO-0005323,2018,timber ring seat (Zale 5),,,
+art_year,Coyote | 2026,1,Coyote,Art,PHO-0045470,2026,timber play sculpture with kids (Zale 9),,,
+art_year,Coyote | 2025,1,Coyote,Art,PHO-0032766,2025,woven timber ribbon sculpture,,,
+art_year,Coyote | 2024,1,Coyote,Art,PHO-0025022,2024,the lookout treehouse (Zale 5),,,
+art_year,Coyote | 2022,1,Coyote,Art,PHO-0017328,2022,rainbow arch gate,,,
+art_year,Orchard | 2026,1,Orchard,Art,PHO-0049453,2026,blue gate tunnel (Dream Plaza entrance),,,
+art_year,Orchard | 2025,1,Orchard,Art,PHO-0038948,2025,timber lounge with record wall (Hall of Fame lounge),,,
+art_year,Orchard | 2024,1,Orchard,Art,PHO-0026254,2024,entrance arch with campers (Zale 5),,,
+art_year,Orchard | 2023,1,Orchard,Art,PHO-0020529,2023,lit orchard path at night,,,
+art_year,The Bluff | 2026,1,The Bluff,Art,PHO-0049459,2026,lit timber bar pavilions at night,,,
+art_year,The Bluff | 2025,1,The Bluff,Art,PHO-0050676,2025,rabbit sculpture in the grass,,,
+art_year,The Bluff | 2023,1,The Bluff,Art,PHO-0020532,2023,eye gateway,,,

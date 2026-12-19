@@ -18,7 +18,7 @@ for L9 in ART_EYE.values(): L9.sort(key=lambda t: -int(t[1])); del L9[7:]
 for pl, L in ART_EYE.items():
     R = [r for r in R if not (r['view'] == 'place_guide' and r['place'] == pl and r['lineup'] == 'Art')]
     R += [{'view': 'place_guide', 'key': pl + ' | Art', 'rank': str(i + 1), 'place': pl, 'lineup': 'Art', 'pho_id': x, 'year': y, 'subject': '', 'listing': '', 'credit': '', 'zale': ''} for i, (x, y) in enumerate(L)]
-PK = {'Cherry Hill': 'cherryhill', 'Courtyard': 'courtyard', 'Coyote': 'coyote', 'Galaxy Barn': 'galaxy', 'Grove': 'grove', 'Lucky Barn': 'lucky', 'Market': 'market', 'Paddock': 'paddock', 'The Refuge': 'refuge', 'Windmill': 'windmill', 'Woods': 'woods'}
+PK = {'Cherry Hill': 'cherryhill', 'Courtyard': 'courtyard', 'Coyote': 'coyote', 'Galaxy Barn': 'galaxy', 'Grove': 'grove', 'Lucky Barn': 'lucky', 'Market': 'market', 'Paddock': 'paddock', 'The Refuge': 'refuge', 'Windmill': 'windmill', 'Woods': 'woods', 'Lush Camp': 'lushcamp', 'Wild Camp': 'wildcamp', 'Welcome Lot': 'welcomelot', 'Quail Trail': 'quailtrail', 'Orchard': 'orchard'}   # Dec 19: camps and small places from pointer draft 5 (-421); The Bluff has no map place yet
 def img(p):
     f = 'i/fs27/' + p.lower() + '.webp'
     return f if os.path.exists(os.path.join(ROOT, f)) else None
