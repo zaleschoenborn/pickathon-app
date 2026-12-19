@@ -401,9 +401,14 @@ window.pkClimbRank = function (C, dd) {
           go(true);
         });
       });
-    setTimeout(function () {
-      if (!moved) go(false);
-    }, 1100);
+    /* Dec 19 (user_testing-27): a shared #/tickets link landed short, on the hero (desktop) or 190px into panel 2 (phone), because the
+       photos and reels above load after the first aim and push the panel down. Keep re-aiming while the page settles, until the
+       visitor scrolls, taps or types. */
+    [1100, 2000, 3200, 5000].forEach(function (ms) {
+      setTimeout(function () {
+        if (!moved) go(false);
+      }, ms);
+    });
     return true;
   }
 

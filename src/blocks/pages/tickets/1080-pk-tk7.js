@@ -1076,9 +1076,19 @@
             ', fee included</small></div></div>'
           : '<div class="t8-pass none"><p class="t8-pm">' +
             (o.roundName ? esc(o.roundName) + ': ' : '') +
-            (sold('p3') ? '3-Day sold out' : '3-Day ' + money(unit('p3'))) +
+            /* Dec 19 (user_testing-27 #3): first-timers asked what one day costs before tapping a day; the cheapest open day, from the price data */
+            (function () {
+              var m1 = ['dthu', 'dfri', 'dsat', 'dsun']
+                .filter(function (d) {
+                  return !sold(d) && unit(d) > 0;
+                })
+                .map(unit);
+              return m1.length ? 'One day from\u00a0' + money(Math.min.apply(null, m1)) + ' · ' : '';
+            })() +
+            /* non-breaking hyphen and space, so "4-Day $598.50" never splits across lines */
+            (sold('p3') ? '3\u2011Day sold out' : '3\u2011Day\u00a0' + money(unit('p3'))) +
             ' · ' +
-            (sold('p4') ? '4-Day sold out' : '4-Day ' + money(unit('p4'))) +
+            (sold('p4') ? '4\u2011Day sold out' : '4\u2011Day\u00a0' + money(unit('p4'))) +
             '. Tent camping included, kids 12 and under free, fee included in every price.</p></div>';
       var wed8 = gone.w
         ? t8row({ id: 'w', ic: 'sun', k: 'so', t: 'Arrive Wednesday', l: 'Aug 4' })
