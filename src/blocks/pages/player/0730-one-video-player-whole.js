@@ -2335,6 +2335,7 @@
   }
   function close(viaPop) {
     if (!o || o.classList.contains('pk-vo-idle')) return;
+    try { document.documentElement.classList.remove('pk-dcblur'); o.classList.remove('pk-vo-xonly'); } catch (x) {}
     if (viaPop !== true && VD > 0) {
       skipApp();
       try {
@@ -2690,7 +2691,13 @@
     /* Dec 17 14:01 (Zale picked "silent loop, then you tap"): a series opened fresh from Watch (phone or desktop) opens cued: the season's silent clip (or its picture) under one Play; the first tap plays with sound. A season picked inside an
        open player, or a chosen video, plays at once. */
     var cueD = !live && !(i0 > 0) && ctx && /^ser:/.test(ctx.key || '');
-    if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
+    /* Dec 18 23:02-23:40 (Zale, desktop Farm): a place opens the desktop card on the place itself: its photos rotate slowly where the
+       video goes, each captioned with who played and the year; nothing plays until a set (or the ring) is picked. Everything behind the
+       card blurs and dims so the card is the only sharp thing, and the card carries only an X (back arrow leaves, X closes a layer). */
+    document.documentElement.classList.toggle('pk-dcblur', !!(ctx && ctx.blur && !phOn()));
+    o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
+    if (ctx && ctx.cover && ctx.cover.length && !phOn() && !(i0 > 0)) phCover(ctx);
+    else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     else play();
     return true;
   }
@@ -2808,6 +2815,60 @@
       phCue(c);
       try { if (upEl) epMark(); } catch (x) {}
     });
+  }
+  function phCover(c) {
+    o.classList.add('pk-vo-cue');
+    var cv = phEl('div', 'pk-vo-cv pk-vo-pcv'), L = c.cover.slice(0, 12), k = 0, ims = [];
+    L.forEach(function (p, n) {
+      var im = document.createElement('img');
+      im.alt = '';
+      im.decoding = 'async';
+      if (n > 1) im.loading = 'lazy';
+      im.src = p.src;
+      if (p.po) im.style.objectPosition = p.po;
+      if (!n) im.className = 'on';
+      cv.appendChild(im);
+      ims.push(im);
+    });
+    var cap = phEl('span', 'cap', (L[0] && L[0].cap) || '');
+    cv.appendChild(cap);
+    var r = phEl('button', 'pk-vo-cvr');
+    r.type = 'button';
+    r.setAttribute('aria-label', 'Play ' + (c.show || ''));
+    r.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>';
+    r.onclick = function (e) { e.preventDefault(); play(); };
+    cv.appendChild(r);
+    box.appendChild(cv);
+    PH.paused = true;
+    if (L.length > 1) {
+      var tm = setInterval(function () {
+        if (!cv.isConnected) { clearInterval(tm); return; }
+        ims[k].classList.remove('on');
+        k = (k + 1) % ims.length;
+        ims[k].classList.add('on');
+        cap.textContent = L[k].cap || '';
+      }, 5200);
+    }
+    if (!document.getElementById('pk-pcv-css')) {
+      var st = document.createElement('style');
+      st.id = 'pk-pcv-css';
+      var P = '.pk-vo:not(#pkz#pkz)';
+      st.textContent = [
+        P + ' .pk-vo-pcv{position:absolute!important;inset:0!important;z-index:6!important;background:#15110F!important;overflow:hidden!important;display:block!important}',
+        P + ' .pk-vo-pcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:none}',
+        P + ' .pk-vo-pcv>img.on{opacity:1}',
+        P + ' .pk-vo-pcv:after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(12,10,11,.62));pointer-events:none}',
+        P + ' .pk-vo-pcv>.cap{position:absolute;left:28px;bottom:22px;z-index:2;font:600 15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 8px rgba(0,0,0,.5)}',
+        P + ' .pk-vo-pcv>.pk-vo-cvr{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2.5px solid #F2CF62;background:rgba(21,17,15,.35);color:#F2CF62;display:grid;place-items:center;z-index:2;cursor:pointer;padding:0}',
+        P + ' .pk-vo-pcv>.pk-vo-cvr svg{width:28px;height:28px;margin-left:3px}',
+        'html.pk-dcblur body>*:not(.pk-vo):not(script):not(style):not(link){filter:blur(14px) brightness(.55) saturate(.85)!important;transition:filter .3s ease}',
+        'html.pk-dcblur .pk-vo.pk-vo-dc::before{background:transparent!important}',
+        'html.pk-dcblur .pk-vo.pk-vo-dc{background:transparent!important}',
+        'html.pk-dcblur .pk-vo:not(.pk-vo-dc){background:rgba(12,10,11,.35)!important}',
+        '.pk-vo.pk-vo-xonly .pk-vo-bk{display:none!important}'
+      ].join('');
+      document.head.appendChild(st);
+    }
   }
   function phUncue() {
     o.classList.remove('pk-vo-cue');
@@ -5704,7 +5765,7 @@
       if (up && box) { b.style.top = Math.round(box.getBoundingClientRect().bottom) + 'px'; b.style.bottom = 'auto'; }
       else { b.style.top = 'auto'; b.style.bottom = '0px'; }
       var nb = PH.cb && (PH.cb.querySelector('.nm') || PH.cb.querySelector('b')), im = PH.cb && PH.cb.querySelector('img');
-      var nm = nb ? nb.textContent.trim() : ((PH.M && PH.M.vn) || '');
+      var nm = INL && INL.lab ? INL.lab : nb ? nb.textContent.trim() : ((PH.M && PH.M.vn) || '');
       var k = phSvgSlug(im ? im.getAttribute('src') : '', nm), mk = b.querySelector('.mk');
       var mu = k ? 'url(tools/lineup_2027_r1/img/series_svg/' + k + '.svg)' : '';
       if (mk._u !== mu) { mk._u = mu; mk.style.webkitMaskImage = mu; mk.style.maskImage = mu; }
@@ -6585,10 +6646,11 @@
     var P = '.pk-vo.pk-vo-inl:not(#pkz#pkz#pkz)';
     st.textContent = [
       P + '{background:transparent!important;pointer-events:none!important;overflow:visible!important;padding:0!important}',
+      P + '::before,' + P + '::after{display:none!important}',
       P + '>:not(.pk-vo-col):not(.pk-bar){display:none!important}',
       P + ' .pk-vo-col{display:block!important;padding:0!important;background:none!important;pointer-events:none!important}',
       P + ' .pk-vo-col>:not(.pk-vo-fr):not(.pk-vo-ln){display:none!important}',
-      P + ' .pk-vo-fr{position:fixed!important;left:var(--iL,0)!important;top:var(--iT,0)!important;width:var(--iW,100vw)!important;height:var(--iH,56vw)!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;border-radius:var(--iR,0)!important;overflow:hidden!important;transform:none!important;pointer-events:auto!important;z-index:30!important}',
+      P + ' .pk-vo-fr{position:fixed!important;left:var(--iL,0)!important;top:var(--iT,0)!important;width:var(--iW,100vw)!important;height:var(--iH,56vw)!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;border-radius:var(--iR,0)!important;overflow:hidden!important;transform:none!important;box-shadow:none!important;pointer-events:auto!important;z-index:30!important}',
       P + ' .pk-vo-fr.pk-inh{opacity:0!important;pointer-events:none!important}',
       P + ' .pk-vo-fr>.pk-vo-bk,' + P + ' .pk-vo-fr>.pk-vo-dh,' + P + ' .pk-vo-fr>.pk-vo-pc,' + P + ' .pk-vo-fr>.pk-vo-prl{display:none!important}',
       P + ' .pk-vo-ln{top:var(--iB,56vw)!important;pointer-events:auto!important}',
@@ -6603,7 +6665,7 @@
     inlCss();
     var re = !!INL;
     if (INL) cancelAnimationFrame(INL.raf);
-    INL = { host: host, hk: hk || {}, k: '', st: '', bo: (hk && hk.barBottom) || 0, nobar: false, raf: 0 };
+    INL = { host: host, hk: hk || {}, lab: String(label || '').split(' \u00b7 ')[0], k: '', st: '', bo: (hk && hk.barBottom) || 0, nobar: false, raf: 0 };
     var n0 = NOHP;
     NOHP = 1;
     try { show(list, label || '', nm, yr, ctx, i0); } finally { NOHP = n0; }
