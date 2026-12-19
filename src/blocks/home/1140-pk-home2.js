@@ -401,9 +401,14 @@ window.pkClimbRank = function (C, dd) {
           go(true);
         });
       });
-    setTimeout(function () {
-      if (!moved) go(false);
-    }, 1100);
+    /* Dec 19 (user_testing-27): a shared #/tickets link landed short, on the hero (desktop) or 190px into panel 2 (phone), because the
+       photos and reels above load after the first aim and push the panel down. Keep re-aiming while the page settles, until the
+       visitor scrolls, taps or types. */
+    [1100, 2000, 3200, 5000].forEach(function (ms) {
+      setTimeout(function () {
+        if (!moved) go(false);
+      }, ms);
+    });
     return true;
   }
 
@@ -1736,6 +1741,27 @@ window.pkClimbRank = function (C, dd) {
   }
   /* Dec 18 (design_studio-549): a tap plays the real Watch Discoveries channel, Lineup & Watch's list (lx/discoveries_list.json, also
      window.__pkDiscList where their page runs), fetched once the row draws so the tap is instant. */
+  /* Dec 19 (design_studio-316, copy_review-207): Home's card lines are Copy Review's 60-character set (copy/disc_lines_60.json, from
+     work/copy_review/gen/lines_disc_60_dec15_draft1.json), so they fit three lines on every card with no "…". Fetched at start; if the
+     row is already drawn when they land, the lines are swapped in place. Acts not in the set keep their card line. */
+  var S60 = {};
+  try {
+    fetch('copy/disc_lines_60.json')
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (j) {
+        if (!j) return;
+        S60 = j;
+        var bx = root && $('.h2-s5', root);
+        if (bx)
+          $$('.h2-cc-bl[data-n]', bx).forEach(function (el) {
+            var t = S60[el.getAttribute('data-n')];
+            if (t && el.textContent !== t) el.textContent = t;
+          });
+      })
+      .catch(function () {});
+  } catch (e) {}
   var DLJ = null,
     DLP = null;
   function discW() {
@@ -1915,7 +1941,9 @@ window.pkClimbRank = function (C, dd) {
           '</span></span><span class="h2-d h2-cc-n pkp-head">' +
           esc(a.n) +
           '</span>' +
-          (a.cl || HB[a.n] || a.line ? '<span class="h2-cc-bl">' + esc(a.cl || HB[a.n] || a.line) + '</span>' : '') +
+          (S60[a.n] || a.cl || HB[a.n] || a.line
+            ? '<span class="h2-cc-bl" data-n="' + esc(a.n) + '">' + esc(S60[a.n] || a.cl || HB[a.n] || a.line) + '</span>'
+            : '') +
           (cap ? '<span class="h2-cc-c">' + esc(cap) + '</span>' : '') +
           '</button>' +
           '<span class="h2-cc-yt" aria-hidden="true">' +
@@ -4210,17 +4238,68 @@ window.pkClimbRank = function (C, dd) {
         r._start = Math.max(0, L.indexOf(pick));
       }
       k += r._start;
+      if (r._edgeEnd) r._edgeEnd(1);
+      var st0 = r.getAttribute('data-h2') === 'cards' && !r._moved && window.innerWidth >= 1200;
+      if (st0 && !keep) k += 1; /* desktop opens with the opener as the first card on the left (design_studio-631) */
       if (keep) {
         var m = ccMid(r);
         k = m.i;
       }
       jumpTo(r, k);
+      if (st0) startEdge(r, k - 1);
     };
     if (window.requestAnimationFrame)
       requestAnimationFrame(function () {
         requestAnimationFrame(go);
       });
     else setTimeout(go, 30);
+  }
+  /* Dec 19 (design_studio-631): on desktop the reel loads with its first card fully in at the left edge, no left fade and no ‹ arrow;
+     the fade and the arrow come back the first time the reel moves (arrow, wheel, drag or swipe). The stylesheet's edge rules carry
+     !important, so the start state is set inline and removed on the first move. */
+  function startEdge(r, k0) {
+    var c0 = r.children[k0],
+      w = r.closest('.h2-ccw'),
+      al = w && w.querySelector('.h2-arl');
+    if (!c0) return;
+    r.style.setProperty('-webkit-mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    r.style.setProperty('mask-image', 'linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent 100%)', 'important');
+    var dx = Math.round(r.getBoundingClientRect().left - c0.getBoundingClientRect().left);
+    if (dx > 0 && dx < 120) {
+      r.style.setProperty('scroll-snap-type', 'none', 'important');
+      r.style.setProperty('scroll-behavior', 'auto', 'important');
+      r.scrollLeft -= dx;
+      r.style.removeProperty('scroll-behavior');
+    }
+    if (al) al.style.setProperty('visibility', 'hidden', 'important');
+    var done = false,
+      end = function (silent) {
+        if (done) return;
+        done = true;
+        if (silent !== 1) r._moved = 1;
+        r._edgeEnd = null;
+        r.style.removeProperty('-webkit-mask-image');
+        r.style.removeProperty('mask-image');
+        r.style.removeProperty('scroll-snap-type');
+        if (al) al.style.removeProperty('visibility');
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+          r.removeEventListener(t, end);
+        });
+        r.removeEventListener('wheel', onWh);
+        if (w) w.removeEventListener('click', onArw, true);
+      },
+      onWh = function (e) {
+        if (Math.abs(e.deltaX || 0) > Math.abs(e.deltaY || 0)) end(); /* a sideways wheel moves the reel; page scrolling doesn't */
+      },
+      onArw = function (e) {
+        if (e.target.closest && e.target.closest('.h2-arl,.h2-arr')) end();
+      };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) {
+      r.addEventListener(t, end, { passive: true });
+    });
+    r.addEventListener('wheel', onWh, { passive: true });
+    if (w) w.addEventListener('click', onArw, true);
+    r._edgeEnd = end;
   }
   function loopFix(r) {
     var K = r._K || 0,
