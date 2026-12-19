@@ -2832,12 +2832,8 @@
     });
     var cap = phEl('span', 'cap', (L[0] && L[0].cap) || '');
     cv.appendChild(cap);
-    var r = phEl('button', 'pk-vo-cvr');
-    r.type = 'button';
-    r.setAttribute('aria-label', 'Play ' + (c.show || ''));
-    r.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg>';
-    r.onclick = function (e) { e.preventDefault(); play(); };
-    cv.appendChild(r);
+    /* Dec 18 23:25 (Zale): no play ring on the place's photos: they are past summers, and the place doesn't play old video as its
+       2027 channel; a video starts only when a 2027 set is clicked in the schedule. */
     box.appendChild(cv);
     PH.paused = true;
     if (L.length > 1) {
