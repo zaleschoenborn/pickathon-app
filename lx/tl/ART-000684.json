@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Kitty, Daisy and Lewis are London siblings, with Kitty the youngest, Daisy the eldest and Lewis in the middle. Their father is mastering engineer Graeme Durham, and their mother, Ingrid Weiss, drummed with the Raincoats.",
+  "p2": "Their first single, Honolulu Rock, came in 2005, and their self-titled debut in 2008 on Sunday Best. Smoking in Heaven followed in 2011, and they played the farm in 2012.",
+  "p3": "The Third came out in 2015 and Superscope in 2017, and the family has sold over a quarter of a million records worldwide.",
+  "caption_2026": "London siblings",
+  "title": "Honolulu Rock",
+  "file": "shelf_story_2026_chunk31_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2006",

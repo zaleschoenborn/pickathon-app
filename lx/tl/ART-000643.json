@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Jupiter Bokondji was born in Kinshasa on December 16, 1963, and came to wider notice through the 2006 documentary Jupiter's Dance. He leads the band Jupiter & Okwess, which released Hotel Univers in 2013.",
+  "p2": "Kin Sonic followed in 2017, with Damon Albarn, Warren Ellis and Robert Del Naja guesting. The band played the farm in 2019, and in 2021 released Na Kozonga, with Ana Tijoux and Marcelo D2 among the guests.",
+  "p3": "",
+  "caption_2026": "From Kinshasa",
+  "title": "Kin Sonic and beyond",
+  "file": "shelf_story_2026_chunk29_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1963",

@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Khruangbin, a Houston trio, recorded their second album, Con Todo El Mundo, in a tin-roofed, dirt-floored barn on the Speer family's land in Burton, Texas, a town of about 300 people. It came out in 2018 on Dead Oceans.",
+  "p2": "The Houston Chronicle said the album took them from exotic curiosity to a major festival draw, and songs from it aired on Barry and The Blacklist. They played the farm in 2019.",
+  "p3": "",
+  "caption_2026": "A Texas barn session",
+  "title": "Con Todo El Mundo",
+  "file": "shelf_story_2026_chunk30_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2015-11",

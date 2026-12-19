@@ -20,7 +20,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Justin Townes Earle played the farm in 2008 and again in 2009. In 2009 the Americana Music Association named him Emerging Act of the Year, after nominating him for the same prize in 2008.",
+  "p2": "He was also nominated in 2009 for Artist of the Year and, with Midnight at the Movies, for Album of the Year. Harlem River Blues followed in 2010.",
+  "p3": "",
+  "caption_2026": "Two visits, 2008 and 2009",
+  "title": "Emerging Act of the Year",
+  "file": "shelf_story_2026_chunk29_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2008",

@@ -19,7 +19,14 @@
   "first_reach": 2,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Kendall Lujan is a Portland singer-songwriter who mixes folk, rock, jazz and bossa nova. Willamette Week put her on its Best New Bands list in 2024, at number four, the year before her debut album.",
+  "p2": "Lucky Penny came out on February 21, 2025, and within about a year and a half she had toured Europe four times. She played the farm in 2026.",
+  "p3": "",
+  "caption_2026": "Portland songwriter",
+  "title": "Lucky Penny",
+  "file": "shelf_story_2026_chunk30_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2024-04",

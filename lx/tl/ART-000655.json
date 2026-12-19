@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Karl Blau is a multi-instrumentalist from Anacortes, Washington, active since 1996 and part of the K Records and Knw-Yr-Own collective. Introducing Karl Blau, a country-covers album produced by Tucker Martine, came out on May 13, 2016.",
+  "p2": "He played the farm in 2018, after Out Her Space in 2017. He later moved to Philadelphia, started Opal Eskar with members of The War on Drugs, and released the solo album Vultures of Love on October 18, 2024.",
+  "p3": "",
+  "caption_2026": "Anacortes to Philadelphia",
+  "title": "Country covers",
+  "file": "shelf_story_2026_chunk29_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "1996",

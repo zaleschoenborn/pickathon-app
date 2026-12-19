@@ -20,7 +20,14 @@
   "first_reach": 4,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Kassi Valazza played the farm in 2022 and again in 2025. In 2025 she released From Newman Street on Loose Music on May 2, then toured Europe in June and July, including Roskilde Festival.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Back in 2025",
+  "title": "From Newman Street",
+  "file": "shelf_story_2026_chunk30_dec18_draft1.csv"
+ },
  "beats": [
   {
    "date": "2019-05",
