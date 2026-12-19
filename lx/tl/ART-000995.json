@@ -1,0 +1,100 @@
+{
+ "art_id": "ART-000995",
+ "name": "Reverend KM Williams",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2012
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/reverendkmwilliams.html"
+ },
+ "counts": {
+  "beats": 3,
+  "repeats": 0,
+  "rooms": 0,
+  "first_reach": 0,
+  "with_copy_text": 2
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "1956",
+   "y": 1956,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born Kelvin Mark Williams in Clarksville, Texas, October 19 1956; raised in Avery in Red River County; an ordained minister who plays a homemade single-string cigar-box guitar.",
+   "copy_text": "",
+   "source": "RET:01940",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "When I Rise (Dialtone), reviewed by the Austin Chronicle December 2010.",
+   "copy_text": "When I Rise, on Dialtone",
+   "source": "RET:01942",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Dec 2010",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "One string, a whole band&#x27;s worth",
+   "copy_text": "One string, a whole band&#x27;s worth",
+   "source": "lineup:reverendkmwilliams:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/27363686f60e.jpg",
+   "play": "V48599902/c1f53ec18c",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 2:45 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/27363686f60e.jpg",
+     "play": "V48599902/c1f53ec18c"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Somebody To Love",
+     "photo": "https://i.ytimg.com/vi/MG02oSiA3MA/maxres3.jpg",
+     "play": "YMG02oSiA3MA"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": []
+}

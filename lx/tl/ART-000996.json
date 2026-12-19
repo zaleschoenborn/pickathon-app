@@ -1,0 +1,154 @@
+{
+ "art_id": "ART-000996",
+ "name": "Revival Season",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/revivalseason.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Iron Warrior, their first single, comes out",
+   "copy_text": "Iron Warrior, their first single, comes out",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Green Man Festival",
+   "copy_text": "Green Man Festival",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Golden Age Of Self Snitching made year-end lists at Consequence",
+   "copy_text": "",
+   "source": "YE:2025:ART-000996:ALB-004957:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Friday evening on the Paddock",
+   "copy_text": "Friday evening on the Paddock",
+   "source": "lineup:revivalseason:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/142c4fff3cd3.jpg",
+   "play": "YZsMvMaXNjxY",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Fri 4:30 pm",
+     "photo": "tools/lineup_2027_r1/img/142c4fff3cd3.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Fri 8 pm",
+     "photo": "tools/lineup_2027_r1/img/57c87d8f7667.jpg",
+     "play": "YZsMvMaXNjxY"
+    },
+    {
+     "stage": "Grove",
+     "when": "Sat 4 pm",
+     "photo": "tools/lineup_2027_r1/img/6847fe635f08.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "This Machine, a new record",
+   "copy_text": "This Machine, a new record",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-03-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Earl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000996"
+  },
+  {
+   "date": "2023-11-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zebulon",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000996"
+  },
+  {
+   "date": "2024-08-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Waterfront",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000996"
+  }
+ ]
+}

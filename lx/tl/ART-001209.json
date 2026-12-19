@@ -1,0 +1,160 @@
+{
+ "art_id": "ART-001209",
+ "name": "The Po' Ramblin' Boys",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "The Po' Ramblin' Boys formed in 2014 as the house band at the Ole Smoky Moonshine distillery in Gatlinburg, Tennessee, when C.J. Lewandowski was asked to put a bluegrass group together there.",
+   "copy_text": "",
+   "source": "RET:D14e-0010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Named the IBMA Emerging Artist of the Year in 2018.",
+   "copy_text": "The IBMA's New Artist of the Year",
+   "source": "RET:D11d-0107",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Third album Toil, Tears & Trouble, first on Rounder, released August 23 2019 and nominated for a Grammy.",
+   "copy_text": "Toil, Tears & Trouble, a Grammy nominee",
+   "source": "RET:D11d-0108",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Deep cut in 2019, Deep cut in 2023. The Grammy nomination landed between the two",
+   "copy_text": "",
+   "source": "EV:RM0069987",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Earned a Grammy nomination for Best Bluegrass Album at the 62nd Annual Grammy Awards for Toil, Tears & Trouble on Rounder Records.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2039",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-09",
+   "y": 2024,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Bandleader C.J. Lewandowski noted that earlier band efforts before The Po' Ramblin' Boys felt like pushing endlessly without getting anywhere until this group came together naturally.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2040",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening a season in Cooperstown",
+   "copy_text": "Opening a season in Cooperstown",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2018-08-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Triple Door",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001209"
+  },
+  {
+   "date": "2018-08-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Triple Door",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001209"
+  },
+  {
+   "date": "2019-10-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grand Ole Opry House",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001209"
+  }
+ ]
+}

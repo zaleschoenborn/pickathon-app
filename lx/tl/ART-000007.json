@@ -1,0 +1,195 @@
+{
+ "art_id": "ART-000007",
+ "name": "79ers Gang",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 11,
+  "first_reach": 6,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "In 2013 two rival Big Chiefs, Romeo Bougere of the 9th Ward Hunters and Jermaine Bossier of the 7th Ward Creole Hunters, put their differences aside and formed 79rs Gang, a Mardi Gras Indian funk band from New Orleans.",
+  "p2": "They came to the farm in 2022, after working with Win Butler of Arcade Fire, according to Pickathon's announcement that May. That year a KEXP crew filmed their set at Trans Musicales in Rennes, France.",
+  "p3": "In June 2023 the two Big Chiefs took their Mardi Gras Indian funk to Paris, and No Treble wrote up the KEXP videos from Rennes.",
+  "caption_2026": "Their first time on the farm.",
+  "title": "Two rival Big Chiefs, one funk band.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2020-05",
+   "y": 2020,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Expect The Unexpected",
+   "copy_text": "Expect the Unexpected",
+   "source": "ALB-002671",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The band played a KEXP-filmed set at Trans Musicales in Rennes, France, in 2022; No Treble covered the KEXP videos.",
+   "copy_text": "A KEXP-filmed set at Trans Musicales, Rennes",
+   "source": "RET:02276",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A recent collaboration with Win Butler",
+   "copy_text": "A recent collaboration with Win Butler",
+   "copy_date": "May 2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-06",
+   "y": 2023,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The two rival Big Chiefs, Romeo Bougere of the 9th Ward Hunters and Jermaine Bossier of the 7th Ward Creole Hunters, carried their Mardi Gras Indian funk to Paris in June 2023 and to the Montana Folk Festival in 2024.",
+   "copy_text": "Mardi Gras Indian funk in Paris",
+   "source": "RET:02207",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2023",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-03-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tennessee Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2022-03-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Mill & Mine",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2022-12-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Théâtre Claude Lévi-Strauss",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2022-12-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Théâtre Claude Lévi-Strauss",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2022-12-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Théâtre Claude Lévi-Strauss",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2022-12-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Parc Expo Rennes Aéroport",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2022-12-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Parc Expo Rennes Aéroport",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2023-10-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Toulouse Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2023-10-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Casa Da Música",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2025-03-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000007"
+  },
+  {
+   "date": "2025-03-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000007"
+  }
+ ]
+}

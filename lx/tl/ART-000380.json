@@ -1,0 +1,185 @@
+{
+ "art_id": "ART-000380",
+ "name": "DUG",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/dug.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "DUG is a Dublin folk duo of Lorkin O'Reilly and Jonny Pickett, formed in 2023. Their debut album, Have At It!, came out on September 19, 2025. In 2026 they came to the farm.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their first Pickathon, in 2026.",
+  "title": "A Dublin folk duo, formed in 2023.",
+  "file": "shelf_story_2026_chunk13_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "DUG forms in Ireland",
+   "copy_text": "DUG forms in Ireland",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Grammy shortlist for Jubilee",
+   "copy_text": "",
+   "source": "EV:RM0078188",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "DUG, the Dublin folk duo of Lorkin O'Reilly and Jonny Pickett, formed in 2023 and released their debut album, Have At It!, on September 19, 2025, which Hot Press gave nine out of ten.",
+   "copy_text": "",
+   "source": "RET:D15b-0012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Sold-out Ambassador Theatre and Academy Dublin headline (Oct 29 2025)",
+   "copy_text": "",
+   "source": "EV:RM0078187",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Before Edmonton Folk Festival",
+   "copy_text": "Before Edmonton Folk Festival",
+   "source": "lineup:dug:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/3c77ee1c8521.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/3c77ee1c8521.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/8d814d2ec60d.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A fall tour opening for Iron & Wine",
+   "copy_text": "A fall tour opening for Iron & Wine",
+   "copy_date": "Sep 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-12",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "They closed 2026 with two hometown nights at Dublin's Button Factory, December 18 and 19, with Kitchen Dwellers.",
+   "copy_text": "Two nights at Dublin's Button Factory",
+   "source": "RET:D15b-0013",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-03-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Saturn",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000380"
+  },
+  {
+   "date": "2022-03-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Saturn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000380"
+  },
+  {
+   "date": "2025-11-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Riviera Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000380"
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "art_id": "ART-000667",
+ "name": "Kelly Joe Phelps",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2000,
+  2006,
+  2008
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/kellyjoephelps.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "1995",
+   "y": 1995,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born in Sumner, Washington, a farming town, he learned country and folk songs from his father and started as a free-jazz bassist before turning to lap-style slide guitar; his debut, Lead Me On, came out in 1995.",
+   "copy_text": "",
+   "source": "RET:02577",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1997",
+   "y": 1997,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Roll Away the Stone, No. 10 blues",
+   "copy_text": "Roll Away the Stone, No. 10 blues",
+   "copy_date": "1997",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999-07",
+   "y": 1999,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Shine Eyed Mister Zen",
+   "copy_text": "",
+   "source": "ALB-002405",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:kellyjoephelps:2000",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Set",
+     "when": "Sat 8 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2001",
+   "y": 2001,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Sky Like a Broken Clock, on Rykodisc",
+   "copy_text": "Sky Like a Broken Clock, on Rykodisc",
+   "copy_date": "2001",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2003-03",
+   "y": 2003,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Slingshot Professionals",
+   "copy_text": "",
+   "source": "ALB-005491",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Tap the Red Cane Whirlwind comes out",
+   "copy_text": "Tap the Red Cane Whirlwind comes out",
+   "copy_date": "2005",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back six years later",
+   "copy_text": "Back six years later",
+   "source": "lineup:kellyjoephelps:2006",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View",
+     "when": "Sat 10 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Tunesmith Retrofit (Rykodisc, 2006), the year of his visit, added bluegrass-style banjo to his guitar work.",
+   "copy_text": "",
+   "source": "RET:02578",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A third visit",
+   "copy_text": "A third visit",
+   "source": "lineup:kellyjoephelps:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Sun noon",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View",
+     "when": "Sun 2:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 6:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012-08",
+   "y": 2012,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Brother Sinner & The Whale",
+   "copy_text": "",
+   "source": "ALB-001582",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "He died quietly at home in Iowa on May 31, 2022, at 62; his friend and producer Steve Dawson remembered him moving from lap-guitar bluesman to troubadour, improviser, flatpicker and banjo player.",
+   "copy_text": "",
+   "source": "RET:02579",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1995-09-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Palms Playhouse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "1995-11-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Kiva Auditorium, Albuquerque Convention Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "1995-11-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Brady Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "1995-11-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Orpheum Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "1996-02-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Maintenance Shop",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "2002-11-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "2003-04-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neighborhood Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "2010-09-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Òran Mór",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "2012-11-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brisbane Powerhouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  },
+  {
+   "date": "2013-01-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "St George's Bristol",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000667"
+  }
+ ]
+}

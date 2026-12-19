@@ -1,0 +1,106 @@
+{
+ "art_id": "ART-000094",
+ "name": "bingo",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  1999
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/bingo.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 0,
+  "first_reach": 0,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "1995",
+   "y": 1995,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "No Depression's Dec 1996 profile said Golden Delicious had formed about a year earlier and had a rabid local following with high-energy acoustic shows mixing bluegrass, swing, country and folk.",
+   "copy_text": "",
+   "source": "RET:02285",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1997",
+   "y": 1997,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Golden Delicious released Old School, Cavity Search (1998, split with Pete Krebs solo tracks) and Live at the Laurelthirst (1999), all on Cavity Search Records.",
+   "copy_text": "Old School, on Cavity Search",
+   "source": "RET:02284",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1997",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "On the first Pickathon bill",
+   "copy_text": "On the first Pickathon bill",
+   "source": "lineup:bingo:1999",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Live at the Laurelthirst comes out",
+   "copy_text": "Live at the Laurelthirst comes out",
+   "copy_date": "1999",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Pete Krebs, Golden Delicious's other frontman, was inducted into the Oregon Music Hall of Fame in 2013 with his Hazel bandmates; Golden Delicious is a CREDIT link, not Bingo's own award.",
+   "copy_text": "",
+   "source": "RET:02287",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": []
+}

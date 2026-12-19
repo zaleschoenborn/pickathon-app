@@ -1,0 +1,212 @@
+{
+ "art_id": "ART-000434",
+ "name": "Flasher",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/flasher.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 1,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Flasher is a Washington, D.C. trio of lifelong locals Taylor Mulitz, Emma Baker and Daniel Saperstein, with a self-titled EP in 2016 on Sister Polygon. Constant Image came out June 8, 2018 on Domino, recorded in New York with producer Nicolas Vernhes, and made seven year-end lists.",
+  "p2": "They came to the farm in 2019.",
+  "p3": "Love Is Yours came out in 2022 on Domino, after bassist Saperstein left.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Three D.C. locals, then Domino.",
+  "file": "shelf_story_2026_chunk16_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Flasher made year-end lists at Bandcamp Daily",
+   "copy_text": "",
+   "source": "YE:2019:ART-000434:ALB-001360:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Washington DC trio of lifelong locals Taylor Mulitz, Emma Baker and Daniel Saperstein; self-titled EP in 2016 on Sister Polygon.",
+   "copy_text": "A self-titled EP on Bandcamp Daily's list",
+   "source": "RET:00705",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0058517",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Constant Image made year-end lists at Drift, Flavorwire and Gigwise",
+   "copy_text": "",
+   "source": "YE:2019:ART-000434:ALB-001864:2018",
+   "from": "career_points",
+   "dup_of": "RET:00706",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-06",
+   "y": 2018,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Constant Image came out June 8 2018 on Domino, recorded in New York with producer Nicolas Vernhes.",
+   "copy_text": "Constant Image, Stereogum's Album of the Week",
+   "source": "RET:00706",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Constant Image, a year old",
+   "copy_text": "Constant Image, a year old",
+   "source": "lineup:flasher:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 6:40 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 6:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Love Is Yours came out in 2022 on Domino after bassist Saperstein left.",
+   "copy_text": "Love Is Yours, on Domino",
+   "source": "RET:00708",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-07-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Comet Ping Pong",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000434"
+  },
+  {
+   "date": "2016-07-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Comet Ping Pong",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000434"
+  },
+  {
+   "date": "2016-12-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Black Cat",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000434"
+  },
+  {
+   "date": "2017-10-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000434"
+  },
+  {
+   "date": "2019-07-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Happy Dog",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000434"
+  },
+  {
+   "date": "2019-07-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Memorial Union Terrace",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000434"
+  }
+ ]
+}

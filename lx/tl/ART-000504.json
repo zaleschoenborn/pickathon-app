@@ -1,0 +1,259 @@
+{
+ "art_id": "ART-000504",
+ "name": "Hannah Juanita",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/hannahjuanita.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Hannah Juanita is a Tennessee-born honky-tonk singer who left home in her early twenties. Her debut album, Hardliner, came out in 2021 and mixed traditional country with a Tejano turn and a song about loving a woman.",
+  "p2": "Tennessee Songbird, produced by Mose Wilson, followed on August 30, 2024, and Saving Country Music gave it 8.2 out of 10. In 2026 she came to the farm, and was announced for the 2nd Annual Honky Tonk Fest near Austin on November 14, 2026.",
+  "p3": "",
+  "caption_2026": "Hannah Juanita, 2026",
+  "title": "A honky-tonk singer from Tennessee",
+  "file": "shelf_story_2026_chunk22_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2021-10",
+   "y": 2021,
+   "m": 10,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "A Tennessee-born honky-tonk singer who left home in her early twenties; her debut album Hardliner mixed traditional country with a Tejano turn and a song about loving a woman.",
+   "copy_text": "",
+   "source": "RET:02487",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Tennessee Songbird",
+   "copy_text": "Tennessee Songbird, Alt Country top three",
+   "source": "ALB-005482",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Grammy.com one of five female artists shaping country's future",
+   "copy_text": "",
+   "source": "EV:RM0078633",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Her first tour of Europe and the UK",
+   "copy_text": "Her first tour of Europe and the UK",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back to Nashville, Loretta along",
+   "copy_text": "Back to Nashville, Loretta along",
+   "source": "lineup:hannahjuanita:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b409b8260e55.jpg",
+   "play": "V1245563167/1442d582f2",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/b409b8260e55.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/eb7e43fe1fba.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Missin You",
+     "photo": "tools/lineup_2027_r1/img/60c720ce836b.jpg",
+     "play": "V1245563167/1442d582f2"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Grammy.com names her among country's future",
+   "copy_text": "Grammy.com names her among country's future",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-07",
+   "y": 2026,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Magnolia Sessions on Anti-Corp",
+   "copy_text": "",
+   "source": "ALB-007282",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced for the 2nd Annual Honky Tonk Fest near Austin, Texas scheduled for November 14, 2026.",
+   "copy_text": "",
+   "source": "RET:ON4a-0033",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Released a Magnolia Sessions recording with Anti-Corp Music, then toured Europe in August.",
+   "copy_text": "",
+   "source": "RET:02511",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://sedate-bookings.com/news/hannah-juanita-shares-new-the-magnolia-sessions-release-ahead-of-european-tour",
+   "when": "future",
+   "future": true
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-04-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The 5 Spot",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000504"
+  },
+  {
+   "date": "2022-04-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The 5 Spot",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000504"
+  },
+  {
+   "date": "2023-02-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Guesthouse at Graceland",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000504"
+  },
+  {
+   "date": "2023-02-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Guesthouse at Graceland",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000504"
+  },
+  {
+   "date": "2024-10-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Gottscheer Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000504"
+  },
+  {
+   "date": "2026-06-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Pustervik",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000504"
+  },
+  {
+   "date": "2026-08-27",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000504"
+  }
+ ]
+}

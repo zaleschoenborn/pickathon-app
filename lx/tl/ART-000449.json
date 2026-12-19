@@ -1,0 +1,201 @@
+{
+ "art_id": "ART-000449",
+ "name": "Frankie and the Witch Fingers",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/frankieandthewitchfingers.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Frankie and the Witch Fingers formed in Bloomington, Indiana and moved to Los Angeles in 2014. Permanent Records issued their second album in 2015, and ZAM came out in 2019.",
+  "p2": "Monsters Eating People Eating Monsters came out October 2, 2020 on Greenway and RAS. They came to the farm in 2022.",
+  "p3": "Data Doom followed in 2023, and Trash Classic arrived in 2025.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Bloomington to Los Angeles, four albums later.",
+  "file": "shelf_story_2026_chunk17_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Formed in Bloomington, Indiana, moved to Los Angeles in 2014; Permanent Records issued their 2015 second album.",
+   "copy_text": "The band moves from Bloomington to Los Angeles",
+   "source": "RET:00591",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-10",
+   "y": 2020,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Monsters Eating People Eating Monsters... came Oct 2 2020 on Greenway/RAS; ZAM was 2019 and Data Doom followed in 2023.",
+   "copy_text": "Monsters Eating People Eating Monsters",
+   "source": "RET:00592",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Late Friday in the Galaxy Barn",
+   "copy_text": "Late Friday in the Galaxy Barn",
+   "source": "lineup:frankieandthewitchfingers:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/9e69a350e5d5.jpg",
+   "play": "Y9Sb3Rz9xjrE",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 11 pm",
+     "photo": "tools/lineup_2027_r1/img/9e69a350e5d5.jpg",
+     "play": "Y9Sb3Rz9xjrE"
+    },
+    {
+     "stage": "Grove",
+     "when": "Sat 2 pm",
+     "photo": "tools/lineup_2027_r1/img/65ef9357066c.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Data Doom, the album before Trash Classic",
+   "copy_text": "Data Doom, the album before Trash Classic",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Trash Classic arrived in 2025, after Data Doom (2023).",
+   "copy_text": "Trash Classic, their next album",
+   "source": "RET:00594",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-03-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Amnesia",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2016-08-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Town Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2016-08-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Stage 112",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2019-05-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2019-09-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Kafe Antzokia",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2020-05-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bi Nuu",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2022-10-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lola's Saloon",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000449"
+  },
+  {
+   "date": "2026-04-28",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Total Mortgage Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000449"
+  }
+ ]
+}

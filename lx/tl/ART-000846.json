@@ -1,0 +1,269 @@
+{
+ "art_id": "ART-000846",
+ "name": "MonoNeon",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/mononeon.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Joins Prince's band, one of his last musicians",
+   "copy_text": "Joins Prince's band, one of his last musicians",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Began playing and recording with Prince at Paisley Park and released the Prince-produced track Ruff Enuff on Tidal.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0753",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-01",
+   "y": 2019,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released My Feelings Be Peeling",
+   "copy_text": "",
+   "source": "ALB-002292",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Credited bass on Nas 'All Bad' (King's Disease), Grammy win credit listed on Wikipedia 2021",
+   "copy_text": "",
+   "source": "EV:RM0069188",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Grammy-nominated credits on Jacob Collier, Cory Henry, Eric Gales records",
+   "copy_text": "",
+   "source": "EV:RM0069188",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-01",
+   "y": 2022,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Put on Earth For You",
+   "copy_text": "Put on Earth For You",
+   "source": "ALB-003633",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Closing the Woods late on Sunday",
+   "copy_text": "Closing the Woods late on Sunday",
+   "source": "lineup:mononeon:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e0e0e4ef7d27.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Edge",
+     "when": "Sat 9 pm",
+     "photo": "tools/lineup_2027_r1/img/e0e0e4ef7d27.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/13234c659990.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/870d29712e53.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Headlining La Paloma, De Roma and the Melkweg",
+   "copy_text": "Headlining La Paloma, De Roma and the Melkweg",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "You Had Your Chance... Bad Attitude",
+   "copy_text": "You Had Your Chance... Bad Attitude",
+   "copy_date": "May 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2018-09-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2018-09-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Brooklyn Bowl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2019-04-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jack London Revue",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2019-05-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Blue Nile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2021-11-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "De Roma",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2022-10-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Opera House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2024-11-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "De Roma",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2025-06-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Croxton Bandroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000846"
+  },
+  {
+   "date": "2026-02-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Capitol Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000846"
+  }
+ ]
+}

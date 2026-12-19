@@ -4447,7 +4447,7 @@ window.pkClimbRank = function (C, dd) {
   }
   function pnScroll() {
     clearTimeout(pnT);
-    if (window.innerWidth < 1200) return; /* Dec 14 17:45 (Zale, on his iPhone): phones and tablets scroll freely; the settle is for wheel and keys */
+    return; /* Dec 18 03:23 (Zale): Home scrolls freely on every size; no settle or lock on laptops either (was: wheel and keys at 1200+) */
     if (Date.now() < pnAuto) return;
     pnT = setTimeout(pnSettle, 220);
   }

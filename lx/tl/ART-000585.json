@@ -1,0 +1,360 @@
+{
+ "art_id": "ART-000585",
+ "name": "Jen Cloher",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jencloher.html"
+ },
+ "counts": {
+  "beats": 11,
+  "repeats": 1,
+  "rooms": 15,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Jen Cloher is a Melbourne songwriter, born October 9, 1973, who co-founded Milk! Records in 2012 with her partner Courtney Barnett. Her self-titled fourth album came out August 11, 2017, mixed at Wilco's Loft studio in Chicago, with Barnett on guitar. It made five year-end lists.",
+  "p2": "Bandcamp Daily made it Album of the Day, and NPR premiered Forgot Myself. She came to the farm in 2018. I Am the River, The River Is Me, in 2023, made Double J's 50 best albums.",
+  "p3": "",
+  "caption_2026": "Jen Cloher, 2018",
+  "title": "A Melbourne songwriter and her own label",
+  "file": "shelf_story_2026_chunk26_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "1973",
+   "y": 1973,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Melbourne songwriter born Oct 9, 1973 who co-founded Milk! Records in 2012 with partner Courtney Barnett and was an Aria nominee before her fourth album.",
+   "copy_text": "",
+   "source": "RET:01452",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-04",
+   "y": 2009,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hidden Hands",
+   "copy_text": "",
+   "source": "ALB-001830",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Co-founds Milk! Records with Courtney Barnett",
+   "copy_text": "Co-founds Milk! Records with Courtney Barnett",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-05",
+   "y": 2013,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released In Blood Memory on Milk!",
+   "copy_text": "",
+   "source": "ALB-001528",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Jen Cloher made year-end lists at Double J, Drowned in Sound and Norman Records",
+   "copy_text": "Double J's album of the year",
+   "source": "YE:2018:ART-000585:ALB-001529:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-08",
+   "y": 2017,
+   "m": 8,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-titled fourth album came out Aug 11, 2017 on Milk! Records and Marathon Artists, recorded in south-eastern Australia and mixed at Wilco's Loft studio in Chicago, with Barnett on guitar.",
+   "copy_text": "",
+   "source": "RET:01453",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Past one in the morning",
+   "copy_text": "Past one in the morning",
+   "source": "lineup:jencloher:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7141400bda2c.jpg",
+   "play": "YL2HBaaLTl7g",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1:20 am, late",
+     "photo": "tools/lineup_2027_r1/img/7141400bda2c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 9:20 pm",
+     "photo": "tools/lineup_2027_r1/img/3a4f060f68c8.jpg",
+     "play": "YL2HBaaLTl7g"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Forgot Myself",
+     "photo": "tools/lineup_2027_r1/img/a621f838d719.jpg",
+     "play": "YpFz7ZyUQdow"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0053849",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "I Am the River, sung partly in te reo Māori",
+   "copy_text": "I Am the River, sung partly in te reo Māori",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "ARIA nomination, Best Solo Artist",
+   "copy_text": "ARIA nomination, Best Solo Artist",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I Am the River, The River Is Me made year-end lists at Double J",
+   "copy_text": "",
+   "source": "YE:2018:ART-000585:ALB-004223:2023",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2003-10-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2003-10-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2005-02-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Northcote Social Club",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2005-02-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Northcote Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2008-11-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2010-05-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Black Bear Lodge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2011-06-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Factory Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2012-12-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Republic Bar & Café",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2013-06-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Corner Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2014-07-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Newtown Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2017-09-22",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote Zaal, Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2018-11-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Funkhaus Berlin",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2019-08-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hopetoun Alpha",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2023-05-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Princess Theatre, Woolloongabba",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  },
+  {
+   "date": "2024-06-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Palais-Hepburn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000585"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "art_id": "ART-000699",
+ "name": "Laith",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 2,
+  "repeats": 0,
+  "rooms": 0,
+  "first_reach": 0,
+  "with_copy_text": 2
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2023-05",
+   "y": 2023,
+   "m": 5,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Lightning, on Fluff & Gravy",
+   "copy_text": "Lightning, on Fluff & Gravy",
+   "copy_date": "May 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-04",
+   "y": 2024,
+   "m": 4,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A Willamette Week profile",
+   "copy_text": "A Willamette Week profile",
+   "copy_date": "Apr 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": []
+}

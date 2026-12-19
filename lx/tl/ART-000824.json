@@ -1,0 +1,280 @@
+{
+ "art_id": "ART-000824",
+ "name": "Mikaela Davis",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/mikaeladavis.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 13,
+  "first_reach": 4,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0069116",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-07",
+   "y": 2018,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Delivery on Rounder",
+   "copy_text": "Delivery, on Rounder",
+   "source": "ALB-001914",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-03",
+   "y": 2020,
+   "m": 3,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Tiny Desk with Bob Weir and Wolf Bros on March 2 2020 as a side musician",
+   "copy_text": "",
+   "source": "EV:RM0069132",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Album release weekend on the farm",
+   "copy_text": "Album release weekend on the farm",
+   "source": "lineup:mikaeladavis:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/Z59KFRqoLpM/maxres2.jpg",
+   "play": "YZ59KFRqoLpM",
+   "sets": [
+    {
+     "stage": "Pumphouse",
+     "when": "Thu 5 pm",
+     "photo": "https://i.ytimg.com/vi/Z59KFRqoLpM/maxres2.jpg",
+     "play": "YZ59KFRqoLpM"
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Thu 11 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/ce2052530bcf.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/a7f4f1ee45ef.jpg",
+     "play": "YMgVemAKr_0o"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released And Southern Star on Kill Rock Stars",
+   "copy_text": "",
+   "source": "ALB-004565",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "And Southern Star lands the weekend she plays",
+   "copy_text": "And Southern Star lands the weekend she plays",
+   "copy_date": "Aug 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-04",
+   "y": 2026,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Graceland Way on Kill Rock Stars",
+   "copy_text": "Graceland Way comes out",
+   "source": "ALB-006907",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2012-03-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Bug Jar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2012-03-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Bug Jar",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2014-01-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2014-01-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Black Cat",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2014-01-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Black Cat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2015-10-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2018-05-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Fillmore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2019-12-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Haunt",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2021-06-11",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Westville Music Bowl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2021-06-11",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Westville Music Bowl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2022-03-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Sinclair",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2024-05-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  },
+  {
+   "date": "2026-09-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Beachland Ballroom, Beachland Ballroom & Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000824"
+  }
+ ]
+}

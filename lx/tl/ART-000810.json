@@ -1,0 +1,288 @@
+{
+ "art_id": "ART-000810",
+ "name": "Melissa Ferrick",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2008
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/melissaferrick.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 13,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "1988",
+   "y": 1988,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Singer-songwriter from Ipswich, Massachusetts who attended Berklee on a scholarship; played New York coffeehouses before basing in Boston.",
+   "copy_text": "",
+   "source": "RET:00202",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1992",
+   "y": 1992,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Signed to Atlantic at 21 after opening for Morrissey; Massive Blur (1993) and Willing to Wait (1995), then W.A.R. Records and her own Right On Records.",
+   "copy_text": "",
+   "source": "RET:00203",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1993-07",
+   "y": 1993,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Massive Blur on Atlantic",
+   "copy_text": "Massive Blur, on Atlantic",
+   "source": "ALB-001549",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1993",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1998-02",
+   "y": 1998,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Everything I Need",
+   "copy_text": "",
+   "source": "ALB-001543",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1999",
+   "y": 1999,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0006172",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Long after going independent",
+   "copy_text": "Long after going independent",
+   "source": "lineup:melissaferrick:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Fri 4:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 6:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View",
+     "when": "Sat 4 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Taught songwriting at Berklee from 2013 to 2019, then moved to Northeastern; signed to Kill Rock Stars in 2023.",
+   "copy_text": "",
+   "source": "RET:00204",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Signed to Kill Rock Stars",
+   "copy_text": "Signed to Kill Rock Stars",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1994-06-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Upstairs at The Garage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "1994-06-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Upstairs at The Garage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "1996-08-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Largo",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "1996-11-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Largo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "1998-08-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paradise Rock Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2000-12-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2003-02-22",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2004-10-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Orange Peel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2006-10-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2007-12-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Calvin Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2010-06-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Lincoln Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2011-11-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Zoellner Arts Center, Lehigh University",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  },
+  {
+   "date": "2016-01-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "the ballroom at the outer space",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000810"
+  }
+ ]
+}

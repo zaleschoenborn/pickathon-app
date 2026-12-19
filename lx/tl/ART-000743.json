@@ -1,0 +1,130 @@
+{
+ "art_id": "ART-000743",
+ "name": "Lo Steele",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/losteele.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A Willamette Week best new band",
+   "copy_text": "A Willamette Week best new band",
+   "copy_date": "2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Cherry Hill, the Edge, the Windmill",
+   "copy_text": "Cherry Hill, the Edge, the Windmill",
+   "source": "lineup:losteele:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/4901d35838be.jpg",
+   "play": "YFAHaTjRiEGs",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Thu 5 pm",
+     "photo": "tools/lineup_2027_r1/img/4901d35838be.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Thu 11 pm",
+     "photo": "https://i.ytimg.com/vi/FAHaTjRiEGs/maxres1.jpg",
+     "play": "YFAHaTjRiEGs"
+    },
+    {
+     "stage": "Windmill",
+     "when": "Fri 11 am",
+     "photo": "tools/lineup_2027_r1/img/90c896404bf0.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Only a Drop, on Little Village",
+   "copy_text": "Only a Drop, on Little Village",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-07",
+   "y": 2026,
+   "m": 7,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The main stage at Waterfront Blues",
+   "copy_text": "The main stage at Waterfront Blues",
+   "copy_date": "Jul 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2024-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jack London Revue",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000743"
+  },
+  {
+   "date": "2024-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jack London Revue",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000743"
+  }
+ ]
+}

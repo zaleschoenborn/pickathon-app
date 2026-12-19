@@ -1,0 +1,268 @@
+{
+ "art_id": "ART-000731",
+ "name": "Lindi Ortega",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/lindiortega.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for New Artist of the Year (2003–2012) and Roots & Traditional Album of the Year: Solo (2003&ndash;2015), Juno",
+   "copy_text": "",
+   "source": "AWD:AWDM01445",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-10",
+   "y": 2011,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Little Red Boots",
+   "copy_text": "",
+   "source": "ALB-001453",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A Juno nomination for New Artist",
+   "copy_text": "A Juno nomination for New Artist",
+   "copy_date": "2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for 2012 Polaris Music Prize, Polaris Prize",
+   "copy_text": "",
+   "source": "AWD:AWDM01448",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-10",
+   "y": 2012,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Cigarettes & Truckstops",
+   "copy_text": "",
+   "source": "ALB-001039",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for 2013 Polaris Music Prize, Polaris Prize",
+   "copy_text": "",
+   "source": "AWD:AWDM01449",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Faded Gloryville made year-end lists at Exclaim! and Rolling Stone",
+   "copy_text": "Faded Gloryville comes out",
+   "source": "YE:2016:ART-000731:ALB-000975:2015",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Red boots, the year after Gloryville",
+   "copy_text": "Red boots, the year after Gloryville",
+   "source": "lineup:lindiortega:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c6f153ad34d8.jpg",
+   "play": "YKa3DM4EohWQ",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Thu 4:50 pm",
+     "photo": "tools/lineup_2027_r1/img/c6f153ad34d8.jpg",
+     "play": "YKa3DM4EohWQ"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/46459e6b2cee.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "When You Ain&#x27;t Home",
+     "photo": "tools/lineup_2027_r1/img/ddd3d4421a8f.jpg",
+     "play": "Y2SfxS8eRdKo"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Back on Western Canadian stages",
+   "copy_text": "Back on Western Canadian stages",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2009-09-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Black Sheep Inn / Auberge Le Mouton Noir",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2009-09-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Black Sheep Inn / Auberge Le Mouton Noir",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2011-10-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "City Varieties",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2011-10-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "City Varieties",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2011-10-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2013-11-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "National Arts Centre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2016-02-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Konserthuset",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2017-09-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Motorco Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000731"
+  },
+  {
+   "date": "2018-05-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Centre in the Square",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000731"
+  }
+ ]
+}

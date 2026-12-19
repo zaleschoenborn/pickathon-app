@@ -1,0 +1,166 @@
+{
+ "art_id": "ART-001259",
+ "name": "Tobacco City",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/tobaccocity.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2019-10",
+   "y": 2019,
+   "m": 10,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released the single 'Blue Raspberry' on October 3, 2019.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2051",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-07",
+   "y": 2021,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Tobacco City, USA",
+   "copy_text": "Tobacco City, USA, their debut",
+   "source": "ALB-003585",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "One in the morning at Cherry Hill",
+   "copy_text": "One in the morning at Cherry Hill",
+   "source": "lineup:tobaccocity:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2baeea356bc4.jpg",
+   "play": "V792054421/9f390bc5fd",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Thu 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/2baeea356bc4.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 7 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/5dff8c703b8f.jpg",
+     "play": "V792054421/9f390bc5fd"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Cum Trees",
+     "photo": "https://i.ytimg.com/vi/wmVI4FsgYdE/maxres2.jpg",
+     "play": "YwmVI4FsgYdE"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Rhythm section also plays in Drag City's Glyders",
+   "copy_text": "Rhythm section also plays in Drag City's Glyders",
+   "copy_date": "2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released the album 'Horses' in 2025.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2053",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Horses made year-end lists at Paste",
+   "copy_text": "Horses, on Paste's best of the year",
+   "source": "YE:2022:ART-001259:ALB-005737:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-01-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Hideout",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001259"
+  },
+  {
+   "date": "2019-01-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Hideout",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001259"
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "art_id": "ART-001156",
+ "name": "The Barr Brothers",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 0,
+  "rooms": 15,
+  "first_reach": 4,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Brothers Brad and Andrew Barr moved from Boston to Montreal in 2005 after their band The Slip; they met harpist Sarah Page and added Andres Vial.",
+   "copy_text": "",
+   "source": "RET:01476",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Montreal folk-blues band founded in 2006 by two American brothers, drummer Andrew Barr and guitarist Brad Barr.",
+   "copy_text": "The brothers found the band in Montreal",
+   "source": "RET:01011",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2006",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Barr Brothers on Secret City",
+   "copy_text": "",
+   "source": "ALB-002111",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Their 2011 self-titled debut earned a Polaris Prize nomination; Sleeping Operator followed in October 2014 with guests from Arcade Fire and Patrick Watson's band.",
+   "copy_text": "",
+   "source": "RET:01477",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-06",
+   "y": 2012,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Their self-titled debut made the 2012 Polaris Music Prize long list (long list only, not a short list or win).",
+   "copy_text": "Their debut, on the Polaris long list",
+   "source": "RET:01012",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2012",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Montreal Jazz Festival main-stage headline 2013 and Grand Évènement headline 2015",
+   "copy_text": "",
+   "source": "EV:RM0018940",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Sleeping Operator (Oct 6, 2014) was on the 2015 Polaris long list, and Queens of the Breakers on the 2018 long list.",
+   "copy_text": "Sleeping Operator comes out",
+   "source": "RET:01013",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Queens of the Breakers made year-end lists at Exclaim! and Gigwise",
+   "copy_text": "",
+   "source": "YE:2012:ART-001156:ALB-001660:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Let it Hiss on Secret City",
+   "copy_text": "",
+   "source": "ALB-006185",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0018969",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-04-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "La Tulipe",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2010-04-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "La Tulipe",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2010-09-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "House of Blues Boston",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2010-09-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bearsville Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2011-11-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Moe's Alley",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2012-04-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Melkweg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2013-05-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Hamilton Live",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2014-07-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Maimarkthalle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2014-10-31",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Bizkaia Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2015-01-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Royal & Derngate",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2017-11-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "AFAS Live",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2018-02-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Maison des Arts Desjardins Drummondville",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2024-12-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2025-11-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Impérial Bell",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  },
+  {
+   "date": "2026-04-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Palace Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001156"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "art_id": "ART-001130",
+ "name": "Surprise Chef",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/surprisechef.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Formed in Melbourne, Australia around 2017 by guitarist Lachlan Stuckey, keyboardist Jethro Curtin, bassist Carl Lindeberg, drummer Andrew Congues, and multi-instrumentalist Hudson Whitlock.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1000",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-11",
+   "y": 2019,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released All News Is Good News on College of Knowledge, Mr Bongo",
+   "copy_text": "",
+   "source": "ALB-002414",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Education & Recreation made year-end lists at Rough Trade UK",
+   "copy_text": "",
+   "source": "YE:2025:ART-001130:ALB-003990:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-10",
+   "y": 2022,
+   "m": 10,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Education & Recreation (Big Crown, Oct 14 2022): Music Feeds Album of the Week, Top 20 of 2022 entry on The Most Radicalist (rank not shown)",
+   "copy_text": "Education & Recreation, on Big Crown",
+   "source": "EV:RM0076825",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Music for a Curation dinner",
+   "copy_text": "Music for a Curation dinner",
+   "source": "lineup:surprisechef:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/3a09a5fde61a.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Pumphouse",
+     "when": "Fri 3 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/3a09a5fde61a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/aeefe5f4352b.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Superb made year-end lists at Double J",
+   "copy_text": "",
+   "source": "YE:2025:ART-001130:ALB-005818:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Superb comes out on Big Crown",
+   "copy_text": "Superb comes out on Big Crown",
+   "copy_date": "May 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Frogs in a Pond, on Concord Jazz",
+   "copy_text": "Frogs in a Pond, on Concord Jazz",
+   "copy_date": "Oct 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-07-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Howler",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001130"
+  },
+  {
+   "date": "2022-08-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Jazz Cafe",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001130"
+  },
+  {
+   "date": "2023-05-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Plan B",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001130"
+  },
+  {
+   "date": "2023-05-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote Zaal, Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001130"
+  },
+  {
+   "date": "2023-05-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote Zaal, Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001130"
+  },
+  {
+   "date": "2025-06-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Princess Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001130"
+  }
+ ]
+}

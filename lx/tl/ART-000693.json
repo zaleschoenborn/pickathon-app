@@ -1,0 +1,227 @@
+{
+ "art_id": "ART-000693",
+ "name": "L'Rain",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/lrain.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Taja Cheek experienced the death of her mother Lorraine while making her debut solo album and has addressed grief and exhaustion in her music.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0253",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A self-titled debut on Astro Nautico",
+   "copy_text": "A self-titled debut on Astro Nautico",
+   "copy_date": "2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "L'Rain made year-end lists at Pitchfork",
+   "copy_text": "",
+   "source": "YE:2022:ART-000693:ALB-001646:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Fatigue made year-end lists at BrooklynVegan, Clash and Crack Magazine",
+   "copy_text": "Fatigue, The Wire's album of the year",
+   "source": "YE:2022:ART-000693:ALB-003129:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Experimental loops at the Grove",
+   "copy_text": "Experimental loops at the Grove",
+   "source": "lineup:lrain:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a25f9b8ab38c.jpg",
+   "play": "Y2Hl7VjGYr6E",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Thu 12 am, late",
+     "photo": "tools/lineup_2027_r1/img/a25f9b8ab38c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/2c04d967b0f7.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Improv",
+     "photo": "https://i.ytimg.com/vi/2Hl7VjGYr6E/maxres1.jpg",
+     "play": "Y2Hl7VjGYr6E"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I Killed Your Dog made year-end lists at Beats Per Minute, Clash and Consequence",
+   "copy_text": "I Killed Your Dog, Paste's No. 7",
+   "source": "YE:2022:ART-000693:ALB-004602:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "fata morgana made year-end lists at Uncut",
+   "copy_text": "",
+   "source": "YE:2022:ART-000693:ALB-007202:2026",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-08",
+   "y": 2026,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "fata morgana comes out on Mexican Summer",
+   "copy_text": "fata morgana comes out on Mexican Summer",
+   "copy_date": "Aug 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-04-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Sage Gateshead",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000693"
+  },
+  {
+   "date": "2023-04-06",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Usher Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000693"
+  },
+  {
+   "date": "2023-10-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Johnny Brenda's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000693"
+  },
+  {
+   "date": "2023-11-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Iron City",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000693"
+  },
+  {
+   "date": "2024-05-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Columbus Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000693"
+  },
+  {
+   "date": "2025-07-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Union Pool",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000693"
+  }
+ ]
+}

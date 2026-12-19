@@ -1,0 +1,325 @@
+{
+ "art_id": "ART-001349",
+ "name": "Wolf People",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015,
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/wolfpeople.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 13,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "English psychedelic folk-rock band formed by Jack Sharp in Bedford in 2005; the first British band signed to the US label Jagjaguwar.",
+   "copy_text": "Jack Sharp forms the band in Bedford",
+   "source": "RET:00603",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2005",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Steeple, recorded at Joe Hollick's house",
+   "copy_text": "Steeple, recorded at Joe Hollick's house",
+   "copy_date": "2010",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-02",
+   "y": 2010,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Tidings on Jagjaguwar",
+   "copy_text": "",
+   "source": "ALB-000129",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-04",
+   "y": 2013,
+   "m": 4,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Fain (Jagjaguwar, April 2013) followed the 2010 debut Steeple, recorded at guitarist Joe Hollick's house in Yorkshire.",
+   "copy_text": "Fain comes out, after the debut Steeple",
+   "source": "RET:00604",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:wolfpeople:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c13dba9580be.jpg",
+   "play": "YEfPUm94M1A8",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Thu 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/c13dba9580be.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/542c40c329bd.jpg",
+     "play": "YEfPUm94M1A8"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/186ca3ef04ab.jpg",
+     "play": "YZQZEtktDw18"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Hesperus",
+     "photo": "tools/lineup_2027_r1/img/1e182565248e.jpg",
+     "play": "YVmKalQ3k9zg"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Cotton Strands",
+     "photo": "tools/lineup_2027_r1/img/f1d38e58fd51.jpg",
+     "play": "YXe7rXM2ebKI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016-11",
+   "y": 2016,
+   "m": 11,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The Bedford, England band's third album Ruins, heavier and louder than before, came out on Jagjaguwar on Nov 11 2016; a US tour was hoped for in 2017.",
+   "copy_text": "",
+   "source": "RET:02146",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Ruins, on Jagjaguwar",
+   "copy_text": "Back with Ruins, on Jagjaguwar",
+   "source": "lineup:wolfpeople:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a39f54078cb2.jpg",
+   "play": "YX8-_F9yaIQ4",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 10 pm",
+     "photo": "tools/lineup_2027_r1/img/a39f54078cb2.jpg",
+     "play": "YX8-_F9yaIQ4"
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/dbbcb996908c.jpg",
+     "play": "YHkcvw08A6d8"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Kingfisher",
+     "photo": "https://i.ytimg.com/vi/IJjk-u9rfCU/maxres2.jpg",
+     "play": "YIJjk-u9rfCU"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2020-01",
+   "y": 2020,
+   "m": 1,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The band announced an indefinite hiatus in January 2020.",
+   "copy_text": "An indefinite hiatus",
+   "source": "RET:00606",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2020",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-04-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "O2 Academy Islington",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2010-10-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Zanzibar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2010-11-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bedford Esquires",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2011-04-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Poppodium 013",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2011-06-22",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Roundhouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2012-01-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Brudenell Social Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2013-05-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Sound Control",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2014-04-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Lewes con club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2015-05-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "O2 ABC",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2016-11-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Oslo Hackney",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2018-01-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "229 The Venue",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2022-04-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Oslo",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  },
+  {
+   "date": "2027-09-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Islington Assembly Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001349"
+  }
+ ]
+}

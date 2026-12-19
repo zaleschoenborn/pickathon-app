@@ -165,3 +165,76 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
   else show();
 })();
+
+/* Dec 18 (Site Build, design_studio-497/-498, Zale Dec 17 18:17 and 20:26): desktop header back arrow. On desktop (1024+) every
+   page but Home gets a 40px back disc left of the logo, inside the header so it rides with it when the header hides on scroll.
+   One step back (Home when the visitor arrived here directly). Look matches the phone back disc; hover turns the ring gold. */
+(function () {
+  try {
+    var mq = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+    var st = document.createElement('style');
+    st.textContent = '.pk-dbk{flex:0 0 auto;width:40px;height:40px;margin:0 14px 0 0;padding:0;border-radius:50%;border:1.5px solid rgba(242,237,227,.6);'
+      + 'background:rgba(21,17,15,.8);box-shadow:0 2px 12px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;'
+      + 'align-self:center;transition:border-color .15s}.pk-dbk:hover{border-color:#D4A945}.pk-dbk:focus-visible{outline:2px solid #D4A945;outline-offset:3px}'
+      + '.pk-dbk svg{width:20px;height:20px;display:block}';
+    (document.head || document.documentElement).appendChild(st);
+    function isHome() { var h = location.hash || ''; return !h || h === '#' || h === '#/' || /^#\/(home)?(\?|$)/.test(h); }
+    function hdr() {
+      var im = document.querySelectorAll('header img[src*="logo27-bat-h"]');
+      for (var i = 0; i < im.length; i++) { var h = im[i].closest('header'); if (h && h.offsetParent !== null) return { h: h, logo: im[i].closest('button') || im[i] }; }
+      return null;
+    }
+    var btn = null, obs = null;
+    function make() {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pk-dbk'; b.setAttribute('aria-label', 'Back');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#F2EDE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+      return b;
+    }
+    function goBack() {
+        /* same as the phone back disc (0420): one step down the app's stack, else Home */
+        try { var A = window.__pkApp, s = (A && A.state && A.state.stack) || []; if (s.length > 1) { history.back(); return; } } catch (x) {}
+        if (window.__pkGo) { try { window.__pkGo('home', {}); return; } catch (x) {} }
+        location.hash = '#/';
+    }
+    /* the page swaps the mousedown target, so a mouse never produces a click here: act on a press and release on the disc
+       (taken at the window first); click stays for the keyboard (Enter/Space give detail 0) */
+    function onDbk(e) { return e.target && e.target.closest ? e.target.closest('.pk-dbk') : null; }
+    var downOn = false, upAt = 0;
+    addEventListener('pointerdown', function (e) { downOn = !!onDbk(e); }, true);
+    addEventListener('pointerup', function (e) {
+      if (!downOn || !onDbk(e)) { downOn = false; return; }
+      downOn = false; upAt = Date.now(); e.preventDefault(); e.stopPropagation(); goBack();
+    }, true);
+    addEventListener('click', function (e) {
+      if (!onDbk(e)) return;
+      e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      if (Date.now() - upAt > 600) goBack();
+    }, true);
+    function style(b) {
+      /* inline with priority: the site's global button rules otherwise force 52px and no fill */
+      var P = { width: '40px', height: '40px', 'min-width': '40px', 'min-height': '40px', padding: '0', margin: '0 14px 0 0', 'border-radius': '50%',
+        border: '1.5px solid rgba(242,237,227,.6)', background: 'rgba(21,17,15,.8)', 'box-shadow': '0 2px 12px rgba(0,0,0,.35)' };
+      for (var k in P) b.style.setProperty(k, P[k], 'important');
+      b.addEventListener('mouseenter', function () { b.style.setProperty('border-color', '#D4A945', 'important'); });
+      b.addEventListener('mouseleave', function () { b.style.setProperty('border-color', 'rgba(242,237,227,.6)', 'important'); });
+    }
+    function sync() {
+      var on = mq && mq.matches && !isHome(), x = hdr();
+      if (x && !(x.logo.getBoundingClientRect().width > 0)) x = null;   /* tablet header: the desktop logo is hidden */
+      if (!on || !x) { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); return; }
+      if (!btn) { btn = make(); style(btn); }
+      if (btn.parentNode !== x.logo.parentNode || btn.nextSibling !== x.logo) x.logo.parentNode.insertBefore(btn, x.logo);
+      if (!obs && window.MutationObserver) { obs = new MutationObserver(function () { if (!btn.isConnected) sync(); }); }
+      if (obs) { obs.disconnect(); obs.observe(x.h, { childList: true, subtree: true }); }
+    }
+    function soon() { requestAnimationFrame(function () { requestAnimationFrame(sync); }); setTimeout(sync, 600); }
+    addEventListener('hashchange', soon); addEventListener('popstate', soon); addEventListener('load', soon);
+    /* the app moves with pushState / replaceState, which fire no event */
+    ['pushState', 'replaceState'].forEach(function (k) {
+      try { var f = history[k]; history[k] = function () { var r = f.apply(this, arguments); try { soon(); } catch (e) {} return r; }; } catch (e) {}
+    });
+    if (mq && mq.addEventListener) mq.addEventListener('change', soon);
+    document.addEventListener('DOMContentLoaded', soon); soon();
+  } catch (e) {}
+})();

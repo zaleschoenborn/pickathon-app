@@ -1,0 +1,191 @@
+{
+ "art_id": "ART-001268",
+ "name": "Tony Furtado",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2002
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/tonyfurtado.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 11,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "1987",
+   "y": 1987,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Wins the National Bluegrass Banjo Championship",
+   "copy_text": "Wins the National Bluegrass Banjo Championship",
+   "copy_date": "1987",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1990",
+   "y": 1990,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Swamped, his debut on Rounder",
+   "copy_text": "Swamped, his debut on Rounder",
+   "copy_date": "1990",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "1997-02",
+   "y": 1997,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Roll My Blues Away on Rounder",
+   "copy_text": "",
+   "source": "ALB-001290",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2002",
+   "y": 2002,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Turned toward slide and songs",
+   "copy_text": "Turned toward slide and songs",
+   "source": "lineup:tonyfurtado:2002",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [],
+   "when": "pickathon",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1998-10-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Aggie Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "1998-10-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Aggie Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2000-04-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Schubas Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2005-04-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Meridian",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2006-04-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "McMenamins Crystal Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2007-03-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Gothic Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2008-05-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "McMenamins Crystal Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2009-10-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Top Hat Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2018-06-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Open Chord Stage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2023-07-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  },
+  {
+   "date": "2024-11-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001268"
+  }
+ ]
+}

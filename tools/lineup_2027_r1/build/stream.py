@@ -17,14 +17,14 @@ from collections import defaultdict, Counter, OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 IN = HERE + 'stream/'
 
-SESS = ['Slab Sessions', 'KEXP at Pickathon', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
-        'Old Growth Sessions', 'Luna Sessions', 'Logging Road Sessions']
+SESS = ['Slab Sessions', 'Bunny Glade', 'Pumphouse Sessions', 'On The Farm Sessions', 'Edge Sessions',
+        'Old Growth Sessions', 'Luna Sessions']   # Dec 17 (Zale, design_studio-460): KEXP's Bunny Glade years are 'Bunny Glade'; Logging Road is folded into Old Growth
 ORIG = [('Seriously?', 'Bands doing deadpan comedy bits.'), ('My Pickathon', 'Portraits of the people who make the weekend.'),
         ('Curation Series', 'Chef-led meals on the farm.')]
 STAGES = ['Galaxy Barn', 'Woods Stage', 'Lucky Barn', 'Paddock', 'Cherry Hill', 'Grove', 'Treeline Stage', 'Starlight Stage', 'Mt Hood Stage', 'Windmill']
 MORE = [('Laugh', 'Stand-up'), ('Spoken', 'Readings and stories from Pickathon’s literary program.'), ('Imagine', 'Storytelling')]
 NONMUSIC = {'Seriously?', 'My Pickathon', 'Curation Series', 'Laugh', 'Spoken', 'Imagine'}
-OWN = NONMUSIC | {s for s in SESS if s != 'KEXP at Pickathon'}   # kicker reads PICKATHON ORIGINAL
+OWN = NONMUSIC | {s for s in SESS if s != 'Bunny Glade'}   # kicker reads PICKATHON ORIGINAL
 PLACE = {'Woods': 'Woods Stage', 'Lucky': 'Lucky Barn', 'Treeline Stage & Lounge': 'Treeline Stage', 'Tree Line Stage': 'Treeline Stage'}
 # no placeholder lines (Zale Dec 7 round 11): a show or season with no Copy Review line shows no line
 # tile photos the approved mockup used (site images that are already served), by show
@@ -32,7 +32,7 @@ TILE_SITE = {'Galaxy Barn': ('i/pk-galaxy-01.jpg', '40% 50%'), 'Woods Stage': ('
              'Paddock': ('i/pk-paddock-01.jpg', '50% 50%'), 'Cherry Hill': ('i/xp-music-cherryhill-1.jpg', '50% 50%'), 'Grove': ('i/xp-music-grove-1.jpg', '40% 50%'),
              'My Pickathon': ('i/hb-orchard-1.jpg', '50% 50%'), 'Curation Series': ('i/xp2-food-curation-1.jpg', '50% 50%'), 'Imagine': ('i/xp2-literary-woods-1.jpg', '50% 40%')}
 # act-year whose local photo leads a show tile (the mockup's picks)
-TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'KEXP at Pickathon': ('sharonvanetten', '2013'),
+TILE_ACT = {'Slab Sessions': ('lucius', '2019'), 'Bunny Glade': ('sharonvanetten', '2013'),
             'Pumphouse Sessions': ('billystrings', '2017'), 'On The Farm Sessions': ('tylerchilders', '2019'), 'Edge Sessions': ('coryhenry', '2016'),
             'Old Growth Sessions': ('danielnorgren', '2016'), 'Luna Sessions': ('mandolinorange', '2017'), 'Seriously?': ('macdemarco', '2016')}
 TILE_FILE = {'Laugh': ('fd89a85f1f3f.jpg', '50% 35%'), 'Spoken': ('f1deb349cac8.jpg', '50% 35%')}
@@ -179,6 +179,17 @@ def nonmusic_lines(r, sn, known):
     if rest and not re.search(r'spoken word|^part \d|^\d+$', rest[0], re.I): piece = rest[0]
     if not who or not who[0].isupper(): return None
     return who, piece
+
+
+RENAMED_LINES = {'Bunny Glade': "Three summers of KEXP recording sets in the Bunny Glade, 2012 to 2014: Lake Street Dive, Ty Segall, Mac DeMarco and Shakey Graves.",
+                 'Old Growth Sessions': "The old logging road, where KEXP recorded in 2015 and Pickathon filmed it as Old Growth from 2016: Charley Crockett, Colter Wall and The Marías."}
+
+
+def ren_show(sh, y=''):
+    """Dec 17 rename: early KEXP (Bunny Glade 2012-14) -> 'Bunny Glade'; KEXP 2015 and Logging Road -> 'Old Growth Sessions'."""
+    if sh == 'KEXP at Pickathon': return 'Old Growth Sessions' if str(y)[:4] == '2015' else 'Bunny Glade'
+    if sh in ('Logging Road Sessions', 'Logging Road'): return 'Old Growth Sessions'
+    return sh
 
 
 def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None):
@@ -340,7 +351,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     HOME_ARTS = {IDX[v]['art_id'].split(';')[0].strip() for v in HOME_V if v in IDX}
     def home_artist(vid):   # Zale Dec 7 07:38: no artist from Home's cards on a featured slot, unless the video is a session
         x = IDX.get(vid)
-        return bool(x) and x['art_id'].split(';')[0].strip() in HOME_ARTS and x['series_name'] not in SESS
+        return bool(x) and x['art_id'].split(';')[0].strip() in HOME_ARTS and ren_show(x['series_name'], x['year']) not in SESS
     def avoid(vid): return is_home(vid) or home_artist(vid)
     SWAPS = []
     spk = {}
@@ -400,6 +411,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         if r['same_as_vid']: st['skip copy (same_as_vid)'] += 1; continue
         if r['platform_privacy'] not in ('public', 'unlisted') or r['platform'] not in ('YouTube', 'Vimeo') or not r['video_url']: st['skip not a video'] += 1; continue
         sn = r['series_name']; form = r['form']
+        sn = ren_show(sn, r['year'])   # Dec 17 (Zale, design_studio-460)
         if sn == 'Natural Beardy Sessions': sn = 'On The Farm Sessions'   # Zale Dec 9: Natural Beardy's 2011-2013 clips are seasons of On The Farm Sessions
         if sn == 'Live and Breathing': sn = 'Edge Sessions' if r['place_that_year'] == 'Edge' else 'Pumphouse Sessions'   # Zale Dec 8: Live and Breathing is not a show; its clips are seasons of Pumphouse (2010-2015) and Edge (2015)
         ok, why = embed_ok(r)
@@ -445,6 +457,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             else: continue
         if pl_lab and show in STAGES: r = dict(r, _pl=pl_lab)
         raw[show].append(r)
+    TITLE = {}
     eps = []
     tiles = Counter()
     PICB = {}   # picture bucket per vid: 'b' a photo (by eye, hand-picked, set photo), 'c' a video still, 'd' designed
@@ -504,7 +517,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 _src = (v0[1] if (v0 and v0[1] and lev == 'hand-picked') else (_pr.get('set_photo') if lev == 'set_photo' else (_pr.get('video_still') or tu)))
                 PROV.append([r['vid'], show, r['year'], a, s, (_pr.get('place_that_year') or r.get('place_that_year') or ''), lev, _src, _pr.get('set_photo_pho_id', ''), pim and pim[:60]])
             except Exception: pass
-            tiles[b] += 1; PICB[r['vid']] = b
+            tiles[b] += 1; PICB[r['vid']] = b; TITLE[r['vid']] = r.get('video_title') or ''
             eps.append([u, a, s, r['year'], k, im, '' if po in ('50% 50%',) else po, SHI[show], slug, show, int(r['episode_no']) if r['episode_no'].isdigit() else 999, r['vid'], r.get('_pl', '')])
     # Seriously?: a bare bit is a copy when the same season has it with its band
     DUPS = ('Seriously?', 'Spoken', 'Imagine')   # and a bare reading is a copy when the same person has it with its title
@@ -575,7 +588,9 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # ---------- season lines and stories ----------
     lines = {}
     for r in csv.DictReader(open(IN + 'season_lines_dec06_draft1.csv', encoding='utf-8-sig')):
-        lines[(r['series'], r['year'])] = r['line']
+        _sn = ren_show(r['series'], r['year'])
+        if (_sn, r['year']) in lines and r['series'] != 'KEXP at Pickathon': continue   # KEXP's own 2015 line wins over the old Logging Road line
+        lines[(_sn, r['year'])] = r['line']
     stories = {}
     # Copy Review's season stories, newest draft (Zale Dec 6 23:24: the first sentence is the hook, 120 characters or fewer; Read more opens the rest)
     sfs = sorted(f for f in os.listdir(IN) if re.fullmatch(r'season_stories_dec06_draft\d+\.md', f))
@@ -588,7 +603,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         first, more = (hk[:sp.end()], hk[sp.end():].strip()) if sp else (hk, '')
         rest = ' '.join(x for x in (more, rs.group(1).strip() if rs else '') if x)
         if len(first) > 120: st['season hook over 120 characters (line used): %s %s' % (m.group(1), m.group(2))] += 1; continue
-        stories[(m.group(1).strip(), m.group(2))] = (first, rest)
+        stories[(ren_show(m.group(1).strip(), m.group(2)), m.group(2))] = (first, rest)
     COPYGAP = []
     # Copy Review's Watch copy, batch 1 (Dec 7): series lines and per-season hooks + Read more for the channels and the stage shows.
     # It wins over the older season lines and stories; those stay the fallback for shows batch 1 does not cover (sessions: batch 2).
@@ -598,10 +613,10 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     b2s = sorted(f for f in os.listdir(IN) if re.fullmatch(r'watch_copy_batch2_dec\d\d_draft\d+\.csv', f))   # batch 2 (Dec 8): sessions, KEXP, Live and Breathing seasons; wins over batch 1 for the rows it has
     if bfs:
         for r in [r_ for f_ in (bfs[-1],) + tuple(b2s[-1:]) for r_ in csv.DictReader(open(IN + f_, encoding='utf-8-sig'))]:
-            sh_, y_ = r['show'].strip(), r['season'].strip()
+            sh_, y_ = ren_show(r['show'].strip(), r['season'].strip()), r['season'].strip()
             if not y_:
                 if r['series_line'].strip(): WSL[sh_] = r['series_line'].strip()
-                elif r['hook'].strip() and sh_ + ' Sessions' in SESS + ['Logging Road Sessions']: WSL[sh_ + ' Sessions'] = r['hook'].strip()   # batch 2: the show row carries its text in hook (short names: Slab, Pumphouse, ...)
+                elif r['hook'].strip() and sh_ + ' Sessions' in SESS: WSL[sh_ + ' Sessions'] = r['hook'].strip()   # batch 2: the show row carries its text in hook (short names: Slab, Pumphouse, ...)
                 elif r['hook'].strip() and sh_ in SESS: WSL[sh_] = r['hook'].strip()
                 continue
             WC.setdefault(sh_, {})
@@ -616,7 +631,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     SHOWNAME = {'Curation': 'Curation Series'}
     if STA:
         for r in csv.DictReader(open(IN + STA[-1], encoding='utf-8-sig')):
-            sh_ = SHOWNAME.get(r['show'].strip(), r['show'].strip()); y_ = (re.match(r'\d{4}', r['season'].strip()) or [''])[0]
+            y_ = (re.match(r'\d{4}', r['season'].strip()) or [''])[0]; sh_ = ren_show(SHOWNAME.get(r['show'].strip(), r['show'].strip()), y_)
             if not y_:
                 if r['hook'].strip(): WSL[sh_] = r['hook'].strip()
                 continue
@@ -678,6 +693,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 if cand: c = cand[0]; im, po = c[5], c[6] or '50% 40%'
         o['im'] = im; o['po'] = po or '50% 40%'
         o['ln'] = WSL.get(sn) or lines.get((sn, 'all')) or ''
+        if sn in RENAMED_LINES: o['ln'] = RENAMED_LINES[sn]   # Dec 17: stopgap until Copy rewrites (credits KEXP)
         if not o['ln'] and E: COPYGAP.append((sn, 'show line'))
         o['own'] = 1 if sn in OWN else 0
         o['sub'] = dict(ORIG).get(sn) or dict(MORE).get(sn) or ''
@@ -732,7 +748,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         n, slug = names.get(fold(r['act'])) or (r['act'], '')
         y = r['year']; v = visit.get((slug, y))
         place = PLACE.get(src['place_that_year'], src['place_that_year']) or r['place']
-        if src['series_name'] and src['series_name'] not in ('',): place = src['series_name']
+        if src['series_name'] and src['series_name'] not in ('',): place = ren_show(src['series_name'], src['year'])
         place = {'Woods': 'Woods Stage', 'Treeline': 'Treeline Stage', 'On The Farm': 'On The Farm Sessions', 'Lucky Barn': 'Lucky Barn'}.get(place, place)
         song = music_song(src, n)
         if r['form'] == 'full set' or src['form'] == 'full set': song = song or 'Full set'
@@ -740,7 +756,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                        'l': (rowd.get(slug) or {}).get('l', ''),   # Copy Review's card line for the act's first class year
                        'im': pic_of(slug, y, True), 'po': pos_of(slug, y), 'sl': slug})
         # hero picture: the poster rule with its crops (sessions skip the act-year photo); falls back to the Archive photo
-        pim, pw, ptl, lev = poster(r['vid'], (src['series_name'] in SESS), 1600)
+        pim, pw, ptl, lev = poster(r['vid'], (ren_show(src['series_name'], src['year']) in SESS), 1600)
         if lev in (1, 2, 3): heroes[-1].update({'im': pim, 'po': pw, 'pt': ptl, 'src': {1: 'set photo', 2: 'act-year photo', 3: 'video still'}[lev]})
         else: heroes[-1]['src'] = 'Archive photo'
         if r['vid'] in PILLAR: heroes[-1]['pb'] = 1
@@ -1076,8 +1092,24 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     # magnitude (an order built from the live class table at build time, not a stored value); the page mixes styles inside it
     def _sl(e): return ART[e[8]][1] if isinstance(e[8], int) and 0 <= e[8] < len(ART) else e[8]   # the act index turns back into its slug
     EO = sorted(range(len(eps)), key=lambda i: (-MAG.get((_sl(eps[i]), eps[i][3]), 0), i))
+    # Dec 18 (design_studio-540): one season order for every path = Zale's Dec 13 rule (biggest acts first, then a light style mix:
+    # take the first of the next 3 whose main style differs from the last). EN[i] = the episode number (1-based) of episode i in its
+    # show-season; watch_eps rows are written in this order and carry it, so a Watch tile, a shared link and the Farm path agree.
+    def _sty(i):
+        a = eps[i][8]
+        return (ART[a][8][0] or '') if isinstance(a, int) and 0 <= a < len(ART) and len(ART[a]) > 8 and ART[a][8] else ''
+    _R = {i: r for r, i in enumerate(EO)}; EN = [0] * len(eps); _grp = {}
+    for i, e in enumerate(eps): _grp.setdefault((e[7], e[3]), []).append(i)
+    for _g in _grp.values():
+        pool = sorted(_g, key=lambda i: _R[i]) if len(_g) > 2 else list(_g); o = []
+        while pool:
+            p = o[-1] if o else None; pick = 0
+            for j in range(min(len(pool), 3)):
+                if p is None or _sty(pool[j]) != _sty(p): pick = j; break
+            o.append(pool.pop(pick))
+        for n, i in enumerate(o): EN[i] = n + 1
     print('play order by magnitude, first:', [(_sl(eps[i]), eps[i][3]) for i in EO[:5]], 'with magnitude:', sum(1 for i in EO if MAG.get((_sl(eps[i]), eps[i][3]))), 'of', len(EO))
-    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'gr': GR, 'ar': ART, 'sty': styles,
+    data = {'pe': {str(i): v for i, v in sorted(PE.items())}, 'tv': {'names': TVN, 'visits': TVV, 'years': TVY}, 'sh': SH, 'e': eps, 'h': heroes, 'ch': CH, 'eo': EO, 'en': EN, 'gr': GR, 'ar': ART, 'sty': styles,
             'w': [n for n in WAIT_NAMES if fold(n) in names], 'acad': ACAD, 'fulls': FULLS, 'yrs': YRS}
     stats = {'stills used': sorted(USED_ST), 'raw eps': RAW_EPS, 'raw shows': [o['t'] for o in SH], 'posters used': sorted(USED), 'heroes': st_hero, 'swaps': SWAPS, 'episodes': len(eps), 'poster levels (episodes)': {'%s %s' % k: v for k, v in sorted(plev.items(), key=str)}, 'poster levels (tiles)': {'%s %s' % k: v for k, v in sorted(tlev.items())}, 'photo buckets': dict(tiles), 'skips': dict(st), 'shows': [(o['t'], o['n']) for o in SH],
              'grammy cards': gr_names, 'artists': len(ART), 'embed': EMB, 'copy gaps': COPYGAP, 'show hero gaps': HEROGAP, 'show clip gaps': CLIPGAP,

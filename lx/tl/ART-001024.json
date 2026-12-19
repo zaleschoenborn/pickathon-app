@@ -1,0 +1,179 @@
+{
+ "art_id": "ART-001024",
+ "name": "Rumbo Tumba",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/rumbotumba.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 2,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "His music picked for Apple TV's Long Way Up",
+   "copy_text": "His music picked for Apple TV's Long Way Up",
+   "copy_date": "2020",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "The electroacoustic project of Argentine multi-instrumentalist and producer Facundo Salgado, who plays live on an all-wooden solo setup and has toured more than 30 countries over some 13 years.",
+   "copy_text": "",
+   "source": "RET:02476",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Rumbo Tumba, Argentine multi-instrumentalist Facundo Salgado, who loops South American instruments live as a one-man band, played WNYC's Soundcheck in September 2025 on a world tour for Cordillera Latiendo.",
+   "copy_text": "",
+   "source": "RET:D15c-0006",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Three sets in two days",
+   "copy_text": "Three sets in two days",
+   "source": "lineup:rumbotumba:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e4a7fbe0197f.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Thu 1 pm",
+     "photo": "tools/lineup_2027_r1/img/e4a7fbe0197f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Thu 3:30 pm",
+     "photo": "tools/lineup_2027_r1/img/47250e6dc656.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/cfddc6e4217c.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Berkeley's Freight and Salvage",
+   "copy_text": "Berkeley's Freight and Salvage",
+   "copy_date": "Sep 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "A West Coast run around the farm: Icicle Creek Center in Leavenworth (July 18), Orcas Center (July 26) and The Freight in Berkeley (Sept 9, 2026).",
+   "copy_text": "",
+   "source": "RET:02478",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.songkick.com/de/concerts/43297945-rumbo-tumba-at-icicle-creek-center-for-the-arts",
+   "when": "future",
+   "future": true
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-03-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Le Hasard Ludique",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001024"
+  },
+  {
+   "date": "2019-03-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Le Hasard Ludique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001024"
+  },
+  {
+   "date": "2022-04-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "La Gaité Lyrique",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001024"
+  },
+  {
+   "date": "2025-11-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Niceto Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001024"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
    --tk-low is what sits under the content: the checkout bar (+ the app tab bar in the installed app). */
 #tk7 { --tk-tallest: 495px; --tk-low: 84px; }
 html:not(.pk-brw) #tk7 { --tk-low: 156px; }
-#tk7 { --tk-ph: clamp(184px, calc(100svh - var(--tk-low) - var(--tk-tallest)), 340px); }
+#tk7 { --tk-ph: clamp(224px, calc(100svh - var(--tk-low) - var(--tk-tallest)), 340px); }
 
 /* TILES (every size): dark, hairline, 8px corners; the looked-at tile gets a 2px gold ring and a gold name. Never cream-filled. */
 #tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 { background: var(--ds-bg-raised) !important; border: 1px solid var(--ds-line) !important; border-radius: 8px !important; box-shadow: none !important; color: var(--ds-text) !important; }
@@ -32,7 +32,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   /* Nothing above the photo: the step names ride on its top edge beside the round back arrow (0008 .pk-tkbk), over a soft fade. */
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-mid { position: relative !important; padding-top: 0 !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q { padding-top: 0 !important; margin-top: 0 !important; }
-  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { position: absolute !important; z-index: 5 !important; top: 0 !important; left: 0 !important; right: 0 !important; margin: 0 !important; border: 0 !important;
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { position: absolute !important; z-index: 5 !important; top: 0 !important; left: -16px !important; right: -16px !important; margin: 0 !important; border: 0 !important;
     padding: calc(10px + env(safe-area-inset-top,0px)) 8px 20px 64px !important; background: linear-gradient(to bottom, rgba(21,17,15,.74), rgba(21,17,15,0)) !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls { gap: 10px !important; justify-content: flex-start !important; flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog .t7-pls::-webkit-scrollbar { display: none; }
@@ -45,7 +45,7 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   html.tk7-step-tuck #root #tk7#tk7#tk7#tk7#tk7#tk7 .t7-prog { padding-left: 64px !important; }
 
   /* The photo: constant height (see --tk-ph), words bottom left: question, one cream line, then the gold "more about" link. */
-  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero { height: var(--tk-ph) !important; min-height: 0 !important; max-height: none !important; flex: 0 0 auto !important; margin: 0 !important; border-radius: 0 !important; position: relative !important; background-size: cover !important; }
+  #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero { height: var(--tk-ph) !important; min-height: 0 !important; max-height: none !important; flex: 0 0 auto !important; margin: 0 -16px !important; border-radius: 0 !important; position: relative !important; background-size: cover !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(21,17,15,0) 30%, rgba(21,17,15,.55) 62%, rgba(21,17,15,.94) 100%); }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero .tx { position: absolute !important; left: 16px !important; right: 16px !important; top: auto !important; bottom: 50px !important; z-index: 2; display: flex !important; flex-direction: column-reverse !important; gap: 4px !important; }
   #tk7#tk7#tk7#tk7#tk7#tk7 .t7-hero h1 { font-size: clamp(22px, 6.8vw, 30px) !important; line-height: 1.02 !important; margin: 0 !important; }
@@ -136,5 +136,93 @@ html:not(.pk-brw) #tk7 { --tk-low: 156px; }
   .pk-tkx svg { width: 20px; height: 20px; }
   html:not(.tk7-full) .pk-tkx { display: none; }
   /* GATED on html.tk7-story: the story moves onto the photo line, so the story block under the tiles goes (it stays in the info panel) */
-  html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-why, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
+  html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-wwhy, html.tk7-story #tk7#tk7#tk7#tk7#tk7#tk7 .t7-q .t7-tp > .t7-facts { display: none !important; }
 }
+
+/* Dec 17 (Site Build, design_studio-445/-447, Zale 04:12-04:14): on phones the photo and step names now run edge to edge
+   (margin/left/right -16px above, matching the Plan step), the photo floor is 224px so a two-line question clears the step
+   names, and inside the steps the tucked header stays hidden and the page does not rubber-band (no cream bar on pull-down). */
+@media (max-width:767px) {
+  html.tk7-step-tuck, html.tk7-step-tuck body, html.tk7-step-tuck #pk-scroll-phone { overscroll-behavior-y: none; }
+  html.tk7-step-tuck #root header { visibility: hidden; }
+}
+
+/* ---- Dec 17 (design_home, Design Studio -497 a-f, Zale go 20:19) ---- */
+/* a. A waiting Continue is an outline until a pick: clear fill, 1.5px gold border, gold text at 60%, no arrow. It stays tappable and says what's missing. */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-btn.t7-pri[aria-disabled="true"] {
+  background: transparent !important; border: 1.5px solid #D6B54A !important; color: rgba(242,207,98,.6) !important;
+  opacity: 1 !important; box-shadow: none !important; cursor: pointer;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-wwhy {
+  font: 700 15px/1.3 var(--ds-font,"Bricolage Grotesque",sans-serif); color: #F2CF62; margin-top: 8px; text-align: center;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-wwhy {
+  position: absolute; left: 16px; right: 16px; bottom: calc(100% + 8px); margin: 0; padding: 10px 14px;
+  background: #1C191A; border: 1px solid rgba(214,181,74,.55); border-radius: 8px; z-index: 5;
+}
+
+/* b. Step names never fade or cut. On a phone where six don't fit beside the arrow, previous, current and next show as whole words. */
+@media (max-width:999px) {
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 { -webkit-mask-image: none !important; mask-image: none !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-pls { overflow: visible !important; justify-content: flex-start; gap: 18px; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp:not(.w3) { display: none !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp { flex: 0 0 auto; margin: 0 !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp > button, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav.t7-pl3 .t7-sp > span {
+    font-size: 14px !important; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center;
+  }
+}
+
+/* c. Two choice chips in the tile style in place of the "all adults" switch */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-gchs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 4px; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-gch {
+  min-height: 44px; padding: 8px 10px; border-radius: 8px; background: #2B2628; border: 2px solid rgba(242,237,227,.14);
+  color: #F2EDE3; font: 700 14px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif); text-align: center; cursor: pointer;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-gch.on { border-color: #D6B54A; color: #F2CF62; cursor: default; }
+
+/* d. Car, Van, RV: dark tiles like the step tiles, three across, 44px; no white pill */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox .t7-vsw[aria-label="Your vehicle"] {
+  display: grid !important; grid-template-columns: repeat(3,1fr) !important; gap: 8px !important; background: none !important;
+  border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vsw[aria-label="Your vehicle"] button, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw[aria-label="Your vehicle"] button, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw[aria-label="Your vehicle"] button {
+  min-height: 44px !important; height: auto !important; border-radius: 8px !important; background: #2B2628 !important;
+  border: 2px solid rgba(242,237,227,.14) !important; color: #F2EDE3 !important; box-shadow: none !important;
+  font: 700 15px/1.2 var(--ds-font,"Bricolage Grotesque",sans-serif) !important; opacity: 1 !important;
+}
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vsw[aria-label="Your vehicle"] button.on, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 .ct .t7-vsw[aria-label="Your vehicle"] button.on, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2:not(.on) .ct .t7-vsw[aria-label="Your vehicle"] button.on {
+  border-color: #D6B54A !important; color: #F2CF62 !important; background: #2B2628 !important;
+}
+
+/* e. Checkout: the order card sits right under the photo */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq { margin-top: 12px; }
+
+/* f. Laptop Checkout: the right column keeps "Your order"; the page column shows only how to pay */
+@media (min-width:1000px) {
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox .t7-ol, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox .t7-tt { display: none !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox { border: 0 !important; background: none !important; padding: 0 !important; }
+  html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox > .t7-pri { margin-top: 0 !important; }
+}
+
+/* ---- Dec 17 21:00 (Zale, design review): gold means only "what you chose" and the one button to press ---- */
+/* One line on a chosen tile: a picked tile gets one 2px gold border; the tile you are only looking at gets a lighter fill, no ring */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2 { outline: none !important; box-shadow: none !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) { border-color: rgba(242,237,227,.22) !important; background: #3A3436 !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) .nm, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) .ft, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.lk:not(.on) .ic { color: #F2EDE3 !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-tile2.on { border: 2px solid #D6B54A !important; }
+/* Step names: cream; the current one is bold cream with a thin gold underline */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav .t7-sp.now > span, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-pnav .t7-sp.now > button { color: #F2EDE3 !important; text-decoration: underline 2px #D6B54A !important; text-underline-offset: 7px !important; }
+/* Links: cream with an arrow (sitewide link rule) */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-plink .pl, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-plink .pl span, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-plink .ps, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-glink, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-link, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-wkl { color: #F2EDE3 !important; }
+/* Numbers and names that aren't a choice: cream */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-bar .t7-ord b, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-oside .t7-stop b, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox em, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-alt:not(.on) b { color: #F2EDE3 !important; }
+/* The waiting hint: cream words on the dark chip */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-wwhy { color: #F2EDE3 !important; }
+/* Checkout's order card: a quiet frame, not a gold one */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-obox { border-color: rgba(242,237,227,.18) !important; }
+/* Sleep: no box inside a box; the vehicle tiles and camp cards sit on the page */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-vbox { border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; }
+/* + and − are tools, not choices: cream rings everywhere, so a chosen tile carries one gold line only */
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-st button:not(:disabled) { border: 2px solid rgba(242,237,227,.55) !important; color: #F2EDE3 !important; box-shadow: none !important; outline: none !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-st button:disabled { border: 2px solid rgba(242,237,227,.14) !important; color: rgba(242,237,227,.3) !important; box-shadow: none !important; }
+html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-cq .t7-tt b, html body #tk7#tk7#tk7#tk7#tk7#tk7#tk7 .t7-up:not(.on) b { color: #F2EDE3 !important; }

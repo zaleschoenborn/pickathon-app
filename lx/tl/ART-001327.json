@@ -1,0 +1,162 @@
+{
+ "art_id": "ART-001327",
+ "name": "Western Centuries",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/westerncenturies.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Country made the way it should be",
+   "copy_text": "Country made the way it should be",
+   "source": "lineup:westerncenturies:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8f863ca8bbfd.jpg",
+   "play": "https://www.youtube.com/watch?v=18YXapBOEwE",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sat 12:30 pm",
+     "photo": "tools/lineup_2027_r1/img/8f863ca8bbfd.jpg",
+     "play": "https://www.youtube.com/watch?v=18YXapBOEwE"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/b61d632b39b5.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "What Will They Say About Us Now?",
+     "photo": "https://i.ytimg.com/vi/ralbJLvuSKQ/maxres2.jpg",
+     "play": "YralbJLvuSKQ"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "The Old You",
+     "photo": "https://i.ytimg.com/vi/3cF9VHzHaRw/maxres3.jpg",
+     "play": "Y3cF9VHzHaRw"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Weight of the World: Green Man Review calls it country and western made the way it should be, with pedal steel from Rusty Blake.",
+   "copy_text": "Weight of the World, with Rusty Blake's steel",
+   "source": "RET:00433",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Second album Songs from the Deluge came out on Free Dirt Records.",
+   "copy_text": "",
+   "source": "RET:D11d-0130",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Call the Captain (Free Dirt Records, April 3 2020), their third album.",
+   "copy_text": "Call the Captain, on Free Dirt",
+   "source": "RET:00434",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2020",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-04-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Sessions Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001327"
+  },
+  {
+   "date": "2016-05-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Bartlett",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001327"
+  },
+  {
+   "date": "2016-06-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Neurolux",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001327"
+  },
+  {
+   "date": "2017-04-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hill Country Barbecue Market",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001327"
+  },
+  {
+   "date": "2018-01-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Culture Center Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001327"
+  }
+ ]
+}

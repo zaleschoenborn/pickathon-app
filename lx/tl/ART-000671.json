@@ -1,0 +1,156 @@
+{
+ "art_id": "ART-000671",
+ "name": "Kendall Lujan",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/kendalllujan.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2024-04",
+   "y": 2024,
+   "m": 4,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "A Portland singer-songwriter mixing folk, rock, jazz and bossa nova; Willamette Week put her on its Best New Bands list in 2024 (No. 4).",
+   "copy_text": "Fourth in Willamette Week's best new bands poll",
+   "source": "RET:02465",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-02",
+   "y": 2025,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Her debut album Lucky Penny came out February 21, 2025, and she toured Europe four times in a year and a half.",
+   "copy_text": "Lucky Penny",
+   "source": "RET:02466",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Folk, rock and a little bossa nova",
+   "copy_text": "Folk, rock and a little bossa nova",
+   "source": "lineup:kendalllujan:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7380f16a059c.jpg",
+   "play": "V1245564930/87dbf6621e",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/7380f16a059c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/f976f2d9788a.jpg",
+     "play": "V1245564930/87dbf6621e"
+    },
+    {
+     "stage": "Farmhouse",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/d9d3ba401b68.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "I Wonder, on ROLA Records",
+   "copy_text": "I Wonder, on ROLA Records",
+   "copy_date": "Sep 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2027-12-31",
+   "y": 2027,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "A second album, My Heart Needs Love, is set for February 2027.",
+   "copy_text": "",
+   "source": "RET:02467",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.eventim.de/en/eventseries/live-at-lost-kendall-lujan-4249248/",
+   "when": "future",
+   "future": true
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-05-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Al's Den, McMenamin's Crystal Hotel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000671"
+  },
+  {
+   "date": "2023-05-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Al's Den, McMenamin's Crystal Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000671"
+  },
+  {
+   "date": "2025-03-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Blue Note",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000671"
+  }
+ ]
+}

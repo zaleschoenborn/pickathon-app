@@ -1,0 +1,137 @@
+{
+ "art_id": "ART-000002",
+ "name": "10 String Symphony",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/10stringsymphony.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "10 String Symphony began as a partnership of mutual admiration, a creative release valve for Rachel Baiman and Christian Sedelmyer, two five-string fiddle players. Baiman said the duo has no rules on what it can sound like; they want a full sound, the idea of a symphony.",
+  "p2": "Their debut, Weight of the World, came out in 2015, drew attention on NPR's All Songs Considered and reached number 3 on the Billboard Bluegrass chart. In 2016 they came to the farm.",
+  "p3": "Their third album, Generation Frustration, came out in July 2018, and that September they were featured on NPR's World Cafe Nashville.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Two fiddles, no rules and a full sound.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Weight of the World came out in 2015; it drew NPR All Songs Considered attention and hit number 3 on the Billboard Bluegrass chart.",
+   "copy_text": "Weight of the World, No. 3 in Bluegrass",
+   "source": "RET:00737",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Two fiddles on the farm",
+   "copy_text": "Two fiddles on the farm",
+   "source": "lineup:10stringsymphony:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/50e9561ef60d.jpg",
+   "play": "YoLy3l5KCenc",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/50e9561ef60d.jpg",
+     "play": "YoLy3l5KCenc"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun noon",
+     "photo": "tools/lineup_2027_r1/img/3a8dea68a36b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "I Can&#x27;t Have You Anymore",
+     "photo": "https://i.ytimg.com/vi/WU6EFilWBDo/maxres1.jpg",
+     "play": "YWU6EFilWBDo"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Third album Generation Frustration came out July 2018 and they were featured on NPR's World Cafe Nashville that September.",
+   "copy_text": "Featured on NPR's World Cafe Nashville",
+   "source": "RET:00739",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-07",
+   "y": 2018,
+   "m": 7,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Generation Frustration, produced by Kris Drever",
+   "copy_text": "Generation Frustration, produced by Kris Drever",
+   "copy_date": "Jul 2018",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-06-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe Nine",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000002"
+  },
+  {
+   "date": "2013-06-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe Nine",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000002"
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "art_id": "ART-000024",
+ "name": "Aldous Harding",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/aldousharding.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Aldous Harding is the stage name of New Zealand folk singer Hannah Harding, whose self-titled debut came out in 2014 on Flying Nun. Party, her 4AD debut, followed on May 19, 2017, produced by John Parish and recorded in Bristol.",
+  "p2": "It made 11 year-end lists, and that summer she came to the farm. A New Zealand press piece said overseas reaction beat the reaction at home.",
+  "p3": "Designer in 2019 made 23 lists and Warm Chris in 2022 made 17.",
+  "caption_2026": "The summer Party came out.",
+  "title": "From Flying Nun to 4AD and Bristol.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "New Zealand folk singer whose real name is Hannah Harding; her self-titled debut came out in 2014 on Flying Nun.",
+   "copy_text": "",
+   "source": "RET:01827",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-04",
+   "y": 2014,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Aldous Harding on Lyttelton, Spunk, Woo Me",
+   "copy_text": "",
+   "source": "ALB-001428",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The summer of Party",
+   "copy_text": "The summer of Party",
+   "source": "lineup:aldousharding:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/174419a98191.jpg",
+   "play": "V231026081/adb2d2b19c",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/174419a98191.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun noon",
+     "photo": "tools/lineup_2027_r1/img/08b5ff1b9606.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Imagining My Man",
+     "photo": "tools/lineup_2027_r1/img/35b289b0b21f.jpg",
+     "play": "V231026081/adb2d2b19c"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0044990",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Party made year-end lists at BrooklynVegan, Double J and Fopp",
+   "copy_text": "",
+   "source": "YE:2017:ART-000024:ALB-001457:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-05",
+   "y": 2017,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Party came out 19 May 2017 on 4AD and Flying Nun, produced by John Parish and recorded in Bristol.",
+   "copy_text": "Party, produced by John Parish",
+   "source": "RET:01828",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Designer comes out",
+   "copy_text": "Designer comes out",
+   "copy_date": "2019",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Designer made year-end lists at BrooklynVegan, Clash Albums Of The Year and Double J",
+   "copy_text": "",
+   "source": "YE:2017:ART-000024:ALB-002132:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Tonight Show Starring Jimmy Fallon",
+   "copy_text": "",
+   "source": "EV:RM0045063",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Warm Chris made year-end lists at Clash, Double J and Exclaim!",
+   "copy_text": "",
+   "source": "YE:2017:ART-000024:ALB-003662:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Glory, after Warm Chris in 2022",
+   "copy_text": "Glory, after Warm Chris in 2022",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Glory on Matador",
+   "copy_text": "",
+   "source": "ALB-005745",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Train on the Island on 4AD, Flying Nun",
+   "copy_text": "Train on the Island, on 4AD",
+   "source": "ALB-006920",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-05-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Gullivers",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000024"
+  },
+  {
+   "date": "2015-05-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rough Trade East",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000024"
+  },
+  {
+   "date": "2016-03-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Moloco",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000024"
+  },
+  {
+   "date": "2017-06-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000024"
+  },
+  {
+   "date": "2017-12-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Civic, Auckland",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000024"
+  },
+  {
+   "date": "2019-12-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Roundhouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000024"
+  }
+ ]
+}

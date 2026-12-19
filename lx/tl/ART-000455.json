@@ -1,0 +1,223 @@
+{
+ "art_id": "ART-000455",
+ "name": "Frente Cumbiero",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/frentecumbiero.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Formed in Bogota, Colombia in 2009 by songwriter and producer Mario Galeano Toro.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0956",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A first album with Mad Professor",
+   "copy_text": "A first album with Mad Professor",
+   "copy_date": "2011",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-11",
+   "y": 2020,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Cera Perdida on Roma Records",
+   "copy_text": "",
+   "source": "ALB-002913",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "After 1 a.m. in the Galaxy Barn",
+   "copy_text": "After 1 a.m. in the Galaxy Barn",
+   "source": "lineup:frentecumbiero:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7feecac4578b.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/7feecac4578b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sun 9 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/4e854ae0f7dd.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Inconcreto & Asociados, made for the dance floor",
+   "copy_text": "Inconcreto & Asociados, made for the dance floor",
+   "copy_date": "May 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Tromsø World, northern Norway",
+   "copy_text": "Tromsø World, northern Norway",
+   "copy_date": "Oct 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-07-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Drom",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2011-07-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Drom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2014-06-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Echoplex",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2014-06-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Echoplex",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2019-07-24",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Dabadaba",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2019-10-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Centro de Eventos Multiparque",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2021-11-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "L'Ouvre-Boîte",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2024-09-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "ZeyZey",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000455"
+  },
+  {
+   "date": "2025-06-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hootananny Brixton",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000455"
+  }
+ ]
+}

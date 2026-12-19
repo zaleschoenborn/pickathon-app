@@ -1,0 +1,315 @@
+{
+ "art_id": "ART-000019",
+ "name": "Adia Victoria",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/adiavictoria.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Adia Victoria is from South Carolina, was raised Seventh-day Adventist, and started playing guitar at twenty-one. She moved to Nashville in 2010 and began playing solo in clubs and bars around town.",
+  "p2": "Her debut, Beyond the Bloodhounds, came out May 13, 2016 on Canvasback Music and takes its title from Harriet Jacobs's 1861 narrative. She said it encapsulates her twenties, with all the restlessness and self-reflection that implies. She came to the farm that year.",
+  "p3": "Silences followed on Atlantic in 2019. A Southern Gothic in 2021 made six year-end lists and brought her two Americana nominations in 2022, for Emerging Act and for Album of the Year.",
+  "caption_2026": "The year Beyond the Bloodhounds came out.",
+  "title": "From South Carolina to Nashville and an Americana nomination.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0038196",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Arrived with her debut",
+   "copy_text": "Arrived with her debut",
+   "source": "lineup:adiavictoria:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d285b822499a.jpg",
+   "play": "V193981120/613a21b04b",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 3:20 pm",
+     "photo": "tools/lineup_2027_r1/img/d285b822499a.jpg",
+     "play": "V193981120/613a21b04b"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sat 3:10 pm",
+     "photo": "tools/lineup_2027_r1/img/8a3b2d51a50b.jpg",
+     "play": "YGSfEmiUWo08"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0038206",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, Beyond the Bloodhounds, released May 13, 2016 on Canvasback Music.",
+   "copy_text": "",
+   "source": "RET:D11d-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-05",
+   "y": 2016,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Beyond the Bloodhounds came out 13 May 2016 on Canvasback/Atlantic. The title is taken from Harriet Jacobs's 1861 narrative.",
+   "copy_text": "Beyond the Bloodhounds, her debut",
+   "source": "RET:01820",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-06",
+   "y": 2016,
+   "m": 6,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Show with Stephen Colbert",
+   "copy_text": "",
+   "source": "EV:RM0038207",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Silences followed on Atlantic in 2019 (Loud and Quiet 8/10).",
+   "copy_text": "Silences, on Atlantic",
+   "source": "RET:01822",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Silences made year-end lists at PopMatters",
+   "copy_text": "",
+   "source": "YE:2016:ART-000019:ALB-002054:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0038233",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "A Southern Gothic made year-end lists at Good Morning America, NPR Music and Rolling Stone",
+   "copy_text": "A Southern Gothic, made with T Bone Burnett",
+   "source": "YE:2016:ART-000019:ALB-003320:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Album of the Year and Emerging Act of the Year, Americana Music Association",
+   "copy_text": "",
+   "source": "AWD:AWDM01359",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Playing the Ryman Auditorium in Nashville",
+   "copy_text": "Playing the Ryman Auditorium in Nashville",
+   "copy_date": "Sep 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-12-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The End",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2013-12-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The End",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2016-05-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2016-07-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Riot Room",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2016-09-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Meyer Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2018-07-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "White Water Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2019-03-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "De Roma",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2021-05-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Basement East",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000019"
+  },
+  {
+   "date": "2023-05-07",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tennessee Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000019"
+  }
+ ]
+}

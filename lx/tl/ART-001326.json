@@ -1,0 +1,207 @@
+{
+ "art_id": "ART-001326",
+ "name": "Weinland",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2010
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/weinland.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland band built around Adam Shearer (born John Adam Weinland Shearer), a Kalispell, Montana native who moved to Portland in 1998.",
+   "copy_text": "",
+   "source": "RET:00259",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008-02",
+   "y": 2008,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released La Lamentor",
+   "copy_text": "",
+   "source": "ALB-005269",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Breaks in the Sun, second album, came out in 2009; Los Processaur followed in 2012.",
+   "copy_text": "Breaks in the Sun, heartbreakingly gorgeous",
+   "source": "RET:00260",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after Breaks in the Sun",
+   "copy_text": "A year after Breaks in the Sun",
+   "source": "lineup:weinland:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Fri 3:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 2:30 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Shearer is also a member of Alialujah Choir.",
+   "copy_text": "",
+   "source": "RET:00262",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-06",
+   "y": 2012,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Los Processaur",
+   "copy_text": "Los Processaur comes out",
+   "source": "ALB-005268",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2012",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-04-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Sunset Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2007-04-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Sunset Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2008-06-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Aladdin Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2009-04-23",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "McMenamins Edgefield Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2009-10-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mesa Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2010-03-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Doug Fir Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2015-12-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Wonder Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001326"
+  },
+  {
+   "date": "2019-10-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001326"
+  }
+ ]
+}

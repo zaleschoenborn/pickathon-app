@@ -1,0 +1,257 @@
+{
+ "art_id": "ART-000251",
+ "name": "Cordovas",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/cordovas.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 12,
+  "first_reach": 4,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Cordovas are led by songwriter Joe Firstman, a former Atlantic Records solo artist and house-band leader on Last Call with Carson Daly. They formed in 2011. That Santa Fe Channel, their ATO debut, came out August 10, 2018.",
+  "p2": "They came to the farm in 2019.",
+  "p3": "In 2023 Americana UK listed them in its top 20 albums of the year, and The Rose of Aces became their fifth album.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "From a late-night house band to ATO.",
+  "file": "shelf_story_2026_chunk8_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Band led by songwriter Joe Firstman, a former Atlantic Records solo artist and house-band leader on Last Call with Carson Daly, formed in 2011 with a self-titled debut in 2012.",
+   "copy_text": "",
+   "source": "RET:01115",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-08",
+   "y": 2018,
+   "m": 8,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "That Santa Fe Channel, their ATO debut, came out Aug 10, 2018; The Line of Best Fit gave it 9/10.",
+   "copy_text": "That Santa Fe Channel, on ATO",
+   "source": "RET:01116",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after That Santa Fe Channel",
+   "copy_text": "A year after That Santa Fe Channel",
+   "source": "lineup:cordovas:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5ec1b85eaa72.jpg",
+   "play": "YeoL4B3tzBeQ",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Fri 3:50 pm",
+     "photo": "tools/lineup_2027_r1/img/5ec1b85eaa72.jpg",
+     "play": "YeoL4B3tzBeQ"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/c17ff789b599.jpg",
+     "play": "YqvztIvyyHvg"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Fine Life",
+     "photo": "https://i.ytimg.com/vi/kBM_gd3Pu5g/maxres1.jpg",
+     "play": "YkBM_gd3Pu5g"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Joe Firstman spoke publicly about losing his way after an early Atlantic Records deal and money, spending years figuring out what was real and recovering personally and creatively.",
+   "copy_text": "",
+   "source": "RET:ORGB1-2005",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Americana UK listed them in its Top 20 Albums of 2023, and The Rose of Aces became their fifth album.",
+   "copy_text": "The Rose of Aces, their fifth",
+   "source": "RET:01117",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A weekly residency in Todos Santos, Baja",
+   "copy_text": "A weekly residency in Todos Santos, Baja",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2011-10-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Musica",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2011-10-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Charleston Pour House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2017-03-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Pustervik",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2017-03-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Pustervik",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2018-11-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Newport Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2018-11-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Belasco Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2019-11-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neighborhood Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2021-06-30",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "The Pavilion at Montage Mountain",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2021-09-24",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Michigan Lottery Amphitheatre at Freedom Hill",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2022-04-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Kafe Antzokia",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2025-08-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Sellersville Theater 1894",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  },
+  {
+   "date": "2026-05-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Kafe Antzokia",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000251"
+  }
+ ]
+}

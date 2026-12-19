@@ -1,0 +1,299 @@
+{
+ "art_id": "ART-000921",
+ "name": "Palehound",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/palehound.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 2,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Boston band fronted by Ellen Kempner, who first drew attention with the 2013 single Pet Carrot; debut album Dry Food came out in 2015.",
+   "copy_text": "",
+   "source": "RET:01252",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Dry Food was the debut LP; Kempner was about 23 by the time of the follow-up.",
+   "copy_text": "Dry Food, the debut",
+   "source": "RET:01253",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Dry Food made year-end lists at Paste",
+   "copy_text": "",
+   "source": "YE:2016:ART-000921:ALB-000912:2015",
+   "from": "career_points",
+   "dup_of": "RET:01253",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after Dry Food",
+   "copy_text": "A year after Dry Food",
+   "source": "lineup:palehound:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6a1e9c50798c.jpg",
+   "play": "YVm2d7mOgCH8",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/6a1e9c50798c.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 11:20 am",
+     "photo": "tools/lineup_2027_r1/img/04e24da43e4c.jpg",
+     "play": "YVm2d7mOgCH8"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Healthier Folk",
+     "photo": "tools/lineup_2027_r1/img/f0c49857c21a.jpg",
+     "play": "YXRRt1_2x5Fo"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Psycho Speak",
+     "photo": "https://i.ytimg.com/vi/Mu-BIVBZyTA/maxres3.jpg",
+     "play": "YMu-BIVBZyTA"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Dry Food made year-end lists at Piccadilly Records",
+   "copy_text": "",
+   "source": "YE:2016:ART-000921:ALB-000912:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "A Place I'll Always Go came out Jun 16, 2017 on Polyvinyl, followed by Black Friday (2019) and Eye on the Bat (2023).",
+   "copy_text": "A Place I'll Always Go, on Polyvinyl",
+   "source": "RET:01256",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "A Place I'll Always Go made year-end lists at Digital Trends",
+   "copy_text": "",
+   "source": "YE:2016:ART-000921:ALB-001486:2017",
+   "from": "career_points",
+   "dup_of": "RET:01256",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Black Friday on Polyvinyl",
+   "copy_text": "",
+   "source": "ALB-002185",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Eye On The Bat made year-end lists at Double J, No Ripcord and Rolling Stone",
+   "copy_text": "Eye on the Bat comes out",
+   "source": "YE:2016:ART-000921:ALB-004371:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-11",
+   "y": 2026,
+   "m": 11,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Kempner plays Brooklyn alongside Julia Jacklin",
+   "copy_text": "Kempner plays Brooklyn alongside Julia Jacklin",
+   "copy_date": "Nov 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-11-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Death By Audio",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2013-11-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Death By Audio",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2016-02-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2016-02-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2017-08-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Saturn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2018-05-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2018-08-03",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Pioneer Works",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2019-07-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Rooftop, Elsewhere",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2024-04-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  },
+  {
+   "date": "2025-05-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000921"
+  }
+ ]
+}

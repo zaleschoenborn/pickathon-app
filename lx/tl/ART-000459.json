@@ -1,0 +1,240 @@
+{
+ "art_id": "ART-000459",
+ "name": "Friendship",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/friendship.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Dan Wriggins writes songs his own band describes as music for hunting and fishing, and for loitering outside a roadhouse on the haunted tundra. Okay in elevators, not great for dinner. Friendship plays dry, poetic indie rock with pedal steel.",
+  "p2": "Love the Stranger, their 2022 record, landed on BrooklynVegan's list of the year's 50 best albums. Caveman Wakes Up followed on Merge on May 16, 2025, and Stereogum made it Album of the Week. Four year-end lists, Rolling Stone's best indie rock albums among them, named it too.",
+  "p3": "In 2026 they came to the farm for the first time. They had announced a spring run of dates across the UK and Europe, including the Kilkenny Roots Festival in Ireland.",
+  "caption_2026": "First time on the farm, a year after Caveman Wakes Up.",
+  "title": "Dry, poetic indie rock with pedal steel, on Merge.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "a record made year-end lists at BrooklynVegan",
+   "copy_text": "",
+   "source": "YE:2026:ART-000459::2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "First demos at Lenderman and Hartzman's house",
+   "copy_text": "First demos at Lenderman and Hartzman's house",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "a record made year-end lists at BrooklynVegan, Rolling Stone and Stereogum",
+   "copy_text": "",
+   "source": "YE:2026:ART-000459::2025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Caveman Wakes Up, Friendship's album on Merge, came out May 16, 2025, and was Stereogum's Album of the Week.",
+   "copy_text": "Caveman Wakes Up, Stereogum's No. 5",
+   "source": "RET:D14l-0018",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced 2026 tour dates including a May 2026 UK and European run with stops such as Moth Club in London and Paradiso in Amsterdam.",
+   "copy_text": "",
+   "source": "RET:ON4a-0030",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Scheduled to perform at Kilkenny Roots Festival in Kilkenny, Ireland during May 2026 tour routing.",
+   "copy_text": "",
+   "source": "RET:ON4a-0031",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Caveman Wakes Up, a year on",
+   "copy_text": "Caveman Wakes Up, a year on",
+   "source": "lineup:friendship:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2950ee6437ed.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Grove",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/2950ee6437ed.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/b16d6288197d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 2 pm",
+     "photo": "tools/lineup_2027_r1/img/6ca66c424ed2.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Headline show at The Dome, London (May 11 2026)",
+   "copy_text": "Headline the Dome in London, their own show",
+   "source": "EV:RM0078568",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Osaka and Joyo, Japan",
+   "copy_text": "Osaka and Joyo, Japan",
+   "copy_date": "Oct 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-03-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "John Dee",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000459"
+  },
+  {
+   "date": "2022-03-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "John Dee",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000459"
+  },
+  {
+   "date": "2022-08-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Neighborhood Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000459"
+  },
+  {
+   "date": "2026-01-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "George's Majestic Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000459"
+  },
+  {
+   "date": "2026-05-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote ZaalParadiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000459"
+  }
+ ]
+}

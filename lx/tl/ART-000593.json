@@ -1,0 +1,336 @@
+{
+ "art_id": "ART-000593",
+ "name": "Jess Williamson",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jesswilliamson.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 0,
+  "rooms": 14,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Jess Williamson's albums keep landing on year-end lists. Cosmic Wink made two in 2018, including Uncut's 75 best albums, and Sorceress made two in 2020, including Gorilla vs. Bear's. Time Ain't Accidental, in 2023, made seven, among them Beats Per Minute's top 50.",
+  "p2": "It was nominated for a Libera Award. In 2024 she came to the farm.",
+  "p3": "",
+  "caption_2026": "Jess Williamson, 2024",
+  "title": "Three albums on year-end lists",
+  "file": "shelf_story_2026_chunk26_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2014-01",
+   "y": 2014,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Native State on Brutal Honest",
+   "copy_text": "",
+   "source": "ALB-000506",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-11",
+   "y": 2016,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Heart Song on Brutal Honest",
+   "copy_text": "",
+   "source": "ALB-001340",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Cosmic Wink made year-end lists at Uncut and Under the Radar",
+   "copy_text": "",
+   "source": "YE:2024:ART-000593:ALB-001803:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Sorceress made year-end lists at Gorilla vs. Bear and Hot Press",
+   "copy_text": "",
+   "source": "YE:2024:ART-000593:ALB-002537:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "I Walked With You a Ways, as Plains",
+   "copy_text": "I Walked With You a Ways, as Plains",
+   "copy_date": "2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Spoke with The Guardian in 2023 about her breakout fifth solo album Time Ain't Accidental following a relationship ending and personal reclamation.",
+   "copy_text": "Time Ain't Accidental, a Libera nominee",
+   "source": "RET:ORGB1-0386",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Time Ain't Accidental made year-end lists at Beats Per Minute, Gorilla vs. Bear and Paste",
+   "copy_text": "",
+   "source": "YE:2024:ART-000593:ALB-004326:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Woods, a Pumphouse session, Galaxy Barn",
+   "copy_text": "The Woods, a Pumphouse session, Galaxy Barn",
+   "source": "lineup:jesswilliamson:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ddc8ecf7ae24.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 5 pm",
+     "photo": "tools/lineup_2027_r1/img/ddc8ecf7ae24.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Sat 11:30 am",
+     "photo": "tools/lineup_2027_r1/img/eadb358cd7f9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 5 pm",
+     "photo": "tools/lineup_2027_r1/img/c0050eaa56b2.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Green Man in Wales, then End of the Road",
+   "copy_text": "Green Man in Wales, then End of the Road",
+   "copy_date": "Aug 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released A Mile South of Heaven on New West",
+   "copy_text": "A Mile South of Heaven, on New West",
+   "source": "ALB-007301",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-05-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Pete's Candy Store",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2010-05-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Pete's Candy Store",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2011-01-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2014-02-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Starlight Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2014-08-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2015-08-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Ace Hotel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2018-10-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Pustervik",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2019-10-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Gold Diggers",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2020-06-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2022-03-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tower Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2023-08-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Urban Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2024-08-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "CHALK",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2025-05-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Old Church",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  },
+  {
+   "date": "2027-01-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "9:30 Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000593"
+  }
+ ]
+}

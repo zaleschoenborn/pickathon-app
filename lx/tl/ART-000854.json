@@ -1,0 +1,202 @@
+{
+ "art_id": "ART-000854",
+ "name": "MØTRIK",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022,
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/mtrik.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 6
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Portland krautrock band formed in 2012; members Erik Golts, Cord Amato, Lee Ritter, Jonah Nolde and Dave Fulton.",
+   "copy_text": "Formed in Portland, coveralls and fog",
+   "source": "RET:00486",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2012",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, the self-titled Møtrik, released April 15, 2014 on Jealous Butcher Records, the year after the Portland band formed.",
+   "copy_text": "Their first record, on Jealous Butcher",
+   "source": "RET:D11d-0056",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Third full-length, the double LP MØØN: The Cosmic Electrics of MØTRIK, released November 12, 2021; Artificial Head came out May 15, 2020.",
+   "copy_text": "The double LP MØØN comes out",
+   "source": "RET:D11d-0057",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "MØØN: The Cosmic Electrics of MØTRIK; fourth album EARTH on Jealous Butcher Records, Nov 7, 2025.",
+   "copy_text": "",
+   "source": "RET:00487",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm set",
+   "copy_text": "Their first farm set",
+   "source": "lineup:mtrik:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/cb2c1ca8a216.jpg",
+   "play": "V763563198/9ce1a480d3",
+   "sets": [
+    {
+     "stage": "Edge",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/cb2c1ca8a216.jpg",
+     "play": "V763563198/9ce1a480d3"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with a Thursday night set",
+   "copy_text": "Back with a Thursday night set",
+   "source": "lineup:mtrik:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/hjGvAPoMQ-Q/maxres1.jpg",
+   "play": "YhjGvAPoMQ-Q",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Thu 2 pm",
+     "photo": "https://i.ytimg.com/vi/hjGvAPoMQ-Q/maxres1.jpg",
+     "play": "YhjGvAPoMQ-Q"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 9 pm",
+     "photo": "tools/lineup_2027_r1/img/f39a5405a19f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Windmill",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/359a2c719350.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Fourth full-length, EARTH, released on Jealous Butcher Records in fall 2025 (blue vinyl first pressing).",
+   "copy_text": "EARTH, their fourth record",
+   "source": "RET:D11d-0058",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The band released the album Earth in 2025 and played the OPB Think Out Loud studio on November 21, 2025;.",
+   "copy_text": "",
+   "source": "RET:01951",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2021-11-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Polaris Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000854"
+  },
+  {
+   "date": "2021-11-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Polaris Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000854"
+  }
+ ]
+}

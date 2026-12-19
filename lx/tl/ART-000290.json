@@ -1,0 +1,274 @@
+{
+ "art_id": "ART-000290",
+ "name": "Darol Anger",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2006
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/darolanger.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 18,
+  "first_reach": 6,
+  "with_copy_text": 3
+ },
+ "story": {
+  "closed": "Darol Anger was part of Fiddlers 4, with Bruce Molsky, Michael Doucet and Rushad Eggleston, nominated for the 2003 Grammy for Best Traditional Folk Album. He came to the farm in 2001, 2006 and 2008.",
+  "p2": "In 2020 the International Bluegrass Music Association gave him its Distinguished Achievement Award.",
+  "p3": "",
+  "caption_2026": "Back on the farm in 2008.",
+  "title": "A fiddler on three summers.",
+  "file": "shelf_story_2026_chunk11_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Fiddlers 4, with Bruce Molsky, Michael Doucet and Rushad Eggleston, was nominated for the 2003 Grammy for Best Traditional Folk Album; Anger has one nomination and no wins.",
+   "copy_text": "Fiddlers 4, a Grammy nominee",
+   "source": "RET:00096",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2003",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first farm visit",
+   "copy_text": "His first farm visit",
+   "source": "lineup:darolanger:2006",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View",
+     "when": "Sat 1 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 10 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "award_won",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won Distinguished Achievement Award, IBMA",
+   "copy_text": "The IBMA Distinguished Achievement Award",
+   "source": "AWD:AWDM00058",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Released Diary of a Fiddler #2: The Empty Nest",
+   "copy_text": "",
+   "source": "EV:RM0000515",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1999-08-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "1999-08-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "1999-08-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "1999-08-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Freight and Salvage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2005-03-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Boulder Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2005-03-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Boulder Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2005-05-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasshouse International Centre for Music",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2005-05-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasshouse International Centre for Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2005-05-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasshouse International Centre for Music",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2005-05-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Glasshouse International Centre for Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2006-05-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2006-05-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2007-09-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Ark",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2008-01-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kirkland Performance Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2015-12-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Sessions Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2015-12-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Sessions Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2016-03-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Isis Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  },
+  {
+   "date": "2016-03-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Isis Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000290"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "art_id": "ART-001102",
+ "name": "Soul Glo",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/soulglo.html"
+ },
+ "counts": {
+  "beats": 11,
+  "repeats": 1,
+  "rooms": 7,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Nigga In Me Is Me on SRA",
+   "copy_text": "",
+   "source": "ALB-002246",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Songs to Yeet at the Sun made year-end lists at The Alternative and The Needle Drop",
+   "copy_text": "",
+   "source": "YE:2022:ART-001102:ALB-002908:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Hardcore in the afternoon sun",
+   "copy_text": "Hardcore in the afternoon sun",
+   "source": "lineup:soulglo:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ab99fbe94da6.jpg",
+   "play": "YkSQ53FBMP4o",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/ab99fbe94da6.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/47fc90152076.jpg",
+     "play": "YkSQ53FBMP4o"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Diaspora Problems made year-end lists at Beats Per Minute, BrooklynVegan and Chorus.fm",
+   "copy_text": "Tops BrooklynVegan's and Revolver's year-end lists",
+   "source": "YE:2022:ART-001102:ALB-008020:2022",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-03",
+   "y": 2022,
+   "m": 3,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Diaspora Problems, on Epitaph",
+   "copy_text": "Diaspora Problems, on Epitaph",
+   "copy_date": "Mar 2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "They co-headlined a 2023 tour with Zulu — the Marquis in Denver, the Hawthorne in Portland, the Roxy in LA, the Sinclair in Boston (Consequence)",
+   "copy_text": "",
+   "source": "EV:RM0066583",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "They played Coachella in 2023 (Wikipedia)",
+   "copy_text": "",
+   "source": "EV:RM0066584",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-03",
+   "y": 2024,
+   "m": 3,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "An NPR Tiny Desk session followed on Mar 22 2024 (Wikipedia)",
+   "copy_text": "",
+   "source": "EV:RM0066557",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-03",
+   "y": 2024,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Performed an NPR Tiny Desk concert that sparked a mosh pit at NPR's offices.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0696",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "No. 71 of Rolling Stone's greatest punk albums",
+   "copy_text": "No. 71 of Rolling Stone's greatest punk albums",
+   "copy_date": "May 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "New songs on Epitaph that fall",
+   "copy_text": "New songs on Epitaph that fall",
+   "copy_date": "Sep 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-07-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mojo's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001102"
+  },
+  {
+   "date": "2014-07-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mojo's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001102"
+  },
+  {
+   "date": "2015-03-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Blue Note",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001102"
+  },
+  {
+   "date": "2016-12-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Majestic Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001102"
+  },
+  {
+   "date": "2018-11-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kung Fu Necktie",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001102"
+  },
+  {
+   "date": "2022-09-13",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Key Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001102"
+  },
+  {
+   "date": "2024-07-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The 27 Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001102"
+  }
+ ]
+}

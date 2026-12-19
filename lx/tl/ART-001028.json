@@ -1,0 +1,376 @@
+{
+ "art_id": "ART-001028",
+ "name": "Sallie Ford",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2010,
+  2013
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/sallieford.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 20,
+  "first_reach": 8,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The best new band year",
+   "copy_text": "The best new band year",
+   "source": "lineup:sallieford:2010",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/wFtWYIYbKUg/maxres1.jpg",
+   "play": "YwFtWYIYbKUg",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 6:15 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:30 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Take Down the Devil",
+     "photo": "https://i.ytimg.com/vi/wFtWYIYbKUg/maxres1.jpg",
+     "play": "YwFtWYIYbKUg"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Willamette Week's best new band",
+   "copy_text": "Willamette Week's best new band",
+   "copy_date": "2010",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First full-length with her band, Dirty Radio, released May 23, 2011 on Partisan, after a debut EP in 2009.",
+   "copy_text": "Playing Letterman, the year of Dirty Radio",
+   "source": "RET:D11d-0072",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album Dirty Radio, May 2011, and the debut EP of 2009; the band was signed by Partisan in 2010.",
+   "copy_text": "Dirty Radio, on Partisan",
+   "source": "RET:D11d-0073",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-08",
+   "y": 2011,
+   "m": 8,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Signed to Partisan Records and played Late Show with David Letterman Aug 2011",
+   "copy_text": "",
+   "source": "EV:RM0023501",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:sallieford:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/LM4EuiboXV8/maxres2.jpg",
+   "play": "YCBb8HyC5fKQ",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Fri 6:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 4:40 pm",
+     "photo": "https://i.ytimg.com/vi/LM4EuiboXV8/maxres2.jpg",
+     "play": "YCBb8HyC5fKQ"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "They Told Me",
+     "photo": "https://i.ytimg.com/vi/dyKD7iERVFs/maxres3.jpg",
+     "play": "YLM4EuiboXV8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014-10",
+   "y": 2014,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Slap Back on Vanguard",
+   "copy_text": "",
+   "source": "ALB-000657",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Soul Sick made year-end lists at Paste",
+   "copy_text": "Soul Sick, a solo record on Vanguard",
+   "source": "YE:2010:ART-001028:ALB-001349:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2009-12-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2009-12-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2009-12-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tennessee Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2009-12-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tennessee Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2009-12-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Tennessee Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2010-05-20",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "McMenamins Edgefield Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2010-07-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Top Hat Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2010-12-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2011-05-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Biltmore Cabaret",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2011-06-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2012-02-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Stereolux",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2012-06-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "L'Aéronef",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2013-06-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Chabada",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2013-11-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cirque Royal / Koninklijk Circus",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2014-12-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Wild Buffalo House Of Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2015-03-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "L'Aéronef",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2015-10-31",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Bilbao Exhibition Centre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2017-03-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Grand Mix",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2018-05-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Sweetwater Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  },
+  {
+   "date": "2019-03-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Sunset Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001028"
+  }
+ ]
+}

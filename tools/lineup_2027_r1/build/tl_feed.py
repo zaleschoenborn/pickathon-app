@@ -1,0 +1,224 @@
+"""Uncut timeline feed per subject (design_studio-462/-464, Zale Dec 17 2026): "keep the chain, stop the trimming; the card cuts".
+
+Writes lx/tl/<ART>.json: every beat we hold for the subject, in date order, with nothing capped and nothing picked, plus every
+room-size step and every Pickathon visit. The phone shelf (lx/a/*.html) does not read this file and is not changed by it.
+
+Inputs (all read-only, each one live copy per CURRENT.md):
+  ledger/career_points.csv        derived from Artist Classification's checked export + research store (career_points.py)
+  stream/room_steps_*.csv         Artist Classification room steps (Zale's cut-offs: Clubs <600, Halls 600-1,499, Theaters 1,500+,
+                                  Amphitheaters 4,000+, Arenas 8,000+); first_reach rows are the line's steps up
+  stream/shelf_copy_*.csv         Copy Review's wording: beats, before/after ledger, a bold caption per visit
+  lx/a/<slug>.html                the built shelf page: each visit's photo and play ids, so the card reads one list
+
+Usage (from tools/lineup_2027_r1/build):  python3 -I tl_feed.py shakeygraves fruitbats      (slugs)
+                                          python3 -I tl_feed.py --all
+Rules kept: raw rows are never renamed; join on ART id; class words and room numbers are not written (rooms carry tier and
+venue only); a repeat is marked dup_of, never dropped; a future item is future=true only when dated and sourced.
+"""
+import csv, glob, hashlib, json, os, re, sys, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+OUTDIR = os.path.join(REPO, 'lx', 'tl')
+TODAY = os.environ.get('TL_TODAY') or datetime.date.today().isoformat()
+TIERS = ['Clubs', 'Halls', 'Theaters', 'Amphitheaters', 'Arenas']
+MON = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
+SMALL = {'of', 'the', 'a', 'an', 'and', 'to', 'in', 'on', 'for', 'my', 'i', 'or', 'at', 'his', 'her', 'with', 'was', 'is', 'as', 'by', 'from'}
+
+
+def nk(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
+
+
+def toks(s): return {w for w in re.findall(r"[a-z0-9']+", (s or '').lower()) if w not in SMALL and len(w) > 1}
+
+
+def sha(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:8]
+
+
+def newest(pattern):
+    fs = sorted(glob.glob(os.path.join(HERE, pattern)))
+    if not fs: sys.exit('missing input: ' + pattern)
+    return fs[-1]
+
+
+CP = os.path.join(HERE, 'ledger', 'career_points.csv')
+RS = newest('stream/room_steps_*.csv')
+SC = newest('stream/shelf_copy_*.csv')
+
+
+def _rows(pat):
+    out = []
+    for f in sorted(glob.glob(os.path.join(HERE, pat))):
+        out += [(f, r) for r in csv.DictReader(open(f, encoding='utf-8-sig'))]
+    return out
+
+
+# Copy's new fields (Dec 18, copy_review-235): story_closed / story_p2 / story_p3 per ART, one new file per chunk; the newest chunk row for an ART wins
+STORY = {}
+for _f, _r in _rows('stream/shelf_story_*chunk*.csv'):
+    if _r.get('art_id'): STORY[_r['art_id']] = {'closed': _r['story_closed'], 'p2': _r['story_p2'], 'p3': _r['story_p3'], 'caption_2026': _r.get('caption_2026', ''),
+                                                  'title': _r.get('title', ''), 'file': os.path.basename(_f)}
+# a one-line caption Copy sets on a visit year (Fruit Bats 2015: filmed on the farm, off the lineup)
+VCAP = {(_r['art_id'], str(_r['year'])): _r['caption'] for _f, _r in _rows('stream/*visit_caption*.csv') if _r.get('caption', '').strip()}
+
+
+def date_of(y, m):
+    return '%s-%02d' % (y, int(m)) if y and m else (y or '')
+
+
+def copy_date(s):
+    """'Oct 2014' -> (2014, 10); '2015' -> (2015, None)"""
+    s = (s or '').strip()
+    m = re.match(r'^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$', s)
+    if m and m.group(1).lower() in MON: return int(m.group(2)), MON[m.group(1).lower()]
+    m = re.match(r'^(\d{4})(?:-(\d{2}))?', s)
+    return (int(m.group(1)), int(m.group(2)) if m.group(2) else None) if m else (None, None)
+
+
+def lead(t):
+    """the repeated-news test the shelf build uses: two lines in one year opening on the same title tell one thing"""
+    t = re.sub(r'^(Released|Debut)\s+', '', (t or '').strip())
+    w = []
+    for x in t.split():
+        c = re.sub(r"[^\w&']", '', x)
+        if not c: break
+        if c[0].isupper() or (w and c.lower() in SMALL): w.append(c.lower())
+        else: break
+        if re.search(r'[?!:(,.]$', x): break
+    while w and w[-1] in SMALL: w.pop()
+    if len(w) < 2 or w[0] in ('he', 'she', 'they', 'his', 'her', 'their', 'the', 'won', 'nominated', 'on', 'played', 'taped', 'headlined', 'in', 'after', 'by'): return ''
+    return ' '.join(w)
+
+
+def load():
+    pts, rooms, copy = {}, {}, {}
+    for r in csv.DictReader(open(CP, encoding='utf-8')):
+        pts.setdefault(r['art_id'], []).append(r)
+    for r in csv.DictReader(open(RS, encoding='utf-8')):
+        rooms.setdefault(r['art_id'], []).append(r)
+    for r in csv.DictReader(open(SC, encoding='utf-8')):
+        for a in (r.get('art_id') or '').split(';'):
+            if a.strip(): copy[a.strip()] = r
+    return pts, rooms, copy
+
+
+def visits_from_page(slug):
+    """each Pickathon visit from the built shelf page: Copy's caption, and the photo and play ids the shelf already shows"""
+    p = os.path.join(REPO, 'lx', 'a', slug + '.html')
+    if not os.path.exists(p): return {}
+    h = open(p, encoding='utf-8').read()
+    out = {}
+    for chunk in h.split('<li class="ap2-s"')[1:]:
+        ym = re.match(r'\s*data-sy="(\d{4})"', chunk)
+        if not ym: continue
+        y = ym.group(1)
+        vl = re.search(r'<b class="ap2-vl">(.*?)</b>', chunk, re.S)
+        sets = []
+        for t in re.finditer(r'<(button|div) class="ap2-t(?:\s[^"]*)?"([^>]*)>(.*?)</\1>', chunk, re.S):
+            attrs, body = t.group(2), t.group(3)
+            sn = re.search(r'<b>(.*?)</b>', body, re.S); em = re.search(r'<em>(.*?)(?:<span|</em>)', body, re.S)
+            im = re.search(r'<span class="ap2-th"><img[^>]*src="([^"]+)"', body)
+            u = re.search(r'data-u="([^"]+)"', attrs)
+            sets.append({'stage': re.sub('<[^>]+>', '', sn.group(1)).strip() if sn else '',
+                         'when': re.sub('<[^>]+>', '', em.group(1)).strip() if em else '',
+                         'photo': im.group(1) if im else '', 'play': u.group(1) if u else ''})
+        out[y] = {'caption': re.sub('<[^>]+>', '', vl.group(1)).strip() if vl else '', 'sets': sets,
+                  'photo': next((s['photo'] for s in sets if s['photo']), ''), 'play': next((s['play'] for s in sets if s['play']), '')}
+    return out
+
+
+def build(art, name, slug, pts, rooms, copy):
+    beats = []
+    for r in pts.get(art, []):
+        y, m = r['year'], r['month']
+        beats.append({'date': date_of(y, m), 'y': int(y), 'm': int(m) if m else None, 'kind': r['kind'], 'rank': int(r['rank']),
+                      'checked': r['checked'], 'text': r['text'], 'copy_text': '', 'source': r['fact_id'], 'from': 'career_points', 'dup_of': ''})
+    UP = os.path.join(HERE, 'ledger', 'upcoming.csv')
+    if os.path.exists(UP):                    # unconfirmed future dates: in the feed, never printable until a second source confirms
+        for r in csv.DictReader(open(UP, encoding='utf-8')):
+            if r['art_id'] != art: continue
+            y, m = int(r['date'][:4]), (int(r['date'][5:7]) if len(r['date']) >= 7 else None)
+            beats.append({'date': r['date'], 'y': y, 'm': m, 'kind': 'after', 'rank': 3, 'checked': 'no', 'printable': False, 'text': r['text'],
+                          'copy_text': '', 'source': r['fact_id'], 'from': 'upcoming', 'dup_of': '', 'url': r['url']})
+    C = copy.get(art)
+    cs = []                                  # Copy's own lines for this subject: beats, then the dated before/after ledger
+    if C:
+        try:
+            for d, t in json.loads(C.get('beats') or '[]'): cs.append((d, t, 'copy_beats'))
+        except Exception: pass
+        for k in ('before', 'after'):
+            if (C.get(k) or '').strip() and (C.get(k + '_date') or '').strip(): cs.append((C[k + '_date'], C[k], 'copy_' + k))
+    for d, t, frm in cs:
+        y, m = copy_date(d)
+        if not y: continue
+        ct = toks(t)
+        best, bs = None, 0
+        for b in beats:
+            if b['from'] != 'career_points' or b['y'] != y or b['copy_text']: continue
+            if m and b['m'] and b['m'] != m: continue
+            bt = toks(b['text']); s = len(ct & bt) / max(1, min(len(ct), len(bt)))
+            if s > bs: best, bs = b, s
+        if best and bs >= 0.4:
+            best['copy_text'] = t; best['copy_date'] = d      # Copy's wording rides on the same fact; Copy's date stays as Copy wrote it
+        else:
+            beats.append({'date': date_of(y, m), 'y': y, 'm': m, 'kind': frm, 'rank': 3, 'checked': 'copy', 'text': t, 'copy_text': t,
+                          'copy_date': d, 'source': 'shelf_copy:' + os.path.basename(SC), 'from': frm, 'dup_of': ''})
+    # a repeat is marked, never dropped: same text, or same year opening on the same title (the stronger line stays as the original)
+    order = sorted(range(len(beats)), key=lambda i: (beats[i]['rank'], -len(beats[i]['text'])))
+    seen, seen_lead = {}, {}
+    for i in order:
+        b = beats[i]
+        if b['text'] in seen: b['dup_of'] = seen[b['text']]; continue
+        L = lead(b['text'])
+        if L and (b['y'], L) in seen_lead: b['dup_of'] = seen_lead[(b['y'], L)]; continue
+        seen[b['text']] = b['source']
+        if L: seen_lead[(b['y'], L)] = b['source']
+    visits = visits_from_page(slug) if slug else {}
+    for y, v in sorted(visits.items()):
+        beats.append({'date': y, 'y': int(y), 'm': None, 'kind': 'pickathon', 'rank': 0, 'checked': 'yes', 'text': v['caption'],
+                      'copy_text': v['caption'], 'source': 'lineup:%s:%s' % (slug, y), 'from': 'shelf', 'dup_of': '',
+                      'photo': v['photo'], 'play': v['play'], 'sets': v['sets']})
+    for b in beats:
+        if b['kind'] == 'pickathon' and (art, str(b['y'])) in VCAP and not b['copy_text']:
+            b['text'] = b['copy_text'] = VCAP[(art, str(b['y']))]; b['copy_from'] = 'visit_caption'
+    for b in beats:
+        b['date'] = str(b['date'])
+        b['when'] = 'pickathon' if b['kind'] == 'pickathon' else ('future' if b['kind'] not in ('award_nom','award_won','award') and b['date'] > TODAY[:len(b['date'])] and b['date'] > TODAY[:4] else 'past')
+        b['future'] = b['when'] == 'future'
+    beats.sort(key=lambda b: (b['date'], b['kind'] != 'pickathon', b['rank']))
+    rm = []
+    for r in sorted(rooms.get(art, []), key=lambda r: (r['date'], TIERS.index(r['tier']) if r['tier'] in TIERS else 9)):
+        if r['tier'] not in TIERS: continue
+        rm.append({'date': r['date'], 'tier': TIERS.index(r['tier']), 'word': r['tier'], 'venue': r['venue'],
+                   'first': r['kind'] == 'first_reach', 'kind': r['kind'], 'art_id': art})
+    return {'art_id': art, 'name': name, 'built': TODAY, 'rules': 'tl_feed v1', 'pickathon': sorted(int(y) for y in visits),
+            'sources': {'career_points': 'sha ' + sha(CP), 'room_steps': os.path.basename(RS) + ' sha ' + sha(RS),
+                        'shelf_copy': os.path.basename(SC) + ' sha ' + sha(SC), 'shelf_page': 'lx/a/%s.html' % slug if slug else ''},
+            'counts': {'beats': len(beats), 'repeats': sum(1 for b in beats if b['dup_of']), 'rooms': len(rm), 'first_reach': sum(1 for r in rm if r['first']),
+                       'with_copy_text': sum(1 for b in beats if b['copy_text'])},
+            'story': STORY.get(art), 'beats': beats, 'rooms': rm}
+
+
+def main():
+    args = sys.argv[1:]
+    if not args: sys.exit(__doc__)
+    pts, rooms, copy = load()
+    byslug = {}
+    for a, r in copy.items(): byslug[nk(r['act'])] = (a, r['act'])
+    targets = []
+    if args == ['--all']:
+        for s, (a, n) in byslug.items(): targets.append((a, n, s if os.path.exists(os.path.join(REPO, 'lx', 'a', s + '.html')) else ''))
+    else:
+        for s in args:
+            if s not in byslug: sys.exit('no Copy row for slug ' + s)
+            targets.append((byslug[s][0], byslug[s][1], s))
+    os.makedirs(OUTDIR, exist_ok=True)
+    for a, n, s in targets:
+        doc = build(a, n, s, pts, rooms, copy)
+        json.dump(doc, open(os.path.join(OUTDIR, a + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(a, n, doc['counts'])
+
+
+if __name__ == '__main__':
+    main()

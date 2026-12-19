@@ -1,0 +1,224 @@
+{
+ "art_id": "ART-000796",
+ "name": "Mary Flower",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2005
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/maryflower.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Indiana-born blues and ragtime fingerstyle guitarist who moved from Denver to Portland in 2004; signed to Yellow Dog Records.",
+   "copy_text": "From Denver to Portland",
+   "source": "RET:00010",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2004",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "A blues and ragtime fingerstyle guitarist and lap-slide player who moved from Denver to Portland in 2004.",
+   "copy_text": "",
+   "source": "RET:00078",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005",
+   "y": 2005,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Fingerstyle blues on the farm",
+   "copy_text": "Fingerstyle blues on the farm",
+   "source": "lineup:maryflower:2005",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Set",
+     "when": "Sat 3 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "She finished in the top three at the National Fingerpicking Guitar Championship, the only woman to do so twice, and was a Blues Music Award nominee in 2008, 2012 and 2016.",
+   "copy_text": "The first of three Blues Music Award nominations",
+   "source": "RET:00079",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2008",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Blues Music Award nominee Acoustic Artist of the Year (Blues Foundation; regional/genre nomination), Blues Music Awards",
+   "copy_text": "",
+   "source": "AWD:AWDM03143",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Blues Music Award nominee Ragpicker String Band (Blues Foundation), Blues Music Awards",
+   "copy_text": "",
+   "source": "AWD:AWDM03145",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Cascade Blues Association Hall of Fame",
+   "copy_text": "The Cascade Blues Association Hall of Fame",
+   "copy_date": "2018",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-10",
+   "y": 2025,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Appeared on OPB's Think Out Loud ahead of receiving Folk Alliance Region-West's Best of the West Artist Award on October 11, 2025.",
+   "copy_text": "Folk Alliance West's Best of the West",
+   "source": "RET:ORGB1-1384",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1996-09-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fox Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000796"
+  },
+  {
+   "date": "1996-09-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fox Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000796"
+  },
+  {
+   "date": "2003-07-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Evening Muse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000796"
+  },
+  {
+   "date": "2003-07-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Evening Muse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000796"
+  },
+  {
+   "date": "2013-03-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Aladdin Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000796"
+  },
+  {
+   "date": "2014-05-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alberta Rose Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000796"
+  },
+  {
+   "date": "2015-02-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "McMenamins Crystal Ballroom",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000796"
+  }
+ ]
+}

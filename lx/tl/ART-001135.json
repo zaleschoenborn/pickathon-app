@@ -1,0 +1,210 @@
+{
+ "art_id": "ART-001135",
+ "name": "Sweet Spirit",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/sweetspirit.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Austin band fronted by Sabrina Ellis, put together around 2014 after her earlier band Bobby Jealousy broke up; Ellis also leads A Giant Dog.",
+   "copy_text": "",
+   "source": "RET:00937",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First studio full-length Cokomo on Nine Mile Records, reviewed October 2015.",
+   "copy_text": "Cokomo, on Nine Mile",
+   "source": "RET:D11d-0083",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Cokomo (Nine Mile, 2015) was their first album; the Austin Chronicle's Kevin Curtin reviewed it Oct 30, 2015. A second full-length came out in spring 2017.",
+   "copy_text": "",
+   "source": "RET:00938",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A second record that spring",
+   "copy_text": "A second record that spring",
+   "source": "lineup:sweetspirit:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6476d03ba599.jpg",
+   "play": "Ycfp_8non4J4",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Thu 10:15 pm",
+     "photo": "tools/lineup_2027_r1/img/6476d03ba599.jpg",
+     "play": "Ycfp_8non4J4"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/d2a209120c7c.jpg",
+     "play": "YG6MxNiWGijo"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Salvation",
+     "photo": "https://i.ytimg.com/vi/NiFDFr3-l98/maxres3.jpg",
+     "play": "V259737566/05b99c493a"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Rebel Rebel",
+     "photo": "tools/lineup_2027_r1/img/08acd2c1069f.jpg",
+     "play": "Y0BYb4L99maQ"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0050511",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-05",
+   "y": 2020,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Trinidad on Merge",
+   "copy_text": "Trinidad, on Merge",
+   "source": "ALB-002599",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-10-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hotel Vegas",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001135"
+  },
+  {
+   "date": "2014-10-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Control Room, Empire Control Room & Garage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001135"
+  },
+  {
+   "date": "2015-08-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paper Tiger",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001135"
+  },
+  {
+   "date": "2016-01-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paper Tiger",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001135"
+  },
+  {
+   "date": "2017-02-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Waller Creek Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001135"
+  },
+  {
+   "date": "2018-05-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "World Cafe Live - Upstairs",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001135"
+  },
+  {
+   "date": "2021-12-11",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Garage, Empire Control Room & Garage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001135"
+  }
+ ]
+}

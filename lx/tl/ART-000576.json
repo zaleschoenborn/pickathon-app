@@ -1,0 +1,339 @@
+{
+ "art_id": "ART-000576",
+ "name": "Jamila Woods",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jamilawoods.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 10,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Jamila Woods is a Chicago poet and singer, born October 6, 1989 and raised in Beverly on the far South Side. Her first chapbook, The Truth About Dolls, came out in 2012.",
+  "p2": "She was associate artistic director at Young Chicago Authors, running the Louder Than a Bomb youth poetry festival while making music. Her debut, Heavn, came out July 11, 2016 on SoundCloud and made nine year-end lists, including NPR's 50 best and Pitchfork's, where it ranked 36th.",
+  "p3": "",
+  "caption_2026": "Jamila Woods, 2016",
+  "title": "A poet and educator from Chicago's South Side",
+  "file": "shelf_story_2026_chunk25_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Chicago poet and singer from the far South Side, born Oct 6, 1989; her first chapbook, The Truth About Dolls, came out in 2012.",
+   "copy_text": "",
+   "source": "RET:01361",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "HEAVN made year-end lists at Consequence of Sound, Esquire and Exclaim!",
+   "copy_text": "Heavn, on the year-end lists",
+   "source": "YE:2018:ART-000576:ALB-001232:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-07",
+   "y": 2016,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Heavn came out Jul 11, 2016 on SoundCloud and landed on year-end lists at NPR, Esquire, Consequence of Sound and Pitchfork.",
+   "copy_text": "",
+   "source": "RET:01362",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Raised in Beverly on Chicago's far South Side, she was associate artistic director at Young Chicago Authors, running the Louder Than a Bomb youth poetry festival while making music.",
+   "copy_text": "",
+   "source": "RET:02345",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0053681",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Between Heavn and LEGACY!",
+   "copy_text": "Between Heavn and LEGACY!",
+   "source": "lineup:jamilawoods:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a869d5f563eb.jpg",
+   "play": "YNpEu76SXnCk",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Sat 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/a869d5f563eb.jpg",
+     "play": "YNpEu76SXnCk"
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 10 pm",
+     "photo": "tools/lineup_2027_r1/img/5c3798f9a51b.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0053700",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Legacy! Legacy! came out May 10, 2019 on Jagjaguwar with every track named for an artist of color; Christgau graded it B+, and Water Made Us (2023) got an A-.",
+   "copy_text": "LEGACY! LEGACY!, on Jagjaguwar",
+   "source": "RET:01364",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "LEGACY! LEGACY! made year-end lists at Albumism, Billboard and BrooklynVegan",
+   "copy_text": "",
+   "source": "YE:2018:ART-000576:ALB-002117:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-01",
+   "y": 2021,
+   "m": 1,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On The Late Show with Stephen Colbert",
+   "copy_text": "",
+   "source": "EV:RM0053749",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Water Made Us made year-end lists at Consequence, Entertainment Weekly and PopMatters",
+   "copy_text": "Water Made Us, her third album, comes out",
+   "source": "YE:2018:ART-000576:ALB-004526:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-10",
+   "y": 2023,
+   "m": 10,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Water Made Us (Oct 13 2023, Jagjaguwar), 'Tiny Garden' No. 29 Adult Alternative Airplay",
+   "copy_text": "",
+   "source": "EV:RM0053785",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released You Are Spring! on Bayonet Records",
+   "copy_text": "You Are Spring!, her next record, comes out",
+   "source": "ALB-007108",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-01-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Metro",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2016-12-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rough Trade NYC",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2016-12-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rickshaw Stop",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2018-02-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Village Underground",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2020-01-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Music Center at Strathmore",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2020-01-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Music Center at Strathmore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2021-12-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Metro",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2023-03-01",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "SPACE",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2024-04-30",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "VEGA",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  },
+  {
+   "date": "2025-04-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fine Line",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000576"
+  }
+ ]
+}

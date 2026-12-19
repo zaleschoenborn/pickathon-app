@@ -1,0 +1,216 @@
+{
+ "art_id": "ART-000431",
+ "name": "Feufollet",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/feufollet.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Feufollet's En Couleurs was nominated for the 2011 Grammy for Best Zydeco or Cajun Music Album. Two Universes came out March 24, 2015, their first album in five years, with Kelli Jones-Savoy replacing Anna Laura Edmiston.",
+  "p2": "Prends Courage, a career-spanning retrospective of unreleased recordings, came out in 2019.",
+  "p3": "They came to the farm in 2022.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "A Grammy nomination, then a retrospective.",
+  "file": "shelf_story_2026_chunk16_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "award",
+   "rank": 1,
+   "checked": "yes",
+   "text": "En Couleurs was nominated for the Grammy for Best Zydeco or Cajun Music Album (nomination, not a win) and won Best Cajun Band at New Orleans's Big Easy Music Awards.",
+   "copy_text": "Grammy nomination for En Couleurs",
+   "source": "RET:00965",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-03",
+   "y": 2015,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Two Universes came out March 24, 2015, their first album in five years, with Kelli Jones-Savoy replacing Anna Laura Edmiston; NPR's World Cafe said it is a pop album and a very good one.",
+   "copy_text": "Two Universes, their first in five years",
+   "source": "RET:00966",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Prends Courage, a career-spanning retrospective of unreleased recordings, came out in 2019; NPR's World Cafe featured the band in its Acadiana showcase in May 2025.",
+   "copy_text": "Prends Courage gathers their unreleased recordings",
+   "source": "RET:00967",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A Cajun dance party at 1 a.m.",
+   "copy_text": "A Cajun dance party at 1 a.m.",
+   "source": "lineup:feufollet:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ff91c0a876a1.jpg",
+   "play": "YfaOm-7saBbQ",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 9 pm",
+     "photo": "tools/lineup_2027_r1/img/ff91c0a876a1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 am, late",
+     "photo": "tools/lineup_2027_r1/img/e2e8b1e0861f.jpg",
+     "play": "YfaOm-7saBbQ"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Jamais Un Autre Chance",
+     "photo": "https://i.ytimg.com/vi/ct3tvx76hs8/maxres1.jpg",
+     "play": "Yct3tvx76hs8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "World Cafe's Acadiana showcase",
+   "copy_text": "World Cafe's Acadiana showcase",
+   "copy_date": "May 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-07-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Ark",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2007-08-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Chelsea's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2009-02-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Bomhard Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2012-05-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Howlin' Wolf",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2014-08-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "One Eyed Jacks",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2015-03-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2016-06-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Continental Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2018-06-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  },
+  {
+   "date": "2021-07-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hideaway on Lee",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000431"
+  }
+ ]
+}

@@ -48,7 +48,7 @@ const SNAP = (list) => {
       for (let y = 0; y < 16000; y += 450) { await pg.evaluate((y) => { const m = document.getElementById('pk-scroll-phone') || document.getElementById('pk-scroll-desk'); if (m) m.scrollTop = y; window.scrollTo(0, y); }, y); await pg.waitForTimeout(160); if (y % 1350 === 0) await snap(); }
       await pg.waitForTimeout(1500); await snap();
       // use the day picker: tap day tiles one after another (selected, unavailable, summary and warning states appear)
-      const tiles = await pg.$$('#tk7 .t7-tile, #tk7 [class*="t7-"] button');
+      const tiles = await pg.$$('#tk7 .t8-day, #tk7 .t7-tile, #tk7 [class*="t7-"] button, #tk7 [class*="t8-"] button'); /* Dec 18: Home's ticket section is step one (t8 tiles), design_home */
       for (let i = 0; i < Math.min(tiles.length, 9); i++) { try { await tiles[i].scrollIntoViewIfNeeded({ timeout: 1500 }); await tiles[i].click({ timeout: 1500, force: true }); await pg.waitForTimeout(250); await snap(); } catch (e) {} }
       // open the Menu sheet (phone browser) so its styles, which live in the Plan group, count as used
       try { const mn = pg.locator("button[aria-label='Menu']:visible").first(); if (await mn.count()) { await mn.click({ timeout: 1500, force: true }); await pg.waitForTimeout(900); await snap(); } } catch (e) {}

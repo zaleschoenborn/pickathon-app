@@ -1,0 +1,311 @@
+{
+ "art_id": "ART-000848",
+ "name": "Moon Duo",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/moonduo.html"
+ },
+ "counts": {
+  "beats": 11,
+  "repeats": 1,
+  "rooms": 11,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Guitarist Ripley Johnson of Wooden Shjips and keyboardist Sanae Yamada formed the band in 2009.",
+   "copy_text": "Ripley Johnson and Sanae Yamada start the duo",
+   "source": "RET:01754",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2009",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-02",
+   "y": 2010,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Escape on Woodsist",
+   "copy_text": "",
+   "source": "ALB-000848",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-03",
+   "y": 2011,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mazes on Sacred Bones, Souterrain Transmissions",
+   "copy_text": "",
+   "source": "ALB-000515",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Circles made year-end lists at Piccadilly Records",
+   "copy_text": "",
+   "source": "YE:2016:ART-000848:ALB-000296:2012",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-02",
+   "y": 2015,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Shadow of the Sun, their third album, came out 27 Feb 2015 on Sacred Bones; drummer John Jeffrey joined in 2013.",
+   "copy_text": "Shadow of the Sun, on Sacred Bones",
+   "source": "RET:01755",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Motorik drones on the farm",
+   "copy_text": "Motorik drones on the farm",
+   "source": "lineup:moonduo:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/de6337b09589.jpg",
+   "play": "Yc_Z-PcTB7_o",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 5 pm",
+     "photo": "tools/lineup_2027_r1/img/de6337b09589.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 8:10 pm",
+     "photo": "tools/lineup_2027_r1/img/ee4e7053bde2.jpg",
+     "play": "Yc_Z-PcTB7_o"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Sanae Yamada noted in 2017 that the duo left San Francisco because they could not afford to live there while trying to be full-time musicians.",
+   "copy_text": "",
+   "source": "RET:ORGB1-1506",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Occult Architecture, Vol. 1 made year-end lists at Piccadilly Records and musicOMH",
+   "copy_text": "",
+   "source": "YE:2016:ART-000848:ALB-001338:2017",
+   "from": "career_points",
+   "dup_of": "ALB-001443",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-05",
+   "y": 2017,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Occult Architecture, Vol. 2 on Sacred Bones",
+   "copy_text": "Occult Architecture comes out",
+   "source": "ALB-001443",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Stars Are The Light made year-end lists at Drift and Passion of the Weiss",
+   "copy_text": "",
+   "source": "YE:2016:ART-000848:ALB-002262:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Johnson's monthly NTS show, The Head Zone",
+   "copy_text": "Johnson's monthly NTS show, The Head Zone",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-06-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2010-07-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Prince Albert",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2010-07-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Corsica Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2011-06-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le Temps Machine",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2012-10-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knitting Factory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2013-07-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2014-11-24",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Fillmore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2016-06-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "An Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2017-06-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Rockstore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2022-11-03",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  },
+  {
+   "date": "2023-07-15",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Van Buren",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000848"
+  }
+ ]
+}

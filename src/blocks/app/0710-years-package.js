@@ -1257,7 +1257,7 @@ class Component extends DCLogic {
       delete entry.arch;
       if (this.state.luArch) entry.arch = /^(disc|leg|deep)$/.test(this.state.luYear || '') ? this.state.luYear : 'all';
     }
-    if (r === 'act') entry._tm = this.state.tmY || '';
+    if (r === 'act' && !entry.noTm) entry._tm = this.state.tmY || '';   /* Dec 17 (user_testing): a #/artist/x link carried the last year page's year into the address */
     if (replace) stack[stack.length - 1] = entry;
     else stack.push(entry);
     var upd = { stack: stack, menu: false };
@@ -1345,6 +1345,17 @@ class Component extends DCLogic {
           var h = window.__pkVisH1(),
             t = h ? (h.textContent || '').trim() : '',
             n = (t ? t.slice(0, 60) + ' · ' : '') + 'Pickathon';
+          /* Dec 17 (user_testing): Lineup, year, artist and Watch screens draw inside a shadow root with no h1 the app can see,
+             so their tab and share-sheet title said only "Pickathon". Name them from the route. */
+          var S = window.__pkSt, e = S && S.stack && S.stack[S.stack.length - 1];
+          if (e && e.r === 'act' && e.n) n = e.n + ' at Pickathon';   /* no year: a link can carry a year the act didn't play */
+          else if (e && e.r === 'past' && e.y) n = 'Pickathon ' + e.y;
+          else if (e && e.r === 'lineup') n = (e.arch ? 'Archive' : 'The 2027 lineup') + ' · Pickathon';
+          else if (e && e.r === 'watch') n = 'Watch · Pickathon';
+          if (e && (e.r === 'act' || e.r === 'past') && window.__lxKey && window.__lxReady) {
+            var rd = window.__lxReady();
+            if (!window.__lxKey(e.r, e, S) && (e.r === 'past' ? rd !== -1 : rd === 1)) n = 'Not found · Pickathon';
+          }
           if (document.title !== n) document.title = n;
         } catch (e) {}
       };
@@ -4048,6 +4059,23 @@ class Component extends DCLogic {
         };
       })(),
       lxKey: LXK,
+      /* Dec 17 (user_testing, Zale): a year or artist that doesn't exist says so; only a real load failure asks to try again */
+      lxMsg: (function () {
+        var rdy = window.__lxReady ? window.__lxReady() : 0,
+          miss = !LXK && ((R === 'past' && rdy !== -1) || (R === 'act' && rdy === 1));
+        if (!miss)
+          return { h: 'Couldn’t load this page', p: 'Check your connection and try again.', b: 'Try again', go: function () { try { location.reload(); } catch (e) {} } };
+        var y = String((cur && cur.y) || ''),
+          watch = function () { try { if (window.__pkGo) window.__pkGo('watch', {}); } catch (e) {} };
+        if (R === 'past')
+          return {
+            h: y ? 'No Pickathon in ' + y : 'No Pickathon that year',
+            p: y === '2020' || y === '2021' ? 'The festival took 2020 and 2021 off. Every other summer since 1999 is here.' : 'Pickathon began in 1999. Every summer since is here.',
+            b: 'See every summer',
+            go: watch,
+          };
+        return { h: 'We can’t find that artist', p: 'No one by that name is on a Pickathon lineup yet.', b: 'See every summer', go: watch };
+      })(),
       lxRetry: function () {
         try {
           location.reload();

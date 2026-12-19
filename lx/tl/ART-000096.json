@@ -1,0 +1,296 @@
+{
+ "art_id": "ART-000096",
+ "name": "Black Belt Eagle Scout",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/blackbelteaglescout.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 2,
+  "rooms": 9,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Katherine Paul grew up on the Swinomish reservation in Washington, in a family focused on native drumming and singing. In 2007 she moved to Portland for college and got involved with the Rock'n'Roll Camp for Girls.",
+  "p2": "Her debut as Black Belt Eagle Scout, Mother of My Children, came out on Good Cheer in 2017 and was reissued by Saddle Creek. It made two year-end lists in 2018.",
+  "p3": "At the Party with My Brown Friends, on Saddle Creek in 2019, was produced by Paul herself and made three lists. That summer she made her Pickathon debut.",
+  "caption_2026": "Her Pickathon debut.",
+  "title": "From the Swinomish reservation to Saddle Creek.",
+  "file": "shelf_story_2026_chunk4_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Katherine Paul grew up on the Swinomish reservation in Washington and formed Black Belt Eagle Scout after her mentor Genevieve Elverum died in 2016; she wrote her debut to work through that grief.",
+   "copy_text": "",
+   "source": "RET:02363",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Mother of My Children made year-end lists at Digital Trends and Under the Radar",
+   "copy_text": "",
+   "source": "YE:2019:ART-000096:ALB-001922:2018",
+   "from": "career_points",
+   "dup_of": "RET:01911",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-09",
+   "y": 2018,
+   "m": 9,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Mother of My Children came out on Good Cheer in 2017 and was reissued by Saddle Creek.",
+   "copy_text": "Mother of My Children, her debut",
+   "source": "RET:01911",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A month before her second album",
+   "copy_text": "A month before her second album",
+   "source": "lineup:blackbelteaglescout:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d8cb68795457.jpg",
+   "play": "V356799265/e5fb99766f",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 4:20 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Treeline Stage",
+     "when": "Sun 3:10 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/d8cb68795457.jpg",
+     "play": "V356799265/e5fb99766f"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Loss &amp; Relax",
+     "photo": "https://i.ytimg.com/vi/aQPSybT-b3Q/maxres1.jpg",
+     "play": "YaQPSybT-b3Q"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "At the Party With My Brown Friends made year-end lists at Bandcamp Daily, Consequence of Sound and NBHAP",
+   "copy_text": "",
+   "source": "YE:2019:ART-000096:ALB-002250:2019",
+   "from": "career_points",
+   "dup_of": "RET:02366",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-08",
+   "y": 2019,
+   "m": 8,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "At the Party With My Brown Friends came out on Saddle Creek, a month after the farm.",
+   "copy_text": "",
+   "source": "RET:02366",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-08",
+   "y": 2019,
+   "m": 8,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Katherine Paul, under the name Black Belt Eagle Scout, released At the Party with My Brown Friends on Saddle Creek; she produced it.",
+   "copy_text": "At the Party With My Brown Friends, self-produced",
+   "source": "RET:01904",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Aug 2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Land, the Water, the Sky made year-end lists at Beats Per Minute, PopMatters and The Alternative",
+   "copy_text": "",
+   "source": "YE:2019:ART-000096:ALB-004113:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-02",
+   "y": 2023,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Land, the Water, the Sky came out on Saddle Creek.",
+   "copy_text": "The Land, the Water, the Sky",
+   "source": "RET:01913",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-02",
+   "y": 2023,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Black Belt Eagle Scout released The Land, The Water, The Sky on Saddle Creek, written after Katherine Paul moved home to the Swinomish community; Paste and Treble called it her best.",
+   "copy_text": "",
+   "source": "RET:D14j-0008",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-09-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2017-09-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mississippi Studios",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2018-10-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Revolution Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2019-05-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cat's Cradle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2019-11-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Fergusons Downtown",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2020-05-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Supersonic",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2022-05-04",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Belly Up",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2024-03-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Globe Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000096"
+  },
+  {
+   "date": "2026-10-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Lincoln Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000096"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "art_id": "ART-001316",
+ "name": "W.I.T.C.H.",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/witch.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Now-Again reissues their records",
+   "copy_text": "Now-Again reissues their records",
+   "copy_date": "2011",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The band revives with European players",
+   "copy_text": "The band revives with European players",
+   "copy_date": "2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Zango summer",
+   "copy_text": "The Zango summer",
+   "source": "lineup:witch:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a334b4681eaa.jpg",
+   "play": "YB_qLcKV7KlU",
+   "sets": [
+    {
+     "stage": "Curation",
+     "when": "Sat 3:30 pm",
+     "photo": "tools/lineup_2027_r1/img/a334b4681eaa.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/cf552dde8999.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/7c8edc4e8536.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Sun 10 pm",
+     "photo": "tools/lineup_2027_r1/img/e3056a4ab8c9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/B_qLcKV7KlU/maxres1.jpg",
+     "play": "YB_qLcKV7KlU"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Zango, made with Sampa the Great",
+   "copy_text": "Zango, made with Sampa the Great",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "a record made year-end lists at Far Out Magazine, KCRW and Norman Records",
+   "copy_text": "",
+   "source": "YE:2023:ART-001316::2023",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Sogolo comes out",
+   "copy_text": "Sogolo comes out",
+   "copy_date": "Jun 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-06-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Rickshaw Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001316"
+  },
+  {
+   "date": "2022-06-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Star Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001316"
+  },
+  {
+   "date": "2022-06-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001316"
+  },
+  {
+   "date": "2023-08-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Box",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001316"
+  },
+  {
+   "date": "2026-08-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "100 Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001316"
+  }
+ ]
+}

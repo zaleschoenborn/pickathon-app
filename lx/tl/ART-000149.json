@@ -1,0 +1,137 @@
+{
+ "art_id": "ART-000149",
+ "name": "Buddy Wynkoop",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/buddywynkoop.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Buddy Wynkoop is a Portland art-punk band that formed in a basement in the summer of 2019 and outlasted the pandemic. In 2026 they came to the farm for their first Pickathon.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their first Pickathon.",
+  "title": "A basement band from Portland.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "The Portland art-punk band formed in a basement in the summer of 2019 and outlasted the pandemic; its album Better Than Botox came out Feb 20 2025.",
+   "copy_text": "The band starts in a Portland basement",
+   "source": "RET:02225",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-02",
+   "y": 2025,
+   "m": 2,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Better Than Botox",
+   "copy_text": "Better Than Botox",
+   "copy_date": "Feb 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Portland&#x27;s newest, on the farm",
+   "copy_text": "Portland&#x27;s newest, on the farm",
+   "source": "lineup:buddywynkoop:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/6838b6615ea3.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Grove",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/6838b6615ea3.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Sat 1:30 pm",
+     "photo": "tools/lineup_2027_r1/img/1c89ed8433c9.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/9591099fd3f7.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "On Willamette Week's best new band list",
+   "copy_text": "On Willamette Week's best new band list",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2025-10-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Neurolux",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000149"
+  },
+  {
+   "date": "2025-10-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Swan Dive",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000149"
+  }
+ ]
+}

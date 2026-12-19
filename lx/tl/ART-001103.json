@@ -1,0 +1,210 @@
+{
+ "art_id": "ART-001103",
+ "name": "Southeast Engine",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2012
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/southeastengine.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Indie-folk band from Athens, Ohio, begun by Adam Remnant and Leo DeLuca, high-school friends from Dayton, around 2000.",
+   "copy_text": "",
+   "source": "RET:00802",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005-06",
+   "y": 2005,
+   "m": 6,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Coming to Terms with Gravity",
+   "copy_text": "",
+   "source": "ALB-000720",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007-10",
+   "y": 2007,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released A Wheel Within a Wheel",
+   "copy_text": "",
+   "source": "ALB-000719",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009-02",
+   "y": 2009,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released From the Forest to the Sea",
+   "copy_text": "",
+   "source": "ALB-000721",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Canary, an Appalachian concept record",
+   "copy_text": "Canary, an Appalachian concept record",
+   "copy_date": "2011",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-03",
+   "y": 2011,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Fourth album Canary won glowing reviews from Paste and The A.V. Club.",
+   "copy_text": "",
+   "source": "RET:00803",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Around the time the band split",
+   "copy_text": "Around the time the band split",
+   "source": "lineup:southeastengine:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/k4qNSovSYZ8/maxres3.jpg",
+   "play": "Yk4qNSovSYZ8",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 1 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:30 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/k4qNSovSYZ8/maxres3.jpg",
+     "play": "Yk4qNSovSYZ8"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Adeline Of The Appalachian Mountains",
+     "photo": "https://i.ytimg.com/vi/mGa1gYDPlDk/maxres1.jpg",
+     "play": "YmGa1gYDPlDk"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The band split around 2012; Remnant released Big Doors in September 2024.",
+   "copy_text": "",
+   "source": "RET:00804",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-09",
+   "y": 2024,
+   "m": 9,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Big Doors with the Signs, Remnant solo",
+   "copy_text": "Big Doors with the Signs, Remnant solo",
+   "copy_date": "Sep 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-11-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Grog Shop",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001103"
+  },
+  {
+   "date": "2007-11-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Grog Shop",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001103"
+  }
+ ]
+}

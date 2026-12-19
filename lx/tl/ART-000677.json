@@ -1,0 +1,288 @@
+{
+ "art_id": "ART-000677",
+ "name": "Kikagaku Moyo",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/kikagakumoyo.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 1,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Tokyo psychedelic band that began busking on the street in summer 2012; its members later started the Guruguru Brain label in 2015.",
+   "copy_text": "Busking on Tokyo streets",
+   "source": "RET:01154",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2012",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "GRAMMY snippet claimed]",
+   "copy_text": "",
+   "source": "EV:RM0054079",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-05",
+   "y": 2014,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Forest of Lost Children on Beyond Beyond Is Beyond",
+   "copy_text": "",
+   "source": "ALB-002043",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Start their own label, Guruguru Brain",
+   "copy_text": "Start their own label, Guruguru Brain",
+   "copy_date": "2015",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-05",
+   "y": 2016,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released House in the Tall Grass on Guruguru Brain",
+   "copy_text": "",
+   "source": "ALB-001176",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Still playing rooms of a few hundred",
+   "copy_text": "Still playing rooms of a few hundred",
+   "source": "lineup:kikagakumoyo:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/4a56c75782bc.jpg",
+   "play": "Yhfg38OerAkM",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Fri 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/4a56c75782bc.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/b8f71c13d2ee.jpg",
+     "play": "Yhfg38OerAkM"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Pumphouse Jam 1",
+     "photo": "https://i.ytimg.com/vi/40BV-dELNUo/maxres1.jpg",
+     "play": "Y40BV-dELNUo"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Masana Temples made year-end lists at Gaffa (Sweden), Gigwise and The Vinyl Factory",
+   "copy_text": "",
+   "source": "YE:2018:ART-000677:ALB-001929:2018",
+   "from": "career_points",
+   "dup_of": "RET:01155",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Masana Temples, their fourth album, came out Oct 5, 2018 on Guruguru Brain, recorded in Lisbon with Bruno Pernadas.",
+   "copy_text": "Masana Temples, recorded in Lisbon, comes out",
+   "source": "RET:01155",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "GRAMMY.com ran a story on the final album and tour (2022 snippet)",
+   "copy_text": "",
+   "source": "EV:RM0054079",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Kumoyo Island made year-end lists at KCRW, Loud and Quiet and Passion of the Weiss",
+   "copy_text": "",
+   "source": "YE:2018:ART-000677:ALB-003831:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-01",
+   "y": 2022,
+   "m": 1,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The band announces an open-ended pause",
+   "copy_text": "The band announces an open-ended pause",
+   "copy_date": "Jan 2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-12",
+   "y": 2022,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The band played its last show Dec 3, 2022 at Meguro Persimmon Hall in Tokyo.",
+   "copy_text": "Last show, Meguro Persimmon Hall, Tokyo",
+   "source": "RET:01157",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Dec 2022",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-11-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Pinhook",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000677"
+  },
+  {
+   "date": "2016-11-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Pinhook",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000677"
+  },
+  {
+   "date": "2018-12-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000677"
+  },
+  {
+   "date": "2020-10-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000677"
+  },
+  {
+   "date": "2022-09-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Observatory",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000677"
+  },
+  {
+   "date": "2022-09-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Observatory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000677"
+  }
+ ]
+}

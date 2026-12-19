@@ -1,0 +1,287 @@
+{
+ "art_id": "ART-001357",
+ "name": "Yasmin Williams",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/yasminwilliams.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0067430",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Urban Driftwood made year-end lists at NPR Music, Norman Records and Pitchfork",
+   "copy_text": "Urban Driftwood, Washington Post's No. 8",
+   "source": "YE:2022:ART-001357:ALB-003039:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0067431",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Friday afternoon at the Windmill",
+   "copy_text": "Friday afternoon at the Windmill",
+   "source": "lineup:yasminwilliams:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/82a06fbe8c5a.jpg",
+   "play": "V845154760/53a3d39231",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/82a06fbe8c5a.jpg",
+     "play": "V845154760/53a3d39231"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 6 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/8ac479a18a6f.jpg",
+     "play": "V750098398/84d75c16a7"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Her third album, Acadia, came out on Nonesuch in 2024 and reached number 39 on the UK Americana chart (Wikipedia)",
+   "copy_text": "Acadia, her first album for Nonesuch, comes out",
+   "source": "EV:RM0067492",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Nonesuch debut Acadia released Oct 4 2024; UK Americana chart peak 39.",
+   "copy_text": "",
+   "source": "RET:D11c-0013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Acadia made year-end lists at No Ripcord, Paste and The New Yorker",
+   "copy_text": "",
+   "source": "YE:2022:ART-001357:ALB-005383:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "NPR Tiny Desk Concert, Feb 7 2025.",
+   "copy_text": "Plays a Tiny Desk concert for NPR",
+   "source": "RET:D11c-0014",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "NPR World Cafe session on Acadia, Apr 14 2025.",
+   "copy_text": "",
+   "source": "RET:D11c-0015",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Special guest on six July 2025 Midwest dates with St. Paul and the Broken Bones and The Wood Brothers; two-week European tour June 2025.",
+   "copy_text": "",
+   "source": "RET:D11c-0016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Acadia made year-end lists at PopMatters",
+   "copy_text": "",
+   "source": "YE:2022:ART-001357:ALB-005383:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-11",
+   "y": 2025,
+   "m": 11,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Folk Music Awards' Rising Tide Award",
+   "copy_text": "The Folk Music Awards' Rising Tide Award",
+   "copy_date": "Nov 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-10-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe Berlin",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001357"
+  },
+  {
+   "date": "2019-12-28",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Rhizome DC",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001357"
+  },
+  {
+   "date": "2022-11-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knockdown Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001357"
+  },
+  {
+   "date": "2023-07-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Crest Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001357"
+  },
+  {
+   "date": "2023-08-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "National Concert Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001357"
+  },
+  {
+   "date": "2024-04-06",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Lakefront Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001357"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "art_id": "ART-000747",
+ "name": "Logan Ledger",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/loganledger.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Signed by T Bone Burnett, and to Rounder",
+   "copy_text": "Signed by T Bone Burnett, and to Rounder",
+   "copy_date": "2018",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-04",
+   "y": 2020,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Logan Ledger on Rounder",
+   "copy_text": "",
+   "source": "ALB-002603",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Dark country in daylight",
+   "copy_text": "Dark country in daylight",
+   "source": "lineup:loganledger:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/7dbc1bd9ed74.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/7dbc1bd9ed74.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm",
+     "when": "Sun 11:30 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun 2 pm",
+     "photo": "tools/lineup_2027_r1/img/0a8a3ac57afa.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023-09",
+   "y": 2023,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Golden State on Rounder",
+   "copy_text": "Golden State comes out",
+   "source": "ALB-004514",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-12",
+   "y": 2023,
+   "m": 12,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening for Jenny Lewis at the Warfield",
+   "copy_text": "Opening for Jenny Lewis at the Warfield",
+   "copy_date": "Dec 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2018-07-09",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Basement",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2018-07-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Basement",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2018-10-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Variety Playhouse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2019-08-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Washington's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2022-11-17",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "20 Front Street",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2023-07-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Tipitina's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2023-09-20",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ryman Auditorium",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000747"
+  },
+  {
+   "date": "2024-08-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Turf Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000747"
+  }
+ ]
+}

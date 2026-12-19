@@ -1,0 +1,224 @@
+{
+ "art_id": "ART-000395",
+ "name": "El Khat",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/elkhat.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Eyal El Wahab grew up in a Yemeni Jewish family in Israel and was a cellist in the Jerusalem Andalusian Orchestra. Then a record of 1960s Yemeni 45s made him quit, learn Arabic and build instruments from junk.",
+  "p2": "In 2019 his band, El Khat, began honing its sound in garages and warehouses, with self-made instruments as an expression of a minimalist life philosophy. Songlines called him a true original. Mute, the third Glitterbeat album from the Berlin band, came out in April 2025.",
+  "p3": "In April 2026 came a live album, El Khat tapes vol. 1. They played the farm that summer, and they were booked for the Richmond Folk Festival in Virginia in October.",
+  "caption_2026": "Instruments built from junk, on the farm in 2026.",
+  "title": "Yemeni melodies on instruments welded from scrap metal, led by Eyal El Wahab.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2019-11",
+   "y": 2019,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Saadia Jefferson on Batov",
+   "copy_text": "",
+   "source": "ALB-002421",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-03",
+   "y": 2022,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Albat Alawi Op​.​99",
+   "copy_text": "",
+   "source": "ALB-003797",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A Berlin trio playing the golden age of Aden",
+   "copy_text": "A Berlin trio playing the golden age of Aden",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Mute, on PopMatters' global list",
+   "copy_text": "Mute, on PopMatters' global list",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "mute made year-end lists at PopMatters",
+   "copy_text": "",
+   "source": "YE:2026:ART-000395:ALB-005513:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-04",
+   "y": 2025,
+   "m": 4,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "El Khat, Eyal el Wahab's Yemeni-rooted Berlin band, released its third Glitterbeat album, Mute, in April 2025, and the live album El Khat tapes vol. 1 in April 2026.",
+   "copy_text": "",
+   "source": "RET:D15c-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Junkyard funk on the farm",
+   "copy_text": "Junkyard funk on the farm",
+   "source": "lineup:elkhat:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/f729058c8ad8.jpg",
+   "play": "V1245308321/c6c011b8dc",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/f729058c8ad8.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sun 9 pm",
+     "photo": "tools/lineup_2027_r1/img/bffbf16fd449.jpg",
+     "play": "V1245308321/c6c011b8dc"
+    },
+    {
+     "stage": "Paddock",
+     "when": "Sun midnight",
+     "photo": "tools/lineup_2027_r1/img/74078e3d491e.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Booked at the Richmond Folk Festival (Virginia), October 2026, after the farm.",
+   "copy_text": "Richmond Folk Festival",
+   "source": "RET:02440",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-03-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe OTO",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000395"
+  },
+  {
+   "date": "2023-11-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Empty Bottle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000395"
+  },
+  {
+   "date": "2026-06-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Z-Bau",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000395"
+  },
+  {
+   "date": "2026-06-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Z-Bau",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000395"
+  },
+  {
+   "date": "2027-04-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "3S Artspace",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000395"
+  }
+ ]
+}

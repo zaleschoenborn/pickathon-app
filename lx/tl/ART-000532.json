@@ -1,0 +1,167 @@
+{
+ "art_id": "ART-000532",
+ "name": "House and Land",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/houseandland.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "House and Land is an Asheville, North Carolina duo, Sarah Louise Henson and Sally Anne Morgan of the Black Twig Pickers, who met when Henson opened for Morgan's band. Their self-titled debut came out on Thrill Jockey in June 2017.",
+  "p2": "Magnet ranked it number 25 among the albums of 2017. They came to the farm in 2018 and filmed a Lucky Barn session for The Bluegrass Situation. Across the Field followed in June 2019, also on Thrill Jockey, and Bandcamp Daily ran a feature on it.",
+  "p3": "",
+  "caption_2026": "House and Land, 2018",
+  "title": "A duo met at a show, then Thrill Jockey",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "House and Land made year-end lists at Uncut",
+   "copy_text": "",
+   "source": "YE:2018:ART-000532:ALB-001525:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Asheville, N.C. duo of Sarah Louise Henson and Sally Anne Morgan (Black Twig Pickers); met when Henson opened for Morgan's band.",
+   "copy_text": "",
+   "source": "RET:00809",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-06",
+   "y": 2017,
+   "m": 6,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Self-titled debut on Thrill Jockey",
+   "copy_text": "Self-titled debut on Thrill Jockey",
+   "copy_date": "Jun 2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-06",
+   "y": 2017,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Self-titled debut on Thrill Jockey, June 2017; Magnet ranked it #25 album of 2017.",
+   "copy_text": "Magnet ranks the debut 25th of the year",
+   "source": "RET:00810",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A Lucky Barn session, filmed",
+   "copy_text": "A Lucky Barn session, filmed",
+   "source": "lineup:houseandland:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/15d78cf06824.jpg",
+   "play": "YbgPF5FriLl4",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/15d78cf06824.jpg",
+     "play": "YbgPF5FriLl4"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 11:20 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Blacksmith",
+     "photo": "https://i.ytimg.com/vi/SkFxitd5t-8/maxres3.jpg",
+     "play": "YSkFxitd5t-8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019-06",
+   "y": 2019,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Second album Across the Field, June 2019, on Thrill Jockey; Bandcamp Daily ran a feature on it.",
+   "copy_text": "Across the Field, their second album",
+   "source": "RET:00812",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2019",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-03-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Mill",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000532"
+  },
+  {
+   "date": "2017-07-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Constellation",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000532"
+  }
+ ]
+}

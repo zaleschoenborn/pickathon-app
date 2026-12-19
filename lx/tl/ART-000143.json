@@ -1,0 +1,300 @@
+{
+ "art_id": "ART-000143",
+ "name": "BRONCHO",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/broncho.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 1,
+  "rooms": 14,
+  "first_reach": 4,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "BRONCHO formed in 2010 in Norman, Oklahoma, around singer-guitarist Ryan Lindsey. Lindsey said Double Vanity was recorded in 2015, right after he moved from Norman to Tulsa and then drove back to Norman to record.",
+  "p2": "They came to the farm in 2015. Double Vanity came out in June 2016 on Dine Alone, a slower, denser turn from the fast pop of earlier records.",
+  "p3": "",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "From Norman, Oklahoma to a slower, denser record.",
+  "file": "shelf_story_2026_chunk5_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Indie rock band formed in 2010 in Norman, Oklahoma, around singer-guitarist Ryan Lindsey, who started out in a band with his two older brothers.",
+   "copy_text": "Ryan Lindsey starts the band in Norman",
+   "source": "RET:00909",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2010",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Albums: Can't Get Past the Lips (2011, reissued 2013 on Fairfax), Just Enough Hip to Be Woman (2014), then Double Vanity (June 2016). Their song \"It's On\" closed an episode of HBO's Girls.",
+   "copy_text": "",
+   "source": "RET:00910",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-09",
+   "y": 2014,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Just Enough Hip To Be Woman",
+   "copy_text": "Just Enough Hip to Be Woman",
+   "source": "ALB-000636",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The year he recorded Double Vanity",
+   "copy_text": "The year he recorded Double Vanity",
+   "source": "lineup:broncho:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/194d8c9d849f.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/194d8c9d849f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Meadow Stage",
+     "when": "Sun 5:10 pm",
+     "photo": "tools/lineup_2027_r1/img/fdc11898692f.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Double Vanity made year-end lists at Variance",
+   "copy_text": "",
+   "source": "YE:2015:ART-000143:ALB-001167:2016",
+   "from": "career_points",
+   "dup_of": "RET:00911",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-06",
+   "y": 2016,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Double Vanity came out in June 2016 on Dine Alone, a slower, denser turn from the fast pop of earlier records; Bad Behavior followed Oct 12, 2018.",
+   "copy_text": "Double Vanity, on Dine Alone",
+   "source": "RET:00911",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-10",
+   "y": 2018,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Bad Behavior",
+   "copy_text": "",
+   "source": "ALB-002021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-04",
+   "y": 2025,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Natural Pleasure on Broncho Worldwide",
+   "copy_text": "Natural Pleasure, on Kung Fu Records",
+   "source": "ALB-005856",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-03-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Double Wide",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2010-03-04",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Double Wide",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2012-06-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Riot Room",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2012-06-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2013-09-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2016-05-10",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Bell Centre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2016-05-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Palace Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2017-09-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paper Tiger",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2019-10-09",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2020-02-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Vanguard",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2022-09-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Beacham",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2023-09-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Get Down",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2024-11-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cain's Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  },
+  {
+   "date": "2026-04-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Underground Arts",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000143"
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "art_id": "ART-001073",
+ "name": "Shinyribs",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2007,
+  2008,
+  2013,
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/shinyribs.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 14,
+  "first_reach": 4,
+  "with_copy_text": 8
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A side project&#x27;s first summer",
+   "copy_text": "A side project&#x27;s first summer",
+   "source": "lineup:shinyribs:2007",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri midnight",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Shinyribs began in 2007 as a solo side project of Kevin Russell while he was still in the Gourds; he has said he started it to pay for a family car.",
+   "copy_text": "",
+   "source": "RET:00290",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Austin southern-soul band begun in 2007 as a solo side project of Kevin Russell of the Gourds; the Gourds went on hiatus in 2013 and Shinyribs became his main band.",
+   "copy_text": "Begun as a Gourds side project",
+   "source": "RET:00447",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2007",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Kevin Russell's alter ego outfit, begun as a solo side project in 2007 while he was in Austin's The Gourds.",
+   "copy_text": "",
+   "source": "RET:01226",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back the next year",
+   "copy_text": "Back the next year",
+   "source": "lineup:shinyribs:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Sun 3 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Fir Meadows",
+     "when": "Sun 5 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First Shinyribs album Well After Awhile (Nine Mile Records), reviewed June 2010, three years after the 2007 booking year.",
+   "copy_text": "Well After Awhile, the first album, on Nine Mile",
+   "source": "RET:D11d-0076",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2010",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Now his main band",
+   "copy_text": "Now his main band",
+   "source": "lineup:shinyribs:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/H4Wib5rJaS4/maxresdefault.jpg",
+   "play": "YH4Wib5rJaS4",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:20 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 11:20 am",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/H4Wib5rJaS4/maxresdefault.jpg",
+     "play": "YH4Wib5rJaS4"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Sweeter Than The Scars",
+     "photo": "https://i.ytimg.com/vi/nzWWf4yXrL8/maxres1.jpg",
+     "play": "YnzWWf4yXrL8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Okra Candy followed in 2015; the Gourds went on hiatus in late 2013.",
+   "copy_text": "",
+   "source": "RET:01229",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Gourds go on hiatus; Shinyribs takes over",
+   "copy_text": "The Gourds go on hiatus; Shinyribs takes over",
+   "copy_date": "2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Gulf Coast Museum, their second album, came out in 2013 on Nine Mile Records after Well After Awhile (2010).",
+   "copy_text": "",
+   "source": "RET:01227",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-02",
+   "y": 2017,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released I Got Your Medicine",
+   "copy_text": "",
+   "source": "ALB-001454",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A southern-soul band behind him",
+   "copy_text": "A southern-soul band behind him",
+   "source": "lineup:shinyribs:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/52e75e4888e7.jpg",
+   "play": "V343972764",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 8:10 pm",
+     "photo": "tools/lineup_2027_r1/img/52e75e4888e7.jpg",
+     "play": "V343972764"
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sat 1:05 am, late",
+     "photo": "tools/lineup_2027_r1/img/4581966a7c90.jpg",
+     "play": "YQZgj_Wdv9y8"
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/3f73b141ca88.jpg",
+     "play": "YsZZi6lKHInE"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Bitch Betta Have My Money",
+     "photo": "https://i.ytimg.com/vi/aHelQ3AKSEI/maxres1.jpg",
+     "play": "YaHelQ3AKSEI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023-07",
+   "y": 2023,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Transit Damage",
+   "copy_text": "Transit Damage, a new album",
+   "source": "ALB-004559",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2023",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2008-05-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Continental Club",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2008-05-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Continental Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2008-07-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Gruene Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2009-04-19",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Gruene Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2010-11-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Floore's Country Store",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2011-12-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mean Eyed Cat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2013-08-16",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Granada Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2014-12-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "John T. Floore's Country Store",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2017-12-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Gruene Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2018-08-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "John T. Floore's Country Store",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2021-05-29",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Nutty Brown Amphitheatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2023-07-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paramount Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2024-06-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "McMenamins Crystal Ballroom",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  },
+  {
+   "date": "2025-04-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Ramkat",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001073"
+  }
+ ]
+}

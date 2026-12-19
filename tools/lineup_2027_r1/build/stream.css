@@ -380,3 +380,79 @@
 #arc .sx-lab2 > .sx-ocr{position:absolute;left:10px;right:10px;top:10px;z-index:2;font-size:11px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 #arc .sx-lab2::after{content:'';position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(14,12,11,.55),rgba(14,12,11,0));z-index:1;pointer-events:none}
 #arc .sx-oser{text-overflow:ellipsis}
+
+/* Dec 15 23:54 (Zale: no play buttons on Stages, Summers, Sessions, A Concert A Day, Comedy, Readings, People): every playable tile carries
+   the centered ring, the same one the episode tiles use; a tall stage tile keeps it above its words */
+#arc .sx-yr-p{position:relative}
+#arc .sx-stg .sx-ring{top:38%}
+#arc .sx-show .sx-ring,#arc .sx-ac .sx-ring,#arc .sx-yr-p .sx-ring{z-index:2}
+#arc .sx-mini .sx-ring{z-index:2;top:42%}
+/* Dec 16 (Zale 06:56, Design Studio -339): measured on phone and desktop. 14px floor on every tile line, and no name, song, series or
+   stage line is cut with an ellipsis: lines wrap upward over the photo's dark foot instead */
+#arc .sx-ok,#arc .sx-ok.sx-ocr,#arc .sx-lab2>.sx-ocr,#arc .sx-ac-t .sx-ok,#arc .sx-feat-t .sx-ok{font-size:14px!important}
+#arc .sx-ov .sx-oser,#arc .sx-lab2 .sx-oser,#arc .sx-oser{font-size:14px!important}
+#arc .sx-os,#arc .sx-lab2 .sx-ov .sx-os{font-size:14px!important}
+#arc .sx-stg-k{font-size:14px!important;letter-spacing:.1em}
+#arc .sx-stg-l{font-size:14px!important;line-height:1.35}
+#arc .sx-yr-t span{font-size:14px!important}
+#arc .sx-tn,#arc .sx-ov .sx-tn,#arc .sx-os,#arc .sx-ov .sx-os,#arc .sx-oser,#arc .sx-ov .sx-oser,#arc .sx-ov .sx-ocr,#arc .sx-stg-l{display:block!important;-webkit-line-clamp:unset!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#arc .sx-ov{max-height:none}
+#arc .sx-et{width:clamp(180px,13.6vw,210px)}
+#arc .sx-et .sx-ring{top:24%}
+
+/* ===== Dec 18 (Zale 03:21, design_studio-519): the tight Watch page, desktop. Full window width; the hero spans the top edge to edge
+   with the search inside it; one left edge for every row; rows run off the window's right edge; Curation is a normal-height banner;
+   the hero's silent clip shows a thin progress line; series lockups read at a glance. ===== */
+#arc .sx-hero.is-pv .sx-pg{opacity:1}
+#arc .sx-hero .sx-pg{z-index:3;height:3px}
+#arc .sx-hero .sx-pg i{background:#F2CF62}
+@media (min-width:1024px){
+  #arc .sx{--px:clamp(40px,4.4vw,72px);padding-left:0!important;padding-right:0!important;position:relative}
+  #arc .sx-top{position:absolute;top:22px;left:var(--px);z-index:6;padding:0;background:none;border:0;width:min(400px,32vw)}
+  #arc .sx-sf{max-width:none;flex:1 1 auto;min-height:46px;background:rgba(21,17,15,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(243,238,227,.4)}
+  #arc .sx[data-view] .sx-top,#arc[data-view] .sx-top{position:relative;top:auto;left:auto;width:auto;padding:18px var(--px);background:var(--ink)}
+  #arc .sx .sx-hero{height:min(calc(100vh - 88px),48vw,860px);margin:0}
+  #arc .sx .sx-hero .sx-hero-b{border-radius:0}
+  #arc .sx .sx-hero .sx-shade{background:linear-gradient(180deg,rgba(27,23,24,.55) 0,rgba(27,23,24,0) 18%,rgba(27,23,24,0) 46%,rgba(27,23,24,.7) 74%,#1b1718 100%),linear-gradient(90deg,rgba(27,23,24,.6),rgba(27,23,24,0) 55%)}
+  #arc .sx .sx-hero .sx-hero-t{left:var(--px);right:auto;max-width:min(640px,48vw);bottom:clamp(40px,6vw,88px)}
+  #arc .sx .sx-hero .sx-ring{top:44%}
+  #arc .sx .sx-hero .sx-hk{display:flex;align-items:center;gap:12px;font-size:17px!important;letter-spacing:.14em}
+  #arc .sx .sx-hero .sx-hk .sx-hi{width:44px!important;height:44px!important;border-radius:8px}
+  #arc .sx .sx-hero .sx-hero-n{font-size:clamp(56px,6vw,96px)}
+  #arc .sx .sx-hero .sx-snd{top:24px;right:var(--px)}
+  #arc .sx-home .sx-hero+.sx-sec{margin-top:-24px;position:relative;z-index:2}
+  #arc .sx-rh,#arc .sx-styrow .sx-rh{padding-left:var(--px);padding-right:var(--px)}
+  #arc .sx-rail{padding-left:var(--px);scroll-padding:0 var(--px)}
+  #arc .sx-feat{padding:0 var(--px)}
+  #arc .sx-feat-b .sx-ph{height:clamp(220px,18vw,280px)}
+  #arc .sx-feat-t{left:40px}
+  #arc .sx-feat-n{font-size:clamp(30px,2.8vw,42px)}
+}
+/* one tile standard (Zale 03:21): the series line first, its mark big enough to read, then the band, then the song */
+#arc .sx .sx-ov .sx-oser{order:-1;display:flex!important;align-items:center;gap:7px;margin:0 0 4px;font:800 11.5px/1.2 system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A}
+#arc .sx .sx-ov .sx-oser .sx-sl{width:24px!important;height:24px!important;border-radius:5px;background:#000;padding:2px}
+#arc .sx .sx-ac-t .sx-acser{display:flex!important;align-items:center;gap:7px;margin:0 0 2px;font:800 12px/1.2 system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#E9C75A}
+#arc .sx .sx-ac-t .sx-acser .sx-sl{width:24px!important;height:24px!important;border-radius:5px;background:#000;padding:2px}
+#arc .sx .sx-ac-t .sx-ok{color:#E8E2D6!important}
+@media (min-width:1024px){#arc .sx .sx-feat{margin-top:44px}}
+/* Dec 18 (Zale 03:21: the Sessions logos on top look bad): every show and stage mark sits in the same dark rounded chip, full strength,
+   one size, so the marks read as a family (the same chip the player's tiles use) */
+#arc .sx .sx-show-t .sx-hi,#arc .sx .sx-stg-t .sx-hi{width:40px!important;height:40px!important;padding:6px;box-sizing:border-box;border-radius:9px;background:#15110F;opacity:1;filter:none;object-fit:contain;box-shadow:0 1px 6px rgba(0,0,0,.45);margin-bottom:8px}
+/* the hero's series lockup matches the player's bar: dark-chip mark, series name in title type, season in gold */
+#arc .sx .sx-hero .sx-hk .sx-hi{padding:7px;box-sizing:border-box;border-radius:9px;background:#15110F;width:46px!important;height:46px!important}
+#arc .sx .sx-hero .sx-hk>span{font:400 22px/1 var(--display,'Pickathon 2014',sans-serif)!important;letter-spacing:.03em;color:#F3EEE3}
+#arc .sx .sx-hero .sx-hk>i{font:800 13px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.14em;color:#E9C75A}
+@media (min-width:1024px){#arc .sx .sx-hero .sx-hk>span{font-size:28px!important}#arc .sx .sx-hero .sx-hk>i{font-size:14px}}
+/* comedy, readings and people tiles carry the same mark + name + seasons as Sessions and Stages */
+#arc .sx .sx-mini-t{position:absolute;left:12px;right:10px;bottom:10px;z-index:2;display:block;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#arc .sx .sx-mini-t .sx-mini-n{position:static;display:block;font-size:18px;line-height:1}
+#arc .sx .sx-mini-t .sx-mini-s{display:block;margin-top:4px;font:600 13px/1.2 var(--text,'Bricolage Grotesque',system-ui,sans-serif);color:#E8E2D6}
+#arc .sx .sx-mini-t .sx-hi{display:block;width:34px!important;height:34px!important;padding:5px;box-sizing:border-box;border-radius:8px;background:#15110F;margin-bottom:6px;object-fit:contain}
+#arc .sx-mini .sx-ring{top:36%}
+#arc .sx .sx-mini-t{display:flex;align-items:center;gap:9px}
+#arc .sx .sx-mini-t .sx-hi{margin:0;flex:none}
+#arc .sx .sx-mini-w{display:block;min-width:0}
+#arc .sx-mini .sx-ring{top:40%}
+#arc .sx-mini .sx-ring{top:34%;width:38px;height:38px;margin:-19px 0 0 -19px}
+#arc .sx-mini .sx-ring svg{width:18px;height:18px}
+#arc .sx .sx-mini-t .sx-mini-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}

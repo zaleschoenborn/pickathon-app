@@ -1,0 +1,221 @@
+{
+ "art_id": "ART-000881",
+ "name": "New Constellations",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/newconstellations.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "\"Hot Blooded,\" their first single",
+   "copy_text": "\"Hot Blooded,\" their first single",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Lean In EP comes out",
+   "copy_text": "The Lean In EP comes out",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Four sets, Galaxy Barn twice",
+   "copy_text": "Four sets, Galaxy Barn twice",
+   "source": "lineup:newconstellations:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c9dade4f9d9f.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 1 pm",
+     "photo": "tools/lineup_2027_r1/img/c9dade4f9d9f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 9 pm",
+     "photo": "tools/lineup_2027_r1/img/690bfd1bc1e5.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Sun noon",
+     "photo": "tools/lineup_2027_r1/img/9178069e09d1.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Sun 4:30 pm",
+     "photo": "tools/lineup_2027_r1/img/8fec72a611b6.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening for The Midnight that spring",
+   "copy_text": "Opening for The Midnight that spring",
+   "copy_date": "2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0073544",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "It Comes in Waves (debut album) via Nettwerk.",
+   "copy_text": "It Comes in Waves, on Nettwerk",
+   "source": "RET:P15b-0027",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-12-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Le Studio TD",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2017-12-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Le Studio TD",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2023-09-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Headliners",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2023-09-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Headliners",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2023-09-08",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Citizens House of Blues Boston",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2024-11-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Neurolux",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2025-11-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Empire",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000881"
+  },
+  {
+   "date": "2026-04-28",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "History",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000881"
+  }
+ ]
+}

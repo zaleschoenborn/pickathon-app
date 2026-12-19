@@ -1,0 +1,295 @@
+{
+ "art_id": "ART-001247",
+ "name": "Thee Sinseers",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023,
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/theesinseers.html"
+ },
+ "counts": {
+  "beats": 11,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Joey Quiñones took up singing on a dare. He grew up in East Los Angeles, where cumbia, punk and oldies soul could all be heard within two blocks of home, and in 2019 he formed a nine-piece soul band.",
+  "p2": "Thee Sinseers played an NPR Tiny Desk (Home) concert, filmed in a flower shop, in May 2022. The next summer they reached the farm with a full brass section and no album yet. Sinseerly Yours came out on Colemine on March 22, 2024, recorded in a former dentist's office in Rialto, California, after years of 45s.",
+  "p3": "They came back in 2026 with a second album on the way. Love Stories came out on September 18, seven weeks after the farm, and Quiñones called it \"a solidifying statement of where we are now.\"",
+  "caption_2026": "Back three years after their first set, with Colemine Records behind them.",
+  "title": "East LA soul with a full horn section, and a debut album still to come in 2023.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "First singles on Colemine",
+   "copy_text": "First singles on Colemine",
+   "copy_date": "2019",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "A nine-piece East Los Angeles soul band led by Joey Quiñones, formed in 2019; he took up singing on a dare, where cumbia, punk and oldies soul could all be heard within two blocks of home.",
+   "copy_text": "",
+   "source": "RET:02494",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Thee Sinseers played an NPR Tiny Desk (Home) concert, filmed in a flower shop, in May 2022.",
+   "copy_text": "",
+   "source": "RET:D15b-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:theesinseers:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b13c7c10933e.jpg",
+   "play": "YiHjl2ncwx04",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 11 pm",
+     "photo": "tools/lineup_2027_r1/img/b13c7c10933e.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Thu 1 am, late",
+     "photo": "https://i.ytimg.com/vi/iHjl2ncwx04/maxres3.jpg",
+     "play": "YiHjl2ncwx04"
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Fri 11 pm",
+     "photo": "tools/lineup_2027_r1/img/c6cd27009a45.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut LP Sinseerly Yours on Colemine Records, called their first LP.",
+   "copy_text": "Sinseerly Yours, their debut, on Colemine",
+   "source": "RET:D11d-0120",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0070061",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-03",
+   "y": 2024,
+   "m": 3,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut album Sinseerly Yours (Colemine, March 22, 2024), recorded in a former dentist's office in Rialto, California, after years of 45s.",
+   "copy_text": "",
+   "source": "RET:02495",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back for Sunday on the Paddock",
+   "copy_text": "Back for Sunday on the Paddock",
+   "source": "lineup:theesinseers:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/52663e701e58.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Paddock",
+     "when": "Sun 8 pm",
+     "photo": "tools/lineup_2027_r1/img/52663e701e58.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/d3b8fc4dfe00.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Second album Love Stories (Colemine) came out September 18, 2026, seven weeks after the farm; Quiñones called it \"a solidifying statement of where we are now.\".",
+   "copy_text": "Love Stories, on Colemine",
+   "source": "RET:02496",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Sep 2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Headline KCRW-presented show at The Wiltern, Los Angeles, Oct 17 2026, with The Aggrolites supporting",
+   "copy_text": "",
+   "source": "EV:RM0070071",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-12",
+   "y": 2026,
+   "m": 12,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Hopscotch, Green River, the Rialto Theatre, and a Stone Church Brattleboro date on December 5 2026 HOLD — headline versus support unknown",
+   "copy_text": "",
+   "source": "EV:RM0080545",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2019-03-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Reynolds Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001247"
+  },
+  {
+   "date": "2019-03-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Reynolds Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001247"
+  },
+  {
+   "date": "2022-04-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Ritz",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001247"
+  },
+  {
+   "date": "2022-04-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Moe's Alley",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001247"
+  },
+  {
+   "date": "2024-03-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Riverside Municipal Auditorium",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001247"
+  },
+  {
+   "date": "2026-09-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001247"
+  }
+ ]
+}

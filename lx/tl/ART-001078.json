@@ -1,0 +1,161 @@
+{
+ "art_id": "ART-001078",
+ "name": "Sierra Leon's Refugee Allstars",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2012
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/sierraleonsrefugeeallstars.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Back home to Freetown from the camps",
+   "copy_text": "Back home to Freetown from the camps",
+   "copy_date": "2004",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006-09",
+   "y": 2006,
+   "m": 9,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Living Like a Refugee, on Anti-",
+   "copy_text": "Living Like a Refugee, on Anti-",
+   "copy_date": "Sep 2006",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The Radio Salone year",
+   "copy_text": "The Radio Salone year",
+   "source": "lineup:sierraleonsrefugeeallstars:2012",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/fc4bb024afd3.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View Stage",
+     "when": "Fri 1:45 pm",
+     "photo": "tools/lineup_2027_r1/img/fc4bb024afd3.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2012-04",
+   "y": 2012,
+   "m": 4,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Radio Salone comes out on Cumbancha",
+   "copy_text": "Radio Salone comes out on Cumbancha",
+   "copy_date": "Apr 2012",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-03",
+   "y": 2014,
+   "m": 3,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Libation comes out",
+   "copy_text": "Libation comes out",
+   "copy_date": "Mar 2014",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-01-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "4AD Muziekclub",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001078"
+  },
+  {
+   "date": "2013-01-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "4AD Muziekclub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001078"
+  },
+  {
+   "date": "2013-01-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Savoy-teatteri",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001078"
+  },
+  {
+   "date": "2014-04-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Higher Ground Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001078"
+  },
+  {
+   "date": "2017-03-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "AMP by Strathmore",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001078"
+  }
+ ]
+}

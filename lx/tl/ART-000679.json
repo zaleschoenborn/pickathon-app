@@ -1,0 +1,231 @@
+{
+ "art_id": "ART-000679",
+ "name": "KING",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/king.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "1984",
+   "y": 1984,
+   "m": null,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Steps In Time on CBS",
+   "copy_text": "",
+   "source": "ALB-002093",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut We Are KING came out in Feb 2016, self-produced and self-released; the EP The Story had come in 2011.",
+   "copy_text": "The Story, their first EP, comes out",
+   "source": "RET:00671",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Los Angeles trio of Minneapolis-raised twin sisters Amber and Paris Strother plus Anita Bias; Prince invited the sisters to open his 21-night Forum run.",
+   "copy_text": "",
+   "source": "RET:00670",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "a record made year-end lists at Billboard, Exclaim! and God Is In The TV",
+   "copy_text": "",
+   "source": "YE:2017:ART-000679::2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-02",
+   "y": 2016,
+   "m": 2,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "We Are KING, self-released",
+   "copy_text": "We Are KING, self-released",
+   "copy_date": "Feb 2016",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after We Are KING",
+   "copy_text": "A year after We Are KING",
+   "source": "lineup:king:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2046bdec238d.jpg",
+   "play": "V231026172/72436fe9b4",
+   "sets": [
+    {
+     "stage": "Treeline Stage",
+     "when": "Fri 3:10 pm",
+     "photo": "tools/lineup_2027_r1/img/2046bdec238d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 6:40 pm",
+     "photo": "tools/lineup_2027_r1/img/539f1b161137.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/d47729f4a9cc.jpg",
+     "play": "V231026172/72436fe9b4"
+    },
+    {
+     "stage": "Seriously?",
+     "when": "with KING",
+     "photo": "https://i.ytimg.com/vi/1M4a_g_nKCI/maxres2.jpg",
+     "play": "Y1M4a_g_nKCI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2017-02",
+   "y": 2017,
+   "m": 2,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Their self-made debut We Are King was up for Best Urban Contemporary Album at the Feb 2017 Grammys, against Beyonce and Rihanna.",
+   "copy_text": "",
+   "source": "RET:02143",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Paris Strother shares in a 2023 Grammy Album of the Year nomination for Coldplay's Music of the Spheres, as a featured artist on Human Heart.",
+   "copy_text": "",
+   "source": "RET:02144",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-04-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bluebird Theater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000679"
+  },
+  {
+   "date": "2013-04-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bluebird Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000679"
+  },
+  {
+   "date": "2013-04-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fox Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000679"
+  },
+  {
+   "date": "2016-10-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Center Stage Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000679"
+  },
+  {
+   "date": "2024-11-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Metro Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000679"
+  },
+  {
+   "date": "2026-11-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Button Factory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000679"
+  }
+ ]
+}

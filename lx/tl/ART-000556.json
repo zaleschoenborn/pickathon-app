@@ -1,0 +1,252 @@
+{
+ "art_id": "ART-000556",
+ "name": "Irreversible Entanglements",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/irreversibleentanglements.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Irreversible Entanglements' self-titled debut made The Wire's best releases of 2017. Who Sent You? made three year-end lists in 2020, including Stereogum's 10 best jazz albums, and Open the Gates made Treble's 50 best albums in 2021.",
+  "p2": "Protect Your Light made four lists in 2023, including MOJO's 75 best albums. In 2024 they came to the farm.",
+  "p3": "",
+  "caption_2026": "Irreversible Entanglements, 2024",
+  "title": "A jazz collective on four year-end lists",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Irreversible Entanglements made year-end lists at The Wire",
+   "copy_text": "",
+   "source": "YE:2024:ART-000556:ALB-001677:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Who Sent You? made year-end lists at Stereogum, The Wire and Treble",
+   "copy_text": "Who Sent You?, Stereogum's No. 2 jazz album",
+   "source": "YE:2024:ART-000556:ALB-002531:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Open the Gates made year-end lists at Treble",
+   "copy_text": "",
+   "source": "YE:2024:ART-000556:ALB-003359:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Protect Your Light made year-end lists at MOJO, Stereogum and The Wire",
+   "copy_text": "Protect Your Light, on Impulse! and International Anthem",
+   "source": "YE:2024:ART-000556:ALB-004553:2023",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Two long improvised sets",
+   "copy_text": "Two long improvised sets",
+   "source": "lineup:irreversibleentanglements:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/28cff94c58ed.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 3 pm",
+     "photo": "tools/lineup_2027_r1/img/28cff94c58ed.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Sat 7:30 pm",
+     "photo": "tools/lineup_2027_r1/img/aa44134e1607.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 3 pm",
+     "photo": "tools/lineup_2027_r1/img/f0ed64877e66.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0072548",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "North Sea Jazz, then the farm",
+   "copy_text": "North Sea Jazz, then the farm",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Future Present Past on Impulse!",
+   "copy_text": "Future Present Past, on Impulse!",
+   "source": "ALB-006865",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2018-04-05",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe OTO",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2018-04-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Merleyn",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2019-02-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Milton Court Concert Hall, Guildhall School of Music & Drama",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2021-11-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Das Haus",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2021-11-11",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ronda, TivoliVredenburg",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2022-02-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Musik Loppen",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2023-11-12",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ronda, TivoliVredenburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000556"
+  },
+  {
+   "date": "2024-06-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Central United Church",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000556"
+  }
+ ]
+}

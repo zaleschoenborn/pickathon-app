@@ -1,0 +1,164 @@
+{
+ "art_id": "ART-000998",
+ "name": "Rhododendron",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/rhododendron.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 2,
+  "with_copy_text": 5
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2021-05",
+   "y": 2021,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Protozoan Battle Hymns on Happy Family Records",
+   "copy_text": "Protozoan Battle Hymns, on Happy Family",
+   "source": "ALB-003205",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Played straight through a power outage",
+   "copy_text": "Played straight through a power outage",
+   "source": "lineup:rhododendron:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/MLHFBjBfbJ0/maxres3.jpg",
+   "play": "YMLHFBjBfbJ0",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Thu 3:30 pm",
+     "photo": "https://i.ytimg.com/vi/MLHFBjBfbJ0/maxres3.jpg",
+     "play": "YMLHFBjBfbJ0"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/2da8f43baedb.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Windmill",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/d35117a1668f.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-04",
+   "y": 2024,
+   "m": 4,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Sixth in Willamette Week's best new band poll",
+   "copy_text": "Sixth in Willamette Week's best new band poll",
+   "copy_date": "Apr 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "May 15 2026) and a headline night at Portland's Aladdin Theater (May 30 2026)",
+   "copy_text": "Headlining Portland's Aladdin Theater at month's end",
+   "source": "EV:RM0073952",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Ascent Effort on The Flenser (vinyl, cassette, CD).",
+   "copy_text": "Ascent Effort, on The Flenser",
+   "source": "RET:P15b-0013",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2026",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2022-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Cafe Colonial",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000998"
+  },
+  {
+   "date": "2022-07-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "WOW Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000998"
+  },
+  {
+   "date": "2024-03-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hawthorne Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000998"
+  },
+  {
+   "date": "2026-05-30",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Aladdin Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000998"
+  }
+ ]
+}

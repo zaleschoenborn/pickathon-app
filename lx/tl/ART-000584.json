@@ -1,0 +1,210 @@
+{
+ "art_id": "ART-000584",
+ "name": "Jeffrey Martin",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jeffreymartin.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Jeffrey Martin recorded Thank God We Left the Garden in his Portland shack, and Americana Highways called it warm, earthy and welcoming. He came to the farm in 2024. His first live album, Alive, came out July 25, 2025 on Fluff and Gravy.",
+  "p2": "It was recorded at The Showdown in Portland. In 2026 he made his first Australian tour, including Port Fairy Folk Festival and Blue Mountains Music Festival.",
+  "p3": "",
+  "caption_2026": "Jeffrey Martin, 2024",
+  "title": "A Portland shack record, then Australia",
+  "file": "shelf_story_2026_chunk26_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2014-08",
+   "y": 2014,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Dogs in the Daylight",
+   "copy_text": "",
+   "source": "ALB-004696",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-10",
+   "y": 2017,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released One Go Around",
+   "copy_text": "One Go Around comes out, then six quiet years",
+   "source": "ALB-004695",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2017",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-11",
+   "y": 2023,
+   "m": 11,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Thank God We Left the Garden on Loose",
+   "copy_text": "Thank God We Left the Garden, on Loose",
+   "source": "ALB-004694",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Nov 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Pumphouse, On the Farm, Lucky Barn, Windmill",
+   "copy_text": "Pumphouse, On the Farm, Lucky Barn, Windmill",
+   "source": "lineup:jeffreymartin:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/JVbjYXJA0DA/maxres1.jpg",
+   "play": "YJVbjYXJA0DA",
+   "sets": [
+    {
+     "stage": "Pumphouse",
+     "when": "Thu 12:30 pm",
+     "photo": "https://i.ytimg.com/vi/JVbjYXJA0DA/maxres1.jpg",
+     "play": "YJVbjYXJA0DA"
+    },
+    {
+     "stage": "On The Farm",
+     "when": "Fri 1:30 pm",
+     "photo": "tools/lineup_2027_r1/img/118193855a13.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/3c2429c1eb31.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Windmill",
+     "when": "Sun 3 pm",
+     "photo": "tools/lineup_2027_r1/img/bc2596ebfc00.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "End of the Road, in England",
+   "copy_text": "End of the Road, in England",
+   "copy_date": "Aug 2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Port Fairy and the Blue Mountains, Australia",
+   "copy_text": "Port Fairy and the Blue Mountains, Australia",
+   "copy_date": "Mar 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-03-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Sam Bond's Garage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000584"
+  },
+  {
+   "date": "2017-10-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Alberta Street Pub",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000584"
+  },
+  {
+   "date": "2021-07-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Stage 722",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000584"
+  },
+  {
+   "date": "2021-07-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Stage 722",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000584"
+  },
+  {
+   "date": "2024-08-30",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "London Arena",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000584"
+  },
+  {
+   "date": "2025-05-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Whelans Dublin",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000584"
+  }
+ ]
+}

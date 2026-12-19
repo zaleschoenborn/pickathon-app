@@ -1,0 +1,145 @@
+{
+ "art_id": "ART-001167",
+ "name": "The Cairo Gang",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": ""
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2006",
+   "y": 2006,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Emmett Kelly's project, born in Los Angeles and long based in Chicago; he also played in Bonnie \"Prince\" Billy's backing band.",
+   "copy_text": "",
+   "source": "RET:00981",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006-07",
+   "y": 2006,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Cairo Gang",
+   "copy_text": "",
+   "source": "ALB-001193",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-06",
+   "y": 2015,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Goes Missing came out June 23, 2015 on Drag City's God? imprint, written and recorded largely on the road, often in his van.",
+   "copy_text": "Goes Missing, written in his van",
+   "source": "RET:00982",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Untouchable, on Drag City",
+   "copy_text": "Untouchable, on Drag City",
+   "copy_date": "2017",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Untouchable made year-end lists at Drift and Earbuddy",
+   "copy_text": "",
+   "source": "YE:2016:ART-001167:ALB-001446:2017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Kelly joins the Hard Quartet with Stephen Malkmus",
+   "copy_text": "Kelly joins the Hard Quartet with Stephen Malkmus",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2008-05-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hideout",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001167"
+  },
+  {
+   "date": "2008-05-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hideout",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001167"
+  },
+  {
+   "date": "2017-10-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Corner",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001167"
+  }
+ ]
+}

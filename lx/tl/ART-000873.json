@@ -1,0 +1,211 @@
+{
+ "art_id": "ART-000873",
+ "name": "Nat Myers",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/natmyers.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The farm, then the Grand Ole Opry",
+   "copy_text": "The farm, then the Grand Ole Opry",
+   "source": "lineup:natmyers:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
+   "play": "YWx5UDm-6ntU",
+   "sets": [
+    {
+     "stage": "On The Farm",
+     "when": "Thu noon",
+     "photo": "https://i.ytimg.com/vi/Wx5UDm-6ntU/maxres1.jpg",
+     "play": "YWx5UDm-6ntU"
+    },
+    {
+     "stage": "Grove",
+     "when": "Thu 2 pm",
+     "photo": "tools/lineup_2027_r1/img/155d4fdc74fd.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Sun noon",
+     "photo": "tools/lineup_2027_r1/img/b918cc578a2b.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 4 pm",
+     "photo": "tools/lineup_2027_r1/img/4a9136fac56a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album, Yellow Peril, produced by Dan Auerbach and released June 23, 2023 on Easy Eye Sound.",
+   "copy_text": "Yellow Peril, produced by Dan Auerbach",
+   "source": "RET:D11d-0059",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "PBS NewsHour Canvas featured his fight with a rare cancer.",
+   "copy_text": "",
+   "source": "RET:P15a-0032",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Still playing, still booking shows",
+   "copy_text": "Still playing, still booking shows",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-02",
+   "y": 2025,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced he was fighting sarcoma, a rare cancer; in his words there is beauty and life in the struggle.",
+   "copy_text": "He announces he is fighting sarcoma",
+   "source": "RET:P15a-0031",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0069318",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2020-02-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jalopy Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000873"
+  },
+  {
+   "date": "2020-02-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Jalopy Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000873"
+  },
+  {
+   "date": "2023-02-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Jannus Live",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000873"
+  },
+  {
+   "date": "2023-02-24",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Jannus Live",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000873"
+  },
+  {
+   "date": "2023-03-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "George's Majestic Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000873"
+  },
+  {
+   "date": "2024-11-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Upstairs at The Garage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000873"
+  },
+  {
+   "date": "2025-05-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "ABClub, Ancienne Belgique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000873"
+  }
+ ]
+}

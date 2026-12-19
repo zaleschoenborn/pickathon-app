@@ -1,0 +1,187 @@
+{
+ "art_id": "ART-001031",
+ "name": "Sam Cohen",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/samcohen.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 2,
+  "first_reach": 1,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2001",
+   "y": 2001,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Born Sept 28, 1979 in Houston; founded the psychedelic band Apollo Sunshine in 2001 after meeting bandmates at Berklee.",
+   "copy_text": "Founds Apollo Sunshine with friends from Berklee",
+   "source": "RET:01024",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2001",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "After Apollo Sunshine ended, he formed Yellowbirds; Songs from the Vanished Frontier came out May 28, 2013 on Royal Potato Family. Yellowbirds broke up in late 2014 as he prepared a solo album.",
+   "copy_text": "Yellowbirds, Songs from the Vanished Frontier",
+   "source": "RET:01025",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "May 2013",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Between Yellowbirds and a solo record",
+   "copy_text": "Between Yellowbirds and a solo record",
+   "source": "lineup:samcohen:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/d8390906ec59.jpg",
+   "play": "YCIYhh_VAn88",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 11 pm",
+     "photo": "tools/lineup_2027_r1/img/d8390906ec59.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain Stage",
+     "when": "Fri 1:40 pm",
+     "photo": "tools/lineup_2027_r1/img/6be28ba58e40.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "The Garden",
+     "photo": "https://i.ytimg.com/vi/CIYhh_VAn88/maxresdefault.jpg",
+     "play": "YCIYhh_VAn88"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Kepler 62",
+     "photo": "tools/lineup_2027_r1/img/225623ed9707.jpg",
+     "play": "YfJ-4O1zeatg"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Kepler 62",
+     "photo": "tools/lineup_2027_r1/img/062f6796a59c.jpg",
+     "play": "YfJ-4O1zeatg"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Debut solo album Cool It, self-released; reviewed in May 2015.",
+   "copy_text": "",
+   "source": "RET:D11d-0074",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Producing Kevin Morby's Singing Saw",
+   "copy_text": "Producing Kevin Morby's Singing Saw",
+   "copy_date": "2016",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017-05",
+   "y": 2017,
+   "m": 5,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Conan",
+   "copy_text": "",
+   "source": "EV:RM0035695",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-05",
+   "y": 2019,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Future’s Still Ringing In My Ears",
+   "copy_text": "",
+   "source": "ALB-002225",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-05-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mercury Lounge",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001031"
+  },
+  {
+   "date": "2015-05-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mercury Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001031"
+  }
+ ]
+}

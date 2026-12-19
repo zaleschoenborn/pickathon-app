@@ -1,0 +1,194 @@
+{
+ "art_id": "ART-000624",
+ "name": "Jonny's Day Out",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025,
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jonnysdayout.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 3,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Jonny's Day Out, a Portland five-piece, played the farm in 2025 and again in 2026. Their debut album, JDO, came out on June 18, 2026, produced by Graham Johnson of quickly, quickly.",
+  "p2": "Two months after the farm they played the Crystal Ballroom in Portland on September 25, 2026, and booked the Roseland Theater for December 5. The Portland Mercury called their guitar-pop hard to define.",
+  "p3": "",
+  "caption_2026": "Portland five-piece",
+  "title": "Debut JDO",
+  "file": "shelf_story_2026_chunk28_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm set",
+   "copy_text": "Their first farm set",
+   "source": "lineup:jonnysdayout:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c4752ffad009.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Thu 5:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1 pm",
+     "photo": "tools/lineup_2027_r1/img/c4752ffad009.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back, a debut in hand",
+   "copy_text": "Back, a debut in hand",
+   "source": "lineup:jonnysdayout:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/8cd1d895c58d.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/8cd1d895c58d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/1096b5ecd7ba.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11 am",
+     "photo": "tools/lineup_2027_r1/img/8d5504fd0dec.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "The Portland five-piece released its debut album, JDO, produced by quickly, quickly, on June 18 2026.",
+   "copy_text": "",
+   "source": "RET:02214",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Their debut album JDO, produced by Graham Johnson (quickly, quickly), came out June 18, 2026.",
+   "copy_text": "JDO, their debut album",
+   "source": "RET:02533",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jun 2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Two months after the farm they played the Crystal Ballroom in Portland on Sept 25 2026, and booked the Roseland Theater for Dec 5.",
+   "copy_text": "Crystal Ballroom and Roseland on the fall calendar",
+   "source": "RET:02215",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-12-31",
+   "y": 2026,
+   "m": 12,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Played Live Wire Radio at the Alberta Rose Theatre in Portland, where the host called their debut album JDO a record he could not recommend highly enough.",
+   "copy_text": "",
+   "source": "RET:02532",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://www.livewireradio.org/episodes/737",
+   "when": "future",
+   "future": true
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2026-06-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Hawthorne Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000624"
+  },
+  {
+   "date": "2026-07-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kilby Court",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000624"
+  },
+  {
+   "date": "2026-07-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Kilby Court",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000624"
+  }
+ ]
+}

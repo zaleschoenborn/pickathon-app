@@ -1,0 +1,236 @@
+{
+ "art_id": "ART-000526",
+ "name": "Hooveriii",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/hooveriii.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Hooveriii came to the farm in 2023, two years after Water for the Frogs made Louder Than War's albums of the year list for 2021. That fall they took an opening slot on Mudhoney's October and November US tour.",
+  "p2": "Stops included Le Poisson Rouge, Teragram Ballroom and the Crocodile.",
+  "p3": "",
+  "caption_2026": "Hooveriii, 2023",
+  "title": "From a year-end list to a Mudhoney tour",
+  "file": "shelf_story_2026_chunk23_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Water for the Frogs made year-end lists at Louder Than War Albums of the Year",
+   "copy_text": "Water for the Frogs, on Louder Than War's list",
+   "source": "YE:2023:ART-000526:ALB-003143:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-07",
+   "y": 2022,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released A Round of Applause on The Reverberation Appreciation Society",
+   "copy_text": "",
+   "source": "ALB-003892",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A psych set about time",
+   "copy_text": "A psych set about time",
+   "source": "lineup:hooveriii:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/fa1c0150709a.jpg",
+   "play": "Y5AIdWi8kF4g",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 3 pm",
+     "photo": "tools/lineup_2027_r1/img/fa1c0150709a.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Fri 5 pm",
+     "photo": "https://i.ytimg.com/vi/5AIdWi8kF4g/maxresdefault.jpg",
+     "play": "Y5AIdWi8kF4g"
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sat 7 pm",
+     "photo": "tools/lineup_2027_r1/img/7af596d9035a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening Mudhoney's tour, Le Poisson Rouge to the Crocodile",
+   "copy_text": "Opening Mudhoney's tour, Le Poisson Rouge to the Crocodile",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-10",
+   "y": 2023,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Pointe on The Reverberation Appreciation Society",
+   "copy_text": "",
+   "source": "ALB-004698",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-10",
+   "y": 2023,
+   "m": 10,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Pointe comes out",
+   "copy_text": "Pointe comes out",
+   "copy_date": "Oct 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-05",
+   "y": 2025,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Manhunter on The Reverberation Appreciation Society",
+   "copy_text": "",
+   "source": "ALB-005892",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2017-02-11",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Hi-Hat",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2017-03-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bootleg Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2018-08-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Glass House Concert Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2022-09-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "La Coopérative de Mai",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2022-09-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Rock School Barbey",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2023-08-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Burl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2024-06-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Le Transbordeur",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000526"
+  },
+  {
+   "date": "2025-03-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Coach House",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000526"
+  }
+ ]
+}

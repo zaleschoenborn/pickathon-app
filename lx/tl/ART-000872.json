@@ -1,0 +1,225 @@
+{
+ "art_id": "ART-000872",
+ "name": "Nap Eyes",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2019
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/napeyes.html"
+ },
+ "counts": {
+  "beats": 8,
+  "repeats": 1,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Halifax, Nova Scotia band led by songwriter Nigel Chapman, a scientist by day; debut Whine of the Mystic came out in 2014.",
+   "copy_text": "",
+   "source": "RET:01530",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-07",
+   "y": 2015,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Whine of the Mystics",
+   "copy_text": "",
+   "source": "ALB-000878",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-02",
+   "y": 2016,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Thought Rock Fish Scale (Feb 5, 2016, Paradise of Bachelors) was recorded live with no overdubs.",
+   "copy_text": "Thought Rock Fish Scale, on Paradise of Bachelors",
+   "source": "RET:01531",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I'm Bad Now made year-end lists at musicOMH",
+   "copy_text": "",
+   "source": "YE:2019:ART-000872:ALB-001739:2018",
+   "from": "career_points",
+   "dup_of": "RET:01533",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-03",
+   "y": 2018,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "I'm Bad Now followed in March 2018, which NPR said meditates on mortality and solitude.",
+   "copy_text": "I'm Bad Now",
+   "source": "RET:01533",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "An early Pumphouse session",
+   "copy_text": "An early Pumphouse session",
+   "source": "lineup:napeyes:2019",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/e40d0812621d.jpg",
+   "play": "Yyw9IDGvQR8Q",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/e40d0812621d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 12:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Delirium and Persecution Paranoia",
+     "photo": "https://i.ytimg.com/vi/yw9IDGvQR8Q/maxresdefault.jpg",
+     "play": "Yyw9IDGvQR8Q"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Snapshot of a Beginner made year-end lists at Drift and Far Out Magazine",
+   "copy_text": "",
+   "source": "YE:2019:ART-000872:ALB-002494:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "The Neon Gate made year-end lists at Exclaim! and The FADER",
+   "copy_text": "",
+   "source": "YE:2019:ART-000872:ALB-005382:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-06-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Handsome Daughter",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000872"
+  },
+  {
+   "date": "2015-07-10",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Riot Room",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000872"
+  },
+  {
+   "date": "2015-07-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Empty Bottle",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000872"
+  },
+  {
+   "date": "2016-07-07",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "9:30 Club",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000872"
+  },
+  {
+   "date": "2016-11-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cirque Royal / Koninklijk Circus",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000872"
+  },
+  {
+   "date": "2020-05-02",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000872"
+  }
+ ]
+}

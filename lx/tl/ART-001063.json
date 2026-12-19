@@ -1,0 +1,717 @@
+{
+ "art_id": "ART-001063",
+ "name": "Shakey Graves",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2013,
+  2014,
+  2018,
+  2026
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/shakeygraves.html"
+ },
+ "counts": {
+  "beats": 29,
+  "repeats": 1,
+  "rooms": 12,
+  "first_reach": 4,
+  "with_copy_text": 9
+ },
+ "story": {
+  "closed": "Alejandro Rose-Garcia put out his first record himself on January 1, 2011, recorded at home with no promotion. It became one of Bandcamp's best-selling albums. On stage he played alone, picking guitar over a kick drum he made from an old suitcase.",
+  "p2": "Austin noticed. In February 2012 the mayor proclaimed Shakey Graves Day, and he has marked it every year since with pay-what-you-want music and a cheap club show. He first came to the farm in 2013 as a little-known one-man band, and came back in 2014. The year after that visit he won Emerging Artist of the Year at the Americana Honors & Awards at the Ryman in Nashville.",
+  "p3": "In 2018 he returned as a headliner for the festival's 20th year, playing both Saturday and Sunday. Ready or Not, with Sierra Ferrell, reached No. 15 on Adult Alternative airplay in 2023. He was back on the farm in 2026.",
+  "caption_2026": "Back on the farm in 2026 after headlining in 2018.",
+  "title": "From a suitcase drum in 2013 to headliner in 2018.",
+  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2011-01",
+   "y": 2011,
+   "m": 1,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Alejandro Rose-Garcia self-released his home-recorded debut Roll the Bones on January 1, 2011, with no promotion; it became one of Bandcamp's best-selling albums.",
+   "copy_text": "Roll the Bones, self-released",
+   "source": "RET:02033",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2011",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Austin station KUTX named him one of its twelve artists of 2012.",
+   "copy_text": "",
+   "source": "RET:02035",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-02",
+   "y": 2012,
+   "m": 2,
+   "kind": "turn",
+   "rank": 4,
+   "checked": "yes",
+   "text": "On February 9, 2012, Austin's mayor proclaimed Shakey Graves Day; he has marked it every year since with pay-what-you-want music and a cheap club show.",
+   "copy_text": "",
+   "source": "RET:02036",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "His first weekend here",
+   "copy_text": "His first weekend here",
+   "source": "lineup:shakeygraves:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/19ca8d31872c.jpg",
+   "play": "V86797517/dd03cf4ed6",
+   "sets": [
+    {
+     "stage": "Workshop Barn",
+     "when": "Fri 5 pm",
+     "photo": "tools/lineup_2027_r1/img/19ca8d31872c.jpg",
+     "play": "V86797517/dd03cf4ed6"
+    },
+    {
+     "stage": "Pickathon Cafe",
+     "when": "Sat 5:10 pm",
+     "photo": "tools/lineup_2027_r1/img/446b6a2eb9f4.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 10 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/sWODsz7NpQM/maxresdefault.jpg",
+     "play": "YsWODsz7NpQM"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "",
+     "photo": "",
+     "play": "Y5BOaL2Qns5M"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Roll The Bones",
+     "photo": "https://i.ytimg.com/vi/ykS8Gqyx_Ig/maxres3.jpg",
+     "play": "YykS8Gqyx_Ig"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Parliament",
+     "photo": "https://i.ytimg.com/vi/bbocrbib5Mo/hqdefault.jpg",
+     "play": "YT3k6mp85cj8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0023771",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back the next summer",
+   "copy_text": "Back the next summer",
+   "source": "lineup:shakeygraves:2014",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/3bea0dfb5d79.jpg",
+   "play": "YNCWWlkv98V4",
+   "sets": [
+    {
+     "stage": "Fir Meadows Stage",
+     "when": "Fri 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/3bea0dfb5d79.jpg",
+     "play": "YNCWWlkv98V4"
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 4:20 pm",
+     "photo": "tools/lineup_2027_r1/img/795749ecee7f.jpg",
+     "play": "V104310043/cba32f527b"
+    },
+    {
+     "stage": "Bunny Glade",
+     "when": "",
+     "photo": "https://i.ytimg.com/vi/5ExzcE7-xJk/maxres2.jpg",
+     "play": "Y5ExzcE7-xJk"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "The Waters",
+     "photo": "https://i.ytimg.com/vi/NnKVkLjtQTA/maxres1.jpg",
+     "play": "YNnKVkLjtQTA"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0023778",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-03",
+   "y": 2014,
+   "m": 3,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "NPR's World Cafe featured him in its Sense of Place: Austin series on March 10, 2014, as one of the best solo acts in town.",
+   "copy_text": "",
+   "source": "RET:02037",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-03",
+   "y": 2014,
+   "m": 3,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "He played SXSW in March 2014, billed as rising from Austin into the national spotlight.",
+   "copy_text": "",
+   "source": "RET:02038",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-10",
+   "y": 2014,
+   "m": 10,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Conan",
+   "copy_text": "",
+   "source": "EV:RM0023779",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-10",
+   "y": 2014,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "And the War Came reached No. 44 on the Billboard 200 in October 2014, and Dearly Departed went to No. 5 on the Triple A chart.",
+   "copy_text": "And the War Came debuts at No. 44, Billboard 200",
+   "source": "RET:D14l-0012",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Oct 2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Dearly Departed RIAA Gold",
+   "copy_text": "",
+   "source": "EV:RM0055464",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "Plays a Tiny Desk concert for NPR",
+   "source": "EV:RM0023805",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Album of the Year and Song of the Year, Americana Music Association",
+   "copy_text": "",
+   "source": "AWD:AWDM00799",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-04",
+   "y": 2015,
+   "m": 4,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Seth Meyers",
+   "copy_text": "",
+   "source": "EV:RM0023808",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-05",
+   "y": 2015,
+   "m": 5,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Austin City Limits May 2015",
+   "copy_text": "",
+   "source": "EV:RM0079742",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-09",
+   "y": 2015,
+   "m": 9,
+   "kind": "after",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won Emerging Artist of the Year at the 2015 Americana Honors & Awards at the Ryman in Nashville.",
+   "copy_text": "Americana Emerging Artist",
+   "source": "RET:02050",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Headlining with two sets",
+   "copy_text": "Headlining with two sets",
+   "source": "lineup:shakeygraves:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/ca9052c5adf7.jpg",
+   "play": "YPMTzhu4ta0I",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sat 8:50 pm",
+     "photo": "tools/lineup_2027_r1/img/ca9052c5adf7.jpg",
+     "play": "YPMTzhu4ta0I"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 1:20 am, late",
+     "photo": "tools/lineup_2027_r1/img/68b23fdaf303.jpg",
+     "play": "https://www.youtube.com/watch?v=FfoAVd_fPV8"
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Big Bad Wolf",
+     "photo": "https://i.ytimg.com/vi/aB-Tn_8YknY/maxres1.jpg",
+     "play": "YaB-Tn_8YknY"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Mansion Door",
+     "photo": "tools/lineup_2027_r1/img/eea3e856e6b7.jpg",
+     "play": "Y-7okE-jOUfU"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018-05",
+   "y": 2018,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Can't Wake Up on Dualtone",
+   "copy_text": "",
+   "source": "ALB-001769",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Headlined Red Rocks Amphitheatre and sold out the Bluebird Theater three nights",
+   "copy_text": "",
+   "source": "EV:RM0029554",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-09",
+   "y": 2023,
+   "m": 9,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "Movie of the Week (Sep 15 2023) and Ready or Not with Sierra Ferrell at No. 15 on AAA",
+   "copy_text": "Sierra Ferrell duet \"Ready or Not\": Triple A No. 15",
+   "source": "EV:RM0029557",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2023",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-09",
+   "y": 2023,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Movie of the Week (Sep 15 2023, Dualtone) grew out of a film score he wrote that the movie did not use.",
+   "copy_text": "",
+   "source": "RET:02183",
+   "from": "career_points",
+   "dup_of": "EV:RM0029557",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-09",
+   "y": 2023,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released his fourth studio album Movie of the Week on Dualtone Records.",
+   "copy_text": "",
+   "source": "RET:REC1-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced a late-2025 solo acoustic tour across the South, Midwest and Northeast, with Clover County supporting.",
+   "copy_text": "",
+   "source": "RET:REC1-0002",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026",
+   "y": 2026,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Fondness, Etc. just out",
+   "copy_text": "Fondness, Etc. just out",
+   "source": "lineup:shakeygraves:2026",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/fa2d942f901f.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Fri 4:30 pm",
+     "photo": "tools/lineup_2027_r1/img/fa2d942f901f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Fri 6 pm",
+     "photo": "tools/lineup_2027_r1/img/d211a8cbd3ff.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Paddock",
+     "when": "Fri 10 pm",
+     "photo": "tools/lineup_2027_r1/img/08a42ed47562.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 11 pm",
+     "photo": "tools/lineup_2027_r1/img/8fdec4522f7a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Announced his fifth studio album Fondness, Etc., due May 15 on Secret Identity / Dualtone Records.",
+   "copy_text": "",
+   "source": "RET:REC1-0003",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-05",
+   "y": 2026,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Released Fondness, Etc., his fifth studio album, and announced a tour of the same name the same day.",
+   "copy_text": "",
+   "source": "RET:REC1-0004",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Opened the Fondness, Etc. summer tour of the U.S. and Europe at Cain's Ballroom in Tulsa.",
+   "copy_text": "",
+   "source": "RET:REC1-0005",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2027-07-03",
+   "y": 2027,
+   "m": 7,
+   "kind": "after",
+   "rank": 3,
+   "checked": "no",
+   "printable": false,
+   "text": "Listed to play Spruce Meadows (ATCO Field) in Calgary on July 3, 2027.",
+   "copy_text": "",
+   "source": "RET:UPC1-0003",
+   "from": "upcoming",
+   "dup_of": "",
+   "url": "https://concertful.com/tour/shakey-graves",
+   "when": "future",
+   "future": true
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2009-05-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Troubadour",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2009-05-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Troubadour",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2013-12-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Fitzgerald's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2014-06-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Newport Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2014-07-17",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stubb's Bar-B-Q",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2016-05-27",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2016-09-30",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Santa Barbara Bowl",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2017-12-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Rustic",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2019-08-15",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Red Rocks Amphitheatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2020-02-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Hard Rock Hotel & Casino",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2022-09-29",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Meadow Brook Amphitheatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  },
+  {
+   "date": "2023-12-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Factory in Deep Ellum",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001063"
+  }
+ ]
+}

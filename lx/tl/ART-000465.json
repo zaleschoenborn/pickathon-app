@@ -1,0 +1,277 @@
+{
+ "art_id": "ART-000465",
+ "name": "Futurebirds",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/futurebirds.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 7,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "story": {
+  "closed": "Futurebirds started in Athens, Georgia in 2008, a band of University of Georgia students. Their debut, Hampton's Lullaby, came out July 27, 2010 on Autumn Tone. In 2016 they made their Pickathon debut, after a year of touring Hotel Parties and headlining Savannah Stopover in March.",
+  "p2": "Portico I came out that November. Teamwork followed in 2020 on VL4L Records.",
+  "p3": "A live album, Thanks Ya'll, came out in 2023.",
+  "caption_2026": "Futurebirds, Starlight Stage, 2016",
+  "title": "Athens students to the Starlight Stage",
+  "file": "shelf_story_2026_chunk18_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Athens, Georgia band formed in 2008 by University of Georgia students; debut Hampton's Lullaby came out July 27, 2010 on Autumn Tone.",
+   "copy_text": "The band forms among University of Georgia students",
+   "source": "RET:00881",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2008",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-07",
+   "y": 2010,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hampton's Lullaby",
+   "copy_text": "Hampton's Lullaby, their first album, comes out",
+   "source": "ALB-000157",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2010",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Baba Yaga (2013, Fat Possum) and Hotel Parties (2015, Easy Sound); Stereogum called Hotel Parties a meditation on life on the road.",
+   "copy_text": "",
+   "source": "RET:00882",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-09",
+   "y": 2015,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Hotel Parties",
+   "copy_text": "Hotel Parties, on Easy Sound",
+   "source": "ALB-000956",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "A year after Hotel Parties",
+   "copy_text": "A year after Hotel Parties",
+   "source": "lineup:futurebirds:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/57bb51b3d06d.jpg",
+   "play": "YKS8N9u079KY",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Fri 10:15 pm",
+     "photo": "tools/lineup_2027_r1/img/57bb51b3d06d.jpg",
+     "play": "YKS8N9u079KY"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 3:20 pm",
+     "photo": "tools/lineup_2027_r1/img/7cb9d72a4490.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab Sessions",
+     "when": "Dodge",
+     "photo": "https://i.ytimg.com/vi/rjmmJqkXLkg/maxresdefault.jpg",
+     "play": "YrjmmJqkXLkg"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "There Is No Place for This to Go",
+     "photo": "https://i.ytimg.com/vi/C4jKJK93Aig/maxres1.jpg",
+     "play": "YC4jKJK93Aig"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Olive Garden Daydream",
+     "photo": "tools/lineup_2027_r1/img/bce7dfdfb3c7.jpg",
+     "play": "YqpfuaEciDFY"
+    },
+    {
+     "stage": "Seriously?",
+     "when": "with Futurebirds",
+     "photo": "",
+     "play": "YrWEnbdZ12EI"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016-11",
+   "y": 2016,
+   "m": 11,
+   "kind": "festival",
+   "rank": 5,
+   "checked": "yes",
+   "text": "The Athens, Georgia band spent 2016 touring Hotel Parties, headlining Savannah Stopover in March, and put out Portico I that November.",
+   "copy_text": "",
+   "source": "RET:02105",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Teamwork came out in 2020 on VL4L Records; a live album Thanks Ya'll followed in 2023.",
+   "copy_text": "Teamwork comes out on VL4L Records",
+   "source": "RET:00883",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2020",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-08",
+   "y": 2024,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Easy Company on Dualtone",
+   "copy_text": "",
+   "source": "ALB-005417",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-06",
+   "y": 2026,
+   "m": 6,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Far Out Country, a double album",
+   "copy_text": "Far Out Country, a double album",
+   "copy_date": "Jun 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-06-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Earl",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000465"
+  },
+  {
+   "date": "2010-07-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Buckhead Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000465"
+  },
+  {
+   "date": "2010-11-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Variety Playhouse",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000465"
+  },
+  {
+   "date": "2010-11-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Variety Playhouse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000465"
+  },
+  {
+   "date": "2023-10-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Pullman Yards",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000465"
+  },
+  {
+   "date": "2025-12-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Iron City",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000465"
+  },
+  {
+   "date": "2026-08-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Pine Creek Lodge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000465"
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "art_id": "ART-001126",
+ "name": "Sunflower Bean",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017,
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/sunflowerbean.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 2,
+  "rooms": 12,
+  "first_reach": 4,
+  "with_copy_text": 6
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2014",
+   "y": 2014,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Brooklyn trio of Julia Cumming, Nick Kivlen and Jacob Faber, formed in 2014 and first on Fat Possum before Mom + Pop.",
+   "copy_text": "The trio forms in Brooklyn",
+   "source": "RET:01112",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2014",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Brooklyn trio of Nick Kivlen, Julia Cumming and Olive Faber who played about 100 shows in a year before their first album.",
+   "copy_text": "",
+   "source": "RET:01643",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Human Ceremony made year-end lists at Dork, Entertainment Weekly and Esquire",
+   "copy_text": "",
+   "source": "YE:2017:ART-001126:ALB-001042:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-02",
+   "y": 2016,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Human Ceremony (Feb 5, 2016, Fat Possum) was produced by Matthew Molnar and the band.",
+   "copy_text": "",
+   "source": "RET:01644",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Their first farm visit",
+   "copy_text": "Their first farm visit",
+   "source": "lineup:sunflowerbean:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/66eaedf0102c.jpg",
+   "play": "Yzj_Xzlmeov4",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 7:40 pm",
+     "photo": "tools/lineup_2027_r1/img/66eaedf0102c.jpg",
+     "play": "Yzj_Xzlmeov4"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 8:20 pm",
+     "photo": "tools/lineup_2027_r1/img/270c87a208d5.jpg",
+     "play": ""
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Harvest Moon",
+     "photo": "https://i.ytimg.com/vi/36WaC73vO_w/maxres3.jpg",
+     "play": "Y36WaC73vO_w"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Easier Said",
+     "photo": "https://i.ytimg.com/vi/nEjUXOACgDw/maxres2.jpg",
+     "play": "YnEjUXOACgDw"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back with Twentytwo in Blue",
+   "copy_text": "Back with Twentytwo in Blue",
+   "source": "lineup:sunflowerbean:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5d992c602a43.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sat 5:30 pm",
+     "photo": "tools/lineup_2027_r1/img/5d992c602a43.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Starlight Stage",
+     "when": "Sun 1:05 am, late",
+     "photo": "tools/lineup_2027_r1/img/ae82795d3194.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Twentytwo in Blue made year-end lists at BLARE, Far Out Magazine and God Is In The TV",
+   "copy_text": "",
+   "source": "YE:2017:ART-001126:ALB-001744:2018",
+   "from": "career_points",
+   "dup_of": "RET:01113",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-03",
+   "y": 2018,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Twentytwo in Blue (Mom+Pop, Mar 23, 2018) came out when all three members were 22.",
+   "copy_text": "Twentytwo in Blue, all three aged 22",
+   "source": "RET:01647",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-03",
+   "y": 2018,
+   "m": 3,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Twentytwo in Blue came out March 23, 2018 on Mom + Pop (Lucky Number in the UK); all three members were 22.",
+   "copy_text": "",
+   "source": "RET:01113",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Headful of Sugar made year-end lists at Rough Trade UK and Under the Radar",
+   "copy_text": "",
+   "source": "YE:2017:ART-001126:ALB-003721:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-05",
+   "y": 2022,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Their third album, Headful of Sugar, came out May 6 2022 on Mom + Pop.",
+   "copy_text": "Headful of Sugar comes out",
+   "source": "RET:02184",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Mortal Primetime comes out, produced by the band",
+   "copy_text": "Mortal Primetime comes out, produced by the band",
+   "copy_date": "2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Mortal Primetime made year-end lists at Dork, No Ripcord and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2017:ART-001126:ALB-005788:2025",
+   "from": "career_points",
+   "dup_of": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2014-08-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Glasslands Gallery",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2014-08-30",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2015-05-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Molotow Club",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2016-10-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Columbus Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2017-08-10",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Folkteatern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2017-11-18",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "O2 Academy Leeds",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2018-10-06",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2018-10-06",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "William Randolph Hearst Greek Theatre, University of California, Berkeley",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2019-07-24",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Crescent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2022-05-12",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Webster Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2023-03-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hole In The Wall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  },
+  {
+   "date": "2025-05-22",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Warsaw",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-001126"
+  }
+ ]
+}

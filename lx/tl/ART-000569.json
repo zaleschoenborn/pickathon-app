@@ -1,0 +1,184 @@
+{
+ "art_id": "ART-000569",
+ "name": "Jake Vaadeland",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jakevaadeland.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "His debut EP",
+   "copy_text": "His debut EP",
+   "copy_date": "2021",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Juno in hand",
+   "copy_text": "Juno in hand",
+   "source": "lineup:jakevaadeland:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/672aeb5039e7.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 7 pm",
+     "photo": "tools/lineup_2027_r1/img/672aeb5039e7.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Edge",
+     "when": "Fri 11 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sat 6 pm",
+     "photo": "tools/lineup_2027_r1/img/da5c6d02865e.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "award_won",
+   "rank": 1,
+   "checked": "yes",
+   "text": "Won Juno Award for Traditional Roots Album of the Year, Juno",
+   "copy_text": "Juno for Traditional Roots Album of the Year",
+   "source": "AWD:AWDM02837",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-09",
+   "y": 2025,
+   "m": 9,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A UK tour, Leeds to Brighton",
+   "copy_text": "A UK tour, Leeds to Brighton",
+   "copy_date": "Sep 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-06-03",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Casino Regina",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2023-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Dakota Tavern",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2023-07-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Dakota Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2024-02-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stage AE",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2024-02-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Stage AE",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2025-02-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "SPOT De Oosterpoort",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2026-12-14",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Bo's Bar and Grill",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000569"
+  },
+  {
+   "date": "2027-02-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Doornroosje",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000569"
+  }
+ ]
+}

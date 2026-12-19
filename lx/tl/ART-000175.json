@@ -1,0 +1,288 @@
+{
+ "art_id": "ART-000175",
+ "name": "Cassandra Jenkins",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/cassandrajenkins.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 1,
+  "rooms": 8,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "Cassandra Jenkins' An Overview on Phenomenal Nature made 24 year-end lists in 2021, including Albumism's 100 best albums. She came to the farm in 2022. My Light, My Destroyer, on Dead Oceans in July 2024, made 13 year-end lists.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Her one visit to the farm.",
+  "title": "A 2021 album on 24 year-end lists.",
+  "file": "shelf_story_2026_chunk7_dec18_draft3.csv"
+ },
+ "beats": [
+  {
+   "date": "2017-04",
+   "y": 2017,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Play Till You Win",
+   "copy_text": "",
+   "source": "ALB-001461",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021",
+   "y": 2021,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "An Overview On Phenomenal Nature made year-end lists at Albumism, Beats Per Minute and BrooklynVegan",
+   "copy_text": "An Overview on Phenomenal Nature",
+   "source": "YE:2022:ART-000175:ALB-002995:2021",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Feb 2021",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "An On The Farm session, filmed",
+   "copy_text": "An On The Farm session, filmed",
+   "source": "lineup:cassandrajenkins:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/5581d8d05992.jpg",
+   "play": "V750086662/17172a2ecf",
+   "sets": [
+    {
+     "stage": "Cherry Hill",
+     "when": "Thu 5 pm",
+     "photo": "tools/lineup_2027_r1/img/5581d8d05992.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 5 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/5de0c2051b39.jpg",
+     "play": "V750086662/17172a2ecf"
+    },
+    {
+     "stage": "On The Farm Sessions",
+     "when": "Michelangelo",
+     "photo": "tools/lineup_2027_r1/img/0a9b51ecd408.jpg",
+     "play": "V750084984/6eb1c41af3"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0063521",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Austin City Limits Festival",
+   "copy_text": "",
+   "source": "EV:RM0063522",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022-03",
+   "y": 2022,
+   "m": 3,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Pygmalion comes out on Secretly Canadian",
+   "copy_text": "Pygmalion comes out on Secretly Canadian",
+   "copy_date": "Mar 2022",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "chart",
+   "rank": 1,
+   "checked": "no",
+   "text": "My Light, My Destroyer first album to chart in UK",
+   "copy_text": "My Light, My Destroyer, on Dead Oceans",
+   "source": "EV:RM0063563",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jul 2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Tops two year-end lists, Loud and Quiet included",
+   "copy_text": "Tops two year-end lists, Loud and Quiet included",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "My Light, My Destroyer made year-end lists at Beats Per Minute, Drowned in Sound and Exclaim!",
+   "copy_text": "",
+   "source": "YE:2022:ART-000175:ALB-005113:2024",
+   "from": "career_points",
+   "dup_of": "EV:RM0063563",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-08",
+   "y": 2025,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released My Light, My Massage Parlor on Dead Oceans",
+   "copy_text": "",
+   "source": "ALB-006293",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2013-04-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Glasslands Gallery",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2013-04-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Glasslands Gallery",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2022-05-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knockdown Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2022-05-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knockdown Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2022-06-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Volksbühne",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2023-06-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Owl Music Parlor",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2024-11-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "EartH",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000175"
+  },
+  {
+   "date": "2026-06-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "La Sala Rossa",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000175"
+  }
+ ]
+}

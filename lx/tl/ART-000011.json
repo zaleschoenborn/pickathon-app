@@ -1,0 +1,194 @@
+{
+ "art_id": "ART-000011",
+ "name": "A-WA",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2017
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/awa.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 5,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "A-WA are three sisters, Tair, Liron and Tagel Haim, from the desert village of Shaharut in Israel. They sing Yemenite folk songs over hip-hop and reggae beats; Tair has said they ransacked everything to get there.",
+  "p2": "Habib Galbi was their 2015 breakout single and, produced with Tomer Yosef of Balkan Beat Box, the title of their 2016 debut. NPR reviewed it that June, and in 2017 they came to the farm.",
+  "p3": "Bayti Fi Rasi in 2019 was all their own songs, telling the journey of their great-grandmother Rachel from Yemen to Israel in 1949. They played NPR's Tiny Desk that September.",
+  "caption_2026": "Their one visit to the farm.",
+  "title": "Three sisters, Yemenite songs over hip-hop.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Habib Galbi was the 2015 breakout single and the 2016 debut album, produced with Tomer Yosef of Balkan Beat Box.",
+   "copy_text": "",
+   "source": "RET:01498",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Israeli trio of sisters Tair, Liron and Tagel Haim from the desert village of Shaharut, formed in 2015, who sing Yemenite folk songs over hip-hop and reggae beats.",
+   "copy_text": "",
+   "source": "RET:01497",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Habib Galbi made year-end lists at NPR Music",
+   "copy_text": "Habib Galbi, their debut on S-Curve",
+   "source": "YE:2017:ART-000011:ALB-001228:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Yemenite folk over hip-hop beats",
+   "copy_text": "Yemenite folk over hip-hop beats",
+   "source": "lineup:awa:2017",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/9ab372e1b49f.jpg",
+   "play": "YswHjg6HUIfM",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/9ab372e1b49f.jpg",
+     "play": "YswHjg6HUIfM"
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/e0b4229bd621.jpg",
+     "play": "V245129274/1cdd9c3d14"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Lau Ma Al Mahaba",
+     "photo": "tools/lineup_2027_r1/img/54032cf91936.jpg",
+     "play": "YvPjs_7v-4y8"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2019-09",
+   "y": 2019,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Bayti Fi Rasi, all songs of their own this time, tells their great-grandmother Rachel's journey from Yemen to Israel in 1949; they played NPR's Tiny Desk that September.",
+   "copy_text": "Bayti Fi Rasi comes out",
+   "source": "RET:02130",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2019",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-12",
+   "y": 2025,
+   "m": 12,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Tair Haim releases her solo record, Maktub",
+   "copy_text": "Tair Haim releases her solo record, Maktub",
+   "copy_date": "Dec 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2016-09-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Lincoln Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000011"
+  },
+  {
+   "date": "2016-09-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Lincoln Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000011"
+  },
+  {
+   "date": "2017-06-17",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Brooklyn Bazaar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000011"
+  },
+  {
+   "date": "2017-08-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000011"
+  },
+  {
+   "date": "2019-09-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000011"
+  }
+ ]
+}

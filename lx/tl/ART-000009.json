@@ -1,0 +1,318 @@
+{
+ "art_id": "ART-000009",
+ "name": "A Giant Dog",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2015
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/agiantdog.html"
+ },
+ "counts": {
+  "beats": 10,
+  "repeats": 0,
+  "rooms": 12,
+  "first_reach": 3,
+  "with_copy_text": 5
+ },
+ "story": {
+  "closed": "A Giant Dog formed in Austin in 2008 around Sabrina Ellis, Andrew Cashen and Orville Neeley. Their first album, Fight, came out in 2012 on Tic Tac Totally Records, and Bone followed in 2013.",
+  "p2": "Ellis sent their music to Mac McCaughan of Merge, and that led to a Merge deal. They came to the farm in 2015, and Pile arrived in 2016. Ellis has said she would be a totally different artist without Cashen.",
+  "p3": "Toy followed on Merge in 2017, and in 2019 they covered Arcade Fire's Neon Bible in full.",
+  "caption_2026": "The year before Pile.",
+  "title": "Austin punk to Merge Records.",
+  "file": "shelf_story_2026_chunk2_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Austin punk band formed in 2008 by Sabrina Ellis, Andrew Cashen and Orville Neeley.",
+   "copy_text": "Ellis, Cashen and Neeley start the band",
+   "source": "RET:01749",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2008",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "before",
+   "rank": 3,
+   "checked": "yes",
+   "text": "First album was the LP Fight, released on Tic Tac Totally Records after a 2010 House EP and 7-inch.",
+   "copy_text": "",
+   "source": "RET:D11d-0001",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012",
+   "y": 2012,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Debut Fight came in 2012 and Bone in 2013; Ellis sent their music to Merge's Mac McCaughan, leading to the 2016 Merge deal and Pile.",
+   "copy_text": "",
+   "source": "RET:01750",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Bone, their second album",
+   "copy_text": "Bone, their second album",
+   "copy_date": "2013",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Tore up the farm",
+   "copy_text": "Tore up the farm",
+   "source": "lineup:agiantdog:2015",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/eb5aa41b1886.jpg",
+   "play": "YWMw9H2T7b54",
+   "sets": [
+    {
+     "stage": "Mountain Stage",
+     "when": "Fri 4 pm",
+     "photo": "tools/lineup_2027_r1/img/eb5aa41b1886.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sun 4:40 pm",
+     "photo": "tools/lineup_2027_r1/img/03eebb1a5896.jpg",
+     "play": "YWMw9H2T7b54"
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "Sex &amp; Drugs",
+     "photo": "https://i.ytimg.com/vi/wkwVoNncvSE/maxres2.jpg",
+     "play": "YwkwVoNncvSE"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016-05",
+   "y": 2016,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Pile on Merge",
+   "copy_text": "A Merge deal, and the album Pile",
+   "source": "ALB-001171",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2016",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2017",
+   "y": 2017,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Toy followed on Merge in 2017, and in 2019 they covered Arcade Fire's Neon Bible in full.",
+   "copy_text": "",
+   "source": "RET:01752",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-09",
+   "y": 2019,
+   "m": 9,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Neon Bible on Merge",
+   "copy_text": "",
+   "source": "ALB-002357",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Bite, a theatrical glam concept album",
+   "copy_text": "Bite, a theatrical glam concept album",
+   "copy_date": "2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-08",
+   "y": 2023,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Bite on Merge",
+   "copy_text": "",
+   "source": "ALB-004471",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2010-01-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2010-01-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Emo's",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2010-08-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Saturn Bar",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2011-07-18",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2011-11-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2013-02-15",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hotel Vegas",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2014-12-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Marquee Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2015-02-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Grand",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2016-02-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Paper Tiger",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2021-09-26",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Launchpad",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2022-07-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Outdoor, Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  },
+  {
+   "date": "2024-08-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Launchpad",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000009"
+  }
+ ]
+}

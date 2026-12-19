@@ -1,0 +1,263 @@
+{
+ "art_id": "ART-000549",
+ "name": "Imarhan",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2023
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/imarhan.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 11,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Imarhan's debut made two year-end lists in 2016, including Bandcamp Daily's best albums. Temet, in 2018, made two more, including MOJO's. Aboogi, in 2022, made Hot Press's 50 best albums, and in 2023 they came to the farm.",
+  "p2": "In 2026 they released the album Essam on City Slang, and appeared with Tinariwen in a Guardian interview on the fight for Tuareg music.",
+  "p3": "",
+  "caption_2026": "Imarhan, 2023",
+  "title": "Three albums on year-end lists",
+  "file": "shelf_story_2026_chunk24_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "A loose group of friends starts playing together",
+   "copy_text": "A loose group of friends starts playing together",
+   "copy_date": "2008",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Imarhan made year-end lists at Bandcamp Daily and Rough Trade",
+   "copy_text": "",
+   "source": "YE:2023:ART-000549:ALB-001162:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Temet made year-end lists at MOJO and PopMatters",
+   "copy_text": "",
+   "source": "YE:2023:ART-000549:ALB-001743:2018",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Aboogi made year-end lists at Hot Press and Rough Trade UK",
+   "copy_text": "Aboogi, on Hot Press's best of the year",
+   "source": "YE:2023:ART-000549:ALB-003487:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2022",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023",
+   "y": 2023,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "An afternoon set ArtsWatch enjoyed",
+   "copy_text": "An afternoon set ArtsWatch enjoyed",
+   "source": "lineup:imarhan:2023",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/59d46faa411d.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Sat 1 pm",
+     "photo": "tools/lineup_2027_r1/img/59d46faa411d.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Slab",
+     "when": "Sat 3:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Cherry Hill",
+     "when": "Sun 11 pm",
+     "photo": "tools/lineup_2027_r1/img/df6eeb0f052a.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2026-01",
+   "y": 2026,
+   "m": 1,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released the album Essam on City Slang.",
+   "copy_text": "Essam, their fourth album",
+   "source": "RET:C88a-0007",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Jan 2026",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Featured with Tinariwen in a Guardian interview on the fight for Tuareg music, around their new album Essam.",
+   "copy_text": "",
+   "source": "RET:C88a-0008",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2015-11-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Théâtre des Bouffes du Nord",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2015-11-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Théâtre des Bouffes du Nord",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2016-04-21",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Great American Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2016-05-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "La Coopérative de Mai",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2016-07-31",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Liverpool Philharmonic Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2017-05-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Volksbühne",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2018-08-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Grote Zaal, Paradiso",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2019-07-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Urban Spree",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2022-03-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Le 106",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2024-07-31",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "EKKO",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  },
+  {
+   "date": "2026-10-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Trix",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000549"
+  }
+ ]
+}

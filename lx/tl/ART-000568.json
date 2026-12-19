@@ -1,0 +1,148 @@
+{
+ "art_id": "ART-000568",
+ "name": "Jake Kohn",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2024
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/jakekohn.html"
+ },
+ "counts": {
+  "beats": 4,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 3,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2023-09",
+   "y": 2023,
+   "m": 9,
+   "kind": "copy_before",
+   "rank": 3,
+   "checked": "copy",
+   "text": "An Opry debut and an Atlantic deal",
+   "copy_text": "An Opry debut and an Atlantic deal",
+   "copy_date": "Sep 2023",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_before",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Lucky Barn, a Pumphouse session, the Grove",
+   "copy_text": "Lucky Barn, a Pumphouse session, the Grove",
+   "source": "lineup:jakekohn:2024",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/92d40f5ceb03.jpg",
+   "play": "Y1ZPsICWesgs",
+   "sets": [
+    {
+     "stage": "Lucky Barn",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/92d40f5ceb03.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse",
+     "when": "Fri 3 pm",
+     "photo": "https://i.ytimg.com/vi/1ZPsICWesgs/maxres2.jpg",
+     "play": "Y1ZPsICWesgs"
+    },
+    {
+     "stage": "Grove",
+     "when": "Sat noon",
+     "photo": "tools/lineup_2027_r1/img/2f650eda17c8.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Opening for Sierra Ferrell, the Ritz to the 9:30 Club",
+   "copy_text": "Opening for Sierra Ferrell, the Ritz to the 9:30 Club",
+   "copy_date": "2024",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025-06",
+   "y": 2025,
+   "m": 6,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Where Do We Go From Here?, on Atlantic",
+   "copy_text": "Where Do We Go From Here?, on Atlantic",
+   "copy_date": "Jun 2025",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-08-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Grey Eagle Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000568"
+  },
+  {
+   "date": "2023-09-23",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "RiversEdge Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000568"
+  },
+  {
+   "date": "2023-11-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Richmond Music Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000568"
+  },
+  {
+   "date": "2023-12-09",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Caverns",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000568"
+  }
+ ]
+}

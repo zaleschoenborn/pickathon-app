@@ -1,0 +1,139 @@
+{
+ "art_id": "ART-000477",
+ "name": "Ginny Hawker",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2013
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/ginnyhawker.html"
+ },
+ "counts": {
+  "beats": 5,
+  "repeats": 0,
+  "rooms": 0,
+  "first_reach": 0,
+  "with_copy_text": 4
+ },
+ "story": {
+  "closed": "Ginny Hawker is an Appalachian traditional singer, born in 1940. She met her husband Tracy Schwarz, of the New Lost City Ramblers, at a fiddle camp in 1988, and they performed together. In 2013 she made her Oregon debut at the farm on the new Pickathon Cafe stage.",
+  "p2": "Their album Good Songs for Hard Times came out in 2000, and Draw Closer followed on Rounder in 2004. Tracy Schwarz died March 29, 2025, at age 86.",
+  "p3": "",
+  "caption_2026": "Ginny Hawker, 2013",
+  "title": "An Appalachian singer's Oregon debut",
+  "file": "shelf_story_2026_chunk20_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "1988",
+   "y": 1988,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Appalachian traditional singer, born 1940, who performs with husband Tracy Schwarz of the New Lost City Ramblers; they met at a fiddle camp in 1988.",
+   "copy_text": "She meets Tracy Schwarz at a fiddle camp",
+   "source": "RET:00716",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "1988",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2000",
+   "y": 2000,
+   "m": null,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "The duo's Good Songs for Hard Times came in 2000 and Draw Closer on Rounder in 2004.",
+   "copy_text": "",
+   "source": "RET:00717",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Draw Closer, with Tracy Schwarz, on Rounder",
+   "copy_text": "Draw Closer, with Tracy Schwarz, on Rounder",
+   "copy_date": "2004",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Ballads in harmony on the farm",
+   "copy_text": "Ballads in harmony on the farm",
+   "source": "lineup:ginnyhawker:2013",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/73a0fd5b31ac.jpg",
+   "play": "V86705013/7032c54a54",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Fri 3 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Pickathon Cafe",
+     "when": "Fri 5:10 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Workshop Barn",
+     "when": "Sat 5 pm",
+     "photo": "tools/lineup_2027_r1/img/73a0fd5b31ac.jpg",
+     "play": "V86705013/7032c54a54"
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "",
+     "play": "YNdxg_NkGXso"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-03",
+   "y": 2025,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Tracy Schwarz died March 29 2025 at age 86.",
+   "copy_text": "Tracy Schwarz dies, at 86",
+   "source": "RET:00718",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Mar 2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": []
+}

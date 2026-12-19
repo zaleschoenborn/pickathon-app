@@ -1,0 +1,539 @@
+{
+ "art_id": "ART-000420",
+ "name": "Ezra Furman",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2016,
+  2018
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/ezrafurman.html"
+ },
+ "counts": {
+  "beats": 20,
+  "repeats": 2,
+  "rooms": 16,
+  "first_reach": 3,
+  "with_copy_text": 6
+ },
+ "story": {
+  "closed": "Ezra Furman is a Chicago-born singer-songwriter who led Ezra Furman and the Harpoons until 2011 and signed to Bella Union in early 2015. Perpetual Motion People, the third solo album, came out July 10, 2015 in the U.S. and made seven year-end lists.",
+  "p2": "Furman came to the farm in 2016 and again in 2018. Transangelic Exodus came out February 9, 2018 on Bella Union, a concept record Furman called a half-true memoir, and made seven year-end lists.",
+  "p3": "",
+  "caption_2026": "Back on the farm in 2018.",
+  "title": "Two visits, two albums on seven lists.",
+  "file": "shelf_story_2026_chunk15_dec18_draft1.csv"
+ },
+ "beats": [
+  {
+   "date": "2007-08",
+   "y": 2007,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Banging Down the Doors",
+   "copy_text": "",
+   "source": "ALB-001808",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008-10",
+   "y": 2008,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Inside the Human Body on Minty Fresh",
+   "copy_text": "",
+   "source": "ALB-001807",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011-04",
+   "y": 2011,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Mysterious Power",
+   "copy_text": "",
+   "source": "ALB-001809",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2012-02",
+   "y": 2012,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Year of No Returning on Bar/None",
+   "copy_text": "",
+   "source": "ALB-000936",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013-10",
+   "y": 2013,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Day of the Dog on Bar/None",
+   "copy_text": "",
+   "source": "ALB-000449",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2014-09",
+   "y": 2014,
+   "m": 9,
+   "kind": "moment",
+   "rank": 3,
+   "checked": "no",
+   "text": "Sold-out London Scala Sept 2014",
+   "copy_text": "",
+   "source": "EV:RM0052946",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Perpetual Motion People made year-end lists at Loud and Quiet, MOJO and Q Magazine",
+   "copy_text": "Perpetual Motion People",
+   "source": "YE:2016:ART-000420:ALB-000844:2015",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2015",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015",
+   "y": 2015,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Chicago-born singer-songwriter who led Ezra Furman and the Harpoons until 2011 and signed to Bella Union in early 2015.",
+   "copy_text": "",
+   "source": "RET:01635",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2015-07",
+   "y": 2015,
+   "m": 7,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Perpetual Motion People (Jul 10, 2015 US, Bella Union) was her third solo album.",
+   "copy_text": "",
+   "source": "RET:01636",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Her first weekend here",
+   "copy_text": "Her first weekend here",
+   "source": "lineup:ezrafurman:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/bf16c7343061.jpg",
+   "play": "Y5M0SE8bj3sg",
+   "sets": [
+    {
+     "stage": "Starlight Stage",
+     "when": "Sat 10:15 pm",
+     "photo": "tools/lineup_2027_r1/img/bf16c7343061.jpg",
+     "play": "Y5M0SE8bj3sg"
+    },
+    {
+     "stage": "Mt Hood Stage",
+     "when": "Sun 3:50 pm",
+     "photo": "tools/lineup_2027_r1/img/d41157248ac4.jpg",
+     "play": "YLSMYyzCqnJo"
+    },
+    {
+     "stage": "Edge Sessions",
+     "when": "Teddy I&#x27;m Ready",
+     "photo": "tools/lineup_2027_r1/img/b422e813662e.jpg",
+     "play": "YJPli5GXszbw"
+    },
+    {
+     "stage": "Luna Sessions",
+     "when": "Wild Feeling",
+     "photo": "https://i.ytimg.com/vi/jwVer6dGZh0/maxresdefault.jpg",
+     "play": "V207695331/70e1f49d84"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Back by request",
+   "copy_text": "Back by request",
+   "source": "lineup:ezrafurman:2018",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/2644cf38348d.jpg",
+   "play": "YKIjrX9hPPzI",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 10 pm",
+     "photo": "tools/lineup_2027_r1/img/2644cf38348d.jpg",
+     "play": "YKIjrX9hPPzI"
+    },
+    {
+     "stage": "Lucky Barn",
+     "when": "Sun 6 pm",
+     "photo": "tools/lineup_2027_r1/img/fa0533d9099f.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Pumphouse Sessions",
+     "when": "And Maybe God Is a Train",
+     "photo": "tools/lineup_2027_r1/img/09d576d9ea33.jpg",
+     "play": "YY_guaoEvFHk"
+    },
+    {
+     "stage": "Old Growth Sessions",
+     "when": "Maraschino Red Dress $8.99 at Goodwill",
+     "photo": "https://i.ytimg.com/vi/Q735eIeLjfE/maxres3.jpg",
+     "play": "YQ735eIeLjfE"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2018",
+   "y": 2018,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Transangelic Exodus made year-end lists at Far Out Magazine, Gigwise and No Ripcord",
+   "copy_text": "",
+   "source": "YE:2016:ART-000420:ALB-001671:2018",
+   "from": "career_points",
+   "dup_of": "RET:01212",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-02",
+   "y": 2018,
+   "m": 2,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Transangelic Exodus (Feb 9, 2018, Bella Union) is a near-novel concept record; Uncut gave it 8/10.",
+   "copy_text": "",
+   "source": "RET:01638",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2018-02",
+   "y": 2018,
+   "m": 2,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Transangelic Exodus came out Feb 9, 2018 on Bella Union, a concept record Furman called a half-true memoir.",
+   "copy_text": "Transangelic Exodus, a half-true memoir, comes out",
+   "source": "RET:01212",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2018",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Twelve Nudes followed in 2019.",
+   "copy_text": "",
+   "source": "RET:01214",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Twelve Nudes made year-end lists at Far Out Magazine, The Independent and Uncut",
+   "copy_text": "",
+   "source": "YE:2016:ART-000420:ALB-002231:2019",
+   "from": "career_points",
+   "dup_of": "RET:01214",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "The Sex Education soundtrack album",
+   "copy_text": "The Sex Education soundtrack album",
+   "copy_date": "2020",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2021-04",
+   "y": 2021,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Homecoming on Daemon T.V",
+   "copy_text": "",
+   "source": "ALB-003047",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "All of Us Flames made year-end lists at Gigwise, MOJO and Northern Transmissions Best Albums of",
+   "copy_text": "",
+   "source": "YE:2016:ART-000420:ALB-003879:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Goodbye Small Head made year-end lists at Far Out Magazine",
+   "copy_text": "Goodbye Small Head, her next album, comes out",
+   "source": "YE:2016:ART-000420:ALB-005852:2025",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2025",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2007-07-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Wilbert's Food & Music",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2007-07-13",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Wilbert's Food & Music",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2009-04-14",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Bluebird Nightclub",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2009-09-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Paradiso",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2009-10-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mohawk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2010-11-20",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2011-11-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2012-04-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Der Rathskeller, Memorial Union, University of Wisconsin",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2014-09-23",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Scala",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2015-10-19",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "The Limelight",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2017-04-19",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2018-06-10",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Jäähalli",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2019-11-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Pustervik",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2022-11-02",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "TivoliVredenburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2023-08-28",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Cambridge Junction",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  },
+  {
+   "date": "2026-02-04",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "O2 Forum Kentish Town",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000420"
+  }
+ ]
+}

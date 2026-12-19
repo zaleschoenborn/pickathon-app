@@ -1,0 +1,222 @@
+{
+ "art_id": "ART-000266",
+ "name": "Crooked Still",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2008
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/crookedstill.html"
+ },
+ "counts": {
+  "beats": 6,
+  "repeats": 0,
+  "rooms": 9,
+  "first_reach": 4,
+  "with_copy_text": 3
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2004",
+   "y": 2004,
+   "m": null,
+   "kind": "fest",
+   "rank": 6,
+   "checked": "no",
+   "text": "Played Newport Folk Festival",
+   "copy_text": "",
+   "source": "EV:RM0005411",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2006-08",
+   "y": 2006,
+   "m": 8,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Shaken By A Low Sound",
+   "copy_text": "",
+   "source": "ALB-002100",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "The new lineup&#x27;s first year",
+   "copy_text": "The new lineup&#x27;s first year",
+   "source": "lineup:crookedstill:2008",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Mountain View",
+     "when": "Sat 1 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Workshop Barn",
+     "when": "Sat 3:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 5 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2008-04",
+   "y": 2008,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Still Crooked",
+   "copy_text": "",
+   "source": "ALB-003912",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-05",
+   "y": 2010,
+   "m": 5,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Some Strange Country on Signature Sounds",
+   "copy_text": "Some Strange Country comes out",
+   "source": "ALB-003913",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2010",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "copy_beats",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Aoife O'Donovan's I'm With Her wins a Grammy",
+   "copy_text": "Aoife O'Donovan's I'm With Her wins a Grammy",
+   "copy_date": "2020",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_beats",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2005-02-18",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "IOTA Club & Cafe",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2005-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Somerville Theatre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2005-11-05",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Somerville Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2007-01-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Sheffield City Hall",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2007-02-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Jaqua Concert Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2008-08-03",
+   "tier": 3,
+   "word": "Amphitheaters",
+   "venue": "Hayden Homes Amphitheater",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2008-12-20",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Mateel Community Center",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2014-11-29",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Sinclair",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000266"
+  },
+  {
+   "date": "2019-12-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Music Hall of Williamsburg",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000266"
+  }
+ ]
+}

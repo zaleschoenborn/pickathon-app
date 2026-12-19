@@ -1,0 +1,108 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:B;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:D;src:url(/fonts/pickathon-2014.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;background:#2B2628;font:400 16px/1.45 B;color:#F2EDE3;overflow:hidden;position:relative}
+.vid{height:219px;background:url(vid.jpg) center/cover}
+.sheet{position:absolute;top:219px;left:0;right:0;bottom:0;background:#2B2628;border-radius:22px 22px 0 0;overflow:hidden}
+.sc{height:100%;overflow:auto}
+.grab{position:absolute;top:7px;left:50%;margin-left:-28px;width:56px;height:5px;border-radius:3px;background:rgba(244,239,230,.3);z-index:3}
+.hd{position:sticky;top:0;z-index:2;background:#2B2628;padding:20px 8px 10px 16px;display:flex;align-items:center;gap:12px}
+.hd img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.hd .t{flex:1;min-width:0}.hd .k{font:700 14px/1.2 B;letter-spacing:.14em;color:#F2CF62;text-transform:uppercase}
+.hd .n{font:400 22px/1.1 D;margin-top:3px}
+.ct{display:flex}.ct i{width:44px;height:44px;display:grid;place-items:center}
+.ct i.pp{border:1.5px solid #F2CF62;border-radius:50%;color:#F2CF62}
+.in{padding:4px 16px 48px}
+.hook{font:800 22px/1.22 B;letter-spacing:-.005em}
+.ba{display:flex;align-items:flex-start;gap:10px;margin-top:18px}
+.ba>div:not(.ar){flex:1}.ba small{display:block;font:700 14px/1.2 B;letter-spacing:.1em;color:rgba(244,239,230,.6);text-transform:uppercase;margin-bottom:6px}
+.ba b{font:400 18px/1.12 D;letter-spacing:.01em;text-transform:uppercase}.ba .ar{flex:none;color:#F2CF62;padding-top:26px}
+.act{display:flex;gap:10px;margin-top:20px}
+.pill,.sec{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px;border-radius:22px;font:800 14px B;letter-spacing:.08em;text-transform:uppercase}
+.pill{border:1.5px solid #F2CF62;color:#F2CF62}.sec{border:1.5px solid rgba(244,239,230,.35);color:#F2EDE3}
+.lab{font:700 14px/1 B;letter-spacing:.14em;color:rgba(244,239,230,.6);text-transform:uppercase;margin:30px 0 16px}
+.spine{position:relative}.dt{width:46px;flex:none;text-align:right}.dt small{display:block;font:700 14px/1 B;letter-spacing:.1em;color:rgba(244,239,230,.55);text-transform:uppercase;min-height:14px}
+.dt b{display:block;font:400 15px/1.15 D;color:rgba(244,239,230,.85);margin-top:2px}.dt b.g{color:#F2EDE3;font-size:16px;margin-top:12px}
+.it{position:relative;padding-bottom:22px;--c:rgba(244,239,230,.2)}.it.t2{--c:rgba(244,239,230,.62)}.it.t3{--c:#F2CF62}.it:before{content:'';position:absolute;left:72px;top:0;bottom:0;width:3px;background:var(--c)}.it.tr{padding:0 0 18px;min-height:34px}.it.tr span{position:absolute;left:92px;top:-2px;font:700 14px/1.2 B;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:#2B2628;padding:2px 0}.it.t3.tr span{color:#F2CF62}.bt p b,.vt h4 i{font-weight:800}.bt p b{color:#F2EDE3}.bt{display:flex;align-items:flex-start}.vs{margin-bottom:12px}
+.dot{flex:none;width:36px;height:36px;margin:0 0 0 0;z-index:1;position:relative;left:0;border-radius:50%;background:#2B2628;box-shadow:0 0 0 1.5px rgba(244,239,230,.25);display:grid;place-items:center;margin-left:1px;margin-right:12px;transform:translateX(-1px)}
+.bt .dot{margin-left:1px}.dot img{width:20px;height:20px}
+.bt{padding-left:0}.bt .dot{margin-left:0;transform:none;position:relative;left:0}
+.bt p{flex:1;font:400 16px/1.4 B;color:rgba(244,239,230,.92);padding-top:7px}
+
+.bdg{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #F2CF62;margin:0 10px 0 4px;position:relative;z-index:1}
+.vt h4{font:800 18px/1.2 B;padding-top:2px}.vt span{font:600 14px/1.3 B;color:rgba(244,239,230,.62)}
+.strip{display:flex;gap:8px;margin:0 -16px 4px 88px;padding-right:16px;overflow:hidden}
+.cd{flex:none;width:132px;height:168px;border-radius:10px;position:relative;overflow:hidden;background:#1C191A center/cover}
+.cd:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,11,10,.9),rgba(14,11,10,0) 58%)}
+.cd.np{box-shadow:inset 0 0 0 1px rgba(244,239,230,.14)}.cd.np:after{display:none}.cd.np .si{width:30px;height:30px}
+.ring{position:absolute;left:50%;top:36%;width:38px;height:38px;margin:-19px;border-radius:50%;background:rgba(0,0,0,.35);border:1.5px solid #F2EDE3;z-index:1;display:grid;place-items:center}
+.tx{position:absolute;left:10px;right:8px;bottom:9px;z-index:1}.si{width:22px;height:22px;display:block;margin-bottom:4px}
+.tx b{display:block;font:400 14px/1.1 D;letter-spacing:.02em;text-transform:uppercase}.tx span{font:600 14px B;color:rgba(244,239,230,.78)}
+.st{font:400 16px/1.5 B;color:rgba(244,239,230,.92)}
+.more{display:inline-block;min-height:44px;line-height:44px;font:700 14px B;color:#F2CF62;letter-spacing:.06em;text-transform:uppercase}
+.note{font:italic 400 14px B;color:rgba(244,239,230,.45)}
+.fl{display:flex;flex-wrap:wrap}.fl a{font:700 15px/2.4 B;margin-right:16px}
+.vs{display:flex;align-items:flex-start;margin-bottom:12px}.it:last-child{padding-bottom:0}
+.ky{font:700 14px/1.3 B;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62;margin:4px 0 10px}.hook{font-size:24px}.cap{font:400 14px/1.3 B;color:rgba(244,239,230,.62);margin:28px 0 12px}.ybs{display:flex;gap:14px;margin-bottom:26px}.yb{width:66px;text-align:center}.yb img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(244,239,230,.25)}.yb b{display:block;font:400 15px/1 D;margin-top:7px}.yb small{display:block;font:600 14px/1.2 B;color:rgba(244,239,230,.6);margin-top:3px}
+.yrs{font:600 14px/1.3 B;color:rgba(244,239,230,.62);margin:6px 0 16px}.fold span{display:block;margin-left:92px;font:700 14px B;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62;min-height:44px;line-height:44px}.dt small{white-space:nowrap}.dt{overflow:visible}
+.act{margin-bottom:30px}
+
+.intro{font:400 17px/1.45 B;color:rgba(244,239,230,.94);margin:0}.intro.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{margin-top:0}.act{margin:6px 0 26px}.tlh{font:800 22px/1.22 B;margin:0 0 22px}
+.intro.clamp{-webkit-line-clamp:4}.act{margin:0 0 22px}.dt b{font-size:14px;letter-spacing:-.01em}.dt{width:44px}
+.dt{padding-right:8px;width:46px}.dt b{font-size:13px}.dt b.g{font-size:14px}
+
+.fi{display:flex;gap:12px}.fi a{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,239,230,.35);display:grid;place-items:center;color:#F2EDE3}
+.pill.w{border:1.5px solid #F2CF62;color:#F2CF62}
+.story p{font:400 17px/1.5 B;color:rgba(244,239,230,.94);margin:0 0 14px}.story p:last-child{margin-bottom:0}.more{margin-top:6px}
+/* master sheet overrides: Ben's Figma scale + sitewide buttons (Dec 16) */
+html,body{height:auto!important;overflow:visible!important}
+body{width:780px!important;background:#15110F!important}
+.page{display:flex;align-items:flex-start;position:relative}
+.phone{width:390px;flex:none;position:relative;background:#2B2628}
+.sheet{position:relative!important;top:auto!important;bottom:auto!important;height:auto!important;border-radius:22px 22px 0 0}
+.sc{height:auto!important;overflow:visible!important}
+.hd{position:relative!important}
+.notes{width:390px;flex:none;position:relative}
+.nt{position:absolute;left:34px;right:14px;font:400 14px/1.38 B;color:rgba(242,237,227,.86)}
+.nt b{display:block;font:800 14px/1.3 B;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62;margin-bottom:2px}
+.nt.x b{color:#A9D38C}
+svg.ld{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.ttl{position:absolute;left:34px;top:16px;right:14px}
+.ttl h1{font:800 28px/1.1 B;color:#F2EDE3}.ttl p{font:400 14px/1.4 B;color:rgba(242,237,227,.7);margin-top:6px}
+/* the style itself */
+.in{padding:4px 16px 48px!important}
+.ky{font:700 14px/1.3 B!important;letter-spacing:.12em!important;color:#F2CF62!important;margin:4px 0 12px!important}
+.story p,.intro{font:400 16px/1.5 B!important;color:rgba(242,237,227,.94)!important;margin:0 0 12px!important;display:block!important;-webkit-line-clamp:unset!important}
+.story p:last-child{margin-bottom:0!important}
+.more{display:block!important;min-height:44px;line-height:44px;font:700 15px B!important;letter-spacing:0!important;text-transform:none!important;color:#F2CF62!important}
+.act{display:flex;gap:12px;margin:12px 0 0!important}
+.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:25px;font:700 15px B;letter-spacing:0;text-transform:none}
+.btn.pri{background:rgba(242,207,98,.14);border:2px solid #F2CF62;color:#F2CF62}
+.btn.sec{border:2px solid rgba(242,237,227,.6);color:#F2EDE3}
+.lab{font:700 14px/1 B!important;letter-spacing:.14em!important;color:rgba(242,237,227,.6)!important;text-transform:uppercase;margin:32px 0 12px!important}
+.tlh{font:800 22px/1.22 B!important;margin:0 0 20px!important;color:#F2EDE3}
+.it{--c:#5A5254}.it.t0,.it.t1{--c:#5A5254}
+.dot{box-shadow:0 0 0 1.5px #5A5254!important}
+.vt h4{font:800 16px/1.25 B!important}
+.fi{display:flex;gap:12px}.fi a{width:44px!important;height:44px!important;border:1.5px solid #5A5254!important}
+.lk{display:flex;gap:12px;align-items:center;min-height:44px;margin:0!important}
+.lk .p{font:700 14px B!important;color:rgba(242,237,227,.6)!important;min-width:112px}.lk b{font:800 16px B!important}
+.note{font:italic 400 14px B;color:rgba(242,237,227,.5)}
+.fold,.gap{display:none!important}
+.it.tr:after{content:'';position:absolute;left:67.5px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #2B2628;z-index:1}
+.it.tr span{left:88px!important}
+</style><div class=page><div class=phone>
+<div class=vid></div><div class=sheet><div class=grab></div><div class=sc id=sc>
+<div class=hd data-n=hd><img src=th.jpg><div class=t><div class=k>Liner notes</div><div class=n>Shakey Graves</div></div>
+<div class=ct><i><svg width=18 height=18 viewBox="0 0 24 24" fill="#E6DFD3"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></i><i class=pp><svg width=18 height=18 viewBox="0 0 24 24" fill=currentColor><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i><i><svg width=18 height=18 viewBox="0 0 24 24" fill="#E6DFD3"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></i></div></div>
+<div class=in>
+<div class=ky data-n=ky>Country &amp; Americana · Folk &amp; songwriters</div>
+<div class=story data-n=story><p>Alejandro Rose-Garcia grew up in an Austin house where odd shows were normal. He started Shakey Graves alone, a guitar and an old suitcase he kicked like a bass drum, and in 2013 he brought it to Pickathon, when almost nobody outside Texas knew his name.</p></div><span class=more data-n=more>Read more ▾</span>
+<div class=act data-n=btn><span class="btn pri"><svg width=18 height=18 viewBox="0 0 24 24" fill=currentColor><path d="M6 4v16l14-8z"/></svg>Watch all 35</span><span class="btn sec"><svg width=18 height=18 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.8><circle cx=12 cy=12 r=9 /><path d="M7.5 9.5c3-1 6.5-.5 9 1M8 12.5c2.5-.6 5-.3 7 .8M8.5 15.3c2-.4 3.8-.2 5.3.6"/></svg>Listen</span></div>
+<div class=lab data-n=sec>Timeline</div><div class=tlh>Suitcase drum in 2013. Red Rocks by 2021.</div>
+<div class=spine><div class="it t1" data-n=beat><div class=bt><div class=dt><small>Jun</small><b>2011</b></div><div class=dot><img src="release-outline.svg"></div><p><b>Roll the Bones</b>, self-released</p></div></div><div class="it t1" data-n=visit><div class=vs><div class=dt><b class=g>2013</b></div><img class=bdg src="b13.png"><div class=vt><h4>His first weekend here</h4><span>13 videos</span></div></div><div class=strip><div class="cd" style="background-image:url(wb13.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><b>Workshop Barn</b><span>Fri 5 pm</span></div></div><div class="cd np" style=""><div class=tx><img class=si src="woods_stage-icon.png"><b>Woods Stage</b><span>Sat</span></div></div><div class="cd" style="background-image:url(pp13.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="pumphouse-icon.png"><b>Pumphouse</b><span>Session</span></div></div><div class="cd" style="background-image:url(kx13.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><b>KEXP</b><span>Session</span></div></div></div></div><div class="it t1"><div class=bt><div class=dt><small>Apr</small><b>2014</b></div><div class=dot><img src="honors-outline.svg"></div><p><b>Sells out two Denver clubs</b>, nine months after Pickathon</p></div></div><div class="it t1"><div class=vs><div class=dt><b class=g>2014</b></div><img class=bdg src="b14.png"><div class=vt><h4>Back the next summer</h4><span>18 videos</span></div></div><div class=strip><div class="cd" style="background-image:url(fm14.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="mountain_stage-icon.png"><b>Fir Meadows</b><span>Fri 7:40 pm</span></div></div><div class="cd" style="background-image:url(wd14.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="woods_stage-icon.png"><b>Woods Stage</b><span>Sun 4:20 pm</span></div></div><div class="cd" style="background-image:url(pp14.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="pumphouse-icon.png"><b>Pumphouse</b><span>Session</span></div></div></div></div><div class="it t1"><div class=bt><div class=dt><small>Oct</small><b>2014</b></div><div class=dot><img src="press-outline.svg"></div><p><b>TV debut on Conan</b></p></div></div><div class="it t1"><div class=bt><div class=dt><small>Oct</small><b>2014</b></div><div class=dot><img src="chart-outline.svg"></div><p><i>And the War Came</i> <b>debuts at No. 44</b> on the Billboard 200</p></div></div><div class="it t1"><div class=bt><div class=dt><small>Sep</small><b>2015</b></div><div class=dot><img src="award-outline.svg"></div><p><b>Americana Emerging Artist</b>, plus nods for album and song</p></div></div><div class="it t2 tr" data-n=room><span>Now playing theaters</span></div><div class="it t2"><div class=bt><div class=dt><small>May</small><b>2018</b></div><div class=dot><img src="release-outline.svg"></div><p><i>Can't Wake Up</i> on Dualtone, <b>Billboard 200</b></p></div></div><div class="it t2"><div class=vs><div class=dt><b class=g>2018</b></div><img class=bdg src="b18.png"><div class=vt><h4>Headlining with two sets</h4><span>4 videos</span></div></div><div class=strip><div class="cd" style="background-image:url(mh18.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="mountain_stage-icon.png"><b>Mt Hood Stage</b><span>Sat 8:50 pm</span></div></div><div class="cd" style="background-image:url(gb18.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="galaxy_barn-icon.png"><b>Galaxy Barn</b><span>Sun 1:20 am</span></div></div><div class="cd" style="background-image:url(sl18.jpg);background-position:center"><div class=ring><svg width=14 height=14 viewBox="0 0 24 24" fill="#F2EDE3"><path d="M8 5v14l11-7z"/></svg></div><div class=tx><img class=si src="slab-icon.png"><b>Slab</b><span>Session</span></div></div></div></div><div class="it t3 tr"><span>Amphitheaters</span></div><div class="it t3"><div class=bt><div class=dt><small></small><b>2021</b></div><div class=dot><img src="honors-outline.svg"></div><p><b>Headlines Red Rocks Amphitheatre</b>, again through 2023</p></div></div><div class="it t3"><div class=bt><div class=dt><small>Sep</small><b>2023</b></div><div class=dot><img src="release-outline.svg"></div><p><i>Movie of the Week</i> on MNRK</p></div></div><div class="it t3"><div class=bt><div class=dt><small>Oct</small><b>2023</b></div><div class=dot><img src="radio-outline.svg"></div><p>"Ready or Not" <b>reaches Triple A No. 15</b></p></div></div><div class="it t3"><div class=vs><div class=dt><b class=g>2026</b></div><img class=bdg src="b26.png"><div class=vt><h4><i>Fondness, Etc.</i> just out</h4><span>2 sets · photos, no video yet</span></div></div><div class=strip><div class="cd" style="background-image:url(sl26a.jpg);background-position:50% 20%"><div class=tx><img class=si src="slab-icon.png"><b>Slab</b><span>Fri 4:30 pm</span></div></div><div class="cd" style="background-image:url(sl26b.jpg);background-position:center"><div class=tx><img class=si src="slab-icon.png"><b>Slab</b><span>Fri 6 pm</span></div></div></div></div><div class="it t3 fold"><span>All of it · 8 more</span></div></div>
+<div class=lab data-n=follow>Follow</div><div class=fi><a aria-label="Spotify"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M7.5 9.5c3-1 6.5-.5 9 1M8 12.5c2.5-.6 5-.3 7 .8M8.5 15.3c2-.4 3.8-.2 5.3.6"/></svg></a><a aria-label="Instagram"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><rect x=4 y=4 width=16 height=16 rx=5 /><circle cx=12 cy=12 r=3.6 /><circle cx=16.6 cy=7.4 r=.6 fill=currentColor /></svg></a><a aria-label="YouTube"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><rect x=3 y=6 width=18 height=12 rx=4 /><path d="M10.5 9.6v4.8l4-2.4z" fill=currentColor /></svg></a><a aria-label="Bandcamp"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><path d="M3 17l5-10h13l-5 10z" /></svg></a><a aria-label="Website"><svg width=22 height=22 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><circle cx=12 cy=12 r=9 /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a></div><div class=lab data-n=like>If you like Shakey Graves</div>
+<p class=note>Three acts from Lineup (asked in mail 358)</p>
+
+</div></div></div></div><div class=notes id=notes><div class=ttl><h1>Full subject</h1><p>Shakey Graves. Every part shows. Spacing: sides 16, between sections 32, inside 12, bottom 48.</p></div></div></div><style>.vid,.grab,.notes,.hd{display:none!important}body{width:436px!important;background:#2B2628!important}.phone{width:436px!important}.sheet{border-radius:0!important}</style><script>window.NOTES=[["hd", "Sticky header", "Photo 48 (none: initials). \"Liner notes\" 14 gold caps. Name 22 display font, two lines at most. Prev, pause, next: 44 each. Stays on top while the sheet scrolls.", 0], ["ky", "Style words", "14, 700, gold caps. From Lineup's style file. This is the subject's eyebrow, so section labels below stay quiet.", 0], ["story", "Story, closed", "16 / 1.5. 45 to 60 words, 4 to 6 lines: who they are, one scene, Pickathon and the year. Ends on a full sentence.", 0], ["more", "Read more", "Gold text link, 15, 44 tall. Opens paragraphs 2 and 3 in place. \"Show less\" at the end.", 0], ["btn", "Buttons", "Sitewide kinds: 50 tall, round, 700, sentence case, 15. Watch all N = primary (only with video). Listen = secondary (only with audio).", 0], ["sec", "Section opener", "Every section opens the same way: label 14 caps, muted, 32 above, 12 below. Then a 22 / 800 title if it has one.", 0], ["beat", "Beat", "Date column 46: month 14 caps, year in the display font. Icon in a 36 ring (#5A5254). Text 16 / 1.4, the key words bold. Undated facts don't print.", 0], ["visit", "Pickathon visit", "Year badge 44. Title 16 / 800, then \"N videos\" 14. Cards 132 x 168 scroll sideways: video card with play ring, photo card, or stage-icon card.", 0], ["room", "Room step", "A 12 dot on the line in the new color, then the line changes color: they moved up to bigger rooms. No icon, because it is a change, not an event. Words from Artist Classification, never numbers. No room data: one color.", 0], ["follow", "Follow", "Round 44 icons, 22 glyph, ring #5A5254. Only the links we hold, in this order: Spotify, Instagram, YouTube, Bandcamp, Website.", 0], ["like", "If you like", "Three acts from Lineup. Year 14 muted, name 16 / 800, each row 44 tall.", 0]]</script>

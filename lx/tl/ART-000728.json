@@ -1,0 +1,193 @@
+{
+ "art_id": "ART-000728",
+ "name": "Lily Seabird",
+ "built": "2026-12-18",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2025
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/lilyseabird.html"
+ },
+ "counts": {
+  "beats": 7,
+  "repeats": 0,
+  "rooms": 4,
+  "first_reach": 2,
+  "with_copy_text": 4
+ },
+ "story": null,
+ "beats": [
+  {
+   "date": "2021-10",
+   "y": 2021,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Beside Myself",
+   "copy_text": "",
+   "source": "ALB-004765",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-01",
+   "y": 2024,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Alas, on bud tapes, Lame-O",
+   "copy_text": "Alas, her album, comes out on Lame-O",
+   "source": "ALB-004768",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "2024",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2025",
+   "y": 2025,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "Three times in two days",
+   "copy_text": "Three times in two days",
+   "source": "lineup:lilyseabird:2025",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/25a006fef362.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Slab",
+     "when": "Thu 3:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Thu 9 pm",
+     "photo": "tools/lineup_2027_r1/img/25a006fef362.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Grove",
+     "when": "Fri noon",
+     "photo": "tools/lineup_2027_r1/img/ce549bda25f9.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2025-04",
+   "y": 2025,
+   "m": 4,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Trash Mountain on Lame-O",
+   "copy_text": "Trash Mountain, named for the house",
+   "source": "ALB-005777",
+   "from": "career_points",
+   "dup_of": "",
+   "copy_date": "Apr 2025",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Scheduled UK tour dates around August/September 2026 including a headline show at The Lexington in London on September 3, 2026.",
+   "copy_text": "",
+   "source": "RET:ON4a-0017",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-09",
+   "y": 2026,
+   "m": 9,
+   "kind": "copy_after",
+   "rank": 3,
+   "checked": "copy",
+   "text": "Lightspheres On Their Way, Stereogum's pick",
+   "copy_text": "Lightspheres On Their Way, Stereogum's pick",
+   "copy_date": "Sep 2026",
+   "source": "shelf_copy:shelf_copy_dec15_draft1.csv",
+   "from": "copy_after",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "Released album 'Lightspheres on Their Way' via Lame-O Records (listed as October 2, 2026 by The Line of Best Fit; single 'Election Day' announced June 16, 2026).",
+   "copy_text": "",
+   "source": "RET:ON4a-0016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2023-08-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000728"
+  },
+  {
+   "date": "2023-08-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Baby's All Right",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000728"
+  },
+  {
+   "date": "2025-08-27",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Upstairs at The Garage",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000728"
+  },
+  {
+   "date": "2026-10-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Orpheum",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000728"
+  }
+ ]
+}
