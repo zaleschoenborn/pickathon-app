@@ -3571,7 +3571,7 @@
       same = sheetEl && sheetEl.classList.contains('t8-sheet');
     if (same) {
       /* a tab inside the sheet swaps its contents in place, no new slide */
-      sheetEl.querySelector('.t8-shd').innerHTML = head + '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button>';
+      sheetEl.querySelector('.t8-shd').innerHTML = '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button>' + head; /* Dec 19 (design_studio-621, Zale 00:49): the X sits top left, where a back arrow would */
       sheetEl.querySelector('.t8-sbd').innerHTML = body;
       sheetEl.querySelector('.t8-sft').innerHTML = foot;
       if (key !== '_cart') sheetEl.querySelector('.t8-sbd').scrollTop = 0;
@@ -3592,9 +3592,9 @@
     sheetEl.setAttribute('aria-modal', 'true');
     sheetEl.setAttribute('aria-label', label);
     sheetEl.innerHTML =
-      '<div class="t8-grab" aria-hidden="true"></div><div class="t8-shd">' +
+      '<div class="t8-grab" aria-hidden="true"></div><div class="t8-shd"><button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button>' +
       head +
-      '<button type="button" class="t8-x x0" data-a="close" aria-label="Close"></button></div><div class="t8-sbd">' +
+      '</div><div class="t8-sbd">' +
       body +
       '</div><div class="t8-sft">' +
       foot +
