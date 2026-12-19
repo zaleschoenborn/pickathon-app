@@ -350,12 +350,21 @@ window.pkClimbRank = function (C, dd) {
     var aim = function () {
       var t = document.getElementById('h2-h4'),
         sec = t && (t.closest('.h2-bt') || t),
-        ph = window.innerWidth < 768 && document.querySelector('#tk7.t7-hm .t7h-ph');
+        /* Dec 19 (design_studio-653): tablets stack like the phone (768-1199), so they aim at the photo too */
+        ph = window.innerWidth < 1200 && document.querySelector('#tk7.t7-hm .t7h-ph');
       if (!sec) return null;
       var p = inScroller(sec),
         se = document.scrollingElement || document.documentElement,
         pt = p === se ? 0 : p.getBoundingClientRect().top,
         y;
+      if (ph && ph.offsetHeight && window.innerWidth >= 768) {
+        /* Dec 19 (design_studio-653): on tablets the ticket panel is the end of the page and shorter than the screen, so the page
+           couldn't scroll its photo up to the header; let the panel reach one screen tall (inline, the old height rules carry !important) */
+        var s6 = ph.closest('.h2-s6'),
+          hd1 = document.querySelector('#root header'),
+          hh1 = hd1 ? Math.max(0, hd1.getBoundingClientRect().bottom) : 0;
+        if (s6) s6.style.setProperty('min-height', Math.round(window.innerHeight - hh1) + 'px', 'important');
+      }
       if (ph && ph.offsetHeight) {
         /* phone: the photo (with the section's words on it) starts just under the header; it is sized so the days and the bar fit below */
         /* Dec 15 (Design Studio -246, fix 6): the header no longer tucks on Home (Dec 14), so the photo lands just under the header */

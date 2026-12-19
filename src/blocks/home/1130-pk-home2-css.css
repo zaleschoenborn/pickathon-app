@@ -3210,3 +3210,15 @@ html body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8
   position: absolute;
   inset: -2px;
 }
+
+/* Dec 19 (design_studio-653, tablet 820): Come this August sits centered in the 640 column like the other panels, and the title band
+   above it is gone (the title rides on the ticket photo since Dec 18, so the reserved band was empty) */
+@media (min-width:600px) and (max-width:1199px) {
+  .pkh2 .h2-s.h2-s6 {
+    padding-top: 24px;
+  }
+  .pkh2 .h2-s.h2-s6 > #tk7 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
