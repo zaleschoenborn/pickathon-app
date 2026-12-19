@@ -64,13 +64,13 @@
    "source": "lineup:setting:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/9df2d34be2fd.jpg",
+   "photo": "tools/lineup_2027_r1/img/0a43a5979e9b.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Fri 3 pm",
-     "photo": "tools/lineup_2027_r1/img/9df2d34be2fd.jpg",
+     "photo": "tools/lineup_2027_r1/img/0a43a5979e9b.jpg",
      "play": ""
     },
     {
@@ -82,7 +82,7 @@
     {
      "stage": "Cherry Hill",
      "when": "Sat 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/370966fe162c.jpg",
+     "photo": "tools/lineup_2027_r1/img/9e56ecbd1da0.jpg",
      "play": ""
     }
    ],

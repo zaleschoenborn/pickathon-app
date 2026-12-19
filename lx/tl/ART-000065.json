@@ -102,19 +102,19 @@
    "source": "lineup:automatic:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/908cc4441a20.jpg",
+   "photo": "tools/lineup_2027_r1/img/4530942fc604.jpg",
    "play": "V781276606/b5c2581d3a",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Thu 7 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/4530942fc604.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Fri 3:30 pm",
-     "photo": "tools/lineup_2027_r1/img/908cc4441a20.jpg",
+     "photo": "tools/lineup_2027_r1/img/154aa270ec99.jpg",
      "play": ""
     },
     {
@@ -239,13 +239,13 @@
     {
      "stage": "Paddock",
      "when": "Thu midnight",
-     "photo": "tools/lineup_2027_r1/img/44fcfdec826e.jpg",
+     "photo": "tools/lineup_2027_r1/img/3fa1335475ec.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Fri 7 pm",
-     "photo": "tools/lineup_2027_r1/img/e35ea4f63871.jpg",
+     "photo": "tools/lineup_2027_r1/img/7eb9338625ad.jpg",
      "play": ""
     }
    ],

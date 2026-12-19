@@ -71,19 +71,19 @@
    "source": "lineup:cassandrajenkins:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/5581d8d05992.jpg",
+   "photo": "tools/lineup_2027_r1/img/1849cbf36f44.jpg",
    "play": "V750086662/17172a2ecf",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Thu 5 pm",
-     "photo": "tools/lineup_2027_r1/img/5581d8d05992.jpg",
+     "photo": "tools/lineup_2027_r1/img/1849cbf36f44.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Fri 5 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/5adbb505f781.jpg",
      "play": ""
     },
     {
@@ -95,7 +95,7 @@
     {
      "stage": "On The Farm Sessions",
      "when": "Michelangelo",
-     "photo": "tools/lineup_2027_r1/img/0a9b51ecd408.jpg",
+     "photo": "tools/lineup_2027_r1/img/afe64691cd33.jpg",
      "play": "V750084984/6eb1c41af3"
     }
    ],

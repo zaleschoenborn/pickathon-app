@@ -158,13 +158,13 @@
    "source": "lineup:fruitbats:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/5ac495eabdb1.jpg",
+   "photo": "tools/lineup_2027_r1/img/abcd38cc5473.jpg",
    "play": "V28122073/65c25adcb7",
    "sets": [
     {
      "stage": "Mountain View Stage",
      "when": "Fri 5:15 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/abcd38cc5473.jpg",
      "play": ""
     },
     {
@@ -239,7 +239,7 @@
     },
     {
      "stage": "On The Farm Sessions",
-     "when": "Fest",
+     "when": "",
      "photo": "tools/lineup_2027_r1/img/2d6cb3a46201.jpg",
      "play": "V140123100/a908a5769c"
     },
@@ -266,13 +266,13 @@
    "source": "lineup:fruitbats:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/543ca1f7f6e4.jpg",
+   "photo": "tools/lineup_2027_r1/img/8229a0f8507a.jpg",
    "play": "YhQbs5bNltM0",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 1:05 am, late",
-     "photo": "tools/lineup_2027_r1/img/543ca1f7f6e4.jpg",
+     "photo": "tools/lineup_2027_r1/img/8229a0f8507a.jpg",
      "play": "YhQbs5bNltM0"
     },
     {
@@ -284,7 +284,7 @@
     {
      "stage": "Pumphouse Sessions",
      "when": "Absolute Loser",
-     "photo": "tools/lineup_2027_r1/img/4458118182e2.jpg",
+     "photo": "",
      "play": "YmYPRZ7Q-amg"
     },
     {
@@ -340,19 +340,19 @@
    "source": "lineup:fruitbats:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/95892e64e540.jpg",
+   "photo": "tools/lineup_2027_r1/img/cf9cbcdc0513.jpg",
    "play": "V395056402/a412120841",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 6 pm",
-     "photo": "tools/lineup_2027_r1/img/95892e64e540.jpg",
+     "photo": "tools/lineup_2027_r1/img/cf9cbcdc0513.jpg",
      "play": ""
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 5:30 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/c85cd4db7f2e.jpg",
      "play": ""
     },
     {
@@ -497,19 +497,19 @@
    "source": "lineup:fruitbats:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/503cce9c6eb6.jpg",
+   "photo": "tools/lineup_2027_r1/img/55f68748c323.jpg",
    "play": "YIl-Hp21elmM",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/503cce9c6eb6.jpg",
+     "photo": "tools/lineup_2027_r1/img/55f68748c323.jpg",
      "play": ""
     },
     {
      "stage": "Paddock",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/8004a0ffe1ca.jpg",
+     "photo": "tools/lineup_2027_r1/img/f16ff83645df.jpg",
      "play": "YIl-Hp21elmM"
     }
    ],

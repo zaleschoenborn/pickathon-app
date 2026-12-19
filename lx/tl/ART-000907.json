@@ -49,31 +49,31 @@
    "source": "lineup:orchestragold:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/cb2c5469d5dc.jpg",
+   "photo": "tools/lineup_2027_r1/img/49ac8daf6953.jpg",
    "play": "V862545521/990c64f66e",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Fri 11 am",
-     "photo": "tools/lineup_2027_r1/img/cb2c5469d5dc.jpg",
+     "photo": "tools/lineup_2027_r1/img/49ac8daf6953.jpg",
      "play": ""
     },
     {
      "stage": "On The Farm",
      "when": "Fri 1:30 pm",
-     "photo": "tools/lineup_2027_r1/img/d9b0db508445.jpg",
+     "photo": "",
      "play": ""
     },
     {
      "stage": "Grove",
      "when": "Sat 4 pm",
-     "photo": "tools/lineup_2027_r1/img/b2f2837da6d8.jpg",
+     "photo": "tools/lineup_2027_r1/img/ecc9b11ac204.jpg",
      "play": ""
     },
     {
      "stage": "Set",
      "when": "",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/be7af081185e.jpg",
      "play": "V862545521/990c64f66e"
     }
    ],

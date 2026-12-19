@@ -94,19 +94,19 @@
    "source": "lineup:vietcong:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a3593cdcb466.jpg",
+   "photo": "tools/lineup_2027_r1/img/043908aa034b.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 11:20 pm",
-     "photo": "tools/lineup_2027_r1/img/a3593cdcb466.jpg",
+     "photo": "tools/lineup_2027_r1/img/043908aa034b.jpg",
      "play": ""
     },
     {
      "stage": "Meadow Stage",
      "when": "Sun 2:50 pm",
-     "photo": "tools/lineup_2027_r1/img/ee19b0abe5ee.jpg",
+     "photo": "",
      "play": ""
     }
    ],

@@ -117,19 +117,19 @@
    "source": "lineup:flasher:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "",
+   "photo": "tools/lineup_2027_r1/img/637d91fd6734.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 6:40 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/637d91fd6734.jpg",
      "play": ""
     },
     {
      "stage": "Treeline Stage",
      "when": "Sat 6:30 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/3915f7c3fcd2.jpg",
      "play": ""
     }
    ],

@@ -65,7 +65,7 @@
    "source": "lineup:shovelsrope:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/8nElVTkXmLo/maxres1.jpg",
+   "photo": "tools/lineup_2027_r1/img/45b8eae09fed.jpg",
    "play": "Y8nElVTkXmLo",
    "sets": [
     {
@@ -77,7 +77,7 @@
     {
      "stage": "Workshop Barn",
      "when": "Sun 5 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/45b8eae09fed.jpg",
      "play": ""
     },
     {
@@ -305,19 +305,19 @@
    "source": "lineup:shovelsrope:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/6e594e2f0df8.jpg",
+   "photo": "tools/lineup_2027_r1/img/928a554c010b.jpg",
    "play": "Y_IjA_OqjLZQ",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 2:10 pm",
-     "photo": "tools/lineup_2027_r1/img/6e594e2f0df8.jpg",
+     "photo": "tools/lineup_2027_r1/img/928a554c010b.jpg",
      "play": "Y_IjA_OqjLZQ"
     },
     {
      "stage": "Woods Stage",
      "when": "Fri 7:40 pm",
-     "photo": "tools/lineup_2027_r1/img/4ce0d19f0962.jpg",
+     "photo": "tools/lineup_2027_r1/img/f78807cb270b.jpg",
      "play": ""
     }
    ],

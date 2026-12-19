@@ -89,13 +89,13 @@
    "source": "lineup:shakeygraves:2013",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/19ca8d31872c.jpg",
+   "photo": "tools/lineup_2027_r1/img/eefdaf260051.jpg",
    "play": "V86797517/dd03cf4ed6",
    "sets": [
     {
      "stage": "Workshop Barn",
      "when": "Fri 5 pm",
-     "photo": "tools/lineup_2027_r1/img/19ca8d31872c.jpg",
+     "photo": "tools/lineup_2027_r1/img/eefdaf260051.jpg",
      "play": "V86797517/dd03cf4ed6"
     },
     {
@@ -119,7 +119,7 @@
     {
      "stage": "Woods Stage",
      "when": "",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/19ca8d31872c.jpg",
      "play": "Y5BOaL2Qns5M"
     },
     {
@@ -165,19 +165,19 @@
    "source": "lineup:shakeygraves:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3bea0dfb5d79.jpg",
+   "photo": "tools/lineup_2027_r1/img/34bca862e75d.jpg",
    "play": "YNCWWlkv98V4",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
      "when": "Fri 7:40 pm",
-     "photo": "tools/lineup_2027_r1/img/3bea0dfb5d79.jpg",
+     "photo": "tools/lineup_2027_r1/img/34bca862e75d.jpg",
      "play": "YNCWWlkv98V4"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 4:20 pm",
-     "photo": "tools/lineup_2027_r1/img/795749ecee7f.jpg",
+     "photo": "tools/lineup_2027_r1/img/8c996ab30d0b.jpg",
      "play": "V104310043/cba32f527b"
     },
     {
@@ -376,13 +376,13 @@
    "source": "lineup:shakeygraves:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/ca9052c5adf7.jpg",
+   "photo": "tools/lineup_2027_r1/img/08b1de614c59.jpg",
    "play": "YPMTzhu4ta0I",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 8:50 pm",
-     "photo": "tools/lineup_2027_r1/img/ca9052c5adf7.jpg",
+     "photo": "tools/lineup_2027_r1/img/08b1de614c59.jpg",
      "play": "YPMTzhu4ta0I"
     },
     {
@@ -510,31 +510,31 @@
    "source": "lineup:shakeygraves:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/fa2d942f901f.jpg",
+   "photo": "tools/lineup_2027_r1/img/4a1ccfc2893f.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri 4:30 pm",
-     "photo": "tools/lineup_2027_r1/img/fa2d942f901f.jpg",
+     "photo": "tools/lineup_2027_r1/img/4a1ccfc2893f.jpg",
      "play": ""
     },
     {
      "stage": "Slab",
      "when": "Fri 6 pm",
-     "photo": "tools/lineup_2027_r1/img/d211a8cbd3ff.jpg",
+     "photo": "tools/lineup_2027_r1/img/fa2d942f901f.jpg",
      "play": ""
     },
     {
      "stage": "Paddock",
      "when": "Fri 10 pm",
-     "photo": "tools/lineup_2027_r1/img/08a42ed47562.jpg",
+     "photo": "tools/lineup_2027_r1/img/b257cafe42a2.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/8fdec4522f7a.jpg",
+     "photo": "tools/lineup_2027_r1/img/c03065783ac1.jpg",
      "play": ""
     }
    ],

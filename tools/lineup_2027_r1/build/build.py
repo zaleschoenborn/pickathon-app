@@ -2426,7 +2426,7 @@ if STREAM_HOME:
     _SERM = {'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken',
              'Old Growth Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
              'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage',
-             'Bunny Glade': 'bunny_glade', 'Luna Sessions': 'luna', 'Curation Series': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine'}   # Dec 19 (ds-590): vector marks
+             'Bunny Glade': 'bunny_glade', 'Luna Sessions': 'luna', 'Curation Series': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine', 'Paddock': 'paddock', 'Cherry Hill': 'cherry_hill', 'Grove': 'grove', 'Windmill': 'windmill'}   # Dec 19 (ds-590): vector marks
     def _serico(k_):   # gold vector mark (no black box) when Artwork has one, else the old PNG
         g_ = 'tools/lineup_2027_r1/img/series_svg/gold/%s.svg' % k_
         return g_ if os.path.exists(REPO + g_) else 'tools/lineup_2027_r1/img/series/%s-icon.png' % k_

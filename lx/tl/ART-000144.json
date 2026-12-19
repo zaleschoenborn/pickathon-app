@@ -88,7 +88,7 @@
    "source": "lineup:brownout:2011",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/83a383e21d72.jpg",
+   "photo": "tools/lineup_2027_r1/img/c865984f595d.jpg",
    "play": "YQdS4ataSzRc",
    "sets": [
     {
@@ -100,13 +100,13 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/83a383e21d72.jpg",
+     "photo": "tools/lineup_2027_r1/img/c865984f595d.jpg",
      "play": "YQdS4ataSzRc"
     },
     {
      "stage": "Set",
      "when": "",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/83a383e21d72.jpg",
      "play": "V28014311"
     }
    ],
@@ -125,13 +125,13 @@
    "source": "lineup:brownout:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/db6dbc4feff1.jpg",
+   "photo": "tools/lineup_2027_r1/img/aef5a7a3c55b.jpg",
    "play": "V131322992/cca20f68cf",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
      "when": "Sat 8:40 pm",
-     "photo": "tools/lineup_2027_r1/img/db6dbc4feff1.jpg",
+     "photo": "tools/lineup_2027_r1/img/aef5a7a3c55b.jpg",
      "play": "V131322992/cca20f68cf"
     },
     {

@@ -217,13 +217,13 @@
    "source": "lineup:langhorneslim:2010",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/fde596b85053.jpg",
+   "photo": "tools/lineup_2027_r1/img/a66f03e273f4.jpg",
    "play": "YuNcw7dlVwuM",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 1 am, late",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/a66f03e273f4.jpg",
      "play": ""
     },
     {
@@ -235,7 +235,7 @@
     {
      "stage": "Mountain View Stage",
      "when": "Sun 6:45 pm",
-     "photo": "tools/lineup_2027_r1/img/fde596b85053.jpg",
+     "photo": "",
      "play": "YuNcw7dlVwuM"
     },
     {
@@ -260,7 +260,7 @@
    "source": "lineup:langhorneslim:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/soPk6YoV9oE/maxres3.jpg",
+   "photo": "tools/lineup_2027_r1/img/f242bae4e596.jpg",
    "play": "YsoPk6YoV9oE",
    "sets": [
     {
@@ -272,7 +272,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sat 8:30 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/f242bae4e596.jpg",
      "play": ""
     },
     {
@@ -363,19 +363,19 @@
    "source": "lineup:langhorneslim:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/8619eaa6d22d.jpg",
+   "photo": "tools/lineup_2027_r1/img/cf8e44641fdc.jpg",
    "play": "https://www.youtube.com/watch?v=Qe1Airkjd58",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 6:20 pm",
-     "photo": "tools/lineup_2027_r1/img/8619eaa6d22d.jpg",
+     "photo": "tools/lineup_2027_r1/img/cf8e44641fdc.jpg",
      "play": ""
     },
     {
      "stage": "Mountain Stage",
      "when": "Sun 6:20 pm",
-     "photo": "tools/lineup_2027_r1/img/11b224a89ccd.jpg",
+     "photo": "tools/lineup_2027_r1/img/3a079c2d7acf.jpg",
      "play": "https://www.youtube.com/watch?v=Qe1Airkjd58"
     },
     {

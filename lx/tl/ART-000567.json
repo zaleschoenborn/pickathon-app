@@ -87,25 +87,25 @@
    "source": "lineup:jakeblount:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3a2ec0f6331a.jpg",
+   "photo": "tools/lineup_2027_r1/img/b1128819d08d.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Thu 1 pm",
-     "photo": "tools/lineup_2027_r1/img/3a2ec0f6331a.jpg",
+     "photo": "tools/lineup_2027_r1/img/b1128819d08d.jpg",
      "play": ""
     },
     {
      "stage": "Paddock",
      "when": "Thu 6 pm",
-     "photo": "tools/lineup_2027_r1/img/9e8a76d067f9.jpg",
+     "photo": "tools/lineup_2027_r1/img/cbe50ca27e70.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Fri noon",
-     "photo": "tools/lineup_2027_r1/img/9dc14efddf58.jpg",
+     "photo": "tools/lineup_2027_r1/img/6035c076717f.jpg",
      "play": ""
     }
    ],

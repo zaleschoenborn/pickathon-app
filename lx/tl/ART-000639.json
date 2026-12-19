@@ -114,7 +114,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sun 6:40 pm",
-     "photo": "tools/lineup_2027_r1/img/e1623b7dd431.jpg",
+     "photo": "tools/lineup_2027_r1/img/7977eb27195d.jpg",
      "play": ""
     },
     {
@@ -169,19 +169,19 @@
    "source": "lineup:juliajacklin:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "",
+   "photo": "tools/lineup_2027_r1/img/9a0260b5ae98.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Sat 8:10 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/9a0260b5ae98.jpg",
      "play": ""
     },
     {
      "stage": "Starlight Stage",
      "when": "Sun 10:15 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/397dc4643143.jpg",
      "play": ""
     }
    ],

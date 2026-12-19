@@ -33,13 +33,13 @@
    "source": "lineup:foamboy:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2be1c40b62bd.jpg",
+   "photo": "tools/lineup_2027_r1/img/c64e5172c802.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat noon",
-     "photo": "tools/lineup_2027_r1/img/2be1c40b62bd.jpg",
+     "photo": "tools/lineup_2027_r1/img/c64e5172c802.jpg",
      "play": ""
     },
     {
@@ -51,7 +51,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sun 3 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/52707740e29c.jpg",
      "play": ""
     }
    ],
