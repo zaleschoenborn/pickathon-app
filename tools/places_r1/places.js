@@ -959,6 +959,7 @@
         pr.hidden = true; pr.style.setProperty('display', 'none', 'important');   /* Dec 18 17:09 (Zale): no play in the guide; music plays inside the place card */
       }
       var gx0 = $('.pkpl-psh2 .pkpl-gbk', M.el); if (gx0 && !gx0.__x) { gx0.__x = 1; gx0.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; gx0.setAttribute('aria-label', 'Close, back to all guides'); }   /* Dec 18 16:13 (Zale): an X steps back a layer inside the Farm */
+      $$('.pkpl-gcov:not(.pkpl-fhome) .pkpl-gdots', M.el).forEach(function (x) { [['display','flex'],['visibility','visible'],['top','auto'],['bottom','96px'],['left','auto'],['right','20px'],['transform','none'],['margin','0']].forEach(function (q) { x.style.setProperty(q[0], q[1], 'important'); }); });   /* Zale 17:14: dots at the end of the who line show you can swipe */
       $$('.pkpl-gcov .pkpl-rw', M.el).forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });   /* Zale 15:28: the place's line waits for the tap through (inline: the guide's CSS stack outranks any rule) */
       return;
     }
@@ -980,6 +981,10 @@
       var cv = document.querySelector('#pkpl .pkpl-gcov.pkpl-gxf'); if (!cv) return; var tiles = Array.prototype.slice.call(t.parentNode.querySelectorAll('.pkpl-gpt')), ix = tiles.indexOf(t), im = cv.querySelectorAll('img.pkpl-gxi');
       for (var n = 0; n < im.length && !(im[ix] && im[ix].classList.contains('on')); n++) gStep(cv, 1, true);
       tiles.forEach(function (x) { x.classList.toggle('show', x === t); }); }, true); }
+  if (!window.__pkGphoto) { window.__pkGphoto = 1; document.addEventListener('click', function (e) {   /* Dec 18 17:14 (Zale): in a guide, tapping the photo opens that place in this guide, same as its button below */
+    if (!M || !v2p() || wide() || !M.xp) return; var cv = e.target.closest && e.target.closest('#pkpl .pkpl-ps .pkpl-gcov'); if (!cv || cv.classList.contains('pkpl-fhome')) return;
+    if (e.target.closest('button, a, .pkpl-gdots, .pkpl-gsnd')) return; var on = $('img.pkpl-gxi.on', cv), h = on && on.getAttribute('data-h'); if (!h) return;
+    var chip = $('.pkpl-ps .pkpl-gpt[data-hp="' + h + '"]', M.el); if (!chip) return; e.preventDefault(); e.stopPropagation(); M._fromG = Date.now(); chip.click(); }, true); }
   if (!window.__pkFromG) { window.__pkFromG = 1; document.addEventListener('click', function (e) { if (M && e.target && e.target.closest && e.target.closest('#pkpl .pkpl-ps .pkpl-gpt, #pkpl .pkpl-ps .pkpl-gcov, #pkpl .pkpl-ps [data-ms]')) M._fromG = Date.now(); else if (M && e.target && e.target.closest && e.target.closest('#pkpl .pkpl-map')) M._fromG = 0; }, true); }   /* Dec 18 13:22 (Zale picked): a place tapped from a guide opens full; from the map it opens half */
   if (!window.__pkXfade) { window.__pkXfade = 1; document.addEventListener('click', function (e) { if (M && e.target && e.target.closest && e.target.closest('#pkpl .pkpl-grow [data-xp], #pkpl .pkpl-gx, #pkpl .pkpl-gbk, #pkpl .pkpl-bk0')) M._xf = 1; if (M && e.target && e.target.closest && e.target.closest('#pkpl .pkpl-gx, #pkpl .pkpl-bk0')) M._toF = 1; }, true); }
   if (!window.__pkGswipe) { window.__pkGswipe = 1; var gs0 = null;   /* Dec 17 15:30 (Zale): swipe the front page and guide heroes like the place card; the lit button below follows as the cue */
