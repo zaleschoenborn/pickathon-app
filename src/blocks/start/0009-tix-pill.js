@@ -31,6 +31,9 @@
       + '.pk-tixp{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:0;cursor:pointer;'
       + 'font:650 .9375rem/1 \"Bricolage Grotesque\",system-ui,sans-serif;letter-spacing:0;white-space:nowrap;background:#F2CF62;color:#1A1612;box-shadow:0 2px 10px rgba(0,0,0,.18)}'
       + '.pk-tixp svg{width:18px;height:18px;flex:none}'
+      /* Dec 19 (planning_hub-388, user_testing-33, design_home-245): on phones and tablets the cookie bar never sits over Home's ticket bar
+         or its day choices; it waits until the ticket bar is gone (no consent means no analytics, so nothing is lost) */
+      + '@media (max-width:1023px){html.tk7-hbar-on .pk-ckbar{visibility:hidden}}'
       + '.pk-tixp.is-mine{background:rgba(20,17,18,.38);color:#F2EDE3;border:1.5px solid rgba(242,237,227,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none}'
       + '.pk-tixp:focus-visible{outline:2px solid #F2CF62;outline-offset:3px}';
     (document.head || document.documentElement).appendChild(css);
