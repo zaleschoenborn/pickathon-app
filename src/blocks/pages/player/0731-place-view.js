@@ -1585,7 +1585,7 @@
       bd.style.backgroundImage = 'url("i/y' + b.y.slice(2) + '-circle.webp")';
       j.appendChild(bd);
       j.appendChild(E('span', 'yr', b.y));
-      j.appendChild(E('span', 'en', b.n || pnm(b) + ' ' + b.y));
+      if (b.n) j.appendChild(E('span', 'en', b.n));   /* Dec 19 (decided overnight, Zale disliked 'Woods 2025'): a year with no build name shows the year and credit only, never 'Place YEAR' */
       var bl = buildLine(b);
       if (bl) j.appendChild(E('span', 'ln2', bl));
       var by = [b.de, b.bu].filter(Boolean)[0];

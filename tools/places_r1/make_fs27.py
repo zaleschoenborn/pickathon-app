@@ -11,7 +11,10 @@ R = list(csv.DictReader(open(os.path.join(H, 'farm_photo_pointer_dec19.csv'), en
 GN = {'Art': 'Architecture'}
 # Dec 19 00:33 (Zale, Woods Art: "not the best photos", a wedding, a bridge): design_farm's eye pass of the Woods place and
 # architecture frames in the catalog, one build or installation shot per summer, newest first. Sent to Photo Catalog to adopt.
-ART_EYE = {'Woods': [('PHO-0041448', '2026'), ('PHO-0032983', '2025'), ('PHO-0027723', '2024'), ('PHO-0020859', '2023'), ('PHO-0017292', '2022'), ('PHO-0011446', '2019'), ('PHO-0005069', '2017')]}
+ART_EYE = {}   # Dec 19: Photo Catalog's Art by place and year (eye picks, the build or installation itself, -419), newest first
+for r9 in csv.DictReader(open(os.path.join(H, 'art_by_place_year_dec19.csv'), encoding='utf-8-sig')):
+    if r9['pho_id']: ART_EYE.setdefault(r9['place'], []).append((r9['pho_id'], r9['year']))
+for L9 in ART_EYE.values(): L9.sort(key=lambda t: -int(t[1])); del L9[7:]
 for pl, L in ART_EYE.items():
     R = [r for r in R if not (r['view'] == 'place_guide' and r['place'] == pl and r['lineup'] == 'Art')]
     R += [{'view': 'place_guide', 'key': pl + ' | Art', 'rank': str(i + 1), 'place': pl, 'lineup': 'Art', 'pho_id': x, 'year': y, 'subject': '', 'listing': '', 'credit': '', 'zale': ''} for i, (x, y) in enumerate(L)]
