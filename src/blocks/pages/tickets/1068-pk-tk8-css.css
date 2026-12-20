@@ -1655,3 +1655,8 @@ html .t8-sheet .t8-cundo button {
 #tk7.t7-hm .t8-hcard .t8-pass .v small {
   max-width: none;
 }
+
+/* Dec 20 (Studio -841 #5): Questions? is a quiet line above the bar, never in the top bar */
+#tk7 .t8-askl {
+  padding: 4px var(--t8-pad) 12px;
+}

@@ -1106,11 +1106,7 @@
                 '.</p>'
               );
             })() +
-            '</div><div class="v"><b class="num">' +
-            money(p.each) +
-            '</b><small>' +
-            (pw8 ? 'per person' : wk8 ? 'per adult' : 'adults and teens') +
-            ', fee included</small></div></div>'
+            '</div></div>' /* Studio -841 #3: one price, in the bar */
           : '<div class="t8-pass none"><p class="t8-pm">' +
             (o.roundName ? esc(o.roundName) + ': ' : '') +
             /* Dec 19 (user_testing-27 #3): first-timers asked what one day costs before tapping a day; the cheapest open day, from the price data */
@@ -4044,6 +4040,12 @@
         return 'class="' + c.replace(/\bt7-/g, 't8x-') + '"';
       });
   }
+  /* Studio -841 #5 (Dec 20): Questions? leaves the top bar; it is one quiet line above the bar on every step */
+  function t8askLine(h) {
+    var q = '<div class="t8-askl"><button type="button" class="t8-link" data-a="panel" data-id="_q">Questions? We can help</button></div>';
+    var i = h.indexOf('<div class="t8-bar"');
+    return i < 0 ? h + q : h.slice(0, i) + q + h.slice(i);
+  }
   function t8ic(id) {
     return PIC[id] ? '<svg class="t8-ic" viewBox="0 0 40 40" aria-hidden="true">' + PIC[id] + '</svg>' : '';
   }
@@ -4116,7 +4118,6 @@
       ');background-position:' +
       (T8BG[img] ? T8BG[img][1] + ';background-size:' + T8BG[img][0] + ' auto' : HPOS[img] || '50% 35%') +
       '">' +
-      '<button type="button" class="t8-ask" data-a="panel" data-id="_q">Questions?</button>' +
       '<div class="t8-cap"><h1>' +
       title +
       '</h1>' +
@@ -4293,7 +4294,7 @@
     if (nextTo === 'none') return '';
     return (
       '<div class="t8-bar"><button type="button" class="t8-tot" data-a="cart" aria-label="Your order"><b class="num">' +
-      (n ? o.totalS : U.step === 'days' ? 'Tap your days' : '—') +
+      (n ? o.totalS : U.step === 'days' ? 'Pick your days' : '—') +
       '</b><small>' +
       (n ? (U.door === 'trip' ? 'Estimate · fee included' : 'Fee included') : U.step === 'days' ? 'Fee included in every price' : '') +
       '</small></button><button type="button" class="t8-go' +
@@ -4871,7 +4872,7 @@
       HM8 = 1;
       U.step = 'days';
       try {
-        root.innerHTML = ('<div class="t8-page t8-p-days t8-hm">' + t8strip() + '<div class="t8-grid"><div class="t8-main">' + stepHTML() + '</div>' + side8() + '</div></div>')
+        root.innerHTML = ('<div class="t8-page t8-p-days t8-hm">' + t8strip() + '<div class="t8-grid"><div class="t8-main">' + t8askLine(stepHTML()) + '</div>' + side8() + '</div></div>')
           .replace(/<p(\s|>)/g, '<div$1')
           .replace(/<\/p>/g, '</div>')
           .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
@@ -4908,7 +4909,7 @@
         panel(RET);
       }, 60); /* Dec 9 (Zale): coming back from Coyote or the Farm lands on the panel they left, not just the step */
     if (t8on()) {
-      var body8 = stepHTML();
+      var body8 = t8askLine(stepHTML());
       /* the sitewide main p layers force body size on every paragraph, so a step page writes its lines as divs */
       root.innerHTML = (
         top +
