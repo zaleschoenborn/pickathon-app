@@ -7309,13 +7309,8 @@
      story of Pickathon). Phone only. Lineup & Watch owns the data: window.__pkSeriesData(key) may return { title, kicker, hook, mark,
      beats: [{ y, t, d }] }; until it does, the beats below are the mock's draft (Copy Review writes the final ones, design_studio-715). */
   var SB = { el: null, sh: null, key: '', on: false };
-  var SB_DRAFT = [
-    { y: '1999', t: 'The first Pickathon', d: 'Where it all begins (Copy Review writes this beat).' },
-    { y: '2006', t: 'Pendarvis Farm', d: 'The move to the farm. The Avett Brothers play that first summer, and blow up soon after.' },
-    { y: '2020', t: 'The summer that wasn\u2019t', d: 'John Prine, Sierra Ferrell and Alex G on the bill. COVID cancels it.' },
-    { y: '2022', t: 'A new festival', d: 'Built neighborhoods replace the fabric stages.' },
-    { y: '2027', t: 'Curated legends and discovery', d: '', now: true }
-  ];
+  /* Copy Review (copy_review-334..336): the story beats print only once Zale confirms them; until then no timeline shows */
+  var SB_DRAFT = [];
   function sbRoot() { var h = document.getElementById('lx-host') || document.querySelector('.lx-host'); return h && h.shadowRoot; }
   function sbTiles() {
     var R = sbRoot(); if (!R) return [];
