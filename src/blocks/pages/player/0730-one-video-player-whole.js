@@ -7230,7 +7230,7 @@
     $('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     $('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; this.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
-    $('.qu').onclick = function (e) { e.stopPropagation(); gbDown(); };
+    $('.qu').onclick = function (e) { e.stopPropagation(); gbQ(true); };
     /* gestures on the picture: sideways = next or previous band; down at the top = mini player (playing) or close (not playing) */
     var sc = $('.sc'), x0 = 0, y0 = 0, on = false, ax = '', dy = 0;
     sc.addEventListener('touchstart', function (e) {
@@ -7475,8 +7475,97 @@
     if (was) { GB.loaded = -1; gbPlayGo(); }
     else if (GB.st === 'play') gbState('card', false);
   }
+  /* Dec 20 14:10 (Zale picked "Pull the dock up"): Up next. The dock's handle (or its list button) pulls up one sheet with the band
+     on now and the ones after it, photo, name and style line each; tap one to jump there (it keeps playing if something plays);
+     swipe down to close. Same sheet motion as every shelf (0013). */
+  var GQ = null;
+  function gbQRow(t, j) {
+    var r = document.createElement('button'); r.type = 'button'; r.className = 'qr' + (j === i ? ' on' : '');
+    var P = gbPhotos(t), im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = P[0] || ''; if (t.po) im.style.objectPosition = t.po;
+    var tx = document.createElement('span'); tx.className = 'qt';
+    var k = document.createElement('small'); k.textContent = j === i ? (GB.st === 'play' && fr && !PH.paused ? 'Now playing' : 'Now showing') : (j + 1) + ' of ' + Q.length;
+    var b = document.createElement('b'); b.textContent = (t && t.a) || meta(t).a || '';
+    var h = document.createElement('em'); h.textContent = gbHook(t) || '';
+    tx.appendChild(k); tx.appendChild(b); if (h.textContent) tx.appendChild(h);
+    r.appendChild(im); r.appendChild(tx);
+    r.onclick = function () {
+      gbQ(false);
+      if (j === i) return;
+      var was = GB.st === 'play' && fr && !PH.paused;
+      if (!was && fr && !PH.paused) phPP();
+      i = j; gbPaint(); GB.wt = 0;
+      if (was) { GB.loaded = -1; gbPlayGo(); } else if (GB.st === 'play') gbState('card', false);
+      var sc0 = GB.el && GB.el.querySelector('.sc'); if (sc0 && !was) sc0.scrollTop = 0;
+    };
+    return r;
+  }
+  function gbQFill() {
+    var L = GQ.querySelector('.ql'); L.textContent = '';
+    var n = Q.length;
+    for (var s0 = 0; s0 < n; s0++) { var j = (i + s0) % n; L.appendChild(gbQRow(Q[j] || {}, j)); }
+    L.scrollTop = 0;
+    var lab = (shm && (shm.show || shm.label)) || '';
+    GQ.querySelector('.qh small').textContent = n + (n === 1 ? ' band' : ' bands') + (lab ? ' \u00b7 ' + lab : '');
+  }
+  function gbQMake() {
+    if (GQ) return GQ;
+    var st = document.createElement('style'); st.id = 'pk-gbq-css';
+    st.textContent = [
+      '.pk-gbq{position:fixed;left:0;right:0;bottom:0;z-index:2147483600;height:calc(100svh - 64px);transform:translateY(100%);',
+      'background:rgba(28,24,26,.94);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);',
+      'border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;color:var(--ds-text,#F6EFE4);',
+      'transition:transform var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbq.on{transform:translateY(45svh)}.pk-gbq.on.full{transform:none}',
+      '.pk-gbq .hd{flex:none;padding:8px 20px 12px;touch-action:none}',
+      '.pk-gbq .hd i{display:block;width:36px;height:4px;margin:0 auto 12px;border-radius:2px;background:rgba(255,255,255,.35)}',
+      '.pk-gbq .qh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}',
+      '.pk-gbq .qh b{font:400 22px/1.1 var(--ds-font-display);}',
+      '.pk-gbq .qh small{font:800 12px/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-gold,#F2CF62);text-align:right}',
+      '.pk-gbq .ql{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px calc(24px + env(safe-area-inset-bottom));scrollbar-width:none}',
+      '.pk-gbq .ql::-webkit-scrollbar{display:none}',
+      '.pk-gbq .qr{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:8px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}',
+      '.pk-gbq .qr.on{background:rgba(255,255,255,.08)}',
+      '.pk-gbq .qr img{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:#3a3436}',
+      '.pk-gbq .qt{display:flex;flex-direction:column;gap:3px;min-width:0}',
+      '.pk-gbq .qt small{font:800 12px/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:rgba(246,239,228,.62)}',
+      '.pk-gbq .qr.on .qt small{color:var(--ds-gold,#F2CF62)}',
+      '.pk-gbq .qt b{font:400 17px/1.15 var(--ds-font-display)}',
+      '.pk-gbq .qt em{font:400 14px/1.3 var(--ds-font);font-style:normal;color:rgba(246,239,228,.72);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}',
+      '.pk-gbq-dim{position:fixed;inset:0;z-index:2147483599;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbq-dim.on{opacity:1;pointer-events:auto}'
+    ].join('');
+    document.head.appendChild(st);
+    var dim = document.createElement('div'); dim.className = 'pk-gbq-dim';
+    GQ = document.createElement('section'); GQ.className = 'pk-gbq'; GQ.hidden = true; GQ.setAttribute('aria-label', 'Up next');
+    GQ.innerHTML = '<div class="hd"><i aria-hidden="true"></i><div class="qh"><b>Up next</b><small></small></div></div><div class="ql"></div>';
+    document.body.appendChild(dim); document.body.appendChild(GQ);
+    GQ._dim = dim;
+    dim.onclick = function () { gbQ(false); };
+    var dk = GB.el && GB.el.querySelector('.gdk');
+    if (window.__pkSheetDrag) window.__pkSheetDrag(GQ, {
+      grips: [GQ.querySelector('.hd')].concat(dk ? [dk.querySelector('.hdl'), dk.querySelector('.dn')] : []),
+      body: GQ.querySelector('.ql'),
+      stops: [function () { GQ.hidden = false; GQ.classList.add('on', 'full'); }, function () { GQ.hidden = false; GQ.classList.add('on'); GQ.classList.remove('full'); }, 'close'],
+      at: function () { return GQ.hidden || !GQ.classList.contains('on') ? -1 : GQ.classList.contains('full') ? 0 : 1; },
+      open: function () { gbQFill(); GQ.hidden = false; dim.classList.add('on'); GQ.classList.add('on'); GQ.classList.remove('full'); },
+      close: function () { gbQ(false, true); }
+    });
+    return GQ;
+  }
+  function gbQ(show, now) {
+    var q = gbQMake();
+    if (show) {
+      gbQFill(); q.hidden = false; void q.offsetWidth;
+      q._dim.classList.add('on'); q.classList.add('on'); q.classList.remove('full');
+      return;
+    }
+    q._dim.classList.remove('on'); q.classList.remove('on', 'full');
+    if (now) { q.hidden = true; return; }
+    setTimeout(function () { if (!q.classList.contains('on')) q.hidden = true; }, 300);
+  }
   /* pull down / close: playing -> the mini player at the bottom; not playing -> back to the page, the series bar returns */
   function gbDown() {
+    if (GQ && !GQ.hidden) gbQ(false, true);
     if (GB.st === 'play' && fr && !PH.paused) { phDock(true); return; }
     phBack();
   }
@@ -7490,10 +7579,12 @@
     gbPaint();
     gbState('card', false);
     gbWarm();
+    gbQMake();
     clearInterval(GB.t);
     GB.t = setInterval(gbTick, 250);
   }
   function gbOff() {
+    if (GQ && !GQ.hidden) gbQ(false, true);
     clearInterval(GB.t); GB.t = 0;
     if (o) o.classList.remove('pk-gb', 'pk-gb-card');
     if (GB.el) GB.el.hidden = true;
