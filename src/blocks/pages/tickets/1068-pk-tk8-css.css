@@ -1660,3 +1660,9 @@ html .t8-sheet .t8-cundo button {
 #tk7 .t8-askl {
   padding: 4px var(--t8-pad) 12px;
 }
+@media (min-width: 1024px) {
+  #tk7 .t8-askl {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
