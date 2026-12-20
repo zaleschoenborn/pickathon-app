@@ -2722,10 +2722,12 @@
     } catch (x) {}
     o.classList.toggle('pk-vo-xonly', !!(ctx && ctx.xonly));
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
-    if (ctx && (ctx.key === 'lu27' || /^lu\d{4}$/.test(ctx.key || '')) && phOn() && !dcOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
+    if (ctx && (ctx.key === 'lu27' || /^lu\d{4}$/.test(ctx.key || '')) && phOn() && !dcOn() && !gbOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
     if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
-    else play();
+    /* Dec 19 (glass pattern): a band from a lineup opens on its glass card; nothing plays until the card's play is tapped */
+    else if (gbOn()) gbOpen();
+    else { if (GB.el) gbOff(); play(); }
     return true;
   }
   /* Dec 16 (Zale): the intro on the picture, Episode N, the band, the song; the series name is already in the bar under the video.
@@ -6923,6 +6925,623 @@
     } catch (e) {}
     void keepVD;
   };
+  /* GLASS BAND CARD (Dec 19 evening, Zale approved 19:46; spec photo-catalog/design_specs/glass_pattern_dec19_draft1.md, mocks
+     band_card_handle_dec19 + play_rise_and_market_dec19). Phone, the 2027 Lineup and past summers. A band is the same pattern as every
+     series page: the band's photo full height and one floating glass card (.ds-glass, 0006) with "N of M · <Series> ›", the name, the
+     star, the hook, and shuffle, back, play, forward, queue.
+       - one handle, at the top; scrolling anywhere goes down into the band's liner notes
+       - swipe sideways = next or previous band; the photo and the tint change together and nothing plays
+       - play: the video fades in full width at the top over the blurred photo, the card rises under it with the progress line, the notes
+         follow; pause: the card slides back down and the photo returns (the only animation)
+       - pull down while playing = the glass mini player at the bottom (the dock); pull down while not playing = close, the series bar
+         comes back
+     Nothing starts on the tap of a tile: the first play is the visitor's own tap on the card, so sound comes with it. */
+  var GB = { el: null, ri: -1, loaded: -1, st: 'card', shuf: false, t: 0, hk: {}, bg: '' };
+  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && luNP(); }
+  var GBI = {
+    dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    st: '<svg viewBox="0 0 24 24" width="26" height="26" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>',
+    sf: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M14.5 14.5 20 20M4 4l5 5"/></svg>',
+    pv: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg>',
+    nx: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg>',
+    pl: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    pz: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',
+    q: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7"/><circle cx="17" cy="17" r="2.4"/><path d="M19.4 17V9.5l2 .8"/></svg>',
+    up: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'
+  };
+  function gbCss() {
+    if (document.getElementById('pk-gb-css')) return;
+    var s = document.createElement('style');
+    s.id = 'pk-gb-css';
+    s.textContent = [
+      /* the old phone layers stay alive underneath (the video engines live there); the card covers them except the video when playing */
+      '.pk-vo.pk-gb:not(.pk-vo-dock){overflow:hidden!important}',
+      '.pk-vo.pk-gb:not(.pk-vo-dock) .pk-bar,.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-ln,.pk-vo.pk-gb .pk-vo-shr{display:none!important}',
+      '.pk-vo.pk-gb.pk-gb-card:not(.pk-vo-dock) .pk-vo-bk{visibility:hidden}',
+      '.pk-gbc{position:absolute;inset:0;z-index:300;overflow:hidden;background:#141112;color:var(--ds-text);font-family:var(--ds-font);touch-action:pan-y;overscroll-behavior:contain}',
+      '.pk-vo-dock .pk-gbc,.pk-vo-idle .pk-gbc,.pk-gbc[hidden]{display:none!important}',
+      /* the picture layers: the sharp photo (paused), the blurred photo (always under) */
+      '.pk-gbc .bgb,.pk-gbc .bgs{position:absolute;inset:0;pointer-events:none}',
+      '.pk-gbc .bgb img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(34px) saturate(1.4) brightness(.62);transform:scale(1.1)}',
+      '.pk-gbc .bgs{transition:opacity .45s ease}',
+      '.pk-gbc .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}',
+      '.pk-gbc .bgs:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(rgba(14,12,13,0),rgba(14,12,13,.55))}',
+      '.pk-gbc.is-play .bgs{opacity:0}',
+      /* while playing, the top (the video) is the player underneath, seen through */
+      '.pk-gbc.is-play{background:none}',
+      '.pk-gbc.is-play .bgb{top:var(--gb-vh,220px)}',
+      '.pk-gbc .sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}',
+      '.pk-gbc .sc::-webkit-scrollbar{display:none}',
+      '.pk-gbc.is-play .sc{top:var(--gb-vh,220px)}',
+      '.pk-gbc .stg{position:relative;height:var(--gb-h,100svh);transition:height .42s cubic-bezier(.2,.7,.3,1)}',
+      /* top: the one handle, close (down), the photo count, share */
+      '.pk-gbc .top{position:absolute;left:0;right:0;top:0;z-index:4;height:calc(70px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);pointer-events:none}',
+      '.pk-gbc.is-play .top{display:none}',
+      '.pk-gbc .hdl{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top,0px));width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.55)}',
+      '.pk-gbc .gc{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;color:var(--ds-text);cursor:pointer;pointer-events:auto}',
+      '.pk-gbc .gc.l{left:14px}.pk-gbc .gc.r{right:14px}',
+      '.pk-gbc .dots{position:absolute;left:50%;top:calc(40px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;gap:5px}',
+      '.pk-gbc .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);transition:width .3s}',
+      '.pk-gbc .dots i.on{width:18px;background:#fff}',
+      /* the card */
+      '.pk-gbc .ds-gcard{transition:transform .42s cubic-bezier(.2,.7,.3,1)}',
+      '.pk-gbc .ds-gcard.up{top:10px;bottom:auto}',
+      '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
+      '.pk-gbc .kk img{width:24px;height:24px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
+      '.pk-gbc .kk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}',
+      '.pk-gbc .nm{display:flex;align-items:center;gap:8px}',
+      '.pk-gbc .nm .ds-gt{flex:1;min-width:0}',
+      '.pk-gbc .stb{width:44px;height:44px;flex:none;display:grid;place-items:center;margin:-8px -8px -8px 0;padding:0;border:0;background:none;cursor:pointer}',
+      '.pk-gbc .stb svg{fill:none;stroke:var(--ds-text)}',
+      '.pk-gbc .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
+      '.pk-gbc .ds-ghook{min-height:40px;margin-top:10px}',
+      '.pk-gbc .pr{height:3px;margin:14px 2px 0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;display:none}',
+      '.pk-gbc .pr i{display:block;height:100%;width:0;background:var(--ds-text);border-radius:2px}',
+      '.pk-gbc.is-play .pr{display:block}',
+      '.pk-gbc .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:0 2px}',
+      '.pk-gbc .ctl button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-gbc .ctl .sf[aria-pressed=true]{color:var(--ds-gold)}',
+      '.pk-gbc .ctl .pp{width:64px;height:64px;background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
+      '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
+      /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
+      '.pk-gbc .gsl{position:absolute;left:12px;right:12px;top:calc(var(--gb-vh,220px) + 6px);z-index:8;display:none;padding:10px 10px 8px 14px;border-radius:20px}',
+      '.pk-gbc.is-play.is-slim .gsl{display:block}',
+      '.pk-gbc .gsl .r{display:flex;align-items:center;gap:2px}',
+      '.pk-gbc .gsl .w{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ds-text);text-align:left;cursor:pointer}',
+      '.pk-gbc .gsl .ds-gk{margin:0 0 4px;font-size:11px}',
+      '.pk-gbc .gsl .ds-gt:not(#pkz){font-size:20px;font-family:var(--ds-font-display)!important}',
+      '.pk-gbc .gsl button.c{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-gbc .gsl button.pp{background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      '.pk-gbc .gsl .pr{display:block;margin:6px 2px 0}',
+      /* the band\'s liner notes, below the card */
+      '.pk-gbc .nts{position:relative;min-height:70vh;padding:4px 0 calc(40px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(rgba(36,31,33,.5),rgba(36,31,33,.5) 56px,#231E20 150px);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}',
+      '.pk-gbc .gbn{display:block;background:none}',
+      '.pk-gbc .nts>.k{margin:18px 20px 4px;font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ds-gold)}',
+      /* the mini player (the dock) in the same glass: small video, Now playing ^, the band, the star, pause */
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz){left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(10px + var(--pkTab,0px) + var(--pkConB,0px) + env(safe-area-inset-bottom,0px))!important;height:76px;border-radius:22px!important;background:var(--ds-glass-bg)!important;-webkit-backdrop-filter:var(--ds-glass-filter);backdrop-filter:var(--ds-glass-filter);box-shadow:var(--ds-glass-edge),var(--ds-glass-lift)!important;border:0!important}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-vo-col:not(#pkz){background:none!important;border:0!important}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-vo-cb:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-bar:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-mini:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-bk:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-snd:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-ln:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){display:none!important}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-vo-fr:not(#pkz){border-radius:12px!important;overflow:hidden}',
+      '.pk-gbm{display:none}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-gbm{position:absolute;inset:0 0 0 124px;z-index:5;display:flex;align-items:center;gap:2px;padding-right:10px;cursor:pointer;color:var(--ds-text)}',
+      '.pk-gbm .w{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}',
+      '.pk-gbm .ds-gk{display:flex;align-items:center;gap:5px;margin:0 0 6px}',
+      '.pk-gbm .ds-gt{font-size:19px}',
+      '.pk-gbm .stb{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}',
+      '.pk-gbm .stb svg{fill:none;stroke:var(--ds-text)}.pk-gbm .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
+      '.pk-gbm .pp{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ds-text);color:var(--ds-text-on-gold);cursor:pointer}',
+      '@media (prefers-reduced-motion:reduce){.pk-gbc .ds-gcard,.pk-gbc .stg,.pk-gbc .bgs,.pk-gbc .bgs img{transition:none}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+  /* the hook: the tile's own line on the Lineup (Copy Review's words), else the item's */
+  function gbHook(t) {
+    var a = (t && t.a) || '';
+    if (t && t.h) return t.h;
+    if (GB.hk[a] != null) return GB.hk[a];
+    var h = '';
+    try {
+      var lh = document.querySelector('.lx-host'), R = lh && lh.shadowRoot;
+      if (R) R.querySelectorAll('.ss-c[data-an]').forEach(function (c) {
+        if (h || c.dataset.an !== a) return;
+        var sp = c.querySelector('.ss-cx span');
+        if (sp) h = sp.textContent.trim();
+      });
+    } catch (x) {}
+    if (h) GB.hk[a] = h;
+    return h;
+  }
+  /* the series mark: the page's own year mark (the Lineup bar's), else the 2027 bat */
+  function gbMark() {
+    var u = '';
+    try { var lh0 = document.getElementById('lx-host') || document.querySelector('.lx-host'), rt0 = lh0 && (lh0.shadowRoot || lh0), bi = rt0 && rt0.querySelector('.lub-y img'); if (bi) u = bi.getAttribute('src') || ''; } catch (x) {}
+    return u || 'logo27-bat-only.png';
+  }
+  function gbPhotos(t) {
+    var L = [];
+    if (t && t.th) L.push(t.th);
+    try { (t && t.ph || []).forEach(function (u) { if (u && L.indexOf(u) < 0) L.push(u); }); } catch (x) {}
+    return L;
+  }
+  function gbMake() {
+    gbCss();
+    var g = GB.el;
+    if (g && g.isConnected) return g;
+    g = GB.el = phEl('div', 'pk-gbc');
+    g.innerHTML =
+      '<div class="bgb"><img alt=""></div><div class="bgs"></div>' +
+      '<div class="sc"><div class="stg">' +
+      '<div class="top"><i class="hdl" aria-hidden="true"></i><button type="button" class="gc l ds-glass" aria-label="Close">' + GBI.dn + '</button><div class="dots" aria-hidden="true"></div><button type="button" class="gc r ds-glass" aria-label="Share">' + GBI.sh + '</button></div>' +
+      '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span></button>' +
+      '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div>' +
+      '<p class="ds-ghook"></p><div class="pr" aria-hidden="true"><i></i></div>' +
+      '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
+      '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
+      '<div class="gsl ds-glass"><div class="r"><button type="button" class="w" aria-label="Back to the top of the band"><p class="ds-gk"></p><p class="ds-gt"></p></button><button type="button" class="c pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="c pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="c nx" aria-label="Next band">' + GBI.nx + '</button></div><div class="pr" aria-hidden="true"><i></i></div></div>';
+    o.appendChild(g);
+    /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
+    var m = GB.mini = phEl('div', 'pk-gbm');
+    m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk">Now playing ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button>';
+    o.appendChild(m);
+    m.querySelector('.w').onclick = function (e) { e.stopPropagation(); phDock(false); gbState(PH.paused ? 'card' : 'play', false); };
+    m.querySelector('.pp').onclick = function (e) { e.stopPropagation(); if (fr) phPP(); };
+    var $ = function (s) { return g.querySelector(s); };
+    var sl = $('.gsl');
+    sl.querySelector('.w').onclick = function (e) { e.stopPropagation(); $('.sc').scrollTo({ top: 0, behavior: 'smooth' }); };
+    sl.querySelector('.pp').onclick = function (e) { e.stopPropagation(); gbPP(); };
+    sl.querySelector('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
+    sl.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    $('.sc').addEventListener('scroll', function () {
+      var c = $('.ds-gcard'), on = GB.st === 'play' && this.scrollTop > Math.max(40, c.offsetHeight - 30);
+      if (g.classList.contains('is-slim') !== on) g.classList.toggle('is-slim', on);
+    }, { passive: true });
+    $('.gc.l').onclick = function (e) { e.stopPropagation(); gbDown(); };
+    $('.gc.r').onclick = function (e) { e.stopPropagation(); var b = o.querySelector('.pk-vo-shr'); if (b) b.onclick(e); };
+    $('.kk').onclick = function (e) { e.stopPropagation(); if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); };
+    $('.pp').onclick = function (e) { e.stopPropagation(); gbPP(); };
+    $('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
+    $('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    $('.sf').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; this.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
+    $('.qu').onclick = function (e) { e.stopPropagation(); gbDown(); };
+    /* gestures on the picture: sideways = next or previous band; down at the top = mini player (playing) or close (not playing) */
+    var sc = $('.sc'), x0 = 0, y0 = 0, on = false, ax = '', dy = 0;
+    sc.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || e.target.closest('.ctl,.kk,.stb,.gc,.nts')) { on = false; return; }
+      on = true; ax = ''; dy = 0; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    sc.addEventListener('touchmove', function (e) {
+      if (!on) return;
+      var dx = e.touches[0].clientX - x0, d = e.touches[0].clientY - y0;
+      if (!ax) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(d)) ax = 'x'; else if (d > 12 && sc.scrollTop <= 0) ax = 'y'; else if (Math.abs(d) > 12) { on = false; return; } }
+      if (ax === 'y') { dy = Math.max(0, d); g.style.transition = 'none'; g.style.transform = 'translateY(' + Math.round(dy * 0.85) + 'px)'; if (e.cancelable) e.preventDefault(); }
+    }, { passive: false });
+    sc.addEventListener('touchend', function (e) {
+      if (!on) return;
+      on = false;
+      var t = e.changedTouches[0], dx = t.clientX - x0;
+      if (ax === 'x' && Math.abs(dx) > 60) gbGo(dx < 0 ? 1 : -1);
+      if (ax === 'y') {
+        g.style.transition = 'transform .28s cubic-bezier(.2,.7,.3,1)';
+        if (dy > 110) { g.style.transform = ''; gbDown(); }
+        else g.style.transform = '';
+      }
+    });
+    return g;
+  }
+  function gbVH() {
+    var f = o && o.querySelector('.pk-vo-fr');
+    var r = f ? f.getBoundingClientRect() : null;
+    return r && r.height > 40 ? Math.round(r.bottom) : Math.round(innerWidth * 9 / 16);
+  }
+  /* paint the card for band i (no playing) */
+  function gbPaint() {
+    var g = GB.el;
+    if (!g) return;
+    var t = Q[i] || {}, E = meta(t), a = E.a || t.a || '', n = Q.length;
+    GB.ri = i;
+    var lab = (shm && (shm.show || shm.label)) || '';
+    g.querySelector('.kk img').src = gbMark();
+    g.querySelector('.kk span').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '') + ' \u203a';
+    g.querySelector('.kk').setAttribute('aria-label', (i + 1) + ' of ' + n + ', ' + lab + ': open the series liner notes');
+    g.querySelector('.ds-gt').textContent = a;
+    g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
+    g.querySelector('.gsl .ds-gt').textContent = a;
+    g.querySelector('.ds-ghook').textContent = gbHook(t);
+    var sb = g.querySelector('.stb'), k = shm && shm.key === 'lu27' ? 'act' : 'past', X = k === 'act' ? null : { y: String(t.y || (shm && shm.y) || '') };
+    sb.setAttribute('data-pkstar', k); sb.setAttribute('data-id', a);
+    if (X) sb.setAttribute('data-x', JSON.stringify(X)); else sb.removeAttribute('data-x');
+    try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
+    if (GB.mini) {
+      GB.mini.querySelector('.ds-gt').textContent = a;
+      var ms = GB.mini.querySelector('.stb');
+      ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
+    }
+    /* photos: the band's own, changing on their own; the blurred copy is the card's tint */
+    var P = gbPhotos(t), bs = g.querySelector('.bgs');
+    if (bs._k !== P.join('|')) {
+      bs._k = P.join('|'); bs.textContent = '';
+      P.forEach(function (u, j) { var im = document.createElement('img'); im.alt = ''; im.src = u; if (t.po) im.style.objectPosition = t.po; im.style.opacity = j ? 0 : 1; bs.appendChild(im); });
+      g.querySelector('.bgb img').src = P[0] || '';
+      var dt = g.querySelector('.dots'); dt.textContent = '';
+      if (P.length > 1) P.forEach(function (u, j) { dt.appendChild(phEl('i', j ? '' : 'on')); });
+      GB.pi = 0;
+    }
+    /* the band's liner notes */
+    var lh = g.querySelector('.gbn');
+    g.querySelector('.nts .k').textContent = a ? 'The story of ' + a : 'Liner notes';
+    if (lh._a !== a) {
+      lh._a = a;
+      if (lh.shadowRoot) lh.shadowRoot.innerHTML = '';
+      try {
+        if (window.__pkLiner) window.__pkLiner(a, lh).then(function (ok) {
+          if (ok === 'wait') return setTimeout(function () { if (lh._a === a) { lh._a = ''; gbPaint(); } }, 800);
+          /* one sheet: the notes sit straight on the sheet, not in a second card inside it */
+          try { var st = document.createElement('style'); st.textContent = '.phone,.screen,.ap2,.ap2f{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin-top:0!important}'; lh.shadowRoot.appendChild(st); } catch (x) {}
+        });
+      } catch (x) {}
+    }
+    g.querySelector('.sc').scrollTop = 0;
+  }
+  function gbState(st, anim) {
+    var g = GB.el;
+    if (!g) return;
+    var c = g.querySelector('.ds-gcard'), stg = g.querySelector('.stg');
+    var b0 = anim ? c.getBoundingClientRect().top : 0;
+    GB.st = st;
+    var pl = st === 'play';
+    if (!pl) g.classList.remove('is-slim');
+    o.classList.toggle('pk-gb-card', !pl);
+    g.classList.toggle('is-play', pl);
+    if (pl) {
+      var vh = gbVH();
+      g.style.setProperty('--gb-vh', vh + 'px');
+      c.classList.add('up');
+      g.style.setProperty('--gb-h', (c.offsetHeight + 24) + 'px');
+    } else {
+      c.classList.remove('up');
+      g.style.removeProperty('--gb-h');
+    }
+    var pp = g.querySelector('.pp');
+    pp.innerHTML = pl ? GBI.pz : GBI.pl;
+    pp.setAttribute('aria-label', pl ? 'Pause' : 'Play');
+    if (anim) {
+      var b1 = c.getBoundingClientRect().top;
+      c.style.transition = 'none';
+      c.style.transform = 'translateY(' + (b0 - b1) + 'px)';
+      void c.offsetWidth;
+      c.style.transition = '';
+      c.style.transform = '';
+    }
+  }
+  function gbPP() {
+    if (GB.st === 'play') {
+      if (fr && !PH.paused) phPP();
+      gbState('card', true);
+      return;
+    }
+    var hadEng = !!(fr && fr.isConnected);
+    if (GB.loaded === i && fr && GB.lu === (Q[i] || {}).u) {
+      if (GB.wt) { GB.wt = 0; try { seekTo(0); } catch (x) {} }
+      if (PH.paused) phPP();
+    } else { GB.loaded = i; GB.lu = (Q[i] || {}).u; play(); }
+    /* Zale Dec 19 20:58 ("by the time you click the video, that's the second time; you shouldn't need a tap for sound"): the play tap
+       is the visitor's own tap, so on iPhone the sound goes on in that same tap; the engine was already warmed by the tile tap */
+    if (IOS && hadEng && !soundOn) { try { unmute(); } catch (x) {} }
+    gbState('play', true);
+  }
+  /* the tile tap (the first tap) warms the video engine on iPhone: the band's video loads silently under the card and waits, so the
+     play tap (the second tap) can start it with sound; once sound is on for the visit nothing is warmed any more */
+  function gbWarm() {
+    if (!IOS || soundOn || !Q[i] || Q[i].still) return;
+    var S = src(Q[i].u);
+    if (!S || S.sp) return;
+    GB.loaded = i; GB.lu = Q[i].u; GB.wt = Date.now();
+    try { play(true); } catch (x) {}
+  }
+  function gbGo(d) {
+    if (!Q.length) return;
+    var was = GB.st === 'play';
+    if (fr && !PH.paused) phPP();
+    if (GB.shuf && Q.length > 2) { var j = i; while (j === i) j = Math.floor(Math.random() * Q.length); i = j; }
+    else i = (i + d + Q.length) % Q.length;
+    gbPaint();
+    if (was) gbState('card', false);
+    GB.wt = 0;
+  }
+  /* pull down / close: playing -> the mini player at the bottom; not playing -> back to the page, the series bar returns */
+  function gbDown() {
+    if (GB.st === 'play' && fr && !PH.paused) { phDock(true); return; }
+    phBack();
+  }
+  function gbOpen() {
+    var g = gbMake();
+    g.hidden = false;
+    g.style.transform = '';
+    o.classList.add('pk-gb');
+    if (fr && !PH.paused) { try { phPP(); } catch (x) {} }
+    GB.loaded = -1;
+    gbPaint();
+    gbState('card', false);
+    gbWarm();
+    clearInterval(GB.t);
+    GB.t = setInterval(gbTick, 250);
+  }
+  function gbOff() {
+    clearInterval(GB.t); GB.t = 0;
+    if (o) o.classList.remove('pk-gb', 'pk-gb-card');
+    if (GB.el) GB.el.hidden = true;
+  }
+  /* keeps the card true to the player: auto-advance to the next band, the host's own pause, the progress line, the photos turning */
+  function gbTick() {
+    if (!o || o.classList.contains('pk-vo-idle') || !gbOn()) {
+      gbOff();
+      return;
+    }
+    if (GB.ri !== i) { gbPaint(); if (GB.st === 'play') { GB.loaded = i; GB.lu = (Q[i] || {}).u; } }
+    if (GB.wt && GB.st === 'card' && fr && !PH.paused && (nowT() > 0.3 || Date.now() - GB.wt > 4000)) { try { phPP(); } catch (x) {} }
+    var g = GB.el;
+    if (GB.mini && o.classList.contains('pk-vo-dock')) {
+      var mp = GB.mini.querySelector('.pp'), pz = !!PH.paused;
+      if (mp._pz !== pz) { mp._pz = pz; mp.innerHTML = pz ? GBI.pl : GBI.pz; mp.setAttribute('aria-label', pz ? 'Play' : 'Pause'); }
+    }
+    if (GB.st === 'play' && !o.classList.contains('pk-vo-dock')) {
+      var vh = gbVH();
+      if (Math.abs(vh - (parseFloat(g.style.getPropertyValue('--gb-vh')) || 0)) > 2) g.style.setProperty('--gb-vh', vh + 'px');
+      try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
+      if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready) gbState('card', true);
+    }
+    GB.n = (GB.n || 0) + 1;
+    if (GB.n % 24 === 0 && GB.st === 'card') {
+      var bs = g.querySelectorAll('.bgs img'), dt = g.querySelectorAll('.dots i');
+      if (bs.length > 1) { var p = GB.pi || 0, q = (p + 1) % bs.length; bs[p].style.opacity = 0; bs[q].style.opacity = 1; if (dt[p]) dt[p].classList.remove('on'); if (dt[q]) dt[q].classList.add('on'); GB.pi = q; g.querySelector('.bgb img').src = bs[q].src; }
+    }
+  }
+  /* SERIES BAR + SERIES LINER NOTES (glass pattern, Dec 19): before anything plays, a glass bar on the bottom edge peeks with
+     "Liner notes ^" and the series name. Pulling it up opens the series liner notes as a glass sheet over the page, the bands blurred
+     through it: the series mark, kicker, title, hook, shuffle / play / list, then the series story as a timeline (for a lineup year, the
+     story of Pickathon). Phone only. Lineup & Watch owns the data: window.__pkSeriesData(key) may return { title, kicker, hook, mark,
+     beats: [{ y, t, d }] }; until it does, the beats below are the mock's draft (Copy Review writes the final ones, design_studio-715). */
+  var SB = { el: null, sh: null, key: '', on: false };
+  var SB_DRAFT = [
+    { y: '1999', t: 'The first Pickathon', d: 'Where it all begins (Copy Review writes this beat).' },
+    { y: '2006', t: 'Pendarvis Farm', d: 'The move to the farm. The Avett Brothers play that first summer, and blow up soon after.' },
+    { y: '2020', t: 'The summer that wasn\u2019t', d: 'John Prine, Sierra Ferrell and Alex G on the bill. COVID cancels it.' },
+    { y: '2022', t: 'A new festival', d: 'Built neighborhoods replace the fabric stages.' },
+    { y: '2027', t: 'Curated legends and discovery', d: '', now: true }
+  ];
+  function sbRoot() { var h = document.getElementById('lx-host') || document.querySelector('.lx-host'); return h && h.shadowRoot; }
+  function sbTiles() {
+    var R = sbRoot(); if (!R) return [];
+    var L = R.querySelector('.ss-lu27') || R.querySelector('.ss-lu');
+    return L ? Array.prototype.slice.call(L.querySelectorAll('.ss-c[data-an]')).filter(function (x) { return !x.hidden && x.offsetParent !== null; }) : [];
+  }
+  function sbKey() {
+    var hs = location.hash || '';
+    if (/^#\/lineup/.test(hs)) return 'lu27';
+    var m = /^#\/(\d{4})(\/|$)/.exec(hs);
+    return m ? 'lu' + m[1] : '';
+  }
+  function sbData(k) {
+    var D = null;
+    try { if (window.__pkSeriesData) D = window.__pkSeriesData(k); } catch (x) {}
+    D = D || {};
+    var y = k === 'lu27' ? '2027' : k.slice(2), T = sbTiles();
+    var mk = '';
+    try { var bi = sbRoot().querySelector('.lub-y img'); if (bi) mk = bi.getAttribute('src') || ''; } catch (x) {}
+    return {
+      title: D.title || (k === 'lu27' ? 'The 2027 Lineup' : 'Pickathon ' + y),
+      kicker: D.kicker || ('Music \u00b7 ' + (T.length || '') + ' acts'),
+      hook: D.hook != null ? D.hook : (k === 'lu27' ? 'Curated legends and discovery: the bands you know, and the ones you will.' : ''),
+      mark: D.mark || mk || 'logo27-bat-only.png',
+      beats: D.beats || (k === 'lu27' ? SB_DRAFT : []),
+      tiles: T
+    };
+  }
+  function sbCss() {
+    if (document.getElementById('pk-sb-css')) return;
+    var s = document.createElement('style');
+    s.id = 'pk-sb-css';
+    s.textContent = [
+      '.pk-sbar{cursor:pointer;touch-action:none;min-height:72px;padding-top:16px}',
+      '.pk-sbar[hidden],.pk-ssh[hidden]{display:none!important}',
+      '.pk-sbar .hdl,.pk-ssh .hdl{position:absolute;left:50%;top:6px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.4)}',
+      '.pk-sbar .ds-glogo{background:var(--ds-text)}',
+      '.pk-sbar .ds-gk{display:flex;align-items:center;gap:6px;margin-bottom:5px}',
+      '.pk-sbar .ds-gt{font-size:20px}',
+      'html.pk-sbon .pk-ck,html.pk-sbon [class*="cookie"]{bottom:84px}',
+      '.pk-sbar .ds-gt:not(#pkz),.pk-ssh .ds-gt:not(#pkz),.pk-gbm .ds-gt:not(#pkz),.pk-ssh li .y:not(#pkz),.pk-ssh li .t:not(#pkz){font-family:var(--ds-font-display)!important}',
+      'html.pk-sshon .pk-sbar{visibility:hidden}',
+      /* Zale Dec 19 20:44: scrolled into the list, the bar is the console: what's showing, the count, the switch and filter, the days */
+      '.ds-gseries.pk-sbar{flex-direction:column;align-items:stretch;gap:0;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px;padding:16px 14px 12px;min-height:0}',
+      '.pk-sbar .r1{display:flex;align-items:center;gap:12px}',
+      '.pk-sbar .r1 .ds-gttl{flex:1;min-width:0}',
+      '.pk-sbar .ds-gcount{align-self:flex-end;padding-bottom:3px}',
+      '.pk-sbar .r2{display:none;align-items:center;gap:10px;margin-top:10px}',
+      '.pk-sbar.con .r2{display:flex}',
+      '.pk-sbar .r2 .ds-gchips.is-switch{flex:1}',
+      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 13px/1 var(--ds-font-display)!important;text-transform:uppercase}',
+      '.pk-sbar .r2 .ds-gicon{width:40px;height:40px;position:relative}',
+      '.pk-sbar .r2 .ds-gicon i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ds-gold);color:var(--ds-text-on-gold);font:800 11px/18px var(--ds-font);font-style:normal}',
+      '.pk-sbar .r2 .ds-gicon i:empty{display:none}',
+      '.pk-sbar .dys{display:none;justify-content:space-between;margin-top:10px;padding:0 6px}',
+      '.pk-sbar .dys button{min-width:44px;height:36px;padding:0 6px;border:0;background:none;color:var(--ds-text-2);font:400 17px/1 var(--ds-font-display);text-transform:uppercase;cursor:pointer}',
+      '.pk-sbar .dys button.on{color:var(--ds-gold)}',
+      '.pk-sbar .pg{height:2px;margin:10px 4px 0;border-radius:1px;background:rgba(255,255,255,.16);display:none}.pk-sbar.con .pg{display:block}',
+      '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
+      /* something playing and minimized: the mini player rides in the top of the console, one panel */
+      '.ds-gseries.pk-sbar.np{padding-top:88px}',
+      '.pk-sbar.np:before{content:"";position:absolute;left:14px;right:14px;top:84px;height:1px;background:rgba(255,255,255,.12)}',
+      'html.pk-conon .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz){background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.pk-ssh{position:fixed;left:0;right:0;bottom:0;top:34svh;z-index:61;display:flex;flex-direction:column;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.7,.3,1);font-family:var(--ds-font)}',
+      '.pk-ssh.on{transform:none}',
+      '.pk-ssh{transition:transform .38s cubic-bezier(.2,.7,.3,1),top .38s cubic-bezier(.2,.7,.3,1)}',
+      '.pk-ssh.full{top:calc(64px + env(safe-area-inset-top,0px))}',
+      '.pk-ssh.ovp{z-index:2147483600;top:calc(40px + env(safe-area-inset-top,0px))}',
+      '.pk-ssh .hd{position:relative;flex:none;display:flex;align-items:center;gap:12px;height:56px;padding:12px 14px 0;cursor:grab;touch-action:none}',
+      '.pk-ssh .hd button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-ssh .hd b{font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.16em;text-transform:uppercase;color:var(--ds-text-2)}',
+      '.pk-ssh .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(40px + env(safe-area-inset-bottom,0px));scrollbar-width:none}',
+      '.pk-ssh .bd::-webkit-scrollbar{display:none}',
+      '.pk-ssh .ds-glogo{width:64px;height:64px;border-radius:16px}',
+      '.pk-ssh .ds-gt{font-size:31px;white-space:normal}',
+      '.pk-ssh .ds-ghook{font-size:17px;margin-top:14px}',
+      '.pk-ssh .ctl{display:flex;align-items:center;justify-content:center;gap:40px;margin:22px 0 8px}',
+      '.pk-ssh .ctl button:not(.ds-gplay){width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-ssh .ctl .ds-gplay{width:64px;height:64px}',
+      '.pk-ssh h3{margin:30px 0 14px;font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.16em;text-transform:uppercase;color:var(--ds-gold)}',
+      '.pk-ssh ol{position:relative;margin:0;padding:0 0 0 0;list-style:none}',
+      '.pk-ssh ol:before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:rgba(242,207,98,.55)}',
+      '.pk-ssh li{position:relative;display:grid;grid-template-columns:78px 1fr;gap:0 10px;padding:0 0 26px 24px}',
+      '.pk-ssh li:before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--ds-gold);background:#2B2628}',
+      '.pk-ssh li.now:before{background:var(--ds-gold)}',
+      '.pk-ssh li .y{font:400 24px/1 var(--ds-font-display);color:var(--ds-gold)}',
+      '.pk-ssh li .t{margin:0;font:400 18px/1.15 var(--ds-font-display);text-transform:uppercase;letter-spacing:.03em;color:var(--ds-text)}',
+      '.pk-ssh li .d{margin:6px 0 0;font:500 15px/1.4 var(--ds-font);color:var(--ds-text-2)}',
+      '.pk-ssh li .th{display:flex;gap:8px;margin-top:12px}',
+      '.pk-ssh li .th img{width:56px;height:56px;border-radius:10px;object-fit:cover}',
+      '@media (prefers-reduced-motion:reduce){.pk-ssh{transition:none}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+  function sbMake() {
+    sbCss();
+    if (SB.el && SB.el.isConnected) return;
+    var b = SB.el = phEl('div', 'ds-glass ds-gseries pk-sbar');
+    b.setAttribute('role', 'button');
+    b.setAttribute('tabindex', '0');
+    b.innerHTML = '<i class="hdl" aria-hidden="true"></i><div class="r1"><span class="ds-glogo"><img alt=""></span><span class="ds-gttl"><p class="ds-gk"><span class="kt">Liner notes</span> ' + GBI.up + '</p><p class="ds-gt"></p></span><span class="ds-gcount"></span></div>' +
+      '<div class="r2"><div class="ds-gchips is-switch" role="tablist"><button type="button" class="ds-gchip" data-v="lu" aria-pressed="true">Lineup</button><button type="button" class="ds-gchip" data-v="sch" aria-pressed="false">Schedule</button></div><button type="button" class="ds-gicon fl" aria-label="Filter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><i></i></button></div><div class="dys"></div><div class="pg"><i></i></div>';
+    document.body.appendChild(b);
+    /* the console's controls are the page's own (Lineup & Watch): until they hand us an API, a tap passes to their button */
+    b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-sw [data-v="' + x.getAttribute('data-v') + '"]'); if (t) t.click(); setTimeout(conSync, 80); }); });
+    b.querySelector('.r2 .fl').addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-f'); if (t) { conHide(false); t.click(); } });
+    b.querySelector('.dys').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; e.stopPropagation(); var R2 = sbRoot(), d = R2 && R2.querySelectorAll('.pkpl-gsbd .pkpl-gsbj'); if (d && d[+x.getAttribute('data-i')]) d[+x.getAttribute('data-i')].click(); setTimeout(conSync, 80); });
+    var y0 = null;
+    b.addEventListener('pointerdown', function (e) { if (e.target.closest('.r2,.dys')) { y0 = null; return; } y0 = e.clientY; });
+    b.addEventListener('pointerup', function (e) { if (y0 == null) return; var dy = e.clientY - y0; y0 = null; if (dy < 20) sbSheet(true); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sbSheet(true); } });
+    var s = SB.sh = phEl('div', 'ds-glass pk-ssh');
+    s.setAttribute('role', 'dialog');
+    s.setAttribute('aria-label', 'Series liner notes');
+    s.hidden = true;
+    s.innerHTML = '<div class="hd"><i class="hdl" aria-hidden="true"></i><button type="button" class="dn" aria-label="Close the liner notes">' + GBI.dn + '</button><b>Liner notes</b></div><div class="bd"></div>';
+    document.body.appendChild(s);
+    s.querySelector('.dn').onclick = function () { sbSheet(false); };
+    /* scrolling the notes grows the sheet toward the top, like the mock's second frame */
+    s.querySelector('.bd').addEventListener('scroll', function () { s.classList.toggle('full', this.scrollTop > 8 || s.classList.contains('ovp')); }, { passive: true });
+    var hd = s.querySelector('.hd'), h0 = null;
+    hd.addEventListener('pointerdown', function (e) { h0 = e.clientY; });
+    hd.addEventListener('pointerup', function (e) { if (h0 == null) return; var dy = e.clientY - h0; h0 = null; if (dy > 40) sbSheet(false); });
+  }
+  function sbPaintBar() {
+    var D = sbData(SB.key), im = SB.el.querySelector('.ds-glogo img');
+    if (im.getAttribute('src') !== D.mark) im.src = D.mark;
+    SB.el.setAttribute('aria-label', 'Open the liner notes: ' + D.title);
+    return D;
+  }
+  function sbPaint() {
+    var D = sbPaintBar();
+    var bd = SB.sh.querySelector('.bd');
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var th = D.tiles.slice(0, 4).map(function (c) { var im = c.querySelector('img'); return im ? '<img alt="" src="' + esc(im.src) + '">' : ''; }).join('');
+    var first = D.tiles[0] && D.tiles[0].dataset.an, second = D.tiles[2] && D.tiles[2].dataset.an;
+    bd.innerHTML =
+      '<div class="ds-grow"><span class="ds-glogo"><img alt="" src="' + esc(D.mark) + '"></span><span class="ds-gttl"><p class="ds-gk">' + esc(D.kicker) + '</p><h2 class="ds-gt">' + esc(D.title) + '</h2></span></div>' +
+      (D.hook ? '<p class="ds-ghook">' + esc(D.hook) + '</p>' : '') +
+      '<div class="ctl"><button type="button" class="sf" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="ds-gplay" aria-label="Play">' + GBI.pl + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div>' +
+      (D.beats.length ? '<h3>' + (/^lu/.test(SB.key) ? 'The story of Pickathon' : 'The story') + '</h3><ol>' + D.beats.map(function (x, j) {
+        var d = x.d || (x.now && first ? D.tiles.length + ' acts, from ' + first + (second ? ' to ' + second : '') + '.' : '');
+        return '<li' + (x.now ? ' class="now"' : '') + '><span class="y">' + esc(x.y) + '</span><span><p class="t">' + esc(x.t) + '</p>' + (d ? '<p class="d">' + esc(d) + '</p>' : '') + (x.now && th ? '<span class="th">' + th + '</span>' : '') + '</span></li>';
+      }).join('') + '</ol>' : '');
+    bd.querySelector('.ds-gplay').onclick = function () { sbPlay(0); };
+    bd.querySelector('.sf').onclick = function () { var n = sbTiles().length; sbPlay(n ? Math.floor(Math.random() * n) : 0); };
+    bd.querySelector('.qu').onclick = function () { sbSheet(false); };
+  }
+  /* play from the series: opens the band card on that tile and plays it, inside the same tap so sound comes with it */
+  function sbPlay(n) {
+    var T = sbTiles();
+    if (!T[n]) return;
+    sbSheet(false, true);
+    T[n].click();
+    try { if (GB.el && !GB.el.hidden && GB.st !== 'play') gbPP(); } catch (x) {}
+  }
+  function sbSheet(op, quick) {
+    if (!SB.sh) return;
+    if (op) {
+      sbPaint();
+      SB.sh.hidden = false;
+      void SB.sh.offsetWidth;
+      SB.sh.classList.add('on');
+      SB.sh.querySelector('.bd').scrollTop = 0;
+      SB.sh.classList.toggle('full', SB.sh.classList.contains('ovp'));
+      document.documentElement.classList.add('pk-sshon');
+    } else {
+      document.documentElement.classList.remove('pk-sshon');
+      SB.sh.classList.remove('on');
+      if (quick) SB.sh.hidden = true;
+      else setTimeout(function () { if (!SB.sh.classList.contains('on')) SB.sh.hidden = true; }, 400);
+    }
+  }
+  /* shown on a lineup page (2027 or a past summer) on a phone whenever the player is closed */
+  /* the page's own Lineup bar (Lineup & Watch): the console mirrors it while it is the console */
+  function conLub() { var R = sbRoot(); return R && (R.querySelector('.ss-lu27 .lub') || R.querySelector('.ss-lu .lub')); }
+  function conHide(on) {
+    var R = sbRoot(); if (!R) return;
+    var st = R.getElementById ? R.getElementById('pk-con-hide') : R.querySelector('#pk-con-hide');
+    if (!st) { st = document.createElement('style'); st.id = 'pk-con-hide'; R.appendChild(st); }
+    var css = on ? '.lub .lub1,.lub .lub2,.lub .lub-pr{display:none!important}.lub{background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important}' : '';
+    if (st.textContent !== css) st.textContent = css;
+  }
+  function conSync() {
+    var b = SB.el; if (!b || b.hidden) return;
+    var L = conLub(), con = !!L;
+    b.classList.toggle('con', con);
+    var dd = L && L.querySelector('.lub-dd');
+    conHide(con && !(dd && !dd.hidden));
+    var kt = b.querySelector('.kt'), t = b.querySelector('.ds-gt'), c = b.querySelector('.ds-gcount'), D = sbData(SB.key);
+    var tt = con ? ((L.querySelector('.lub-t') || {}).textContent || '').replace(/\s*\u00b7\s*All styles$/i, '').trim() : '';
+    var title = con ? (/^music$/i.test(tt) ? 'All music' : tt || D.title) : D.title;
+    var kick = con ? D.title : 'Liner notes';
+    if (kt.textContent !== kick) kt.textContent = kick;
+    if (t.textContent !== title) t.textContent = title;
+    var ct = con ? ((L.querySelector('.lub-c') || {}).textContent || '').trim() : '';
+    var ch = ct ? ct.replace(/^(\d+)/, '<b>$1</b>') : '';
+    if (c.innerHTML !== ch) c.innerHTML = ch;
+    if (!con) { b.classList.remove('sch'); return; }
+    var v = (L.querySelector('.lub-sw .on') || {}).getAttribute ? L.querySelector('.lub-sw .on').getAttribute('data-v') : 'lu';
+    b.classList.toggle('sch', v === 'sch');
+    b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === v ? 'true' : 'false'); });
+    var n = (L.querySelector('.lub-n') || {}).textContent || '', ni = b.querySelector('.fl i');
+    if (ni.textContent !== n) ni.textContent = n;
+    var pw = (L.querySelector('.lub-pr i') || { style: {} }).style.width || '0';
+    b.querySelector('.pg i').style.width = pw;
+    var dy = b.querySelector('.dys'), D2 = L.querySelectorAll('.sgb button'), k2 = Array.prototype.map.call(D2, function (x) { return x.textContent.trim() + (x.classList.contains('on') || x.getAttribute('aria-selected') === 'true' ? '*' : ''); }).join('|');
+    if (dy._k !== k2) { dy._k = k2; dy.innerHTML = Array.prototype.map.call(D2, function (x, j) { var on2 = x.classList.contains('on') || x.getAttribute('aria-selected') === 'true'; return '<button type="button" data-i="' + j + '"' + (on2 ? ' class="on"' : '') + '>' + x.textContent.trim().replace(/\s+/g, ' ').split(' ')[0] + '</button>'; }).join(''); }
+  }
+  function sbSync() {
+    var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo'), dock = pOpen && o.classList.contains('pk-vo-dock') && o.classList.contains('pk-gb');
+    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true;
+    if (on) { sbMake(); SB.key = k; sbPaintBar(); }
+    if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
+    if (on) conSync(); else conHide(false);
+    /* the mini player sits in the top of the console, so the two read as one panel */
+    document.documentElement.classList.toggle('pk-conon', on && dock);
+    if (o) { if (on && dock) o.style.setProperty('--pkConB', Math.max(0, SB.el.offsetHeight - 84) + 'px'); else o.style.removeProperty('--pkConB'); }
+    if (!on && SB.sh && SB.sh.classList.contains('on') && pOpen && !dock) sbSheet(false, true);
+    document.documentElement.classList.toggle('pk-sbon', on);
+  }
+  window.__pkSeriesBar = function (x) { SB.off = x === false; sbSync(); };
+  /* from the band card's "N of M · <Series> ›": the same sheet, over the player */
+  window.__pkSeriesNotes = function (op) { sbMake(); SB.key = (shm && shm.key) || sbKey() || 'lu27'; SB.sh.classList.toggle('ovp', !!o && !o.classList.contains('pk-vo-idle')); sbSheet(!!op); };
+  try {
+    window.addEventListener('hashchange', function () { setTimeout(sbSync, 60); });
+    window.addEventListener('pk-vo-close', function () { SB.off = false; setTimeout(sbSync, 60); });
+    window.addEventListener('scroll', function () { if (SB.el && !SB.el.hidden && !SB.rq) { SB.rq = 1; requestAnimationFrame(function () { SB.rq = 0; conSync(); }); } }, { passive: true });
+    setInterval(function () { if (!document.hidden) sbSync(); }, 700);
+    setTimeout(sbSync, 800);
+  } catch (x) {}
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
     if (!list || !list.length) return;
     if (!ctx || ctx.key !== 'lu27') PH.v = '';   /* the lineup player's Lineup / Schedule page choice lasts while that player plays */
