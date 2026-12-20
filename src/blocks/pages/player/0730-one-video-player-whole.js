@@ -6937,7 +6937,8 @@
          comes back
      Nothing starts on the tap of a tile: the first play is the visitor's own tap on the card, so sound comes with it. */
   var GB = { el: null, ri: -1, loaded: -1, st: 'card', shuf: false, t: 0, hk: {}, bg: '' };
-  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && luNP(); }
+  /* lineups (2027, past summers) and, since Dec 19 21:48 (design_farm-379), a place's sets on the Farm (key plc:<id>) */
+  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && (luNP() || /^plc:/.test(shm.key || '')); }
   var GBI = {
     dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
@@ -6989,6 +6990,7 @@
       '.pk-gbc .ds-gcard.up{top:10px;bottom:auto}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
       '.pk-gbc .kk img{width:24px;height:24px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
+      '.pk-gbc .kk img[src*="y27-player-tile"]{padding:0;background:none}',
       '.pk-gbc .kk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}',
       '.pk-gbc .nm{display:flex;align-items:center;gap:8px}',
       '.pk-gbc .nm .ds-gt{flex:1;min-width:0}',
@@ -6996,6 +6998,7 @@
       '.pk-gbc .stb svg{fill:none;stroke:var(--ds-text)}',
       '.pk-gbc .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
       '.pk-gbc .ds-ghook{min-height:40px;margin-top:10px}',
+      '.pk-gbc .ds-ghook:empty{display:none}',
       '.pk-gbc .pr{height:3px;margin:14px 2px 0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;display:none}',
       '.pk-gbc .pr i{display:block;height:100%;width:0;background:var(--ds-text);border-radius:2px}',
       '.pk-gbc.is-play .pr{display:block}',
@@ -7055,9 +7058,11 @@
   }
   /* the series mark: the page's own year mark (the Lineup bar's), else the 2027 bat */
   function gbMark() {
+    if (shm && shm.mark) return shm.mark;   /* a place passes its emblem (ctx.mark) */
     var u = '';
     try { var lh0 = document.getElementById('lx-host') || document.querySelector('.lx-host'), rt0 = lh0 && (lh0.shadowRoot || lh0), bi = rt0 && rt0.querySelector('.lub-y img'); if (bi) u = bi.getAttribute('src') || ''; } catch (x) {}
-    return u || 'logo27-bat-only.png';
+    if (shm && shm.key === 'lu27') return 'i/y27-player-tile.png';   /* Artwork's official 2027 player mark (artwork-60, Dec 19) */
+    return u || 'i/y27-player-tile.png';
   }
   function gbPhotos(t) {
     var L = [];
@@ -7334,7 +7339,7 @@
       title: D.title || (k === 'lu27' ? 'The 2027 Lineup' : 'Pickathon ' + y),
       kicker: D.kicker || ('Music \u00b7 ' + (T.length || '') + ' acts'),
       hook: D.hook != null ? D.hook : (k === 'lu27' ? 'Curated legends and discovery: the bands you know, and the ones you will.' : ''),
-      mark: D.mark || mk || 'logo27-bat-only.png',
+      mark: D.mark || (k === 'lu27' ? 'i/y27-player-tile.png' : mk) || 'i/y27-player-tile.png',
       beats: D.beats || (k === 'lu27' ? SB_DRAFT : []),
       tiles: T
     };
@@ -7348,6 +7353,7 @@
       '.pk-sbar[hidden],.pk-ssh[hidden]{display:none!important}',
       '.pk-sbar .hdl,.pk-ssh .hdl{position:absolute;left:50%;top:6px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.4)}',
       '.pk-sbar .ds-glogo{background:var(--ds-text)}',
+      '.pk-sbar .ds-glogo img[src*="y27-player-tile"],.pk-ssh .ds-glogo img[src*="y27-player-tile"]{width:100%;height:100%;object-fit:cover}',
       '.pk-sbar .ds-gk{display:flex;align-items:center;gap:6px;margin-bottom:5px}',
       '.pk-sbar .ds-gt{font-size:20px}',
       'html.pk-sbon .pk-ck,html.pk-sbon [class*="cookie"]{bottom:84px}',
