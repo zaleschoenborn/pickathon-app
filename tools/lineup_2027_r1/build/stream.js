@@ -26,7 +26,7 @@ function vurl(u) { return u.charAt(0) === 'Y' ? 'https://www.youtube.com/watch?v
 /* round 15 (Zale Dec 7 17:25): a video's picture comes from its own listing. A YouTube thumbnail is often the uploader's photo from
    another stage, so YouTube episodes show frame 2, taken from the middle of the video itself (maxres2, else mq2). */
 function iurl(im) { return !im ? '' : im.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + im.slice(2) + (im.indexOf('/') > 0 ? '.jpg' : '/maxres2.jpg') : im.indexOf('/') >= 0 ? im : 'tools/lineup_2027_r1/img/' + im; }
-function band(e) { return e[1] || (e[8] >= 0 ? AR[e[8]][0] : ''); }
+function band(e) { var t = e[1] || (e[8] >= 0 ? AR[e[8]][0] : ''); return t && t.normalize ? t.normalize('NFC') : t; }   /* Dec 20 (ds-801 #8): 'The Mari\u0301as' stored as I + combining accent drew a broken accent in the display face */
 function yl(y) { return 'Pickathon ' + y; }
 function cap(e) { return [band(e), e[2], yl(e[3])].filter(Boolean).join(' · '); }
 function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
@@ -381,7 +381,7 @@ function vShow(sh, y) {
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
-  if (PHONE()) return backBar(backLab()) + glHero(sh, y) + '<div class="sx-body"><div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div><div class="sx-season"></div></div>';
+  if (PHONE()) return glHero(sh, y) + '<div class="sx-body"><div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div><div class="sx-season"></div></div>';
   return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + (SERMARK[s.t] ? '<img class="sx-shi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[s.t] + '.svg">' : '') + esc(s.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
@@ -402,6 +402,12 @@ function drawSeason() {
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + (VIEW === 'chan' && e[9] && e[9] !== '_' ? serLogo(SH[e[7]].t, e[9]) + esc(e[9]) + ' · ' + yl(y) : 'Episode ' + (p + 1) + ' · ' + yl(y)) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
   box.setAttribute('data-n', ix.length); hookFit(); swapHero(ix);
+  /* Dec 20 (ds-801 #8, pickathon-watch-tile-labels): inside one series the header already names it, so a tile's top line is "Episode N",
+     the meta line reads "S2019 · E1", the song is in curly quotes, and there is no year badge on the photo */
+  [].forEach.call(box.querySelectorAll('.sx-erw'), function (li, p) { var yb = li.querySelector('.sx-yb'); if (yb) yb.remove();
+    var os = li.querySelector('.sx-oser'); if (os) os.textContent = 'Episode ' + (p + 1);
+    [].forEach.call(li.querySelectorAll('.sx-os,.sx-er-s'), function (q) { var t = q.textContent.trim(); if (/^(pt \d|full set|title tbd)/i.test(t)) q.remove(); else if (t && t.charAt(0) !== '\u201c') q.textContent = '\u201c' + t + '\u201d'; });
+    var m = li.querySelector('.sx-er-m'); if (m && VIEW !== 'chan') m.textContent = 'S' + y + ' \u00b7 E' + (p + 1); });
   if (PHONE()) glSync();
 }
 /* round 16 (Zale Dec 7 22:20): each season has its own headliner. The hero swaps to that season's top act with a picture (the show's cover act
@@ -697,7 +703,23 @@ function glCss() {
     '.sx-gl .sx-glpl:empty{display:none}',
     '.sx-gl .sx-glln{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:12px;padding:10px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;color:inherit;cursor:pointer}',
     '.sx-gl .sx-gllk{display:inline-flex;align-items:center;gap:6px;font:800 12px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
-    '.sx-gl .sx-gllc{font:600 13px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}');
+    '.sx-gl .sx-gllc{font:600 13px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
+    '.sx-gl .ds-gcard{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5}',
+    '.sx-gl .sx-glpl:not(#pkz){display:block;-webkit-line-clamp:unset;overflow:visible;margin-top:10px}',
+    '.sx-gl .sx-glon{position:absolute;left:18px;right:18px;bottom:calc(var(--sx-ch,170px) + 28px);z-index:5;display:flex;align-items:center;gap:12px;transition:opacity .25s,transform .25s}',
+    '.sx-gl .sx-glon .sx-glpf{flex:1;min-width:0;margin:0;white-space:normal;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 10px rgba(0,0,0,.55)}',
+    '.sx-gl .sx-glon .sx-glpf b{font-size:24px;line-height:1.02;overflow-wrap:anywhere}',
+    '.sx-gl .sx-glon .sx-glpf small{font-size:14px;line-height:1.25;color:rgba(242,237,227,.92)}',
+    '.sx-gl .sx-glon .ds-gplay.sx-glgo{width:52px!important;height:52px!important;margin:0}',
+    '.sx-gl .sx-glx,.sx-gl .sx-glsh{position:absolute;top:14px;z-index:6;width:44px;height:44px;display:grid;place-items:center;padding:0;border:.5px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(20,17,18,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#F2EDE3;cursor:pointer}',
+    '.sx-gl .sx-glx{left:14px}.sx-gl .sx-glsh{right:14px}',
+    /* the Watch bar above already carries back, search and share over the picture: the page adds no second pair */
+    '.sx-gl .sx-glx,.sx-gl .sx-glsh{display:none!important}',
+    '.sx-gl .sx-glon{z-index:6}',
+    /* ds-801 #9: while the player is docked, its mini is the one panel: the series card steps aside */
+    '.sx-season .sx-hook .sx-hk:not(#pkz){font:500 15px/1.45 "Bricolage Grotesque",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;color:rgba(242,237,227,.9)}',
+    '.sx-season .sx-hook .sx-more{display:none!important}',
+    'html.pk-conon .sx-gl .ds-gcard,html.pk-conon .sx-gl .sx-glon,.sx-gl.sx-dock .ds-gcard,.sx-gl.sx-dock .sx-glon{opacity:0!important;pointer-events:none!important;transition:opacity .25s}');
   var st = document.createElement('style'); st.id = 'sx-gl-css'; st.textContent = out.join('\n'); (R === document ? document.head : R).appendChild(st);
 }
 function glPvKey(u) { u = String(u || ''); var m = u.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/embed\/)([\w-]{11})/); if (m) return 'Y' + m[1]; m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/); return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : ''; }
@@ -710,17 +732,25 @@ function glHero(sh, y) {
   var PL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', UP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   return '<section class="sx-gl" data-sh="' + sh + '" data-y="' + esc(y) + '">' + (pic0 ? '<img class="sx-glp" src="' + esc(pic0) + '" alt="" style="object-position:' + esc(po || '50% 40%') + '">' : '') +
     '<video class="sx-glv" muted loop playsinline hidden></video><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
+    /* Dec 20 (Zale 00:10 via ds-796/801 #7, entry_mock_v2): back and share circles on the photo (no back bar over the app's own header);
+       the episode in the picture rides on the photo with the gold play disc; the card is the series: mark, name (no kicker), its hook whole,
+       LINER NOTES and "Season 2015 · 6 episodes" */
+    '<button type="button" class="sx-glx" aria-label="Back to ' + esc(backLab()) + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<button type="button" class="sx-glsh" aria-label="Share ' + esc(s.t) + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>' +
+    '<div class="sx-glon"><p class="sx-glpf"><b></b><small></small></p><button type="button" class="ds-gplay sx-glgo" aria-label="Play ' + esc(s.t + ' ' + y) + '">' + PL + '</button></div>' +
     '<div class="ds-glass ds-gcard"><div class="ds-grow"><span class="sx-gllogo">' + (mk ? '<i style="--m:url(' + mk + ')"></i>' : '') + '</span>' +
-    '<span class="ds-gttl"><p class="ds-gk sx-glk">Watch \u00b7 ' + esc(y) + '</p><p class="ds-gt">' + esc(s.t) + '</p></span>' +
-    '<button type="button" class="ds-gplay sx-glgo" aria-label="Play ' + esc(s.t + ' ' + y) + '">' + PL + '</button></div>' +
-    '<p class="sx-glpf"><b></b><small></small></p><p class="sx-glpl"></p>' +
-    '<button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">' + nE + (nE === 1 ? ' episode' : ' episodes') + ' \u00b7 ' + nS + (nS === 1 ? ' season' : ' seasons') + '</span></button></div></section>';
+    '<span class="ds-gttl"><p class="ds-gt">' + esc(s.t) + '</p></span></div>' +
+    '<p class="sx-glpl"></p>' +
+    '<button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">Season ' + esc(y) + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes') + '</span></button></div></section>';
 }
 function glSync() {
   var g = $('.sx-gl'); if (!g || !CUR) return; var sh = CUR.sh, y = CUR.y, s = SH[sh], ix = showEps(sh, y), e0 = ix.length ? E[ix[0]] : null, sea = (s.sea || {})[y];
-  g.querySelector('.sx-glk').textContent = 'Watch \u00b7 ' + y;
-  var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = e0 ? band(e0) : ''; pf.querySelector('small').textContent = e0 ? ' \u00b7 Episode 1 of ' + ix.length : '';
+  var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = e0 ? band(e0) : ''; pf.querySelector('small').textContent = e0 ? 'Episode 1 \u00b7 ' + y + (e0[2] && !/^(pt \d|full set|title tbd)/i.test(e0[2]) ? ' \u00b7 \u201c' + e0[2] + '\u201d' : '') : '';
+  var lc = g.querySelector('.sx-gllc'); if (lc) lc.textContent = 'Season ' + y + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes');
   var pic0 = e0 && e0[5] ? iurl(e0[5]) : (sea && sea.p ? iurl(sea.p[0]) : ''), im = g.querySelector('.sx-glp'); if (im && pic0 && im.getAttribute('src') !== pic0) { im.src = pic0; im.style.objectPosition = e0 && e0[5] ? (pofix(e0[5], e0[6] || '') || '50% 40%') : (sea && sea.p ? sea.p[1] || '50% 40%' : '50% 40%'); }
+  var gc0 = g.querySelector('.ds-gcard'), chs = function () { if (gc0 && gc0.offsetHeight) g.style.setProperty('--sx-ch', gc0.offsetHeight + 'px'); }; chs(); requestAnimationFrame(chs);
+  if (gc0 && !g._ro && window.ResizeObserver) { g._ro = new ResizeObserver(chs); g._ro.observe(gc0); }
+  if (!g._dk) { g._dk = 1; var dk = function () { var p = document.querySelector('.pk-vo'); g.classList.toggle('sx-dock', !!(p && p.classList.contains('pk-gb') && p.classList.contains('pk-vo-dock'))); }; var dt = setInterval(function () { if (!g.isConnected) { clearInterval(dt); return; } dk(); }, 400); dk(); }
   var gt = g.getBoundingClientRect().top; if (gt > 0 && gt < innerHeight / 2) g.style.height = Math.round(innerHeight - gt) + 'px';   /* the picture fills what is left under the Watch bar */
   var ar = e0 && e0[8] >= 0 ? AR[e0[8]] : null, pl = g.querySelector('.sx-glpl');
   glBlurbs(function (B) { var t = (ar && B && B[ar[1] + '|' + y]) || (sea && sea.h) || s.ln || ''; if (pl.textContent !== t) pl.textContent = t; });
@@ -731,9 +761,12 @@ function glSync() {
     v.style.objectPosition = pos ? (/%|px/.test(pos) ? pos : pos + '% 50%') : '50% 50%'; v.hidden = false; var p = v.play(); if (p && p.catch) p.catch(function () { v.hidden = true; }); });
   if (!g._w) { g._w = 1;
     g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation();
+      if (b.classList.contains('sx-glx')) { try { v.pause(); } catch (x) {} back(); return; }
+      if (b.classList.contains('sx-glsh')) { var su = location.href.split('#')[0] + '#/watch?s=' + encodeURIComponent(SH[CUR.sh].t) + '&y=' + encodeURIComponent(CUR.y);
+        if (navigator.share) navigator.share({ title: SH[CUR.sh].t + ' \u00b7 Pickathon ' + CUR.y, url: su }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(su); return; }
       if (b.classList.contains('sx-glgo')) { try { v.pause(); } catch (x) {} play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' \u00b7 ' + yl(CUR.y), true); return; }
       if (b.classList.contains('sx-glln') && window.__pkSeriesNotes) window.__pkSeriesNotes(true); });
-    try { var C = g.querySelector('.ds-gcard'); new IntersectionObserver(function (es) { es.forEach(function (x) { var o = x.intersectionRatio < .72; C.classList.toggle('gl-gone', o); if (o) { try { v.pause(); } catch (y2) {} } else if (!v.hidden) { try { v.play(); } catch (y2) {} } }); }, { threshold: [0, .5, .72, 1] }).observe(g); } catch (x) {} }
+    try { var C = g.querySelector('.ds-gcard'), O = g.querySelector('.sx-glon'); new IntersectionObserver(function (es) { es.forEach(function (x) { var o = x.intersectionRatio < .72; C.classList.toggle('gl-gone', o); O.classList.toggle('gl-gone', o); if (o) { try { v.pause(); } catch (y2) {} } else if (!v.hidden) { try { v.play(); } catch (y2) {} } }); }, { threshold: [0, .5, .72, 1] }).observe(g); } catch (x) {} }
 }
 watchHero();
 /* Dec 19 (Zale 10:48): the player's series "Read more" opens that series' page here */

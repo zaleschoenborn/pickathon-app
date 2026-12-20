@@ -2730,6 +2730,10 @@ if STREAM_HOME:
             # room steps (Artist Classification's words, never numbers) come back
             for _d, _t in ((C.get('before_date'), C.get('before')), (C.get('after_date'), C.get('after'))):
                 _d, _t = (_d or '').strip(), (_t or '').strip()
+                # Dec 20 (ds-806): the same fact twice (Hudson Freeman: 'Mom + Pop Music signed him in March 2026' as a beat and as the After)
+                # is one beat: same month and two shared proper words means it is already on the line
+                _cw = lambda x_: set(w_ for w_ in _re.findall(r"[A-Z][\w'&]+", x_ or '')[1:] if len(w_) > 1) | set(w_ for w_ in _re.findall(r"[A-Z][\w'&]+", (x_ or '').split(' ', 1)[0]) if len(w_) > 1)
+                if _t and any(q_[1] == _bk(_d) and len(_cw(_t) & _cw(q_[2])) >= 2 for q_ in P): continue
                 if _t and 'HOLD' not in _t.upper() and not any(_t == q_[2] for q_ in P): P.append((_d, _bk(_d), _t, 1, ''))
         vk = [y_ + '-08' for y_ in yrs]; first = _km_(vk[0])
         seg = {}
@@ -2772,7 +2776,7 @@ if STREAM_HOME:
                 out += ''.join(bodyli(p_, k_ + 1) for p_ in (S.get('post') or []))
                 continue
             if kd == 'v': out += ycards[v_].replace('<li class="ap2-s" ', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1).replace(';--yp', ';--yp', 1) if False else ycards[v_].replace('<li class="ap2-s" style="', '<li class="ap2-s" data-sy="%s" style="%s;' % (v_, st), 1)
-            elif kd == 'd': out += '<li class="ap2-d" style="%s"><i class="ap2-dm" aria-hidden="true"></i><span>%s</span></li>' % (st, _TIER_[v_])
+            elif kd == 'd': out += '<li class="ap2-d rs" style="%s"><i class="ap2-dm" aria-hidden="true"></i><span>%s</span></li>' % (st, _TIER_[v_])   # Dec 20 (ds-806, shelf spec): a 12px dot on the line and a label, no icon pill
             else:
                 # Dec 13 (Zale, Dec 3 rules): every moment has its mark on the line; awards, lists, charts, national TV and records read large, the rest quiet
                 kd2 = _mk_kind(v_)
@@ -2851,7 +2855,7 @@ if STREAM_HOME:
         act = ''
         if sp and lu == 'Music': act += ('<a class="ap2f-ls" href="%s" data-sp="%s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke="none"/></svg><span>Listen</span></a>') % (sp.group(1), sp.group(len(sp.groups())))
         if act: t += '<div class="ap2f-act">%s</div>' % act
-        t += _shelf_follow(pills)   # Dec 18 (Zale 12:16): one Follow row at the end of the header
+        # Dec 20 (ds-806, Zale Dec 16): Follow is icons AFTER the timeline; If you like comes last (moved out of the header)
         return t
     def _shelf_follow(pills):
         ic = ''.join(_re.sub(r'<span>.*?</span>', '', p_) for p_ in pills)
@@ -2974,7 +2978,7 @@ if STREAM_HOME:
             _top = _shelf_top(_C, name, slug, yrs, n_vid, old, _pills, _shr)
             if '2027' in yrs and _sets: _top = _top.replace('<!--sets-->', '<div class="ap2-pls"><h3 class="ap2-plk">At Pickathon 2027</h3>%s</div>' % ''.join(x_[2] for x_ in _sets))
             _hk = (_C.get('hero_short') or '').strip()
-            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick ap2f-tk">Timeline</p>' + ('<h2 class="ap2f-hook">%s</h2>' % E(_hk) if _hk else '') + _watch_pill(slug, n_vid) + _fold_tl(_ap2_tl(name, slug, yrs, ycards)) + '</section>'
+            h2 += '<section class="ap2 ap2f">' + '<div class="ap2-top">%s</div>' % _top + '<p class="ap2-kick ap2f-tk">Timeline</p>' + ('<h2 class="ap2f-hook">%s</h2>' % E(_hk) if _hk else '') + _watch_pill(slug, n_vid) + _fold_tl(_ap2_tl(name, slug, yrs, ycards)) + _shelf_follow(_pills) + '</section>'
         else:
             if _sets: _top += '<div class="ap2-pls"><h3 class="ap2-plk">When and where &middot; Pickathon %s</h3>%s</div>' % (_ly, ''.join(x_[2] for x_ in _sets))
             h2 += '<section class="ap2">' + ('<div class="ap2-top">%s</div>' % _top if _top else '') + '<p class="ap2-kick">Liner notes</p><ol class="ap2-line-l">' + _ap2_tl(name, slug, yrs, ycards) + '</ol></section>'
