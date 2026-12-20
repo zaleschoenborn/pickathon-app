@@ -7381,7 +7381,9 @@
       '.pk-sbar .r2{display:none;align-items:center;gap:10px;margin-top:10px}',
       '.pk-sbar.con .r2{display:flex}',
       '.pk-sbar .r2 .ds-gchips.is-switch{flex:1}',
-      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 13px/1 var(--ds-font-display)!important;text-transform:uppercase}',
+      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 14px/1 var(--ds-font-display)!important;text-transform:uppercase;position:relative}',
+      /* hard rules (sitewide_rules 1-2): labels 14px, every target 44px; the slim look stays, the hit area grows */
+      '.pk-sbar .r2 .ds-gchip:after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}.pk-sbar .ds-gicon.fl:after{content:"";position:absolute;inset:-2px;border-radius:50%}.pk-sbar .dys button{min-height:44px;position:relative}',
       '.pk-sbar .ds-gicon.fl{width:40px;height:40px;position:relative}.pk-sbar .r1 .ds-gttl{flex:1;min-width:0}.pk-sbar .r1 .ds-gcount{flex:none;margin-left:12px}.pk-sbar .r1 .fl{margin-left:10px}',
       '.pk-sbar .ds-gicon.fl i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ds-gold);color:var(--ds-text-on-gold);font:800 11px/18px var(--ds-font);font-style:normal}',
       '.pk-sbar .ds-gicon.fl i:empty{display:none}.pk-sbar.ddo{display:none!important}',
@@ -7390,7 +7392,7 @@
       '.pk-sbar .dys button.on{color:var(--ds-gold)}',
       /* Zale 00:10: on the schedule the day lives in the console (the grid's corner is the back button) */
       '.pk-sbar.con.sch:not(.np) .dys{display:flex}',
-      '.pk-sbar .dys button{display:flex;flex-direction:column;align-items:center;gap:5px;height:auto;padding:2px 6px 6px;font:800 11px/1 var(--ds-font)!important;letter-spacing:.12em;border-bottom:3px solid transparent}',
+      '.pk-sbar .dys button{display:flex;flex-direction:column;align-items:center;gap:5px;height:auto;padding:2px 6px 6px;font:800 var(--ds-fs-caps)/1 var(--ds-font)!important;letter-spacing:.12em;border-bottom:3px solid transparent}',
       '.pk-sbar .dys button b:not(#pkz):not(#pkz){font:400 19px/1 var(--ds-font-display)!important;font-family:var(--ds-font-display)!important;letter-spacing:0;color:var(--ds-text)}',
       /* mock order (schedule_glass_mock_dec20): headline, days, then the switch */
       '.pk-sbar .r1{order:1}.pk-sbar .dys{order:2;margin:12px 0 2px!important}.pk-sbar .r2{order:3}.pk-sbar .pg{order:4}',
