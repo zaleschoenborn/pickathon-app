@@ -1027,6 +1027,7 @@
         })
         .join('') +
       '</div>';
+    h += '<p class="pp-x" style="font-size:14px;color:var(--ds-text-3)">No festival in 2020 or 2021 (COVID).</p>';
     h +=
       '<p class="pp-x" style="font-size:14px;color:var(--ds-text-3)">' +
       (ME ? 'Saved to your account.' : 'Saved on this phone.') +
