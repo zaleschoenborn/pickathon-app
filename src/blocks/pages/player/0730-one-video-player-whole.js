@@ -7167,7 +7167,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n;   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7385,7 +7385,8 @@
       /* Zale Dec 19 22:45 (glass): playing, the panel is two rows, not three: the mini (count · series, the band) and the switch and filter */
       '.pk-sbar.np:not(.nosch) .r1{display:none}',
       '.pk-sbar.np:not(.nosch) .r2{margin-top:12px}',
-      '.pk-gbm .ds-gk .mk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}',
+      '.pk-gbm .ds-gk .mk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}',
+      '.pk-gbm .stb{display:none!important}',
       /* past summers have no schedule (Zale): no switch; the filter sits in the title row */
       '.pk-sbar.nosch .r2{display:none!important}',
       '.pk-sbar .r1 .fl{flex:none}',
