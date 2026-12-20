@@ -7380,7 +7380,9 @@
       /* Zale 00:10: on the schedule the day lives in the console (the grid's corner is the back button) */
       '.pk-sbar.con.sch:not(.np) .dys{display:flex}',
       '.pk-sbar .dys button{display:flex;flex-direction:column;align-items:center;gap:5px;height:auto;padding:2px 6px 6px;font:800 11px/1 var(--ds-font)!important;letter-spacing:.12em;border-bottom:3px solid transparent}',
-      '.pk-sbar .dys button b{font:400 19px/1 var(--ds-font-display);letter-spacing:0;color:var(--ds-text)}',
+      '.pk-sbar .dys button b{font:400 19px/1 var(--ds-font-display)!important;letter-spacing:0;color:var(--ds-text)}',
+      /* mock order (schedule_glass_mock_dec20): headline, days, then the switch */
+      '.pk-sbar .r1{order:1}.pk-sbar .dys{order:2;margin:12px 0 2px!important}.pk-sbar .r2{order:3}.pk-sbar .pg{order:4}',
       '.pk-sbar .dys button.on{border-bottom-color:var(--ds-gold)}.pk-sbar .dys button.on b{color:var(--ds-gold)}',
       '.pk-sbar .pg{height:2px;margin:10px 4px 0;border-radius:1px;background:rgba(255,255,255,.16);display:none}.pk-sbar.con .pg{display:block}',
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
