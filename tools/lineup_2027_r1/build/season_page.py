@@ -219,6 +219,7 @@ try:
             # Dec 13 17:12 (Zale): the photo carries the HOOK, like the archive blurb (Copy Review's lead_line); the catchline stays the liner notes title
             if (_r.get('lint') or 'ok').strip() in ('', 'ok') and (_r.get('lead_line') or '').strip(): _CATCH[_canon(_r['act'])] = _r['lead_line'].strip()
 except Exception as _e: print('catchlines', _e)
+P27BIO = {}
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
@@ -235,6 +236,11 @@ def lineup27_page(y):
             ak = next((k for k, v in d['artists'].items() if v.get('n') == a['n']), None)
             p = (d['artists'][ak].get('i') or '') if ak else ''
             if p and not loc(p): p = ''
+        # Dec 19 (Zale 15:54, ds-701): a 2027 act's shelf opens on its promo/bio photo, never a festival shot. Keep the bio photo by act for the shelf hero.
+        # (the year's photo table is festival shots, so it is never used here; the artist record's photo is the WordPress bio photo)
+        _ak = next((k for k, v in d['artists'].items() if v.get('n') == a['n']), None)
+        _pb = (d['artists'][_ak].get('i') or '') if _ak else ''
+        P27BIO[_canon(a['n'])] = _pb if (_pb and 'poster' not in _pb and loc(_pb)) else ''
         u = year_clip(a['n'], y) if lu == 'music' else ''
         if lu == 'music' and _PROMO:
             _pp = _PROMO.get(_canon(a['n']), ('', ''))
