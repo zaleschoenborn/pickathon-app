@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000241",
  "name": "Cloud Nothings",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2015
@@ -102,19 +102,19 @@
    "source": "lineup:cloudnothings:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/c243fd862fa6.jpg",
+   "photo": "tools/lineup_2027_r1/img/312c838a532f.jpg",
    "play": "YU6MYP6R-ZQs",
    "sets": [
     {
      "stage": "Mountain Stage",
      "when": "Fri 8:40 pm",
-     "photo": "tools/lineup_2027_r1/img/c243fd862fa6.jpg",
+     "photo": "tools/lineup_2027_r1/img/312c838a532f.jpg",
      "play": "YU6MYP6R-ZQs"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/eeb61f62a3d0.jpg",
+     "photo": "tools/lineup_2027_r1/img/af5995f03dff.jpg",
      "play": "YH8Tk19MowBA"
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000814",
  "name": "Meridian Brothers",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023,
@@ -147,13 +147,13 @@
    "source": "lineup:meridianbrothers:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2899c8927a63.jpg",
+   "photo": "tools/lineup_2027_r1/img/e8fed404acda.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Fri 10 pm",
-     "photo": "tools/lineup_2027_r1/img/2899c8927a63.jpg",
+     "photo": "tools/lineup_2027_r1/img/e8fed404acda.jpg",
      "play": ""
     },
     {
@@ -165,7 +165,7 @@
     {
      "stage": "Woods Stage",
      "when": "Sat 5 pm",
-     "photo": "tools/lineup_2027_r1/img/a04665a4d673.jpg",
+     "photo": "tools/lineup_2027_r1/img/f2ad05e18afe.jpg",
      "play": ""
     }
    ],
@@ -214,19 +214,19 @@
    "source": "lineup:meridianbrothers:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/5322674af6b0.jpg",
+   "photo": "tools/lineup_2027_r1/img/0ad7cb2cbea2.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Sun 7 pm",
-     "photo": "tools/lineup_2027_r1/img/5322674af6b0.jpg",
+     "photo": "tools/lineup_2027_r1/img/0ad7cb2cbea2.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/0a58a1a50228.jpg",
+     "photo": "tools/lineup_2027_r1/img/0a124ad188cf.jpg",
      "play": ""
     }
    ],

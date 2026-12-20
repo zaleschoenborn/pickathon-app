@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000279",
  "name": "Dan Mangan",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -177,19 +177,19 @@
    "source": "lineup:danmangan:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/38baacda6a37.jpg",
+   "photo": "tools/lineup_2027_r1/img/a0c4887467af.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 1:40 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/a0c4887467af.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 6 pm",
-     "photo": "tools/lineup_2027_r1/img/38baacda6a37.jpg",
+     "photo": "tools/lineup_2027_r1/img/4a142e22756a.jpg",
      "play": ""
     }
    ],

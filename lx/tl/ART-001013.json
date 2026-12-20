@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001013",
  "name": "Rodrigo Amarante",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2015
@@ -109,13 +109,13 @@
    "source": "lineup:rodrigoamarante:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2d8b411d2b2d.jpg",
+   "photo": "tools/lineup_2027_r1/img/c5cfebbd6c94.jpg",
    "play": "V153326006/861e94f83f",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 4:10 pm",
-     "photo": "tools/lineup_2027_r1/img/2d8b411d2b2d.jpg",
+     "photo": "tools/lineup_2027_r1/img/c5cfebbd6c94.jpg",
      "play": "V153326006/861e94f83f"
     },
     {

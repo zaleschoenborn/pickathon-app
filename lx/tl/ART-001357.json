@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001357",
  "name": "Yasmin Williams",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -79,19 +79,19 @@
    "source": "lineup:yasminwilliams:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/82a06fbe8c5a.jpg",
+   "photo": "tools/lineup_2027_r1/img/5acabe735a22.jpg",
    "play": "V845154760/53a3d39231",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Fri 3 pm",
-     "photo": "tools/lineup_2027_r1/img/82a06fbe8c5a.jpg",
+     "photo": "tools/lineup_2027_r1/img/5acabe735a22.jpg",
      "play": "V845154760/53a3d39231"
     },
     {
      "stage": "Lucky Barn",
      "when": "Sat 6 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/36dd333a4256.jpg",
      "play": ""
     },
     {

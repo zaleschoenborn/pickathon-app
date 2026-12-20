@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000084",
  "name": "Ben Seretan",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -102,13 +102,13 @@
    "source": "lineup:benseretan:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/70ec6bbc2076.jpg",
+   "photo": "tools/lineup_2027_r1/img/83816710b08a.jpg",
    "play": "YOMMLRRGYCZY",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Sat 11 am",
-     "photo": "tools/lineup_2027_r1/img/70ec6bbc2076.jpg",
+     "photo": "tools/lineup_2027_r1/img/83816710b08a.jpg",
      "play": ""
     },
     {
@@ -120,19 +120,19 @@
     {
      "stage": "Lucky Barn",
      "when": "Sun 3:30 pm",
-     "photo": "tools/lineup_2027_r1/img/4042a67ffe1c.jpg",
+     "photo": "tools/lineup_2027_r1/img/ff7180911df9.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 4 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/4042a67ffe1c.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 11 pm",
-     "photo": "tools/lineup_2027_r1/img/515a4ef26560.jpg",
+     "photo": "tools/lineup_2027_r1/img/aa131fc3c476.jpg",
      "play": "YOMMLRRGYCZY"
     }
    ],

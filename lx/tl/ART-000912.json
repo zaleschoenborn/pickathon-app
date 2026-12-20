@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000912",
  "name": "Overcoats",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2018
@@ -125,25 +125,25 @@
    "source": "lineup:overcoats:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a32ce4e363aa.jpg",
+   "photo": "tools/lineup_2027_r1/img/171adcceb40b.jpg",
    "play": "YUR3ccco1VNM",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 4:20 pm",
-     "photo": "tools/lineup_2027_r1/img/a32ce4e363aa.jpg",
+     "photo": "tools/lineup_2027_r1/img/171adcceb40b.jpg",
      "play": "YUR3ccco1VNM"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun noon",
-     "photo": "tools/lineup_2027_r1/img/5cf4f85708d1.jpg",
+     "photo": "tools/lineup_2027_r1/img/19cf274fc3e0.jpg",
      "play": ""
     },
     {
      "stage": "Slab Sessions",
      "when": "I Don&#x27;t Believe in Us",
-     "photo": "https://i.ytimg.com/vi/5ru8eSZgRdA/maxres1.jpg",
+     "photo": "tools/lineup_2027_r1/img/03762a27d435.jpg",
      "play": "Y5ru8eSZgRdA"
     },
     {

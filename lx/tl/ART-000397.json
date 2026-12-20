@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000397",
  "name": "Elephant Revival",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -81,13 +81,13 @@
    "source": "lineup:elephantrevival:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/45385dd35afa.jpg",
+   "photo": "tools/lineup_2027_r1/img/427a27587d57.jpg",
    "play": "YMrqlI3mk818",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Fri 10 pm",
-     "photo": "tools/lineup_2027_r1/img/45385dd35afa.jpg",
+     "photo": "tools/lineup_2027_r1/img/427a27587d57.jpg",
      "play": ""
     },
     {
@@ -105,7 +105,7 @@
     {
      "stage": "Woods Stage",
      "when": "Sun 11 pm",
-     "photo": "tools/lineup_2027_r1/img/48ebf8a02c2d.jpg",
+     "photo": "tools/lineup_2027_r1/img/899741573de4.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000092",
  "name": "Billy Strings",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2015,
@@ -64,19 +64,19 @@
    "source": "lineup:billystrings:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/cccd27aec67f.jpg",
+   "photo": "tools/lineup_2027_r1/img/ca1d49588c97.jpg",
    "play": "Y0w5Y-ivIp8c",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 6:40 pm",
-     "photo": "tools/lineup_2027_r1/img/cccd27aec67f.jpg",
+     "photo": "tools/lineup_2027_r1/img/ca1d49588c97.jpg",
      "play": "Y0w5Y-ivIp8c"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 3 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/7820647bb9c6.jpg",
      "play": ""
     },
     {
@@ -159,19 +159,19 @@
    "source": "lineup:billystrings:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a8cbd9d3aafc.jpg",
+   "photo": "tools/lineup_2027_r1/img/9a4123e0a4a3.jpg",
    "play": "YQ6eQ2bu47mY",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 3:50 pm",
-     "photo": "tools/lineup_2027_r1/img/a8cbd9d3aafc.jpg",
+     "photo": "tools/lineup_2027_r1/img/9a4123e0a4a3.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 11:40 pm",
-     "photo": "tools/lineup_2027_r1/img/e861c04a3719.jpg",
+     "photo": "tools/lineup_2027_r1/img/bfdf60d7a9e5.jpg",
      "play": ""
     },
     {

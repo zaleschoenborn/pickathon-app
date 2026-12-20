@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000690",
  "name": "Kyle Glenn",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -81,13 +81,13 @@
    "source": "lineup:kyleglenn:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2342364d8029.jpg",
+   "photo": "tools/lineup_2027_r1/img/1a84595b4a84.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Farmhouse",
      "when": "Thu 3 pm",
-     "photo": "tools/lineup_2027_r1/img/2342364d8029.jpg",
+     "photo": "tools/lineup_2027_r1/img/1a84595b4a84.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000384",
  "name": "Dungen",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -191,25 +191,25 @@
    "source": "lineup:dungen:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/36c8b4ca3a6e.jpg",
+   "photo": "tools/lineup_2027_r1/img/0e69ad94e2df.jpg",
    "play": "Y764qG5Fg0t0",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 10:15 pm",
-     "photo": "tools/lineup_2027_r1/img/36c8b4ca3a6e.jpg",
+     "photo": "tools/lineup_2027_r1/img/0e69ad94e2df.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 9:20 pm",
-     "photo": "tools/lineup_2027_r1/img/982160004101.jpg",
+     "photo": "tools/lineup_2027_r1/img/fe08f178104e.jpg",
      "play": "Y764qG5Fg0t0"
     },
     {
      "stage": "Edge Sessions",
      "when": "En Dag På Sjön",
-     "photo": "tools/lineup_2027_r1/img/66ef741d67b0.jpg",
+     "photo": "tools/lineup_2027_r1/img/28744bb9f921.jpg",
      "play": "YrGhSyytTHoM"
     }
    ],

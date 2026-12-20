@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000110",
  "name": "Bobby Patterson",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2014
@@ -55,19 +55,19 @@
    "source": "lineup:bobbypatterson:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/9a232b770142.jpg",
+   "photo": "tools/lineup_2027_r1/img/ac3e42a58d72.jpg",
    "play": "Yr7Z4CFYdwLs",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 8 pm",
-     "photo": "tools/lineup_2027_r1/img/9a232b770142.jpg",
+     "photo": "tools/lineup_2027_r1/img/ac3e42a58d72.jpg",
      "play": "Yr7Z4CFYdwLs"
     },
     {
      "stage": "Fir Meadows Stage",
      "when": "Sat 3:50 pm",
-     "photo": "tools/lineup_2027_r1/img/abc21d080cae.jpg",
+     "photo": "tools/lineup_2027_r1/img/31d493922fa8.jpg",
      "play": ""
     },
     {

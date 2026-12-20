@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001336",
  "name": "Widowspeak",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -147,13 +147,13 @@
    "source": "lineup:widowspeak:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a085375c648c.jpg",
+   "photo": "tools/lineup_2027_r1/img/e039e91e9514.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 1 pm",
-     "photo": "tools/lineup_2027_r1/img/a085375c648c.jpg",
+     "photo": "tools/lineup_2027_r1/img/e039e91e9514.jpg",
      "play": ""
     },
     {
@@ -165,7 +165,7 @@
     {
      "stage": "Windmill",
      "when": "Sun 3 pm",
-     "photo": "tools/lineup_2027_r1/img/0ec449bb6f43.jpg",
+     "photo": "tools/lineup_2027_r1/img/2fd1ccfe526a.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000888",
  "name": "Nikki Nair",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -49,19 +49,19 @@
    "source": "lineup:nikkinair:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/51bdfeed83be.jpg",
+   "photo": "tools/lineup_2027_r1/img/06eac157af3d.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Grove",
      "when": "Sat 2 pm",
-     "photo": "tools/lineup_2027_r1/img/51bdfeed83be.jpg",
+     "photo": "tools/lineup_2027_r1/img/06eac157af3d.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/3a0b78150578.jpg",
+     "photo": "tools/lineup_2027_r1/img/d8feec4073a3.jpg",
      "play": ""
     }
    ],

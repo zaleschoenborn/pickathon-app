@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000806",
  "name": "Meatbodies",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2015,
@@ -118,19 +118,19 @@
    "source": "lineup:meatbodies:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/6df3c511d963.jpg",
+   "photo": "tools/lineup_2027_r1/img/5086041d323d.jpg",
    "play": "YxyvePzf3eFQ",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 9:40 pm",
-     "photo": "tools/lineup_2027_r1/img/6df3c511d963.jpg",
+     "photo": "tools/lineup_2027_r1/img/5086041d323d.jpg",
      "play": "YxyvePzf3eFQ"
     },
     {
      "stage": "Mountain Stage",
      "when": "Sat 2:40 pm",
-     "photo": "tools/lineup_2027_r1/img/e7762545840f.jpg",
+     "photo": "tools/lineup_2027_r1/img/c7299bceb447.jpg",
      "play": ""
     }
    ],
@@ -161,7 +161,7 @@
     {
      "stage": "Treeline Stage",
      "when": "Sat 6:30 pm",
-     "photo": "tools/lineup_2027_r1/img/f38ffe02a8d7.jpg",
+     "photo": "tools/lineup_2027_r1/img/4a4ad32e3112.jpg",
      "play": "Y4LgOsoZpMs4"
     }
    ],
@@ -253,7 +253,7 @@
     {
      "stage": "Cherry Hill",
      "when": "Thu 7 pm",
-     "photo": "tools/lineup_2027_r1/img/ba295d552ca1.jpg",
+     "photo": "tools/lineup_2027_r1/img/5760e73dbe4c.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001316",
  "name": "W.I.T.C.H.",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -77,7 +77,7 @@
     {
      "stage": "Woods Stage",
      "when": "Sat 7 pm",
-     "photo": "tools/lineup_2027_r1/img/cf552dde8999.jpg",
+     "photo": "tools/lineup_2027_r1/img/b759bb7b883e.jpg",
      "play": ""
     },
     {
@@ -89,7 +89,7 @@
     {
      "stage": "Paddock",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/e3056a4ab8c9.jpg",
+     "photo": "tools/lineup_2027_r1/img/b3e0026d472a.jpg",
      "play": ""
     },
     {

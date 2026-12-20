@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000700",
  "name": "Lake Street Dive",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2012,
@@ -49,13 +49,13 @@
    "source": "lineup:lakestreetdive:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3b1b70bc13a8.jpg",
+   "photo": "tools/lineup_2027_r1/img/dd9817c6a8c3.jpg",
    "play": "YdW2KJR4i-mM",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/3b1b70bc13a8.jpg",
+     "photo": "tools/lineup_2027_r1/img/dd9817c6a8c3.jpg",
      "play": ""
     },
     {
@@ -98,25 +98,25 @@
    "source": "lineup:lakestreetdive:2013",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/95148c02020d.jpg",
+   "photo": "tools/lineup_2027_r1/img/ef44092ac0b5.jpg",
    "play": "Yi8UsaxGyT5A",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 6 pm",
-     "photo": "tools/lineup_2027_r1/img/95148c02020d.jpg",
+     "photo": "tools/lineup_2027_r1/img/ef44092ac0b5.jpg",
      "play": "Yi8UsaxGyT5A"
     },
     {
      "stage": "Pickathon Cafe",
      "when": "Sun 2 pm",
-     "photo": "tools/lineup_2027_r1/img/837888c73272.jpg",
+     "photo": "",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 6:20 pm",
-     "photo": "tools/lineup_2027_r1/img/7cd83a74259f.jpg",
+     "photo": "tools/lineup_2027_r1/img/cd9930564ca2.jpg",
      "play": "YT6smVgHVCcU"
     },
     {

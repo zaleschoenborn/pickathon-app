@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000404",
  "name": "Emma Jean Thackray",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -102,19 +102,19 @@
    "source": "lineup:emmajeanthackray:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/6bcc3253871b.jpg",
+   "photo": "tools/lineup_2027_r1/img/23bf8e8ad87a.jpg",
    "play": "V750470105/fbe3165a5d",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Fri 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/6bcc3253871b.jpg",
+     "photo": "tools/lineup_2027_r1/img/23bf8e8ad87a.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 9 pm",
-     "photo": "tools/lineup_2027_r1/img/e2847fb7d6aa.jpg",
+     "photo": "tools/lineup_2027_r1/img/a84883eb7674.jpg",
      "play": ""
     },
     {

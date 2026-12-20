@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001309",
  "name": "Vieux Farka Touré",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -140,13 +140,13 @@
    "source": "lineup:vieuxfarkatour:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/ccac915bea84.jpg",
+   "photo": "tools/lineup_2027_r1/img/472686426ee0.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/ccac915bea84.jpg",
+     "photo": "tools/lineup_2027_r1/img/472686426ee0.jpg",
      "play": ""
     },
     {
@@ -158,7 +158,7 @@
     {
      "stage": "Cherry Hill",
      "when": "Sun 7 pm",
-     "photo": "tools/lineup_2027_r1/img/b0081fb5cffb.jpg",
+     "photo": "tools/lineup_2027_r1/img/01b0a192f786.jpg",
      "play": ""
     }
    ],

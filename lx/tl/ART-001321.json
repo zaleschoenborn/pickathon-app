@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001321",
  "name": "Water From Your Eyes",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -136,13 +136,13 @@
     {
      "stage": "Cherry Hill",
      "when": "Thu 7 pm",
-     "photo": "tools/lineup_2027_r1/img/265ab692efa2.jpg",
+     "photo": "tools/lineup_2027_r1/img/1842f8718d1e.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Fri 7 pm",
-     "photo": "tools/lineup_2027_r1/img/da93533af379.jpg",
+     "photo": "tools/lineup_2027_r1/img/d21b46c9b7e3.jpg",
      "play": ""
     }
    ],

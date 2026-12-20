@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000770",
  "name": "Mac DeMarco",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2014,
@@ -124,13 +124,13 @@
    "source": "lineup:macdemarco:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/33cec9505ac2.jpg",
+   "photo": "tools/lineup_2027_r1/img/b9c618309145.jpg",
    "play": "V123361236/fa1a1d4c4c",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 7:40 pm",
-     "photo": "tools/lineup_2027_r1/img/33cec9505ac2.jpg",
+     "photo": "tools/lineup_2027_r1/img/b9c618309145.jpg",
      "play": "V123361236/fa1a1d4c4c"
     },
     {
@@ -273,19 +273,19 @@
    "source": "lineup:macdemarco:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/4b452c10ec51.jpg",
+   "photo": "tools/lineup_2027_r1/img/3ccd6c083a9f.jpg",
    "play": "YgDZMmExtbyA",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 7:10 pm",
-     "photo": "tools/lineup_2027_r1/img/4b452c10ec51.jpg",
+     "photo": "tools/lineup_2027_r1/img/3ccd6c083a9f.jpg",
      "play": "YgDZMmExtbyA"
     },
     {
      "stage": "Treeline Stage",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/9ef7e18843d5.jpg",
+     "photo": "tools/lineup_2027_r1/img/6f63a30db255.jpg",
      "play": ""
     }
    ],

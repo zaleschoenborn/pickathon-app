@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000584",
  "name": "Jeffrey Martin",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -111,7 +111,7 @@
     {
      "stage": "Windmill",
      "when": "Sun 3 pm",
-     "photo": "tools/lineup_2027_r1/img/bc2596ebfc00.jpg",
+     "photo": "tools/lineup_2027_r1/img/f8134133472e.jpg",
      "play": ""
     }
    ],

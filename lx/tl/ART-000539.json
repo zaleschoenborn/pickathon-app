@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000539",
  "name": "I Draw Slow",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2013,
@@ -114,13 +114,13 @@
    "source": "lineup:idrawslow:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/62cd7fb0d9e4.jpg",
+   "photo": "tools/lineup_2027_r1/img/63ba932f5df3.jpg",
    "play": "Y4OW_QQQjKhw",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 4:50 pm",
-     "photo": "tools/lineup_2027_r1/img/62cd7fb0d9e4.jpg",
+     "photo": "tools/lineup_2027_r1/img/63ba932f5df3.jpg",
      "play": "Y4OW_QQQjKhw"
     },
     {
@@ -132,7 +132,7 @@
     {
      "stage": "Pumphouse Sessions",
      "when": "Apocalypso",
-     "photo": "tools/lineup_2027_r1/img/ded03da68079.jpg",
+     "photo": "",
      "play": "Y9w2PCIX6qEo"
     },
     {

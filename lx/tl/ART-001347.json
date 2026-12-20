@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001347",
  "name": "Wine Lips",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -77,13 +77,13 @@
     {
      "stage": "Grove",
      "when": "Fri 4 pm",
-     "photo": "tools/lineup_2027_r1/img/466960f9a088.jpg",
+     "photo": "tools/lineup_2027_r1/img/5113ef64c49a.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/35e88cda9974.jpg",
+     "photo": "tools/lineup_2027_r1/img/c03ad344e776.jpg",
      "play": "YuTPGjjEPDeM"
     }
    ],

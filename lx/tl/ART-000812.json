@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000812",
  "name": "mercury",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -48,25 +48,25 @@
    "source": "lineup:mercury:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+   "photo": "tools/lineup_2027_r1/img/4b05e520f963.jpg",
    "play": "V1245567516/574bfd81a1",
    "sets": [
     {
      "stage": "Pumphouse",
      "when": "Sat 11:30 am",
-     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
+     "photo": "tools/lineup_2027_r1/img/4b05e520f963.jpg",
      "play": "V1245567516/574bfd81a1"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 3 pm",
-     "photo": "tools/lineup_2027_r1/img/cbc4ab384cac.jpg",
+     "photo": "tools/lineup_2027_r1/img/515199ff23fc.jpg",
      "play": ""
     },
     {
      "stage": "Grove",
      "when": "Sun 4 pm",
-     "photo": "tools/lineup_2027_r1/img/ba7eff0d3389.jpg",
+     "photo": "tools/lineup_2027_r1/img/c58c12946520.jpg",
      "play": ""
     }
    ],

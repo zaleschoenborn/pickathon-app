@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000746",
  "name": "Logan Halstead",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -49,13 +49,13 @@
    "source": "lineup:loganhalstead:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2d78a308f8d3.jpg",
+   "photo": "tools/lineup_2027_r1/img/0d4f3f787a99.jpg",
    "play": "Y06zcxO9ZdWk",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Fri 1 pm",
-     "photo": "tools/lineup_2027_r1/img/2d78a308f8d3.jpg",
+     "photo": "tools/lineup_2027_r1/img/0d4f3f787a99.jpg",
      "play": ""
     },
     {
@@ -67,7 +67,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1 pm",
-     "photo": "tools/lineup_2027_r1/img/c9cac4c60257.jpg",
+     "photo": "tools/lineup_2027_r1/img/d546a75be29f.jpg",
      "play": ""
     },
     {

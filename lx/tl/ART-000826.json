@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000826",
  "name": "Mike and the Moonpies",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019,
@@ -81,19 +81,19 @@
    "source": "lineup:mikeandthemoonpies:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3f5c4399dace.jpg",
+   "photo": "tools/lineup_2027_r1/img/9b522dd05fde.jpg",
    "play": "YgJ26Vm5-kpE",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Thu 11:40 pm",
-     "photo": "tools/lineup_2027_r1/img/3f5c4399dace.jpg",
+     "photo": "tools/lineup_2027_r1/img/9b522dd05fde.jpg",
      "play": ""
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Fri 12:30 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/8da6726e9d5f.jpg",
      "play": "YgJ26Vm5-kpE"
     }
    ],
@@ -112,19 +112,19 @@
    "source": "lineup:mikeandthemoonpies:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/e32c92c74652.jpg",
+   "photo": "tools/lineup_2027_r1/img/03d84b3221ca.jpg",
    "play": "V806097138/42a859a930",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Thu 10 pm",
-     "photo": "tools/lineup_2027_r1/img/e32c92c74652.jpg",
+     "photo": "tools/lineup_2027_r1/img/03d84b3221ca.jpg",
      "play": "V806097138/42a859a930"
     },
     {
      "stage": "Grove",
      "when": "Fri 2 pm",
-     "photo": "tools/lineup_2027_r1/img/fe7597f53a96.jpg",
+     "photo": "tools/lineup_2027_r1/img/cf5fe6fb1f25.jpg",
      "play": ""
     },
     {

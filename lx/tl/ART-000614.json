@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000614",
  "name": "John Haywood",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -84,7 +84,7 @@
     {
      "stage": "Grove",
      "when": "Thu 4 pm",
-     "photo": "tools/lineup_2027_r1/img/49187d89ee00.jpg",
+     "photo": "tools/lineup_2027_r1/img/9387f803f956.jpg",
      "play": ""
     },
     {
@@ -96,7 +96,7 @@
     {
      "stage": "Lucky Barn",
      "when": "Fri 2 pm",
-     "photo": "tools/lineup_2027_r1/img/15ca97c37777.jpg",
+     "photo": "tools/lineup_2027_r1/img/6c61de1353ac.jpg",
      "play": ""
     }
    ],

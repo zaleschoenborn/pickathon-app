@@ -172,7 +172,7 @@ def season_page(y):
     h += ('<section class="ss-lu" data-y="%s"><h2 class="h-big">THE %s LINEUP</h2><div class="ss-bar"><label class="ss-dd"><small>Music in</small>'
           '<select class="ss-sel"><option value="">All styles</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div></section>') % (
-          y, y, ''.join('<option>%s</option>' % E(g) for g in gs), len(acts), len(acts),
+          y, y, ''.join('<option>%s</option>' % E(g) for g in gs), sum(1 for x in acts if x['u']), sum(1 for x in acts if x['u']),   # Dec 19 (ds-675): count what plays
           ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
               E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', img(x['p'], 480, 72), fpos(x['p'], FOC), E(x['n']), E(x['l'])) for x in order))
     return h
@@ -312,11 +312,12 @@ def lineup27_page(y):
     sl_on = set(z.get('l') for z in d.get('sets', []))
     chips = ''.join('<button type="button" class="lu27%s%s" data-lu="%s" data-sl="%s"%s>%s <i>%d</i></button>' % (
         ' on' if k == 'music' else '', '' if cnt[k] else ' sx', k, _LU27S[k], '' if cnt[k] else ' hidden', t, cnt[k]) for k, t in _LU27 if cnt[k] or _LU27S[k] in sl_on)
-    _c1 = order[0]['n'] if order and order[0]['lu'] == 'music' else ''
+    _h0 = rot[0]['n'] if rot else ''   # Dec 19 (ds-654/657): the hero opens on this act, so the list does not show it a second time
+    _c1 = next((x['n'] for x in order if x['lu'] == 'music' and x['n'] != _h0), '')
     def card(x):
         im = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(x['p'], 480, 72), fpos(x['p'], FOC))) if x['p'] else '<span class="ss-ty">%s</span>' % E(x['n'].upper())
         return ('<a class="ss-c%s" href="#" data-lu="%s" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
-            ' ss-c1' if x['n'] == _c1 else '', x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
+            (' ss-c1' if x['n'] == _c1 else '') + '', x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
     h += ('<section class="ss-lu ss-lu27" data-y="%s"><div class="lu27hd"><h2 class="h-big">THE 2027 LINEUP</h2>'
           '<div class="lu27v" role="tablist" aria-label="View"><button type="button" role="tab" class="on" data-v="lu" aria-selected="true">Lineup</button><button type="button" role="tab" data-v="sch" aria-selected="false">Schedule</button></div></div><div class="ss-bar">'
           '<div class="lu27s" role="group" aria-label="Lineups">%s</div>'

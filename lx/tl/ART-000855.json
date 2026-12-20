@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000855",
  "name": "Mount Moriah",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -95,13 +95,13 @@
    "source": "lineup:mountmoriah:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2ff63c41a853.jpg",
+   "photo": "tools/lineup_2027_r1/img/6a5ed7049b44.jpg",
    "play": "YkngYkGE6kvA",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 2:40 pm",
-     "photo": "tools/lineup_2027_r1/img/2ff63c41a853.jpg",
+     "photo": "tools/lineup_2027_r1/img/6a5ed7049b44.jpg",
      "play": ""
     },
     {

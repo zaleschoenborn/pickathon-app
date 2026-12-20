@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001288",
  "name": "Ty Segall",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2013,
@@ -187,19 +187,19 @@
    "source": "lineup:tysegall:2013",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/aff453952835.jpg",
+   "photo": "tools/lineup_2027_r1/img/cc94935e95ac.jpg",
    "play": "Yyx-e5niQ94k",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 6 pm",
-     "photo": "tools/lineup_2027_r1/img/aff453952835.jpg",
+     "photo": "tools/lineup_2027_r1/img/cc94935e95ac.jpg",
      "play": "Yyx-e5niQ94k"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 9:40 pm",
-     "photo": "tools/lineup_2027_r1/img/6e6c721f8182.jpg",
+     "photo": "tools/lineup_2027_r1/img/aff453952835.jpg",
      "play": "YPMfy9P1fA1w"
     },
     {
@@ -344,19 +344,19 @@
    "source": "lineup:tysegall:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3ced810f1ff1.jpg",
+   "photo": "tools/lineup_2027_r1/img/1d9476439610.jpg",
    "play": "YzhIU0fF_YRQ",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 9:40 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/1d9476439610.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 2:40 pm",
-     "photo": "tools/lineup_2027_r1/img/3ced810f1ff1.jpg",
+     "photo": "tools/lineup_2027_r1/img/4f223e50d652.jpg",
      "play": "YzhIU0fF_YRQ"
     },
     {
@@ -396,19 +396,19 @@
    "source": "lineup:tysegall:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/08e97fb37bb6.jpg",
+   "photo": "tools/lineup_2027_r1/img/0955a4415bb9.jpg",
    "play": "YQkaeSUT0msE",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 1:20 am, late",
-     "photo": "tools/lineup_2027_r1/img/08e97fb37bb6.jpg",
+     "photo": "tools/lineup_2027_r1/img/0955a4415bb9.jpg",
      "play": "YQkaeSUT0msE"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 7:10 pm",
-     "photo": "tools/lineup_2027_r1/img/2276f7be999e.jpg",
+     "photo": "tools/lineup_2027_r1/img/fd60bbeba0c2.jpg",
      "play": "YyeHX7Hl196Q"
     }
    ],
@@ -457,19 +457,19 @@
    "source": "lineup:tysegall:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/73a9ed2d180b.jpg",
+   "photo": "tools/lineup_2027_r1/img/fbe78a0dbd49.jpg",
    "play": "Ye6ljiAT1FmY",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 11:55 pm",
-     "photo": "tools/lineup_2027_r1/img/73a9ed2d180b.jpg",
+     "photo": "tools/lineup_2027_r1/img/fbe78a0dbd49.jpg",
      "play": "Ye6ljiAT1FmY"
     },
     {
      "stage": "Treeline Stage",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/9f991cc92b48.jpg",
+     "photo": "tools/lineup_2027_r1/img/8cd380df7596.jpg",
      "play": ""
     },
     {

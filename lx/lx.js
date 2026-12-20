@@ -427,11 +427,14 @@ function pkPick(box, opt) {
   // Dec 15 (Zale "Yes, one shelf for all", design_studio-247): every act on the lineup is an episode. An act with a promo plays it; an act
   // without one sits in the list as a still (its photo in the window, no play ring) with the same pull-down shelf and notes.
   function luIt(x) {
-    var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '';
-    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk };
+    var im = x.querySelector('img'), an = x.dataset.an, kk = window.__lu27Kick ? window.__lu27Kick(an) : '', sets = x.closest('.ss-lu27') && window.__lu27Sets ? window.__lu27Sets(an) : [];
+    if (!x.dataset.u) return { still: true, g: (x.dataset.g || '').split('|')[0], c: an, k: null, a: an, s: '', y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets };
     // Dec 17 00:40 (Zale): a lineup tile is not an episode and not a "Promo": it reads the act's style, the name, and the song when we hold it
-    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk };
+    return { u: x.dataset.u, c: an, k: null, a: an, s: x.dataset.song || '', g: (x.dataset.g || '').split('|')[0], y: x.dataset.ay || '', th: im ? im.src : '', po: im ? im.style.objectPosition : '', ep: 0, vn: 'The 2027 Lineup', kick: kk, sets: sets };
   }
+    // Dec 19 (ds-675, Zale 10:48-11:10): a filtered summer names its filter in the player's series spot ('Pickathon 2013 · Folk & songwriters')
+  window.__luFlt = function (lu) { var sl = lu && lu.querySelector('.ss-sel'); if (!sl) return ''; var dd = lu.querySelector('.ss-dd'); if (dd && dd.hidden) return '';
+    var G = sl.dataset.m ? sl.dataset.m.split('|') : (sl.value ? [sl.value] : []); return G.filter(Boolean).join(' & '); };
   docOn('click', function (e) {
     if (!window.__pkRadio) return;
     var c = lxT(e).closest('.ss-lu .ss-c[data-an], .ss-lu27 .ss-c[data-an]'); if (!c || lxT(e).closest('.pk-star1')) return;
@@ -442,7 +445,7 @@ function pkPick(box, opt) {
     var yy = y27 ? '2027' : (c.dataset.ay || ''), sl = y27 ? 'The 2027 Lineup' : 'Pickathon ' + yy;
     var L27 = cs.map(function (x) { var o = luIt(x); o.vn = sl; if (!y27 && o.c) o.c = o.a + (o.u ? ' \u00b7 Pickathon ' + yy : ''); if (!y27) o.s = ''; return o; });
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true }, i0);
+    window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true, flt: window.__luFlt(lu27) }, i0);
   }, true);
   docOn('click', function (e) {
     if (!window.__pkVideo) return;
@@ -472,7 +475,7 @@ function pkPick(box, opt) {
             i0 = 0;
           }
         }
-        window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null }, i0);
+        window.__pkRadio(L27, sl, true, null, { key: y27 ? 'lu27' : 'lu' + yy, show: sl, y: yy, episodes: L27.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, flt: lu27 ? window.__luFlt(lu27) : '' }, i0);
         return;
       }
     }
@@ -833,7 +836,7 @@ function pkPick(box, opt) {
     var cards = Array.prototype.slice.call(lu.querySelectorAll('.ss-c')), sel = lu.querySelector('.ss-sel'), b = lu.querySelector('.ss-pg b'), tot = lu.querySelector('.ss-pg i'), fl = lu.querySelector('.ss-tr i');
     var op = lu.parentNode && lu.parentNode.querySelector('.ss-op'), ring = op && op.querySelector('.ss-ring'), y = lu.dataset.y;
     function vis() { return cards.filter(function (x) { return !x.hidden; }); }
-    function prog() { if (!lu.isConnected) return; var v = vis(), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
+    function prog() { if (!lu.isConnected) return; var v = vis().filter(function (x) { return lu.classList.contains('ss-lu27') || x.dataset.u; }), k = 0, lim = innerHeight * .55; v.forEach(function (x, i) { if (x.getBoundingClientRect().top < lim) k = i + 1; }); k = Math.max(1, Math.min(k, v.length)); b.textContent = k; tot.textContent = v.length; fl.style.width = (v.length ? k / v.length * 100 : 0) + '%'; }
     var chips = Array.prototype.slice.call(lu.querySelectorAll('.lu27')), dd = lu.querySelector('.ss-dd');
     function apply() {
       // Dec 11 (2027 prototype): one lineup at a time (chips, Music first); the style picker only filters Music
@@ -858,6 +861,13 @@ function pkPick(box, opt) {
       var st = (D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {}, hd = D.hoods && st.h && D.hoods[st.h];
       return [dnL(z.d, 1) + ' ' + t12((z.s || '').split(' ')[1]).toLowerCase(), hd ? hd.n : (st.n || '')].filter(Boolean).join(' \u00b7 '); } catch (x) { return ''; } };
     function D27() { var a = window.__pkApp, st = (a && a.state) || window.__pkSt || {}; return st.data || null; }
+    // Dec 19 (phone_player_model_dec19, ds-677): every set an act plays, in weekend order, for the tile's on-photo line ('FRI 9:15 · Woods', '+1')
+    // and for Schedule with all their sets lit. Fields: id (the set id the stars use), d (date), day ('FRI'), t ('9:15 PM'), pl (neighborhood, else stage), lab.
+    window.__lu27Sets = function (nm) { try { var D = D27(); if (!D) return []; var ak = ''; Object.keys(D.artists || {}).forEach(function (k) { if (!ak && D.artists[k].n === nm) ak = k; });
+      if (!ak) return []; return (D.sets || []).filter(function (x) { return x.a === ak; }).sort(function (a, b) { return mn(a.s) + (a.d < b.d ? -1e5 : a.d > b.d ? 1e5 : 0) - mn(b.s); }).map(function (z) {
+        var st = (D.stages || []).filter(function (x) { return x.id === z.st; })[0] || {}, hd = D.hoods && st.h && D.hoods[st.h], dy = String(dnL(z.d, 1)).toUpperCase(), t = t12((z.s || '').split(' ')[1]), pl = hd ? hd.n : (st.n || '');
+        return { id: z.id, d: z.d, day: dy, t: t, pl: pl, lab: [dy + ' ' + t.replace(/ [AP]M$/, ''), pl].filter(Boolean).join(' \u00b7 ') }; }); } catch (x) { return []; } };
+
     function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function mn(t) { var m = /(\d\d):(\d\d)/.exec(t || ''); if (!m) return 0; var h = +m[1]; return (h < 6 ? h + 24 : h) * 60 + +m[2]; }
     // Dec 15 (Zale, filter bar draft 4): the day strip shows the date. While 2026 stands in for 2027, the 2027 dates show (Aug 5-8, Thu-Sun)
@@ -1183,7 +1193,30 @@ function pkPick(box, opt) {
     })();
     docOn('scroll', prog, { passive: true, capture: true }); prog();
   });
-  
+  // Dec 19 (ds-654/662): the Lineup list never repeats the act the hero is showing. Marked at run time from the photo that is on now
+// (data-n), moved when the hero moves on. display:none keeps the card in the playlist and the count; the big first tile goes to the
+// first card that is still showing.
+(function () {
+  function cn(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function sync(lu) {
+    var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
+    var on = op.querySelector('.ss-ph.on'), n = cn(on && on.dataset.n), first = null;
+    lu.querySelectorAll('.ss-c[data-an]').forEach(function (c) {
+      var dup = !!n && cn(c.dataset.an) === n; c.classList.toggle('ss-dup', dup); c.classList.remove('ss-c1');
+      if (!first && !dup && !c.hidden && c.dataset.lu === 'music') first = c;
+    });
+    if (first) first.classList.add('ss-c1');
+  }
+  function init() {
+    root.querySelectorAll('.ss-lu27').forEach(function (lu) {
+      var op = lu.parentNode && lu.parentNode.querySelector('.ss-27'); if (!op) return;
+      sync(lu);
+      try { new MutationObserver(function () { sync(lu); }).observe(op, { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    });
+  }
+  init();
+})();
+
   }
 
   /* r108 stars: the pages draw inside a shadow root, so the shared hook (window.__pkStar) cannot see these buttons; this bridge calls it and repaints. */

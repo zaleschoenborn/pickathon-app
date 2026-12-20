@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000277",
  "name": "Damien Jurado",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2011,
@@ -326,19 +326,19 @@
    "source": "lineup:damienjurado:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/659568da191d.jpg",
+   "photo": "tools/lineup_2027_r1/img/fe17d25f7dd7.jpg",
    "play": "YpXyaL1q4Bqg",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 4:20 pm",
-     "photo": "tools/lineup_2027_r1/img/659568da191d.jpg",
+     "photo": "tools/lineup_2027_r1/img/fe17d25f7dd7.jpg",
      "play": "YpXyaL1q4Bqg"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 4:20 pm",
-     "photo": "tools/lineup_2027_r1/img/2f603118c495.jpg",
+     "photo": "tools/lineup_2027_r1/img/30edefcf5426.jpg",
      "play": ""
     }
    ],

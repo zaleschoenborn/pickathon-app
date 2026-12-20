@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000463",
  "name": "Fust",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -86,13 +86,13 @@
    "source": "lineup:fust:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/0ca79625c78e.jpg",
+   "photo": "tools/lineup_2027_r1/img/0dd423141baa.jpg",
    "play": "YE-tddxeq4HM",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Thu 3 pm",
-     "photo": "tools/lineup_2027_r1/img/0ca79625c78e.jpg",
+     "photo": "tools/lineup_2027_r1/img/0dd423141baa.jpg",
      "play": ""
     },
     {
@@ -104,7 +104,7 @@
     {
      "stage": "Grove",
      "when": "Fri noon",
-     "photo": "tools/lineup_2027_r1/img/aa005358ab6f.jpg",
+     "photo": "tools/lineup_2027_r1/img/3feb1195e87c.jpg",
      "play": ""
     }
    ],

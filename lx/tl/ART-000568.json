@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000568",
  "name": "Jake Kohn",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -49,13 +49,13 @@
    "source": "lineup:jakekohn:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/92d40f5ceb03.jpg",
+   "photo": "tools/lineup_2027_r1/img/8442bacb44b4.jpg",
    "play": "Y1ZPsICWesgs",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri noon",
-     "photo": "tools/lineup_2027_r1/img/92d40f5ceb03.jpg",
+     "photo": "tools/lineup_2027_r1/img/8442bacb44b4.jpg",
      "play": ""
     },
     {
@@ -67,7 +67,7 @@
     {
      "stage": "Grove",
      "when": "Sat noon",
-     "photo": "tools/lineup_2027_r1/img/2f650eda17c8.jpg",
+     "photo": "tools/lineup_2027_r1/img/5c698cdf0661.jpg",
      "play": ""
     }
    ],

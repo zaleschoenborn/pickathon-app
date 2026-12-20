@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000246",
  "name": "Colby T. Helms",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -49,19 +49,19 @@
    "source": "lineup:colbythelms:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a204c8ed6865.jpg",
+   "photo": "tools/lineup_2027_r1/img/52e9aeec50ed.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 3 pm",
-     "photo": "tools/lineup_2027_r1/img/a204c8ed6865.jpg",
+     "photo": "tools/lineup_2027_r1/img/52e9aeec50ed.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sat noon",
-     "photo": "tools/lineup_2027_r1/img/e492f8031064.jpg",
+     "photo": "tools/lineup_2027_r1/img/9437be719c10.jpg",
      "play": ""
     }
    ],

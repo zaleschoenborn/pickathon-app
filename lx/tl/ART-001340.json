@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001340",
  "name": "Wild Pink",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -140,19 +140,19 @@
    "source": "lineup:wildpink:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/4b7e8b517378.jpg",
+   "photo": "tools/lineup_2027_r1/img/7e910c57011b.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Sat 1 pm",
-     "photo": "tools/lineup_2027_r1/img/4b7e8b517378.jpg",
+     "photo": "tools/lineup_2027_r1/img/7e910c57011b.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 5 pm",
-     "photo": "tools/lineup_2027_r1/img/6878b98889a5.jpg",
+     "photo": "tools/lineup_2027_r1/img/5eae77f15201.jpg",
      "play": ""
     }
    ],

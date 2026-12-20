@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000449",
  "name": "Frankie and the Witch Fingers",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -72,13 +72,13 @@
    "source": "lineup:frankieandthewitchfingers:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/9e69a350e5d5.jpg",
+   "photo": "tools/lineup_2027_r1/img/dd55dd6cffe4.jpg",
    "play": "Y9Sb3Rz9xjrE",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 11 pm",
-     "photo": "tools/lineup_2027_r1/img/9e69a350e5d5.jpg",
+     "photo": "tools/lineup_2027_r1/img/dd55dd6cffe4.jpg",
      "play": "Y9Sb3Rz9xjrE"
     },
     {

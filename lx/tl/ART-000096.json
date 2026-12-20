@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000096",
  "name": "Black Belt Eagle Scout",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -86,13 +86,13 @@
    "source": "lineup:blackbelteaglescout:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/d8cb68795457.jpg",
+   "photo": "tools/lineup_2027_r1/img/a80a79a8f0d4.jpg",
    "play": "V356799265/e5fb99766f",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 4:20 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/a80a79a8f0d4.jpg",
      "play": ""
     },
     {

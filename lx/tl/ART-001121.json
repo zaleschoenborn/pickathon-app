@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001121",
  "name": "Sugarlegg",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -33,19 +33,19 @@
    "source": "lineup:sugarlegg:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/cd1a96bc1422.jpg",
+   "photo": "tools/lineup_2027_r1/img/768cd91dbba0.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 3 pm",
-     "photo": "tools/lineup_2027_r1/img/cd1a96bc1422.jpg",
+     "photo": "tools/lineup_2027_r1/img/768cd91dbba0.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sat 4 pm",
-     "photo": "tools/lineup_2027_r1/img/30819d9de207.jpg",
+     "photo": "tools/lineup_2027_r1/img/eff02c9139b2.jpg",
      "play": ""
     },
     {

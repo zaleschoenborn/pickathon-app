@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001135",
  "name": "Sweet Spirit",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -91,7 +91,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Fri 8:20 pm",
-     "photo": "tools/lineup_2027_r1/img/d2a209120c7c.jpg",
+     "photo": "tools/lineup_2027_r1/img/b37917656ec7.jpg",
      "play": "YG6MxNiWGijo"
     },
     {
@@ -103,7 +103,7 @@
     {
      "stage": "Edge Sessions",
      "when": "Rebel Rebel",
-     "photo": "tools/lineup_2027_r1/img/08acd2c1069f.jpg",
+     "photo": "tools/lineup_2027_r1/img/992dcd4b7f69.jpg",
      "play": "Y0BYb4L99maQ"
     }
    ],

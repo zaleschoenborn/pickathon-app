@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000936",
  "name": "Phil Cook",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2018
@@ -64,19 +64,19 @@
    "source": "lineup:philcook:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/8c3b912e005d.jpg",
+   "photo": "tools/lineup_2027_r1/img/16785cfe2be4.jpg",
    "play": "YOhjxB1kFARc",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 7:40 pm",
-     "photo": "tools/lineup_2027_r1/img/8c3b912e005d.jpg",
+     "photo": "tools/lineup_2027_r1/img/16785cfe2be4.jpg",
      "play": "YOhjxB1kFARc"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/497b90e6bdf7.jpg",
+     "photo": "tools/lineup_2027_r1/img/24a698247084.jpg",
      "play": "Yfk7YDUQ8_b4"
     }
    ],

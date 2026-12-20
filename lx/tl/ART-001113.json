@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001113",
  "name": "Steve Earle",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -747,19 +747,19 @@
    "source": "lineup:steveearle:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2824eb97b06f.jpg",
+   "photo": "tools/lineup_2027_r1/img/0aa576c3d7e0.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Sat 10 pm",
-     "photo": "tools/lineup_2027_r1/img/2824eb97b06f.jpg",
+     "photo": "tools/lineup_2027_r1/img/0aa576c3d7e0.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 9 pm",
-     "photo": "tools/lineup_2027_r1/img/006f73559fe8.jpg",
+     "photo": "tools/lineup_2027_r1/img/ee92e4eb6f09.jpg",
      "play": ""
     }
    ],

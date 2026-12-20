@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000786",
  "name": "Margo Cilker",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -64,19 +64,19 @@
    "source": "lineup:margocilker:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/45e5bf34abae.jpg",
+   "photo": "tools/lineup_2027_r1/img/3bf983588123.jpg",
    "play": "YuWornRxbsJE",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Fri 8 pm",
-     "photo": "tools/lineup_2027_r1/img/45e5bf34abae.jpg",
+     "photo": "tools/lineup_2027_r1/img/3bf983588123.jpg",
      "play": "YuWornRxbsJE"
     },
     {
      "stage": "Woods Stage",
      "when": "Sat 1 pm",
-     "photo": "tools/lineup_2027_r1/img/831caae566b8.jpg",
+     "photo": "tools/lineup_2027_r1/img/20b84eb12afd.jpg",
      "play": ""
     },
     {
@@ -88,7 +88,7 @@
     {
      "stage": "Lucky Barn",
      "when": "Sun 2 pm",
-     "photo": "tools/lineup_2027_r1/img/54f29474d2f4.jpg",
+     "photo": "tools/lineup_2027_r1/img/3d9f2c09e136.jpg",
      "play": "YCgTq89wbEC0"
     },
     {

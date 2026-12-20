@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000783",
  "name": "Marcos Valle",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -259,13 +259,13 @@
    "source": "lineup:marcosvalle:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/8ccce0038ab9.jpg",
+   "photo": "tools/lineup_2027_r1/img/7f59a51bcba1.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Sat 8 pm",
-     "photo": "tools/lineup_2027_r1/img/8ccce0038ab9.jpg",
+     "photo": "tools/lineup_2027_r1/img/7f59a51bcba1.jpg",
      "play": ""
     }
    ],

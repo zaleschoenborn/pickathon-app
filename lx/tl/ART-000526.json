@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000526",
  "name": "Hooveriii",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -71,13 +71,13 @@
    "source": "lineup:hooveriii:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/fa1c0150709a.jpg",
+   "photo": "tools/lineup_2027_r1/img/9164e2e4ea43.jpg",
    "play": "Y5AIdWi8kF4g",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 3 pm",
-     "photo": "tools/lineup_2027_r1/img/fa1c0150709a.jpg",
+     "photo": "tools/lineup_2027_r1/img/9164e2e4ea43.jpg",
      "play": ""
     },
     {
@@ -89,7 +89,7 @@
     {
      "stage": "Cherry Hill",
      "when": "Sat 7 pm",
-     "photo": "tools/lineup_2027_r1/img/7af596d9035a.jpg",
+     "photo": "tools/lineup_2027_r1/img/be3b3a99bd48.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000657",
  "name": "Karma Rivera",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -87,19 +87,19 @@
    "source": "lineup:karmarivera:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/72a4a81ba943.jpg",
+   "photo": "tools/lineup_2027_r1/img/be36ee21ee2c.jpg",
    "play": "V387083697",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 1 pm",
-     "photo": "tools/lineup_2027_r1/img/72a4a81ba943.jpg",
+     "photo": "tools/lineup_2027_r1/img/be36ee21ee2c.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun noon",
-     "photo": "tools/lineup_2027_r1/img/b481948c43cf.jpg",
+     "photo": "tools/lineup_2027_r1/img/c67698c7aef5.jpg",
      "play": "V387083697"
     },
     {

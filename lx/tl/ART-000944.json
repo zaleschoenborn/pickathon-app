@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000944",
  "name": "Pinegrove",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -95,19 +95,19 @@
    "source": "lineup:pinegrove:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/bb0a1f35e603.jpg",
+   "photo": "tools/lineup_2027_r1/img/e65812ffb22b.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 9:20 pm",
-     "photo": "tools/lineup_2027_r1/img/bb0a1f35e603.jpg",
+     "photo": "tools/lineup_2027_r1/img/e65812ffb22b.jpg",
      "play": ""
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 7:10 pm",
-     "photo": "tools/lineup_2027_r1/img/49e9d7dfe244.jpg",
+     "photo": "tools/lineup_2027_r1/img/9125c18bdc3f.jpg",
      "play": ""
     }
    ],

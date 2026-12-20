@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001325",
  "name": "Wednesday",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -94,13 +94,13 @@
    "source": "lineup:wednesday:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3b1fc095d03d.jpg",
+   "photo": "tools/lineup_2027_r1/img/82c6a7bcc3ad.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Slab",
      "when": "Sat 5:15 pm",
-     "photo": "tools/lineup_2027_r1/img/3b1fc095d03d.jpg",
+     "photo": "tools/lineup_2027_r1/img/82c6a7bcc3ad.jpg",
      "play": ""
     },
     {
@@ -112,7 +112,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sun 9 pm",
-     "photo": "tools/lineup_2027_r1/img/086243d59a9b.jpg",
+     "photo": "tools/lineup_2027_r1/img/2ef304ad0fa9.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000817",
  "name": "Mic Capes",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -95,19 +95,19 @@
    "source": "lineup:miccapes:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/441c147758ac.jpg",
+   "photo": "tools/lineup_2027_r1/img/797c5d8238a6.jpg",
    "play": "Y3OA9rd4lbvw",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Thu 10 pm",
-     "photo": "tools/lineup_2027_r1/img/441c147758ac.jpg",
+     "photo": "tools/lineup_2027_r1/img/797c5d8238a6.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Fri 6 pm",
-     "photo": "tools/lineup_2027_r1/img/924729ce862e.jpg",
+     "photo": "tools/lineup_2027_r1/img/5f3d35a0e3cd.jpg",
      "play": "Y3OA9rd4lbvw"
     },
     {

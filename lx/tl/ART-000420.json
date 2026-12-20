@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000420",
  "name": "Ezra Furman",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2016,
@@ -177,25 +177,25 @@
    "source": "lineup:ezrafurman:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/bf16c7343061.jpg",
+   "photo": "tools/lineup_2027_r1/img/0896a31e4a98.jpg",
    "play": "Y5M0SE8bj3sg",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 10:15 pm",
-     "photo": "tools/lineup_2027_r1/img/bf16c7343061.jpg",
+     "photo": "tools/lineup_2027_r1/img/0896a31e4a98.jpg",
      "play": "Y5M0SE8bj3sg"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 3:50 pm",
-     "photo": "tools/lineup_2027_r1/img/d41157248ac4.jpg",
+     "photo": "tools/lineup_2027_r1/img/89e18081daaf.jpg",
      "play": "YLSMYyzCqnJo"
     },
     {
      "stage": "Edge Sessions",
      "when": "Teddy I&#x27;m Ready",
-     "photo": "tools/lineup_2027_r1/img/b422e813662e.jpg",
+     "photo": "tools/lineup_2027_r1/img/d4ec4f0c62c2.jpg",
      "play": "YJPli5GXszbw"
     },
     {
@@ -220,25 +220,25 @@
    "source": "lineup:ezrafurman:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2644cf38348d.jpg",
+   "photo": "tools/lineup_2027_r1/img/b24700cbabf0.jpg",
    "play": "YKIjrX9hPPzI",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 10 pm",
-     "photo": "tools/lineup_2027_r1/img/2644cf38348d.jpg",
+     "photo": "tools/lineup_2027_r1/img/b24700cbabf0.jpg",
      "play": "YKIjrX9hPPzI"
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 6 pm",
-     "photo": "tools/lineup_2027_r1/img/fa0533d9099f.jpg",
+     "photo": "tools/lineup_2027_r1/img/3c2e608fffa7.jpg",
      "play": ""
     },
     {
      "stage": "Pumphouse Sessions",
      "when": "And Maybe God Is a Train",
-     "photo": "tools/lineup_2027_r1/img/09d576d9ea33.jpg",
+     "photo": "tools/lineup_2027_r1/img/e793da5a36ce.jpg",
      "play": "YY_guaoEvFHk"
     },
     {

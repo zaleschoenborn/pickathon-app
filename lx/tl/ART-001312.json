@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001312",
  "name": "Vista House",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -49,13 +49,13 @@
    "source": "lineup:vistahouse:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/ac96dbd85af6.jpg",
+   "photo": "tools/lineup_2027_r1/img/f03af394b0b8.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Farmhouse",
      "when": "Fri 2 pm",
-     "photo": "tools/lineup_2027_r1/img/ac96dbd85af6.jpg",
+     "photo": "tools/lineup_2027_r1/img/f03af394b0b8.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000403",
  "name": "Emily Nenni",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023,
@@ -50,13 +50,13 @@
    "source": "lineup:emilynenni:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3b016d6f77ec.jpg",
+   "photo": "tools/lineup_2027_r1/img/2f6a3295ae62.jpg",
    "play": "YfMyps615SpA",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 3 pm",
-     "photo": "tools/lineup_2027_r1/img/3b016d6f77ec.jpg",
+     "photo": "tools/lineup_2027_r1/img/2f6a3295ae62.jpg",
      "play": ""
     },
     {
@@ -68,7 +68,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sun 7 pm",
-     "photo": "tools/lineup_2027_r1/img/4da66ab8067a.jpg",
+     "photo": "tools/lineup_2027_r1/img/f95345c1d97c.jpg",
      "play": ""
     }
    ],
@@ -118,13 +118,13 @@
    "source": "lineup:emilynenni:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/55485dae98a8.jpg",
+   "photo": "tools/lineup_2027_r1/img/8d56320467d5.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Grove",
      "when": "Fri 4 pm",
-     "photo": "tools/lineup_2027_r1/img/55485dae98a8.jpg",
+     "photo": "tools/lineup_2027_r1/img/8d56320467d5.jpg",
      "play": ""
     },
     {
@@ -136,7 +136,7 @@
     {
      "stage": "Paddock",
      "when": "Sat 6 pm",
-     "photo": "tools/lineup_2027_r1/img/0135ebb28add.jpg",
+     "photo": "tools/lineup_2027_r1/img/cd9760d17f43.jpg",
      "play": ""
     }
    ],

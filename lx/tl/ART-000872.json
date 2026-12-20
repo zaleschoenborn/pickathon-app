@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000872",
  "name": "Nap Eyes",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -110,19 +110,19 @@
    "source": "lineup:napeyes:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/e40d0812621d.jpg",
+   "photo": "tools/lineup_2027_r1/img/b096709a3870.jpg",
    "play": "Yyw9IDGvQR8Q",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 5 pm",
-     "photo": "tools/lineup_2027_r1/img/e40d0812621d.jpg",
+     "photo": "tools/lineup_2027_r1/img/b096709a3870.jpg",
      "play": ""
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 12:30 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/9de8280de0eb.jpg",
      "play": ""
     },
     {

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001004",
  "name": "Riley Downing",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -64,19 +64,19 @@
    "source": "lineup:rileydowning:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/1722aa73ee9a.jpg",
+   "photo": "tools/lineup_2027_r1/img/924516e0b95d.jpg",
    "play": "V847487128/eb2af89442",
    "sets": [
     {
      "stage": "Grove",
      "when": "Thu 4 pm",
-     "photo": "tools/lineup_2027_r1/img/1722aa73ee9a.jpg",
+     "photo": "tools/lineup_2027_r1/img/924516e0b95d.jpg",
      "play": ""
     },
     {
      "stage": "Cherry Hill",
      "when": "Fri 5 pm",
-     "photo": "tools/lineup_2027_r1/img/6ab0bec9ec7a.jpg",
+     "photo": "tools/lineup_2027_r1/img/00281fbd430f.jpg",
      "play": "V847487128/eb2af89442"
     },
     {

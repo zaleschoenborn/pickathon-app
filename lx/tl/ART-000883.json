@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000883",
  "name": "Nick Shoulders",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -80,13 +80,13 @@
    "source": "lineup:nickshoulders:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/c1ce47e357c0.jpg",
+   "photo": "tools/lineup_2027_r1/img/d8b25c3d18fe.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/c1ce47e357c0.jpg",
+     "photo": "tools/lineup_2027_r1/img/d8b25c3d18fe.jpg",
      "play": ""
     },
     {
@@ -98,7 +98,7 @@
     {
      "stage": "Lucky Barn",
      "when": "Sat 6 pm",
-     "photo": "tools/lineup_2027_r1/img/00cab1cb64ed.jpg",
+     "photo": "tools/lineup_2027_r1/img/7e8e7ea35213.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001317",
  "name": "Wade Sapp",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -64,7 +64,7 @@
    "source": "lineup:wadesapp:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/e9854eca16c9.jpg",
+   "photo": "tools/lineup_2027_r1/img/695bdf5f7766.jpg",
    "play": "",
    "sets": [
     {
@@ -76,7 +76,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Fri 9 pm",
-     "photo": "tools/lineup_2027_r1/img/e9854eca16c9.jpg",
+     "photo": "tools/lineup_2027_r1/img/695bdf5f7766.jpg",
      "play": ""
     },
     {

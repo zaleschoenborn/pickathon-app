@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000504",
  "name": "Hannah Juanita",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -102,19 +102,19 @@
    "source": "lineup:hannahjuanita:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/b409b8260e55.jpg",
+   "photo": "tools/lineup_2027_r1/img/469f53ee32d8.jpg",
    "play": "V1245563167/1442d582f2",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 7 pm",
-     "photo": "tools/lineup_2027_r1/img/b409b8260e55.jpg",
+     "photo": "tools/lineup_2027_r1/img/469f53ee32d8.jpg",
      "play": ""
     },
     {
      "stage": "Paddock",
      "when": "Sat 6 pm",
-     "photo": "tools/lineup_2027_r1/img/eb7e43fe1fba.jpg",
+     "photo": "tools/lineup_2027_r1/img/e55a79fb690f.jpg",
      "play": ""
     },
     {

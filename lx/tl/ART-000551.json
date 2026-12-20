@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000551",
  "name": "Improvement Movement",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -87,7 +87,7 @@
    "source": "lineup:improvementmovement:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/83151f682842.jpg",
+   "photo": "tools/lineup_2027_r1/img/061a7fea8b1d.jpg",
    "play": "",
    "sets": [
     {
@@ -99,13 +99,13 @@
     {
      "stage": "Paddock",
      "when": "Thu midnight",
-     "photo": "tools/lineup_2027_r1/img/83151f682842.jpg",
+     "photo": "tools/lineup_2027_r1/img/061a7fea8b1d.jpg",
      "play": ""
     },
     {
      "stage": "Cherry Hill",
      "when": "Fri 7 pm",
-     "photo": "tools/lineup_2027_r1/img/4e4f50c4d26e.jpg",
+     "photo": "tools/lineup_2027_r1/img/8a1200ad2d84.jpg",
      "play": ""
     }
    ],

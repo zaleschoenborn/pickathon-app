@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001048",
  "name": "Say She She",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -63,13 +63,13 @@
    "source": "lineup:saysheshe:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/05bbf5f446a7.jpg",
+   "photo": "tools/lineup_2027_r1/img/96b730765904.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Thu 7 pm",
-     "photo": "tools/lineup_2027_r1/img/05bbf5f446a7.jpg",
+     "photo": "tools/lineup_2027_r1/img/96b730765904.jpg",
      "play": ""
     },
     {
@@ -87,7 +87,7 @@
     {
      "stage": "Paddock",
      "when": "Fri midnight",
-     "photo": "tools/lineup_2027_r1/img/36273be8056e.jpg",
+     "photo": "tools/lineup_2027_r1/img/ac5ca403ef7a.jpg",
      "play": ""
     }
    ],

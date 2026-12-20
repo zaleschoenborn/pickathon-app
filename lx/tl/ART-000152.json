@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000152",
  "name": "Butcher Brown",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -103,7 +103,7 @@
     {
      "stage": "Paddock",
      "when": "Sun midnight",
-     "photo": "tools/lineup_2027_r1/img/837bc6933453.jpg",
+     "photo": "tools/lineup_2027_r1/img/13eb7600ea78.jpg",
      "play": ""
     }
    ],

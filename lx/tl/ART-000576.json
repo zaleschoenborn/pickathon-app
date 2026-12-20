@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000576",
  "name": "Jamila Woods",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2018
@@ -116,19 +116,19 @@
    "source": "lineup:jamilawoods:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a869d5f563eb.jpg",
+   "photo": "tools/lineup_2027_r1/img/751596995a19.jpg",
    "play": "YNpEu76SXnCk",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 11:40 pm",
-     "photo": "tools/lineup_2027_r1/img/a869d5f563eb.jpg",
+     "photo": "tools/lineup_2027_r1/img/751596995a19.jpg",
      "play": "YNpEu76SXnCk"
     },
     {
      "stage": "Treeline Stage",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/5c3798f9a51b.jpg",
+     "photo": "tools/lineup_2027_r1/img/80b1e6d7d657.jpg",
      "play": ""
     }
    ],

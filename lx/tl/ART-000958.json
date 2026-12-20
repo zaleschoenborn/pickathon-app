@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000958",
  "name": "Portugal. The Man",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -184,19 +184,19 @@
    "source": "lineup:portugaltheman:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/dcf0294b7439.jpg",
+   "photo": "tools/lineup_2027_r1/img/2a1347af9e6d.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Sat 10 pm",
-     "photo": "tools/lineup_2027_r1/img/dcf0294b7439.jpg",
+     "photo": "tools/lineup_2027_r1/img/2a1347af9e6d.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 11 pm",
-     "photo": "tools/lineup_2027_r1/img/5b97ea3b9297.jpg",
+     "photo": "tools/lineup_2027_r1/img/fa696a1d797d.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001344",
  "name": "William Tyler",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2015,
@@ -110,19 +110,19 @@
    "source": "lineup:williamtyler:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/f75017531246.jpg",
+   "photo": "tools/lineup_2027_r1/img/417490283389.jpg",
    "play": "Ytx77qPXnH1U",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 5:10 pm",
-     "photo": "tools/lineup_2027_r1/img/f75017531246.jpg",
+     "photo": "tools/lineup_2027_r1/img/417490283389.jpg",
      "play": "Ytx77qPXnH1U"
     },
     {
      "stage": "Lucky Barn",
      "when": "Sat 6:40 pm",
-     "photo": "tools/lineup_2027_r1/img/5459914840d2.jpg",
+     "photo": "tools/lineup_2027_r1/img/952270da4ea4.jpg",
      "play": "YQla7lF5FHYo"
     },
     {
@@ -162,19 +162,19 @@
    "source": "lineup:williamtyler:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/75fff31cc9af.jpg",
+   "photo": "tools/lineup_2027_r1/img/b2fc51817004.jpg",
    "play": "Y_EGJgGBdazQ",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Thu 1:05 am, late",
-     "photo": "tools/lineup_2027_r1/img/75fff31cc9af.jpg",
+     "photo": "tools/lineup_2027_r1/img/b2fc51817004.jpg",
      "play": "Y_EGJgGBdazQ"
     },
     {
      "stage": "Woods Stage",
      "when": "Fri 7:40 pm",
-     "photo": "tools/lineup_2027_r1/img/73ef18a5396c.jpg",
+     "photo": "tools/lineup_2027_r1/img/3438c69273ef.jpg",
      "play": ""
     }
    ],

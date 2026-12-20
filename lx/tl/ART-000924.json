@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000924",
  "name": "Parquet Courts",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2013,
@@ -191,13 +191,13 @@
    "source": "lineup:parquetcourts:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/6505bdd5d97b.jpg",
+   "photo": "tools/lineup_2027_r1/img/f415a0faf721.jpg",
    "play": "YQg9PrA6MmKM",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sun 6 pm",
-     "photo": "tools/lineup_2027_r1/img/6505bdd5d97b.jpg",
+     "photo": "tools/lineup_2027_r1/img/f415a0faf721.jpg",
      "play": "YQg9PrA6MmKM"
     }
    ],

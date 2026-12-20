@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000865",
  "name": "My Bubba",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2016,
@@ -119,7 +119,7 @@
     {
      "stage": "Old Growth Sessions",
      "when": "O My Stars",
-     "photo": "tools/lineup_2027_r1/img/c304e3538782.jpg",
+     "photo": "tools/lineup_2027_r1/img/afda937e4d7a.jpg",
      "play": "Yvh6GOGbLnU8"
     }
    ],

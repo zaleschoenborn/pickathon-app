@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001109",
  "name": "Sprig of That",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -49,13 +49,13 @@
    "source": "lineup:sprigofthat:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/b14e35f88462.jpg",
+   "photo": "tools/lineup_2027_r1/img/dd84d9d101a2.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Sat 11 am",
-     "photo": "tools/lineup_2027_r1/img/b14e35f88462.jpg",
+     "photo": "tools/lineup_2027_r1/img/dd84d9d101a2.jpg",
      "play": ""
     },
     {
@@ -67,7 +67,7 @@
     {
      "stage": "Lucky Barn",
      "when": "Sun 2 pm",
-     "photo": "tools/lineup_2027_r1/img/0cdab64cbd0d.jpg",
+     "photo": "tools/lineup_2027_r1/img/01ee5bfdee7e.jpg",
      "play": ""
     }
    ],

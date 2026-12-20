@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001314",
  "name": "Vivian Leva & Riley Calcagno",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019,
@@ -50,13 +50,13 @@
    "source": "lineup:vivianlevarileycalcagno:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/feecdf93974b.jpg",
+   "photo": "tools/lineup_2027_r1/img/8bdcf6f57cda.jpg",
    "play": "YsM27jnkLtI8",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 2:40 pm",
-     "photo": "tools/lineup_2027_r1/img/feecdf93974b.jpg",
+     "photo": "tools/lineup_2027_r1/img/8bdcf6f57cda.jpg",
      "play": "YsM27jnkLtI8"
     },
     {
@@ -68,7 +68,7 @@
     {
      "stage": "Set",
      "when": "",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/917bae0134b3.jpg",
      "play": "YhiR2GerO2ag"
     },
     {
@@ -114,19 +114,19 @@
    "source": "lineup:vivianlevarileycalcagno:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/f20bbdeb90b6.jpg",
+   "photo": "tools/lineup_2027_r1/img/47f6e48bc6ba.jpg",
    "play": "V749761867/5d58fc7573",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 1 pm",
-     "photo": "tools/lineup_2027_r1/img/f20bbdeb90b6.jpg",
+     "photo": "tools/lineup_2027_r1/img/47f6e48bc6ba.jpg",
      "play": ""
     },
     {
      "stage": "Grove",
      "when": "Sun noon",
-     "photo": "tools/lineup_2027_r1/img/b09eef8f76ee.jpg",
+     "photo": "tools/lineup_2027_r1/img/15cea6515d77.jpg",
      "play": ""
     },
     {

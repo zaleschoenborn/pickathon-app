@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000603",
  "name": "JJUUJJUU",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019,
@@ -89,19 +89,19 @@
    "source": "lineup:jjuujjuu:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/4e5a086d9f29.jpg",
+   "photo": "tools/lineup_2027_r1/img/aa59883649da.jpg",
    "play": "YaMggfCKAlsw",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 8:10 pm",
-     "photo": "tools/lineup_2027_r1/img/4e5a086d9f29.jpg",
+     "photo": "tools/lineup_2027_r1/img/aa59883649da.jpg",
      "play": "YaMggfCKAlsw"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1:20 am, late",
-     "photo": "tools/lineup_2027_r1/img/e823fb657cd2.jpg",
+     "photo": "tools/lineup_2027_r1/img/11c219874fb5.jpg",
      "play": "YQsCotf-rjRc"
     }
    ],
@@ -132,13 +132,13 @@
     {
      "stage": "Grove",
      "when": "Sat 4 pm",
-     "photo": "tools/lineup_2027_r1/img/bfcce2349a9a.jpg",
+     "photo": "tools/lineup_2027_r1/img/5d60b9a0f6f1.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 11 pm",
-     "photo": "tools/lineup_2027_r1/img/f0ba75afdb07.jpg",
+     "photo": "tools/lineup_2027_r1/img/0e25c843fe7d.jpg",
      "play": ""
     }
    ],

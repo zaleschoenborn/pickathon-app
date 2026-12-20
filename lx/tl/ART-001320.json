@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001320",
  "name": "Mandolin Orange",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2014,
@@ -112,19 +112,19 @@
    "source": "lineup:mandolinorange:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/3c8e62a9af61.jpg",
+   "photo": "tools/lineup_2027_r1/img/533bf46c31c5.jpg",
    "play": "Y6B0z7Yt7CKA",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Sat 2 pm",
-     "photo": "tools/lineup_2027_r1/img/3c8e62a9af61.jpg",
+     "photo": "tools/lineup_2027_r1/img/533bf46c31c5.jpg",
      "play": "Y6B0z7Yt7CKA"
     },
     {
      "stage": "Tree Line Stage",
      "when": "Sun 7 pm",
-     "photo": "tools/lineup_2027_r1/img/96b440a22494.jpg",
+     "photo": "tools/lineup_2027_r1/img/e39f448f821c.jpg",
      "play": ""
     },
     {
@@ -185,13 +185,13 @@
    "source": "lineup:mandolinorange:2015",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/d1ea56f1cdd0.jpg",
+   "photo": "tools/lineup_2027_r1/img/073d9659eb02.jpg",
    "play": "Y-W7ROIRqkfk",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 2:40 pm",
-     "photo": "tools/lineup_2027_r1/img/d1ea56f1cdd0.jpg",
+     "photo": "tools/lineup_2027_r1/img/073d9659eb02.jpg",
      "play": "Y-W7ROIRqkfk"
     },
     {
@@ -203,7 +203,7 @@
     {
      "stage": "Pumphouse Sessions",
      "when": "Daylight",
-     "photo": "tools/lineup_2027_r1/img/a0d0bd8a8a76.jpg",
+     "photo": "tools/lineup_2027_r1/img/13211c361d3d.jpg",
      "play": "YhOKdepHzHWw"
     }
    ],
@@ -282,19 +282,19 @@
    "source": "lineup:mandolinorange:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/820807221035.jpg",
+   "photo": "tools/lineup_2027_r1/img/20207c1a296a.jpg",
    "play": "YjtQOSHutOfQ",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Sat 10 pm",
-     "photo": "tools/lineup_2027_r1/img/820807221035.jpg",
+     "photo": "tools/lineup_2027_r1/img/20207c1a296a.jpg",
      "play": "YjtQOSHutOfQ"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 5:30 pm",
-     "photo": "tools/lineup_2027_r1/img/61393fe00080.jpg",
+     "photo": "tools/lineup_2027_r1/img/aaebad6b8b4f.jpg",
      "play": "Y7PWG6kIAHoM"
     },
     {
@@ -325,19 +325,19 @@
    "source": "lineup:mandolinorange:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/a67263a9544f.jpg",
+   "photo": "tools/lineup_2027_r1/img/495a28bdd489.jpg",
    "play": "YfQK4dHXKmiE",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Sat 10:15 pm",
-     "photo": "tools/lineup_2027_r1/img/a67263a9544f.jpg",
+     "photo": "tools/lineup_2027_r1/img/495a28bdd489.jpg",
      "play": "YfQK4dHXKmiE"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sun 8:50 pm",
-     "photo": "tools/lineup_2027_r1/img/a1c6ea4ba698.jpg",
+     "photo": "tools/lineup_2027_r1/img/56f657ec3528.jpg",
      "play": "YqN290kiPI7E"
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001362",
  "name": "Yot Club",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -80,25 +80,25 @@
    "source": "lineup:yotclub:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/390f1f5be95f.jpg",
+   "photo": "tools/lineup_2027_r1/img/6032ad326f23.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Thu 3 pm",
-     "photo": "tools/lineup_2027_r1/img/390f1f5be95f.jpg",
+     "photo": "tools/lineup_2027_r1/img/6032ad326f23.jpg",
      "play": ""
     },
     {
      "stage": "Pumphouse",
      "when": "Fri 5 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/216bc023c876.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Fri 7 pm",
-     "photo": "tools/lineup_2027_r1/img/9be07a196afb.jpg",
+     "photo": "tools/lineup_2027_r1/img/02e6f6e59573.jpg",
      "play": ""
     }
    ],

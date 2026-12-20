@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001310",
  "name": "Vincent Neil Emerson",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -136,13 +136,13 @@
     {
      "stage": "Cherry Hill",
      "when": "Fri 9 pm",
-     "photo": "tools/lineup_2027_r1/img/3f7aba40925f.jpg",
+     "photo": "tools/lineup_2027_r1/img/d3561dd32f12.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sat 11:15 pm",
-     "photo": "tools/lineup_2027_r1/img/c798a877023c.jpg",
+     "photo": "tools/lineup_2027_r1/img/a47415e847e8.jpg",
      "play": ""
     }
    ],

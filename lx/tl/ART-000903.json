@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000903",
  "name": "Open Mike Eagle",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -93,19 +93,19 @@
    "source": "lineup:openmikeeagle:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/da0299ae4618.jpg",
+   "photo": "tools/lineup_2027_r1/img/2c01d8f55853.jpg",
    "play": "https://www.youtube.com/watch?v=7FhHvJMZGEU",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 10 pm",
-     "photo": "tools/lineup_2027_r1/img/da0299ae4618.jpg",
+     "photo": "tools/lineup_2027_r1/img/2c01d8f55853.jpg",
      "play": ""
     },
     {
      "stage": "Treeline Stage",
      "when": "Sat 6:30 pm",
-     "photo": "tools/lineup_2027_r1/img/9d57da5d6a3b.jpg",
+     "photo": "tools/lineup_2027_r1/img/ea3678e2576a.jpg",
      "play": "https://www.youtube.com/watch?v=7FhHvJMZGEU"
     },
     {

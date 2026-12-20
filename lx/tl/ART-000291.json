@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000291",
  "name": "David Bragger & Susan Platz",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -49,19 +49,19 @@
    "source": "lineup:davidbraggersusanplatz:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/0bb66183eac2.jpg",
+   "photo": "tools/lineup_2027_r1/img/a288fcf4d450.jpg",
    "play": "V374751981",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri noon",
-     "photo": "tools/lineup_2027_r1/img/0bb66183eac2.jpg",
+     "photo": "tools/lineup_2027_r1/img/a288fcf4d450.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 1 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/3c3979dff1ad.jpg",
      "play": ""
     },
     {

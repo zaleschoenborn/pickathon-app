@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000413",
  "name": "Erin Rae",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -132,13 +132,13 @@
    "source": "lineup:erinrae:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/323b85c24bfc.jpg",
+   "photo": "tools/lineup_2027_r1/img/35f492ce4e61.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Fri 1 am, late",
-     "photo": "tools/lineup_2027_r1/img/323b85c24bfc.jpg",
+     "photo": "tools/lineup_2027_r1/img/35f492ce4e61.jpg",
      "play": ""
     },
     {
@@ -150,7 +150,7 @@
     {
      "stage": "Lucky Barn",
      "when": "Sat 4 pm",
-     "photo": "tools/lineup_2027_r1/img/73d4d61d34ec.jpg",
+     "photo": "tools/lineup_2027_r1/img/0e4819456576.jpg",
      "play": ""
     }
    ],

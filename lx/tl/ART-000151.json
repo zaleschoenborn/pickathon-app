@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000151",
  "name": "Built to Spill",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2018,
@@ -223,19 +223,19 @@
    "source": "lineup:builttospill:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/65737de7136c.jpg",
+   "photo": "tools/lineup_2027_r1/img/98ea555fe9ff.jpg",
    "play": "YQE2m5rJ1JCk",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 9:20 pm",
-     "photo": "tools/lineup_2027_r1/img/65737de7136c.jpg",
+     "photo": "tools/lineup_2027_r1/img/98ea555fe9ff.jpg",
      "play": "YQE2m5rJ1JCk"
     },
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 7:10 pm",
-     "photo": "tools/lineup_2027_r1/img/88ddd654d126.jpg",
+     "photo": "tools/lineup_2027_r1/img/a8b2587af7f9.jpg",
      "play": ""
     },
     {
@@ -318,7 +318,7 @@
     {
      "stage": "Cherry Hill",
      "when": "Sat 9 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/2832bae78a97.jpg",
      "play": ""
     },
     {
@@ -389,19 +389,19 @@
    "source": "lineup:builttospill:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/f0aa4c2627c6.jpg",
+   "photo": "tools/lineup_2027_r1/img/f71941d2bc7b.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/f0aa4c2627c6.jpg",
+     "photo": "tools/lineup_2027_r1/img/f71941d2bc7b.jpg",
      "play": ""
     },
     {
      "stage": "Paddock",
      "when": "Sun 10 pm",
-     "photo": "tools/lineup_2027_r1/img/3f0999e53c27.jpg",
+     "photo": "tools/lineup_2027_r1/img/e78c143af85c.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000176",
  "name": "Cat Clyde",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -93,13 +93,13 @@
    "source": "lineup:catclyde:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/9ab045d03d96.jpg",
+   "photo": "tools/lineup_2027_r1/img/79b7068112df.jpg",
    "play": "V862212217/0e4e42ccdb",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri noon",
-     "photo": "tools/lineup_2027_r1/img/9ab045d03d96.jpg",
+     "photo": "tools/lineup_2027_r1/img/79b7068112df.jpg",
      "play": ""
     },
     {
@@ -111,7 +111,7 @@
     {
      "stage": "Paddock",
      "when": "Sun 8 pm",
-     "photo": "tools/lineup_2027_r1/img/ad63fd0f7c77.jpg",
+     "photo": "tools/lineup_2027_r1/img/43a8b66af1ab.jpg",
      "play": ""
     }
    ],

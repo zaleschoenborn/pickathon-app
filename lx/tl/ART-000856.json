@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000856",
  "name": "Mountain Grass Unit",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -61,7 +61,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sat 5 pm",
-     "photo": "tools/lineup_2027_r1/img/436165383b51.jpg",
+     "photo": "tools/lineup_2027_r1/img/8e7181dfddd2.jpg",
      "play": ""
     },
     {

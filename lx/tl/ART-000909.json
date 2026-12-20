@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000909",
  "name": "Orkesta Mendoza",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2018
@@ -91,13 +91,13 @@
     {
      "stage": "Woods Stage",
      "when": "Sun 11 pm",
-     "photo": "tools/lineup_2027_r1/img/6cef901934fb.jpg",
+     "photo": "tools/lineup_2027_r1/img/412e6dd7425c.jpg",
      "play": "YGIP0isWr4N8"
     },
     {
      "stage": "Edge Sessions",
      "when": "Cuando Yo La Conocí",
-     "photo": "tools/lineup_2027_r1/img/cb884109d638.jpg",
+     "photo": "",
      "play": "YqyIzkb14Ouw"
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000377",
  "name": "Drive-By Truckers",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -372,19 +372,19 @@
    "source": "lineup:drivebytruckers:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/5d30ecaa3bbe.jpg",
+   "photo": "tools/lineup_2027_r1/img/df210bc14043.jpg",
    "play": "YjvooiFYumJ8",
    "sets": [
     {
      "stage": "Mt Hood Stage",
      "when": "Sat 8:50 pm",
-     "photo": "tools/lineup_2027_r1/img/5d30ecaa3bbe.jpg",
+     "photo": "tools/lineup_2027_r1/img/df210bc14043.jpg",
      "play": "YjvooiFYumJ8"
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 7:40 pm",
-     "photo": "tools/lineup_2027_r1/img/6c65b3924a49.jpg",
+     "photo": "tools/lineup_2027_r1/img/3ca9eb3639cf.jpg",
      "play": "Y9JSJuV7mxHw"
     }
    ],

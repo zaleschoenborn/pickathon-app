@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000684",
  "name": "Kitty, Daisy & Lewis",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2012
@@ -117,7 +117,7 @@
    "source": "lineup:kittydaisylewis:2012",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/kjLYlRMBu70/maxres2.jpg",
+   "photo": "tools/lineup_2027_r1/img/218e463ff36e.jpg",
    "play": "YkjLYlRMBu70",
    "sets": [
     {
@@ -129,7 +129,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sun 10 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/218e463ff36e.jpg",
      "play": ""
     },
     {

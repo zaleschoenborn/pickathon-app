@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000846",
  "name": "MonoNeon",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -137,13 +137,13 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sat 11 pm",
-     "photo": "tools/lineup_2027_r1/img/13234c659990.jpg",
+     "photo": "tools/lineup_2027_r1/img/53c6a721c5bb.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Sun 11 pm",
-     "photo": "tools/lineup_2027_r1/img/870d29712e53.jpg",
+     "photo": "tools/lineup_2027_r1/img/1ee87951d9ba.jpg",
      "play": ""
     }
    ],

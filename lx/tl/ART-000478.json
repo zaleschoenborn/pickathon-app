@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000478",
  "name": "Glitterfox",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -67,7 +67,7 @@
     {
      "stage": "Grove",
      "when": "Sun 2 pm",
-     "photo": "tools/lineup_2027_r1/img/713a768574ac.jpg",
+     "photo": "tools/lineup_2027_r1/img/db38db05613a.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000972",
  "name": "Pure Bathing Culture",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2013
@@ -78,7 +78,7 @@
    "source": "lineup:purebathingculture:2013",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/CukaND7hGY4/maxres1.jpg",
+   "photo": "tools/lineup_2027_r1/img/72f59cf9cd10.jpg",
    "play": "YCukaND7hGY4",
    "sets": [
     {
@@ -90,7 +90,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Fri 4:40 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/72f59cf9cd10.jpg",
      "play": ""
     },
     {

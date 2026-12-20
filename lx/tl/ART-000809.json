@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000809",
  "name": "Melissa Carper",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -95,13 +95,13 @@
    "source": "lineup:melissacarper:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/ddf2215c678c.jpg",
+   "photo": "tools/lineup_2027_r1/img/69fd6fe192b4.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 11 am",
-     "photo": "tools/lineup_2027_r1/img/ddf2215c678c.jpg",
+     "photo": "tools/lineup_2027_r1/img/69fd6fe192b4.jpg",
      "play": ""
     },
     {

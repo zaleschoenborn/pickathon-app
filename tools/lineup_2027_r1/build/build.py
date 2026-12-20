@@ -1875,6 +1875,25 @@ if os.path.exists(ROOT + 'ext/settiles/set_tile_photos_dec11.csv'):
         if os.path.exists(ROOT + 'ext/settiles/%s.jpg' % _r['pho_id']):
             if _r['kind'].startswith('actyear_'): _PCAY.setdefault((_pcn(_r['act']), _r['year']), 'ext/settiles/%s.jpg' % _r['pho_id']); continue
             _PCSET[(_pcn(_r['act']), _r['year'], _pcn(_r['stage']))] = ('ext/settiles/%s.jpg' % _r['pho_id'], _r['kind'])
+# Dec 19 (ds-567/571, photo_catalog-413/415): tiles and hero from Photo Catalog's artist_photos (slot=set rank 1 = the tile pick, slot=portrait rank 1 = the hero), web copies named by PHO id
+_AP = {}; _APP = {}; _CROP = {}
+_apf = ROOT + '../../../work_ap/artist_photos_ALL.csv'
+_apf = os.environ.get('PK_ARTIST_PHOTOS', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/artist_photos/artist_photos_ALL.csv')
+_crf = os.environ.get('PK_PHOTO_CROP', '/mnt/user-data/uploads/All Pickathon Photos--_catalogs/work/photo_catalog/site_scores_dec06/photo_crop_v1_draft1.csv')
+if os.path.exists(_apf):
+    for _r in csv.DictReader(open(_apf, encoding='utf-8-sig')):
+        if not os.path.exists(ROOT + 'ext/tilepho/%s.jpg' % _r['pho_id']): continue
+        if _r['slot'] == 'set': _AP.setdefault((_r['art_id'], _r['year']), []).append((int(_r['rank'] or 9), _r['pho_id'], _r['place']))
+        elif _r['slot'] == 'portrait': _APP.setdefault(_r['art_id'], []).append((int(_r['rank'] or 9), _r['pho_id']))
+if os.path.exists(_crf):
+    for _r in csv.DictReader(open(_crf, encoding='utf-8-sig')):
+        _CROP.setdefault(_r['pho_id'], {})[_r.get('shape') or ''] = '%s%% %s%%' % (_r.get('focus_x') or '50', _r.get('focus_y') or '35')
+def _crop(pho, want):
+    c_ = _CROP.get(pho) or {}
+    for k_ in ((want, 'tall', 'card') if want == 'tall' else (want, 'wide', 'card')):
+        if k_ in c_: return c_[k_]
+    return '50% 35%'
+_PHO_OF = {}
 _SCHED = {}
 _scf = sorted(_gl.glob(ROOT + 'ext/schedule/schedule_all_years_draft*.csv'), key=lambda f: int(_re.search(r'draft(\d+)', f).group(1)))
 if _scf:
@@ -2406,7 +2425,11 @@ if STREAM_HOME:
     # the shows' lines and season texts, the A Concert A Day full sets, and each act-year's story opening (the year text on the season card).
     _SERM = {'Slab Sessions': 'slab', 'Edge Sessions': 'edge', 'Pumphouse Sessions': 'pumphouse', 'On The Farm Sessions': 'on_the_farm', 'Seriously?': 'seriously', 'Spoken': 'spoken',
              'Old Growth Sessions': 'logging_road', 'My Pickathon': 'my_pickathon', 'Woods Stage': 'woods_stage', 'Mt Hood Stage': 'mountain_stage', 'Lucky Barn': 'lucky_barn',
-             'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage'}
+             'Galaxy Barn': 'galaxy_barn', 'Treeline Stage': 'treeline_stage', 'Starlight Stage': 'starlight_stage',
+             'Bunny Glade': 'bunny_glade', 'Luna Sessions': 'luna', 'Curation Series': 'curation', 'Laugh': 'laugh', 'Imagine': 'imagine', 'Paddock': 'paddock', 'Cherry Hill': 'cherry_hill', 'Grove': 'grove', 'Windmill': 'windmill'}   # Dec 19 (ds-590): vector marks
+    def _serico(k_):   # gold vector mark (no black box) when Artwork has one, else the old PNG
+        g_ = 'tools/lineup_2027_r1/img/series_svg/gold/%s.svg' % k_
+        return g_ if os.path.exists(REPO + g_) else 'tools/lineup_2027_r1/img/series/%s-icon.png' % k_
     _war, _wmap = [], {}
     def _wa(i):
         if i is None or i < 0 or i >= len(_SD['ar']): return -1
@@ -2415,13 +2438,18 @@ if STREAM_HOME:
     _EN = _SD.get('en') or []
     _we = [[e_[0], e_[2], e_[3], e_[7], _wa(e_[8]) if isinstance(e_[8], int) else -1, e_[5], e_[6], (e_[9] if len(e_) > 9 and e_[9] != '_' else '')] for e_ in _SD['e']]
     for _k_, _r_ in enumerate(_we): _r_.append(_EN[_k_] if _k_ < len(_EN) else 0)   # Dec 18: episode number (ds-540)
+    _drop = set(k_ for k_, r_ in enumerate(_we) if r_[4] >= 0 and _war[r_[4]][0] == 'Robbie Parker' and _SD['sh'][r_[3]]['t'] == 'Woods Stage')   # Dec 19 audit: Robbie Parker is a literary reading (LCT-D008), not a Woods Stage music episode
+    for k_, r_ in enumerate(_we):
+        if r_[1] in ('Fest',): r_[1] = ''   # Dec 19 audit: 'Fest' is a title fragment of 'Fest - On The Farm', not a song
+    _we = [r_ for k_, r_ in enumerate(_we) if k_ not in _drop]
+    print('watch audit: dropped %d non-music episodes' % len(_drop))
     _we.sort(key=lambda r_: (r_[3], r_[2], r_[-1] or 9999))   # one season order (stable: show, year, n)
     _wf = []
     _anm = {}
     for i_, a_ in enumerate(_SD['ar']): _anm.setdefault(a_[0], i_)
     for f_ in (_SD.get('fulls') or _SD.get('acad') or []):   # Dec 11: every usable full set (fulls), A Concert A Day as before when absent
         if f_[1] in _anm: _wf.append([f_[0], _wa(_anm[f_[1]]), f_[2], f_[3], f_[4]] + ([f_[5]] if len(f_) > 5 else []))
-    _wsh = [{'t': s_['t'], 'si': ('tools/lineup_2027_r1/img/series/%s-icon.png' % _SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
+    _wsh = [{'t': s_['t'], 'si': _serico(_SERM[s_['t']]) if s_['t'] in _SERM else '', 'ln': s_.get('ln', ''), 'sea': s_.get('sea') or {}} for s_ in _SD['sh']]
     _wyt = {}
     for (_ks_, _y_), _r_ in _STORIES.items():
         _t_ = (_r_.get('story') or '').strip()
@@ -2590,6 +2618,11 @@ if STREAM_HOME:
         fr_any = [f_ for yy in sorted(pool, key=lambda yy: abs(int(yy) - int(y_))) if yy != y_ for f_ in pool[yy] if os.path.exists(_src(f_[0]))]
         def pic(g):
             c_ = []
+            _art = _LKA.get(_nk(name))
+            for _rk, _ph, _pl in sorted(_AP.get((_art, y_), [])):
+                if _rk == 1 and (not g['p'] or not _pl or (_w2(_pl) & _w2(g['p']))) :
+                    _pu = img('ext/tilepho/%s.jpg' % _ph, 520); c_.append((_pu, _crop(_ph, 'tall'), 'catalog pick')); _PHO_OF[id(g)] = (_ph, _pu)
+                    break
             sp = _SETPH.get('%s|%s|%s' % (_slug(name), y_, g['p'].lower())) if g['p'] else None
             if sp and os.path.exists(ROOT + sp): c_.append((img(sp, 520), '50% 35%', 'set photo'))
             pc = _PCSET.get((_pcn(name), y_, _pcn(g['n']))) or _PCSET.get((_pcn(name), y_, _pcn(g['p'])))
@@ -2645,11 +2678,15 @@ if STREAM_HOME:
             th = ('<span class="ap2-th"><img loading="lazy" src="%s" alt="" style="object-position:%s" onerror="this.onerror=null;this.src=this.src.replace(\'maxres2\',\'hqdefault\')"></span>' % (u_, po)) if u_ else ''
             cls = 'ap2-t' + (' hv' if nv else '') + ('' if u_ else ' ty')
             if not u_: th = ('<span class="ap2-tya" style="--m:url(%s)" aria-hidden="true"></span>' % g['ic']) if g['ic'] else '<span class="ap2-tya yic" aria-hidden="true"></span>'   # Dec 11 review: a type tile wears its stage mark large (else the year's icon), so it never reads as an empty slot
+            # Dec 19 (ds-590): the tile's own data, so the player reads fields, not page text
+            _song = (g['v'][0][1] if g['v'] and len(g['v'][0]) > 1 and g['v'][0][1] else '')
+            _df = ' data-yr="%s" data-ser="%s" data-ser-name="%s" data-song="%s" data-vid="%s"' % (y_, E(_slug(g['n'])), E(g['n']), E(_song), E(first))
+            if _PHO_OF.get(id(g)) and _PHO_OF[id(g)][1] == u_: _df += ' data-pho="%s"' % _PHO_OF[id(g)][0]   # Dec 19 (ds-567): the PHO id of the tile photo
             if nv:
-                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s" aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
-                    cls, slug, y_, E(first), E(g['n']), E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
+                out += '<button class="%s" type="button" data-aplay="%s" data-ay="%s" data-u="%s" data-sn="%s"%s aria-label="Play %s, %s">%s<i class="ap2-p" aria-hidden="true"></i>%s</button>' % (
+                    cls, slug, y_, E(first), E(g['n']), _df, E(g['n']), E(g['when'] or 'Pickathon %s' % y_), th, tx)
             else:
-                out += '<div class="%s">%s%s</div>' % (cls, th, tx)
+                out += '<div class="%s"%s>%s%s</div>' % (cls, _df, th, tx)
         return out
     # Dec 13: the marks and dates of the liner line (the Dec 3 icon set, cream; gold only for a win)
     _MK_SVG = {
@@ -2750,7 +2787,12 @@ if STREAM_HOME:
         star = _re.search(r'<button type="button" class="pk-star1 cstar".*?</button>', old, _re.S)
         sub = _re.search(r'<p class="hero-sub">(.*?)</p>', old, _re.S)
         h = mo + '<section class="ap2-hero">'
-        if pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
+        _hart = _LKA.get(_nk(name)); _hp = sorted(_APP.get(_hart, []))
+        if _hp:   # Dec 19 (ds-571): the best portrait (rank 1 first) with its wide crop; never a tile pick
+            _tp = {v_[0] for v_ in _PHO_OF.values()}
+            _hp = [x_ for x_ in _hp if x_[1] not in _tp] or _hp
+            h += '<img class="ap2-hp" src="%s" alt="" data-pho="%s" style="object-position:%s">' % (img('ext/tilepho/%s.jpg' % _hp[0][1], 1000), _hp[0][1], _crop(_hp[0][1], 'wide'))
+        elif pic: h += '<img class="ap2-hp" src="%s" alt="" style="%s">' % (pic.group(1), pic.group(2))
         h += '<div class="ap2-hfade"></div>' + (star.group(0) if star else '')
         h += '<div class="ap2-htx"><h1>%s</h1><p class="ap2-meta">%d Pickathon%s &middot; %s%s%s</p>' % (
             E(name), len(yrs), '' if len(yrs) == 1 else 's', yrs[0], ('&ndash;' + yrs[-1]) if len(yrs) > 1 else '', (' &middot; %d video%s' % (n_vid, '' if n_vid == 1 else 's')) if n_vid else '')
@@ -2910,6 +2952,8 @@ if STREAM_HOME:
                     _s2 = re.sub(r'[^a-z0-9]+', '_', _sg.lower()).strip('_')
                     _s2 = {'woods': 'woods_stage', 'the_slab': 'slab', 'slab_stage': 'slab', 'the_edge': 'edge', 'the_pumphouse': 'pumphouse', 'mt_hood_stage': 'mountain_stage', 'mt_hood': 'mountain_stage'}.get(_s2, _s2)
                     _ser = 'tools/lineup_2027_r1/img/series/%s-icon.png' % _s2
+                _sv = _ser.replace('/series/', '/series_svg/').replace('-icon.png', '.svg')
+                if os.path.exists(REPO + _sv): _ser = _sv   # Dec 19: vector mark (currentColor mask)
                 _ic = ('<img class="ap2-pe" src="%s" alt="">' % _em) if _em else ('<i class="ap2-pe ser" style="--m:url(%s)"></i>' % _ser if os.path.exists(REPO + _ser) else '<i class="ap2-pe none"></i>')
                 _row = '<a class="ap2-pr%s" href="#" data-sday="%s" data-sstart="%s" data-sstage="%s"><span class="ap2-pt">%s</span>%s<span class="ap2-pw"><b>%s</b><small>See the %s schedule</small></span></a>' % (
                     ' sec' if _sec else '', E(_dy), E(_st), E(_sg), E((_dy + ' ' + _t).strip()), _ic, E(_hd.get('n') or _sg), E(_DN.get(_dy[:3], _dy)))
@@ -2991,7 +3035,7 @@ if STREAM_HOME:
                % (E(_lu), E(_NAMES[_k4]).upper(), _cards))
         ARTISTS[_k4] = _h4.replace('<a class="ap2-next"', _sh + '<a class="ap2-next"', 1); _n4 += 1
     print('If you like from their own lineup: %d pages' % _n4)
-    _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV
+    _wj = json.load(open(REPO + 'lx/watch_eps.json', encoding='utf-8')); _wj['ord'] = _AP2_ORD; _wj['fsv'] = _AP2_FSV; _wj['ef'] = ['data-vid', 'data-song', 'data-yr', 'data-ser', 'data-art', 'data-img', '', '', 'n']   # Dec 19 (ds-590): field names for each episode row; data-ser is the index into sh (its t is data-ser-name)
     json.dump(_wj, open(REPO + 'lx/watch_eps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('artist play order: %d act-years, %d full sets placed on a set' % (len(_AP2_ORD), len(_AP2_FSV)))
     with open('/tmp/sbw/artist_set_tiles_audit.csv', 'w', newline='', encoding='utf-8') as _fa:

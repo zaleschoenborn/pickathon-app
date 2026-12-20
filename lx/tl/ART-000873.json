@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000873",
  "name": "Nat Myers",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023
@@ -45,19 +45,19 @@
     {
      "stage": "Grove",
      "when": "Thu 2 pm",
-     "photo": "tools/lineup_2027_r1/img/155d4fdc74fd.jpg",
+     "photo": "tools/lineup_2027_r1/img/35742e367bd6.jpg",
      "play": ""
     },
     {
      "stage": "Pumphouse",
      "when": "Sun noon",
-     "photo": "tools/lineup_2027_r1/img/b918cc578a2b.jpg",
+     "photo": "",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 4 pm",
-     "photo": "tools/lineup_2027_r1/img/4a9136fac56a.jpg",
+     "photo": "tools/lineup_2027_r1/img/9bddfe5d0748.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000448",
  "name": "Frank Fairfield",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2009,
@@ -145,7 +145,7 @@
    "source": "lineup:frankfairfield:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/d74d1c4fa10d.jpg",
+   "photo": "tools/lineup_2027_r1/img/eb2e51fe3cb4.jpg",
    "play": "YzUrX5drMZPk",
    "sets": [
     {
@@ -157,13 +157,13 @@
     {
      "stage": "Lucky Barn",
      "when": "Sat 2 pm",
-     "photo": "tools/lineup_2027_r1/img/d74d1c4fa10d.jpg",
+     "photo": "tools/lineup_2027_r1/img/eb2e51fe3cb4.jpg",
      "play": "YzUrX5drMZPk"
     },
     {
      "stage": "Cherry Hill",
      "when": "Sun 5 pm",
-     "photo": "tools/lineup_2027_r1/img/911776fa5e3c.jpg",
+     "photo": "tools/lineup_2027_r1/img/03429ad80099.jpg",
      "play": ""
     }
    ],

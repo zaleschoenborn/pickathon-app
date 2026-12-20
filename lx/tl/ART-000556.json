@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000556",
  "name": "Irreversible Entanglements",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2024
@@ -102,13 +102,13 @@
    "source": "lineup:irreversibleentanglements:2024",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/28cff94c58ed.jpg",
+   "photo": "tools/lineup_2027_r1/img/683b9da59afd.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Sat 3 pm",
-     "photo": "tools/lineup_2027_r1/img/28cff94c58ed.jpg",
+     "photo": "tools/lineup_2027_r1/img/683b9da59afd.jpg",
      "play": ""
     },
     {
@@ -120,7 +120,7 @@
     {
      "stage": "Woods Stage",
      "when": "Sun 3 pm",
-     "photo": "tools/lineup_2027_r1/img/f0ed64877e66.jpg",
+     "photo": "tools/lineup_2027_r1/img/cc388aff2bc0.jpg",
      "play": ""
     }
    ],

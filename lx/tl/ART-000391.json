@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000391",
  "name": "EDJ",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2014
@@ -71,19 +71,19 @@
    "source": "lineup:edj:2014",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2098a063ffde.jpg",
+   "photo": "tools/lineup_2027_r1/img/9bdfea5f4d13.jpg",
    "play": "YBQFAf8-Y5Bs",
    "sets": [
     {
      "stage": "Tree Line Stage",
      "when": "Fri 5:20 pm",
-     "photo": "tools/lineup_2027_r1/img/2098a063ffde.jpg",
+     "photo": "tools/lineup_2027_r1/img/9bdfea5f4d13.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 4:40 pm",
-     "photo": "",
+     "photo": "tools/lineup_2027_r1/img/2098a063ffde.jpg",
      "play": ""
     },
     {

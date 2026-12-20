@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000451",
  "name": "Frazey Ford",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2010,
@@ -171,13 +171,13 @@
    "source": "lineup:frazeyford:2018",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/ef05f9ee493e.jpg",
+   "photo": "tools/lineup_2027_r1/img/908a0f3c6b64.jpg",
    "play": "YYgl8NnDUx_Y",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Thu 6:30 pm",
-     "photo": "tools/lineup_2027_r1/img/ef05f9ee493e.jpg",
+     "photo": "tools/lineup_2027_r1/img/908a0f3c6b64.jpg",
      "play": ""
     },
     {

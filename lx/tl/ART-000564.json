@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000564",
  "name": "Jackstraw",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2001,
@@ -298,19 +298,19 @@
    "source": "lineup:jackstraw:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/6504d2bc5ceb.jpg",
+   "photo": "tools/lineup_2027_r1/img/3bcb8391c65a.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Thu 9 pm",
-     "photo": "tools/lineup_2027_r1/img/6504d2bc5ceb.jpg",
+     "photo": "tools/lineup_2027_r1/img/3bcb8391c65a.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Fri 6 pm",
-     "photo": "tools/lineup_2027_r1/img/6c424ad74f32.jpg",
+     "photo": "tools/lineup_2027_r1/img/d238a7ee282b.jpg",
      "play": ""
     }
    ],

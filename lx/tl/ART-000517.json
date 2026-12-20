@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000517",
  "name": "Help",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -56,19 +56,19 @@
    "source": "lineup:help:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/1323afe24370.jpg",
+   "photo": "tools/lineup_2027_r1/img/346514135677.jpg",
    "play": "Y_iEhrWxIIWs",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 3:10 pm",
-     "photo": "tools/lineup_2027_r1/img/1323afe24370.jpg",
+     "photo": "tools/lineup_2027_r1/img/346514135677.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sat 1:40 pm",
-     "photo": "tools/lineup_2027_r1/img/013d85f9b38d.jpg",
+     "photo": "tools/lineup_2027_r1/img/223d79dac026.jpg",
      "play": "Y_iEhrWxIIWs"
     },
     {

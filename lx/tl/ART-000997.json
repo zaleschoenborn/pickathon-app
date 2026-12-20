@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000997",
  "name": "Reyna Tropical",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -95,19 +95,19 @@
    "source": "lineup:reynatropical:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/17caa27df4d4.jpg",
+   "photo": "tools/lineup_2027_r1/img/8d48412eeed4.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Thu 11 pm",
-     "photo": "tools/lineup_2027_r1/img/17caa27df4d4.jpg",
+     "photo": "tools/lineup_2027_r1/img/8d48412eeed4.jpg",
      "play": ""
     },
     {
      "stage": "Woods Stage",
      "when": "Fri 1 pm",
-     "photo": "tools/lineup_2027_r1/img/61b24cf1fa16.jpg",
+     "photo": "tools/lineup_2027_r1/img/d65aca06ce32.jpg",
      "play": ""
     }
    ],

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000696",
  "name": "La Luz",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2016
@@ -94,19 +94,19 @@
    "source": "lineup:laluz:2016",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/48d6ad28d741.jpg",
+   "photo": "tools/lineup_2027_r1/img/ce51253ffc27.jpg",
    "play": "YM8G0ZYMHM94",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Fri 9:50 pm",
-     "photo": "tools/lineup_2027_r1/img/48d6ad28d741.jpg",
+     "photo": "tools/lineup_2027_r1/img/ce51253ffc27.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 6:40 pm",
-     "photo": "tools/lineup_2027_r1/img/12406d1130b8.jpg",
+     "photo": "tools/lineup_2027_r1/img/22ae0e726979.jpg",
      "play": "YM8G0ZYMHM94"
     },
     {

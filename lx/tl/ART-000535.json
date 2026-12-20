@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000535",
  "name": "Humbird",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2025
@@ -117,19 +117,19 @@
    "source": "lineup:humbird:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/abcef29fbd8c.jpg",
+   "photo": "tools/lineup_2027_r1/img/afedffcfd47b.jpg",
    "play": "Y6M6ZhZhCGd8",
    "sets": [
     {
      "stage": "Grove",
      "when": "Sat 2 pm",
-     "photo": "tools/lineup_2027_r1/img/abcef29fbd8c.jpg",
+     "photo": "tools/lineup_2027_r1/img/afedffcfd47b.jpg",
      "play": ""
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 3 pm",
-     "photo": "tools/lineup_2027_r1/img/82d315b2e9d6.jpg",
+     "photo": "tools/lineup_2027_r1/img/c0272ca86491.jpg",
      "play": "Y6M6ZhZhCGd8"
     }
    ],

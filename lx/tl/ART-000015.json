@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000015",
  "name": "Acid King",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -133,13 +133,13 @@
    "source": "lineup:acidking:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/2058c668d9b0.jpg",
+   "photo": "tools/lineup_2027_r1/img/65d58f5162e7.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Fri 11 pm",
-     "photo": "tools/lineup_2027_r1/img/2058c668d9b0.jpg",
+     "photo": "tools/lineup_2027_r1/img/65d58f5162e7.jpg",
      "play": ""
     },
     {
@@ -151,7 +151,7 @@
     {
      "stage": "Galaxy Barn",
      "when": "Sun 1 pm",
-     "photo": "tools/lineup_2027_r1/img/7ca01e39436b.jpg",
+     "photo": "tools/lineup_2027_r1/img/fec3f421a892.jpg",
      "play": ""
     }
    ],

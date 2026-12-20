@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000523",
  "name": "Hogslop String Band",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2026
@@ -71,25 +71,25 @@
    "source": "lineup:hogslopstringband:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/bd4c05bfc525.jpg",
+   "photo": "tools/lineup_2027_r1/img/9af616fc10b4.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Windmill",
      "when": "Fri 1 pm",
-     "photo": "tools/lineup_2027_r1/img/bd4c05bfc525.jpg",
+     "photo": "tools/lineup_2027_r1/img/9af616fc10b4.jpg",
      "play": ""
     },
     {
      "stage": "Lucky Barn",
      "when": "Sun 4 pm",
-     "photo": "tools/lineup_2027_r1/img/839051eddcbb.jpg",
+     "photo": "tools/lineup_2027_r1/img/95a5e5540b34.jpg",
      "play": ""
     },
     {
      "stage": "Grove",
      "when": "Sun 2:30 am, late",
-     "photo": "tools/lineup_2027_r1/img/1e03e38ad690.jpg",
+     "photo": "tools/lineup_2027_r1/img/ae46567ecb54.jpg",
      "play": ""
     }
    ],

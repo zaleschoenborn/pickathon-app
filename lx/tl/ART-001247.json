@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001247",
  "name": "Thee Sinseers",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2023,
@@ -87,25 +87,25 @@
    "source": "lineup:theesinseers:2023",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/b13c7c10933e.jpg",
+   "photo": "tools/lineup_2027_r1/img/92a19c60c4ab.jpg",
    "play": "YiHjl2ncwx04",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Thu 11 pm",
-     "photo": "tools/lineup_2027_r1/img/b13c7c10933e.jpg",
+     "photo": "tools/lineup_2027_r1/img/92a19c60c4ab.jpg",
      "play": ""
     },
     {
      "stage": "Edge",
      "when": "Thu 1 am, late",
-     "photo": "https://i.ytimg.com/vi/iHjl2ncwx04/maxres3.jpg",
+     "photo": "tools/lineup_2027_r1/img/6b6439e77b8a.jpg",
      "play": "YiHjl2ncwx04"
     },
     {
      "stage": "Cherry Hill",
      "when": "Fri 11 pm",
-     "photo": "tools/lineup_2027_r1/img/c6cd27009a45.jpg",
+     "photo": "tools/lineup_2027_r1/img/d0268011d935.jpg",
      "play": ""
     }
    ],
@@ -170,13 +170,13 @@
    "source": "lineup:theesinseers:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/52663e701e58.jpg",
+   "photo": "tools/lineup_2027_r1/img/f629bbda663a.jpg",
    "play": "",
    "sets": [
     {
      "stage": "Paddock",
      "when": "Sun 8 pm",
-     "photo": "tools/lineup_2027_r1/img/52663e701e58.jpg",
+     "photo": "tools/lineup_2027_r1/img/f629bbda663a.jpg",
      "play": ""
     },
     {

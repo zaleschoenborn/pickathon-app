@@ -1,7 +1,7 @@
 {
  "art_id": "ART-001245",
  "name": "Thee Sacred Souls",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022
@@ -79,25 +79,25 @@
    "source": "lineup:theesacredsouls:2022",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/8d95ee60dd7d.jpg",
+   "photo": "tools/lineup_2027_r1/img/67b8efcf3ca0.jpg",
    "play": "V764301370/5df35a177a",
    "sets": [
     {
      "stage": "Cherry Hill",
      "when": "Sat 7 pm",
-     "photo": "tools/lineup_2027_r1/img/8d95ee60dd7d.jpg",
+     "photo": "tools/lineup_2027_r1/img/67b8efcf3ca0.jpg",
      "play": ""
     },
     {
      "stage": "Curation",
      "when": "Sun 9:30 am",
-     "photo": "tools/lineup_2027_r1/img/ef32c7feaa5b.jpg",
+     "photo": "tools/lineup_2027_r1/img/cc044b0b4670.jpg",
      "play": ""
     },
     {
      "stage": "Paddock",
      "when": "Sun midnight",
-     "photo": "tools/lineup_2027_r1/img/5ea1c2693818.jpg",
+     "photo": "tools/lineup_2027_r1/img/95153ba4d149.jpg",
      "play": ""
     },
     {

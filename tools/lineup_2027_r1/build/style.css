@@ -2431,6 +2431,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 
 /* Dec 15 (design_studio-247/-248, Zale OK 03:20-03:26): the Lineup grid as a poster. Top of the poster is one full-width tile; tiles carry no
    blurb until Copy Review's short hooks arrive (a sentence is never cut with "..."); a quiet ticket close ends the grid. */
+.ss-lu27 .ss-q .ss-c.ss-dup{display:none}
 .ss-lu27 .ss-q .ss-c1{grid-column:1/-1;aspect-ratio:4/3}
 .ss-lu27 .ss-q .ss-c1 .ss-cx b{font-size:30px}
 .ss-lu27 .ss-cx > span{display:none}

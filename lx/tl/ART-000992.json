@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000992",
  "name": "Reptaliens",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2019
@@ -49,13 +49,13 @@
    "source": "lineup:reptaliens:2019",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/4ea9656ca3c1.jpg",
+   "photo": "tools/lineup_2027_r1/img/b8d240f469dd.jpg",
    "play": "Ys2rOvfVtRzM",
    "sets": [
     {
      "stage": "Treeline Stage",
      "when": "Thu 8:10 pm",
-     "photo": "tools/lineup_2027_r1/img/4ea9656ca3c1.jpg",
+     "photo": "tools/lineup_2027_r1/img/b8d240f469dd.jpg",
      "play": ""
     },
     {

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000005",
  "name": "1939 Ensemble",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2017
@@ -40,13 +40,13 @@
    "source": "lineup:1939ensemble:2017",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/49cafc1f4bee.jpg",
+   "photo": "tools/lineup_2027_r1/img/611c2ddc75d8.jpg",
    "play": "YQAhMakentwA",
    "sets": [
     {
      "stage": "Lucky Barn",
      "when": "Fri 4:20 pm",
-     "photo": "tools/lineup_2027_r1/img/49cafc1f4bee.jpg",
+     "photo": "tools/lineup_2027_r1/img/611c2ddc75d8.jpg",
      "play": "YQAhMakentwA"
     },
     {

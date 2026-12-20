@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000854",
  "name": "MØTRIK",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "rules": "tl_feed v1",
  "pickathon": [
   2022,
@@ -134,13 +134,13 @@
     {
      "stage": "Galaxy Barn",
      "when": "Thu 9 pm",
-     "photo": "tools/lineup_2027_r1/img/f39a5405a19f.jpg",
+     "photo": "tools/lineup_2027_r1/img/21f9d6adc9a9.jpg",
      "play": ""
     },
     {
      "stage": "Windmill",
      "when": "Sun 1 pm",
-     "photo": "tools/lineup_2027_r1/img/359a2c719350.jpg",
+     "photo": "tools/lineup_2027_r1/img/3898f2223d48.jpg",
      "play": ""
     }
    ],
