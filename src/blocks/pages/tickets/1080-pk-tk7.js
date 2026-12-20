@@ -1069,7 +1069,44 @@
             esc(p.meta) +
             '</p><p class="t8-pm">' +
             (pw8 ? 'Any age, one per person.' : wk8 ? 'Teens ' + money(unit('teen')) + '. Kids 12 and under free.' : 'Kids 12 and under free.') +
-            '</p></div><div class="v"><b class="num">' +
+            '</p>' +
+            /* Dec 19 (user_testing-37): Friday + Saturday becomes the 3-Day because the 3-Day costs less than the two days on their own
+               (Thu, Sat, Sun the same for the 4-Day). Say so, with the numbers, so nobody thinks a day was added to charge more.
+               Every figure comes from the price data; the line shows only when the pass really is cheaper. */
+            (function () {
+              if (!wk8 || U.pat) return '';
+              var cov = p.k === 'p4' ? ['dthu', 'dfri', 'dsat', 'dsun'] : ['dfri', 'dsat', 'dsun'],
+                NM = { dthu: 'Thursday', dfri: 'Friday', dsat: 'Saturday', dsun: 'Sunday' },
+                raw = cov.filter(function (d) {
+                  return U.on && U.on[d];
+                }),
+                add = cov.filter(function (d) {
+                  return !(U.on && U.on[d]);
+                });
+              if (!raw.length || !add.length) return '';
+              var sep = raw.reduce(function (t, d) {
+                  return t + unit(d);
+                }, 0),
+                pp = unit(p.k);
+              if (!(sep > pp)) return '';
+              var nm = function (a) {
+                return a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+              };
+              return (
+                '<p class="t8-pm">' +
+                esc(nm(raw.map(function (d) { return NM[d]; }))) +
+                ' on their own: ' +
+                money(sep) +
+                '. The ' +
+                (p.k === 'p4' ? '4-Day' : '3-Day') +
+                ' is ' +
+                money(sep - pp) +
+                ' less and adds ' +
+                esc(nm(add.map(function (d) { return NM[d]; }))) +
+                '.</p>'
+              );
+            })() +
+            '</div><div class="v"><b class="num">' +
             money(p.each) +
             '</b><small>' +
             (pw8 ? 'per person' : wk8 ? 'per adult' : 'adults and teens') +
