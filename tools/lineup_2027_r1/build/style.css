@@ -2603,3 +2603,84 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2f .ap2-line-2{margin-top:0}
 .ap2f .ap2-top .ap2f-fol{margin-bottom:28px!important;padding-bottom:4px}
 .ap2f>.ap2f-all{margin:6px 0 40px!important}
+
+/* Dec 19 (ds-709, Zale picked B, mock work/design_studio/lineup_bar_titles_dec19.png). Row 1: the bat on its cream chip, the Lineup | Schedule
+   switch stretched to fill, the filter with its count badge; no year text. Row 2: a small gold kicker over a big Pickathon 2014 title, the
+   '+ 2 more' smaller, and on the right the count ("3 of 41") or the place in the weekend ("Thursday evening"). Then the progress line. */
+.lub .lub-y b{display:none}
+.lub .lub-y img{width:40px;height:40px;border-radius:50%;background:#F2EDE3;object-fit:contain;padding:3px;box-sizing:border-box}
+.lub .lub1{gap:10px}
+.lub .lub-sw{flex:1 1 auto;width:auto;min-width:0}
+.lub .lub-sw .lub-pl{width:calc(50% - 3px)}
+.lub .lub-sw.r .lub-pl{transform:translateX(100%)}
+.lub .lub-sw button,.lub .lub-sw button.on{flex:1 1 0;width:auto}
+.lub .lub-sw button span{display:inline}
+.lub .lub-f{margin-left:0}
+.lub .lub2{align-items:flex-end;gap:12px;margin-top:12px}
+.lub .lub-tw{flex:1;min-width:0}
+.lub .lub-k{display:block;margin:0 0 4px;font:800 12px/1 var(--text,'Bricolage Grotesque');letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}
+.lub .lub-tl{display:flex;align-items:baseline;gap:8px;min-width:0}
+.lub .lub-t{flex:0 1 auto;font:400 34px/1 var(--display,'Pickathon 2014',sans-serif);letter-spacing:.01em;text-transform:uppercase;color:#F2EDE3}
+.lub .lub-m{flex:none;font:400 20px/1 var(--display,'Pickathon 2014',sans-serif);font-style:normal;text-transform:none;color:rgba(242,237,227,.6)}
+.lub .lub-m:empty{display:none}
+.lub .lub-c{padding-bottom:3px;font:700 15px/1.2 var(--text,'Bricolage Grotesque');color:#C9C2B5;white-space:nowrap}
+
+/* Dec 19 17:00-17:27 (Zale, ds-708, mock work/design_studio/schedule_mock_dec19.png): the Dec 16 grid, made beautiful.
+   The day is a calendar page in the corner (small gold day, big P14 date, a caret) that opens a day menu; no row of day boxes.
+   Midnight is a 2px gold line with the new day in the time row; every other line stays faint. Stages 86px with 36px icons, names wrap.
+   Set cards: text tiles, radius 12, #383133, name in P14 13.5px (two lines), the time, a small star; a 22px face only when starred or playing. */
+.lub .sgb .pkpl-gsbd,.ss-lu27 .sgb .pkpl-gsbd,.ss-lu27.sb .lub .sgb .pkpl-gsbd,.ss-lu27.sb .sgb .pkpl-gsbd{display:none!important}
+.pkpl-sgrw{position:relative}
+.pkpl-sgd{position:relative;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 4px 5px!important;cursor:pointer;color:#F2CF62}
+.sgb .pkpl-sgd,.pkpl-sgrw .pkpl-sgd{font:inherit!important;letter-spacing:0!important}
+.pkpl-sgd small{font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}
+.pkpl-sgd b{font:400 24px/1 var(--display,'Pickathon 2014',sans-serif);color:#F2EDE3}
+.pkpl-sgd i{position:absolute;right:8px;bottom:6px;font:400 11px/1 system-ui;font-style:normal;color:#F2CF62}
+.pkpl-sgrw{height:52px!important}.pkpl-sgr{height:52px!important}
+.pkpl-sgri span{top:auto!important;bottom:6px}
+.pkpl-sgdm{position:absolute;left:6px;top:calc(100% + 6px);z-index:40;display:flex;gap:6px;padding:8px;border-radius:14px;background:rgba(40,35,37,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.16)}
+.pkpl-sgdm[hidden]{display:none}
+.pkpl-sgdm button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;min-height:52px;padding:8px 6px;border:0;border-radius:10px;background:none;color:#F2EDE3;cursor:pointer}
+.pkpl-sgdm button small{font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}
+.pkpl-sgdm button b{font:400 22px/1 var(--display,'Pickathon 2014',sans-serif)}
+.pkpl-sgri span.pkpl-sgmd{top:0!important;bottom:0;height:auto!important;display:flex;align-items:flex-end;padding:0 0 6px 7px!important;border-left:2px solid #F2CF62!important;font:800 12px/1 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#F2CF62!important}
+.pkpl-sgmn{position:absolute;top:0;bottom:0;width:0;border-left:2px solid #F2CF62;z-index:1;pointer-events:none}
+.pkpl-sgs img{width:36px!important;height:36px!important}
+.pkpl-sgs b{white-space:normal!important;overflow-wrap:anywhere;text-align:center;font-size:12.5px!important;line-height:1.1!important}
+.pkpl-sgc{border-radius:12px!important;background:#383133!important}
+.pkpl-sgc .pkpl-sgnm{position:relative;z-index:2;display:flex;align-items:center;gap:6px;padding:0 10px}
+.pkpl-sgc .pkpl-sgnm .pkpl-gsa{flex:1 1 auto;min-width:0;padding:0!important;font:400 13.5px/1.15 var(--display,'Pickathon 2014',sans-serif)!important;letter-spacing:.02em;text-transform:uppercase;white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-align:left}
+.pkpl-sgc.sm .pkpl-sgnm{padding:0 6px}
+.pkpl-sgc .pkpl-sgf{display:none;flex:none;width:22px;height:22px;border-radius:50%;object-fit:cover}
+.pkpl-sgc.now .pkpl-sgf,.pkpl-sgc:has(.pkpl-star[aria-pressed="true"]) .pkpl-sgf{display:block}
+.pkpl-sgc .pkpl-sgt{font-size:13px}
+.pkpl-sgc .pkpl-star{width:34px!important;height:34px!important;padding:9px!important}
+.pkpl-eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px;margin-right:5px;vertical-align:0}
+.pkpl-eq i{display:block;width:2px;height:100%;background:#F2CF62;transform-origin:bottom;animation:pkEq 1s ease-in-out infinite}
+.pkpl-eq i:nth-child(2){animation-delay:-.35s}.pkpl-eq i:nth-child(3){animation-delay:-.7s}
+@keyframes pkEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.pkpl-eq i{animation:none}}
+
+/* Dec 19 (ds-712, glass_pattern_dec19): phone opening = the poster at full height + one floating glass card (Design Studio's .ds-gcard).
+   The ring, the lockup and the featured-act block go; the names list stays top right; dots at the top; a small caption names the act in the photo. */
+@media (max-width:899px){
+  .ss-op.gl{height:100svh!important;min-height:560px;max-height:none!important;aspect-ratio:auto!important}
+  .ss-op.gl .ss-ph{top:0!important;height:100%!important}
+  .ss-op.gl .ss-ring,.ss-op.gl .ss-l,.ss-op.gl .sstv,.ss-op.gl .ss-now{display:none!important}
+  .ss-op.gl .ss-r{left:auto!important;right:16px!important;top:calc(64px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:auto!important;max-width:58%;text-align:right!important}
+  .ss-op.gl .ss-r .ssn{left:auto!important;right:0!important;text-align:right}
+  .ss-op.gl .ss-fd{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 100%)!important}
+  .gl-dots{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));z-index:4;display:flex;justify-content:center;gap:6px;pointer-events:none}
+  .gl-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .gl-dots i.on{background:#fff}
+  .gl-cap{position:absolute;left:24px;right:24px;z-index:4;bottom:calc(var(--gl-ch,232px) + 24px);margin:0;font:700 13px/1.2 var(--text,'Bricolage Grotesque');letter-spacing:.04em;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .gl-card{z-index:5}
+  .gl-card .ds-gt{font-size:25px;white-space:nowrap}
+  .gl-up{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#F2EDE3;cursor:pointer}
+  .gl-card .ds-grow{padding-right:30px}
+  .gl-up{right:4px!important;top:4px!important}
+  .gl-card .gl-f.lit{color:#F2CF62;box-shadow:inset 0 0 0 1.5px #F2CF62}
+}
+/* Dec 19 17:47 (Zale, ds-709): don't shorten the poster; bring the bar up by cutting the margin between the poster and the bar */
+@media (max-width:899px){.ss-lu.lubon{padding-top:8px!important}}
+@media (min-width:900px){.lub .lub-sw{flex:0 1 420px}.lub .lub-f{margin-left:auto}}
