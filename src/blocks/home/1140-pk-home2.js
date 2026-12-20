@@ -801,9 +801,11 @@ window.pkClimbRank = function (C, dd) {
     });
     /* Dec 19 (Zale 21:30): the press band comes back between Summer camp and Tickets, carrying several recent quotes from outlets that
        read as credibility, Paste first; not the "greenest festival" line. Copy Review can set the exact list as homePress.band (indexes);
-       until then: the recent ones from Paste, Portland Mercury, Uproxx and Inhailer, Paste first, then newest first. With the band back, the ticket photo carries no
+       until then: Paste 2023, Feist (Austin Chronicle), Uproxx, Andrew Savage of Parquet Courts (Zale 22:01: national media or known musicians). With the band back, the ticket photo carries no
        quote (one restrained idea, not two quote spots in a row). */
-    var BQ = [];
+    /* Dec 19 22:01 (Zale): national media and known musicians only, in this order */
+    var BQO = [/^paste$/i, /^feist\b/i, /^uproxx$/i, /^andrew savage\b/i],
+      BQ = [];
     if (HP && HP.quotes) {
       if (HP.band && HP.band.length)
         BQ = HP.band
@@ -814,12 +816,18 @@ window.pkClimbRank = function (C, dd) {
       else
         BQ = HP.quotes
           .filter(function (q) {
-            return q && q.q && /^(paste|portland mercury|uproxx|inhailer)$/i.test(q.o || '') && +(q.y || 0) >= 2018;
+            return q && q.q && BQO.some(function (re) {
+              return re.test(q.o || '');
+            });
           })
           .sort(function (a, b) {
-            var pa = /^paste$/i.test(a.o) ? 1 : 0,
-              pb = /^paste$/i.test(b.o) ? 1 : 0;
-            return pb - pa || +(b.y || 0) - +(a.y || 0);
+            var ia = BQO.findIndex(function (re) {
+                return re.test(a.o || '');
+              }),
+              ib = BQO.findIndex(function (re) {
+                return re.test(b.o || '');
+              });
+            return ia - ib;
           });
       BQ = BQ.map(function (q) {
         return { q: q.q, o: q.o, y: q.y || '' };
