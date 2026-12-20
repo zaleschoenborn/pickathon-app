@@ -16,6 +16,24 @@
     '.lub.ds-fold .lub-c{margin-left:auto}',
     '.lub.ds-fold .lub-y{display:none!important}',
     /* entry card: the same control row under the title */
+    /* Dec 20 15:44-15:47 (Zale): the fold on the phone. The hero is about three quarters of the screen, so the first tiles peek below it;
+       the pinned bar is the same glass card (inset, rounded) and sits in the card's slot; as you scroll, the card trims (hook and Liner
+       notes row tuck away, the title steps down) and becomes the pinned bar exactly as it reaches the top; the photo darkens a little */
+    '@media (max-width:899px){',
+    '.ss-op.gl.ds-fold-op{height:calc(100svh - 64px)!important;min-height:520px}',
+    '.lub.ds-fold.ds-fold-on{top:calc(64px + env(safe-area-inset-top,0px))!important;margin:0 12px 18px!important;padding:14px!important;border-radius:22px;background:var(--ds-glass-bg,rgba(40,35,37,.72))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)!important}',
+    /* schedule view: the time row must line up with the grid edge to edge, so the pinned bar goes full width there and the row closes its bottom */
+    '.sch .lub.ds-fold.ds-fold-on{margin:0 calc(-1*clamp(16px,3vw,40px))!important;border-radius:0!important;padding:14px clamp(16px,3vw,40px) 0!important}',
+    '.sch .lub.ds-fold .lub2 .lub-c{display:none!important}',
+    '.sch .lub.ds-fold.ds-fold-on .sgb{margin-bottom:0!important}',
+    '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
+    '.gl-card.ds-folding{overflow:hidden;will-change:height}',
+    '.gl-card.ds-folding .gl-sh,.gl-card.ds-folding .gl-lr{transition:none}',
+    '.gl-card.ds-gone{opacity:0!important;pointer-events:none!important}',
+    /* the page's own fade-out of the card (gl-gone) gives way to the fold */
+    '.ds-fold-op .gl-card.gl-gone:not(.ds-gone){opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}',
+    '.ds-fold-dim{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}',
+    '}',
     '.gl-card .lub.ds-fold-in{position:static!important;top:auto!important;margin:12px 0 2px!important;padding:0!important;background:none!important;box-shadow:none!important;display:block}',
     '.gl-card .lub.ds-fold-in .lub1{display:flex;align-items:center;gap:10px}',
     '.gl-card .lub.ds-fold-in .lub-sw{flex:1 1 auto;width:auto;min-width:0}',
@@ -44,7 +62,10 @@
     if (!sel || !t) return;
     var tx = (t.textContent || '').trim() + (m && m.textContent ? ' ' + m.textContent.trim() : ''), kk = (k && k.textContent || '').trim();
     var v = /schedule/i.test(kk) ? 'Schedule \u00b7 ' : '';
-    var h = '<b></b>'; if (sel._t !== v + tx) { sel._t = v + tx; sel.textContent = v + tx; }
+    /* schedule view: the day and time of day ride on the selection line (gray), not beside the series name where it would not fit */
+    var c = B.querySelector('.lub2 .lub-c'), day = v && c ? (c.textContent || '').trim() : '';
+    var key = v + tx + '|' + day;
+    if (sel._t !== key) { sel._t = key; sel.textContent = v + tx; if (day) { var sp = document.createElement('span'); sp.textContent = day; sel.appendChild(sp); } }
   }
   function foldCard(C, B) {
     if (C.querySelector('.ds-fold-in')) return;
@@ -66,7 +87,7 @@
     var n = B.querySelector('.lub-n'), n2 = row.querySelector('.lub-n'), f = B.querySelector('.lub-f'), f2 = row.querySelector('.lub-f');
     if (n && n2 && n2.textContent !== n.textContent) n2.textContent = n.textContent;
     if (f && f2 && f2.className !== f.className) f2.className = f.className;
-    var s1 = B.querySelector('.lub-sel'), s3 = row.querySelector('.lub-sel'); if (s1 && s3 && s3.textContent !== s1.textContent) s3.textContent = s1.textContent;
+    var s1 = B.querySelector('.lub-sel'), s3 = row.querySelector('.lub-sel'); if (s1 && s3 && s3.innerHTML !== s1.innerHTML) s3.innerHTML = s1.innerHTML;
   }
   function run() {
     var hosts = [document]; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) hosts.push(h.shadowRoot); });
@@ -76,9 +97,54 @@
         if (B.classList.contains('ds-fold-in')) return;
         css(R); foldBar(B, lu); if (!B.classList.contains('ds-fold')) return; syncSel(B);
         var op = lu.parentNode && lu.parentNode.querySelector('.ss-op.gl'), C = op && op.querySelector('.gl-card');
-        if (C) { foldCard(C, B); mirror(C, B); }
+        if (C) { foldCard(C, B); mirror(C, B); setupFold(op, C, B, lu); }
       });
     });
   }
+  /* the fold: one pass per frame while scrolling */
+  var F = [];
+  function setupFold(op, C, B, lu) {
+    if (op._dsf || !matchMedia('(max-width:899px)').matches) return;
+    op._dsf = 1; op.classList.add('ds-fold-op'); B.classList.add('ds-fold-on');
+    var dim = document.createElement('i'); dim.className = 'ds-fold-dim'; op.insertBefore(dim, op.firstChild);
+    var f = { op: op, C: C, B: B, lu: lu, dim: dim, sh: C.querySelector('.gl-sh'), lr: C.querySelector('.gl-lr'), t: C.querySelector('.gl-t') };
+    F.push(f); align(f);
+  }
+  function align(f) {   /* put the bar's slot exactly under the card: bar bottom = card bottom */
+    f.lu.style.marginTop = '0px'; f.C.style.height = ''; f.C.classList.remove('ds-folding');
+    var cb = f.C.getBoundingClientRect().bottom, bb = f.B.getBoundingClientRect().bottom;
+    if (f.B.classList.contains('ds-stuck')) return;
+    f.shift = Math.round(cb - bb); f.lu.style.marginTop = f.shift + 'px';
+    f.h0 = f.C.offsetHeight; f.hb = f.B.offsetHeight;
+    f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
+  }
+  function fold() {
+    F.forEach(function (f) {
+      if (!f.op.isConnected) return;
+      var top = parseFloat(getComputedStyle(f.B).top) || 0;
+      var cb = f.C.getBoundingClientRect().bottom, end = top + f.hb, start = end + 220;
+      var p = Math.max(0, Math.min(1, (start - cb) / (start - end)));
+      var stuck = f.B.getBoundingClientRect().top <= top + 0.5;
+      if (p > 0 && !stuck) {
+        f.C.classList.add('ds-folding');
+        f.C.style.height = Math.round(f.h0 + (f.hb - f.h0) * p) + 'px';
+        if (f.sh) { f.sh.style.maxHeight = Math.round(f.shH * (1 - p)) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - p * 1.6)); f.sh.style.overflow = 'hidden'; }
+        if (f.lr) f.lr.style.opacity = String(Math.max(0, 1 - p * 1.6));
+        if (f.t) f.t.style.setProperty('font-size', (30 - 4 * p).toFixed(1) + 'px', 'important');
+      } else if (!stuck) {
+        f.C.classList.remove('ds-folding'); f.C.style.height = '';
+        if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
+        if (f.lr) f.lr.style.opacity = '';
+        if (f.t) f.t.style.removeProperty('font-size');
+      }
+      f.B.classList.toggle('ds-stuck', stuck);
+      f.C.classList.toggle('ds-gone', stuck);
+      f.dim.style.opacity = String((p * 0.35).toFixed(3));
+    });
+  }
+  var raf = 0;
+  function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fold(); }); }
+  document.addEventListener('scroll', onScroll, true);
+  addEventListener('resize', function () { F.forEach(align); fold(); });
   setInterval(run, 400);
 })();
