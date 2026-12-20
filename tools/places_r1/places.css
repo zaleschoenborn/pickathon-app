@@ -3432,3 +3432,63 @@ html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-list{display:block}
 #pkgl .pkgl-dd b{font:400 22px/1 var(--ds-font-display,'Pickathon 2014')!important}
 #pkgl .pkgl-dd.on{color:#F2CF62;border-bottom-color:#F2CF62}
 }
+
+/* Dec 19 22:10-22:23 (Studio -736/-738/-741/-743/-745/-749/-754): the compact panel, fixed at the bottom; scrolling shrinks it into the console */
+@media (max-width:899px){
+#pkgl .pkgl-scrim{position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(180deg,rgba(20,17,18,.72),rgba(20,17,18,0));pointer-events:none;z-index:3;display:none}
+html.pkgl-full #pkgl .pkgl-scrim{display:block}
+#pkgl .pkgl-dots{z-index:4}
+#pkgl .pkgl-cap{position:absolute;top:calc(36px + env(safe-area-inset-top));left:70px;right:70px;bottom:auto;z-index:4;text-align:center;font:600 12.5px/1.2 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+html.pkgl-full #pkgl .pkgl-cap{display:block}
+html.pkgl-con #pkgl .pkgl-cap,html.pkgl-con #pkgl .pkgl-dots{display:none}
+#pkgl .pkgl-card{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-card{bottom:calc(12px + env(safe-area-inset-bottom))}
+html.pkgl-con #pkgl .pkgl-card{transform:translateY(40px);opacity:0;pointer-events:none}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-ser{display:none}
+html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-bg-strong,rgba(36,31,33,.9))}
+#pkgl .pkgl-card.is-compact{padding:14px 14px 10px}
+#pkgl .pkgl-r1{display:flex;align-items:center;gap:12px}
+#pkgl .pkgl-lt{width:44px;height:44px;border-radius:12px;background:#F2EDE3}
+#pkgl .pkgl-lt .pkgl-em{width:30px;height:30px;background:#2B2628}
+#pkgl .pkgl-lt svg{width:24px;height:24px;color:#2B2628}
+#pkgl .pkgl-r1 .pkgl-tt{flex:1;min-width:0}
+#pkgl .pkgl-r1 .ds-gk{margin:0 0 4px}
+#pkgl .pkgl-r1 .ds-gt{font-size:26px}
+#pkgl .pkgl-r1 .ds-gt.pkgl-gtp{font-size:22px}
+#pkgl .pkgl-play{width:48px;height:48px}
+#pkgl .pkgl-hk{display:block;width:100%;margin:10px 0 0;padding:0;border:0;background:none;text-align:left;color:#E8E2D6;font:500 14.5px/1.35 var(--ds-font,'Bricolage Grotesque');white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#pkgl .pkgl-hk.open{white-space:normal}
+#pkgl .pkgl-up{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;text-align:left;color:#A89F92;font:500 13px/1.3 var(--ds-font,'Bricolage Grotesque');white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#pkgl .pkgl-up b{color:#F2EDE3;font-weight:700}
+#pkgl .pkgl-up i{font-style:normal;color:#F2CF62;font-size:11px}
+#pkgl .pkgl-emb.is-compact{margin-top:12px;gap:8px;align-items:center}
+#pkgl .pkgl-emb.is-compact button{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ds-glass-well,rgba(242,237,227,.08));box-shadow:inset 0 0 0 1px var(--ds-glass-well-line,rgba(242,237,227,.16))}
+#pkgl .pkgl-emb.is-compact .pkgl-em{width:26px;height:26px;margin:0;background:rgba(242,237,227,.85)}
+#pkgl .pkgl-emb.is-compact [aria-pressed="true"]{background:#F2CF62;box-shadow:none}
+#pkgl .pkgl-emb.is-compact [aria-pressed="true"] .pkgl-em{background:#2B2628}
+#pkgl .pkgl-emb.is-compact .pkgl-at{box-shadow:inset 0 -2px 0 #F2EDE3,inset 0 0 0 1px rgba(242,237,227,.3)}
+#pkgl .pkgl-emb.is-compact .pkgl-at .pkgl-em{background:#F2EDE3}
+#pkgl .pkgl-embw .pkgl-pill{width:auto;height:38px;padding:0 12px;border-radius:19px;display:inline-flex;gap:6px;align-items:center;background:rgba(242,237,227,.14);box-shadow:inset 0 0 0 1px rgba(242,237,227,.35);color:#F2EDE3;font:400 12px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+#pkgl .pkgl-pill svg{width:15px;height:15px}
+#pkgl .pkgl-schrow{display:flex;justify-content:space-between;align-items:center;width:100%;margin:12px 0 0;padding:10px 2px 2px;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;cursor:pointer}
+#pkgl .pkgl-schrow b{font:800 12px/1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}
+#pkgl .pkgl-schrow span{font:500 13px/1 var(--ds-font,'Bricolage Grotesque');color:#A89F92}
+#pkgl .pkgl-xpk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#pkgl .pkgl-xpk[hidden]{display:none}
+#pkgl .pkgl-xpk button{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:0;border-radius:12px;background:var(--ds-glass-well,rgba(242,237,227,.08));color:#F2EDE3;font:800 11px/1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.06em;text-transform:uppercase}
+#pkgl .pkgl-xpk button svg{width:16px;height:16px}
+#pkgl .pkgl-xpk [aria-pressed="true"]{background:#F2CF62;color:#2B2628}
+#pkgl .pkgl-xpk .pkgl-off{opacity:.35}
+#pkgl .pkgl-row{align-items:flex-start}
+#pkgl .pkgl-rt{flex:1}
+#pkgl .pkgl-st{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-top:2px}
+#pkgl .pkgl-st svg{width:22px;height:22px;fill:none;stroke:#C9C1B4;stroke-width:1.8;stroke-linejoin:round}
+#pkgl .pkgl-st.on svg,#pkgl .pkgl-st[aria-pressed="true"] svg{fill:#F2CF62;stroke:#F2CF62}
+#pkgl .pkgl-front .pkgl-xp{height:58px;gap:5px}
+#pkgl .pkgl-front .pkgl-grid{gap:7px;margin-top:12px}
+}
+@media (max-width:899px){
+#pkgl .pkgl-embw{display:flex;align-items:center;gap:8px;margin-top:12px;min-width:0}
+#pkgl .pkgl-embw .pkgl-emb.is-compact{margin-top:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#pkgl .pkgl-embw .pkgl-emb.is-compact::-webkit-scrollbar{display:none}
+}
