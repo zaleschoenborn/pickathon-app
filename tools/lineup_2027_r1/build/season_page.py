@@ -71,7 +71,7 @@ def sty(n, y):
         _a = _N2A.get(_akey(n), set())
         if len(_a) == 1: v = _STY.get((next(iter(_a)), str(y)))
     if v is None: _STY_MISS.add((n, str(y))); return []
-    return sorted(v, key=lambda x: STY7.index(x) if x in STY7 else 99)
+    return list(v)   # Dec 19 (ds-696): Lineup's own order, so the first style is the act's main one (Hudson Freeman: Folk first, not Rock)
 def season_page(y):
     P = d['yearBrand'][y]; yp = d['yearPhotos'].get(y, {})
     allb = d['yearBill'][y]; music = [x for x in allb if not x.get('c')]
