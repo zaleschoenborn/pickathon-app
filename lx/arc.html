@@ -1483,6 +1483,9 @@ function glCss() {
     '.sx-gl .sx-gllc{font:600 14px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
     '.sx-gl .ds-gcard{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5}',
     '.sx-gl .sx-glln{min-height:44px}',
+    '.sx-gl .sx-gllr{display:flex;align-items:stretch;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.12)}',
+    '.sx-gl .sx-gllr .sx-glln{flex:1;margin:0!important;border-top:0!important;gap:12px}',
+    '.sx-gl .sx-glsh2{flex:none;width:44px;height:44px;align-self:flex-end;display:grid;place-items:center;padding:0;border:0;background:none;color:#F2EDE3;cursor:pointer}',
     '#arc .sx .sx-ov .sx-oser:not(#pkz){font-size:12px!important;letter-spacing:.08em}',
     '#arc .sx .sx-ph .sx-yb:not(#pkz){font-size:14px!important}',
     '#arc .sx .ut .mt:not(#pkz),#arc .ut .mt:not(#pkz){font-size:12px!important;letter-spacing:.06em}',
@@ -1522,7 +1525,8 @@ function glHero(sh, y) {
     '<div class="ds-glass ds-gcard"><div class="ds-grow"><span class="sx-gllogo">' + (mk ? '<i style="--m:url(' + mk + ')"></i>' : '') + '</span>' +
     '<span class="ds-gttl"><p class="ds-gt">' + esc(s.t) + '</p></span></div>' +
     '<p class="sx-glpl"></p>' +
-    '<button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">Season ' + esc(y) + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes') + '</span></button></div></section>';
+    '<div class="sx-gllr"><button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">Season ' + esc(y) + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes') + '</span></button>' +
+    '<button type="button" class="sx-glsh2" aria-label="Share ' + esc(s.t) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div></section>';   /* R002: share in the card's last row */
 }
 function glSync() {
   var g = $('.sx-gl'); if (!g || !CUR) return; var sh = CUR.sh, y = CUR.y, s = SH[sh], ix = showEps(sh, y), e0 = ix.length ? E[ix[0]] : null, sea = (s.sea || {})[y];
@@ -1543,7 +1547,7 @@ function glSync() {
   if (!g._w) { g._w = 1;
     g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation();
       if (b.classList.contains('sx-glx')) { try { v.pause(); } catch (x) {} back(); return; }
-      if (b.classList.contains('sx-glsh')) { var su = location.href.split('#')[0] + '#/watch?s=' + encodeURIComponent(SH[CUR.sh].t) + '&y=' + encodeURIComponent(CUR.y);
+      if (b.classList.contains('sx-glsh') || b.classList.contains('sx-glsh2')) { var su = location.href.split('#')[0] + '#/watch?s=' + encodeURIComponent(SH[CUR.sh].t) + '&y=' + encodeURIComponent(CUR.y);
         if (navigator.share) navigator.share({ title: SH[CUR.sh].t + ' \u00b7 Pickathon ' + CUR.y, url: su }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(su); return; }
       if (b.classList.contains('sx-glgo')) { try { v.pause(); } catch (x) {} play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' \u00b7 ' + yl(CUR.y), true); return; }
       if (b.classList.contains('sx-glln') && window.__pkSeriesNotes) window.__pkSeriesNotes(true); });

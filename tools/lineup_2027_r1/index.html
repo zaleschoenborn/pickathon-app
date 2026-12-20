@@ -2784,6 +2784,10 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2-m .pk-tier{font-size:12px!important}
 .ssl b.t0,.ssl b.t1{font-size:12px!important}
 .pkpl-sgg .pkpl-sgc .pkpl-sgnm:not(#pkz){-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important;white-space:normal!important}
+/* R002 (Zale Dec 20 00:40): share sits in the glass card's last row, beside LINER NOTES */
+.gl-card .gl-lr{display:flex;align-items:stretch;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.gl-card .gl-lr .gl-ln:not(#pkz){flex:1;margin:0;border-top:0}
+.gl-card .gl-sh2{flex:none;width:44px;height:44px;align-self:flex-end;display:grid;place-items:center;padding:0;border:0;background:none;color:#F2EDE3;cursor:pointer}
 /* pick.css (Dec 2): the shared picker box and sheet */
 .pk{position:relative;flex:1;min-width:0}
 .pk-b{width:100%;min-height:56px;border:2px solid #D6B54A;border-radius:10px;background:#2B2628;color:#F3EEE3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;text-align:left;cursor:pointer;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -4317,6 +4321,9 @@ function glCss() {
     '.sx-gl .sx-gllc{font:600 14px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
     '.sx-gl .ds-gcard{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5}',
     '.sx-gl .sx-glln{min-height:44px}',
+    '.sx-gl .sx-gllr{display:flex;align-items:stretch;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.12)}',
+    '.sx-gl .sx-gllr .sx-glln{flex:1;margin:0!important;border-top:0!important;gap:12px}',
+    '.sx-gl .sx-glsh2{flex:none;width:44px;height:44px;align-self:flex-end;display:grid;place-items:center;padding:0;border:0;background:none;color:#F2EDE3;cursor:pointer}',
     '#arc .sx .sx-ov .sx-oser:not(#pkz){font-size:12px!important;letter-spacing:.08em}',
     '#arc .sx .sx-ph .sx-yb:not(#pkz){font-size:14px!important}',
     '#arc .sx .ut .mt:not(#pkz),#arc .ut .mt:not(#pkz){font-size:12px!important;letter-spacing:.06em}',
@@ -4356,7 +4363,8 @@ function glHero(sh, y) {
     '<div class="ds-glass ds-gcard"><div class="ds-grow"><span class="sx-gllogo">' + (mk ? '<i style="--m:url(' + mk + ')"></i>' : '') + '</span>' +
     '<span class="ds-gttl"><p class="ds-gt">' + esc(s.t) + '</p></span></div>' +
     '<p class="sx-glpl"></p>' +
-    '<button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">Season ' + esc(y) + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes') + '</span></button></div></section>';
+    '<div class="sx-gllr"><button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">Season ' + esc(y) + ' \u00b7 ' + ix.length + (ix.length === 1 ? ' episode' : ' episodes') + '</span></button>' +
+    '<button type="button" class="sx-glsh2" aria-label="Share ' + esc(s.t) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div></section>';   /* R002: share in the card's last row */
 }
 function glSync() {
   var g = $('.sx-gl'); if (!g || !CUR) return; var sh = CUR.sh, y = CUR.y, s = SH[sh], ix = showEps(sh, y), e0 = ix.length ? E[ix[0]] : null, sea = (s.sea || {})[y];
@@ -4377,7 +4385,7 @@ function glSync() {
   if (!g._w) { g._w = 1;
     g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation();
       if (b.classList.contains('sx-glx')) { try { v.pause(); } catch (x) {} back(); return; }
-      if (b.classList.contains('sx-glsh')) { var su = location.href.split('#')[0] + '#/watch?s=' + encodeURIComponent(SH[CUR.sh].t) + '&y=' + encodeURIComponent(CUR.y);
+      if (b.classList.contains('sx-glsh') || b.classList.contains('sx-glsh2')) { var su = location.href.split('#')[0] + '#/watch?s=' + encodeURIComponent(SH[CUR.sh].t) + '&y=' + encodeURIComponent(CUR.y);
         if (navigator.share) navigator.share({ title: SH[CUR.sh].t + ' \u00b7 Pickathon ' + CUR.y, url: su }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(su); return; }
       if (b.classList.contains('sx-glgo')) { try { v.pause(); } catch (x) {} play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' \u00b7 ' + yl(CUR.y), true); return; }
       if (b.classList.contains('sx-glln') && window.__pkSeriesNotes) window.__pkSeriesNotes(true); });
@@ -5557,7 +5565,7 @@ function pkPick(box, opt) {
       C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : '<img src="i/ytile/y' + esc2(yr) + '.png" alt=""' + (bdg ? ' onerror="this.onerror=null;this.src=\'' + esc2(bdg.getAttribute('src')) + '\'"' : '') + '>')   /* Dec 19 (ds-770): Artwork's past-summer player tiles (artwork-61) */ + '</span>' +
         '<span class="ds-gttl"><p class="ds-gt gl-t">Pickathon ' + esc2(yr) + '</p></span></div>' +
         '<p class="gl-pl gl-sh">' + esc2(SH) + '</p>' +
-        '<button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button>';
+        '<div class="gl-lr"><button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button><button type="button" class="gl-sh2" aria-label="Share ' + (y27 ? 'the 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>';   /* R002 (Zale Dec 20 00:40): share sits in the glass card's last row */
       /* Dec 20 (Zale 00:10 via ds-796/801, entry_mock_v2): the performer in the picture sits ON the photo (name, style, gold play disc beside),
          the card is the lineup's: "Pickathon 2027", no kicker, its one line, LINER NOTES and the count. The 2027 opening also lists the
          first 12 names top right under the lineup or style name. */
@@ -5586,6 +5594,8 @@ function pkPick(box, opt) {
       function play() { var c = cardOf(cur); if (c) c.click(); }
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
+        var sb = e.target.closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;
+          if (navigator.share) navigator.share({ title: st, url: su }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(su); return; }
         var b = e.target.closest('button'); if (!b) return; e.stopPropagation();
         if (b.classList.contains('gl-p')) { play(); return; }
         if (b.classList.contains('gl-ln')) { if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); }
