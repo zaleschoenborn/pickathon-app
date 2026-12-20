@@ -58,7 +58,7 @@ def _rows(pat):
 STORY = {}
 # Dec 19 (copy_review): the one live story file (stream/shelf_story_live.csv, staged from Copy's file through CURRENT.md) when present; chunks otherwise
 for _f, _r in (_rows('stream/shelf_story_live.csv') if os.path.exists(os.path.join(HERE, 'stream/shelf_story_live.csv')) else _rows('stream/shelf_story_*chunk*.csv')):
-    if _r.get('art_id'): STORY[_r['art_id']] = {'closed': _r['story_closed'], 'p2': _r['story_p2'], 'p3': _r['story_p3'], 'caption_2026': _r.get('caption_2026', ''),
+    if _r.get('art_id'): STORY[_r['art_id']] = {'closed': _r['story_closed'], 'p2': _r['story_p2'], 'p3': _r['story_p3'], 'caption_2026': _r.get('caption_2026', ''), 'subject': _r.get('subject', ''),
                                                   'title': _r.get('title', ''), 'file': os.path.basename(_f)}
 # a one-line caption Copy sets on a visit year (Fruit Bats 2015: filmed on the farm, off the lineup)
 VCAP = {(_r['art_id'], str(_r['year'])): _r['caption'] for _f, _r in _rows('stream/*visit_caption*.csv') if _r.get('caption', '').strip()}
@@ -210,6 +210,13 @@ def main():
     targets = []
     if args == ['--all']:
         for s, (a, n) in byslug.items(): targets.append((a, n, s if os.path.exists(os.path.join(REPO, 'lx', 'a', s + '.html')) else ''))
+        # Dec 19: every ART in Copy's live story file gets a record too, even without a Dec 15 shelf_copy row (Bill Callahan, Califone...)
+        have = {x[0] for x in targets}
+        for a, st in STORY.items():
+            if a in have: continue
+            n = (st.get('subject') or '').strip()
+            if not n: continue
+            s = nk(n); targets.append((a, n, s if os.path.exists(os.path.join(REPO, 'lx', 'a', s + '.html')) else ''))
     else:
         for s in args:
             if s not in byslug: sys.exit('no Copy row for slug ' + s)

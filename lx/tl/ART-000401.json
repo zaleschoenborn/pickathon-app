@@ -1,0 +1,234 @@
+{
+ "art_id": "ART-000401",
+ "name": "ELUCID",
+ "built": "2026-12-19",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2022
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/elucid.html"
+ },
+ "counts": {
+  "beats": 9,
+  "repeats": 0,
+  "rooms": 6,
+  "first_reach": 3,
+  "with_copy_text": 0
+ },
+ "story": {
+  "closed": "ELUCID's Save Yourself made Passion of the Weiss's best albums of 2016. I Told Bessie, in 2022, made three year-end lists, including BrooklynVegan's 30 best rap albums. He came to the farm in 2022.",
+  "p2": "REVELATOR made ten year-end lists in 2024, among them BrooklynVegan's top 50 and Crack Magazine's.",
+  "p3": "",
+  "caption_2026": "His one visit to the farm.",
+  "subject": "ELUCID",
+  "title": "An album on ten lists, two years after the farm.",
+  "file": "shelf_story_live.csv"
+ },
+ "beats": [
+  {
+   "date": "2002-07",
+   "y": 2002,
+   "m": 7,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released The Bible and the Gun",
+   "copy_text": "",
+   "source": "ALB-001423",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Save Yourself made year-end lists at Passion of the Weiss",
+   "copy_text": "",
+   "source": "YE:2022:ART-000401:ALB-001249:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020-03",
+   "y": 2020,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released SEERSHIP!",
+   "copy_text": "",
+   "source": "ALB-002563",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:elucid:2022",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/a46719a4d463.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Windmill",
+     "when": "Fri 1 pm",
+     "photo": "tools/lineup_2027_r1/img/a46719a4d463.jpg",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "I Told Bessie made year-end lists at BrooklynVegan, Passion of the Weiss and Rolling Stone",
+   "copy_text": "",
+   "source": "YE:2022:ART-000401:ALB-003898:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "REVELATOR made year-end lists at BrooklynVegan, Crack Magazine and No Ripcord",
+   "copy_text": "",
+   "source": "YE:2022:ART-000401:ALB-005387:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024-12",
+   "y": 2024,
+   "m": 12,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released INTERFERENCE PATTERN",
+   "copy_text": "",
+   "source": "ALB-005714",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released I Guess U Had To Be There on Backwoodz, Rhymesayers",
+   "copy_text": "",
+   "source": "ALB-006759",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-03",
+   "y": 2026,
+   "m": 3,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Discussed working between sessions for solo album Revelator and Armand Hammer's album Mercy with The Alchemist.",
+   "copy_text": "",
+   "source": "RET:ORGB1-0710",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2018-09-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Haunt",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000401"
+  },
+  {
+   "date": "2018-09-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Haunt",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000401"
+  },
+  {
+   "date": "2025-02-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Botanique",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000401"
+  },
+  {
+   "date": "2025-02-08",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Botanique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000401"
+  },
+  {
+   "date": "2025-09-25",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Knockdown Center",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000401"
+  },
+  {
+   "date": "2026-02-06",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Loving Touch",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000401"
+  }
+ ]
+}

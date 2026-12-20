@@ -1,0 +1,432 @@
+{
+ "art_id": "ART-000089",
+ "name": "Bill Callahan",
+ "built": "2026-12-19",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2011
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/billcallahan.html"
+ },
+ "counts": {
+  "beats": 13,
+  "repeats": 0,
+  "rooms": 20,
+  "first_reach": 3,
+  "with_copy_text": 0
+ },
+ "story": {
+  "closed": "Bill Callahan came to the farm in 2011, the year Apocalypse made 11 year-end lists. Sometimes I Wish We Were an Eagle had made 11 in 2009. Dream River in 2013 made 19 lists.",
+  "p2": "Shepherd in a Sheepskin Vest in 2019 made 17, and Gold Record in 2020 made nine.",
+  "p3": "YTI⅃AƎЯ in 2022 made nine lists, and Resuscitate! in 2024 made one.",
+  "caption_2026": "The year Apocalypse came out.",
+  "subject": "Bill Callahan",
+  "title": "From Apocalypse to 19 lists for Dream River.",
+  "file": "shelf_story_live.csv"
+ },
+ "beats": [
+  {
+   "date": "2007",
+   "y": 2007,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Woke on a Whaleheart made year-end lists at Prefix",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-000097:2007",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "Played an NPR Tiny Desk concert",
+   "copy_text": "",
+   "source": "EV:RM0012303",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2009",
+   "y": 2009,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Sometimes I Wish We Were An Eagle made year-end lists at A.V. Club, Clash and Cokemachineglow",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-000014:2009",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:billcallahan:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/fe8e8133f180.jpg",
+   "play": "V28119836/2a76f4f589",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 7:30 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sat 9:45 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Set",
+     "when": "",
+     "photo": "tools/lineup_2027_r1/img/fe8e8133f180.jpg",
+     "play": "V28119836/2a76f4f589"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Apocalypse made year-end lists at Cokemachineglow, Consequence of Sound and Exclaim!",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-000186:2011",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2013",
+   "y": 2013,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Dream River made year-end lists at American Songwriter, Drowned in Sound and MAGNET",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-000388:2013",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019",
+   "y": 2019,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Shepherd in a Sheepskin Vest made year-end lists at Exclaim!, Far Out Magazine and Fopp",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-002213:2019",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2020",
+   "y": 2020,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Gold Record made year-end lists at Gothamist, Les Inrocks and Magnet",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-002703:2020",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2022",
+   "y": 2022,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "YTI⅃AƎЯ made year-end lists at Beats Per Minute, KCRW and OOR",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-004002:2022",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2023-01",
+   "y": 2023,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Deep Is the Way on Dot Dash",
+   "copy_text": "",
+   "source": "ALB-004199",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2024",
+   "y": 2024,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Resuscitate! made year-end lists at Uproxx",
+   "copy_text": "",
+   "source": "YE:2011:ART-000089:ALB-005285:2024",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-02",
+   "y": 2026,
+   "m": 2,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released My Days of 58 on Drag City",
+   "copy_text": "",
+   "source": "ALB-006628",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2026-10",
+   "y": 2026,
+   "m": 10,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Synonym on Universal USA, Blue Note",
+   "copy_text": "",
+   "source": "ALB-007307",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "1999-08-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Union Chapel",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "1999-08-26",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Union Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2005-08-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mohawk Place",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2005-08-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Mohawk Place",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2007-04-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Butlins Minehead Resort",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2007-05-02",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "O2 ABC Glasgow",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2010-02-12",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Café de la Danse",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2011-11-21",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Palladium",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2012-09-22",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Hollywood Theater",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2013-10-06",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Webster Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2014-02-26",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Barcelona Arts On Stage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2015-08-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Live Oak Music Hall & Lounge",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2018-09-25",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Vogue Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2019-10-01",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Usher Hall",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2020-05-31",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Convento São Francisco",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2021-12-21",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2022-10-29",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Far Out Lounge & Stage",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2024-09-24",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Button Factory",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2025-07-13",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Anfiteatro Del Vittoriale",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  },
+  {
+   "date": "2027-01-25",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "West End Cultural Centre (WECC)",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000089"
+  }
+ ]
+}
