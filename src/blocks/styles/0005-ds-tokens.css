@@ -87,6 +87,16 @@
   --ds-r-pill: 999px;
   /* round: actions only */
   --ds-target: 44px;
+  /* GLASS (Dec 19, Zale approved): one material for every floating card, docked bar, series bar and mini player */
+  --ds-glass-bg: rgba(36,31,33,.38);
+  --ds-glass-bg-strong: rgba(36,31,33,.62);
+  --ds-glass-filter: blur(28px) saturate(1.7);
+  --ds-glass-edge: inset 0 .5px 0 rgba(255,255,255,.3), inset 0 0 0 .5px rgba(255,255,255,.1);
+  --ds-glass-lift: 0 18px 40px rgba(0,0,0,.35);
+  --ds-glass-well: rgba(0,0,0,.22);
+  --ds-glass-well-line: rgba(255,255,255,.14);
+  --ds-r-glass: 26px;
+  --ds-fs-caps: 12px; /* letterspaced uppercase kickers and emblem names only (caps read larger); body text stays 14px+ */
   /* minimum tap target */
   --ds-btn-h: 50px;
   /* 50 phone and tablet, 56 desktop */
