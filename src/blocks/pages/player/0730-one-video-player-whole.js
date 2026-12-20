@@ -7389,7 +7389,7 @@
       '.pk-sbar .r2{display:none;align-items:center;gap:10px;margin-top:10px}',
       '.pk-sbar.con .r2{display:flex}',
       '.pk-sbar .r2 .ds-gchips.is-switch{flex:1}',
-      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 14px/1 var(--ds-font-display)!important;text-transform:uppercase;position:relative}',
+      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:44px;font:400 14px/1 var(--ds-font-display)!important;text-transform:uppercase;position:relative}',
       /* hard rules (sitewide_rules 1-2): labels 14px, every target 44px; the slim look stays, the hit area grows */
       '.pk-sbar .r2 .ds-gchip:after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}.pk-sbar .ds-gicon.fl:after{content:"";position:absolute;inset:-2px;border-radius:50%}.pk-sbar .dys button{min-height:44px;position:relative}',
       '.pk-sbar .ds-gicon.fl{width:40px;height:40px;position:relative}.pk-sbar .r1 .ds-gttl{flex:1;min-width:0}.pk-sbar .r1 .ds-gcount{flex:none;margin-left:12px}.pk-sbar .r1 .fl{margin-left:10px}',
@@ -7398,6 +7398,7 @@
       '.pk-sbar .dys{display:none;justify-content:space-between;margin-top:10px;padding:0 6px}',
       '.pk-sbar .dys button{min-width:44px;height:36px;padding:0 6px;border:0;background:none;color:var(--ds-text-2);font:400 17px/1 var(--ds-font-display);text-transform:uppercase;cursor:pointer}',
       '.pk-sbar .dys button.on{color:var(--ds-gold)}',
+      '.pk-sbar .dys button:not(#pkz){height:44px}.pk-sbar .dys button *:not(#pkz){font-size:var(--ds-fs-caps,12px)!important}',
       /* Zale 00:10: on the schedule the day lives in the console (the grid's corner is the back button) */
       '.pk-sbar.con.sch:not(.np) .dys{display:flex}',
       '.pk-sbar .dys button{display:flex;flex-direction:column;align-items:center;gap:5px;height:auto;padding:2px 6px 6px;font:800 var(--ds-fs-caps)/1 var(--ds-font)!important;letter-spacing:.12em;border-bottom:3px solid transparent}',
