@@ -411,3 +411,51 @@ button.ds-sheet-grab::before { top: 18px; }
 @media (min-width: 1024px) {
   html:has(.pk-dbk) .pk-backb { display: none !important; }   /* !important: the bar sets display inline */
 }
+
+
+/* GLASS PATTERN (Dec 19, Zale approved 19:46; spec photo-catalog/design_specs/glass_pattern_dec19_draft1.md).
+   Every series page (2027 Lineup, past summer, place, Farm, band) = one big image + one floating glass card. Pieces:
+   .ds-glass        the material (blur + tint + hairline edge)
+   .ds-gcard        floating card near the bottom of the image (inset 12px, radius 26)
+   .ds-gdock        the same card docked at the top on scroll (radius on the bottom corners only)
+   .ds-gseries      the bar on the bottom edge (series liner notes before anything plays; the mini player after)
+   .ds-gk/.ds-gt/.ds-ghook  kicker, title, hook;  .ds-glogo  logo or emblem tile
+   .ds-gchips/.ds-gchip     switch or many-lineup chips (aria-pressed = picked);  .ds-gplay  the gold play disc
+   .ds-gemb         row of neighborhood emblems (aria-pressed = picked, gold) */
+.ds-glass { background: var(--ds-glass-bg); -webkit-backdrop-filter: var(--ds-glass-filter); backdrop-filter: var(--ds-glass-filter); box-shadow: var(--ds-glass-edge), var(--ds-glass-lift); color: var(--ds-text); }
+.ds-gcard { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; padding: var(--ds-s4) var(--ds-s4) 14px; border-radius: var(--ds-r-glass); }
+.ds-gdock { position: sticky; top: 0; z-index: 6; padding: calc(8px + env(safe-area-inset-top)) 14px 12px; border-radius: 0 0 24px 24px; }
+.ds-gseries { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; gap: var(--ds-s3); min-height: 78px; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+.ds-grow { display: flex; align-items: center; gap: var(--ds-s3); }
+.ds-gttl { flex: 1; min-width: 0; }
+.ds-glogo { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--ds-text); overflow: hidden; }
+.ds-glogo img { width: 72%; height: 72%; object-fit: contain; }
+.ds-glogo.is-full img { width: 100%; height: 100%; object-fit: cover; }
+.ds-gdock .ds-glogo, .ds-gseries .ds-glogo { width: 44px; height: 44px; border-radius: 12px; }
+.ds-gk { margin: 0 0 6px; font: 800 var(--ds-fs-caps)/1 var(--ds-font); letter-spacing: .15em; text-transform: uppercase; color: var(--ds-gold); }
+.ds-gt { margin: 0; font: 400 28px/.95 var(--ds-font-display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-gdock .ds-gt { font-size: 24px; }
+.ds-gseries .ds-gt { font-size: 19px; }
+.ds-ghook { margin: 12px 2px 0; font: 500 15px/1.35 var(--ds-font); color: var(--ds-text); opacity: .92; }
+.ds-gcount { align-self: flex-end; padding-bottom: 2px; font: 600 var(--ds-fs-label)/1 var(--ds-font); color: var(--ds-text-2); white-space: nowrap; }
+.ds-gcount b { color: var(--ds-gold); font-weight: 700; }
+.ds-gctl { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.ds-gchips { flex: 1; min-width: 0; display: flex; gap: var(--ds-s2); overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, black 82%, transparent); mask: linear-gradient(90deg, black 82%, transparent); }
+.ds-gchips::-webkit-scrollbar { display: none; }
+.ds-gchips.is-switch { -webkit-mask: none; mask: none; padding: 3px; border-radius: var(--ds-r-pill); background: var(--ds-glass-well); box-shadow: inset 0 0 0 1px var(--ds-glass-well-line); }
+.ds-gchip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 15px; border: 0; border-radius: var(--ds-r-pill); background: var(--ds-glass-well); box-shadow: inset 0 0 0 1px var(--ds-glass-well-line); color: var(--ds-text); font: 400 14px/1 var(--ds-font-display); text-transform: uppercase; cursor: pointer; }
+.ds-gchips.is-switch .ds-gchip { flex: 1; background: none; box-shadow: none; color: var(--ds-text-2); }
+.ds-gchip[aria-pressed="true"] { background: rgba(242,237,227,.92); box-shadow: none; color: var(--ds-text-on-gold); }
+.ds-gchip svg { width: 16px; height: 16px; flex: none; }
+.ds-gicon { display: grid; place-items: center; flex: none; width: var(--ds-target); height: var(--ds-target); border: 0; border-radius: 50%; background: var(--ds-glass-well); box-shadow: inset 0 0 0 1px var(--ds-glass-well-line); color: var(--ds-text); cursor: pointer; }
+.ds-gplay { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--ds-gold); color: var(--ds-text-on-gold); cursor: pointer; }
+.ds-gdock .ds-gplay, .ds-gseries .ds-gplay { width: var(--ds-target); height: var(--ds-target); background: var(--ds-text); }
+.ds-gemb { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, black 82%, transparent); mask: linear-gradient(90deg, black 82%, transparent); }
+.ds-gemb::-webkit-scrollbar { display: none; }
+.ds-gemb button { flex: none; width: 58px; padding: 0; border: 0; background: none; color: var(--ds-text-2); text-align: center; cursor: pointer; }
+.ds-gemb img { display: block; width: 46px; height: 46px; margin: 0 auto; border-radius: 50%; opacity: .92; }
+.ds-gemb span { display: block; margin-top: 6px; font: 800 var(--ds-fs-caps)/1.1 var(--ds-font); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-gemb [aria-pressed="true"] img { opacity: 1; box-shadow: 0 0 0 2.5px var(--ds-gold); }
+.ds-gemb [aria-pressed="true"] span { color: var(--ds-gold); }
+.ds-gchip:focus-visible, .ds-gicon:focus-visible, .ds-gplay:focus-visible, .ds-gemb button:focus-visible { outline: var(--ds-border) solid var(--ds-gold); outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) { .ds-glass { background: var(--ds-glass-bg-strong); } }
