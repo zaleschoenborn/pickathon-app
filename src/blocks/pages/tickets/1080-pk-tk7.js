@@ -1608,9 +1608,8 @@
           ' on other days'
         : '') +
       '' +
-      (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass)
-        ? '<p class="t7-pass">'
-        : '<p class="t7-pass" hidden>') +
+      /* Dec 20 (Studio -841 #3): the why-this-pass line is said once, on Days; People no longer repeats it */
+      '<p class="t7-pass" hidden>' +
       (U.on && labOn(U.on) && labOn(U.on) !== labOn(onFromRec(r)) && /^(p3|p4)$/.test(r.pass)
         ? 'You picked <b>' +
           esc(labOn(U.on)) +
@@ -3981,6 +3980,13 @@
       hh = hdr && getComputedStyle(hdr).position !== 'static' ? hdr.getBoundingClientRect().height : 0,
       room = window.innerHeight - hh;
     he.style.removeProperty('height');
+    if (R.querySelector('.t8-2p')) {
+      sec.style.setProperty('padding', '0', 'important');
+      sec.style.setProperty('box-sizing', 'border-box', 'important');
+      sec.style.setProperty('min-height', room + 'px', 'important');
+      sec.style.removeProperty('height');
+      return;
+    }
     sec.style.setProperty('box-sizing', 'border-box', 'important');
     sec.style.setProperty('min-height', room + 'px', 'important');
     sec.style.setProperty('height', room + 'px', 'important');
@@ -4046,6 +4052,43 @@
     var i = h.indexOf('<div class="t8-bar"');
     return i < 0 ? h + q : h.slice(0, i) + q + h.slice(i);
   }
+  /* Dec 20 (Zale 13:43 "the desktop steps need love"): laptops get a real two-pane checkout. The step's photo and question fill the
+     left half, fixed under the header; the right half holds the step bar, the choices, the order and one gold Continue. Built by
+     moving the rendered parts, so every step and Home's step one share it. */
+  var T8W = window.innerWidth >= 1024;
+  function t8desk(R) {
+    if (!R || window.innerWidth < 1024) return;
+    var pg = R.querySelector('.t8-page');
+    if (!pg || pg.querySelector('.t8-dk')) return;
+    var he = pg.querySelector('.t8-hero'),
+      strip = pg.querySelector('.t8-strip'),
+      grid = pg.querySelector('.t8-grid');
+    if (!he || !grid) return;
+    var hdr = document.querySelector('header');
+    pg.style.setProperty('--t8-hd', (hdr ? Math.round(hdr.getBoundingClientRect().height) : 0) + 'px');
+    var dk = document.createElement('div'),
+      L = document.createElement('div'),
+      Rt = document.createElement('div');
+    dk.className = 't8-dk';
+    L.className = 't8-dkl';
+    Rt.className = 't8-dkr';
+    L.appendChild(he);
+    if (strip) Rt.appendChild(strip);
+    Rt.appendChild(grid);
+    dk.appendChild(L);
+    dk.appendChild(Rt);
+    pg.appendChild(dk);
+    pg.classList.add('t8-2p');
+  }
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth >= 1024;
+    if (w !== T8W) {
+      T8W = w;
+      try {
+        draw();
+      } catch (x) {}
+    }
+  });
   function t8ic(id) {
     return PIC[id] ? '<svg class="t8-ic" viewBox="0 0 40 40" aria-hidden="true">' + PIC[id] + '</svg>' : '';
   }
@@ -4881,6 +4924,7 @@
         HM8 = 0;
         U.step = st0;
       }
+      t8desk(root);
       if (root.parentElement) {
         root.parentElement.classList.add('h2-s6-t8');
         /* older Home layers pad this section with !important; step one is edge to edge and exactly one screen */
@@ -4927,6 +4971,7 @@
         .replace(/<\/p>/g, '</div>')
         .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
         .replace(/<\/h3>/g, '</div>');
+      t8desk(root);
       if (sheetEl && U.cart) cartSheet();
       tkFrameSync();
       return;

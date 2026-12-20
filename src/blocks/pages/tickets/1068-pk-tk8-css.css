@@ -1666,3 +1666,90 @@ html .t8-sheet .t8-cundo button {
     padding-right: 0;
   }
 }
+
+/* Dec 20 (Zale 13:43): laptops get a two-pane checkout. Left: the step's photo and question, fixed under the header, full height.
+   Right: step bar, choices, the order and one gold Continue, at a comfortable reading size. */
+@media (min-width: 1024px) {
+  #tk7 .t8-page.t8-2p {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  #tk7 .t8-2p .t8-dk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(500px, 46%);
+    min-height: calc(100vh - var(--t8-hd, 0px));
+  }
+  #tk7 .t8-2p .t8-dkl {
+    position: sticky;
+    top: var(--t8-hd, 0px);
+    height: calc(100vh - var(--t8-hd, 0px));
+  }
+  #tk7 .t8-2p .t8-dkl .t8-hero {
+    height: 100%;
+    border-radius: 0;
+  }
+  #tk7 .t8-2p .t8-cap {
+    left: 56px;
+    right: 56px;
+    bottom: 56px;
+  }
+  #tk7 .t8-2p .t8-cap h1 {
+    font-size: 64px;
+    line-height: 1;
+  }
+  #tk7 .t8-2p .t8-cap .ln > div {
+    font-size: 18px;
+  }
+  #tk7 .t8-2p .t8-dkr {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+    padding: 32px 56px 48px;
+  }
+  #tk7 .t8-2p .t8-strip {
+    justify-content: flex-start;
+    padding: 0;
+  }
+  #tk7 .t8-2p .t8-names {
+    gap: 26px;
+  }
+  #tk7 .t8-2p .t8-grid {
+    display: block;
+    margin: 20px 0 0;
+  }
+  #tk7 .t8-2p .t8-body {
+    padding: 8px 0 0;
+  }
+  #tk7 .t8-2p .t8-oc {
+    position: static;
+    margin-top: 28px;
+  }
+  #tk7 .t8-2p .t8-askl {
+    padding: 16px 0 0;
+  }
+  /* the order and Continue ride at the foot of the right pane, so Continue is always on screen */
+  #tk7 .t8-2p .t8-oc {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: 28px;
+    box-shadow: 0 -16px 24px rgba(21, 17, 15, 0.9);
+  }
+  /* a laptop reads at arm's length: the step bar and choices step up a size */
+  #tk7 .t8-2p .t8-names li {
+    font-size: 17px;
+  }
+  #tk7 .t8-2p .t8-tx b {
+    font-size: 18px;
+  }
+  #tk7 .t8-2p .t8-tx small,
+  #tk7 .t8-2p .t8-pm,
+  #tk7 .t8-2p .t8-note,
+  #tk7 .t8-2p .t8-link {
+    font-size: 16px;
+  }
+  #tk7 .t8-2p .t8-pn {
+    font-size: 26px;
+  }
+}
