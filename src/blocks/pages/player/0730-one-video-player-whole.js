@@ -7178,9 +7178,10 @@
     g.insertBefore(dk, g.querySelector('.gsl'));
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
-    m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button>';
+    m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
-    m.querySelector('.w').onclick = function (e) { e.stopPropagation(); phDock(false); gbState(PH.paused ? 'card' : 'play', false); };
+    m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    m.querySelector('.w').onclick = function (e) { e.stopPropagation(); gbFlip(function () { phDock(false); gbState(PH.paused ? 'card' : 'play', false); }); };
     m.querySelector('.pp').onclick = function (e) { e.stopPropagation(); if (fr) phPP(); };
     var $ = function (s) { return g.querySelector(s); };
     var sl = $('.gsl');
@@ -7244,7 +7245,7 @@
         von = false;
         var fast = vd > 40 && vd / Math.max(1, Date.now() - vt0) > 0.5;
         o.style.transition = 'transform .3s cubic-bezier(.2,.8,.25,1)';
-        if (vd > 110 || fast) { o.style.transform = ''; o.style.transition = ''; gbDown(); }
+        if (vd > 110 || fast) { gbFlip(function () { o.style.transform = ''; gbDown(); }); }
         else { o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 320); }
       }, { passive: true });
     }
@@ -7294,7 +7295,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab : '');   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab.replace(/^Pickathon (\d{4})$/, '$1') : '');   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7425,15 +7426,32 @@
     GB.loaded = i; GB.lu = Q[i].u; GB.wt = Date.now();
     try { play(true); } catch (x) {}
   }
+  /* R013/R014: the player and its mini are one object. Going down, the player keeps moving from where the finger left it into the
+     bar at the bottom; coming back, it rises from the bar. One glide, no jump (measure, change, then slide from the old spot). */
+  function gbFlip(change) {
+    var t0 = o.getBoundingClientRect().top;
+    o.style.transition = 'none';
+    change();
+    o.style.transform = 'none';
+    var t1 = o.getBoundingClientRect().top;
+    o.style.transform = 'translateY(' + Math.round(t0 - t1) + 'px)';
+    void o.offsetWidth;
+    o.style.transition = 'transform .34s cubic-bezier(.2,.8,.25,1)';
+    o.style.transform = '';
+    setTimeout(function () { o.style.transition = ''; }, 360);
+  }
   function gbGo(d) {
     if (!Q.length) return;
-    var was = GB.st === 'play';
-    if (fr && !PH.paused) phPP();
+    /* Dec 20 13:47 (Zale, R014): next and back while something plays keep playing, like any music player; when nothing plays they
+       just move the card */
+    var was = GB.st === 'play' && fr && !PH.paused;
+    if (!was && fr && !PH.paused) phPP();
     if (GB.shuf && Q.length > 2) { var j = i; while (j === i) j = Math.floor(Math.random() * Q.length); i = j; }
     else i = (i + d + Q.length) % Q.length;
     gbPaint();
-    if (was) gbState('card', false);
     GB.wt = 0;
+    if (was) { GB.loaded = -1; gbPlayGo(); }
+    else if (GB.st === 'play') gbState('card', false);
   }
   /* pull down / close: playing -> the mini player at the bottom; not playing -> back to the page, the series bar returns */
   function gbDown() {
@@ -7474,7 +7492,7 @@
     if (GB.st === 'play' && !o.classList.contains('pk-vo-dock')) {
       var vh = gbVH();
       if (Math.abs(vh - (parseFloat(g.style.getPropertyValue('--gb-vh')) || 0)) > 2) g.style.setProperty('--gb-vh', vh + 'px');
-      try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
+      try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); if (GB.mini) GB.mini.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
       if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready && !gbDeep()) gbState('card', true);
       else if (gbDeep()) gbIcons(!PH.paused);
     }
@@ -7571,6 +7589,11 @@
       '.pk-sbar.np:not(.nosch) .r2{margin-top:12px}',
       '.pk-gbm .ds-gk .mk{white-space:nowrap;letter-spacing:.08em}.pk-gbm .w{flex:1;min-width:0}.pk-gbm .pp{margin-left:10px}',
       '.pk-gbm .stb{display:none!important}',
+      /* R014: the mini is the dock, compact: same glass, same cream play, a next button, the progress line along its top edge */
+      '.pk-gbm .ds-gt:not(#pkz){font-size:16px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pk-gbm .ds-gk{margin-bottom:3px}.pk-gbm .ds-gk .mk:not(#pkz){letter-spacing:.06em;overflow:visible;text-overflow:clip}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-vo-x:not(#pkz#pkz){display:none!important}',
+      '.pk-gbm .nx{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer;margin-left:2px}',
+      '.pk-gbm .pr{position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}.pk-gbm .pr i{display:block;height:100%;width:0;background:var(--ds-gold)}',
       /* past summers have no schedule (Zale): no switch; the filter sits in the title row */
       '.pk-sbar.nosch .r2{display:none!important}.pk-sbar.nosch .r1 .ds-gcount{display:none}',
       '.pk-sbar .r1 .fl{flex:none}',
