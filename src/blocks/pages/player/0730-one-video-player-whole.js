@@ -7057,7 +7057,15 @@
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
       /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
       '.pk-gbc .gsl{position:absolute;left:12px;right:12px;top:calc(var(--gb-vh,220px) + 6px);z-index:8;display:none;padding:10px 10px 8px 14px;border-radius:20px}',
-      '.pk-gbc.is-play.is-slim .gsl{display:block}',
+      '.pk-gbc.is-play .gsl{display:block;opacity:clamp(0,calc((var(--sp,0) - .45) / .55),1);transform:translateY(calc((1 - var(--sp,0)) * -10px));pointer-events:none;will-change:opacity,transform}',
+      '.pk-gbc.is-play.is-slim .gsl{pointer-events:auto}',
+      /* R013: as the card slides up under the video it softens into the slim row (both follow the scroll, no jump), and the
+         scroll area fades at its top edge so the card passes under the video instead of being cut by a hard line */
+      '.pk-gbc.is-play .ds-gcard.up{opacity:clamp(0,calc(1 - var(--sp,0) * 2.2),1)}',
+      '.pk-gbc.is-play .sc{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18px);mask-image:linear-gradient(180deg,transparent 0,#000 18px)}',
+      /* arrivals: the band card, the mini player and the console rise in rather than pop */
+      '.pk-gbc:not([hidden]) .ds-gcard{animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbm:not([hidden]),.pk-sbar:not([hidden]){animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gsl:not(#pkz){background:rgba(35,30,32,.9)!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
       '.pk-gbc .gsl .r{display:flex;align-items:center;gap:2px}',
       '.pk-gbc .gsl .w{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ds-text);text-align:left;cursor:pointer}',
@@ -7154,7 +7162,11 @@
     sl.querySelector('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     sl.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sc').addEventListener('scroll', function () {
-      var c = $('.ds-gcard'), on = GB.st === 'play' && this.scrollTop > Math.max(40, c.offsetHeight - 30);
+      var c = $('.ds-gcard'), h = c.offsetHeight, st = this.scrollTop;
+      /* the slim row follows the scroll: 0 while the card is in view, 1 once it has gone under the video */
+      var sp = GB.st === 'play' ? Math.max(0, Math.min(1, (st - (h - 74)) / 50)) : 0;   /* starts once the card's control row reaches the slim row, so the two never overlap */
+      g.style.setProperty('--sp', sp.toFixed(3));
+      var on = sp > 0.5;
       if (g.classList.contains('is-slim') !== on) g.classList.toggle('is-slim', on);
     }, { passive: true });
     $('.gc.l').onclick = function (e) { e.stopPropagation(); gbDown(); };

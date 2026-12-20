@@ -3506,3 +3506,11 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-b
 #pkgl .pkgl-hk,#pkgl .pkgl-up{position:relative}
 #pkgl .pkgl-hk::after,#pkgl .pkgl-up::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 #pkgl .pkgl-up{font-size:14px!important}#pkgl .pkgl-up b{font-size:14px!important}
+/* Dec 20 13:15 (Zale, R013; motion owned by Design: Sitewide Rules): the compact card and the console crossfade in the same place
+   at the bottom (the card sinks and fades while the console rises and fades in), instead of the console popping in */
+@media (max-width:899px){
+#pkgl .pkgl-card{transition:transform var(--ds-dur,.26s) var(--ds-ease,ease-out),opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)!important}
+html.pkgl-con #pkgl .pkgl-card{transform:translateY(16px)!important}
+html.pkgl-con.pkgl-full #pkgl .pkgl-ser{animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}
+html.pkgl-full #pkgl .pkgl-cap{animation:pkFade var(--ds-dur,.26s) var(--ds-ease,ease-out)}
+}
