@@ -7377,6 +7377,13 @@
       '.pk-sbar .dys{display:none;justify-content:space-between;margin-top:10px;padding:0 6px}',
       '.pk-sbar .dys button{min-width:44px;height:36px;padding:0 6px;border:0;background:none;color:var(--ds-text-2);font:400 17px/1 var(--ds-font-display);text-transform:uppercase;cursor:pointer}',
       '.pk-sbar .dys button.on{color:var(--ds-gold)}',
+      /* Zale 00:10: on the schedule the day lives in the console (the grid's corner is the back button) */
+      '.pk-sbar.con.sch:not(.np) .dys{display:flex}',
+      '.pk-sbar .dys button{display:flex;flex-direction:column;align-items:center;gap:5px;height:auto;padding:2px 6px 6px;font:800 11px/1 var(--ds-font)!important;letter-spacing:.12em;border-bottom:3px solid transparent}',
+      '.pk-sbar .dys button b:not(#pkz):not(#pkz){font:400 19px/1 var(--ds-font-display)!important;font-family:var(--ds-font-display)!important;letter-spacing:0;color:var(--ds-text)}',
+      /* mock order (schedule_glass_mock_dec20): headline, days, then the switch */
+      '.pk-sbar .r1{order:1}.pk-sbar .dys{order:2;margin:12px 0 2px!important}.pk-sbar .r2{order:3}.pk-sbar .pg{order:4}',
+      '.pk-sbar .dys button.on{border-bottom-color:var(--ds-gold)}.pk-sbar .dys button.on b:not(#pkz):not(#pkz){color:var(--ds-gold)}',
       '.pk-sbar .pg{height:2px;margin:10px 4px 0;border-radius:1px;background:rgba(255,255,255,.16);display:none}.pk-sbar.con .pg{display:block}',
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
       /* something playing and minimized: the mini player rides in the top of the console, one panel */
@@ -7544,8 +7551,8 @@
     if (ni.textContent !== n) ni.textContent = n;
     var pw = (L.querySelector('.lub-pr i') || { style: {} }).style.width || '0';
     b.querySelector('.pg i').style.width = pw;
-    var dy = b.querySelector('.dys'), D2 = L.querySelectorAll('.sgb button'), k2 = Array.prototype.map.call(D2, function (x) { return x.textContent.trim() + (x.classList.contains('on') || x.getAttribute('aria-selected') === 'true' ? '*' : ''); }).join('|');
-    if (dy._k !== k2) { dy._k = k2; dy.innerHTML = Array.prototype.map.call(D2, function (x, j) { var on2 = x.classList.contains('on') || x.getAttribute('aria-selected') === 'true'; return '<button type="button" data-i="' + j + '"' + (on2 ? ' class="on"' : '') + '>' + x.textContent.trim().replace(/\s+/g, ' ').split(' ')[0] + '</button>'; }).join(''); }
+    var dy = b.querySelector('.dys'), D2 = (sbRoot() || L).querySelectorAll('.pkpl-gsbd .pkpl-gsbj'), k2 = Array.prototype.map.call(D2, function (x) { return x.textContent.trim() + (x.classList.contains('on') || x.getAttribute('aria-selected') === 'true' ? '*' : ''); }).join('|');
+    if (dy._k !== k2) { dy._k = k2; dy.innerHTML = Array.prototype.map.call(D2, function (x, j) { var on2 = x.classList.contains('on') || x.getAttribute('aria-selected') === 'true'; return '<button type="button" data-i="' + j + '"' + (on2 ? ' class="on"' : '') + '>' + (function (t) { var m = t.match(/^([A-Za-z]{3})[A-Za-z]*\s*(\d+)?/); return m ? m[1].toUpperCase() + (m[2] ? '<b>' + m[2] + '</b>' : '') : t; })(x.textContent.trim().replace(/\s+/g, ' ')) + '</button>'; }).join(''); }
   }
   function sbSync() {
     var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo'), dock = pOpen && o.classList.contains('pk-vo-dock') && o.classList.contains('pk-gb');
