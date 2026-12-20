@@ -3492,3 +3492,17 @@ html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-b
 #pkgl .pkgl-embw .pkgl-emb.is-compact{margin-top:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 #pkgl .pkgl-embw .pkgl-emb.is-compact::-webkit-scrollbar{display:none}
 }
+/* Dec 20 (Design: Sitewide Rules pass on f7c21a1d, Zale asked for the Studio pass): hard-rule floors on the compact glass panel.
+   Text 14px (12px for letter-spaced caps), 44px targets. Looks the same otherwise. */
+#pkgl .pkgl-xp span{font-size:12px!important}
+#pkgl .pkgl-cap{font-size:14px!important}
+#pkgl .pkgl-schrow{min-height:44px}
+#pkgl .pkgl-schrow span{font-size:14px!important}
+#pkgl .pkgl-up i{font-size:12px!important}
+#pkgl .pkgl-xbtn,#pkgl [class*="pkgl-pick"],#pkgl .pkgl-ems>button:first-child{min-height:44px}
+#pkgl .pkgl-emb.is-compact button{position:relative}
+#pkgl .pkgl-emb.is-compact button::after{content:"";position:absolute;left:-3px;right:-3px;top:-3px;bottom:-3px;height:44px;border-radius:50%}
+#pkgl .pkgl-embw .pkgl-pill{height:44px!important;border-radius:22px!important}
+#pkgl .pkgl-hk,#pkgl .pkgl-up{position:relative}
+#pkgl .pkgl-hk::after,#pkgl .pkgl-up::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+#pkgl .pkgl-up{font-size:14px!important}#pkgl .pkgl-up b{font-size:14px!important}
