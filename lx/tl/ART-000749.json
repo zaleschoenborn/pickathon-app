@@ -19,7 +19,15 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Hannah Read has made music as Lomelda since around 2008. Her 2020 record, Hannah, came out on Double Double Whammy after she recorded it three times, and it made eight year-end lists.",
+  "p2": "In 2022 she brought the band, Andrew Hulett, Alex Peterson, Sam Jordan and Mari Rubio, to the farm, playing the Woods on Saturday and the Galaxy Barn on Sunday.",
+  "p3": "In February 2025 she toured the US on a bill with Greg Mendez and Tomberlin.",
+  "caption_2026": "Hannah Read and band",
+  "subject": "Lomelda",
+  "title": "On tour with Greg Mendez, 2025",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2017",

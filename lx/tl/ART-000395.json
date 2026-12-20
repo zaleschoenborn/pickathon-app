@@ -20,12 +20,13 @@
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Eyal El Wahab grew up in a Yemeni Jewish family in Israel and was a cellist in the Jerusalem Andalusian Orchestra. Then a record of 1960s Yemeni 45s made him quit, learn Arabic and build instruments from junk.",
-  "p2": "In 2019 his band, El Khat, began honing its sound in garages and warehouses, with self-made instruments as an expression of a minimalist life philosophy. Songlines called him a true original. Mute, the third Glitterbeat album from the Berlin band, came out in April 2025.",
-  "p3": "In April 2026 came a live album, El Khat tapes vol. 1. They played the farm that summer, and they were booked for the Richmond Folk Festival in Virginia in October.",
-  "caption_2026": "Instruments built from junk, on the farm in 2026.",
-  "title": "Yemeni melodies on instruments welded from scrap metal, led by Eyal El Wahab.",
-  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+  "closed": "Eyal El Wahab, the leader of El Khat, grew up in a Yemeni Jewish family in Israel and was a cellist in the Jerusalem Andalusian Orchestra. El Khat is his Yemeni-rooted band, now based in Berlin.",
+  "p2": "Mute, their third Glitterbeat album, came out in April 2025. They came to the farm in 2026.",
+  "p3": "They were booked for the Richmond Folk Festival in Virginia in October 2026, after the farm.",
+  "caption_2026": "Their first Pickathon, in 2026.",
+  "subject": "El Khat",
+  "title": "A Berlin band with Yemeni roots.",
+  "file": "shelf_story_live.csv"
  },
  "beats": [
   {

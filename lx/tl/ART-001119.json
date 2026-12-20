@@ -19,7 +19,15 @@
   "first_reach": 5,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Sturgill Simpson paid for High Top Mountain himself, with Dave Cobb producing, and put it out on June 11, 2013. That summer he played the Woods Stage at the farm.",
+  "p2": "Metamodern Sounds in Country Music followed in 2014 and made nine year-end lists, and the Americana awards named him Emerging Act of the Year. A year later his song Turtles All the Way Down won Americana Song of the Year.",
+  "p3": "A Sailor's Guide to Earth in 2016 made 32 year-end lists. At the 2017 Grammys it won Best Country Album and was nominated for Album of the Year, and it won Album of the Year at the Americana awards. Sound & Fury in 2019 made 18 lists and was nominated for Best Rock Album. Cuttin' Grass Vol. 1 won the 2021 Americana Album of the Year, and The Ballad of Dood & Juanita was nominated for the 2022 Grammy for Best Country Album.",
+  "caption_2026": "The summer High Top Mountain came out.",
+  "subject": "Sturgill Simpson",
+  "title": "From a self-funded first record to a Grammy for Best Country Album.",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2004",

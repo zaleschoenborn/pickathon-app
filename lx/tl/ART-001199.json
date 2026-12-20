@@ -17,7 +17,15 @@
   "first_reach": 5,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Maria was born in Puerto Rico and raised in Atlanta, and she met Josh Conway at the Kibitz Room in Canter's Deli, where he was filling in on sound. They recorded both Superclean EPs in their living room, after she drove out to Los Angeles from Atlanta.",
+  "p2": "Superclean, Vol. I came out November 3, 2017, and Vol. II on September 28, 2018. In 2019 they came to the farm.",
+  "p3": "Their full-length debut, CINEMA, came out June 25, 2021 on Atlantic, and its engineers were nominated for a Grammy. In 2024 Submarine made five year-end lists, and the band was nominated for Best New Artist at the 2026 Grammys.",
+  "caption_2026": "Their first year on the farm.",
+  "subject": "The Marias",
+  "title": "From a living room in Los Angeles to a Grammy nomination for Best New Artist.",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2017",

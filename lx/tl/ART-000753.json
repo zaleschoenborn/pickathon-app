@@ -20,7 +20,15 @@
   "first_reach": 4,
   "with_copy_text": 7
  },
- "story": null,
+ "story": {
+  "closed": "Lonnie Holley was born in Birmingham, Alabama in 1950, and from the age of five he picked up trash at a drive-in movie theater, washed dishes and cooked at Disney World. He became a celebrated sculptor and visual artist, and did not begin recording until his early 60s.",
+  "p2": "He came to the farm in 2014, to the Woods Stage and the Lucky Barn, after a month in January at a Robert Rauschenberg Foundation residency on Captiva Island, Florida. His Woods Stage set, with drummer Steven Nistor and trumpeter Kelly Pratt, was filmed and shown on NPR.",
+  "p3": "He was back in 2018, the year MITH, his third album and first on Jagjaguwar, came out September 21, recorded over five years with Richard Swift, Sam Gendel and others. In 2022 he was named a USA Artist Fellow, and Oh Me Oh My followed on March 10, 2023, making best of 2023 lists at Pitchfork, MOJO and The New Yorker. Tonky landed on Nialler9's best of 2025.",
+  "caption_2026": "Sculptor turned songwriter",
+  "subject": "Lonnie Holley",
+  "title": "MITH, then a USA Artist Fellow",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1950",

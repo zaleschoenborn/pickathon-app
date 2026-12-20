@@ -1,0 +1,398 @@
+{
+ "art_id": "ART-000098",
+ "name": "Black Mountain",
+ "built": "2026-12-19",
+ "rules": "tl_feed v1",
+ "pickathon": [
+  2011,
+  2016
+ ],
+ "sources": {
+  "career_points": "sha aa8a5057",
+  "room_steps": "room_steps_all_dec17_v3.csv sha c1c6ee51",
+  "shelf_copy": "shelf_copy_dec15_draft1.csv sha 3c8a5ec1",
+  "shelf_page": "lx/a/blackmountain.html"
+ },
+ "counts": {
+  "beats": 12,
+  "repeats": 0,
+  "rooms": 16,
+  "first_reach": 4,
+  "with_copy_text": 0
+ },
+ "story": {
+  "closed": "Black Mountain is a Vancouver band led by Stephen McBean with keyboardist Jeremy Schmidt and singer Amber Webber; McBean also records as Pink Mountaintops. In the Future, in 2008, made four year-end lists and was shortlisted for the Polaris Prize.",
+  "p2": "Wilderness Heart was longlisted for the Polaris in 2011, the year they first came to the farm.",
+  "p3": "IV, their fourth album, came out April 1, 2016 on Jagjaguwar, produced by Randall Dunn, and was shortlisted for the Polaris. They came back to the farm that year. NPR reviewed it, and Stereogum made it Album of the Week.",
+  "caption_2026": "Back on the farm after IV.",
+  "subject": "Black Mountain",
+  "title": "A Vancouver band, shortlisted for the Polaris twice.",
+  "file": "shelf_story_live.csv"
+ },
+ "beats": [
+  {
+   "date": "2003",
+   "y": 2003,
+   "m": null,
+   "kind": "award_nom",
+   "rank": 5,
+   "checked": "yes",
+   "text": "Nominated for Alternative Album of the Year (2003–present), Juno",
+   "copy_text": "",
+   "source": "AWD:AWDM00447",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2005-01",
+   "y": 2005,
+   "m": 1,
+   "kind": "album",
+   "rank": 2,
+   "checked": "no",
+   "text": "Released Black Mountain on Jagjaguwar",
+   "copy_text": "",
+   "source": "ALB-000740",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Conan O'Brien",
+   "copy_text": "",
+   "source": "EV:RM0012714",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "In The Future made year-end lists at A.V. Club, PopMatters and Q",
+   "copy_text": "",
+   "source": "YE:2011:ART-000098:ALB-000084:2008",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2008",
+   "y": 2008,
+   "m": null,
+   "kind": "origin",
+   "rank": 7,
+   "checked": "yes",
+   "text": "Vancouver band led by Stephen McBean with keyboardist Jeremy Schmidt and singer Amber Webber; McBean also records as Pink Mountaintops.",
+   "copy_text": "",
+   "source": "RET:01426",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010",
+   "y": 2010,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "Wilderness Heart made year-end lists at No Ripcord",
+   "copy_text": "",
+   "source": "YE:2011:ART-000098:ALB-000156:2010",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2010-08",
+   "y": 2010,
+   "m": 8,
+   "kind": "tv",
+   "rank": 2,
+   "checked": "no",
+   "text": "On Late Night with Jimmy Fallon",
+   "copy_text": "",
+   "source": "EV:RM0012734",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2011",
+   "y": 2011,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:blackmountain:2011",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/c68ef8c05362.jpg",
+   "play": "",
+   "sets": [
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:30 pm",
+     "photo": "tools/lineup_2027_r1/img/c68ef8c05362.jpg",
+     "play": ""
+    },
+    {
+     "stage": "Mountain View Stage",
+     "when": "Sun 6:45 pm",
+     "photo": "",
+     "play": ""
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "pickathon",
+   "rank": 0,
+   "checked": "yes",
+   "text": "",
+   "copy_text": "",
+   "source": "lineup:blackmountain:2016",
+   "from": "shelf",
+   "dup_of": "",
+   "photo": "tools/lineup_2027_r1/img/b15cd2ce85bc.jpg",
+   "play": "YBv0haOXpuKc",
+   "sets": [
+    {
+     "stage": "Woods Stage",
+     "when": "Fri 7:40 pm",
+     "photo": "",
+     "play": ""
+    },
+    {
+     "stage": "Galaxy Barn",
+     "when": "Sat 11:40 pm",
+     "photo": "tools/lineup_2027_r1/img/b15cd2ce85bc.jpg",
+     "play": "YBv0haOXpuKc"
+    },
+    {
+     "stage": "Seriously?",
+     "when": "with Black Mountain",
+     "photo": "https://i.ytimg.com/vi/ZTF3ugQG1_w/maxres1.jpg",
+     "play": "YZTF3ugQG1_w"
+    }
+   ],
+   "when": "pickathon",
+   "future": false
+  },
+  {
+   "date": "2016",
+   "y": 2016,
+   "m": null,
+   "kind": "list",
+   "rank": 6,
+   "checked": "yes",
+   "text": "IV made year-end lists at Under the Radar",
+   "copy_text": "",
+   "source": "YE:2011:ART-000098:ALB-001087:2016",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2016-04",
+   "y": 2016,
+   "m": 4,
+   "kind": "record",
+   "rank": 4,
+   "checked": "yes",
+   "text": "IV (Apr 1, 2016, Jagjaguwar) is the fourth album, produced by Randall Dunn, and the first proper follow-up to 2008's In the Future after side projects; McBean had moved to Los Angeles.",
+   "copy_text": "",
+   "source": "RET:01427",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  },
+  {
+   "date": "2019-05",
+   "y": 2019,
+   "m": 5,
+   "kind": "after",
+   "rank": 3,
+   "checked": "yes",
+   "text": "Destroyer (Jagjaguwar, May 24, 2019) was named for a 1985 Dodge; Stephen McBean had just gotten his first driver's license in his late 40s.",
+   "copy_text": "",
+   "source": "RET:02100",
+   "from": "career_points",
+   "dup_of": "",
+   "when": "past",
+   "future": false
+  }
+ ],
+ "rooms": [
+  {
+   "date": "2004-02-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2004-02-08",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Independent",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2005-03-13",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "The Crocodile",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2005-08-02",
+   "tier": 4,
+   "word": "Arenas",
+   "venue": "Air Canada Centre",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2005-11-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Feierwerk",
+   "first": true,
+   "kind": "first_reach",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2005-11-16",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Feierwerk",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2008-08-29",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Royal Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2010-10-05",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Ancienne Belgique",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2011-04-01",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Gagarin 205",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2012-08-23",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Starlite Room",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2015-06-14",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Arena Wien",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2017-03-16",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "The Chapel",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2019-10-26",
+   "tier": 2,
+   "word": "Theaters",
+   "venue": "Cirque Royal / Koninklijk Circus",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2024-09-27",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "Tractor Tavern",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2025-02-15",
+   "tier": 1,
+   "word": "Halls",
+   "venue": "Rickshaw Theatre",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  },
+  {
+   "date": "2026-07-07",
+   "tier": 0,
+   "word": "Clubs",
+   "venue": "dB’s",
+   "first": false,
+   "kind": "year_tier",
+   "art_id": "ART-000098"
+  }
+ ]
+}

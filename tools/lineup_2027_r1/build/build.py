@@ -1631,7 +1631,10 @@ for _r in csv.DictReader(open(ROOT + 'stream/ART_NAME_LOOKUP_v1.csv', encoding='
 # Dec 18 (copy_review-235): Copy's new story fields (story_closed / p2 / p3) ride in stream/shelf_story_*chunk*.csv, one file per chunk, keyed by ART; the newest chunk wins.
 # They replace the older story in the shelf (closed paragraph first, then Read more); the same words ride in lx/tl/<ART>.json as `story`.
 _CHST = {}
-for _shf in sorted(_glob.glob(ROOT + 'stream/shelf_story_*chunk*.csv')):
+# Dec 19 (copy_review): Copy keeps ONE live story file (work/copy_review/shelf/shelf_story_live_dec19_draft1.csv, via CURRENT.md), staged here as
+# stream/shelf_story_live.csv on every build. When it is present it is the only story source; the old chunk files are a fallback only.
+_STF = [ROOT + 'stream/shelf_story_live.csv'] if os.path.exists(ROOT + 'stream/shelf_story_live.csv') else sorted(_glob.glob(ROOT + 'stream/shelf_story_*chunk*.csv'))
+for _shf in _STF:
     for _r in csv.DictReader(open(_shf, encoding='utf-8-sig')):
         _t = '\n'.join(x_.strip() for x_ in (_r.get('story_closed'), _r.get('story_p2'), _r.get('story_p3')) if (x_ or '').strip())
         if _r.get('art_id') and _t: _CHST[_r['art_id'].strip()] = _t

@@ -20,7 +20,15 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Wand formed in Los Angeles in 2013 around Cory Hanson, who had played with Mikal Cronin, PANGEA and Meatbodies, and Ty Segall handpicked them for his God? label at Drag City. Their first three albums arrived within 14 months.",
+  "p2": "They came to the farm in 2015, to the Galaxy Barn on Friday and the Treeline Stage on Saturday, and Pickathon filmed Hanson for a Slab Session in an overgrown pocket of the farm. Plum, their fourth LP, came out in 2017, their first new album in two years.",
+  "p3": "The day the Plum tour ended, Hanson announced the Perfume EP, recorded between tours and fire seasons in Grass Valley, and Drag City released it May 25, 2018. That August they played Treeline, the Mt Hood Stage and the Luna. Vertigo came out July 26, 2024 on Drag City and made three best of 2024 lists.",
+  "caption_2026": "Los Angeles psych, five years in",
+  "subject": "Wand",
+  "title": "Vertigo in 2024",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2013",

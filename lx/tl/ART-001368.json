@@ -19,7 +19,15 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Zephaniah OHora is a New Hampshire native based in Brooklyn who booked Skinny Dennis, the country bar, in 2013 and sang for the Honeyfingers before fronting the 18 Wheelers.",
+  "p2": "His debut, This Highway, came out in 2017, and Pickathon's bio called him a pillar of the burgeoning country western scene in New York City. He played the Galaxy Barn on Friday and the Lucky Barn on Saturday in 2018.",
+  "p3": "Listening to the Music followed in 2020 on Last Roundup, announced with the lead single All American Singer.",
+  "caption_2026": "Brooklyn country",
+  "subject": "Zephaniah OHora",
+  "title": "Listening to the Music in 2020",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2013",

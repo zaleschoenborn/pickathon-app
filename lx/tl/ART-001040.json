@@ -19,7 +19,15 @@
   "first_reach": 4,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Sampa Tembo, who records as Sampa the Great, moved from Australia back to Zambia in 2020 when the pandemic shut down touring, and said she had to prove herself again in her own country. She called it a very important journey back home.",
+  "p2": "She played the Paddock on Saturday and the Woods on Sunday in 2022, a month before her album As Above, So Below came out on September 9.",
+  "p3": "That month she opened Billie Eilish's Australian tour, and Nataal said the album ignores the traditional tropes of genre and style. In 2026 she announced Nu Zamrock, her first album in four years.",
+  "caption_2026": "Back home in Zambia",
+  "subject": "Sampa the Great",
+  "title": "Nu Zamrock, announced 2026",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2020",

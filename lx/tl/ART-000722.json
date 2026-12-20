@@ -17,7 +17,15 @@
   "first_reach": 0,
   "with_copy_text": 2
  },
- "story": null,
+ "story": {
+  "closed": "Leroy Thomas was born in 1965 and raised in Elton, Louisiana, the son of zydeco drummer and bandleader Leo 'The Bull' Thomas. He formed the band the Zydeco Roadrunners in 1998.",
+  "p2": "He played the farm in 2014, including the Pumphouse Sessions, which WWOZ filmed. His album We Love You Leroy! came out on Maison de Soul on August 4, 2015, and Rockin' the Bayou followed nearly a decade later.",
+  "p3": "",
+  "caption_2026": "Zydeco from Elton",
+  "subject": "Leroy Thomas",
+  "title": "Pumphouse Sessions",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1998",

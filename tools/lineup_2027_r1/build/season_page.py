@@ -175,6 +175,7 @@ def season_page(y):
           y, y, ''.join('<option>%s</option>' % E(g) for g in gs), sum(1 for x in acts if x['u']), sum(1 for x in acts if x['u']),   # Dec 19 (ds-675): count what plays
           ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
               E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', img(x['p'], 480, 72), fpos(x['p'], FOC), E(x['n']), E(x['l'])) for x in order))
+    h += _ser_json('lu%s' % y, y, sum(1 for x in acts if x['u']))
     return h
 
 # Dec 11 19:17 (Zale: "push what we have now including a 2027 lineup prototype"). The 2027 Lineup page in the season format,
@@ -219,6 +220,27 @@ try:
             # Dec 13 17:12 (Zale): the photo carries the HOOK, like the archive blurb (Copy Review's lead_line); the catchline stays the liner notes title
             if (_r.get('lint') or 'ok').strip() in ('', 'ok') and (_r.get('lead_line') or '').strip(): _CATCH[_canon(_r['act'])] = _r['lead_line'].strip()
 except Exception as _e: print('catchlines', _e)
+
+# Dec 19 (ds-723, glass_pattern_dec19): the series liner notes for the bottom bar, read by window.__pkSeriesData(key) in lx.js.
+# 2027: the story of Pickathon by era (d['eras']); a past summer: its era, then that summer (d['yearStory']). Words are held copy only.
+def _ser_json(key, y, n_acts):
+    import json as _j
+    eras = d.get('eras') or []
+    def era_of(yy):
+        for e in eras:
+            if int(e.get('a') or 0) <= int(yy) <= int(e.get('b') or 9999): return e
+        return eras[-1] if eras else None
+    if key == 'lu27':
+        beats = [{'y': e.get('lab', ''), 't': e.get('h', ''), 'd': e.get('t', ''), 'now': i == len(eras) - 1} for i, e in enumerate(eras)]
+        D = {'title': 'The 2027 Lineup', 'kicker': 'Music \u00b7 %d acts' % n_acts, 'beats': beats}
+    else:
+        ys = (d.get('yearStory') or {}).get(str(y)) or {}
+        e = era_of(y)
+        beats = ([{'y': e.get('lab', ''), 't': e.get('h', ''), 'd': e.get('t', ''), 'now': False}] if e else []) + \
+                ([{'y': str(y), 't': ys.get('headline', ''), 'd': ys.get('story', ''), 'now': True}] if ys.get('headline') else [])
+        D = {'title': 'Pickathon %s' % y, 'kicker': 'Music \u00b7 %d acts' % n_acts, 'hook': ys.get('headline', ''), 'beats': beats}
+    return '<script type="application/json" class="lxser" data-k="%s">%s</script>' % (key, _j.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
+
 P27BIO = {}
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
@@ -336,4 +358,5 @@ def lineup27_page(y):
           y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order),
           json.dumps(_sch_photos(), separators=(',', ':')).replace('</', '<\\/'))
     h += RCOL
+    h += _ser_json('lu27', y, len(music))
     return h

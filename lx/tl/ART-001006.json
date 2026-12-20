@@ -19,7 +19,15 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Sisters Leah Song and Chloe Smith were raised in Atlanta by a fiddler mother and a sculptor father, and they recorded their first album, Leah and Chloe, in a friend's basement studio in 2005. Scale Down followed in March 2007.",
+  "p2": "After a tour of Scotland in 2014 they decided to slow down and stay, and they began the Slow Music Movement as a rooted way of touring. Alive, a live album, came out in September 2017, and in 2018 they came to the farm, the Mt Hood Stage on Friday and the Starlight Stage on Saturday.",
+  "p3": "Leylines, produced by Joe Henry, came out May 3, 2019. Folk and Anchor, in 2024, made PopMatters' list of the ten best folk albums of the year.",
+  "caption_2026": "Sisters, banjo and fiddle",
+  "subject": "Rising Appalachia",
+  "title": "Leylines in 2019",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2005",

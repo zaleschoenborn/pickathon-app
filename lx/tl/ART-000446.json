@@ -21,12 +21,13 @@
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Forty Feet Tall is a post-punk quartet that started in Los Angeles and now calls Portland home. They played the farm in 2025, as a steady run of singles led up to a full album at the end of the summer.",
-  "p2": "Clean the Cage, produced by Cameron Spies, came out on Le Cepe on August 22, 2025, and a first tour of the UK and Europe was planned for that fall. In November 2025 they opened shows in Portland for Shame and Wine Lips.",
-  "p3": "In 2026 Willamette Week named them No. 2 on its list of the year's best new bands, voted by their peers, and profiled them in April while they worked on a fourth album. They were back on the farm that summer.",
-  "caption_2026": "Back for a second summer, No. 2 on Willamette Week's best new bands list.",
-  "title": "Portland post-punk with hometown grit.",
-  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+  "closed": "Forty Feet Tall is a post-punk quartet, LA-born and Portland-based. Their LP Clean the Cage, produced by Cameron Spies, came out on Le Cepe on August 22, 2025, and they planned a first UK and Europe tour that fall.",
+  "p2": "They came to the farm in 2025 and again in 2026. In November 2025 they opened for Shame and for Wine Lips in Portland.",
+  "p3": "Willamette Week profiled them in April 2026 while they worked on a fourth album after Clean the Cage.",
+  "caption_2026": "Back on the farm in 2026.",
+  "subject": "Forty Feet Tall",
+  "title": "Two summers around Clean the Cage.",
+  "file": "shelf_story_live.csv"
  },
  "beats": [
   {

@@ -20,7 +20,15 @@
   "first_reach": 4,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Pickathon first hosted Phosphorescent in 2012, between Here's to Taking It Easy and the album that would make him, Muchacho. Matthew Houck, an Alabama native by way of Athens, Georgia, and Brooklyn, had been recording under that name since 2001.",
+  "p2": "Muchacho came out in 2013, and Houck told Pitchfork he \"lost the place, lost the girl, and lost my mind\" along the way. By 2018 he had moved to Nashville, built a studio and had two children. He came back to the farm that summer to headline, days after announcing C'est La Vie, his first album in five years.",
+  "p3": "C'est La Vie, made at that studio, came out October 5, 2018 and landed on year-end lists from Double J to MOJO. Six years later Revelator was his first album for Verve, about home, partnership and family, which by then meant a studio and two children in Nashville.",
+  "caption_2026": "Before the breakout",
+  "subject": "Phosphorescent",
+  "title": "From Brooklyn to a Nashville studio",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2001",

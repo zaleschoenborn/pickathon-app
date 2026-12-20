@@ -20,12 +20,13 @@
   "with_copy_text": 5
  },
  "story": {
-  "closed": "Dan Wriggins writes songs his own band describes as music for hunting and fishing, and for loitering outside a roadhouse on the haunted tundra. Okay in elevators, not great for dinner. Friendship plays dry, poetic indie rock with pedal steel.",
-  "p2": "Love the Stranger, their 2022 record, landed on BrooklynVegan's list of the year's 50 best albums. Caveman Wakes Up followed on Merge on May 16, 2025, and Stereogum made it Album of the Week. Four year-end lists, Rolling Stone's best indie rock albums among them, named it too.",
-  "p3": "In 2026 they came to the farm for the first time. They had announced a spring run of dates across the UK and Europe, including the Kilkenny Roots Festival in Ireland.",
-  "caption_2026": "First time on the farm, a year after Caveman Wakes Up.",
-  "title": "Dry, poetic indie rock with pedal steel, on Merge.",
-  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+  "closed": "Friendship's album Caveman Wakes Up came out on Merge on May 16, 2025 and was Stereogum's Album of the Week. They announced 2026 tour dates, including a May 2026 UK and European run, and in 2026 they came to the farm.",
+  "p2": "",
+  "p3": "",
+  "caption_2026": "Their first Pickathon, in 2026.",
+  "subject": "Friendship",
+  "title": "Caveman Wakes Up, on Merge.",
+  "file": "shelf_story_live.csv"
  },
  "beats": [
   {

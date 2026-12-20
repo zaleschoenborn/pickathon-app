@@ -20,12 +20,13 @@
   "with_copy_text": 4
  },
  "story": {
-  "closed": "Fabiano do Nascimento was born in Rio de Janeiro and has lived in Los Angeles since the early 2000s. He plays seven-string guitar, weaving Brazilian rhythms with jazz and ambient electronics.",
-  "p2": "Two of his albums made The Vinyl Factory's year-end lists, in 2015 and 2017. Vila, made with Vittor Santos's sixteen-piece orchestra about the Rio vila of his childhood, came out on Far Out Recordings on February 27, 2026, his second album in three months.",
-  "p3": "He played the farm that summer, and six weeks later KCRW presented him in an acoustic evening at Townhouse Venice on September 13.",
-  "caption_2026": "Six months after Vila, his first summer on the farm.",
-  "title": "A Rio-born guitarist of seven-string Brazilian jazz, in Los Angeles.",
-  "file": "shelf_story_2026_chunk1_dec17_draft1.csv"
+  "closed": "Fabiano do Nascimento is a Rio-born guitarist based in Los Angeles since the early 2000s. Dança dos Tempos made The Vinyl Factory's 50 best LPs of 2015, and Tempo dos Mestres made its 50 favorite albums of 2017.",
+  "p2": "Vila, his record with Vittor Santos's sixteen-piece orchestra about the Rio vila of his childhood, came out February 27, 2026 on Far Out Recordings.",
+  "p3": "He came to the farm that summer, and six weeks later, on September 13, 2026, KCRW presented him in an intimate acoustic evening at Townhouse Venice.",
+  "caption_2026": "His first Pickathon, in 2026.",
+  "subject": "Fabiano do Nascimento",
+  "title": "From a Rio vila to Los Angeles.",
+  "file": "shelf_story_live.csv"
  },
  "beats": [
   {

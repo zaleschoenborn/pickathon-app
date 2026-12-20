@@ -20,7 +20,15 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Laura Veirs is a songwriter from Colorado Springs, based in Portland, Oregon, who has recorded albums since 1999. In 2016 she made the album case/lang/veirs with Neko Case and k.d. lang.",
+  "p2": "She played the farm in 2011 and 2019. The Lookout, her tenth studio album, came out on April 13, 2018, on her own Raven Marching Band label, and NPR called it a buffer to a chaotic world.",
+  "p3": "Found Light, released July 8, 2022, is her first album without producer Tucker Martine since 2001. She co-produced it with Shahzad Ismaily and cut vocals and guitar together.",
+  "caption_2026": "Recording since 1999",
+  "subject": "Laura Veirs",
+  "title": "Found Light",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1999",

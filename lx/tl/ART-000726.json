@@ -19,7 +19,15 @@
   "first_reach": 4,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Lido Pimienta was born in Barranquilla, Colombia, and has been based in Toronto since 2005. Her album La Papessa, from 2016, won the 2017 Polaris Music Prize, the first non-English or French album to win.",
+  "p2": "She played the farm in 2019. That year a song featuring her, Magic, was also nominated in the Polaris Prize's Performances category.",
+  "p3": "",
+  "caption_2026": "Barranquilla to Toronto",
+  "subject": "Lido Pimienta",
+  "title": "La Papessa",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2005",

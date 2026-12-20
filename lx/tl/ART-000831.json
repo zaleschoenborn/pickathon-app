@@ -19,7 +19,15 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Rory Ferreira, a Chicago-born philosophy student better known as the rapper Milo, moved to Los Angeles at 22 with three friends from Wisconsin and was initiated into the Hellfyre Club collective. His debut, A Toothpaste Suburb, came out that September.",
+  "p2": "He left the collective after that debut and launched his own Ruby Yacht imprint. His 2017 album opened with a James Baldwin speech and made six best of 2017 lists, and the next summer he played the Lucky Barn at the farm.",
+  "p3": "Weeks after the farm, on October 1, 2018, Ferreira retired the name Milo, and in 2020 he came back as R.A.P. Ferreira with Purple Moonlight Pages. He had told Vice that Ruby Yacht belonged to a different generation and aesthetic from Hellfyre Club, whose members were eight to ten years older.",
+  "caption_2026": "A name retired",
+  "subject": "Milo",
+  "title": "Retired Milo in 2018",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2011",

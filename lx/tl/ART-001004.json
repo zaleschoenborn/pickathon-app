@@ -19,7 +19,15 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Riley Downing is a Missouri singer-songwriter and a co-lead voice of the New Orleans group The Deslondes. He met Sam Doores at Woodyfest.",
+  "p2": "His solo debut, Start It Over, came out May 14, 2021 on New West. In 2022 he played the Grove on Thursday and Cherry Hill on Friday, the summer The Deslondes' Ways and Means came out on July 8.",
+  "p3": "His second solo album, Landfill Poetry, was reviewed in 2026.",
+  "caption_2026": "Missouri songwriter",
+  "subject": "Riley Downing",
+  "title": "Landfill Poetry, reviewed 2026",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2015",

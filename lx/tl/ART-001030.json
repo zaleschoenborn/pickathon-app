@@ -20,7 +20,15 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Sam Amidon was born in Brattleboro, Vermont in 1981 to folk singing parents who had performed with Bread and Puppet Theater, and he started on fiddle at three. He grew into a singer, fiddler and banjoist who reimagines traditional songs.",
+  "p2": "His Nonesuch run began with Bright Sunny South in 2013 and Lily-O in 2014, made with guitarist Bill Frisell, and he approached the old songs with adventure, not reverence. He first came to the farm in 2015, to the Woods Stage and the Lucky Barn, and sang on the Kronos Quartet's 2017 Folk Songs.",
+  "p3": "The Following Mountain, in 2017, was his first record of all original songs. He toured it in 2018 from Big Ears to an October run across the UK, played the farm again on the Lucky Barn and Treeline Stage, and that November came back to Portland for a Pickathon night at Polaris Hall. A self-titled album of traditional songs followed October 23, 2020, and Salt River landed on Loud and Quiet's best of 2025.",
+  "caption_2026": "Vermont folk, reimagined",
+  "subject": "Sam Amidon",
+  "title": "Salt River in 2025",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1981-06",
