@@ -7050,14 +7050,16 @@
       /* R014 dock */
       '.pk-gbc .gdk{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:14;padding:8px 14px 10px;border-radius:24px;pointer-events:auto;animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gdk:not(#pkz){background:rgba(30,26,28,.95)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
-      '.pk-gbc .gdk:not(#pkz#pkz){display:flex;align-items:center;gap:10px;min-height:84px;padding:10px 6px 10px 10px;box-sizing:border-box;background:#1E1A1C!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 34px rgba(0,0,0,.5)!important}',
+      /* Dec 20 14:44 (Zale picked "Flush to the bottom"): the bar runs to the bottom edge, rounded top corners only; on the band page it
+         is solid and one step lighter than the notes, with a fine top line, so it never blends into them */
+      '.pk-gbc .gdk:not(#pkz#pkz){left:0;right:0;bottom:0;border-radius:22px 22px 0 0;display:flex;align-items:center;gap:10px;min-height:84px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)) 16px;box-sizing:border-box;background:#362F31!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -10px 30px rgba(0,0,0,.45)!important}',
       '.pk-gbc .gdk .tb{flex:none;width:88px;height:50px;border-radius:10px;object-fit:cover;background:#3a3436}',
       '.pk-gbc .gdk .dn:not(#pkz){flex:1;min-width:0;max-height:none;opacity:1;margin:0;overflow:visible}',
       '.pk-gbc .gdk .dn b:not(#pkz#pkz){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       '.pk-gbc .gdk .ctl:not(#pkz){flex:none;margin:0;padding:0;gap:2px;justify-content:flex-end}',
       '.pk-gbc .gdk .ctl .sf,.pk-gbc .gdk .ctl .pv{display:none!important}',
       '.pk-gbc .gdk .ctl .pp:not(#pkz){width:44px;height:44px;margin-right:4px}.pk-gbc .gdk .ctl .pp svg{transform:scale(.8)}',
-      '.pk-gbc .gdk .pr:not(#pkz){position:absolute;left:18px;right:18px;bottom:0;height:2px;margin:0;border-radius:2px;overflow:hidden}',
+      '.pk-gbc .gdk .pr:not(#pkz){position:absolute;left:22px;right:22px;top:0;height:2px;margin:0;border-radius:2px;overflow:hidden}',
       '.pk-gbc .gdk .hdl{display:none!important}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
       /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
@@ -7079,7 +7081,10 @@
       '.pk-gbc .ctl button{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.pk-gbc .ctl button::after{content:"";position:absolute;inset:-10px}',
       '.pk-gbc .ctl .pp::after{inset:-8px}',
       '.pk-gbc .sg{margin:4px 0 0;font:500 16px/1.35 var(--ds-font);color:var(--ds-text-2)}.pk-gbc .sg:empty{display:none}',
-      '.pk-gbc.is-play .bgb:not(#pkz),.pk-gbc.is-play .bgb img:not(#pkz){background:#1C191A!important;opacity:1!important}.pk-gbc.is-play .bgb img{visibility:hidden}',
+      /* Dec 20 14:42 (Zale: missed the color blend): while playing, the band's blurred color comes back, but only below the video
+         (the layer starts at the video's bottom edge, so the picture itself is never touched) and it fades to the page within ~240px */
+      '.pk-gbc.is-play .bgb:not(#pkz){background:#1C191A!important;opacity:1!important;overflow:hidden}',
+      '.pk-gbc.is-play .bgb img:not(#pkz){visibility:visible;opacity:1!important;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.55) 120px,transparent 260px);mask-image:linear-gradient(#000 0,rgba(0,0,0,.55) 120px,transparent 260px);inset:-40px -40px auto -40px;height:340px}',
       '.pk-gbc.is-play{pointer-events:none}.pk-gbc.is-play .sc,.pk-gbc.is-play .top .gc,.pk-gbc.is-play .gsl{pointer-events:auto}',
       '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
@@ -7519,7 +7524,10 @@
   function gbQFill() {
     var L = GQ.querySelector('.ql'); L.textContent = '';
     var n = Q.length;
-    for (var s0 = 0; s0 < n; s0++) { var j = (i + s0) % n; L.appendChild(gbQRow(Q[j] || {}, j)); }
+    /* Dec 20 14:44 (Zale): back lives here; the band before this one leads the list, then Now playing and what comes next */
+    if (n > 1) { var pj = (i - 1 + n) % n, pr = gbQRow(Q[pj] || {}, pj); pr.querySelector('small').textContent = 'Back \u00b7 ' + (pj + 1) + ' of ' + n; L.appendChild(pr); }
+    for (var s0 = 0; s0 < n - (n > 1 ? 1 : 0); s0++) { var j = (i + s0) % n; L.appendChild(gbQRow(Q[j] || {}, j)); }
+    var qs = GQ.querySelector('.qs'); qs.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false');
     L.scrollTop = 0;
     var lab = (shm && (shm.show || shm.label)) || '';
     GQ.querySelector('.qh small').textContent = n + (n === 1 ? ' band' : ' bands') + (lab ? ' \u00b7 ' + lab : '');
@@ -7539,7 +7547,8 @@
       '.pk-gbq .hd i{position:absolute;left:50%;top:12px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:var(--ds-line-strong,rgba(255,255,255,.35))}',
       '.pk-gbq .qh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}',
       '.pk-gbq .qh b{font:800 var(--ds-fs-caps,12px)/1 var(--ds-font);letter-spacing:.16em;text-transform:uppercase;color:var(--ds-text-2)}',
-      '.pk-gbq .qh small{font:800 12px/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-gold,#F2CF62);text-align:right}',
+      '.pk-gbq .qs{flex:none;width:44px;height:44px;margin:-12px -10px -12px 0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ds-text-2);cursor:pointer}.pk-gbq .qs[aria-pressed=true]{color:var(--ds-gold)}',
+      '.pk-gbq .qh{align-items:center!important}.pk-gbq .qh small{margin-left:auto;font:800 12px/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-gold,#F2CF62);text-align:right}',
       '.pk-gbq .ql{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px calc(24px + env(safe-area-inset-bottom));scrollbar-width:none}',
       '.pk-gbq .ql::-webkit-scrollbar{display:none}',
       '.pk-gbq .qr{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:8px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}',
@@ -7556,10 +7565,11 @@
     document.head.appendChild(st);
     var dim = document.createElement('div'); dim.className = 'pk-gbq-dim';
     GQ = document.createElement('section'); GQ.className = 'pk-gbq'; GQ.hidden = true; GQ.setAttribute('aria-label', 'Up next');
-    GQ.innerHTML = '<div class="hd"><i aria-hidden="true"></i><div class="qh"><b>Up next</b><small></small></div></div><div class="ql"></div>';
+    GQ.innerHTML = '<div class="hd"><i aria-hidden="true"></i><div class="qh"><b>Up next</b><small></small><button type="button" class="qs" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button></div></div><div class="ql"></div>';
     document.body.appendChild(dim); document.body.appendChild(GQ);
     GQ._dim = dim;
     dim.onclick = function () { gbQ(false); };
+    GQ.querySelector('.qs').onclick = function (e) { e.stopPropagation(); GB.shuf = !GB.shuf; this.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); var sf = GB.el && GB.el.querySelector('.ctl .sf'); if (sf) sf.setAttribute('aria-pressed', GB.shuf ? 'true' : 'false'); };
     var dk = GB.el && GB.el.querySelector('.gdk');
     if (window.__pkSheetDrag) window.__pkSheetDrag(GQ, {
       grips: [GQ.querySelector('.hd')].concat(dk ? [dk.querySelector('.tb'), dk.querySelector('.dn')] : []),
@@ -7729,7 +7739,9 @@
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
       '.pk-gbm .mh{position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.5);pointer-events:none}',
       /* the mini matches the band page's bar: 84 tall, picture 88x50 at the left, the same type, plain icon buttons */
-      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){height:84px!important}',
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){left:0!important;right:0!important;bottom:var(--pkTab,0px)!important;height:calc(84px + max(0px, env(safe-area-inset-bottom,0px) - var(--pkTab,0px)))!important;border-radius:22px 22px 0 0!important}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-gbm:not(#pkz#pkz){bottom:max(0px, env(safe-area-inset-bottom,0px) - var(--pkTab,0px))!important;padding-left:114px}',
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-fr:not(#pkz#pkz#pkz){left:16px!important}',
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-fr:not(#pkz#pkz){left:10px!important;top:17px!important;width:88px!important;height:50px!important;border-radius:10px!important}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-gbm:not(#pkz){inset:0!important;padding:0 6px 0 108px;gap:2px}',
       '.pk-gbm .nx:not(#pkz),.pk-gbm .qu:not(#pkz){background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;width:40px!important;height:44px!important}',
