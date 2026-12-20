@@ -6988,7 +6988,6 @@
       /* the card */
       '.pk-gbc .ds-gcard{transition:transform .42s cubic-bezier(.2,.7,.3,1)}',
       /* Zale 23:09: label it like the series cards (Starlight): a 48px cream logo tile left of the kicker and the big name */
-      '.pk-gbc .ds-gcard{position:relative}',
       '.pk-gbc .kk:not(#pkz){position:static;margin:0 0 4px 60px;min-height:16px}',
       '.pk-gbc .kk img:not(#pkz){position:absolute;left:var(--ds-s4,16px);top:var(--ds-s4,16px);width:48px;height:48px;border-radius:12px;background:#F2EDE3;padding:5px}',
       '.pk-gbc .kk img[src*="y27-player-tile"]:not(#pkz){padding:0;background:none}',
@@ -7167,7 +7166,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = 'Playing \u00b7 ' + (i + 1) + ' of ' + n;   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n;   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
