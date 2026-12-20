@@ -7045,6 +7045,19 @@
       '.pk-gbc .ctl button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbc .ctl .sf[aria-pressed=true]{color:var(--ds-gold)}',
       '.pk-gbc .ctl .pp{width:64px;height:64px;background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      /* R014 dock */
+      '.pk-gbc .gdk{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:14;padding:8px 14px 10px;border-radius:24px;pointer-events:auto;animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbc .gdk:not(#pkz){background:rgba(35,30,32,.86)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
+      '.pk-gbc .gdk .ctl{margin-top:6px}',
+      '.pk-gbc .gdk .pr{margin:4px 2px 0}',
+      '.pk-gbc .gdk .dn{display:flex;align-items:baseline;gap:8px;margin:2px 4px 0;height:0;opacity:0;overflow:hidden;transition:height var(--ds-dur,.26s) var(--ds-ease,ease-out),opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbc .gdk.named .dn{height:22px;opacity:1}',
+      '.pk-gbc .gdk .dn .dk{font:800 var(--ds-fs-caps,12px)/1 var(--ds-font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-gold);flex:none}',
+      '.pk-gbc .gdk .dn b{font:400 17px/1.1 var(--ds-font-display);color:var(--ds-text);white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0}',
+      '.pk-gbc .gsl{display:none!important}',
+      '.pk-gbc .sc .nts{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}',
+      '.pk-gbc:not(.is-play) .stg:not(#pkz){height:calc(100svh - 104px - env(safe-area-inset-bottom,0px))}',
+      '.pk-vo.pk-vo-dock .pk-gbc .gdk{display:none}',
       /* Dec 20 13:01 (Zale phone test): controls answer the first tap (no double-tap zoom wait, a larger hit area), the song shows,
          the band under the video is dark (no colored band between video and controls), and taps over the playing video reach the
          video layer (Tap for sound and the pull-down) instead of the card */
@@ -7152,6 +7165,17 @@
       '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
       '<div class="gsl ds-glass"><div class="r"><button type="button" class="w" aria-label="Back to the top of the band"><p class="ds-gk"></p><p class="ds-gt"></p></button><button type="button" class="c pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="c pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="c nx" aria-label="Next band">' + GBI.nx + '</button></div><div class="pr" aria-hidden="true"><i></i></div></div>';
     o.appendChild(g);
+    /* Dec 20 13:32 (Zale, R014): one fixed control dock at the bottom of the screen, the same before and while playing. The card's
+       controls and progress line move into it; the name, story and timeline scroll behind it; nothing collapses or re-forms.
+       Dragging the video down shrinks it in place into the mini player at the same spot. */
+    var dk = document.createElement('div');
+    dk.className = 'gdk ds-glass';
+    dk.innerHTML = '<p class="dn"><span class="dk"></span><b></b></p>';
+    var c0 = g.querySelector('.ds-gcard');
+    var pr0 = c0.querySelector('.pr'), ct0 = c0.querySelector('.ctl');
+    if (pr0) dk.appendChild(pr0);
+    if (ct0) dk.appendChild(ct0);
+    g.insertBefore(dk, g.querySelector('.gsl'));
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
     m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button>';
@@ -7165,11 +7189,13 @@
     sl.querySelector('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     sl.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sc').addEventListener('scroll', function () {
-      var c = $('.ds-gcard'), ctl = c.querySelector('.ctl'), gs = $('.gsl');
+      var nm1 = $('.ds-gcard .ds-gt'), dkk = $('.gdk'), topLine = GB.st === 'play' ? gbVH() : 80;
+      if (nm1 && dkk) dkk.classList.toggle('named', nm1.getBoundingClientRect().bottom < topLine + 8);
+      var c = $('.ds-gcard'), ctl = $('.gdk .ctl'), gs = $('.gsl');
       /* the slim row follows the scroll in both states (playing or not): it fades in once the card's own controls have passed
          under where the slim row sits, so play is always on screen and the two never overlap (Zale Dec 20 13:26) */
       var pin = gs.getBoundingClientRect().bottom, cb = ctl.getBoundingClientRect().bottom;
-      var sp = Math.max(0, Math.min(1, (pin + 8 - cb) / 50));   /* starts once the card's control row reaches the slim row, so the two never overlap */
+      var sp = 0;   /* R014: the fixed dock replaces the slim row */   /* starts once the card's control row reaches the slim row, so the two never overlap */
       g.style.setProperty('--sp', sp.toFixed(3));
       var on = sp > 0.5;
       if (g.classList.contains('is-slim') !== on) g.classList.toggle('is-slim', on);
@@ -7257,6 +7283,7 @@
     requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(gt0).fontSize) || 30; while (gt0.scrollHeight > gt0.clientHeight + 1 && fs > 18) { fs -= 1; gt0.style.fontSize = fs + 'px'; } } catch (x) {} });
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
+    var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = (i + 1) + ' of ' + n; dn.querySelector('b').textContent = a; }
     g.querySelector('.ds-ghook').textContent = gbHook(t);
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
