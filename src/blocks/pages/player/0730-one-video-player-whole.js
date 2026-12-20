@@ -7316,6 +7316,11 @@
     GB.ri = i;
     var lab = (shm && (shm.show || shm.label)) || '';
     if (shm && /^ser:/.test(shm.key || '') && shm.y && lab.indexOf(String(shm.y)) < 0) lab += ' ' + shm.y;
+    /* Dec 20 14:55 (Zale: ripple the bar to every page that plays): the bar's top line is always one short line, the same shape
+       everywhere: a lineup or past summer '3 of 85 · 2027', a Watch series 'S2019 · E1' (label standard), a place or guide '1 of 24' */
+    var barY = String((shm && shm.y) || ''), isSer = !!(shm && /^ser:/.test(shm.key || ''));
+    var labY = (lab.match(/\b(19|20)\d{2}\b/) || [''])[0];
+    var barK = isSer ? ((barY ? 'S' + barY + ' \u00b7 ' : '') + 'E' + (i + 1)) : (i + 1) + ' of ' + n + (labY && /lineup|pickathon \d{4}/i.test(lab) ? ' \u00b7 ' + labY : '');
     var mlab = (shm && /^ser:/.test(shm.key || '') && shm.show) ? shm.show : lab.replace(/^The (\d{4}) Lineup$/i, 'Pickathon $1');   /* the mini is narrow: a series drops its year */   /* Zale Dec 20 00:10: the mini says Pickathon 2027 */
     g.querySelector('.kk img').src = gbMark();
     g.querySelector('.kk span').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '') + ' \u203a';
@@ -7326,7 +7331,10 @@
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t); if (tb.getAttribute('src') !== (P1[0] || '')) tb.src = P1[0] || ''; if (t.po) tb.style.objectPosition = t.po; }
-    var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab.replace(/^Pickathon (\d{4})$/, '$1') : ''); dn.querySelector('b').textContent = a; }
+    var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = barK; dn.querySelector('b').textContent = a; }
+    /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
+    function barFit(el) { if (!el) return; el.style.fontSize = ''; requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(el).fontSize) || 16; el.style.setProperty('-webkit-line-clamp', 'unset'); el.style.display = 'block'; var lh = fs * 1.1, rows = 2; while (el.scrollHeight > lh * rows + 2 && fs > 13) { if (fs <= 14 && rows === 2) { rows = 3; continue; } fs -= 1; lh = fs * 1.1; el.style.setProperty('font-size', fs + 'px', 'important'); }   /* two lines down to 14px, then a third line, floor 13px (text floor) */ } catch (x) {} }); }
+    barFit(dn && dn.querySelector('b'));
     g.querySelector('.ds-ghook').textContent = gbHook(t);
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
@@ -7337,7 +7345,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab.replace(/^Pickathon (\d{4})$/, '$1') : '');   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = barK; barFit(GB.mini.querySelector('.ds-gt'));   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7735,6 +7743,7 @@
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
+      '.pk-gbm .ds-gk:not(#pkz),.pk-gbc .gdk .dn .dk{white-space:nowrap;overflow:hidden}',
       '.pk-gbm .mh{position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.5);pointer-events:none}',
       /* the mini matches the band page's bar: 84 tall, picture 88x50 at the left, the same type, plain icon buttons */
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){left:0!important;right:0!important;bottom:var(--pkTab,0px)!important;height:calc(84px + max(0px, env(safe-area-inset-bottom,0px) - var(--pkTab,0px)))!important;border-radius:22px 22px 0 0!important}',
