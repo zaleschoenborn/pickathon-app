@@ -6998,6 +6998,7 @@
       '.pk-gbc .stb svg{fill:none;stroke:var(--ds-text)}',
       '.pk-gbc .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
       '.pk-gbc .ds-ghook{min-height:40px;margin-top:10px}',
+      '.pk-gbc .ds-ghook:empty{display:none}',
       '.pk-gbc .pr{height:3px;margin:14px 2px 0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;display:none}',
       '.pk-gbc .pr i{display:block;height:100%;width:0;background:var(--ds-text);border-radius:2px}',
       '.pk-gbc.is-play .pr{display:block}',
@@ -7057,6 +7058,7 @@
   }
   /* the series mark: the page's own year mark (the Lineup bar's), else the 2027 bat */
   function gbMark() {
+    if (shm && shm.mark) return shm.mark;   /* a place passes its emblem (ctx.mark) */
     var u = '';
     try { var lh0 = document.getElementById('lx-host') || document.querySelector('.lx-host'), rt0 = lh0 && (lh0.shadowRoot || lh0), bi = rt0 && rt0.querySelector('.lub-y img'); if (bi) u = bi.getAttribute('src') || ''; } catch (x) {}
     if (shm && shm.key === 'lu27') return 'i/y27-player-tile.png';   /* Artwork's official 2027 player mark (artwork-60, Dec 19) */
