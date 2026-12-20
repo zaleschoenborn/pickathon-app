@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Pickathon 2014";src:url(fonts/pickathon-2014.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+:root{--cream:#F2EDE3;--gold:#F2CF62;--ink:#1C191A;--mut:rgba(242,237,227,.72);--line:#5A5254;
+--glass:rgba(35,30,32,.72);--f:"Bricolage Grotesque",system-ui,sans-serif;--d:"Pickathon 2014","Bricolage Grotesque",Impact,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:#231E20;color:var(--cream);font-family:var(--f)}
+.hdr{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:28px;padding:0 24px;background:rgba(35,30,32,.86);backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid rgba(255,255,255,.08)}
+.hdr img{height:40px}.hdr .dt{font:600 12px/1.25 var(--f);color:var(--mut);margin-left:-14px}
+.hdr nav{display:flex;gap:26px;margin-left:24px}.hdr nav a{font:800 13px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--cream);text-decoration:none;padding:24px 0}
+.hdr nav a.on{box-shadow:inset 0 -3px 0 var(--gold)}
+.hdr .sp{flex:1}.rb{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08)}
+.tkb{height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:var(--ink);font:800 15px/44px var(--f)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bg{position:absolute;inset:0;background-size:cover}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,25,26,.78) 0,rgba(28,25,26,.25) 38%,rgba(28,25,26,0) 55%,rgba(28,25,26,.55) 100%),linear-gradient(0deg,rgba(28,25,26,.7),rgba(28,25,26,0) 40%)}
+.card{position:absolute;left:24px;top:88px;bottom:24px;width:408px;border-radius:28px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.3);
+box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22);overflow:hidden;display:flex;flex-direction:column;z-index:4}
+.pad{padding:28px 28px 0}
+.k{font:800 12px/1.3 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.h{font:400 64px/.9 var(--d);color:var(--cream);margin:10px 0 10px}
+.h.sm{font-size:30px;margin:4px 0 0}
+.mut{font:500 15px/1.45 var(--f);color:var(--mut)}
+.story{font:400 16px/1.5 var(--f);color:var(--cream)}
+.con{margin-top:auto;padding:18px 20px 20px;border-top:1px solid rgba(255,255,255,.1)}
+.sw{display:flex;background:rgba(0,0,0,.28);border-radius:999px;padding:4px}
+.sw b{flex:1;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 14px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.sw b.on{background:var(--gold);color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pill{height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--f)}
+.ln{display:flex;align-items:center;justify-content:space-between;height:52px;margin-top:12px;padding:0 6px 0 16px;border-radius:16px;background:rgba(255,255,255,.06)}
+.ln span{font:800 14px/1 var(--f);letter-spacing:.12em;text-transform:uppercase}.ln small{font:500 15px/1 var(--f);color:var(--mut);margin-right:auto;margin-left:10px}
+.poster{position:absolute;right:64px;top:120px;text-align:right;z-index:3}
+.poster p{font:400 34px/1.06 var(--d);color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.poster p.s{font-size:26px}.poster p.g{color:var(--gold)}
+.onph{position:absolute;left:480px;bottom:48px;z-index:3;max-width:520px}
+.onph .nm{font:400 46px/1 var(--d);margin:6px 0 8px}
+.play{width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.play:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.grid{position:absolute;left:456px;right:0;top:64px;bottom:0;padding:24px 40px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;align-content:start;overflow:hidden}
+.t .ph{aspect-ratio:4/5;border-radius:16px;background-size:cover;position:relative}
+.t .st{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(28,25,26,.55);display:flex;align-items:center;justify-content:center}
+.t .nm{font:400 22px/1.05 var(--d);margin:12px 0 6px}.t .sy{font:800 12px/1.3 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.t.on .ph{box-shadow:0 0 0 3px var(--gold)}
+.t .ep{font:800 12px/1.3 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.t .mt{font:600 14px/1.3 var(--f);color:var(--mut)}
+.vid{height:230px;background-size:cover;position:relative;flex:none}
+.vid .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}.vid .bar i{display:block;width:34%;height:100%;background:var(--gold)}
+.top{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between}
+.top .rb{background:rgba(28,25,26,.55);backdrop-filter:blur(10px)}
+.kk{display:flex;align-items:center;gap:10px}.kk img{width:40px;height:40px;border-radius:10px;background:#1C191A;padding:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ctl{display:flex;align-items:center;gap:14px;margin:14px 0 18px}
+.ctl .rb{background:rgba(255,255,255,.1)}.ctl .pp{width:56px;height:56px;border-radius:50%;background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.sec{font:800 14px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px}
+.beat{display:flex;gap:14px;padding:8px 0}.beat b{font:800 15px/1.3 var(--f);color:var(--gold);width:44px;flex:none}.beat span{font:400 16px/1.4 var(--f)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(0deg,rgba(35,30,32,.95),rgba(35,30,32,0))}
+.map{position:absolute;left:0;right:0;top:64px;bottom:0;background:#1d2a25 url(farmmap/map5.webp) 70% 55%/1080px auto no-repeat}
+.lab{position:absolute;font:800 12px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;background:rgba(28,25,26,.8);padding:7px 10px;border-radius:6px}
+.lab.on{background:var(--gold);color:var(--ink)}
+.note{position:absolute;right:24px;bottom:20px;font:600 13px/1 var(--f);color:rgba(242,237,227,.5);z-index:9}
+.card.cmp{top:auto}.card.cmp .con{margin-top:22px}
+</style></head><body>
+<div class="hdr"><img src="logo27-bat-h.webp"><div class="dt">Aug 5–8, 2027<br>Happy Valley, Oregon</div>
+<nav><a id="nl">Lineup</a><a id="nf">The Farm</a><a id="nw">Watch</a><a>Build with us</a><a>More ▾</a></nav><div class="sp"></div>
+<span class="rb"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><span class="tkb">Tickets</span></div>
+<div id="v"></div>
+<script>
+const F=new URLSearchParams(location.search).get('f')||'1', I='tools/lineup_2027_r1/img/';
+const v=document.getElementById('v');
+const star='<svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const chev='<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+const share='<svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>';
+const prev='<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>', next='<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const pause='<svg class="i" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M9 5v14M15 5v14" stroke-width="3"/></svg>';
+const snd='<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+const filt='<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+const T=[['13efdbe43c59','Steve Earle','Country & Americana'],['b83acda72aed','Built to Spill','Rock, punk & psych'],['49a6ceea5a74','The Womack Sisters','Soul, blues & hip-hop'],['22dd4e2217d6','Shakey Graves','Country & Americana'],['1de69d4a9573',"The Travelin' McCourys",'Bluegrass & string band'],
+['616b68961e62','Acid King','Rock, punk & psych'],['180326035f72','Clinton Fearon','Jazz & global'],['f547436d73f2','Lyrics Born','Soul, blues & hip-hop'],];
+const tile=(t,on)=>`<div class="t${on?' on':''}"><div class="ph" style="background-image:url(${I}${t[0]}.jpg)"><span class="st">${star}</span></div><div class="nm">${t[1]}</div><div class="sy">${t[2]}</div></div>`;
+const con=(n,sch)=>`<div class="con"><div class="sw"><b class="on">Lineup</b><b>${sch||'Schedule'}</b></div>
+<div class="row"><span class="pill">${filt} All music</span><span class="mut" style="margin-left:auto">${n}</span></div>
+<div class="ln"><span>Liner notes</span><small>${n}</small><span class="rb" style="background:none">${next}</span></div></div>`;
+function nav(id){document.getElementById(id).classList.add('on')}
+if(F=='1'){nav('nl');v.innerHTML=`<div class="bg" style="background-image:url(${I}13efdbe43c59.jpg);background-position:60% 30%;filter:grayscale(1)"></div>
+<div class="poster" style="top:118px"><p class="k" style="font-size:12px;margin-bottom:8px">The 2027 lineup</p><p>Steve Earle</p><p>Marcos Valle</p><p>Hudson Freeman</p><p class="s">Piss</p><p class="s">Built to Spill</p><p class="s">The Womack Sisters</p><p class="s">Shakey Graves</p><p class="s">The Travelin' McCourys</p><p class="s">Acid King</p><p class="s">Clinton Fearon</p></div>
+<div class="onph"><span class="play"></span><div class="k">Country &amp; Americana</div><div class="nm">Steve Earle</div><div class="mut" style="color:var(--cream)">Fifty years after Townes Van Zandt taught him, alone with one guitar and the songs.</div></div>
+<div class="card cmp"><div class="pad"><div class="h">Pickathon<br>2027</div><div class="mut">Aug 5–8 · Happy Valley, Oregon</div></div>${con('85 acts')}</div>
+<div class="note">1 · 2027 Lineup, opening: one photo; the glass card sits low left and grows full height once you scroll or play</div>`}
+if(F=='2'){nav('nl');v.innerHTML=`<div class="grid">${T.map((t,i)=>tile(t,i==0)).join('')}</div>
+<div class="card"><div class="vid" style="background-image:url(${I}13efdbe43c59.jpg);background-position:50% 25%;filter:grayscale(1)"><div class="top"><span class="rb">${chev}</span><span class="rb">${share}</span></div><div class="bar"><i></i></div></div>
+<div class="pad" style="padding-top:18px;overflow:hidden;position:relative;flex:1"><div class="kk k" style="color:var(--mut)">1 of 85 · Pickathon 2027</div>
+<div class="h sm" style="font-size:40px;margin-top:10px">Steve Earle</div><div class="k" style="margin-top:6px">Country &amp; Americana</div>
+<div class="ctl"><span class="rb">${prev}</span><span class="pp">${pause}</span><span class="rb">${next}</span><span class="rb" style="margin-left:auto">${snd}</span></div>
+<div class="story">Fifty years after Townes Van Zandt taught him, alone with one guitar and the songs.</div><div class="sec">Timeline</div><div class="beat"><b>2027</b><span>Pickathon</span></div><div class="mut" style="margin-top:14px">(liner notes, Follow and If you like continue down this card, same order as the phone)</div><div class="fade"></div></div></div>
+<div class="note">2 · Lineup scrolled + playing: the player docks in the left card (no pop-out); list stays right</div>`}
+if(F=='3'){nav('nl');v.innerHTML=`<div class="bg" style="background-image:url(${I}89399cc8a736.jpg);background-position:50% 40%"></div>
+<div class="poster" style="top:96px"><p class="k" style="font-size:12px;margin-bottom:10px;color:var(--cream)">2024 bill → today</p><p class="g">Geese ▲</p><p class="g">Courtney Barnett ▲</p><p class="g">Elephant Revival ▲</p><p class="g s">Bonnie "Prince" Billy ▲</p><p class="g s">New Constellations ▲</p><p class="s">La Lom</p><p class="s">Durand Jones</p><p class="g s">Searows ▲</p><p class="s">Adi Oasis</p></div>
+<div class="onph"><span class="play"></span><div class="k">Rock, punk &amp; psych</div><div class="nm">Geese</div><div class="mut" style="color:var(--cream)">3D Country, a Libera nominee, was a year old; Getting Killed was a year away.</div></div>
+<div class="card cmp"><div class="pad"><div class="h">Pickathon<br>2024</div></div>${con('28 acts','2024 sets')}</div>
+<div class="note">3 · A past summer: same card, same console; the photo carries then-and-now</div>`}
+if(F=='4'){nav('nw');const E=[['b727980cd1c4','Caamp','70% 50%'],['ce06ad3f3d65','The Marías','55% 50%'],['e5ccb6ec5f4d','Preservation Hall Jazz Band','45% 30%'],['d329c5028f48','Makaya McCraven','77% 30%'],['e179d2d22233','Mountain Man','60% 30%'],['a7377648d6b5','Garrett T Capps','25% 50%'],['84bf69aba464','Virginia Wing','50% 40%'],['e4d2d3c52fe8','David Nance Group','14% 50%']];
+v.innerHTML=`<div class="grid">${E.map((e,i)=>`<div class="t${i==0?' on':''}"><div class="ph" style="background-image:url(${I}${e[0]}.jpg);background-position:${e[2]}"></div><div class="ep">Episode ${i+1}</div><div class="nm">${e[1]}</div><div class="mt" ${i==0?'style="color:var(--gold)"':''}>${i==0?'Now playing':'S2019 · E'+(i+1)}</div></div>`).join('')}</div>
+<div class="card"><div class="vid" style="background-image:url(${I}b727980cd1c4.jpg);background-position:70% 40%"><div class="top"><span class="rb">${chev}</span><span class="rb">${share}</span></div><div class="bar"><i></i></div></div>
+<div class="pad" style="padding-top:18px;overflow:hidden;position:relative;flex:1"><div class="kk"><img src="${I}series/starlight_stage-icon.png"><span class="k">Starlight Stage<br><span style="color:var(--mut)">Season 2019 · Episode 1</span></span></div>
+<div class="h sm" style="font-size:40px;margin-top:12px">Caamp</div><div class="mut">“Peach Fuzz”</div>
+<div class="ctl"><span class="rb">${prev}</span><span class="pp">${pause}</span><span class="rb">${next}</span><span class="rb" style="margin-left:auto">${snd}</span></div>
+<div class="story">A late-night stage under the stars, the yin to the Galaxy Barn's yang. It grew out of the Heartsong Late-Night Cabaret in 2007 and ran to 2019.</div><div class="fade"></div></div></div>
+<div class="note">4 · A Watch series playing: the season wall stays right, the player docks left</div>`}
+if(F=='5'){nav('nf');v.innerHTML=`<div class="map"></div>
+<div class="card cmp"><div class="vid" style="height:260px;background-image:url(${I}988fc4f5a7b3.jpg);background-position:20% 50%"><div class="top"><span class="rb">${prev}</span><span class="rb">${share}</span></div><span class="play" style="position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px"></span></div>
+<div class="pad" style="padding-top:20px"><div class="k">Music · Stage neighborhood</div><div class="h sm" style="font-size:44px;margin:8px 0 12px">Paddock</div>
+<div class="story">Since 2022, a meadow stage where the Mt Hood and Starlight stages once stood, its backdrop reinvented every summer.</div></div>
+<div class="con"><div class="sw"><b class="on">2027 lineup</b><b>Past summers</b></div><div class="ln"><span>Who plays here</span><small>Pickathon 2027</small><span class="rb" style="background:none">${next}</span></div></div></div>
+<div class="note">5 · The Farm: same left card for a place; the map is the big image</div>`}
+</script></body></html>
