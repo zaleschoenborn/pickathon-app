@@ -1276,65 +1276,93 @@ function pkPick(box, opt) {
     root.querySelectorAll('script.lxser').forEach(function (s) { try { var D = JSON.parse(s.textContent); var m = root.querySelector('.ss-bdg'); if (m && !D.mark) D.mark = m.getAttribute('src'); C[s.dataset.k] = D; } catch (x) {} });
     if (!window.__pkSeriesData) window.__pkSeriesData = function (k) { var D = window.__lxSer[k]; return D ? JSON.parse(JSON.stringify(D)) : null; };
   })();
-  // Dec 19 (Zale approved 19:46, ds-712; spec glass_pattern_dec19_draft1): on a phone the 2027 Lineup and a past summer open on the poster at
-  // full height (its photos change on their own, dots at the top) and ONE floating glass card near the bottom: logo, kicker, title, hook,
-  // the page's controls and the gold play (it plays the first tile), plus a small up arrow that opens the series liner notes. The poster keeps
-  // only its names list and a small caption naming the act in the current photo. Design Studio's shared glass pieces (.ds-g*, 0006) are
-  // copied into this page's shadow root once, so the card is their component, not a copy of it.
+  // Dec 19 (Zale approved 19:46 + 22:10-22:25; ds-712/-742/-744/-751; spec glass_pattern_dec19_draft1 "The compact panel" and "Who plays
+  // first"). Phone only. The 2027 Lineup and a past summer open on the poster at full height, on the band that plays first (its silent
+  // preview clip when Video Catalog has one, else its photo). Low on the picture: a glass play disc, the name of whoever is in the picture
+  // and one small line; that is the ONLY play on the page (tap the disc or the picture: it plays with sound and opens the band card).
+  // Under it ONE compact glass card (Design Studio's .ds-gcard): logo tile, gold kicker over the title, the hook on one line (tap opens it),
+  // the controls (2027: Lineup / Schedule switch + filter; a past summer: one style chip, no schedule), and inside the card a last row
+  // "LINER NOTES ^" with the count. Past summers keep their then-and-now names top right. Scrolling fades the card away (Design Studio's
+  // console takes over); it never slides off the top. The .ds-g* rules are copied into this page's shadow root once, so they stay theirs.
   (function () {
     if (!window.matchMedia || !matchMedia('(max-width: 899px)').matches) return;
     var IF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>';
-    var IPL = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-    var IUP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    var IPL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+    var IUP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    var IDN = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var esc2 = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var cn2 = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
     function dsCss(R) {
       if (!R || R === document || (R.getElementById ? R.getElementById('lx-ds-glass') : R.querySelector('#lx-ds-glass'))) return;
       var out = [];
       [].forEach.call(document.styleSheets, function (sh) { var rs; try { rs = sh.cssRules; } catch (x) { return; } [].forEach.call(rs || [], function (r) { if (r.cssText && /\.ds-g[a-z]|\.ds-glass/.test(r.cssText)) out.push(r.cssText); }); });
       var st = document.createElement('style'); st.id = 'lx-ds-glass'; st.textContent = out.join('\n'); R.appendChild(st);
     }
+    var PV = null;
+    function pvLoad() { if (!PV) PV = fetch('lx/pv_clips.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); return PV; }
+    function pvKey(u) { u = String(u || ''); var m = u.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/embed\/)([\w-]{11})/); if (m) return 'Y' + m[1]; m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/); return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : ''; }
     root.querySelectorAll('.ss-op').forEach(function (op) {
       if (op.classList.contains('gl')) return;
       var lu = op.parentNode && op.parentNode.querySelector('.ss-lu27, .ss-lu'); if (!lu) return;
       var y27 = op.classList.contains('ss-27'), yr = y27 ? '2027' : (op.dataset.y || ''), key = y27 ? 'lu27' : 'lu' + yr;
       dsCss(op.getRootNode());
       op.classList.add('gl');
-      var ph = op.querySelectorAll('.ss-ph'), bdg = op.querySelector('.ss-bdg');
+      var ph = op.querySelectorAll('.ss-ph');
       var D = (window.__pkSeriesData && window.__pkSeriesData(key)) || {};
       var nPlay = lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '[data-u]')).length;
       var hook = D.hook || (y27 ? 'Curated legends and discovery: the bands you know, and the ones you will.' : '');
+      var scrim = document.createElement('i'); scrim.className = 'gl-scrim'; scrim.setAttribute('aria-hidden', 'true');
       var dots = document.createElement('div'); dots.className = 'gl-dots'; dots.setAttribute('aria-hidden', 'true');
       dots.innerHTML = [].map.call(ph, function () { return '<i></i>'; }).join('');
-      var cap = document.createElement('p'); cap.className = 'gl-cap';
+      var vid = document.createElement('video'); vid.className = 'gl-pv'; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.hidden = true;
+      var who = document.createElement('button'); who.type = 'button'; who.className = 'gl-who';
+      who.innerHTML = '<span class="ds-glass gl-disc">' + IPL + '</span><span class="gl-wt"><b></b><small></small></span>';
       var C = document.createElement('div'); C.className = 'ds-glass ds-gcard gl-card';
-      C.innerHTML = '<button type="button" class="gl-up" aria-label="Liner notes for ' + (y27 ? 'the 2027 Lineup' : 'Pickathon ' + yr) + '">' + IUP + '</button>' +
-        '<div class="ds-grow"><span class="ds-glogo' + (y27 ? '' : ' is-full') + '"><img src="' + (bdg ? bdg.getAttribute('src') : '') + '" alt=""></span>' +
-        '<span class="ds-gttl"><p class="ds-gk">Music \u00b7 ' + nPlay + ' acts</p><p class="ds-gt">' + (y27 ? 'The 2027 Lineup' : 'Pickathon ' + yr) + '</p></span></div>' +
-        (hook ? '<p class="ds-ghook">' + hook.replace(/[<&]/g, function (c) { return c === '<' ? '&lt;' : '&amp;'; }) + '</p>' : '') +
-        '<div class="ds-gctl">' + (y27 ? '<div class="ds-gchips is-switch" role="tablist" aria-label="View"><button type="button" class="ds-gchip" data-v="lu" aria-pressed="true">Lineup</button><button type="button" class="ds-gchip" data-v="sch" aria-pressed="false">Schedule</button></div>'
-          : '<div class="ds-gchips"><button type="button" class="ds-gchip gl-all" aria-pressed="true">All music</button></div>') +
-        '<button type="button" class="ds-gicon gl-f" aria-label="Filter">' + IF + '</button><button type="button" class="ds-gplay gl-p" aria-label="Play ' + (y27 ? 'the 2027 Lineup' : 'Pickathon ' + yr) + '">' + IPL + '</button></div>';
-      op.appendChild(dots); op.appendChild(cap); op.appendChild(C);
+      C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo">' + (y27 ? '<img src="i/y27-player-tile.png" alt="">' : '<b>' + esc2(yr) + '</b>') + '</span>' +
+        '<span class="ds-gttl"><p class="ds-gk">' + (y27 ? 'The 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '</p><p class="ds-gt gl-t">All music</p></span></div>' +
+        (hook ? '<p class="ds-ghook gl-hook" role="button" tabindex="0" aria-expanded="false">' + esc2(hook) + '</p>' : '') +
+        '<div class="ds-gctl">' + (y27 ? '<div class="ds-gchips is-switch" role="tablist" aria-label="View"><button type="button" class="ds-gchip" data-v="lu" aria-pressed="true">Lineup</button><button type="button" class="ds-gchip" data-v="sch" aria-pressed="false">Schedule</button></div><button type="button" class="ds-gicon gl-f" aria-label="Filter">' + IF + '</button>'
+          : '<button type="button" class="ds-gchip gl-sty" aria-pressed="false"><span>Music \u00b7 All styles</span>' + IDN + '</button>') + '</div>' +
+        '<button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button>';
+      op.appendChild(scrim); op.appendChild(dots); op.appendChild(vid); op.appendChild(who); op.appendChild(C);
       function api() { var R = window.__lxReg || []; return R.filter(function (m) { return m.lu === lu; })[0] || null; }
+      function cardOf(n) { return [].filter.call(lu.querySelectorAll('.ss-c[data-an]'), function (x) { return cn2(x.dataset.an) === cn2(n); })[0] || null; }
+      var cur = '';
+      function line(n) { var c = cardOf(n); if (!y27) return 'Pickathon ' + yr; var g = c ? (c.dataset.g || '').split('|')[0] : ''; return g || 'The 2027 Lineup'; }
       function sync() {
         var on = op.querySelector('.ss-ph.on'), k = [].indexOf.call(ph, on);
         [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === k); });
-        var n = on ? on.dataset.n || '' : ''; if (cap.textContent !== n) cap.textContent = n; if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
-        var m = api(); if (!m) return; var v = m.view(), T = m.title();
+        var n = !vid.hidden && vid._n ? vid._n : (on ? on.dataset.n || '' : '');
+        if (n !== cur) { cur = n; who.querySelector('b').textContent = n; who.querySelector('small').textContent = n ? line(n) : ''; who.hidden = !n || !cardOf(n); who.setAttribute('aria-label', 'Play ' + n); }
+        var m = api(); if (!m) return; var v = m.view(), T = m.title(), t = T.title + (T.more ? ' ' + T.more : '');
+        var tt = C.querySelector('.gl-t'); if (tt.textContent !== t) tt.textContent = t;
         C.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
-        var al = C.querySelector('.gl-all'); if (al && al.textContent !== T.title + (T.more ? ' ' + T.more : '')) al.textContent = T.title + (T.more ? ' ' + T.more : '');
-        var gf = C.querySelector('.gl-f'); gf.classList.toggle('lit', m.filterCount() > 1 || v === 'sch' && m.filterCount() > 0);
+        var sy = C.querySelector('.gl-sty span'); if (sy) { var st = 'Music \u00b7 ' + (T.title === 'All music' ? 'All styles' : t); if (sy.textContent !== st) sy.textContent = st; C.querySelector('.gl-sty').setAttribute('aria-pressed', T.title === 'All music' ? 'false' : 'true'); }
+        var gf = C.querySelector('.gl-f'); if (gf) gf.setAttribute('aria-pressed', (v === 'sch' ? m.filterCount() > 0 : m.filterCount() > 1) ? 'true' : 'false');
+        if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
       }
+      function play() { var c = cardOf(cur); if (c) c.click(); }
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
+      who.addEventListener('click', function (e) { e.stopPropagation(); play(); });
+      op.addEventListener('click', function (e) { if (lxT(e).closest('.gl-card, .gl-who, .ss-r, a, button, [role="button"], .ssl')) return; if (lxT(e).closest('.ss-ph, .gl-pv, .ss-fd, .gl-scrim') || e.target === op) play(); });
       C.addEventListener('click', function (e) {
-        var b = lxT(e).closest('button'); if (!b) return; e.stopPropagation();
+        var b = lxT(e).closest('button, .gl-hook'); if (!b) return; e.stopPropagation();
         var m = api();
+        if (b.classList.contains('gl-hook')) { var o = b.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); setTimeout(sync, 0); return; }
         if (b.dataset.v) { if (m) m.setView(b.dataset.v); setTimeout(sync, 60); if (b.dataset.v === 'sch') toList(); return; }
-        if (b.classList.contains('gl-f') || b.classList.contains('gl-all')) { toList(function () { if (m) m.openFilter(); }); return; }
-        if (b.classList.contains('gl-p')) { var t = [].filter.call(lu.querySelectorAll('.ss-c[data-an]'), function (x) { return !x.hidden && !x.classList.contains('ss-dup') && (y27 || x.dataset.u); })[0]; if (t) t.click(); return; }
-        if (b.classList.contains('gl-up')) { if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); }
+        if (b.classList.contains('gl-f') || b.classList.contains('gl-sty')) { toList(function () { if (m) m.openFilter(); }); return; }
+        if (b.classList.contains('gl-ln')) { if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); }
       });
+      C.addEventListener('keydown', function (e) { var h = e.target.closest && lxT(e).closest('.gl-hook'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); h.click(); } });
+      /* the band that plays first opens on its silent preview clip when Video Catalog has one */
+      var c0 = ph[0] && cardOf(ph[0].dataset.n);
+      if (c0 && c0.dataset.u) pvLoad().then(function (d) { var nm = d && d[pvKey(c0.dataset.u)]; if (!nm) return;
+        vid.src = 'tools/lineup_2027_r1/previews/' + nm + '.mp4'; vid._n = c0.dataset.an; vid.hidden = false; op.classList.add('gl-hasv');
+        var pr = vid.play(); if (pr && pr.catch) pr.catch(function () { vid.hidden = true; op.classList.remove('gl-hasv'); sync(); }); sync(); });
       [].forEach.call(ph, function (im) { new MutationObserver(sync).observe(im, { attributes: true, attributeFilter: ['class'] }); });
       window.addEventListener('lx-console', sync);
+      /* scrolling: the card and the play row fade into the bottom console instead of riding up and off the top */
+      try { new IntersectionObserver(function (es) { es.forEach(function (x) { var g = x.intersectionRatio < .72; C.classList.toggle('gl-gone', g); who.classList.toggle('gl-gone', g); if (g) { try { vid.pause(); } catch (y) {} } else if (!vid.hidden) { try { vid.play(); } catch (y) {} } }); }, { threshold: [0, .5, .6, .72, .8, 1] }).observe(op); } catch (x) {}
       sync(); setTimeout(sync, 300);
     });
   })();
