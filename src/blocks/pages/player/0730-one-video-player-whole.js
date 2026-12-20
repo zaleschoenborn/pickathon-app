@@ -6937,7 +6937,8 @@
          comes back
      Nothing starts on the tap of a tile: the first play is the visitor's own tap on the card, so sound comes with it. */
   var GB = { el: null, ri: -1, loaded: -1, st: 'card', shuf: false, t: 0, hk: {}, bg: '' };
-  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && luNP(); }
+  /* lineups (2027, past summers) and, since Dec 19 21:48 (design_farm-379), a place's sets on the Farm (key plc:<id>) */
+  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && (luNP() || /^plc:/.test(shm.key || '')); }
   var GBI = {
     dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
