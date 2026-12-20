@@ -7081,10 +7081,8 @@
       '.pk-gbc .ctl button{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.pk-gbc .ctl button::after{content:"";position:absolute;inset:-10px}',
       '.pk-gbc .ctl .pp::after{inset:-8px}',
       '.pk-gbc .sg{margin:4px 0 0;font:500 16px/1.35 var(--ds-font);color:var(--ds-text-2)}.pk-gbc .sg:empty{display:none}',
-      /* Dec 20 14:45 (Zale: the color blend is missing): while playing, the band's blurred color fills the page below the video again,
-         as it did before 13:01; the layer starts at the video's bottom edge, so the picture itself is never touched */
-      '.pk-gbc.is-play .bgb:not(#pkz){background:#1C191A!important;opacity:1!important;overflow:hidden}',
-      '.pk-gbc.is-play .bgb img:not(#pkz){visibility:visible;opacity:1!important;filter:blur(34px) saturate(1.5) brightness(.7)}',
+      /* Dec 20 14:48 (Zale sent the live look): the blend is restored exactly as live had it (no dark backing, the blurred color
+         may bleed up behind the bottom of the video); only the 13:01 flat band is removed */
       '.pk-gbc.is-play{pointer-events:none}.pk-gbc.is-play .sc,.pk-gbc.is-play .top .gc,.pk-gbc.is-play .gsl{pointer-events:auto}',
       '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
