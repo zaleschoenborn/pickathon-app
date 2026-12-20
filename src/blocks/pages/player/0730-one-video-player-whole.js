@@ -2743,7 +2743,10 @@
        glass band card, playing, never the old cued player (the series' play disc is the visitor's tap) */
     /* Dec 20 11:53 (Zale: "you clicked on the series to watch it and that's the first tap"): a Watch series episode works like the
        Lineup: the tap opens the glass band card and quietly loads the video; the card's play is the second tap and starts it with sound */
-    else if (ctx && /^ser:/.test(ctx.key || '') && gbOn()) gbOpen();
+    /* Dec 20 15:16-15:20 (Zale, R017): Watch and past summers are archive: you came to watch, so the tile's tap opens the band and
+       starts the video right away (pause brings back the full photo to read). The 2027 Lineup and the Farm are what's ahead: the tap
+       opens the band on its photo, nothing plays, no player bar; play is on the photo. */
+    else if (ctx && (/^ser:/.test(ctx.key || '') || /^lu\d{4}$/.test(ctx.key || '')) && gbOn()) { gbOpen(); gbPlayGo(); }
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     /* Dec 19 (glass pattern): a band from a lineup opens on its glass card; nothing plays until the card's play is tapped */
     else if (gbOn()) gbOpen();
@@ -7061,6 +7064,21 @@
       '.pk-gbc .gdk .ctl .pp:not(#pkz){width:44px;height:44px;margin-right:4px}.pk-gbc .gdk .ctl .pp svg{transform:scale(.8)}',
       '.pk-gbc .gdk .pr:not(#pkz){position:absolute;left:22px;right:22px;top:0;height:2px;margin:0;border-radius:2px;overflow:hidden}',
       '.pk-gbc .gdk .hdl{display:none!important}',
+      /* R017: no player bar until something plays; once it has, it stays (pause keeps it) */
+      '.pk-gbc:not(.has-played) .gdk:not(#pkz#pkz#pkz){display:none!important}',
+      /* play sits on the photo before anything plays */
+      '.pk-gbc .gplay{position:absolute;left:50%;top:40%;z-index:12;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbc .gplay::after{content:"";position:absolute;inset:-10px}',
+      '.pk-gbc.is-play .gplay{opacity:0;pointer-events:none}',
+      /* the band card pins at the top as a slim glass strip once you scroll past it (before playing), so you always know the band */
+      '.pk-gbc .gpin{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:13;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;background:var(--ds-glass-bg);-webkit-backdrop-filter:var(--ds-glass-filter);backdrop-filter:var(--ds-glass-filter);box-shadow:var(--ds-glass-edge),0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out),transform var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbc .gpin.on{opacity:1;transform:none;pointer-events:auto}',
+      '.pk-gbc.is-play .gpin{display:none}',
+      '.pk-gbc .gpin img{width:44px;height:44px;border-radius:10px;flex:none}',
+      '.pk-gbc .gpin .t{flex:1;min-width:0}',
+      '.pk-gbc .gpin small{display:block;font:800 12px/1 var(--ds-font);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);white-space:nowrap;overflow:hidden;margin-bottom:4px}',
+      '.pk-gbc .gpin b:not(#pkz#pkz){display:block;font-family:var(--ds-font-display)!important;font-size:20px;line-height:1.05;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--ds-text)}',
+      '.pk-gbc .gpin button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;cursor:pointer}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
       /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
          above its controls; minimizing just drops the control row */
@@ -7197,6 +7215,14 @@
     if (pr0) dk.appendChild(pr0);
     if (ct0) dk.appendChild(ct0);
     g.insertBefore(dk, g.querySelector('.gsl'));
+    var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
+    gp.onclick = function (e) { e.stopPropagation(); gbPP(); };
+    (g.querySelector('.stg') || g).appendChild(gp);   /* scrolls with the photo */
+    var pin = document.createElement('div'); pin.className = 'gpin';
+    pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
+    pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
+    pin.querySelector('.t').onclick = function () { var sc1 = g.querySelector('.sc'); if (sc1) sc1.scrollTo({ top: 0, behavior: 'smooth' }); };
+    g.appendChild(pin);
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
     m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
@@ -7231,6 +7257,7 @@
     sl.querySelector('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     sl.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sc').addEventListener('scroll', function () {
+      var cdp = $('.ds-gcard'), pn = $('.gpin'); if (cdp && pn) pn.classList.toggle('on', GB.st !== 'play' && cdp.getBoundingClientRect().bottom < 70);
       var nm1 = $('.ds-gcard .ds-gt'), dkk = $('.gdk'), topLine = GB.st === 'play' ? gbVH() : 80;
       if (nm1 && dkk) dkk.classList.toggle('named', nm1.getBoundingClientRect().bottom < topLine + 8);
       var c = $('.ds-gcard'), ctl = $('.gdk .ctl'), gs = $('.gsl');
@@ -7330,6 +7357,7 @@
     requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(gt0).fontSize) || 30; while (gt0.scrollHeight > gt0.clientHeight + 1 && fs > 18) { fs -= 1; gt0.style.fontSize = fs + 'px'; } } catch (x) {} });
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
+    var pn0 = g.querySelector('.gpin'); if (pn0) { var mk0 = g.querySelector('.kk img'); pn0.querySelector('img').src = (mk0 && mk0.src) || ''; pn0.querySelector('small').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : ''); pn0.querySelector('b').textContent = a; }
     var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t); if (tb.getAttribute('src') !== (P1[0] || '')) tb.src = P1[0] || ''; if (t.po) tb.style.objectPosition = t.po; }
     var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = barK; dn.querySelector('b').textContent = a; }
     /* long names step the type down so they fit two lines, never an ellipsis (label standard) */
@@ -7466,6 +7494,7 @@
     if (IOS && hadEng && !soundOn) { try { unmute(); } catch (x) {} }
     if (IOS) { try { preEng(); } catch (x) {} }
     gbState('play', true);
+    if (GB.el) GB.el.classList.add('has-played');
   }
   /* the tile tap (the first tap) warms the video engine on iPhone: the band's video loads silently under the card and waits, so the
      play tap (the second tap) can start it with sound; once sound is on for the visit nothing is warmed any more */
@@ -7619,6 +7648,7 @@
     GB.t = setInterval(gbTick, 250);
   }
   function gbOff() {
+    if (GB.el) GB.el.classList.remove('has-played');
     if (GQ && !GQ.hidden) gbQ(false, true);
     clearInterval(GB.t); GB.t = 0;
     if (o) o.classList.remove('pk-gb', 'pk-gb-card');
