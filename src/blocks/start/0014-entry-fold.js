@@ -1,0 +1,84 @@
+/* One entry card that folds (Zale Dec 20 15:30-15:37, R019; owned by Design: Sitewide Rules under R010).
+   The entry glass card leads with the series and carries the page's control row under the title; the pinned bar keeps the same order
+   (series big, the selection second and smaller), so the card reads as folding into the bar. Works on Lineup & Watch's page in its
+   shadow root without changing their data or handlers: the card's controls press the bar's own buttons. */
+(function () {
+  var CSS = [
+    /* pinned bar: series first and big, then the switch row, then the selection small */
+    '.lub.ds-fold{display:flex;flex-direction:column}',
+    '.lub.ds-fold .lub2{order:-1;margin:0 0 10px!important;align-items:center!important}',
+    '.lub.ds-fold .lub-fy{display:flex;align-items:center;gap:10px;flex:none}',
+    '.lub.ds-fold .lub-fy img{width:36px;height:36px;border-radius:8px}',
+    '.lub.ds-fold .lub-ser{margin:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap}',
+    '.lub.ds-fold .lub-tw{display:none}',
+    '.lub.ds-fold .lub-sel{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
+    '.lub.ds-fold .lub-sel span{color:#C9C2B5;letter-spacing:0;text-transform:none}',
+    '.lub.ds-fold .lub-c{margin-left:auto}',
+    '.lub.ds-fold .lub-y{display:none!important}',
+    /* entry card: the same control row under the title */
+    '.gl-card .lub.ds-fold-in{position:static!important;top:auto!important;margin:12px 0 2px!important;padding:0!important;background:none!important;box-shadow:none!important;display:block}',
+    '.gl-card .lub.ds-fold-in .lub1{display:flex;align-items:center;gap:10px}',
+    '.gl-card .lub.ds-fold-in .lub-sw{flex:1 1 auto;width:auto;min-width:0}',
+    '.gl-card .lub.ds-fold-in .lub-f{margin-left:auto}',
+    /* a page with no switch (past summers): the selection and the filter share one row, in the card and in the bar */
+    '.lub.ds-fold.no-sw .lub-sel{flex:1;margin:0}',
+    '.lub.ds-fold.no-sw .lub1{align-items:center}',
+    '.gl-card .lub.ds-fold-in .lub-sel{flex:1;margin:0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}'
+  ].join('');
+  function css(R) { if (R.getElementById && R.getElementById('ds-fold-css')) return; var s = document.createElement('style'); s.id = 'ds-fold-css'; s.textContent = CSS; (R.head || R).appendChild(s); }
+  function series(lu) { var y27 = lu.classList.contains('ss-lu27'); return 'Pickathon ' + (y27 ? '2027' : (lu.dataset.y || '')); }
+  function foldBar(B, lu) {
+    if (B.classList.contains('ds-fold') || !B.querySelector('.lub2') || !B.querySelector('.lub1')) return;
+    B.classList.add('ds-fold');
+    var l2 = B.querySelector('.lub2'), y = B.querySelector('.lub-y img');
+    var fy = document.createElement('div'); fy.className = 'lub-fy';
+    fy.innerHTML = (y ? '<img alt="" src="' + y.getAttribute('src') + '">' : '') + '<p class="lub-ser"></p>';
+    fy.querySelector('.lub-ser').textContent = series(lu);
+    l2.insertBefore(fy, l2.firstChild);
+    var sel = document.createElement('p'); sel.className = 'lub-sel';
+    if (B.querySelector('.lub-sw')) B.insertBefore(sel, B.querySelector('.lub-pr'));
+    else { B.classList.add('no-sw'); var l1 = B.querySelector('.lub1'); l1.insertBefore(sel, B.querySelector('.lub-f')); }
+  }
+  function syncSel(B) {
+    var t = B.querySelector('.lub-t'), m = B.querySelector('.lub-m'), k = B.querySelector('.lub-k'), sel = B.querySelector('.lub-sel');
+    if (!sel || !t) return;
+    var tx = (t.textContent || '').trim() + (m && m.textContent ? ' ' + m.textContent.trim() : ''), kk = (k && k.textContent || '').trim();
+    var v = /schedule/i.test(kk) ? 'Schedule \u00b7 ' : '';
+    var h = '<b></b>'; if (sel._t !== v + tx) { sel._t = v + tx; sel.textContent = v + tx; }
+  }
+  function foldCard(C, B) {
+    if (C.querySelector('.ds-fold-in')) return;
+    var wrap = document.createElement('div'); wrap.className = B.className.replace(/\bds-fold\b/, '') + ' ds-fold-in';
+    var row = document.createElement('div'); row.className = 'lub1'; wrap.appendChild(row);
+    if (!B.querySelector('.lub-sw')) { var sc = document.createElement('p'); sc.className = 'lub-sel'; row.appendChild(sc); }
+    var sw = B.querySelector('.lub-sw'), f = B.querySelector('.lub-f');
+    if (sw) { var s2 = sw.cloneNode(true); s2.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var real = B.querySelector('.lub-sw button[data-v="' + b.dataset.v + '"]'); if (real) real.click(); }); }); row.appendChild(s2); }
+    if (f) { var f2 = f.cloneNode(true); f2.addEventListener('click', function (e) { e.stopPropagation(); var lu = B.parentNode; try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} setTimeout(function () { f.click(); }, 450); }); row.appendChild(f2); }
+    var after = C.querySelector('.gl-sh') || C.querySelector('.ds-grow'); if (!after || !after.parentNode) return;
+    after.parentNode.insertBefore(wrap, after.nextSibling);
+    C._row = row;
+  }
+  function mirror(C, B) {   /* keep the card's copy of the switch and the filter count in step with the bar */
+    var row = C._row; if (!row) return;
+    var sw = B.querySelector('.lub-sw'), s2 = row.querySelector('.lub-sw');
+    if (sw && s2 && s2.className !== sw.className) s2.className = sw.className;
+    if (sw && s2) sw.querySelectorAll('button').forEach(function (b, i) { var c = s2.querySelectorAll('button')[i]; if (c && c.getAttribute('aria-selected') !== b.getAttribute('aria-selected')) { c.setAttribute('aria-selected', b.getAttribute('aria-selected')); c.className = b.className; } });
+    var n = B.querySelector('.lub-n'), n2 = row.querySelector('.lub-n'), f = B.querySelector('.lub-f'), f2 = row.querySelector('.lub-f');
+    if (n && n2 && n2.textContent !== n.textContent) n2.textContent = n.textContent;
+    if (f && f2 && f2.className !== f.className) f2.className = f.className;
+    var s1 = B.querySelector('.lub-sel'), s3 = row.querySelector('.lub-sel'); if (s1 && s3 && s3.textContent !== s1.textContent) s3.textContent = s1.textContent;
+  }
+  function run() {
+    var hosts = [document]; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) hosts.push(h.shadowRoot); });
+    hosts.forEach(function (R) {
+      R.querySelectorAll('.lub').forEach(function (B) {
+        var lu = B.parentNode; if (!lu) return;
+        if (B.classList.contains('ds-fold-in')) return;
+        css(R); foldBar(B, lu); if (!B.classList.contains('ds-fold')) return; syncSel(B);
+        var op = lu.parentNode && lu.parentNode.querySelector('.ss-op.gl'), C = op && op.querySelector('.gl-card');
+        if (C) { foldCard(C, B); mirror(C, B); }
+      });
+    });
+  }
+  setInterval(run, 400);
+})();
