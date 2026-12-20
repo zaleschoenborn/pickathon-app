@@ -1805,3 +1805,9 @@ html .t8-sheet .t8-cundo button {
 #tk7 .t8-names li > b.t8-nm {
   font-weight: inherit;
 }
+/* the laptop right pane is one reading column: paired tiles stack (Travel's Drive / MAX tiles wrapped word by word) */
+@media (min-width: 1024px) {
+  #tk7 .t8-2p .t8-rows.t8-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
