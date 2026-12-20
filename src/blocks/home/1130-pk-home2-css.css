@@ -1672,8 +1672,29 @@
   margin-left: 3px;
 }
 
-.pkh2 .h2-cc-ph:hover .h2-ring {
+.pkh2 .h2-cc-ph:hover .h2-ring,
+.pkh2 .h2-cc-w:hover ~ .h2-cc-ph .h2-ring {
   background: rgba(18,22,15,.55);
+}
+
+/* Dec 20 (design_studio-821): the Watch control covers only the photo above the words (height set per card by ccFit) */
+.pkh2 .h2-cc-w {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--h2-wh, 58%);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pkh2 .h2-cc-w:focus-visible {
+  outline: 2px solid var(--ds-gold);
+  outline-offset: -4px;
 }
 
 .pkh2 .h2-cc-t {
