@@ -6417,7 +6417,12 @@
           '.ap2-line-l>li.pk-tl p:not(#pkz){font:400 16px/1.42 var(--sans,Bricolage Grotesque,system-ui,sans-serif)!important;color:rgba(242,237,227,.9)!important}' +
           '.ap2-line-l>li.pk-tl.w p:not(#pkz){color:#F2CF62!important;font-weight:700!important}' +
           '.ap2-line-l>li.pk-tl .pk-tier{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--tc);color:#1C191A;font:800 11.5px/1 var(--sans,Bricolage Grotesque,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase}' +
-          '.ap2-line-l>li.pk-tl .pk-tier svg{width:14px;height:14px}';
+          '.ap2-line-l>li.pk-tl .pk-tier svg{width:14px;height:14px}' +
+          /* Dec 20 (L&W -375, shelf rule): a room step is a 12px dot on the line plus its label, then the line changes color; no pill, no icon */
+          '.ap2-line-l>li.pk-tl .pk-tier:not(#pkz){display:block;margin-top:4px;padding:0;background:none;border-radius:0;color:var(--tc);font:800 var(--ds-fs-caps,12px)/1.3 var(--ds-font,system-ui);letter-spacing:.12em;text-transform:uppercase}' +
+          '.ap2-line-l>li.pk-tl .pk-tier svg:not(#pkz){display:none!important}' +
+          '.ap2-line-l>li.pk-tl .pk-nd:not(#pkz){width:12px;height:12px;min-width:12px;padding:0;border:0;border-radius:50%;background:var(--tc)}' +
+          '.ap2-line-l>li.pk-tl .pk-nd svg:not(#pkz){display:none!important}';
         root.appendChild(st);
       }
     });
@@ -7023,7 +7028,10 @@
       '.pk-gbc .gsl:not(#pkz){background:rgba(35,30,32,.9)!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
       '.pk-gbc .gsl .r{display:flex;align-items:center;gap:2px}',
       '.pk-gbc .gsl .w{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ds-text);text-align:left;cursor:pointer}',
-      '.pk-gbc .gsl .ds-gk{margin:0 0 4px;font-size:11px}',
+      '.pk-gbc .gsl .ds-gk{margin:0 0 4px;font-size:var(--ds-fs-caps,12px)}',
+      /* Dec 20 03:10 audit kit: 44px targets on the slim row, the series link and the mini */
+      '.pk-gbc .gsl .w,.pk-gbm .w{min-height:44px}',
+      '.pk-gbc .kk{position:relative}.pk-gbc .kk::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}',
       '.pk-gbc .gsl .ds-gt:not(#pkz){font-size:20px;font-family:var(--ds-font-display)!important}',
       '.pk-gbc .gsl button.c{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbc .gsl button.pp{background:var(--ds-text);color:var(--ds-text-on-gold)}',
