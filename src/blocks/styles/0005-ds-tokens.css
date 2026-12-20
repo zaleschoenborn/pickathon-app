@@ -45,6 +45,7 @@
   /* type */
   --ds-font: "Bricolage Grotesque", system-ui, sans-serif;
   --ds-font-display: "Pickathon 2014", "Bricolage Grotesque", Impact, sans-serif;
+  --sans: var(--ds-font); /* Dec 19 (Zale: one shelf standard): pages that ask for "sans" get the house Bricolage, never the system font */
   --ds-fs-label: 14px;
   /* labels, buttons, chips, small print: 14 / 15 / 16 */
   --ds-fs-btn: 15px;
