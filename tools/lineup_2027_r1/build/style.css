@@ -2661,16 +2661,17 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 @keyframes pkEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.pkpl-eq i{animation:none}}
 
-/* Dec 19 (ds-712/-742/-744/-751, glass_pattern_dec19 "The compact panel" + "Who plays first"): phone opening = the poster at full height on
-   the band that plays first, a glass play disc + name low on the picture (the only play), and one compact glass card under it. */
+/* Dec 19 22:3x (Zale, FINAL layout D, ds-760/-762): phone opening = the up-first band's clip or photo at full height with nothing on it but
+   the circles, the dots and (past summers) then-and-now; one compact glass card: logo tile + kicker + lineup name + gold play, the performer,
+   their own line, LINER NOTES. */
 @media (max-width:899px){
   .ss-op.gl{height:100svh!important;min-height:560px;max-height:none!important;aspect-ratio:auto!important}
   .ss-op.gl .ss-ph{top:0!important;height:100%!important}
   .ss-op.gl .ss-ring,.ss-op.gl .ss-l,.ss-op.gl .ss-now{display:none!important}
-  .ss-op.gl.ss-27 .sstv{display:none!important}
+  .ss-op.gl.ss-27 .ss-r{display:none!important}
   .ss-op.gl .ss-r{left:auto!important;right:16px!important;top:calc(66px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:auto!important;max-width:62%;text-align:right!important;z-index:4}
   .ss-op.gl .ss-r .ssn{left:auto!important;right:0!important;text-align:right}
-  .ss-op.gl .ss-fd{background:linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.6) 100%)!important}
+  .ss-op.gl .ss-fd{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%)!important}
   .gl-scrim{position:absolute;left:0;right:0;top:0;height:110px;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
   .gl-pv{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;background:#000}
   .gl-pv[hidden]{display:none}
@@ -2678,25 +2679,21 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
   .gl-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
   .gl-dots i.on{background:#fff}
   .ss-op.gl-hasv .gl-dots{display:none}
-  .gl-who{position:absolute;left:16px;right:16px;bottom:calc(var(--gl-ch,190px) + 26px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:#F2EDE3;text-align:left;cursor:pointer;transition:opacity .25s}
-  .gl-who[hidden]{display:none}
-  .gl-disc{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
-  .gl-disc svg{margin-left:2px}
-  .gl-wt{min-width:0;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
-  .gl-wt b{font:400 20px/1.05 var(--display,'Pickathon 2014',sans-serif);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gl-wt small{font:600 13px/1.2 var(--text,'Bricolage Grotesque');color:rgba(242,237,227,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gl-card{z-index:5;padding:14px 14px 10px!important;transition:opacity .25s,transform .25s}
   .gl-gone{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}
-  .gl-card .ds-glogo{width:44px;height:44px;border-radius:12px;background:#F2EDE3}
-  .gl-card .ds-glogo img{width:100%;height:100%;object-fit:contain}
-  .gl-card .ds-glogo b{font:400 15px/1 var(--display,'Pickathon 2014',sans-serif);color:#2B2628;letter-spacing:.01em}
-  .gl-card .ds-gt{font-size:26px;white-space:nowrap}
-  .gl-card .gl-hook{margin:10px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-  .gl-card .gl-hook.open{white-space:normal}
-  .gl-card .ds-gctl{margin-top:12px}
-  .gl-card .gl-f{width:40px;height:40px}
-  .gl-card .gl-f[aria-pressed="true"]{color:#F2CF62;box-shadow:inset 0 0 0 1.5px #F2CF62}
-  .gl-card .gl-sty{flex:1;justify-content:space-between}
+  .gl-card .ds-glogo{width:48px;height:48px;border-radius:12px;background:#F2EDE3;overflow:hidden}
+  .gl-card .ds-glogo img.gl-lt{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
+  .gl-card .ds-glogo.is-full img{width:100%;height:100%;object-fit:cover}
+  .gl-card .ds-glogo b{font:400 15px/1 var(--display,'Pickathon 2014',sans-serif);color:#2B2628}
+  .gl-card .ds-gttl{min-width:0}
+  .gl-card .ds-gt{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gl-card .gl-p{width:48px;height:48px;margin-left:8px}
+  .gl-card .gl-p[hidden]{display:none}
+  .gl-card .gl-pf{margin:14px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gl-card .gl-pf b{font:400 19px/1.1 var(--display,'Pickathon 2014',sans-serif);text-transform:uppercase;letter-spacing:.02em;color:#F2EDE3}
+  .gl-card .gl-pf small{font:600 13px/1 var(--text,'Bricolage Grotesque');color:rgba(242,237,227,.72)}
+  .gl-card .gl-pl{margin:6px 2px 0;font:500 15px/1.35 var(--text,'Bricolage Grotesque');color:rgba(242,237,227,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .gl-card .gl-pf[hidden],.gl-card .gl-pl[hidden]{display:none}
   .gl-card .gl-ln{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:12px;padding:10px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;color:inherit;cursor:pointer}
   .gl-card .gl-lk{display:inline-flex;align-items:center;gap:6px;font:800 12px/1 var(--text,'Bricolage Grotesque');letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}
   .gl-card .gl-lc{font:600 13px/1 var(--text,'Bricolage Grotesque');color:rgba(242,237,227,.72)}
@@ -2704,5 +2701,5 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 /* Dec 19 17:47 (Zale, ds-709): don't shorten the poster; bring the bar up by cutting the margin between the poster and the bar */
 @media (max-width:899px){.ss-lu.lubon{padding-top:8px!important}}
 @media (min-width:900px){.lub .lub-sw{flex:0 1 420px}.lub .lub-f{margin-left:auto}}
-@media (max-width:899px){.ss-op.gl .gl-who b,.ss-op.gl .gl-who small,.ss-op.gl .gl-who span{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important;margin:0!important;border:0!important}
+@media (max-width:899px){.ss-op.gl .gl-wh0 b,.ss-op.gl .gl-who small,.ss-op.gl .gl-who span{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important;margin:0!important;border:0!important}
 .ss-op.gl .gl-who .gl-disc{background:var(--ds-glass-bg,rgba(40,35,37,.38))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(28px) saturate(1.7))!important;backdrop-filter:var(--ds-glass-filter,blur(28px) saturate(1.7))!important;box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.25))!important}}
