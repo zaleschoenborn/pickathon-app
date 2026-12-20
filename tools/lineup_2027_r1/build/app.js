@@ -624,6 +624,21 @@
         }).join('') + '</div></div>';
       }).join('') + '</div></div>' + (R2.length ? '' : '<p class="lu27n">Nothing on these lineups.</p>');
       var gg = sch.querySelector('.pkpl-sgg'), ri = sgb.querySelector('.pkpl-sgri'), dl = sgb.querySelector('.pkpl-sgd'), sgbL = sgb;   /* the player draws into its own bar: keep it */
+      /* Dec 19 21:06 (Zale, ds-730/731/732): the time row lines up with the grid wherever the row lives (page bar, console, player): its left
+         edge is set from the grid's own left edge at run time, so the day corner sits exactly over the stage column and every hour label
+         sits on its column line. Then the set that is playing gets a gold outline and 'playing'. */
+      var rw = sgb.querySelector('.pkpl-sgrw');
+      var align = function () { if (!gg || !rw || !gg.isConnected) return; rw.style.marginLeft = '0px'; rw.style.width = '';
+        var g = gg.getBoundingClientRect(), r = rw.getBoundingClientRect(); if (!g.width) return; rw.style.marginLeft = Math.round(g.left - r.left) + 'px'; rw.style.width = Math.round(g.width) + 'px'; };
+      align(); requestAnimationFrame(align); setTimeout(align, 400);
+      if (!sgb._pkAl) { sgb._pkAl = 1; window.addEventListener('resize', function () { if (sgb._pkA) sgb._pkA(); }, { passive: true }); }
+      sgb._pkA = align;
+      var nowIds = function () { try { var n = window.__pkNow && window.__pkNow(); if (!n || !n.open || !n.q) return []; var q = n.q;
+        var st = q.sets && q.sets.length ? q.sets : (window.__lu27Sets && q.a ? window.__lu27Sets(q.a) : []); return st.map(function (z) { return String(z.id); }); } catch (x) { return []; } };
+      var markNow = function (ids) { if (!sch.isConnected) return; [].forEach.call(sch.querySelectorAll('.pkpl-sgc'), function (c) { var o = ids.indexOf(c.dataset.sid) >= 0, t = c.querySelector('.pkpl-sgt'), i = t && t.querySelector('.pkpl-sgnw');
+        c.classList.toggle('now', o); if (o && t && !i) t.insertAdjacentHTML('beforeend', '<i class="pkpl-sgnw"> \u00b7 playing</i>'); if (!o && i) i.remove(); }); };
+      markNow(nowIds());
+      if (!sch._pkNw) { sch._pkNw = 1; window.addEventListener('pk-vo-now', function () { markNow(nowIds()); }); window.addEventListener('pk-vo-close', function () { markNow([]); }); }
       var dayAt = function (sx) { var cur = vd[0]; vd.forEach(function (d) { if (OFF[d] - NW / 2 <= sx + 1) cur = d; }); return cur; };
       var mark = function () {
         var d = dayAt(gg.scrollLeft + 24);

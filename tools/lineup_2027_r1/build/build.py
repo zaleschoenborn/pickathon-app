@@ -2788,7 +2788,12 @@ if STREAM_HOME:
         sub = _re.search(r'<p class="hero-sub">(.*?)</p>', old, _re.S)
         h = mo + '<section class="ap2-hero">'
         _hart = _LKA.get(_nk(name)); _hp = sorted(_APP.get(_hart, []))
-        if _hp:   # Dec 19 (ds-571): the best portrait (rank 1 first) with its wide crop; never a tile pick
+        _pb27 = ''
+        if 'P27BIO' in globals() and _canon(name) in P27BIO:   # a 2027 act: Lineup's bio photo (ext/bio26/<ART>.jpg), else the artist record's bio photo
+            _pb27 = ('ext/bio26/%s.jpg' % _hart) if _hart and os.path.exists(ROOT + 'ext/bio26/%s.jpg' % _hart) else P27BIO[_canon(name)]
+        if _pb27:   # Dec 19 (Zale 15:54, ds-701): a 2027 act opens on its promo/bio photo (Lineup's), not a festival shot
+            h += '<img class="ap2-hp" src="%s" alt="" data-bio="1" style="object-position:%s">' % (img(_pb27, 1000), fpos(_pb27, FOC))
+        elif _hp:   # Dec 19 (ds-571): the best portrait (rank 1 first) with its wide crop; never a tile pick
             _tp = {v_[0] for v_ in _PHO_OF.values()}
             _hp = [x_ for x_ in _hp if x_[1] not in _tp] or _hp
             h += '<img class="ap2-hp" src="%s" alt="" data-pho="%s" style="object-position:%s">' % (img('ext/tilepho/%s.jpg' % _hp[0][1], 1000), _hp[0][1], _crop(_hp[0][1], 'wide'))
