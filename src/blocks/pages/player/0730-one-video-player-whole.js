@@ -7339,7 +7339,7 @@
     var mk = '';
     try { var bi = sbRoot().querySelector('.lub-y img'); if (bi) mk = bi.getAttribute('src') || ''; } catch (x) {}
     return {
-      title: D.title || (k === 'lu27' ? 'The 2027 Lineup' : 'Pickathon ' + y),
+      title: (k === 'lu27' ? 'Pickathon 2027' : (D.title || 'Pickathon ' + y)),   /* Zale 23:55: every year reads Pickathon YEAR; the menu keeps 'The 2027 Lineup' */
       kicker: D.kicker || ('Music \u00b7 ' + (T.length || '') + ' acts'),
       hook: D.hook != null ? D.hook : (k === 'lu27' ? 'Curated legends and discovery: the bands you know, and the ones you will.' : ''),
       mark: D.mark || (k === 'lu27' ? 'i/y27-player-tile.png' : mk) || 'i/y27-player-tile.png',
