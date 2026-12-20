@@ -1,0 +1,98 @@
+/* One sheet motion for every pull-up shelf on the phone (Zale, Dec 20 12:07 and 12:11; rulings R009 and R010; owned by Design: Sitewide Rules).
+   Moves like Apple Maps and Spotify: the sheet follows the finger 1:1, gives with resistance past its top stop, and on release snaps to
+   the stop the flick is heading for (about 0.2 s of travel projected). When the sheet is at its tallest and its own content is scrolled,
+   a drag inside it is a scroll. Layout stays with each sheet's own classes: the motion only moves it, then lets the class take over
+   (it measures where each stop sits, applies the chosen stop and glides from the finger to it).
+
+   window.__pkSheetDrag(el, {
+     grips: [elements a drag may start on],
+     body: the sheet's scrolling part (optional),
+     stops: [function () {apply tallest}, function () {apply next}, ...],   the last stop may be 'close'
+     at: function () { return index of the stop showing now, or -1 when closed },
+     open: function () { show the sheet at its first open stop },            used when a drag starts on a closed sheet's grip
+     close: function () { hide the sheet at once }                           called after the slide out
+     skip: function (event) { return true to ignore a drag that starts on a control }
+   }) */
+(function () {
+  var D = 120;
+  function rub(x) { return (1 - 1 / (x * 0.55 / D + 1)) * D; }
+  function sheetDrag(el, O) {
+    var on = false, got = false, y0 = 0, nat = 0, base = 0, cur = 0, last = [], tops = [];
+    var N = O.stops.length;
+    function measure() {
+      var keep = O.at(), tr = el.style.transition, tf = el.style.transform;
+      el.style.transition = 'none';
+      el.style.transform = 'none';
+      tops = O.stops.map(function (f) {
+        if (f === 'close') return innerHeight;
+        f();
+        return Math.round(el.getBoundingClientRect().top);
+      });
+      if (keep >= 0 && O.stops[keep] !== 'close') O.stops[keep]();
+      el.style.transform = tf;
+      el.style.transition = tr;
+    }
+    function start(y, e) {
+      on = false;
+      if (O.skip && O.skip(e)) return;
+      on = true; got = false; y0 = y; last = [[y, Date.now()]];
+    }
+    function move(y, e) {
+      if (!on) return;
+      var dy = y - y0;
+      if (!got) {
+        if (Math.abs(dy) < 6) return;
+        var shut = O.at() < 0;
+        if (shut && dy > 0) { on = false; return; }
+        if (!shut && O.body && O.body.contains(e.target) && O.at() === 0 && (O.body.scrollTop > 0 || dy < 0)) { on = false; return; }
+        got = true;
+        if (shut) { el.style.transition = 'none'; O.open(); }
+        el.style.transition = 'none';
+        el.style.transform = 'none';
+        measure();
+        nat = Math.round(el.getBoundingClientRect().top);
+        base = shut ? innerHeight : nat;
+      }
+      var t = base + dy, lo = tops[0];
+      if (t < lo) t = lo - rub(lo - t);
+      cur = t;
+      el.style.transform = 'translateY(' + (t - nat) + 'px)';
+      last.push([y, Date.now()]);
+      if (last.length > 6) last.shift();
+      if (e.cancelable) e.preventDefault();
+    }
+    function end() {
+      if (!on) return;
+      on = false;
+      if (!got) return;
+      var a = last[0], z = last[last.length - 1], v = (z[0] - a[0]) / Math.max(16, z[1] - a[1]);
+      var p = cur + v * 200, k = 0, bd = 1e9;
+      tops.forEach(function (tp, i) { var d = Math.abs(tp - p); if (d < bd) { bd = d; k = i; } });
+      var ease = 'transform .34s cubic-bezier(.2,.8,.25,1)';
+      if (O.stops[k] === 'close') {
+        el.style.transition = ease;
+        el.style.transform = 'translateY(' + (innerHeight - nat) + 'px)';
+        setTimeout(function () { el.style.transition = 'none'; O.close(); el.style.transform = ''; setTimeout(function () { el.style.transition = ''; }, 30); }, 340);
+        return;
+      }
+      el.style.transition = 'none';
+      O.stops[k]();
+      el.style.transform = 'none';
+      var nt = Math.round(el.getBoundingClientRect().top);
+      el.style.transform = 'translateY(' + (cur - nt) + 'px)';
+      void el.offsetWidth;
+      el.style.transition = ease;
+      el.style.transform = 'translateY(0)';
+      setTimeout(function () { el.style.transform = ''; el.style.transition = ''; }, 360);
+    }
+    (O.grips || []).concat(O.body ? [O.body] : []).forEach(function (g) {
+      if (!g || g._pkSD) return;
+      g._pkSD = 1;
+      g.addEventListener('touchstart', function (e) { if (e.touches.length === 1) start(e.touches[0].clientY, e); else on = false; }, { passive: true });
+      g.addEventListener('touchmove', function (e) { move(e.touches[0].clientY, e); }, { passive: false });
+      g.addEventListener('touchend', end, { passive: true });
+      g.addEventListener('touchcancel', end, { passive: true });
+    });
+  }
+  window.__pkSheetDrag = sheetDrag;
+})();

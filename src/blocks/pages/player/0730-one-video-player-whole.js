@@ -7507,85 +7507,17 @@
     s.querySelector('.bd').addEventListener('scroll', function () { s.classList.toggle('full', this.scrollTop > 8 || s.classList.contains('ovp')); }, { passive: true });
     /* Dec 20 12:07 (Zale: shelves should move like Apple Maps and Spotify, with natural resistance and snapping): the sheet follows the
        finger, rubber-bands past its top, and on release snaps to the nearest stop the flick is heading for (full, half or closed) */
-    sheetDrag(s, {
+    if (window.__pkSheetDrag) window.__pkSheetDrag(s, {
       grips: [s.querySelector('.hd'), b],
       body: s.querySelector('.bd'),
-      stops: function () { var st = sTop(); return [st, Math.round(innerHeight * 0.34), innerHeight]; },
-      open: function () { if (!s.classList.contains('on')) sbSheet(true); },
-      snap: function (k) {
-        if (k === 2) { sbSheet(false); return; }
-        s.classList.toggle('full', k === 0);
-      },
+      stops: [function () { s.hidden = false; s.classList.add('on', 'full'); }, function () { s.hidden = false; s.classList.add('on'); s.classList.remove('full'); }, 'close'],
+      at: function () { return s.hidden || !s.classList.contains('on') ? -1 : s.classList.contains('full') ? 0 : 1; },
+      open: function () { sbSheet(true); },
+      close: function () { sbSheet(false, true); },
       skip: function (e) { return !!(e.target.closest && e.target.closest('.pk-sbar .r2,.pk-sbar .dys,.pk-ssh .hd button')); }
     });
   }
-  function sTop() {
-    var p = document.createElement('div');
-    p.style.cssText = 'position:fixed;top:calc(64px + env(safe-area-inset-top,0px));visibility:hidden';
-    document.body.appendChild(p);
-    var t = p.getBoundingClientRect().top;
-    p.remove();
-    return Math.round(t);
-  }
-  /* one sheet motion for every shelf on the phone (exposed as window.__pkSheetDrag for the Farm and Lineup panels):
-     follow the finger 1:1, rubber-band past the top stop, hand over to the sheet's own scroll when it is full and scrolled,
-     and on release project the flick (about 0.2 s of travel) and snap to the nearest stop with an ease-out */
-  function sheetDrag(el, O) {
-    var y0 = 0, t0 = 0, base = 0, on = false, last = [], cur = 0, got = false;
-    function stops() { return O.stops(); }
-    function rub(x, d) { return (1 - 1 / (x * 0.55 / d + 1)) * d; }
-    function topNow() { return Math.round(el.getBoundingClientRect().top); }
-    function start(y, e) {
-      if (O.skip && O.skip(e)) return false;
-      y0 = y; t0 = Date.now(); on = true; got = false; last = [[y, t0]];
-      base = el.hidden || !el.classList.contains('on') ? innerHeight : topNow();
-      return true;
-    }
-    function move(y, e) {
-      if (!on) return;
-      var dy = y - y0;
-      if (!got) {
-        if (Math.abs(dy) < 6) return;
-        /* inside the notes: a pull down while they are scrolled is a scroll, not a drag */
-        if (O.body && O.body.contains(e.target) && (O.body.scrollTop > 0 || dy < 0) && el.classList.contains('full')) { on = false; return; }
-        got = true;
-        O.open && O.open();
-        el.style.transition = 'none';
-      }
-      var S = stops(), lo = S[0], t = base + dy;
-      if (t < lo) t = lo - rub(lo - t, 120);
-      cur = t;
-      el.style.top = t + 'px';
-      el.style.transform = 'none';
-      last.push([y, Date.now()]);
-      if (last.length > 6) last.shift();
-      if (e.cancelable) e.preventDefault();
-    }
-    function end() {
-      if (!on) return;
-      on = false;
-      if (!got) return;
-      var a = last[0], z = last[last.length - 1], v = (z[0] - a[0]) / Math.max(16, z[1] - a[1]); /* px per ms, down is + */
-      var proj = cur + v * 200, S = stops(), k = 0, bd = 1e9;
-      S.forEach(function (sp, i) { var d = Math.abs(sp - proj); if (d < bd) { bd = d; k = i; } });
-      el.style.transition = 'top .34s cubic-bezier(.2,.8,.25,1),transform .34s cubic-bezier(.2,.8,.25,1)';
-      if (k === S.length - 1) {
-        el.style.top = innerHeight + 'px';
-        setTimeout(function () { el.style.top = ''; el.style.transform = ''; el.style.transition = ''; O.snap(k); }, 340);
-      } else {
-        el.style.top = S[k] + 'px';
-        setTimeout(function () { O.snap(k); el.style.top = ''; el.style.transform = ''; el.style.transition = ''; }, 340);
-      }
-    }
-    O.grips.concat(O.body ? [O.body] : []).forEach(function (g) {
-      if (!g) return;
-      g.addEventListener('touchstart', function (e) { start(e.touches[0].clientY, e); }, { passive: true });
-      g.addEventListener('touchmove', function (e) { move(e.touches[0].clientY, e); }, { passive: false });
-      g.addEventListener('touchend', end, { passive: true });
-      g.addEventListener('touchcancel', end, { passive: true });
-    });
-  }
-  try { window.__pkSheetDrag = sheetDrag; } catch (x) {}
+
   function sbPaintBar() {
     var D = sbData(SB.key), im = SB.el.querySelector('.ds-glogo img');
     if (im.getAttribute('src') !== D.mark) im.src = D.mark;
