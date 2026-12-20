@@ -7522,8 +7522,9 @@
     conHide(con && !(dd && !dd.hidden));
     var kt = b.querySelector('.kt'), t = b.querySelector('.ds-gt'), c = b.querySelector('.ds-gcount'), D = sbData(SB.key);
     var tt = con ? ((L.querySelector('.lub-t') || {}).textContent || '').replace(/\s*\u00b7\s*All styles$/i, '').trim() : '';
-    var title = con ? (/^music$/i.test(tt) ? 'All music' : tt || D.title) : D.title;
-    var kick = con ? D.title : 'Liner notes';
+    /* Zale Dec 19 23:17: the headline is what you came into (The 2027 Lineup, Pickathon 2024), never "All music"; the filter rides in the kicker */
+    var title = D.title;
+    var kick = con ? (/^music$/i.test(tt) ? 'Music \u00b7 All styles' : tt || 'Music') : 'Liner notes';
     if (kt.textContent !== kick) kt.textContent = kick;
     if (t.textContent !== title) t.textContent = title;
     var ct = con ? ((L.querySelector('.lub-c') || {}).textContent || '').trim() : '';
