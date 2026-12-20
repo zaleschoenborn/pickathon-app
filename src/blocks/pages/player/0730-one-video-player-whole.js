@@ -6977,6 +6977,8 @@
     up: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'
   };
   function gbCss() {
+    /* the mini's rules live with the console's styles; the console no longer comes up under the mini (switch on top), so load them here */
+    try { sbCss(); } catch (x) {}
     if (document.getElementById('pk-gb-css')) return;
     var s = document.createElement('style');
     s.id = 'pk-gb-css';
@@ -7048,7 +7050,15 @@
       /* R014 dock */
       '.pk-gbc .gdk{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:14;padding:8px 14px 10px;border-radius:24px;pointer-events:auto;animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gdk:not(#pkz){background:rgba(30,26,28,.95)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
-      '.pk-gbc .gdk .ctl{margin-top:6px}',
+      '.pk-gbc .gdk:not(#pkz#pkz){display:flex;align-items:center;gap:10px;min-height:84px;padding:10px 6px 10px 10px;box-sizing:border-box;background:#1E1A1C!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 34px rgba(0,0,0,.5)!important}',
+      '.pk-gbc .gdk .tb{flex:none;width:88px;height:50px;border-radius:10px;object-fit:cover;background:#3a3436}',
+      '.pk-gbc .gdk .dn:not(#pkz){flex:1;min-width:0;max-height:none;opacity:1;margin:0;overflow:visible}',
+      '.pk-gbc .gdk .dn b:not(#pkz#pkz){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      '.pk-gbc .gdk .ctl:not(#pkz){flex:none;margin:0;padding:0;gap:2px;justify-content:flex-end}',
+      '.pk-gbc .gdk .ctl .sf,.pk-gbc .gdk .ctl .pv{display:none!important}',
+      '.pk-gbc .gdk .ctl .pp:not(#pkz){width:44px;height:44px;margin-right:4px}.pk-gbc .gdk .ctl .pp svg{transform:scale(.8)}',
+      '.pk-gbc .gdk .pr:not(#pkz){position:absolute;left:18px;right:18px;bottom:0;height:2px;margin:0;border-radius:2px;overflow:hidden}',
+      '.pk-gbc .gdk .hdl{display:none!important}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
       /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
          above its controls; minimizing just drops the control row */
@@ -7175,7 +7185,10 @@
        Dragging the video down shrinks it in place into the mini player at the same spot. */
     var dk = document.createElement('div');
     dk.className = 'gdk ds-glass';
-    dk.innerHTML = '<i class="hdl" aria-hidden="true"></i><p class="dn"><span class="dk"></span><b></b></p>';
+    /* Dec 20 14:33 (Zale): one bar everywhere. The band page's bar is the minimized bar: a small picture of what's playing, the
+       count over the band, play/pause, next and Up next. No handle and solid here; it turns to glass with a bigger handle once
+       minimized. Back is a sideways swipe or a pick in Up next. */
+    dk.innerHTML = '<img class="tb" alt="" aria-hidden="true"><p class="dn"><span class="dk"></span><b></b></p>';
     var c0 = g.querySelector('.ds-gcard');
     var pr0 = c0.querySelector('.pr'), ct0 = c0.querySelector('.ctl');
     if (pr0) dk.appendChild(pr0);
@@ -7183,9 +7196,10 @@
     g.insertBefore(dk, g.querySelector('.gsl'));
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
-    m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><div class="pr" aria-hidden="true"><i></i></div>';
+    m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    m.querySelector('.qu').onclick = function (e) { e.stopPropagation(); gbQ(true); };
     /* Dec 20 13:56 (Zale): the mini has a handle, so it can be pulled up, not only tapped: it follows the finger and, past 40px or a
        flick, rises into the full player */
     var my0 = null, mt0 = 0, mdy = 0;
@@ -7308,6 +7322,7 @@
     requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(gt0).fontSize) || 30; while (gt0.scrollHeight > gt0.clientHeight + 1 && fs > 18) { fs -= 1; gt0.style.fontSize = fs + 'px'; } } catch (x) {} });
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
+    var tb = g.querySelector('.gdk .tb'); if (tb) { var P1 = gbPhotos(t); if (tb.getAttribute('src') !== (P1[0] || '')) tb.src = P1[0] || ''; if (t.po) tb.style.objectPosition = t.po; }
     var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab.replace(/^Pickathon (\d{4})$/, '$1') : ''); dn.querySelector('b').textContent = a; }
     g.querySelector('.ds-ghook').textContent = gbHook(t);
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
@@ -7514,14 +7529,16 @@
     var st = document.createElement('style'); st.id = 'pk-gbq-css';
     st.textContent = [
       '.pk-gbq{position:fixed;left:0;right:0;bottom:0;z-index:2147483600;height:calc(100svh - 64px);transform:translateY(100%);',
-      'background:rgba(28,24,26,.94);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);',
-      'border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;color:var(--ds-text,#F6EFE4);',
+      /* Dec 20 14:33 (Zale): the Up next shelf uses the sitewide glass sheet, the same surface, corners, handle and header as the
+         liner-notes sheet and the Farm's shelves */
+      'background:var(--ds-glass-bg);-webkit-backdrop-filter:var(--ds-glass-filter);backdrop-filter:var(--ds-glass-filter);',
+      'border-radius:28px 28px 0 0;box-shadow:var(--ds-glass-edge),0 -14px 36px rgba(0,0,0,.5);display:flex;flex-direction:column;color:var(--ds-text,#F6EFE4);',
       'transition:transform var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbq.on{transform:translateY(45svh)}.pk-gbq.on.full{transform:none}',
-      '.pk-gbq .hd{flex:none;padding:8px 20px 12px;touch-action:none}',
-      '.pk-gbq .hd i{display:block;width:36px;height:4px;margin:0 auto 12px;border-radius:2px;background:rgba(255,255,255,.35)}',
+      '.pk-gbq .hd{flex:none;position:relative;padding:28px 20px 12px;touch-action:none;cursor:grab}',
+      '.pk-gbq .hd i{position:absolute;left:50%;top:12px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:var(--ds-line-strong,rgba(255,255,255,.35))}',
       '.pk-gbq .qh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}',
-      '.pk-gbq .qh b{font:400 22px/1.1 var(--ds-font-display);}',
+      '.pk-gbq .qh b{font:800 var(--ds-fs-caps,12px)/1 var(--ds-font);letter-spacing:.16em;text-transform:uppercase;color:var(--ds-text-2)}',
       '.pk-gbq .qh small{font:800 12px/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-gold,#F2CF62);text-align:right}',
       '.pk-gbq .ql{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px calc(24px + env(safe-area-inset-bottom));scrollbar-width:none}',
       '.pk-gbq .ql::-webkit-scrollbar{display:none}',
@@ -7545,7 +7562,7 @@
     dim.onclick = function () { gbQ(false); };
     var dk = GB.el && GB.el.querySelector('.gdk');
     if (window.__pkSheetDrag) window.__pkSheetDrag(GQ, {
-      grips: [GQ.querySelector('.hd')].concat(dk ? [dk.querySelector('.hdl'), dk.querySelector('.dn')] : []),
+      grips: [GQ.querySelector('.hd')].concat(dk ? [dk.querySelector('.tb'), dk.querySelector('.dn')] : []),
       body: GQ.querySelector('.ql'),
       stops: [function () { GQ.hidden = false; GQ.classList.add('on', 'full'); }, function () { GQ.hidden = false; GQ.classList.add('on'); GQ.classList.remove('full'); }, 'close'],
       at: function () { return GQ.hidden || !GQ.classList.contains('on') ? -1 : GQ.classList.contains('full') ? 0 : 1; },
@@ -7707,6 +7724,16 @@
       /* R014: the mini is the dock, compact: same glass, same cream play, a next button, the progress line along its top edge */
       '.pk-gbm .ds-gt:not(#pkz){font-size:16px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pk-gbm .ds-gk{margin-bottom:3px}.pk-gbm .ds-gk .mk:not(#pkz){letter-spacing:.06em;overflow:visible;text-overflow:clip}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-x:not(#pkz#pkz){display:none!important}',
+      /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
+      '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
+      '.pk-gbm .mh{position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.5);pointer-events:none}',
+      /* the mini matches the band page's bar: 84 tall, picture 88x50 at the left, the same type, plain icon buttons */
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){height:84px!important}',
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-fr:not(#pkz#pkz){left:10px!important;top:17px!important;width:88px!important;height:50px!important;border-radius:10px!important}',
+      '.pk-vo.pk-gb.pk-vo-dock .pk-gbm:not(#pkz){inset:0!important;padding:0 6px 0 108px;gap:2px}',
+      '.pk-gbm .nx:not(#pkz),.pk-gbm .qu:not(#pkz){background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;width:40px!important;height:44px!important}',
+      '.pk-gbm .ds-gt:not(#pkz#pkz){white-space:normal!important;text-overflow:clip!important;overflow:hidden!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px!important;line-height:1.1!important;text-transform:uppercase}',
       '.pk-gbm .nx{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer;margin-left:2px}',
       '.pk-gbm .pr{position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}.pk-gbm .pr i{display:block;height:100%;width:0;background:var(--ds-gold)}',
       /* past summers have no schedule (Zale): no switch; the filter sits in the title row */
@@ -7890,7 +7917,7 @@
        the console takes over once that card has faded (gl-gone), or while something plays docked */
     var gc = null; try { var hh = document.querySelector('.lx-host'); gc = hh && hh.shadowRoot && hh.shadowRoot.querySelector('.gl-card'); } catch (x) {}
     var opv = !!(gc && gc.isConnected && !gc.classList.contains('gl-gone') && gc.getClientRects().length);
-    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true && (!opv || dock);
+    var on = !!k && phMQ() && !dskMQ() && !pOpen && SB.off !== true && !opv;   /* Dec 20 14:24 (Zale): Lineup/Schedule lives at the top; the bottom is only the player */
     if (on) { sbMake(); SB.key = k; sbPaintBar(); }
     if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
     /* the mini player sits in the top of the console, so the two read as one panel */
