@@ -1,0 +1,99 @@
+{
+ "_about": "Site Build, Dec 20 2026. The build publishes the entry files (roots), every file they name, and the folders below. whole_dirs: file names built in code, published whole. stem_dirs: a file stays when its short name or number is in the published data. twin_dirs: m/X stays when i/X stays (phones). variant_suffixes: a kept picture keeps its -s copy (srcset). limit 19800 keeps Cloudflare free (20,000) safe during development; lower it to 15000 at lock-down (work/site_build/plan_lockdown_dec20.md).",
+ "limit": 19800,
+ "roots": [
+  "index.html",
+  "sw.js",
+  "manifest.json",
+  "version.json",
+  "data.json",
+  "data.rt.json",
+  "data.rt2.json",
+  "focus.js",
+  "focus.json",
+  "focus-hero.json",
+  "focus-tall.json"
+ ],
+ "never_dirs": [
+  ".github",
+  "src",
+  "tests",
+  "docs",
+  "review-shots",
+  "shots",
+  "_site"
+ ],
+ "never_globs": [
+  "*.py",
+  "*.md",
+  "*.patch",
+  "*.csv",
+  "*.zip",
+  ".gitignore",
+  ".prettierrc.json"
+ ],
+ "tools_allowed": [
+  "tools/lineup_2027_r1/img",
+  "tools/lineup_2027_r1/previews"
+ ],
+ "hash_dirs": [
+  "tools/lineup_2027_r1/img"
+ ],
+ "whole_dirs": [
+  "lx",
+  "pages",
+  "fonts",
+  "reel",
+  "copy",
+  "alum",
+  "amen",
+  "nb-logos",
+  "v/pv",
+  "i/yb",
+  "i/hz",
+  "i/ytile",
+  "i/th",
+  "i/loops27",
+  "i/embl",
+  "i/embf",
+  "i/emb27",
+  "i/y27em",
+  "i/y27sv",
+  "i/launch",
+  "i/about",
+  "i/ppl",
+  "i/xw",
+  "i/xc",
+  "i/dr",
+  "i/clip",
+  "ic",
+  "ic2",
+  "ic2o",
+  "ic3",
+  "farmmap",
+  "pp",
+  "pf/hero",
+  "pf/farm27",
+  "tools/lineup_2027_r1/previews",
+  "tools/lineup_2027_r1/img/series_svg"
+ ],
+ "stem_dirs": {
+  "i/fs27": "owner photo_catalog",
+  "i/farm27": "owner design_farm",
+  "i/pv": "owner photo_catalog",
+  "i/gr27": "photo_catalog",
+  "i/gp27": "photo_catalog",
+  "i/gms27": "photo_catalog",
+  "i/pw27": "photo_catalog",
+  "i/gp": "photo_catalog",
+  "i/vp": "photo_catalog",
+  "pf/vp": "photo_catalog",
+  "i": "Site Build (loose i/ files: Home up- cards build i/<slug>.jpg from data)"
+ },
+ "twin_dirs": {
+  "m": "i"
+ },
+ "variant_suffixes": [
+  "-s"
+ ]
+}
