@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "Sheer Mag formed in Philadelphia in 2014 and built a following on 7-inch EPs, avoiding the press until their debut album. Need to Feel Your Love came out July 14, 2017 on Wilsuns Recording Company, and it drew as much from disco acts like Chic and ABBA as from hard rock.",
+  "p2": "Pickathon added them in April 2018 for a late night set in the Galaxy Barn, calling them fiercely independent, a band that had kept managers and labels out of the picture. They also played the Woods Stage that Saturday.",
+  "p3": "A Distant Call, their second album, was announced June 19, 2019, and the title track of their debut had by then become Bernie Sanders's walkout song at a rally. Playing Favorites, in 2024, landed on best of the year lists at Slant and The Forty-Five, still the band that built its name on 7-inch EPs.",
+  "caption_2026": "Philadelphia, 7-inch EPs",
+  "title": "Playing Favorites in 2024",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2014",

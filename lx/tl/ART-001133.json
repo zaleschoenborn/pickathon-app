@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "In a small town in Arkansas, Caufield and Lira began making music together, and after moving to Boston in 2012 they became serial band starters in the East Coast underground.",
+  "p2": "Hunger For A Way Out, in 2020, made Gorilla vs. Bear's albums of the year. In 2022 they played Slab and the Galaxy Barn on Friday and the Grove on Sunday.",
+  "p3": "Good Living Is Coming for You, in 2023, made eight best of 2023 lists, from BrooklynVegan and Exclaim! to Paste.",
+  "caption_2026": "Arkansas to Boston",
+  "title": "Good Living Is Coming for You, 2023",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2012",

@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Mavis Staples was nominated for a Grammy in 1961 as part of the Staple Singers, for Swing Low. Two more nominations came in 2003 and 2004 for her work with Bob Dylan.",
+  "p2": "You Are Not Alone in 2010 made six year-end lists and won the Americana award for Best Album. She played the farm in 2011, in the Workshop Barn and on Mountain View Stage. In 2016 she won the Grammy for Best American Roots Performance.",
+  "p3": "We Get By in 2019 made three year-end lists and won the Libera award for Best Blues Record in 2020. In 2022 she shared the Grammy for Album of the Year as a songwriter on We Are. Sad and Beautiful World in 2025 made five lists, won the 2026 Grammy for Best Americana Performance, and is nominated again for 2027.",
+  "caption_2026": "Her first visit to the farm.",
+  "title": "Six decades of Grammy nominations, and nominated again for 2027.",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1969-06",

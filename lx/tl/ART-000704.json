@@ -23,7 +23,14 @@
   "first_reach": 4,
   "with_copy_text": 8
  },
- "story": null,
+ "story": {
+  "closed": "Langhorne Slim played the farm five times, in 2007, 2008, 2010, 2012 and 2015. In between, Be Set Free, out on Kemado on September 29, 2009, was recorded in Portland.",
+  "p2": "Decemberists guitarist Chris Funk produced it and Tucker Martine mixed it.",
+  "p3": "",
+  "caption_2026": "Five visits",
+  "title": "Be Set Free in Portland",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2005-04",

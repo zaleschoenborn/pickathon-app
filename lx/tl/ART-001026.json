@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "S.G. Goodman grew up in the river town of Hickman, Kentucky, and was living in Murray when her debut, Old Time Feeling, came out on July 17, 2020, in the middle of the pandemic. She wanted it to represent a side of Kentucky people don't associate with the place.",
+  "p2": "She came to the farm in 2022, playing the Galaxy Barn on Saturday and Cherry Hill on Sunday, the year Teeth Marks landed on five year-end lists, NPR Music and Rolling Stone among them.",
+  "p3": "A year later the Americana Music Association named her Emerging Act of the Year. Her third album, Planting by the Signs, came out June 20, 2025 on her own Slough Water Records and made seven year-end lists. At the 2026 Americana Honors it was nominated for Album of the Year, with Snapping Turtle up for Song of the Year, and Tyler Childers took the album prize that September.",
+  "caption_2026": "A Kentucky songwriter",
+  "title": "Planting by the Signs, nominated 2026",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2020-07",

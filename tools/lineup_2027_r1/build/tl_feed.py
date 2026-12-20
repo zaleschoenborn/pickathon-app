@@ -56,7 +56,8 @@ def _rows(pat):
 
 # Copy's new fields (Dec 18, copy_review-235): story_closed / story_p2 / story_p3 per ART, one new file per chunk; the newest chunk row for an ART wins
 STORY = {}
-for _f, _r in _rows('stream/shelf_story_*chunk*.csv'):
+# Dec 19 (copy_review): the one live story file (stream/shelf_story_live.csv, staged from Copy's file through CURRENT.md) when present; chunks otherwise
+for _f, _r in (_rows('stream/shelf_story_live.csv') if os.path.exists(os.path.join(HERE, 'stream/shelf_story_live.csv')) else _rows('stream/shelf_story_*chunk*.csv')):
     if _r.get('art_id'): STORY[_r['art_id']] = {'closed': _r['story_closed'], 'p2': _r['story_p2'], 'p3': _r['story_p3'], 'caption_2026': _r.get('caption_2026', ''),
                                                   'title': _r.get('title', ''), 'file': os.path.basename(_f)}
 # a one-line caption Copy sets on a visit year (Fruit Bats 2015: filmed on the farm, off the lineup)

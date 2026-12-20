@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Sons of Kemet was a band of tenor sax, tuba and two drummers, led by saxophonist Shabaka Hutchings, with Theon Cross on tuba and Tom Skinner among the drummers, and it won a MOBO award.",
+  "p2": "Your Queen Is a Reptile, in 2018, was shortlisted for the Mercury Prize and made 19 best of the year lists, and Black To The Future followed in 2021. In 2022 they played the Paddock on Friday and Cherry Hill on Sunday, in the middle of a farewell summer.",
+  "p3": "After ten years together they had announced on June 1, 2022 that their scheduled shows that year would be their last, closing the chapter for the foreseeable future. Their final scheduled show was Pukkelpop in Hasselt, Belgium, on August 21, 2022, two weeks after the farm.",
+  "caption_2026": "A band that ended",
+  "title": "Last show August 21, 2022",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2013",

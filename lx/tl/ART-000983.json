@@ -19,7 +19,14 @@
   "first_reach": 1,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Rasheed Jamal was born in Hot Springs, Arkansas, and moved to Portland in 2008, where he formed the Resistance crew with Mic Capes and Glenn Waco. By 2014 he was a rising figure in Portland hip hop, a teacher-philosopher among the city's rappers.",
+  "p2": "He had My Beautiful Ugly from 2012 and SANKOFA from 2015 behind him when Pickathon added him to the 2018 lineup, and he played the Pumphouse and the Galaxy Barn on Thursday and the Treeline Stage on Sunday.",
+  "p3": "In October 2018 Pickathon filmed his Pumphouse session, Chattanooga Park, for its video season. His next album, Messiah Complex, came out in 2019, led by the June 21 single Glory Glory, music he had first teased in his Pickathon set.",
+  "caption_2026": "Portland rapper",
+  "title": "Messiah Complex in 2019",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2008",

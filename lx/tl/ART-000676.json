@@ -20,12 +20,12 @@
   "with_copy_text": 3
  },
  "story": {
-  "closed": "Khruangbin, a Houston trio, recorded their second album, Con Todo El Mundo, in a tin-roofed, dirt-floored barn on the Speer family's land in Burton, Texas, a town of about 300 people. It came out in 2018 on Dead Oceans.",
-  "p2": "The Houston Chronicle said the album took them from exotic curiosity to a major festival draw, and songs from it aired on Barry and The Blacklist. They played the farm in 2019.",
-  "p3": "",
-  "caption_2026": "A Texas barn session",
-  "title": "Con Todo El Mundo",
-  "file": "shelf_story_2026_chunk30_dec18_draft1.csv"
+  "closed": "Khruangbin is a Houston trio: Laura Lee on bass, Mark Speer on guitar and Donald Johnson on drums. For their second album, Con Todo El Mundo, they recorded in a tin-roofed, dirt-floored barn on the Speer family's land in Burton, Texas, a town of about 300 people.",
+  "p2": "The album came out in 2018 on Dead Oceans and made 18 year-end lists, and the Houston Chronicle said it took them from an exotic curiosity to a major festival draw. Laura Lee has said the title comes from a question her grandfather asked in Brownsville. In 2019 they came to the farm and played both Friday and Saturday.",
+  "p3": "Mordechai in 2020 made 16 lists, alongside the Texas Sun EP with Leon Bridges. A La Sala, their fourth album, came out in 2024 and made four lists. In 2025 they were nominated for the Grammy for Best New Artist.",
+  "caption_2026": "Headlining the farm in 2019.",
+  "title": "A tin-roofed barn in Texas to a Grammy nomination.",
+  "file": "shelf_story_live.csv"
  },
  "beats": [
   {

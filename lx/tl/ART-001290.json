@@ -19,7 +19,14 @@
   "first_reach": 5,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "In the lean years, Tyler Childers and his wife moved in with his parents to save money. The people and landmarks of his childhood home, Lawrence County, Kentucky, fill Purgatory, his 2017 album, which NPR Music, Noisey and Rolling Stone all put on their year-end lists.",
+  "p2": "He won Emerging Artist of the Year at the Americana Honors in 2018, and in 2019 he came to the farm the weekend his major-label debut, Country Squire, came out on August 2. He had made it with his own Hickman Holler imprint, and Ken Tucker on Fresh Air called it candid, unselfconscious and unrestrained.",
+  "p3": "Long Violent History followed in 2020 and brought a Grammy nomination for Best Folk Album. Can I Take My Hounds to Heaven? won Album of the Year at the 2023 Americana Honors, and by then he was playing amphitheaters. Snipe Hunter, in 2025, landed on 11 year-end lists, won Album of the Year at the 2026 Americana Honors at the Ryman, and its song Bitin' List won the 2026 Grammy for Best Country Song.",
+  "caption_2026": "The weekend Country Squire came out.",
+  "title": "From his parents' house in Lawrence County to a Grammy in 2026.",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2011-10",

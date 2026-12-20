@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Marisa Anderson dropped out of college at nineteen to walk across the United States and eventually landed in Portland, Oregon, where she lives. Her guitar work applies minimalism, drone and twentieth century classical music to compositions based on blues, jazz, gospel and country.",
+  "p2": "Cloud Corner came out June 15, 2018, her first for Thrill Jockey and her sixth solo album, recorded at home in January 2017. That August she played the Galaxy Barn on Friday and the Lucky Barn on Sunday.",
+  "p3": "The record was heard as the work of one of the era's most powerful players, and she kept making things with other guitarists: The Quickening in 2020 with Jim White, Lost Futures in 2021 with William Tyler, and Still, Here in 2022.",
+  "caption_2026": "Portland guitarist",
+  "title": "Cloud Corner, then collaborations",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2013",

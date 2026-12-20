@@ -19,7 +19,14 @@
   "first_reach": 3,
   "with_copy_text": 3
  },
- "story": null,
+ "story": {
+  "closed": "Lambchop is a Nashville collective built around songwriter Kurt Wagner for about three decades, with Wagner as the only constant member. FLOTUS, released on Merge on November 4, 2016, grew out of his electronic side project HeCTA.",
+  "p2": "FLOTUS uses pitch-corrected vocals, including an 18-minute track. The band played the farm in 2019, and NPR called The Bible, from 2022, Wagner's best album in a decade.",
+  "p3": "",
+  "caption_2026": "Kurt Wagner's collective",
+  "title": "FLOTUS",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1994-09",

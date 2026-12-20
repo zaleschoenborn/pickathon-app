@@ -17,7 +17,14 @@
   "first_reach": 5,
   "with_copy_text": 4
  },
- "story": null,
+ "story": {
+  "closed": "In 1939 a group of students at the Alabama Institute for the Negro Blind in Talladega kept sneaking off campus to sing. One of them, Jimmy Carter, had arrived there at seven. They became the Blind Boys of Alabama, and he still sings lead.",
+  "p2": "They made their Pickathon debut in 2018, on the Treeline Stage Saturday and the Woods Stage Sunday. Pickathon introduced them as a group that helped define the gospel tradition instead of borrowing from it, and one still innovating.",
+  "p3": "They had won Grammys in 2002, 2003 and 2004. In 2019 Carter, at 87, was the lone surviving original member and still on the road, saying they had never chased fame or awards, only wanted to sing gospel and touch lives. In 2024 they won another Grammy, for Best Roots Gospel Album.",
+  "caption_2026": "Gospel since 1939",
+  "title": "Gospel since 1939, Grammy in 2024",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1939",

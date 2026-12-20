@@ -20,7 +20,14 @@
   "first_reach": 5,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Michael Trent and Cary Ann Hearst, a married duo from Charleston, South Carolina, released their first album as Shovels and Rope, O' Be Joyful, on July 31, 2012, days before they played Pickathon's Fir Meadows Stage and Workshop Barn.",
+  "p2": "O' Be Joyful was number three on American Songwriter's top 50 albums of 2012. At the 2013 Americana Honors and Awards they won Song of the Year for Birmingham and Emerging Artist of the Year.",
+  "p3": "They came back in 2018 for two sets on August 3, on the Mt Hood Stage and in the Woods. Busted Jukebox, Vol. 2, a covers set with Brandi Carlile and other friends, had come out December 8, 2017, and Predecessors, a compilation of their solo albums, came out August 10, 2018. Manticore, their fifth studio album, followed in February 2022.",
+  "caption_2026": "Charleston duo, married",
+  "title": "Manticore in 2022",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2008",

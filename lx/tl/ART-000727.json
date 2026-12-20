@@ -20,7 +20,14 @@
   "first_reach": 3,
   "with_copy_text": 6
  },
- "story": null,
+ "story": {
+  "closed": "Lightning Dust is a Vancouver duo of Amber Webber and Joshua Wells, both of Black Mountain, who started it in 2007 as a side project. They played the farm in 2011 and again in 2013.",
+  "p2": "Fantasy came out on Jagjaguwar on June 25, 2013, a shift to synths and drum machine after two quieter albums. Webber and Wells left Black Mountain in 2017 to focus on Lightning Dust, and Spectre in 2019 and Nostalgia Killer in 2023 followed.",
+  "p3": "",
+  "caption_2026": "Side project to main band",
+  "title": "Fantasy",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2007",

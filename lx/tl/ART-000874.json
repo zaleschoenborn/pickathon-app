@@ -19,7 +19,14 @@
   "first_reach": 0,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Nate Smith is a drummer, composer and producer from Chesapeake, Virginia, who joined Dave Holland's quintet in 2003 and has toured with Pat Metheny, Brittany Howard and Norah Jones.",
+  "p2": "KINFOLK: Postcards from Everywhere, his first album as bandleader, came out February 3, 2017 on Ropeadope and earned two Grammy nominations. Kinfolk 2: See the Birds followed on September 17, 2021. In 2022 he played the Woods on Saturday and the Paddock on Sunday.",
+  "p3": "In February 2026 he won two Grammys for his 2025 album LIVE-ACTION, his first wins after three earlier nominations.",
+  "caption_2026": "Drummer from Chesapeake",
+  "title": "Two Grammys, February 2026",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "1974-12",

@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Six weeks before the farm, on June 22, 2018, Paul Cauthen made his Grand Ole Opry solo debut, the same day his Have Mercy EP came out, recorded live in Dallas with the Texas Gentlemen.",
+  "p2": "He grew up in Tyler, East Texas, in a religious family, and began in a duo with David Beck while living in San Marcos. My Gospel, his solo debut, was number 23 on Rolling Stone's top 40 country records of 2016. At the farm he played the Galaxy Barn on Saturday and the Treeline Stage on Sunday.",
+  "p3": "Room 41 came out September 6, 2019, named for the room in Dallas's Belmont Hotel where he lived for almost two years after a breakup and wrote the record. Country Coming Down, in 2022, made Rolling Stone's list of the year's best country and Americana albums.",
+  "caption_2026": "Opry debut, then the farm",
+  "title": "Room 41 in 2019",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2010",

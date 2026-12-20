@@ -19,7 +19,14 @@
   "first_reach": 4,
   "with_copy_text": 5
  },
- "story": null,
+ "story": {
+  "closed": "Yasmin Williams plays her guitar flat across her lap, tapping the fretboard with her left hand while her right plucks a kalimba placed on the guitar's body. She wears tap shoes while she does it.",
+  "p2": "She played the Windmill on Friday and the Lucky Barn on Saturday in 2022, a year after Urban Driftwood landed on seven year-end lists, NPR Music and Pitchfork among them.",
+  "p3": "Her Nonesuch debut, Acadia, came out October 4, 2024 and made four year-end lists, Paste and The New Yorker among them. In 2025 she played an NPR Tiny Desk concert on February 7, toured Europe for two weeks in June, then opened six Midwest dates in July for St. Paul and the Broken Bones and The Wood Brothers.",
+  "caption_2026": "Guitar flat on her lap",
+  "title": "Acadia in 2024, Tiny Desk in 2025",
+  "file": "shelf_story_live.csv"
+ },
  "beats": [
   {
    "date": "2021",
