@@ -7045,6 +7045,14 @@
       '.pk-gbc .ctl button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
       '.pk-gbc .ctl .sf[aria-pressed=true]{color:var(--ds-gold)}',
       '.pk-gbc .ctl .pp{width:64px;height:64px;background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      /* Dec 20 13:01 (Zale phone test): controls answer the first tap (no double-tap zoom wait, a larger hit area), the song shows,
+         the band under the video is dark (no colored band between video and controls), and taps over the playing video reach the
+         video layer (Tap for sound and the pull-down) instead of the card */
+      '.pk-gbc .ctl button{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.pk-gbc .ctl button::after{content:"";position:absolute;inset:-10px}',
+      '.pk-gbc .ctl .pp::after{inset:-8px}',
+      '.pk-gbc .sg{margin:4px 0 0;font:500 16px/1.35 var(--ds-font);color:var(--ds-text-2)}.pk-gbc .sg:empty{display:none}',
+      '.pk-gbc.is-play .bgb:not(#pkz),.pk-gbc.is-play .bgb img:not(#pkz){background:#1C191A!important;opacity:1!important}.pk-gbc.is-play .bgb img{visibility:hidden}',
+      '.pk-gbc.is-play{pointer-events:none}.pk-gbc.is-play .sc,.pk-gbc.is-play .top .gc,.pk-gbc.is-play .gsl{pointer-events:auto}',
       '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
       /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
@@ -7127,7 +7135,7 @@
       '<div class="sc"><div class="stg">' +
       '<div class="top"><i class="hdl" aria-hidden="true"></i><button type="button" class="gc l ds-glass" aria-label="Close">' + GBI.dn + '</button><div class="dots" aria-hidden="true"></div><button type="button" class="gc r ds-glass" aria-label="Share">' + GBI.sh + '</button></div>' +
       '<div class="ds-glass ds-gcard"><button type="button" class="kk"><img alt=""><span></span></button>' +
-      '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div>' +
+      '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div><p class="sg"></p>' +
       '<p class="ds-ghook"></p><div class="pr" aria-hidden="true"><i></i></div>' +
       '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
       '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
@@ -7169,6 +7177,34 @@
       if (!ax) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(d)) ax = 'x'; else if (d > 12 && sc.scrollTop <= 0) ax = 'y'; else if (Math.abs(d) > 12) { on = false; return; } }
       if (ax === 'y') { dy = Math.max(0, d); g.style.transition = 'none'; g.style.transform = 'translateY(' + Math.round(dy * 0.85) + 'px)'; if (e.cancelable) e.preventDefault(); }
     }, { passive: false });
+    /* Dec 20 13:01 (Zale: "I can't drag the window down and minimize it"): while playing, a drag down on the video itself takes the
+       whole player down with the finger and, past 110px or a quick flick, docks it to the mini player at the bottom (Spotify, Apple Music) */
+    var vb = o.querySelector('.pk-vo-fr');
+    if (vb && !vb._pkDn) {
+      vb._pkDn = 1;
+      var vy0 = 0, vt0 = 0, vd = 0, von = false;
+      vb.addEventListener('touchstart', function (e) {
+        von = GB.st === 'play' && !o.classList.contains('pk-vo-dock') && e.touches.length === 1 && !(e.target.closest && e.target.closest('.pk-vo-snd'));
+        if (!von) return;
+        vy0 = e.touches[0].clientY; vt0 = Date.now(); vd = 0;
+      }, { passive: true });
+      vb.addEventListener('touchmove', function (e) {
+        if (!von) return;
+        vd = Math.max(0, e.touches[0].clientY - vy0);
+        if (vd < 6) return;
+        o.style.transition = 'none';
+        o.style.transform = 'translateY(' + Math.round(vd) + 'px)';
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      vb.addEventListener('touchend', function () {
+        if (!von) return;
+        von = false;
+        var fast = vd > 40 && vd / Math.max(1, Date.now() - vt0) > 0.5;
+        o.style.transition = 'transform .3s cubic-bezier(.2,.8,.25,1)';
+        if (vd > 110 || fast) { o.style.transform = ''; o.style.transition = ''; gbDown(); }
+        else { o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 320); }
+      }, { passive: true });
+    }
     sc.addEventListener('touchend', function (e) {
       if (!on) return;
       on = false;
@@ -7205,6 +7241,9 @@
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
     g.querySelector('.ds-ghook').textContent = gbHook(t);
+    /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
+    var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
+    g.querySelector('.sg').textContent = sg0 ? '\u201c' + sg0 + '\u201d' : '';
     var sb = g.querySelector('.stb'), k = shm && shm.key === 'lu27' ? 'act' : 'past', X = k === 'act' ? null : { y: String(t.y || (shm && shm.y) || '') };
     sb.setAttribute('data-pkstar', k); sb.setAttribute('data-id', a);
     if (X) sb.setAttribute('data-x', JSON.stringify(X)); else sb.removeAttribute('data-x');
@@ -7272,6 +7311,31 @@
       c.style.transform = '';
     }
   }
+  /* Dec 20 13:01 (Zale: the next band asked Tap for sound again): when a run mixes YouTube and Vimeo, the other host's player is made
+     (silent, parked) inside the visitor's own play tap, so the sound tap reaches it too and the next band starts with sound */
+  function preEng() {
+    if (!box || !Q.length) return;
+    var cur = Q[i] && src(Q[i].u), ck = cur ? (cur.y ? 'y' : 'v') : '';
+    for (var j = 1; j < Math.min(Q.length, 12); j++) {
+      var t = Q[(i + j) % Q.length], S = t && src(t.u);
+      if (!S || S.sp || S.nv) continue;
+      var kk = S.y ? 'y' : 'v';
+      if (kk === ck || (engs[kk] && engs[kk].isConnected)) continue;
+      try {
+        var f2 = document.createElement('iframe');
+        f2.src = S.y ? S.s.replace('autoplay=1', 'autoplay=0&mute=1') : S.s.replace('autoplay=1', 'autoplay=0&muted=1');
+        f2.title = 'Video player';
+        f2.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        f2.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        f2._k = kk;
+        f2.classList.add('pk-vo-park');
+        engs[kk] = f2;
+        box.appendChild(f2);
+        f2.addEventListener('load', function () { try { var w = this.contentWindow; if (this._k === 'y') w.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (x) {} });
+      } catch (x) {}
+      return;
+    }
+  }
   function gbPP() {
     if (GB.st === 'play') {
       if (fr && !PH.paused) phPP();
@@ -7286,6 +7350,7 @@
     /* Zale Dec 19 20:58 ("by the time you click the video, that's the second time; you shouldn't need a tap for sound"): the play tap
        is the visitor's own tap, so on iPhone the sound goes on in that same tap; the engine was already warmed by the tile tap */
     if (IOS && hadEng && !soundOn) { try { unmute(); } catch (x) {} }
+    if (IOS) { try { preEng(); } catch (x) {} }
     gbState('play', true);
   }
   /* the tile tap (the first tap) warms the video engine on iPhone: the band's video loads silently under the card and waits, so the
