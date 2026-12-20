@@ -1155,7 +1155,9 @@
       DB.t8 = { d4: d4, pass8: pass8, up: up && !(p && p.k === 'p4') ? up : '', wed8: wed8, pat8: pat8, soldA: soldA };
       if (t8on())
       return (
-        t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '') +
+        (HM8
+          ? t8hero(DAYIMG[look] || IMG.hero, 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
+          : t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
         '<div class="t8-body t8-dq">' +
         (back
           ? '<div class="t7-wb"><b>' +
@@ -1174,10 +1176,9 @@
         soldA +
         pass8 +
         (up && !(p && p.k === 'p4') ? up : '') +
-        '<div class="t8-rows t8-two">' +
-        wed8 +
-        pat8 +
-        '</div>' +
+        (U.wpo || on.w || U.pat
+          ? '<div class="t8-rows t8-two">' + wed8 + pat8 + '</div>'
+          : '<button type="button" class="t8-link t8-wpo" data-a="wpo">Arrive Wednesday or the Patron Pass</button>') +
         soldNote(on, gone) +
         '<button type="button" class="t8-link" data-a="haspass">Already have a pass? Add camping, parking or meals</button>' +
         '</div>' +
@@ -3959,8 +3960,75 @@
     extras: 'All optional. Add now or any time from My Pickathon.',
   }; /* Dec 18: mock lines, waiting on Copy Review */
   function t8on() {
+    if (HM8) return true;
     return !(root && (root.classList.contains('t7-hm') || root.classList.contains('t7-layer')));
   }
+  /* Dec 20 (Zale + design_studio-841/-842, R011): Home's Come this August IS step one of the ticket path, drawn by the same step
+     code as #/tickets/days (full-bleed photo, "Days · 1 of 6", one gold Continue); only its title is Home's. */
+  var HM8 = 0,
+    HM8T = 0;
+  /* laptops: step one fills the screen below the header exactly; the photo gives up height until the days, the price line and the
+     order card all fit (never under 200px) */
+  function hm8Fit() {
+    var R = root;
+    if (!R || !R.classList.contains('t7-hm') || !R.isConnected) return;
+    var sec = R.parentElement,
+      he = R.querySelector('.t8-hero');
+    if (!sec || !he) return;
+    if (window.innerWidth < 1024) {
+      he.style.removeProperty('height');
+      sec.style.removeProperty('min-height');
+      sec.style.removeProperty('height');
+      return;
+    }
+    var hdr = document.querySelector('header'),
+      hh = hdr && getComputedStyle(hdr).position !== 'static' ? hdr.getBoundingClientRect().height : 0,
+      room = window.innerHeight - hh;
+    he.style.removeProperty('height');
+    sec.style.setProperty('box-sizing', 'border-box', 'important');
+    sec.style.setProperty('min-height', room + 'px', 'important');
+    sec.style.setProperty('height', room + 'px', 'important');
+    var cs = getComputedStyle(sec),
+      over = R.getBoundingClientRect().height + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - room;
+    /* the photo takes up the slack either way: smaller when the screen is short, taller (to 460px) when there is room */
+    he.style.setProperty('height', Math.max(200, Math.min(460, Math.round(he.getBoundingClientRect().height - over))) + 'px');
+  }
+  function hm8FitSoon() {
+    clearTimeout(HM8T);
+    HM8T = setTimeout(hm8Fit, 30);
+    requestAnimationFrame(hm8Fit);
+  }
+  window.addEventListener('resize', hm8FitSoon);
+  /* R011 (Zale Dec 20 12:30): from Come this August to checkout the ticket path is one focused mode. html.pk-tkframe is set while
+     Home's step one fills the screen and on every step page; Design Studio hides the header, app buttons and tab bar on it. */
+  var TKF = { home: 0, page: 0 },
+    TKIO = null;
+  function tkFrameSync() {
+    var onPage = /^#\/tickets\/./.test(location.hash || '') && !!(root && root.isConnected && !root.classList.contains('t7-hm'));
+    TKF.page = onPage ? 1 : 0;
+    document.documentElement.classList.toggle('pk-tkframe', !!(TKF.home || TKF.page));
+  }
+  function tkFrameWatch() {
+    var R = root;
+    if (!R || !R.classList.contains('t7-hm') || !('IntersectionObserver' in window)) return tkFrameSync();
+    var sec = R.parentElement;
+    if (!sec || sec._tkio) return tkFrameSync();
+    if (TKIO) TKIO.disconnect();
+    TKIO = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (e) {
+          TKF.home = e.intersectionRatio >= 0.85 ? 1 : 0;
+        });
+        tkFrameSync();
+      },
+      { threshold: [0, 0.5, 0.85, 1] }
+    );
+    TKIO.observe(sec);
+    sec._tkio = 1;
+  }
+  window.addEventListener('hashchange', function () {
+    setTimeout(tkFrameSync, 0);
+  });
   function t8st(html) {
     /* the shared stepper, drawn as the round 40px rings (own class and labels, so no older stepper layer reaches it) */
     return String(html)
@@ -4794,7 +4862,32 @@
     setTimeout(homeFit, 300);
     if (!root || !K()) return;
     if (root.classList.contains('t7-hm')) {
-      root.innerHTML = homeHTML();
+      days();
+      if (!DB || !DB.t8) {
+        root.innerHTML = homeHTML();
+        return;
+      }
+      var st0 = U.step;
+      HM8 = 1;
+      U.step = 'days';
+      try {
+        root.innerHTML = ('<div class="t8-page t8-p-days t8-hm">' + t8strip() + '<div class="t8-grid"><div class="t8-main">' + stepHTML() + '</div>' + side8() + '</div></div>')
+          .replace(/<p(\s|>)/g, '<div$1')
+          .replace(/<\/p>/g, '</div>')
+          .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
+          .replace(/<\/h3>/g, '</div>');
+      } finally {
+        HM8 = 0;
+        U.step = st0;
+      }
+      if (root.parentElement) {
+        root.parentElement.classList.add('h2-s6-t8');
+        /* older Home layers pad this section with !important; step one is edge to edge and exactly one screen */
+        if (window.innerWidth < 1024) root.parentElement.style.setProperty('padding', '0', 'important');
+        else root.parentElement.style.removeProperty('padding');
+        hm8FitSoon();
+        tkFrameWatch();
+      }
       return;
     }
     if (U.gn && (rec().more || []).length < U.gn) {
@@ -4834,6 +4927,7 @@
         .replace(/<h3(\s|>)/g, '<div role="heading" aria-level="3"$1')
         .replace(/<\/h3>/g, '</div>');
       if (sheetEl && U.cart) cartSheet();
+      tkFrameSync();
       return;
     }
     root.innerHTML =
@@ -4858,6 +4952,11 @@
       r = rec();
     if (b.getAttribute('aria-disabled') === 'true' && b.hasAttribute('data-why')) {
       sayWhy(b);
+      return;
+    }
+    if (a === 'wpo') {
+      U.wpo = 1;
+      draw();
       return;
     }
     if (a === 'day') {
