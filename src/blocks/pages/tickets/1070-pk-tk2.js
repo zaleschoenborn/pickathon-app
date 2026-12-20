@@ -22,6 +22,49 @@
    PASSES ALREADY BOUGHT: window.pkMyPasses() -> null, or [{ name: '3-Day Pass', qty: 2 }]. Null here; a signed-in buyer sees a slip without a count. */
 /* window.pkXc (Home's summer camp card data) moved to 0135-pk-shared.js, Dec 8 code split: Home reads it before Tickets code loads */
 (function () {
+
+  var XLIO = null,
+    XLQ = 0;
+  function xLazyFill(im) {
+    var u = im.getAttribute('data-xsrc');
+    if (!u) return;
+    im.removeAttribute('data-xsrc');
+    im.src = u;
+  }
+  function xLazyScan() {
+    XLQ = 0;
+    var ims = document.querySelectorAll('img[data-xsrc]');
+    if (!ims.length) return;
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(ims, xLazyFill);
+      return;
+    }
+    if (!XLIO)
+      XLIO = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              XLIO.unobserve(e.target);
+              xLazyFill(e.target);
+            }
+          });
+        },
+        { rootMargin: '900px 900px' }
+      );
+    Array.prototype.forEach.call(ims, function (im) {
+      XLIO.observe(im);
+    });
+  }
+  function xLazySoon() {
+    if (XLQ) return;
+    XLQ = 1;
+    /* after the render that called us, and after a paint */
+    setTimeout(function () {
+      requestAnimationFrame(function () {
+        setTimeout(xLazyScan, 0);
+      });
+    }, 0);
+  }
   'use strict';
   /* window.pkLastOrder and window.pkMyPasses defaults: in 0135-pk-shared.js (Dec 8 code split) */
 
@@ -2745,6 +2788,10 @@
        as the title, and why it matters below. Photo, place and year must match: Music uses only acts with a video from that venue that year. */
     var XSTAR =
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z"/></svg>';
+    /* Dec 20 (site_build-281): with Home split off, Tickets draws this carousel before the first screen lifts on #/tickets/days, and its
+       video pictures (plus the thumb-bar check that loads each one) took bandwidth from the first paint on slow phones. The pictures now
+       get their address only when the carousel comes within a screen of view, after the page has painted. */
+    xLazySoon();
     var card = function (act, i, img, pos, hk, place, yr, title, blurb, play, label, sk) {
       return (
         '<li class="tk-x-c"><button type="button" class="tk-x-ph" data-act="' +
@@ -2753,7 +2800,7 @@
         i +
         '" aria-label="' +
         esc(label) +
-        '"><img src="' +
+        '"><img data-xsrc="' +
         esc(img) +
         '" alt="" loading="lazy" decoding="async"' +
         (pos ? ' style="object-position:' + esc(pos) + '"' : '') +
