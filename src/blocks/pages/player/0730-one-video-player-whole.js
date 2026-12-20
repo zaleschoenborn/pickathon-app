@@ -2724,6 +2724,9 @@
     /* Dec 19 (Zale): on the 2027 Lineup the band's page opens straight away under the video (no pull-up step) */
     if (ctx && (ctx.key === 'lu27' || /^lu\d{4}$/.test(ctx.key || '')) && phOn() && !dcOn() && !gbOn()) setTimeout(function () { try { if (PH.ln && !PH.ln.classList.contains('open') && PH.k) { phLiner(true); phBar(); } } catch (x) {} }, 600);
     if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
+    /* Dec 20 audit: on a phone a Watch series already had its glass card (Lineup & Watch's series page), so its play goes straight to the
+       glass band card, playing, never the old cued player (the series' play disc is the visitor's tap) */
+    else if (ctx && /^ser:/.test(ctx.key || '') && gbOn()) { gbOpen(); try { gbPP(); } catch (x) {} }
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     /* Dec 19 (glass pattern): a band from a lineup opens on its glass card; nothing plays until the card's play is tapped */
     else if (gbOn()) gbOpen();
@@ -6938,7 +6941,7 @@
      Nothing starts on the tap of a tile: the first play is the visitor's own tap on the card, so sound comes with it. */
   var GB = { el: null, ri: -1, loaded: -1, st: 'card', shuf: false, t: 0, hk: {}, bg: '' };
   /* lineups (2027, past summers) and, since Dec 19 21:48 (design_farm-379), a place's sets on the Farm (key plc:<id>) */
-  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && (luNP() || /^plc:/.test(shm.key || '')); }
+  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && (luNP() || /^(plc|ser):/.test(shm.key || '')); }
   var GBI = {
     dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
@@ -6978,7 +6981,7 @@
       '.pk-gbc .stg{position:relative;height:var(--gb-h,100svh);transition:height .42s cubic-bezier(.2,.7,.3,1)}',
       /* top: the one handle, close (down), the photo count, share */
       '.pk-gbc .top{position:absolute;left:0;right:0;top:0;z-index:4;height:calc(70px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);pointer-events:none}',
-      '.pk-gbc.is-play .top{display:none}',
+      '.pk-gbc.is-play .top .dots{display:none}.pk-gbc .top .hdl{display:none}.pk-gbc.is-play .top:not(#pkz){position:fixed;top:0;left:0;right:0;z-index:30}.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-bk:not(#pkz#pkz){visibility:hidden!important}',
       '.pk-gbc .hdl{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top,0px));width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.55)}',
       '.pk-gbc .gc{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;color:var(--ds-text);cursor:pointer;pointer-events:auto}',
       '.pk-gbc .gc.l{left:14px}.pk-gbc .gc.r{right:14px}',
@@ -7039,6 +7042,9 @@
       '.pk-gbm .w{flex:1;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}',
       '.pk-gbm .ds-gk{display:flex;align-items:center;gap:5px;margin:0 0 6px}',
       '.pk-gbm .ds-gt{font-size:19px}',
+      /* Dec 20 audit: the mini looks the same with or without a console (Watch has none): display face, whole kicker, no star (Zale Dec 20 00:10) */
+      '.pk-gbm .ds-gt:not(#pkz){font-family:var(--ds-font-display)!important}.pk-gbm .ds-gk .mk{white-space:nowrap;letter-spacing:.08em}.pk-gbm .pp{margin-left:10px}.pk-gbm .stb:not(#pkz){display:none!important}',
+      '.pk-vo .pk-gbc .kk img[src*="series_svg/"]:not(#pkz#pkz){background:#F2EDE3!important;border-radius:12px!important;padding:7px!important;box-sizing:border-box}',
       '.pk-gbm .stb{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}',
       '.pk-gbm .stb svg{fill:none;stroke:var(--ds-text)}.pk-gbm .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
       '.pk-gbm .pp{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ds-text);color:var(--ds-text-on-gold);cursor:pointer}',
@@ -7066,6 +7072,7 @@
   /* the series mark: the page's own year mark (the Lineup bar's), else the 2027 bat */
   function gbMark() {
     if (shm && shm.mark) return shm.mark;   /* a place passes its emblem (ctx.mark) */
+    if (shm && /^ser:/.test(shm.key || '') && shm.icon) return String(shm.icon).replace('/series_svg/gold/', '/series_svg/');   /* a Watch series: its own mark, dark on the cream tile (Dec 20 audit) */
     var u = '';
     try { var lh0 = document.getElementById('lx-host') || document.querySelector('.lx-host'), rt0 = lh0 && (lh0.shadowRoot || lh0), bi = rt0 && rt0.querySelector('.lub-y img'); if (bi) u = bi.getAttribute('src') || ''; } catch (x) {}
     if (shm && shm.key === 'lu27') return 'i/y27-player-tile.png';   /* Artwork's official 2027 player mark (artwork-60, Dec 19) */
@@ -7154,10 +7161,14 @@
     var t = Q[i] || {}, E = meta(t), a = E.a || t.a || '', n = Q.length;
     GB.ri = i;
     var lab = (shm && (shm.show || shm.label)) || '';
+    if (shm && /^ser:/.test(shm.key || '') && shm.y && lab.indexOf(String(shm.y)) < 0) lab += ' ' + shm.y;
+    var mlab = (shm && /^ser:/.test(shm.key || '') && shm.show) ? shm.show : lab.replace(/^The (\d{4}) Lineup$/i, 'Pickathon $1');   /* the mini is narrow: a series drops its year */   /* Zale Dec 20 00:10: the mini says Pickathon 2027 */
     g.querySelector('.kk img').src = gbMark();
     g.querySelector('.kk span').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '') + ' \u203a';
     g.querySelector('.kk').setAttribute('aria-label', (i + 1) + ' of ' + n + ', ' + lab + ': open the series liner notes');
-    g.querySelector('.ds-gt').textContent = a;
+    var gt0 = g.querySelector('.nm .ds-gt') || g.querySelector('.ds-gt'); gt0.textContent = a; gt0.style.fontSize = '';
+    /* long names step the type down to fit two lines, never an ellipsis (Dec 20 audit: 'TAYLOR KINGMAN AND...') */
+    requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(gt0).fontSize) || 30; while (gt0.scrollHeight > gt0.clientHeight + 1 && fs > 18) { fs -= 1; gt0.style.fontSize = fs + 'px'; } } catch (x) {} });
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
     g.querySelector('.ds-ghook').textContent = gbHook(t);
@@ -7167,7 +7178,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab : '');   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7370,14 +7381,23 @@
       '.pk-sbar .r2{display:none;align-items:center;gap:10px;margin-top:10px}',
       '.pk-sbar.con .r2{display:flex}',
       '.pk-sbar .r2 .ds-gchips.is-switch{flex:1}',
-      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 13px/1 var(--ds-font-display)!important;text-transform:uppercase}',
-      '.pk-sbar .r2 .ds-gicon{width:40px;height:40px;position:relative}',
-      '.pk-sbar .r2 .ds-gicon i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ds-gold);color:var(--ds-text-on-gold);font:800 11px/18px var(--ds-font);font-style:normal}',
-      '.pk-sbar .r2 .ds-gicon i:empty{display:none}',
+      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 14px/1 var(--ds-font-display)!important;text-transform:uppercase;position:relative}',
+      /* hard rules (sitewide_rules 1-2): labels 14px, every target 44px; the slim look stays, the hit area grows */
+      '.pk-sbar .r2 .ds-gchip:after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}.pk-sbar .ds-gicon.fl:after{content:"";position:absolute;inset:-2px;border-radius:50%}.pk-sbar .dys button{min-height:44px;position:relative}',
+      '.pk-sbar .ds-gicon.fl{width:40px;height:40px;position:relative}.pk-sbar .r1 .ds-gttl{flex:1;min-width:0}.pk-sbar .r1 .ds-gcount{flex:none;margin-left:12px}.pk-sbar .r1 .fl{margin-left:10px}',
+      '.pk-sbar .ds-gicon.fl i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ds-gold);color:var(--ds-text-on-gold);font:800 11px/18px var(--ds-font);font-style:normal}',
+      '.pk-sbar .ds-gicon.fl i:empty{display:none}.pk-sbar.ddo{display:none!important}',
       '.pk-sbar .dys{display:none;justify-content:space-between;margin-top:10px;padding:0 6px}',
       '.pk-sbar .dys button{min-width:44px;height:36px;padding:0 6px;border:0;background:none;color:var(--ds-text-2);font:400 17px/1 var(--ds-font-display);text-transform:uppercase;cursor:pointer}',
       '.pk-sbar .dys button.on{color:var(--ds-gold)}',
-      '.pk-sbar .pg{height:2px;margin:10px 4px 0;border-radius:1px;background:rgba(255,255,255,.16);display:none}.pk-sbar.con .pg{display:block}',
+      /* Zale 00:10: on the schedule the day lives in the console (the grid's corner is the back button) */
+      '.pk-sbar.con.sch:not(.np) .dys{display:flex}',
+      '.pk-sbar .dys button{display:flex;flex-direction:column;align-items:center;gap:5px;height:auto;padding:2px 6px 6px;font:800 var(--ds-fs-caps)/1 var(--ds-font)!important;letter-spacing:.12em;border-bottom:3px solid transparent}',
+      '.pk-sbar .dys button b:not(#pkz):not(#pkz){font:400 19px/1 var(--ds-font-display)!important;font-family:var(--ds-font-display)!important;letter-spacing:0;color:var(--ds-text)}',
+      /* mock order (schedule_glass_mock_dec20): headline, days, then the switch */
+      '.pk-sbar .r1{order:1}.pk-sbar .dys{order:2;margin:12px 0 2px!important}.pk-sbar .r2{order:3}.pk-sbar .pg{order:4}',
+      '.pk-sbar .dys button.on{border-bottom-color:var(--ds-gold)}.pk-sbar .dys button.on b:not(#pkz):not(#pkz){color:var(--ds-gold)}',
+      '.pk-sbar .pg{display:none!important}',
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
       /* something playing and minimized: the mini player rides in the top of the console, one panel */
       '.ds-gseries.pk-sbar.np{padding-top:88px}',
@@ -7385,10 +7405,10 @@
       /* Zale Dec 19 22:45 (glass): playing, the panel is two rows, not three: the mini (count · series, the band) and the switch and filter */
       '.pk-sbar.np:not(.nosch) .r1{display:none}',
       '.pk-sbar.np:not(.nosch) .r2{margin-top:12px}',
-      '.pk-gbm .ds-gk .mk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}',
+      '.pk-gbm .ds-gk .mk{white-space:nowrap;letter-spacing:.08em}.pk-gbm .w{flex:1;min-width:0}.pk-gbm .pp{margin-left:10px}',
       '.pk-gbm .stb{display:none!important}',
       /* past summers have no schedule (Zale): no switch; the filter sits in the title row */
-      '.pk-sbar.nosch .r2{display:none!important}',
+      '.pk-sbar.nosch .r2{display:none!important}.pk-sbar.nosch .r1 .ds-gcount{display:none}',
       '.pk-sbar .r1 .fl{flex:none}',
       '.pk-sbar.np.nosch .r1 .ds-glogo,.pk-sbar.np.nosch .r1 .ds-gk{display:none}',
       '.pk-sbar.np.nosch .r1{margin-top:12px}',
@@ -7436,7 +7456,7 @@
     document.body.appendChild(b);
     /* the console's controls are the page's own (Lineup & Watch): until they hand us an API, a tap passes to their button */
     b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-sw [data-v="' + x.getAttribute('data-v') + '"]'); if (t) t.click(); setTimeout(conSync, 80); }); });
-    b.querySelector('.r2 .fl').addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-f'); if (t) { conHide(false); t.click(); } });
+    b.querySelector('.r2 .fl').addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-f'); if (t) { t.click(); setTimeout(conSync, 60); } });
     b.querySelector('.dys').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; e.stopPropagation(); var R2 = sbRoot(), d = R2 && R2.querySelectorAll('.pkpl-gsbd .pkpl-gsbj'); if (d && d[+x.getAttribute('data-i')]) d[+x.getAttribute('data-i')].click(); setTimeout(conSync, 80); });
     var y0 = null;
     b.addEventListener('pointerdown', function (e) { if (e.target.closest('.r2,.dys')) { y0 = null; return; } y0 = e.clientY; });
@@ -7521,7 +7541,7 @@
     var L = conLub(), con = !!L;
     b.classList.toggle('con', con);
     var dd = L && L.querySelector('.lub-dd');
-    conHide(con && !(dd && !dd.hidden));
+    var ddo = !!(dd && !dd.hidden); conHide(con); b.classList.toggle('ddo', ddo);
     var kt = b.querySelector('.kt'), t = b.querySelector('.ds-gt'), c = b.querySelector('.ds-gcount'), D = sbData(SB.key);
     var tt = con ? ((L.querySelector('.lub-t') || {}).textContent || '').replace(/\s*\u00b7\s*All styles$/i, '').trim() : '';
     /* Zale Dec 19 23:17: the headline is what you came into (The 2027 Lineup, Pickathon 2024), never "All music"; the filter rides in the kicker */
@@ -7534,6 +7554,8 @@
     var ch = ct ? ct.replace(/^(\d+)/, '<b>$1</b>') : '';
     if (c.innerHTML !== ch) c.innerHTML = ch;
     var ns = SB.key !== 'lu27'; b.classList.toggle('nosch', ns);
+    /* past summers: the count rides in the kicker so the headline stays whole (Dec 20 audit: 'PICKATHON 2...') */
+    if (ns && ct) { var kk2 = kick + ' \u00b7 ' + ct; if (kt.textContent !== kk2) kt.textContent = kk2; }
     var fl = b.querySelector('.fl'), hm = ns ? b.querySelector('.r1') : b.querySelector('.r2');
     if (fl && hm && fl.parentNode !== hm) hm.appendChild(fl);
     if (!con) { b.classList.remove('sch'); return; }
@@ -7541,11 +7563,12 @@
     b.classList.toggle('sch', v === 'sch');
     b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === v ? 'true' : 'false'); });
     var n = (L.querySelector('.lub-n') || {}).textContent || '', ni = b.querySelector('.fl i');
+    if (/^(all\s+)?music$/i.test(tt) || !tt) n = '';   /* Music + All styles is not a filter: no badge */
     if (ni.textContent !== n) ni.textContent = n;
     var pw = (L.querySelector('.lub-pr i') || { style: {} }).style.width || '0';
     b.querySelector('.pg i').style.width = pw;
-    var dy = b.querySelector('.dys'), D2 = L.querySelectorAll('.sgb button'), k2 = Array.prototype.map.call(D2, function (x) { return x.textContent.trim() + (x.classList.contains('on') || x.getAttribute('aria-selected') === 'true' ? '*' : ''); }).join('|');
-    if (dy._k !== k2) { dy._k = k2; dy.innerHTML = Array.prototype.map.call(D2, function (x, j) { var on2 = x.classList.contains('on') || x.getAttribute('aria-selected') === 'true'; return '<button type="button" data-i="' + j + '"' + (on2 ? ' class="on"' : '') + '>' + x.textContent.trim().replace(/\s+/g, ' ').split(' ')[0] + '</button>'; }).join(''); }
+    var dy = b.querySelector('.dys'), D2 = (sbRoot() || L).querySelectorAll('.pkpl-gsbd .pkpl-gsbj'), k2 = Array.prototype.map.call(D2, function (x) { return x.textContent.trim() + (x.classList.contains('on') || x.getAttribute('aria-selected') === 'true' ? '*' : ''); }).join('|');
+    if (dy._k !== k2) { dy._k = k2; dy.innerHTML = Array.prototype.map.call(D2, function (x, j) { var on2 = x.classList.contains('on') || x.getAttribute('aria-selected') === 'true'; return '<button type="button" data-i="' + j + '"' + (on2 ? ' class="on"' : '') + '>' + (function (t) { var m = t.match(/^([A-Za-z]{3})[A-Za-z]*\s*(\d+)?/); return m ? m[1].toUpperCase() + (m[2] ? '<b>' + m[2] + '</b>' : '') : t; })(x.textContent.trim().replace(/\s+/g, ' ')) + '</button>'; }).join(''); }
   }
   function sbSync() {
     var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo'), dock = pOpen && o.classList.contains('pk-vo-dock') && o.classList.contains('pk-gb');
