@@ -1052,7 +1052,10 @@
       C.addEventListener('keydown', function (e) { var h = e.target.closest && e.target.closest('.gl-hook'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); h.click(); } });
       /* the band that plays first opens on its silent preview clip when Video Catalog has one */
       var c0 = ph[0] && cardOf(ph[0].dataset.n);
-      if (c0 && c0.dataset.u) pvLoad().then(function (d) { var nm = d && d[pvKey(c0.dataset.u)]; if (!nm) return;
+      if (c0 && c0.dataset.u) pvLoad().then(function (d) { var v0 = d && d[pvKey(c0.dataset.u)]; if (!v0) return;
+        /* Dec 19 (ds-757/-758): a 16:9 clip on a phone shows about a quarter of its width, so it uses the clip's own crop point (set by eye on
+           the performer's face) when Video Catalog gives one: { n, pos } in pv_clips.json; a plain name stays centered until then. */
+        var nm = typeof v0 === 'object' ? (v0.n || v0.name || '') : v0, pos = typeof v0 === 'object' ? (v0.pos || v0.crop || '') : ''; if (!nm) return; if (pos) vid.style.objectPosition = /%|px/.test(pos) ? pos : pos + '% 50%';
         vid.src = 'tools/lineup_2027_r1/previews/' + nm + '.mp4'; vid._n = c0.dataset.an; vid.hidden = false; op.classList.add('gl-hasv');
         var pr = vid.play(); if (pr && pr.catch) pr.catch(function () { vid.hidden = true; op.classList.remove('gl-hasv'); sync(); }); sync(); });
       [].forEach.call(ph, function (im) { new MutationObserver(sync).observe(im, { attributes: true, attributeFilter: ['class'] }); });
