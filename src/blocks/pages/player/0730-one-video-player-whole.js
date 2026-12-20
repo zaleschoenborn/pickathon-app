@@ -7011,6 +7011,7 @@
       /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
       '.pk-gbc .gsl{position:absolute;left:12px;right:12px;top:calc(var(--gb-vh,220px) + 6px);z-index:8;display:none;padding:10px 10px 8px 14px;border-radius:20px}',
       '.pk-gbc.is-play.is-slim .gsl{display:block}',
+      '.pk-gbc .gsl:not(#pkz){background:rgba(35,30,32,.9)!important;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
       '.pk-gbc .gsl .r{display:flex;align-items:center;gap:2px}',
       '.pk-gbc .gsl .w{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ds-text);text-align:left;cursor:pointer}',
       '.pk-gbc .gsl .ds-gk{margin:0 0 4px;font-size:11px}',
@@ -7088,7 +7089,7 @@
     o.appendChild(g);
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
-    m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk">Now playing ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button>';
+    m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button>';
     o.appendChild(m);
     m.querySelector('.w').onclick = function (e) { e.stopPropagation(); phDock(false); gbState(PH.paused ? 'card' : 'play', false); };
     m.querySelector('.pp').onclick = function (e) { e.stopPropagation(); if (fr) phPP(); };
@@ -7160,6 +7161,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7373,6 +7375,15 @@
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
       /* something playing and minimized: the mini player rides in the top of the console, one panel */
       '.ds-gseries.pk-sbar.np{padding-top:88px}',
+      /* Zale Dec 19 22:45 (glass): playing, the panel is two rows, not three: the mini (count · series, the band) and the switch and filter */
+      '.pk-sbar.np:not(.nosch) .r1{display:none}',
+      '.pk-sbar.np:not(.nosch) .r2{margin-top:12px}',
+      '.pk-gbm .ds-gk .mk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}',
+      /* past summers have no schedule (Zale): no switch; the filter sits in the title row */
+      '.pk-sbar.nosch .r2{display:none!important}',
+      '.pk-sbar .r1 .fl{flex:none}',
+      '.pk-sbar.np.nosch .r1 .ds-glogo,.pk-sbar.np.nosch .r1 .ds-gk{display:none}',
+      '.pk-sbar.np.nosch .r1{margin-top:12px}',
       '.pk-sbar.np:before{content:"";position:absolute;left:14px;right:14px;top:84px;height:1px;background:rgba(255,255,255,.12)}',
       'html.pk-conon .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz){background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}',
       '.pk-ssh{position:fixed;left:0;right:0;bottom:0;top:34svh;z-index:61;display:flex;flex-direction:column;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.7,.3,1);font-family:var(--ds-font)}',
@@ -7510,6 +7521,9 @@
     var ct = con ? ((L.querySelector('.lub-c') || {}).textContent || '').trim() : '';
     var ch = ct ? ct.replace(/^(\d+)/, '<b>$1</b>') : '';
     if (c.innerHTML !== ch) c.innerHTML = ch;
+    var ns = SB.key !== 'lu27'; b.classList.toggle('nosch', ns);
+    var fl = b.querySelector('.fl'), hm = ns ? b.querySelector('.r1') : b.querySelector('.r2');
+    if (fl && hm && fl.parentNode !== hm) hm.appendChild(fl);
     if (!con) { b.classList.remove('sch'); return; }
     var v = (L.querySelector('.lub-sw .on') || {}).getAttribute ? L.querySelector('.lub-sw .on').getAttribute('data-v') : 'lu';
     b.classList.toggle('sch', v === 'sch');
