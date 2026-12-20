@@ -1102,6 +1102,11 @@
     top: 16px;
   }
 }
+/* Dec 20 (Studio R001/R007): the installed phone app has no header; its round glass search sits top right (12px in, 44px wide), so
+   Questions? moves left of it instead of covering it. */
+html.pk-apptop #tk7 .t8-ask {
+  right: 64px;
+}
 
 /* ---------- the info sheet (lives on body, outside #tk7) ---------- */
 .t8-dim {
