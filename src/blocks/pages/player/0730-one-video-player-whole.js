@@ -7047,7 +7047,7 @@
       '.pk-gbc .ctl .pp{width:64px;height:64px;background:var(--ds-text);color:var(--ds-text-on-gold)}',
       /* R014 dock */
       '.pk-gbc .gdk{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:14;padding:8px 14px 10px;border-radius:24px;pointer-events:auto;animation:pkRise var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
-      '.pk-gbc .gdk:not(#pkz){background:rgba(35,30,32,.86)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
+      '.pk-gbc .gdk:not(#pkz){background:rgba(30,26,28,.95)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
       '.pk-gbc .gdk .ctl{margin-top:6px}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
       /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
@@ -7057,6 +7057,8 @@
       '.pk-gbc .gdk .hdl{display:block;width:36px;height:4px;margin:0 auto 2px;border-radius:2px;background:rgba(255,255,255,.35)}',
       '.pk-gbc .gdk .dn .dk{display:block;margin-bottom:3px;font:800 var(--ds-fs-caps,12px)/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-gold)}',
       '.pk-gbc .gdk .dn b{display:block;font:400 16px/1.1 var(--ds-font-display);color:var(--ds-text)}',
+      /* the dock's band line is set exactly like the mini's: same display type, so minimizing changes nothing but the controls */
+      '.pk-gbc .gdk .dn b:not(#pkz){font-family:var(--ds-font-display)!important;font-size:16px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}',
       '.pk-gbc .gsl{display:none!important}',
       '.pk-gbc .sc .nts{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}',
       '.pk-gbc:not(.is-play) .stg:not(#pkz){height:calc(100svh - 104px - env(safe-area-inset-bottom,0px))}',
@@ -7714,6 +7716,9 @@
       '.pk-sbar.np.nosch .r1{margin-top:12px}',
       '.pk-sbar.np:before{content:"";position:absolute;left:14px;right:14px;top:84px;height:1px;background:rgba(255,255,255,.12)}',
       'html.pk-conon .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz){background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      /* Dec 20 14:20 (Zale picked "One glass block"): with the mini in it, the console is one solid piece of glass, dense enough that
+         the lineup behind never reads through it, so the mini and the Lineup/Schedule bar read as one object */
+      'html.pk-conon .ds-gseries.pk-sbar.np:not(#pkz){background:rgba(30,26,28,.97)!important;-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4)}',
       '.pk-ssh{position:fixed;left:0;right:0;bottom:0;top:34svh;z-index:61;display:flex;flex-direction:column;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.7,.3,1);font-family:var(--ds-font)}',
       '.pk-ssh.on{transform:none}',
       '.pk-ssh{transition:transform .38s cubic-bezier(.2,.7,.3,1),top .38s cubic-bezier(.2,.7,.3,1)}',
