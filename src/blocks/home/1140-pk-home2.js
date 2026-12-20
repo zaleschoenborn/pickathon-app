@@ -799,8 +799,35 @@ window.pkClimbRank = function (C, dd) {
     var PQS = PQ.filter(function (q) {
       return q.q.split(/\s+/).length <= 12;
     });
-    if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
-    var hPress = false && PQ.length
+    /* Dec 19 (Zale 21:30): the press band comes back between Summer camp and Tickets, carrying several recent quotes from outlets that
+       read as credibility, Paste first; not the "greenest festival" line. Copy Review can set the exact list as homePress.band (indexes);
+       until then: the recent ones from Paste, Portland Mercury, Uproxx and Inhailer, Paste first, then newest first. With the band back, the ticket photo carries no
+       quote (one restrained idea, not two quote spots in a row). */
+    var BQ = [];
+    if (HP && HP.quotes) {
+      if (HP.band && HP.band.length)
+        BQ = HP.band
+          .map(function (k) {
+            return HP.quotes[k];
+          })
+          .filter(Boolean);
+      else
+        BQ = HP.quotes
+          .filter(function (q) {
+            return q && q.q && /^(paste|portland mercury|uproxx|inhailer)$/i.test(q.o || '') && +(q.y || 0) >= 2018;
+          })
+          .sort(function (a, b) {
+            var pa = /^paste$/i.test(a.o) ? 1 : 0,
+              pb = /^paste$/i.test(b.o) ? 1 : 0;
+            return pb - pa || +(b.y || 0) - +(a.y || 0);
+          });
+      BQ = BQ.map(function (q) {
+        return { q: q.q, o: q.o, y: q.y || '' };
+      });
+    }
+    if (BQ.length) PQ = BQ;
+    else if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
+    var hPress = BQ.length
       ? '<section class="h2-s h2-s7" aria-labelledby="h2-h7"><h2 class="h2-vh" id="h2-h7">What the press says</h2><div class="h2-pq" data-h2="pq">' +
         PQ.map(function (q, i) {
           return (
