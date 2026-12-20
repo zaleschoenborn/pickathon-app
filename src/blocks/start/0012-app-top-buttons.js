@@ -30,8 +30,23 @@
     '#pk-apptop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '#pk-apptop .tk.w{padding:0 16px 0 13px;font:700 15px/1 var(--ds-font,"Bricolage Grotesque",system-ui,sans-serif)}' +
     '#pk-apptop .tk.w svg{color:#F2CF62}' +
-    '#pk-apptop .bk[hidden],#pk-apptop .tk[hidden]{display:none}' +
-    'html.pk-apptop.pk-apptop-off #pk-apptop{display:none}';
+    '#pk-apptop button[hidden]{display:none!important}' +
+    'html.pk-apptop.pk-apptop-off #pk-apptop{display:none}' +
+    /* Farm (Dec 20 05:15, Zale: "fix it if they can't"): the map's own Tickets goes; its Listen stays, just left of the shared pair */
+    'html.pk-apptop .pkpl-fbb[aria-label="Tickets"]{display:none!important}' +
+    'html.pk-apptop .pkpl-fbr{margin-right:104px!important}';
+  /* Watch draws in a shadow root: its search field is the search, so it ends short of the shared tickets button */
+  var SH = '.sx-top .sx-sf{margin-right:52px!important}';
+  function shadowFix() {
+    [].forEach.call(document.querySelectorAll('.lx-host'), function (h) {
+      var r = h.shadowRoot;
+      if (!r || r.getElementById('pk-apptop-sh')) return;
+      var st = document.createElement('style');
+      st.id = 'pk-apptop-sh';
+      st.textContent = SH;
+      r.appendChild(st);
+    });
+  }
   function route() {
     var h = String(location.hash || '').replace(/^#\/?/, '');
     return h.split(/[\/?]/)[0] || 'home';
@@ -74,6 +89,7 @@
     if (!on) return;
     build();
     if (!bar) return;
+    shadowFix();
     var r = route(),
       home = r === 'home',
       tix = r === 'tickets' || r === 'checkout',
@@ -112,6 +128,8 @@
         }
       } catch (e) {}
       x.style.visibility = '';
+      /* a whole photo or card that is tappable is not a control in our spot */
+      if (own) { var ob = own.getBoundingClientRect(); if (ob.width > 160 && ob.height > 160) own = null; }
       if (own) x.hidden = true;
     });
     /* the player is a layer: chevron and share only */
