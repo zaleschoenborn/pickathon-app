@@ -6992,6 +6992,7 @@
       '.pk-gbc .kk img:not(#pkz){position:absolute;left:var(--ds-s4,16px);top:var(--ds-s4,16px);width:48px;height:48px;border-radius:12px;background:#F2EDE3;padding:5px}',
       '.pk-gbc .kk img[src*="y27-player-tile"]:not(#pkz){padding:0;background:none}',
       '.pk-gbc .nm{margin-left:60px;min-height:30px}',
+      '.pk-gbc .nm .ds-gt:not(#pkz){white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}',
       '.pk-gbc .ds-gcard.up{top:10px;bottom:auto}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
       '.pk-gbc .kk img{width:30px;height:30px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
