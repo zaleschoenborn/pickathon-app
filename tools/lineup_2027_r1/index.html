@@ -3729,6 +3729,7 @@ function vShow(sh, y) {
      episode's season and plays on through it. Its silent clip plays (phones too) only when Zale has passed it (SHOW_CLIP_OK -> hok). */
   var pv = s.hv && s.hok && !NOPV, he = s.he != null ? E[s.he] : null;
   var hl = he ? '<p class="sx-sh-a"><b>' + esc(band(he)) + '</b><span>' + esc([yl(he[3]), he[2]].filter(Boolean).join(' · ')) + '</span></p>' : '';
+  if (PHONE()) return backBar(backLab()) + glHero(sh, y) + '<div class="sx-body"><div class="sx-chips" role="tablist" aria-label="Seasons">' + ys.map(function (x) { return '<button type="button" role="tab" class="sx-chip" data-y="' + x + '" aria-selected="' + (x === y) + '" aria-label="' + yl(x) + '">' + (x === y ? yl(x) : x) + '</button>'; }).join('') + '</div><div class="sx-season"></div></div>';
   return backBar(backLab()) + '<section class="sx-sh-hero sx-media' + (pv ? ' sx-pvbox' : '') + '"' + (pv ? ' data-pv="' + s.hv + '"' : '') + '>' + (he ? '<button type="button" class="sx-sh-b" data-she="' + s.he + '" aria-label="Play ' + esc(cap(he)) + '">' : '') + (s.im ? pic(s.hi || s.im, s.ph || s.po, false) : '') + '<span class="sx-shade"></span>' + (he ? RING + '</button>' : '') + '<div class="sx-sh-t"><p class="sx-kick sx-ls">' + esc(kicker(s)) + '</p><h1 class="sx-d sx-sh-n">' + (SERMARK[s.t] ? '<img class="sx-shi" alt="" aria-hidden="true" src="tools/lineup_2027_r1/img/series_svg/gold/' + SERMARK[s.t] + '.svg">' : '') + esc(s.t) + '</h1>' + hl + '</div></section>'
     + '<div class="sx-body">' + (s.ln ? '<p class="sx-line">' + esc(s.ln) + '</p>' : '')
     + '<div class="sx-acts"><button type="button" class="sx-btn sx-pri sx-play">' + ICON.play + '<span>Play</span></button><button type="button" class="sx-btn sx-shuf">' + ICON.shuf + '<span>Shuffle</span></button></div>'
@@ -3749,6 +3750,7 @@ function drawSeason() {
       + (e[2] ? '<span class="sx-er-s">' + esc(e[2]) + '</span>' : '') + '<span class="sx-er-m">' + (VIEW === 'chan' && e[9] && e[9] !== '_' ? serLogo(SH[e[7]].t, e[9]) + esc(e[9]) + ' · ' + yl(y) : 'Episode ' + (p + 1) + ' · ' + yl(y)) + '</span></span></button>' + (pv ? '<button type="button" class="sx-snd" data-snd="ep" data-li="' + lid + '" data-p="' + p + '" aria-label="Play with sound: ' + esc(cap(e)) + '">' + SND + '</button>' : '') + '</li>';
   }).join('') + '</ol>';
   box.setAttribute('data-n', ix.length); hookFit(); swapHero(ix);
+  if (PHONE()) glSync();
 }
 /* round 16 (Zale Dec 7 22:20): each season has its own headliner. The hero swaps to that season's top act with a picture (the show's cover act
    when it played that year) and plays that act's silent clip when it has one. Same photo-and-name look as before. */
@@ -4135,7 +4137,8 @@ el.addEventListener('click', function (e) {
   if ((b = t.closest('[data-she]'))) { e.preventDefault(); goEp(+b.getAttribute('data-she')); return; }
   if ((b = t.closest('.sx-tlv [data-ay]'))) { e.preventDefault(); e.stopPropagation(); tlPlay(+b.closest('[data-ai]').getAttribute('data-ai'), b.getAttribute('data-ay')); return; }
   if ((b = t.closest('[data-ch]'))) { e.preventDefault(); STACK.push(snap()); open('chan', vChan(b.getAttribute('data-ch')), drawChan); return; }
-  if ((b = t.closest('[data-show]'))) { e.preventDefault(); if (POP() && window.__pkRadio) { var sh9 = +b.getAttribute('data-show'); CUR = { sh: sh9, y: years(sh9)[0] }; CUE = 1; try { play(showEps(sh9, CUR.y), SH[sh9].t + ' · ' + yl(CUR.y), true); } finally { CUE = 0; } return; } STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
+  if ((b = t.closest('[data-show]'))) { e.preventDefault(); if (PHONE()) { STACK.push(snap()); open('show', vShow(+b.getAttribute('data-show')), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return; }   /* Dec 19 (ds-776, layout D): a phone opens the series page */
+    if (POP() && window.__pkRadio) { var sh9 = +b.getAttribute('data-show'); CUR = { sh: sh9, y: years(sh9)[0] }; CUE = 1; try { play(showEps(sh9, CUR.y), SH[sh9].t + ' · ' + yl(CUR.y), true); } finally { CUE = 0; } return; } STACK.push(snap()); var shi = +b.getAttribute('data-show'); open('show', vShow(shi), drawSeason); if (window.__pkRadio && CUR) { FROMTILE = 1; play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); } return; }   /* Dec 9 (Zale): one player; a show tile opens it at the newest season and plays */
   if ((b = t.closest('.sx-chip'))) { e.preventDefault(); if (NOW && NOW.classList.contains('sx-erw')) stopPv(NOW); if (VIEW === 'chan') { CHC.y = b.getAttribute('data-y'); drawChan(); } else { CUR.y = b.getAttribute('data-y'); drawSeason(); } return; }
   if ((b = t.closest('.sx-play'))) { e.preventDefault(); if (VIEW === 'chan') play(chanEps(CHC.id, CHC.y), CHC.t + ' · ' + yl(CHC.y), true); else play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' · ' + yl(CUR.y), true); return; }
   if ((b = t.closest('.sx-shuf'))) { e.preventDefault(); if (VIEW === 'chan') play(shuffle(chanEps(CHC.id, CHC.y)), CHC.t + ' · ' + yl(CHC.y)); else play(shuffle(showEps(CUR.sh)), SH[CUR.sh].t); return; }
@@ -4190,6 +4193,78 @@ el.addEventListener('mouseover', function (e) { if (!HOVER) return; var a = e.ta
 el.addEventListener('mouseout', function (e) { var a = e.target.closest && e.target.closest('a.sx-yr'); if (!a) return; var to = e.relatedTarget; if (to && (a.contains(to) || (HC && HC.contains(to)))) return; clearTimeout(hcT); if (HC && HC._a === a) hcOff(); });
 docOn('scroll', function () { if (HC) hcOff(); }, true);
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
+
+/* Dec 19 22:3x (Zale, FINAL layout D for band pages, design_studio-760/-770/-772/-776; spec glass_pattern_dec19_draft1). Built here by
+   Lineup & Watch at Design Studio's request (-776), in this one block. On a phone a Watch series opens on its up-first episode: the
+   episode's silent preview clip (per-clip crop point when Video Catalog gives one) or the season's picture, with nothing on it. One compact
+   glass card (Design Studio's .ds-gcard): row 1 a cream tile with the series mark in dark #2B2628 at 82%, "WATCH · <season>", the series
+   name big and the gold play; row 2 the performer + "· Episode 1 of N"; row 3 their own line (lx/blurbs.json "<slug>|<year>", else the
+   season's hook, else the series line), two lines; last row LINER NOTES ^ + "N episodes · M seasons". The season chips and episodes follow
+   below as today. Play plays the season from episode 1 (the player gives sound on the second tap). */
+var GLPV = null, GLBL = null;
+['Paddock|paddock', 'Cherry Hill|cherry_hill', 'Grove|grove', 'Windmill|windmill'].forEach(function (p) { p = p.split('|'); if (!SERMARK[p[0]]) SERMARK[p[0]] = p[1]; });   /* Artwork's Dec 19 marks (artwork-47) */
+function glLoad(u, cb) { if (!GLPV) GLPV = fetch('lx/pv_clips.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); GLPV.then(cb); }
+function glBlurbs(cb) { if (!GLBL) GLBL = fetch('lx/blurbs.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); GLBL.then(cb); }
+function glCss() {
+  var R = el.getRootNode ? el.getRootNode() : document; if (!R) return; var has = R.getElementById ? R.getElementById('sx-gl-css') : R.querySelector('#sx-gl-css'); if (has) return;
+  var out = [];
+  if (R !== document) [].forEach.call(document.styleSheets, function (sh) { var rs; try { rs = sh.cssRules; } catch (x) { return; } [].forEach.call(rs || [], function (r) { if (r.cssText && /\.ds-g[a-z]|\.ds-glass/.test(r.cssText)) out.push(r.cssText); }); });
+  out.push('.sx-gl{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}',
+    '.sx-gl>img.sx-glp,.sx-gl>video.sx-glv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+    '.sx-gl>video[hidden]{display:none}',
+    '.sx-gl .sx-glsc{position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}',
+    '.sx-gl .sx-glfd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%);pointer-events:none}',
+    '.sx-gl .ds-gcard{padding:14px 14px 10px;transition:opacity .25s,transform .25s}',
+    '.sx-gl .gl-gone{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}',
+    '.sx-gl .sx-gllogo{width:44px;height:44px;border-radius:12px;background:#F2EDE3;display:grid;place-items:center;flex:none}',
+    '.sx-gl .sx-gllogo i{display:block;width:82%;height:82%;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
+    '.sx-gl .ds-gttl{min-width:0;flex:1}.sx-gl .ds-gt{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.sx-gl .ds-gplay.sx-glgo{width:48px!important;height:48px!important;margin-left:8px;display:grid!important;place-items:center;flex:none;border:0!important;border-radius:50%!important;background:#F2CF62!important;color:#2B2628!important;padding:0!important}',
+    '.sx-gl .sx-glpf{margin:14px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.sx-gl .sx-glpf b{font:400 19px/1.1 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#F2EDE3}',
+    '.sx-gl .sx-glpf small{font:600 13px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}',
+    '.sx-gl .sx-glpl{margin:6px 2px 0;font:500 15px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}',
+    '.sx-gl .sx-glpl:empty{display:none}',
+    '.sx-gl .sx-glln{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:12px;padding:10px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;color:inherit;cursor:pointer}',
+    '.sx-gl .sx-gllk{display:inline-flex;align-items:center;gap:6px;font:800 12px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F2CF62}',
+    '.sx-gl .sx-gllc{font:600 13px/1 "Bricolage Grotesque",system-ui,sans-serif;color:rgba(242,237,227,.72)}');
+  var st = document.createElement('style'); st.id = 'sx-gl-css'; st.textContent = out.join('\n'); (R === document ? document.head : R).appendChild(st);
+}
+function glPvKey(u) { u = String(u || ''); var m = u.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/embed\/)([\w-]{11})/); if (m) return 'Y' + m[1]; m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/); return m ? 'V' + m[1] + (m[2] ? '/' + m[2] : '') : ''; }
+function glHero(sh, y) {
+  glCss();
+  var s = SH[sh], ix = showEps(sh, y), e0 = ix.length ? E[ix[0]] : null, sea = (s.sea || {})[y], nS = years(sh).length, nE = 0;
+  years(sh).forEach(function (yy) { nE += showEps(sh, yy).length; });
+  var pic0 = e0 && e0[5] ? iurl(e0[5]) : (sea && sea.p ? iurl(sea.p[0]) : (s.hi || s.im ? iurl(s.hi || s.im) : '')), po = e0 && e0[5] ? (typeof pofix === 'function' ? pofix(e0[5], e0[6] || '') : e0[6] || '') : (sea && sea.p ? sea.p[1] || '' : '');
+  var mk = SERMARK[s.t] ? 'tools/lineup_2027_r1/img/series_svg/' + SERMARK[s.t] + '.svg' : (s.si ? String(s.si).replace('/gold/', '/') : '');
+  var PL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>', UP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+  return '<section class="sx-gl" data-sh="' + sh + '" data-y="' + esc(y) + '">' + (pic0 ? '<img class="sx-glp" src="' + esc(pic0) + '" alt="" style="object-position:' + esc(po || '50% 40%') + '">' : '') +
+    '<video class="sx-glv" muted loop playsinline hidden></video><i class="sx-glfd"></i><i class="sx-glsc"></i>' +
+    '<div class="ds-glass ds-gcard"><div class="ds-grow"><span class="sx-gllogo">' + (mk ? '<i style="--m:url(' + mk + ')"></i>' : '') + '</span>' +
+    '<span class="ds-gttl"><p class="ds-gk sx-glk">Watch \u00b7 ' + esc(y) + '</p><p class="ds-gt">' + esc(s.t) + '</p></span>' +
+    '<button type="button" class="ds-gplay sx-glgo" aria-label="Play ' + esc(s.t + ' ' + y) + '">' + PL + '</button></div>' +
+    '<p class="sx-glpf"><b></b><small></small></p><p class="sx-glpl"></p>' +
+    '<button type="button" class="sx-glln"><span class="sx-gllk">Liner notes ' + UP + '</span><span class="sx-gllc">' + nE + (nE === 1 ? ' episode' : ' episodes') + ' \u00b7 ' + nS + (nS === 1 ? ' season' : ' seasons') + '</span></button></div></section>';
+}
+function glSync() {
+  var g = $('.sx-gl'); if (!g || !CUR) return; var sh = CUR.sh, y = CUR.y, s = SH[sh], ix = showEps(sh, y), e0 = ix.length ? E[ix[0]] : null, sea = (s.sea || {})[y];
+  g.querySelector('.sx-glk').textContent = 'Watch \u00b7 ' + y;
+  var pf = g.querySelector('.sx-glpf'); pf.querySelector('b').textContent = e0 ? band(e0) : ''; pf.querySelector('small').textContent = e0 ? ' \u00b7 Episode 1 of ' + ix.length : '';
+  var pic0 = e0 && e0[5] ? iurl(e0[5]) : (sea && sea.p ? iurl(sea.p[0]) : ''), im = g.querySelector('.sx-glp'); if (im && pic0 && im.getAttribute('src') !== pic0) { im.src = pic0; im.style.objectPosition = e0 && e0[5] ? (pofix(e0[5], e0[6] || '') || '50% 40%') : (sea && sea.p ? sea.p[1] || '50% 40%' : '50% 40%'); }
+  var gt = g.getBoundingClientRect().top; if (gt > 0 && gt < innerHeight / 2) g.style.height = Math.round(innerHeight - gt) + 'px';   /* the picture fills what is left under the Watch bar */
+  var ar = e0 && e0[8] >= 0 ? AR[e0[8]] : null, pl = g.querySelector('.sx-glpl');
+  glBlurbs(function (B) { var t = (ar && B && B[ar[1] + '|' + y]) || (sea && sea.h) || s.ln || ''; if (pl.textContent !== t) pl.textContent = t; });
+  var v = g.querySelector('.sx-glv'), u = e0 ? vurl(e0[0]) : '';
+  glLoad(u, function (d) { var c = d && d[glPvKey(u)]; if (!c) { v.hidden = true; try { v.pause(); } catch (x) {} return; }
+    var nm = typeof c === 'object' ? (c.n || c.name || '') : c, pos = typeof c === 'object' ? (c.pos || c.crop || '') : ''; if (!nm) return;
+    var src = 'tools/lineup_2027_r1/previews/' + nm + '.mp4'; if (v.getAttribute('src') !== src) { v.src = src; v.muted = true; }
+    v.style.objectPosition = pos ? (/%|px/.test(pos) ? pos : pos + '% 50%') : '50% 50%'; v.hidden = false; var p = v.play(); if (p && p.catch) p.catch(function () { v.hidden = true; }); });
+  if (!g._w) { g._w = 1;
+    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation();
+      if (b.classList.contains('sx-glgo')) { try { v.pause(); } catch (x) {} play(showEps(CUR.sh, CUR.y), SH[CUR.sh].t + ' \u00b7 ' + yl(CUR.y), true); return; }
+      if (b.classList.contains('sx-glln') && window.__pkSeriesNotes) window.__pkSeriesNotes(true); });
+    try { var C = g.querySelector('.ds-gcard'); new IntersectionObserver(function (es) { es.forEach(function (x) { var o = x.intersectionRatio < .72; C.classList.toggle('gl-gone', o); if (o) { try { v.pause(); } catch (y2) {} } else if (!v.hidden) { try { v.play(); } catch (y2) {} } }); }, { threshold: [0, .5, .72, 1] }).observe(g); } catch (x) {} }
+}
 watchHero();
 /* Dec 19 (Zale 10:48): the player's series "Read more" opens that series' page here */
 window.__sxOpenShow = function (t, y) { var sh = -1; for (var k in SH) { if (SH[k] && SH[k].t === t) { sh = +k; break; } } if (sh < 0) return false;
