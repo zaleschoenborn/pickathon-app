@@ -6937,7 +6937,8 @@
          comes back
      Nothing starts on the tap of a tile: the first play is the visitor's own tap on the card, so sound comes with it. */
   var GB = { el: null, ri: -1, loaded: -1, st: 'card', shuf: false, t: 0, hk: {}, bg: '' };
-  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && luNP(); }
+  /* lineups (2027, past summers) and, since Dec 19 21:48 (design_farm-379), a place's sets on the Farm (key plc:<id>) */
+  function gbOn() { return !!o && !!shm && phOn() && !dcOn() && (luNP() || /^plc:/.test(shm.key || '')); }
   var GBI = {
     dn: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     sh: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
@@ -6997,6 +6998,7 @@
       '.pk-gbc .stb svg{fill:none;stroke:var(--ds-text)}',
       '.pk-gbc .stb[aria-pressed=true] svg{fill:var(--ds-gold);stroke:var(--ds-gold)}',
       '.pk-gbc .ds-ghook{min-height:40px;margin-top:10px}',
+      '.pk-gbc .ds-ghook:empty{display:none}',
       '.pk-gbc .pr{height:3px;margin:14px 2px 0;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;display:none}',
       '.pk-gbc .pr i{display:block;height:100%;width:0;background:var(--ds-text);border-radius:2px}',
       '.pk-gbc.is-play .pr{display:block}',
@@ -7056,6 +7058,7 @@
   }
   /* the series mark: the page's own year mark (the Lineup bar's), else the 2027 bat */
   function gbMark() {
+    if (shm && shm.mark) return shm.mark;   /* a place passes its emblem (ctx.mark) */
     var u = '';
     try { var lh0 = document.getElementById('lx-host') || document.querySelector('.lx-host'), rt0 = lh0 && (lh0.shadowRoot || lh0), bi = rt0 && rt0.querySelector('.lub-y img'); if (bi) u = bi.getAttribute('src') || ''; } catch (x) {}
     if (shm && shm.key === 'lu27') return 'i/y27-player-tile.png';   /* Artwork's official 2027 player mark (artwork-60, Dec 19) */
