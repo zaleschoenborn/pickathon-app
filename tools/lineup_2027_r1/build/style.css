@@ -2784,3 +2784,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .ap2-m .pk-tier{font-size:12px!important}
 .ssl b.t0,.ssl b.t1{font-size:12px!important}
 .pkpl-sgg .pkpl-sgc .pkpl-sgnm:not(#pkz){-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;max-height:none!important;white-space:normal!important}
+/* R002 (Zale Dec 20 00:40): share sits in the glass card's last row, beside LINER NOTES */
+.gl-card .gl-lr{display:flex;align-items:stretch;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.gl-card .gl-lr .gl-ln:not(#pkz){flex:1;margin:0;border-top:0}
+.gl-card .gl-sh2{flex:none;width:44px;height:44px;align-self:flex-end;display:grid;place-items:center;padding:0;border:0;background:none;color:#F2EDE3;cursor:pointer}

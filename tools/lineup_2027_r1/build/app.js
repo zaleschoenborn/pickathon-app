@@ -1036,7 +1036,7 @@
       C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : '<img src="i/ytile/y' + esc2(yr) + '.png" alt=""' + (bdg ? ' onerror="this.onerror=null;this.src=\'' + esc2(bdg.getAttribute('src')) + '\'"' : '') + '>')   /* Dec 19 (ds-770): Artwork's past-summer player tiles (artwork-61) */ + '</span>' +
         '<span class="ds-gttl"><p class="ds-gt gl-t">Pickathon ' + esc2(yr) + '</p></span></div>' +
         '<p class="gl-pl gl-sh">' + esc2(SH) + '</p>' +
-        '<button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button>';
+        '<div class="gl-lr"><button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button><button type="button" class="gl-sh2" aria-label="Share ' + (y27 ? 'the 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div>';   /* R002 (Zale Dec 20 00:40): share sits in the glass card's last row */
       /* Dec 20 (Zale 00:10 via ds-796/801, entry_mock_v2): the performer in the picture sits ON the photo (name, style, gold play disc beside),
          the card is the lineup's: "Pickathon 2027", no kicker, its one line, LINER NOTES and the count. The 2027 opening also lists the
          first 12 names top right under the lineup or style name. */
@@ -1065,6 +1065,8 @@
       function play() { var c = cardOf(cur); if (c) c.click(); }
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
       C.addEventListener('click', function (e) {
+        var sb = e.target.closest('.gl-sh2'); if (sb) { e.stopPropagation(); var su = location.href, st = y27 ? 'The 2027 Lineup \u00b7 Pickathon' : 'Pickathon ' + yr;
+          if (navigator.share) navigator.share({ title: st, url: su }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(su); return; }
         var b = e.target.closest('button'); if (!b) return; e.stopPropagation();
         if (b.classList.contains('gl-p')) { play(); return; }
         if (b.classList.contains('gl-ln')) { if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); }
