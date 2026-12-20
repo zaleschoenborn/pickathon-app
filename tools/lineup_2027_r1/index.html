@@ -1920,7 +1920,7 @@ main[id^="a-"]{overflow-x:clip}
 .sgb .pkpl-gsbj.on{border-color:#D9B53A;color:#D9B53A;background:rgba(217,181,58,.16)}
 @media(min-width:1000px){.sgb .pkpl-gsbd{max-width:520px}}
 .pkpl-sgrw{position:relative;display:flex;height:30px;border-bottom:1px solid rgba(255,255,255,.14)}
-.pkpl-sgd{flex:none;width:var(--sw);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#D9B53A;border-right:1px solid rgba(255,255,255,.14)}
+.pkpl-sgd{flex:none;width:var(--sw);box-sizing:border-box;overflow:hidden;white-space:nowrap;display:flex;align-items:flex-end;justify-content:center;padding:0 4px 6px;font:800 16px/1 var(--text,'Bricolage Grotesque');letter-spacing:.08em;text-transform:uppercase;color:#F2CF62;border-right:1px solid rgba(255,255,255,.14)}
 .pkpl-sgr{position:relative;flex:1;min-width:0;height:30px;overflow:hidden}
 .pkpl-sgri{position:absolute;left:0;top:0;height:100%;will-change:transform}
 /* Dec 15 03:16: the weekend in one timeline; each night is a thin divider carrying the next day's name */
@@ -1942,6 +1942,9 @@ main[id^="a-"]{overflow-x:clip}
 .pkpl-sgc{position:absolute;top:6px;height:106px;box-sizing:border-box;padding:0;border-radius:8px;background:#1a1716;border:1px solid rgba(232,195,106,.32);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
 .pkpl-sgc.ph{border-color:rgba(255,255,255,.14)}
 .pkpl-sgc.hl{border-color:#D9B53A;box-shadow:0 0 0 1px #D9B53A}
+/* Dec 19 21:00 (Zale, ds-730): the set that is playing: a 1.5px gold outline, same radius, and 'playing' on its time line */
+.pkpl-sgc.now{outline:1.5px solid #F2CF62!important;outline-offset:-1.5px}
+.pkpl-sgc .pkpl-sgnw{font-style:normal;color:#F2CF62}
 .pkpl-sgp{display:block;flex:none;width:100%;height:62px;object-fit:cover;object-position:50% 28%;margin:0}
 .pkpl-sgc .pkpl-gsa{flex:1 1 auto;display:flex;align-items:center;margin:0;padding:0 8px;border:0;border-top:2px solid rgba(232,195,106,.55);background:none;color:#f1ead8;font:700 13px/1.15 var(--text,'Bricolage Grotesque');text-align:left;overflow:hidden;cursor:pointer}
 .pkpl-sgc:not(.ph) .pkpl-gsa{border-top:0}
@@ -2360,7 +2363,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
   .sgb .pkpl-gsbj.on small{color:#F2CF62}
   .sgb .pkpl-gsbj.on:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;background:#F2CF62}
   .sgb .pkpl-sgrw{background:#221E20}
-  .sgb .pkpl-sgd{font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#A9A196}
+  .sgb .pkpl-sgd{font:800 16px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62}   /* Dec 19 21:05 (Zale): the day over the time columns is gold, a size up */
 }
 
 /* Dec 15 19:32 (Zale: "integrated up there with the Lineup and Schedule switch, to the right of the back arrow, to the left of both
@@ -4088,6 +4091,9 @@ el.addEventListener('mouseout', function (e) { var a = e.target.closest && e.tar
 docOn('scroll', function () { if (HC) hcOff(); }, true);
 el.addEventListener('mouseout', function (e) { if (!HOVER || !HOV) return; var to = e.relatedTarget; if (to && HOV.contains(to)) return; var b = HOV; HOV = null; clearTimeout(hT); stopPv(b); resumeHero(); });
 watchHero();
+/* Dec 19 (Zale 10:48): the player's series "Read more" opens that series' page here */
+window.__sxOpenShow = function (t, y) { var sh = -1; for (var k in SH) { if (SH[k] && SH[k].t === t) { sh = +k; break; } } if (sh < 0) return false;
+  var ys = years(sh); y = String(y || ''); if (ys.indexOf(y) < 0) y = ys[0]; CUR = { sh: sh, y: y }; STACK.push(snap()); open('show', vShow(sh, y), drawSeason); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} return true; };
 /* desktop: rows run on past the page column to the screen's right edge (Zale Dec 7 01:05); the first tile stays on the content edge */
 /* Dec 18 (Zale 03:21: "a really awesome tight watch page"): on a desktop Watch runs the full width of the window, no charcoal panel at
    the sides; the hero spans edge to edge and every row starts on one left edge and runs off the right edge of the window */
@@ -4846,6 +4852,21 @@ function pkPick(box, opt) {
         }).join('') + '</div></div>';
       }).join('') + '</div></div>' + (R2.length ? '' : '<p class="lu27n">Nothing on these lineups.</p>');
       var gg = sch.querySelector('.pkpl-sgg'), ri = sgb.querySelector('.pkpl-sgri'), dl = sgb.querySelector('.pkpl-sgd'), sgbL = sgb;   /* the player draws into its own bar: keep it */
+      /* Dec 19 21:06 (Zale, ds-730/731/732): the time row lines up with the grid wherever the row lives (page bar, console, player): its left
+         edge is set from the grid's own left edge at run time, so the day corner sits exactly over the stage column and every hour label
+         sits on its column line. Then the set that is playing gets a gold outline and 'playing'. */
+      var rw = sgb.querySelector('.pkpl-sgrw');
+      var align = function () { if (!gg || !rw || !gg.isConnected) return; rw.style.marginLeft = '0px'; rw.style.width = '';
+        var g = gg.getBoundingClientRect(), r = rw.getBoundingClientRect(); if (!g.width) return; rw.style.marginLeft = Math.round(g.left - r.left) + 'px'; rw.style.width = Math.round(g.width) + 'px'; };
+      align(); requestAnimationFrame(align); setTimeout(align, 400);
+      if (!sgb._pkAl) { sgb._pkAl = 1; window.addEventListener('resize', function () { if (sgb._pkA) sgb._pkA(); }, { passive: true }); }
+      sgb._pkA = align;
+      var nowIds = function () { try { var n = window.__pkNow && window.__pkNow(); if (!n || !n.open || !n.q) return []; var q = n.q;
+        var st = q.sets && q.sets.length ? q.sets : (window.__lu27Sets && q.a ? window.__lu27Sets(q.a) : []); return st.map(function (z) { return String(z.id); }); } catch (x) { return []; } };
+      var markNow = function (ids) { if (!sch.isConnected) return; [].forEach.call(sch.querySelectorAll('.pkpl-sgc'), function (c) { var o = ids.indexOf(c.dataset.sid) >= 0, t = c.querySelector('.pkpl-sgt'), i = t && t.querySelector('.pkpl-sgnw');
+        c.classList.toggle('now', o); if (o && t && !i) t.insertAdjacentHTML('beforeend', '<i class="pkpl-sgnw"> \u00b7 playing</i>'); if (!o && i) i.remove(); }); };
+      markNow(nowIds());
+      if (!sch._pkNw) { sch._pkNw = 1; window.addEventListener('pk-vo-now', function () { markNow(nowIds()); }); window.addEventListener('pk-vo-close', function () { markNow([]); }); }
       var dayAt = function (sx) { var cur = vd[0]; vd.forEach(function (d) { if (OFF[d] - NW / 2 <= sx + 1) cur = d; }); return cur; };
       var mark = function () {
         var d = dayAt(gg.scrollLeft + 24);

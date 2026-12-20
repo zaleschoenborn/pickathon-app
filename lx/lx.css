@@ -1914,7 +1914,7 @@ main[id^="a-"]{overflow-x:clip}
 .sgb .pkpl-gsbj.on{border-color:#D9B53A;color:#D9B53A;background:rgba(217,181,58,.16)}
 @media(min-width:1000px){.sgb .pkpl-gsbd{max-width:520px}}
 .pkpl-sgrw{position:relative;display:flex;height:30px;border-bottom:1px solid rgba(255,255,255,.14)}
-.pkpl-sgd{flex:none;width:var(--sw);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:800 11px/1 var(--text,'Bricolage Grotesque');letter-spacing:.12em;text-transform:uppercase;color:#D9B53A;border-right:1px solid rgba(255,255,255,.14)}
+.pkpl-sgd{flex:none;width:var(--sw);box-sizing:border-box;overflow:hidden;white-space:nowrap;display:flex;align-items:flex-end;justify-content:center;padding:0 4px 6px;font:800 16px/1 var(--text,'Bricolage Grotesque');letter-spacing:.08em;text-transform:uppercase;color:#F2CF62;border-right:1px solid rgba(255,255,255,.14)}
 .pkpl-sgr{position:relative;flex:1;min-width:0;height:30px;overflow:hidden}
 .pkpl-sgri{position:absolute;left:0;top:0;height:100%;will-change:transform}
 /* Dec 15 03:16: the weekend in one timeline; each night is a thin divider carrying the next day's name */
@@ -1936,6 +1936,9 @@ main[id^="a-"]{overflow-x:clip}
 .pkpl-sgc{position:absolute;top:6px;height:106px;box-sizing:border-box;padding:0;border-radius:8px;background:#1a1716;border:1px solid rgba(232,195,106,.32);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
 .pkpl-sgc.ph{border-color:rgba(255,255,255,.14)}
 .pkpl-sgc.hl{border-color:#D9B53A;box-shadow:0 0 0 1px #D9B53A}
+/* Dec 19 21:00 (Zale, ds-730): the set that is playing: a 1.5px gold outline, same radius, and 'playing' on its time line */
+.pkpl-sgc.now{outline:1.5px solid #F2CF62!important;outline-offset:-1.5px}
+.pkpl-sgc .pkpl-sgnw{font-style:normal;color:#F2CF62}
 .pkpl-sgp{display:block;flex:none;width:100%;height:62px;object-fit:cover;object-position:50% 28%;margin:0}
 .pkpl-sgc .pkpl-gsa{flex:1 1 auto;display:flex;align-items:center;margin:0;padding:0 8px;border:0;border-top:2px solid rgba(232,195,106,.55);background:none;color:#f1ead8;font:700 13px/1.15 var(--text,'Bricolage Grotesque');text-align:left;overflow:hidden;cursor:pointer}
 .pkpl-sgc:not(.ph) .pkpl-gsa{border-top:0}
@@ -2354,7 +2357,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
   .sgb .pkpl-gsbj.on small{color:#F2CF62}
   .sgb .pkpl-gsbj.on:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;background:#F2CF62}
   .sgb .pkpl-sgrw{background:#221E20}
-  .sgb .pkpl-sgd{font:700 14px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#A9A196}
+  .sgb .pkpl-sgd{font:800 16px/1 'Bricolage Grotesque',system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62}   /* Dec 19 21:05 (Zale): the day over the time columns is gold, a size up */
 }
 
 /* Dec 15 19:32 (Zale: "integrated up there with the Lineup and Schedule switch, to the right of the back arrow, to the left of both
