@@ -7005,6 +7005,16 @@
       '.pk-gbc .ctl .pp{width:64px;height:64px;background:var(--ds-text);color:var(--ds-text-on-gold)}',
       '.pk-gbc .ctl .pp svg{margin-left:2px}.pk-gbc.is-play .ctl .pp svg{margin-left:0}',
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
+      /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
+      '.pk-gbc .gsl{position:absolute;left:12px;right:12px;top:calc(var(--gb-vh,220px) + 6px);z-index:8;display:none;padding:10px 10px 8px 14px;border-radius:20px}',
+      '.pk-gbc.is-play.is-slim .gsl{display:block}',
+      '.pk-gbc .gsl .r{display:flex;align-items:center;gap:2px}',
+      '.pk-gbc .gsl .w{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ds-text);text-align:left;cursor:pointer}',
+      '.pk-gbc .gsl .ds-gk{margin:0 0 4px;font-size:11px}',
+      '.pk-gbc .gsl .ds-gt:not(#pkz){font-size:20px;font-family:var(--ds-font-display)!important}',
+      '.pk-gbc .gsl button.c{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-gbc .gsl button.pp{background:var(--ds-text);color:var(--ds-text-on-gold)}',
+      '.pk-gbc .gsl .pr{display:block;margin:6px 2px 0}',
       /* the band\'s liner notes, below the card */
       '.pk-gbc .nts{position:relative;min-height:70vh;padding:4px 0 calc(40px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:linear-gradient(rgba(36,31,33,.5),rgba(36,31,33,.5) 56px,#231E20 150px);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.22)}',
       '.pk-gbc .gbn{display:block;background:none}',
@@ -7068,7 +7078,8 @@
       '<div class="nm"><h2 class="ds-gt"></h2><button type="button" class="stb" aria-pressed="false">' + GBI.st + '</button></div>' +
       '<p class="ds-ghook"></p><div class="pr" aria-hidden="true"><i></i></div>' +
       '<div class="ctl"><button type="button" class="sf" aria-pressed="false" aria-label="Shuffle">' + GBI.sf + '</button><button type="button" class="pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="pp" aria-label="Play">' + GBI.pl + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Back to the list">' + GBI.q + '</button></div></div>' +
-      '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>';
+      '</div><div class="nts"><p class="k">Liner notes</p><div class="gbn"></div></div></div>' +
+      '<div class="gsl ds-glass"><div class="r"><button type="button" class="w" aria-label="Back to the top of the band"><p class="ds-gk"></p><p class="ds-gt"></p></button><button type="button" class="c pv" aria-label="Previous band">' + GBI.pv + '</button><button type="button" class="c pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="c nx" aria-label="Next band">' + GBI.nx + '</button></div><div class="pr" aria-hidden="true"><i></i></div></div>';
     o.appendChild(g);
     /* the mini player (pull down while playing): the small video stays where the dock puts it; beside it Now playing, the band, star, pause */
     var m = GB.mini = phEl('div', 'pk-gbm');
@@ -7077,6 +7088,15 @@
     m.querySelector('.w').onclick = function (e) { e.stopPropagation(); phDock(false); gbState(PH.paused ? 'card' : 'play', false); };
     m.querySelector('.pp').onclick = function (e) { e.stopPropagation(); if (fr) phPP(); };
     var $ = function (s) { return g.querySelector(s); };
+    var sl = $('.gsl');
+    sl.querySelector('.w').onclick = function (e) { e.stopPropagation(); $('.sc').scrollTo({ top: 0, behavior: 'smooth' }); };
+    sl.querySelector('.pp').onclick = function (e) { e.stopPropagation(); gbPP(); };
+    sl.querySelector('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
+    sl.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    $('.sc').addEventListener('scroll', function () {
+      var c = $('.ds-gcard'), on = GB.st === 'play' && this.scrollTop > Math.max(40, c.offsetHeight - 30);
+      if (g.classList.contains('is-slim') !== on) g.classList.toggle('is-slim', on);
+    }, { passive: true });
     $('.gc.l').onclick = function (e) { e.stopPropagation(); gbDown(); };
     $('.gc.r').onclick = function (e) { e.stopPropagation(); var b = o.querySelector('.pk-vo-shr'); if (b) b.onclick(e); };
     $('.kk').onclick = function (e) { e.stopPropagation(); if (window.__pkSeriesNotes) window.__pkSeriesNotes(true); };
@@ -7126,6 +7146,8 @@
     g.querySelector('.kk span').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '') + ' \u203a';
     g.querySelector('.kk').setAttribute('aria-label', (i + 1) + ' of ' + n + ', ' + lab + ': open the series liner notes');
     g.querySelector('.ds-gt').textContent = a;
+    g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
+    g.querySelector('.gsl .ds-gt').textContent = a;
     g.querySelector('.ds-ghook').textContent = gbHook(t);
     var sb = g.querySelector('.stb'), k = shm && shm.key === 'lu27' ? 'act' : 'past', X = k === 'act' ? null : { y: String(t.y || (shm && shm.y) || '') };
     sb.setAttribute('data-pkstar', k); sb.setAttribute('data-id', a);
@@ -7169,6 +7191,7 @@
     var b0 = anim ? c.getBoundingClientRect().top : 0;
     GB.st = st;
     var pl = st === 'play';
+    if (!pl) g.classList.remove('is-slim');
     o.classList.toggle('pk-gb-card', !pl);
     g.classList.toggle('is-play', pl);
     if (pl) {
@@ -7248,7 +7271,7 @@
     if (GB.st === 'play' && !o.classList.contains('pk-vo-dock')) {
       var vh = gbVH();
       if (Math.abs(vh - (parseFloat(g.style.getPropertyValue('--gb-vh')) || 0)) > 2) g.style.setProperty('--gb-vh', vh + 'px');
-      try { var T = nowT(), D = dur || 0; g.querySelector('.pr i').style.width = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; } catch (x) {}
+      try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
       if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready) gbState('card', true);
     }
     GB.n = (GB.n || 0) + 1;
