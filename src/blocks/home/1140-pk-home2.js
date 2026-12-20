@@ -1956,7 +1956,7 @@ window.pkClimbRank = function (C, dd) {
           (cl ? ' aria-hidden="true"' : ' role="listitem"') +
           '><button type="button"' +
           ti +
-          ' class="h2-cc-ph" data-h2="bph" data-i="' +
+          ' class="h2-cc-w" data-h2="bph" data-i="' +
           i +
           '" aria-label="' +
           esc(
@@ -1965,6 +1965,7 @@ window.pkClimbRank = function (C, dd) {
               : a.n + ': see the archive'
           ) +
           '">' +
+          '</button><div class="h2-cc-ph" aria-hidden="true">' +
           '<img src="' +
           esc(a.img) +
           '"' +
@@ -1977,7 +1978,7 @@ window.pkClimbRank = function (C, dd) {
           (i < 3 ? 'eager' : 'lazy') +
           '" decoding="async">' +
           (a.vu ? RING : '') +
-          '</button>' +
+          '</div>' +
           '<button type="button"' +
           ti +
           ' class="h2-cc-t" data-h2="barch" data-i="' +
@@ -2013,6 +2014,18 @@ window.pkClimbRank = function (C, dd) {
       if (o) z.vu = o;
     });
     guard(box);
+    requestAnimationFrame(ccFitAll);
+    try {
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(ccFitAll);
+    } catch (x) {}
+    if (!window.__pkCcFit) {
+      window.__pkCcFit = 1;
+      var cft = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(cft);
+        cft = setTimeout(ccFitAll, 150);
+      });
+    }
     s._L = L;
     box._K = K;
     box._N =
@@ -4043,14 +4056,34 @@ window.pkClimbRank = function (C, dd) {
     });
   }
   /* the sound button sits on the label line ("Discovery · 2017"), right edge, so it never covers the name or the then-and-now line */
-  function sndPlace(c) {
-    var m = c.querySelector('.h2-cc-snd'),
+  /* Dec 20 (design_studio-821, audit HIT): no control sits over another. The Watch button covers only the photo above the words;
+     the label line (Discovery · year) rides just above the words' button instead of inside its box, and the sound button sits on
+     that line, between the two. Same look; measured per card because the words wrap differently. */
+  function ccFit(c) {
+    var t = c.querySelector('.h2-cc-t'),
       k = c.querySelector('.h2-cc-k');
-    if (!m || !k) return;
-    var cb = c.getBoundingClientRect(),
-      kb = k.getBoundingClientRect();
-    if (!kb.height) return;
-    m.style.top = Math.round(kb.top - cb.top + kb.height / 2 - 20) + 'px';
+    if (!t || !k) return;
+    t.style.paddingTop = '';
+    k.style.cssText = '';
+    var cb = c.getBoundingClientRect();
+    if (!cb.height) return;
+    var tb = t.getBoundingClientRect(),
+      kb = k.getBoundingClientRect(),
+      gap = parseFloat(getComputedStyle(t).rowGap) || 4;
+    t.style.paddingTop = '0px';
+    k.style.cssText =
+      'position:absolute;left:' + Math.round(kb.left - tb.left) + 'px;right:' + Math.round(tb.right - kb.right) + 'px;bottom:calc(100% + ' + gap + 'px)';
+    var nt = t.getBoundingClientRect().top - cb.top,
+      st = Math.round(nt - 42);
+    c.style.setProperty('--h2-wh', Math.max(0, st - 2) + 'px');
+    var m = c.querySelector('.h2-cc-snd');
+    if (m) m.style.top = st + 'px';
+  }
+  function sndPlace(c) {
+    ccFit(c);
+  }
+  function ccFitAll() {
+    $$('.h2-s5 .h2-cc', root).forEach(ccFit);
   }
   function hasSound(v) {
     try {
@@ -5133,7 +5166,7 @@ window.pkClimbRank = function (C, dd) {
         }
         return;
       }
-      var sp = sc && sc.querySelector('.h2-cc-ph');
+      var sp = sc && sc.querySelector('.h2-cc-w');
       if (sp) sp.click();
       return;
     }
