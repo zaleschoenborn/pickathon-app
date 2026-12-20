@@ -2125,7 +2125,11 @@
     var b = $('.pkgl-ser', GL.el); if (!b) return; var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || '');
     var sc = $('.pkgl-sc', GL.el), inL = sc && GL.days && GL.days.length && sc.scrollTop > window.innerHeight * 0.6;
     b.classList.toggle('pkgl-dayst', !!inL);
-    if (inL) { var cur = GL.dayOn || (GL.days[0] || {}).id; b.innerHTML = GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join(''); b.setAttribute('aria-label', 'Days'); return; }
+    if (inL) {   /* Zale 21:48 + Studio's console mock #4: scrolled into the schedule, the card is a slim glass console at the bottom: what's showing, the count, the days */
+      var cur = GL.dayOn || (GL.days[0] || {}).id, ek = GL.mode === 'place' ? GL.k : '';
+      b.innerHTML = '<span class="pkgl-crow"><span class="ds-glogo pkgl-clogo">' + (ek ? glEmb(ek, 0) : xpIcon(GL.e)) + '</span><span class="pkgl-ctt"><span class="ds-gk">The Farm \u00b7 2027</span><span class="pkgl-cti">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</span></span><span class="ds-gcount"><b>' + (GL.n || 0) + '</b> sets</span></span>'
+        + '<span class="pkgl-cdays">' + GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join('') + '</span>';
+      b.setAttribute('aria-label', 'Days'); return; }
     b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + ' sets' : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }

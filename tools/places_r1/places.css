@@ -3418,7 +3418,15 @@ html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-list{display:block}
 #pkgl .pkgl-rt strong{font:700 18px/1.15 var(--ds-font,'Bricolage Grotesque');color:#F2EDE3}
 #pkgl .pkgl-rt em{font:600 14px/1.2 var(--ds-font,'Bricolage Grotesque');font-style:normal;color:#F2CF62}
 #pkgl .pkgl-rt small{font:500 14px/1.35 var(--ds-font,'Bricolage Grotesque');color:#C9C1B4}
-#pkgl .pkgl-ser.pkgl-dayst{justify-content:space-around;gap:0}
+#pkgl .pkgl-ser.pkgl-dayst{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 10px;border-radius:26px;min-height:0}
+#pkgl .pkgl-crow{display:flex;align-items:center;gap:12px;min-width:0}
+#pkgl .pkgl-clogo{width:44px;height:44px;border-radius:12px;background:#F2EDE3}
+#pkgl .pkgl-clogo .pkgl-em{width:30px;height:30px;background:#2B2628}
+#pkgl .pkgl-clogo svg{width:24px;height:24px;color:#2B2628}
+#pkgl .pkgl-ctt{display:flex;flex-direction:column;min-width:0;flex:1}
+#pkgl .pkgl-ctt .ds-gk{margin:0 0 4px}
+#pkgl .pkgl-cti{font:400 20px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pkgl .pkgl-cdays{display:flex;justify-content:space-around}
 #pkgl .pkgl-dd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding:4px 0 6px;border-bottom:3px solid transparent;color:#A89F92}
 #pkgl .pkgl-dd i{font:800 12px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;letter-spacing:.14em;text-transform:uppercase}
 #pkgl .pkgl-dd b{font:400 22px/1 var(--ds-font-display,'Pickathon 2014')!important}
