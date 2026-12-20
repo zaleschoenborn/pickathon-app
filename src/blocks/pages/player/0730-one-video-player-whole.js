@@ -7383,7 +7383,7 @@
       '.pk-sbar .dys button b:not(#pkz):not(#pkz){font:400 19px/1 var(--ds-font-display)!important;font-family:var(--ds-font-display)!important;letter-spacing:0;color:var(--ds-text)}',
       /* mock order (schedule_glass_mock_dec20): headline, days, then the switch */
       '.pk-sbar .r1{order:1}.pk-sbar .dys{order:2;margin:12px 0 2px!important}.pk-sbar .r2{order:3}.pk-sbar .pg{order:4}',
-      '.pk-sbar .dys button.on{border-bottom-color:var(--ds-gold)}.pk-sbar .dys button.on b{color:var(--ds-gold)}',
+      '.pk-sbar .dys button.on{border-bottom-color:var(--ds-gold)}.pk-sbar .dys button.on b:not(#pkz):not(#pkz){color:var(--ds-gold)}',
       '.pk-sbar .pg{height:2px;margin:10px 4px 0;border-radius:1px;background:rgba(255,255,255,.16);display:none}.pk-sbar.con .pg{display:block}',
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
       /* something playing and minimized: the mini player rides in the top of the console, one panel */
