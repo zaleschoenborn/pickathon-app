@@ -2681,8 +2681,8 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
   .ss-op.gl-hasv .gl-dots{display:none}
   .gl-card{z-index:5;padding:14px 14px 10px!important;transition:opacity .25s,transform .25s}
   .gl-gone{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}
-  .gl-card .ds-glogo{width:48px;height:48px;border-radius:12px;background:#F2EDE3;overflow:hidden}
-  .gl-card .ds-glogo img.gl-lt{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
+  .gl-card .ds-glogo{width:44px;height:44px;border-radius:12px;background:#F2EDE3;overflow:hidden}   /* ds-765: bat and year tiles stay as they were */
+  .gl-card .ds-glogo img.gl-lt{width:100%;height:100%;object-fit:contain}
   .gl-card .ds-glogo.is-full img{width:100%;height:100%;object-fit:cover}
   .gl-card .ds-glogo b{font:400 15px/1 var(--display,'Pickathon 2014',sans-serif);color:#2B2628}
   .gl-card .ds-gttl{min-width:0}
@@ -5341,7 +5341,7 @@ function pkPick(box, opt) {
       var vid = document.createElement('video'); vid.className = 'gl-pv'; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.hidden = true;
       var C = document.createElement('div'); C.className = 'ds-glass ds-gcard gl-card';
       var bdg = op.querySelector('.ss-bdg');
-      C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : (bdg ? '<img src="' + esc2(bdg.getAttribute('src')) + '" alt="">' : '<b>' + esc2(yr) + '</b>')) + '</span>' +
+      C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : '<img src="i/ytile/y' + esc2(yr) + '.png" alt=""' + (bdg ? ' onerror="this.onerror=null;this.src=\'' + esc2(bdg.getAttribute('src')) + '\'"' : '') + '>')   /* Dec 19 (ds-770): Artwork's past-summer player tiles (artwork-61) */ + '</span>' +
         '<span class="ds-gttl"><p class="ds-gk">' + (y27 ? 'The 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '</p><p class="ds-gt gl-t">All music</p></span>' +
         '<button type="button" class="ds-gplay gl-p" aria-label="Play">' + IPL + '</button></div>' +
         '<p class="gl-pf"><b></b><small></small></p><p class="gl-pl"></p>' +

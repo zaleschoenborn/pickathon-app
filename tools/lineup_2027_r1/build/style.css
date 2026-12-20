@@ -2681,8 +2681,8 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
   .ss-op.gl-hasv .gl-dots{display:none}
   .gl-card{z-index:5;padding:14px 14px 10px!important;transition:opacity .25s,transform .25s}
   .gl-gone{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}
-  .gl-card .ds-glogo{width:48px;height:48px;border-radius:12px;background:#F2EDE3;overflow:hidden}
-  .gl-card .ds-glogo img.gl-lt{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
+  .gl-card .ds-glogo{width:44px;height:44px;border-radius:12px;background:#F2EDE3;overflow:hidden}   /* ds-765: bat and year tiles stay as they were */
+  .gl-card .ds-glogo img.gl-lt{width:100%;height:100%;object-fit:contain}
   .gl-card .ds-glogo.is-full img{width:100%;height:100%;object-fit:cover}
   .gl-card .ds-glogo b{font:400 15px/1 var(--display,'Pickathon 2014',sans-serif);color:#2B2628}
   .gl-card .ds-gttl{min-width:0}

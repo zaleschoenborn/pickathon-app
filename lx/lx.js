@@ -1317,7 +1317,7 @@ function pkPick(box, opt) {
       var vid = document.createElement('video'); vid.className = 'gl-pv'; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.hidden = true;
       var C = document.createElement('div'); C.className = 'ds-glass ds-gcard gl-card';
       var bdg = op.querySelector('.ss-bdg');
-      C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : (bdg ? '<img src="' + esc2(bdg.getAttribute('src')) + '" alt="">' : '<b>' + esc2(yr) + '</b>')) + '</span>' +
+      C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : '<img src="i/ytile/y' + esc2(yr) + '.png" alt=""' + (bdg ? ' onerror="this.onerror=null;this.src=\'' + esc2(bdg.getAttribute('src')) + '\'"' : '') + '>')   /* Dec 19 (ds-770): Artwork's past-summer player tiles (artwork-61) */ + '</span>' +
         '<span class="ds-gttl"><p class="ds-gk">' + (y27 ? 'The 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '</p><p class="ds-gt gl-t">All music</p></span>' +
         '<button type="button" class="ds-gplay gl-p" aria-label="Play">' + IPL + '</button></div>' +
         '<p class="gl-pf"><b></b><small></small></p><p class="gl-pl"></p>' +
