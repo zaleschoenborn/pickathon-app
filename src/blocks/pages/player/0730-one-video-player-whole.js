@@ -959,6 +959,21 @@
     sessMuted = false;
     soundOn = true;
     if (fr && fr._k) sndK[fr._k] = true;
+    /* Dec 20 (Zale phone test, Farm and Watch): a video that was still loading drops the sound message, so it asked Tap for sound
+       again. Say it again while it gets ready; the host keeps the first one that lands */
+    var cu = fr;
+    [600, 1500, 3000].forEach(function (ms) {
+      setTimeout(function () {
+        if (fr !== cu || muted || !cu || !cu.contentWindow) return;
+        try {
+          var w2 = cu.contentWindow;
+          w2.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+          w2.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+          w2.postMessage(JSON.stringify({ method: 'setMuted', value: false }), '*');
+          w2.postMessage(JSON.stringify({ method: 'setVolume', value: 1 }), '*');
+        } catch (x) {}
+      }, ms);
+    });
     /* Dec 13 20:20 (Zale: tapping for sound on every new playlist is friction): one tap turns sound on for the whole visit. The same tap
        also unmutes every other video engine the page holds (YouTube and Vimeo each have their own), so moving from a Watch season to the
        lineup promos, or back, keeps the sound. An engine first made after the tap still starts with sound where the browser allows it;
@@ -2726,7 +2741,9 @@
     if (ctx && ctx.cover && ctx.cover.length && !phMob() && (!(i0 > 0) || ctx.xonly)) phCover(ctx);
     /* Dec 20 audit: on a phone a Watch series already had its glass card (Lineup & Watch's series page), so its play goes straight to the
        glass band card, playing, never the old cued player (the series' play disc is the visitor's tap) */
-    else if (ctx && /^ser:/.test(ctx.key || '') && gbOn()) { gbOpen(); try { gbPP(); } catch (x) {} }
+    /* Dec 20 11:53 (Zale: "you clicked on the series to watch it and that's the first tap"): a Watch series episode works like the
+       Lineup: the tap opens the glass band card and quietly loads the video; the card's play is the second tap and starts it with sound */
+    else if (ctx && /^ser:/.test(ctx.key || '') && gbOn()) gbOpen();
     else if (ctx && (ctx.cue || cueD) && phOn()) phCue(ctx);
     /* Dec 19 (glass pattern): a band from a lineup opens on its glass card; nothing plays until the card's play is tapped */
     else if (gbOn()) gbOpen();
@@ -6966,6 +6983,10 @@
     s.textContent = [
       /* the old phone layers stay alive underneath (the video engines live there); the card covers them except the video when playing */
       '.pk-vo.pk-gb:not(.pk-vo-dock){overflow:hidden!important}',
+      /* Dec 20 (Zale: Tap for sound went to YouTube, white page with an X, then two videos): on the glass band card a clear shield sits
+         over the video so no tap ever reaches the host's own page; Tap for sound sits above the shield */
+      '.pk-vo.pk-gb .pk-vo-fr::after{content:"";position:absolute;inset:0;z-index:20;background:transparent}',
+      '.pk-vo.pk-gb .pk-vo-snd:not(#pkz#pkz#pkz#pkz){z-index:40!important;pointer-events:auto!important}',
       '.pk-vo.pk-gb:not(.pk-vo-dock) .pk-bar,.pk-vo.pk-gb:not(.pk-vo-dock) .pk-vo-ln,.pk-vo.pk-gb .pk-vo-shr{display:none!important}',
       '.pk-vo.pk-gb.pk-gb-card:not(.pk-vo-dock) .pk-vo-bk{visibility:hidden}',
       '.pk-gbc{position:absolute;inset:0;z-index:300;overflow:hidden;background:#141112;color:var(--ds-text);font-family:var(--ds-font);touch-action:pan-y;overscroll-behavior:contain}',
