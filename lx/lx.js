@@ -931,9 +931,9 @@ function pkPick(box, opt) {
         '<div class="pkpl-sgr" aria-hidden="true"><div class="pkpl-sgri" style="width:' + GW + 'px">' + ruler + '</div></div></div>';
       sch.innerHTML = '<div class="pkpl-sgg" style="--sw:' + SW + 'px;--ph:' + PH + 'px"><div class="pkpl-sgi" style="width:' + (SW + GW) + 'px">' + hh.map(function (k) {
         var rs = R2.filter(function (q) { return q.h === k && q.z.d in OFF; }).sort(function (a, b) { return a.z.d === b.z.d ? mn(a.z.s) - mn(b.z.s) : a.z.d < b.z.d ? -1 : 1; });
-        return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><span class="pkpl-sgs"><img src="i/y27sv/' + k + '.svg" alt=""><b>' + esc(D.hoods[k].n) + '</b></span><div class="pkpl-sgl" style="width:' + GW + 'px">' + nights + rs.map(function (q) {
-          var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q, q.z.s), w = Math.max(64, (q.z.e ? px(q, q.z.e) : x + PH) - x - 4), ph = '';   /* Dec 16 16:00 LOCKED (Zale): Schedule cards are text only, the star top right; photos were unreadable */
-          return '<div class="pkpl-sgc' + (String(q.z.id) === SHL ? ' hl' : '') + (w < 100 ? ' sm' : '') + (ph ? ' ph' : '') + (multi ? ' lc' : '') + '" data-sid="' + esc(q.z.id) + '" data-d="' + esc(q.z.d) + '" style="left:' + x + 'px;width:' + w + 'px;--lc:' + (LUC[q.z.l] || '#D9B53A') + '">' + (ph ? '<img class="pkpl-sgp" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async">' : '') + '<span class="pkpl-sgnm">' + (A.i ? '<img class="pkpl-sgf" src="' + esc(A.i) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa" data-l27p="' + esc(q.z.a) + '">' + esc(nm) + '</button></span><span class="pkpl-sgt">' + esc(rng(q.z.s, q.z.e)) + '</span>' + starB(D, q, nm) + '</div>';
+        return '<div class="pkpl-sgw' + (rs.length ? '' : ' off') + '"><span class="pkpl-sgs"><i class="pkpl-sge" style="--em:url(i/embl/' + k + '-line.svg)" aria-hidden="true"></i><b>' + esc(D.hoods[k].n) + '</b></span><div class="pkpl-sgl" style="width:' + GW + 'px">' + nights + rs.map(function (q) {
+          var A = (D.artists || {})[q.z.a] || {}, nm = A.n || q.z.a, x = px(q, q.z.s), w = Math.max(64, (q.z.e ? px(q, q.z.e) : x + PH) - x - 4), pc = cards.filter(function (y) { return y.dataset.an === nm; })[0], pim = pc && pc.querySelector('img'), ph = (pim && pim.getAttribute('src')) || A.i || PH27[q.z.a] || '', pp = (pim && pim.style.objectPosition) || '';   /* Dec 20 00:08 (Zale via ds-790/791): every set shows the act's lineup photo and crop point, replacing the Dec 16 text-only lock */   /* Dec 16 16:00 LOCKED (Zale): Schedule cards are text only, the star top right; photos were unreadable */
+          return '<div class="pkpl-sgc' + (String(q.z.id) === SHL ? ' hl' : '') + (w < 100 ? ' sm' : '') + (ph ? ' ph' : '') + (multi ? ' lc' : '') + '" data-sid="' + esc(q.z.id) + '" data-d="' + esc(q.z.d) + '" style="left:' + x + 'px;width:' + w + 'px;--lc:' + (LUC[q.z.l] || '#D9B53A') + '">' + (ph ? '<img class="pkpl-sgp" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async"' + (pp ? ' style="object-position:' + esc(pp) + '"' : '') + '>' : '') + '<span class="pkpl-sgnm">' + (A.i ? '<img class="pkpl-sgf" src="' + esc(A.i) + '" alt="" loading="lazy" decoding="async">' : '') + '<button type="button" class="pkpl-gsa' + (nm.length > 26 ? ' xl' : nm.length > 16 ? ' lg' : '') + '" data-l27p="' + esc(q.z.a) + '">' + esc(nm) + '</button></span><span class="pkpl-sgt">' + esc(rng(q.z.s, q.z.e)) + '</span>' + starB(D, q, nm) + '</div>';
         }).join('') + '</div></div>';
       }).join('') + '</div></div>' + (R2.length ? '' : '<p class="lu27n">Nothing on these lineups.</p>');
       var gg = sch.querySelector('.pkpl-sgg'), ri = sgb.querySelector('.pkpl-sgri'), dl = sgb.querySelector('.pkpl-sgd'), sgbL = sgb;   /* the player draws into its own bar: keep it */
@@ -1019,14 +1019,33 @@ function pkPick(box, opt) {
       var s0 = sch, b0 = sgb; sch = gr; sgb = bar;
       try { drawSch(); } finally { sch = s0; sgb = b0; }
       bar.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; if (bar._pkGo) bar._pkGo(b.dataset.gd); });
-      gr.addEventListener('click', function (e) { if (lxT(e).closest('.pkpl-star')) return; var c = lxT(e).closest('.pkpl-sgc'), b = c && c.querySelector('[data-l27p]'); if (!b || !o.go) return; e.preventDefault(); e.stopPropagation(); o.go(b.textContent, b); });
+      gr.addEventListener('click', function (e) { if (lxT(e).closest('.pkpl-star')) return; var c = lxT(e).closest('.pkpl-sgc'), b = c && c.querySelector('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (schedOpen(b)) return; if (o.go) o.go(b.textContent, b); });
     };
+    // Dec 20 01:07 (Zale via ds-806): a set tapped on the schedule opens the whole lineup as the playlist, in schedule order, at that act
+    // ("N of 85 · The 2027 Lineup"); next and back walk the schedule from there. One entry per act, at its first set.
+    function schedOpen(b) {
+      if (!window.__pkRadio || !b) return false;
+      var D = D27(); if (!D) return false;
+      var A0 = (D.artists || {})[b.dataset.l27p], nm0 = A0 && A0.n; if (!nm0) return false;
+      var rs = rows27().slice().sort(function (p, q) { return (p.z.s || '').localeCompare(q.z.s || '') || String(p.z.st).localeCompare(String(q.z.st)); });
+      var c0 = cards.filter(function (x) { return x.dataset.an === nm0; })[0], mus = !!(c0 && c0.dataset.lu === 'music');   /* music sets walk the music lineup (85); a DJ or other set walks everything */
+      var seen = {}, L = [], i0 = -1;
+      rs.forEach(function (q) { var A = (D.artists || {})[q.z.a] || {}, nm = A.n; if (!nm || seen[nm]) return; var cd = cards.filter(function (x) { return x.dataset.an === nm; })[0]; if (!cd || (mus && cd.dataset.lu !== 'music')) return; seen[nm] = 1;
+        var o = luIt(cd); o.vn = 'The 2027 Lineup'; if (nm === nm0) i0 = L.length; L.push(o); });
+      if (i0 < 0) return false;
+      if (mus) cards.forEach(function (x) { if (x.dataset.lu === 'music' && x.dataset.an && !seen[x.dataset.an]) { seen[x.dataset.an] = 1; var o = luIt(x); o.vn = 'The 2027 Lineup'; L.push(o); } });   /* acts not yet on the schedule close the playlist, so it is the whole lineup */
+      L.forEach(function (o) { o.tot = L.length; });
+      window.__pkRadio(L, 'The 2027 Lineup', true, null, { key: 'lu27', show: 'The 2027 Lineup', y: '2027', episodes: L.length, seasons: 1, line: '', h: '', r: '', icon: '', cover: '', chan: false, link: null, openLiner: true, flt: '', order: 'schedule' }, i0);
+      return true;
+    }
+    window.__lu27SchedOpen = function (an) { var D = D27(); if (!D) return false; var k = Object.keys(D.artists || {}).filter(function (k) { return D.artists[k].n === an; })[0]; return k ? schedOpen({ dataset: { l27p: k } }) : false; };
     if (vw && sch && sgb) {
       vw.addEventListener('click', function (e) { var b = lxT(e).closest('button[data-v]'); if (b && b.dataset.v !== V) setView(b.dataset.v); });
       sgb.addEventListener('click', function (e) { var b = lxT(e).closest('[data-gd]'); if (!b) return; if (sgb._pkGo) sgb._pkGo(b.dataset.gd); });
       // Dec 15 (Zale: "I can only click on the name, not anywhere on the tile"): the whole tile opens the act; only the star does its own thing
       sch.addEventListener('click', function (e) { if (lxT(e).closest('.pkpl-star')) return; var b = lxT(e).closest('[data-l27p]'), tl = !b && lxT(e).closest('.pkpl-sgc'); if (tl) b = tl.querySelector('[data-l27p]'); if (!b) return; e.preventDefault(); e.stopPropagation();
         // Dec 13 (Zale): a set on the schedule is an act like a card: with a promo video it opens the lineup player there; else the pop-up
+        if (schedOpen(b)) return;
         var D = D27(), A = D && (D.artists || {})[b.dataset.l27p], nm = A && A.n, cd = nm && cards.filter(function (x) { return x.dataset.an === nm; })[0];
         if (cd && window.__pkRadio) { var wasH = cd.hidden; cd.hidden = false; cd.click(); cd.hidden = wasH; return; }
         // Dec 14 12:40 (Zale): a schedule row opens the act exactly as the Lineup list does; no video = its photo full screen and the same
@@ -1234,7 +1253,7 @@ function pkPick(box, opt) {
         var v = curV(), L = curL(), S = curS(), on = chips.filter(function (c) { return c.classList.contains('on') && !c.hidden; }), all = chips.filter(function (c) { return !c.hidden; });
         var sh = function (g) { return g.split(/[ ,&]/)[0]; }, ln = y27 ? (chips.filter(function (c) { return c.dataset.lu === L; }).map(nm)[0] || 'Music') : 'Music', t = '', more = '';
         if (v === 'sch') { if (!y27 || on.length === all.length) t = 'Everything'; else { t = on.length ? nm(on[0]) : 'Music'; if (on.length > 1) more = '+ ' + (on.length - 1) + ' more'; } }
-        else if (L === 'music' && S.length) { t = sh(S[0]); if (S.length > 1) more = '+ ' + (S.length - 1) + ' more'; }
+        else if (L === 'music' && S.length) { t = S[0];   /* Dec 20 (ds-801 #2): the whole style name, never cut to its first word */ if (S.length > 1) more = '+ ' + (S.length - 1) + ' more'; }
         else t = L === 'music' ? 'All music' : ln;
         return { kicker: y27 ? (v === 'sch' ? '2027 Schedule' : '2027 Lineup') : 'Pickathon ' + yr, title: t, more: more };
       };
@@ -1316,26 +1335,36 @@ function pkPick(box, opt) {
       dots.innerHTML = [].map.call(ph, function () { return '<i></i>'; }).join('');
       var vid = document.createElement('video'); vid.className = 'gl-pv'; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.hidden = true;
       var C = document.createElement('div'); C.className = 'ds-glass ds-gcard gl-card';
+      var SH = y27 ? 'Curated legends and discovery: the bands you know, and the ones you will.' : (D.hook || '');
       var bdg = op.querySelector('.ss-bdg');
       C.innerHTML = '<div class="ds-grow"><span class="ds-glogo gl-logo' + (y27 ? '' : ' is-full') + '">' + (y27 ? '<img class="gl-lt" src="i/y27-player-tile.png" alt="">' : '<img src="i/ytile/y' + esc2(yr) + '.png" alt=""' + (bdg ? ' onerror="this.onerror=null;this.src=\'' + esc2(bdg.getAttribute('src')) + '\'"' : '') + '>')   /* Dec 19 (ds-770): Artwork's past-summer player tiles (artwork-61) */ + '</span>' +
-        '<span class="ds-gttl"><p class="ds-gk">' + (y27 ? 'The 2027 Lineup' : 'Pickathon ' + esc2(yr)) + '</p><p class="ds-gt gl-t">All music</p></span>' +
-        '<button type="button" class="ds-gplay gl-p" aria-label="Play">' + IPL + '</button></div>' +
-        '<p class="gl-pf"><b></b><small></small></p><p class="gl-pl"></p>' +
+        '<span class="ds-gttl"><p class="ds-gt gl-t">Pickathon ' + esc2(yr) + '</p></span></div>' +
+        '<p class="gl-pl gl-sh">' + esc2(SH) + '</p>' +
         '<button type="button" class="gl-ln"><span class="gl-lk">Liner notes ' + IUP + '</span><span class="gl-lc">' + nPlay + ' acts</span></button>';
-      op.appendChild(scrim); op.appendChild(dots); op.appendChild(vid); op.appendChild(C);
+      /* Dec 20 (Zale 00:10 via ds-796/801, entry_mock_v2): the performer in the picture sits ON the photo (name, style, gold play disc beside),
+         the card is the lineup's: "Pickathon 2027", no kicker, its one line, LINER NOTES and the count. The 2027 opening also lists the
+         first 12 names top right under the lineup or style name. */
+      var ON = document.createElement('div'); ON.className = 'gl-on';
+      ON.innerHTML = '<p class="gl-pf"><b></b><small></small></p><button type="button" class="ds-gplay gl-p" aria-label="Play">' + IPL + '</button>';
+      var NM = document.createElement('div'); NM.className = 'gl-nm'; NM.setAttribute('aria-hidden', 'true'); NM.hidden = !y27;
+      op.appendChild(scrim); op.appendChild(dots); op.appendChild(vid); op.appendChild(NM); op.appendChild(ON); op.appendChild(C);
+      ON.addEventListener('click', function (e) { var b = lxT(e).closest('.gl-p'); if (!b) return; e.stopPropagation(); play(); });
       function api() { var R = window.__lxReg || []; return R.filter(function (m) { return m.lu === lu; })[0] || null; }
       function cardOf(n) { return [].filter.call(lu.querySelectorAll('.ss-c[data-an]'), function (x) { return cn2(x.dataset.an) === cn2(n); })[0] || null; }
       var cur = '';
-      function line(n) { var c = cardOf(n); if (!y27) return '\u00b7 ' + yr; var g = c ? (c.dataset.g || '').split('|')[0] : ''; return g ? '\u00b7 ' + g : ''; }
+      function line(n) { var c = cardOf(n); if (!y27) return yr; var g = c ? (c.dataset.g || '').split('|')[0] : ''; return g || ''; }
       function blurb(n) { var c = cardOf(n); if (!c) return ''; var b = BL && BL._d ? BL._d[(c.dataset.art || '') + '|' + (c.dataset.ay || yr)] : ''; return b || ((c.querySelector('.ss-cx span') || {}).textContent || '').trim(); }
       function sync() {
         var on = op.querySelector('.ss-ph.on'), k = [].indexOf.call(ph, on);
         [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === k); });
         var n = !vid.hidden && vid._n ? vid._n : (on ? on.dataset.n || '' : '');
-        if (n !== cur || !C._bl && BL && BL._d) { cur = n; C._bl = !!(BL && BL._d); var pf = C.querySelector('.gl-pf'); pf.querySelector('b').textContent = n; pf.querySelector('small').textContent = n ? ' ' + line(n) : ''; pf.hidden = !n;
-          var pl = C.querySelector('.gl-pl'), bt = n ? blurb(n) : ''; pl.textContent = bt; pl.hidden = !bt; var pb = C.querySelector('.gl-p'); pb.hidden = !n || !cardOf(n); pb.setAttribute('aria-label', 'Play ' + n); }
-        var m = api(); if (m) { var T = m.title(), t = T.title + (T.more ? ' ' + T.more : ''), tt = C.querySelector('.gl-t'); if (tt.textContent !== t) tt.textContent = t; }
+        if (n !== cur || !C._bl && BL && BL._d) { cur = n; C._bl = !!(BL && BL._d); var pf = ON.querySelector('.gl-pf'); pf.querySelector('b').textContent = n; pf.querySelector('small').textContent = n ? line(n) : ''; pf.hidden = !n;
+          var pb = ON.querySelector('.gl-p'); pb.hidden = !n || !cardOf(n); pb.setAttribute('aria-label', 'Play ' + n); }
+        var m = api(); if (m) { var T = m.title(), f = T.title !== 'All music' && T.title !== 'Everything' ? T.title + (T.more ? ' ' + T.more : '') : '', vis = [].filter.call(lu.querySelectorAll('.ss-c[data-an]' + (y27 ? '[data-lu="music"]' : '[data-u]')), function (x) { return !x.hidden; }),
+            lc = (f ? f + ' \u00b7 ' + vis.length : vis.length + ' acts'), le = C.querySelector('.gl-lc'); if (le.textContent !== lc) le.textContent = lc;
+          if (y27) { var nh = '<p class="gl-nk">' + esc2(f || 'The 2027 Lineup') + '</p>' + vis.slice(0, 12).map(function (x) { return '<b>' + esc2(x.dataset.an) + '</b>'; }).join(''); if (NM._h !== nh) { NM._h = nh; NM.innerHTML = nh; } } }
         if (C.offsetHeight) op.style.setProperty('--gl-ch', C.offsetHeight + 'px');
+        C.querySelector('.gl-sh').hidden = !SH;
       }
       function play() { var c = cardOf(cur); if (c) c.click(); }
       function toList(then) { try { lu.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) { lu.scrollIntoView(true); } if (then) setTimeout(then, 500); }   /* the app scrolls a container, not the window */
@@ -1355,7 +1384,7 @@ function pkPick(box, opt) {
       [].forEach.call(ph, function (im) { new MutationObserver(sync).observe(im, { attributes: true, attributeFilter: ['class'] }); });
       window.addEventListener('lx-console', sync);
       /* scrolling: the card and the play row fade into the bottom console instead of riding up and off the top */
-      try { new IntersectionObserver(function (es) { es.forEach(function (x) { var g = x.intersectionRatio < .72; C.classList.toggle('gl-gone', g); if (g) { try { vid.pause(); } catch (y) {} } else if (!vid.hidden) { try { vid.play(); } catch (y) {} } }); }, { threshold: [0, .5, .6, .72, .8, 1] }).observe(op); } catch (x) {}
+      try { new IntersectionObserver(function (es) { es.forEach(function (x) { var g = x.intersectionRatio < .72; C.classList.toggle('gl-gone', g); ON.classList.toggle('gl-gone', g); NM.classList.toggle('gl-gone', g); if (g) { try { vid.pause(); } catch (y) {} } else if (!vid.hidden) { try { vid.play(); } catch (y) {} } }); }, { threshold: [0, .5, .6, .72, .8, 1] }).observe(op); } catch (x) {}
       blLoad().then(sync); sync(); setTimeout(sync, 300);
     });
   })();

@@ -118,7 +118,7 @@ def season_page(y):
     thenL = [x['n'] for x in sorted(music, key=lambda x: (-TB[x['n']], _po[x['n']]))] if measured else [x['n'] for x in music]
     nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
     names = []
-    for n in (thenL[:6] + (nowL[:6] if measured else thenL[6:8])):  # phone shows the top four (clear of the ring)
+    for n in (thenL[:9] + (nowL[:9] if measured else thenL[9:11])):   # Dec 20 (ds-801 #4): the phone shows nine each way, as the mock  # phone shows the top four (clear of the ring)
         if n not in names: names.append(n)
     tr = {n: (thenL.index(n) if n in thenL else 99) for n in names}; nr = {n: (nowL.index(n) if n in nowL else 99) for n in names}
     _vt = max([TB[n] for n in names] + [TNw[n] or 0 for n in names] + [2.5])
@@ -136,15 +136,15 @@ def season_page(y):
         return out, yy
     nrk = nr if measured else tr
     dT, dHt = tops(tr, zT, 1, lambda n: True); dN, dHn = tops(nrk, zN, 1, lambda n: True)
-    pT, pHt = tops(tr, zT, .6, lambda n: tr[n] < 6); pN, pHn = tops(nrk, zN, .6, lambda n: nrk[n] < 6)
+    pT, pHt = tops(tr, zT, .6, lambda n: tr[n] < 9); pN, pHn = tops(nrk, zN, .6, lambda n: nrk[n] < 9)
     sp = ''
     for n in names:
         up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0
         pmax = 16 + (max(zT[n], zN[n]) - 20) * .45
         sp += ('<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" '
                'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
-            ' up' if up else '', ' xt' if tr[n] >= 6 else '', ' xn' if nrk[n] >= 6 else '', _aslug(n), E(n), y,
-            min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.68 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
+            ' up' if up else '', ' xt' if tr[n] >= 9 else '', ' xn' if nrk[n] >= 9 else '', _aslug(n), E(n), y,
+            min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.8 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
     nsh = 'style="--dh:%.0fpx;--ph:%.0fpx"' % (max(dHt, dHn), max(pHt, pHn))
     more = len(music) - len(names)
     tvn = ('<div class="sstv"><small>THEN AND NOW</small>'
@@ -230,18 +230,35 @@ def _ser_json(key, y, n_acts):
         for e in eras:
             if int(e.get('a') or 0) <= int(yy) <= int(e.get('b') or 9999): return e
         return eras[-1] if eras else None
+    # Dec 20 (ds-806): a timeline beat is short: its title and one line. The long era essays carry founder history that Copy flagged
+    # for Zale's confirmation (copy_review-334), so only the first sentence prints until a confirmed draft replaces them.
+    import re as _r
+    def one(t, cap=150):
+        t = ' '.join((t or '').split()); m = _r.match(r'(.+?[.!?])(\s|$)', t); t = m.group(1) if m else t
+        return t if len(t) <= cap else t[:cap].rsplit(' ', 1)[0] + '\u2026'
     if key == 'lu27':
-        beats = [{'y': e.get('lab', ''), 't': e.get('h', ''), 'd': e.get('t', ''), 'now': i == len(eras) - 1} for i, e in enumerate(eras)]
+        beats = [{'y': e.get('lab', ''), 't': e.get('h', ''), 'd': one(e.get('t', '')), 'now': i == len(eras) - 1} for i, e in enumerate(eras)]
         D = {'title': 'The 2027 Lineup', 'kicker': 'Music \u00b7 %d acts' % n_acts, 'beats': beats}
     else:
         ys = (d.get('yearStory') or {}).get(str(y)) or {}
         e = era_of(y)
-        beats = ([{'y': e.get('lab', ''), 't': e.get('h', ''), 'd': e.get('t', ''), 'now': False}] if e else []) + \
-                ([{'y': str(y), 't': ys.get('headline', ''), 'd': ys.get('story', ''), 'now': True}] if ys.get('headline') else [])
+        # the summer's own beat comes first, then the era it belongs to; its title is not the hook said again (Pickathon 2024)
+        _sents = _r.findall(r'[^.!?]+[.!?]', ' '.join((ys.get('story') or '').split()))
+        _yt = (_sents[0].strip() if _sents else '') if ys.get('headline') else ''
+        _yd = one(_sents[1].strip()) if len(_sents) > 1 else ''
+        beats = ([{'y': str(y), 't': one(_yt, 100) or ys.get('headline', ''), 'd': _yd, 'now': True}] if ys.get('headline') else []) + \
+                ([{'y': e.get('lab', ''), 't': e.get('h', ''), 'd': one(e.get('t', '')), 'now': False}] if e else [])
         D = {'title': 'Pickathon %s' % y, 'kicker': 'Music \u00b7 %d acts' % n_acts, 'hook': ys.get('headline', ''), 'beats': beats}
     return '<script type="application/json" class="lxser" data-k="%s">%s</script>' % (key, _j.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 
 P27BIO = {}
+# Dec 20 (Zale 00:10 via ds-801 #3): every 2027 tile carries the star (top right) and its style under the name, as the sets do.
+# The same star hook as the artist page (kind 'past', id = act name), so starring a tile and the act's page is one star.
+def _st27(n, y):
+    import html as _hh
+    return ('<button type="button" class="pk-star1 cstar ss-cst" data-pkstar="past" data-id="%s" data-x="%s" aria-pressed="false" aria-label="Star %s">'
+            '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.4l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7z" stroke-width="1.8"/></svg></button>'
+            % (_hh.escape(n, quote=True), _hh.escape('{"y":"%s"}' % y, quote=True), _hh.escape(n, quote=True)))
 def lineup27_page(y):
     yp = d['yearPhotos'].get(y, {}); allb = d['yearBill'][y]
     ph = lambda a: (yp.get(a['n'], {}).get('i') if loc(yp.get(a['n'], {}).get('i')) else None)
@@ -345,7 +362,7 @@ def lineup27_page(y):
     def card(x):
         im = ('<img loading="lazy" src="%s" alt="" style="object-position:%s">' % (img(x['p'], 480, 72), fpos(x['p'], FOC))) if x['p'] else '<span class="ss-ty">%s</span>' % E(x['n'].upper())
         return ('<a class="ss-c%s" href="#" data-lu="%s" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s%s>%s<span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
-            (' ss-c1' if x['n'] == _c1 else '') + '', x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im, E(x['n']), E(x['l'])))
+            (' ss-c1' if x['n'] == _c1 else '') + '', x['lu'], E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', ' hidden' if x['lu'] != 'music' else '', im + _st27(x['n'], y), E(x['n']) + ('</b><small class="ss-cg">%s</small><b hidden>' % E(x['g']) if x.get('g') else ''), E(x['l'])))
     h += ('<section class="ss-lu ss-lu27" data-y="%s"><div class="lu27hd"><h2 class="h-big">THE 2027 LINEUP</h2>'
           '<div class="lu27v" role="tablist" aria-label="View"><button type="button" role="tab" class="on" data-v="lu" aria-selected="true">Lineup</button><button type="button" role="tab" data-v="sch" aria-selected="false">Schedule</button></div></div><div class="ss-bar">'
           '<div class="lu27s" role="group" aria-label="Lineups">%s</div>'
