@@ -7064,8 +7064,8 @@
       '.pk-gbc .gdk .ctl .pp:not(#pkz){width:44px;height:44px;margin-right:4px}.pk-gbc .gdk .ctl .pp svg{transform:scale(.8)}',
       '.pk-gbc .gdk .pr:not(#pkz){position:absolute;left:22px;right:22px;top:0;height:2px;margin:0;border-radius:2px;overflow:hidden}',
       '.pk-gbc .gdk .hdl{display:none!important}',
-      /* R017: no player bar until something plays; once it has, it stays (pause keeps it) */
-      '.pk-gbc:not(.has-played) .gdk:not(#pkz#pkz#pkz){display:none!important}',
+      /* Dec 20 15:26 (Zale): on a band's page the player bar is there from the start, pinned at the bottom with that band, just not
+         playing yet; only the entry pages (Lineup, Watch, a summer, the Farm) have no bar until something plays */
       /* play sits on the photo before anything plays */
       '.pk-gbc .gplay{position:absolute;left:50%;top:40%;z-index:12;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gplay::after{content:"";position:absolute;inset:-10px}',
