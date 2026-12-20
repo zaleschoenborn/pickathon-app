@@ -1861,6 +1861,21 @@
   /* Dec 15 (design_farm-166/-168): the same first rows the place's Schedule shows, as data, so the Farm's half card and this sheet never
      disagree. __pkPlaceRows(id, {day, chip, n}) -> Promise of {day, days:[{id, f}], chips:[{l, n}], rows:[{t, n, a, s, i, l, kind, g,
      key, u, ol}], days[].hours}. Same defaults as opening the place: first day it plays, Everything; n = how many rows (default all). Plays nothing. */
+  /* Dec 20 (Zale 21:42, glass Farm): a set tapped in the Farm's glass schedule plays in the one player, the place's sets of that lineup as the
+     series, starting at the tapped one; acts with nothing to play are stills in the same player. */
+  window.__pkPlacePlay = function (id, key, chip, o) { o = o || {};
+    return load().then(function () {
+      if (!D() || !window.__pkRadio) return false;
+      var R = allRows(id).filter(function (r) { return !chip || chip === 'all' || r.l === chip; }), i0 = -1;
+      R.forEach(function (r, x) { if (i0 < 0 && String(r.key) === String(key)) i0 = x; });
+      if (i0 < 0) return false;
+      var sid = S.id; S.id = id; var Q = R.map(function (r) { var q = qItem(r); if (r.ol) q.h = r.ol; return q; }), nm = hood().n; S.id = sid;
+      /* Studio -740: a ctx with show makes it a series (the glass band card, "N of M \u00b7 Paddock Music \u203a"); mark = the place emblem in the kicker */
+      window.__pkRadio(Q, nm, true, null, { key: 'plc:' + id, show: o.show || nm, mark: o.mark || '' }, i0);
+      if (o.play) { var pp = document.querySelector('.pk-gbc .pp'); if (pp) pp.click(); }   /* the card's play disc: opens the band card playing */
+      return true;
+    });
+  };
   window.__pkPlaceRows = function (id, o) {
     o = o || {};
     return load().then(function () {

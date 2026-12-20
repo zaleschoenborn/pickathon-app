@@ -3348,3 +3348,147 @@ html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr
 }
 /* the tile whose photo is showing: marked only, never pressed (same as the guide row) */
 html.pkpl-pvon body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.show:not(.on),html.pkpl-pvd body .pkpv:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz) .pkpv-gr .pkpv-gi.show:not(.on){box-shadow:inset 0 -3px 0 #F2CF62!important}
+
+/* ===== Dec 20: the phone Farm on the glass pattern (Studio -713/-720/-724/-726; spec glass_pattern_dec19_draft1). Phone only. */
+#pkgl{display:none}
+@media (max-width:899px){
+html.pkgl-on #pkgl{display:block;position:fixed;inset:0;z-index:2147482000;pointer-events:none;font-family:var(--ds-font,'Bricolage Grotesque',sans-serif)}
+html.pkgl-on.pkgl-sched #pkgl{display:none}
+html.pkgl-on:not(.pkgl-sched) #pkpl-top,html.pkgl-on:not(.pkgl-sched) .pkpl-ps,html.pkgl-on:not(.pkgl-sched) .pkpl-psh2,html.pkgl-on:not(.pkgl-sched) .pkpl-psht,html.pkgl-on:not(.pkgl-sched) .pkpv,html.pkgl-on:not(.pkgl-sched) .pkpl-gtop,html.pkgl-on:not(.pkgl-sched) .pkpl-gdots{visibility:hidden!important;pointer-events:none!important}
+html.pkgl-on.pkgl-full .pkpl-fb{visibility:hidden!important}
+#pkgl .pkgl-ph{position:absolute;inset:0;background:#1C1816;pointer-events:auto;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html.pkgl-full #pkgl .pkgl-ph{opacity:1;visibility:visible;transition:opacity .3s}
+#pkgl .pkgl-sl,#pkgl .pkgl-im{position:absolute;inset:0;width:100%;height:100%}
+#pkgl .pkgl-im{object-fit:cover;transition:opacity .45s}
+#pkgl .pkgl-im.out{opacity:0}
+#pkgl .pkgl-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,18,.45) 0,rgba(20,17,18,0) 22%,rgba(20,17,18,0) 38%,rgba(20,17,18,.78) 72%,rgba(20,17,18,.92) 100%);pointer-events:none}
+#pkgl .pkgl-dots{position:absolute;top:calc(22px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+#pkgl .pkgl-dots i{width:6px;height:6px;border-radius:3px;background:rgba(242,237,227,.5)}
+#pkgl .pkgl-dots i.on{width:18px;background:#F2EDE3}
+#pkgl .pkgl-cap{position:absolute;left:20px;right:20px;bottom:var(--pkgl-cap,330px);z-index:2;color:#F2EDE3}
+#pkgl .pkgl-c1{display:flex;align-items:center;gap:10px}
+#pkgl .pkgl-c1 b{font:400 22px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;letter-spacing:.02em}
+#pkgl .pkgl-c1 em{margin-left:auto;font:700 13px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;letter-spacing:.12em;color:#F2CF62}
+#pkgl .pkgl-c1 .pkgl-em{width:30px;height:30px}
+#pkgl .pkgl-cap p{margin:8px 0 0;font:500 15px/1.35 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#pkgl .pkgl-c2{font:600 14px/1.2 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#pkgl .pkgl-top{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;right:14px;display:none;justify-content:space-between;pointer-events:none;z-index:3}
+html.pkgl-full #pkgl .pkgl-top{display:flex}
+#pkgl .pkgl-top button{pointer-events:auto}
+#pkgl .pkgl-card{pointer-events:auto;font-family:var(--ds-font,'Bricolage Grotesque',sans-serif);z-index:4}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-card{bottom:calc(92px + env(safe-area-inset-bottom))}
+#pkgl .pkgl-hd{display:flex;align-items:center;gap:14px}
+#pkgl .pkgl-tt{min-width:0}
+#pkgl .pkgl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+#pkgl .pkgl-xp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:74px;border:0;border-radius:16px;background:var(--ds-glass-well,rgba(242,237,227,.08));box-shadow:inset 0 0 0 1px var(--ds-glass-well-line,rgba(242,237,227,.16));color:#F2EDE3;font:800 11px/1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#pkgl .pkgl-xp svg{width:24px;height:24px}
+#pkgl .pkgl-xp:active{background:rgba(242,207,98,.18)}
+#pkgl .pkgl-chips{margin:0 -4px 14px}
+#pkgl .pkgl-chips .ds-gchip{min-height:36px;padding:0 13px;font:800 11px/1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.08em;text-transform:uppercase}
+#pkgl .pkgl-emb button{width:62px}
+#pkgl .pkgl-em{display:block;width:46px;height:46px;margin:0 auto;background:#E8E2D6;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+#pkgl .pkgl-emb [aria-pressed="true"] .pkgl-em{background:#F2CF62}
+#pkgl .pkgl-emb .pkgl-at .pkgl-em{background:#F2CF62}
+#pkgl .pkgl-emb .pkgl-at span{color:#F2CF62}
+#pkgl .pkgl-ser{display:none;pointer-events:auto;border:0;color:#F2EDE3;text-align:left;cursor:pointer;font-family:var(--ds-font,'Bricolage Grotesque',sans-serif)}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-ser{display:flex}
+#pkgl .pkgl-s1{font:400 17px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;color:#F2CF62;letter-spacing:.02em}
+#pkgl .pkgl-s2{flex:1;min-width:0;font:600 14px/1.2 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pkgl .pkgl-s3 svg{width:22px;height:22px}
+}
+
+/* Dec 20 (Zale 21:42): the glass schedule, in the same page: scroll down from the card into the days and sets */
+@media (max-width:899px){
+#pkgl .pkgl-sc{position:absolute;inset:0;overflow:hidden;pointer-events:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#pkgl .pkgl-sc::-webkit-scrollbar{display:none}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-sc{overflow-y:auto;pointer-events:auto}
+#pkgl .pkgl-hero{position:relative;height:100%;min-height:100%;pointer-events:none}
+html.pkgl-full #pkgl .pkgl-hero{height:100dvh;pointer-events:auto}
+#pkgl .pkgl-list{display:none;position:relative;min-height:60vh;padding:22px 0 130px;background:#1C1816;border-radius:24px 24px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-list{display:block}
+#pkgl .pkgl-ld{margin:24px 20px;font:500 15px/1.4 var(--ds-font,'Bricolage Grotesque');color:#A89F92}
+#pkgl .pkgl-day h3{display:flex;align-items:baseline;gap:12px;margin:8px 20px 14px;font:400 26px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;color:#F2CF62;letter-spacing:.02em}
+#pkgl .pkgl-day h3 span{font:600 15px/1 var(--ds-font,'Bricolage Grotesque');text-transform:none;letter-spacing:0;color:#E8E2D6}
+#pkgl .pkgl-row{display:flex;gap:14px;width:100%;padding:12px 20px;border:0;border-top:1px solid rgba(242,237,227,.08);background:none;color:#F2EDE3;text-align:left;cursor:pointer;font-family:var(--ds-font,'Bricolage Grotesque',sans-serif)}
+#pkgl .pkgl-th{position:relative;flex:none;width:132px;height:100px;border-radius:12px;overflow:hidden;background:#2B2628}
+#pkgl .pkgl-th img{width:100%;height:100%;object-fit:cover}
+#pkgl .pkgl-th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7))}
+#pkgl .pkgl-th b{position:absolute;left:9px;bottom:8px;z-index:1;font:700 16px/1 var(--ds-font,'Bricolage Grotesque');color:#F2EDE3}
+#pkgl .pkgl-rt{display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:4px}
+#pkgl .pkgl-rt strong{font:700 18px/1.15 var(--ds-font,'Bricolage Grotesque');color:#F2EDE3}
+#pkgl .pkgl-rt em{font:600 14px/1.2 var(--ds-font,'Bricolage Grotesque');font-style:normal;color:#F2CF62}
+#pkgl .pkgl-rt small{font:500 14px/1.35 var(--ds-font,'Bricolage Grotesque');color:#C9C1B4}
+#pkgl .pkgl-ser.pkgl-dayst{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 10px;border-radius:26px;min-height:0}
+#pkgl .pkgl-crow{display:flex;align-items:center;gap:12px;min-width:0}
+#pkgl .pkgl-clogo{width:44px;height:44px;border-radius:12px;background:#F2EDE3}
+#pkgl .pkgl-clogo .pkgl-em{width:30px;height:30px;background:#2B2628}
+#pkgl .pkgl-clogo svg{width:24px;height:24px;color:#2B2628}
+#pkgl .pkgl-ctt{display:flex;flex-direction:column;min-width:0;flex:1}
+#pkgl .pkgl-ctt .ds-gk{margin:0 0 4px}
+#pkgl .pkgl-cti{font:400 20px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;color:#F2EDE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pkgl .pkgl-cdays{display:flex;justify-content:space-around}
+#pkgl .pkgl-dd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;padding:4px 0 6px;border-bottom:3px solid transparent;color:#A89F92}
+#pkgl .pkgl-dd i{font:800 12px/1 var(--ds-font,'Bricolage Grotesque');font-style:normal;letter-spacing:.14em;text-transform:uppercase}
+#pkgl .pkgl-dd b{font:400 22px/1 var(--ds-font-display,'Pickathon 2014')!important}
+#pkgl .pkgl-dd.on{color:#F2CF62;border-bottom-color:#F2CF62}
+}
+
+/* Dec 19 22:10-22:23 (Studio -736/-738/-741/-743/-745/-749/-754): the compact panel, fixed at the bottom; scrolling shrinks it into the console */
+@media (max-width:899px){
+#pkgl .pkgl-scrim{position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(180deg,rgba(20,17,18,.72),rgba(20,17,18,0));pointer-events:none;z-index:3;display:none}
+html.pkgl-full #pkgl .pkgl-scrim{display:block}
+#pkgl .pkgl-dots{z-index:4}
+#pkgl .pkgl-cap{position:absolute;top:calc(36px + env(safe-area-inset-top));left:70px;right:70px;bottom:auto;z-index:4;text-align:center;font:600 12.5px/1.2 var(--ds-font,'Bricolage Grotesque');color:#E8E2D6;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+html.pkgl-full #pkgl .pkgl-cap{display:block}
+html.pkgl-con #pkgl .pkgl-cap,html.pkgl-con #pkgl .pkgl-dots{display:none}
+#pkgl .pkgl-card{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-card{bottom:calc(12px + env(safe-area-inset-bottom))}
+html.pkgl-con #pkgl .pkgl-card{transform:translateY(40px);opacity:0;pointer-events:none}
+html.pkgl-full:not(.pkgl-front) #pkgl .pkgl-ser{display:none}
+html.pkgl-con.pkgl-full #pkgl .pkgl-ser{display:flex;background:var(--ds-glass-bg-strong,rgba(36,31,33,.9))}
+#pkgl .pkgl-card.is-compact{padding:14px 14px 10px}
+#pkgl .pkgl-r1{display:flex;align-items:center;gap:12px}
+#pkgl .pkgl-lt{width:44px;height:44px;border-radius:12px;background:#F2EDE3}
+#pkgl .pkgl-lt .pkgl-em{width:30px;height:30px;background:#2B2628}
+#pkgl .pkgl-lt svg{width:24px;height:24px;color:#2B2628}
+#pkgl .pkgl-r1 .pkgl-tt{flex:1;min-width:0}
+#pkgl .pkgl-r1 .ds-gk{margin:0 0 4px}
+#pkgl .pkgl-r1 .ds-gt{font-size:26px}
+#pkgl .pkgl-r1 .ds-gt.pkgl-gtp{font-size:22px}
+#pkgl .pkgl-play{width:48px;height:48px}
+#pkgl .pkgl-hk{display:block;width:100%;margin:10px 0 0;padding:0;border:0;background:none;text-align:left;color:#E8E2D6;font:500 14.5px/1.35 var(--ds-font,'Bricolage Grotesque');white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#pkgl .pkgl-hk.open{white-space:normal}
+#pkgl .pkgl-up{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;text-align:left;color:#A89F92;font:500 13px/1.3 var(--ds-font,'Bricolage Grotesque');white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#pkgl .pkgl-up b{color:#F2EDE3;font-weight:700}
+#pkgl .pkgl-up i{font-style:normal;color:#F2CF62;font-size:11px}
+#pkgl .pkgl-emb.is-compact{margin-top:12px;gap:8px;align-items:center}
+#pkgl .pkgl-emb.is-compact button{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--ds-glass-well,rgba(242,237,227,.08));box-shadow:inset 0 0 0 1px var(--ds-glass-well-line,rgba(242,237,227,.16))}
+#pkgl .pkgl-emb.is-compact .pkgl-em{width:26px;height:26px;margin:0;background:rgba(242,237,227,.85)}
+#pkgl .pkgl-emb.is-compact [aria-pressed="true"]{background:#F2CF62;box-shadow:none}
+#pkgl .pkgl-emb.is-compact [aria-pressed="true"] .pkgl-em{background:#2B2628}
+#pkgl .pkgl-emb.is-compact .pkgl-at{box-shadow:inset 0 -2px 0 #F2EDE3,inset 0 0 0 1px rgba(242,237,227,.3)}
+#pkgl .pkgl-emb.is-compact .pkgl-at .pkgl-em{background:#F2EDE3}
+#pkgl .pkgl-embw .pkgl-pill{width:auto;height:38px;padding:0 12px;border-radius:19px;display:inline-flex;gap:6px;align-items:center;background:rgba(242,237,227,.14);box-shadow:inset 0 0 0 1px rgba(242,237,227,.35);color:#F2EDE3;font:400 12px/1 var(--ds-font-display,'Pickathon 2014')!important;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+#pkgl .pkgl-pill svg{width:15px;height:15px}
+#pkgl .pkgl-schrow{display:flex;justify-content:space-between;align-items:center;width:100%;margin:12px 0 0;padding:10px 2px 2px;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;cursor:pointer}
+#pkgl .pkgl-schrow b{font:800 12px/1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.14em;text-transform:uppercase;color:#F2CF62}
+#pkgl .pkgl-schrow span{font:500 13px/1 var(--ds-font,'Bricolage Grotesque');color:#A89F92}
+#pkgl .pkgl-xpk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#pkgl .pkgl-xpk[hidden]{display:none}
+#pkgl .pkgl-xpk button{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:0;border-radius:12px;background:var(--ds-glass-well,rgba(242,237,227,.08));color:#F2EDE3;font:800 11px/1 var(--ds-font,'Bricolage Grotesque');letter-spacing:.06em;text-transform:uppercase}
+#pkgl .pkgl-xpk button svg{width:16px;height:16px}
+#pkgl .pkgl-xpk [aria-pressed="true"]{background:#F2CF62;color:#2B2628}
+#pkgl .pkgl-xpk .pkgl-off{opacity:.35}
+#pkgl .pkgl-row{align-items:flex-start}
+#pkgl .pkgl-rt{flex:1}
+#pkgl .pkgl-st{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-top:2px}
+#pkgl .pkgl-st svg{width:22px;height:22px;fill:none;stroke:#C9C1B4;stroke-width:1.8;stroke-linejoin:round}
+#pkgl .pkgl-st.on svg,#pkgl .pkgl-st[aria-pressed="true"] svg{fill:#F2CF62;stroke:#F2CF62}
+#pkgl .pkgl-front .pkgl-xp{height:58px;gap:5px}
+#pkgl .pkgl-front .pkgl-grid{gap:7px;margin-top:12px}
+}
+@media (max-width:899px){
+#pkgl .pkgl-embw{display:flex;align-items:center;gap:8px;margin-top:12px;min-width:0}
+#pkgl .pkgl-embw .pkgl-emb.is-compact{margin-top:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#pkgl .pkgl-embw .pkgl-emb.is-compact::-webkit-scrollbar{display:none}
+}

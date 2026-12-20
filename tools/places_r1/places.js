@@ -1982,9 +1982,10 @@
       var pvX = function () { var x = document.querySelector('.pkpl-pvx'); if (!x) { x = document.createElement('button'); x.type = 'button'; x.className = 'pkpl-pvx'; x.setAttribute('aria-label', 'Back'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; x.onclick = function () { pvShut(true); }; document.body.appendChild(x); } return x; };
       var pvHalf = function (h) { var w9 = wide(); var pk9 = h === 'p' && !w9; HT.classList.toggle('pkpl-pvp', pk9); if (h === 'p') h = 1; HT.classList.toggle('pkpl-pvh', !!h && !w9); if (!w9 && M && M.cur) [340, 720].forEach(function (d9) { setTimeout(function () { if (M && M.cur && PV.on) { M.userZ = 0; frame(M.cur); } }, d9); }); HT.classList.toggle('pkpl-pvd', !!h && w9); var v = pvEl(); if (v) { v.style.transform = ''; if (h) v.scrollTop = 0; } try { if (window.__pkInline && window.__pkInline.on()) window.__pkInline.bar(0, pk9); } catch (e9) {}   /* bar only: the liner bar steps away, the music keeps going */ if (window.__pkPlaceReflow) window.__pkPlaceReflow();   /* Dec 18 14:06: half keeps a short photo with the schedule under it; tall grows the photo and brings the lineup buttons out */   /* peek (Dec 18 13:46): just the labeled bar, like the guide's bar pulled down */ if (h && M && M.cur) setTimeout(function () { if (M && M.cur) { M.userZ = 0; frame(M.cur); } }, 60); };
       window.__pkPvTall = function () { if (PV.on) pvHalf(0); };
-      var pvShut = function (leave) { if (!PV.on) return; if (window.__pkPlaceInlineStop) window.__pkPlaceInlineStop(); PV.on = 0; PV.shut = M && M.cur; PV.k = ''; HT.classList.remove('pkpl-pvh', 'pkpl-pvd', 'pkpl-pvon', 'pkpl-pvp'); if (window.__pkPlaceClose) window.__pkPlaceClose(); if (leave) { var c9 = document.querySelector('#pkpl-top [data-pk="close"]'); if (c9) onClick({ target: c9, preventDefault: function () {}, stopPropagation: function () {} }); } };
-      var pvOpen = function (k) { if (wide()) deskPark(k);   /* Dec 19 00:25 (Zale): desktop opens the place in the left panel (not a pop-up); the guide parks on it */
-        if (PV.k === k && PV.on) return; var first = !PV.on; PV.k = k; var o9 = {}; if (!first && window.__pkPlaceCur) { var cu9 = window.__pkPlaceCur() || {}; if (cu9.tab && cu9.tab !== 'all') o9.tab = cu9.tab; if (cu9.chip) o9.chip = cu9.chip; if (cu9.day != null) o9.day = cu9.day; }   /* Dec 18 13:25 (Zale): the guide you picked stays picked as you hop between places */ if (first && M && M.xp === 'Mission' && window.__pkMission && window.__pkMission(k).length) o9.tab = 'mission'; else if (first && M && /^(Architecture|Art|Mission)$/.test(M.xp || '')) o9.tab = 'art';   /* Dec 17 18:41: from the Mission guide a place opens on its Mission */ else if (first && M && M.xp) o9.chip = { DJs: 'djs', Music: 'music', Literary: 'literary', Wellness: 'wellness', Family: 'family', Comedy: 'comedy', Food: 'food', Curation: 'curation', Craft: 'craft' }[M.xp] || '';   /* Dec 17 (Zale): from a guide, the place opens on that lineup, filled */   /* Dec 14 22:17 (Zale): the guide you came from picks the tab */
+      window.__pkPvOpenGl = function (k) { PV.k = ''; pvOpen(k); setTimeout(function () { if (PV.on) pvHalf(0); }, 60); };
+      var pvShut = function (leave) { if (!PV.on) return; setTimeout(function () { if (window.__pkGlassBack) window.__pkGlassBack(); }, 0); if (window.__pkPlaceInlineStop) window.__pkPlaceInlineStop(); PV.on = 0; PV.shut = M && M.cur; PV.k = ''; HT.classList.remove('pkpl-pvh', 'pkpl-pvd', 'pkpl-pvon', 'pkpl-pvp'); if (window.__pkPlaceClose) window.__pkPlaceClose(); if (leave) { var c9 = document.querySelector('#pkpl-top [data-pk="close"]'); if (c9) onClick({ target: c9, preventDefault: function () {}, stopPropagation: function () {} }); } };
+      var pvOpen = function (k) { if (!window.__pkGlPass && window.__pkGlassPick && window.__pkGlassPick(k)) return;   /* Dec 20: the phone glass Farm handles a pick; the place card opens only for the schedule */ if (wide()) deskPark(k);   /* Dec 19 00:25 (Zale): desktop opens the place in the left panel (not a pop-up); the guide parks on it */
+        if (PV.k === k && PV.on) return; var first = !PV.on; PV.k = k; var o9 = {}; if (window.__pkGlTab) { o9.tab = window.__pkGlTab; window.__pkGlTab = ''; } if (!first && window.__pkPlaceCur) { var cu9 = window.__pkPlaceCur() || {}; if (cu9.tab && cu9.tab !== 'all') o9.tab = cu9.tab; if (cu9.chip) o9.chip = cu9.chip; if (cu9.day != null) o9.day = cu9.day; }   /* Dec 18 13:25 (Zale): the guide you picked stays picked as you hop between places */ if (first && M && M.xp === 'Mission' && window.__pkMission && window.__pkMission(k).length) o9.tab = 'mission'; else if (first && M && /^(Architecture|Art|Mission)$/.test(M.xp || '')) o9.tab = 'art';   /* Dec 17 18:41: from the Mission guide a place opens on its Mission */ else if (first && M && M.xp) o9.chip = { DJs: 'djs', Music: 'music', Literary: 'literary', Wellness: 'wellness', Family: 'family', Comedy: 'comedy', Food: 'food', Curation: 'curation', Craft: 'craft' }[M.xp] || '';   /* Dec 17 (Zale): from a guide, the place opens on that lineup, filled */   /* Dec 14 22:17 (Zale): the guide you came from picks the tab */
       try { gPlaceWordsInit(); } catch (e9) {} Promise.resolve(window.__pkPlace(k, o9)).then(function (ok) { if (ok === false || PV.k !== k) return; PV.on = 1; var tn9 = ((data().hoods || {})[k] || {}).n; if (tn9) [0, 400].forEach(function (d) { setTimeout(function () { if (PV.k === k && PV.on) document.title = tn9 + ' \u00b7 Pickathon'; }, d); });   /* Dec 15 (user test: Galaxy Barn showed Home's title in the tab): the place names the tab */ HT.classList.add('pkpl-pvon'); pvX(); if (first && window.__pkFarmRet) { var rr9 = window.__pkFarmRet(location.hash); if (rr9 && rr9.pv != null) [120, 500].forEach(function (d) { setTimeout(function () { if (PV.on && PV.k === k) pvHalf(rr9.pv); }, d); }); } setTimeout(function () { var dh = document.querySelector('.pkpv .pkpv-dh'); if (dh && !dh.textContent.trim() && PV.k === k && Object.keys((bcOf(k) || {}).acov || {}).length) window.__pkPlace(k, { tab: 'art' }); }, 250);   /* a place with no sets opens on Art only if it has a recorded build (Zale 22:28: no build, no Art) */
         if (first) pvHalf(wide() || !(M && M._fromG && Date.now() - M._fromG < 2500) ? 1 : 0); else if (HT.classList.contains('pkpl-pvh') || HT.classList.contains('pkpl-pvd')) setTimeout(function () { if (M && M.cur) { M.userZ = 0; frame(M.cur); } }, 60); var v = pvEl(); if (v && !v._pkplObs) { v._pkplObs = 1; new MutationObserver(function () { if (v.hidden && PV.on) pvShut(true); }).observe(v, { attributes: true, attributeFilter: ['hidden'] }); } }); };
       new MutationObserver(function () { if (!M || !window.__pkPlace) return; var r9 = top(); if (r9 && r9.r === 'hood' && M.cur && cardEl()) { if (PV.shut !== M.cur) pvOpen(M.cur); } else { PV.shut = ''; } if (PV.on && (!r9 || r9.r !== 'hood')) pvShut(false); }).observe(document.body, { childList: true, subtree: true });
@@ -2047,6 +2048,154 @@
   /* Nov 28, browser tab: Safari and Chrome change the visible screen as their address and tool bars slide away, and a phone does not always send a window resize for it. visualViewport resize is the second signal (the ResizeObserver on the scroller below is the third). Events only, no timers; sheetVars writes only when a height changed. */
   if (window.visualViewport) window.visualViewport.addEventListener('resize', onSize);
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { sheetVars(); layout(); }); var watch = function () { var sc = scroller(); if (sc && sc !== watch._on) { if (watch._on) ro.unobserve(watch._on); ro.observe(sc); watch._on = sc; } if (M && !M._ro) { M._ro = 1; ro.observe(M.el); } }; var mount0 = mount; mount = function () { mount0(); watch(); }; }
+  /* ===== Dec 19-20 (Zale approved 19:46, Studio -713/-720/-724/-726; spec glass_pattern_dec19_draft1): the phone Farm on the glass pattern.
+     Front at half: the map on top, one glass card with the experiences as a 3x3 grid. Pick an experience: its photos full height, swiping walks the
+     neighborhoods and the emblem follows. Pick a neighborhood: the same card reads "Paddock Music". Pull down: the map comes back with it lit.
+     The schedule opens from the series bar at the bottom (the place card). No docking and no corner map (Zale 20:30-20:44). Built on Studio's 0006 parts. */
+  var GLX = [['Music', 'music'], ['DJs', 'djs'], ['Architecture', 'art'], ['Family', 'family'], ['Food', 'food'], ['Craft', 'craft'], ['Wellness', 'wellness'], ['Mission', 'mission'], ['Sustainability', 'sustainability']];
+  var GL = { on: 0, mode: 'front', e: '', k: '', i: 0, half: 1, from: '', el: null, sched: 0 };
+  function glPhone() { return !wide() && (window.innerWidth || 999) < 900; }
+  function glLk(e) { for (var j = 0; j < GLX.length; j++) if (GLX[j][0] === e) return GLX[j][1]; return String(e || '').toLowerCase(); }
+  function glNm(k) { return (((data() || {}).hoods || {})[k] || {}).n || ''; }
+  function glGal(e, k) { var g = ((window.pkplPlaceGal17 || {})[k] || {})[glLk(e)] || []; if (g.length) return g; return xpPhotos(e, k).map(function (z) { return { i: z.i, p: z.p, y: '', who: '' }; }); }
+  function glPlaces(e) { var H = (data() || {}).hoods || {}; var L = []; try { L = xpPlaces(e); } catch (x) { } return L.filter(function (k) { return H[k] && glGal(e, k).length; }); }
+  function glHook(e) { return ((LAD.hero || {})[e]) || ''; }
+  function glLine(e, k) { try { return (window.__pkGuideLine && window.__pkGuideLine(glLk(e), k)) || xpLine(e, k) || ''; } catch (x) { return ''; } }
+  function glEmb(k, on) { return '<span class="pkgl-em' + (on ? ' on' : '') + '" style="-webkit-mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ');mask-image:url(i/' + (on ? 'embf/' + k + '.svg' : 'embl/' + k + '-line.svg') + ')" aria-hidden="true"></span>'; }
+  function glSlides() {
+    if (GL.mode === 'xp') return glPlaces(GL.e).map(function (k) { var g = glGal(GL.e, k), z = g.filter(function (q) { return q.lead; })[0] || g[0]; return { i: z.i, p: z.p, y: z.y, who: z.who, k: k }; });
+    if (GL.mode === 'place') return glGal(GL.e, GL.k).map(function (z) { return { i: z.i, p: z.p, y: z.y, who: z.who, k: GL.k }; });
+    return [];
+  }
+  var GLIC = { back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>', up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>' };
+  function glEl() {
+    if (GL.el && document.body.contains(GL.el)) return GL.el;
+    var el = document.createElement('div'); el.id = 'pkgl'; el.className = 'pkgl';
+    el.innerHTML = '<div class="pkgl-ph"><div class="pkgl-sl"></div></div>'
+      + '<div class="pkgl-top"><button type="button" class="ds-gicon ds-glass pkgl-bk" aria-label="Back">' + GLIC.back + '</button><button type="button" class="ds-gicon ds-glass pkgl-sh" aria-label="Share">' + GLIC.share + '</button></div>'
+      + '<div class="pkgl-scrim" aria-hidden="true"></div><div class="pkgl-dots" aria-hidden="true"></div><div class="pkgl-cap"></div><div class="pkgl-sc"><div class="pkgl-hero"></div><div class="pkgl-list"></div></div><div class="ds-glass ds-gcard pkgl-card"></div><button type="button" class="ds-glass ds-gseries pkgl-ser"></button>';
+    document.body.appendChild(el); GL.el = el; glWire(el); return el;
+  }
+  function glCard() {
+    var c = $('.pkgl-card', GL.el); if (!c) return;
+    if (GL.mode === 'front') {
+      c.className = 'ds-glass ds-gcard pkgl-card pkgl-front';
+      c.innerHTML = '<div class="pkgl-hd"><span class="ds-glogo"><img src="i/y27-bat.webp" alt=""></span><div class="pkgl-tt"><p class="ds-gk">The Farm \u00b7 2027</p><h2 class="ds-gt">Pendarvis Farm</h2></div></div>'
+        + '<p class="ds-ghook">' + esc(LAD.front || 'Not a field with rented stages. A forest town, built by hand.') + '</p>'
+        + '<div class="pkgl-grid">' + GLX.map(function (x) { return glPlaces(x[0]).length ? '<button type="button" class="pkgl-xp" data-glx="' + x[0] + '">' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>' : ''; }).join('') + '</div>';
+      return;
+    }
+    var L = glPlaces(GL.e), S = glSlides(), cur = GL.mode === 'place' ? GL.k : '', shw = GL.mode === 'place' ? '' : ((S[GL.i] || {}).k || ''), F = GL.mode === 'place' ? GL.first : null;
+    /* Dec 19 22:10-22:23 (Zale via Studio -738/-741/-743/-745/-749/-754): the compact panel. Row 1: cream logo tile, kicker over title, gold play (places);
+       the hook on one line; "Up first"; the emblem row led by the experience pill; last row inside the card: SCHEDULE and the count. Never a second bar. */
+    c.className = 'ds-glass ds-gcard pkgl-card pkgl-pick is-compact';
+    c.innerHTML = '<div class="pkgl-r1"><span class="ds-glogo pkgl-lt">' + (GL.mode === 'place' ? glEmb(GL.k, 0) : xpIcon(GL.e)) + '</span><div class="pkgl-tt"><p class="ds-gk">The Farm \u00b7 2027</p><h2 class="ds-gt' + (GL.mode === 'place' ? ' pkgl-gtp' : '') + '">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</h2></div>'
+      + (F ? '<button type="button" class="ds-gplay pkgl-play" aria-label="Play ' + esc(glNm(GL.k) + ' ' + XN(GL.e)) + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>' : '') + '</div>'
+      + '<button type="button" class="ds-ghook pkgl-hk">' + esc(GL.mode === 'place' ? (glLine(GL.e, GL.k) || glHook(GL.e)) : glHook(GL.e)) + '</button>'
+      + (F ? '<button type="button" class="pkgl-up"><i>\u25b6</i> Up first: <b>' + esc(F.n) + '</b> \u00b7 ' + esc(F.w) + '</button>' : '')
+      + '<div class="pkgl-embw"><button type="button" class="pkgl-pill" aria-haspopup="true">' + xpIcon(GL.e) + '<span>' + esc(XN(GL.e)) + '</span> \u25be</button><div class="ds-gemb pkgl-emb is-compact">' + L.map(function (k) { var on = k === cur; return '<button type="button" data-glk="' + k + '" aria-pressed="' + on + '" aria-label="' + esc(glNm(k)) + '"' + (k === shw ? ' class="pkgl-at"' : '') + '>' + glEmb(k, on) + '</button>'; }).join('') + '</div></div>'
+      + '<button type="button" class="pkgl-schrow"><b>Schedule \u2303</b><span>' + esc((GL.mode === 'place' ? 'Thu \u2013 Sun' : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + ' sets' : '')) + '</span></button>'
+      + '<div class="pkgl-xpk" hidden>' + GLX.filter(function (x) { return glPlaces(x[0]).length; }).map(function (x) { var ok = GL.mode !== 'place' || glGal(x[0], GL.k).length; return '<button type="button" data-glx="' + x[0] + '"' + (x[0] === GL.e ? ' aria-pressed="true"' : '') + (ok ? '' : ' class="pkgl-off"') + '>' + xpIcon(x[0]) + '<span>' + XN(x[0]) + '</span></button>'; }).join('') + '</div>';
+    var at = $('[data-glk="' + (cur || shw) + '"]', c); if (at) { var row = at.parentNode; row.scrollLeft = Math.max(0, at.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 2); }
+  }
+  function glPhoto() {
+    var ph = $('.pkgl-ph', GL.el), sl = $('.pkgl-sl', ph), S = glSlides(); if (GL.i >= S.length) GL.i = 0; var z = S[GL.i];
+    if (!z) { sl.innerHTML = ''; return; }
+    var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; sl.insertBefore(im, sl.firstChild); [].slice.call(sl.children, 1).forEach(function (o) { o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }); }
+    $('.pkgl-dots', GL.el).innerHTML = S.length > 1 ? S.map(function (q, j) { return '<i' + (j === GL.i ? ' class="on"' : '') + '></i>'; }).join('') : '';
+    var cap = $('.pkgl-cap', GL.el);
+    cap.textContent = GL.mode === 'xp' ? [glNm(z.k), z.y].filter(Boolean).join(' \u00b7 ') : [z.who, z.y].filter(Boolean).join(' \u00b7 ');   /* Studio -741: one small line under the dots, never above the card */
+  }
+  var GLWD = { Wed: ['Wed', 4], Thu: ['Thu', 5], Fri: ['Fri', 6], Sat: ['Sat', 7], Sun: ['Sun', 8] };
+  function glDayOf(f) { var w = String(f || '').slice(0, 3); return GLWD[w] || [w, '']; }
+  function glList() {   /* Dec 20 (Zale 21:42): the schedule lives in the glass page: scroll down from the card into the days and sets */
+    var box = $('.pkgl-list', GL.el); if (!box) return; var e = GL.e, chip = glLk(e), ks = GL.mode === 'place' ? [GL.k] : glPlaces(e), tok = GL.mode + '|' + e + '|' + ks.join(',');
+    if (box._tok === tok) return; box._tok = tok; box.innerHTML = '<p class="pkgl-ld">Loading the schedule…</p>'; GL.days = [];
+    var go9 = function () { Promise.all(ks.map(function (k) { return window.__pkPlaceRows(k, { chip: chip }).then(function (R) { return { k: k, R: R }; }, function () { return { k: k, R: null }; }); })).then(function (A) {
+      if (box._tok !== tok) return; var days = {}, order = [];
+      A.forEach(function (x) { if (!x.R) return; x.R.days.forEach(function (d) { if (!days[d.id]) { days[d.id] = { f: d.f, hours: d.hours, rows: [] }; order.push(d.id); } }); });
+      order.sort(); var jobs = [];
+      A.forEach(function (x) { if (!x.R || x.R.chip !== chip) return; x.R.days.forEach(function (d) { jobs.push(window.__pkPlaceRows(x.k, { chip: chip, day: d.id }).then(function (R2) { (R2 && R2.chip === chip ? R2.rows : []).forEach(function (r) { r._k = x.k; days[d.id].rows.push(r); }); })); }); });
+      Promise.all(jobs).then(function () {
+        if (box._tok !== tok) return; var html = '', n = 0; GL.days = [];
+        order.forEach(function (id) { var d = days[id]; if (!d.rows.length) return; d.rows.sort(function (a, b) { return String(a.s).localeCompare(String(b.s)); }); var w = glDayOf(d.f); GL.days.push({ id: id, w: w }); n += d.rows.length;
+          html += '<section class="pkgl-day" data-gld="' + id + '"><h3>' + esc(d.f.split(',')[0]) + '<span>' + esc(GL.mode === 'place' ? (d.hours || '') : d.rows.length + ' sets') + '</span></h3>' + d.rows.map(function (r) { return '<button type="button" class="pkgl-row" data-glr="' + esc(r._k + '|' + r.key) + '"><span class="pkgl-th">' + (r.i ? '<img src="' + esc(r.i) + '" alt="" loading="lazy">' : '') + '<b>' + esc(r.t) + '</b></span><span class="pkgl-rt"><strong>' + esc(r.n) + '</strong>' + (GL.mode === 'place' ? '' : '<em>' + esc(glNm(r._k)) + '</em>') + (r.ol ? '<small>' + esc(r.ol) + '</small>' : '') + '</span><span class="pkgl-st" data-glst="' + esc(String(r.key)) + '" role="button" tabindex="0" aria-pressed="' + (!!STARS[String(r.key)]) + '" aria-label="Star ' + esc(r.n) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span></button>'; }).join('') + '</section>'; });
+        box.innerHTML = html || '<p class="pkgl-ld">Nothing on the ' + esc(XN(e)) + ' schedule here yet.</p>'; GL.n = n;
+        GL.first = null; if (GL.mode === 'place') { var d0 = order.filter(function (id) { return days[id].rows.length; })[0]; var r0 = d0 && (days[d0].rows.filter(function (r) { return r.u; })[0] || days[d0].rows[0]); if (r0) GL.first = { k: r0._k, key: r0.key, n: r0.n, w: glDayOf(days[d0].f)[0] + ' ' + r0.t }; }
+        glCard(); glSer();
+      });
+    }); };
+    if (window.__pkPlaceRows) go9(); else if (window.__pkPagesLoad) window.__pkPagesLoad('player', go9);
+  }
+  function glSer() {
+    var b = $('.pkgl-ser', GL.el); if (!b) return; var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || '');
+    var sc = $('.pkgl-sc', GL.el), inL = !!(sc && GL.mode !== 'front' && !GL.half && sc.scrollTop > 40); HT9().classList.toggle('pkgl-con', inL);
+    b.classList.toggle('pkgl-dayst', !!inL);
+    if (inL) {   /* Zale 21:48 + Studio's console mock #4: scrolled into the schedule, the card is a slim glass console at the bottom: what's showing, the count, the days */
+      var cur = GL.dayOn || (GL.days[0] || {}).id, ek = GL.mode === 'place' ? GL.k : '';
+      b.innerHTML = '<span class="pkgl-crow"><span class="ds-glogo pkgl-clogo">' + (ek ? glEmb(ek, 0) : xpIcon(GL.e)) + '</span><span class="pkgl-ctt"><span class="ds-gk">The Farm \u00b7 2027</span><span class="pkgl-cti">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' ' + XN(GL.e) : XN(GL.e)) + '</span></span><span class="ds-gcount"><b>' + (GL.n || 0) + '</b> sets</span></span>'
+        + '<span class="pkgl-cdays">' + GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join('') + '</span>';
+      b.setAttribute('aria-label', 'Days'); return; }
+    b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + ' sets' : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
+    b.setAttribute('aria-label', 'Open the schedule');
+  }
+  function glPaint() {
+    if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
+    var tk9 = GL.mode + '|' + GL.e + '|' + GL.k; if (GL._tk !== tk9) { GL._tk = tk9; GL.first = null; GL.n = 0; HT9().classList.remove('pkgl-con'); var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
+    glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
+    var cd9 = $('.pkgl-card', el); if (cd9) el.style.setProperty('--pkgl-cap', Math.round(window.innerHeight - cd9.getBoundingClientRect().top + 18) + 'px');
+    var k = GL.mode === 'place' ? GL.k : GL.mode === 'xp' ? ((glSlides()[GL.i] || {}).k || '') : '';
+    if (GL.half && M) { if (k) { if (M.cur !== k) { M.cur = k; lit(); frame(k); } } else if (M.cur) home(); }
+  }
+  function HT9() { return document.documentElement; }
+  function glOn() {
+    var r = (top() || {}).r; var want = glPhone() && (r === 'hoods' || r === 'hood') && !!M && document.body.contains(M.el);
+    if (want === !!GL.on) { if (want) glPaint(); return; }
+    GL.on = want ? 1 : 0; HT9().classList.toggle('pkgl-on', !!want);
+    if (!want) { HT9().classList.remove('pkgl-half', 'pkgl-full', 'pkgl-front', 'pkgl-sched'); return; }
+    GL.mode = 'front'; GL.e = ''; GL.k = ''; GL.i = 0; GL.half = 1; glPaint();   /* Zale 19:57: the Farm opens at half, every visit */
+  }
+  function glXp(e) { GL.mode = 'xp'; GL.e = e; GL.i = 0; GL.k = ''; GL.half = 0; GL.from = ''; glPaint(); }
+  function glPlace(k, e) { var x = e || GL.e; if (!x || glGal(x, k).length === 0) { x = (GLX.filter(function (q) { return glGal(q[0], k).length; })[0] || [])[0]; } if (!x) return false; GL.from = GL.mode === 'xp' ? 'xp' : GL.from || 'front'; GL.mode = 'place'; GL.e = x; GL.k = k; GL.i = 0; glPaint(); return true; }
+  function glBack() {
+    if (GL.mode === 'place') { if (GL.from === 'xp') { var L = glPlaces(GL.e); GL.mode = 'xp'; GL.i = Math.max(0, L.indexOf(GL.k)); GL.k = ''; glPaint(); return; } GL.mode = 'front'; GL.k = ''; GL.half = 1; glPaint(); return; }
+    if (GL.mode === 'xp') { GL.mode = 'front'; GL.e = ''; GL.half = 1; if (M) home(); glPaint(); return; }
+  }
+  function glStep(d) { var S = glSlides(); if (S.length < 2) return; GL.i = (GL.i + d + S.length) % S.length; glPhoto(); glSer(); if (GL.mode === 'xp') glCard(); }
+  function glSched() {   /* the schedule: the place card (0731) at full height, on this experience; closing it comes back here */
+    var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || ''); if (!k) return; if (GL.mode !== 'place') glPlace(k);
+    GL.sched = 1; HT9().classList.add('pkgl-sched'); window.__pkGlPass = 1; window.__pkGlTab = glLk(GL.e); if (M) M.cur = k; if ((top() || {}).r === 'hood' && window.__pkPvOpenGl) window.__pkPvOpenGl(k); else go('hood', { h: k }); setTimeout(function () { if (GL.sched && window.__pkPvTall) window.__pkPvTall(); }, 700);
+  }
+  window.__pkGlassBack = function () { if (!GL.sched) return; GL.sched = 0; window.__pkGlPass = 0; HT9().classList.remove('pkgl-sched'); glPaint(); };
+  window.__pkGlassPick = function (k) { if (!GL.on || window.__pkGlPass) return false; if (GL.mode === 'place' && GL.k === k) return true; glPlace(k, GL.mode === 'front' ? '' : GL.e); return true; };
+  function glWire(el) {
+    el.addEventListener('click', function (ev) {
+      var t = ev.target.closest('button'); if (!t || !el.contains(t)) return;
+      if (t.classList.contains('pkgl-off')) return; var x = t.getAttribute('data-glx'); if (x) { if (GL.mode === 'place' && glGal(x, GL.k).length) { GL.e = x; GL.i = 0; glPaint(); } else glXp(x); return; }
+      var k = t.getAttribute('data-glk'); if (k) { if (GL.mode === 'place' && GL.k === k && GL.half) { GL.half = 0; glPaint(); return; } glPlace(k); return; }
+      if (t.classList.contains('pkgl-bk')) { glBack(); return; }
+      if (t.classList.contains('pkgl-sh')) { var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e9) { } return; }
+      if (t.classList.contains('pkgl-ser')) { var sc9 = $('.pkgl-sc', el); var dj = ev.target.closest('[data-gldj]'); if (dj) { var sec = $('[data-gld="' + dj.getAttribute('data-gldj') + '"]', el); if (sec) sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop + sec.offsetTop - 74, behavior: calm() ? 'auto' : 'smooth' }); return; } sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); return; }
+      if (t.classList.contains('pkgl-pill')) { var pk = $('.pkgl-xpk', el); pk.hidden = !pk.hidden; return; }
+      if (t.classList.contains('pkgl-hk')) { t.classList.toggle('open'); return; }
+      if (t.classList.contains('pkgl-schrow')) { var sc7 = $('.pkgl-sc', el); sc7.scrollTo({ top: Math.round(window.innerHeight * 0.55), behavior: calm() ? 'auto' : 'smooth' }); return; }
+      if ((t.classList.contains('pkgl-play') || t.classList.contains('pkgl-up')) && GL.first && window.__pkPlacePlay) { window.__pkPlacePlay(GL.first.k, GL.first.key, glLk(GL.e), { show: glNm(GL.k) + ' ' + XN(GL.e), mark: 'i/embl/' + GL.k + '-line.svg', play: t.classList.contains('pkgl-play') }); return; }
+      var stb = ev.target.closest('[data-glst]'); if (stb) { ev.stopPropagation(); var sid = stb.getAttribute('data-glst'); try { if (STARS[sid]) delete STARS[sid]; else STARS[sid] = 1; } catch (e9) { } var on9 = !!STARS[sid]; stb.setAttribute('aria-pressed', on9); stb.classList.toggle('on', on9); return; }
+      if (t.classList.contains('pkgl-row')) { var rr = t.getAttribute('data-glr').split('|'); if (window.__pkPlacePlay) window.__pkPlacePlay(rr[0], rr[1], glLk(GL.e), { show: glNm(rr[0]) + ' ' + XN(GL.e), mark: 'i/embl/' + rr[0] + '-line.svg' }); return; }
+    });
+    var ph = $('.pkgl-hero', el), sc = $('.pkgl-sc', el), sx = 0, sy = 0, st = 0;
+    sc.addEventListener('scroll', function () { if (sc._q) return; sc._q = 1; requestAnimationFrame(function () { sc._q = 0; var secs = $$('.pkgl-day', el), cur = ''; secs.forEach(function (x) { if (x.getBoundingClientRect().top < window.innerHeight * 0.5) cur = x.getAttribute('data-gld'); }); GL.dayOn = cur; glSer(); }); }, { passive: true });
+    ph.addEventListener('touchstart', function (e) { var p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
+    ph.addEventListener('touchend', function (e) { var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { glStep(dx < 0 ? 1 : -1); return; } if (dy > 70 && Math.abs(dy) > Math.abs(dx) && sc.scrollTop <= 2) { GL.half = 1; glPaint(); } }, { passive: true });
+    ph.addEventListener('click', function (e) { if (e.target.closest('.pkgl-card')) return; var r = ph.getBoundingClientRect(); glStep(e.clientX < r.left + r.width / 3 ? -1 : 1); });
+    var cd = $('.pkgl-card', el), cy = 0;
+    cd.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; }, { passive: true });
+    cd.addEventListener('touchend', function (e) { var dy = e.changedTouches[0].clientY - cy; if (GL.mode !== 'front' && GL.half && dy < -50) { GL.half = 0; glPaint(); } else if (GL.mode !== 'front' && !GL.half && dy > 60) { GL.half = 1; glPaint(); } }, { passive: true });
+  }
+  window.addEventListener('hashchange', function () { setTimeout(glOn, 0); });
+  window.addEventListener('resize', function () { glOn(); });
+  window.__pkGlass = { state: function () { return JSON.parse(JSON.stringify({ on: GL.on, mode: GL.mode, e: GL.e, k: GL.k, i: GL.i, half: GL.half })); }, xp: function (e) { glXp(e); }, place: function (k, e) { glPlace(k, e); }, back: glBack, step: glStep, sched: glSched, refresh: glOn };
+  var mountG = mount; mount = function () { mountG(); setTimeout(glOn, 0); };
   window.__pkPlaces = { map: function () { return M; }, open: open, home: function () { if (M) home(); } };
   sync();
 })();
