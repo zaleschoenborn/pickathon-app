@@ -3663,36 +3663,17 @@
       sheetEl.querySelector('.t8-none').hidden = n > 0;
     });
     document.addEventListener('keydown', escKey);
-    /* phones: drag the handle or the top down to close, up to see more */
-    var y0 = null,
-      dy = 0,
-      grabs = [sheetEl.querySelector('.t8-grab'), sheetEl.querySelector('.t8-shd')];
-    grabs.forEach(function (g) {
-      g.addEventListener(
-        'touchstart',
-        function (e) {
-          y0 = e.touches[0].clientY;
-          dy = 0;
-          sheetEl.style.transition = 'none';
-        },
-        { passive: true }
-      );
-      g.addEventListener(
-        'touchmove',
-        function (e) {
-          if (y0 == null) return;
-          dy = e.touches[0].clientY - y0;
-          if (dy > 0) sheetEl.style.transform = 'translateY(' + dy + 'px)';
-        },
-        { passive: true }
-      );
-      g.addEventListener('touchend', function () {
-        sheetEl.style.transition = '';
-        sheetEl.style.transform = '';
-        if (dy > 90) closeSheet(true);
-        else if (dy < -30) sheetEl.classList.add('up');
-        y0 = null;
-      });
+    /* phones: drag the handle or the top down to close, up to see more. Dec 20 (R009/R010): the shared sheet motion (start/0013) moves
+       it like Maps and Spotify: it follows the finger, gives at the top, and snaps to tall, normal or closed by the flick */
+    var sh8 = sheetEl;
+    if (window.__pkSheetDrag) window.__pkSheetDrag(sh8, {
+      grips: [sh8.querySelector('.t8-grab'), sh8.querySelector('.t8-shd')],
+      body: sh8.querySelector('.t8-sbd'),
+      stops: [function () { sh8.classList.add('up'); }, function () { sh8.classList.remove('up'); }, 'close'],
+      at: function () { return sh8.isConnected ? (sh8.classList.contains('up') ? 0 : 1) : -1; },
+      open: function () {},
+      close: function () { closeSheet(true); },
+      skip: function (e) { return !!(e.target.closest && e.target.closest('button,input,a')); }
     });
     sheetEl.querySelector('.t8-sbd').addEventListener(
       'scroll',

@@ -17,6 +17,7 @@ Runs before the first screen draws: build mode, loading screen, browser-or-app c
 | `start/0009-tix-pill.js` | first screen | Dec 18 (Site Build; Zale 16:43-17:05, design_studio-580/-584): ONE ticket control in the header. |
 | `start/0010-browser-banner-mode.js` | first screen | Nov 29 (Zale): a phone or tablet BROWSER (not the installed app) gets a menu button and a top app banner instead of the bottom tabs |
 | `start/0012-app-top-buttons.js` | first screen | Installed phone app top buttons (Zale, Dec 20 00:40, ruling R001 in work/design_studio/rulings_feed.csv; Design: Sitewide Rules owns it). |
+| `start/0013-sheet-motion.js` | first screen | One sheet motion for every pull-up shelf on the phone (Zale, Dec 20 12:07 and 12:11; rulings R009 and R010; owned by Design: Sitewide Rules). |
 | `start/0020-yt-no-hq720-list.js` | first screen | YouTube videos that have no large (hq720) thumbnail: the site asks for the smaller one instead (list made by tools/check_video_thumbs.py). |
 | `start/0029-fms-test-switch.js` | first screen | TEST TICKET SYSTEM SWITCH (Zale, Dec 10 2026: "build it, behind a test switch"). |
 | `start/0030-ticket-feed-map.js` | first screen | Maps the site's pass and option names to the ticket system's product codes and reads the live price feed (window.pkFeed). |
