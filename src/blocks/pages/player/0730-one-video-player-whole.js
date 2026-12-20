@@ -7050,10 +7050,13 @@
       '.pk-gbc .gdk:not(#pkz){background:rgba(35,30,32,.86)!important;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.22)}',
       '.pk-gbc .gdk .ctl{margin-top:6px}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
-      '.pk-gbc .gdk .dn{display:flex;align-items:baseline;gap:8px;margin:2px 4px 0;height:0;opacity:0;overflow:hidden;transition:height var(--ds-dur,.26s) var(--ds-ease,ease-out),opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
-      '.pk-gbc .gdk.named .dn{height:22px;opacity:1}',
-      '.pk-gbc .gdk .dn .dk{font:800 var(--ds-fs-caps,12px)/1 var(--ds-font);letter-spacing:.12em;text-transform:uppercase;color:var(--ds-gold);flex:none}',
-      '.pk-gbc .gdk .dn b{font:400 17px/1.1 var(--ds-font-display);color:var(--ds-text);white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0}',
+      /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
+         above its controls; minimizing just drops the control row */
+      '.pk-gbc .gdk .dn{display:block;margin:0 4px;max-height:0;opacity:0;overflow:hidden;transition:max-height var(--ds-dur,.26s) var(--ds-ease,ease-out),opacity var(--ds-dur,.26s) var(--ds-ease,ease-out),margin var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
+      '.pk-gbc .gdk.named .dn{max-height:44px;opacity:1;margin:6px 4px 2px}',
+      '.pk-gbc .gdk .hdl{display:block;width:36px;height:4px;margin:0 auto 2px;border-radius:2px;background:rgba(255,255,255,.35)}',
+      '.pk-gbc .gdk .dn .dk{display:block;margin-bottom:3px;font:800 var(--ds-fs-caps,12px)/1 var(--ds-font);letter-spacing:.08em;text-transform:uppercase;color:var(--ds-gold)}',
+      '.pk-gbc .gdk .dn b{display:block;font:400 16px/1.1 var(--ds-font-display);color:var(--ds-text)}',
       '.pk-gbc .gsl{display:none!important}',
       '.pk-gbc .sc .nts{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}',
       '.pk-gbc:not(.is-play) .stg:not(#pkz){height:calc(100svh - 104px - env(safe-area-inset-bottom,0px))}',
@@ -7170,7 +7173,7 @@
        Dragging the video down shrinks it in place into the mini player at the same spot. */
     var dk = document.createElement('div');
     dk.className = 'gdk ds-glass';
-    dk.innerHTML = '<p class="dn"><span class="dk"></span><b></b></p>';
+    dk.innerHTML = '<i class="hdl" aria-hidden="true"></i><p class="dn"><span class="dk"></span><b></b></p>';
     var c0 = g.querySelector('.ds-gcard');
     var pr0 = c0.querySelector('.pr'), ct0 = c0.querySelector('.ctl');
     if (pr0) dk.appendChild(pr0);
@@ -7181,6 +7184,25 @@
     m.innerHTML = '<button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    /* Dec 20 13:56 (Zale): the mini has a handle, so it can be pulled up, not only tapped: it follows the finger and, past 40px or a
+       flick, rises into the full player */
+    var my0 = null, mt0 = 0, mdy = 0;
+    if (!o._pkUp) { o._pkUp = 1; o.addEventListener('touchstart', function (e) { if (!o.classList.contains('pk-vo-dock') || !GB.el || e.target.closest('.pp,.nx,button.pk-vo-x')) { my0 = null; return; } my0 = e.touches[0].clientY; mt0 = Date.now(); mdy = 0; }, { passive: true });
+    o.addEventListener('touchmove', function (e) {
+      if (my0 == null) return;
+      mdy = Math.min(0, e.touches[0].clientY - my0);
+      if (mdy > -6) return;
+      o.style.transition = 'none';
+      o.style.transform = 'translateY(' + Math.round(mdy * 0.6) + 'px)';
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    o.addEventListener('touchend', function () {
+      if (my0 == null) return;
+      my0 = null;
+      var fast = mdy < -20 && -mdy / Math.max(1, Date.now() - mt0) > 0.4;
+      if (mdy < -40 || fast) gbFlip(function () { o.style.transform = ''; phDock(false); gbState(PH.paused ? 'card' : 'play', false); });
+      else { o.style.transition = 'transform .25s cubic-bezier(.2,.8,.25,1)'; o.style.transform = ''; }
+    }, { passive: true }); }
     m.querySelector('.w').onclick = function (e) { e.stopPropagation(); gbFlip(function () { phDock(false); gbState(PH.paused ? 'card' : 'play', false); }); };
     m.querySelector('.pp').onclick = function (e) { e.stopPropagation(); if (fr) phPP(); };
     var $ = function (s) { return g.querySelector(s); };
@@ -7284,7 +7306,7 @@
     requestAnimationFrame(function () { try { var fs = parseFloat(getComputedStyle(gt0).fontSize) || 30; while (gt0.scrollHeight > gt0.clientHeight + 1 && fs > 18) { fs -= 1; gt0.style.fontSize = fs + 'px'; } } catch (x) {} });
     g.querySelector('.gsl .ds-gk').textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
     g.querySelector('.gsl .ds-gt').textContent = a;
-    var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = (i + 1) + ' of ' + n; dn.querySelector('b').textContent = a; }
+    var dn = g.querySelector('.gdk .dn'); if (dn) { dn.querySelector('.dk').textContent = (i + 1) + ' of ' + n + (mlab ? ' \u00b7 ' + mlab.replace(/^Pickathon (\d{4})$/, '$1') : ''); dn.querySelector('b').textContent = a; }
     g.querySelector('.ds-ghook').textContent = gbHook(t);
     /* Dec 20 13:01 (Zale: "what video is playing?"): the song, in curly quotes, under the name (label standard); placeholders never show */
     var sg0 = String(E.song || '').trim(); if (/^(pt\.? ?\d|part \d|full set|title tbd|tbd)$/i.test(sg0)) sg0 = '';
