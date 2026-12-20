@@ -46,6 +46,11 @@ def main():
             continue
         ob, _ = bal(old)
         if b != ob: bad.append(f'{f}: braces {ob:+d} on {base} -> {b:+d} now (a block was left open or closed twice)')
+    # Dec 20: a merge once committed conflict markers in shell.html markup (outside <style>); look for markers in every src file
+    for f in subprocess.run(['git', 'ls-files', 'src/'], capture_output=True, text=True).stdout.split():
+        try: t = open(f, encoding='utf-8', errors='ignore').read()
+        except OSError: continue
+        if re.search(r'^(<<<<<<< |>>>>>>> )', t, flags=re.M): bad.append(f'{f}: merge conflict markers')
     if bad:
         print('check_css_balance: FAILED'); [print('  ' + x) for x in bad]; sys.exit(1)
     print(f'check_css_balance: ok ({len(now)} files vs {base})')
