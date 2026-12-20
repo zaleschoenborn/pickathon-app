@@ -309,6 +309,17 @@ window.pkClimbRank = function (C, dd) {
       if (t < window.innerHeight + 1500) go();
     };
     document.addEventListener('scroll', near, true);
+    /* Dec 19 (design_studio-756): the press band sits right above Tickets now, so the ticket panel showed empty for a moment while
+       its code arrived. Fetch the Tickets code as soon as the visitor starts down the page (or once Home is idle), so the panel can
+       draw the moment it comes near; mounting still waits for the observer above. */
+    var warm = function () {
+      document.removeEventListener('scroll', warm, true);
+      try {
+        if (window.__pkPagesLoad) window.__pkPagesLoad('tickets');
+      } catch (x) {}
+    };
+    document.addEventListener('scroll', warm, true);
+    setTimeout(warm, 2500);
   }
   window.__pkToStep3 = function () {
     toStep3();
@@ -799,8 +810,43 @@ window.pkClimbRank = function (C, dd) {
     var PQS = PQ.filter(function (q) {
       return q.q.split(/\s+/).length <= 12;
     });
-    if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
-    var hPress = false && PQ.length
+    /* Dec 19 (Zale 21:30): the press band comes back between Summer camp and Tickets, carrying several recent quotes from outlets that
+       read as credibility, Paste first; not the "greenest festival" line. Copy Review can set the exact list as homePress.band (indexes);
+       until then: Paste 2023, Feist (Austin Chronicle), Uproxx, Andrew Savage of Parquet Courts (Zale 22:01: national media or known musicians). With the band back, the ticket photo carries no
+       quote (one restrained idea, not two quote spots in a row). */
+    /* Dec 19 22:01 (Zale): national media and known musicians only, in this order */
+    var BQO = [/^paste$/i, /^feist\b/i, /^uproxx$/i, /^andrew savage\b/i],
+      BQ = [];
+    if (HP && HP.quotes) {
+      if (HP.band && HP.band.length)
+        BQ = HP.band
+          .map(function (k) {
+            return HP.quotes[k];
+          })
+          .filter(Boolean);
+      else
+        BQ = HP.quotes
+          .filter(function (q) {
+            return q && q.q && BQO.some(function (re) {
+              return re.test(q.o || '');
+            });
+          })
+          .sort(function (a, b) {
+            var ia = BQO.findIndex(function (re) {
+                return re.test(a.o || '');
+              }),
+              ib = BQO.findIndex(function (re) {
+                return re.test(b.o || '');
+              });
+            return ia - ib;
+          });
+      BQ = BQ.map(function (q) {
+        return { q: q.q, o: q.o, y: q.y || '' };
+      });
+    }
+    if (BQ.length) PQ = BQ;
+    else if (!window.__pkHomeQuote && PQS.length) window.__pkHomeQuote = PQS[Math.floor(Math.random() * PQS.length)];
+    var hPress = BQ.length
       ? '<section class="h2-s h2-s7" aria-labelledby="h2-h7"><h2 class="h2-vh" id="h2-h7">What the press says</h2><div class="h2-pq" data-h2="pq">' +
         PQ.map(function (q, i) {
           return (
