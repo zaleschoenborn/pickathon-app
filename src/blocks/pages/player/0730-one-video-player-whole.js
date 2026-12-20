@@ -6989,7 +6989,7 @@
       '.pk-gbc .ds-gcard{transition:transform .42s cubic-bezier(.2,.7,.3,1)}',
       '.pk-gbc .ds-gcard.up{top:10px;bottom:auto}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
-      '.pk-gbc .kk img{width:24px;height:24px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
+      '.pk-gbc .kk img{width:30px;height:30px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
       '.pk-gbc .kk img[src*="y27-player-tile"]{padding:0;background:none}',
       '.pk-gbc .kk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}',
       '.pk-gbc .nm{display:flex;align-items:center;gap:8px}',
@@ -7161,7 +7161,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = 'Now playing \u00b7 ' + (i + 1) + ' of ' + n;   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7537,7 +7537,11 @@
   }
   function sbSync() {
     var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo'), dock = pOpen && o.classList.contains('pk-vo-dock') && o.classList.contains('pk-gb');
-    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true;
+    /* Zale 23:05: never two panels at the bottom: while the page's own opening card (Lineup & Watch's .gl-card) is on screen, it is the panel;
+       the console takes over once that card has faded (gl-gone), or while something plays docked */
+    var gc = null; try { var hh = document.querySelector('.lx-host'); gc = hh && hh.shadowRoot && hh.shadowRoot.querySelector('.gl-card'); } catch (x) {}
+    var opv = !!(gc && gc.isConnected && !gc.classList.contains('gl-gone') && gc.getClientRects().length);
+    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true && (!opv || dock);
     if (on) { sbMake(); SB.key = k; sbPaintBar(); }
     if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
     if (on) conSync(); else conHide(false);
