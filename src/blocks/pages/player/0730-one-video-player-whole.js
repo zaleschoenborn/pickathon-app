@@ -7057,7 +7057,10 @@
       '.pk-gbc button:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}',
       /* Zale Dec 19 20:44 (B): playing and scrolled into the notes, the card slims to one row pinned under the video */
       '.pk-gbc .gsl{position:absolute;left:12px;right:12px;top:calc(var(--gb-vh,220px) + 6px);z-index:8;display:none;padding:10px 10px 8px 14px;border-radius:20px}',
-      '.pk-gbc.is-play .gsl{display:block;opacity:clamp(0,calc((var(--sp,0) - .45) / .55),1);transform:translateY(calc((1 - var(--sp,0)) * -10px));pointer-events:none;will-change:opacity,transform}',
+      '.pk-gbc:not(.is-play) .gsl{top:calc(66px + env(safe-area-inset-top,0px))}',
+      '.pk-gbc:not(.is-play) .ds-gcard{opacity:clamp(0,calc(1 - var(--sp,0) * 2.2),1)}',
+      '.pk-gbc:not(.is-play).is-slim .gsl{pointer-events:auto}',
+      '.pk-gbc .gsl{display:block;opacity:clamp(0,calc((var(--sp,0) - .45) / .55),1);transform:translateY(calc((1 - var(--sp,0)) * -10px));pointer-events:none;will-change:opacity,transform}',
       '.pk-gbc.is-play.is-slim .gsl{pointer-events:auto}',
       /* R013: as the card slides up under the video it softens into the slim row (both follow the scroll, no jump), and the
          scroll area fades at its top edge so the card passes under the video instead of being cut by a hard line */
@@ -7162,9 +7165,11 @@
     sl.querySelector('.pv').onclick = function (e) { e.stopPropagation(); gbGo(-1); };
     sl.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
     $('.sc').addEventListener('scroll', function () {
-      var c = $('.ds-gcard'), h = c.offsetHeight, st = this.scrollTop;
-      /* the slim row follows the scroll: 0 while the card is in view, 1 once it has gone under the video */
-      var sp = GB.st === 'play' ? Math.max(0, Math.min(1, (st - (h - 74)) / 50)) : 0;   /* starts once the card's control row reaches the slim row, so the two never overlap */
+      var c = $('.ds-gcard'), ctl = c.querySelector('.ctl'), gs = $('.gsl');
+      /* the slim row follows the scroll in both states (playing or not): it fades in once the card's own controls have passed
+         under where the slim row sits, so play is always on screen and the two never overlap (Zale Dec 20 13:26) */
+      var pin = gs.getBoundingClientRect().bottom, cb = ctl.getBoundingClientRect().bottom;
+      var sp = Math.max(0, Math.min(1, (pin + 8 - cb) / 50));   /* starts once the card's control row reaches the slim row, so the two never overlap */
       g.style.setProperty('--sp', sp.toFixed(3));
       var on = sp > 0.5;
       if (g.classList.contains('is-slim') !== on) g.classList.toggle('is-slim', on);
@@ -7292,6 +7297,14 @@
     }
     g.querySelector('.sc').scrollTop = 0;
   }
+  /* both play buttons (the card's and the slim row's) always show the same thing */
+  function gbIcons(pl) {
+    var g = GB.el;
+    if (!g) return;
+    g.querySelectorAll('.ctl .pp,.gsl .pp').forEach(function (b) { b.innerHTML = pl ? GBI.pz : GBI.pl; b.setAttribute('aria-label', pl ? 'Pause' : 'Play'); });
+  }
+  /* Dec 20 13:26 (Zale): reading deep in the notes, play and pause never move the page; only near the top does the card glide to the video */
+  function gbDeep() { var sc = GB.el && GB.el.querySelector('.sc'); return !!(sc && sc.scrollTop > 60); }
   function gbState(st, anim) {
     var g = GB.el;
     if (!g) return;
@@ -7311,9 +7324,7 @@
       c.classList.remove('up');
       g.style.removeProperty('--gb-h');
     }
-    var pp = g.querySelector('.pp');
-    pp.innerHTML = pl ? GBI.pz : GBI.pl;
-    pp.setAttribute('aria-label', pl ? 'Pause' : 'Play');
+    gbIcons(pl);
     if (anim) {
       var b1 = c.getBoundingClientRect().top;
       c.style.transition = 'none';
@@ -7350,10 +7361,23 @@
   }
   function gbPP() {
     if (GB.st === 'play') {
+      if (gbDeep()) { if (fr) phPP(); PH.ppT = Date.now(); gbIcons(!PH.paused); setTimeout(function () { gbIcons(!PH.paused); }, 250); return; }
       if (fr && !PH.paused) phPP();
       gbState('card', true);
       return;
     }
+    if (gbDeep()) {
+      /* keep the reading position: the notes stay under the finger while the video comes up top */
+      var sc = GB.el.querySelector('.sc'), an = GB.el.querySelector('.nts'), stg = GB.el.querySelector('.stg'), a0 = an ? an.getBoundingClientRect().top : 0;
+      stg.style.transition = 'none';
+      gbPlayGo();
+      if (an) sc.scrollTop += an.getBoundingClientRect().top - a0;
+      setTimeout(function () { stg.style.transition = ''; }, 60);
+      return;
+    }
+    gbPlayGo();
+  }
+  function gbPlayGo() {
     var hadEng = !!(fr && fr.isConnected);
     if (GB.loaded === i && fr && GB.lu === (Q[i] || {}).u) {
       if (GB.wt) { GB.wt = 0; try { seekTo(0); } catch (x) {} }
@@ -7424,7 +7448,8 @@
       var vh = gbVH();
       if (Math.abs(vh - (parseFloat(g.style.getPropertyValue('--gb-vh')) || 0)) > 2) g.style.setProperty('--gb-vh', vh + 'px');
       try { var T = nowT(), D = dur || 0; var pw = D > 0 ? Math.min(100, (T / D) * 100).toFixed(2) + '%' : '0'; g.querySelectorAll('.pr i').forEach(function (e) { e.style.width = pw; }); } catch (x) {}
-      if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready) gbState('card', true);
+      if (PH.paused && Date.now() > (PH.ppT || 0) + 600 && ready && !gbDeep()) gbState('card', true);
+      else if (gbDeep()) gbIcons(!PH.paused);
     }
     GB.n = (GB.n || 0) + 1;
     if (GB.n % 24 === 0 && GB.st === 'card') {
