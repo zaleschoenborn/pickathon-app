@@ -445,7 +445,7 @@ button.ds-sheet-grab::before { top: 18px; }
 .ds-gchips.is-switch { -webkit-mask: none; mask: none; padding: 3px; border-radius: var(--ds-r-pill); background: var(--ds-glass-well); box-shadow: inset 0 0 0 1px var(--ds-glass-well-line); }
 .ds-gchip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 15px; border: 0; border-radius: var(--ds-r-pill); background: var(--ds-glass-well); box-shadow: inset 0 0 0 1px var(--ds-glass-well-line); color: var(--ds-text); font: 400 14px/1 var(--ds-font-display); text-transform: uppercase; cursor: pointer; }
 .ds-gchips.is-switch .ds-gchip { flex: 1; background: none; box-shadow: none; color: var(--ds-text-2); }
-.ds-gchip[aria-pressed="true"] { background: rgba(242,237,227,.92); box-shadow: none; color: var(--ds-text-on-gold); }
+.ds-gchip[aria-pressed="true"], .ds-gchips.is-switch .ds-gchip[aria-pressed="true"] { background: rgba(242,237,227,.92); box-shadow: none; color: var(--ds-text-on-gold); }
 .ds-gchip svg { width: 16px; height: 16px; flex: none; }
 .ds-gicon { display: grid; place-items: center; flex: none; width: var(--ds-target); height: var(--ds-target); border: 0; border-radius: 50%; background: var(--ds-glass-well); box-shadow: inset 0 0 0 1px var(--ds-glass-well-line); color: var(--ds-text); cursor: pointer; }
 .ds-gplay { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--ds-gold); color: var(--ds-text-on-gold); cursor: pointer; }

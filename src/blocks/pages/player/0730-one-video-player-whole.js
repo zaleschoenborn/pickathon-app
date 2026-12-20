@@ -7020,7 +7020,7 @@
       '.pk-gbc .gbn{display:block;background:none}',
       '.pk-gbc .nts>.k{margin:18px 20px 4px;font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ds-gold)}',
       /* the mini player (the dock) in the same glass: small video, Now playing ^, the band, the star, pause */
-      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz){left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(10px + var(--pkTab,0px) + env(safe-area-inset-bottom,0px))!important;height:76px;border-radius:22px!important;background:var(--ds-glass-bg)!important;-webkit-backdrop-filter:var(--ds-glass-filter);backdrop-filter:var(--ds-glass-filter);box-shadow:var(--ds-glass-edge),var(--ds-glass-lift)!important;border:0!important}',
+      '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz){left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(10px + var(--pkTab,0px) + var(--pkConB,0px) + env(safe-area-inset-bottom,0px))!important;height:76px;border-radius:22px!important;background:var(--ds-glass-bg)!important;-webkit-backdrop-filter:var(--ds-glass-filter);backdrop-filter:var(--ds-glass-filter);box-shadow:var(--ds-glass-edge),var(--ds-glass-lift)!important;border:0!important}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-col:not(#pkz){background:none!important;border:0!important}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-cb:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-bar:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-mini:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-bk:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-snd:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz),.pk-vo.pk-gb.pk-vo-dock .pk-vo-ln:not(#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz#pkz){display:none!important}',
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-fr:not(#pkz){border-radius:12px!important;overflow:hidden}',
@@ -7335,6 +7335,27 @@
       'html.pk-sbon .pk-ck,html.pk-sbon [class*="cookie"]{bottom:84px}',
       '.pk-sbar .ds-gt:not(#pkz),.pk-ssh .ds-gt:not(#pkz),.pk-gbm .ds-gt:not(#pkz),.pk-ssh li .y:not(#pkz),.pk-ssh li .t:not(#pkz){font-family:var(--ds-font-display)!important}',
       'html.pk-sshon .pk-sbar{visibility:hidden}',
+      /* Zale Dec 19 20:44: scrolled into the list, the bar is the console: what's showing, the count, the switch and filter, the days */
+      '.ds-gseries.pk-sbar{flex-direction:column;align-items:stretch;gap:0;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px;padding:16px 14px 12px;min-height:0}',
+      '.pk-sbar .r1{display:flex;align-items:center;gap:12px}',
+      '.pk-sbar .r1 .ds-gttl{flex:1;min-width:0}',
+      '.pk-sbar .ds-gcount{align-self:flex-end;padding-bottom:3px}',
+      '.pk-sbar .r2{display:none;align-items:center;gap:10px;margin-top:10px}',
+      '.pk-sbar.con .r2{display:flex}',
+      '.pk-sbar .r2 .ds-gchips.is-switch{flex:1}',
+      '.pk-sbar .r2 .ds-gchip:not(#pkz){min-height:34px;font:400 13px/1 var(--ds-font-display)!important;text-transform:uppercase}',
+      '.pk-sbar .r2 .ds-gicon{width:40px;height:40px;position:relative}',
+      '.pk-sbar .r2 .ds-gicon i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ds-gold);color:var(--ds-text-on-gold);font:800 11px/18px var(--ds-font);font-style:normal}',
+      '.pk-sbar .r2 .ds-gicon i:empty{display:none}',
+      '.pk-sbar .dys{display:none;justify-content:space-between;margin-top:10px;padding:0 6px}',
+      '.pk-sbar .dys button{min-width:44px;height:36px;padding:0 6px;border:0;background:none;color:var(--ds-text-2);font:400 17px/1 var(--ds-font-display);text-transform:uppercase;cursor:pointer}',
+      '.pk-sbar .dys button.on{color:var(--ds-gold)}',
+      '.pk-sbar .pg{height:2px;margin:10px 4px 0;border-radius:1px;background:rgba(255,255,255,.16);display:none}.pk-sbar.con .pg{display:block}',
+      '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
+      /* something playing and minimized: the mini player rides in the top of the console, one panel */
+      '.ds-gseries.pk-sbar.np{padding-top:88px}',
+      '.pk-sbar.np:before{content:"";position:absolute;left:14px;right:14px;top:84px;height:1px;background:rgba(255,255,255,.12)}',
+      'html.pk-conon .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz){background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}',
       '.pk-ssh{position:fixed;left:0;right:0;bottom:0;top:34svh;z-index:61;display:flex;flex-direction:column;border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.7,.3,1);font-family:var(--ds-font)}',
       '.pk-ssh.on{transform:none}',
       '.pk-ssh{transition:transform .38s cubic-bezier(.2,.7,.3,1),top .38s cubic-bezier(.2,.7,.3,1)}',
@@ -7372,10 +7393,15 @@
     var b = SB.el = phEl('div', 'ds-glass ds-gseries pk-sbar');
     b.setAttribute('role', 'button');
     b.setAttribute('tabindex', '0');
-    b.innerHTML = '<i class="hdl" aria-hidden="true"></i><span class="ds-glogo"><img alt=""></span><span class="ds-gttl"><p class="ds-gk">Liner notes ' + GBI.up + '</p><p class="ds-gt"></p></span>';
+    b.innerHTML = '<i class="hdl" aria-hidden="true"></i><div class="r1"><span class="ds-glogo"><img alt=""></span><span class="ds-gttl"><p class="ds-gk"><span class="kt">Liner notes</span> ' + GBI.up + '</p><p class="ds-gt"></p></span><span class="ds-gcount"></span></div>' +
+      '<div class="r2"><div class="ds-gchips is-switch" role="tablist"><button type="button" class="ds-gchip" data-v="lu" aria-pressed="true">Lineup</button><button type="button" class="ds-gchip" data-v="sch" aria-pressed="false">Schedule</button></div><button type="button" class="ds-gicon fl" aria-label="Filter"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><i></i></button></div><div class="dys"></div><div class="pg"><i></i></div>';
     document.body.appendChild(b);
+    /* the console's controls are the page's own (Lineup & Watch): until they hand us an API, a tap passes to their button */
+    b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-sw [data-v="' + x.getAttribute('data-v') + '"]'); if (t) t.click(); setTimeout(conSync, 80); }); });
+    b.querySelector('.r2 .fl').addEventListener('click', function (e) { e.stopPropagation(); var L = conLub(); var t = L && L.querySelector('.lub-f'); if (t) { conHide(false); t.click(); } });
+    b.querySelector('.dys').addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) return; e.stopPropagation(); var R2 = sbRoot(), d = R2 && R2.querySelectorAll('.pkpl-gsbd .pkpl-gsbj'); if (d && d[+x.getAttribute('data-i')]) d[+x.getAttribute('data-i')].click(); setTimeout(conSync, 80); });
     var y0 = null;
-    b.addEventListener('pointerdown', function (e) { y0 = e.clientY; });
+    b.addEventListener('pointerdown', function (e) { if (e.target.closest('.r2,.dys')) { y0 = null; return; } y0 = e.clientY; });
     b.addEventListener('pointerup', function (e) { if (y0 == null) return; var dy = e.clientY - y0; y0 = null; if (dy < 20) sbSheet(true); });
     b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sbSheet(true); } });
     var s = SB.sh = phEl('div', 'ds-glass pk-ssh');
@@ -7394,8 +7420,6 @@
   function sbPaintBar() {
     var D = sbData(SB.key), im = SB.el.querySelector('.ds-glogo img');
     if (im.getAttribute('src') !== D.mark) im.src = D.mark;
-    var t = SB.el.querySelector('.ds-gt');
-    if (t.textContent !== D.title) t.textContent = D.title;
     SB.el.setAttribute('aria-label', 'Open the liner notes: ' + D.title);
     return D;
   }
@@ -7443,12 +7467,51 @@
     }
   }
   /* shown on a lineup page (2027 or a past summer) on a phone whenever the player is closed */
+  /* the page's own Lineup bar (Lineup & Watch): the console mirrors it while it is the console */
+  function conLub() { var R = sbRoot(); return R && (R.querySelector('.ss-lu27 .lub') || R.querySelector('.ss-lu .lub')); }
+  function conHide(on) {
+    var R = sbRoot(); if (!R) return;
+    var st = R.getElementById ? R.getElementById('pk-con-hide') : R.querySelector('#pk-con-hide');
+    if (!st) { st = document.createElement('style'); st.id = 'pk-con-hide'; R.appendChild(st); }
+    var css = on ? '.lub .lub1,.lub .lub2,.lub .lub-pr{display:none!important}.lub{background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important}' : '';
+    if (st.textContent !== css) st.textContent = css;
+  }
+  function conSync() {
+    var b = SB.el; if (!b || b.hidden) return;
+    var L = conLub(), con = !!L;
+    b.classList.toggle('con', con);
+    var dd = L && L.querySelector('.lub-dd');
+    conHide(con && !(dd && !dd.hidden));
+    var kt = b.querySelector('.kt'), t = b.querySelector('.ds-gt'), c = b.querySelector('.ds-gcount'), D = sbData(SB.key);
+    var tt = con ? ((L.querySelector('.lub-t') || {}).textContent || '').replace(/\s*\u00b7\s*All styles$/i, '').trim() : '';
+    var title = con ? (/^music$/i.test(tt) ? 'All music' : tt || D.title) : D.title;
+    var kick = con ? D.title : 'Liner notes';
+    if (kt.textContent !== kick) kt.textContent = kick;
+    if (t.textContent !== title) t.textContent = title;
+    var ct = con ? ((L.querySelector('.lub-c') || {}).textContent || '').trim() : '';
+    var ch = ct ? ct.replace(/^(\d+)/, '<b>$1</b>') : '';
+    if (c.innerHTML !== ch) c.innerHTML = ch;
+    if (!con) { b.classList.remove('sch'); return; }
+    var v = (L.querySelector('.lub-sw .on') || {}).getAttribute ? L.querySelector('.lub-sw .on').getAttribute('data-v') : 'lu';
+    b.classList.toggle('sch', v === 'sch');
+    b.querySelectorAll('.r2 [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === v ? 'true' : 'false'); });
+    var n = (L.querySelector('.lub-n') || {}).textContent || '', ni = b.querySelector('.fl i');
+    if (ni.textContent !== n) ni.textContent = n;
+    var pw = (L.querySelector('.lub-pr i') || { style: {} }).style.width || '0';
+    b.querySelector('.pg i').style.width = pw;
+    var dy = b.querySelector('.dys'), D2 = L.querySelectorAll('.sgb button'), k2 = Array.prototype.map.call(D2, function (x) { return x.textContent.trim() + (x.classList.contains('on') || x.getAttribute('aria-selected') === 'true' ? '*' : ''); }).join('|');
+    if (dy._k !== k2) { dy._k = k2; dy.innerHTML = Array.prototype.map.call(D2, function (x, j) { var on2 = x.classList.contains('on') || x.getAttribute('aria-selected') === 'true'; return '<button type="button" data-i="' + j + '"' + (on2 ? ' class="on"' : '') + '>' + x.textContent.trim().replace(/\s+/g, ' ').split(' ')[0] + '</button>'; }).join(''); }
+  }
   function sbSync() {
-    var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo');
-    var on = !!k && phMQ() && !dskMQ() && !pOpen && SB.off !== true;
+    var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo'), dock = pOpen && o.classList.contains('pk-vo-dock') && o.classList.contains('pk-gb');
+    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true;
     if (on) { sbMake(); SB.key = k; sbPaintBar(); }
-    if (SB.el) SB.el.hidden = !on;
-    if (!on && SB.sh && SB.sh.classList.contains('on') && pOpen) sbSheet(false, true);
+    if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
+    if (on) conSync(); else conHide(false);
+    /* the mini player sits in the top of the console, so the two read as one panel */
+    document.documentElement.classList.toggle('pk-conon', on && dock);
+    if (o) { if (on && dock) o.style.setProperty('--pkConB', Math.max(0, SB.el.offsetHeight - 84) + 'px'); else o.style.removeProperty('--pkConB'); }
+    if (!on && SB.sh && SB.sh.classList.contains('on') && pOpen && !dock) sbSheet(false, true);
     document.documentElement.classList.toggle('pk-sbon', on);
   }
   window.__pkSeriesBar = function (x) { SB.off = x === false; sbSync(); };
@@ -7457,7 +7520,8 @@
   try {
     window.addEventListener('hashchange', function () { setTimeout(sbSync, 60); });
     window.addEventListener('pk-vo-close', function () { SB.off = false; setTimeout(sbSync, 60); });
-    setInterval(function () { if (!document.hidden) sbSync(); }, 1500);
+    window.addEventListener('scroll', function () { if (SB.el && !SB.el.hidden && !SB.rq) { SB.rq = 1; requestAnimationFrame(function () { SB.rq = 0; conSync(); }); } }, { passive: true });
+    setInterval(function () { if (!document.hidden) sbSync(); }, 700);
     setTimeout(sbSync, 800);
   } catch (x) {}
   window.__pkRadio = function (list, label, nm, yr, ctx, i0) {
