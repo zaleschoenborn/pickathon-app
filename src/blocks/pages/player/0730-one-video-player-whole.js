@@ -7221,9 +7221,24 @@
       gbState('card', true);
       return;
     }
-    if (GB.loaded === i && fr && GB.lu === (Q[i] || {}).u) { if (PH.paused) phPP(); }
-    else { GB.loaded = i; GB.lu = (Q[i] || {}).u; play(); }
+    var hadEng = !!(fr && fr.isConnected);
+    if (GB.loaded === i && fr && GB.lu === (Q[i] || {}).u) {
+      if (GB.wt) { GB.wt = 0; try { seekTo(0); } catch (x) {} }
+      if (PH.paused) phPP();
+    } else { GB.loaded = i; GB.lu = (Q[i] || {}).u; play(); }
+    /* Zale Dec 19 20:58 ("by the time you click the video, that's the second time; you shouldn't need a tap for sound"): the play tap
+       is the visitor's own tap, so on iPhone the sound goes on in that same tap; the engine was already warmed by the tile tap */
+    if (IOS && hadEng && !soundOn) { try { unmute(); } catch (x) {} }
     gbState('play', true);
+  }
+  /* the tile tap (the first tap) warms the video engine on iPhone: the band's video loads silently under the card and waits, so the
+     play tap (the second tap) can start it with sound; once sound is on for the visit nothing is warmed any more */
+  function gbWarm() {
+    if (!IOS || soundOn || !Q[i] || Q[i].still) return;
+    var S = src(Q[i].u);
+    if (!S || S.sp) return;
+    GB.loaded = i; GB.lu = Q[i].u; GB.wt = Date.now();
+    try { play(true); } catch (x) {}
   }
   function gbGo(d) {
     if (!Q.length) return;
@@ -7233,6 +7248,7 @@
     else i = (i + d + Q.length) % Q.length;
     gbPaint();
     if (was) gbState('card', false);
+    GB.wt = 0;
   }
   /* pull down / close: playing -> the mini player at the bottom; not playing -> back to the page, the series bar returns */
   function gbDown() {
@@ -7248,6 +7264,7 @@
     GB.loaded = -1;
     gbPaint();
     gbState('card', false);
+    gbWarm();
     clearInterval(GB.t);
     GB.t = setInterval(gbTick, 250);
   }
@@ -7263,6 +7280,7 @@
       return;
     }
     if (GB.ri !== i) { gbPaint(); if (GB.st === 'play') { GB.loaded = i; GB.lu = (Q[i] || {}).u; } }
+    if (GB.wt && GB.st === 'card' && fr && !PH.paused && (nowT() > 0.3 || Date.now() - GB.wt > 4000)) { try { phPP(); } catch (x) {} }
     var g = GB.el;
     if (GB.mini && o.classList.contains('pk-vo-dock')) {
       var mp = GB.mini.querySelector('.pp'), pz = !!PH.paused;
