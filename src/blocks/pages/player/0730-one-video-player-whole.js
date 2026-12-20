@@ -6987,9 +6987,15 @@
       '.pk-gbc .dots i.on{width:18px;background:#fff}',
       /* the card */
       '.pk-gbc .ds-gcard{transition:transform .42s cubic-bezier(.2,.7,.3,1)}',
+      /* Zale 23:09: label it like the series cards (Starlight): a 48px cream logo tile left of the kicker and the big name */
+      '.pk-gbc .kk:not(#pkz){position:static;margin:0 0 4px 60px;min-height:16px}',
+      '.pk-gbc .kk img:not(#pkz){position:absolute;left:var(--ds-s4,16px);top:var(--ds-s4,16px);width:48px;height:48px;border-radius:12px;background:#F2EDE3;padding:5px}',
+      '.pk-gbc .kk img[src*="y27-player-tile"]:not(#pkz){padding:0;background:none}',
+      '.pk-gbc .nm{margin-left:60px;min-height:30px}',
+      '.pk-gbc .nm .ds-gt:not(#pkz){white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}',
       '.pk-gbc .ds-gcard.up{top:10px;bottom:auto}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
-      '.pk-gbc .kk img{width:24px;height:24px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
+      '.pk-gbc .kk img{width:30px;height:30px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
       '.pk-gbc .kk img[src*="y27-player-tile"]{padding:0;background:none}',
       '.pk-gbc .kk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}',
       '.pk-gbc .nm{display:flex;align-items:center;gap:8px}',
@@ -7161,7 +7167,7 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = (i + 1) + ' of ' + n + (lab ? ' \u00b7 ' + lab : '');   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7333,7 +7339,7 @@
     var mk = '';
     try { var bi = sbRoot().querySelector('.lub-y img'); if (bi) mk = bi.getAttribute('src') || ''; } catch (x) {}
     return {
-      title: D.title || (k === 'lu27' ? 'The 2027 Lineup' : 'Pickathon ' + y),
+      title: (k === 'lu27' ? 'Pickathon 2027' : (D.title || 'Pickathon ' + y)),   /* Zale 23:55: every year reads Pickathon YEAR; the menu keeps 'The 2027 Lineup' */
       kicker: D.kicker || ('Music \u00b7 ' + (T.length || '') + ' acts'),
       hook: D.hook != null ? D.hook : (k === 'lu27' ? 'Curated legends and discovery: the bands you know, and the ones you will.' : ''),
       mark: D.mark || (k === 'lu27' ? 'i/y27-player-tile.png' : mk) || 'i/y27-player-tile.png',
@@ -7375,10 +7381,12 @@
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
       /* something playing and minimized: the mini player rides in the top of the console, one panel */
       '.ds-gseries.pk-sbar.np{padding-top:88px}',
+      '.pk-sbar .r1 .ds-gk:not(#pkz){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       /* Zale Dec 19 22:45 (glass): playing, the panel is two rows, not three: the mini (count · series, the band) and the switch and filter */
       '.pk-sbar.np:not(.nosch) .r1{display:none}',
       '.pk-sbar.np:not(.nosch) .r2{margin-top:12px}',
-      '.pk-gbm .ds-gk .mk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}',
+      '.pk-gbm .ds-gk .mk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}',
+      '.pk-gbm .stb{display:none!important}',
       /* past summers have no schedule (Zale): no switch; the filter sits in the title row */
       '.pk-sbar.nosch .r2{display:none!important}',
       '.pk-sbar .r1 .fl{flex:none}',
@@ -7504,6 +7512,8 @@
     var st = R.getElementById ? R.getElementById('pk-con-hide') : R.querySelector('#pk-con-hide');
     if (!st) { st = document.createElement('style'); st.id = 'pk-con-hide'; R.appendChild(st); }
     var css = on ? '.lub .lub1,.lub .lub2,.lub .lub-pr{display:none!important}.lub{background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important}' : '';
+    /* playing and docked at the top of the page: the opening card would sit under the mini, so it steps aside (the photo stays) */
+    if (on && document.documentElement.classList.contains('pk-conon')) css += '.gl-card{opacity:0!important;pointer-events:none!important}';
     if (st.textContent !== css) st.textContent = css;
   }
   function conSync() {
@@ -7514,11 +7524,13 @@
     conHide(con && !(dd && !dd.hidden));
     var kt = b.querySelector('.kt'), t = b.querySelector('.ds-gt'), c = b.querySelector('.ds-gcount'), D = sbData(SB.key);
     var tt = con ? ((L.querySelector('.lub-t') || {}).textContent || '').replace(/\s*\u00b7\s*All styles$/i, '').trim() : '';
-    var title = con ? (/^music$/i.test(tt) ? 'All music' : tt || D.title) : D.title;
-    var kick = con ? D.title : 'Liner notes';
+    /* Zale Dec 19 23:17: the headline is what you came into (The 2027 Lineup, Pickathon 2024), never "All music"; the filter rides in the kicker */
+    var title = D.title;
+    var kick = con ? (/^music$/i.test(tt) ? 'Music \u00b7 All styles' : tt || 'Music') : 'Liner notes';
     if (kt.textContent !== kick) kt.textContent = kick;
     if (t.textContent !== title) t.textContent = title;
     var ct = con ? ((L.querySelector('.lub-c') || {}).textContent || '').trim() : '';
+    if (!/\d+\s+of\s+\d+/.test(ct)) ct = '';   /* schedule view: the page says 'Thursday afternoon' there; the grid's corner already shows the day, so the console keeps the headline whole */
     var ch = ct ? ct.replace(/^(\d+)/, '<b>$1</b>') : '';
     if (c.innerHTML !== ch) c.innerHTML = ch;
     var ns = SB.key !== 'lu27'; b.classList.toggle('nosch', ns);
@@ -7537,12 +7549,16 @@
   }
   function sbSync() {
     var k = sbKey(), pOpen = !!o && !o.classList.contains('pk-vo-idle') && o.classList.contains('pk-vo'), dock = pOpen && o.classList.contains('pk-vo-dock') && o.classList.contains('pk-gb');
-    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true;
+    /* Zale 23:05: never two panels at the bottom: while the page's own opening card (Lineup & Watch's .gl-card) is on screen, it is the panel;
+       the console takes over once that card has faded (gl-gone), or while something plays docked */
+    var gc = null; try { var hh = document.querySelector('.lx-host'); gc = hh && hh.shadowRoot && hh.shadowRoot.querySelector('.gl-card'); } catch (x) {}
+    var opv = !!(gc && gc.isConnected && !gc.classList.contains('gl-gone') && gc.getClientRects().length);
+    var on = !!k && phMQ() && !dskMQ() && (!pOpen || dock) && SB.off !== true && (!opv || dock);
     if (on) { sbMake(); SB.key = k; sbPaintBar(); }
     if (SB.el) { SB.el.hidden = !on; SB.el.classList.toggle('np', on && dock); }
-    if (on) conSync(); else conHide(false);
     /* the mini player sits in the top of the console, so the two read as one panel */
     document.documentElement.classList.toggle('pk-conon', on && dock);
+    if (on) conSync(); else conHide(false);
     if (o) { if (on && dock) o.style.setProperty('--pkConB', Math.max(0, SB.el.offsetHeight - 84) + 'px'); else o.style.removeProperty('--pkConB'); }
     if (!on && SB.sh && SB.sh.classList.contains('on') && pOpen && !dock) sbSheet(false, true);
     document.documentElement.classList.toggle('pk-sbon', on);
