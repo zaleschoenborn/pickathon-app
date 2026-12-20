@@ -4212,7 +4212,7 @@
           '>' +
           (dn
             ? '<button type="button" data-a="goto" data-id="' + s + '" aria-label="Change ' + nm(s) + ': ' + esc(ans(s, r)) + '">' + nm(s) + '</button>'
-            : '<span>' + nm(s) + '</span>') +
+            : '<b class="t8-nm">' + nm(s) + '</b>') /* not a span: a sitewide layer forces every nav span to 11px */ +
           '</li>'
         );
       })
@@ -4387,7 +4387,7 @@
       (buy ? 'Your order' : 'Your estimate') +
       '</p>' +
       (n
-        ? '<div class="t8-lines">' + t8lines() + '</div><div class="t8-tt"><span>Total, fee included</span><b class="num">' + o.totalS + '</b></div>'
+        ? '<div class="t8-lines">' + t8lines() + '</div><button type="button" class="t8-tt" data-a="cart" aria-label="Your order: see every line"><span>' + esc(ord().summary || 'Total, fee included') + '</span><b class="num">' + o.totalS + '</b></button>'
         : '<p class="t8-empty">Pick your days to see your passes and the total here.</p>') +
       btn +
       (plan ? payNote() + t8fine(o, w) : n ? '<p class="t8-sm">Nothing is charged until you pay.</p>' : '') +

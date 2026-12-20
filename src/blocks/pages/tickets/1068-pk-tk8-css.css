@@ -1752,4 +1752,56 @@ html .t8-sheet .t8-cundo button {
   #tk7 .t8-2p .t8-pn {
     font-size: 26px;
   }
+  /* Zale 14:00: on laptops the order rides as one slim bar, the summary and total beside Continue; clicking it shows every line.
+     Checkout keeps the full card. */
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 16px 14px 20px;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc > .t8-k,
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-lines,
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-sm,
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-empty {
+    display: none;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-tt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-tt span {
+    font-size: 15px;
+    color: var(--t8-mut);
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-tt b {
+    font-size: 26px;
+  }
+  #tk7 .t8-2p:not(.t8-p-plan) .t8-oc .t8-go {
+    min-width: 220px;
+    margin: 0;
+  }
+  #tk7 .t8-2p .t8-strip .t8-names li > button,
+  #tk7 .t8-2p .t8-strip .t8-names li > span {
+    font-size: 17px;
+  }
+  #tk7 .t8-names li > b.t8-nm {
+    font-weight: inherit;
+  }
+  #tk7 .t8-2p .t8-strip .t8-names li > b.t8-nm {
+    font-size: 17px;
+  }
+}
+#tk7 .t8-names li > b.t8-nm {
+  font-weight: inherit;
 }
