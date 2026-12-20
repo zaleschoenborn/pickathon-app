@@ -7381,6 +7381,7 @@
       '.pk-sbar .pg i{display:block;height:100%;background:var(--ds-gold);border-radius:1px}',
       /* something playing and minimized: the mini player rides in the top of the console, one panel */
       '.ds-gseries.pk-sbar.np{padding-top:88px}',
+      '.pk-sbar .r1 .ds-gk:not(#pkz){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       /* Zale Dec 19 22:45 (glass): playing, the panel is two rows, not three: the mini (count · series, the band) and the switch and filter */
       '.pk-sbar.np:not(.nosch) .r1{display:none}',
       '.pk-sbar.np:not(.nosch) .r2{margin-top:12px}',
@@ -7528,6 +7529,7 @@
     if (kt.textContent !== kick) kt.textContent = kick;
     if (t.textContent !== title) t.textContent = title;
     var ct = con ? ((L.querySelector('.lub-c') || {}).textContent || '').trim() : '';
+    if (!/\d+\s+of\s+\d+/.test(ct)) ct = '';   /* schedule view: the page says 'Thursday afternoon' there; the grid's corner already shows the day, so the console keeps the headline whole */
     var ch = ct ? ct.replace(/^(\d+)/, '<b>$1</b>') : '';
     if (c.innerHTML !== ch) c.innerHTML = ch;
     var ns = SB.key !== 'lu27'; b.classList.toggle('nosch', ns);
