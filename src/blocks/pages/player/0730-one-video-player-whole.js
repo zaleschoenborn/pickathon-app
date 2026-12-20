@@ -7023,6 +7023,10 @@
       '.pk-gbc .nm{margin-left:60px;min-height:30px}',
       '.pk-gbc .nm .ds-gt:not(#pkz){white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}',
       '.pk-gbc .ds-gcard.up{top:10px;bottom:auto}',
+      /* Dec 20 (Zale phone test: the video sat too high with a black gap under it): playing, the video starts below the phone's status
+         area, and the card meets the video's bottom edge with no dark band between them */
+      'html body .pk-vo.pk-vo-ph.pk-gb:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz){margin-top:env(safe-area-inset-top,0px)!important}',
+      '.pk-gbc.is-play .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
       '.pk-gbc .kk img{width:30px;height:30px;flex:none;border-radius:6px;background:var(--ds-text);object-fit:contain;padding:2px;box-sizing:border-box}',
       '.pk-gbc .kk img[src*="y27-player-tile"]{padding:0;background:none}',
@@ -7394,6 +7398,7 @@
     s.textContent = [
       '.pk-sbar{cursor:pointer;touch-action:none;min-height:72px;padding-top:16px}',
       '.pk-sbar[hidden],.pk-ssh[hidden]{display:none!important}',
+      '.pk-sbar:not(#pkz){touch-action:none}.pk-sbar .r2,.pk-sbar .dys{touch-action:manipulation}',
       '.pk-sbar .hdl,.pk-ssh .hdl{position:absolute;left:50%;top:6px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.4)}',
       '.pk-sbar .ds-glogo{background:var(--ds-text)}',
       '.pk-sbar .ds-glogo img[src*="y27-player-tile"],.pk-ssh .ds-glogo img[src*="y27-player-tile"]{width:100%;height:100%;object-fit:cover}',
@@ -7491,6 +7496,15 @@
     b.addEventListener('pointerdown', function (e) { if (e.target.closest('.r2,.dys')) { y0 = null; return; } y0 = e.clientY; });
     b.addEventListener('pointerup', function (e) { if (y0 == null) return; var dy = e.clientY - y0; y0 = null; if (dy < 20) sbSheet(true); });
     b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sbSheet(true); } });
+    /* Dec 20 (Zale phone test: the shelf would not slide up, only a tap worked): on iPhone a finger drag never reaches pointerup (the
+       browser takes it for scrolling), so the drag is read from the touch itself: up 24px or more brings the liner notes up */
+    var ty0 = null;
+    b.addEventListener('touchstart', function (e) { ty0 = e.target.closest('.r2,.dys') ? null : e.touches[0].clientY; }, { passive: true });
+    b.addEventListener('touchmove', function (e) {
+      if (ty0 == null) return;
+      if (e.touches[0].clientY - ty0 < -24) { ty0 = null; y0 = null; sbSheet(true); }
+    }, { passive: true });
+    b.addEventListener('touchend', function () { ty0 = null; }, { passive: true });
     var s = SB.sh = phEl('div', 'ds-glass pk-ssh');
     s.setAttribute('role', 'dialog');
     s.setAttribute('aria-label', 'Series liner notes');
