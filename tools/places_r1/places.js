@@ -2071,9 +2071,9 @@
   function glEl() {
     if (GL.el && document.body.contains(GL.el)) return GL.el;
     var el = document.createElement('div'); el.id = 'pkgl'; el.className = 'pkgl';
-    el.innerHTML = '<div class="pkgl-ph"><div class="pkgl-sl"></div><div class="pkgl-dots" aria-hidden="true"></div><div class="pkgl-cap"></div></div>'
+    el.innerHTML = '<div class="pkgl-ph"><div class="pkgl-sl"></div></div>'
       + '<div class="pkgl-top"><button type="button" class="ds-gicon ds-glass pkgl-bk" aria-label="Back">' + GLIC.back + '</button><button type="button" class="ds-gicon ds-glass pkgl-sh" aria-label="Share">' + GLIC.share + '</button></div>'
-      + '<div class="ds-glass ds-gcard pkgl-card"></div><button type="button" class="ds-glass ds-gseries pkgl-ser"></button>';
+      + '<div class="pkgl-sc"><div class="pkgl-hero"><div class="pkgl-dots" aria-hidden="true"></div><div class="pkgl-cap"></div><div class="ds-glass ds-gcard pkgl-card"></div></div><div class="pkgl-list"></div></div><button type="button" class="ds-glass ds-gseries pkgl-ser"></button>';
     document.body.appendChild(el); GL.el = el; glWire(el); return el;
   }
   function glCard() {
@@ -2097,19 +2097,42 @@
     var ph = $('.pkgl-ph', GL.el), sl = $('.pkgl-sl', ph), S = glSlides(); if (GL.i >= S.length) GL.i = 0; var z = S[GL.i];
     if (!z) { sl.innerHTML = ''; return; }
     var cur = sl.firstChild; if (!cur || cur.getAttribute('data-src') !== z.i) { var im = document.createElement('img'); im.className = 'pkgl-im'; im.alt = ''; im.setAttribute('data-src', z.i); im.src = z.i; im.style.objectPosition = z.p || '50% 50%'; sl.insertBefore(im, sl.firstChild); [].slice.call(sl.children, 1).forEach(function (o) { o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); }); }
-    $('.pkgl-dots', ph).innerHTML = S.length > 1 ? S.map(function (q, j) { return '<i' + (j === GL.i ? ' class="on"' : '') + '></i>'; }).join('') : '';
-    var cap = $('.pkgl-cap', ph);
+    $('.pkgl-dots', GL.el).innerHTML = S.length > 1 ? S.map(function (q, j) { return '<i' + (j === GL.i ? ' class="on"' : '') + '></i>'; }).join('') : '';
+    var cap = $('.pkgl-cap', GL.el);
     if (GL.mode === 'xp') cap.innerHTML = '<div class="pkgl-c1">' + glEmb(z.k, 0) + '<b>' + esc(glNm(z.k).replace(/^The /, '') + ' ' + XN(GL.e)) + '</b>' + (z.y ? '<em>' + esc(z.y) + '</em>' : '') + '</div><p>' + esc(glLine(GL.e, z.k)) + '</p>';
     else cap.innerHTML = (z.who || z.y) ? '<div class="pkgl-c2">' + esc([z.who, z.y].filter(Boolean).join(' \u00b7 ')) + '</div>' : '';
   }
+  var GLWD = { Wed: ['Wed', 4], Thu: ['Thu', 5], Fri: ['Fri', 6], Sat: ['Sat', 7], Sun: ['Sun', 8] };
+  function glDayOf(f) { var w = String(f || '').slice(0, 3); return GLWD[w] || [w, '']; }
+  function glList() {   /* Dec 20 (Zale 21:42): the schedule lives in the glass page: scroll down from the card into the days and sets */
+    var box = $('.pkgl-list', GL.el); if (!box) return; var e = GL.e, chip = glLk(e), ks = GL.mode === 'place' ? [GL.k] : glPlaces(e), tok = GL.mode + '|' + e + '|' + ks.join(',');
+    if (box._tok === tok) return; box._tok = tok; box.innerHTML = '<p class="pkgl-ld">Loading the schedule…</p>'; GL.days = [];
+    var go9 = function () { Promise.all(ks.map(function (k) { return window.__pkPlaceRows(k, { chip: chip }).then(function (R) { return { k: k, R: R }; }, function () { return { k: k, R: null }; }); })).then(function (A) {
+      if (box._tok !== tok) return; var days = {}, order = [];
+      A.forEach(function (x) { if (!x.R) return; x.R.days.forEach(function (d) { if (!days[d.id]) { days[d.id] = { f: d.f, hours: d.hours, rows: [] }; order.push(d.id); } }); });
+      order.sort(); var jobs = [];
+      A.forEach(function (x) { if (!x.R || x.R.chip !== chip) return; x.R.days.forEach(function (d) { jobs.push(window.__pkPlaceRows(x.k, { chip: chip, day: d.id }).then(function (R2) { (R2 && R2.chip === chip ? R2.rows : []).forEach(function (r) { r._k = x.k; days[d.id].rows.push(r); }); })); }); });
+      Promise.all(jobs).then(function () {
+        if (box._tok !== tok) return; var html = '', n = 0; GL.days = [];
+        order.forEach(function (id) { var d = days[id]; if (!d.rows.length) return; d.rows.sort(function (a, b) { return String(a.s).localeCompare(String(b.s)); }); var w = glDayOf(d.f); GL.days.push({ id: id, w: w }); n += d.rows.length;
+          html += '<section class="pkgl-day" data-gld="' + id + '"><h3>' + esc(d.f.split(',')[0]) + '<span>' + esc(GL.mode === 'place' ? (d.hours || '') : d.rows.length + ' sets') + '</span></h3>' + d.rows.map(function (r) { return '<button type="button" class="pkgl-row" data-glr="' + esc(r._k + '|' + r.key) + '"><span class="pkgl-th">' + (r.i ? '<img src="' + esc(r.i) + '" alt="" loading="lazy">' : '') + '<b>' + esc(r.t) + '</b></span><span class="pkgl-rt"><strong>' + esc(r.n) + '</strong><em>' + esc(GL.mode === 'place' ? (r.kind || XN(e)) : glNm(r._k)) + '</em>' + (r.ol ? '<small>' + esc(r.ol) + '</small>' : '') + '</span></button>'; }).join('') + '</section>'; });
+        box.innerHTML = html || '<p class="pkgl-ld">Nothing on the ' + esc(XN(e)) + ' schedule here yet.</p>'; GL.n = n; glSer();
+      });
+    }); };
+    if (window.__pkPlaceRows) go9(); else if (window.__pkPagesLoad) window.__pkPagesLoad('player', go9);
+  }
   function glSer() {
     var b = $('.pkgl-ser', GL.el); if (!b) return; var k = GL.mode === 'place' ? GL.k : ((glSlides()[GL.i] || {}).k || '');
-    b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc(GL.mode === 'place' ? glNm(GL.k) + ' \u00b7 Thu to Sun' : (k ? glNm(k) + ' first' : 'All neighborhoods')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
+    var sc = $('.pkgl-sc', GL.el), inL = sc && GL.days && GL.days.length && sc.scrollTop > window.innerHeight * 0.6;
+    b.classList.toggle('pkgl-dayst', !!inL);
+    if (inL) { var cur = GL.dayOn || (GL.days[0] || {}).id; b.innerHTML = GL.days.map(function (d) { return '<span class="pkgl-dd' + (d.id === cur ? ' on' : '') + '" data-gldj="' + d.id + '"><i>' + esc(d.w[0]) + '</i><b>' + esc(String(d.w[1])) + '</b></span>'; }).join(''); b.setAttribute('aria-label', 'Days'); return; }
+    b.innerHTML = '<span class="pkgl-s1">' + esc(GL.mode === 'place' ? 'Schedule' : XN(GL.e) + ' schedule') + '</span><span class="pkgl-s2">' + esc((GL.mode === 'place' ? glNm(GL.k) : 'All neighborhoods') + (GL.n ? ' \u00b7 ' + GL.n + ' sets' : '')) + '</span><span class="pkgl-s3">' + GLIC.up + '</span>';
     b.setAttribute('aria-label', 'Open the schedule');
   }
   function glPaint() {
     if (!GL.on) return; var el = glEl(); HT9().classList.toggle('pkgl-half', !!GL.half); HT9().classList.toggle('pkgl-full', !GL.half); HT9().classList.toggle('pkgl-front', GL.mode === 'front');
-    glCard(); glPhoto(); glSer();
+    var tk9 = GL.mode + '|' + GL.e + '|' + GL.k; if (GL._tk !== tk9) { GL._tk = tk9; var sc8 = $('.pkgl-sc', el); if (sc8) sc8.scrollTop = 0; GL.dayOn = ''; }
+    glCard(); glPhoto(); if (GL.mode !== 'front') glList(); glSer();
     var cd9 = $('.pkgl-card', el); if (cd9) el.style.setProperty('--pkgl-cap', Math.round(window.innerHeight - cd9.getBoundingClientRect().top + 18) + 'px');
     var k = GL.mode === 'place' ? GL.k : GL.mode === 'xp' ? ((glSlides()[GL.i] || {}).k || '') : '';
     if (GL.half && M) { if (k) { if (M.cur !== k) { M.cur = k; lit(); frame(k); } } else if (M.cur) home(); }
@@ -2142,12 +2165,14 @@
       var k = t.getAttribute('data-glk'); if (k) { if (GL.mode === 'place' && GL.k === k && GL.half) { GL.half = 0; glPaint(); return; } glPlace(k); return; }
       if (t.classList.contains('pkgl-bk')) { glBack(); return; }
       if (t.classList.contains('pkgl-sh')) { var u = location.href; try { if (navigator.share) navigator.share({ title: 'Pickathon \u00b7 The Farm', url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e9) { } return; }
-      if (t.classList.contains('pkgl-ser')) { glSched(); return; }
+      if (t.classList.contains('pkgl-ser')) { var sc9 = $('.pkgl-sc', el); var dj = ev.target.closest('[data-gldj]'); if (dj) { var sec = $('[data-gld="' + dj.getAttribute('data-gldj') + '"]', el); if (sec) sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop + sec.offsetTop - 74, behavior: calm() ? 'auto' : 'smooth' }); return; } sc9.scrollTo({ top: $('.pkgl-list', el).offsetTop - 70, behavior: calm() ? 'auto' : 'smooth' }); return; }
+      if (t.classList.contains('pkgl-row')) { var rr = t.getAttribute('data-glr').split('|'); if (window.__pkPlacePlay) window.__pkPlacePlay(rr[0], rr[1], glLk(GL.e)); return; }
     });
-    var ph = $('.pkgl-ph', el), sx = 0, sy = 0, st = 0;
+    var ph = $('.pkgl-hero', el), sc = $('.pkgl-sc', el), sx = 0, sy = 0, st = 0;
+    sc.addEventListener('scroll', function () { if (sc._q) return; sc._q = 1; requestAnimationFrame(function () { sc._q = 0; var secs = $$('.pkgl-day', el), cur = ''; secs.forEach(function (x) { if (x.getBoundingClientRect().top < window.innerHeight * 0.5) cur = x.getAttribute('data-gld'); }); GL.dayOn = cur; glSer(); }); }, { passive: true });
     ph.addEventListener('touchstart', function (e) { var p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
-    ph.addEventListener('touchend', function (e) { var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { glStep(dx < 0 ? 1 : -1); return; } if (dy > 70 && Math.abs(dy) > Math.abs(dx)) { GL.half = 1; glPaint(); } }, { passive: true });
-    ph.addEventListener('click', function (e) { var r = ph.getBoundingClientRect(); glStep(e.clientX < r.left + r.width / 3 ? -1 : 1); });
+    ph.addEventListener('touchend', function (e) { var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { glStep(dx < 0 ? 1 : -1); return; } if (dy > 70 && Math.abs(dy) > Math.abs(dx) && sc.scrollTop <= 2) { GL.half = 1; glPaint(); } }, { passive: true });
+    ph.addEventListener('click', function (e) { if (e.target.closest('.pkgl-card')) return; var r = ph.getBoundingClientRect(); glStep(e.clientX < r.left + r.width / 3 ? -1 : 1); });
     var cd = $('.pkgl-card', el), cy = 0;
     cd.addEventListener('touchstart', function (e) { cy = e.touches[0].clientY; }, { passive: true });
     cd.addEventListener('touchend', function (e) { var dy = e.changedTouches[0].clientY - cy; if (GL.mode !== 'front' && GL.half && dy < -50) { GL.half = 0; glPaint(); } else if (GL.mode !== 'front' && !GL.half && dy > 60) { GL.half = 1; glPaint(); } }, { passive: true });
