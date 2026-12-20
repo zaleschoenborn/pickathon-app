@@ -309,6 +309,17 @@ window.pkClimbRank = function (C, dd) {
       if (t < window.innerHeight + 1500) go();
     };
     document.addEventListener('scroll', near, true);
+    /* Dec 19 (design_studio-756): the press band sits right above Tickets now, so the ticket panel showed empty for a moment while
+       its code arrived. Fetch the Tickets code as soon as the visitor starts down the page (or once Home is idle), so the panel can
+       draw the moment it comes near; mounting still waits for the observer above. */
+    var warm = function () {
+      document.removeEventListener('scroll', warm, true);
+      try {
+        if (window.__pkPagesLoad) window.__pkPagesLoad('tickets');
+      } catch (x) {}
+    };
+    document.addEventListener('scroll', warm, true);
+    setTimeout(warm, 2500);
   }
   window.__pkToStep3 = function () {
     toStep3();
