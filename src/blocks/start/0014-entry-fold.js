@@ -211,24 +211,30 @@
   }, 400);
   /* Zale Dec 21 01:55-02:37 (R046 desktop): on a laptop the Farm runs the phone's glass flow inside one floating glass panel on the
      left, with a margin above and below, and the map living underneath it (Farm's __pkGlassDesk opt-in, design_farm-400) */
-  /* desktop only: tablets and phones stay phone-style in both orientations (rulebook); follows the window if it is resized */
+  /* Dec 21 night: any window 900 wide or more, a tablet turned sideways included, gets the phone-shaped panel (the old desktop guide panel showed there, rot2 test); phones stay full screen */
   try {
-    var dmq = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
-    window.__pkGlassDesk = dmq.matches;
-    var dset = function () { window.__pkGlassDesk = dmq.matches; try { if (window.__pkGlass && window.__pkGlass.desk) window.__pkGlass.desk(dmq.matches); } catch (x) {} };
+    var dmq = matchMedia('(min-width:900px)');
+    /* Dec 21 night (rot2): every device runs the one phone flow and the flag never changes, so turning a phone or tablet never resets the
+       pick or blanks the photo (Farm's desk() rebuild did); how wide the frame sits is CSS only */
+    window.__pkGlassDesk = true;
+    var dset = function () { return; try { if (window.__pkGlass && window.__pkGlass.desk) window.__pkGlass.desk(dmq.matches); } catch (x) {} };
     if (dmq.addEventListener) dmq.addEventListener('change', dset); else if (dmq.addListener) dmq.addListener(dset);
   } catch (x) {}
   (function () {
     var st = document.createElement('style'); st.id = 'ds-farm-desk';
-    st.textContent = '@media (min-width:900px) and (hover:hover) and (pointer:fine){' +
-      'html.pkgl-on #pkgl:not(#pkz){left:24px!important;top:88px!important;bottom:24px!important;right:auto!important;width:452px!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
-        'background:rgba(30,26,28,.46);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 30px 80px rgba(0,0,0,.45);transform:translateZ(0)}' +
-      'html.pkgl-on #pkgl .pkgl-ph:not(#pkz){position:absolute!important;left:10px!important;right:10px!important;top:10px!important;height:min(330px,42%)!important;bottom:auto!important;border-radius:22px;overflow:hidden}' +
-      'html.pkgl-on #pkgl .pkgl-card:not(#pkz){position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:calc(min(330px,42%) + 10px)!important;max-height:none!important;overflow:auto;overscroll-behavior:contain;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}' +
+    st.textContent = '@media (orientation:landscape) and (max-height:600px){html.pkgl-on #pkgl:not(#pkz){left:12px!important;top:10px!important;bottom:10px!important;right:auto!important;width:min(400px,48vw)!important;height:auto!important;border-radius:24px;overflow:hidden;background:#1E1A1C;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.5);transform:translateZ(0);contain:layout paint}html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero:not(#pkz){height:calc(100vh - 84px)!important;min-height:0!important}}' +
+      '@media (min-width:900px){' +
+      /* the frame is shorter than the window: the photo is sized to the frame so the card sits where it does on a phone */
+      'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero:not(#pkz){height:calc(100vh - 250px)!important;min-height:0!important}' +
+      /* Zale 03:18 + 03:40 (draft 6, D): the desktop panel is the phone screen in proportion, not an all-glass panel: the same photo,
+         glass card and sheet as the phone, scrolling inside one phone-shaped frame that floats on the map, so it is one pattern everywhere */
+      'html.pkgl-on #pkgl:not(#pkz){left:28px!important;top:88px!important;bottom:28px!important;right:auto!important;width:min(430px,34vw)!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
+        'background:#1E1A1C;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.5);transform:translateZ(0);contain:layout paint}' +
       'html.pkgl-on .pkpl-gl,html.pkgl-on .pkpl-guide,html.pkgl-on .pkpl-side{visibility:hidden!important}' +
+    '}' +
+      /* R048 (Zale 03:12, draft 5 on phone and desktop): the neighborhood rail looks the same on both */
       /* the guide's neighborhood picker: generous buttons in a row that scrolls sideways, kept apart from the experience pill */
       'html.pkgl-on #pkgl .pkgl-embw:not(#pkz){display:block!important;overflow:visible!important;margin:10px 0 0!important}' +
-      'html.pkgl-on #pkgl .pkgl-embw .pkgl-pill:not(#pkz){display:inline-flex!important;margin:0 0 10px!important}' +
       'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;margin:0 -16px!important;padding:4px 16px 6px!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}html.pkgl-on #pkgl .pkgl-emb::-webkit-scrollbar{display:none}' +
       'html.pkgl-on #pkgl .pkgl-emb .pkgl-em:not(#pkz){width:44px!important;height:44px!important;background:#F2EDE3!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"] .pkgl-em:not(#pkz){background:#F2CF62!important}' +
       'html.pkgl-on #pkgl .pkgl-emb:not(#pkz){display:flex!important;flex-wrap:nowrap!important;gap:10px!important}' +
@@ -236,9 +242,23 @@
       'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) img,html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz) svg{width:44px!important;height:44px!important}' +
       'html.pkgl-on #pkgl .pkgl-emb button[aria-label]:not(#pkz)::after{content:attr(aria-label);font:700 12.5px/1.1 var(--ds-font,"Bricolage Grotesque",sans-serif);color:#F2EDE3;white-space:nowrap}' +
       'html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz){box-shadow:inset 0 0 0 2px #F2CF62!important;background:rgba(242,207,98,.12)!important}html.pkgl-on #pkgl .pkgl-emb button[aria-pressed="true"]:not(#pkz)::after{color:#F2CF62}' +
-    '}';
+      /* review (Dec 21 night): one count, under the title; under the rail, a cue until a place is picked (Zale 03:18 'pick a neighborhood') */
+      '#pkgl .pkgl-card.ds-farm:has(.pkgl-emb button[aria-pressed="true"]) .ds-fsel:not(#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-farm:not(:has(.pkgl-emb button[aria-pressed="true"])) .ds-fsel:not(#pkz){display:block!important;font-size:0!important;margin:12px 0 0!important}' +
+      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"Pick a neighborhood  \\2192";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
+      '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:36px!important;height:36px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
+      /* no ellipsis on the place line (label standard): two lines */
+      'html.pkgl-on #pkgl .pkgl-card p:not(#pkz){text-overflow:clip!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}';
     (document.head || document.documentElement).appendChild(st);
   })();
+  /* Dec 21 night: on a laptop the mouse wheel over the Farm frame scrolls the frame (the map underneath was taking the wheel) */
+  try {
+    window.addEventListener('wheel', function (e) {
+      var g = e.target && e.target.closest && e.target.closest('#pkgl'); if (!g || !document.documentElement.classList.contains('pkgl-on')) return;
+      var sc = g.querySelector('.pkgl-sc'); if (!sc || sc.scrollHeight <= sc.clientHeight) return;
+      e.stopImmediatePropagation(); e.preventDefault(); sc.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    }, { capture: true, passive: false });
+  } catch (x) {}
   setInterval(function () {   /* Zale 00:57: any pinned title too long for its room scrolls like Spotify */
     try {
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
@@ -451,7 +471,7 @@
   /* Farm guide (Zale 15:56-15:58, R020): the same fold on the Farm's guide view. The page's own glass card rides up with the photo and locks
      flush to the top as the pinned bar; the bottom bar steps aside (the bottom is only for the player). Guide and neighborhood both change in
      place: the guide pill, then every neighborhood spelled out by name; pinned, the days join the bar. Controls press the page's own buttons. */
-  var FCSS = '@media (max-width:899px){' +
+  var FCSS = '@media all{' +   /* Dec 21 night (Zale 03:40): the Farm card is one pattern; the desktop and tablet frame shows the phone card */
     /* Zale 22:23: the place card says less, so the photo can be taller: no play ring or "Up first" in the card (play lives in the
        videos and the bar), the line runs to two lines instead of cutting off, and the flat "Paddock 15 sets" and "Schedule" rows give
        way to a real header at the top of the list ("Paddock schedule") */
@@ -513,7 +533,7 @@
   var FM = null;
   function farm() {
     var g = document.querySelector('.pkgl'), C = g && g.querySelector('.pkgl-card'), sc = g && g.querySelector('.pkgl-sc'), hero = sc && sc.querySelector('.pkgl-hero');
-    if (!C || !hero || !matchMedia('(max-width:899px)').matches) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
+    if (!C || !hero) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
     if (!document.getElementById('ds-farm-css')) { var st = document.createElement('style'); st.id = 'ds-farm-css'; st.textContent = FCSS; document.head.appendChild(st); }
     C.classList.add('ds-farm');   /* the named neighborhoods and the selection line hold everywhere the card shows */
     var half = document.documentElement.classList.contains('pkgl-half');   /* the map half view keeps its own place: no fold there */
@@ -538,7 +558,8 @@
     if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
-      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
+      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
       (gt.querySelector('.ds-tlw') || gt).appendChild(tb);
       var sb = document.createElement('p'); sb.className = 'ds-tsub'; tt.appendChild(sb);
       [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); fSheet(true, C); }); });
