@@ -197,6 +197,18 @@
     op.addEventListener('touchend', end); op.addEventListener('touchcancel', end);
   }
   setInterval(function () { try { var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) [].forEach.call(lh.shadowRoot.querySelectorAll('.ss-op.gl'), heroSwipe); } catch (x) {} }, 1000);
+  /* Zale 01:37: the page's own silent clips (Watch hero, Lineup hero) pause while a player card is open over them, and pick up again after */
+  setInterval(function () {
+    try {
+      var open = !!document.querySelector('.pk-vo:not(.pk-vo-dock):not(.pk-vo-idle)');
+      var vs = [].slice.call(document.querySelectorAll('video')); var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) vs = vs.concat([].slice.call(lh.shadowRoot.querySelectorAll('video')));
+      vs.forEach(function (v) {
+        if (v.closest && v.closest('.pk-vo')) return;
+        if (open && !v.paused) { v._dsPz = 1; v.pause(); }
+        else if (!open && v._dsPz) { v._dsPz = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      });
+    } catch (x) {}
+  }, 400);
   setInterval(function () {   /* Zale 00:57: any pinned title too long for its room scrolls like Spotify */
     try {
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
