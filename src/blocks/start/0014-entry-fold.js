@@ -279,6 +279,21 @@
     document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
       R.querySelectorAll('.lub.dd .lub-dd').forEach(function (d) { var t = d.getBoundingClientRect().top, m = Math.max(220, Math.floor(innerHeight - t - 16)); if (d._mh !== m) { d._mh = m; d.style.setProperty('max-height', m + 'px', 'important'); } }); });
   }, 250);
+  /* Dec 21 night (rubric: subject crop, faces in frame): on a wide hero a tall or square photo shows the band's faces, not their
+     chests: the default 35% drop becomes 15% when the frame is much wider than the photo. A photo with its own position keeps it. */
+  setInterval(function () {
+    try {
+      document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
+        R.querySelectorAll('.ss-op img.ss-ph').forEach(function (im) {
+          if (!im.naturalWidth) return;
+          var fr = im.clientWidth / Math.max(1, im.clientHeight), ar = im.naturalWidth / im.naturalHeight, d = im.getAttribute('style') || '';
+          if (im._dsPo === undefined) im._dsPo = /50% 35%/.test(d) ? 1 : 0;
+          if (!im._dsPo) return;
+          im.style.objectPosition = fr > ar * 1.25 ? '50% 15%' : '50% 35%';
+        });
+      });
+    } catch (x) {}
+  }, 1000);
   var idleT = 0;
   function heroWake() {
     clearTimeout(idleT);
