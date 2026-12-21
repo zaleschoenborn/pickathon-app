@@ -77,7 +77,7 @@
             if (r._status === 402 && r.actionRequired) {
               // the bank's own check (3-D Secure) runs in Stripe's window, then the FMS finishes the same payment
               return window.pkStripe.next(r.clientSecret).then(function (n) {
-                if (!n.ok) return { ok: false, declined: true };
+                if (!n.ok) return { ok: false, declined: true, auth: true, error: n.error || '' };
                 body.paymentMethodId = null;
                 body.paymentIntentId = r.paymentIntentId;
                 return call('POST', url, body);
@@ -87,9 +87,14 @@
           });
         })
         .then(function (r) {
-          if (r.incomplete) return r;
+          /* Dec 21 (design_home): every answer the FMS gives gets its own meaning, not "declined" for all */
+          if (r.incomplete || r.auth) return r;
           if (r.ok) return { ok: true, orderNumber: r.orderNumber };
           if (r._status >= 500 || !r._status) throw new Error(r.error || 'server');
+          if (r._status === 409 && r.expired) return { ok: false, expired: true };
+          if (/sold out/i.test(r.error || '')) return { ok: false, soldOut: true, error: r.error };
+          if (r._status === 400) return { ok: false, invalid: true, error: r.error || '' };
+          if (/not in progress/i.test(r.error || '')) throw new Error('state'); // already paid or closed: Checkout asks get() what happened
           return { ok: false, declined: true, error: r.error || '' };
         });
     },
@@ -251,9 +256,14 @@
       });
     },
     next: function (clientSecret) {
-      return stripe.handleNextAction({ clientSecret: clientSecret }).then(function (r) {
-        return { ok: !r.error };
-      });
+      return stripe.handleNextAction({ clientSecret: clientSecret }).then(
+        function (r) {
+          return { ok: !r.error, error: (r.error && r.error.message) || '' };
+        },
+        function () {
+          return { ok: false, error: '' };
+        }
+      );
     },
   };
 })();

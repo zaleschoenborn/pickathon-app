@@ -697,12 +697,45 @@ if (!window.pkOrders)
     } else title('Checkout · Pickathon 2027');
     return !bad.length;
   }
-  function declined() {
+  /* Dec 21 (Zale: "bang on the errors in the credit card"): each failure says what happened and what to do, in plain words.
+     A decline names the bank's reason (Stripe's own sentence, e.g. "Your card has insufficient funds."). A lost connection never
+     says "nothing was charged": the page asks the ticket system whether the order went through before it says anything. */
+  var DECL = {
+    h: 'That payment did not go through. Nothing was charged.',
+    b: 'Your passes are still held. Try another card or a wallet.',
+  };
+  function why(e) {
+    var m = String(e || '')
+      .replace(/^The card was declined:\s*/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!m || /^(http|server|Failed to fetch|NetworkError|Load failed)/i.test(m) || m.length > 160) return '';
+    return m;
+  }
+  function declined(r) {
+    r = r || {};
     S.busy = false;
     var p = $('#co-pay');
     p.removeAttribute('aria-busy');
     p.textContent = payLabel();
-    var d = $('#co-declined');
+    p.disabled = false;
+    var d = $('#co-declined'),
+      w = why(r.error),
+      h = DECL.h,
+      b = (w ? w + ' ' : '') + DECL.b;
+    if (r.auth) {
+      h = 'Your bank didn\u2019t confirm this payment. Nothing was charged.';
+      b = 'Your passes are still held. Try again and finish your bank\u2019s check, or use another card.';
+    } else if (r.invalid) {
+      h = 'Check your details. Nothing was charged.';
+      b = (w || 'Something in the form needs a fix.') + ' Your passes are still held.';
+    } else if (r.unsure) {
+      h = 'We couldn\u2019t confirm your payment.';
+      b =
+        'The connection dropped before the ticket office answered. Don\u2019t pay again yet: check your email or My Pickathon in a few minutes. <button type="button" class="tk-pill tk-pill-sm" data-a="paycheck" style="margin-top:8px">Check again</button>';
+      p.disabled = true;
+    }
+    d.innerHTML = '<b>' + h + '</b>' + (r.unsure ? b : K.esc ? K.esc(b) : b);
     d.hidden = false;
     title('Payment not taken · Checkout');
     try {
@@ -775,6 +808,7 @@ if (!window.pkOrders)
       return;
     }
     S.busy = true;
+    S.checked = false;
     var p = $('#co-pay');
     p.setAttribute('aria-busy', 'true');
     p.textContent = payLabel();
@@ -798,10 +832,46 @@ if (!window.pkOrders)
         if (r && r.ok) done(r.orderNumber);
         else if (r && r.incomplete) ready(); // Stripe shows what to fix inside its own fields
         else if (r && r.address) walletAddr();
-        else declined();
+        else if (r && r.expired) {
+          ready();
+          expired();
+        } else if (r && r.soldOut) {
+          ready();
+          holdFailed(true);
+        } else declined(r);
       },
       function () {
-        if (S && root) declined();
+        if (S && root) payCheck();
+      }
+    );
+  }
+  /* the call failed (network, server): ask the ticket system what happened to this order before saying anything */
+  function payCheck() {
+    if (!S || !root) return;
+    var g;
+    try {
+      g = window.pkOrders.get(S.orderId);
+    } catch (e) {
+      g = Promise.reject(e);
+    }
+    Promise.resolve(g).then(
+      function (r) {
+        if (!S || !root) return;
+        if (r && r.status === 'completed') done(r.orderNumber || '');
+        else if (r && r.status === 'held' && S.checked)
+          // second look, still not paid: the first try did not go through
+          declined({ error: 'The ticket office didn\u2019t finish your order.' });
+        else if (r && r.status === 'held') {
+          S.checked = true;
+          declined({ unsure: true });
+        }
+        else if (r && r.status === 'expired') {
+          ready();
+          expired();
+        } else declined({ unsure: true });
+      },
+      function () {
+        if (S && root) declined({ unsure: true });
       }
     );
   }
@@ -881,6 +951,12 @@ if (!window.pkOrders)
       }
       return;
     } // test mode: a wallet pays at once
+    if (a === 'paycheck') {
+      var pc = $('#co-declined');
+      if (pc) pc.hidden = true;
+      payCheck();
+      return;
+    }
     if (a === 'retry') {
       startHold('', false);
       return;
@@ -1018,7 +1094,8 @@ if (!window.pkOrders)
       Promise.resolve(g).then(
         function (r) {
           if (!S || !root) return;
-          if (r && (r.status === 'held' || r.status === 'expired') && r.expiresAt) setHold(r, false);
+          if (r && r.status === 'completed') done(r.orderNumber || '');
+          else if (r && (r.status === 'held' || r.status === 'expired') && r.expiresAt) setHold(r, false);
           else startHold('', false);
         },
         function () {
