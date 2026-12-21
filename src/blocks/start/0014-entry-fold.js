@@ -24,6 +24,8 @@
     /* Dec 20 15:44-15:47 (Zale): the fold on the phone. The hero is about three quarters of the screen, so the first tiles peek below it;
        the pinned bar is the same glass card (inset, rounded) and sits in the card's slot; as you scroll, the card trims (hook and Liner
        notes row tuck away, the title steps down) and becomes the pinned bar exactly as it reaches the top; the photo darkens a little */
+    /* Farm 396 (Zale 23:42, laptop): the filter panel ran off the bottom of the window and cut off Show. It fits the window, scrolls inside, Show stays in view */
+    '.lub .lub-dd{overflow-y:auto;overscroll-behavior:contain}.lub .lub-dd .lub-go{position:sticky!important;bottom:0!important;z-index:2;box-shadow:0 -14px 18px rgba(30,26,28,.9)}',
     '@media (max-width:899px){',
     /* Zale 20:11: the card sits low on the opening screen; under it one small line says the list is below (no peek of tiles) */
     '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
@@ -139,6 +141,10 @@
     if (f && f2 && f2.className !== f.className) f2.className = f.className;
     var s1 = B.querySelector('.lub-sel'), s3 = row.parentNode.querySelector('.lub-sel'); if (s1 && s3 && s3.innerHTML !== s1.innerHTML) s3.innerHTML = s1.innerHTML;
   }
+  setInterval(function () {   /* the open filter panel always ends inside the window (Farm 396) */
+    document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
+      R.querySelectorAll('.lub.dd .lub-dd').forEach(function (d) { var t = d.getBoundingClientRect().top, m = Math.max(220, Math.floor(innerHeight - t - 16)); if (d._mh !== m) { d._mh = m; d.style.setProperty('max-height', m + 'px', 'important'); } }); });
+  }, 250);
   var idleT = 0;
   function heroWake() {
     clearTimeout(idleT);
