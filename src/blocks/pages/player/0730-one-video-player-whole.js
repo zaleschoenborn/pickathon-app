@@ -7563,6 +7563,21 @@
         else { o.style.transform = ''; setTimeout(function () { o.style.transition = ''; }, 320); }
       }, { passive: true });
     }
+    /* Zale Dec 21 09:50 ("full-size at the bottom of the screen"): iOS can cancel a touch instead of ending it (the video frame takes the
+       finger, or a scroll was still moving), and a drag that never ends left the whole player parked part way down. Any touch that ends
+       or is cancelled now settles the player: after the normal settle time, a player still pushed down goes back to the top. */
+    if (!o._pkSettle) {
+      o._pkSettle = 1;
+      var stl = function () {
+        clearTimeout(o._pkStl);
+        o._pkStl = setTimeout(function () {
+          if (o._pkPull) return;
+          [o, GB.el].forEach(function (n) { if (n && /translateY\((?!0px)/.test(n.style.transform || '')) { n.style.transition = 'transform .25s ease'; n.style.transform = ''; setTimeout(function () { n.style.transition = ''; }, 260); } });
+        }, 700);
+      };
+      document.addEventListener('touchend', stl, { passive: true, capture: true });
+      document.addEventListener('touchcancel', function (e) { if (vb) vb.dispatchEvent(new Event('touchend')); stl(e); }, { passive: true, capture: true });
+    }
     sc.addEventListener('touchend', function (e) {
       if (!on) return;
       on = false;
