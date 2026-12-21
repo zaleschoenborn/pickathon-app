@@ -30,11 +30,30 @@
     '.lub.ds-fold .lu27bk{display:none!important}',
     '.sch .lub.ds-fold.ds-fold-on .sgb{margin-bottom:0!important}',
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
-    '.gl-card.ds-folding{overflow:hidden;will-change:height}',
+    '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
+    /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
+    '.sx-gl.ds-fold-op{height:calc(100svh - 64px)!important;min-height:520px}',
+    '.ds-gcard.ds-gone{opacity:0!important;pointer-events:none!important}',
+    '.sx-body .sx-chips.ds-hide{display:none!important}',
+    '.ds-wbar{position:sticky;top:0;z-index:6;margin-bottom:14px;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72));-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)}',
+    '.ds-wbar:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
+    /* pinned over reading text and tiles: the glass goes nearly solid so the series, controls and selection stay legible */
+    '.ds-wbar.ds-stuck,.lub.ds-fold.ds-fold-on.ds-stuck{background:rgba(36,31,33,.92)!important}',
+    '.ds-wr1{display:flex;align-items:center;gap:10px;min-height:36px;padding-left:52px;margin-bottom:10px}',
+    '.ds-wr1 .sx-gllogo{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F2EDE3}',
+    '.ds-wr1 .sx-gllogo i{display:block;width:28px;height:28px;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
+    '.ds-wbar .ds-wsel span{font-weight:600}',
+    '.ds-wser{margin:0;min-width:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap;overflow:hidden}',
+    '.ds-wch.sx-chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:0!important}',
+    '.ds-wch.sx-chips::-webkit-scrollbar{display:none}',
+    '.ds-wch .sx-chip{flex:0 0 auto;min-height:44px}',
+    '.ds-wsel{margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
+    '.ds-wsel span{margin-left:8px;color:#C9C2B5;letter-spacing:0;text-transform:none}',
+    '.ds-gcard .ds-wch{margin:12px 0 4px!important}',
     '.gl-card.ds-folding .gl-sh,.gl-card.ds-folding .gl-lr{transition:none}',
     '.gl-card.ds-gone{opacity:0!important;pointer-events:none!important}',
     /* the page's own fade-out of the card (gl-gone) gives way to the fold */
-    '.ds-fold-op .gl-card.gl-gone:not(.ds-gone){opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}',
+    '.ds-fold-op .ds-gcard.gl-gone:not(.ds-gone),.ds-fold-op .gl-card.gl-gone:not(.ds-gone){opacity:1!important;transform:none!important;pointer-events:auto!important;visibility:visible!important}',
     '.ds-fold-dim{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}',
     '}',
     '.gl-card .lub.ds-fold-in{position:static!important;top:auto!important;margin:12px 0 2px!important;padding:0!important;background:none!important;box-shadow:none!important;display:block}',
@@ -95,6 +114,7 @@
   function run() {
     var hosts = [document]; document.querySelectorAll('.lx-host').forEach(function (h) { if (h.shadowRoot) hosts.push(h.shadowRoot); });
     hosts.forEach(function (R) {
+      watchBar(R);
       R.querySelectorAll('.lub').forEach(function (B) {
         var lu = B.parentNode; if (!lu) return;
         if (B.classList.contains('ds-fold-in')) return;
@@ -104,13 +124,53 @@
       });
     });
   }
+  /* Watch series: build the pinned bar and the card's season row from the page's own season chips (they press the real ones) */
+  function chipsClone(ch, cls) {
+    var d = document.createElement('div'); d.className = 'sx-chips ' + cls; d.setAttribute('role', 'tablist'); d.setAttribute('aria-label', 'Seasons');
+    d.innerHTML = ch.innerHTML; d._sig = ch.innerHTML;
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('.sx-chip'); if (!b) return; e.stopPropagation();
+      var r = ch.querySelector('.sx-chip[data-y="' + b.dataset.y + '"]'); if (r) r.click();
+    });
+    return d;
+  }
+  function syncChips(d, ch) {
+    if (d._sig === ch.innerHTML) return; d._sig = ch.innerHTML;
+    var keep = d.scrollLeft; d.innerHTML = ch.innerHTML; d.scrollLeft = keep;
+    var on = d.querySelector('.sx-chip[aria-selected="true"]'); if (on && on.scrollIntoView && (on.offsetLeft < d.scrollLeft || on.offsetLeft + on.offsetWidth > d.scrollLeft + d.clientWidth)) d.scrollLeft = on.offsetLeft - 8;
+  }
+  function watchBar(R) {
+    if (!R.querySelector || !matchMedia('(max-width:899px)').matches) return;
+    var gl = R.querySelector('.sx-gl'), C = gl && gl.querySelector('.ds-gcard'), body = R.querySelector('.sx-body'), ch = body && body.querySelector('.sx-chips:not(.ds-wch)');
+    if (!C || !ch) return;
+    css(R);
+    var B = body.querySelector('.ds-wbar');
+    if (!B) {
+      B = document.createElement('div'); B.className = 'ds-wbar ds-fold';
+      var r1 = document.createElement('div'); r1.className = 'ds-wr1';
+      var lg = C.querySelector('.sx-gllogo'); if (lg) r1.appendChild(lg.cloneNode(true));
+      var sn = document.createElement('p'); sn.className = 'ds-wser'; r1.appendChild(sn);
+      var sl = document.createElement('p'); sl.className = 'ds-wsel';
+      B.appendChild(r1); B.appendChild(chipsClone(ch, 'ds-wch')); B.appendChild(sl);
+      var pl = parseFloat(getComputedStyle(body).paddingLeft) || 0, pr = parseFloat(getComputedStyle(body).paddingRight) || 0;
+      B.style.marginLeft = -pl + 'px'; B.style.marginRight = -pr + 'px';
+      body.insertBefore(B, body.firstChild); ch.classList.add('ds-hide');
+      body.style.minHeight = '100svh';   /* a short season can still scroll far enough to pin */
+    }
+    if (!C.querySelector('.ds-wch')) { var row = chipsClone(ch, 'ds-wch ds-fold-in'), pl2 = C.querySelector('.sx-glpl'); C.insertBefore(row, pl2 ? pl2.nextSibling : C.querySelector('.sx-gllr')); }
+    [].forEach.call(R.querySelectorAll('.ds-wch'), function (d) { syncChips(d, ch); });
+    var gt = C.querySelector('.ds-gt'), sn2 = B.querySelector('.ds-wser'); if (gt && sn2.textContent !== gt.textContent) sn2.textContent = gt.textContent;
+    var lc = (C.querySelector('.sx-gllc') || {}).textContent || '', m = lc.split(' \u00b7 '), sel = B.querySelector('.ds-wsel');
+    var key = lc; if (sel._k !== key) { sel._k = key; sel.textContent = m[0] || ''; if (m[1]) { var sp = document.createElement('span'); sp.textContent = m[1]; sel.appendChild(sp); } }
+    setupFold(gl, C, B, body);
+  }
   /* the fold: one pass per frame while scrolling */
   var F = [];
   function setupFold(op, C, B, lu) {
     if (op._dsf || !matchMedia('(max-width:899px)').matches) return;
     op._dsf = 1; op.classList.add('ds-fold-op'); B.classList.add('ds-fold-on');
     var dim = document.createElement('i'); dim.className = 'ds-fold-dim'; op.insertBefore(dim, op.firstChild);
-    var f = { op: op, C: C, B: B, lu: lu, dim: dim, sh: C.querySelector('.gl-sh'), lr: C.querySelector('.gl-lr'), t: C.querySelector('.gl-t') };
+    var f = { op: op, C: C, B: B, lu: lu, dim: dim, sh: C.querySelector('.gl-sh,.sx-glpl'), lr: C.querySelector('.gl-lr,.sx-gllr'), t: C.querySelector('.gl-t,.ds-gt') };
     F.push(f); align(f);
   }
   function align(f) {   /* put the bar's slot exactly under the card: bar bottom = card bottom */
@@ -120,7 +180,7 @@
     f.shift = Math.round(cb - bb); f.lu.style.marginTop = f.shift + 'px';
     f.h0 = f.C.offsetHeight; f.hb = f.B.offsetHeight;
     f.C.style.left = ''; f.C.style.right = ''; var cs = getComputedStyle(f.C); f.l0 = parseFloat(cs.left) || 0; f.r0 = parseFloat(cs.right) || 0;
-    f.g = f.C.querySelector('.ds-grow');
+    f.g = f.C.querySelector('.ds-grow'); if (f.t) { f.t.style.removeProperty('font-size'); f.t0 = parseFloat(getComputedStyle(f.t).fontSize) || 30; }
     f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
   }
   function fold() {
@@ -137,7 +197,7 @@
         f.C.style.height = Math.round(f.h0 + (f.hb - f.h0) * p) + 'px';
         if (f.sh) { f.sh.style.maxHeight = Math.round(f.shH * (1 - p)) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - p * 1.6)); f.sh.style.overflow = 'hidden'; }
         if (f.lr) f.lr.style.opacity = String(Math.max(0, 1 - p * 1.6));
-        if (f.t) f.t.style.setProperty('font-size', (30 - 4 * p).toFixed(1) + 'px', 'important');
+        if (f.t) f.t.style.setProperty('font-size', (f.t0 * (1 - 0.13 * p)).toFixed(1) + 'px', 'important');
         /* the card widens to the screen edges and squares its top corners as it reaches the top, and its title row slides right to clear the back button */
         f.C.style.left = (f.l0 * (1 - p)).toFixed(1) + 'px'; f.C.style.right = (f.r0 * (1 - p)).toFixed(1) + 'px';
         var rr = (22 * (1 - p)).toFixed(1) + 'px'; f.C.style.borderTopLeftRadius = rr; f.C.style.borderTopRightRadius = rr;
