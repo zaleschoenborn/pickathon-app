@@ -294,3 +294,34 @@
     clearTimeout(tm); tm = setTimeout(function () { H.classList.remove('ds-xf'); }, 320);
   });
 })();
+
+/* Dec 21 15:50 (Zale picked "Ring bottom-right everywhere"): one play look on every video. The see-through Watch ring (white 2px ring,
+   dark see-through disc, no blur) sits bottom-right, level with the words, never over a face: 52px on big frames (heroes, the player
+   photo, Home's preview), 36px on tiles (episodes, season posters, If you like, timeline videos). The tile that is playing drops its ring. */
+(function () {
+  var RING = 'border:2px solid rgba(255,255,255,.92)!important;border-radius:50%!important;background:rgba(21,17,15,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;';
+  var T36 = 'position:absolute!important;left:auto!important;top:auto!important;right:9px!important;bottom:9px!important;margin:0!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
+  var LX = '.sx-ph > .sx-ring:not(#pkz#pkz){' + T36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
+    '.sx-ph:has(> .sx-ring) > .sx-ov:not(#pkz){right:52px!important}' +
+    '.sx-ph.sx-now > .sx-ring:not(#pkz#pkz),.sx-ph[aria-current] > .sx-ring:not(#pkz#pkz){display:none!important}' +
+    '.sx-hero-b > .sx-ring:not(#pkz#pkz){position:absolute!important;left:auto!important;right:16px!important;bottom:auto!important;top:var(--ds-hry,auto)!important;margin:0!important;width:52px!important;height:52px!important;transform:none!important;' + RING + '}' +
+    '.sx-hero-b > .sx-ring:not(#pkz#pkz) svg{width:22px!important;height:22px!important}' +
+    '.sx-hero .sx-hero-t > .sx-hero-n:not(#pkz),.sx-hero .sx-hero-t > .sx-hero-s:not(#pkz),.sx-hero .sx-hero-t > .sx-hero-l:not(#pkz){padding-right:64px!important;box-sizing:border-box}' +
+    '.sx-ph:has(> .sx-ring) > .sx-stg-t:not(#pkz){padding-right:52px!important;box-sizing:border-box}';
+  var DOC = '.shelf.yl a.card.v45 .rg:not(#pkz#pkz),.pk-mk .tl .rg:not(#pkz#pkz){' + T36 + '}';
+  function put(root, id, css) { if (root.getElementById ? root.getElementById(id) : root.querySelector('#' + id)) return; var s = document.createElement('style'); s.id = id; s.textContent = css; (root.head || root).appendChild(s); }
+  setInterval(function () {
+    try {
+      put(document, 'ds-ring1', DOC);
+      document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return; put(R, 'ds-ring1', LX);
+        /* the hero ring sits level with the featured band's name */
+        [].forEach.call(R.querySelectorAll('.sx-hero'), function (hero) {
+          var b = hero.querySelector('.sx-hero-b'), t = hero.querySelector('.sx-hero-t'); if (!b || !t) return;
+          var big = null, fs = 0; [].forEach.call(t.querySelectorAll('*'), function (e) { if (e.children.length || !e.textContent.trim()) return; var f = parseFloat(getComputedStyle(e).fontSize) || 0; if (f > fs) { fs = f; big = e; } });
+          if (!big) return; var br = b.getBoundingClientRect(), nr = big.getBoundingClientRect(); if (!br.height) return;
+          var y = Math.round(nr.top + nr.height / 2 - br.top - 26); y = Math.max(12, Math.min(br.height - 64, y)); if (b._hry !== y) { b._hry = y; b.style.setProperty('--ds-hry', y + 'px'); }
+        });
+      });
+    } catch (x) {}
+  }, 800);
+})();
