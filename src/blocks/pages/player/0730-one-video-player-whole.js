@@ -272,7 +272,7 @@
   function covShow(th) {
     if (!covEl) return;
     clearTimeout(covT);
-    covEl._lift = 0;
+    covEl._lift = 0; covEl._t = null; covEl._t0 = Date.now();
     if (th) covEl.style.backgroundImage = 'url("' + String(th).replace(/"/g, '%22') + '")';
     covEl.classList.remove('pz', 'off');
     covEl.classList.add('on');
@@ -280,6 +280,15 @@
     covT = setTimeout(function () {
       if (!started && covEl.classList.contains('on')) covEl.classList.add('pz');
     }, 3000);
+  }
+  /* Zale 00:51 (iPhone, after swipes the Womack Sisters photo never came off): a swiped-in video reuses the engine, which stays in
+     "playing" and so never reports playing again; its clock moving forward is proof enough that the picture can go */
+  function covClock(d) {
+    if (!(d.event === 'infoDelivery' && d.info && typeof d.info.currentTime === 'number')) return false;
+    if (!covEl || !covEl.classList.contains('on') || (typeof PH !== 'undefined' && PH.paused) || Date.now() - (covEl._t0 || 0) < 700) return false;
+    var t = d.info.currentTime, p = covEl._t;
+    covEl._t = t;
+    return p != null && t > p + 0.2 && t < p + 5;
   }
   function covOff() {
     if (!covEl || !covEl.classList.contains('on') || (box && box.classList.contains('pk-vo-still'))) return;
@@ -430,7 +439,8 @@
       (d.event === 'onStateChange' && d.info === 1) ||
       d.event === 'play' ||
       (d.method === 'getPaused' && d.value === false) ||
-      (d.event === 'infoDelivery' && d.info && d.info.playerState === 1)
+      (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) ||
+      covClock(d)
     ) {
       started = true;
       er = 0;
