@@ -315,6 +315,12 @@
        way to a real header at the top of the list ("Paddock schedule") */
     '#pkgl .pkgl-card.ds-farm .pkgl-play,#pkgl .pkgl-card.ds-farm .pkgl-up,#pkgl .pkgl-card.ds-farm .pkgl-schrow,#pkgl .pkgl-card.ds-farm .ds-fsel{display:none!important}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-hk{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-r1{display:flex!important;align-items:center;gap:12px}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .pkgl-tt{flex:1;min-width:0;display:flex!important;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:6px}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gk{flex:0 0 100%}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gt{flex:0 1 auto;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .ds-tpill{flex:none;display:inline-flex!important;align-items:center;gap:6px;height:36px;margin:0!important;padding:0 14px!important;border:2px solid #F2CF62!important;border-radius:999px!important;background:rgba(242,207,98,.1)!important;color:#F2CF62!important;font:800 13px/1 var(--text,"Bricolage Grotesque"),sans-serif!important;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .ds-tpill svg{width:16px;height:16px}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
@@ -360,6 +366,11 @@
     if (ew && emb && !C.querySelector('.ds-fsel')) { var sl = document.createElement('p'); sl.className = 'ds-fsel'; ew.parentNode.insertBefore(sl, ew.nextSibling); }
     var sr = C.querySelector('.pkgl-schrow span'), fs = C.querySelector('.ds-fsel');
     if (fs) { var pr = C.querySelector('.pkgl-emb [aria-pressed="true"]'), k = (sr && sr.textContent || '').trim() + (pr ? '|' + pr.getAttribute('aria-label') : ''), parts = (sr && sr.textContent || '').trim().split(' \u00b7 '); if (pr) parts[0] = pr.getAttribute('aria-label'); if (fs._k !== k) { fs._k = k; fs.textContent = parts[0] || ''; if (parts[1]) { var sp = document.createElement('span'); sp.textContent = parts[1]; fs.appendChild(sp); } } }
+    /* Zale 22:23 (R029): the guide picker lives in the title line. The big title is the place ("Paddock", or "The whole farm"), the
+       guide is a pill beside it ("Music ▾"), and the row below holds only neighborhoods; the pinned card keeps the same line */
+    var r1 = C.querySelector('.pkgl-r1'), pill = C.querySelector('.pkgl-pill'), gt = C.querySelector('.pkgl-tt .ds-gt') || C.querySelector('.ds-gt');
+    var tt = C.querySelector('.pkgl-tt'); if (tt && pill && pill.parentNode !== tt) { tt.appendChild(pill); pill.classList.add('ds-tpill'); }
+    if (gt) { var pp = C.querySelector('.pkgl-emb [aria-pressed="true"]'), want = pp ? pp.getAttribute('aria-label') : 'The whole farm'; if (gt.textContent !== want) gt.textContent = want; }
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
     if (lst) { var hh = (pr2 ? pr2.getAttribute('aria-label') + ' ' + (gd ? gd.toLowerCase() + ' ' : '') : (gd || 'The farm') + ' ') + 'schedule'; if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh); }
     var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
