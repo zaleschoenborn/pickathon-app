@@ -8116,9 +8116,13 @@
   try {
     window.addEventListener('hashchange', function () { setTimeout(sbSync, 60); });
     /* Zale Dec 21 00:23 (phone): the band page stayed up after leaving the Lineup. Going to another page closes it */
-    var rt0 = String(location.hash).split('?')[0];
+    /* only a move to another page counts (#/lineup to #/watch); the player's own address steps, the router tidying the address and a
+       return to the app never close it (Zale 00:53: coming back to the app reset the band page) */
+    var seg = function () { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); };
+    var rt0 = seg();
     window.addEventListener('hashchange', function () {
-      var rt = String(location.hash).split('?')[0]; if (rt === rt0) return; rt0 = rt;
+      var rt = seg(); if (rt === rt0) return; rt0 = rt;
+      if (document.visibilityState === 'hidden') return;
       try {
         /* Zale 00:31: a mini player on other pages would cover their buttons, so leaving the page stops the music and closes the player
            (a small now-playing mark in the header comes later) */
