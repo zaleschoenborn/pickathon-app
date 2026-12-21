@@ -1432,7 +1432,10 @@
       H.style.setProperty('--pk-tk-bth', (bt.closest('section') ? 0 : bt.offsetHeight) + 'px');
       var lockOff = function () {
         var hb = hd2 ? Math.max(0, hd2.getBoundingClientRect().bottom) : 0;
-        return bt.getBoundingClientRect().top - hb;
+        /* Dec 20 (design_studio-862 #6): the laptop two-pane step one locks flush under the header */
+        var t2p = document.querySelector('#tk7.t7-hm .t8-2p'),
+          tg = (t2p && t2p.closest('section')) || bt;
+        return tg.getBoundingClientRect().top - hb;
       };
       window.__pkTkLockOff = lockOff;
       var off = lockOff(),
@@ -4438,7 +4441,7 @@
             ? 'Estimate · fee included'
             : 'Fee included'
           : U.step === 'days'
-            ? 'Fee included in every price'
+            ? 'Fee included' /* Dec 20 (design_studio-862 #3): two lines, never three */
             : '') +
       '</small></button><button type="button" class="t8-go' +
       (ok ? '' : ' wait') +
