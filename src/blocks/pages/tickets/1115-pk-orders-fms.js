@@ -94,6 +94,7 @@
           if (r._status === 409 && r.expired) return { ok: false, expired: true };
           if (/sold out/i.test(r.error || '')) return { ok: false, soldOut: true, error: r.error };
           if (r._status === 400) return { ok: false, invalid: true, error: r.error || '' };
+          if (/status: requires_action/i.test(r.error || '')) return { ok: false, declined: true, auth: true, error: '' };
           if (/not in progress/i.test(r.error || '')) throw new Error('state'); // already paid or closed: Checkout asks get() what happened
           return { ok: false, declined: true, error: r.error || '' };
         });

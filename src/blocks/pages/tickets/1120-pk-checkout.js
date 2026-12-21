@@ -707,9 +707,12 @@ if (!window.pkOrders)
   function why(e) {
     var m = String(e || '')
       .replace(/^The card was declined:\s*/i, '')
+      .replace(/\s*Use a different payment method to complete this purchase\.?/i, '')
       .replace(/\s+/g, ' ')
       .trim();
-    if (!m || /^(http|server|Failed to fetch|NetworkError|Load failed)/i.test(m) || m.length > 160) return '';
+    // system wording the buyer can't act on gets the plain message alone (seen on the test FMS, Dec 21)
+    if (!m || /^(http|server|state|Failed to fetch|NetworkError|Load failed|Invalid payment data|Payment was not completed)/i.test(m) || m.length > 160)
+      return '';
     return m;
   }
   function declined(r) {
