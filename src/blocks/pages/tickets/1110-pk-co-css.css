@@ -747,3 +747,21 @@ body:has(#pk-co) .tk-sheet .tk-pill {
     padding: 40px 56px 56px;
   }
 }
+
+/* Dec 20 (Zale): the plan shows its dates, the 21st of each month to July 21 */
+#pk-co .co-sched-t {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 12px;
+}
+#pk-co .co-sched-r {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#pk-co .co-sched-r.is-now b {
+  color: var(--gold);
+}
