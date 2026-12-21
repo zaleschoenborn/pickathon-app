@@ -2802,3 +2802,7 @@ script.lu27ph{display:none!important}   /* Dec 14: the photo map shares a class 
 .shelf.yl a.card.ggr .cname{font:400 17px/1.05 var(--display,'Pickathon 2014',sans-serif);text-transform:uppercase;color:#F2EDE3;overflow-wrap:anywhere}
 .shelf.yl a.card.ggr .cstar{position:absolute;top:0;right:0;z-index:3;width:44px;height:44px;padding:13px;border:0;background:radial-gradient(circle,rgba(20,17,18,.55) 15.5px,rgba(20,17,18,0) 16px);color:#F2EDE3}
 .shelf.yl a.card.ggr .rg,.shelf.yl a.card.ggr .cbody{display:none!important}
+/* R035 (Zale 15:11, design_studio-1021): one play ring on every video, at every size: white 2px ring, see-through dark disc,
+   white triangle, no backdrop blur (it goes milky over light photos). Sizes and places stay as each surface sets them. */
+.ring:not(#pkz),.ss-ring.ring:not(#pkz),.ring.xl:not(#pkz),.ring.lg:not(#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(21,17,15,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.ring:not(#pkz) svg{fill:#fff}
