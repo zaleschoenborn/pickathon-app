@@ -18,6 +18,8 @@
     '.lub.ds-fold .lub-sel{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
     '.gl-card .lub.ds-fold-in .lub-sel span{margin-left:8px;color:#C9C2B5;letter-spacing:0;text-transform:none;font-weight:600}',
     '.lub.ds-fold .lub-sel span{color:#C9C2B5;letter-spacing:0;text-transform:none}',
+    '.lub.ds-fold .lub-sel{white-space:nowrap;min-width:0;overflow:hidden}.lub.ds-fold .lub-sel .ds-snm{font:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis}.lub.ds-fold .lub-sel .ds-smo,.lub.ds-fold .lub-sel span{flex:none}',
+    '.lub.ds-fold .lub-sel .ds-smo{font-style:normal;font-size:.8em;letter-spacing:.04em;color:#F2CF62;opacity:.85}',
     '.lub.ds-fold .lub-c{margin-left:auto}',
     '.lub.ds-fold .lub-y{display:none!important}',
     /* entry card: the same control row under the title */
@@ -30,7 +32,13 @@
     /* Zale 20:11: the card sits low on the opening screen; under it one small line says the list is below (no peek of tiles) */
     '.ss-op.gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
     '.ds-fsp{position:relative;pointer-events:none}',
-    '.ds-fold-op .gl-on:not(#z){bottom:var(--ds-capb,218px)!important}',
+    /* Zale 10:53: the name and its line sit clear above the card on every glass entry: Watch series (.sx-glon) as well as Lineup and past summers (.gl-on) */
+    '.ds-fold-op .gl-on:not(#z),.ds-fold-op .sx-glon:not(#z){bottom:var(--ds-capb,218px)!important}',
+    /* Zale Dec 21 08:48 (mock_lineup_glass_title_dec21, "Centered from the start"): every glass title card sets its title row and its
+       line centered from the first screen; the card slides up whole and the title arrives at the pinned bar's center, solid, never faded */
+    '.ds-fold-op .ds-gcard .ds-grow:not(#z){justify-content:center!important;text-align:center}',
+    '.ds-fold-op .ds-gcard .ds-grow>.ds-gttl:not(#z){flex:0 1 auto!important;width:auto!important;min-width:0}',
+    /* Zale 11:11: only the title is centered; the line under it stays left aligned */
     '.ds-fhint{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:600 13px/1 var(--text,"Bricolage Grotesque",sans-serif);color:#C9C2B5;letter-spacing:.02em}',
     '.ds-fhint svg{width:14px;height:14px}',
     '.ds-fold-op{overflow-anchor:none}',
@@ -70,6 +78,9 @@
     '.ds-wbar:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
     /* pinned over reading text and tiles: the glass goes nearly solid so the series, controls and selection stay legible */
     '.ds-wbar.ds-stuck,.lub.ds-fold.ds-fold-on.ds-stuck{background:rgba(36,31,33,.92)!important}',
+    /* Dec 21 12:39: the pinned top row leaves room for the ticket on the right as well as Back on the left (8px gaps) */
+    '.lub.ds-fold.ds-fold-on.ds-stuck .lub2{padding-left:34px!important;padding-right:34px!important}',
+    '.ds-wbar.ds-stuck .ds-wr1{padding-left:50px!important;padding-right:50px!important}',   /* bar inset 14 + 50 = 64 */   /* card edge 16 + 14 inside = 30; Back and ticket end 56px in, + 8px gap = 64 */
     '.ds-wr1{display:flex;align-items:center;gap:10px;min-height:36px;padding-left:52px;margin-bottom:10px}',
     '.ds-wr1 .sx-gllogo{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#F2EDE3}',
     '.ds-wr1 .sx-gllogo i{display:block;width:34px;height:34px;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
@@ -116,12 +127,17 @@
   function syncSel(B) {
     var t = B.querySelector('.lub-t'), m = B.querySelector('.lub-m'), k = B.querySelector('.lub-k'), sel = B.querySelector('.lub-sel');
     if (!sel || !t) return;
-    var tx = (t.textContent || '').trim() + (m && m.textContent ? ' ' + m.textContent.trim() : ''), kk = (k && k.textContent || '').trim();
+    var tx = (t.textContent || '').trim(), mo = (m && m.textContent || '').trim(), kk = (k && k.textContent || '').trim();
     var v = /schedule/i.test(kk) ? 'Schedule \u00b7 ' : '';
     /* schedule view: the day and time of day ride on the selection line (gray), not beside the series name where it would not fit */
     var c = B.querySelector('.lub2 .lub-c'), day = c ? (c.textContent || '').trim() : '';
-    var key = v + tx + '|' + day;
-    if (sel._t !== key) { sel._t = key; sel.textContent = v + tx; if (day) { var sp = document.createElement('span'); sp.textContent = day; sel.appendChild(sp); } }
+    var key = v + tx + '|' + mo + '|' + day;
+    /* Zale Dec 21 13:02 (picked "First pick + count"): this line never scrolls. The first pick gives way (it ends in "..." if it must),
+       while "+ 2 more" and the count always show in full; tapping the bar's filter spells every pick out */
+    if (sel._t !== key) { sel._t = key; sel.textContent = '';
+      var nm = document.createElement('b'); nm.className = 'ds-snm'; nm.textContent = v + tx; sel.appendChild(nm);
+      if (mo) { var em = document.createElement('em'); em.className = 'ds-smo'; em.textContent = mo; sel.appendChild(em); }
+      if (day) { var sp = document.createElement('span'); sp.textContent = day; sel.appendChild(sp); } }
   }
   function foldCard(C, B) {
     if (C.querySelector('.ds-fold-in')) return;
@@ -245,7 +261,10 @@
       /* review (Dec 21 night): one count, under the title; under the rail, a cue until a place is picked (Zale 03:18 'pick a neighborhood') */
       '#pkgl .pkgl-card.ds-farm:has(.pkgl-emb button[aria-pressed="true"]) .ds-fsel:not(#pkz){display:none!important}' +
       '#pkgl .pkgl-card.ds-farm:not(:has(.pkgl-emb button[aria-pressed="true"])) .ds-fsel:not(#pkz){display:block!important;font-size:0!important;margin:12px 0 0!important}' +
-      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"Pick a neighborhood  \\2192";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
+      /* Zale Dec 21 13:58: the "pick a neighborhood" prompt lives under the card (the Farm's list line), never inside the glass */
+      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-front .ds-tsub:not(#pkz),#pkgl .pkgl-card.ds-front .ds-tbtn:not(#pkz){display:none!important}' +
+      '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
       '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:44px!important;height:44px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
       /* review: one way out on a laptop: the card's back (to the guide) stays, the header's back disc steps aside while the Farm card is open */
       '@media (min-width:900px){html.pkgl-on .pk-dbk:not(#pkz){visibility:hidden!important}}' +
@@ -272,6 +291,18 @@
       var roots = [document]; var lh = document.querySelector('.lx-host'); if (lh && lh.shadowRoot) roots.push(lh.shadowRoot);
       roots.forEach(function (r) {
         [].forEach.call(r.querySelectorAll('.lub.ds-fold.ds-fold-on .lub-ser,.ds-wser'), function (el) {
+          /* Dec 21 12:39: with the ticket back in the top row the title has less room; it first shrinks a little (to 19px at most), and
+             only a title still too long after that scrolls, so a short one like "Pickathon 2027" sits still */
+          var pin = el.closest('.ds-stuck');
+          if (pin) {
+            /* measure with the scroll stopped (a running text-indent animation beats inline styles) and the title at its own size;
+               the room is the row's width less the logo, because the title box itself only ever wraps its text */
+            el.classList.remove('ds-mq'); el.style.fontSize = '';
+            var row = el.closest('.lub2,.ds-wr1'), lg = row && row.querySelector('.ds-glogo,.sx-gllogo,img');
+            var cs = row && getComputedStyle(row), room = row ? row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (lg ? lg.getBoundingClientRect().width + 10 : 0) : el.clientWidth;
+            var base = parseFloat(getComputedStyle(el).fontSize) || 24, need = el.scrollWidth;
+            if (need > room + 1 && room > 0) el.style.fontSize = Math.max(19, Math.floor(base * room / need * 10) / 10) + 'px';
+          } else if (el.style.fontSize) el.style.fontSize = '';
           var over = el.scrollWidth - el.clientWidth;
           if (el.classList.contains('ds-mq')) { el.style.textIndent = '0'; over = el.scrollWidth - el.clientWidth; el.style.textIndent = ''; }
           if (over > 4 && el.clientWidth > 0) { el.style.setProperty('--mqd', -(over + 28) + 'px'); el.style.setProperty('--mqt', Math.max(6, (over + 28) / 22 + 4).toFixed(1) + 's'); el.classList.add('ds-mq'); }
@@ -286,7 +317,9 @@
   }, 250);
   /* Dec 21 night (rubric: subject crop, faces in frame): on a wide hero a tall or square photo shows the band's faces, not their
      chests: the default 35% drop becomes 15% when the frame is much wider than the photo. A photo with its own position keeps it. */
-  var FACE = {"7f807e5c0f5b": [0.377, 0.179], "10bd956ba6af": [0.522, 0.154], "a9cc81a4c304": [0.499, 0.391], "e01f1f96711a": [0.521, 0.199], "16686f6ba5be": [0.791, 0.408], "8b9dd665b924": [0.483, 0.214]};
+  /* Zale 11:11 (crops back on past summers: Goth Babe not in frame): every hero photo's lead, placed by eye on the full set (Dec 21,
+     106 photos, work/design_studio/night_dec21/hero_faces_dec21.json), lands left of the names; a photo with no room to slide zooms a little (at most 1.45x) */
+  var FACE = {"00e087bc0e24":[0.47,0.08],"054321abc1c1":[0.32,0.3],"09a93782c5df":[0.381,0.285],"0abaa4f58d7f":[0.5,0.33],"0d77f967ee9a":[0.515,0.1],"0dd525518c66":[0.368,0.22],"11151869a7d6":[0.578,0.08],"16686f6ba5be":[0.791,0.408],"185a53de20dc":[0.59,0.18],"1b6be70ea90b":[0.502,0.3],"1dfa6a3885ee":[0.43,0.18],"20326566d48f":[0.724,0.357],"226fb635bedb":[0.626,0.342],"2cfbe848c3ae":[0.72,0.5],"32b09bb57dfd":[0.08,0.4],"342b704d3542":[0.559,0.294],"342bd5331097":[0.15,0.13],"381f3d28be6e":[0.483,0.25],"3899e0d52e62":[0.37,0.3],"39a727c9059f":[0.484,0.15],"3d37d6246a62":[0.515,0.24],"408a7ed6f1b7":[0.18,0.25],"4254ca069287":[0.598,0.25],"43194db09360":[0.83,0.25],"43b8860b04c7":[0.229,0.3],"4505f09be142":[0.353,0.169],"477a3686554f":[0.33,0.3],"4cec08f07fb7":[0.683,0.15],"4fd0f8c0459c":[0.88,0.4],"5260628873a5":[0.45,0.32],"535c24781f9d":[0.498,0.2],"580bf6989023":[0.379,0.17],"58173874df44":[0.4,0.35],"59ba4a8acf5a":[0.356,0.447],"5b9ef0962ce5":[0.234,0.3],"5c83f44e3bce":[0.596,0.243],"62ae54d61b1e":[0.629,0.15],"63596a4b3941":[0.45,0.4],"63fc26357b8b":[0.313,0.161],"641fb4e7b85c":[0.413,0.2],"6580c6bd2c91":[0.573,0.169],"71ed70a645b9":[0.519,0.1],"742f24e0d16e":[0.83,0.27],"74546321a743":[0.713,0.08],"77464df2f7be":[0.512,0.12],"7948434d8601":[0.43,0.3],"79891756348c":[0.432,0.08],"7c95b4cf1fc0":[0.554,0.456],"7d752bf95180":[0.83,0.25],"7f807e5c0f5b":[0.377,0.179],"81158b77e578":[0.294,0.16],"81a6eadda5a8":[0.458,0.24],"821c2b02ccb1":[0.318,0.196],"84e960e069da":[0.85,0.27],"84f10b56598b":[0.729,0.32],"850e3e26c02a":[0.459,0.393],"86ae47e8d959":[0.66,0.185],"89399cc8a736":[0.905,0.25],"899b46ddac66":[0.518,0.32],"8b5d44570a3d":[0.272,0.456],"8b9dd665b924":[0.483,0.214],"8bb6204280b4":[0.554,0.164],"8c8193bfe918":[0.38,0.22],"8d8f1f7ab805":[0.693,0.085],"8f84b34fdfbe":[0.25,0.48],"90ffed3f8a8e":[0.12,0.3],"921ff6f874bd":[0.64,0.25],"99374bf895a9":[0.865,0.22],"9d7c1597fa8d":[0.305,0.2],"9fabaf8620f2":[0.8,0.459],"9fd5e2e762d2":[0.34,0.1],"a057e649cebc":[0.471,0.412],"a0a689b758f4":[0.873,0.197],"a8bde207545f":[0.6,0.3],"a9cc81a4c304":[0.499,0.391],"abdffab40128":[0.319,0.12],"b100f4d16972":[0.545,0.261],"b29226f2e473":[0.407,0.275],"b2c2f394c53b":[0.278,0.25],"bfdb21a9a744":[0.632,0.15],"c00c8f375f88":[0.348,0.36],"c9320169545a":[0.598,0.25],"ca4ecdb2284d":[0.383,0.2],"ce0db01fcdf7":[0.37,0.256],"d540dd08cef6":[0.732,0.202],"d908beb903bd":[0.38,0.218],"db721f19bd00":[0.35,0.15],"e004664bd180":[0.72,0.25],"e0cf062cdf7a":[0.48,0.246],"e18110427340":[0.699,0.377],"e1a21bfe68ce":[0.339,0.309],"e31d1e0079cb":[0.826,0.2],"e4cd176e28c2":[0.169,0.25],"e5825f14ca4b":[0.48,0.4],"e9140b77a272":[0.353,0.09],"ef4a90471fe8":[0.526,0.171],"f3d06fbc2e77":[0.567,0.294],"f3f8f45eeaa1":[0.525,0.315],"f44d2cd8bc2a":[0.795,0.214],"f988684c1ab6":[0.439,0.12],"fe64454b7a55":[0.58,0.3],"ff88343f3e4a":[0.543,0.377],"10bd956ba6af":[0.522,0.154],"e01f1f96711a":[0.521,0.199]};
   setInterval(function () {
     try {
       document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
@@ -295,6 +328,20 @@
           st9.textContent = '.gl-nm .gl-nk:not(#pkz){font-size:13px!important;margin-bottom:8px!important}.gl-nm b:not(#pkz){font-size:22px!important;line-height:1.16!important}' +
             '.gl-nm b:nth-of-type(n+5):not(#pkz){font-size:19px!important}.gl-nm b:nth-of-type(n+9):not(#pkz){font-size:16px!important}';
           R.appendChild(st9); }
+        /* Zale 11:20: a name on the 2027 poster opens that band the way its lineup tile does: the player on the band, cued (the
+           2027 Lineup never plays on its own; play is on the photo) */
+        R.querySelectorAll('.ss-op .gl-nm').forEach(function (nm) {
+          if (nm._dsTap) return; nm._dsTap = 1; nm.removeAttribute('aria-hidden');
+          nm.style.setProperty('pointer-events', 'auto', 'important');
+          nm.addEventListener('click', function (e) {
+            var bb = e.target.closest && e.target.closest('b'); if (!bb) return;
+            var cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }, k = cn(bb.textContent);
+            var t = [].filter.call(R.querySelectorAll('.ss-lu27 .ss-c[data-an], .ss-lu .ss-c[data-an]'), function (c) { return cn(c.getAttribute('data-an')) === k; })[0];
+            if (t) { e.preventDefault(); e.stopPropagation(); t.click(); }
+          });
+          [].forEach.call(nm.querySelectorAll('b'), function (bb) { bb.setAttribute('role', 'button'); bb.tabIndex = 0; bb.style.cursor = 'pointer'; bb.style.pointerEvents = 'auto';
+            bb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bb.click(); } }); });
+        });
         R.querySelectorAll('.ss-op img.ss-ph').forEach(function (im) {
           if (!im.naturalWidth) return;
           /* Zale 08:49: the face sits left of the names, never under them: detected faces (OpenCV, Dec 21) place the photo so the
@@ -302,8 +349,14 @@
           var fk = (/([0-9a-f]{12})\.jpg/.exec(im.getAttribute('src') || '') || [])[1], fp = fk && FACE[fk];
           if (fp && im.clientWidth) {
             var fw = im.clientWidth, fh = im.clientHeight, sc = Math.max(fw / im.naturalWidth, fh / im.naturalHeight), W = im.naturalWidth * sc, H = im.naturalHeight * sc;
-            var px = W - fw > 1 ? Math.max(0, Math.min(1, (fp[0] * W - fw * 0.3) / (W - fw))) : 0.5, py = H - fh > 1 ? Math.max(0, Math.min(1, (fp[1] * H - fh * 0.34) / (H - fh))) : 0.5;
-            var v = Math.round(px * 100) + '% ' + Math.round(py * 100) + '%'; if (im.style.objectPosition !== v) im.style.objectPosition = v; return;
+            var px = W - fw > 1 ? Math.max(0, Math.min(1, (fp[0] * W - fw * 0.3) / (W - fw))) : 0.5, py = H - fh > 1 ? Math.max(0, Math.min(1, (fp[1] * H - fh * 0.3) / (H - fh))) : 0.5;
+            var v = Math.round(px * 100) + '% ' + Math.round(py * 100) + '%'; if (im.style.objectPosition !== v) im.style.objectPosition = v;
+            /* still under the names (right side, top half) on a tall frame: zoom from the right edge just enough to slide the lead left */
+            var fx2 = fp[0] * W - px * (W - fw), fy2 = fp[1] * H - py * (H - fh), z = 1;
+            if (fw / fh < 0.9 && fx2 > 0.36 * fw && fy2 < 0.5 * fh) z = Math.min(1.45, 0.64 * fw / Math.max(1, fw - fx2));
+            var tf = z > 1.01 ? 'scale(' + z.toFixed(3) + ')' : '', to = z > 1.01 ? '100% ' + Math.round(fy2) + 'px' : '';
+            if (im.style.transform !== tf) { im.style.transform = tf; im.style.transformOrigin = to; }
+            return;
           }
           var fr = im.clientWidth / Math.max(1, im.clientHeight), ar = im.naturalWidth / im.naturalHeight, d = im.getAttribute('style') || '';
           if (im._dsPo === undefined) im._dsPo = /50% 35%/.test(d) ? 1 : 0;
@@ -393,6 +446,8 @@
     var bgOf = function (e) { while (e) { var c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement || (e.getRootNode && e.getRootNode().host); } return '#2B2628'; };
     lu.classList.add('ds-fsheet'); lu.style.setProperty('--ds-fsheet-bg', bgOf(lu));
     F.push(f); align(f);
+    /* the card can grow after it first draws (fonts arrive, a line wraps on a narrower phone): measure again so the name stays clear */
+    try { var rz = 0; new ResizeObserver(function () { if (f.y > 4 || B.classList.contains('ds-stuck')) return; clearTimeout(rz); rz = setTimeout(function () { if (f.y <= 4) align(f); }, 120); }).observe(C); } catch (x) {}
   }
   /* Zale 20:11-20:15 (R025): one simple move. The card rides up with your finger and its title never changes size or speed, so it
      simply arrives at the top; on the way its line and Liner notes fade and tuck away, and the list follows the card's bottom edge
@@ -481,8 +536,8 @@
   }
   function fold() {
     if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}' +
-      /* Zale 19:10: in the installed app, search and tickets step aside while a bar is pinned (they return at the photo); the bar stays the card's own row */
-      '#pk-apptop .g:last-child{transition:opacity .2s ease}html.pk-apptop.pk-dsfold #pk-apptop .g:last-child,html.pk-apptop.ds-fpin #pk-apptop .g:last-child{opacity:0;pointer-events:none}'; document.head.appendChild(t); }
+      /* Zale 19:10 + Dec 21 12:39: a pinned bar sits in the top row, Back | bar | ticket; only the extra button (search or share) steps aside while pinned (it returns at the photo); the ticket stays */
+      '#pk-apptop .g:last-child .sr{transition:opacity .2s ease}html.pk-apptop.pk-dsfold #pk-apptop .g:last-child .sr,html.pk-apptop.ds-fpin #pk-apptop .g:last-child .sr,html.ds-pinbar #pk-apptop .g:last-child .sr{opacity:0;pointer-events:none}'; document.head.appendChild(t); }
     var any = false;
     F.forEach(function (f) {
       if (!f.op.isConnected) return;
@@ -500,7 +555,7 @@
     /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
     try {
       var pm = 0; F.forEach(function (f) { if (f.op.isConnected) pm = Math.max(pm, f.B.classList.contains('ds-stuck') ? 1 : (f.p || 0)); });
-      var rg = document.querySelector('#pk-apptop .g:last-child');
+      var rg = document.querySelector('#pk-apptop .g:last-child .sr');   /* Dec 21 12:39: only the extra button bows out; the ticket stays (the bar leaves it room) */
       if (rg) { var ro = Math.max(0, 1 - pm * 3); rg.style.opacity = ro < 1 ? ro.toFixed(3) : ''; rg.style.pointerEvents = ro < .5 ? 'none' : ''; }
     } catch (x) {}
   }
@@ -592,7 +647,10 @@
        the count sits small under it */
     var gnm = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim() || 'Music';
     var gl = { Architecture: ['Art & design', 'art'], Art: ['Art & design', 'art'], Mission: ['The mission', 'mission'], Sustainability: ['Sustainability', 'sustainability'] }[gnm];
-    if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
+    /* Zale Dec 21 13:53 (picked): before anything is picked the card is the guide's opening card, not "Music lineup" */
+    var front = st0.mode === 'front' && !st0.e;
+    C.classList.toggle('ds-front', !!front);
+    if (gt) { var want = front ? 'Pickathon Neighborhood Guide' : gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + dsGw(gnm) + ' lineup' : gnm + ' lineup'); if (gt._w !== want || !gt.querySelector('.ds-tlw')) { gt._w = want; var ws = want.split(' '), last = ws.pop(); gt.textContent = ws.length ? ws.join(' ') + ' ' : ''; var lw = document.createElement('span'); lw.className = 'ds-tlw'; lw.textContent = last; gt.appendChild(lw); var tb0 = C.querySelector('.ds-tbtn'); if (tb0) lw.appendChild(tb0); } }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       /* Zale 03:18: the chevron didn't read as changeable; the title carries the site's filter control (sliders, like Lineup's) */
@@ -702,4 +760,63 @@
   document.addEventListener('scroll', onScroll, true);
   addEventListener('resize', function () { F.forEach(align); fold(); if (FM) { farmMeasure(); farmFold(); } });
   setInterval(function () { run(); farm(); }, 400);
+
+  /* Farm one glass unit (Zale Dec 21 12:14-12:26, mock farm_one_glass_unit_dec21_draft3; Design: Sitewide Rules builds it, the Farm
+     only provides its card). While something plays on the phone Farm:
+     - half view: the place card carries a handle and the player row lives inside the same glass at its bottom, under a hairline;
+     - full page: the player is the same glass bar at the bottom;
+     - pulled all the way down: the card folds to its title row resting on the player; pull up (or tap) to bring it back.
+     Music never switches by itself: moving to another neighborhood changes the card only; the row keeps naming its own list. */
+  (function () {
+    var H = document.documentElement;
+    var st = document.createElement('style'); st.id = 'ds-unit-css';
+    var D = '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz#pkz)';
+    st.textContent = '@media (max-width:899px){' +
+      /* the handle shows on every half card, playing or not: it says "pull me up" */
+      /* Zale Dec 21 13:24: the band and year at the top label the photo; once the map shows (half or folded) the photo is gone, so its label and dots go too */
+      /* the photo label never runs under the top discs (Back left; share and ticket right) */
+      '#pkgl .pkgl-cap{left:64px!important;right:116px!important;width:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      'html.pkgl-half #pkgl .pkgl-cap,html.pkgl-half #pkgl .pkgl-dots{opacity:0!important;visibility:hidden!important;transition:opacity .2s ease}' +
+      'html.pkgl-half #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}' +
+      'html.ds-unit.pkgl-half #pkgl .pkgl-card{top:auto!important;bottom:8px!important;padding-bottom:98px!important}' +
+      'html.ds-unit.ds-ufold #pkgl#pkgl .pkgl-card.pkgl-card>:not(.pkgl-r1){display:none!important}' +
+      'html.ds-unit.ds-ufold #pkgl .pkgl-card{padding-top:20px!important}' +
+      /* the row: inside the card's glass, no box of its own */
+      'html.ds-unit.pkgl-half ' + D + '{left:12px!important;right:13px!important;bottom:8px!important;width:auto!important;height:86px!important;background:transparent!important;box-shadow:none!important;border-radius:0 0 26px 26px!important;border-top:1px solid rgba(242,237,227,.16)!important;overflow:hidden!important}' +
+      'html.ds-unit.pkgl-half ' + D + ' .pk-gbm .mh{display:none!important}' +
+      /* a smaller picture, so the list name and the band fit beside it */
+      'html.ds-unit ' + D + ' .pk-vo-fr{left:12px!important;top:20px!important;width:62px!important;height:44px!important;border-radius:9px!important}' +
+      'html.ds-unit ' + D + ' .pk-gbm.pk-gbm{left:84px!important;padding-left:0!important}html.ds-unit ' + D + ' .pk-gbm .pp{margin-left:4px!important}' +
+      'html.ds-unit ' + D + ' .pk-vo-cov .pk-vo-covp{display:none!important}' +
+      'html.ds-unit ' + D + ' .pk-gbm .ds-gk{gap:6px}html.ds-unit ' + D + ' .pk-gbm .ds-gk svg{display:none}html.ds-unit ' + D + ' .pk-gbm .ds-gk .ds-ul{flex:0 1 auto;letter-spacing:.05em}html.ds-unit ' + D + ' .pk-gbm .ds-gk .mk:not(#pkz#pkz){flex:none;text-transform:none!important;letter-spacing:0!important;color:#C9C2B5!important;font-weight:600!important}' +
+      /* the full page: the same glass, as a bar */
+      'html.ds-unit:not(.pkgl-half) ' + D + '{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;border-radius:24px!important;background:rgba(36,31,33,.55)!important;-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(242,237,227,.14)!important;overflow:hidden!important}' +
+      /* the list name leads the row's small line: gold caps, then the count */
+      '.pk-gbm .ds-gk .ds-ul{font:800 11px/1 var(--ds-font,"Bricolage Grotesque"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+      '.pk-gbm .ds-gk .ds-ul:empty{display:none}html:not(.pkgl-on) .pk-gbm .ds-gk .ds-ul{display:none}' +
+      '}';
+    document.head.appendChild(st);
+    setInterval(function () {
+      var dock = document.querySelector('.pk-vo.pk-gb.pk-vo-dock');
+      var on = innerWidth < 900 && H.classList.contains('pkgl-on') && !!dock && !!document.querySelector('#pkgl .pkgl-card');
+      H.classList.toggle('ds-unit', on);
+      if (!on || !H.classList.contains('pkgl-half')) H.classList.remove('ds-ufold');
+    }, 250);
+    /* pulling the half card down folds it onto the player; pulling up (or a tap) brings it back to half, not to the full page */
+    var y0 = null, onCard = false;
+    addEventListener('touchstart', function (e) {
+      if (!H.classList.contains('ds-unit') || !H.classList.contains('pkgl-half')) { y0 = null; return; }
+      var c = e.target.closest && e.target.closest('#pkgl .pkgl-card'); onCard = !!c;
+      y0 = c ? e.touches[0].clientY : null;
+    }, { capture: true, passive: true });
+    addEventListener('touchend', function (e) {
+      if (y0 == null) return;
+      var dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (H.classList.contains('ds-ufold')) {
+        if (dy < -40 || Math.abs(dy) < 8) { H.classList.remove('ds-ufold'); e.stopPropagation(); }
+        return;
+      }
+      if (dy > 60 && onCard && !(e.target.closest && e.target.closest('.pkgl-embw,.pkgl-emb'))) { H.classList.add('ds-ufold'); e.stopPropagation(); }
+    }, { capture: true, passive: true });
+  })();
 })();

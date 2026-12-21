@@ -2960,7 +2960,7 @@
         P + ' .pk-vo-pcv>.cap{position:absolute;left:28px;bottom:22px;z-index:2;font:600 15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#F2EDE3;text-shadow:0 1px 8px rgba(0,0,0,.5)}',
         P + ' .pk-vo-pcv>.pk-vo-cvr{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2.5px solid #F2CF62;background:rgba(21,17,15,.35);color:#F2CF62;display:grid;place-items:center;z-index:2;cursor:pointer;padding:0}',
         P + ' .pk-vo-pcv>.pk-vo-cvr svg{width:28px;height:28px;margin-left:3px}',
-        'html.pk-dcblur body>*:not(.pk-vo):not(script):not(style):not(link){filter:blur(14px) brightness(.55) saturate(.85)!important;transition:filter .3s ease}',
+        'html.pk-dcblur body>*:not(.pk-vo):not(script):not(style):not(link){filter:blur(14px) brightness(.4) saturate(.8)!important;transition:filter .3s ease}',
         'html.pk-dcblur .pk-vo.pk-vo-dc::before{background:transparent!important}',
         'html.pk-dcblur .pk-vo.pk-vo-dc{background:transparent!important}',
         'html.pk-dcblur .pk-vo:not(.pk-vo-dc){background:rgba(12,10,11,.35)!important}',
@@ -7484,6 +7484,11 @@
     m.innerHTML = '<i class="mh" aria-hidden="true"></i><button type="button" class="w" aria-label="Open the player"><p class="ds-gk"><span class="mk">Now playing</span> ' + GBI.up + '</p><p class="ds-gt"></p></button><button type="button" class="stb" aria-pressed="false">' + GBI.st.replace('26', '24').replace('26', '24') + '</button><button type="button" class="pp" aria-label="Pause">' + GBI.pz + '</button><button type="button" class="nx" aria-label="Next band">' + GBI.nx + '</button><button type="button" class="qu" aria-label="Up next">' + GBI.q + '</button><div class="pr" aria-hidden="true"><i></i></div>';
     o.appendChild(m);
     m.querySelector('.nx').onclick = function (e) { e.stopPropagation(); gbGo(1); };
+    /* the X that clears a kept player (shown only when you came back to it paused); pressing play keeps it and the X goes away */
+    var px = document.createElement('button'); px.type = 'button'; px.className = 'ds-px'; px.setAttribute('aria-label', 'Clear the player');
+    px.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    px.onclick = function (e) { e.stopPropagation(); PH.park = null; PH.live = null; try { close(true); } catch (x) {} PH.live = null; };
+    m.appendChild(px);
     m.querySelector('.qu').onclick = function (e) { e.stopPropagation(); gbQ(true); };
     /* Dec 20 13:56 (Zale): the mini has a handle, so it can be pulled up, not only tapped: it follows the finger and, past 40px or a
        flick, rises into the full player */
@@ -7653,7 +7658,9 @@
     try { var son = !!(window.__pkStar && window.__pkStar.has(k, a, X)); sb.setAttribute('aria-pressed', son ? 'true' : 'false'); sb.setAttribute('aria-label', (son ? 'Unstar ' : 'Star ') + a); } catch (x) {}
     if (GB.mini) {
       GB.mini.querySelector('.ds-gt').textContent = a;
-      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) mk.textContent = barK; barFit(GB.mini.querySelector('.ds-gt'));   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
+      /* Zale Dec 21 12:14-12:26 (Farm one glass unit): on the Farm the row inside the place card names the list it plays,
+         "PADDOCK MUSIC 3 of 15", so it reads right after the visitor moves on to another neighborhood */
+      var mk = GB.mini.querySelector('.ds-gk .mk'); if (mk) { mk.textContent = barK; var ul = GB.mini.querySelector('.ds-gk .ds-ul'); if (!ul) { ul = document.createElement('b'); ul.className = 'ds-ul'; mk.parentNode.insertBefore(ul, mk); } ul.textContent = document.documentElement.classList.contains('pkgl-on') ? (lab || mlab || '').replace(/^The (\d{4}) Lineup$/i, 'Pickathon $1') : ''; } barFit(GB.mini.querySelector('.ds-gt'));   /* mini is narrow: a lineup reads '3 of 85 · 2027' (bare year rule, Dec 14) */   /* mock v2 (Zale 23:46): the lineup's name is back on the mini; the star lives on the band card */   /* Zale 23:05: the series name and its ^ don't belong on the band; the console under it says which lineup */
       var ms = GB.mini.querySelector('.stb');
       ['data-pkstar', 'data-id', 'data-x', 'aria-pressed', 'aria-label'].forEach(function (k0) { var v0 = sb.getAttribute(k0); if (v0 == null) ms.removeAttribute(k0); else ms.setAttribute(k0, v0); });
     }
@@ -7685,7 +7692,9 @@
         });
       } catch (x) {}
     }
-    g.querySelector('.sc').scrollTop = 0;
+    /* a repaint of the same band on the same card (the notes arriving late, a tick) keeps where the visitor scrolled */
+    var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
+    if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
     gbSer(g);
     g.classList.toggle('ds-hasbk', !!(PH.dcStk && PH.dcStk.length));
   }
@@ -7758,7 +7767,11 @@
       Q0('.ggr .gtx em{font:600 12.5px/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
       Q0('.ggr .gnp{display:none;position:absolute;left:10px;top:10px;z-index:2;font:800 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#F2CF62!important;background:rgba(20,17,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(242,207,98,.55);padding:6px 9px;border-radius:999px}') +
       Q0('.ggr>button.on .gnp{display:block}') +
-      Q0('.gsea{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 0 0;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;cursor:pointer}') + Q0('.gsea svg{color:#F2CF62}');
+      Q0('.gyl{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}') + Q0('.gy{display:flex;align-items:center;gap:12px}') +
+      Q0('.gy img{flex:none;width:44px!important;height:44px!important;border-radius:10px!important;object-fit:contain!important;background:#F2EDE3!important;padding:3px!important;box-sizing:border-box}') +
+      Q0('.gyt{display:flex;flex-direction:column;gap:3px;min-width:0}') + Q0('.gyt b{font:800 14px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.12em!important;color:#F2CF62!important}') +
+      Q0('.gyt em{font:600 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
+            Q0('.gsea{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 0 0;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;cursor:pointer}') + Q0('.gsea svg{color:#F2CF62}');
   }
   function gbSer(g) {
     var sc = g.querySelector('.sc'); if (!sc) return;
@@ -7789,6 +7802,33 @@
         if (se.h) rd.appendChild(phEl('p', 'th', se.h));
         if (S.ln) rd.appendChild(phEl('p', 'ln', S.ln));
       }); } catch (x) {}
+      /* Zale Dec 21 11:20: an artist's own series has its own short notes, factual: their Pickathon summers as the year marks, each
+         with the stages they played that year, and how many sets over how many summers (from the timeline feed, never typed by hand) */
+      if (isA) try {
+        var an = (Q[0] && (Q[0].a || meta(Q[0]).a)) || shm.artist || '';
+        wep().then(function (D) {
+          var row = ((D && D.ar) || []).filter(function (x) { return x[0] === an; })[0], sl = row && row[1];
+          return sl ? dcTLLoad(sl) : null;
+        }).then(function (T) {
+          if (!T || !rd.isConnected) return;
+          var vis = (T.beats || []).filter(function (b) { return b.kind === 'pickathon'; }), ns = 0, ys = [];
+          vis.forEach(function (b) { var y = String(b.y || b.date || '').slice(0, 4); if (y && ys.indexOf(y) < 0) ys.push(y); ns += (b.sets || []).length || 1; });
+          if (!ys.length) (T.pickathon || []).forEach(function (y) { ys.push(String(y)); });
+          if (!ys.length) return;
+          ys.sort();
+          var lg = phEl('div', 'gyl');
+          ys.forEach(function (y) {
+            var b = vis.filter(function (v) { return String(v.y || v.date || '').slice(0, 4) === y; })[0], it = phEl('span', 'gy');
+            var im = document.createElement('img'); im.alt = 'Pickathon ' + y; im.src = 'i/yb/y' + y.slice(2) + '.webp'; it.appendChild(im);
+            var tx2 = phEl('span', 'gyt'); tx2.appendChild(phEl('b', '', y));
+            var st = ((b && b.sets) || []).map(function (z) { return /session/i.test(z.stage) ? z.stage.replace(/\s*Sessions?$/i, ' session') : z.stage; }).filter(Boolean);
+            if (st.length) tx2.appendChild(phEl('em', '', st.join(', ')));
+            it.appendChild(tx2); lg.appendChild(it);
+          });
+          rd.appendChild(phEl('p', 'ln', ns + (ns === 1 ? ' set' : ' sets') + ' over ' + ys.length + (ys.length === 1 ? ' summer' : ' summers')));
+          rd.appendChild(lg);
+        }).catch(function () {});
+      } catch (x) {}
       var gr = phEl('div', 'ggr'); w.appendChild(gr);
       Q.forEach(function (t, j) {
         var E = meta(t), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-j', j);
@@ -7814,6 +7854,18 @@
         var sm = b.querySelector('.gtx small'); if (!sm) return;
         var nm = (r && r.t) || meta(t).vn || '';
         if (nm) { sm.textContent = ''; if (r && r.si) { var mk = document.createElement('img'); mk.alt = ''; mk.src = r.si; mk.className = 'gsi'; sm.appendChild(mk); } sm.appendChild(document.createTextNode(nm)); }
+        /* Zale Dec 21 10:50: a full set (A Concert A Day) is marked as one: its top line names the stage it was filmed on (Video
+           Catalog's index, D.fsv), its song line says Full set, and it shows a set photo from the photo library (D.f), never the
+           ACAD thumbnail and never a picture another tile already uses */
+        var fs = D && D.fsv && D.fsv[u], ff = fs && (D.f || []).filter(function (z) { return z[0] === u; })[0];
+        if (fs) {
+          sm.textContent = ''; if (fs[1]) { var fmk = document.createElement('img'); fmk.alt = ''; fmk.src = fs[1]; fmk.className = 'gsi'; sm.appendChild(fmk); } sm.appendChild(document.createTextNode(fs[0] || 'A Concert A Day'));
+          var fe = b.querySelector('.gtx em'); if (!fe) { fe = document.createElement('em'); b.querySelector('.gtx').appendChild(fe); } fe.textContent = 'Full set';
+          var fp = ff && ff[3] ? src(ff[3]) : '', used = [].map.call(w.querySelectorAll('.ggr>button img:not(.gsi)'), function (z) { return z !== b.querySelector('img:not(.gsi)') ? String(z.src) : ''; });
+          var fim = b.querySelector('img:not(.gsi)');
+          if (fp && fim && used.every(function (z) { return z.indexOf(fp.split('/').pop()) < 0; })) { fim.src = fp; fim.style.objectPosition = ff[4] || '50% 35%'; return; }
+          if (fp && fim) { b.setAttribute('data-dupphoto', fp.split('/').pop()); }
+        }
         var still = (r && r.im) || (m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : '');
         var im = b.querySelector('img:not(.gsi)'); if (still && im) { if (m && !(r && r.im)) im.onload = function () { if (im.naturalWidth <= 120) im.src = 'https://i.ytimg.com/vi/' + m[1] + '/sddefault.jpg'; }; im.src = still; if (r && r.po) im.style.objectPosition = r.po; }
       });
@@ -7822,7 +7874,10 @@
     /* one card order (rubric A1): the series section sits after the band's notes and timeline and before If you like, which lives in
        the liner's shadow root, so the section moves in there (with its own copy of the styles) once the liner has drawn */
     (function place(n) {
+      /* Zale Dec 21 11:20 (supersedes 10:41 and 10:48): every card, an artist's own series too, keeps the one template: the episode
+         (band, liner notes), then the series notes, then the episodes. Coming from a timeline, the card scrolls down to them instead. */
       var L = g.querySelector('.gbn'), R = L && L.shadowRoot, yl = R && R.querySelector('section.shelf.yl');
+
       if (yl) {
         if (!R.getElementById('ds-gser-s')) { var s2 = document.createElement('style'); s2.id = 'ds-gser-s'; s2.textContent = gbSerCss('') + '.shelf.yl em,.shelf.yl .ut em{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important}'; R.appendChild(s2); }
         if (w.nextSibling !== yl) yl.parentNode.insertBefore(w, yl);
@@ -7835,7 +7890,7 @@
       sb.textContent = 'html body .pk-gbc.ds-hasbk .gc.l svg:not(#pkz){transform:rotate(90deg);transition:transform .2s}' +
         'html body .ds-ser1 .pk-gbq:not(#pkz),html body .ds-ser1 .qu[aria-label="Up next"]:not(#pkz),html body .ds-ser1 .qu[aria-label="Back to the list"]:not(#pkz){display:none!important}';
       document.head.appendChild(sb); }
-    if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc '); document.head.appendChild(st); }
+    if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc .sc:not(#pkz):not(#pky) '); document.head.appendChild(st); }
   }
   /* both play buttons (the card's and the slim row's) always show the same thing */
   function gbIcons(pl) {
@@ -8125,9 +8180,13 @@
     g.hidden = false;
     g.style.transform = '';
     o.classList.add('pk-gb');
-    if (fr && !PH.paused) { try { phPP(); } catch (x) {} }
-    GB.loaded = -1;
+    /* Zale Dec 21 11:20: from a band's timeline into their own series ("Viagra Boys at Pickathon"), the video that is playing keeps
+       playing (no reload, no restart) and the card scrolls down to the series' episodes; the page keeps the one template above it */
+    var keep = !!(shm && shm.artist && fr && !PH.paused && GB.lu && Q[i] && Q[i].u === GB.lu);
+    if (!keep && fr && !PH.paused) { try { phPP(); } catch (x) {} }
+    if (keep) { GB.loaded = i; GB.wt = 0; } else GB.loaded = -1;
     gbPaint();
+    if (keep) [1200, 2200].forEach(function (dl) { setTimeout(function () { try { var sc = g.querySelector('.sc'), w = sc && (sc.querySelector('.gser') || (g.querySelector('.gbn') && g.querySelector('.gbn').shadowRoot && g.querySelector('.gbn').shadowRoot.querySelector('.gser'))); if (sc && w) sc.scrollTo({ top: sc.scrollTop + w.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12 }); } catch (x) {} }, dl); });
     gbState('card', false);
     gbWarm();
     gbQMake();
@@ -8262,6 +8321,8 @@
       '.pk-vo.pk-gb.pk-vo-dock .pk-vo-x:not(#pkz#pkz){display:none!important}',
       /* Dec 20 14:33 (Zale): minimized, the bar turns to glass and shows a bigger handle */
       '.pk-gbm .qu{width:40px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}',
+      '.pk-gbm .ds-px{display:none;width:40px;height:44px;flex:none;place-items:center;padding:0;border:0;background:none;color:var(--ds-text);cursor:pointer}.pk-gbm .ds-px svg{width:22px;height:22px}',
+      '.pk-vo.ds-parked .pk-gbm .ds-px{display:grid}.pk-vo.ds-parked .pk-gbm .qu:not(#pkz#pkz){display:none!important}',
       '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz){background:rgba(44,38,40,.86)!important;-webkit-backdrop-filter:blur(24px) saturate(1.4)!important;backdrop-filter:blur(24px) saturate(1.4)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25),0 12px 34px rgba(0,0,0,.45)!important}',
       '.pk-gbm .ds-gk:not(#pkz),.pk-gbc .gdk .dn .dk{white-space:nowrap;overflow:hidden}',
       '.pk-gbm .mh{position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.5);pointer-events:none}',
@@ -8478,15 +8539,39 @@
     var seg = function () { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); };
     var rt0 = seg();
     window.addEventListener('hashchange', function () {
-      var rt = seg(); if (rt === rt0) return; rt0 = rt;
+      var rt = seg(); if (rt === rt0) return; var rtOld = rt0; rt0 = rt;
       if (document.visibilityState === 'hidden') return;
       try {
         /* Zale 00:31: a mini player on other pages would cover their buttons, so leaving the page stops the music and closes the player
            (a small now-playing mark in the header comes later) */
-        if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) return;
+        if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || dskMQ()) { if (!dskMQ() && PH.live && PH.live.rt === rtOld && Date.now() - PH.live.at < 2500) PH.park = PH.live; parkBack(rt); return; }
+        /* Zale Dec 21 11:20-11:52: leaving a page stops the music, but what you were playing is kept for that page; coming back puts
+           it back where you were, paused, as the mini bar with an X to clear it. Same on every page. */
+        try { if (Q && Q.length) PH.park = { rt: rtOld, Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm, t: nowT() }; } catch (x) {}
         close(true);
       } catch (x) {}
+      parkBack(rt);
     });
+    /* what is playing right now, kept fresh, so a page change that closes the player anywhere still knows what to keep */
+    setInterval(function () { try { if (o && o.isConnected && !o.classList.contains('pk-vo-idle') && Q && Q.length && !PH._parking) PH.live = { rt: seg(), Q: Q, i: i, lab: curLab, yr: curYr, ctx: shm, t: nowT(), at: Date.now() }; } catch (x) {} }, 500);
+    setInterval(function () { try { if (o && o.classList.contains('ds-parked') && (!o.classList.contains('pk-vo-dock') || (GB.el && GB.el.classList.contains('is-play')))) o.classList.remove('ds-parked'); } catch (x) {} }, 400);
+    function parkBack(rt) {
+      var P = PH.park; if (!P || P.rt !== rt || dskMQ()) return;
+      setTimeout(function () {
+        if (PH.park !== P || seg() !== rt || (o && o.isConnected && !o.classList.contains('pk-vo-idle'))) return;
+        PH.park = null;
+        try {
+          PH._parking = 1; show(P.Q, P.lab, undefined, P.yr, P.ctx, P.i);
+          setTimeout(function () {
+            try { if (!PH.paused) phPP(); } catch (x) {}
+            try { phDock(true); } catch (x) {}
+            try { if (P.t > 3) seekTo(P.t); } catch (x) {}
+            try { if (o) o.classList.add('ds-parked'); } catch (x) {}
+            PH._parking = 0;
+          }, 700);
+        } catch (x) { PH._parking = 0; }
+      }, 900);
+    }
     window.addEventListener('pk-vo-close', function () { SB.off = false; setTimeout(sbSync, 60); });
     window.addEventListener('scroll', function () { if (SB.el && !SB.el.hidden && !SB.rq) { SB.rq = 1; requestAnimationFrame(function () { SB.rq = 0; conSync(); }); } }, { passive: true });
     setInterval(function () { if (!document.hidden) sbSync(); }, 700);

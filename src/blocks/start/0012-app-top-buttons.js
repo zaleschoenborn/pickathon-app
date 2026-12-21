@@ -44,7 +44,7 @@
          behind the header so its discs and the words scrolling under them stay readable */
       'html body .pk-fpbk{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
       '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0))}' +
-        'html.pk-apptop-off body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
+        'html.pk-apptop-off body::after,html.ds-pinbar body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
   /* Back always goes one step (Zale 09:09): inside Watch or the Lineup a view has its own history (channel, series, artist, search),
@@ -77,6 +77,9 @@
       var st = document.createElement('style'); st.id = 'ds-hdr-sh'; st.textContent = SHB; r.appendChild(st);
     });
     /* a browser tab has no app header: inside a view, search is a solid disc top right that opens the site search */
+    /* the header shade never lies over a pinned bar (the Lineup or series title bar): it greyed the pinned title */
+    var pin = false; [].forEach.call(document.querySelectorAll('.lx-host'), function (h) { var r = h.shadowRoot; if (r && r.querySelector('.ds-stuck,.lub.ds-fold-on.ds-stuck')) pin = true; });
+    H.classList.toggle('ds-pinbar', pin || H.classList.contains('pk-lu27pin'));
     var inView = !!lxBack() && window.innerWidth < 900;
     H.classList.toggle('ds-lxview', inView);
     if (inView && !document.getElementById('ds-fpsr') && document.body) {
@@ -84,10 +87,52 @@
       b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
       b.onclick = function () { var h = document.querySelector('#root header button[aria-label="Search the site"]'); if (h) h.click(); else location.hash = '#/search'; };
       document.body.appendChild(b);
-      var c = document.createElement('style'); c.textContent = '#ds-fpsr{left:auto!important;right:calc(12px + env(safe-area-inset-right,0px));display:none!important}html.ds-lxview:not(.pk-apptop) #ds-fpsr{display:grid!important}';
+      var c = document.createElement('style'); c.textContent = '#ds-fpsr{left:auto!important;right:calc(64px + env(safe-area-inset-right,0px));display:none!important}html.ds-lxview:not(.pk-apptop):not(.ds-pinbar) #ds-fpsr{display:grid!important}';
       document.head.appendChild(c);
     }
+    /* Zale Dec 21 12:36 (picked "Ticket right + one extra"): in a browser tab the ticket is always the rightmost top button on every
+       full page; it hides only in the ticket steps and the full-size player. If the page already draws its own ticket there, ours stays away. */
+    var tkr = /^#\/(tickets|checkout)/.test(location.hash || ''), full = H.classList.contains('pk-fullpg') || inView || H.classList.contains('pkgl-on');
+    var vo = document.querySelector('.pk-vo:not(.pk-vo-dock):not([hidden])');
+    /* the page's own ticket counts only if it is really on top in that spot (the Farm's sits under its full page) */
+    var own = false; try { var hs = document.elementsFromPoint(innerWidth - 34, 34); for (var hi = 0; hi < hs.length; hi++) { var hn = hs[hi]; if (hn.id === 'ds-fptk' || (hn.closest && hn.closest('#ds-fptk'))) continue; own = !!(hn.closest && hn.closest('.pkpl-tixd,[aria-label="Tickets"]')); break; } } catch (x) {}
+    var ft = document.getElementById('ds-fptk');
+    if (!ft && document.body) {
+      ft = document.createElement('button'); ft.type = 'button'; ft.id = 'ds-fptk'; ft.className = 'pk-fpbk'; ft.setAttribute('aria-label', 'Tickets');
+      ft.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>';   /* the app's own ticket mark, same look */
+      ft.onclick = function () { location.hash = (window.__pkTkSt && window.__pkTkSt.href) || '#/tickets'; };
+      document.body.appendChild(ft);
+      var c2 = document.createElement('style'); c2.textContent = '#ds-fptk{position:fixed!important;top:calc(12px + env(safe-area-inset-top,0px))!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:auto!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;place-items:center;color:#F2EDE3!important;background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;z-index:60;cursor:pointer;display:none!important}#ds-fptk svg{width:20px;height:20px}' +
+        /* Zale Dec 21 (picked "Dark disc, gold mark"): one ticket disc sitewide, dark like Back, its mark gold; the Farm's own too */
+        '#ds-fptk svg,#pk-apptop .tk svg{color:#F2CF62!important;stroke:#F2CF62!important}html.ds-fptk-on:not(.pk-apptop) #ds-fptk{display:grid!important}html.pkgl-on #ds-fptk{z-index:2147482000!important}' +
+        /* the Farm's own share disc moves left of the ticket (one extra, never in the ticket's spot) */
+        '#pkgl .pkgl-top .pkgl-sh{margin-right:52px}' +
+        /* Dec 21 09:09: the top discs are solid everywhere, the Farm's too, so Back, share and the ticket read as one set */
+        '#pkgl .pkgl-top .ds-gicon:not(#pkz){background:rgba(30,26,28,.93)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important}' +
+        /* the app's right-hand buttons sit on the same line as the full page's Back (12px), so the pinned row reads as one row */
+        'html.pk-apptop.pk-fullpg #pk-apptop .g:last-child{transform:translateY(4px)}';
+      document.head.appendChild(c2);
+    }
+    /* the Farm draws its own ticket disc with very strong rules; inline !important brings it to the one sitewide look (dark, gold mark) */
+    [].forEach.call(document.querySelectorAll('.pkpl-tixd'), function (e) { if (e._dsTk) return; e._dsTk = 1;
+      [['background', 'rgba(30,26,28,.93)'], ['color', '#F2CF62'], ['box-shadow', '0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)'], ['-webkit-backdrop-filter', 'none'], ['backdrop-filter', 'none'], ['width', '44px'], ['height', '44px']].forEach(function (p) { e.style.setProperty(p[0], p[1], 'important'); }); });
+    H.classList.toggle('ds-fptk-on', full && !tkr && !vo && !own && window.innerWidth < 900);
   }, 700);
+  /* Zale 01:32 (design_home-310): when a player opens over a page, everything playing behind it stops (preview loops on Home,
+     Lineup, the Farm and Watch, in the page or inside a page's shadow root) and starts again when the player closes or docks */
+  function bgVids() {
+    var out = [].slice.call(document.querySelectorAll('video'));
+    [].forEach.call(document.querySelectorAll('.lx-host,[data-shadow]'), function (h) { if (h.shadowRoot) out = out.concat([].slice.call(h.shadowRoot.querySelectorAll('video'))); });
+    return out.filter(function (v) { return !(v.closest && v.closest('.pk-vo')); });
+  }
+  function bgSync() {
+    var vo = document.querySelector('.pk-vo:not(.pk-vo-dock):not([hidden])'), open = !!(vo && vo.getClientRects().length && getComputedStyle(vo).visibility !== 'hidden');
+    bgVids().forEach(function (v) {
+      if (open) { if (!v.paused) { v._dsBg = 1; try { v.pause(); } catch (x) {} } }
+      else if (v._dsBg) { v._dsBg = 0; try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (x) {} }
+    });
+  }
+  setInterval(bgSync, 500);
   if (!isApp()) return;
   var SV = {
     s: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
@@ -205,8 +250,13 @@
               var fb = n.getBoundingClientRect();
               hits = n.contentDocument.elementsFromPoint(cx - fb.left, cy - fb.top);
             }
+            var cov = false;   /* a pinned bar covers what scrolls under it: a tile's star below the bar is not a control in our spot */
             hits.forEach(function (m) {
-              if (!own && !bar.contains(m) && m.closest) own = m.closest('button,a[href],[role=button],input,label,form');
+              if (cov || own || bar.contains(m) || !m.closest) return;
+              own = m.closest('button,a[href],[role=button],input,label,form');
+              /* a control that is folded away (opacity 0, e.g. the season chips waiting in a pinned title row) is not in our spot */
+              for (var q = own; own && q && q.nodeType === 1; q = q.parentElement || (q.getRootNode && q.getRootNode().host)) { var qs = getComputedStyle(q); if (qs.visibility === 'hidden' || +qs.opacity === 0) { own = null; break; } }
+              if (!own && m.closest('.ds-stuck')) cov = true;
             });
           });
         }
@@ -228,4 +278,19 @@
     new MutationObserver(function () { sync(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   } catch (e) {}
   if (document.readyState !== 'loading') sync();
+})();
+/* Zale Dec 21 11:52 ("let's make that a smooth transition between pages"): moving to another page fades the new page in quickly
+   (about 220ms, no slide, no zoom). A change inside the same page (a filter, a season, a query) does not fade. Reduced motion: none. */
+(function () {
+  var H = document.documentElement;
+  var st = document.createElement('style');
+  st.textContent = '@keyframes dsXf{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:no-preference){html.ds-xf #root{animation:dsXf .22s ease-out both}}';
+  (document.head || H).appendChild(st);
+  var seg = function () { return (String(location.hash).replace(/^#\/?/, '').split(/[\/?&]/)[0] || 'home').toLowerCase(); };
+  var s0 = seg(), tm = 0;
+  addEventListener('hashchange', function () {
+    var s1 = seg(); if (s1 === s0) return; s0 = s1;
+    H.classList.remove('ds-xf'); void H.offsetWidth; H.classList.add('ds-xf');
+    clearTimeout(tm); tm = setTimeout(function () { H.classList.remove('ds-xf'); }, 320);
+  });
 })();
