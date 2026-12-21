@@ -618,7 +618,7 @@
     var d = C.querySelector('.ds-fdays'); if (d) { d.style.display = p > 0 ? 'flex' : ''; d.style.overflow = 'hidden'; d.style.maxHeight = p > 0 ? (54 * p).toFixed(1) + 'px' : ''; d.style.marginTop = p > 0 ? (10 * p).toFixed(1) + 'px' : ''; d.style.opacity = p > 0 ? String(Math.max(0, p * 1.6 - .6)) : ''; }
     C.style.left = p > 0 ? (f.l0 * (1 - p)).toFixed(1) + 'px' : ''; C.style.right = p > 0 ? (f.r0 * (1 - p)).toFixed(1) + 'px' : '';
     var rr = p > 0 ? (22 * (1 - p)).toFixed(1) + 'px' : ''; C.style.borderTopLeftRadius = rr; C.style.borderTopRightRadius = rr;
-    var r1 = C.querySelector('.pkgl-r1'); if (r1) r1.style.paddingLeft = r1.style.paddingRight = p > 0 ? (52 * p).toFixed(1) + 'px' : '';
+    var r1 = C.querySelector('.pkgl-r1'); if (r1) { r1.style.paddingLeft = p > 0 ? (52 * p).toFixed(1) + 'px' : ''; r1.style.paddingRight = p > 0 ? (66 * p).toFixed(1) + 'px' : ''; }   /* Zale 03:03: the pinned title and its ring stay clear of the share button */
     C.style.paddingTop = p > 0 ? (f.pt0 + (16 - f.pt0) * p).toFixed(1) + 'px' : '';
   }
   function farmMeasure() {
