@@ -2449,7 +2449,7 @@
     /* Zale Dec 21 01:37-01:45: every card has a Back arrow that returns to the card you came from (the episode you were on), so
        remember the card that is open before another one replaces it */
     try {
-      if (!PH._dcBackGo && dcOn() && o && o.isConnected && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && Q && Q.length && Q[i] && list && list.length && !(list[i0 || 0] && Q[i] && list[i0 || 0].u === Q[i].u)) {
+      if (!PH._dcBackGo && (dcOn() || (o && o.classList.contains('pk-gb') && GB.el && !GB.el.hidden)) && o && o.isConnected && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && Q && Q.length && Q[i] && list && list.length && !(list.length === Q.length && list[0] && Q[0] && list[0].u === Q[0].u && String(label || '') === String(curLab || ''))) {
         PH.dcStk = (PH.dcStk || []).slice(-7); PH.dcStk.push({ Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm });
       }
     } catch (x) {}
@@ -7656,6 +7656,7 @@
     }
     g.querySelector('.sc').scrollTop = 0;
     gbSer(g);
+    g.classList.toggle('ds-hasbk', !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
      'Lake Street Dive at Pickathon') carries the same parts as the desktop card after the band's notes: the series and this
@@ -7665,8 +7666,17 @@
     if (!curYr || !curYr.ys) return;
     var ov = phEl('div'); ov.id = 'ds-gsea';
     var sh = phEl('div', 'sh'); ov.appendChild(sh);
-    sh.appendChild(phEl('i', 'hd'));
-    sh.appendChild(phEl('p', 'k', 'Seasons'));
+    /* Zale 08:58 ("it won't close"): the sheet always shows its way out: a Back button top left, the handle and the dimmed area close it,
+       and so does a pull down on the sheet */
+    var kill = function () { ov.remove(); document.removeEventListener('keydown', esc, true); }, esc = function (e) { if (e.key === 'Escape') kill(); };
+    document.addEventListener('keydown', esc, true);
+    var hd0 = phEl('i', 'hd'); hd0.onclick = function (e) { e.stopPropagation(); kill(); }; sh.appendChild(hd0);
+    var tp = phEl('div', 'tp'), bk = phEl('button', 'bk'); bk.type = 'button'; bk.setAttribute('aria-label', 'Back');
+    bk.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+    bk.onclick = function (e) { e.stopPropagation(); kill(); };
+    tp.appendChild(bk); tp.appendChild(phEl('p', 'k', 'Seasons')); sh.appendChild(tp);
+    var ty0 = null; sh.addEventListener('touchstart', function (e) { ty0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    sh.addEventListener('touchmove', function (e) { if (ty0 !== null && e.touches[0].clientY - ty0 > 70) { ty0 = null; kill(); } }, { passive: true });
     var gr = phEl('div', 'gr'); sh.appendChild(gr);
     curYr.ys.map(String).slice().sort(function (a, c) { return +c - +a; }).forEach(function (y) {
       var pk = null; try { pk = curYr.peek ? curYr.peek(y) : null; } catch (x) {}
@@ -7675,17 +7685,17 @@
       var n = cur ? Q.length : pk && pk.n, hl = (cur ? shm.h : pk && pk.h) || '';
       it.appendChild(phEl('small', '', n ? n + (n === 1 ? ' episode' : ' episodes') : ''));
       if (hl) it.appendChild(phEl('em', '', hl));
-      it.onclick = function (e) { e.stopPropagation(); ov.remove(); if (cur) return; var rr = null; try { rr = curYr.pick(y); } catch (x) {} if (rr && rr.list && rr.list.length) show(rr.list, rr.label, true, rr.yr, rr.ctx); };
+      it.onclick = function (e) { e.stopPropagation(); kill(); if (cur) return; var rr = null; try { rr = curYr.pick(y); } catch (x) {} if (rr && rr.list && rr.list.length) show(rr.list, rr.label, true, rr.yr, rr.ctx); };
       gr.appendChild(it); (gr._it || (gr._it = [])).push({ el: it, y: y, cur: cur, n: n });
     });
     seaDress(gr._it || []);
-    ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    ov.onclick = function (e) { if (e.target === ov) kill(); };
     if (!document.getElementById('ds-gsea-css')) {
       var st = document.createElement('style'); st.id = 'ds-gsea-css';
       st.textContent = '#ds-gsea{position:fixed;inset:0;z-index:2147483640;background:rgba(10,8,9,.45);display:flex;align-items:flex-end}' +
         '#ds-gsea .sh{width:100%;max-height:82svh;overflow:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:rgba(36,31,33,.72);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}' +
         '#ds-gsea .hd{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);margin:0 auto 14px}' +
-        '#ds-gsea .k{margin:0 0 12px;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
+        '#ds-gsea .tp{display:flex;align-items:center;gap:12px;margin:0 0 12px}#ds-gsea .bk{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,17,18,.45);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5);color:#F2EDE3;display:grid;place-items:center;cursor:pointer}#ds-gsea .hd{cursor:pointer;padding:6px 0}#ds-gsea .k{margin:0;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
         '#ds-gsea .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}' +
         '#ds-gsea .it{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:96px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18);color:#F2EDE3;text-align:left;cursor:pointer}' +
         '#ds-gsea .it.on{background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}#ds-gsea .it.on b{color:#F2CF62}' +
@@ -7723,7 +7733,8 @@
     var sc = g.querySelector('.sc'); if (!sc) return;
     var isS = !!(shm && /^ser:/.test(shm.key || '')), isA = !!(shm && shm.artist);
     var L0 = g.querySelector('.gbn'), w = sc.querySelector(':scope > .gser') || (L0 && L0.shadowRoot && L0.shadowRoot.querySelector('.gser'));
-    if (!(isS || isA) || Q.length < 2) { if (w) w.remove(); return; }
+    var on1 = (isS || isA) && Q.length >= 2; g.classList.toggle('ds-ser1', on1); if (o) o.classList.toggle('ds-ser1', on1);
+    if (!on1) { if (w) w.remove(); return; }
     var key = (shm.key || '') + '|' + (shm.y || '') + '|' + Q.length;
     if (!w || w._k !== key) {
       if (w) w.remove();
@@ -7789,6 +7800,10 @@
       if (w.parentNode !== sc && !(R && R.contains(w))) sc.appendChild(w);
       if (n < 20) setTimeout(function () { if (GB.el === g && sc.contains(w) || (R && R.contains(w))) place(n + 1); }, 500);
     })(0);
+    if (!document.getElementById('ds-gbbk')) { var sb = document.createElement('style'); sb.id = 'ds-gbbk';
+      sb.textContent = 'html body .pk-gbc.ds-hasbk .gc.l svg:not(#pkz){transform:rotate(90deg);transition:transform .2s}' +
+        'html body .ds-ser1 .pk-gbq:not(#pkz),html body .pk-gbc.ds-ser1 .gdk .gq:not(#pkz){display:none!important}';
+      document.head.appendChild(sb); }
     if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc '); document.head.appendChild(st); }
   }
   /* both play buttons (the card's and the slim row's) always show the same thing */
@@ -8067,6 +8082,10 @@
   /* pull down / close: playing -> the mini player at the bottom; not playing -> back to the page, the series bar returns */
   function gbDown() {
     if (GQ && !GQ.hidden) gbQ(false, true);
+    /* Zale 09:01: a card opened from inside another (an artist's own series from the Galaxy Barn timeline) goes back to that card
+       first: the top-left button turns into Back and a pull down returns there, before it ever minimizes */
+    var st = PH.dcStk || [];
+    if (st.length) { var p = st.pop(); PH._dcBackGo = 1; try { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); } finally { PH._dcBackGo = 0; } return; }
     if (GB.st === 'play' && fr && !PH.paused) { phDock(true); return; }
     phBack();
   }
