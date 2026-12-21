@@ -23,9 +23,12 @@
       var keep = O.at(), tr = el.style.transition, tf = el.style.transform;
       el.style.transition = 'none';
       el.style.transform = 'none';
+      /* a stop may place the sheet by a transform class, so each stop is measured with the inline transform cleared (Zale 22:23: the
+         queue snapped instead of gliding because every stop measured the same) */
       tops = O.stops.map(function (f) {
         if (f === 'close') return innerHeight;
         f();
+        el.style.transform = '';
         return Math.round(el.getBoundingClientRect().top);
       });
       if (keep >= 0 && O.stops[keep] !== 'close') O.stops[keep]();
@@ -75,15 +78,10 @@
         setTimeout(function () { el.style.transition = 'none'; O.close(); el.style.transform = ''; setTimeout(function () { el.style.transition = ''; }, 30); }, 340);
         return;
       }
-      el.style.transition = 'none';
-      O.stops[k]();
-      el.style.transform = 'none';
-      var nt = Math.round(el.getBoundingClientRect().top);
-      el.style.transform = 'translateY(' + (cur - nt) + 'px)';
-      void el.offsetWidth;
+      /* glide to the stop from where the finger left it, then hand over to the stop's own class with no jump */
       el.style.transition = ease;
-      el.style.transform = 'translateY(0)';
-      setTimeout(function () { el.style.transform = ''; el.style.transition = ''; }, 360);
+      el.style.transform = 'translateY(' + (tops[k] - nat) + 'px)';
+      setTimeout(function () { el.style.transition = 'none'; O.stops[k](); el.style.transform = ''; void el.offsetWidth; setTimeout(function () { el.style.transition = ''; }, 30); }, 350);
     }
     (O.grips || []).concat(O.body ? [O.body] : []).forEach(function (g) {
       if (!g || g._pkSD) return;

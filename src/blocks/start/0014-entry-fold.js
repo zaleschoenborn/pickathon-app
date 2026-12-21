@@ -310,6 +310,12 @@
      flush to the top as the pinned bar; the bottom bar steps aside (the bottom is only for the player). Guide and neighborhood both change in
      place: the guide pill, then every neighborhood spelled out by name; pinned, the days join the bar. Controls press the page's own buttons. */
   var FCSS = '@media (max-width:899px){' +
+    /* Zale 22:23: the place card says less, so the photo can be taller: no play ring or "Up first" in the card (play lives in the
+       videos and the bar), the line runs to two lines instead of cutting off, and the flat "Paddock 15 sets" and "Schedule" rows give
+       way to a real header at the top of the list ("Paddock schedule") */
+    '#pkgl .pkgl-card.ds-farm .pkgl-play,#pkgl .pkgl-card.ds-farm .pkgl-up,#pkgl .pkgl-card.ds-farm .pkgl-schrow,#pkgl .pkgl-card.ds-farm .ds-fsel{display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-hk{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}' +
+    '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
     'html.pkgl-on .pkgl-card.ds-farm.ds-ffold{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
@@ -354,6 +360,8 @@
     if (ew && emb && !C.querySelector('.ds-fsel')) { var sl = document.createElement('p'); sl.className = 'ds-fsel'; ew.parentNode.insertBefore(sl, ew.nextSibling); }
     var sr = C.querySelector('.pkgl-schrow span'), fs = C.querySelector('.ds-fsel');
     if (fs) { var pr = C.querySelector('.pkgl-emb [aria-pressed="true"]'), k = (sr && sr.textContent || '').trim() + (pr ? '|' + pr.getAttribute('aria-label') : ''), parts = (sr && sr.textContent || '').trim().split(' \u00b7 '); if (pr) parts[0] = pr.getAttribute('aria-label'); if (fs._k !== k) { fs._k = k; fs.textContent = parts[0] || ''; if (parts[1]) { var sp = document.createElement('span'); sp.textContent = parts[1]; fs.appendChild(sp); } } }
+    var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
+    if (lst) { var hh = (pr2 ? pr2.getAttribute('aria-label') + ' ' + (gd ? gd.toLowerCase() + ' ' : '') : (gd || 'The farm') + ' ') + 'schedule'; if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh); }
     var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
     if (real && !dd) {
       dd = document.createElement('div'); dd.className = 'ds-fdays'; dd.setAttribute('role', 'tablist'); dd.setAttribute('aria-label', 'Days');

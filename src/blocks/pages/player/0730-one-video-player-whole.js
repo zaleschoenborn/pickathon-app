@@ -7646,10 +7646,9 @@
     r.onclick = function () {
       gbQ(false);
       if (j === i) return;
-      var was = GB.st === 'play' && fr && !PH.paused;
-      if (!was && fr && !PH.paused) phPP();
+      /* Zale 22:23: picking a band in Up next plays that band (it stayed on the one before) */
       i = j; gbPaint(); GB.wt = 0;
-      if (was) { GB.loaded = -1; gbPlayGo(); } else if (GB.st === 'play') gbState('card', false);
+      GB.loaded = -1; gbPlayGo();
       var sc0 = GB.el && GB.el.querySelector('.sc'); if (sc0 && !was) sc0.scrollTop = 0;
     };
     return r;
