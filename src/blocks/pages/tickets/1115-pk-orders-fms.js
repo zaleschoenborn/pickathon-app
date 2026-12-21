@@ -8,14 +8,14 @@
       (#pk-stripe-address, #pk-stripe-payment), and turned into a payment method when the buyer pays. Card details go
       straight from the buyer's browser to Stripe; neither this site nor the FMS ever sees them.
    The Stripe key is the test publishable key the FMS sends with each hold (never a secret key).
-   Not in this pass: Apple Pay / Google Pay (the wallet block is hidden), discount codes, payment plans. */
+   Not in this pass: discount codes. Payment plans (Dec 21, design_home): the plan choice goes to the FMS as plan: true and the
+   FMS builds the same schedule the pay page shows (PublicCheckoutController::schedule, branch checkout-errors-dec21). */
 (function () {
   'use strict';
   var F = window.pkFms;
   if (!F) return;
   window.PK_TICKETS = window.PK_TICKETS || {};
   window.PK_TICKETS.checkoutPreview = true; // open Checkout here instead of handing the order to WordPress
-  window.PK_PAY_LATER = false; // payment plans need their own setup in the FMS: not in this pass
 
   /* ---------- 1. the order calls ---------- */
   function call(method, path, body) {
@@ -72,6 +72,7 @@
             buyer: { email: request.buyer.email, first: c.first, last: c.last, address: c.address },
             paymentMethodId: c.paymentMethodId || null,
             subscribe: !!request.subscribe,
+            plan: !!request.plan,
           };
           return call('POST', url, body).then(function (r) {
             if (r._status === 402 && r.actionRequired) {
