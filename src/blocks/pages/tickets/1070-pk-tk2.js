@@ -541,6 +541,11 @@
   function gok(g) {
     return !!gkey(g) && g.adult > 0;
   }
+  /* Dec 21 (Zale): teens with day-ticket adults get the Teen 4-Day when it costs less than their day tickets. That teen pass rides as
+     its own group with no adult on it; it is only valid next to a group that has an adult (checked in totals) */
+  function tgok(g) {
+    return !!gkey(g) && !g.adult && g.teen > 0 && kind(g.pass) === 'wk';
+  }
   /* ---------- gifts (Zale, Nov 15): any pass in the order can go to someone else, with a photo postcard (gx.js) ---------- */
   var GIFTN = { teen: 'Teen 4-Day Pass', patron: 'Patron Pass' },
     GSUB = {
@@ -695,7 +700,7 @@
     o.more = [];
     (Array.isArray(s.more) ? s.more : []).forEach(function (x) {
       var c = cleanG(x);
-      if (gok(c) && o.more.length < 6) o.more.push(c);
+      if ((gok(c) || tgok(c)) && o.more.length < 6) o.more.push(c);
     });
     o.x = {};
     var X = s.x || {};
@@ -718,7 +723,7 @@
     var R = { pat: 5, p4: 4, p3: 3, d2: 2, d1: 1 },
       all = (s.pass && s.pass !== 'none' && gkey(s) ? [s] : []).concat(
         (s.more || []).filter(function (g) {
-          return gkey(g);
+          return gkey(g) && g.adult > 0;
         })
       );
     return all.reduce(function (a, g) {
@@ -748,7 +753,7 @@
       groups(s)
         .concat(gkey(s) ? [s] : [])
         .some(function (g) {
-          return kind(g.pass) === 'wk' || g.pass === 'pat';
+          return (kind(g.pass) === 'wk' || g.pass === 'pat');
         })
     );
   }
@@ -873,7 +878,7 @@
         kd = kind(g.pass),
         nA = g.adult;
       if (kd === 'pat') add('patron', nA, 'Patron Pass, any age, Wed to Sun', nA * P('patron'));
-      else add(k, nA, kd === 'day' ? N[k] + ', 13 and up' : N[k] + ', adult', nA * P(k));
+      else if (nA > 0) add(k, nA, kd === 'day' ? N[k] + ', 13 and up' : N[k] + ', adult', nA * P(k));
       if (kd === 'wk' && g.teen) add('teen', g.teen, 'Teen 4-Day, half price', g.teen * P('teen')); // Zale, Nov 12: the teen ticket is half the 4-Day (T4D), Thu–Sun on any weekend order; Wednesday is an add-on
       if (kd !== 'pat' && g.kid) add('child', g.kid, 'Kid, 12 and under, free', 0);
       if (g.pass === 'p4' && g.wed && nA + g.teen > 0)
@@ -884,7 +889,7 @@
       cam =
         none ||
         G.some(function (g) {
-          return kind(g.pass) === 'wk' || g.pass === 'pat';
+          return (kind(g.pass) === 'wk' || g.pass === 'pat');
         }),
       veh = cam && VEH.test(s.sleep); // camping lines only with a finished weekend or Patron pass (or Add-ons only)
     if (some && cam) {
@@ -942,6 +947,10 @@
     var ready =
       L.length > 0 &&
       curOk &&
+      (s.pass === 'none' ||
+        G.some(function (g) {
+          return g.adult > 0;
+        })) &&
       (G.length > 0 ||
         (s.pass === 'none' &&
           L.some(function (l) {
