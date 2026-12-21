@@ -7079,6 +7079,7 @@
       '.pk-gbc .gplay{position:absolute;left:50%;top:40%;z-index:12;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gplay::after{content:"";position:absolute;inset:-10px}',
       /* Zale 20:11: play lives in the bar below; the photo shows no button but stays tappable to play (on iPhone the tap that starts sound) */
+      '.pk-gbc .ctl button.pp:not(#pkz#pkz#pkz),.pk-gbc .gsl button.pp:not(#pkz#pkz#pkz),.pk-gbm button.pp:not(#pkz#pkz#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;box-shadow:none!important}',
       '.pk-gbc .gplay:not(#pkz){left:0;top:110px;width:100%;height:42%;margin:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:transparent}.pk-gbc .gplay svg{display:none}',
       '.pk-gbc.is-play .gplay{opacity:0;pointer-events:none}',
       /* the band card pins at the top as a slim glass strip once you scroll past it (before playing), so you always know the band */
