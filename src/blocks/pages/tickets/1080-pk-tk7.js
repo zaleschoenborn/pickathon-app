@@ -2419,8 +2419,24 @@
       x = r.x || {},
       out = [];
     var pack = [WK.pack[sl]];
-    if (r.kid) pack.push(WK.pack.kids);
-    if (!veh && (modes.indexOf('bike') > -1 || modes.indexOf('shuttle') > -1)) pack.push(WK.pack.light);
+    /* Dec 21 (Zale: "we should be using what they have"): the packing list is Plan's own (1510 What to pack, read through
+       window.__pkInfoPack), so the ticket path and the Plan page say the same thing. Our short lines stay only as the fallback */
+    var IP = typeof window.__pkInfoPack === 'function' ? window.__pkInfoPack({ camp: camp, veh: veh, go: '' }) : null;
+    if (IP && IP.every) {
+      pack = IP.every.slice();
+      if (camp && !veh) pack = pack.concat(IP.camp || []);
+      if (veh) pack = pack.concat(IP.vehL || []);
+      modes.forEach(function (m) {
+        var g = window.__pkInfoPack({ camp: camp, veh: veh, go: m });
+        ((g && g.goL) || []).forEach(function (l) {
+          if (pack.indexOf(l) < 0) pack.push(l);
+        });
+      });
+      if (r.kid) pack.push(WK.pack.kids);
+    } else {
+      if (r.kid) pack.push(WK.pack.kids);
+      if (!veh && (modes.indexOf('bike') > -1 || modes.indexOf('shuttle') > -1)) pack.push(WK.pack.light);
+    }
     var there = veh ? [WK.there.veh, WK.there.veh2] : modes.map(function (m) {
       return WK.there[m];
     }).filter(Boolean);
