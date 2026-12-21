@@ -7,14 +7,13 @@ built from the *_final_dec17/18.csv place sets) drive:
 Images: i/fs27/pho-*.webp (1400 px, from the originals). Run after make_guide_rot15.py, before build.py."""
 import csv, json, os
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(H))
-R = list(csv.DictReader(open(os.path.join(H, 'farm_photo_pointer_current.csv'), encoding='utf-8-sig')))   # Dec 20 21:21: copy of the file Photo Catalog's POINTER_CURRENT.txt names (draft8, -468)
-FOC = {r['pho_id']: r['focus_x_pct'] + '% ' + r['focus_y_pct'] + '%' for r in csv.DictReader(open(os.path.join(H, 'farm_photo_focus.csv'), encoding='utf-8-sig'))}   # Photo Catalog's real crops (manifest focus columns, -468)
+R = list(csv.DictReader(open(os.path.join(H, 'farm_photo_pointer_dec19.csv'), encoding='utf-8-sig')))
 GN = {'Art': 'Architecture'}
 # Dec 19 00:33 (Zale, Woods Art: "not the best photos", a wedding, a bridge): design_farm's eye pass of the Woods place and
 # architecture frames in the catalog, one build or installation shot per summer, newest first. Sent to Photo Catalog to adopt.
 ART_EYE = {}   # Dec 19: Photo Catalog's Art by place and year (eye picks, the build or installation itself, -419), newest first
-for r9 in R:   # Dec 20: Art by place and year now lives in the pointer (view art_year, Zale's 5s of the built stages, -461)
-    if r9['view'] == 'art_year' and r9['pho_id']: ART_EYE.setdefault(r9['place'], []).append((r9['pho_id'], r9['year']))
+for r9 in csv.DictReader(open(os.path.join(H, 'art_by_place_year_dec19.csv'), encoding='utf-8-sig')):
+    if r9['pho_id']: ART_EYE.setdefault(r9['place'], []).append((r9['pho_id'], r9['year']))
 for L9 in ART_EYE.values(): L9.sort(key=lambda t: -int(t[1])); del L9[7:]
 for pl, L in ART_EYE.items():
     R = [r for r in R if not (r['view'] == 'place_guide' and r['place'] == pl and r['lineup'] == 'Art')]
@@ -25,7 +24,7 @@ def img(p):
     return f if os.path.exists(os.path.join(ROOT, f)) else None
 P = '50% 42%'
 CROP = {'PHO-0021520': '66% 55%'}   # Paddock 2023 sculpture sits right of the tree
-def cp(pid): return CROP.get(pid) or FOC.get(pid) or P
+def cp(pid): return CROP.get(pid, P)
 # guide heroes
 gp = json.load(open(os.path.join(H, 'guide_photos_dec15.json')))
 gv = {}
@@ -50,15 +49,8 @@ for r in R:
     if lu == 'Other' or pl not in PK: continue
     pg.setdefault((pl, lu), []).append(r)
 G17 = {}; n = 0
-PV = {}   # Dec 20 (-468): the place card's own picks (view=place) lead that lineup's gallery, then the place_guide rows
-for r in R:
-    if r['view'] == 'place' and img(r['pho_id']) and r['place'] in PK and r['lineup'] not in ('Other', ''): PV.setdefault((r['place'], r['lineup']), []).append(r)
-for k in PV:
-    if k not in pg: pg[k] = []
 for (pl, lu), rows in pg.items():
     rows.sort(key=lambda r: int(r['rank']))
-    lead = sorted(PV.get((pl, lu), []), key=lambda r: int(r['rank'])); ids = {r['pho_id'] for r in lead}
-    rows = lead + [r for r in rows if r['pho_id'] not in ids]
     seen9 = set(); rows = [r for r in rows if not (r['subject'] and lu == 'Music' and (r['subject'] in seen9 or seen9.add(r['subject'])))]   # Zale Dec 18 23:58: one photo per act in a place's music gallery
     G17.setdefault(PK[pl], {})[lu.lower()] = [dict({'i': img(r['pho_id']), 'y': r['year'], 'p': cp(r['pho_id']), 'who': r['subject'], 'by': r['credit']}, **({'lead': 1} if k == 0 else {})) for k, r in enumerate(rows[:7])]   # Zale 23:58: 5 to 7 photos where the pointer has them
 json.dump(G17, open(os.path.join(H, 'place_gal17.json'), 'w'), separators=(',', ':'))
