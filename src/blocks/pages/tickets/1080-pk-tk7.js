@@ -1223,7 +1223,7 @@
       '</div><div class="t7-hint' +
       (p && p.k ? ' has' : '') +
       '">' +
-      '<p class="t7-pl">Every act plays two sets on two stages. Tap your days and we’ll find the ticket.<b>' +
+      '<p class="t7-pl">Almost every act plays two sets on two stages. Tap your days and we’ll find the ticket.<b>' +
       (o.roundName ? esc(o.roundName) + ' · ' : '') +
       (sold('p3') ? '<s>3-Day</s> sold out' : '3-Day ' + money(unit('p3'))) +
       ' · ' +
@@ -2897,7 +2897,7 @@
           'Around camp',
           'When you wake up',
           [
-            '<b>Water</b> is free at filtered stations through the camps.',
+            '<b>Water</b> is free at the camps.',
             '<b>Food and drink</b> are on the farm all weekend. Skip the cooler.',
             '<b>Hot showers</b> are a paid service at the Refuge.',
           ],
@@ -3022,7 +3022,7 @@
           'Where',
           'The Welcome Lot',
           [
-            '19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.',
+            'We’ll post the exact address and directions before you come.',
             'One pass per car. Vehicle campers park at their camp instead.',
             'Parking only: no sleeping in the lot.',
           ],
@@ -3161,7 +3161,7 @@
           'Coming and going',
           'Coming in each day',
           [
-            'Drive: park at the Welcome Lot, 19208 SE Foster Rd, Damascus, and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.',
+            'Drive: park at the Welcome Lot and ride the free shuttle in. The shuttle runs until 2 am, so you can stay for the late sets.',
             'No car needed: stay near a MAX stop, ride to Lents Town Center and take the Pickathon Shuttle in. Or rideshare to the Farmhouse.',
             '<a href="#/plan/sleep/hotel" data-a="trip">Where to stay, in Plan your trip →</a>',
           ],
@@ -3239,7 +3239,7 @@
           'A city that’s only here one weekend',
           [
             'Neighborhoods built new every year, each with its own stage, bar or hideout',
-            'Every act plays two sets on two stages, so you can catch who you missed',
+            'Almost every act plays two sets on two stages, so you can catch who you missed',
             'Wander: art, readings, dance parties and food from the region’s best kitchens',
           ],
         ],
@@ -3403,7 +3403,7 @@
         south: [['Where', 'Across from the gate'], [VN[vt] + ' site', money(unit(VEH.south[vt]))], ['Power', vt ? 'Included' : 'Vans and RVs']],
         willow: [['Where', 'Half a mile out'], [VN[vt] + ' site', money(unit(VEH.willow[vt]))], ['Power', vt ? 'Add-on' : 'Vans and RVs, add-on']],
         none: [['Where', 'Hotels nearby'], ['Parking', 'Welcome Lot'], ['Shuttle', 'Until about 2 am']],
-        park: [['Where', '19208 SE Foster Rd'], ['Weekend', money(unit('wpark')) + ' a car'], ['Shuttle', 'Free, until 2 am']],
+        park: [['Where', 'The Welcome Lot'], ['Weekend', money(unit('wpark')) + ' a car'], ['Shuttle', 'Free, until 2 am']],
         shuttle: [['From', 'Lents Town Center'], ['Pass', money(unit('shuttle')) + ' a rider'], ['Rides', 'Unlimited']],
         bike: [['Route', 'Springwater Corridor'], ['Pass', 'Free'], ['Bikes', 'A corral at the gate']],
         drop: [['Where', 'The Farmhouse'], ['Price', 'Free'], ['Waiting', 'No waiting on site']],
@@ -3563,7 +3563,7 @@
         })(),
         SQ = {
           days: [
-            ['Which days should I pick?', ['Tap the days you want to be there. If those days cost more than a pass, you get the pass instead, and we show you why with the numbers.', 'Every act plays two sets on two stages, so even one day is a lot of music.']],
+            ['Which days should I pick?', ['Tap the days you want to be there. If those days cost more than a pass, you get the pass instead, and we show you why with the numbers.', 'Almost every act plays two sets on two stages, so even one day is a lot of music.']],
             ['3-Day or 4-Day?', ['The 3-Day is Friday to Sunday (' + M('p3') + '). The 4-Day adds Thursday (' + M('p4') + ').', 'Only the 4-Day can add Wednesday early arrival on Aug 4 (+' + M('early') + ' a person).']],
             ['What does a pass cover?', ['Every stage and every set on your days.', 'The 3-Day and 4-Day include tent camping in the forest. Kids 12 and under come free with you.', 'The 5% fee is already in every price.']],
             ['What is the Patron Pass?', ['Backstage all weekend, for any age. Every person on the order needs their own Patron Pass (' + M('patron') + '), kids included. Wednesday early arrival is included.', 'Patrons camp like everyone else: nothing is reserved, and car, van and RV camping is not included.']],
@@ -3580,10 +3580,10 @@
             ['Where do tents go?', ['Lush Camp, east of the logging road: shaded by leafy trees and full of ferns. Wild Camp, west of it: big trees up the hillside, the most remote and scenic.', 'Come early for the best sites: arrive Thursday, or add Wednesday early arrival to a 4-Day.']],
             ['How does my gear get in?', ['Park at the Welcome Lot and drop your gear at the Camphost Station, Wednesday to Saturday. The trucks carry it into the woods to the nearest of four Gear Drops along the logging road.', 'Camp hosts help you pick a site. Pack in containers you can carry from the Gear Drop.']],
             ['Can I sleep in my car, van or RV?', ['Yes. South Camp is right across from the main entrance. Willow Camp is half a mile out.', 'Pack everything before you park: your car stays in camp all weekend, with no coming and going. No generators.']],
-            ['What is at camp?', ['Free filtered water through the camps, and food and drink on the farm all weekend, from favorite restaurants, some that only serve at Pickathon. Most people bring very little, so skip the cooler.', 'Hot showers are a paid service at the Refuge.', 'It is a festival, so expect noise. Earplugs and an eye mask help light sleepers.']],
+            ['What is at camp?', ['Free water at the camps, and food and drink on the farm all weekend, from favorite restaurants, some that only serve at Pickathon. Most people bring very little, so skip the cooler.', 'Hot showers are a paid service at the Refuge.', 'It is a festival, so expect noise. Earplugs and an eye mask help light sleepers.']],
           ],
           go: [
-            ['Where do I park?', ['At the Welcome Lot, 19208 SE Foster Rd. Don’t type “Pickathon” into your GPS.', 'One parking pass per car. Parking only: no sleeping in the lot.']],
+            ['Where do I park?', ['At the Welcome Lot. We’ll post the exact address and directions before you come.', 'One parking pass per car. Parking only: no sleeping in the lot.']],
             ['How do I get from the lot to the gate?', ['A free shuttle runs to the gate until about 2 am, so you can stay for the late sets. Or walk the trail, about a mile.']],
             ['How do MAX and the shuttle work?', ['Ride the MAX Green Line to Lents Town Center/SE Foster. The Pickathon shuttle stops in front of The ZED / Zoiglhaus, 5716 SE 92nd Ave.', 'One shuttle pass per rider 13 and up. Camping? Your gear rides on the shuttle with you. There is no parking at the stop.']],
             ['Flying or coming by train?', ['Fly into PDX and you never need a car: MAX Red Line to Gateway, then the Green Line. From Amtrak at Union Station, ride MAX east to Gateway and change to the Green Line.', 'MAX routes change; check trimet.org for 2027 service.']],
@@ -3639,7 +3639,7 @@
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
           ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Every act plays two sets on two stages, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Almost every act plays two sets on two stages, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
           ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
           ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
