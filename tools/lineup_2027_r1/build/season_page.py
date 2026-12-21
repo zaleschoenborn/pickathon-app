@@ -213,6 +213,14 @@ try:
             _ph = 'ext/bio26/%s.jpg' % _r['art_id'] if os.path.exists(ROOT + 'ext/bio26/%s.jpg' % _r['art_id']) else ''
             _PROMO[_canon(_r['subject'])] = (_ph, ('https://www.youtube.com/watch?v=' + _r['youtube_id']) if _r['youtube_id'].strip() else '')
 except Exception as _e: print('promo27', _e)
+_PROMO2 = {}
+try:
+    _rk = {}
+    for _r in csv.DictReader(open(ROOT + 'stream/promo_song_titles_live.csv', encoding='utf-8-sig')):
+        _k = _canon(_r['subject_name']); _t = _r.get('video_title') or ''
+        _sc = (0 if _re.search(r'official', _t, _re.I) else 1, 0 if _r.get('confidence') == 'quoted' else 1)
+        if _k not in _rk or _sc < _rk[_k]: _rk[_k] = _sc; _PROMO2[_k] = _r['youtube_id']
+except Exception as _e: print('promo2', _e)
 # Dec 13 (Zale 16:55): the opening says something compelling about whoever is on the photo: Copy Review's catchline (copy_review-57),
 # newest catchlines_<year>_decDD_draftN.csv in stream/, exact name match only; lint must be ok.
 _CATCH = {}
@@ -293,12 +301,12 @@ def lineup27_page(y):
         if lu == 'music' and _PROMO:
             _pp = _PROMO.get(_canon(a['n']), ('', ''))
             p = _pp[0] or p; u = _pp[1]   # promo video only (an archive song would not exist for an act that has not played yet)
-            # Dec 20 23:17 (ds-903, R032): every act the player can play gets the ring. With no promo, an act that has played Pickathon
-            # plays its most recent Pickathon song (the same clip its liner notes lead with); an act with nothing held stays a still.
+            # Dec 21 09:00 (Zale: "we just want to use the promotional video... the bio related video"): the 2027 Lineup plays promos only.
+            # When the Dec 12 promo sheet has no video, use Video Catalog's promo index (promo_song_titles, one row per promo YouTube id),
+            # an "Official" video first. Never a past Pickathon film here.
             if not u:
-                _kc = ''.join(ch for ch in _ud.normalize('NFD', _CLIPALIAS.get(a['n'], a['n']).lower()) if ch.isalnum())
-                _ys = sorted((int(yy) for (kk, yy) in CLIPY if kk == _kc), reverse=True)
-                u = CLIPY.get((_kc, str(_ys[0])), '') if _ys else ''
+                _pr = _PROMO2.get(_canon(a['n']))
+                if _pr: u = 'https://www.youtube.com/watch?v=' + _pr
         _s7 = sty(a['n'], y) if lu == 'music' else []
         acts.append({'a': a, 'n': a['n'], 'lu': lu, 'm': a.get('m') or 0, 'g': (_s7[0] if _s7 else ''), 'ga': '|'.join(_s7), 'p': p, 'u': u, 's': _series(u),
                      'l': (_YRL.get((_k0(a['n']), str(y))) or _bio(a['n'], y, a.get('k')) or '') if lu == 'music' else (a.get('c') or '').replace('Deep cut', '').strip(' ·')})
