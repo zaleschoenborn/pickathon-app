@@ -7095,6 +7095,7 @@
       /* Zale 22:11: the down arrow and share always show over the video's top corners, playing or not, and a handle sits in the strip
          above the video so it is clear the player pulls down */
       '.pk-gbc .top:not(#pkz){position:fixed;top:0;left:0;right:0;z-index:30}',
+      '.pk-gbc.is-play .top .hdl:not(#pkz#pkz){display:none}',
       '.pk-gbc .top .hdl:not(#pkz){display:block;top:max(6px,calc(env(safe-area-inset-top,0px) - 13px));width:40px;height:5px;background:rgba(255,255,255,.6)}',
       '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
       'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',   /* Zale 22:06: one play button in the mini (the ring beside the name), none on its picture */
@@ -7580,10 +7581,12 @@
     /* the player's layers slide; the player's own dark floor stays put, so the page underneath never shows */
     var L = function () { return [GB.el, o.querySelector('.pk-vo-fr')].filter(Boolean); };
     var mv = function (tx, op, tr) { L().forEach(function (k) { k.style.transition = tr || 'none'; k.style.transform = tx ? 'translate3d(' + tx + 'px,0,0)' : ''; k.style.opacity = op == null ? '' : String(op); }); };
+    /* listen in the capture phase (the liner notes stop their own touches) and leave sideways card rows to scroll themselves */
+    var sideRow = function (e) { var P = e.composedPath ? e.composedPath() : []; for (var k = 0; k < P.length && P[k] !== el; k++) { var n = P[k]; if (!n || n.nodeType !== 1) continue; var cs = getComputedStyle(n); if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && n.scrollWidth > n.clientWidth + 4) return true; } return false; };
     el.addEventListener('touchstart', function (e) {
-      on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips'));
+      on = e.touches.length === 1 && !!o && !o.classList.contains('pk-vo-dock') && !(e.target.closest && e.target.closest('.ctl,.gc,.pk-vo-snd,.stb,input,.ds-wch,.sx-chips')) && !sideRow(e);
       if (!on) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; ax = '';
-    }, { passive: true });
+    }, { passive: true, capture: true });
     el.addEventListener('touchmove', function (e) {
       if (!on) return;
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
@@ -7593,7 +7596,7 @@
       o.style.background = '#141112';
       mv(Math.round(dx * give), Math.max(0.55, 1 - Math.abs(dx) / (innerWidth * 1.6)));
       if (e.cancelable) e.preventDefault();
-    }, { passive: false });
+    }, { passive: false, capture: true });
     el.addEventListener('touchend', function () {
       if (!on) return; on = false;
       if (ax !== 'x') return;
@@ -7613,7 +7616,7 @@
         mv(0, null, 'transform .26s cubic-bezier(.2,.8,.25,1), opacity .26s ease-out');
         setTimeout(function () { mv(0, null, ''); o.style.background = ''; }, 300);
       }
-    }, { passive: true });
+    }, { passive: true, capture: true });
     /* a swipe is not a tap: the thumbnail must not also start playing */
     el.addEventListener('click', function (e) { if (el._pkSwT && Date.now() - el._pkSwT < 400) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
@@ -7649,7 +7652,7 @@
       /* Zale 22:23: picking a band in Up next plays that band (it stayed on the one before) */
       i = j; gbPaint(); GB.wt = 0;
       GB.loaded = -1; gbPlayGo();
-      var sc0 = GB.el && GB.el.querySelector('.sc'); if (sc0 && !was) sc0.scrollTop = 0;
+      var sc0 = GB.el && GB.el.querySelector('.sc'); if (sc0) sc0.scrollTop = 0;
     };
     return r;
   }
