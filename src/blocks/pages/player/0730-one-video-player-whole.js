@@ -3796,6 +3796,7 @@
       /* the overlay on the video */
       R + ' .pk-dc-ov{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:1;transition:opacity .35s}',
       R + '.pk-dc-idle .pk-dc-ov{opacity:0}',
+      R + ' .pk-dc-ov :focus:not(:focus-visible),' + R + ' .pk-vo-fr:focus:not(:focus-visible),' + R + ' .pk-vo-fr :focus:not(:focus-visible){outline:none!important;box-shadow:none}',
       R + ' .pk-dc-ov::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(21,17,15,.92))}',
       R + ' .pk-dc-ov .in{position:absolute;left:36px;right:36px;bottom:30px;display:flex;align-items:flex-end;gap:12px}',
       R + ' .pk-dc-ov .tt{flex:1;min-width:0}',
@@ -4503,8 +4504,9 @@
     if (!o) return;
     o.classList.remove('pk-dc-idle');
     clearTimeout(DC.hov);
-    if (DC.in) return;
-    DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 3000);
+    /* Zale Dec 21 00:32: the title and controls fade while the video plays even with the mouse resting on the video (the frame keeps
+       its moves, so we can't see them); a hover on our own controls keeps them up; moving out and back over the video wakes them */
+    DC.hov = setTimeout(function () { var hc = box && box.querySelector('.pk-dc-c:hover,.pk-dc-ov .row:hover,.pk-dc-pr:hover'); if (o && !PH.paused && !hc) o.classList.add('pk-dc-idle'); else if (hc) dcWake(); }, 3000);
   }
   /* the gold line follows the clock; the pause button and the sound button follow the video */
   /* Dec 18 12:16 (Zale, iPhone: "I don't see the progress bar on the bottom edge"): the phone player gets the same thin gold line
