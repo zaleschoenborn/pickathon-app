@@ -7090,7 +7090,7 @@
       '.pk-gbc .gpin .t{flex:1;min-width:0}',
       '.pk-gbc .gpin small{display:block;font:800 12px/1 var(--ds-font);letter-spacing:.1em;text-transform:uppercase;color:var(--ds-text-2);white-space:nowrap;overflow:hidden;margin-bottom:4px}',
       '.pk-gbc .gpin b:not(#pkz#pkz){display:block;font-family:var(--ds-font-display)!important;font-size:20px;line-height:1.05;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--ds-text)}',
-      '.pk-gbc .gpin button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;cursor:pointer}',
+      '.pk-gbc .gpin button{flex:none;width:44px;height:44px;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(18,22,15,.35);color:#fff;display:grid;place-items:center;cursor:pointer}',
       '.pk-gbc .gdk .pr{margin:4px 2px 0}',
       /* Dec 20 13:56 (Zale): the dock and the mini are one object, so the dock always carries the mini's line (kicker over the band)
          above its controls; minimizing just drops the control row */
