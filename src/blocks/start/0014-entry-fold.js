@@ -202,7 +202,9 @@
     f.lu.style.setProperty('--ds-sheet-top', Math.round(br.bottom - lr.top + 12) + 'px');
   }
   function fold() {
-    if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}'; document.head.appendChild(t); }
+    if (!document.getElementById('ds-fold-top')) { var t = document.createElement('style'); t.id = 'ds-fold-top'; t.textContent = 'html.pk-dsfold.pk-dsfold .pk-fpbk{display:grid!important}' +
+      /* Zale 19:10: in the installed app, search and tickets step aside while a bar is pinned (they return at the photo); the bar stays the card's own row */
+      '#pk-apptop .g:last-child{transition:opacity .2s ease}html.pk-apptop.pk-dsfold #pk-apptop .g:last-child,html.pk-apptop.ds-fpin #pk-apptop .g:last-child{opacity:0;pointer-events:none}'; document.head.appendChild(t); }
     var any = false;
     F.forEach(function (f) {
       if (!f.op.isConnected) return;
