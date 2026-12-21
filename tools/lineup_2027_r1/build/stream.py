@@ -192,6 +192,14 @@ def ren_show(sh, y=''):
     return sh
 
 
+# Copy's series lines (copy_review-360, work/copy_review/watch/watch_series_lines_dec21_draft1.csv, copied into stream/ at build)
+SERLINES = {}
+try:
+    import csv as _csv
+    for _r in _csv.DictReader(open(os.path.join(HERE, 'stream', 'watch_series_lines_live.csv'), encoding='utf-8-sig')):
+        if (_r.get('show') or '').strip() and (_r.get('series_line') or '').strip(): SERLINES[_r['show'].strip()] = _r['series_line'].strip()
+except Exception as _e: print('series lines', _e)
+
 def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None):
     """ARC: the Archive data dict. big(slug, year) -> a large local picture path for a hero, or None.
     has_page: set of artist slugs with a page under lx/a/. Returns (data, stats)."""
@@ -694,6 +702,8 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
         o['im'] = im; o['po'] = po or '50% 40%'
         o['ln'] = WSL.get(sn) or lines.get((sn, 'all')) or ''
         if sn in RENAMED_LINES: o['ln'] = RENAMED_LINES[sn]   # Dec 17: stopgap until Copy rewrites (credits KEXP)
+        _sl = SERLINES.get(sn) or SERLINES.get(re.sub(r' Sessions?$', '', sn)) or SERLINES.get(re.sub(r' Stage$', '', sn))
+        if _sl: o['ln'] = _sl   # Dec 21 (ds-956, Copy -360): Copy's series lines; a series line names no acts
         if not o['ln'] and E: COPYGAP.append((sn, 'show line'))
         o['own'] = 1 if sn in OWN else 0
         o['sub'] = dict(ORIG).get(sn) or dict(MORE).get(sn) or ''
@@ -831,7 +841,7 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
                 m = MAG.get((k, y), 0)
                 if k not in tb or m > tb[k][0]: tb[k] = (m, v[1])
         top = [v[1] for _, v in sorted(tb.items(), key=lambda kv: (-kv[1][0], slug_name.get(kv[0], kv[0]).lower()))]
-        CH.append({'id': cid, 't': t, 'sub': WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
+        CH.append({'id': cid, 't': t, 'sub': SERLINES.get(t) or WSL.get(t) or sub, 'im': im, 'po': po, 'sea': cs, 'top': top, 'hk': {y: v for y, v in (WC.get(t) or {}).items() if v and y in cs}})
         for y in cs:
             if not (WC.get(t) or {}).get(y): COPYGAP.append((t, y))
 

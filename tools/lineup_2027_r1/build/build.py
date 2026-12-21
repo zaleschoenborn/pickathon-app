@@ -3000,6 +3000,14 @@ if STREAM_HOME:
             def _yl_card(m):
                 inner = _re.sub(r'<span class="cyr">\d{4}</span>', '', m.group(3))
                 inner = _re.sub(r'<span class="krow">.*?</span></span>', '<span class="cwhen">Pickathon %s</span>' % m.group(2), inner, count=1, flags=_re.S)
+                # Dec 21 (ds-959, one tile per card): the episode tile. Photo 4:5 (cover) with the words on a gradient inside it, star top right,
+                # no play ring and nothing under the photo
+                _im = _re.search(r'<img[^>]*>', inner); _st = _re.search(r'<button[^>]*cstar.*?</button>', inner, _re.S)
+                _nm = _re.search(r'data-an="([^"]*)"', m.group(1))
+                if _im and _nm:
+                    return (m.group(1).replace('class="card ', 'class="card ggr ', 1) + '<span class="ph">' + _im.group(0) +
+                            '<span class="ggt"><span class="cwhen">Pickathon %s</span><span class="cname">%s</span></span></span>' % (m.group(2), _nm.group(1)) +
+                            (_st.group(0) if _st else '') + m.group(4))
                 return m.group(1) + inner + m.group(4)
             h2 += _re.sub(r'(<a class="card[^>]*data-ay="(\d{4})"[^>]*>)(.*?)(</a>)', _yl_card, yl.group(0), flags=_re.S)
         h2 += '<a class="ap2-next" href="#" data-go="y2027"><span>Pickathon 2027 &middot; Aug 5&ndash;8, 2027</span><b>See who&rsquo;s coming <i aria-hidden="true">&rsaquo;</i></b></a>'
@@ -3054,8 +3062,10 @@ if STREAM_HOME:
         _cards = ''
         for k_ in _pick:
             _y4 = max(y_ for y_ in _LYR.get(_lk(k_), {''}) if y_) if any(_LYR.get(_lk(k_), {''})) else ''
-            _cards += ('<a class="card tt arch" data-art="%s" data-an="%s" data-ay="%s" href="#"><img loading="lazy" src="%s" alt="" style="object-position:%s">'
-                       '<span class="cbody"><span class="cwhen">Pickathon %s</span><span class="cname">%s</span></span></a>') % (k_, E(_NAMES[k_]), _y4, _HP[k_][0], _HP[k_][1], _y4, E(_NAMES[k_]))
+            # Dec 21 (ds-959, one tile per card): the If you like tile is the episode tile: 4:5 photo (cover), words on a gradient inside
+            # the photo (gold top line, name in display type), star top right, no play ring, nothing under the photo
+            _cards += ('<a class="card tt arch ggr" data-art="%s" data-an="%s" data-ay="%s" href="#"><span class="ph"><img loading="lazy" src="%s" alt="" style="object-position:%s">'
+                       '<span class="ggt"><span class="cwhen">Pickathon %s</span><span class="cname">%s</span></span></span></a>') % (k_, E(_NAMES[k_]), _y4, _HP[k_][0], _HP[k_][1], _y4, E(_NAMES[k_]))
         _sh = ('<section class="shelf yl"><div class="sh-h"><div><p class="kick">More from the %s lineup</p><h2>IF YOU LIKE %s</h2></div></div><div class="swipe">%s</div></section>'
                % (E(_lu), E(_NAMES[_k4]).upper(), _cards))
         ARTISTS[_k4] = _h4.replace('<a class="ap2-next"', _sh + '<a class="ap2-next"', 1); _n4 += 1

@@ -1,7 +1,7 @@
 {
  "art_id": "ART-000854",
  "name": "MØTRIK",
- "built": "2026-12-20",
+ "built": "2026-12-21",
  "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
  "pickathon": [
   2022,

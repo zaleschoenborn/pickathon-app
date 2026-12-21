@@ -115,7 +115,10 @@ def season_page(y):
     TB = {x['n']: (_tv(x['n'])[0] or 1.0) for x in music}
     TNw = {x['n']: _tv(x['n'])[1] for x in music}
     _po = {x['n']: i_ for i_, x in enumerate(music)}
-    thenL = [x['n'] for x in sorted(music, key=lambda x: (-TB[x['n']], _po[x['n']]))] if measured else [x['n'] for x in music]
+    _tier = {x['n']: x.get('t') or 4 for x in music}
+    # Dec 21 (Zale 00:03-00:09 via ds-917): '%s bill' is the year's printed poster order: data.json yearBill (Lineup's poster order,
+    # which already uses the at-festival ranking for alphabetical posters). 'Today' stays the newest magnitude from the class path file.
+    thenL = [x['n'] for x in music]
     nowL = [x['n'] for x in sorted(music, key=lambda x: (-(TNw[x['n']] or 0), _po[x['n']]))] if measured else [x['n'] for x in music]
     names = []
     for n in (thenL[:9] + (nowL[:9] if measured else thenL[9:11])):   # Dec 20 (ds-801 #4): the phone shows nine each way, as the mock  # phone shows the top four (clear of the ring)
@@ -141,7 +144,7 @@ def season_page(y):
     for n in names:
         up = measured and TNw[n] is not None and TNw[n] - TB[n] >= 1.0
         pmax = 16 + (max(zT[n], zN[n]) - 20) * .45
-        sp += ('<a class="ssn%s%s%s" href="#" data-art="%s" data-an="%s" data-ay="%s" '
+        sp += ('<a class="ssn%s%s%s" href="#" data-t="' + str(_tier.get(n, 4)) + '" data-art="%s" data-an="%s" data-ay="%s" '
                'style="--kd:%.2f;--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s%s</a>') % (
             ' up' if up else '', ' xt' if tr[n] >= 9 else '', ' xn' if nrk[n] >= 9 else '', _aslug(n), E(n), y,
             min(1.0, 380.0 / (len(_ORIG.get(n, n)) * 0.68 * max(zT[n], zN[n]) + 1)), min(1.0, 250.0 / (len(_ORIG.get(n, n)) * 0.8 * pmax + 1)), zT[n], zN[n], dT[n], dN[n], pT[n], pN[n], E(_ORIG.get(n, n).upper()), '<i>&#9650;</i>' if up else '')
@@ -172,10 +175,10 @@ def season_page(y):
     h += ('<section class="ss-lu" data-y="%s"><h2 class="h-big">THE %s LINEUP</h2><div class="ss-bar"><label class="ss-dd"><small>Music in</small>'
           '<select class="ss-sel"><option value="">All styles</option>%s</select></label><p class="ss-note">Playing all %d artists, one song each, filmed on the farm. Tap a name for their story.</p>'
           '<div class="ss-pg"><span><b>1</b> of <i>%d</i></span><span class="ss-tr"><i></i></span></div></div><div class="ss-q">%s</div></section>') % (
-          y, y, ''.join('<option>%s</option>' % E(g) for g in gs), sum(1 for x in acts if x['u']), sum(1 for x in acts if x['u']),   # Dec 19 (ds-675): count what plays
+          y, y, ''.join('<option>%s</option>' % E(g) for g in gs), len(acts), len(acts),   # Dec 21 (Zale via ds-917): every act on the year's lineup counts, video or not
           ''.join('<a class="ss-c" href="#" data-g="%s" data-art="%s" data-an="%s" data-ay="%s"%s><img loading="lazy" src="%s" alt="" style="object-position:%s"><span class="ss-cx"><b>%s</b><span>%s</span></span></a>' % (
               E(x['ga']), _aslug(x['n']), E(x['n']), y, (' data-u="%s"' % E(x['u'])) if x['u'] else '', img(x['p'], 480, 72), fpos(x['p'], FOC), E(x['n']), E(x['l'])) for x in order))
-    h += _ser_json('lu%s' % y, y, sum(1 for x in acts if x['u']))
+    h += _ser_json('lu%s' % y, y, len(acts)) + _bill_json(music)
     return h
 
 # Dec 11 19:17 (Zale: "push what we have now including a 2027 lineup prototype"). The 2027 Lineup page in the season format,
@@ -223,6 +226,12 @@ except Exception as _e: print('catchlines', _e)
 
 # Dec 19 (ds-723, glass_pattern_dec19): the series liner notes for the bottom bar, read by window.__pkSeriesData(key) in lx.js.
 # 2027: the story of Pickathon by era (d['eras']); a past summer: its era, then that summer (d['yearStory']). Words are held copy only.
+def _bill_json(rows):
+    """Dec 21 (ds-915/917): the whole music bill in billing order with tiers 1-4, for Studio's hero layout (as many names as fit)"""
+    import html as _hh
+    j = json.dumps([{'n': r['n'], 't': r.get('t') or 4, 'art': _aslug(r['n'])} for r in rows], ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/json" class="lxbill">' + j.replace('</', '<\\/') + '</script>'
+
 def _ser_json(key, y, n_acts):
     import json as _j
     eras = d.get('eras') or []
@@ -305,11 +314,12 @@ def lineup27_page(y):
     bill = [a for a in allb if lu_of(a) == 'music']
     bill = sorted(bill, key=lambda a: (a.get('t') or 9, allb.index(a)))
     top = [a['n'] for a in bill[:10]]
+    _t27 = {a['n']: a.get('t') or 4 for a in bill}
     def zt(r): return [30, 26, 23, 21, 19, 18, 17, 16][r] if r < 8 else 15
     sp, yy, yp_ = '', 0.0, 0.0
     for i, n in enumerate(top):
         k = min(1.0, 330.0 / (len(_ORIG.get(n, n)) * 0.68 * .72 * zt(i) + 1))
-        sp += ('<a class="ssn%s" href="#" data-art="%s" data-an="%s" data-ay="%s" style="--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
+        sp += ('<a class="ssn%s" href="#" data-t="' + str(_t27.get(n, 4)) + '" data-art="%s" data-an="%s" data-ay="%s" style="--k:%.2f;--zt:%d;--zn:%d;--yt:%.1fpx;--yn:%.1fpx;--pt:%.1fpx;--pn:%.1fpx">%s</a>') % (
             ' xt xn' if i >= 6 else '', _aslug(n), E(n), y, k, zt(i), zt(i), yy, yy, yp_, yp_, E(_ORIG.get(n, n).upper()))
         yy += zt(i) * 1.18
         if i < 6: yp_ += zt(i) * .72 * 1.18
@@ -381,5 +391,5 @@ def lineup27_page(y):
           y, chips, ''.join('<option>%s</option>' % E(g) for g in gs), nm, ''.join(card(x) for x in order),
           json.dumps(_sch_photos(), separators=(',', ':')).replace('</', '<\\/'))
     h += RCOL
-    h += _ser_json('lu27', y, len(music))
+    h += _ser_json('lu27', y, len(music)) + _bill_json([dict(n=a['n'], t=a.get('t')) for a in bill])
     return h
