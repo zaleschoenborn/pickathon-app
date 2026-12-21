@@ -7669,7 +7669,9 @@
         });
       } catch (x) {}
     }
-    g.querySelector('.sc').scrollTop = 0;
+    /* a repaint of the same band on the same card (the notes arriving late, a tick) keeps where the visitor scrolled */
+    var pk0 = ((Q[i] || {}).u || '') + '|' + ((shm && shm.key) || '') + '|' + Q.length;
+    if (GB.pk !== pk0) { GB.pk = pk0; g.querySelector('.sc').scrollTop = 0; }
     gbSer(g);
     g.classList.toggle('ds-hasbk', !!(PH.dcStk && PH.dcStk.length));
   }
@@ -7742,7 +7744,11 @@
       Q0('.ggr .gtx em{font:600 12.5px/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
       Q0('.ggr .gnp{display:none;position:absolute;left:10px;top:10px;z-index:2;font:800 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#F2CF62!important;background:rgba(20,17,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(242,207,98,.55);padding:6px 9px;border-radius:999px}') +
       Q0('.ggr>button.on .gnp{display:block}') +
-      Q0('.gsea{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 0 0;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;cursor:pointer}') + Q0('.gsea svg{color:#F2CF62}');
+      Q0('.gyl{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}') + Q0('.gy{display:flex;align-items:center;gap:12px}') +
+      Q0('.gy img{flex:none;width:44px!important;height:44px!important;border-radius:10px!important;object-fit:contain!important;background:#F2EDE3!important;padding:3px!important;box-sizing:border-box}') +
+      Q0('.gyt{display:flex;flex-direction:column;gap:3px;min-width:0}') + Q0('.gyt b{font:800 14px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.12em!important;color:#F2CF62!important}') +
+      Q0('.gyt em{font:600 14px/1.3 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
+            Q0('.gsea{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 0 0;padding:0 18px;border-radius:22px;border:1.5px solid rgba(242,237,227,.4);background:rgba(20,17,18,.4);color:#F2EDE3;font:700 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;cursor:pointer}') + Q0('.gsea svg{color:#F2CF62}');
   }
   function gbSer(g) {
     var sc = g.querySelector('.sc'); if (!sc) return;
@@ -7773,6 +7779,33 @@
         if (se.h) rd.appendChild(phEl('p', 'th', se.h));
         if (S.ln) rd.appendChild(phEl('p', 'ln', S.ln));
       }); } catch (x) {}
+      /* Zale Dec 21 11:20: an artist's own series has its own short notes, factual: their Pickathon summers as the year marks, each
+         with the stages they played that year, and how many sets over how many summers (from the timeline feed, never typed by hand) */
+      if (isA) try {
+        var an = (Q[0] && (Q[0].a || meta(Q[0]).a)) || shm.artist || '';
+        wep().then(function (D) {
+          var row = ((D && D.ar) || []).filter(function (x) { return x[0] === an; })[0], sl = row && row[1];
+          return sl ? dcTLLoad(sl) : null;
+        }).then(function (T) {
+          if (!T || !rd.isConnected) return;
+          var vis = (T.beats || []).filter(function (b) { return b.kind === 'pickathon'; }), ns = 0, ys = [];
+          vis.forEach(function (b) { var y = String(b.y || b.date || '').slice(0, 4); if (y && ys.indexOf(y) < 0) ys.push(y); ns += (b.sets || []).length || 1; });
+          if (!ys.length) (T.pickathon || []).forEach(function (y) { ys.push(String(y)); });
+          if (!ys.length) return;
+          ys.sort();
+          var lg = phEl('div', 'gyl');
+          ys.forEach(function (y) {
+            var b = vis.filter(function (v) { return String(v.y || v.date || '').slice(0, 4) === y; })[0], it = phEl('span', 'gy');
+            var im = document.createElement('img'); im.alt = 'Pickathon ' + y; im.src = 'i/yb/y' + y.slice(2) + '.webp'; it.appendChild(im);
+            var tx2 = phEl('span', 'gyt'); tx2.appendChild(phEl('b', '', y));
+            var st = ((b && b.sets) || []).map(function (z) { return /session/i.test(z.stage) ? z.stage.replace(/\s*Sessions?$/i, ' session') : z.stage; }).filter(Boolean);
+            if (st.length) tx2.appendChild(phEl('em', '', st.join(', ')));
+            it.appendChild(tx2); lg.appendChild(it);
+          });
+          rd.appendChild(phEl('p', 'ln', ns + (ns === 1 ? ' set' : ' sets') + ' over ' + ys.length + (ys.length === 1 ? ' summer' : ' summers')));
+          rd.appendChild(lg);
+        }).catch(function () {});
+      } catch (x) {}
       var gr = phEl('div', 'ggr'); w.appendChild(gr);
       Q.forEach(function (t, j) {
         var E = meta(t), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-j', j);
@@ -7818,11 +7851,10 @@
     /* one card order (rubric A1): the series section sits after the band's notes and timeline and before If you like, which lives in
        the liner's shadow root, so the section moves in there (with its own copy of the styles) once the liner has drawn */
     (function place(n) {
-      /* Zale Dec 21 10:48: ONLY an artist's own series (opened from that artist's timeline, so the notes were just read) puts its
-         videos before the liner notes. Every other card keeps the one pattern: liner notes, then series notes, then episodes. */
+      /* Zale Dec 21 11:20 (supersedes 10:41 and 10:48): every card, an artist's own series too, keeps the one template: the episode
+         (band, liner notes), then the series notes, then the episodes. Coming from a timeline, the card scrolls down to them instead. */
       var L = g.querySelector('.gbn'), R = L && L.shadowRoot, yl = R && R.querySelector('section.shelf.yl');
-      var nts = isA && g.querySelector('.sc .nts');
-      if (nts) { if (w.nextSibling !== nts) nts.parentNode.insertBefore(w, nts); return; }
+
       if (yl) {
         if (!R.getElementById('ds-gser-s')) { var s2 = document.createElement('style'); s2.id = 'ds-gser-s'; s2.textContent = gbSerCss('') + '.shelf.yl em,.shelf.yl .ut em{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important}'; R.appendChild(s2); }
         if (w.nextSibling !== yl) yl.parentNode.insertBefore(w, yl);
@@ -8125,9 +8157,13 @@
     g.hidden = false;
     g.style.transform = '';
     o.classList.add('pk-gb');
-    if (fr && !PH.paused) { try { phPP(); } catch (x) {} }
-    GB.loaded = -1;
+    /* Zale Dec 21 11:20: from a band's timeline into their own series ("Viagra Boys at Pickathon"), the video that is playing keeps
+       playing (no reload, no restart) and the card scrolls down to the series' episodes; the page keeps the one template above it */
+    var keep = !!(shm && shm.artist && fr && !PH.paused && GB.lu && Q[i] && Q[i].u === GB.lu);
+    if (!keep && fr && !PH.paused) { try { phPP(); } catch (x) {} }
+    if (keep) { GB.loaded = i; GB.wt = 0; } else GB.loaded = -1;
     gbPaint();
+    if (keep) [1200, 2200].forEach(function (dl) { setTimeout(function () { try { var sc = g.querySelector('.sc'), w = sc && (sc.querySelector('.gser') || (g.querySelector('.gbn') && g.querySelector('.gbn').shadowRoot && g.querySelector('.gbn').shadowRoot.querySelector('.gser'))); if (sc && w) sc.scrollTo({ top: sc.scrollTop + w.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12 }); } catch (x) {} }, dl); });
     gbState('card', false);
     gbWarm();
     gbQMake();
