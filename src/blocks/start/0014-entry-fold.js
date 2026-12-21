@@ -51,6 +51,9 @@
     /* R017 (Zale 15:16, again 19:07): ahead tiles have no play ring; the 2027 Lineup tile opens the band on its photo with play there */
     '.ss-lu27 .ss-q .ss-c[data-u]::after{display:none!important}',
     '.lub.ds-fold.ds-fold-on:not(.ds-stuck){opacity:0;visibility:hidden;pointer-events:none}',
+    /* Zale 23:17 (froze, no way out): the filter's open panel lives in the real bar, which is hidden while the card carries the bar.
+       While the panel is open, the panel itself shows (the bar row stays hidden) and takes taps */
+    '.lub.ds-fold.ds-fold-on.dd:not(.ds-stuck){opacity:1!important;pointer-events:none}.lub.ds-fold.ds-fold-on.dd:not(.ds-stuck) .lub-dd{visibility:visible!important;pointer-events:auto!important}',
     '.gl-card.ds-folding,.ds-gcard.ds-folding{overflow:hidden;will-change:height}',
     /* Watch series (R019, season picker): same fold; hero 3/4, card carries the seasons, the pinned bar is series big, seasons, selection small */
     '.sx-gl.ds-fold-op{height:calc(100svh - 48px)!important;min-height:520px}',
@@ -461,6 +464,7 @@
     if (!on) { FS.classList.remove('on'); FS._dim.classList.remove('on'); return; }
     FS._C = C; fFill(); FS._dim.classList.add('on'); void FS.offsetWidth; FS.classList.add('on');
   }
+  window.addEventListener('hashchange', function () { try { if (FS && FS.classList.contains('on')) fSheet(false); } catch (x) {} });   /* the Farm picker never follows you to another page */
   function dsPlace(n) { return n === 'Lucky' ? 'Lucky Barn' : n; }
   function dsGw(g) { return g === 'DJs' ? 'DJ' : String(g).toLowerCase(); }
   function fFill() {
