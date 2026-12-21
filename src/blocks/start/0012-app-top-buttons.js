@@ -12,6 +12,24 @@
       return false;
     }
   }
+  /* Dec 20 (R010, design_home-286/287/291): one round glass disc sitewide. .ds-round is the look for every floating round control
+     (back, X Leave, Questions); the ticket path's back disc gets it too, and steps aside on the pay page, which has its own Exit bar. */
+  (function () {
+    if (document.getElementById('ds-round-css')) return;
+    var s = document.createElement('style'); s.id = 'ds-round-css';
+    s.textContent =
+      '.ds-round,.pk-tkbk{width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important;border:0!important;padding:0!important;display:grid;place-items:center;' +
+        'background:rgba(30,26,27,.5)!important;color:#F2EDE3!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;' +
+        'box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.28)!important;cursor:pointer;font-size:20px;line-height:1}' +
+      '.ds-round svg,.pk-tkbk svg{width:22px!important;height:22px!important}' +
+      '.ds-round:focus-visible,.pk-tkbk:focus-visible{outline:2px solid #F2CF62!important;outline-offset:2px}' +
+      '@media (hover:hover){.ds-round:hover,.pk-tkbk:hover{background:rgba(30,26,27,.68)!important}}' +
+      /* the pay page (#pk-co) has its own top bar with Exit: the floating back disc steps aside there */
+      'html:has(#pk-co:not([hidden])) .pk-tkbk,body:has(#pk-co:not([hidden])) .pk-fpbk{display:none!important}' +
+      /* in the ticket path the header offers no door to where you already are (Zale 13:50, design_home-284); hidden, not removed, so the header holds still */
+      'html.pk-tkframe .pk-tb2.is-buy{visibility:hidden!important;pointer-events:none!important}';
+    (document.head || document.documentElement).appendChild(s);
+  })();
   if (!isApp()) return;
   var SV = {
     s: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
