@@ -44,7 +44,7 @@
       if (!on) return;
       var dy = y - y0;
       if (!got) {
-        if (Math.abs(dy) < 6) return;
+        if (Math.abs(dy) < 10) return;
         var shut = O.at() < 0;
         if (shut && dy > 0) { on = false; return; }
         if (!shut && O.body && O.body.contains(e.target) && O.at() === 0 && (O.body.scrollTop > 0 || dy < 0)) { on = false; return; }
@@ -69,9 +69,20 @@
       on = false;
       if (!got) return;
       var a = last[0], z = last[last.length - 1], v = (z[0] - a[0]) / Math.max(16, z[1] - a[1]);
-      var p = cur + v * 200, k = 0, bd = 1e9;
-      tops.forEach(function (tp, i) { var d = Math.abs(tp - p); if (d < bd) { bd = d; k = i; } });
-      var ease = 'transform .34s cubic-bezier(.2,.8,.25,1)';
+      /* Zale Dec 21 00:23 (phone: "super touchy, it just flies up"): the sheet has weight. A light touch or a short drag settles back where it
+         was; it moves on one stop only after a real pull (more than a third of the way to the next stop) or a firm flick, and never
+         skips a stop in one go */
+      var from = O.at(), k = 0, bd = 1e9;
+      if (from < 0) from = tops.length - 1;
+      tops.forEach(function (tp, i) { var d = Math.abs(tp - cur); if (d < bd) { bd = d; k = i; } });
+      var dir = cur < tops[from] ? -1 : 1, nb = from + (dir < 0 ? -1 : 1);
+      if (from >= 0 && from < tops.length && nb >= 0 && nb < tops.length) {
+        var gap = Math.abs(tops[nb] - tops[from]) || 1, went = Math.abs(cur - tops[from]) / gap, firm = Math.abs(v) > 0.9 && Math.sign(v) === dir;
+        if (went < 0.34 && !firm) k = from;
+        else if (Math.abs(k - from) > 1 && !(went > 1.2)) k = nb;
+        else if (k === from && (went >= 0.34 || firm)) k = nb;
+      }
+      var ease = 'transform .42s cubic-bezier(.22,.9,.3,1)';
       if (O.stops[k] === 'close') {
         el.style.transition = ease;
         el.style.transform = 'translateY(' + (innerHeight - nat) + 'px)';
@@ -81,7 +92,7 @@
       /* glide to the stop from where the finger left it, then hand over to the stop's own class with no jump */
       el.style.transition = ease;
       el.style.transform = 'translateY(' + (tops[k] - nat) + 'px)';
-      setTimeout(function () { el.style.transition = 'none'; O.stops[k](); el.style.transform = ''; void el.offsetWidth; setTimeout(function () { el.style.transition = ''; }, 30); }, 350);
+      setTimeout(function () { el.style.transition = 'none'; O.stops[k](); el.style.transform = ''; void el.offsetWidth; setTimeout(function () { el.style.transition = ''; }, 30); }, 430);
     }
     (O.grips || []).concat(O.body ? [O.body] : []).forEach(function (g) {
       if (!g || g._pkSD) return;

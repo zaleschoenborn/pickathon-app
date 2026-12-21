@@ -8105,6 +8105,16 @@
   window.__pkSeriesNotes = function (op) { sbMake(); SB.key = (shm && shm.key) || sbKey() || 'lu27'; SB.sh.classList.toggle('ovp', !!o && !o.classList.contains('pk-vo-idle')); sbSheet(!!op); };
   try {
     window.addEventListener('hashchange', function () { setTimeout(sbSync, 60); });
+    /* Zale Dec 21 00:23 (phone): the band page stayed up after leaving the Lineup. Going to another page closes a band page that isn't
+       playing; one that is playing drops to the mini player and keeps the music */
+    var rt0 = String(location.hash).split('?')[0];
+    window.addEventListener('hashchange', function () {
+      var rt = String(location.hash).split('?')[0]; if (rt === rt0) return; rt0 = rt;
+      try {
+        if (!o || !o.isConnected || o.classList.contains('pk-vo-idle') || o.classList.contains('pk-vo-dock') || dskMQ()) return;
+        if (PH.paused || (typeof GB !== 'undefined' && GB.st !== 'play')) close(true); else phDock(true);
+      } catch (x) {}
+    });
     window.addEventListener('pk-vo-close', function () { SB.off = false; setTimeout(sbSync, 60); });
     window.addEventListener('scroll', function () { if (SB.el && !SB.el.hidden && !SB.rq) { SB.rq = 1; requestAnimationFrame(function () { SB.rq = 0; conSync(); }); } }, { passive: true });
     setInterval(function () { if (!document.hidden) sbSync(); }, 700);
