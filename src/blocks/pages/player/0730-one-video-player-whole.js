@@ -3796,7 +3796,8 @@
       R + '.pk-dc-one .pk-dc-pb .nx span{display:none}' + R + '.pk-dc-one .pk-dc-pb .r1>b{font-size:19px!important}',
       /* once the card has narrowed, the words and controls live in the pinned bar, so the video itself stays clean */
       R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-pb{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ov{z-index:21}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .k{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-vo-col .pk-dc-ov .n{display:block!important}',
-      R + ' .pk-dc-ov .k.pk-hk img{width:30px;height:30px;border-radius:6px;background:#000}' + R + ' .pk-dc-ov .k.pk-hk img[hidden]{display:none}' + R + ' .pk-dc-ov .k.pk-hk b{font:400 20px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-ov .k.pk-hk i{font:800 14px/1 ' + B + ';font-style:normal;letter-spacing:.06em;color:var(--dcGt)}' + R + ' .pk-dc-ov .k.pk-hk u{text-decoration:none;font:600 13px/1 ' + B + ';letter-spacing:0;text-transform:none;color:rgba(242,237,227,.7)}' + R + ' .pk-dc-ov .k.pk-hk u[hidden]{display:none}',
+      R + ' .pk-dc-ov .gn{display:none}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one) .pk-dc-ov .gn:not(:empty){display:block;margin:14px 0 -8px;font:800 14px/1.2 ' + B + ';letter-spacing:.16em;text-transform:uppercase;color:var(--dcGt)}',
+      R + ' .pk-dc-ov .k.pk-hk img{width:42px;height:42px;border-radius:8px;background:#000}' + R + ' .pk-dc-ov .k.pk-hk img[hidden]{display:none}' + R + ' .pk-dc-ov .k.pk-hk b{font:400 30px/1 ' + D + '!important;letter-spacing:.02em;text-transform:uppercase;color:var(--dcCr)}' + R + ' .pk-dc-ov .k.pk-hk i{font:800 14px/1 ' + B + ';font-style:normal;letter-spacing:.06em;color:var(--dcGt)}' + R + ' .pk-dc-ov .k.pk-hk u{text-decoration:none;font:600 13px/1 ' + B + ';letter-spacing:0;text-transform:none;color:rgba(242,237,227,.7)}' + R + ' .pk-dc-ov .k.pk-hk u[hidden]{display:none}',
       R + ' .pk-dc-ovs{display:none!important}' + R + ':not(.pk-dc-nar):not(.pk-dc-mid):not(.pk-dc-one)' + ' .pk-dc-ovs:not([hidden]){display:grid!important;position:absolute;top:22px;right:22px;pointer-events:auto}' + R + '.pk-dc-idle .pk-dc-ovs{pointer-events:none!important}',
       R + '.pk-dc-mid .pk-dc-ov .k,' + R + '.pk-dc-mid .pk-dc-ov .n,' + R + '.pk-dc-one .pk-dc-ov .k,' + R + '.pk-dc-one .pk-dc-ov .n,' + R + '.pk-dc-mid .pk-dc-ov .now,' + R + '.pk-dc-one .pk-dc-ov .now{display:none!important}',
       R + '.pk-dc-mid .pk-dc-ov::before,' + R + '.pk-dc-one .pk-dc-ov::before{height:34%!important}' + R + '.pk-dc-mid .pk-dc-ov .in,' + R + '.pk-dc-one .pk-dc-ov .in{left:20px;right:20px;bottom:18px}' + R + '.pk-dc-mid .pk-vo-fr.pk-vo-yt .pk-dc-ov .in,' + R + '.pk-dc-one .pk-vo-fr.pk-vo-yt .pk-dc-ov .in{bottom:58px}',
@@ -3814,7 +3815,7 @@
       R + ' .pk-dc-ov{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:1;transition:opacity .35s}',
       R + '.pk-dc-idle .pk-dc-ov{opacity:0}',
       R + ' .pk-dc-ov :focus:not(:focus-visible),' + R + ' .pk-vo-fr:focus:not(:focus-visible),' + R + ' .pk-vo-fr :focus:not(:focus-visible){outline:none!important;box-shadow:none}',
-      R + ' .pk-dc-ov::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(21,17,15,.92))}',
+      R + ' .pk-dc-ov::before{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(transparent,rgba(12,10,11,.7) 45%,rgba(12,10,11,.96))}',
       R + ' .pk-dc-ov .in{position:absolute;left:36px;right:36px;bottom:30px;display:flex;align-items:flex-end;gap:12px}',
       R + ' .pk-dc-ov .tt{flex:1;min-width:0}',
       R + ' .pk-dc-ov .k{display:block;font:700 14px/1.2 ' + B + ';letter-spacing:.14em;text-transform:uppercase;color:var(--dcGt)}',
@@ -3831,7 +3832,7 @@
          that comes down over the top of the video with the controls, so the title space reads and YouTube's own top buttons (which
          we don't use) sit under it out of reach */
       R + ' .pk-dc-pr:not(#pkz){opacity:1!important;height:4px!important}',
-      R + ' .pk-dc-tg{position:absolute;left:0;right:0;top:0;height:120px;z-index:20;background:linear-gradient(rgba(12,10,11,.82),rgba(12,10,11,.45) 55%,rgba(12,10,11,0));transition:opacity .35s;pointer-events:auto}',
+      R + ' .pk-dc-tg{position:absolute;left:0;right:0;top:0;height:190px;z-index:20;background:linear-gradient(rgba(10,8,9,.92),rgba(10,8,9,.6) 50%,rgba(10,8,9,0));transition:opacity .35s;pointer-events:auto}',
       R + '.pk-dc-idle .pk-dc-tg{opacity:0;pointer-events:none}',   /* Zale 03:21: when the controls hide, a thin line inside the bottom of the frame says how far along (YouTube's own red bar shows while hovering) */
       R + ' .pk-dc-pr{transition:opacity .35s,height .35s}' + R + '.pk-dc-idle .pk-dc-pr{height:3px}',   /* our full screen stays on YouTube too (Zale 01:45): it takes our bar along */
       R + ' .pk-dc-ov .now{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;white-space:nowrap}',
@@ -4139,7 +4140,7 @@
       if (b.kind === 'pickathon') {
         var fb = F.beats.filter(function (x) { return x.kind === 'pk' && x.y === y; })[0] || { ph: [] };
         var ph = b.photo ? [{ s: b.photo, p: '' }].concat(fb.ph.filter(function (x) { return x.s !== b.photo; })) : fb.ph;
-        all.push({ d: y + '-08', o: 0, b: { kind: 'pk',   /* the festival is in early August: a year-only visit sorts there (Zale 12:18) */ y: y, logo: fb.logo || 'i/y' + y.slice(2) + '-lockup.webp', wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
+        all.push({ d: y + '-08', o: 0, b: { kind: 'pk',   /* the festival is in early August: a year-only visit sorts there (Zale 12:18) */ y: y, logo: (fb.logo && !/-lockup\./.test(fb.logo)) ? fb.logo : 'i/ytile/y' + y + '.png',   /* Zale 01:41 (Pickathon icons broken): the visit ring carries that year's square tile, never the wide lockup squeezed into a circle */ wm: '', cap: b.copy_text || b.text || fb.cap, ph: ph, u: b.play ? dcU(b.play) : fb.u } });
         return;
       }
       var kk = dcKindOf(b), keep = b.kind === 'origin' || /^(rec|win|nom|rank)$/.test(kk);   /* records, awards and charts always stay (Zale 12:01) */
@@ -4212,7 +4213,7 @@
       box.addEventListener('mouseleave', function () {
         DC.in = false;
         clearTimeout(DC.hov);
-        DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 1000);
+        DC.hov = setTimeout(function () { if (o && !PH.paused && !DC.in) o.classList.add('pk-dc-idle'); }, 2500);
       });
       if (!box.querySelector('.pk-dc-tg')) box.appendChild(phEl('div', 'pk-dc-tg'));
       var pr = phEl('div', 'pk-dc-pr');
@@ -4530,7 +4531,7 @@
     clearTimeout(DC.hov);
     /* Zale Dec 21 00:32: the title and controls fade while the video plays even with the mouse resting on the video (the frame keeps
        its moves, so we can't see them); a hover on our own controls keeps them up; moving out and back over the video wakes them */
-    DC.hov = setTimeout(function () { var hc = box && box.querySelector('.pk-dc-c:hover,.pk-dc-ov .row:hover,.pk-dc-pr:hover'); if (o && !PH.paused && !hc) o.classList.add('pk-dc-idle'); else if (hc) dcWake(); }, 3000);
+    DC.hov = setTimeout(function () { var hc = box && box.querySelector('.pk-dc-c:hover,.pk-dc-ov .row:hover,.pk-dc-pr:hover'); if (o && !PH.paused && !hc) o.classList.add('pk-dc-idle'); else if (hc) dcWake(); }, 5000);   /* Zale 01:41: the words stay a couple of seconds longer before they fade */
   }
   /* the gold line follows the clock; the pause button and the sound button follow the video */
   /* Dec 18 12:16 (Zale, iPhone: "I don't see the progress bar on the bottom edge"): the phone player gets the same thin gold line
@@ -4650,6 +4651,8 @@
         /* Zale Dec 21 01:00 (picked "back on the video"): on the full-size card the name sits on the video, low and big, with the series line
            (Pickathon 2024 · 18 of 28) above it and Share on the video; it all fades while playing. The header under the video folds away. */
         try { var kE3 = ov && ov.querySelector('.k'); if (kE3) { kE3.innerHTML = hk.innerHTML; kE3.classList.remove('pk-lk'); kE3.classList.add('pk-hk'); } } catch (x) {}
+        /* Zale 01:41: the style sits above the band's name on the video (series line, style, then the name) */
+        try { var gE = ov && (ov.querySelector('.gn') || (function () { var e = phEl('span', 'gn'); var n0 = ov.querySelector('.n'); n0.parentNode.insertBefore(e, n0); return e; })()); if (gE) gE.textContent = plG || q.g || ''; } catch (x) {}
         var crE = hk.querySelector('u.cr') || hk.appendChild(phEl('u', 'cr')); crE.textContent = ser && shm.cr ? shm.cr : ''; crE.hidden = !crE.textContent;
         pb.querySelector('.hb').textContent = nm;
         pb.querySelector('.hs u').textContent = plG || q.g || '';
