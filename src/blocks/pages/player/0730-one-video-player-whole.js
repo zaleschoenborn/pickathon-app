@@ -7806,7 +7806,11 @@
     /* one card order (rubric A1): the series section sits after the band's notes and timeline and before If you like, which lives in
        the liner's shadow root, so the section moves in there (with its own copy of the styles) once the liner has drawn */
     (function place(n) {
+      /* Zale Dec 21 10:41 ("the archive should come first" = videos before the story): the series' episode grid now leads the
+         liner notes, above the story and timeline, on every series card (Watch series, artist series, Farm series) */
       var L = g.querySelector('.gbn'), R = L && L.shadowRoot, yl = R && R.querySelector('section.shelf.yl');
+      var nts = g.querySelector('.sc .nts');
+      if (nts) { if (w.nextSibling !== nts) nts.parentNode.insertBefore(w, nts); return; }
       if (yl) {
         if (!R.getElementById('ds-gser-s')) { var s2 = document.createElement('style'); s2.id = 'ds-gser-s'; s2.textContent = gbSerCss('') + '.shelf.yl em,.shelf.yl .ut em{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;display:block!important}'; R.appendChild(s2); }
         if (w.nextSibling !== yl) yl.parentNode.insertBefore(w, yl);
@@ -7819,7 +7823,7 @@
       sb.textContent = 'html body .pk-gbc.ds-hasbk .gc.l svg:not(#pkz){transform:rotate(90deg);transition:transform .2s}' +
         'html body .ds-ser1 .pk-gbq:not(#pkz),html body .ds-ser1 .qu[aria-label="Up next"]:not(#pkz),html body .ds-ser1 .qu[aria-label="Back to the list"]:not(#pkz){display:none!important}';
       document.head.appendChild(sb); }
-    if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc '); document.head.appendChild(st); }
+    if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc .sc:not(#pkz):not(#pky) '); document.head.appendChild(st); }
   }
   /* both play buttons (the card's and the slim row's) always show the same thing */
   function gbIcons(pl) {
