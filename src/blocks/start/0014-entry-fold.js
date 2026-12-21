@@ -246,7 +246,7 @@
       '#pkgl .pkgl-card.ds-farm:has(.pkgl-emb button[aria-pressed="true"]) .ds-fsel:not(#pkz){display:none!important}' +
       '#pkgl .pkgl-card.ds-farm:not(:has(.pkgl-emb button[aria-pressed="true"])) .ds-fsel:not(#pkz){display:block!important;font-size:0!important;margin:12px 0 0!important}' +
       '#pkgl .pkgl-card.ds-farm .ds-fsel:not(#pkz)::before{content:"Pick a neighborhood  \\2192";font:700 14px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.02em;text-transform:none;color:#C9C2B5}' +
-      '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:36px!important;height:36px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
+      '#pkgl .pkgl-card.ds-farm .ds-tbtn:not(#pkz){width:44px!important;height:44px!important}#pkgl .pkgl-card.ds-farm .ds-tbtn svg:not(#pkz){width:18px!important;height:18px!important;stroke-width:2.2!important}' +
       /* review: one way out on a laptop: the card's back (to the guide) stays, the header's back disc steps aside while the Farm card is open */
       '@media (min-width:900px){html.pkgl-on .pk-dbk:not(#pkz){visibility:hidden!important}}' +
       /* review H1: nothing under 14px in the Farm card at any size */
