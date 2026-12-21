@@ -3620,10 +3620,10 @@
       var
         stepNm = U.step === 'plan' ? 'Review' : NAMES[U.step] || 'Days',
         NEW = [
-          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.'],
-          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.'],
-          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.'],
-          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.'],
+          ['Four days on a farm', 'Thursday to Sunday, Aug 5–8, on Pendarvis Farm in Happy Valley, outside Portland. Every stage is a walk away.', 'i/ppl/tk-new-farm.jpg' /* PHO-0033815, the Woods by day 2025, Zale 5 (design_studio-875) */],
+          ['Neighborhoods, not one big stage', 'The farm is built into neighborhoods, each with its own stage, bar or hideout. Most acts play more than once, so you can catch who you missed.', 'i/ppl/tk-new-hoods.jpg' /* PHO-0026905, Windmill by day 2024, Zale 5 */],
+          ['Camping is included', 'Weekend passes include a tent spot in the forest, a short walk from the music. Or sleep nearby and come in each day.', 'i/ppl/tk-new-camp.jpg' /* PHO-0035583, hammocks in Lush Camp 2025, Zale 5 */],
+          ['Getting in', 'Drive and park at the Welcome Lot, ride MAX and the shuttle, or bike in on the Springwater Corridor.', 'i/ppl/tk-new-in.jpg' /* PHO-0032784, the Farmhouse gate 2025, Zale 5 */],
         ];
       head = '<div class="t8-tabs"></div>';
       body =
@@ -3632,7 +3632,12 @@
         '</h2>' +
         '<details class="t8-new"><summary>New to Pickathon? Four things to know</summary><div class="t8-new-g">' +
         NEW.map(function (n) {
-          return '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
+          /* Dec 21 (Zale): one small photo per card, 4:3 */
+          return n[2]
+            ? '<div class="t8-new-c" style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start">' +
+                '<img src="' + n[2] + '" alt="" loading="lazy" width="640" height="480" style="display:block;width:96px;height:72px;object-fit:cover;border-radius:8px">' +
+                '<div><b>' + n[0] + '</b><div>' + n[1] + '</div></div></div>'
+            : '<div class="t8-new-c"><b>' + n[0] + '</b><div>' + n[1] + '</div></div>';
         }).join('') +
         '</div></details>' +
         '<div class="t8-qs t8-qmine">' +
