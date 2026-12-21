@@ -1062,6 +1062,9 @@ def tile(a, y, P, photo):
             '<span class="yt-n" style="font-size:max(var(--lab),%.1fpx)">%s</span>%s</a>') % (_aslug(n), E(n), P['paper'], P['ink'], P['ink2'], P['band'], KLAB[k], fs, '<br>'.join(E(x) for x in lines), foot)
 
 YREEL = {}
+# Dec 21 (design_studio-988): past-summer hero photos swapped because no crop keeps the lead clear of the names. Each is another
+# same-year performance photo of that act from Photo Catalog's web copies (find_media_v1), checked by eye.
+_HSWAP = {(_canon('Wolf Parade'), '2016'): 'ext/hero_swaps/PHO-0003062.jpg'}
 _RF = json.load(open(ROOT + 'reel_focus.json'))
 # r66 (Copy Review copy_review-50, Nov 22): a three-line then -> now line for every Music act-year (473 that had none), from branch copy-review-nov22b data.json actYearLines
 _AYL = {}
@@ -1180,6 +1183,7 @@ def year_page(y):
         o = _n20.get(_canon(a['n'])) or _ov.get(a['n']) or _ovc.get(_canon(a['n'])) or {}
         rp = o.get('i') if (o.get('i') and loc(o['i']) and 'poster' not in o['i']) else ''
         p = rp or ph(a) or ARCHF.get((_canon(a['n']), y), '')
+        if (_canon(a['n']), str(y)) in _HSWAP: p = _HSWAP[(_canon(a['n']), str(y))]   # Dec 21 (design_studio-988): a hero photo that can't be cropped, swapped for another same-year set photo
         _ov20 = (o.get('v') or '') if (o.get('v') or '').split('&')[0] in YURLS.get(y, ()) or _canon(a['n']) in _n20 else ''
         clip = _ov20 or year_clip(a['n'], y)
         if _canon(a['n']) in _seen: continue

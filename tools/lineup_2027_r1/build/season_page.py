@@ -4,6 +4,19 @@ _SVN = {}
 for _v in d.get('videos', []):
     _vid = _v.get('vm') or (_v.get('id') or '')
     if _vid: _SVN[str(_vid)] = (_v.get('vn') or '').strip()
+# Dec 21 (design_studio-988, Zale 11:11): the lead's face on every hero photo, placed by eye by Design Studio
+# (work/design_studio/night_dec21/hero_faces_dec21.json, copied here as hero_faces_live.json). The page reads data-fc and slides the
+# photo so the face sits left of the names (app.js heroFace); this replaces Design Studio's override in 0014.
+import json as _json_f, os as _os_f, re as _re_f
+try: _FACE = _json_f.load(open(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'hero_faces_live.json'), encoding='utf-8'))
+except Exception: _FACE = {}
+try: _FACE.update(_json_f.load(open(_os_f.path.join(_os_f.path.dirname(_os_f.path.abspath(__file__)), 'hero_faces_extra.json'), encoding='utf-8')))   # my own points for swapped photos
+except Exception: pass
+def _face_attr(src):
+    m = _re_f.search(r'([0-9a-f]{12})\.jpg', src or '')
+    fp = _FACE.get(m.group(1)) if m else None
+    return ' data-fc="%s,%s"' % (fp[0], fp[1]) if fp else ''
+
 def _series(u):
     m = _re.search(r'(?:v=|youtu\.be/|embed/)([A-Za-z0-9_-]{11})', u or '') or _re.search(r'vimeo\.com/(?:video/)?(\d+)', u or '')
     return _SVN.get(m.group(1), '') if m else ''
@@ -164,7 +177,7 @@ def season_page(y):
           '<div class="ss-l"><div class="ss-lk"><img class="ss-bdg" src="%s" alt=""><div class="ss-tx"><i class="ss-w">PICKATHON</i><b aria-label="Pickathon %s">%s</b></div></div>%s</div>'
           '<div class="ss-r">%s<div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
           ' ss-m' if measured else '', y, st[0], st[1], st[2],
-          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n'])) for i, s in enumerate(sl)),
+          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s"%s>' % (' on' if i == 0 else '', s['i'], s.get('pos') or fpos(s.get('raw', ''), FOC), E(s['n']), _face_attr(s['i'])) for i, s in enumerate(sl)),
           E(playable[0]['u'] if playable else ''), E(q), E('The summer of %s' % y), y, _SS_RING,
           badge, y, y, _SS_NOW, tvn, nsh, sp)
     if _rm:
@@ -372,7 +385,7 @@ def lineup27_page(y):
           '%s</div>'
           '<div class="ss-r"><div class="sstv"><small>THE 2027 LINEUP</small></div><div class="ssns" %s>%s</div></div><i class="ss-st"></i></section>') % (
           y, st27[0], st27[1], st27[2],
-          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s">' % (' on' if i_ == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n'])) for i_, x in enumerate(rot)),
+          ''.join('<img class="ss-ph%s" src="%s" alt="" style="object-position:%s" data-n="%s"%s>' % (' on' if i_ == 0 else '', img(x['p'], 1200, 78), fpos(x['p'], FOC), E(x['n']), _face_attr(img(x['p'], 1200, 78))) for i_, x in enumerate(rot)),
           E(rot[0]['u'] if rot else ''), E(q), E(rot[0]['n'] if rot else ''), _SS_RING, _bd27, _SS_NOW, nsh, sp)
     RCOL = ''
     _have = set(t for x in order for t in (x['ga'] or '').split('|') if t)
