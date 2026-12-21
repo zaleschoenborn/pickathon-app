@@ -330,12 +330,16 @@
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-tt{flex-wrap:wrap}' +
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1 > :not(.pkgl-tt){display:none!important}' +
     '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 46px!important}' +
+    '#pkgl .pkgl-card .pkgl-embw{display:none!important}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl{position:relative;overflow:hidden}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl::before{content:"";position:absolute;inset:-40px;background:var(--ds-bg) center/cover no-repeat;filter:blur(28px) brightness(.5) saturate(1.2);z-index:0}' +
+    '#pkgl.ds-whole .pkgl-ph .pkgl-sl img.pkgl-im{position:relative;z-index:1;object-fit:contain!important;object-position:50% 30%!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
     'html.pkgl-on .pkgl-card.ds-farm.ds-ffold{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
     '#pkgl .pkgl-card.ds-farm.ds-folding{overflow:hidden}' +
-    '#pkgl .pkgl-card.ds-farm .pkgl-embw{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-embw{display:none!important;flex-wrap:nowrap!important;align-items:center;gap:8px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-embw .pkgl-pill{flex:0 0 auto;box-shadow:inset 0 0 0 1.5px #F2CF62!important;color:#F2CF62!important}' +
     '#pkgl .pkgl-card.ds-farm .ds-fsel{margin:10px 0 0;font:700 14px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.06em}' +
     '#pkgl .pkgl-card.ds-farm .ds-fsel span{margin-left:8px;font-weight:600;color:#C9C2B5;letter-spacing:0;text-transform:none}' +
@@ -385,7 +389,8 @@
     /* Zale 22:38 (R031): the title names the filter in words, big: "Paddock music lineup", "Music lineup" for the whole farm;
        the count sits small under it */
     var gnm = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim() || 'Music';
-    if (gt) { var want = place ? place + ' ' + gnm.toLowerCase() + ' lineup' : gnm + ' lineup'; if (gt.textContent !== want) gt.textContent = want; }
+    var gl = { Architecture: ['Art & design', 'art'], Art: ['Art & design', 'art'], Mission: ['The mission', 'mission'], Sustainability: ['Sustainability', 'sustainability'] }[gnm];
+    if (gt) { var want = gl ? (place ? place + ' ' + gl[1] : gl[0]) : (place ? place + ' ' + gnm.toLowerCase() + ' lineup' : gnm + ' lineup'); if (gt.textContent !== want) gt.textContent = want; }
     if (tt && gt && !tt.querySelector('.ds-tbtn')) {
       var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
       tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -395,6 +400,11 @@
     }
     var sbl = tt && tt.querySelector('.ds-tsub');
     if (sbl) { var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0]; var gd2 = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim(); var kk2 = gd2 + '|' + cnt; kk2 += '|' + place; if (sbl._k !== kk2) { sbl._k = kk2; sbl.textContent = place ? place : 'The whole farm'; if (cnt) { var cs2 = document.createElement('span'); cs2.textContent = cnt; sbl.appendChild(cs2); } } }
+    /* Zale 22:55: builds and art are never zoomed in. On the Art, Mission and Sustainability guides a wide photo shows whole, full
+       width in the upper hero, over a dimmed, blurred copy of itself */
+    var whole = /^(art|mission|sustainability|architecture)$/i.test(st0.e || '');
+    g.classList.toggle('ds-whole', whole);
+    if (whole) [].forEach.call(g.querySelectorAll('.pkgl-ph .pkgl-sl'), function (sl) { var im = sl.querySelector('img.pkgl-im'); var u = im && (im.currentSrc || im.src); if (u && sl._u !== u) { sl._u = u; sl.style.setProperty('--ds-bg', 'url("' + u + '")'); } });
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
     if (lst) { var hh = (pr2 ? pr2.getAttribute('aria-label') + ' ' + (gd ? gd.toLowerCase() + ' ' : '') : (gd || 'The farm') + ' ') + 'schedule'; if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh); }
     var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
@@ -435,12 +445,19 @@
   function fFill() {
     var C = document.querySelector('#pkgl .pkgl-card') || FS._C; if (!C) return; FS._C = C;
     var st = {}; try { st = window.__pkGlass.state(); } catch (x) {}
-    var w = FS.querySelector('.w'), x = FS.querySelector('.x'); w.textContent = ''; x.textContent = '';
-    var mk = function (box, label, on, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (on) b.className = 'on'; b.onclick = function () { fn(); setTimeout(fFill, 450); }; box.appendChild(b); };
+    /* Zale 22:56: the lists never rebuild under the finger (no jump): same items, only the picked mark moves.
+       What shows only the guides that this place has; Where shows only the places that this guide has (Farm's own list) */
+    var w = FS.querySelector('.w'), x = FS.querySelector('.x'), W = [], X = [];
     var pressed = C.querySelector('.pkgl-emb [aria-pressed="true"]');
-    mk(w, 'The whole farm', !pressed, function () { try { window.__pkGlass.xp(st.e); } catch (e) {} });
-    [].forEach.call(C.querySelectorAll('.pkgl-emb button[aria-label]'), function (r) { var lb = r.getAttribute('aria-label'); mk(w, lb === 'Lucky' ? 'Lucky Barn' : lb, r.getAttribute('aria-pressed') === 'true', function () { if (r.getAttribute('aria-pressed') !== 'true') r.click(); }); });
-    [].forEach.call(C.querySelectorAll('.pkgl-xpk button'), function (r) { var lb = r.textContent.trim(); mk(x, lb, lb === st.e, function () { if (lb !== st.e) r.click(); }); });
+    W.push(['The whole farm', !pressed, function () { try { window.__pkGlass.xp(st.e); } catch (e) {} }]);
+    [].forEach.call(C.querySelectorAll('.pkgl-emb button[aria-label]'), function (r) { var lb = r.getAttribute('aria-label'); W.push([lb === 'Lucky' ? 'Lucky Barn' : lb, r.getAttribute('aria-pressed') === 'true', function () { if (r.getAttribute('aria-pressed') !== 'true') r.click(); }]); });
+    [].forEach.call(C.querySelectorAll('.pkgl-xpk button'), function (r) { if (pressed && r.classList.contains('pkgl-off')) return; var lb = r.textContent.trim(); X.push([lb, lb === st.e, function () { if (lb !== st.e) r.click(); }]); });
+    var put = function (box, L) {
+      var sig = L.map(function (i) { return i[0]; }).join('|');
+      if (box._sig !== sig) { box._sig = sig; box.textContent = ''; L.forEach(function () { var b = document.createElement('button'); b.type = 'button'; box.appendChild(b); }); }
+      L.forEach(function (i, k) { var b = box.children[k]; b.textContent = i[0]; b.classList.toggle('on', !!i[1]); b.onclick = function () { i[2](); setTimeout(fFill, 450); }; });
+    };
+    var sc = FS.scrollTop; put(w, W); put(x, X); FS.scrollTop = sc;
     var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0];
     FS.querySelector('.go').textContent = cnt ? 'Show ' + cnt : 'Done';
   }
