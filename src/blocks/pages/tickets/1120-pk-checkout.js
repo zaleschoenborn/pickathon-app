@@ -518,6 +518,12 @@ if (!window.pkOrders)
     } catch (e) {}
   }
   function render() {
+    /* Dec 20 (Zale): the pay page keeps the Review photo; You're in gets its own celebration photo */
+    try {
+      var im2 = window.__pkTkImg || {},
+        ph2 = S.stage === 'done' ? im2.done || im2.ckout : im2.ckout;
+      if (ph2) root.style.setProperty('--co-ph', 'url("' + new URL(ph2, document.baseURI).href + '")');
+    } catch (x) {}
     root.innerHTML = S.stage === 'done' ? doneHTML() : payHTML();
     K.guard(root);
     if (S.stage === 'done') {

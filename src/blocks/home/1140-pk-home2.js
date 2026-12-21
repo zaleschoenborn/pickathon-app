@@ -1670,6 +1670,10 @@ window.pkClimbRank = function (C, dd) {
   }
   /* Who's up next, Nov 13: tall card photos re-exported from the Dropbox originals (2:3, subject-cropped, 1080 and 720 wide; source list in
      Dropbox _claude_work/upnext_nov13/map.json). Acts not listed keep their old photo until a better frame is picked. */
+  /* Dec 20 (Zale 20:59, design_studio-877): Before they were big photos redone from Photo Catalog draft6 (Zale-rated 4-5, 1400px web copies,
+     2:3 crops at Photo Catalog's focus points): Gregory PHO-0000427, Mac PHO-0050149, Khruangbin PHO-0010703, Black Pumas PHO-0006952,
+     Leon Bridges PHO-0001659 (Galaxy Barn close-up), Billy Strings PHO-0001686, Tyler Childers PHO-0010778, Kamasi PHO-0001610,
+     The Marías PHO-0051013. Lake Street Dive keeps its photo (the draft6 pick shows the drums, not the band); Geese held for a stage shot. */
   var UPT = {
     'Dr. Dog': 'up-drdog',
     'Ty Segall': 'up-tysegall',
@@ -3492,7 +3496,7 @@ window.pkClimbRank = function (C, dd) {
     /* lines: Copy Review, home_step2_cards_dec01_draft2.csv (design_home-88): most unusual first (Zale Dec 2 19:48); the intro lines carry the day; Architecture and Art are one visitor card, Art (design_neighborhoods-77) */
     [
       'Architecture',
-      '@i/farm27/pho-0044521.webp|50% 55%',
+      '@i/xp6-art.jpg|34% 44%' /* Dec 20 (Zale 20:59, design_studio-877): PHO-0041304 Andy Meeks, Market 2026, Zale 5 */,
       'Art',
       'Every neighborhood built by hand, from branches to old nets.',
     ],
@@ -3504,13 +3508,13 @@ window.pkClimbRank = function (C, dd) {
     ],
     [
       'Music',
-      '@i/xp-music-woods-3.jpg|50% 55%',
+      '@i/xp6-music.jpg|45% 40%' /* PHO-0014792 Mark Stein, Sampa The Great at the Woods 2022, Zale 5 */,
       'Music',
       'Stages in the forest, old barns, a meadow facing Mt. Hood.',
     ],
     [
       'Family',
-      "Kids' Music All Weekend",
+      '@i/xp6-family.jpg|27% 26%' /* PHO-0016388 Todd Stern, Coyote 2022, Zale 5 */,
       'Family',
       'Kids get their own festival: a stage, forts, puppet parade.',
     ],
@@ -3522,7 +3526,7 @@ window.pkClimbRank = function (C, dd) {
     ],
     [
       'DJs',
-      'Dance Under the Lights',
+      '@i/xp6-djs.jpg|73% 68%' /* PHO-0044071 Jaime Delacruz, Windmill 2026, Zale 5 */,
       'DJs',
       'After the last band, dancing under the Windmill’s lights.',
     ],

@@ -1994,3 +1994,19 @@ html .t8-sheet .t8-cundo button {
     background: var(--ds-bg);
   }
 }
+/* Dec 20 (Zale 22:45): on laptops the two columns move as one. The photo no longer sticks while the choices scroll, and the order bar
+   sits in the page at the pane's foot (never floating over the choices); on a short window the whole step scrolls together */
+@media (min-width: 1024px) {
+  #tk7 .t8-2p .t8-dkl {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: calc(100vh - var(--t8-hd, 0px));
+  }
+  #tk7 .t8-2p .t8-oc,
+  #tk7 .t8-2p .t8-grid > .t8-oc {
+    position: relative;
+    bottom: auto;
+    box-shadow: none;
+  }
+}
