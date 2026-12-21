@@ -27,7 +27,9 @@
       /* the pay page (#pk-co) has its own top bar with Exit: the floating back disc steps aside there */
       'html:has(#pk-co:not([hidden])) .pk-tkbk,body:has(#pk-co:not([hidden])) .pk-fpbk{display:none!important}' +
       /* in the ticket path the header offers no door to where you already are (Zale 13:50, design_home-284); hidden, not removed, so the header holds still */
-      'html.pk-tkframe .pk-tb2.is-buy{visibility:hidden!important;pointer-events:none!important}';
+      'html.pk-tkframe .pk-tb2.is-buy{visibility:hidden!important;pointer-events:none!important}' +
+      /* laptop ticket steps: the step tabs and X Leave move you, so the header's back disc steps aside and the logo never shifts between steps */
+      '@media (min-width:1024px){html.pk-tkframe .pk-dbk{display:none!important}}';
     (document.head || document.documentElement).appendChild(s);
   })();
   if (!isApp()) return;
