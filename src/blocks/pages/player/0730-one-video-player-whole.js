@@ -2449,7 +2449,7 @@
     /* Zale Dec 21 01:37-01:45: every card has a Back arrow that returns to the card you came from (the episode you were on), so
        remember the card that is open before another one replaces it */
     try {
-      if (!PH._dcBackGo && dcOn() && o && o.isConnected && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && Q && Q.length && Q[i] && list && list.length && !(list[i0 || 0] && Q[i] && list[i0 || 0].u === Q[i].u)) {
+      if (!PH._dcBackGo && (dcOn() || (o && o.classList.contains('pk-gb') && GB.el && !GB.el.hidden)) && o && o.isConnected && !o.classList.contains('pk-vo-idle') && !o.classList.contains('pk-vo-dock') && Q && Q.length && Q[i] && list && list.length && !(list.length === Q.length && list[0] && Q[0] && list[0].u === Q[0].u && String(label || '') === String(curLab || ''))) {
         PH.dcStk = (PH.dcStk || []).slice(-7); PH.dcStk.push({ Q: Q.slice(), i: i, lab: curLab, yr: curYr, ctx: shm });
       }
     } catch (x) {}
@@ -5734,6 +5734,58 @@
   /* the series view: series lockup and line, one picture card per season, then "Also playing this" */
   /* Dec 18 23:27-23:30 (Zale): on the desktop card the season choice sits right above the episodes: "Season 2024 ▾" with the season's
      headline and episode count beside it; the button opens a menu of every season (year, headline, episodes). */
+  /* Zale 08:40 (Dec 21): the season picker is posters, the same as the Watch front page's season cards: 4:5, a photo from that season,
+     the series mark and name, then the season's own name big (or "Season 2019" big) with "Season 2019" in gold under it, and the count */
+  function seaDress(items) {
+    var show = (shm && shm.show) || '';
+    var sic = (shm && shm.icon) || '';
+    var paint = function (D) {
+      var S = ((D && D.sh) || []).filter(function (x) { return x.t === show; })[0] || { sea: {} };
+      var si = (D && D.sh || []).indexOf(S), TH = {};
+      ((D && D.e) || []).forEach(function (e) { if (e[3] === si && e[5] && !TH[e[2]]) TH[e[2]] = [e[5], e[6] || '']; });
+      var src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + '/maxres2.jpg' : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
+      items.forEach(function (it) {
+        var se = (S.sea || {})[it.y] || {}, b = se.build || {};
+        var c = se.p ? [src(se.p[0]), se.p[1] || '50% 40%'] : se.cover ? [src(se.cover[0]), se.cover[1] || '50% 40%'] : b.photo ? [src(b.photo[0]), b.photo[1] || '50% 40%'] : TH[it.y] ? [src(TH[it.y][0]), TH[it.y][1] || '50% 40%'] : null;
+        var el = it.el; el.innerHTML = ''; el.classList.add('sp');
+        var ph = phEl('span', 'ph'); if (c) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.style.objectPosition = c[1];
+          /* a film still YouTube never made at full size comes back as its gray 120px placeholder: step down to the sizes it does make */
+          var alt = /i\.ytimg\.com\/vi\/([^/]+)\//.exec(c[0]), tries = alt ? ['hq720.jpg', 'sddefault.jpg', 'hqdefault.jpg'] : [];
+          im.onload = function () { if (im.naturalWidth <= 120 && tries.length) im.src = 'https://i.ytimg.com/vi/' + alt[1] + '/' + tries.shift(); };
+          im.onerror = function () { if (tries.length) im.src = 'https://i.ytimg.com/vi/' + alt[1] + '/' + tries.shift(); };
+          im.src = c[0]; ph.appendChild(im); }
+        el.appendChild(ph);
+        if (it.cur) el.appendChild(phEl('span', 'np', 'Now playing'));
+        var ov = phEl('span', 'ov'), k = phEl('i');
+        if (sic) { var mk = document.createElement('img'); mk.className = 'si'; mk.alt = ''; mk.src = sic; k.appendChild(mk); }
+        k.appendChild(document.createTextNode(show)); ov.appendChild(k);
+        var nm = b.concept_name || se.n || '';
+        ov.appendChild(phEl('b', '', nm || 'Season ' + it.y));
+        if (nm) ov.appendChild(phEl('em', '', 'Season ' + it.y));
+        if (it.n) ov.appendChild(phEl('small', '', it.n + (it.n === 1 ? ' episode' : ' episodes')));
+        el.appendChild(ov);
+        el.setAttribute('aria-label', show + ', ' + (nm ? nm + ', ' : '') + 'Season ' + it.y + (it.cur ? ', now playing' : ''));
+      });
+    };
+    try { wep().then(paint, function () { paint(null); }); } catch (x) { paint(null); }
+    if (!document.getElementById('ds-sea-poster')) {
+      var st = document.createElement('style'); st.id = 'ds-sea-poster';
+      var T = ':is(.pk-dcsm,#ds-gsea .gr)>button.sp:not(#pkz#pkz)';
+      st.textContent = T + '{position:relative!important;display:block!important;aspect-ratio:4/5!important;min-height:0!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;background:#2a2527!important;box-shadow:none!important;text-align:left!important;color:#F2EDE3!important}' +
+        T + ' .ph{position:absolute;inset:0}' + T + ' .ph img{width:100%;height:100%;object-fit:cover;display:block}' +
+        T + '::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 30%,rgba(12,10,11,.55) 55%,rgba(12,10,11,.96))}' +
+        T + '::before{content:"";position:absolute;inset:0;z-index:3;border-radius:16px;pointer-events:none}' + T + '.on::before{box-shadow:inset 0 0 0 3px #F2CF62}' +
+        T + ' .ov{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;flex-direction:column;gap:5px}' +
+        T + ' .ov i{display:flex;align-items:center;gap:6px;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.14em;text-transform:uppercase;color:#F2CF62!important}' +
+        T + ' .ov i .si{width:20px;height:20px;border-radius:5px;background:#1E1A1C;padding:2px;box-sizing:border-box}' +
+        T + ' .ov b{font:400 22px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase;color:#F2EDE3!important;margin:0!important}' +
+        T + ' .ov em{font:800 12px/1 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;letter-spacing:.12em;text-transform:uppercase;color:#F2CF62!important}' +
+        T + ' .ov small{font:600 14px/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;color:#D9D2C6!important;margin:0!important}' +
+        T + ' .np{position:absolute;left:10px;top:10px;z-index:2;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F2CF62;background:rgba(20,17,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(242,207,98,.55);padding:6px 9px;border-radius:999px}' +
+        '.pk-dcsm:not(#pkz#pkz){grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(760px,92vw)!important;max-height:min(560px,70vh)!important}';
+      document.head.appendChild(st);
+    }
+  }
   function phDcSea(uw) {
     var old = uw && uw.querySelector('.pk-dcsr');
     if (!uw || !dcOn() || !shm || shm.artist || shm.place || !curYr || !curYr.ys || curYr.ys.length < 2) { if (old) old.remove(); return; }
@@ -5788,6 +5840,7 @@
       var n = cur ? Q.length : pk && pk.n;
       var hl = (cur ? shm.h : pk && pk.h) || '';
       it.appendChild(phEl('small', '', [n ? n + (n === 1 ? ' episode' : ' episodes') : '', hl].filter(Boolean).join(' \u00b7 ')));
+      (m._it || (m._it = [])).push({ el: it, y: y, cur: cur, n: n });
       it.onclick = function (e) {
         e.stopPropagation();
         m.remove();
@@ -5799,6 +5852,7 @@
       m.appendChild(it);
     });
     r.appendChild(m);
+    seaDress(m._it || []);
     b.setAttribute('aria-expanded', 'true');
     setTimeout(function () {
       document.addEventListener('click', function cl(ev) { if (!m.contains(ev.target)) { m.remove(); b.setAttribute('aria-expanded', 'false'); } document.removeEventListener('click', cl, true); }, true);
@@ -7602,6 +7656,7 @@
     }
     g.querySelector('.sc').scrollTop = 0;
     gbSer(g);
+    g.classList.toggle('ds-hasbk', !!(PH.dcStk && PH.dcStk.length));
   }
   /* Zale 01:21-01:45 and 03:24 (R032 one pattern): on the phone a series (Watch, a stage series, an artist series like
      'Lake Street Dive at Pickathon') carries the same parts as the desktop card after the band's notes: the series and this
@@ -7611,8 +7666,17 @@
     if (!curYr || !curYr.ys) return;
     var ov = phEl('div'); ov.id = 'ds-gsea';
     var sh = phEl('div', 'sh'); ov.appendChild(sh);
-    sh.appendChild(phEl('i', 'hd'));
-    sh.appendChild(phEl('p', 'k', (shm && shm.show) || 'Seasons'));
+    /* Zale 08:58 ("it won't close"): the sheet always shows its way out: a Back button top left, the handle and the dimmed area close it,
+       and so does a pull down on the sheet */
+    var kill = function () { ov.remove(); document.removeEventListener('keydown', esc, true); }, esc = function (e) { if (e.key === 'Escape') kill(); };
+    document.addEventListener('keydown', esc, true);
+    var hd0 = phEl('i', 'hd'); hd0.onclick = function (e) { e.stopPropagation(); kill(); }; sh.appendChild(hd0);
+    var tp = phEl('div', 'tp'), bk = phEl('button', 'bk'); bk.type = 'button'; bk.setAttribute('aria-label', 'Back');
+    bk.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+    bk.onclick = function (e) { e.stopPropagation(); kill(); };
+    tp.appendChild(bk); tp.appendChild(phEl('p', 'k', 'Seasons')); sh.appendChild(tp);
+    var ty0 = null; sh.addEventListener('touchstart', function (e) { ty0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    sh.addEventListener('touchmove', function (e) { if (ty0 !== null && e.touches[0].clientY - ty0 > 70) { ty0 = null; kill(); } }, { passive: true });
     var gr = phEl('div', 'gr'); sh.appendChild(gr);
     curYr.ys.map(String).slice().sort(function (a, c) { return +c - +a; }).forEach(function (y) {
       var pk = null; try { pk = curYr.peek ? curYr.peek(y) : null; } catch (x) {}
@@ -7621,16 +7685,17 @@
       var n = cur ? Q.length : pk && pk.n, hl = (cur ? shm.h : pk && pk.h) || '';
       it.appendChild(phEl('small', '', n ? n + (n === 1 ? ' episode' : ' episodes') : ''));
       if (hl) it.appendChild(phEl('em', '', hl));
-      it.onclick = function (e) { e.stopPropagation(); ov.remove(); if (cur) return; var rr = null; try { rr = curYr.pick(y); } catch (x) {} if (rr && rr.list && rr.list.length) show(rr.list, rr.label, true, rr.yr, rr.ctx); };
-      gr.appendChild(it);
+      it.onclick = function (e) { e.stopPropagation(); kill(); if (cur) return; var rr = null; try { rr = curYr.pick(y); } catch (x) {} if (rr && rr.list && rr.list.length) show(rr.list, rr.label, true, rr.yr, rr.ctx); };
+      gr.appendChild(it); (gr._it || (gr._it = [])).push({ el: it, y: y, cur: cur, n: n });
     });
-    ov.onclick = function (e) { if (e.target === ov) ov.remove(); };
+    seaDress(gr._it || []);
+    ov.onclick = function (e) { if (e.target === ov) kill(); };
     if (!document.getElementById('ds-gsea-css')) {
       var st = document.createElement('style'); st.id = 'ds-gsea-css';
       st.textContent = '#ds-gsea{position:fixed;inset:0;z-index:2147483640;background:rgba(10,8,9,.45);display:flex;align-items:flex-end}' +
         '#ds-gsea .sh{width:100%;max-height:82svh;overflow:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:rgba(36,31,33,.72);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}' +
         '#ds-gsea .hd{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);margin:0 auto 14px}' +
-        '#ds-gsea .k{margin:0 0 12px;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
+        '#ds-gsea .tp{display:flex;align-items:center;gap:12px;margin:0 0 12px}#ds-gsea .bk{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,17,18,.45);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5);color:#F2EDE3;display:grid;place-items:center;cursor:pointer}#ds-gsea .hd{cursor:pointer;padding:6px 0}#ds-gsea .k{margin:0;font:800 13px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C9C2B5}' +
         '#ds-gsea .gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}' +
         '#ds-gsea .it{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:96px;padding:12px 14px;border:0;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.18);color:#F2EDE3;text-align:left;cursor:pointer}' +
         '#ds-gsea .it.on{background:rgba(242,207,98,.13);box-shadow:inset 0 0 0 2px #F2CF62}#ds-gsea .it.on b{color:#F2CF62}' +
@@ -7656,6 +7721,7 @@
       Q0('.ggr>button::before{content:"";position:absolute;inset:0;z-index:3;border-radius:14px;pointer-events:none}') +
       Q0('.ggr>button.on::before{box-shadow:inset 0 0 0 3px #F2CF62}') +
       Q0('.ggr .gtx{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:4px}') +
+      Q0('.ggr .gtx small{display:flex!important;align-items:center;gap:6px}') + Q0('.ggr .gtx small img.gsi{position:static!important;inset:auto!important;flex:none;width:16px!important;height:16px!important;object-fit:contain!important}') +
       Q0('.ggr .gtx small{font:800 10.5px/1 "Bricolage Grotesque",system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#F2CF62!important}') +
       Q0('.ggr .gtx b{font:400 16px/1.02 "Pickathon 2014",sans-serif!important;text-transform:uppercase!important;color:#F2EDE3!important;letter-spacing:0!important}') +
       Q0('.ggr .gtx em{font:600 12.5px/1.25 "Bricolage Grotesque",system-ui,sans-serif!important;font-style:normal!important;color:#D9D2C6!important}') +
@@ -7667,7 +7733,8 @@
     var sc = g.querySelector('.sc'); if (!sc) return;
     var isS = !!(shm && /^ser:/.test(shm.key || '')), isA = !!(shm && shm.artist);
     var L0 = g.querySelector('.gbn'), w = sc.querySelector(':scope > .gser') || (L0 && L0.shadowRoot && L0.shadowRoot.querySelector('.gser'));
-    if (!(isS || isA) || Q.length < 2) { if (w) w.remove(); return; }
+    var on1 = (isS || isA) && Q.length >= 2; g.classList.toggle('ds-ser1', on1); if (o) o.classList.toggle('ds-ser1', on1);
+    if (!on1) { if (w) w.remove(); return; }
     var key = (shm.key || '') + '|' + (shm.y || '') + '|' + Q.length;
     if (!w || w._k !== key) {
       if (w) w.remove();
@@ -7705,6 +7772,21 @@
         gr.appendChild(b);
       });
     }
+    /* Zale 08:54 + label standard: an artist's own series mixes series, so every tile's top line is that video's series (mark and
+       name: Galaxy Barn, Slab Sessions...), and each tile shows that video's own still, never the band photo twice */
+    if (isA && !w._sr) { w._sr = 1; try { wep().then(function (D) {
+      var M = {}, src = function (f) { return f.slice(0, 2) === 'y:' ? 'https://i.ytimg.com/vi/' + f.slice(2) + (f.indexOf('/', 2) > 0 ? '.jpg' : '/maxresdefault.jpg') : f.indexOf('/') >= 0 ? f : 'tools/lineup_2027_r1/img/' + f; };
+      ((D && D.e) || []).forEach(function (x) { var S = (D.sh || [])[x[3]]; M[x[0]] = { t: S && S.t, si: S && S.si, im: x[5] ? src(x[5]) : '', po: x[6] || '' }; });
+      [].forEach.call(w.querySelectorAll('.ggr>button'), function (b) {
+        var t = Q[+b.getAttribute('data-j')] || {}, u = String(t.u || ''), m = u.match(/[?&]v=([\w-]{11})/) || u.match(/youtu\.be\/([\w-]{11})/) || u.match(/\/embed\/([\w-]{11})/), vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+        var k = m ? 'Y' + m[1] : vm ? 'V' + vm[1] + (vm[2] ? '/' + vm[2] : '') : '', r = M[k] || (vm && Object.keys(M).filter(function (z) { return z.indexOf('V' + vm[1]) === 0; }).map(function (z) { return M[z]; })[0]);
+        var sm = b.querySelector('.gtx small'); if (!sm) return;
+        var nm = (r && r.t) || meta(t).vn || '';
+        if (nm) { sm.textContent = ''; if (r && r.si) { var mk = document.createElement('img'); mk.alt = ''; mk.src = r.si; mk.className = 'gsi'; sm.appendChild(mk); } sm.appendChild(document.createTextNode(nm)); }
+        var still = (r && r.im) || (m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : '');
+        var im = b.querySelector('img:not(.gsi)'); if (still && im) { if (m && !(r && r.im)) im.onload = function () { if (im.naturalWidth <= 120) im.src = 'https://i.ytimg.com/vi/' + m[1] + '/sddefault.jpg'; }; im.src = still; if (r && r.po) im.style.objectPosition = r.po; }
+      });
+    }); } catch (x) {} }
     [].forEach.call(w.querySelectorAll('.ggr>button'), function (b) { b.classList.toggle('on', +b.getAttribute('data-j') === i); });
     /* one card order (rubric A1): the series section sits after the band's notes and timeline and before If you like, which lives in
        the liner's shadow root, so the section moves in there (with its own copy of the styles) once the liner has drawn */
@@ -7718,6 +7800,10 @@
       if (w.parentNode !== sc && !(R && R.contains(w))) sc.appendChild(w);
       if (n < 20) setTimeout(function () { if (GB.el === g && sc.contains(w) || (R && R.contains(w))) place(n + 1); }, 500);
     })(0);
+    if (!document.getElementById('ds-gbbk')) { var sb = document.createElement('style'); sb.id = 'ds-gbbk';
+      sb.textContent = 'html body .pk-gbc.ds-hasbk .gc.l svg:not(#pkz){transform:rotate(90deg);transition:transform .2s}' +
+        'html body .ds-ser1 .pk-gbq:not(#pkz),html body .pk-gbc.ds-ser1 .gdk .gq:not(#pkz){display:none!important}';
+      document.head.appendChild(sb); }
     if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc '); document.head.appendChild(st); }
   }
   /* both play buttons (the card's and the slim row's) always show the same thing */
@@ -7996,6 +8082,10 @@
   /* pull down / close: playing -> the mini player at the bottom; not playing -> back to the page, the series bar returns */
   function gbDown() {
     if (GQ && !GQ.hidden) gbQ(false, true);
+    /* Zale 09:01: a card opened from inside another (an artist's own series from the Galaxy Barn timeline) goes back to that card
+       first: the top-left button turns into Back and a pull down returns there, before it ever minimizes */
+    var st = PH.dcStk || [];
+    if (st.length) { var p = st.pop(); PH._dcBackGo = 1; try { show(p.Q, p.lab, true, p.yr, p.ctx, p.i); } finally { PH._dcBackGo = 0; } return; }
     if (GB.st === 'play' && fr && !PH.paused) { phDock(true); return; }
     phBack();
   }

@@ -286,11 +286,25 @@
   }, 250);
   /* Dec 21 night (rubric: subject crop, faces in frame): on a wide hero a tall or square photo shows the band's faces, not their
      chests: the default 35% drop becomes 15% when the frame is much wider than the photo. A photo with its own position keeps it. */
+  var FACE = {"7f807e5c0f5b": [0.377, 0.179], "10bd956ba6af": [0.522, 0.154], "a9cc81a4c304": [0.499, 0.391], "e01f1f96711a": [0.521, 0.199], "16686f6ba5be": [0.791, 0.408], "8b9dd665b924": [0.483, 0.214]};
   setInterval(function () {
     try {
       document.querySelectorAll('.lx-host').forEach(function (h) { var R = h.shadowRoot; if (!R) return;
+        /* Zale 08:49: the 2027 names on the phone hero are bigger (one step up per tier) */
+        if (!R.getElementById('ds-glnm')) { var st9 = document.createElement('style'); st9.id = 'ds-glnm';
+          st9.textContent = '.gl-nm .gl-nk:not(#pkz){font-size:13px!important;margin-bottom:8px!important}.gl-nm b:not(#pkz){font-size:22px!important;line-height:1.16!important}' +
+            '.gl-nm b:nth-of-type(n+5):not(#pkz){font-size:19px!important}.gl-nm b:nth-of-type(n+9):not(#pkz){font-size:16px!important}';
+          R.appendChild(st9); }
         R.querySelectorAll('.ss-op img.ss-ph').forEach(function (im) {
           if (!im.naturalWidth) return;
+          /* Zale 08:49: the face sits left of the names, never under them: detected faces (OpenCV, Dec 21) place the photo so the
+             face lands about a third in from the left and a third down, whatever the frame size */
+          var fk = (/([0-9a-f]{12})\.jpg/.exec(im.getAttribute('src') || '') || [])[1], fp = fk && FACE[fk];
+          if (fp && im.clientWidth) {
+            var fw = im.clientWidth, fh = im.clientHeight, sc = Math.max(fw / im.naturalWidth, fh / im.naturalHeight), W = im.naturalWidth * sc, H = im.naturalHeight * sc;
+            var px = W - fw > 1 ? Math.max(0, Math.min(1, (fp[0] * W - fw * 0.3) / (W - fw))) : 0.5, py = H - fh > 1 ? Math.max(0, Math.min(1, (fp[1] * H - fh * 0.34) / (H - fh))) : 0.5;
+            var v = Math.round(px * 100) + '% ' + Math.round(py * 100) + '%'; if (im.style.objectPosition !== v) im.style.objectPosition = v; return;
+          }
           var fr = im.clientWidth / Math.max(1, im.clientHeight), ar = im.naturalWidth / im.naturalHeight, d = im.getAttribute('style') || '';
           if (im._dsPo === undefined) im._dsPo = /50% 35%/.test(d) ? 1 : 0;
           if (!im._dsPo) return;
