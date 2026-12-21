@@ -2,7 +2,7 @@
  "art_id": "ART-001067",
  "name": "Sharon Van Etten",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013
  ],
@@ -201,13 +201,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/d1d9b168509c.jpg",
-   "play": "Y7vlKMbbTclE",
+   "play": "V90831234/79f76559af",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 4:20 pm",
      "photo": "tools/lineup_2027_r1/img/d1d9b168509c.jpg",
-     "play": "Y7vlKMbbTclE"
+     "play": "V90831234/79f76559af"
     },
     {
      "stage": "Mountain View Stage",

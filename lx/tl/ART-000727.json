@@ -2,7 +2,7 @@
  "art_id": "ART-000727",
  "name": "Lightning Dust",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2011,
   2013
@@ -157,8 +157,8 @@
    "source": "lineup:lightningdust:2013",
    "from": "shelf",
    "dup_of": "",
-   "photo": "https://i.ytimg.com/vi/Izb9i3D-hE4/hqdefault.jpg",
-   "play": "YIzb9i3D-hE4",
+   "photo": "https://i.vimeocdn.com/video/470322918-219bb84ba7ea0ef3ffc11dceff9bf9b3dba5a4c9bef4a627cfd4b59b494b26f3-d_1280x720.jpg",
+   "play": "V90831233/fe542f774c",
    "sets": [
     {
      "stage": "Fir Meadows Stage",
@@ -169,8 +169,8 @@
     {
      "stage": "Woods Stage",
      "when": "Sun 6 pm",
-     "photo": "https://i.ytimg.com/vi/Izb9i3D-hE4/hqdefault.jpg",
-     "play": "YIzb9i3D-hE4"
+     "photo": "https://i.vimeocdn.com/video/470322918-219bb84ba7ea0ef3ffc11dceff9bf9b3dba5a4c9bef4a627cfd4b59b494b26f3-d_1280x720.jpg",
+     "play": "V90831233/fe542f774c"
     },
     {
      "stage": "Bunny Glade",

@@ -2,7 +2,7 @@
  "art_id": "ART-001095",
  "name": "Sneaks",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -125,12 +125,6 @@
      "when": "",
      "photo": "tools/lineup_2027_r1/img/74e6dbffdc4b.jpg",
      "play": "V395064008/9df86253c9"
-    },
-    {
-     "stage": "Luna Sessions",
-     "when": "The Way It Goes",
-     "photo": "https://i.ytimg.com/vi/g2uYpxc3ebk/maxres2.jpg",
-     "play": "Yg2uYpxc3ebk"
     }
    ],
    "when": "pickathon",

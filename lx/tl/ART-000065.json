@@ -2,7 +2,7 @@
  "art_id": "ART-000065",
  "name": "Automatic",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022,
   2026
@@ -298,13 +298,13 @@
    "source": "lineup:automatic:2026",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/da548bcf82fb.jpg",
+   "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
    "play": "V1245550357/d24e6a71ba",
    "sets": [
     {
      "stage": "Pumphouse",
      "when": "Thu 3 pm",
-     "photo": "tools/lineup_2027_r1/img/da548bcf82fb.jpg",
+     "photo": "tools/lineup_2027_r1/img/2e6a860ec028.jpg",
      "play": "V1245550357/d24e6a71ba"
     },
     {

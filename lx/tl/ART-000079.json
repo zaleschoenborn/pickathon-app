@@ -2,7 +2,7 @@
  "art_id": "ART-000079",
  "name": "Being Dead",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2025
  ],
@@ -147,13 +147,13 @@
    "source": "lineup:beingdead:2025",
    "from": "shelf",
    "dup_of": "",
-   "photo": "tools/lineup_2027_r1/img/710a9153ca33.jpg",
+   "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
    "play": "V1159004667/76f4512c2d",
    "sets": [
     {
      "stage": "Slab",
      "when": "Fri 6 pm",
-     "photo": "",
+     "photo": "https://i.ytimg.com/vi/VAe5SvE62XE/maxres2.jpg",
      "play": "V1159004667/76f4512c2d"
     },
     {

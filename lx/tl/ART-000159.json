@@ -2,7 +2,7 @@
  "art_id": "ART-000159",
  "name": "Cajun Country Revival",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2012
  ],
@@ -109,7 +109,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0eae81938ad1.jpg",
-   "play": "YJh9CXnoDua4",
+   "play": "V48533417/5a578ca659",
    "sets": [
     {
      "stage": "Galaxy Barn",
@@ -122,12 +122,6 @@
      "when": "Sat 6 pm",
      "photo": "",
      "play": ""
-    },
-    {
-     "stage": "Bunny Glade",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/Jh9CXnoDua4/maxres2.jpg",
-     "play": "YJh9CXnoDua4"
     },
     {
      "stage": "Set",

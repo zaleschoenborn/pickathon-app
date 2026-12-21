@@ -2,7 +2,7 @@
  "art_id": "ART-001102",
  "name": "Soul Glo",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2022
  ],
@@ -84,7 +84,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/958939e80197.jpg",
-   "play": "YkSQ53FBMP4o",
+   "play": "V779745803/76060ceb7c",
    "sets": [
     {
      "stage": "Cherry Hill",
@@ -96,7 +96,7 @@
      "stage": "Galaxy Barn",
      "when": "Sun 11 pm",
      "photo": "tools/lineup_2027_r1/img/40ebdfae5f6a.jpg",
-     "play": "YkSQ53FBMP4o"
+     "play": "V779745803/76060ceb7c"
     }
    ],
    "when": "pickathon",

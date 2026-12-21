@@ -2,7 +2,7 @@
  "art_id": "ART-000262",
  "name": "Courtney Marie Andrews",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2017,
   2019,
@@ -366,7 +366,7 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Loose Future made year-end lists at Albumism, Good Morning America and Norman Records",
+   "line": "Loose Future made year-end lists at Albumism and Good Morning America",
    "ital": [
     "Loose Future made year-end lists at Albumism"
    ],

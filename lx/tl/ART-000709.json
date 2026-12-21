@@ -2,7 +2,7 @@
  "art_id": "ART-000709",
  "name": "Laura Gibson",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2008,
   2009,
@@ -251,7 +251,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/70f42364feb4.jpg",
-   "play": "Y8R2DhSzootE",
+   "play": "V48599897/5a0e4ae20e",
    "sets": [
     {
      "stage": "Mountain View Stage",
@@ -270,12 +270,6 @@
      "when": "Sat 2 pm",
      "photo": "",
      "play": ""
-    },
-    {
-     "stage": "Bunny Glade",
-     "when": "",
-     "photo": "https://i.ytimg.com/vi/8R2DhSzootE/maxres3.jpg",
-     "play": "Y8R2DhSzootE"
     },
     {
      "stage": "Set",

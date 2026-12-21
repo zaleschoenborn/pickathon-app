@@ -2,7 +2,7 @@
  "art_id": "ART-000539",
  "name": "I Draw Slow",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2016
@@ -148,7 +148,7 @@
     {
      "stage": "Woods Stage",
      "when": "Sat 11:20 am",
-     "photo": "https://i.ytimg.com/vi/qwD52F19sAg/maxres2.jpg",
+     "photo": "",
      "play": "https://www.youtube.com/watch?v=qwD52F19sAg"
     },
     {

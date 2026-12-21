@@ -2,7 +2,7 @@
  "art_id": "ART-001290",
  "name": "Tyler Childers",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2019
  ],
@@ -135,7 +135,7 @@
      "stage": "Woods Stage",
      "when": "Sat 11:10 pm",
      "photo": "tools/lineup_2027_r1/img/a2c19d4370be.jpg",
-     "play": "Yn0ZVgj7xXs0"
+     "play": "V381219573/d259e00c9f"
     },
     {
      "stage": "On The Farm Sessions",

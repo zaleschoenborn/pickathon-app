@@ -502,6 +502,24 @@
     }
     [].forEach.call(ph, function (im) { if (!im.complete) im.addEventListener('load', frame); });
     frame(); addEventListener('resize', frame);
+    /* Dec 21 (design_studio-988, Zale 11:11 and 08:49): each hero photo carries its lead's face point (data-fc, placed by eye by Design
+       Studio). The photo slides so the face lands about a third in from the left and a third down, left of the names; a tall frame whose
+       face would still sit under the names zooms in from the right edge, at most 1.45x. Same rule as Studio's 0014 layer, now built in. */
+    function heroFace() {
+      [].forEach.call(op.querySelectorAll('img.ss-ph[data-fc]'), function (im) {
+        if (!im.naturalWidth || !im.clientWidth) return;
+        var fp = im.dataset.fc.split(',').map(Number), fw = im.clientWidth, fh = im.clientHeight;
+        var sc = Math.max(fw / im.naturalWidth, fh / im.naturalHeight), W = im.naturalWidth * sc, H = im.naturalHeight * sc;
+        var px = W - fw > 1 ? Math.max(0, Math.min(1, (fp[0] * W - fw * 0.3) / (W - fw))) : 0.5, py = H - fh > 1 ? Math.max(0, Math.min(1, (fp[1] * H - fh * 0.3) / (H - fh))) : 0.5;
+        im.style.objectPosition = Math.round(px * 100) + '% ' + Math.round(py * 100) + '%';
+        var fx2 = fp[0] * W - px * (W - fw), fy2 = fp[1] * H - py * (H - fh), z = 1;
+        if (fw / fh < 0.9 && fx2 > 0.36 * fw && fy2 < 0.5 * fh) z = Math.min(1.45, 0.64 * fw / Math.max(1, fw - fx2));
+        im.style.transform = z > 1.01 ? 'scale(' + z.toFixed(3) + ')' : ''; im.style.transformOrigin = z > 1.01 ? '100% ' + Math.round(fy2) + 'px' : '';
+      });
+    }
+    [].forEach.call(op.querySelectorAll('img.ss-ph[data-fc]'), function (im) { if (!im.complete) im.addEventListener('load', heroFace); });
+    heroFace(); addEventListener('resize', heroFace); setTimeout(heroFace, 400);
+    try { new ResizeObserver(heroFace).observe(op); } catch (x) {}   /* a page built hidden places its photos when it first shows */
     // Dec 16 20:40 (Zale, approved 2018 mock): lower left under the year lockup, the act on the photo: style, name, its one-line story
     function fillNow(pc) { var nw = op.querySelector('.ss-now'); if (!nw || !pc) return; var nm = pc.dataset.n || '', cn = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
       var cd = Array.prototype.filter.call((op.closest('main') || document).querySelectorAll('.ss-q .ss-c[data-an]'), function (x) { return cn(x.dataset.an) === cn(nm); })[0];

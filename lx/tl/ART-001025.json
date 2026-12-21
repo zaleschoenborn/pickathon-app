@@ -2,7 +2,7 @@
  "art_id": "ART-001025",
  "name": "Ryley Walker",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -181,7 +181,7 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Deafman Glance made year-end lists at Drift, Piccadilly Records and Stereogum",
+   "line": "Deafman Glance made year-end lists at Drift and Stereogum",
    "ital": [
     "Deafman Glance made year-end lists at Drift"
    ],
@@ -268,7 +268,7 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Course In Fable made year-end lists at MOJO, Norman Records and Piccadilly Records",
+   "line": "Course In Fable made year-end lists at MOJO",
    "ital": [
     "Course In Fable made year-end lists at MOJO"
    ],
@@ -312,9 +312,9 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "So Certain made year-end lists at Norman Records",
+   "line": "",
    "ital": [],
-   "show": true
+   "show": false
   }
  ],
  "rooms": [

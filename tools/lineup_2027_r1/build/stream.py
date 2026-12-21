@@ -942,6 +942,37 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
             _seen2.add(r['video_url'])
             FULLS.append([url, r['subject_name'], r['year'], im_ or '', pw_ or '50% 40%', r.get('place_that_year') or r.get('place_as_named') or ''])
     except Exception as _e: print('fulls', _e)
+    # Dec 21 (design_studio-982, Zale 10:50): a full set shows a set photo of its own: never a photo one of that act's episodes already
+    # shows, never another full set's, and never a YouTube still (the ACAD thumbnail) when a set photo exists. Candidates: set photos
+    # (poster level 1) of any of that act's videos from the same summer, then the act-year photo.
+    try:
+        _used = defaultdict(set)
+        for e in eps:
+            if e[5]: _used[e[8] or fold(e[1])].add(e[5])
+        _taken = set(); FSWAP = []
+        _byay = defaultdict(list)
+        for r in IDX.values():
+            if r['status'] in ('good', 'primary') and r['year'].isdigit():
+                _byay[(fold(r['subject_name']), r['year'])].append(r['vid'])
+        for f_ in FULLS:
+            sl_ = (names.get(fold(f_[1])) or (None, ''))[1] or fold(f_[1])
+            bad = lambda im: (not im) or im[:2] == 'y:' or im in _used[sl_] or im in _taken
+            if bad(f_[3]):
+                cands = []
+                for v_ in sorted(_byay.get((fold(f_[1]), f_[2]), [])):
+                    pim, pw, ptl, lev = poster(v_, False)
+                    if lev == 1 and pim: cands.append((pim, ptl or pw or '50% 40%'))
+                v0 = visit.get((sl_, f_[2]))
+                if v0 and v0[1]: cands.append((v0[1].split('/')[-1], v0[2] or '50% 40%'))
+                pick = next((c for c in cands if not bad(c[0])), None)
+                if pick: FSWAP.append([f_[1], f_[2], f_[5], f_[3], pick[0]]); f_[3], f_[4] = pick
+                else: FSWAP.append([f_[1], f_[2], f_[5], f_[3], 'NO OTHER SET PHOTO'])
+            if f_[3]: _taken.add(f_[3])
+        with open(HERE + 'stream/fullset_photo_swaps.csv', 'w', newline='', encoding='utf-8') as _f:
+            _w = csv.writer(_f); _w.writerow(['act', 'year', 'place', 'old_photo', 'new_photo']); _w.writerows(FSWAP)
+        st['full set photos swapped'] = sum(1 for r in FSWAP if r[4] != 'NO OTHER SET PHOTO')
+        st['full set photos with no other set photo'] = sum(1 for r in FSWAP if r[4] == 'NO OTHER SET PHOTO')
+    except Exception as _e: print('full set photo swap', _e)
     # ---------- Summers row (Zale Dec 9): Artwork's "Summer of" covers, newest first, each opening its year page; the line under a cover
     # is the year page's lead act until Copy Review writes year hooks
     YRS = []

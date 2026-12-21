@@ -2,7 +2,7 @@
  "art_id": "ART-001083",
  "name": "Sinkane",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -205,7 +205,7 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "Life & Livin’ It made year-end lists at Piccadilly Records and Rough Trade",
+   "line": "Life & Livin’ It made year-end lists at Rough Trade",
    "ital": [],
    "show": true
   },

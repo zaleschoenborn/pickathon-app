@@ -2,7 +2,7 @@
  "art_id": "ART-001235",
  "name": "The Weather Station",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [],
  "sources": {
   "career_points": "sha aa8a5057",

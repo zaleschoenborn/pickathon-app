@@ -2,7 +2,7 @@
  "art_id": "ART-001288",
  "name": "Ty Segall",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2013,
   2015,
@@ -252,13 +252,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/cc94935e95ac.jpg",
-   "play": "Yyx-e5niQ94k",
+   "play": "V86797518/8dd3610769",
    "sets": [
     {
      "stage": "Woods Stage",
      "when": "Sat 6 pm",
      "photo": "tools/lineup_2027_r1/img/cc94935e95ac.jpg",
-     "play": "Yyx-e5niQ94k"
+     "play": "V86797518/8dd3610769"
     },
     {
      "stage": "Galaxy Barn",
@@ -538,13 +538,13 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0955a4415bb9.jpg",
-   "play": "YQkaeSUT0msE",
+   "play": "V199088942/0c9eb3a183",
    "sets": [
     {
      "stage": "Galaxy Barn",
      "when": "Fri 1:20 am, late",
      "photo": "tools/lineup_2027_r1/img/0955a4415bb9.jpg",
-     "play": "YQkaeSUT0msE"
+     "play": "V199088942/0c9eb3a183"
     },
     {
      "stage": "Mt Hood Stage",
@@ -765,9 +765,9 @@
    "future": false,
    "glyph": "chart",
    "bold": [],
-   "line": "First Taste made year-end lists at Piccadilly Records",
+   "line": "",
    "ital": [],
-   "show": true
+   "show": false
   },
   {
    "date": "2021-08",

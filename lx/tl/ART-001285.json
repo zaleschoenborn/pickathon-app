@@ -2,7 +2,7 @@
  "art_id": "ART-001285",
  "name": "Turnpike Troubadours",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015
  ],
@@ -143,25 +143,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/0f366af38ffb.jpg",
-   "play": "YbiPHQZ4Jxzw",
+   "play": "V146729307/ff25867c78",
    "sets": [
     {
      "stage": "Mountain Stage",
      "when": "Sat 7:20 pm",
      "photo": "tools/lineup_2027_r1/img/0f366af38ffb.jpg",
-     "play": "YbiPHQZ4Jxzw"
+     "play": "V146729307/ff25867c78"
     },
     {
      "stage": "Galaxy Barn",
      "when": "Sun 11:20 pm",
-     "photo": "",
-     "play": ""
-    },
-    {
-     "stage": "Set",
-     "when": "",
      "photo": "tools/lineup_2027_r1/img/dbb14abecaba.jpg",
-     "play": "V146729307/ff25867c78"
+     "play": ""
     }
    ],
    "when": "pickathon",

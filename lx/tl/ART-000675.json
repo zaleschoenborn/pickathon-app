@@ -2,7 +2,7 @@
  "art_id": "ART-000675",
  "name": "Kevin Morby",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2015,
   2016
@@ -168,25 +168,19 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/2e6ff54a3424.jpg",
-   "play": "YbEWL-aIM3cM",
+   "play": "V220526467/071890a507",
    "sets": [
     {
      "stage": "Starlight Stage",
      "when": "Thu 10:40 pm",
      "photo": "tools/lineup_2027_r1/img/2e6ff54a3424.jpg",
-     "play": "YbEWL-aIM3cM"
+     "play": "V220526467/071890a507"
     },
     {
      "stage": "Treeline Stage",
      "when": "Fri 3:10 pm",
      "photo": "tools/lineup_2027_r1/img/12df0e4d5512.jpg",
      "play": "YLJF5vpl50eo"
-    },
-    {
-     "stage": "Set",
-     "when": "",
-     "photo": "tools/lineup_2027_r1/img/18fad90a4334.jpg",
-     "play": "V220526467/071890a507"
     },
     {
      "stage": "Slab Sessions",

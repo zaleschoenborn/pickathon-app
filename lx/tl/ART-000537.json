@@ -2,7 +2,7 @@
  "art_id": "ART-000537",
  "name": "Hurray for the Riff Raff",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2016,
   2022
@@ -160,7 +160,7 @@
      "stage": "Lucky Barn",
      "when": "Sun 7:40 pm",
      "photo": "tools/lineup_2027_r1/img/8d8b416aa1b0.jpg",
-     "play": "YsswhxKDexP4"
+     "play": "V209322883/177d33a002"
     },
     {
      "stage": "On The Farm Sessions",

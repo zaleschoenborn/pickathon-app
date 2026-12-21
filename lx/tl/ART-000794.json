@@ -2,7 +2,7 @@
  "art_id": "ART-000794",
  "name": "Martha Scanlan",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2006,
   2007,
@@ -278,8 +278,8 @@
     },
     {
      "stage": "Edge Sessions",
-     "when": "The Shape of Things...",
-     "photo": "https://i.ytimg.com/vi/L-_w4DlChjc/maxres3.jpg",
+     "when": "The Shape of Things Gone Missing...",
+     "photo": "https://i.vimeocdn.com/video/866402144-128b00d54791a6274434e9fdfcf6f5e40ae5b6ea5cb2e6180be7b0036fa61071-d_1280x720.jpg",
      "play": "YL-_w4DlChjc"
     }
    ],

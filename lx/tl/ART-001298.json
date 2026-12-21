@@ -2,7 +2,7 @@
  "art_id": "ART-001298",
  "name": "Valerie June",
  "built": "2026-12-21",
- "rules": "tl_feed v3 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat)",
+ "rules": "tl_feed v3.1 (room steps first reach only, baseline flagged; glyph, line, bold, ital, show per beat; record-shop lists dropped)",
  "pickathon": [
   2014,
   2022
@@ -146,7 +146,7 @@
    "from": "shelf",
    "dup_of": "",
    "photo": "tools/lineup_2027_r1/img/2c675f382929.jpg",
-   "play": "YBpuzcPniY9o",
+   "play": "Yynsf3ykJDdA",
    "sets": [
     {
      "stage": "Starlight Stage",
@@ -158,7 +158,7 @@
      "stage": "Woods Stage",
      "when": "Sat 2:40 pm",
      "photo": "tools/lineup_2027_r1/img/a9c53273b055.jpg",
-     "play": "YBpuzcPniY9o"
+     "play": "Yynsf3ykJDdA"
     },
     {
      "stage": "Bunny Glade",
@@ -424,12 +424,6 @@
      "when": "",
      "photo": "tools/lineup_2027_r1/img/255a2e40b90a.jpg",
      "play": "V833407557/f1b8316e3b"
-    },
-    {
-     "stage": "On The Farm Sessions",
-     "when": "Trouble In Mind",
-     "photo": "tools/lineup_2027_r1/img/d804c5b4d0d5.jpg",
-     "play": "YV5mPcgDLuHk"
     }
    ],
    "when": "pickathon",
