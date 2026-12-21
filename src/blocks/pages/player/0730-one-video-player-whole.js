@@ -7817,7 +7817,7 @@
     })(0);
     if (!document.getElementById('ds-gbbk')) { var sb = document.createElement('style'); sb.id = 'ds-gbbk';
       sb.textContent = 'html body .pk-gbc.ds-hasbk .gc.l svg:not(#pkz){transform:rotate(90deg);transition:transform .2s}' +
-        'html body .ds-ser1 .pk-gbq:not(#pkz),html body .pk-gbc.ds-ser1 .gdk .gq:not(#pkz){display:none!important}';
+        'html body .ds-ser1 .pk-gbq:not(#pkz),html body .ds-ser1 .qu[aria-label="Up next"]:not(#pkz),html body .ds-ser1 .qu[aria-label="Back to the list"]:not(#pkz){display:none!important}';
       document.head.appendChild(sb); }
     if (!document.getElementById('ds-gser')) { var st = document.createElement('style'); st.id = 'ds-gser'; st.textContent = gbSerCss('html body .pk-gbc '); document.head.appendChild(st); }
   }
