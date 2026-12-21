@@ -709,3 +709,41 @@ body:has(#pk-co) .tk-sheet .tk-pill {
   font-weight: 700 !important;
   font-size: 16px !important;
 }
+
+/* Dec 20 (Zale: Review step, then the pay page as the last step in the same look) */
+#pk-co .co-pay.tk-pill-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  #pk-co .co-main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(480px, 46%);
+    gap: 0;
+    align-items: start;
+  }
+  #pk-co .co-order {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: var(--hdr);
+    height: calc(100vh - var(--hdr));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 56px;
+    background: linear-gradient(180deg, rgba(21, 17, 15, 0.35), rgba(21, 17, 15, 0.92)), var(--co-ph, none) center / cover;
+  }
+  #pk-co .co-order > * {
+    max-width: 440px;
+  }
+  #pk-co .co-errsum,
+  #pk-co .co-form {
+    grid-column: 2;
+    max-width: 600px;
+    padding: 40px 56px 56px;
+  }
+}

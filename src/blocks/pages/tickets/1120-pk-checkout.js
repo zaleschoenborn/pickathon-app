@@ -910,6 +910,11 @@ if (!window.pkOrders)
     root.id = 'pk-co';
     root.className = 'tk2';
     root.setAttribute('aria-label', 'Checkout');
+    /* Dec 20 (Zale): on laptops the pay page is the last step of the ticket path: the Review step's photo on the left behind the order */
+    try {
+      var ph = (window.__pkTkImg || {}).ckout;
+      if (ph) root.style.setProperty('--co-ph', 'url("' + new URL(ph, document.baseURI).href + '")');
+    } catch (x) {}
     document.body.appendChild(root);
     var r = document.getElementById('root');
     if (r) {

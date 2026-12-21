@@ -793,6 +793,7 @@
     );
   }
   var DB = null;
+  window.__pkTkImg = IMG; /* the pay page (1120) reads the Review photo from here */
   var DAYIMG = {
     w: 'i/ppl/tk-day-w.jpg',
     dthu: 'i/ppl/tk-day-thu.jpg',
@@ -2351,7 +2352,7 @@
         give
       ) +
       '</div>' +
-      bar(U.door === 'trip' ? 'Continue' : 'Go to checkout', true) /* Dec 15: Continue on every step; the last one names checkout */
+      bar(U.door === 'trip' ? 'Continue' : 'Review your order', true) /* Dec 15: Continue on every step; the last one names checkout */
     );
   }
   /* Dec 12 (Zale's arrival-to-exit plan): five beats tailored to the order, in Copy Review's words
@@ -2493,7 +2494,7 @@
     )
       lines.push({ n: 'Kids, 12 and under', q: r.kid, amt: 0 });
     var buy = U.door !== 'trip';
-    var cta = !buy && w === 'sale' ? 'Buy these tickets' : w === 'sale' ? 'Pay securely' : 'Save my order';
+    var cta = !buy && w === 'sale' ? 'Buy these tickets' : w === 'sale' ? 'Continue to payment' : 'Save my order';
     /* Dec 10 (Zale): the Checkout step is order and payment only. The trip guide ("Your weekend") is for after you buy:
        it lives in Plan your trip, which the thank-you page links to */
     var payWays =
@@ -2534,7 +2535,7 @@
       return (
         t8hero(
           buy ? IMG.ckout : IMG.plan,
-          buy ? 'Checkout' : 'Your plan',
+          buy ? 'Review' : 'Your plan' /* Zale Dec 20: step six is Review; the pay page is the checkout */,
           esc(
             buy
               ? [ans('who', r), VEHID.test(r.sleep || '') && camps(r) ? (/^s/.test(r.sleep) ? 'South Camp' : 'Willow Camp') : r.sleep === 'tent' && camps(r) ? 'Tent camping' : r.sleep === 'none' ? 'Staying nearby' : '']
@@ -2704,7 +2705,7 @@
     return (
       '<ol class="t7-pls">' +
       STEPS.map(function (s, k) {
-        var nm = s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Checkout') : NAMES[s],
+        var nm = s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Review') : NAMES[s],
           far = (U.far = Math.max(U.far || 0, i)),
           c = k < i ? 'dn' : k === i ? 'now' : k <= far ? 'dn rc' : '';
         if (s === 'stay' && !camps(r))
@@ -2813,7 +2814,7 @@
         ? '<button type="button" class="t7-btn t7-cko" data-a="checkout"' +
           (o.ready ? '' : ' disabled') +
           '>' +
-          (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout now') : 'Save my order') +
+          (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Review your order') : 'Save my order') +
           ' →</button>' +
           (U.step === 'plan' && U.door === 'trip' ? payNote() : '')
         : '') +
@@ -3823,7 +3824,7 @@
         '</b></div><div class="two"><button type="button" class="t7-btn t7-sec" data-a="close">Done</button><button type="button" class="t7-btn t7-pri" data-a="checkout"' +
         (o.ready ? '' : ' disabled') +
         '>' +
-        (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Checkout') : 'Save my order') +
+        (w === 'sale' ? (U.door === 'trip' ? 'Buy these tickets' : 'Review your order') : 'Save my order') +
         ' →</button></div></div>',
       true
     );
@@ -4197,7 +4198,7 @@
       i = list.indexOf(U.step),
       far = (U.far = Math.max(U.far || 0, STEPS.indexOf(U.step))),
       nm = function (s) {
-        return s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Checkout') : NAMES[s];
+        return s === 'plan' ? (U.door === 'trip' ? 'Plan' : 'Review') : NAMES[s];
       };
     var names = list
       .map(function (s) {
@@ -4366,7 +4367,7 @@
         ? '<button type="button" class="t8-go full" data-a="checkout"' +
           (o.ready ? '' : ' disabled') +
           '>' +
-          (w === 'sale' ? (buy ? 'Pay securely' : 'Buy these tickets') : 'Save my order') +
+          (w === 'sale' ? (buy ? 'Continue to payment' : 'Buy these tickets') : 'Save my order') +
           '</button>'
         : ''
       : bx.to === 'none'
