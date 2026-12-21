@@ -767,6 +767,8 @@
     var D = '.pk-vo.pk-vo-ph.pk-gb.pk-vo-dock:not(#pkz#pkz#pkz#pkz)';
     st.textContent = '@media (max-width:899px){' +
       /* the handle shows on every half card, playing or not: it says "pull me up" */
+      /* Zale Dec 21 13:24: the band and year at the top label the photo; once the map shows (half or folded) the photo is gone, so its label and dots go too */
+      'html.pkgl-half #pkgl .pkgl-cap,html.pkgl-half #pkgl .pkgl-dots{opacity:0!important;visibility:hidden!important;transition:opacity .2s ease}' +
       'html.pkgl-half #pkgl .pkgl-card::after{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(242,237,227,.55);pointer-events:none}' +
       'html.ds-unit.pkgl-half #pkgl .pkgl-card{top:auto!important;bottom:8px!important;padding-bottom:98px!important}' +
       'html.ds-unit.ds-ufold #pkgl#pkgl .pkgl-card.pkgl-card>:not(.pkgl-r1){display:none!important}' +
