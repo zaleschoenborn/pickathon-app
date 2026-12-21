@@ -930,7 +930,8 @@ window.pkClimbRank = function (C, dd) {
         (n.isToday ? 'today' + (n.time ? ', ' + n.time : '') : window.innerWidth >= 1200 ? n.whenL : n.whenC);
       btn = 'Remind me';
     } else if (sale) {
-      line = 'Tickets are running out';
+      /* Dec 20 (Zale): no standing "Tickets are running out" on the hero; the hero's message is written per static build */
+      line = '';
       btn = 'Get tickets';
     } else line = t.side[0] || '';
     return (
@@ -975,7 +976,7 @@ window.pkClimbRank = function (C, dd) {
           ? 'You have your passes. Add parking, camping or a friend.'
           : t.w === 'sale'
             ? String(t.side[0] || '').replace(/ prices$/, '') + ' is on.'
-            : /* copy_review-32: the hero already says "Tickets are running out" */ (t.side[0] || 'Tickets open soon') +
+            : (t.side[0] || 'Tickets open soon') +
               (t.side[1] ? ', ' + t.side[1] : '') +
               '.';
     if (c6) c6.innerHTML = ctaHTML(t, false);
