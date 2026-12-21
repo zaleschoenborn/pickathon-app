@@ -7079,6 +7079,21 @@
       '.pk-gbc .gplay{position:absolute;left:50%;top:40%;z-index:12;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--ds-text,#F2EDE3);color:#1E1A1C;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;transition:opacity var(--ds-dur,.26s) var(--ds-ease,ease-out)}',
       '.pk-gbc .gplay::after{content:"";position:absolute;inset:-10px}',
       /* Zale 20:11: play lives in the bar below; the photo shows no button but stays tappable to play (on iPhone the tap that starts sound) */
+      /* R026 (Zale Dec 20 20:33, "come in short"): every band opens on the video frame. The photo is the video's thumbnail in the
+         same rectangle, with the band, its style and its set on it; play starts the picture in place, nothing grows or shrinks */
+      '.pk-gbc:not(.is-play) .bgs:not(#pkz){top:env(safe-area-inset-top,0px);bottom:auto;height:calc(var(--gb-vh,220px) - env(safe-area-inset-top,0px))}',
+      '.pk-gbc:not(.is-play) .bgb:not(#pkz){top:var(--gb-vh,220px)}',
+      '.pk-gbc:not(.is-play) .sc:not(#pkz){top:var(--gb-vh,220px)}',
+      '.pk-gbc:not(.is-play){background:#141112}',
+      '.pk-gbc .bgs .gth{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;margin:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}',
+      '.pk-gbc .bgs .gth b:not(#pkz#pkz){display:block;font-family:var(--ds-font-display)!important;font-size:24px;line-height:1.05;font-weight:400;text-transform:uppercase;letter-spacing:.02em}',
+      '.pk-gbc .bgs .gth span{display:block;margin-top:5px;font:600 14px/1.25 var(--ds-font)}',
+      '.pk-gbc .bgs .gth em{display:block;margin-top:4px;font:800 12px/1.2 var(--ds-font);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--ds-gold)}',
+      '.pk-gbc .bgs .gth em:empty{display:none}',
+      '.pk-gbc > .gplay:not(#pkz#pkz){position:absolute;left:0;top:0;width:100%;height:var(--gb-vh,220px);margin:0;z-index:3;border-radius:0;background:transparent!important;box-shadow:none!important}',
+      '.pk-gbc .top .dots{display:none}',
+      '.pk-gbc .gpin:not(#pkz){top:calc(var(--gb-vh,220px) + 6px)}',   /* R026: scrolled past the card, the band's row locks right under the video, never over it */
+      '.pk-gbc:not(.is-play) .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .ctl button.pp:not(#pkz#pkz#pkz),.pk-gbc .gsl button.pp:not(#pkz#pkz#pkz),.pk-gbm button.pp:not(#pkz#pkz#pkz){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;box-shadow:none!important}',
       '.pk-gbc .gplay:not(#pkz){left:0;top:110px;width:100%;height:42%;margin:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:transparent}.pk-gbc .gplay svg{display:none}',
       '.pk-gbc.is-play .gplay{opacity:0;pointer-events:none}',
@@ -7103,7 +7118,7 @@
       '.pk-gbc .gdk .dn b:not(#pkz){font-family:var(--ds-font-display)!important;font-size:16px;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}',
       '.pk-gbc .gsl{display:none!important}',
       '.pk-gbc .sc .nts{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}',
-      '.pk-gbc:not(.is-play) .stg:not(#pkz){height:calc(100svh - 104px - env(safe-area-inset-bottom,0px))}',
+      '.pk-gbc:not(.is-play) .stg:not(#pkz){height:var(--gb-h,240px)}'   /* R026: the card state is short too; the story starts right under the card */,
       '.pk-vo.pk-vo-dock .pk-gbc .gdk{display:none}',
       /* Dec 20 13:01 (Zale phone test): controls answer the first tap (no double-tap zoom wait, a larger hit area), the song shows,
          the band under the video is dark (no colored band between video and controls), and taps over the playing video reach the
@@ -7229,7 +7244,11 @@
     g.insertBefore(dk, g.querySelector('.gsl'));
     var gp = document.createElement('button'); gp.type = 'button'; gp.className = 'gplay'; gp.setAttribute('aria-label', 'Play'); gp.innerHTML = GBI.pl;
     gp.onclick = function (e) { e.stopPropagation(); gbPP(); };
-    (g.querySelector('.stg') || g).appendChild(gp);   /* scrolls with the photo */
+    g.insertBefore(gp, g.querySelector('.sc'));   /* R026: the tap area is the video's thumbnail, which no longer scrolls */
+    /* swipe sideways on the thumbnail: the next or previous band, playing (Zale 20:37) */
+    (function () { var x0 = 0, y0 = 0, sw = false; gp.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sw = false; }, { passive: true });
+      gp.addEventListener('touchend', function (e) { var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { sw = true; gbGo(dx < 0 ? 1 : -1); } }, { passive: true });
+      gp.addEventListener('click', function (e) { if (sw) { sw = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true); })();
     var pin = document.createElement('div'); pin.className = 'gpin';
     pin.innerHTML = '<img alt="" aria-hidden="true"><div class="t"><small></small><b></b></div><button type="button" aria-label="Play">' + GBI.pl + '</button>';
     pin.querySelector('button').onclick = function (e) { e.stopPropagation(); gbPP(); };
@@ -7401,6 +7420,10 @@
       if (P.length > 1) P.forEach(function (u, j) { dt.appendChild(phEl('i', j ? '' : 'on')); });
       GB.pi = 0;
     }
+    /* R026: the thumbnail carries the band, its style and its 2027 set (day, time, stage) */
+    var th = bs.querySelector('.gth') || bs.appendChild(phEl('p', 'gth'));
+    th.innerHTML = ''; th.appendChild(phEl('b', '', a)); if (t.g) th.appendChild(phEl('span', '', t.g)); th.appendChild(phEl('em', '', t.kick || ''));
+    if (GB.st !== 'play') { g.style.setProperty('--gb-vh', gbVH() + 'px'); var cu = g.querySelector('.ds-gcard'); cu.classList.add('up'); requestAnimationFrame(function () { g.style.setProperty('--gb-h', (cu.offsetHeight + 24) + 'px'); }); }
     /* the band's liner notes */
     var lh = g.querySelector('.gbn');
     g.querySelector('.nts .k').textContent = a ? 'The story of ' + a : 'Liner notes';
@@ -7441,8 +7464,10 @@
       c.classList.add('up');
       g.style.setProperty('--gb-h', (c.offsetHeight + 24) + 'px');
     } else {
-      c.classList.remove('up');
-      g.style.removeProperty('--gb-h');
+      /* R026: the card state keeps the same short shape: the frame on top, the card right under it */
+      g.style.setProperty('--gb-vh', gbVH() + 'px');
+      c.classList.add('up');
+      g.style.setProperty('--gb-h', (c.offsetHeight + 24) + 'px');
     }
     gbIcons(pl);
     if (anim) {
