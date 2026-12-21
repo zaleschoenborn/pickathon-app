@@ -9,6 +9,7 @@
     '.lub.ds-fold .lub2{order:-1;margin:0 0 10px!important;align-items:center!important}',
     '.lub.ds-fold .lub-fy{display:flex;align-items:center;gap:10px;flex:none}',
     '.lub.ds-fold .lub-fy img{width:36px;height:36px;border-radius:8px}',
+    '.lub.ds-fold .lub-fy .ds-glogo{flex:0 0 auto;width:44px;height:44px}',
     '.lub.ds-fold .lub-ser{margin:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap}',
     '.lub.ds-fold .lub-tw{display:none}',
     '.lub.ds-fold .lub-sel{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
@@ -46,8 +47,8 @@
     /* pinned over reading text and tiles: the glass goes nearly solid so the series, controls and selection stay legible */
     '.ds-wbar.ds-stuck,.lub.ds-fold.ds-fold-on.ds-stuck{background:rgba(36,31,33,.92)!important}',
     '.ds-wr1{display:flex;align-items:center;gap:10px;min-height:36px;padding-left:52px;margin-bottom:10px}',
-    '.ds-wr1 .sx-gllogo{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F2EDE3}',
-    '.ds-wr1 .sx-gllogo i{display:block;width:28px;height:28px;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
+    '.ds-wr1 .sx-gllogo{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#F2EDE3}',
+    '.ds-wr1 .sx-gllogo i{display:block;width:34px;height:34px;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
     '.ds-wbar .ds-wsel span{font-weight:600}',
     '.ds-wser{margin:0;min-width:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap;overflow:hidden}',
     '.ds-wch.sx-chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:0!important}',
@@ -126,7 +127,7 @@
         if (B.classList.contains('ds-fold-in')) return;
         css(R); foldBar(B, lu); if (!B.classList.contains('ds-fold')) return; syncSel(B);
         var op = lu.parentNode && lu.parentNode.querySelector('.ss-op.gl'), C = op && op.querySelector('.gl-card');
-        if (C) { foldCard(C, B); mirror(C, B); setupFold(op, C, B, lu); }
+        if (C) { foldCard(C, B); mirror(C, B); sameRow(C.querySelector('.ds-glogo'), C.querySelector('.gl-t'), B.querySelector('.lub-fy'), B.querySelector('.lub-ser')); setupFold(op, C, B, lu); }
       });
     });
   }
@@ -168,7 +169,13 @@
     var gt = C.querySelector('.ds-gt'), sn2 = B.querySelector('.ds-wser'); if (gt && sn2.textContent !== gt.textContent) sn2.textContent = gt.textContent;
     var lc = (C.querySelector('.sx-gllc') || {}).textContent || '', m = lc.split(' \u00b7 '), sel = B.querySelector('.ds-wsel');
     var key = lc; if (sel._k !== key) { sel._k = key; sel.textContent = m[0] || ''; if (m[1]) { var sp = document.createElement('span'); sp.textContent = m[1]; sel.appendChild(sp); } }
+    sameRow(null, C.querySelector('.ds-gt'), null, B.querySelector('.ds-wser'));
     setupFold(gl, C, B, body);
+  }
+  /* Zale 16:38: the pinned series row is the card's title row: the same cream tile and the same title type, so it just blocks in at the top */
+  function sameRow(tile, title, row, ser) {
+    if (row && tile && !row.querySelector('.ds-glogo')) { var im = row.querySelector('img'); var cl = tile.cloneNode(true); if (im) row.replaceChild(cl, im); else row.insertBefore(cl, row.firstChild); }
+    if (title && ser && !title.closest('.ds-folding')) { var c = getComputedStyle(title); if (ser._fs !== c.fontSize + c.letterSpacing + c.fontFamily) { ser._fs = c.fontSize + c.letterSpacing + c.fontFamily; ser.style.setProperty('font-size', c.fontSize, 'important'); ser.style.setProperty('letter-spacing', c.letterSpacing, 'important'); ser.style.setProperty('font-family', c.fontFamily, 'important'); ser.style.setProperty('line-height', c.lineHeight, 'important'); } }
   }
   /* the fold: one pass per frame while scrolling */
   var F = [];
@@ -210,7 +217,7 @@
         f.C.style.height = Math.round(f.h0 + (f.hb - f.h0) * p) + 'px';
         if (f.sh) { f.sh.style.maxHeight = Math.round(f.shH * (1 - p)) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - p * 1.6)); f.sh.style.overflow = 'hidden'; }
         if (f.lr) f.lr.style.opacity = String(Math.max(0, 1 - p * 1.6));
-        if (f.t) f.t.style.setProperty('font-size', (f.t0 * (1 - 0.13 * p)).toFixed(1) + 'px', 'important');
+        /* Zale 16:38: the title keeps its size all the way up, so the pinned row is the card's own row */
         /* the card widens to the screen edges and squares its top corners as it reaches the top, and its title row slides right to clear the back button */
         f.C.style.left = (f.l0 * (1 - p)).toFixed(1) + 'px'; f.C.style.right = (f.r0 * (1 - p)).toFixed(1) + 'px';
         var rr = (22 * (1 - p)).toFixed(1) + 'px'; f.C.style.borderTopLeftRadius = rr; f.C.style.borderTopRightRadius = rr;
