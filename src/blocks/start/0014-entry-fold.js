@@ -211,16 +211,19 @@
   }, 400);
   /* Zale Dec 21 01:55-02:37 (R046 desktop): on a laptop the Farm runs the phone's glass flow inside one floating glass panel on the
      left, with a margin above and below, and the map living underneath it (Farm's __pkGlassDesk opt-in, design_farm-400) */
-  /* desktop only: tablets and phones stay phone-style in both orientations (rulebook); follows the window if it is resized */
+  /* Dec 21 night: any window 900 wide or more, a tablet turned sideways included, gets the phone-shaped panel (the old desktop guide panel showed there, rot2 test); phones stay full screen */
   try {
-    var dmq = matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
-    window.__pkGlassDesk = dmq.matches;
-    var dset = function () { window.__pkGlassDesk = dmq.matches; try { if (window.__pkGlass && window.__pkGlass.desk) window.__pkGlass.desk(dmq.matches); } catch (x) {} };
+    var dmq = matchMedia('(min-width:900px)');
+    /* Dec 21 night (rot2): every device runs the one phone flow and the flag never changes, so turning a phone or tablet never resets the
+       pick or blanks the photo (Farm's desk() rebuild did); how wide the frame sits is CSS only */
+    window.__pkGlassDesk = true;
+    var dset = function () { return; try { if (window.__pkGlass && window.__pkGlass.desk) window.__pkGlass.desk(dmq.matches); } catch (x) {} };
     if (dmq.addEventListener) dmq.addEventListener('change', dset); else if (dmq.addListener) dmq.addListener(dset);
   } catch (x) {}
   (function () {
     var st = document.createElement('style'); st.id = 'ds-farm-desk';
-    st.textContent = '@media (min-width:900px) and (hover:hover) and (pointer:fine){' +
+    st.textContent = '@media (orientation:landscape) and (max-height:600px){html.pkgl-on #pkgl:not(#pkz){left:12px!important;top:10px!important;bottom:10px!important;right:auto!important;width:min(400px,48vw)!important;height:auto!important;border-radius:24px;overflow:hidden;background:#1E1A1C;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.5);transform:translateZ(0);contain:layout paint}}' +
+      '@media (min-width:900px){' +
       /* Zale 03:18 + 03:40 (draft 6, D): the desktop panel is the phone screen in proportion, not an all-glass panel: the same photo,
          glass card and sheet as the phone, scrolling inside one phone-shaped frame that floats on the map, so it is one pattern everywhere */
       'html.pkgl-on #pkgl:not(#pkz){left:28px!important;top:88px!important;bottom:28px!important;right:auto!important;width:min(430px,34vw)!important;height:auto!important;border-radius:30px;overflow:hidden;pointer-events:auto;' +
