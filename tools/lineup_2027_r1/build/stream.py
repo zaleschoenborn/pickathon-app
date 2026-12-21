@@ -731,6 +731,20 @@ def build(ARC, class_table=None, big=None, has_page=None, seed=None, imgfn=None)
     eps = [e for e in eps if e[9] in keep]
     shi = {o['t']: i for i, o in enumerate(SH)}
     for e in eps: e[7] = shi[e[9]]
+    # Dec 21 (design_studio-975): an episode with no picture of its own borrows its season's own photo (sh.sea[y].p), never the empty tile
+    NOPIC = []
+    for e in eps:
+        if not e[5]:
+            _sp = ((SH[e[7]].get('sea') or {}).get(e[3]) or {}).get('p')
+            if not _sp and SH[e[7]].get('im'): _sp = [SH[e[7]]['im'], SH[e[7]].get('po') or '50% 40%']   # no season photo: the series' own tile photo
+            NOPIC.append([e[11], e[9], e[3], e[1] or slug_name.get(e[8], ''), e[2], 'season or series photo' if _sp else 'none'])
+            if _sp: e[5], e[6] = _sp[0], _sp[1]
+    try:
+        with open(HERE + 'stream/episodes_no_picture.csv', 'w', newline='', encoding='utf-8') as _f:
+            _w = csv.writer(_f); _w.writerow(['vid', 'series', 'year', 'act', 'song', 'now_uses']); _w.writerows(NOPIC)
+    except Exception: pass
+    st['episodes with no picture (season photo used)'] = sum(1 for r in NOPIC if r[5] == 'season or series photo')
+    st['episodes with no picture at all'] = sum(1 for r in NOPIC if r[5] == 'none')
     vid_ix = {e[11]: i for i, e in enumerate(eps)}
     url_ix = {}
     for i, e in enumerate(eps): url_ix.setdefault(e[0], i)
