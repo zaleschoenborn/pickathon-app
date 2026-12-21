@@ -3599,7 +3599,7 @@
         toSec = function (a) {
           return a.map(function (x) {
             var ln = x[1].map(esc);
-            if (MAPQ[x[0]] && typeof window.__pkMapLayer === 'function')
+            if (MAPQ[x[0]])
               ln.push('<button type="button" class="t8-link t8-maplink" data-a="maplayer" data-id="' + esc(MAPQ[x[0]]) + '">See it on the map</button>');
             return ['', x[0], ln];
           });
@@ -4160,6 +4160,45 @@
       }
       if (!/^#\/tickets/.test(n) && !/^#\/?$/.test(n)) window.__pkTkEntry = 0;
     } catch (x) {}
+  });
+  /* Dec 21 (Zale 02:09, picked "Open the Farm, Back returns"): until design_farm's map layer (window.__pkMapLayer) exists,
+     "See it on the map" opens the Farm itself. Camp answers open the Camping guide; the lot answers open the whole farm map.
+     The ticket step stays in history, so Back returns to the same step with the order kept. */
+  function mapStopgap(names) {
+    var camp = (names || []).some(function (n) {
+      return /Camp/.test(n);
+    });
+    try {
+      sessionStorage.setItem('pk_tkfrom', location.hash || '#/tickets');
+    } catch (x) {}
+    if (window.__pkGoFarm) window.__pkGoFarm();
+    else location.hash = '#/neighborhoods';
+    if (!camp) return;
+    (function w(n) {
+      var pb = [].slice.call(document.querySelectorAll('button[data-xp="Camping"]')).filter(function (e) {
+        return e.offsetParent;
+      })[0];
+      if (pb) {
+        try {
+          pb.click();
+          /* the guide adds its own history step; one Back from the guide should still land on the ticket step */
+          window.__pkMapHop = Date.now();
+        } catch (x) {}
+      } else if (n < 50)
+        setTimeout(function () {
+          w(n + 1);
+        }, 120);
+    })(0);
+  }
+  window.addEventListener('popstate', function (e) {
+    var t = window.__pkMapHop;
+    if (!t) return;
+    window.__pkMapHop = 0;
+    if (Date.now() - t < 30 * 60 * 1000 && /^#\/?neighborhoods/.test(location.hash || '') && !(e.state && e.state.pkplL)) {
+      try {
+        history.back();
+      } catch (x) {}
+    }
   });
   function t8st(html) {
     /* the shared stepper, drawn as the round 40px rings (own class and labels, so no older stepper layer reaches it) */
@@ -5153,7 +5192,7 @@
     }
     if (a === 'maplayer') {
       try {
-        window.__pkMapLayer(String(id || '').split('|'));
+        (window.__pkMapLayer || mapStopgap)(String(id || '').split('|'));
       } catch (x) {}
       return;
     }
