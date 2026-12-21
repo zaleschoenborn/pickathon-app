@@ -217,9 +217,96 @@
     /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
     document.documentElement.classList.toggle('pk-dsfold', any);
   }
+
+  /* Farm guide (Zale 15:56-15:58, R020): the same fold on the Farm's guide view. The page's own glass card rides up with the photo and locks
+     flush to the top as the pinned bar; the bottom bar steps aside (the bottom is only for the player). Guide and neighborhood both change in
+     place: the guide pill, then every neighborhood spelled out by name; pinned, the days join the bar. Controls press the page's own buttons. */
+  var FCSS = '@media (max-width:899px){' +
+    'html.pkgl-on #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
+    'html.pkgl-on .pkgl-ser{display:none!important}' +
+    'html.pkgl-on .pkgl-card.ds-farm{position:absolute!important;bottom:auto!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;transition:none!important;box-sizing:border-box}' +
+    '#pkgl .pkgl-card.ds-farm.ds-folding{overflow:hidden}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-embw{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-embw .pkgl-pill{flex:0 0 auto;box-shadow:inset 0 0 0 1.5px #F2CF62!important;color:#F2CF62!important}' +
+    '#pkgl .pkgl-card.ds-farm .ds-fsel{margin:10px 0 0;font:700 14px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.06em}' +
+    '#pkgl .pkgl-card.ds-farm .ds-fsel span{margin-left:8px;font-weight:600;color:#C9C2B5;letter-spacing:0;text-transform:none}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:0!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb::-webkit-scrollbar{display:none}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb button{flex:0 0 auto!important;display:inline-flex!important;align-items:center;gap:7px;width:auto!important;min-width:0!important;height:44px!important;padding:0 16px 0 10px!important;border-radius:999px!important;border:1px solid rgba(242,237,227,.22)!important;background:rgba(255,255,255,.06)!important;color:#F2EDE3}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb button::after{content:attr(aria-label)!important;position:static!important;inset:auto!important;height:auto!important;border-radius:0!important;font:600 15px/1 var(--text,"Bricolage Grotesque");white-space:nowrap}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb button .pkgl-em{flex:0 0 auto;width:24px!important;height:24px!important;margin:0!important}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb button[aria-pressed="true"]{background:#F2EDE3!important;color:#2B2628!important;border-color:#F2EDE3!important}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-emb button[aria-pressed="true"] .pkgl-em{background:#2B2628!important}' +
+    '#pkgl .pkgl-card.ds-farm .ds-fdays{display:none}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-schrow span{display:none!important}' +
+        '#pkgl .pkgl-card.ds-farm.ds-pin{left:0!important;right:0!important;top:0!important;border-radius:0 0 22px 22px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 12px!important;background:rgba(36,31,33,.92)!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 52px}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-hk,.pkgl-card.ds-farm.ds-pin .pkgl-schrow,.pkgl-card.ds-farm.ds-pin .ds-fsel{display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-embw{flex-wrap:nowrap!important;margin-top:10px}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-pill{flex:0 0 auto}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-emb{flex:1 1 auto!important;min-width:0}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .ds-fdays{display:flex;gap:6px;margin-top:10px}' +
+    '.ds-fdays button{flex:1 1 0;min-height:44px;border-radius:12px;border:1px solid rgba(242,237,227,.18);background:rgba(255,255,255,.04);color:#F2EDE3;font:700 13px/1 var(--text,"Bricolage Grotesque");text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}' +
+    '.ds-fdays button b{font-size:16px}' +
+    '.ds-fdays button.on{border-color:#F2CF62;color:#F2CF62;background:rgba(242,207,98,.12)}' +
+    'html.ds-fpin .pkgl-top{z-index:6!important}' +
+    'html.ds-fpin .pkgl-top button{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+    '}';
+  var FM = null;
+  function farm() {
+    var g = document.querySelector('.pkgl'), C = g && g.querySelector('.pkgl-card'), sc = g && g.querySelector('.pkgl-sc'), hero = sc && sc.querySelector('.pkgl-hero');
+    if (!C || !hero || !matchMedia('(max-width:899px)').matches) { if (FM) { FM = null; document.documentElement.classList.remove('ds-fpin'); } return; }
+    if (!document.getElementById('ds-farm-css')) { var st = document.createElement('style'); st.id = 'ds-farm-css'; st.textContent = FCSS; document.head.appendChild(st); }
+    var fresh = !FM || FM.C !== C;
+    C.classList.add('ds-farm');
+    var ew = C.querySelector('.pkgl-embw'), emb = ew && ew.querySelector('.pkgl-emb');
+    if (ew && emb && !C.querySelector('.ds-fsel')) { var sl = document.createElement('p'); sl.className = 'ds-fsel'; ew.parentNode.insertBefore(sl, ew.nextSibling); }
+    var sr = C.querySelector('.pkgl-schrow span'), fs = C.querySelector('.ds-fsel');
+    if (fs) { var pr = C.querySelector('.pkgl-emb [aria-pressed="true"]'), k = (sr && sr.textContent || '').trim() + (pr ? '|' + pr.getAttribute('aria-label') : ''), parts = (sr && sr.textContent || '').trim().split(' \u00b7 '); if (pr) parts[0] = pr.getAttribute('aria-label'); if (fs._k !== k) { fs._k = k; fs.textContent = parts[0] || ''; if (parts[1]) { var sp = document.createElement('span'); sp.textContent = parts[1]; fs.appendChild(sp); } } }
+    var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
+    if (real && !dd) {
+      dd = document.createElement('div'); dd.className = 'ds-fdays'; dd.setAttribute('role', 'tablist'); dd.setAttribute('aria-label', 'Days');
+      dd.addEventListener('click', function (e) { var b = e.target.closest('button[data-d]'); if (!b) return; e.stopPropagation(); var r = g.querySelector('.pkgl-ser .pkgl-dd[data-gldj="' + b.dataset.d + '"]'); if (r) r.click(); });
+      C.appendChild(dd);
+    }
+    if (real && dd) {
+      var key = real.innerHTML; if (dd._k !== key) { dd._k = key; dd.innerHTML = '';
+        [].forEach.call(real.querySelectorAll('.pkgl-dd'), function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.d = r.dataset.gldj; b.className = r.classList.contains('on') ? 'on' : ''; b.setAttribute('aria-selected', r.classList.contains('on') ? 'true' : 'false'); b.innerHTML = '<i style="font-style:normal">' + (r.querySelector('i') || {}).textContent + '</i><b>' + (r.querySelector('b') || {}).textContent + '</b>'; dd.appendChild(b); }); }
+    }
+    if (fresh) { FM = { g: g, C: C, sc: sc, hero: hero }; farmMeasure(); }
+    else if (!C.classList.contains('ds-pin') && FM.p0 && C.offsetHeight) farmMeasure();   /* re-measure at rest: content and fonts settle after the card opens */
+    farmFold();
+  }
+  function farmP(f, p) {   /* one step of the fold: hook, selection and schedule row tuck away, the days row opens, the card widens */
+    var C = f.C;
+    (f.K || []).forEach(function (k) { if (!k.el) return; k.el.style.overflow = 'hidden'; k.el.style.maxHeight = p > 0 ? (k.h * (1 - p)).toFixed(1) + 'px' : ''; k.el.style.opacity = p > 0 ? String(Math.max(0, 1 - p * 1.6)) : ''; k.el.style.marginTop = p > 0 ? (k.m * (1 - p)).toFixed(1) + 'px' : ''; });
+    var d = C.querySelector('.ds-fdays'); if (d) { d.style.display = p > 0 ? 'flex' : ''; d.style.overflow = 'hidden'; d.style.maxHeight = p > 0 ? (54 * p).toFixed(1) + 'px' : ''; d.style.marginTop = p > 0 ? (10 * p).toFixed(1) + 'px' : ''; d.style.opacity = p > 0 ? String(Math.max(0, p * 1.6 - .6)) : ''; }
+    C.style.left = p > 0 ? (f.l0 * (1 - p)).toFixed(1) + 'px' : ''; C.style.right = p > 0 ? (f.r0 * (1 - p)).toFixed(1) + 'px' : '';
+    var rr = p > 0 ? (22 * (1 - p)).toFixed(1) + 'px' : ''; C.style.borderTopLeftRadius = rr; C.style.borderTopRightRadius = rr;
+    var r1 = C.querySelector('.pkgl-r1'); if (r1) r1.style.paddingLeft = r1.style.paddingRight = p > 0 ? (52 * p).toFixed(1) + 'px' : '';
+    C.style.paddingTop = p > 0 ? (f.pt0 + (16 - f.pt0) * p).toFixed(1) + 'px' : '';
+  }
+  function farmMeasure() {
+    var f = FM; if (!f) return; var C = f.C;
+    C.classList.remove('ds-pin'); C.style.top = ''; farmP(f, 0);
+    var cs = getComputedStyle(C); f.l0 = parseFloat(cs.left) || 12; f.r0 = parseFloat(cs.right) || 12; f.pt0 = parseFloat(cs.paddingTop) || 14;
+    f.K = [C.querySelector('.pkgl-hk'), C.querySelector('.ds-fsel'), C.querySelector('.pkgl-schrow')].map(function (el) { return { el: el, h: el ? el.offsetHeight : 0, m: el ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0 }; });
+    farmP(f, 1); f.hb = C.offsetHeight; farmP(f, 0);
+  }
+  function farmFold() {
+    var f = FM; if (!f || !f.C.isConnected) return;
+    var C = f.C, listTop = f.hero.getBoundingClientRect().bottom, span = 240;
+    var p = Math.max(0, Math.min(1, (f.hb + 12 + span - listTop) / span));
+    var pin = listTop <= f.hb + 0.5;
+    C.classList.toggle('ds-pin', pin); document.documentElement.classList.toggle('ds-fpin', pin);
+    f.p0 = p === 0;
+    if (pin) { farmP(f, 0); C.style.top = ''; return; }
+    farmP(f, p);
+    C.style.top = Math.round(listTop - C.offsetHeight - 12 * (1 - p)) + 'px';
+  }
   var raf = 0;
-  function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fold(); }); }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; fold(); farmFold(); }); }
   document.addEventListener('scroll', onScroll, true);
-  addEventListener('resize', function () { F.forEach(align); fold(); });
-  setInterval(run, 400);
+  addEventListener('resize', function () { F.forEach(align); fold(); if (FM) { farmMeasure(); farmFold(); } });
+  setInterval(function () { run(); farm(); }, 400);
 })();
