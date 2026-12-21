@@ -7125,6 +7125,7 @@
          matched the player, which carries pk-one; the open player starts right at the top, edge to edge */
       'html body .pk-vo.pk-one:not(.pk-vo-dock):not(#pkz#pkz#pkz){margin-top:0!important;border-radius:0!important;border-top-width:0!important}',
       /* Zale 01:05 (iPhone turned sideways): full screen runs edge to edge, no strip of the page above the video */
+      '@media (orientation:landscape) and (max-height:520px){html body .pk-vo:not(.pk-vo-dock) .pk-gbc:not(#pkz#pkz#pkz),html body .pk-gbm:not(#pkz#pkz#pkz),html body .pk-gbq:not(#pkz#pkz#pkz){display:none!important}}',
       '@media (orientation:landscape) and (max-height:520px){html body .pk-vo.pk-vo-ph:not(.pk-vo-dock):not(#pkz#pkz#pkz#pkz#pkz){inset:0!important;top:0!important;margin:0!important;transform:none!important;border-radius:0!important}html body .pk-vo.pk-vo-ph:not(.pk-vo-dock) .pk-vo-fr:not(#pkz#pkz#pkz#pkz#pkz){margin-top:0!important}}',
       '.pk-gbc.is-play .ds-gcard.up:not(#pkz){top:0;border-top-left-radius:0;border-top-right-radius:0}',
       '.pk-gbc .kk{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 10px;padding:0;border:0;background:none;color:var(--ds-text);font:800 var(--ds-fs-caps)/1 var(--ds-font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;max-width:100%}',
@@ -7892,6 +7893,9 @@
   }
   /* keeps the card true to the player: auto-advance to the next band, the host's own pause, the progress line, the photos turning */
   function gbTick() {
+    /* Zale 02:00 (turned the phone sideways and back: the band page came back mangled): sideways full screen is not a reason to drop
+       the band page; it waits under the video and is there again when the phone turns back */
+    if (o && !o.classList.contains('pk-vo-idle') && !dcOn() && matchMedia('(orientation:landscape) and (max-height:520px)').matches) return;
     if (!o || o.classList.contains('pk-vo-idle') || !gbOn()) {
       gbOff();
       return;
