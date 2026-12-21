@@ -36,6 +36,10 @@
          Tickets buttons while html.pk-tkframe is set; they come back as soon as the visitor scrolls up out of the frame */
       '@media (max-width:899px){html.pk-tkframe{--pk-navh:0px!important}html.pk-tkframe #root nav[aria-label="App"]{display:none!important}' +
         'html.pk-tkframe #pk-apptop{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease}}' +
+      /* Zale 09:24 (Tickets looked broken): with an order showing, Home's step one has less room and its photo shrinks to 160px, so the
+         two-line headline rode up into the "Days · 1 of 5" label. A short photo now sets the headline on one smaller line. */
+      '#pkh2 .h2-s6-t8 #tk7.t7-hm .t8-hero{container-type:size}' +
+      '@container (max-height:236px){#tk7 .t8-cap h1{font-size:26px!important;white-space:nowrap}#tk7 .t8-cap{bottom:14px!important}}' +
       /* Dec 21 header rules (Zale 09:09): the page Back disc is solid enough to read on any photo, and full pages get a soft shade
          behind the header so its discs and the words scrolling under them stay readable */
       'html body .pk-fpbk{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
