@@ -7798,6 +7798,18 @@
         var sm = b.querySelector('.gtx small'); if (!sm) return;
         var nm = (r && r.t) || meta(t).vn || '';
         if (nm) { sm.textContent = ''; if (r && r.si) { var mk = document.createElement('img'); mk.alt = ''; mk.src = r.si; mk.className = 'gsi'; sm.appendChild(mk); } sm.appendChild(document.createTextNode(nm)); }
+        /* Zale Dec 21 10:50: a full set (A Concert A Day) is marked as one: its top line names the stage it was filmed on (Video
+           Catalog's index, D.fsv), its song line says Full set, and it shows a set photo from the photo library (D.f), never the
+           ACAD thumbnail and never a picture another tile already uses */
+        var fs = D && D.fsv && D.fsv[u], ff = fs && (D.f || []).filter(function (z) { return z[0] === u; })[0];
+        if (fs) {
+          sm.textContent = ''; if (fs[1]) { var fmk = document.createElement('img'); fmk.alt = ''; fmk.src = fs[1]; fmk.className = 'gsi'; sm.appendChild(fmk); } sm.appendChild(document.createTextNode(fs[0] || 'A Concert A Day'));
+          var fe = b.querySelector('.gtx em'); if (!fe) { fe = document.createElement('em'); b.querySelector('.gtx').appendChild(fe); } fe.textContent = 'Full set';
+          var fp = ff && ff[3] ? src(ff[3]) : '', used = [].map.call(w.querySelectorAll('.ggr>button img:not(.gsi)'), function (z) { return z !== b.querySelector('img:not(.gsi)') ? String(z.src) : ''; });
+          var fim = b.querySelector('img:not(.gsi)');
+          if (fp && fim && used.every(function (z) { return z.indexOf(fp.split('/').pop()) < 0; })) { fim.src = fp; fim.style.objectPosition = ff[4] || '50% 35%'; return; }
+          if (fp && fim) { b.setAttribute('data-dupphoto', fp.split('/').pop()); }
+        }
         var still = (r && r.im) || (m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : '');
         var im = b.querySelector('img:not(.gsi)'); if (still && im) { if (m && !(r && r.im)) im.onload = function () { if (im.naturalWidth <= 120) im.src = 'https://i.ytimg.com/vi/' + m[1] + '/sddefault.jpg'; }; im.src = still; if (r && r.po) im.style.objectPosition = r.po; }
       });
