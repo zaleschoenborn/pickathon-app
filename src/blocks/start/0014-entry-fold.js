@@ -580,12 +580,7 @@
     };
     var sc = FS.scrollTop; put(w, W); put(x, X); FS.scrollTop = sc;
     var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0];
-    /* Zale 02:16: the button needs both picks and says what it will show: "See music in the…", then "See 20 music sets in the Woods" */
-    var gob = FS.querySelector('.go'), ew = st.e ? dsGw(st.e) : '', pl = pressed ? dsPlace(pressed.getAttribute('aria-label') || '') : '';
-    var inT = function (n) { return /^(Cherry Hill)$/.test(n) ? 'on ' + n : /Barn|House|Hill|Glade/i.test(n) ? 'at the ' + n : 'in the ' + n; };
-    var nN = (cnt.match(/\d+/) || [''])[0], unit = (cnt.match(/[a-z]+$/i) || ['sets'])[0];
-    gob.textContent = !st.e ? (pl ? 'See what\u2019s ' + inT(pl) : 'Pick what you want to do') : !pressed ? 'See ' + (st.e === 'DJs' ? 'DJs' : ew) + ' in the\u2026' : nN ? 'See ' + nN + ' ' + ew + ' ' + unit + ' ' + inT(pl) : 'See ' + ew + ' ' + inT(pl);
-    gob.classList.toggle('ds-wait', !pressed || !st.e);
+    var gob = FS.querySelector('.go'); gob.textContent = !pressed ? 'Pick a neighborhood' : cnt ? 'Show ' + cnt : 'Done'; gob.classList.toggle('ds-wait', !pressed);
   }
   function farmP(f, p) {   /* one step of the fold: hook, selection and schedule row tuck away, the days row opens, the card widens */
     var C = f.C;
