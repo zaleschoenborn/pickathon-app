@@ -316,11 +316,20 @@
     '#pkgl .pkgl-card.ds-farm .pkgl-play,#pkgl .pkgl-card.ds-farm .pkgl-up,#pkgl .pkgl-card.ds-farm .pkgl-schrow,#pkgl .pkgl-card.ds-farm .ds-fsel{display:none!important}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-hk{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-r1{display:flex!important;align-items:center;gap:12px}' +
-    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .pkgl-tt{flex:1;min-width:0;display:flex!important;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:6px}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .pkgl-tt{flex:1;min-width:0;display:flex!important;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:4px}' +
     '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gk{flex:0 0 100%}' +
-    '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gt{flex:0 1 auto;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}' +
-    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .ds-tpill{flex:none;display:inline-flex!important;align-items:center;gap:6px;height:36px;margin:0!important;padding:0 14px!important;border:2px solid #F2CF62!important;border-radius:999px!important;background:rgba(242,207,98,.1)!important;color:#F2CF62!important;font:800 13px/1 var(--text,"Bricolage Grotesque"),sans-serif!important;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}' +
-    '#pkgl .pkgl-card.ds-farm .pkgl-r1 .ds-tpill svg{width:16px;height:16px}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-tt .ds-gt{flex:0 1 auto;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;cursor:pointer}' +
+    '#pkgl .pkgl-card.ds-farm .ds-tbtn{flex:none;width:30px;height:30px;padding:0;border:1.5px solid #F2CF62;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}' +
+    '#pkgl .pkgl-card.ds-farm .ds-tbtn svg{width:16px;height:16px;fill:none;stroke:#F2CF62;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
+    '#pkgl .pkgl-card.ds-farm .ds-tsub{flex:0 0 100%;margin:0;font:800 13px/1.2 var(--text,"Bricolage Grotesque"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2CF62;cursor:pointer}' +
+    '#pkgl .pkgl-card.ds-farm .ds-tsub span{margin-left:8px;font-weight:600;letter-spacing:0;text-transform:none;color:#C9C2B5}' +
+    '#pkgl .pkgl-card.ds-farm .pkgl-pill{display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-embw{display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-tt .ds-gk{display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-tt .ds-gt{font-size:21px!important;white-space:nowrap!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-tt{flex-wrap:wrap}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1 > :not(.pkgl-tt){display:none!important}' +
+    '#pkgl .pkgl-card.ds-farm.ds-pin .pkgl-r1{padding:0 46px!important}' +
     '#pkgl .pkgl-list[data-dsh]::before{content:attr(data-dsh);display:block;padding:24px 20px 6px;font:400 26px/1.05 "Pickathon 2014",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3}' +
     'html.pkgl-on:not(.pkgl-half) #pkgl .pkgl-hero{height:calc(100svh - 64px)!important;min-height:520px}' +
     'html.pkgl-on:not(.pkgl-half) .pkgl-ser{display:none!important}' +
@@ -366,11 +375,26 @@
     if (ew && emb && !C.querySelector('.ds-fsel')) { var sl = document.createElement('p'); sl.className = 'ds-fsel'; ew.parentNode.insertBefore(sl, ew.nextSibling); }
     var sr = C.querySelector('.pkgl-schrow span'), fs = C.querySelector('.ds-fsel');
     if (fs) { var pr = C.querySelector('.pkgl-emb [aria-pressed="true"]'), k = (sr && sr.textContent || '').trim() + (pr ? '|' + pr.getAttribute('aria-label') : ''), parts = (sr && sr.textContent || '').trim().split(' \u00b7 '); if (pr) parts[0] = pr.getAttribute('aria-label'); if (fs._k !== k) { fs._k = k; fs.textContent = parts[0] || ''; if (parts[1]) { var sp = document.createElement('span'); sp.textContent = parts[1]; fs.appendChild(sp); } } }
-    /* Zale 22:23 (R029): the guide picker lives in the title line. The big title is the place ("Paddock", or "The whole farm"), the
-       guide is a pill beside it ("Music ▾"), and the row below holds only neighborhoods; the pinned card keeps the same line */
-    var r1 = C.querySelector('.pkgl-r1'), pill = C.querySelector('.pkgl-pill'), gt = C.querySelector('.pkgl-tt .ds-gt') || C.querySelector('.ds-gt');
-    var tt = C.querySelector('.pkgl-tt'); if (tt && pill && pill.parentNode !== tt) { tt.appendChild(pill); pill.classList.add('ds-tpill'); }
-    if (gt) { var pp = C.querySelector('.pkgl-emb [aria-pressed="true"]'), want = pp ? pp.getAttribute('aria-label') : 'The whole farm'; if (gt.textContent !== want) gt.textContent = want; }
+    /* Zale 22:33 (R029, redone): the title is the control. The big title is the place ("Paddock", or "The whole farm") with a ▾;
+       under it the guide and the count in gold ("Music · 15 sets"). Tapping it opens one sheet: Where (the whole farm or a
+       neighborhood) and What (Music, DJs, Art...). The opening card keeps one sideways row of neighborhood names so the farm is
+       taught; pinned, the card is just the title line and the days. */
+    var tt = C.querySelector('.pkgl-tt'), gt = C.querySelector('.pkgl-tt .ds-gt') || C.querySelector('.ds-gt'), st0 = {};
+    try { st0 = window.__pkGlass ? window.__pkGlass.state() : {}; } catch (x) {}
+    var pp = C.querySelector('.pkgl-emb [aria-pressed="true"]'), place = pp ? pp.getAttribute('aria-label') : '';
+    /* Zale 22:38 (R031): the title names the filter in words, big: "Paddock music lineup", "Music lineup" for the whole farm;
+       the count sits small under it */
+    var gnm = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim() || 'Music';
+    if (gt) { var want = place ? place + ' ' + gnm.toLowerCase() + ' lineup' : gnm + ' lineup'; if (gt.textContent !== want) gt.textContent = want; }
+    if (tt && gt && !tt.querySelector('.ds-tbtn')) {
+      var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ds-tbtn'; tb.setAttribute('aria-label', 'Choose a neighborhood and a guide');
+      tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      gt.parentNode.insertBefore(tb, gt.nextSibling);
+      var sb = document.createElement('p'); sb.className = 'ds-tsub'; tt.appendChild(sb);
+      [tb, gt, sb].forEach(function (el) { el.addEventListener('click', function (e) { e.stopPropagation(); fSheet(true, C); }); });
+    }
+    var sbl = tt && tt.querySelector('.ds-tsub');
+    if (sbl) { var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0]; var gd2 = st0.e || ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim(); var kk2 = gd2 + '|' + cnt; kk2 += '|' + place; if (sbl._k !== kk2) { sbl._k = kk2; sbl.textContent = place ? place : 'The whole farm'; if (cnt) { var cs2 = document.createElement('span'); cs2.textContent = cnt; sbl.appendChild(cs2); } } }
     var lst = g.querySelector('.pkgl-list'), pr2 = C.querySelector('.pkgl-emb [aria-pressed="true"]'), gd = ((C.querySelector('.pkgl-pill') || {}).textContent || '').replace(/[\u25be\u25bc]/g, '').trim();
     if (lst) { var hh = (pr2 ? pr2.getAttribute('aria-label') + ' ' + (gd ? gd.toLowerCase() + ' ' : '') : (gd || 'The farm') + ' ') + 'schedule'; if (lst.getAttribute('data-dsh') !== hh) lst.setAttribute('data-dsh', hh); }
     var real = g.querySelector('.pkgl-ser .pkgl-cdays'), dd = C.querySelector('.ds-fdays');
@@ -387,6 +411,38 @@
     if (fresh) { FM = { g: g, C: C, sc: sc, hero: hero }; farmMeasure(); }
     else if (!C.classList.contains('ds-pin') && FM.p0 && C.offsetHeight) farmMeasure();   /* re-measure at rest: content and fonts settle after the card opens */
     farmFold();
+  }
+  /* the Where / What sheet opened from the Farm card's title */
+  var FS = null;
+  function fSheet(on, C) {
+    if (!FS) {
+      var st = document.createElement('style'); st.textContent = '.ds-fs-dim{position:fixed;inset:0;z-index:2147483590;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .26s ease}.ds-fs-dim.on{opacity:1;pointer-events:auto}' +
+        '.ds-fs{position:fixed;left:0;right:0;bottom:0;z-index:2147483591;max-height:86svh;overflow-y:auto;padding:14px 18px calc(24px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:#2B2628;color:#F2EDE3;box-shadow:0 -14px 36px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.25,1);font-family:var(--ds-font,"Bricolage Grotesque"),sans-serif}.ds-fs.on{transform:none}' +
+        '.ds-fs .hd{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:0 auto 10px}.ds-fs h4{margin:16px 0 10px;font:800 12px/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:#C9C2B5}' +
+        '.ds-fs .ch{display:flex;flex-wrap:wrap;gap:8px}.ds-fs .ch button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4244;background:none;color:#F2EDE3;font:700 15px/1 inherit;cursor:pointer}.ds-fs .ch button.on{background:#F2CF62;border-color:#F2CF62;color:#1E1A1C}' +
+        '.ds-fs .go{display:block;width:100%;margin-top:20px;min-height:52px;border:0;border-radius:999px;background:#F2CF62;color:#1E1A1C;font:800 16px/1 inherit;cursor:pointer}';
+      document.head.appendChild(st);
+      var dim = document.createElement('div'); dim.className = 'ds-fs-dim';
+      FS = document.createElement('section'); FS.className = 'ds-fs'; FS.setAttribute('aria-label', 'Choose where and what');
+      FS.innerHTML = '<div class="hd"></div><h4>Where</h4><div class="ch w"></div><h4>What</h4><div class="ch x"></div><button type="button" class="go"></button>';
+      document.body.appendChild(dim); document.body.appendChild(FS); FS._dim = dim;
+      dim.onclick = function () { fSheet(false); };
+      FS.querySelector('.go').onclick = function () { fSheet(false); };
+    }
+    if (!on) { FS.classList.remove('on'); FS._dim.classList.remove('on'); return; }
+    FS._C = C; fFill(); FS._dim.classList.add('on'); void FS.offsetWidth; FS.classList.add('on');
+  }
+  function fFill() {
+    var C = document.querySelector('#pkgl .pkgl-card') || FS._C; if (!C) return; FS._C = C;
+    var st = {}; try { st = window.__pkGlass.state(); } catch (x) {}
+    var w = FS.querySelector('.w'), x = FS.querySelector('.x'); w.textContent = ''; x.textContent = '';
+    var mk = function (box, label, on, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (on) b.className = 'on'; b.onclick = function () { fn(); setTimeout(fFill, 450); }; box.appendChild(b); };
+    var pressed = C.querySelector('.pkgl-emb [aria-pressed="true"]');
+    mk(w, 'The whole farm', !pressed, function () { try { window.__pkGlass.xp(st.e); } catch (e) {} });
+    [].forEach.call(C.querySelectorAll('.pkgl-emb button[aria-label]'), function (r) { var lb = r.getAttribute('aria-label'); mk(w, lb === 'Lucky' ? 'Lucky Barn' : lb, r.getAttribute('aria-pressed') === 'true', function () { if (r.getAttribute('aria-pressed') !== 'true') r.click(); }); });
+    [].forEach.call(C.querySelectorAll('.pkgl-xpk button'), function (r) { var lb = r.textContent.trim(); mk(x, lb, lb === st.e, function () { if (lb !== st.e) r.click(); }); });
+    var cnt = (((C.querySelector('.pkgl-schrow span') || {}).textContent || '').match(/\d+\s+(sets|acts|events|classes|things)/) || [''])[0];
+    FS.querySelector('.go').textContent = cnt ? 'Show ' + cnt : 'Done';
   }
   function farmP(f, p) {   /* one step of the fold: hook, selection and schedule row tuck away, the days row opens, the card widens */
     var C = f.C;
