@@ -88,7 +88,8 @@
   "i/gp": "photo_catalog",
   "i/vp": "photo_catalog",
   "pf/vp": "photo_catalog",
-  "i": "Site Build (loose i/ files: Home up- cards build i/<slug>.jpg from data)"
+  "i": "Site Build (loose i/ files: Home up- cards build i/<slug>.jpg from data)",
+  "tools/lineup_2027_r1/stills": "owner design_studio (stream data names them)"
  },
  "twin_dirs": {
   "m": "i"
