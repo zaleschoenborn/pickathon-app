@@ -7350,7 +7350,10 @@
       '.pk-gbc.ds-nov .gplay:not(#pkz#pkz),.pk-gbc.ds-nov .gdk .pp:not(#pkz#pkz),.pk-gbc.ds-nov .gsl .pp:not(#pkz#pkz),.pk-gbc.ds-nov .gpin .pp:not(#pkz#pkz),.pk-gbm.ds-nov .pp:not(#pkz#pkz){visibility:hidden!important;pointer-events:none!important}',
       '.pk-gbc.is-play.ds-tch .top .hdl:not(#pkz#pkz#pkz),.pk-gbc.is-play.ds-pz .top .hdl:not(#pkz#pkz#pkz){display:block}',
       /* Zale 01:00: a play button on the video's picture too (not only the one in the bar); either one plays */
-      '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;padding:24px 22px 24px 26px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(18,22,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
+      /* Dec 21 14:52 (Zale): the poster's play ring sits at the right of the band name, like the Lineup and series openers, so it never covers a face;
+         the same ring as Watch (white ring, see-through dark disc, no frosted blur). The whole photo still plays on a tap. */
+      '.pk-gbc:not(.is-play) .gplay:not(#pkz#pkz) svg{display:block!important;position:absolute;left:auto;top:auto;right:16px;bottom:18px;width:52px;height:52px;margin:0;padding:15px 13px 15px 17px;box-sizing:border-box;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(21,17,15,.35);color:#fff;fill:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.pk-gbc .bgs b,.pk-gbc .bgs span,.pk-gbc .bgs em{padding-right:68px!important;box-sizing:border-box}',
       '.pk-gbc .top .hdl:not(#pkz){display:block;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:5px;background:rgba(255,255,255,.75);box-shadow:0 1px 4px rgba(0,0,0,.45)}',   /* Zale 01:02: the handle sits on the picture itself (the universal pull-down mark), not in a strip above it */
       '.pk-gbc .top .gc:not(#pkz){top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:inset 0 0 0 1.5px rgba(242,237,227,.5),0 4px 14px rgba(0,0,0,.35);background:rgba(20,17,18,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
       'html body .pk-vo.pk-vo-ph.pk-gb.pk-vo-dock .pk-vo-cov .pk-vo-covp:not(#pkz#pkz#pkz){display:none!important}',

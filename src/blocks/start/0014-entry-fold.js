@@ -13,7 +13,7 @@
     '.lub.ds-fold .lub-fy{display:flex;align-items:center;gap:10px;flex:none}',
     '.lub.ds-fold .lub-fy img{width:36px;height:36px;border-radius:8px}',
     '.lub.ds-fold .lub-fy .ds-glogo{flex:0 0 auto;width:44px;height:44px}',
-    '.lub.ds-fold .lub-ser{margin:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap}',
+    '.lub.ds-fold .lub-ser{margin:0;font:400 var(--ds-tfs,26px)/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap}',
     '.lub.ds-fold .lub-tw{display:none}',
     '.lub.ds-fold .lub-sel{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font:700 15px/1.2 var(--text,"Bricolage Grotesque");color:#F2CF62;text-transform:uppercase;letter-spacing:.08em}',
     '.gl-card .lub.ds-fold-in .lub-sel span{margin-left:8px;color:#C9C2B5;letter-spacing:0;text-transform:none;font-weight:600}',
@@ -48,7 +48,8 @@
     '.lub.ds-fold.ds-fold-on .lub2 .lub-fy{min-width:0;max-width:100%}.lub.ds-fold.ds-fold-on .lub-ser,.ds-wser{min-width:0;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}',
     '.ds-mq{-webkit-mask:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);animation:ds-mq var(--mqt,9s) linear infinite}',
     '@keyframes ds-mq{0%,18%{text-indent:0}82%,100%{text-indent:var(--mqd,0px)}}',
-    '.lub.ds-fold.ds-fold-on.ds-stuck{transition:opacity .22s ease}',
+    /* Dec 21 14:50 (Zale): the hand-off from card to pinned bar is instant; the title never fades on the way up */
+    '.lub.ds-fold.ds-fold-on.ds-stuck,.ds-wbar.ds-stuck{transition:none!important}',
     '.lub.ds-fold.ds-fold-on{top:0!important;margin:0 0 18px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 14px 14px!important;border-radius:0 0 22px 22px;background:var(--ds-glass-bg,rgba(40,35,37,.72))!important;-webkit-backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));backdrop-filter:var(--ds-glass-filter,blur(24px) saturate(1.4));box-shadow:var(--ds-glass-edge,inset 0 .5px 0 rgba(255,255,255,.22)),0 10px 30px rgba(0,0,0,.4)!important}',
     /* schedule view: the time row must line up with the grid edge to edge, so the pinned bar goes full width there and the row closes its bottom */
     '.sch .lub.ds-fold.ds-fold-on{margin:0 calc(-1*clamp(16px,3vw,40px))!important;border-radius:0!important;padding:calc(env(safe-area-inset-top,0px) + 16px) clamp(16px,3vw,40px) 0!important}',
@@ -79,13 +80,18 @@
     /* pinned over reading text and tiles: the glass goes nearly solid so the series, controls and selection stay legible */
     '.ds-wbar.ds-stuck,.lub.ds-fold.ds-fold-on.ds-stuck{background:rgba(36,31,33,.92)!important}',
     /* Dec 21 12:39: the pinned top row leaves room for the ticket on the right as well as Back on the left (8px gaps) */
-    '.lub.ds-fold.ds-fold-on.ds-stuck .lub2{padding-left:34px!important;padding-right:34px!important}',
-    '.ds-wbar.ds-stuck .ds-wr1{padding-left:50px!important;padding-right:50px!important}',   /* bar inset 14 + 50 = 64 */   /* card edge 16 + 14 inside = 30; Back and ticket end 56px in, + 8px gap = 64 */
+    /* Dec 21 14:50 (Zale): pinned, the bar is the top of the screen, wall to wall: no rounded corners, no edge line, a soft fade under it.
+       The logo and title stay the same size as on the card and sit centered between Back and the ticket (64px in from each edge) */
+    '.lub.ds-fold.ds-fold-on:not(#z),.ds-wbar:not(#z){margin-left:calc(-1*clamp(16px,3vw,40px))!important;margin-right:calc(-1*clamp(16px,3vw,40px))!important;padding-left:calc(14px + clamp(16px,3vw,40px))!important;padding-right:calc(14px + clamp(16px,3vw,40px))!important;border-radius:0!important;box-shadow:none!important}',
+    '.lub.ds-fold.ds-fold-on.ds-stuck::after,.ds-wbar.ds-stuck::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(rgba(36,31,33,.92),rgba(36,31,33,0));pointer-events:none}',
+    '.gl-card.ds-folding::after,.ds-gcard.ds-folding::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(rgba(36,31,33,.92),rgba(36,31,33,0));opacity:var(--ds-fw,0);pointer-events:none}',
+    '.lub.ds-fold.ds-fold-on .lub2{padding-left:34px!important;padding-right:34px!important;justify-content:center}.lub.ds-fold.ds-fold-on .lub2 .lub-fy{justify-content:center;gap:12px!important}',
+    '.ds-wbar .ds-wr1{padding-left:34px!important;padding-right:34px!important;justify-content:center;gap:12px!important}',   /* bar inset 14 + 50 = 64 */   /* card edge 16 + 14 inside = 30; Back and ticket end 56px in, + 8px gap = 64 */
     '.ds-wr1{display:flex;align-items:center;gap:10px;min-height:36px;padding-left:52px;margin-bottom:10px}',
     '.ds-wr1 .sx-gllogo{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#F2EDE3}',
     '.ds-wr1 .sx-gllogo i{display:block;width:34px;height:34px;background:#2B2628;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}',
     '.ds-wbar .ds-wsel span{font-weight:600}',
-    '.ds-wser{margin:0;min-width:0;font:400 26px/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap;overflow:hidden}',
+    '.ds-wser{margin:0;min-width:0;font:400 var(--ds-tfs,26px)/1 var(--display,"Pickathon 2014",sans-serif);text-transform:uppercase;letter-spacing:.01em;color:#F2EDE3;white-space:nowrap;overflow:hidden}',
     '.ds-wch.sx-chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:0!important}',
     '.ds-wch.sx-chips::-webkit-scrollbar{display:none}',
     '.ds-wch .sx-chip{flex:0 0 auto;min-height:44px}',
@@ -99,7 +105,8 @@
     '.ds-fold-dim{position:absolute;inset:0;z-index:1;background:#000;opacity:0;pointer-events:none}',
     '}',
     /* the one transparent play ring sitewide (Zale 20:11): the Lineup hero's shortcut too */
-    '.ds-gplay:not(#z){border:2px solid rgba(255,255,255,.92)!important;background:rgba(18,22,15,.35)!important;color:#fff!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
+    /* Dec 21 14:50 (Zale): one play ring on every video, the Watch one: white ring, see-through dark disc, no frosted blur */
+    '.ds-gplay:not(#z){border:2px solid rgba(255,255,255,.92)!important;background:rgba(21,17,15,.35)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
     '.gl-card .lub.ds-fold-in{position:static!important;top:auto!important;margin:12px 0 2px!important;padding:0!important;background:none!important;box-shadow:none!important;display:block}',
     '.gl-card .lub.ds-fold-in .lub1{display:flex;align-items:center;gap:10px}',
     '.gl-card .lub.ds-fold-in .lub-sw{flex:1 1 auto;width:auto;min-width:0}',
@@ -456,7 +463,7 @@
   var GAP = 10, HINT = 36;
   function align(f) {
     var C = f.C, B = f.B, lu = f.lu;
-    lu.style.marginTop = '0px'; C.style.height = ''; C.style.top = ''; C.style.bottom = ''; C.style.left = ''; C.style.right = ''; C.style.paddingTop = '';
+    lu.style.marginTop = '0px'; C.style.height = ''; C.style.top = ''; C.style.bottom = ''; C.style.left = ''; C.style.right = ''; C.style.paddingTop = ''; C.style.paddingLeft = ''; C.style.paddingRight = '';
     C.classList.remove('ds-folding'); if (f.g) f.g.style.paddingLeft = '';
     if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
     if (f.lr) { f.lr.style.maxHeight = ''; f.lr.style.opacity = ''; }
@@ -472,6 +479,8 @@
     f.g = C.querySelector('.ds-grow'); C.style.paddingBottom = '';
     f.row = C.querySelector('.ds-fold-in');
     if (f.row) { f.row.style.maxHeight = 'none'; f.row.style.opacity = '1'; f.row.style.marginTop = '12px'; f.rowH = f.row.offsetHeight; f.rowM = 12; f.row.style.maxHeight = ''; f.row.style.opacity = ''; f.row.style.marginTop = ''; f.row.style.transform = ''; }
+    /* Dec 21 14:50 (Zale): the title keeps one size from the card to the pinned bar */
+    var ctt = C.querySelector('.ds-gt') || C.querySelector('.ds-gttl'); if (ctt) B.style.setProperty('--ds-tfs', getComputedStyle(ctt).fontSize);
     f.h0 = C.offsetHeight; f.hb = B.offsetHeight;
     f.pb0 = parseFloat(getComputedStyle(C).paddingBottom) || 0;
     f.shH = f.sh ? f.sh.offsetHeight : 0; f.lrH = f.lr ? f.lr.offsetHeight : 0;
@@ -496,6 +505,20 @@
     f.fx = [].filter.call(f.op.children, function (k) { return k !== C && k !== f.dim && (k.textContent || '').trim(); });
     /* the card's height at the top, before its last padding: title + Lineup / Schedule row + selection (the line and Liner notes gone) */
     f.endH = f.h0 - f.shH - f.lrH + (f.rowH || 0) + (f.rowM || 0) + f.dy;
+    /* Dec 21 14:50: measure where the card's title lands at the lock and nudge it onto the bar's title, so the hand-off doesn't jump */
+    f.gx = 0; f.gy = 0;
+    var bcs = getComputedStyle(B); f.pl0 = parseFloat(cs.paddingLeft) || 0; f.pr0 = parseFloat(cs.paddingRight) || 0;
+    f.pl1 = parseFloat(bcs.paddingLeft) || f.pl0; f.pr1 = parseFloat(bcs.paddingRight) || f.pr0;
+    try { var bT = B.querySelector('.lub-ser,.ds-wser'), cT = C.querySelector('.ds-gt') || C.querySelector('.ds-gttl');
+      if (bT && cT) { fold1(f, f.T0); var c1 = cT.getBoundingClientRect(), k1 = C.getBoundingClientRect(), b1 = bT.getBoundingClientRect(), B1 = B.getBoundingClientRect();
+        f.gx = Math.round(((b1.left - B1.left) - (c1.left - k1.left)) * 2) / 2; f.gy = Math.round(((b1.top - B1.top) - (c1.top - k1.top)) * 2) / 2;
+        if (Math.abs(f.gx) > 24 || Math.abs(f.gy) > 24) { f.gx = 0; f.gy = 0; } } } catch (x) { f.gx = 0; f.gy = 0; }
+    /* and the Lineup / Schedule row (or the seasons) lands on the bar's row */
+    f.rx = 0; f.ry = 0;
+    try { var cR = f.row && (f.row.querySelector('.lub1,.sx-chip') || f.row), bR = B.querySelector(':scope > .lub1,.ds-wch .sx-chip');
+      if (cR && bR) { fold1(f, f.T0); var r1 = cR.getBoundingClientRect(), k2 = C.getBoundingClientRect(), r2 = bR.getBoundingClientRect(), B2 = B.getBoundingClientRect();
+        f.rx = Math.round(((r2.left - B2.left) - (r1.left - k2.left)) * 2) / 2; f.ry = Math.round(((r2.top - B2.top) - (r1.top - k2.top)) * 2) / 2;
+        if (Math.abs(f.rx) > 40 || Math.abs(f.ry) > 40) { f.rx = 0; f.ry = 0; } } } catch (x) { f.rx = 0; f.ry = 0; }
     f.y = -1; fold1(f, 0);
   }
   function fold1(f, y) {
@@ -508,13 +531,17 @@
       C.classList.add('ds-folding'); C.style.height = '';
       if (f.sh) { f.sh.style.overflow = 'hidden'; f.sh.style.maxHeight = (f.shH * (1 - a)).toFixed(1) + 'px'; f.sh.style.opacity = String(Math.max(0, 1 - a * 1.4)); }
       if (f.lr) { f.lr.style.overflow = 'hidden'; f.lr.style.maxHeight = (f.lrH * (1 - a)).toFixed(1) + 'px'; f.lr.style.opacity = String(Math.max(0, 1 - a * 1.4)); }
-      if (f.row) { f.row.style.maxHeight = (f.rowH * q).toFixed(1) + 'px'; f.row.style.marginTop = (f.rowM * q).toFixed(1) + 'px'; f.row.style.opacity = String(q); f.row.style.transform = 'translateY(' + (-10 * (1 - q)).toFixed(1) + 'px)'; f.row.style.pointerEvents = q > .9 ? 'auto' : 'none'; }
+      if (f.row) { f.row.style.maxHeight = (f.rowH * q).toFixed(1) + 'px'; f.row.style.marginTop = (f.rowM * q).toFixed(1) + 'px'; f.row.style.opacity = String(q); f.row.style.transform = 'translate(' + ((f.rx || 0) * w).toFixed(1) + 'px,' + ((f.ry || 0) * w - 10 * (1 - q)).toFixed(1) + 'px)'; f.row.style.pointerEvents = q > .9 ? 'auto' : 'none'; }
       C.style.left = (f.l0 + (f.l1 - f.l0) * w).toFixed(1) + 'px'; C.style.right = (f.r0 + (f.r1 - f.r0) * w).toFixed(1) + 'px';
       var rr = (22 * (1 - w)).toFixed(1) + 'px'; C.style.borderTopLeftRadius = rr; C.style.borderTopRightRadius = rr;
-      C.style.paddingTop = (f.pt0 + f.dy * w).toFixed(1) + 'px';
+      C.style.paddingTop = (f.pt0 + f.dy * w).toFixed(1) + 'px'; if (f.pl1 != null) { C.style.setProperty('padding-left', (f.pl0 + (f.pl1 - f.pl0) * w).toFixed(1) + 'px', 'important'); C.style.setProperty('padding-right', (f.pr0 + (f.pr1 - f.pr0) * w).toFixed(1) + 'px', 'important'); }
       /* Zale 00:57: the title no longer slides right under the back arrow and icons; it stays put and fades out as it nears the top,
          and the pinned bar fades in at the lock */
-      if (f.g) { f.g.style.paddingLeft = '0px'; f.g.style.opacity = String((1 - w).toFixed(3)); }
+      if (f.g) { f.g.style.paddingLeft = '0px'; f.g.style.opacity = ''; f.g.style.transform = 'translate(' + ((f.gx || 0) * w).toFixed(1) + 'px,' + ((f.gy || 0) * w).toFixed(1) + 'px)'; }
+      /* Dec 21 14:50 (Zale): as it locks, the card becomes the bar: square corners, no edge line, the bar's near-solid glass and its soft fade */
+      var rb = (26 * (1 - w)).toFixed(1) + 'px'; C.style.borderBottomLeftRadius = rb; C.style.borderBottomRightRadius = rb;
+      C.style.boxShadow = 'inset 0 .5px 0 rgba(255,255,255,' + (.3 * (1 - w)).toFixed(3) + '),inset 0 0 0 .5px rgba(255,255,255,' + (.1 * (1 - w)).toFixed(3) + '),0 18px 40px rgba(0,0,0,' + (.35 * (1 - w)).toFixed(3) + ')';
+      C.style.background = 'rgba(36,31,33,' + (.38 + .54 * w).toFixed(3) + ')'; C.style.setProperty('--ds-fw', w.toFixed(3));
       f.p = p;
       /* the card's own height follows what it holds; at the top it ends exactly as tall as the pinned bar */
       C.style.paddingBottom = Math.max(0, f.pb0 + (f.hb - f.endH) * w).toFixed(1) + 'px';
@@ -524,7 +551,8 @@
     } else {
       C.style.paddingBottom = ''; f.fx.forEach(function (k) { k.style.opacity = ''; });
       C.classList.remove('ds-folding'); C.style.height = ''; C.style.left = ''; C.style.right = ''; C.style.borderTopLeftRadius = ''; C.style.borderTopRightRadius = ''; C.style.paddingTop = '';
-      if (f.g) { f.g.style.paddingLeft = ''; f.g.style.opacity = ''; } f.p = 0;
+      C.style.borderBottomLeftRadius = ''; C.style.borderBottomRightRadius = ''; C.style.paddingLeft = ''; C.style.paddingRight = ''; C.style.boxShadow = ''; C.style.background = ''; C.style.removeProperty('--ds-fw');
+      if (f.g) { f.g.style.paddingLeft = ''; f.g.style.opacity = ''; f.g.style.transform = ''; } f.p = 0;
       if (f.sh) { f.sh.style.maxHeight = ''; f.sh.style.opacity = ''; }
       if (f.lr) { f.lr.style.maxHeight = ''; f.lr.style.opacity = ''; }
       if (f.row) { f.row.style.maxHeight = ''; f.row.style.marginTop = ''; f.row.style.opacity = ''; f.row.style.transform = ''; f.row.style.pointerEvents = ''; }
@@ -552,6 +580,10 @@
     });
     /* the floating back button stays over the pinned bar's first row (the bar leaves it room) */
     document.documentElement.classList.toggle('pk-dsfold', any);
+    /* Dec 21 14:50 (Zale): the header's top shade must not dim the card's title as it rides into the pinned bar; the card and bar are their own backing */
+    var ns = false; F.forEach(function (f) { if (f.op.isConnected && (f.B.classList.contains('ds-stuck') || f.C.getBoundingClientRect().top < 110)) ns = true; });
+    document.documentElement.classList.toggle('ds-noscrim', ns);
+    if (!document.getElementById('ds-noscrim-css')) { var ncs = document.createElement('style'); ncs.id = 'ds-noscrim-css'; ncs.textContent = 'html.ds-noscrim body::after{opacity:0!important}'; document.head.appendChild(ncs); }
     /* Zale 00:57: search and tickets bow out early as the card rises, so the title never passes under them */
     try {
       var pm = 0; F.forEach(function (f) { if (f.op.isConnected) pm = Math.max(pm, f.B.classList.contains('ds-stuck') ? 1 : (f.p || 0)); });
