@@ -3569,9 +3569,21 @@
             ['Is it accessible?', ['ADA campsites, ADA parking and accessible restrooms. Service animals, wheelchairs and electric scooters are welcome. Email info@pickathon.com two weeks ahead for anything else.']],
           ],
         },
+        /* Zale Dec 20: answers stay in the panel; the one way out is the farm map as a layer over the tickets (design_farm's hook),
+           which closes back to the same answer. The link only shows once the hook exists. */
+        MAPQ = {
+          'Where do tents go?': 'Lush Camp|Wild Camp',
+          'Can I sleep in my car, van or RV?': 'South Camp|Willow Camp',
+          'Where do I park?': 'Welcome Lot',
+          'How do I get from the lot to the gate?': 'Welcome Lot',
+          'How does my gear get in?': 'Welcome Lot',
+        },
         toSec = function (a) {
           return a.map(function (x) {
-            return ['', x[0], x[1].map(esc)];
+            var ln = x[1].map(esc);
+            if (MAPQ[x[0]] && typeof window.__pkMapLayer === 'function')
+              ln.push('<button type="button" class="t8-link t8-maplink" data-a="maplayer" data-id="' + esc(MAPQ[x[0]]) + '">See it on the map</button>');
+            return ['', x[0], ln];
           });
         },
         mine = toSec(SQ[U.step] || SQ.days),
@@ -5066,6 +5078,12 @@
       r = rec();
     if (b.getAttribute('aria-disabled') === 'true' && b.hasAttribute('data-why')) {
       sayWhy(b);
+      return;
+    }
+    if (a === 'maplayer') {
+      try {
+        window.__pkMapLayer(String(id || '').split('|'));
+      } catch (x) {}
       return;
     }
     if (a === 'wpo') {
