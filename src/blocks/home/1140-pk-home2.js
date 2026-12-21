@@ -391,7 +391,14 @@ window.pkClimbRank = function (C, dd) {
         y =
           p === se && window.__pkTkLockOff
             ? p.scrollTop + window.__pkTkLockOff()
-            : p.scrollTop + sec.getBoundingClientRect().top - pt - (hb > 0 ? hb + 16 : 0);
+            : /* Dec 20 (design_studio-862 #6): the two-pane step one sits flush under the header, no strip above the photo */
+              (function () {
+                var t2p = document.querySelector('#tk7.t7-hm .t8-2p'),
+                  s2p = t2p && t2p.closest('section');
+                return s2p
+                  ? p.scrollTop + s2p.getBoundingClientRect().top - pt - hb
+                  : p.scrollTop + sec.getBoundingClientRect().top - pt - (hb > 0 ? hb + 16 : 0);
+              })();
       }
       return { p: p, y: Math.max(0, Math.round(y)) };
     };
@@ -704,7 +711,7 @@ window.pkClimbRank = function (C, dd) {
       '</div><div class="h2-oh-g" aria-hidden="true"></div>' +
       '<img class="h2-oh-bat" src="logo27-bat-only.png" alt="" width="214" height="212" decoding="async" aria-hidden="true">' +
       /* Zale, Nov 15: one button on the hero; Photo tour removed from Home */
-      '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1">Your new favorite band is playing. You just haven’t met them yet.</h1>' +
+      '<div class="h2-oh-in"><h1 class="h2-d h2-oh-h1 pkp-head" id="h2-h1"><span class="h2-oh-s">Your new favorite band is playing.</span> <span class="h2-oh-s">You just haven’t met them yet.</span></h1>' +
       '<p class="h2-oh-what">A four-day music festival on a forest farm in Happy Valley, Oregon<span> · </span><b>' +
       DATES +
       '</b></p>' +

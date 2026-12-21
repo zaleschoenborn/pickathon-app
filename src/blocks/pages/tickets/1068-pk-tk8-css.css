@@ -558,8 +558,37 @@
   font-weight: 600;
   line-height: 1;
 }
+/* Dec 20 (design_studio-862 #1): one selected look on every step: gold outline and the gold check (Sleep's look) */
+#tk7 .t8-day {
+  position: relative;
+}
 #tk7 .t8-day.on {
-  border: 2px solid var(--ds-text);
+  border: 2px solid var(--ds-gold);
+}
+#tk7 .t8-day.on::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ds-gold);
+}
+#tk7 .t8-day.on::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--ds-text-on-gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#tk7 .t8-row.cnt.has {
+  border: 2px solid var(--ds-gold);
+  padding: 11px 13px 11px 15px;
 }
 #tk7 .t8-day.on span {
   color: var(--ds-text);
@@ -1898,5 +1927,70 @@ html .t8-sheet .t8-cundo button {
   }
   #tk7 .t8-2p .t8-leave {
     top: -4px;
+  }
+}
+/* Dec 20 (design_studio-862 #2): on phones the Questions line comes after the choices, so it carries the room for the bar (bar + 16px);
+   otherwise a long step (People) slid it under the bar */
+@media (max-width: 1023px) {
+  #tk7 .t8-body:has(+ .t8-askl) {
+    padding-bottom: 8px;
+  }
+  #tk7 .t8-body + .t8-askl {
+    padding-bottom: calc(var(--t8-barh, 92px) + 16px);
+  }
+}
+/* Dec 20 (design_studio-862 #5, #7): on laptops the right pane fills the screen and the order bar is pinned at its foot, level with
+   the photo's caption, so Continue sits in the same spot on every step; X Leave is a 44px disc at the pane's top right */
+@media (min-width: 1024px) {
+  #tk7 .t8-2p .t8-dkr {
+    min-height: calc(100vh - var(--t8-hd, 0px));
+    padding-bottom: 56px;
+  }
+  #tk7 .t8-2p .t8-grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+  }
+  #tk7 .t8-2p .t8-grid > .t8-oc {
+    margin-top: auto;
+  }
+  #tk7 .t8-2p .t8-grid > .t8-main {
+    padding-bottom: 28px;
+  }
+  #tk7 .t8-2p .t8-strip {
+    position: relative;
+    padding-right: 60px;
+    min-height: 44px;
+  }
+  #tk7 .t8-2p .t8-leave {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: auto;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+}
+@media (min-width: 1024px) {
+  #tk7 .t8-2p .t8-grid > .t8-oc {
+    align-self: stretch;
+    width: auto;
+  }
+  #tk7 .t8-2p .t8-dkr {
+    position: relative;
+  }
+  #tk7 .t8-2p .t8-dkr > .t8-strip {
+    position: static;
+  }
+  #tk7 .t8-2p .t8-dkr > .t8-strip .t8-leave {
+    top: 32px;
+    right: 56px;
+    transform: none;
+  }
+  /* design_studio-862 #6: Home's step one wears the same pane color as steps 2-6 */
+  #tk7.t7-hm .t8-2p .t8-dkr {
+    background: var(--ds-bg);
   }
 }
