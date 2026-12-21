@@ -7001,7 +7001,7 @@
       '.pk-gbc{position:absolute;inset:0;z-index:300;overflow:hidden;background:#141112;color:var(--ds-text);font-family:var(--ds-font);touch-action:pan-y;overscroll-behavior:contain}',
       '.pk-vo-dock .pk-gbc,.pk-vo-idle .pk-gbc,.pk-gbc[hidden]{display:none!important}',
       /* the picture layers: the sharp photo (paused), the blurred photo (always under) */
-      '.pk-gbc .bgb,.pk-gbc .bgs{position:absolute;inset:0;pointer-events:none}',
+      '.pk-gbc .bgb,.pk-gbc .bgs{position:absolute;inset:0;pointer-events:none}.pk-gbc .bgb{overflow:hidden}'   /* Zale 19:16: the blend stays inside its own frame in every state (it washed over the video after a swipe to the next band) */,
       '.pk-gbc .bgb img{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(34px) saturate(1.4) brightness(.62);transform:scale(1.1)}',
       '.pk-gbc .bgs{transition:opacity .45s ease}',
       '.pk-gbc .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}',
