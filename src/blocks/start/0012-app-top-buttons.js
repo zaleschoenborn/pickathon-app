@@ -44,7 +44,7 @@
          behind the header so its discs and the words scrolling under them stay readable */
       'html body .pk-fpbk{background:rgba(30,26,28,.93)!important;box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(242,237,227,.5)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
       '@media (max-width:899px){html.pk-fullpg body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:59;pointer-events:none;background:linear-gradient(rgba(20,16,17,.78),rgba(20,16,17,0))}' +
-        'html.pk-apptop-off body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
+        'html.pk-apptop-off body::after,html.ds-pinbar body::after,html:has(.pk-vo:not(.pk-vo-dock):not([hidden])) body::after{display:none}}';
     (document.head || document.documentElement).appendChild(s);
   })();
   /* Back always goes one step (Zale 09:09): inside Watch or the Lineup a view has its own history (channel, series, artist, search),
@@ -77,6 +77,9 @@
       var st = document.createElement('style'); st.id = 'ds-hdr-sh'; st.textContent = SHB; r.appendChild(st);
     });
     /* a browser tab has no app header: inside a view, search is a solid disc top right that opens the site search */
+    /* the header shade never lies over a pinned bar (the Lineup or series title bar): it greyed the pinned title */
+    var pin = false; [].forEach.call(document.querySelectorAll('.lx-host'), function (h) { var r = h.shadowRoot; if (r && r.querySelector('.ds-stuck,.lub.ds-fold-on.ds-stuck')) pin = true; });
+    H.classList.toggle('ds-pinbar', pin || H.classList.contains('pk-lu27pin'));
     var inView = !!lxBack() && window.innerWidth < 900;
     H.classList.toggle('ds-lxview', inView);
     if (inView && !document.getElementById('ds-fpsr') && document.body) {

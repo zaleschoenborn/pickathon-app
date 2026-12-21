@@ -32,6 +32,11 @@
     '.ds-fsp{position:relative;pointer-events:none}',
     /* Zale 10:53: the name and its line sit clear above the card on every glass entry: Watch series (.sx-glon) as well as Lineup and past summers (.gl-on) */
     '.ds-fold-op .gl-on:not(#z),.ds-fold-op .sx-glon:not(#z){bottom:var(--ds-capb,218px)!important}',
+    /* Zale Dec 21 08:48 (mock_lineup_glass_title_dec21, "Centered from the start"): every glass title card sets its title row and its
+       line centered from the first screen; the card slides up whole and the title arrives at the pinned bar's center, solid, never faded */
+    '.ds-fold-op .ds-gcard .ds-grow:not(#z){justify-content:center!important;text-align:center}',
+    '.ds-fold-op .ds-gcard .ds-grow>.ds-gttl:not(#z){flex:0 1 auto!important;width:auto!important;min-width:0}',
+    '.ds-fold-op .ds-gcard .gl-sh:not(#z),.ds-fold-op .ds-gcard .sx-glpl:not(#z){text-align:center!important}',
     '.ds-fhint{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:600 13px/1 var(--text,"Bricolage Grotesque",sans-serif);color:#C9C2B5;letter-spacing:.02em}',
     '.ds-fhint svg{width:14px;height:14px}',
     '.ds-fold-op{overflow-anchor:none}',
