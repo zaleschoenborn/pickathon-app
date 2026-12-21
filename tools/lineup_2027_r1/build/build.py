@@ -120,7 +120,7 @@ for _y, _bill in d['yearBill'].items():
         if not _r or _a.get('c'): continue
         _music = _r.get('lineup', '').strip() == 'Music'  # Artist Classification (Nov 20): classes and magnitudes only for lineup = Music
         # TODAY model: class (= class_today) + legend_flag_today + magnitude_dec. Never class_booking.
-        _k = 'leg' if _r.get('legend_flag_today', '').strip().lower() == 'yes' else _M.get(_r['class'].strip(), 'none')
+        _k = 'leg' if (_r.get('legend_flag_today', '').strip().lower() == 'yes' and _r['class'].strip() != 'Discovery') else _M.get(_r['class'].strip(), 'none')   # Dec 21 (Zale 09:25, and Nov 23 earned first): both flags keeps Discovery
         # BOOKING model: class_booking + legend_flag_booking + at_festival_magnitude_dec. Never class.
         _kb = 'leg' if _r.get('legend_flag_booking', '').strip().lower() == 'yes' else _M.get(_r['class_booking'].strip(), 'none')
         if not _music: _k = _kb = 'none'
@@ -140,7 +140,7 @@ d['yearBill']['2026'] = _top + [a for a in _b26 if a not in _top]
 _LAB = {'Discovery': 'Discovery', 'Legend': 'Legend', 'Deep cut': 'Deep cut'}
 for _r26 in d['yearReel'].get('2026', []):
     _row = _IDX.get((_n(_r26['n']), '2026'))
-    _lab = ('Legend' if _row.get('legend_flag_today','').strip().lower()=='yes' else _LAB.get(_row['class'].strip(), '')) if _row else ''
+    _lab = ('Legend' if (_row.get('legend_flag_today','').strip().lower()=='yes' and _row['class'].strip() != 'Discovery') else _LAB.get(_row['class'].strip(), '')) if _row else ''   # Dec 21: both flags keeps Discovery
     _g = (_r26.get('k') or '').split(' · ')
     _genre = _g[1] if len(_g) > 1 else ''
     _r26['k'] = (_lab + (' · ' + _genre if _genre and _lab else '')) if _lab else ''
@@ -2436,6 +2436,23 @@ if STREAM_HOME:
         _keep = _L[46:67] + _L[177:183] + _L[198:264] + _L[267:276]   # the 4:5 card (.ov), the open act, the timeline, the Dec 4 card tune
         return '\n/* the act timeline, from arc.css (round 11) */\n' + '\n'.join(x.replace('#arc ', '#arc .sx-tlv ') for x in _keep if '.ar-yrs' not in x and '.ar-grid' not in x) + '\n'
     _SD, _SS = _stream.build(_ARC, _CT, big=_sbig, has_page=set(ARTISTS), imgfn=_simg)
+    # Dec 21 (Zale 09:15, video_catalog-195): Home's Watch Discoveries list was a frozen 40-row file. It is now written each build
+    # from the Discoveries channel itself: one episode per act, biggest today first (the channel's own 'top' order), every act.
+    try:
+        def _du(u): return 'https://www.youtube.com/watch?v=' + u[1:] if u[:1] == 'Y' else ('https://vimeo.com/' + u[1:] if u[:1] == 'V' else u)
+        def _di(im):
+            if not im: return ''
+            if im[:2] == 'y:': return 'https://i.ytimg.com/vi/' + im[2:] + ('.jpg' if '/' in im else '/maxres2.jpg')
+            return im if '/' in im else 'tools/lineup_2027_r1/img/' + im
+        _dc = next(c for c in _SD['ch'] if c['id'] == 'disc'); _DL = []
+        for _i in _dc['top']:
+            _e = _SD['e'][_i]; _a = _e[1] or (_SD['ar'][_e[8]][0] if _e[8] is not None and _e[8] >= 0 else '')
+            _vn = _SD['sh'][_e[7]]['t'] if _e[7] is not None and _e[7] < len(_SD['sh']) else ''
+            _DL.append({'u': _du(_e[0]), 'c': ' · '.join(x for x in (_a, _e[2], 'Pickathon ' + str(_e[3])) if x), 'k': None, 'a': _a, 's': _e[2] or '',
+                        'y': _e[3], 'th': _di(_e[5]), 'po': _e[6] or '', 'ep': 0, 'vn': '' if _vn == '_' else _vn, 'si': '', 'vid': ''})
+        json.dump(_DL, open(os.path.abspath(ROOT + '../../../lx/discoveries_list.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print('discoveries_list.json: %d acts' % len(_DL))
+    except Exception as _x: print('discoveries_list.json not written:', _x)
     _sj = json.dumps(_SD, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     # Dec 10 (Zale): the artist player and the "More from <series>" swap read one compact file: every Watch episode with its show and artist,
     # the shows' lines and season texts, the A Concert A Day full sets, and each act-year's story opening (the year text on the season card).
