@@ -49,15 +49,16 @@
   };
   var DP = null; // the Days step's answer, shown in the right column on desktop
   var IMG = {
-    hero: 'i/ppl/hm-aug-woods.jpg',
+    hero: 'i/ppl/tk-j1-cherryhill.jpg' /* Dec 20 (Zale 21:30): PHO-0019062, Jaime Delacruz, Cherry Hill 2023, Zale 5 (photo_catalog-462 J1-1) */,
     who: 'i/xc/comedycrowd.webp',
     teen: 'i/ppl/teens-icecream.jpg',
     kid: 'i/ppl/kids-a.jpg',
     stay: 'i/xc/campwild.webp',
-    go: 'farmmap/h/farmhouse0.webp',
-    extras: 'i/xc/kidsmusic.webp',
-    plan: 'farmmap/h/willowcamp0.webp',
-    ckout: 'farmmap/h/market1.webp' /* Dec 17 (design_studio-497 e): Checkout's photo, the Market at golden hour */,
+    go: 'i/ppl/tk-j4-frontgate.jpg' /* PHO-0049452, Andy Meeks, Front Gate 2026, Zale 5 (J4-1) */,
+    extras: 'i/ppl/tk-j5-curation.jpg' /* PHO-0014175, Heather Binns, Curation 2022, Zale 5 (J5-1) */,
+    plan: 'farmmap/h/willowcamp0.webp' /* trip-plan door (nothing bought) */,
+    ckout: 'i/ppl/tk-j6-paddock-dusk.jpg' /* Review and the pay page: PHO-0028648, Justin Kent, Paddock at dusk 2024, Zale 5 (J6-1) */,
+    done: 'i/ppl/tk-j7-market.jpg' /* You're in: PHO-0044093, Jaime Delacruz, Market 2026, Zale 5 (J7-1) */,
     tent: 'farmmap/h/lushcamp0.webp',
     willow: 'farmmap/h/willowcamp1.webp',
     south: 'farmmap/h/southcamp1.webp',
@@ -68,7 +69,7 @@
     near: 'i/ppl/tk-near-bus.jpg',
     bike: 'i/ppl/tk-bike-arrive.jpg',
     /* Dec 10 (Zale): drop-off shows the Farmhouse entrance, drive shows the lot crew, the shuttle shows the bus, Curation a full table */
-    dropoff: 'farmmap/h/farmhouse3.webp',
+    dropoff: 'i/ppl/tk-j4-frontgate.jpg' /* Dec 20: the Front Gate at the Farmhouse, PHO-0049452, Andy Meeks 2026, Zale 5 (J4-1) */,
     lotcrew: 'farmmap/h/welcomelot2.webp',
     buswin: 'farmmap/h/welcomelot3.webp',
     table: 'farmmap/h/curation3.webp',
@@ -420,6 +421,12 @@
     );
   }
   var HPOS = {
+    /* Dec 20: Photo Catalog's focus points (draft6) */
+    'i/ppl/tk-j1-cherryhill.jpg': '63% 50%',
+    'i/ppl/tk-j4-frontgate.jpg': '20% 47%',
+    'i/ppl/tk-j5-curation.jpg': '59% 61%',
+    'i/ppl/tk-j6-paddock-dusk.jpg': '55% 54%',
+    'i/ppl/tk-j7-market.jpg': '49% 22%',
     'farmmap/h/welcomelot0.webp': '50% 42%',
     'i/ppl/kids-a.jpg': '50% 40%',
     'i/ppl/teens-icecream.jpg': '50% 30%',
@@ -869,6 +876,13 @@
           : DK.filter(function (d) {
               return on[d];
             })[0] || 'dsat';
+    /* Dec 20 (Zale 21:30): before any day is picked, Come this August shows its own photo (J1-1, the Cherry Hill crowd); a tapped day still shows that day */
+    var noPick =
+      !U.look &&
+      !on.w &&
+      !DK.some(function (d) {
+        return on[d];
+      });
     var cal = DK.map(function (d) {
       var L = DL[d],
         dis = U.pat || gone[d],
@@ -1020,7 +1034,7 @@
         (!on.w && !DK.some(function (d) {
           return on[d];
         })) /* Dec 14 (Zale): the press quote shows on Home's photo until a day is tapped in this visit; picks saved from an earlier visit don't hide it */,
-      img: DAYIMG[look] || IMG.hero,
+      img: (noPick ? IMG.hero : DAYIMG[look] || IMG.hero),
       cal: cal,
       dpanel: dpanel,
       res: res,
@@ -1162,8 +1176,8 @@
       if (t8on())
       return (
         (HM8
-          ? t8hero(DAYIMG[look] || IMG.hero, 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
-          : t8hero(DAYIMG[look] || IMG.hero, 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
+          ? t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'Come this August', 'Aug 5–8 · Happy Valley, Oregon', '')
+          : t8hero((noPick ? IMG.hero : DAYIMG[look] || IMG.hero), 'When are you coming?', U.door === 'trip' ? 'Plan your trip. Nothing is bought.' : DAYSTORY, '')) +
         '<div class="t8-body t8-dq">' +
         (back && t8on()
           ? '<div class="t8-wbx">Your order is saved. <button type="button" class="t8-link" data-a="restart">Start over</button></div>'
@@ -1186,7 +1200,7 @@
     return (
       hero(
         true,
-        DAYIMG[look] || IMG.hero,
+        (noPick ? IMG.hero : DAYIMG[look] || IMG.hero),
         U.door === 'trip' ? 'Plan your trip · nothing is bought' : DAYSTORY,
         'When are you coming?',
         '',
