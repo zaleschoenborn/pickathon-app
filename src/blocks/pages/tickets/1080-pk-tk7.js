@@ -156,17 +156,37 @@
   }
   /* Dec 5 (Zale): "someone's coming on different days" is a switch on Who, not a jump back. Each extra group has its own days and counts,
      priced by the same engine, and is written after the main group's own passes in S.more. */
+  /* Dec 21 (Zale, picker: "Switch teens automatically"): when a teen's day tickets cost more than the Teen 4-Day, adults keep their
+     day tickets and the teens get the Teen 4-Day (all four days, half price). The teens ride as their own group, { pass: 'p4',
+     adult: 0, teen: n }, next to the adults' day tickets. Camping and parking still follow the adults' tickets (1070 tgok) */
+  function isTG(g) {
+    return !!g && !g.adult && (g.teen || 0) > 0 && /^(p3|p4)$/.test(g.pass);
+  }
+  function tGroupN(r) {
+    return (r.more || []).reduce(function (a, g) {
+      return a + (isTG(g) ? g.teen : 0);
+    }, 0);
+  }
+  function teenWin(each) {
+    var t = unit('teen');
+    return !!t && each > t + 0.004 && !sold('teen') && !sold('p4');
+  }
   function gPasses(g) {
     var p = K().guidePlan(g.on || {}, false);
     if (!p || !p.k) return [];
     var a = Math.max(1, g.adult || 1),
       t = g.teen || 0,
       k = g.kid || 0;
+    var tw = t && (p.k === 'days' || p.k === 'd2') && teenWin(p.each),
+      tg = tw ? [{ pass: 'p4', adult: 0, teen: t, kid: 0 }] : [];
+    if (tw) t = 0;
     if (p.k === 'days')
-      return p.days.map(function (d) {
-        return { pass: 'd1', day: d, adult: a + t, teen: 0, kid: k };
-      });
-    if (p.k === 'd2') return [{ pass: 'd2', adult: a + t, teen: 0, kid: k }];
+      return p.days
+        .map(function (d) {
+          return { pass: 'd1', day: d, adult: a + t, teen: 0, kid: k };
+        })
+        .concat(tg);
+    if (p.k === 'd2') return [{ pass: 'd2', adult: a + t, teen: 0, kid: k }].concat(tg);
     return [{ pass: p.k, adult: a, teen: t, kid: k, wed: p.k === 'p4' && !!(g.on || {}).w }];
   }
   function groupPasses() {
@@ -279,7 +299,7 @@
       k === 'wk' ||
       k === 'pat' ||
       (r.more || []).some(function (g) {
-        return /^(p3|p4|pat)$/.test(g.pass);
+        return /^(p3|p4|pat)$/.test(g.pass) && g.adult > 0;
       })
     );
   }
@@ -288,6 +308,10 @@
       r = rec();
     if (!p || !p.k) return false;
     var o = { adult: Math.max(1, r.adult || 1), teen: r.teen || 0, kid: r.kid || 0, more: [] };
+    var tn = (r.teen || 0) + tGroupN(r),
+      tw = tn > 0 && (p.k === 'days' || p.k === 'd2') && teenWin(p.each),
+      tg = tw ? [{ pass: 'p4', adult: 0, teen: tn, kid: 0 }] : [];
+    o.teen = tw ? 0 : tn;
     if (p.k === 'days') {
       var ds = p.days.slice(),
         last = ds.pop();
@@ -298,6 +322,7 @@
         .map(function (d) {
           return { pass: 'd1', day: d, adult: o.adult, teen: 0, kid: 0 };
         })
+        .concat(tg)
         .concat(gp0);
       o.pass = 'd1';
       o.day = last;
@@ -309,7 +334,7 @@
       var gp1 = groupPasses();
       U.gn = gp1.length;
       keep();
-      o.more = gp1;
+      o.more = tg.concat(gp1);
     }
     if (!(o.pass === 'p4' || o.pass === 'p3' || o.pass === 'pat') && /^(wcar|scar|wvan|svan|wrv|srv)$/.test(r.sleep))
       o.sleep = 'tent';
@@ -444,6 +469,7 @@
   var STORY = {
     adult: 'Four days of music, woods and long summer nights.',
     teen: 'Room to roam, new bands to find, and friends to find them with.',
+    dteen: 'All four days for teens, at half the 4-Day: less than their day tickets.',
     kid: 'Coyote is the family home base, with kids camp, games and a stage of their own.',
     tent: 'Pitch your tent on the farm and wake up near the music.',
     veh: 'Your van is your camp; the music is a short walk away.',
@@ -1577,8 +1603,16 @@
           : unit(r.pass);
     /* Zale Dec 7: the same-days switch is useful but was loud at the bottom; it now sits under the adults it is about, quiet, and names the days */
     var SPL = pat || (r.adult < 2 && !(U.g || []).length) ? '' : splitUI(dl);
+    /* the whole cost of one person's day tickets for these days (Who's own each is one day's line) */
+    var dEach = day ? (plan() || {}).each || each : each,
+      TW = day && teenWin(dEach);
     var rows = pat
       ? row(IMG.who, 'People', 'Any age · <em>' + money(each) + '</em> each', 'adult', r.adult, 1)
+      : day && TW
+        ? row(IMG.who, 'Adults', '18 and up · day tickets · <em>' + money(dEach) + '</em> each', 'adult', r.adult, 1) +
+          SPL +
+          row(IMG.teen, 'Teens', '13 to 17 · Teen 4-Day <em>' + money(unit('teen')) + '</em>, less than day tickets', 'dteen', tGroupN(r), 0) +
+          row(IMG.kid, 'Kids', '12 and under · <em>free</em>', 'kid', r.kid, 0)
       : day
         ? row(IMG.who, 'Adults and teens', '13 and up · day tickets · <em>' + money(each) + '</em> each', 'adult', r.adult, 1) +
           SPL +
@@ -1798,7 +1832,7 @@
   }
   var SLINE = '';
   function partyN(r) {
-    return Math.max(1, (r.adult || 0) + (r.teen || 0) + (r.kid || 0));
+    return Math.max(1, (r.adult || 0) + (r.teen || 0) + tGroupN(r) + (r.kid || 0));
   }
   function stay() {
     var r = rec(),
@@ -2099,7 +2133,7 @@
     var r = rec(),
       veh = VEHID.test(r.sleep),
       day = kindOf(r) === 'day',
-      riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0);
+      riders = r.adult + (kindOf(r) === 'wk' ? r.teen : 0) + tGroupN(r);
     var parks = K().parkIds ? K().parkIds() : ['wpark'],
       pPrice = parks.reduce(function (a, id) {
         return a + unit(id);
@@ -2692,7 +2726,7 @@
     if (s === 'who')
       return [
         r.adult + (r.adult === 1 ? ' adult' : ' adults'),
-        r.teen ? r.teen + ' teen' + (r.teen > 1 ? 's' : '') : '',
+        r.teen + tGroupN(r) ? r.teen + tGroupN(r) + ' teen' + (r.teen + tGroupN(r) > 1 ? 's' : '') : '',
         r.kid ? r.kid + ' kid' + (r.kid > 1 ? 's' : '') : '',
       ]
         .filter(Boolean)
@@ -4010,6 +4044,7 @@
   var PIC = {
     adult: '<circle cx="20" cy="10" r="5"/><path d="M9 36v-8a11 11 0 0 1 22 0v8"/>',
     teen: '<circle cx="20" cy="13" r="4.5"/><path d="M11 36v-6a9 9 0 0 1 18 0v6"/>',
+    dteen: '<circle cx="20" cy="13" r="4.5"/><path d="M11 36v-6a9 9 0 0 1 18 0v6"/>',
     kid: '<circle cx="20" cy="17" r="4"/><path d="M13 36v-4a7 7 0 0 1 14 0v4"/>',
     tent: '<path d="M4 33 20 7l16 26z"/><path d="M20 7v26M14 33l6-10 6 10"/>',
     veh: '<path d="M4 28V14h22v14M26 19h6l4 5v4H26"/><circle cx="13" cy="29" r="3"/><circle cx="30" cy="29" r="3"/>',
@@ -4767,6 +4802,7 @@
     var TT = {
         adult: 'Adults, 18 and up',
         teen: 'Bringing teens',
+        dteen: 'Bringing teens',
         kid: 'Bringing kids',
         tent: 'Camp in the forest',
         veh: 'Camp by your car',
@@ -5770,6 +5806,21 @@
     if (m) {
       var d = +b.getAttribute('data-d'),
         o = {};
+      if (m[1] === 'n' && m[2] === 'dteen') {
+        var M0 = (r.more || []).slice(),
+          ti = -1;
+        M0.forEach(function (g, i) {
+          if (isTG(g)) ti = i;
+        });
+        var tv = Math.max(0, Math.min(12, tGroupN(r) + d));
+        if (ti >= 0) {
+          if (tv) M0[ti] = Object.assign({}, M0[ti], { teen: tv });
+          else M0.splice(ti, 1);
+        } else if (tv) M0.splice(Math.max(0, M0.length - (U.gn || 0)), 0, { pass: 'p4', adult: 0, teen: tv, kid: 0 });
+        set({ more: M0 });
+        if (U.cart) cartSheet();
+        return;
+      }
       if (m[1] === 'n') {
         var lim = { adult: [1, 12], teen: [0, 12], kid: [0, 12], sites: [1, 6], car: [1, 12] }[m[2]] || [0, 12];
         o[m[2]] = Math.max(lim[0], Math.min(lim[1], (r[m[2]] || 0) + d));
