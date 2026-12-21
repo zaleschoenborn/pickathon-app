@@ -301,14 +301,17 @@
 (function () {
   var RING = 'border:2px solid rgba(255,255,255,.92)!important;border-radius:50%!important;background:rgba(21,17,15,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;';
   var T36 = 'position:absolute!important;left:auto!important;top:auto!important;right:9px!important;bottom:9px!important;margin:0!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
-  var LX = '.sx-ph > .sx-ring:not(#pkz#pkz){' + T36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
-    '.sx-ph:has(> .sx-ring) > .sx-ov:not(#pkz){right:52px!important}' +
+  /* Zale 15:58 (picked "Centered, smaller, a bit higher"): small 4:5 tiles keep the words full width with a smaller centered ring set a
+     little high; wide cards (stages, sessions) and big frames keep the ring beside the words */
+  var C36 = 'position:absolute!important;left:50%!important;top:38%!important;right:auto!important;bottom:auto!important;margin:-18px 0 0 -18px!important;width:36px!important;height:36px!important;transform:none!important;' + RING;
+  var LX = '.sx-ph > .sx-ring:not(#pkz#pkz){' + C36 + '}.sx-ph > .sx-ring:not(#pkz#pkz) svg{width:16px!important;height:16px!important;margin-left:1px!important}' +
+    '.sx-tb .sx-ph > .sx-ring:not(#pkz#pkz#pkz){' + T36 + '}' +
     '.sx-ph.sx-now > .sx-ring:not(#pkz#pkz),.sx-ph[aria-current] > .sx-ring:not(#pkz#pkz){display:none!important}' +
     '.sx-hero-b > .sx-ring:not(#pkz#pkz){position:absolute!important;left:auto!important;right:16px!important;bottom:auto!important;top:var(--ds-hry,auto)!important;margin:0!important;width:52px!important;height:52px!important;transform:none!important;' + RING + '}' +
     '.sx-hero-b > .sx-ring:not(#pkz#pkz) svg{width:22px!important;height:22px!important}' +
     '.sx-hero .sx-hero-t > .sx-hero-n:not(#pkz),.sx-hero .sx-hero-t > .sx-hero-s:not(#pkz),.sx-hero .sx-hero-t > .sx-hero-l:not(#pkz){padding-right:64px!important;box-sizing:border-box}' +
-    '.sx-ph:has(> .sx-ring) > .sx-stg-t:not(#pkz){padding-right:52px!important;box-sizing:border-box}';
-  var DOC = '.shelf.yl a.card.v45 .rg:not(#pkz#pkz),.pk-mk .tl .rg:not(#pkz#pkz){' + T36 + '}';
+    '.sx-tb .sx-ph:has(> .sx-ring) > .sx-stg-t:not(#pkz){padding-right:52px!important;box-sizing:border-box}';
+  var DOC = '.shelf.yl a.card.v45 .rg:not(#pkz#pkz),.pk-mk .tl .rg:not(#pkz#pkz){' + C36 + '}';
   function put(root, id, css) { if (root.getElementById ? root.getElementById(id) : root.querySelector('#' + id)) return; var s = document.createElement('style'); s.id = id; s.textContent = css; (root.head || root).appendChild(s); }
   setInterval(function () {
     try {
