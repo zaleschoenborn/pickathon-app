@@ -31,7 +31,11 @@
       /* in the ticket path the header offers no door to where you already are (Zale 13:50, design_home-284); hidden, not removed, so the header holds still */
       'html.pk-tkframe .pk-tb2.is-buy{visibility:hidden!important;pointer-events:none!important}' +
       /* laptop ticket steps: the step tabs and X Leave move you, so the header's back disc steps aside and the logo never shifts between steps */
-      '@media (min-width:1024px){html.pk-tkframe .pk-dbk{display:none!important}}';
+      '@media (min-width:1024px){html.pk-tkframe .pk-dbk{display:none!important}}' +
+      /* Zale 01:10 (design_home-307, R011): on a phone the ticket frame is a clean app screen: no bottom tabs and no top Search or
+         Tickets buttons while html.pk-tkframe is set; they come back as soon as the visitor scrolls up out of the frame */
+      '@media (max-width:899px){html.pk-tkframe{--pk-navh:0px!important}html.pk-tkframe #root nav[aria-label="App"]{display:none!important}' +
+        'html.pk-tkframe #pk-apptop{opacity:0!important;pointer-events:none!important;transition:opacity .2s ease}}';
     (document.head || document.documentElement).appendChild(s);
   })();
   if (!isApp()) return;
